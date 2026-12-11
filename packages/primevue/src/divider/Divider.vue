@@ -1,26 +1,49 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseDivider from './BaseDivider.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import DividerStyle from 'primevue/divider/style'
+import { computed, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'Divider',
-  extends: BaseDivider,
-  inheritAttrs: false,
-  computed: {
-    dataP() {
-      return cn({
-        [this.align]: this.align,
-        [this.layout]: this.layout,
-        [this.type]: this.type,
-      })
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  align: {
+    type: String,
+    default: null,
   },
-}
+  layout: {
+    type: String,
+    default: 'horizontal',
+  },
+  type: {
+    type: String,
+    default: 'solid',
+  },
+})
+
+const base = useBaseComponent(props, {
+  style: DividerStyle,
+})
+
+// Provide $pcDivider and $parentInstance (mirroring BaseDivider's provide topology)
+provide('$pcDivider', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const dataP = computed(() => {
+  return cn({
+    [props.align]: props.align,
+    [props.layout]: props.layout,
+    [props.type]: props.type,
+  })
+})
 </script>
 
 <template>
-  <div :class="cx('root')" :style="sx('root')" role="separator" :aria-orientation="layout" :data-p="dataP" v-bind="ptmi('root')">
-    <div v-if="$slots.default" :class="cx('content')" :data-p="dataP" v-bind="ptm('content')">
+  <div :class="base.cx('root')" :style="base.sx('root')" role="separator" :aria-orientation="props.layout" :data-p="dataP" v-bind="base.ptmi('root')">
+    <div v-if="$slots.default" :class="base.cx('content')" :data-p="dataP" v-bind="base.ptm('content')">
       <slot />
     </div>
   </div>

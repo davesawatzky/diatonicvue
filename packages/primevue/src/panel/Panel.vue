@@ -1,95 +1,113 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import MinusIcon from '@primevue/icons/minus'
 import PlusIcon from '@primevue/icons/plus'
 import Button from 'primevue/button'
 import Ripple from 'primevue/ripple'
-import BasePanel from './BasePanel.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import PanelStyle from 'primevue/panel/style'
+import { computed, provide, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Panel',
-  components: {
-    PlusIcon,
-    MinusIcon,
-    Button,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BasePanel,
-  inheritAttrs: false,
-  emits: ['update:collapsed', 'toggle'],
-  data() {
-    return {
-      d_collapsed: this.collapsed,
-    }
-  },
-  computed: {
-    buttonAriaLabel() {
-      return this.toggleButtonProps && this.toggleButtonProps.ariaLabel
-        ? this.toggleButtonProps.ariaLabel
-        : this.header
-    },
-    dataP() {
-      return cn({
-        toggleable: this.toggleable,
-      })
-    },
-  },
-  watch: {
-    collapsed(newValue) {
-      this.d_collapsed = newValue
-    },
-  },
-  methods: {
-    toggle(event) {
-      this.d_collapsed = !this.d_collapsed
-      this.$emit('update:collapsed', this.d_collapsed)
-      this.$emit('toggle', {
-        originalEvent: event,
-        value: this.d_collapsed,
-      })
-    },
-    onKeyDown(event) {
-      if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
-        this.toggle(event)
-        event.preventDefault()
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  header: String,
+  toggleable: Boolean,
+  collapsed: Boolean,
+  toggleButtonProps: {
+    type: Object,
+    default: () => {
+      return {
+        severity: 'secondary',
+        text: true,
+        rounded: true,
       }
     },
   },
+})
+
+const emit = defineEmits(['update:collapsed', 'toggle'])
+
+const base = useBaseComponent(props, {
+  style: PanelStyle,
+})
+
+// Provide $pcPanel and $parentInstance (mirroring BasePanel's provide topology)
+provide('$pcPanel', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// Data
+const d_collapsed = ref(props.collapsed)
+
+// Watcher
+watch(() => props.collapsed, (newValue) => {
+  d_collapsed.value = newValue
+})
+
+// Computeds
+const buttonAriaLabel = computed(() => {
+  return props.toggleButtonProps && props.toggleButtonProps.ariaLabel
+    ? props.toggleButtonProps.ariaLabel
+    : props.header
+})
+
+const dataP = computed(() => {
+  return cn({
+    toggleable: props.toggleable,
+  })
+})
+
+// Methods
+function toggle(event: Event) {
+  d_collapsed.value = !d_collapsed.value
+  emit('update:collapsed', d_collapsed.value)
+  emit('toggle', {
+    originalEvent: event,
+    value: d_collapsed.value,
+  })
+}
+
+function onKeyDown(event: KeyboardEvent) {
+  if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
+    toggle(event)
+    event.preventDefault()
+  }
 }
 </script>
 
 <template>
-  <div :class="cx('root')" :data-p="dataP" v-bind="ptmi('root')">
-    <div :class="cx('header')" :data-p="dataP" v-bind="ptm('header')">
-      <slot :id="`${$id}_header`" name="header" :class="cx('title')" :collapsed="d_collapsed">
-        <span v-if="header" :id="`${$id}_header`" :class="cx('title')" v-bind="ptm('title')">{{ header }}</span>
+  <div :class="base.cx('root')" :data-p="dataP" v-bind="base.ptmi('root')">
+    <div :class="base.cx('header')" :data-p="dataP" v-bind="base.ptm('header')">
+      <slot :id="`${base.$id.value}_header`" name="header" :class="base.cx('title')" :collapsed="d_collapsed">
+        <span v-if="props.header" :id="`${base.$id.value}_header`" :class="base.cx('title')" v-bind="base.ptm('title')">{{ props.header }}</span>
       </slot>
-      <div :class="cx('headerActions')" v-bind="ptm('headerActions')">
+      <div :class="base.cx('headerActions')" v-bind="base.ptm('headerActions')">
         <slot name="icons" />
-        <slot v-if="toggleable" name="togglebutton" :collapsed="d_collapsed" :toggle-callback="(event) => toggle(event)" :keydown-callback="(event) => onKeyDown(event)">
+        <slot v-if="props.toggleable" name="togglebutton" :collapsed="d_collapsed" :toggle-callback="(event) => toggle(event)" :keydown-callback="(event) => onKeyDown(event)">
           <Button
-            :id="`${$id}_header`" :class="cx('pcToggleButton')" :aria-label="buttonAriaLabel" :aria-controls="`${$id}_content`" :aria-expanded="!d_collapsed" :unstyled="unstyled"
-            v-bind="toggleButtonProps" :pt="ptm('pcToggleButton')" @click="toggle($event)" @keydown="onKeyDown($event)"
+            :id="`${base.$id.value}_header`" :class="base.cx('pcToggleButton')" :aria-label="buttonAriaLabel" :aria-controls="`${base.$id.value}_content`" :aria-expanded="!d_collapsed" :unstyled="props.unstyled"
+            v-bind="props.toggleButtonProps" :pt="base.ptm('pcToggleButton')" @click="toggle($event)" @keydown="onKeyDown($event)"
           >
             <template #icon="slotProps">
               <!-- TODO: togglericon deprecated since v4.0 -->
               <slot :name="$slots.toggleicon ? 'toggleicon' : 'togglericon'" :collapsed="d_collapsed">
-                <component :is="d_collapsed ? 'PlusIcon' : 'MinusIcon'" :class="slotProps.class" v-bind="ptm('pcToggleButton').icon" />
+                <component :is="d_collapsed ? 'PlusIcon' : 'MinusIcon'" :class="slotProps.class" v-bind="base.ptm('pcToggleButton').icon" />
               </slot>
             </template>
           </Button>
         </slot>
       </div>
     </div>
-    <transition name="p-collapsible" v-bind="ptm('transition')">
-      <div v-show="!d_collapsed" :id="`${$id}_content`" :class="cx('contentContainer')" role="region" :aria-labelledby="`${$id}_header`" v-bind="ptm('contentContainer')">
-        <div :class="cx('contentWrapper')" v-bind="ptm('contentWrapper')">
-          <div :class="cx('content')" v-bind="ptm('content')">
+    <transition name="p-collapsible" v-bind="base.ptm('transition')">
+      <div v-show="!d_collapsed" :id="`${base.$id.value}_content`" :class="base.cx('contentContainer')" role="region" :aria-labelledby="`${base.$id.value}_header`" v-bind="base.ptm('contentContainer')">
+        <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper')">
+          <div :class="base.cx('content')" v-bind="base.ptm('content')">
             <slot />
           </div>
-          <div v-if="$slots.footer" :class="cx('footer')" v-bind="ptm('footer')">
+          <div v-if="$slots.footer" :class="base.cx('footer')" v-bind="base.ptm('footer')">
             <slot name="footer" />
           </div>
         </div>

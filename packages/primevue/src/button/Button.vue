@@ -1,117 +1,219 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { isEmpty } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import SpinnerIcon from '@primevue/icons/spinner'
 import Badge from 'primevue/badge'
-import Ripple from 'primevue/ripple'
-import { mergeProps } from 'vue'
-import BaseButton from './BaseButton.vue'
+import ButtonStyle from 'primevue/button/style'
+import vRipple from 'primevue/ripple'
+import { computed, inject, mergeProps, provide, useAttrs, useSlots } from 'vue'
 
-export default {
+defineOptions({
   name: 'Button',
-  components: {
-    SpinnerIcon,
-    Badge,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseButton,
-  inject: {
-    $pcFluid: { default: null },
-  },
-  inheritAttrs: false,
-  computed: {
-    disabled() {
-      return this.$attrs.disabled || this.$attrs.disabled === '' || this.loading
-    },
-    defaultAriaLabel() {
-      return this.label
-        ? this.label + (this.badge
-          ? ` ${this.badge}`
-          : '')
-        : this.$attrs.ariaLabel
-    },
-    hasIcon() {
-      return this.icon || this.$slots.icon
-    },
-    attrs() {
-      return mergeProps(this.asAttrs, this.a11yAttrs, this.getPTOptions('root'))
-    },
-    asAttrs() {
-      return this.as === 'BUTTON'
-        ? { type: 'button', disabled: this.disabled }
-        : undefined
-    },
-    a11yAttrs() {
-      return {
-        'aria-label': this.defaultAriaLabel,
-        'data-pc-name': 'button',
-        'data-p-disabled': this.disabled,
-        'data-p-severity': this.severity,
-      }
-    },
-    hasFluid() {
-      return isEmpty(this.fluid)
-        ? !!this.$pcFluid
-        : this.fluid
-    },
-    dataP() {
-      return cn({
-        [this.size]: this.size,
-        'icon-only': this.hasIcon && !this.label && !this.badge,
-        'loading': this.loading,
-        'fluid': this.hasFluid,
-        'rounded': this.rounded,
-        'raised': this.raised,
-        'outlined': this.outlined || this.variant === 'outlined',
-        'text': this.text || this.variant === 'text',
-        'link': this.link || this.variant === 'link',
-        'vertical': (this.iconPos === 'top' || this.iconPos === 'bottom') && this.label,
-      })
-    },
-    dataIconP() {
-      return cn({
-        [this.iconPos]: this.iconPos,
-        [this.size]: this.size,
-      })
-    },
-    dataLabelP() {
-      return cn({
-        [this.size]: this.size,
-        'icon-only': this.hasIcon && !this.label && !this.badge,
-      })
-    },
-  },
-  methods: {
-    getPTOptions(key) {
-      const _ptm = key === 'root'
-        ? this.ptmi
-        : this.ptm
+})
 
-      return _ptm(key, {
-        context: {
-          disabled: this.disabled,
-        },
-      })
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  label: {
+    type: String,
+    default: null,
   },
+  icon: {
+    type: String,
+    default: null,
+  },
+  iconPos: {
+    type: String,
+    default: 'left',
+  },
+  iconClass: {
+    type: [String, Object],
+    default: null,
+  },
+  badge: {
+    type: String,
+    default: null,
+  },
+  badgeClass: {
+    type: [String, Object],
+    default: null,
+  },
+  badgeSeverity: {
+    type: String,
+    default: 'secondary',
+  },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
+  loadingIcon: {
+    type: String,
+    default: undefined,
+  },
+  as: {
+    type: [String, Object],
+    default: 'BUTTON',
+  },
+  asChild: {
+    type: Boolean,
+    default: false,
+  },
+  link: {
+    type: Boolean,
+    default: false,
+  },
+  severity: {
+    type: String,
+    default: null,
+  },
+  raised: {
+    type: Boolean,
+    default: false,
+  },
+  rounded: {
+    type: Boolean,
+    default: false,
+  },
+  text: {
+    type: Boolean,
+    default: false,
+  },
+  outlined: {
+    type: Boolean,
+    default: false,
+  },
+  size: {
+    type: String,
+    default: null,
+  },
+  variant: {
+    type: String,
+    default: null,
+  },
+  plain: {
+    type: Boolean,
+    default: false,
+  },
+  fluid: {
+    type: Boolean,
+    default: null,
+  },
+})
+
+const base = useBaseComponent(props, {
+  style: ButtonStyle,
+})
+
+// Provide $pcButton and $parentInstance (mirroring BaseButton's provide topology)
+provide('$pcButton', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// Inject
+const $pcFluid = inject<any>('$pcFluid', null)
+
+// Use attrs for the disabled check (Button reads from $attrs)
+const attrs = useAttrs()
+const slots = useSlots()
+
+// Computeds
+const disabled = computed(() => {
+  return attrs.disabled || attrs.disabled === '' || props.loading
+})
+
+const defaultAriaLabel = computed(() => {
+  return props.label
+    ? props.label + (props.badge
+      ? ` ${props.badge}`
+      : '')
+    : attrs.ariaLabel
+})
+
+const hasIcon = computed(() => {
+  return props.icon || slots.icon
+})
+
+const asAttrs = computed(() => {
+  return props.as === 'BUTTON'
+    ? { type: 'button', disabled: disabled.value }
+    : undefined
+})
+
+const a11yAttrs = computed(() => {
+  return {
+    'aria-label': defaultAriaLabel.value,
+    'data-pc-name': 'button',
+    'data-p-disabled': disabled.value,
+    'data-p-severity': props.severity,
+  }
+})
+
+const hasFluid = computed(() => {
+  return isEmpty(props.fluid)
+    ? !!$pcFluid
+    : props.fluid
+})
+
+const dataP = computed(() => {
+  return cn({
+    [props.size]: props.size,
+    'icon-only': hasIcon.value && !props.label && !props.badge,
+    'loading': props.loading,
+    'fluid': hasFluid.value,
+    'rounded': props.rounded,
+    'raised': props.raised,
+    'outlined': props.outlined || props.variant === 'outlined',
+    'text': props.text || props.variant === 'text',
+    'link': props.link || props.variant === 'link',
+    'vertical': (props.iconPos === 'top' || props.iconPos === 'bottom') && props.label,
+  })
+})
+
+const dataIconP = computed(() => {
+  return cn({
+    [props.iconPos]: props.iconPos,
+    [props.size]: props.size,
+  })
+})
+
+const dataLabelP = computed(() => {
+  return cn({
+    [props.size]: props.size,
+    'icon-only': hasIcon.value && !props.label && !props.badge,
+  })
+})
+
+// Methods
+function getPTOptions(key: string) {
+  const _ptm = key === 'root'
+    ? base.ptmi
+    : base.ptm
+
+  return _ptm(key, {
+    context: {
+      disabled: disabled.value,
+    },
+  })
 }
+
+// attrs computed (merged from asAttrs, a11yAttrs, and PT options)
+const mergedAttrs = computed(() => {
+  return mergeProps(asAttrs.value, a11yAttrs.value, getPTOptions('root'))
+})
 </script>
 
 <template>
-  <component :is="as" v-if="!asChild" v-ripple :class="cx('root')" :data-p="dataP" v-bind="attrs">
+  <component :is="props.as" v-if="!props.asChild" v-ripple :class="base.cx('root')" :data-p="dataP" v-bind="mergedAttrs">
     <slot>
-      <slot v-if="loading" name="loadingicon" :class="[cx('loadingIcon'), cx('icon')]" v-bind="ptm('loadingIcon')">
-        <span v-if="loadingIcon" :class="[cx('loadingIcon'), cx('icon'), loadingIcon]" v-bind="ptm('loadingIcon')" />
-        <SpinnerIcon v-else :class="[cx('loadingIcon'), cx('icon')]" spin v-bind="ptm('loadingIcon')" />
+      <slot v-if="props.loading" name="loadingicon" :class="[base.cx('loadingIcon'), base.cx('icon')]" v-bind="base.ptm('loadingIcon')">
+        <span v-if="props.loadingIcon" :class="[base.cx('loadingIcon'), base.cx('icon'), props.loadingIcon]" v-bind="base.ptm('loadingIcon')" />
+        <SpinnerIcon v-else :class="[base.cx('loadingIcon'), base.cx('icon')]" spin v-bind="base.ptm('loadingIcon')" />
       </slot>
-      <slot v-else name="icon" :class="[cx('icon')]" v-bind="ptm('icon')">
-        <span v-if="icon" :class="[cx('icon'), icon, iconClass]" :data-p="dataIconP" v-bind="ptm('icon')" />
+      <slot v-else name="icon" :class="[base.cx('icon')]" v-bind="base.ptm('icon')">
+        <span v-if="props.icon" :class="[base.cx('icon'), props.icon, props.iconClass]" :data-p="dataIconP" v-bind="base.ptm('icon')" />
       </slot>
-      <span v-if="label" :class="cx('label')" v-bind="ptm('label')" :data-p="dataLabelP">{{ label }}</span>
-      <Badge v-if="badge" :value="badge" :class="badgeClass" :severity="badgeSeverity" :unstyled="unstyled" :pt="ptm('pcBadge')" />
+      <span v-if="props.label" :class="base.cx('label')" v-bind="base.ptm('label')" :data-p="dataLabelP">{{ props.label }}</span>
+      <Badge v-if="props.badge" :value="props.badge" :class="props.badgeClass" :severity="props.badgeSeverity" :unstyled="props.unstyled" :pt="base.ptm('pcBadge')" />
     </slot>
   </component>
-  <slot v-else :class="cx('root')" :a11y-attrs="a11yAttrs" />
+  <slot v-else :class="base.cx('root')" :a11y-attrs="a11yAttrs" />
 </template>
