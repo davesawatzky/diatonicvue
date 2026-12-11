@@ -1,35 +1,75 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseAvatar from './BaseAvatar.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import AvatarStyle from 'primevue/avatar/style'
+import { computed, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'Avatar',
-  extends: BaseAvatar,
   inheritAttrs: false,
-  emits: ['error'],
-  computed: {
-    dataP() {
-      return cn({
-        [this.shape]: this.shape,
-        [this.size]: this.size,
-      })
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  label: {
+    type: String,
+    default: null,
   },
-  methods: {
-    onError(event) {
-      this.$emit('error', event)
-    },
+  icon: {
+    type: String,
+    default: null,
   },
+  image: {
+    type: String,
+    default: null,
+  },
+  size: {
+    type: String,
+    default: 'normal',
+  },
+  shape: {
+    type: String,
+    default: 'square',
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits(['error'])
+
+const base = useBaseComponent(props, {
+  style: AvatarStyle,
+})
+
+// Provide $pcAvatar and $parentInstance (mirroring BaseAvatar's provide topology)
+provide('$pcAvatar', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const dataP = computed(() => {
+  return cn({
+    [props.shape]: props.shape,
+    [props.size]: props.size,
+  })
+})
+
+function onError(event: Event) {
+  emit('error', event)
 }
 </script>
 
 <template>
-  <div :class="cx('root')" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="ptmi('root')" :data-p="dataP">
+  <div :class="base.cx('root')" :aria-labelledby="props.ariaLabelledby" :aria-label="props.ariaLabel" v-bind="base.ptmi('root')" :data-p="dataP">
     <slot>
-      <span v-if="label" :class="cx('label')" v-bind="ptm('label')" :data-p="dataP">{{ label }}</span>
-      <component :is="$slots.icon" v-else-if="$slots.icon" :class="cx('icon')" />
-      <span v-else-if="icon" :class="[cx('icon'), icon]" v-bind="ptm('icon')" :data-p="dataP" />
-      <img v-else-if="image" :src="image" :alt="ariaLabel" v-bind="ptm('image')" :data-p="dataP" @error="onError">
+      <span v-if="props.label" :class="base.cx('label')" v-bind="base.ptm('label')" :data-p="dataP">{{ props.label }}</span>
+      <component :is="$slots.icon" v-else-if="$slots.icon" :class="base.cx('icon')" />
+      <span v-else-if="props.icon" :class="[base.cx('icon'), props.icon]" v-bind="base.ptm('icon')" :data-p="dataP" />
+      <img v-else-if="props.image" :src="props.image" :alt="props.ariaLabel" v-bind="base.ptm('image')" :data-p="dataP" @error="onError">
     </slot>
   </div>
 </template>
