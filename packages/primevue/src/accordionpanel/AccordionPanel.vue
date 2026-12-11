@@ -1,40 +1,76 @@
-<script>
-import { mergeProps } from 'vue'
-import BaseAccordionPanel from './BaseAccordionPanel.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import AccordionPanelStyle from 'primevue/accordionpanel/style'
+import { computed, inject, mergeProps, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'AccordionPanel',
-  extends: BaseAccordionPanel,
-  inject: ['$pcAccordion'],
   inheritAttrs: false,
-  computed: {
-    active() {
-      return this.$pcAccordion.isItemActive(this.value)
-    },
-    attrs() {
-      return mergeProps(this.a11yAttrs, this.ptmi('root', this.ptParams))
-    },
-    a11yAttrs() {
-      return {
-        'data-pc-name': 'accordionpanel',
-        'data-p-disabled': this.disabled,
-        'data-p-active': this.active,
-      }
-    },
-    ptParams() {
-      return {
-        context: {
-          active: this.active,
-        },
-      }
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseAccordionPanel.vue props (verbatim — <script setup> has no props inheritance)
+  value: {
+    type: [String, Number],
+    default: undefined,
   },
-}
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  as: {
+    type: [String, Object],
+    default: 'DIV',
+  },
+  asChild: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+// AccordionPanelStyle's root callback reads `instance.active` through the
+// facade, and the panel's consumers ($pcAccordionPanel) read `.active` too;
+// the exposed object is filled after the computed (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, {
+  style: AccordionPanelStyle,
+  exposed: styleExposed,
+})
+
+// Provide $pcAccordionPanel and $parentInstance (mirroring BaseAccordionPanel's provide topology)
+provide('$pcAccordionPanel', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// No inject default — mirrors the Options API `inject: ['$pcAccordion']` (undefined when absent)
+const $pcAccordion = inject<any>('$pcAccordion')
+
+const active = computed(() => $pcAccordion.isItemActive(props.value))
+
+Object.assign(styleExposed, { active })
+
+// Dependency-first order (computeds may not reference later computeds)
+const a11yAttrs = computed(() => {
+  return {
+    'data-pc-name': 'accordionpanel',
+    'data-p-disabled': props.disabled,
+    'data-p-active': active.value,
+  }
+})
+const ptParams = computed(() => {
+  return {
+    context: {
+      active: active.value,
+    },
+  }
+})
+const attrs = computed(() => mergeProps(a11yAttrs.value, base.ptmi('root', ptParams.value)))
 </script>
 
 <template>
-  <component :is="as" v-if="!asChild" :class="cx('root')" v-bind="attrs">
+  <component :is="as" v-if="!asChild" :class="base.cx('root')" v-bind="attrs">
     <slot />
   </component>
-  <slot v-else :class="cx('root')" :active="active" :a11y-attrs="a11yAttrs" />
+  <slot v-else :class="base.cx('root')" :active="active" :a11y-attrs="a11yAttrs" />
 </template>

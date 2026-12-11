@@ -1,53 +1,69 @@
-<script>
-import { mergeProps } from 'vue'
-import BaseAccordionContent from './BaseAccordionContent.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import AccordionContentStyle from 'primevue/accordioncontent/style'
+import { computed, inject, mergeProps, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'AccordionContent',
-  extends: BaseAccordionContent,
-  inject: ['$pcAccordion', '$pcAccordionPanel'],
   inheritAttrs: false,
-  computed: {
-    id() {
-      return `${this.$pcAccordion.$id}_accordioncontent_${this.$pcAccordionPanel.value}`
-    },
-    ariaLabelledby() {
-      return `${this.$pcAccordion.$id}_accordionheader_${this.$pcAccordionPanel.value}`
-    },
-    attrs() {
-      return mergeProps(this.a11yAttrs, this.ptmi('root', this.ptParams))
-    },
-    a11yAttrs() {
-      return {
-        'id': this.id,
-        'role': 'region',
-        'aria-labelledby': this.ariaLabelledby,
-        'data-pc-name': 'accordioncontent',
-        'data-p-active': this.$pcAccordionPanel.active,
-      }
-    },
-    ptParams() {
-      return {
-        context: {
-          active: this.$pcAccordionPanel.active,
-        },
-      }
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseAccordionContent.vue props (verbatim — <script setup> has no props inheritance)
+  as: {
+    type: [String, Object],
+    default: 'DIV',
   },
-}
+  asChild: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const base = useBaseComponent(props, { style: AccordionContentStyle })
+
+// Provide $pcAccordionContent and $parentInstance (mirroring BaseAccordionContent's provide topology)
+provide('$pcAccordionContent', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// No inject defaults — mirrors the Options API `inject: ['$pcAccordion', '$pcAccordionPanel']`
+const $pcAccordion = inject<any>('$pcAccordion')
+const $pcAccordionPanel = inject<any>('$pcAccordionPanel')
+
+// Dependency-first order (computeds may not reference later computeds)
+const id = computed(() => `${$pcAccordion.$id}_accordioncontent_${$pcAccordionPanel.value}`)
+const ariaLabelledby = computed(() => `${$pcAccordion.$id}_accordionheader_${$pcAccordionPanel.value}`)
+const a11yAttrs = computed(() => {
+  return {
+    'id': id.value,
+    'role': 'region',
+    'aria-labelledby': ariaLabelledby.value,
+    'data-pc-name': 'accordioncontent',
+    'data-p-active': $pcAccordionPanel.active,
+  }
+})
+const ptParams = computed(() => {
+  return {
+    context: {
+      active: $pcAccordionPanel.active,
+    },
+  }
+})
+const attrs = computed(() => mergeProps(a11yAttrs.value, base.ptmi('root', ptParams.value)))
 </script>
 
 <template>
   <template v-if="!asChild">
-    <transition name="p-collapsible" v-bind="ptm('transition', ptParams)">
-      <component :is="as" v-if="$pcAccordion.lazy ? $pcAccordionPanel.active : true" v-show="$pcAccordion.lazy ? true : $pcAccordionPanel.active" :class="cx('root')" v-bind="attrs">
-        <div :class="cx('contentWrapper')" v-bind="ptm('contentWrapper', ptParams)">
-          <div :class="cx('content')" v-bind="ptm('content', ptParams)">
+    <transition name="p-collapsible" v-bind="base.ptm('transition', ptParams)">
+      <component :is="as" v-if="$pcAccordion.lazy ? $pcAccordionPanel.active : true" v-show="$pcAccordion.lazy ? true : $pcAccordionPanel.active" :class="base.cx('root')" v-bind="attrs">
+        <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper', ptParams)">
+          <div :class="base.cx('content')" v-bind="base.ptm('content', ptParams)">
             <slot />
           </div>
         </div>
       </component>
     </transition>
   </template>
-  <slot v-else :class="cx('root')" :active="$pcAccordionPanel.active" :a11y-attrs="a11yAttrs" />
+  <slot v-else :class="base.cx('root')" :active="$pcAccordionPanel.active" :a11y-attrs="a11yAttrs" />
 </template>
