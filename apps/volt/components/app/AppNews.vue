@@ -2,7 +2,7 @@
 import { onMounted } from 'vue'
 import News from '@/assets/data/news.json'
 
-const { layoutState } = useLayout()
+const { layoutState } = useVoltLayout()
 
 onMounted(() => {
   const itemString = localStorage.getItem(layoutState.storageKey)

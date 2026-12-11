@@ -16,8 +16,10 @@ packages:
   - 'apps/*'
 
 # pnpm >= 10 blocks dependency install scripts by default; these are required:
-# esbuild links its platform binary, pnpm's postinstall provisions the pinned CLI.
+# esbuild links its platform binary, pnpm's postinstall provisions the pinned
+# CLI, @parcel/watcher (nuxt 4.7 optional peer) builds its native watcher.
 allowBuilds:
+  '@parcel/watcher': true
   esbuild: true
   pnpm: true
 
@@ -41,6 +43,6 @@ catalogs:
     chart.js: 3.3.2
     nuxt: 4.7.1
     quill: 2.0.0
-    sass: 1.45.0
+    sass: 1.109.0
     sass-loader: 8.0.2
-    vite: 6.0.11
+    vite: 8.4.2

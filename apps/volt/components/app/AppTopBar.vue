@@ -10,7 +10,7 @@ defineProps({
 
 const emit = defineEmits(['menubutton-click'])
 
-const { layoutState, darkModeToggleListener } = useLayout()
+const { layoutState, darkModeToggleListener } = useVoltLayout()
 
 const container = ref(null)
 let scrollListener = null

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const { layoutState } = useLayout()
+const { layoutState } = useVoltLayout()
 
 const primaryColors = ref([
   { name: 'noir', palette: {} },

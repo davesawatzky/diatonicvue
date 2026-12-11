@@ -68,6 +68,14 @@ const markdownRedirects = (() => {
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
+  // Nuxt 4: force the v3 (root-level) directory structure. app/ exists but
+  // holds only AppEventBus.js (imported as @/app/AppEventBus by ~20 files);
+  // without this pin, v4 detection treats app/ as srcDir and fails to find
+  // app.vue at the root. Official force-v3 recipe (nuxt.com upgrade guide).
+  srcDir: '.',
+  dir: {
+    app: 'app',
+  },
   devtools: { enabled: false },
   modules: ['@primevue/nuxt-module'],
   components: [

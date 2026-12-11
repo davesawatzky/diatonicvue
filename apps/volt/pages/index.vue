@@ -5,7 +5,7 @@ definePageMeta({
   layout: 'landing',
 })
 
-const { layoutState } = useLayout()
+const { layoutState } = useVoltLayout()
 
 const landingClass = computed(() => {
   return [

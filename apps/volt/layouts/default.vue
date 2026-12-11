@@ -5,7 +5,7 @@ import { computed, ref, watch } from 'vue'
 import ConfirmDialog from '@/volt/ConfirmDialog.vue'
 import Toast from '@/volt/Toast.vue'
 
-const { layoutState } = useLayout()
+const { layoutState } = useVoltLayout()
 const route = useRoute()
 const toast = useToast()
 const sidebarActive = ref(false)

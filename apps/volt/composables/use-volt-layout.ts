@@ -11,7 +11,9 @@ const layoutState = reactive({
   storageKey: 'volt-vue',
 })
 
-export function useLayout() {
+// Named useVoltLayout (not useLayout): Nuxt >= 4.5 ships a built-in useLayout
+// (resolved layout name) whose auto-import takes precedence over this one.
+export function useVoltLayout() {
   const toggleDarkMode = () => {
     document.documentElement.classList.toggle('p-dark')
     layoutState.darkTheme = !layoutState.darkTheme

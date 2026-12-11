@@ -14,7 +14,7 @@ const props = defineProps({
 })
 
 const router = useRouter()
-const { layoutState } = useLayout()
+const { layoutState } = useVoltLayout()
 
 function isActiveRootmenuItem(menuitem: { children?: Array<{ to?: string, item?: any, children?: any }> }) {
   return (

@@ -31,10 +31,6 @@ export default defineNuxtConfig({
       noDiscovery: true,
       include: [],
     },
-    esbuild: {
-      minifyIdentifiers: false,
-      minifyWhitespace: false,
-    },
     css: {
       preprocessorOptions: {
         scss: {
