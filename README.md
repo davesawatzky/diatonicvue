@@ -4,7 +4,7 @@
 > **This repository is no longer under active development and receives security fixes only.** PrimeVue continues as part of [PrimeUI](https://primeui.dev/nextchapter).
 > Issues here are read-only. Bug reports and feature requests belong at PrimeUI; for security vulnerabilities, see [SECURITY.md](./SECURITY.md).
 
-### The next chapter has begun.
+## The next chapter has begun.
 
 After years as an open source library, PrimeVue enters its next chapter as part of **PrimeUI**, a sustainable foundation for the libraries you rely on.
 
