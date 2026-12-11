@@ -1,41 +1,41 @@
-<template>
-    <template v-if="inline">
-        <slot></slot>
-    </template>
-    <template v-else-if="mounted">
-        <Teleport :to="appendTo">
-            <slot></slot>
-        </Teleport>
-    </template>
-</template>
-
 <script>
-import { isClient } from '@primeuix/utils/dom';
+import { isClient } from '@primeuix/utils/dom'
 
 export default {
-    name: 'Portal',
-    props: {
-        appendTo: {
-            type: [String, Object],
-            default: 'body'
-        },
-        disabled: {
-            type: Boolean,
-            default: false
-        }
+  name: 'Portal',
+  props: {
+    appendTo: {
+      type: [String, Object],
+      default: 'body',
     },
-    data() {
-        return {
-            mounted: false
-        };
+    disabled: {
+      type: Boolean,
+      default: false,
     },
-    mounted() {
-        this.mounted = isClient();
-    },
-    computed: {
-        inline() {
-            return this.disabled || this.appendTo === 'self';
-        }
+  },
+  data() {
+    return {
+      mounted: false,
     }
-};
+  },
+  computed: {
+    inline() {
+      return this.disabled || this.appendTo === 'self'
+    },
+  },
+  mounted() {
+    this.mounted = isClient()
+  },
+}
 </script>
+
+<template>
+  <template v-if="inline">
+    <slot />
+  </template>
+  <template v-else-if="mounted">
+    <Teleport :to="appendTo">
+      <slot />
+    </Teleport>
+  </template>
+</template>

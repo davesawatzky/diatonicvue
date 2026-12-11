@@ -1,16 +1,9 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>A complete example using a PrimeVue DatePicker. You can also view this sample live at <a href="https://stackblitz.com/edit/web-platform-jt1jz4?file=index.html" target="_blank" rel="noopener noreferrer">Stackblitz</a>.</p>
-    </DocSectionText>
-    <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -54,9 +47,16 @@ export default {
         <\/script>
     </body>
 </html>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>A complete example using a PrimeVue DatePicker. You can also view this sample live at <a href="https://stackblitz.com/edit/web-platform-jt1jz4?file=index.html" target="_blank" rel="noopener noreferrer">Stackblitz</a>.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code hide-stack-blitz />
+</template>

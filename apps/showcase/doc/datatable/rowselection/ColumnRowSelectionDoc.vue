@@ -1,34 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Row selection with an element inside a column is implemented with templating.</p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <DataTable :value="products" tableStyle="min-width: 50rem">
-                <Column field="code" header="Code"></Column>
-                <Column field="name" header="Name"></Column>
-                <Column field="category" header="Category"></Column>
-                <Column field="quantity" header="Quantity"></Column>
-                <Column class="w-24 !text-end">
-                    <template #body="{ data }">
-                        <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
-                    </template>
-                </Column>
-            </DataTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      code: {
+        basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <Column field="code" header="Code"></Column>
     <Column field="name" header="Name"></Column>
@@ -41,7 +19,7 @@ export default {
     </Column>
 </DataTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -79,7 +57,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -113,7 +91,7 @@ const selectRow = (data) => {
 };
 <\/script>
 `,
-                data: `
+        data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -127,17 +105,44 @@ const selectRow = (data) => {
     rating: 5
 },
 ...
-        `
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            ProductService.getProductsMini().then((data) => (this.products = data));
-        },
-        selectRow(data) {
-            this.$toast.add({ severity: 'info', summary: data.name, detail: data.inventoryStatus + ' | $' + data.price, life: 3000 });
-        }
+        `,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      ProductService.getProductsMini().then(data => (this.products = data))
+    },
+    selectRow(data) {
+      this.$toast.add({
+        severity: 'info',
+        summary: data.name,
+        detail: `${data.inventoryStatus} | $${data.price}`,
+        life: 3000,
+      })
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Row selection with an element inside a column is implemented with templating.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable :value="products" table-style="min-width: 50rem">
+        <Column field="code" header="Code" />
+        <Column field="name" header="Name" />
+        <Column field="category" header="Category" />
+        <Column field="quantity" header="Quantity" />
+        <Column class="w-24 !text-end">
+          <template #body="{ data }">
+            <Button icon="pi pi-search" severity="secondary" rounded @click="selectRow(data)" />
+          </template>
+        </Column>
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

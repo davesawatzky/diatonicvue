@@ -1,11 +1,11 @@
 {
-    "main": "./ToggleSwitch.vue",
-    "module": "./ToggleSwitch.vue",
-    "types": "./ToggleSwitch.d.ts",
-    "browser": {
-        "./sfc": "./ToggleSwitch.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./ToggleSwitch.vue",
+  "module": "./ToggleSwitch.vue",
+  "types": "./ToggleSwitch.d.ts",
+  "browser": {
+    "./sfc": "./ToggleSwitch.vue"
+  }
 }

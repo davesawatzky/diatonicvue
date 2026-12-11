@@ -7,10 +7,10 @@
  * @module avatargroupstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum AvatarGroupClasses {
-    root = 'p-avatar-group'
+  root = 'p-avatar-group',
 }
 
 export interface AvatarGroupStyle extends BaseStyle {}

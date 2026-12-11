@@ -1,8 +1,8 @@
-import BaseDirective from '@primevue/core/basedirective';
-import StyleClassStyle from 'primevue/styleclass/style';
+import BaseDirective from '@primevue/core/basedirective'
+import StyleClassStyle from 'primevue/styleclass/style'
 
 const BaseStyleClass = BaseDirective.extend({
-    style: StyleClassStyle
-});
+  style: StyleClassStyle,
+})
 
-export default BaseStyleClass;
+export default BaseStyleClass

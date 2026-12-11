@@ -7,13 +7,13 @@
  * @module selectbuttonstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum SelectButtonClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-selectbutton'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-selectbutton',
 }
 
 export interface SelectButtonStyle extends BaseStyle {}

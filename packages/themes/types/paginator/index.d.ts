@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/paginator';
+export * from '@primeuix/themes/types/paginator'

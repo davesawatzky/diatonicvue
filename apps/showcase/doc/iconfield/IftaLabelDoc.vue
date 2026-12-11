@@ -1,26 +1,10 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>IftaLabel is used to create infield top aligned labels. Visit <PrimeVueNuxtLink to="/iftalabel">IftaLabel</PrimeVueNuxtLink> documentation for more information.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <IftaLabel>
-            <IconField>
-                <InputIcon class="pi pi-user" />
-                <InputText id="username" v-model="value" autocomplete="off" variant="filled" />
-            </IconField>
-            <label for="username">Username</label>
-        </IftaLabel>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <IftaLabel>
     <IconField>
         <InputIcon class="pi pi-user" />
@@ -29,7 +13,7 @@ export default {
     <label for="username">Username</label>
 </IftaLabel>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -52,7 +36,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -70,9 +54,29 @@ import { ref } from 'vue';
 
 const value = ref(null);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      IftaLabel is used to create infield top aligned labels. Visit <PrimeVueNuxtLink to="/iftalabel">
+        IftaLabel
+      </PrimeVueNuxtLink> documentation for more information.
+    </p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <IftaLabel>
+      <IconField>
+        <InputIcon class="pi pi-user" />
+        <InputText id="username" v-model="value" autocomplete="off" variant="filled" />
+      </IconField>
+      <label for="username">Username</label>
+    </IftaLabel>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

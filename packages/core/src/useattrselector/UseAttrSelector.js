@@ -1,7 +1,7 @@
-import { useId } from 'vue';
+import { useId } from 'vue'
 
 export function useAttrSelector(prefix = 'pc') {
-    const idx = useId();
+  const idx = useId()
 
-    return `${prefix}${idx.replace('v-', '').replaceAll('-', '_')}`;
+  return `${prefix}${idx.replace('v-', '').replaceAll('-', '_')}`
 }

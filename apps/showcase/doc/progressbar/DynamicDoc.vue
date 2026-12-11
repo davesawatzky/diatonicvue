@@ -1,24 +1,14 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Value is reactive so updating it dynamically changes the bar as well.</p>
-    </DocSectionText>
-    <div class="card">
-        <ProgressBar :value="value"></ProgressBar>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: 0,
-            interval: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: 0,
+      interval: null,
+      code: {
+        basic: `
 <ProgressBar :value="value"></ProgressBar>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Toast></Toast>
@@ -61,7 +51,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Toast></Toast>
@@ -99,34 +89,49 @@ const endProgress = () => {
     interval.value = null;
 };
 <\/script>
-`
-            }
-        };
-    },
-    mounted() {
-        this.startProgress();
-    },
-    beforeUnmount() {
-        this.endProgress();
-    },
-    methods: {
-        startProgress() {
-            this.interval = setInterval(() => {
-                let newValue = this.value + Math.floor(Math.random() * 10) + 1;
-
-                if (newValue >= 100) {
-                    newValue = 100;
-                    this.$toast.add({ severity: 'info', summary: 'Success', detail: 'Process Completed', life: 1000 });
-                    this.endProgress();
-                }
-
-                this.value = newValue;
-            }, 2000);
-        },
-        endProgress() {
-            clearInterval(this.interval);
-            this.interval = null;
-        }
+`,
+      },
     }
-};
+  },
+  mounted() {
+    this.startProgress()
+  },
+  beforeUnmount() {
+    this.endProgress()
+  },
+  methods: {
+    startProgress() {
+      this.interval = setInterval(() => {
+        let newValue = this.value + Math.floor(Math.random() * 10) + 1
+
+        if (newValue >= 100) {
+          newValue = 100
+          this.$toast.add({
+            severity: 'info',
+            summary: 'Success',
+            detail: 'Process Completed',
+            life: 1000,
+          })
+          this.endProgress()
+        }
+
+        this.value = newValue
+      }, 2000)
+    },
+    endProgress() {
+      clearInterval(this.interval)
+      this.interval = null
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Value is reactive so updating it dynamically changes the bar as well.</p>
+  </DocSectionText>
+  <div class="card">
+    <ProgressBar :value="value" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

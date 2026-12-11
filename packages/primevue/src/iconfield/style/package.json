@@ -1,6 +1,6 @@
 {
-    "main": "./IconFieldStyle.js",
-    "module": "./IconFieldStyle.js",
-    "types": "./IconFieldStyle.d.ts",
-    "sideEffects": false
+  "sideEffects": false,
+  "main": "./IconFieldStyle.js",
+  "module": "./IconFieldStyle.js",
+  "types": "./IconFieldStyle.d.ts"
 }

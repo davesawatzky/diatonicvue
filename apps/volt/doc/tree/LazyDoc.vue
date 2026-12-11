@@ -1,56 +1,46 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Lazy loading is useful when dealing with huge datasets, in this example nodes are dynamically loaded on demand using <i>loading</i> property and <i>node-expand</i> method.</p>
-    </DocSectionText>
-    <div class="card">
-        <Tree :value="nodes" @node-expand="onNodeExpand" loadingMode="icon" class="w-full md:w-[30rem]"></Tree>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script setup lang="ts">
-import Tree from '@/volt/Tree.vue';
-import { ref } from 'vue';
+import { ref } from 'vue'
+import Tree from '@/volt/Tree.vue'
 
 const nodes = ref([
-    {
-        key: '0',
-        label: 'Node 0',
-        leaf: false
-    },
-    {
-        key: '1',
-        label: 'Node 1',
-        leaf: false
-    },
-    {
-        key: '2',
-        label: 'Node 2',
-        leaf: false
-    }
-]);
+  {
+    key: '0',
+    label: 'Node 0',
+    leaf: false,
+  },
+  {
+    key: '1',
+    label: 'Node 1',
+    leaf: false,
+  },
+  {
+    key: '2',
+    label: 'Node 2',
+    leaf: false,
+  },
+])
 
-const onNodeExpand = (node) => {
-    if (!node.children) {
-        node.loading = true;
+function onNodeExpand(node) {
+  if (!node.children) {
+    node.loading = true
 
-        setTimeout(() => {
-            let _node = { ...node };
-            _node.children = [];
+    setTimeout(() => {
+      const _node = { ...node }
+      _node.children = []
 
-            for (let i = 0; i < 3; i++) {
-                _node.children.push({
-                    key: node.key + '-' + i,
-                    label: 'Lazy ' + node.label + '-' + i
-                });
-            }
+      for (let i = 0; i < 3; i++) {
+        _node.children.push({
+          key: `${node.key}-${i}`,
+          label: `Lazy ${node.label}-${i}`,
+        })
+      }
 
-            let _nodes = { ...nodes.value };
-            _nodes[parseInt(node.key, 10)] = { ..._node, loading: false };
-            nodes.value = _nodes;
-        }, 500);
-    }
-};
+      const _nodes = { ...nodes.value }
+      _nodes[parseInt(node.key, 10)] = { ..._node, loading: false }
+      nodes.value = _nodes
+    }, 500)
+  }
+}
 
 const code = ref(`
 <template>
@@ -171,5 +161,15 @@ const initiateNodes2 = () => {
     ];
 };
 <\/script>
-`);
+`)
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Lazy loading is useful when dealing with huge datasets, in this example nodes are dynamically loaded on demand using <i>loading</i> property and <i>node-expand</i> method.</p>
+  </DocSectionText>
+  <div class="card">
+    <Tree :value="nodes" loading-mode="icon" class="w-full md:w-[30rem]" @node-expand="onNodeExpand" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

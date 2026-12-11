@@ -48,12 +48,12 @@ Create `.cursor/mcp.json` in your project:
 
 ```json
 {
-    "mcpServers": {
-        "primevue": {
-            "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
-        }
+  "mcpServers": {
+    "primevue": {
+      "command": "npx",
+      "args": ["-y", "@primevue/mcp"]
     }
+  }
 }
 ```
 
@@ -63,12 +63,12 @@ Create or edit `~/.cursor/mcp.json` in your home directory:
 
 ```json
 {
-    "mcpServers": {
-        "primevue": {
-            "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
-        }
+  "mcpServers": {
+    "primevue": {
+      "command": "npx",
+      "args": ["-y", "@primevue/mcp"]
     }
+  }
 }
 ```
 
@@ -92,12 +92,12 @@ Create `.vscode/mcp.json` in your project:
 
 ```json
 {
-    "servers": {
-        "primevue": {
-            "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
-        }
+  "servers": {
+    "primevue": {
+      "command": "npx",
+      "args": ["-y", "@primevue/mcp"]
     }
+  }
 }
 ```
 
@@ -111,12 +111,12 @@ Create or edit the MCP configuration file in your VS Code user data directory:
 
 ```json
 {
-    "servers": {
-        "primevue": {
-            "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
-        }
+  "servers": {
+    "primevue": {
+      "command": "npx",
+      "args": ["-y", "@primevue/mcp"]
     }
+  }
 }
 ```
 
@@ -150,7 +150,10 @@ Edit `~/.codex/config.toml`:
 ```toml
 [mcp_servers.primevue]
 command = "npx"
-args = ["-y", "@primevue/mcp"]
+args = [
+  "-y",
+  "@primevue/mcp"
+]
 ```
 
 After adding, the MCP server will be available in both the Codex CLI and VS Code extension.
@@ -174,12 +177,12 @@ Edit `~/.codeium/windsurf/mcp_config.json`:
 
 ```json
 {
-    "mcpServers": {
-        "primevue": {
-            "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
-        }
+  "mcpServers": {
+    "primevue": {
+      "command": "npx",
+      "args": ["-y", "@primevue/mcp"]
     }
+  }
 }
 ```
 
@@ -195,14 +198,14 @@ Add to your Zed settings (`~/.config/zed/settings.json` on Linux, `~/Library/App
 
 ```json
 {
-    "context_servers": {
-        "primevue": {
-            "command": {
-                "path": "npx",
-                "args": ["-y", "@primevue/mcp"]
-            }
-        }
+  "context_servers": {
+    "primevue": {
+      "command": {
+        "path": "npx",
+        "args": ["-y", "@primevue/mcp"]
+      }
     }
+  }
 }
 ```
 

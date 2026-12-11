@@ -9,9 +9,7 @@ body:
       value: >
         ## Overview
 
-
         PrimeVue receives close to 1 million downloads per month. As any other popular OSS project, you may understand that the core team does not have the bandwidth to review each and every issue in detail in their daily routines. We have established strict guidelines for issue creation to ensure we can effectively address issues. It will help us prioritize and manage our workload efficiently.
-
 
         Adhering to these guidelines, you help us maintain and improve the project more effectively. If you'd like to get our detailed attention, consider PrimeVue PRO Support instead, which provides support within one business day. Thank you for your cooperation and contributions!
 
@@ -21,23 +19,17 @@ body:
 
         ## Issue Creation Guidelines
 
-
         To help us assist you better, please follow these mandatory requirements when creating an issue:
-
 
         **Important:** Our bot will automatically close issues that do not follow these guidelines.
 
-
         ### Reproducer
 
-
         Provide a clear and concise executable example that reproduces the issue based on our StackBlitz template.
-
 
         ### PrimeVue Version
 
         Ensure that you are using PrimeVue version v4.
-
 
         ### Provide a Pull Request
 
@@ -53,15 +45,11 @@ body:
 
         ### Reason for No PR
 
-
         If you are unable to provide a PR, please explain why. Understanding the reasons can help us improve and assist you in contributing.
-
 
         ### Discussions and Questions
 
-
         Please refrain from creating issue tickets for questions or support requests. Instead, use the GitHub Discussions or join the PrimeLand  Discord server for assistance.
-
 
         ## New Issue Report
   - type: textarea

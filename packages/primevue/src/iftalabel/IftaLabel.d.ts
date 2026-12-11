@@ -7,39 +7,39 @@
  * @module iftalabel
  *
  */
-import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core';
-import type { ComponentHooks } from '@primevue/core/basecomponent';
-import type { PassThroughOptions } from 'primevue/passthrough';
-import { TransitionProps, VNode } from 'vue';
+import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
+import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { PassThroughOptions } from 'primevue/passthrough'
+import type { TransitionProps, VNode } from 'vue'
 
-export declare type IftaLabelPassThroughOptionType = IftaLabelPassThroughAttributes | ((options: IftaLabelPassThroughMethodOptions) => IftaLabelPassThroughAttributes | string) | string | null | undefined;
+export declare type IftaLabelPassThroughOptionType = IftaLabelPassThroughAttributes | ((options: IftaLabelPassThroughMethodOptions) => IftaLabelPassThroughAttributes | string) | string | null | undefined
 
-export declare type IftaLabelPassThroughTransitionType = TransitionProps | ((options: IftaLabelPassThroughMethodOptions) => TransitionProps) | undefined;
+export declare type IftaLabelPassThroughTransitionType = TransitionProps | ((options: IftaLabelPassThroughMethodOptions) => TransitionProps) | undefined
 
 /**
  * Custom passthrough(pt) option method.
  */
 export interface IftaLabelPassThroughMethodOptions {
-    /**
-     * Defines instance.
-     */
-    instance: any;
-    /**
-     * Defines valid properties.
-     */
-    props: IftaLabelProps;
-    /**
-     * Defines valid attributes.
-     */
-    attrs: any;
-    /**
-     * Defines parent options.
-     */
-    parent: any;
-    /**
-     * Defines passthrough(pt) options in global config.
-     */
-    global: object | undefined;
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: IftaLabelProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: any
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
 }
 
 /**
@@ -47,57 +47,57 @@ export interface IftaLabelPassThroughMethodOptions {
  * @see {@link IftaLabelProps.pt}
  */
 export interface IftaLabelPassThroughOptions {
-    /**
-     * Used to pass attributes to the root's DOM element.
-     */
-    root?: IftaLabelPassThroughOptionType;
-    /**
-     * Used to manage all lifecycle hooks.
-     * @see {@link BaseComponent.ComponentHooks}
-     */
-    hooks?: ComponentHooks;
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: IftaLabelPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
 }
 
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface IftaLabelPassThroughAttributes {
-    [key: string]: any;
+  [key: string]: any
 }
 
 /**
  * Defines valid properties in IftaLabel component.
  */
 export interface IftaLabelProps {
-    /**
-     * It generates scoped CSS variables using design tokens for the component.
-     */
-    dt?: DesignToken<any>;
-    /**
-     * Used to pass attributes to DOM elements inside the component.
-     * @type {IftaLabelPassThroughOptions}
-     */
-    pt?: PassThrough<IftaLabelPassThroughOptions>;
-    /**
-     * Used to configure passthrough(pt) options of the component.
-     * @type {PassThroughOptions}
-     */
-    ptOptions?: PassThroughOptions;
-    /**
-     * When enabled, it removes component related styles in the core.
-     * @defaultValue false
-     */
-    unstyled?: boolean;
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {IftaLabelPassThroughOptions}
+   */
+  pt?: PassThrough<IftaLabelPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
 
 /**
  * Defines valid slots in IftaLabel component.
  */
 export interface IftaLabelSlots {
-    /**
-     * Default content slot.
-     */
-    default: () => VNode[];
+  /**
+   * Default content slot.
+   */
+  default: () => VNode[]
 }
 
 /**
@@ -105,7 +105,7 @@ export interface IftaLabelSlots {
  */
 export interface IftaLabelEmitsOptions {}
 
-export declare type IftaLabelEmits = EmitFn<IftaLabelEmitsOptions>;
+export declare type IftaLabelEmits = EmitFn<IftaLabelEmitsOptions>
 
 /**
  * **PrimeVue - IftaLabel**
@@ -119,12 +119,12 @@ export declare type IftaLabelEmits = EmitFn<IftaLabelEmitsOptions>;
  * @group Component
  *
  */
-declare const IftaLabel: DefineComponent<IftaLabelProps, IftaLabelSlots, IftaLabelEmits>;
+declare const IftaLabel: DefineComponent<IftaLabelProps, IftaLabelSlots, IftaLabelEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        IftaLabel: DefineComponent<IftaLabelProps, IftaLabelSlots, IftaLabelEmits>;
-    }
+  export interface GlobalComponents {
+    IftaLabel: DefineComponent<IftaLabelProps, IftaLabelSlots, IftaLabelEmits>
+  }
 }
 
-export default IftaLabel;
+export default IftaLabel

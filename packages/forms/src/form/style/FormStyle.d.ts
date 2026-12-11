@@ -5,13 +5,13 @@
  * @module formstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum FormClasses {
-    /**
-     * The class of root element
-     */
-    root = 'p-form'
+  /**
+   * The class of root element
+   */
+  root = 'p-form',
 }
 
 export interface FormStyle extends BaseStyle {}

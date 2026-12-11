@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Diameter of the knob is defined in pixels using the <i>size</i> property.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Knob v-model="value" :size="200" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: 60,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: 60,
+      code: {
+        basic: `
 <Knob v-model="value" :size="200" />
 `,
-                options: `
+        options: `
 <template>
   <div class="card flex justify-center">
       <Knob v-model="value" :size="200" />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
   <div class="card flex justify-center">
       <Knob v-model="value" :size="200" />
@@ -46,9 +36,19 @@ import { ref } from 'vue';
 
 const value = ref(60);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Diameter of the knob is defined in pixels using the <i>size</i> property.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Knob v-model="value" :size="200" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

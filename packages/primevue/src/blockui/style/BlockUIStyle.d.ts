@@ -7,13 +7,13 @@
  * @module blockuistyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum BlockUIClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-blockui'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-blockui',
 }
 
 export interface BlockUIStyle extends BaseStyle {}

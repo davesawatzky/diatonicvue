@@ -1,13 +1,13 @@
-import { inject } from 'vue';
+import { inject } from 'vue'
 
-export const PrimeVueDialogSymbol = Symbol();
+export const PrimeVueDialogSymbol = Symbol('PrimeVueDialog')
 
 export function useDialog() {
-    const PrimeVueDialog = inject(PrimeVueDialogSymbol);
+  const PrimeVueDialog = inject(PrimeVueDialogSymbol)
 
-    if (!PrimeVueDialog) {
-        throw new Error('No PrimeVue Dialog provided!');
-    }
+  if (!PrimeVueDialog) {
+    throw new Error('No PrimeVue Dialog provided!')
+  }
 
-    return PrimeVueDialog;
+  return PrimeVueDialog
 }

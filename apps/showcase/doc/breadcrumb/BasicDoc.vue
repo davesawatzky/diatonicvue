@@ -1,26 +1,22 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Breadcrumb requires a collection of menuitems as its <i>model</i>, the root item is defined with the <i>home</i> property.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Breadcrumb :home="home" :model="items" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            home: {
-                icon: 'pi pi-home'
-            },
-            items: [{ label: 'Electronics' }, { label: 'Computer', icon: 'pi pi-desktop' }, { label: 'Accessories' }, { label: 'Keyboard' }, { label: 'Wireless' }],
-            code: {
-                basic: `
+  data() {
+    return {
+      home: {
+        icon: 'pi pi-home',
+      },
+      items: [
+        { label: 'Electronics' },
+        { label: 'Computer', icon: 'pi pi-desktop' },
+        { label: 'Accessories' },
+        { label: 'Keyboard' },
+        { label: 'Wireless' },
+      ],
+      code: {
+        basic: `
 <Breadcrumb :home="home" :model="items" />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Breadcrumb :home="home" :model="items" />
@@ -46,7 +42,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Breadcrumb :home="home" :model="items" />
@@ -67,9 +63,19 @@ const items = ref([
     { label: 'Wireless' }
 ]);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Breadcrumb requires a collection of menuitems as its <i>model</i>, the root item is defined with the <i>home</i> property.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Breadcrumb :home="home" :model="items" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

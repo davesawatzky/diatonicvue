@@ -1,10 +1,10 @@
-import BaseStyle from '@primevue/core/base/style';
+import BaseStyle from '@primevue/core/base/style'
 
 const classes = {
-    root: 'p-tabpanels'
-};
+  root: 'p-tabpanels',
+}
 
 export default BaseStyle.extend({
-    name: 'tabpanels',
-    classes
-});
+  name: 'tabpanels',
+  classes,
+})

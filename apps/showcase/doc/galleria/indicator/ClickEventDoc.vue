@@ -1,28 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Indicators are displayed at the bottom by enabling <i>showIndicators</i> property and interacted with the click event by default.</p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px" :showThumbnails="false" :showIndicators="true">
-                <template #item="slotProps">
-                    <img :src="slotProps.item.itemImageSrc" :alt="slotProps.item.alt" style="width: 100%; display: block" />
-                </template>
-            </Galleria>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['PhotoService']" />
-</template>
-
 <script>
-import { PhotoService } from '@/service/PhotoService';
+import { PhotoService } from '@/service/PhotoService'
 
 export default {
-    data() {
-        return {
-            images: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      images: null,
+      code: {
+        basic: `
 <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"
     :showThumbnails="false" :showIndicators="true">
     <template #item="slotProps">
@@ -30,7 +14,7 @@ export default {
     </template>
 </Galleria>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"
@@ -57,7 +41,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"
@@ -80,7 +64,7 @@ onMounted(() => {
 const images = ref();
 <\/script>
 `,
-                data: `
+        data: `
 /* PhotoService */
 {
     itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
@@ -89,14 +73,30 @@ const images = ref();
     title: 'Title 1'
 },
 ...
-        `
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            PhotoService.getImages().then((data) => (this.images = data));
-        }
+        `,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      PhotoService.getImages().then(data => (this.images = data))
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Indicators are displayed at the bottom by enabling <i>showIndicators</i> property and interacted with the click event by default.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <Galleria :value="images" :num-visible="5" container-style="max-width: 640px" :show-thumbnails="false" :show-indicators="true">
+        <template #item="slotProps">
+          <img :src="slotProps.item.itemImageSrc" :alt="slotProps.item.alt" style="width: 100%; display: block">
+        </template>
+      </Galleria>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['PhotoService']" />
+</template>

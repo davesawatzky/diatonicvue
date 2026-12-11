@@ -7,13 +7,13 @@
  * @module inputgroupstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum InputGroupClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-inputgroup'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-inputgroup',
 }
 
 export interface InputGroupStyle extends BaseStyle {}

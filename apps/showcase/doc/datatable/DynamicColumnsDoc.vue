@@ -1,32 +1,18 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Columns can be created programmatically.</p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <DataTable :value="products" tableStyle="min-width: 50rem">
-                <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header"></Column>
-            </DataTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            columns: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      columns: null,
+      code: {
+        basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header"></Column>
 </DataTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -59,7 +45,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -86,7 +72,7 @@ const columns = [
 
 <\/script>
 `,
-                data: `
+        data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -100,22 +86,36 @@ const columns = [
     rating: 5
 },
 ...
-        `
-            }
-        };
-    },
-    created() {
-        this.columns = [
-            { field: 'code', header: 'Code' },
-            { field: 'name', header: 'Name' },
-            { field: 'category', header: 'Category' },
-            { field: 'quantity', header: 'Quantity' }
-        ];
-    },
-    methods: {
-        loadDemoData() {
-            ProductService.getProductsMini().then((data) => (this.products = data));
-        }
+        `,
+      },
     }
-};
+  },
+  created() {
+    this.columns = [
+      { field: 'code', header: 'Code' },
+      { field: 'name', header: 'Name' },
+      { field: 'category', header: 'Category' },
+      { field: 'quantity', header: 'Quantity' },
+    ]
+  },
+  methods: {
+    loadDemoData() {
+      ProductService.getProductsMini().then(data => (this.products = data))
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Columns can be created programmatically.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable :value="products" table-style="min-width: 50rem">
+        <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header" />
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

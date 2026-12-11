@@ -1,6 +1,6 @@
 const FilterOperator = {
-    AND: 'and',
-    OR: 'or'
-};
+  AND: 'and',
+  OR: 'or',
+}
 
-export default FilterOperator;
+export default FilterOperator

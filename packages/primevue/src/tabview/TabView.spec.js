@@ -1,21 +1,21 @@
-import { mount } from '@vue/test-utils';
-import TabPanel from '../tabpanel/TabPanel.vue';
-import TabView from './TabView.vue';
+import { mount } from '@vue/test-utils'
+import TabPanel from '../tabpanel/TabPanel.vue'
+import TabView from './TabView.vue'
 
-describe('TabPanel.vue', () => {
-    let wrapper;
+describe('tabPanel.vue', () => {
+  let wrapper
 
-    window.HTMLElement.prototype.scrollIntoView = function () {};
+  window.HTMLElement.prototype.scrollIntoView = function () {}
 
-    beforeEach(() => {
-        wrapper = mount(TabView, {
-            global: {
-                components: {
-                    TabPanel
-                }
-            },
-            slots: {
-                default: `
+  beforeEach(() => {
+    wrapper = mount(TabView, {
+      global: {
+        components: {
+          TabPanel,
+        },
+      },
+      slots: {
+        default: `
                     <TabPanel header="Header I">
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit,</p>
                     </TabPanel>
@@ -25,27 +25,27 @@ describe('TabPanel.vue', () => {
                     <TabPanel header="Header III">
                         <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui</p>
                     </TabPanel>
-                `
-            }
-        });
-    });
+                `,
+      },
+    })
+  })
 
-    it('should exist', () => {
-        expect(wrapper.find('.p-tabview.p-component').exists()).toBe(true);
-        expect(wrapper.find('.p-tabview-ink-bar').exists()).toBe(true);
-        expect(wrapper.findAll('a.p-tabview-tab-header').length).toBe(3);
-        expect(wrapper.findAll('.p-tabview-panel').length).toBe(3);
-        expect(wrapper.findAll('li[role="presentation"]')[0].classes()).toContain('p-tabview-tablist-item-active');
-        expect(wrapper.findAll('.p-tabview-panel')[1].attributes().style).toBe('display: none;');
-    });
+  it('should exist', () => {
+    expect(wrapper.find('.p-tabview.p-component').exists()).toBe(true)
+    expect(wrapper.find('.p-tabview-ink-bar').exists()).toBe(true)
+    expect(wrapper.findAll('a.p-tabview-tab-header').length).toBe(3)
+    expect(wrapper.findAll('.p-tabview-panel').length).toBe(3)
+    expect(wrapper.findAll('li[role="presentation"]')[0].classes()).toContain('p-tabview-tablist-item-active')
+    expect(wrapper.findAll('.p-tabview-panel')[1].attributes().style).toBe('display: none;')
+  })
 
-    it('should change the active item', async () => {
-        await wrapper.vm.onTabClick({}, 1);
+  it('should change the active item', async () => {
+    await wrapper.vm.onTabClick({}, 1)
 
-        // expect(wrapper.findAll('li[role="presentation"]')[1].classes()).toContain('p-tabview-header');
-        expect(wrapper.findAll('.p-tabview-panel')[0].attributes().style).toBe('display: none;');
-    });
-});
+    // expect(wrapper.findAll('li[role="presentation"]')[1].classes()).toContain('p-tabview-header');
+    expect(wrapper.findAll('.p-tabview-panel')[0].attributes().style).toBe('display: none;')
+  })
+})
 
 // todo deprecate?
 // describe('dynamic tabs', () => {

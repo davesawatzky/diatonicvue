@@ -1,11 +1,11 @@
 {
-    "main": "./CheckIcon.vue",
-    "module": "./CheckIcon.vue",
-    "types": "./CheckIcon.d.ts",
-    "browser": {
-        "./sfc": "./CheckIcon.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./CheckIcon.vue",
+  "module": "./CheckIcon.vue",
+  "types": "./CheckIcon.d.ts",
+  "browser": {
+    "./sfc": "./CheckIcon.vue"
+  }
 }

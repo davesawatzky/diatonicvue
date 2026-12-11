@@ -7,8 +7,8 @@
  * @module inputswitch
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
-import * as ToggleSwitch from 'primevue/toggleswitch';
+import type { DefineComponent, EmitFn } from '@primevue/core'
+import type * as ToggleSwitch from 'primevue/toggleswitch'
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +42,7 @@ export interface InputSwitchSlots extends ToggleSwitch.ToggleSwitchSlots {}
  */
 export interface InputSwitchEmitsOptions {}
 
-export declare type InputSwitchEmits = EmitFn<InputSwitchEmitsOptions> & ToggleSwitch.ToggleSwitchEmits;
+export declare type InputSwitchEmits = EmitFn<InputSwitchEmitsOptions> & ToggleSwitch.ToggleSwitchEmits
 
 /**
  * @deprecated since v4. Use ToggleSwitch component instead.
@@ -58,12 +58,12 @@ export declare type InputSwitchEmits = EmitFn<InputSwitchEmitsOptions> & ToggleS
  * @group Component
  *
  */
-declare const InputSwitch: DefineComponent<InputSwitchProps, InputSwitchSlots, InputSwitchEmits>;
+declare const InputSwitch: DefineComponent<InputSwitchProps, InputSwitchSlots, InputSwitchEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        InputSwitch: DefineComponent<InputSwitchProps, InputSwitchSlots, InputSwitchEmits>;
-    }
+  export interface GlobalComponents {
+    InputSwitch: DefineComponent<InputSwitchProps, InputSwitchSlots, InputSwitchEmits>
+  }
 }
 
-export default InputSwitch;
+export default InputSwitch

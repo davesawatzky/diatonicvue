@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>When <i>indeterminate</i> is present, the checkbox masks the actual value visually.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Checkbox v-model="checked" indeterminate binary />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            checked: false,
-            code: {
-                basic: `
+  data() {
+    return {
+      checked: false,
+      code: {
+        basic: `
 <Checkbox v-model="checked" indeterminate binary />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Checkbox v-model="checked" indeterminate binary />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Checkbox v-model="checked" indeterminate binary />
@@ -46,9 +36,19 @@ import { ref } from "vue";
 
 const checked = ref(false);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>When <i>indeterminate</i> is present, the checkbox masks the actual value visually.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Checkbox v-model="checked" indeterminate binary />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

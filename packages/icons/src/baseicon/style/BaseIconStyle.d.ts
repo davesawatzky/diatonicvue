@@ -5,10 +5,10 @@
  * @module baseiconstyle
  *
  */
-import { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum BaseIconClasses {
-    root = 'p-icon'
+  root = 'p-icon',
 }
 
 export interface BaseIconStyle extends BaseStyle {}

@@ -1,35 +1,10 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>A sample UI implementation with templating and additional elements.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <div class="flex flex-col items-center">
-            <div class="font-bold text-xl mb-2">Authenticate Your Account</div>
-            <p class="text-surface-500 dark:text-surface-400 block mb-8">Please enter the code sent to your phone.</p>
-            <InputOtp v-model="value" :length="6" style="gap: 0">
-                <template #default="{ attrs, events, index }">
-                    <input type="text" v-bind="attrs" v-on="events" class="custom-otp-input" />
-                    <div v-if="index === 3" class="px-4">
-                        <i class="pi pi-minus" />
-                    </div>
-                </template>
-            </InputOtp>
-            <div class="flex justify-between mt-8 self-stretch">
-                <Button label="Resend Code" link class="p-0"></Button>
-                <Button label="Submit Code"></Button>
-            </div>
-        </div>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <div class="flex flex-col items-center">
     <div class="font-bold text-xl mb-2">Authenticate Your Account</div>
     <p class="text-surface-500 dark:text-surface-400 block mb-8">Please enter the code sent to your phone.</p>
@@ -47,7 +22,7 @@ export default {
     </div>
 </div>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col items-center">
@@ -117,7 +92,7 @@ export default {
 }
 <\/style>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col items-center">
@@ -182,12 +157,41 @@ const value = ref(null);
     border-color: var(--p-inputtext-border-color);
 }
 <\/style>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>A sample UI implementation with templating and additional elements.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <div class="flex flex-col items-center">
+      <div class="font-bold text-xl mb-2">
+        Authenticate Your Account
+      </div>
+      <p class="text-surface-500 dark:text-surface-400 block mb-8">
+        Please enter the code sent to your phone.
+      </p>
+      <InputOtp v-model="value" :length="6" style="gap: 0">
+        <template #default="{ attrs, events, index }">
+          <input type="text" v-bind="attrs" class="custom-otp-input" v-on="events">
+          <div v-if="index === 3" class="px-4">
+            <i class="pi pi-minus" />
+          </div>
+        </template>
+      </InputOtp>
+      <div class="flex justify-between mt-8 self-stretch">
+        <Button label="Resend Code" link class="p-0" />
+        <Button label="Submit Code" />
+      </div>
+    </div>
+  </div>
+  <DocSectionCode :code="code" />
+</template>
 
 <style scoped>
 .custom-otp-input {

@@ -1,30 +1,20 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Constants API is available to reference icons easily when used programmatically.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Menu :model="items" />
-    </div>
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
-</template>
-
 <script>
-import { PrimeIcons } from '@primevue/core/api';
+import { PrimeIcons } from '@primevue/core/api'
 
 export default {
-    data() {
-        return {
-            items: [
-                {
-                    label: 'File',
-                    items: [
-                        { label: 'New', icon: PrimeIcons.PLUS },
-                        { label: 'Open', icon: PrimeIcons.DOWNLOAD }
-                    ]
-                }
-            ],
-            code: {
-                basic: `
+  data() {
+    return {
+      items: [
+        {
+          label: 'File',
+          items: [
+            { label: 'New', icon: PrimeIcons.PLUS },
+            { label: 'Open', icon: PrimeIcons.DOWNLOAD },
+          ],
+        },
+      ],
+      code: {
+        basic: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" />
@@ -50,9 +40,19 @@ export default {
     }
 };
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Constants API is available to reference icons easily when used programmatically.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Menu :model="items" />
+  </div>
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

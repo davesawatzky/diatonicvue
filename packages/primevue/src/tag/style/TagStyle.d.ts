@@ -7,21 +7,21 @@
  * @module tagstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum TagClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-tag',
-    /**
-     * Class name of the icon element
-     */
-    icon = 'p-tag-icon',
-    /**
-     * Class name of the label element
-     */
-    label = 'p-tag-label'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-tag',
+  /**
+   * Class name of the icon element
+   */
+  icon = 'p-tag-icon',
+  /**
+   * Class name of the label element
+   */
+  label = 'p-tag-label',
 }
 
 export interface TagStyle extends BaseStyle {}

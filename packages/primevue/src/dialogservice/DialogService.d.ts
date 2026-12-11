@@ -4,11 +4,11 @@
  *
  * @module dialogservice-usedialog
  */
-import type { DynamicDialogInstance, DynamicDialogOptions } from 'primevue/dynamicdialogoptions';
-import { Plugin } from 'vue';
+import type { DynamicDialogInstance, DynamicDialogOptions } from 'primevue/dynamicdialogoptions'
+import type { Plugin } from 'vue'
 
-declare const plugin: Plugin;
-export default plugin;
+declare const plugin: Plugin
+export default plugin
 
 /**
  * Dynamic Dialog components methods.
@@ -17,17 +17,17 @@ export default plugin;
  *
  */
 export interface DialogServiceMethods {
-    /**
-     * Displays the dialog using the dynamic dialog object options.
-     * @param {*} content - Dynamic component for content template
-     * @param {DynamicDialogOptions} options - DynamicDialog Object
-     * @return {@link DynamicDialogInstance}
-     */
-    open(content: any, options?: DynamicDialogOptions): DynamicDialogInstance;
+  /**
+   * Displays the dialog using the dynamic dialog object options.
+   * @param {*} content - Dynamic component for content template
+   * @param {DynamicDialogOptions} options - DynamicDialog Object
+   * @return {@link DynamicDialogInstance}
+   */
+  open: (content: any, options?: DynamicDialogOptions) => DynamicDialogInstance
 }
 
 declare module 'vue' {
-    interface ComponentCustomProperties {
-        $dialog: DialogServiceMethods;
-    }
+  interface ComponentCustomProperties {
+    $dialog: DialogServiceMethods
+  }
 }

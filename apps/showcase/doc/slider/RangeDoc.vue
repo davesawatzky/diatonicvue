@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>When <i>range</i> property is present, slider provides two handles to define two values. In range mode, value should be an array instead of a single value.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Slider v-model="value" range class="w-56" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: [20, 80],
-            code: {
-                basic: `
+  data() {
+    return {
+      value: [20, 80],
+      code: {
+        basic: `
 <Slider v-model="value" range class="w-56" />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Slider v-model="value" range class="w-56" />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Slider v-model="value" range class="w-56" />
@@ -46,9 +36,19 @@ import { ref } from 'vue';
 
 const value = ref([20, 80]);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>When <i>range</i> property is present, slider provides two handles to define two values. In range mode, value should be an array instead of a single value.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Slider v-model="value" range class="w-56" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

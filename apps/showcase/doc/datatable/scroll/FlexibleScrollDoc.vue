@@ -1,38 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>
-            Flex scroll feature makes the scrollable viewport section dynamic instead of a fixed value so that it can grow or shrink relative to the parent size of the table. Click the button below to display a maximizable Dialog where data viewport
-            adjusts itself according to the size changes.
-        </p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
-
-        <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :contentStyle="{ height: '300px' }" @show="onShow">
-            <DataTable :value="customers" scrollable scrollHeight="flex" tableStyle="min-width: 50rem">
-                <Column field="name" header="Name"></Column>
-                <Column field="country.name" header="Country"></Column>
-                <Column field="representative.name" header="Representative"></Column>
-                <Column field="company" header="Company"></Column>
-            </DataTable>
-            <template #footer>
-                <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
-            </template>
-        </Dialog>
-    </div>
-    <DocSectionCode :code="code" :service="['CustomerService']" />
-</template>
-
 <script>
-import { CustomerService } from '@/service/CustomerService';
+import { CustomerService } from '@/service/CustomerService'
 
 export default {
-    data() {
-        return {
-            customers: null,
-            dialogVisible: false,
-            code: {
-                basic: `
+  data() {
+    return {
+      customers: null,
+      dialogVisible: false,
+      code: {
+        basic: `
 <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
 <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :contentStyle="{ height: '300px' }">
     <DataTable :value="customers" scrollable scrollHeight="flex" tableStyle="min-width: 50rem">
@@ -46,7 +21,7 @@ export default {
     </template>
 </Dialog>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
@@ -83,7 +58,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
@@ -116,7 +91,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-                data: `
+        data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -136,16 +111,41 @@ onMounted(() => {
     balance: 70663
 },
 ...
-`
-            }
-        };
-    },
-    methods: {
-        onShow() {
-            CustomerService.getCustomersMedium().then((data) => {
-                this.customers = data;
-            });
-        }
+`,
+      },
     }
-};
+  },
+  methods: {
+    onShow() {
+      CustomerService.getCustomersMedium().then((data) => {
+        this.customers = data
+      })
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Flex scroll feature makes the scrollable viewport section dynamic instead of a fixed value so that it can grow or shrink relative to the parent size of the table. Click the button below to display a maximizable Dialog where data viewport
+      adjusts itself according to the size changes.
+    </p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+
+    <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :content-style="{ height: '300px' }" @show="onShow">
+      <DataTable :value="customers" scrollable scroll-height="flex" table-style="min-width: 50rem">
+        <Column field="name" header="Name" />
+        <Column field="country.name" header="Country" />
+        <Column field="representative.name" header="Representative" />
+        <Column field="company" header="Company" />
+      </DataTable>
+      <template #footer>
+        <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+      </template>
+    </Dialog>
+  </div>
+  <DocSectionCode :code="code" :service="['CustomerService']" />
+</template>

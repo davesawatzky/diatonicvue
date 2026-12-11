@@ -1,6 +1,6 @@
 {
-    "main": "./PaginatorStyle.js",
-    "module": "./PaginatorStyle.js",
-    "types": "./PaginatorStyle.d.ts",
-    "sideEffects": false
+  "sideEffects": false,
+  "main": "./PaginatorStyle.js",
+  "module": "./PaginatorStyle.js",
+  "types": "./PaginatorStyle.d.ts"
 }

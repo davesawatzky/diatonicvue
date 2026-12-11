@@ -1,33 +1,19 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>OrderList requires an array as its value bound with the <i>v-model</i> directive and <i>option</i> template for its content.</p>
-    </DocSectionText>
-    <div class="card sm:flex sm:justify-center">
-        <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
-            <template #option="{ option }">
-                {{ option.name }}
-            </template>
-        </OrderList>
-    </div>
-    <DocSectionCode :code="code" v-bind="$attrs" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      code: {
+        basic: `
 <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
     <template #option="{ option }">
         {{ option.name }}
     </template>
 </OrderList>
 `,
-                options: `
+        options: `
 <template>
     <div class="card sm:flex sm:justify-center">
         <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
@@ -52,7 +38,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card sm:flex sm:justify-center">
         <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
@@ -74,7 +60,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-                data: `
+        data: `
 /* ProductService */
 {
     id: '1000',
@@ -88,12 +74,26 @@ onMounted(() => {
     inventoryStatus: 'INSTOCK',
     rating: 5
 },
-...`
-            }
-        };
-    },
-    mounted() {
-        ProductService.getProductsSmall().then((data) => (this.products = data));
+...`,
+      },
     }
-};
+  },
+  mounted() {
+    ProductService.getProductsSmall().then(data => (this.products = data))
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>OrderList requires an array as its value bound with the <i>v-model</i> directive and <i>option</i> template for its content.</p>
+  </DocSectionText>
+  <div class="card sm:flex sm:justify-center">
+    <OrderList v-model="products" data-key="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
+      <template #option="{ option }">
+        {{ option.name }}
+      </template>
+    </OrderList>
+  </div>
+  <DocSectionCode :code="code" v-bind="$attrs" :service="['ProductService']" />
+</template>

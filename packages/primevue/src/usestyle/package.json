@@ -1,5 +1,5 @@
 {
-    "main": "./UseStyle.js",
-    "module": "./UseStyle.js",
-    "types": "./UseStyle.d.ts"
+  "main": "./UseStyle.js",
+  "module": "./UseStyle.js",
+  "types": "./UseStyle.d.ts"
 }

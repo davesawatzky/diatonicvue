@@ -1,1 +1,1 @@
-export declare function useId(initialValue?: string): string;
+export declare function useId(initialValue?: string): string

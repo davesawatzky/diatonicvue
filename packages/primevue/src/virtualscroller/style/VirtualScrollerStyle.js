@@ -1,5 +1,5 @@
-import { style } from '@primeuix/styles/virtualscroller';
-import BaseStyle from '@primevue/core/base/style';
+import { style } from '@primeuix/styles/virtualscroller'
+import BaseStyle from '@primevue/core/base/style'
 
 const css = `
 .p-virtualscroller {
@@ -59,10 +59,10 @@ const css = `
     inset-block-start: 0;
     inset-inline-start: 0;
 }
-`;
+`
 
 export default BaseStyle.extend({
-    name: 'virtualscroller',
-    css,
-    style
-});
+  name: 'virtualscroller',
+  css,
+  style,
+})

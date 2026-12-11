@@ -1,29 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Multiple columns can be sorted by defining <i>sortMode</i> as <i>multiple</i>. This mode requires metaKey (e.g. <i>⌘</i>) to be pressed when clicking a header.</p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <DataTable :value="products" sortMode="multiple" tableStyle="min-width: 50rem">
-                <Column field="code" header="Code" sortable style="width: 25%"></Column>
-                <Column field="name" header="Name" sortable style="width: 25%"></Column>
-                <Column field="category" header="Category" sortable style="width: 25%"></Column>
-                <Column field="quantity" header="Quantity" sortable style="width: 25%"></Column>
-            </DataTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      code: {
+        basic: `
 <DataTable :value="products" sortMode="multiple" tableStyle="min-width: 50rem">
     <Column field="code" header="Code" sortable style="width: 25%"></Column>
     <Column field="name" header="Name" sortable style="width: 25%"></Column>
@@ -31,7 +14,7 @@ export default {
     <Column field="quantity" header="Quantity" sortable style="width: 25%"></Column>
 </DataTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <DataTable :value="products" sortMode="multiple" tableStyle="min-width: 50rem">
@@ -58,7 +41,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <DataTable :value="products" sortMode="multiple" tableStyle="min-width: 50rem">
@@ -82,7 +65,7 @@ const products = ref();
 
 <\/script>
 `,
-                data: `
+        data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -96,14 +79,31 @@ const products = ref();
     rating: 5
 },
 ...
-        `
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            ProductService.getProductsMini().then((data) => (this.products = data));
-        }
+        `,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      ProductService.getProductsMini().then(data => (this.products = data))
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Multiple columns can be sorted by defining <i>sortMode</i> as <i>multiple</i>. This mode requires metaKey (e.g. <i>⌘</i>) to be pressed when clicking a header.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable :value="products" sort-mode="multiple" table-style="min-width: 50rem">
+        <Column field="code" header="Code" sortable style="width: 25%" />
+        <Column field="name" header="Name" sortable style="width: 25%" />
+        <Column field="category" header="Category" sortable style="width: 25%" />
+        <Column field="quantity" header="Quantity" sortable style="width: 25%" />
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

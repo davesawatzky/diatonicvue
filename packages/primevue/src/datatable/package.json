@@ -1,11 +1,11 @@
 {
-    "main": "./DataTable.vue",
-    "module": "./DataTable.vue",
-    "types": "./DataTable.d.ts",
-    "browser": {
-        "./sfc": "./DataTable.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./DataTable.vue",
+  "module": "./DataTable.vue",
+  "types": "./DataTable.d.ts",
+  "browser": {
+    "./sfc": "./DataTable.vue"
+  }
 }

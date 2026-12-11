@@ -1,30 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Expansion state is controlled with <i>expandedKeys</i> property. The <i>expandedKeys</i> should be an object whose keys refer to the node key and values represent the expanded state e.g. <i>&#123;'0-0': true&#125;</i>.</p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <Button @click="toggleApplications" label="Toggle Applications" />
-            <TreeTable v-model:expandedKeys="expandedKeys" :value="nodes" class="mt-6" tableStyle="min-width: 50rem">
-                <Column field="name" header="Name" expander style="width: 34%"></Column>
-                <Column field="size" header="Size" style="width: 33%"></Column>
-                <Column field="type" header="Type" style="width: 33%"></Column>
-            </TreeTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['NodeService']" />
-</template>
-
 <script>
-import { NodeService } from '@/service/NodeService';
+import { NodeService } from '@/service/NodeService'
 
 export default {
-    data() {
-        return {
-            nodes: null,
-            expandedKeys: {},
-            code: {
-                basic: `
+  data() {
+    return {
+      nodes: null,
+      expandedKeys: {},
+      code: {
+        basic: `
 <Button @click="toggleApplications" label="Toggle Applications" />
 <TreeTable v-model:expandedKeys="expandedKeys" :value="nodes" class="mt-6" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander style="width: 34%"></Column>
@@ -32,7 +15,7 @@ export default {
     <Column field="type" header="Type" style="width: 33%"></Column>
 </TreeTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Button @click="toggleApplications" label="Toggle Applications" />
@@ -70,7 +53,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Button @click="toggleApplications" label="Toggle Applications" />
@@ -102,7 +85,7 @@ const toggleApplications = () => {
 }
 <\/script>
 `,
-                data: `
+        data: `
 {
     key: '0',
     label: 'Documents',
@@ -129,22 +112,40 @@ const toggleApplications = () => {
     ]
 },
 ...
-`
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            NodeService.getTreeTableNodes().then((data) => (this.nodes = data));
-        },
-        toggleApplications() {
-            let _expandedKeys = { ...this.expandedKeys };
-
-            if (_expandedKeys['0']) delete _expandedKeys['0'];
-            else _expandedKeys['0'] = true;
-
-            this.expandedKeys = _expandedKeys;
-        }
+`,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
+    },
+    toggleApplications() {
+      const _expandedKeys = { ...this.expandedKeys }
+
+      if (_expandedKeys['0'])
+        delete _expandedKeys['0']
+      else _expandedKeys['0'] = true
+
+      this.expandedKeys = _expandedKeys
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Expansion state is controlled with <i>expandedKeys</i> property. The <i>expandedKeys</i> should be an object whose keys refer to the node key and values represent the expanded state e.g. <i>&#123;'0-0': true&#125;</i>.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <Button label="Toggle Applications" @click="toggleApplications" />
+      <TreeTable v-model:expanded-keys="expandedKeys" :value="nodes" class="mt-6" table-style="min-width: 50rem">
+        <Column field="name" header="Name" expander style="width: 34%" />
+        <Column field="size" header="Size" style="width: 33%" />
+        <Column field="type" header="Type" style="width: 33%" />
+      </TreeTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['NodeService']" />
+</template>

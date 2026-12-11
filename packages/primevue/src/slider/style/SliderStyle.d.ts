@@ -7,21 +7,21 @@
  * @module sliderstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum SliderClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-slider',
-    /**
-     * Class name of the range element
-     */
-    range = 'p-slider-range',
-    /**
-     * Class name of the handle element
-     */
-    handle = 'p-slider-handle'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-slider',
+  /**
+   * Class name of the range element
+   */
+  range = 'p-slider-range',
+  /**
+   * Class name of the handle element
+   */
+  handle = 'p-slider-handle',
 }
 
 export interface SliderStyle extends BaseStyle {}

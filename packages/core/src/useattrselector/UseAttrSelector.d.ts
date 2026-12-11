@@ -1,1 +1,1 @@
-export declare function useAttrSelector(prefix?: string): string;
+export declare function useAttrSelector(prefix?: string): string

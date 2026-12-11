@@ -7,33 +7,33 @@
  * @module inputicon
  *
  */
-import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core';
-import type { ComponentHooks } from '@primevue/core/basecomponent';
-import type { PassThroughOptions } from 'primevue/passthrough';
-import { VNode } from 'vue';
+import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
+import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { PassThroughOptions } from 'primevue/passthrough'
+import type { VNode } from 'vue'
 
-export declare type InputIconPassThroughOptionType<T = any> = InputIconPassThroughAttributes | ((options: InputIconPassThroughMethodOptions<T>) => InputIconPassThroughAttributes | string) | string | null | undefined;
+export declare type InputIconPassThroughOptionType<T = any> = InputIconPassThroughAttributes | ((options: InputIconPassThroughMethodOptions<T>) => InputIconPassThroughAttributes | string) | string | null | undefined
 
 /**
  * Custom passthrough(pt) option method.
  */
 export interface InputIconPassThroughMethodOptions<T = any> {
-    /**
-     * Defines instance.
-     */
-    instance: any;
-    /**
-     * Defines valid attributes.
-     */
-    attrs: any;
-    /**
-     * Defines parent options.
-     */
-    parent: T;
-    /**
-     * Defines passthrough(pt) options in global config.
-     */
-    global: object | undefined;
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid attributes.
+   */
+  attrs: any
+  /**
+   * Defines parent options.
+   */
+  parent: T
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
 }
 
 /**
@@ -41,57 +41,57 @@ export interface InputIconPassThroughMethodOptions<T = any> {
  * @see {@link InputIconProps.pt}
  */
 export interface InputIconPassThroughOptions<T = any> {
-    /**
-     * Used to pass attributes to the root's DOM element.
-     */
-    root?: InputIconPassThroughOptionType<T>;
-    /**
-     * Used to manage all lifecycle hooks.
-     * @see {@link BaseComponent.ComponentHooks}
-     */
-    hooks?: ComponentHooks;
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: InputIconPassThroughOptionType<T>
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
 }
 
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputIconPassThroughAttributes {
-    [key: string]: any;
+  [key: string]: any
 }
 
 /**
  * Defines valid properties in InputIcon component.
  */
 export interface InputIconProps {
-    /**
-     * It generates scoped CSS variables using design tokens for the component.
-     */
-    dt?: DesignToken<any>;
-    /**
-     * Used to pass attributes to DOM elements inside the component.
-     * @type {InputIconPassThroughOptions}
-     */
-    pt?: PassThrough<InputIconPassThroughOptions>;
-    /**
-     * Used to configure passthrough(pt) options of the component.
-     * @type {PassThroughOptions}
-     */
-    ptOptions?: PassThroughOptions;
-    /**
-     * When enabled, it removes component related styles in the core.
-     * @defaultValue false
-     */
-    unstyled?: boolean;
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {InputIconPassThroughOptions}
+   */
+  pt?: PassThrough<InputIconPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
 
 /**
  * Defines valid slots in InputIcon component.
  */
 export interface InputIconSlots {
-    /**
-     * Custom default template.
-     */
-    default(): VNode[];
+  /**
+   * Custom default template.
+   */
+  default: () => VNode[]
 }
 
 /**
@@ -99,7 +99,7 @@ export interface InputIconSlots {
  */
 export interface InputIconEmitsOptions {}
 
-export declare type InputIconEmits = EmitFn<InputIconEmitsOptions>;
+export declare type InputIconEmits = EmitFn<InputIconEmitsOptions>
 
 /**
  * **PrimeVue - InputIcon**
@@ -113,12 +113,12 @@ export declare type InputIconEmits = EmitFn<InputIconEmitsOptions>;
  * @group Component
  *
  */
-declare const InputIcon: DefineComponent<InputIconProps, InputIconSlots, InputIconEmits>;
+declare const InputIcon: DefineComponent<InputIconProps, InputIconSlots, InputIconEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        InputIcon: DefineComponent<InputIconProps, InputIconSlots, InputIconEmits>;
-    }
+  export interface GlobalComponents {
+    InputIcon: DefineComponent<InputIconProps, InputIconSlots, InputIconEmits>
+  }
 }
 
-export default InputIcon;
+export default InputIcon

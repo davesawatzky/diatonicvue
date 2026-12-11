@@ -1,11 +1,11 @@
 {
-    "main": "./Column.vue",
-    "module": "./Column.vue",
-    "types": "./Column.d.ts",
-    "browser": {
-        "./sfc": "./Column.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./Column.vue",
+  "module": "./Column.vue",
+  "types": "./Column.d.ts",
+  "browser": {
+    "./sfc": "./Column.vue"
+  }
 }

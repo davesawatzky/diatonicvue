@@ -1,37 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>
-            Defining a default <i>sortField</i> and <i>sortOrder</i> displays data as sorted initially in single column sorting. In <i>multiple</i> sort mode, <i>multiSortMeta</i> should be used instead by providing an array of
-            <i>DataTableSortMeta</i> objects.
-        </p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <DataTable :value="products" sortField="price" :sortOrder="-1" tableStyle="min-width: 50rem">
-                <Column field="code" header="Code" sortable style="width: 20%"></Column>
-                <Column field="name" header="Name" sortable style="width: 20%"></Column>
-                <Column field="price" header="Price" :sortable="true">
-                    <template #body="slotProps">
-                        {{ formatCurrency(slotProps.data.price) }}
-                    </template>
-                </Column>
-                <Column field="category" header="Category" sortable style="width: 20%"></Column>
-                <Column field="quantity" header="Quantity" sortable style="width: 20%"></Column>
-            </DataTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      code: {
+        basic: `
 <DataTable :value="products" sortField="price" :sortOrder="-1" tableStyle="min-width: 50rem">
     <Column field="code" header="Code" sortable style="width: 20%"></Column>
     <Column field="name" header="Name" sortable style="width: 20%"></Column>
@@ -44,7 +19,7 @@ export default {
     <Column field="quantity" header="Quantity" sortable style="width: 20%"></Column>
 </DataTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <DataTable :value="products" sortField="price" :sortOrder="-1" tableStyle="min-width: 50rem">
@@ -81,7 +56,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <DataTable :value="products" sortField="price" :sortOrder="-1" tableStyle="min-width: 50rem">
@@ -113,7 +88,7 @@ const formatCurrency = (value) => {
 
 <\/script>
 `,
-                data: `
+        data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -127,17 +102,42 @@ const formatCurrency = (value) => {
     rating: 5
 },
 ...
-        `
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            ProductService.getProductsMini().then((data) => (this.products = data));
-        },
-        formatCurrency(value) {
-            return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-        }
+        `,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      ProductService.getProductsMini().then(data => (this.products = data))
+    },
+    formatCurrency(value) {
+      return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Defining a default <i>sortField</i> and <i>sortOrder</i> displays data as sorted initially in single column sorting. In <i>multiple</i> sort mode, <i>multiSortMeta</i> should be used instead by providing an array of
+      <i>DataTableSortMeta</i> objects.
+    </p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable :value="products" sort-field="price" :sort-order="-1" table-style="min-width: 50rem">
+        <Column field="code" header="Code" sortable style="width: 20%" />
+        <Column field="name" header="Name" sortable style="width: 20%" />
+        <Column field="price" header="Price" :sortable="true">
+          <template #body="slotProps">
+            {{ formatCurrency(slotProps.data.price) }}
+          </template>
+        </Column>
+        <Column field="category" header="Category" sortable style="width: 20%" />
+        <Column field="quantity" header="Quantity" sortable style="width: 20%" />
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

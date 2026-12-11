@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>When <i>toggleMask</i> is present, an icon is displayed to show the value as plain text.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Password v-model="value" toggleMask />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <Password v-model="value" toggleMask />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Password v-model="value" toggleMask />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Password v-model="value" toggleMask />
@@ -46,9 +36,19 @@ import { ref } from 'vue';
 
 const value = ref(null);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>When <i>toggleMask</i> is present, an icon is displayed to show the value as plain text.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Password v-model="value" toggle-mask />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

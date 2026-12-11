@@ -1,1 +1,1 @@
-export * from '@primevue/core/usestyle';
+export * from '@primevue/core/usestyle'

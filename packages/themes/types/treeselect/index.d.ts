@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/treeselect';
+export * from '@primeuix/themes/types/treeselect'

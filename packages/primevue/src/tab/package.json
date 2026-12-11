@@ -1,11 +1,11 @@
 {
-    "main": "./Tab.vue",
-    "module": "./Tab.vue",
-    "types": "./Tab.d.ts",
-    "browser": {
-        "./sfc": "./Tab.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./Tab.vue",
+  "module": "./Tab.vue",
+  "types": "./Tab.d.ts",
+  "browser": {
+    "./sfc": "./Tab.vue"
+  }
 }

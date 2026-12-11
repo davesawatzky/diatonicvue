@@ -1,10 +1,10 @@
-import BaseStyle from '@primevue/core/base/style';
+import BaseStyle from '@primevue/core/base/style'
 
 const classes = {
-    root: 'p-badge p-component'
-};
+  root: 'p-badge p-component',
+}
 
 export default BaseStyle.extend({
-    name: 'badge-directive',
-    classes
-});
+  name: 'badge-directive',
+  classes,
+})

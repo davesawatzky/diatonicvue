@@ -1,67 +1,34 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>
-            Carousel supports specific configuration per screen size with the <i>responsiveOptions</i> property that takes an array of objects where each object defines the max-width <i>breakpoint</i>, <i>numVisible</i> for the number of items items
-            per page and <i>numScroll</i> for number of items to scroll. When <i>responsiveOptions</i> is defined, the <i>numScroll</i> and <i>numVisible</i> properties of the Carousel are used as default when there is breakpoint that applies.
-        </p>
-    </DocSectionText>
-
-    <div class="card">
-        <Carousel :value="products" :numVisible="3" :numScroll="1" :responsiveOptions="responsiveOptions">
-            <template #item="slotProps">
-                <div class="border border-surface-200 dark:border-surface-700 rounded m-2 p-4">
-                    <div class="mb-4">
-                        <div class="relative mx-auto">
-                            <img :src="'https://primefaces.org/cdn/primevue/images/product/' + slotProps.data.image" :alt="slotProps.data.name" class="w-full rounded" />
-                            <Tag :value="slotProps.data.inventoryStatus" :severity="getSeverity(slotProps.data.inventoryStatus)" class="absolute" style="left: 5px; top: 5px" />
-                        </div>
-                    </div>
-                    <div class="mb-4 font-medium">{{ slotProps.data.name }}</div>
-                    <div class="flex justify-between items-center">
-                        <div class="mt-0 font-semibold text-xl">${{ slotProps.data.price }}</div>
-                        <span>
-                            <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                            <Button icon="pi pi-shopping-cart" class="ml-2" />
-                        </span>
-                    </div>
-                </div>
-            </template>
-        </Carousel>
-    </div>
-    <DocSectionCode :code="code" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            responsiveOptions: [
-                {
-                    breakpoint: '1400px',
-                    numVisible: 2,
-                    numScroll: 1
-                },
-                {
-                    breakpoint: '1199px',
-                    numVisible: 3,
-                    numScroll: 1
-                },
-                {
-                    breakpoint: '767px',
-                    numVisible: 2,
-                    numScroll: 1
-                },
-                {
-                    breakpoint: '575px',
-                    numVisible: 1,
-                    numScroll: 1
-                }
-            ],
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      responsiveOptions: [
+        {
+          breakpoint: '1400px',
+          numVisible: 2,
+          numScroll: 1,
+        },
+        {
+          breakpoint: '1199px',
+          numVisible: 3,
+          numScroll: 1,
+        },
+        {
+          breakpoint: '767px',
+          numVisible: 2,
+          numScroll: 1,
+        },
+        {
+          breakpoint: '575px',
+          numVisible: 1,
+          numScroll: 1,
+        },
+      ],
+      code: {
+        basic: `
 <Carousel :value="products" :numVisible="3" :numScroll="1" :responsiveOptions="responsiveOptions">
     <template #item="slotProps">
         <div class="border border-surface-200 dark:border-surface-700 rounded m-2  p-4">
@@ -83,7 +50,7 @@ export default {
     </template>
 </Carousel>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Carousel :value="products" :numVisible="3" :numScroll="1" :responsiveOptions="responsiveOptions">
@@ -163,7 +130,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Carousel :value="products" :numVisible="3" :numScroll="1" :responsiveOptions="responsiveOptions">
@@ -238,7 +205,7 @@ const getSeverity = (status) => {
 };
 <\/script>
 `,
-                data: `
+        data: `
 /* ProductService */
 {
     id: '1000',
@@ -252,29 +219,66 @@ const getSeverity = (status) => {
     inventoryStatus: 'INSTOCK',
     rating: 5
 },
-...`
-            }
-        };
-    },
-    mounted() {
-        ProductService.getProductsSmall().then((data) => (this.products = data.slice(0, 9)));
-    },
-    methods: {
-        getSeverity(status) {
-            switch (status) {
-                case 'INSTOCK':
-                    return 'success';
-
-                case 'LOWSTOCK':
-                    return 'warn';
-
-                case 'OUTOFSTOCK':
-                    return 'danger';
-
-                default:
-                    return null;
-            }
-        }
+...`,
+      },
     }
-};
+  },
+  mounted() {
+    ProductService.getProductsSmall().then(data => (this.products = data.slice(0, 9)))
+  },
+  methods: {
+    getSeverity(status) {
+      switch (status) {
+        case 'INSTOCK':
+          return 'success'
+
+        case 'LOWSTOCK':
+          return 'warn'
+
+        case 'OUTOFSTOCK':
+          return 'danger'
+
+        default:
+          return null
+      }
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Carousel supports specific configuration per screen size with the <i>responsiveOptions</i> property that takes an array of objects where each object defines the max-width <i>breakpoint</i>, <i>numVisible</i> for the number of items items
+      per page and <i>numScroll</i> for number of items to scroll. When <i>responsiveOptions</i> is defined, the <i>numScroll</i> and <i>numVisible</i> properties of the Carousel are used as default when there is breakpoint that applies.
+    </p>
+  </DocSectionText>
+
+  <div class="card">
+    <Carousel :value="products" :num-visible="3" :num-scroll="1" :responsive-options="responsiveOptions">
+      <template #item="slotProps">
+        <div class="border border-surface-200 dark:border-surface-700 rounded m-2 p-4">
+          <div class="mb-4">
+            <div class="relative mx-auto">
+              <img :src="`https://primefaces.org/cdn/primevue/images/product/${slotProps.data.image}`" :alt="slotProps.data.name" class="w-full rounded">
+              <Tag :value="slotProps.data.inventoryStatus" :severity="getSeverity(slotProps.data.inventoryStatus)" class="absolute" style="left: 5px; top: 5px" />
+            </div>
+          </div>
+          <div class="mb-4 font-medium">
+            {{ slotProps.data.name }}
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="mt-0 font-semibold text-xl">
+              ${{ slotProps.data.price }}
+            </div>
+            <span>
+              <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
+              <Button icon="pi pi-shopping-cart" class="ml-2" />
+            </span>
+          </div>
+        </div>
+      </template>
+    </Carousel>
+  </div>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

@@ -1,10 +1,10 @@
-import BaseStyle from '@primevue/core/base/style';
+import BaseStyle from '@primevue/core/base/style'
 
 const classes = {
-    root: 'p-formfield p-component'
-};
+  root: 'p-formfield p-component',
+}
 
 export default BaseStyle.extend({
-    name: 'formfield',
-    classes
-});
+  name: 'formfield',
+  classes,
+})

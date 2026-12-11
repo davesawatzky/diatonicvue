@@ -5,7 +5,7 @@
  * @module basecomponentstyle
  *
  */
-import { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum BaseComponentClasses {}
 

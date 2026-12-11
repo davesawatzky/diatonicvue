@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/galleria';
+export * from '@primeuix/themes/types/galleria'

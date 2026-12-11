@@ -7,13 +7,13 @@
  * @module buttongroupstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum ButtonGroupClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-buttongroup'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-buttongroup',
 }
 
 export interface ButtonGroupStyle extends BaseStyle {}

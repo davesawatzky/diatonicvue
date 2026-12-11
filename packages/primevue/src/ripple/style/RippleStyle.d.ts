@@ -7,13 +7,13 @@
  * @module ripplestyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum RippleClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-ink'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-ink',
 }
 
 export interface RippleStyle extends BaseStyle {}

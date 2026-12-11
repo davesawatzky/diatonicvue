@@ -1,3 +1,3 @@
-import { EventBus } from '@primeuix/utils/eventbus';
+import { EventBus } from '@primeuix/utils/eventbus'
 
-export default EventBus();
+export default EventBus()

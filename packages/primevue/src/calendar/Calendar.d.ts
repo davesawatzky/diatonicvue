@@ -7,9 +7,9 @@
  * @module calendar
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
-import * as DatePicker from 'primevue/datepicker';
-import 'vue';
+import type { DefineComponent, EmitFn } from '@primevue/core'
+import type * as DatePicker from 'primevue/datepicker'
+import 'vue'
 
 /**
  * Custom passthrough(pt) option method.
@@ -100,7 +100,7 @@ export interface CalendarSlots extends DatePicker.DatePickerSlots {}
  */
 export interface CalendarEmitsOptions {}
 
-export declare type CalendarEmits = EmitFn<CalendarEmitsOptions> & DatePicker.DatePickerEmits;
+export declare type CalendarEmits = EmitFn<CalendarEmitsOptions> & DatePicker.DatePickerEmits
 
 /**
  * @deprecated since v4. Use DatePicker component instead.
@@ -116,12 +116,12 @@ export declare type CalendarEmits = EmitFn<CalendarEmitsOptions> & DatePicker.Da
  * @group Component
  *
  */
-declare const Calendar: DefineComponent<CalendarProps, CalendarSlots, CalendarEmits>;
+declare const Calendar: DefineComponent<CalendarProps, CalendarSlots, CalendarEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        Calendar: DefineComponent<CalendarProps, CalendarSlots, CalendarEmits>;
-    }
+  export interface GlobalComponents {
+    Calendar: DefineComponent<CalendarProps, CalendarSlots, CalendarEmits>
+  }
 }
 
-export default Calendar;
+export default Calendar

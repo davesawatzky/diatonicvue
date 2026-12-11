@@ -1,29 +1,9 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Multiple add-ons can be placed inside the same group.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <InputGroup class="sm:!w-96">
-            <InputGroupAddon>
-                <i class="pi pi-clock"></i>
-            </InputGroupAddon>
-            <InputGroupAddon>
-                <i class="pi pi-star-fill"></i>
-            </InputGroupAddon>
-            <InputNumber placeholder="Price" />
-            <InputGroupAddon>$</InputGroupAddon>
-            <InputGroupAddon>.00</InputGroupAddon>
-        </InputGroup>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <InputGroup class="sm:!w-96">
     <InputGroupAddon>
         <i class="pi pi-clock"></i>
@@ -36,7 +16,7 @@ export default {
     <InputGroupAddon>.00</InputGroupAddon>
 </InputGroup>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <InputGroup class="sm:!w-96">
@@ -53,7 +33,7 @@ export default {
     </div>
 </template>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <InputGroup class="sm:!w-96">
@@ -69,9 +49,29 @@ export default {
         </InputGroup>
     </div>
 </template>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Multiple add-ons can be placed inside the same group.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <InputGroup class="sm:!w-96">
+      <InputGroupAddon>
+        <i class="pi pi-clock" />
+      </InputGroupAddon>
+      <InputGroupAddon>
+        <i class="pi pi-star-fill" />
+      </InputGroupAddon>
+      <InputNumber placeholder="Price" />
+      <InputGroupAddon>$</InputGroupAddon>
+      <InputGroupAddon>.00</InputGroupAddon>
+    </InputGroup>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

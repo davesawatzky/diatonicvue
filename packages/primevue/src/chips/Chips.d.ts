@@ -7,9 +7,9 @@
  * @module chips
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
-import * as InputChips from 'primevue/inputchips';
-import 'vue';
+import type { DefineComponent, EmitFn } from '@primevue/core'
+import type * as InputChips from 'primevue/inputchips'
+import 'vue'
 
 /**
  * Custom passthrough(pt) option method.
@@ -63,7 +63,7 @@ export interface ChipsSlots extends InputChips.InputChipsSlots {}
  */
 export interface ChipsEmitsOptions {}
 
-export declare type ChipsEmits = EmitFn<ChipsEmitsOptions> & InputChips.InputChipsEmits;
+export declare type ChipsEmits = EmitFn<ChipsEmitsOptions> & InputChips.InputChipsEmits
 
 /**
  * @deprecated since v4. Use InputChips component instead.
@@ -79,12 +79,12 @@ export declare type ChipsEmits = EmitFn<ChipsEmitsOptions> & InputChips.InputChi
  * @group Component
  *
  */
-declare const Chips: DefineComponent<ChipsProps, ChipsSlots, ChipsEmits>;
+declare const Chips: DefineComponent<ChipsProps, ChipsSlots, ChipsEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        Chips: DefineComponent<ChipsProps, ChipsSlots, ChipsEmits>;
-    }
+  export interface GlobalComponents {
+    Chips: DefineComponent<ChipsProps, ChipsSlots, ChipsEmits>
+  }
 }
 
-export default Chips;
+export default Chips

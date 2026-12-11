@@ -1,22 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Loading state can be used <i>loading</i> property.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
@@ -26,7 +16,7 @@ export default {
 <script>
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
@@ -35,9 +25,19 @@ export default {
 
 <script setup>
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Loading state can be used <i>loading</i> property.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <MultiSelect placeholder="Loading..." loading class="w-full md:w-80" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

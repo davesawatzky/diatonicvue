@@ -1,32 +1,19 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>IftaLabel is used to create infield top aligned labels. Visit <PrimeVueNuxtLink to="/iftalabel">IftaLabel</PrimeVueNuxtLink> documentation for more information.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <IftaLabel class="w-full md:w-80">
-            <TreeSelect v-model="selectedValue" inputId="t_file" :options="nodes" class="w-full" variant="filled" />
-            <label for="t_file">File</label>
-        </IftaLabel>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
-import { NodeService } from '/service/NodeService';
+import { NodeService } from '/service/NodeService'
 
 export default {
-    data() {
-        return {
-            nodes: null,
-            selectedValue: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      nodes: null,
+      selectedValue: null,
+      code: {
+        basic: `
 <IftaLabel class="w-full md:w-80">
     <TreeSelect v-model="selectedValue" inputId="t_file" :options="nodes" class="w-full" variant="filled" />
     <label for="t_file">File</label>
 </IftaLabel>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel class="w-full md:w-80">
@@ -52,7 +39,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel class="w-full md:w-80">
@@ -74,7 +61,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-                data: `
+        data: `
 {
     key: '0',
     label: 'Documents',
@@ -100,12 +87,29 @@ onMounted(() => {
         }
     ]
 },
-...`
-            }
-        };
-    },
-    mounted() {
-        NodeService.getTreeNodes().then((data) => (this.nodes = data));
+...`,
+      },
     }
-};
+  },
+  mounted() {
+    NodeService.getTreeNodes().then(data => (this.nodes = data))
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      IftaLabel is used to create infield top aligned labels. Visit <PrimeVueNuxtLink to="/iftalabel">
+        IftaLabel
+      </PrimeVueNuxtLink> documentation for more information.
+    </p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <IftaLabel class="w-full md:w-80">
+      <TreeSelect v-model="selectedValue" input-id="t_file" :options="nodes" class="w-full" variant="filled" />
+      <label for="t_file">File</label>
+    </IftaLabel>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

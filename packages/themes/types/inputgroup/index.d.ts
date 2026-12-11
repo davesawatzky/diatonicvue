@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/inputgroup';
+export * from '@primeuix/themes/types/inputgroup'

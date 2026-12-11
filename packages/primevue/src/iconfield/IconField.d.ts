@@ -7,37 +7,37 @@
  * @module iconfield
  *
  */
-import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core';
-import type { ComponentHooks } from '@primevue/core/basecomponent';
-import type { PassThroughOptions } from 'primevue/passthrough';
-import { VNode } from 'vue';
+import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
+import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { PassThroughOptions } from 'primevue/passthrough'
+import type { VNode } from 'vue'
 
-export declare type IconFieldPassThroughOptionType<T = any> = IconFieldPassThroughAttributes | ((options: IconFieldPassThroughMethodOptions<T>) => IconFieldPassThroughAttributes | string) | string | null | undefined;
+export declare type IconFieldPassThroughOptionType<T = any> = IconFieldPassThroughAttributes | ((options: IconFieldPassThroughMethodOptions<T>) => IconFieldPassThroughAttributes | string) | string | null | undefined
 
 /**
  * Custom passthrough(pt) option method.
  */
 export interface IconFieldPassThroughMethodOptions<T = any> {
-    /**
-     * Defines instance.
-     */
-    instance: any;
-    /**
-     * Defines valid properties.
-     */
-    props: IconFieldProps;
-    /**
-     * Defines valid attributes.
-     */
-    attrs: any;
-    /**
-     * Defines parent options.
-     */
-    parent: T;
-    /**
-     * Defines passthrough(pt) options in global config.
-     */
-    global: object | undefined;
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: IconFieldProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: any
+  /**
+   * Defines parent options.
+   */
+  parent: T
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
 }
 
 /**
@@ -45,57 +45,57 @@ export interface IconFieldPassThroughMethodOptions<T = any> {
  * @see {@link IconFieldProps.pt}
  */
 export interface IconFieldPassThroughOptions<T = any> {
-    /**
-     * Used to pass attributes to the root's DOM element.
-     */
-    root?: IconFieldPassThroughOptionType<T>;
-    /**
-     * Used to manage all lifecycle hooks.
-     * @see {@link BaseComponent.ComponentHooks}
-     */
-    hooks?: ComponentHooks;
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: IconFieldPassThroughOptionType<T>
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
 }
 
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface IconFieldPassThroughAttributes {
-    [key: string]: any;
+  [key: string]: any
 }
 
 /**
  * Defines valid properties in IconField component.
  */
 export interface IconFieldProps {
-    /**
-     * It generates scoped CSS variables using design tokens for the component.
-     */
-    dt?: DesignToken<any>;
-    /**
-     * Used to pass attributes to DOM elements inside the component.
-     * @type {IconFieldPassThroughOptions}
-     */
-    pt?: PassThrough<IconFieldPassThroughOptions>;
-    /**
-     * Used to configure passthrough(pt) options of the component.
-     * @type {PassThroughOptions}
-     */
-    ptOptions?: PassThroughOptions;
-    /**
-     * When enabled, it removes component related styles in the core.
-     * @defaultValue false
-     */
-    unstyled?: boolean;
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {IconFieldPassThroughOptions}
+   */
+  pt?: PassThrough<IconFieldPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
 
 /**
  * Defines valid slots in IconField component.
  */
 export interface IconFieldSlots {
-    /**
-     * Default slot for content.
-     */
-    default(): VNode[];
+  /**
+   * Default slot for content.
+   */
+  default: () => VNode[]
 }
 
 /**
@@ -103,7 +103,7 @@ export interface IconFieldSlots {
  */
 export interface IconFieldEmitsOptions {}
 
-export declare type IconFieldEmits = EmitFn<IconFieldEmitsOptions>;
+export declare type IconFieldEmits = EmitFn<IconFieldEmitsOptions>
 
 /**
  * **PrimeVue - IconField**
@@ -117,12 +117,12 @@ export declare type IconFieldEmits = EmitFn<IconFieldEmitsOptions>;
  * @group Component
  *
  */
-declare const IconField: DefineComponent<IconFieldProps, IconFieldSlots, IconFieldEmits>;
+declare const IconField: DefineComponent<IconFieldProps, IconFieldSlots, IconFieldEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        IconField: DefineComponent<IconFieldProps, IconFieldSlots, IconFieldEmits>;
-    }
+  export interface GlobalComponents {
+    IconField: DefineComponent<IconFieldProps, IconFieldSlots, IconFieldEmits>
+  }
 }
 
-export default IconField;
+export default IconField

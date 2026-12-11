@@ -1,11 +1,11 @@
 {
-    "main": "./BaseIcon.vue",
-    "module": "./BaseIcon.vue",
-    "types": "./BaseIcon.d.ts",
-    "browser": {
-        "./sfc": "./BaseIcon.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./BaseIcon.vue",
+  "module": "./BaseIcon.vue",
+  "types": "./BaseIcon.d.ts",
+  "browser": {
+    "./sfc": "./BaseIcon.vue"
+  }
 }

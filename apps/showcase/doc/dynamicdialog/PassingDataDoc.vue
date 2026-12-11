@@ -1,22 +1,9 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Use the <i>data</i> property to pass parameters when opening a Dialog, the internal component can later access this data using <i>dialogRef</i>.</p>
-
-        <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
-        <DocSectionCode :code="code2" hideToggleCode importCode hideStackBlitz />
-
-        <p>Similarly when hiding a Dialog, any parameter passed to the <i>close</i> function is received from the <i>onClose</i> callback.</p>
-        <DocSectionCode :code="code3" hideToggleCode importCode hideStackBlitz />
-        <DocSectionCode :code="code4" hideToggleCode importCode hideStackBlitz />
-    </DocSectionText>
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code1: {
-                basic: `
+  data() {
+    return {
+      code1: {
+        basic: `
 const dialog = useDialog();
 
 const showProducts = () => {
@@ -26,10 +13,10 @@ const showProducts = () => {
         }
     });
 }
-`
-            },
-            code2: {
-                basic: `
+`,
+      },
+      code2: {
+        basic: `
 import { inject, onMounted } from "vue";
 
 const dialogRef = inject('dialogRef');
@@ -37,10 +24,10 @@ const dialogRef = inject('dialogRef');
 onMounted(() => {
     const params = dialogRef.value.data; // {user: 'primetime'}
 })
-`
-            },
-            code3: {
-                basic: `
+`,
+      },
+      code3: {
+        basic: `
 const dialog = useDialog();
 
 const showProducts = () => {
@@ -50,10 +37,10 @@ const showProducts = () => {
         }
     });
 }
-`
-            },
-            code4: {
-                basic: `
+`,
+      },
+      code4: {
+        basic: `
 import { inject } from "vue";
 
 const dialogRef = inject('dialogRef');
@@ -63,9 +50,22 @@ const closeDialog = () => {
         selectedId: 12
     });
 }
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Use the <i>data</i> property to pass parameters when opening a Dialog, the internal component can later access this data using <i>dialogRef</i>.</p>
+
+    <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
+    <DocSectionCode :code="code2" hide-toggle-code import-code hide-stack-blitz />
+
+    <p>Similarly when hiding a Dialog, any parameter passed to the <i>close</i> function is received from the <i>onClose</i> callback.</p>
+    <DocSectionCode :code="code3" hide-toggle-code import-code hide-stack-blitz />
+    <DocSectionCode :code="code4" hide-toggle-code import-code hide-stack-blitz />
+  </DocSectionText>
+</template>

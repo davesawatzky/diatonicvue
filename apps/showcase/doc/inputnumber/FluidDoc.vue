@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>The <i>fluid</i> prop makes the component take up the full width of its container when set to true.</p>
-    </DocSectionText>
-    <div class="card">
-        <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
@@ -46,9 +36,19 @@ import { ref } from "vue";
 
 const value = ref();
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>The <i>fluid</i> prop makes the component take up the full width of its container when set to true.</p>
+  </DocSectionText>
+  <div class="card">
+    <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

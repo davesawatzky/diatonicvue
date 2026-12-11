@@ -1,10 +1,3 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Inline SVGs embedded within the component.</p>
-    </DocSectionText>
-    <DocSectionCode :code="code" />
-</template>
-
 <script setup lang="ts">
 const code = ref(`
 <template #dropdownicon>
@@ -14,5 +7,12 @@ const code = ref(`
         </g>
     </svg>
 </template>
-`);
+`)
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Inline SVGs embedded within the component.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" />
+</template>

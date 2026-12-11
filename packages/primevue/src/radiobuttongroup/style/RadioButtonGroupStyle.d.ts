@@ -7,13 +7,13 @@
  * @module radiobuttongroupstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum RadioButtonGroupClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-radiobutton-group'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-radiobutton-group',
 }
 
 export interface RadioButtonGroupStyle extends BaseStyle {}

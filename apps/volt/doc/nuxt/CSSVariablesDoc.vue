@@ -1,13 +1,5 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Final step is defining the default values for the CSS variables utilized by the <i>tailwindcss-primeui</i>, this can be done in a global CSS file in your Vite application e.g. <i>/assets/css/main.css</i>.</p>
-        <p>With a future update of the primeui tailwind plugin, this step will be done implicitly.</p>
-        <DocSectionCode :code="code" />
-    </DocSectionText>
-</template>
-
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
 const code = ref(`
 /* Primary and Surface Palettes */
@@ -84,5 +76,13 @@ const code = ref(`
         --p-text-hover-muted-color: var(--p-surface-300);
     }
 }
-`);
+`)
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Final step is defining the default values for the CSS variables utilized by the <i>tailwindcss-primeui</i>, this can be done in a global CSS file in your Vite application e.g. <i>/assets/css/main.css</i>.</p>
+    <p>With a future update of the primeui tailwind plugin, this step will be done implicitly.</p>
+    <DocSectionCode :code="code" />
+  </DocSectionText>
+</template>

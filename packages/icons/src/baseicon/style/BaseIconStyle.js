@@ -1,4 +1,4 @@
-import BaseStyle from '@primevue/core/base/style';
+import BaseStyle from '@primevue/core/base/style'
 
 const css = `
 .p-icon {
@@ -33,9 +33,9 @@ const css = `
         transform: rotate(359deg);
     }
 }
-`;
+`
 
 export default BaseStyle.extend({
-    name: 'baseicon',
-    css
-});
+  name: 'baseicon',
+  css,
+})

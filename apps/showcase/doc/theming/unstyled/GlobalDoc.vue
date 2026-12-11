@@ -1,20 +1,9 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>
-            A global configuration can be created at application level to avoid repetition via the global <i>pt</i> option so that the styles can be shared from a single location. A particular component can still override a global configuration with
-            its own <i>pt</i> property.
-        </p>
-    </DocSectionText>
-
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 import { createApp } from "vue";
 import PrimeVue from "primevue/config";
 const app = createApp(App);
@@ -37,9 +26,20 @@ app.use(PrimeVue, {
         }
     }
 });
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      A global configuration can be created at application level to avoid repetition via the global <i>pt</i> option so that the styles can be shared from a single location. A particular component can still override a global configuration with
+      its own <i>pt</i> property.
+    </p>
+  </DocSectionText>
+
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

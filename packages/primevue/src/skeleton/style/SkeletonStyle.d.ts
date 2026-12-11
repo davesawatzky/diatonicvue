@@ -7,13 +7,13 @@
  * @module skeletonstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum SkeletonClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-skeleton'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-skeleton',
 }
 
 export interface SkeletonStyle extends BaseStyle {}

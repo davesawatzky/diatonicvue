@@ -1,26 +1,16 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>The <i>fluid</i> prop makes the component take up the full width of its container when set to true.</p>
-    </DocSectionText>
-    <div class="card">
-        <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" fluid />
-    </div>
-    <DocSectionCode :code="code" :service="['NodeService']" v-bind="$attrs" />
-</template>
-
 <script>
-import { NodeService } from '/service/NodeService';
+import { NodeService } from '/service/NodeService'
 
 export default {
-    data() {
-        return {
-            nodes: null,
-            selectedValue: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      nodes: null,
+      selectedValue: null,
+      code: {
+        basic: `
 <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" fluid />
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" fluid />
@@ -43,7 +33,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" fluid />
@@ -62,7 +52,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-                data: `
+        data: `
 {
     key: '0',
     label: 'Documents',
@@ -88,12 +78,22 @@ onMounted(() => {
         }
     ]
 },
-...`
-            }
-        };
-    },
-    mounted() {
-        NodeService.getTreeNodes().then((data) => (this.nodes = data));
+...`,
+      },
     }
-};
+  },
+  mounted() {
+    NodeService.getTreeNodes().then(data => (this.nodes = data))
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>The <i>fluid</i> prop makes the component take up the full width of its container when set to true.</p>
+  </DocSectionText>
+  <div class="card">
+    <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" fluid />
+  </div>
+  <DocSectionCode :code="code" :service="['NodeService']" v-bind="$attrs" />
+</template>

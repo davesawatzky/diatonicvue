@@ -7,40 +7,40 @@
  * @module badge
  *
  */
-import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core';
-import type { ComponentHooks } from '@primevue/core/basecomponent';
-import type { PassThroughOptions } from 'primevue/passthrough';
-import { VNode } from 'vue';
+import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
+import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { PassThroughOptions } from 'primevue/passthrough'
+import type { VNode } from 'vue'
 
-export declare type BadgePassThroughOptionType<T = any> = BadgePassThroughAttributes | ((options: BadgePassThroughMethodOptions<T>) => BadgePassThroughAttributes | string) | string | null | undefined;
+export declare type BadgePassThroughOptionType<T = any> = BadgePassThroughAttributes | ((options: BadgePassThroughMethodOptions<T>) => BadgePassThroughAttributes | string) | string | null | undefined
 
 /**
  * Custom passthrough(pt) option method.
  */
 export interface BadgePassThroughMethodOptions<T> {
-    /**
-     * Defines instance.
-     */
-    instance: any;
-    /**
-     * Defines valid properties.
-     */
-    props: BadgeProps;
-    /**
-     * Defines passthrough(pt) options in global config.
-     */
-    global: object | undefined;
-    /**
-     * Defines parent instance.
-     */
-    parent: T;
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: BadgeProps
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+  /**
+   * Defines parent instance.
+   */
+  parent: T
 }
 
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface BadgePassThroughAttributes {
-    [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -48,62 +48,62 @@ export interface BadgePassThroughAttributes {
  * @see {@link BadgeProps.pt}
  */
 export interface BadgePassThroughOptions<T = any> {
-    /**
-     * Used to pass attributes to the root's DOM element.
-     */
-    root?: BadgePassThroughOptionType<T>;
-    /**
-     * Used to manage all lifecycle hooks.
-     * @see {@link BaseComponent.ComponentHooks}
-     */
-    hooks?: ComponentHooks;
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: BadgePassThroughOptionType<T>
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
 }
 
 /**
  * Defines valid properties in Badge component.
  */
 export interface BadgeProps {
-    /**
-     * Value to display inside the badge.
-     */
-    value?: string | number;
-    /**
-     * Severity type of the badge.
-     */
-    severity?: HintedString<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'> | null | undefined;
-    /**
-     * Size of the badge, valid options are 'small', 'large', and 'xlarge'.
-     */
-    size?: HintedString<'small' | 'large' | 'xlarge'> | null | undefined;
-    /**
-     * It generates scoped CSS variables using design tokens for the component.
-     */
-    dt?: DesignToken<any>;
-    /**
-     * Used to pass attributes to DOM elements inside the component.
-     * @type {BadgePassThroughOptions}
-     */
-    pt?: PassThrough<BadgePassThroughOptions>;
-    /**
-     * Used to configure passthrough(pt) options of the component.
-     * @type {PassThroughOptions}
-     */
-    ptOptions?: PassThroughOptions;
-    /**
-     * When enabled, it removes component related styles in the core.
-     * @defaultValue false
-     */
-    unstyled?: boolean;
+  /**
+   * Value to display inside the badge.
+   */
+  value?: string | number
+  /**
+   * Severity type of the badge.
+   */
+  severity?: HintedString<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'> | null | undefined
+  /**
+   * Size of the badge, valid options are 'small', 'large', and 'xlarge'.
+   */
+  size?: HintedString<'small' | 'large' | 'xlarge'> | null | undefined
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {BadgePassThroughOptions}
+   */
+  pt?: PassThrough<BadgePassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
 
 /**
  * Defines valid slots in Badge component.
  */
 export interface BadgeSlots {
-    /**
-     * Content can easily be customized with the default slot instead of using the built-in display.
-     */
-    default(): VNode[];
+  /**
+   * Content can easily be customized with the default slot instead of using the built-in display.
+   */
+  default: () => VNode[]
 }
 
 /**
@@ -111,7 +111,7 @@ export interface BadgeSlots {
  */
 export interface BadgeEmitsOptions {}
 
-export declare type BadgeEmits = EmitFn<BadgeEmitsOptions>;
+export declare type BadgeEmits = EmitFn<BadgeEmitsOptions>
 
 /**
  * **PrimeVue - Badge**
@@ -125,12 +125,12 @@ export declare type BadgeEmits = EmitFn<BadgeEmitsOptions>;
  * @group Component
  *
  */
-declare const Badge: DefineComponent<BadgeProps, BadgeSlots, BadgeEmits>;
+declare const Badge: DefineComponent<BadgeProps, BadgeSlots, BadgeEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        Badge: DefineComponent<BadgeProps, BadgeSlots, BadgeEmits>;
-    }
+  export interface GlobalComponents {
+    Badge: DefineComponent<BadgeProps, BadgeSlots, BadgeEmits>
+  }
 }
 
-export default Badge;
+export default Badge

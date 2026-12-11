@@ -1,19 +1,19 @@
 <script>
-import BaseInput from '@primevue/core/baseinput';
-import TextareaStyle from 'primevue/textarea/style';
+import BaseInput from '@primevue/core/baseinput'
+import TextareaStyle from 'primevue/textarea/style'
 
 export default {
-    name: 'BaseTextarea',
-    extends: BaseInput,
-    props: {
-        autoResize: Boolean
-    },
-    style: TextareaStyle,
-    provide() {
-        return {
-            $pcTextarea: this,
-            $parentInstance: this
-        };
+  name: 'BaseTextarea',
+  extends: BaseInput,
+  provide() {
+    return {
+      $pcTextarea: this,
+      $parentInstance: this,
     }
-};
+  },
+  props: {
+    autoResize: Boolean,
+  },
+  style: TextareaStyle,
+}
 </script>

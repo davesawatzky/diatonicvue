@@ -7,17 +7,17 @@
  * @module popoverstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum PopoverClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-popover',
-    /**
-     * Class name of the content element
-     */
-    content = 'p-popover-content'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-popover',
+  /**
+   * Class name of the content element
+   */
+  content = 'p-popover-content',
 }
 
 export interface PopoverStyle extends BaseStyle {}

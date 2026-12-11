@@ -7,17 +7,17 @@
  * @module scrolltopstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum ScrollTopClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-scrolltop',
-    /**
-     * Class name of the icon element
-     */
-    icon = 'p-scrolltop-icon'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-scrolltop',
+  /**
+   * Class name of the icon element
+   */
+  icon = 'p-scrolltop-icon',
 }
 
 export interface ScrollTopStyle extends BaseStyle {}

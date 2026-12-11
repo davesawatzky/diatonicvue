@@ -1,13 +1,3 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>
-            Volt ConfirmDialog utilizes the PrimeVue ConfirmDialog in headless mode, as a result you have full control over the presentation. In order to customize the default UI modify the <i>container</i> template in <i>confirmdialog/index.vue</i>.
-            The default UI is displayed below.
-        </p>
-        <DocSectionCode :code="code" />
-    </DocSectionText>
-</template>
-
 <script setup lang="ts">
 const code = ref(`
 <template #container="{ message, acceptCallback, rejectCallback }">
@@ -28,5 +18,15 @@ const code = ref(`
         <Button @click="acceptCallback" :label="message.acceptProps.label" size="small" />
     </div>
 </template>
-`);
+`)
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Volt ConfirmDialog utilizes the PrimeVue ConfirmDialog in headless mode, as a result you have full control over the presentation. In order to customize the default UI modify the <i>container</i> template in <i>confirmdialog/index.vue</i>.
+      The default UI is displayed below.
+    </p>
+    <DocSectionCode :code="code" />
+  </DocSectionText>
+</template>

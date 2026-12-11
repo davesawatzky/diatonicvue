@@ -1,19 +1,19 @@
 <script>
-import BaseColumn from './BaseColumn.vue';
+import BaseColumn from './BaseColumn.vue'
 
 export default {
-    name: 'Column',
-    extends: BaseColumn,
-    inheritAttrs: false,
-    inject: ['$columns'],
-    mounted() {
-        this.$columns?.add(this.$);
-    },
-    unmounted() {
-        this.$columns?.delete(this.$);
-    },
-    render() {
-        return null;
-    }
-};
+  name: 'Column',
+  extends: BaseColumn,
+  inject: ['$columns'],
+  inheritAttrs: false,
+  mounted() {
+    this.$columns?.add(this.$)
+  },
+  unmounted() {
+    this.$columns?.delete(this.$)
+  },
+  render() {
+    return null
+  },
+}
 </script>

@@ -7,13 +7,13 @@
  * @module steppanelsstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum StepPanelsClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-steppanels'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-steppanels',
 }
 
 export interface StepPanelsStyle extends BaseStyle {}

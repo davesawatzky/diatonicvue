@@ -1,10 +1,10 @@
-import BaseStyle from '@primevue/core/base/style';
+import BaseStyle from '@primevue/core/base/style'
 
 const classes = {
-    root: 'p-fluid'
-};
+  root: 'p-fluid',
+}
 
 export default BaseStyle.extend({
-    name: 'fluid',
-    classes
-});
+  name: 'fluid',
+  classes,
+})

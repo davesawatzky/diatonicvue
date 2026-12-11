@@ -7,13 +7,13 @@
  * @module overlaybadgestyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum OverlayBadgeClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-overlaybadge'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-overlaybadge',
 }
 
 export interface OverlayBadgeStyle extends BaseStyle {}

@@ -1,27 +1,10 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Buttons can also placed vertically by setting <i>buttonLayout</i> as <i>vertical</i>.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
-            <template #incrementbuttonicon>
-                <span class="pi pi-plus" />
-            </template>
-            <template #decrementbuttonicon>
-                <span class="pi pi-minus" />
-            </template>
-        </InputNumber>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: 50,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: 50,
+      code: {
+        basic: `
 <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
     <template #incrementbuttonicon>
         <span class="pi pi-plus" />
@@ -31,7 +14,7 @@ export default {
     </template>
 </InputNumber>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
@@ -55,7 +38,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
@@ -74,9 +57,26 @@ import { ref } from "vue";
 
 const value = ref(50);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Buttons can also placed vertically by setting <i>buttonLayout</i> as <i>vertical</i>.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <InputNumber v-model="value" show-buttons button-layout="vertical" style="width: 3rem" :min="0" :max="99">
+      <template #incrementbuttonicon>
+        <span class="pi pi-plus" />
+      </template>
+      <template #decrementbuttonicon>
+        <span class="pi pi-minus" />
+      </template>
+    </InputNumber>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

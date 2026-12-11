@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Step factor is 1 by default and can be customized with <i>step</i> option.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Knob v-model="value" :step="10" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: 40,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: 40,
+      code: {
+        basic: `
 <Knob v-model="value5" :step="10" />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Knob v-model="value" :step="10" />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Knob v-model="value" :step="10" />
@@ -46,9 +36,19 @@ import { ref } from 'vue';
 
 const value = ref(40);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Step factor is 1 by default and can be customized with <i>step</i> option.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Knob v-model="value" :step="10" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

@@ -1,24 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>FileUpload basic <i>mode</i> provides a simpler UI as an alternative to default advanced mode.</p>
-    </DocSectionText>
-    <div class="card flex flex-wrap gap-6 items-center justify-between">
-        <FileUpload ref="fileupload" mode="basic" name="demo[]" url="/api/upload" accept="image/*" :maxFileSize="1000000" @upload="onUpload" />
-        <Button label="Upload" @click="upload" severity="secondary" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <FileUpload ref="fileupload" mode="basic" name="demo[]" url="/api/upload" accept="image/*" :maxFileSize="1000000" @upload="onUpload" />
 <Button label="Upload" @click="upload" severity="secondary" />
 `,
-                options: `
+        options: `
 <template>
     <Toast />
     <div class="card flex flex-wrap gap-6 items-center justify-between">
@@ -40,7 +29,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <Toast />
     <div class="card flex flex-wrap gap-6 items-center justify-between">
@@ -63,17 +52,33 @@ const onUpload = () => {
     toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
 };
 <\/script>
-`
-            }
-        };
-    },
-    methods: {
-        upload() {
-            this.$refs.fileupload.upload();
-        },
-        onUpload() {
-            this.$toast.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
-        }
+`,
+      },
     }
-};
+  },
+  methods: {
+    upload() {
+      this.$refs.fileupload.upload()
+    },
+    onUpload() {
+      this.$toast.add({
+        severity: 'info',
+        summary: 'Success',
+        detail: 'File Uploaded',
+        life: 3000,
+      })
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>FileUpload basic <i>mode</i> provides a simpler UI as an alternative to default advanced mode.</p>
+  </DocSectionText>
+  <div class="card flex flex-wrap gap-6 items-center justify-between">
+    <FileUpload ref="fileupload" mode="basic" name="demo[]" url="/api/upload" accept="image/*" :max-file-size="1000000" @upload="onUpload" />
+    <Button label="Upload" severity="secondary" @click="upload" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

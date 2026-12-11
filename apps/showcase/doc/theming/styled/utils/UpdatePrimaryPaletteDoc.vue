@@ -1,16 +1,9 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Updates the primary colors, this is a shorthand to do the same update using <i>updatePreset</i>.</p>
-    </DocSectionText>
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 import { updatePrimaryPalette } from '@primeuix/themes';
 
 const changePrimaryColor() {
@@ -28,9 +21,16 @@ const changePrimaryColor() {
         950: '{indigo.950}'
     });
 }
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Updates the primary colors, this is a shorthand to do the same update using <i>updatePreset</i>.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

@@ -1,22 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>When <i>disabled</i> is present, the element cannot be used.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Button label="Submit" disabled />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <Button label="Submit" disabled />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Button label="Submit" disabled />
@@ -26,7 +16,7 @@ export default {
 <script>
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Button label="Submit" disabled />
@@ -35,9 +25,19 @@ export default {
 
 <script setup>
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>When <i>disabled</i> is present, the element cannot be used.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Button label="Submit" disabled />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

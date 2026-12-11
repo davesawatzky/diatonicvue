@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Size of each movement is defined with the <i>step</i> property.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Slider v-model="value" :step="20" class="w-56" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: 20,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: 20,
+      code: {
+        basic: `
 <Slider v-model="value" :step="20" class="w-56" />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Slider v-model="value" :step="20" class="w-56" />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Slider v-model="value" :step="20" class="w-56" />
@@ -46,9 +36,19 @@ import { ref } from 'vue';
 
 const value = ref(20);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Size of each movement is defined with the <i>step</i> property.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Slider v-model="value" :step="20" class="w-56" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

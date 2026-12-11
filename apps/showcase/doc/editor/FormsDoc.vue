@@ -1,36 +1,20 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Editor integrates seamlessly with the <NuxtLink to="/forms">PrimeVue Forms</NuxtLink> library.</p>
-    </DocSectionText>
-    <div class="card">
-        <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
-            <div class="flex flex-col gap-1">
-                <Editor name="content" editorStyle="height: 320px" />
-                <Message v-if="$form.content?.invalid" severity="error" size="small" variant="simple">{{ $form.content.error?.message }}</Message>
-            </div>
-            <Button type="submit" severity="secondary" label="Submit" />
-        </Form>
-    </div>
-    <DocSectionCode :code="code" :dependencies="{ zod: '3.23.8' }" />
-</template>
-
 <script>
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { z } from 'zod';
+import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { z } from 'zod'
 
 export default {
-    data() {
-        return {
-            initialValues: {
-                content: ''
-            },
-            resolver: zodResolver(
-                z.object({
-                    content: z.string().min(1, { message: 'Content is required.' })
-                })
-            ),
-            code: {
-                basic: `
+  data() {
+    return {
+      initialValues: {
+        content: '',
+      },
+      resolver: zodResolver(
+        z.object({
+          content: z.string().min(1, { message: 'Content is required.' }),
+        }),
+      ),
+      code: {
+        basic: `
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
     <div class="flex flex-col gap-1">
         <Editor name="content" editorStyle="height: 320px" />
@@ -39,7 +23,7 @@ export default {
     <Button type="submit" severity="secondary" label="Submit" />
 </Form>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
@@ -80,7 +64,7 @@ export default {
 <\/script>
 
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
@@ -115,16 +99,34 @@ const onFormSubmit = ({ valid }) => {
     }
 };
 <\/script>
-        `
-            }
-        };
-    },
-    methods: {
-        onFormSubmit({ valid }) {
-            if (valid) {
-                this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
-            }
-        }
+        `,
+      },
     }
-};
+  },
+  methods: {
+    onFormSubmit({ valid }) {
+      if (valid) {
+        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
+      }
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Editor integrates seamlessly with the <NuxtLink to="/forms">PrimeVue Forms</NuxtLink> library.</p>
+  </DocSectionText>
+  <div class="card">
+    <Form v-slot="$form" :resolver="resolver" :initial-values="initialValues" class="flex flex-col gap-4" @submit="onFormSubmit">
+      <div class="flex flex-col gap-1">
+        <Editor name="content" editor-style="height: 320px" />
+        <Message v-if="$form.content?.invalid" severity="error" size="small" variant="simple">
+          {{ $form.content.error?.message }}
+        </Message>
+      </div>
+      <Button type="submit" severity="secondary" label="Submit" />
+    </Form>
+  </div>
+  <DocSectionCode :code="code" :dependencies="{ zod: '3.23.8' }" />
+</template>

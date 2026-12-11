@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Strength meter is displayed as a popup while a value is being entered.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <Password v-model="value" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <Password v-model="value" />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <Password v-model="value" />
@@ -34,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <Password v-model="value" />
@@ -46,9 +36,19 @@ import { ref } from 'vue';
 
 const value = ref(null);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Strength meter is displayed as a popup while a value is being entered.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Password v-model="value" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

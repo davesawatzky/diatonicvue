@@ -7,13 +7,13 @@
  * @module accordionpanelstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum AccordionPanelClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-accordionpanel'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-accordionpanel',
 }
 
 export interface AccordionPanelStyle extends BaseStyle {}

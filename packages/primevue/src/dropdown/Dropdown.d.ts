@@ -7,9 +7,9 @@
  * @module dropdown
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
-import * as Select from 'primevue/select';
-import 'vue';
+import type { DefineComponent, EmitFn } from '@primevue/core'
+import type * as Select from 'primevue/select'
+import 'vue'
 
 /**
  * Custom passthrough(pt) option method.
@@ -64,23 +64,23 @@ export interface DropdownSlots extends Select.SelectSlots {}
  */
 export interface DropdownEmitsOptions {}
 
-export declare type DropdownEmits = EmitFn<DropdownEmitsOptions> & Select.SelectEmits;
+export declare type DropdownEmits = EmitFn<DropdownEmitsOptions> & Select.SelectEmits
 
 export interface DropdownMethods {
-    /**
-     * Shows the overlay.
-     * @param {boolean} [isFocus] - Decides whether to focus on the component. @defaultValue false.
-     *
-     * @memberof Dropdown
-     */
-    show: (isFocus?: boolean) => void;
-    /**
-     * Hides the overlay.
-     * @param {boolean} [isFocus] - Decides whether to focus on the component. @defaultValue false.
-     *
-     * @memberof Dropdown
-     */
-    hide: (isFocus?: boolean) => void;
+  /**
+   * Shows the overlay.
+   * @param {boolean} [isFocus] - Decides whether to focus on the component. @defaultValue false.
+   *
+   * @memberof Dropdown
+   */
+  show: (isFocus?: boolean) => void
+  /**
+   * Hides the overlay.
+   * @param {boolean} [isFocus] - Decides whether to focus on the component. @defaultValue false.
+   *
+   * @memberof Dropdown
+   */
+  hide: (isFocus?: boolean) => void
 }
 
 /**
@@ -97,12 +97,12 @@ export interface DropdownMethods {
  * @group Component
  *
  */
-declare const Dropdown: DefineComponent<DropdownProps, DropdownSlots, DropdownEmits, DropdownMethods>;
+declare const Dropdown: DefineComponent<DropdownProps, DropdownSlots, DropdownEmits, DropdownMethods>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        Dropdown: DefineComponent<DropdownProps, DropdownSlots, DropdownEmits, DropdownMethods>;
-    }
+  export interface GlobalComponents {
+    Dropdown: DefineComponent<DropdownProps, DropdownSlots, DropdownEmits, DropdownMethods>
+  }
 }
 
-export default Dropdown;
+export default Dropdown

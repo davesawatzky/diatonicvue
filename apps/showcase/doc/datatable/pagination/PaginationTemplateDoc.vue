@@ -1,46 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>
-            Paginator UI is customized using the <i>paginatorTemplate</i> property. Each element can also be customized further with your own UI to replace the default one, refer to the
-            <PrimeVueNuxtLink to="/paginator">Paginator</PrimeVueNuxtLink> component for more information about the advanced customization options.
-        </p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <DataTable
-                :value="customers"
-                paginator
-                :rows="5"
-                :rowsPerPageOptions="[5, 10, 20, 50]"
-                paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
-                currentPageReportTemplate="{first} to {last} of {totalRecords}"
-                tableStyle="min-width: 50rem"
-            >
-                <template #paginatorstart>
-                    <Button type="button" icon="pi pi-refresh" text />
-                </template>
-                <template #paginatorend>
-                    <Button type="button" icon="pi pi-download" text />
-                </template>
-                <Column field="name" header="Name" style="width: 25%"></Column>
-                <Column field="country.name" header="Country" style="width: 25%"></Column>
-                <Column field="company" header="Company" style="width: 25%"></Column>
-                <Column field="representative.name" header="Representative" style="width: 25%"></Column>
-            </DataTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['CustomerService']" />
-</template>
-
 <script>
-import { CustomerService } from '@/service/CustomerService';
+import { CustomerService } from '@/service/CustomerService'
 
 export default {
-    data() {
-        return {
-            customers: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      customers: null,
+      code: {
+        basic: `
 <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem"
         paginatorTemplate="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
         currentPageReportTemplate="{first} to {last} of {totalRecords}">
@@ -56,7 +22,7 @@ export default {
     <Column field="representative.name" header="Representative" style="width: 25%"></Column>
 </DataTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem"
@@ -91,7 +57,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem"
@@ -123,7 +89,7 @@ const customers = ref();
 
 <\/script>
 `,
-                data: `
+        data: `
                 {
     id: 1000,
     name: 'James Butt',
@@ -143,14 +109,50 @@ const customers = ref();
     balance: 70663
 },
 ...
-`
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            CustomerService.getCustomersMedium().then((data) => (this.customers = data));
-        }
+`,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      CustomerService.getCustomersMedium().then(data => (this.customers = data))
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Paginator UI is customized using the <i>paginatorTemplate</i> property. Each element can also be customized further with your own UI to replace the default one, refer to the
+      <PrimeVueNuxtLink to="/paginator">
+        Paginator
+      </PrimeVueNuxtLink> component for more information about the advanced customization options.
+    </p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable
+        :value="customers"
+        paginator
+        :rows="5"
+        :rows-per-page-options="[5, 10, 20, 50]"
+        paginator-template="RowsPerPageDropdown FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
+        current-page-report-template="{first} to {last} of {totalRecords}"
+        table-style="min-width: 50rem"
+      >
+        <template #paginatorstart>
+          <Button type="button" icon="pi pi-refresh" text />
+        </template>
+        <template #paginatorend>
+          <Button type="button" icon="pi pi-download" text />
+        </template>
+        <Column field="name" header="Name" style="width: 25%" />
+        <Column field="country.name" header="Country" style="width: 25%" />
+        <Column field="company" header="Company" style="width: 25%" />
+        <Column field="representative.name" header="Representative" style="width: 25%" />
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['CustomerService']" />
+</template>

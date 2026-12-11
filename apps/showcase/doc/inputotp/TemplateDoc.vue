@@ -1,31 +1,17 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Define a template with your own UI elements with bindings to the provided events and attributes to replace the default design.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <InputOtp v-model="value">
-            <template #default="{ attrs, events }">
-                <input type="text" v-bind="attrs" v-on="events" class="custom-otp-input" />
-            </template>
-        </InputOtp>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <InputOtp v-model="value">
     <template #default="{ attrs, events }">
         <input type="text" v-bind="attrs" v-on="events" class="custom-otp-input" />
     </template>
 </InputOtp>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <InputOtp v-model="value">
@@ -64,7 +50,7 @@ export default {
 }
 <\/style>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <InputOtp v-model="value">
@@ -98,12 +84,26 @@ const value = ref(null);
     border-bottom-color: var(--p-primary-color);
 }
 <\/style>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Define a template with your own UI elements with bindings to the provided events and attributes to replace the default design.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <InputOtp v-model="value">
+      <template #default="{ attrs, events }">
+        <input type="text" v-bind="attrs" class="custom-otp-input" v-on="events">
+      </template>
+    </InputOtp>
+  </div>
+  <DocSectionCode :code="code" />
+</template>
 
 <style scoped>
 .custom-otp-input {

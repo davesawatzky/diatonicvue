@@ -7,17 +7,17 @@
  * @module dynamicdialog
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
+import type { DefineComponent, EmitFn } from '@primevue/core'
 
 /**
  * Defines valid properties in DynamicDialog component.
  */
 export interface DynamicDialogProps {
-    /**
-     * When enabled, it removes component related styles in the core.
-     * @defaultValue false
-     */
-    unstyled?: boolean;
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
 
 /**
@@ -30,7 +30,7 @@ export interface DynamicDialogSlots {}
  */
 export interface DynamicDialogEmitsOptions {}
 
-export declare type DynamicDialogEmits = EmitFn<DynamicDialogEmitsOptions>;
+export declare type DynamicDialogEmits = EmitFn<DynamicDialogEmitsOptions>
 
 /**
  * **PrimeVue - DynamicDialog**
@@ -44,12 +44,12 @@ export declare type DynamicDialogEmits = EmitFn<DynamicDialogEmitsOptions>;
  * @group Component
  *
  */
-declare const DynamicDialog: DefineComponent<DynamicDialogProps, DynamicDialogSlots, DynamicDialogEmits>;
+declare const DynamicDialog: DefineComponent<DynamicDialogProps, DynamicDialogSlots, DynamicDialogEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        DynamicDialog: DefineComponent<DynamicDialogProps, DynamicDialogSlots, DynamicDialogEmits>;
-    }
+  export interface GlobalComponents {
+    DynamicDialog: DefineComponent<DynamicDialogProps, DynamicDialogSlots, DynamicDialogEmits>
+  }
 }
 
-export default DynamicDialog;
+export default DynamicDialog

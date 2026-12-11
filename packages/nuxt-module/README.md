@@ -22,7 +22,7 @@ npx nuxi@latest module add primevue
 
 ```js
 {
-    modules: ['@primevue/nuxt-module'];
+  modules: ['@primevue/nuxt-module']
 }
 ```
 

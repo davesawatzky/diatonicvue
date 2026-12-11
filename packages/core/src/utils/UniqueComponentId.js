@@ -1,4 +1,4 @@
-import { uuid } from '@primeuix/utils/uuid';
+import { uuid } from '@primeuix/utils/uuid'
 
 /**
  * @deprecated since v4.3.0. Use `uuid` from @primeuix/utils instead.
@@ -6,5 +6,5 @@ import { uuid } from '@primeuix/utils/uuid';
  * @return {string}
  */
 export default function (prefix = 'pv_id_') {
-    return uuid(prefix);
+  return uuid(prefix)
 }

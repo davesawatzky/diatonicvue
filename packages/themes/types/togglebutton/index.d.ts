@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/togglebutton';
+export * from '@primeuix/themes/types/togglebutton'

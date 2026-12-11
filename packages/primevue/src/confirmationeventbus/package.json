@@ -1,4 +1,4 @@
 {
-    "main": "./ConfirmationEventBus.js",
-    "module": "./ConfirmationEventBus.js"
+  "main": "./ConfirmationEventBus.js",
+  "module": "./ConfirmationEventBus.js"
 }

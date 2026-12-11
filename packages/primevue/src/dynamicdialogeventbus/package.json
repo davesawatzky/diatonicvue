@@ -1,4 +1,4 @@
 {
-    "main": "./DynamicDialogEventBus.js",
-    "module": "./DynamicDialogEventBus.js"
+  "main": "./DynamicDialogEventBus.js",
+  "module": "./DynamicDialogEventBus.js"
 }

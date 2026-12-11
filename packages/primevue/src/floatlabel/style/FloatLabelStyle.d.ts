@@ -7,13 +7,13 @@
  * @module floatlabelstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum FloatLabelClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-floatlabel'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-floatlabel',
 }
 
 export interface FloatLabelStyle extends BaseStyle {}

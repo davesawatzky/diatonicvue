@@ -1,11 +1,11 @@
 {
-    "main": "./EyeIcon.vue",
-    "module": "./EyeIcon.vue",
-    "types": "./EyeIcon.d.ts",
-    "browser": {
-        "./sfc": "./EyeIcon.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./EyeIcon.vue",
+  "module": "./EyeIcon.vue",
+  "types": "./EyeIcon.d.ts",
+  "browser": {
+    "./sfc": "./EyeIcon.vue"
+  }
 }

@@ -7,58 +7,58 @@
  * @module splitbutton
  *
  */
-import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core';
-import type { ComponentHooks } from '@primevue/core/basecomponent';
-import type { ButtonPassThroughOptions } from 'primevue/button';
-import type { MenuItem } from 'primevue/menuitem';
-import type { PassThroughOptions } from 'primevue/passthrough';
-import type { TieredMenuPassThroughOptions, TieredMenuRouterBindProps } from 'primevue/tieredmenu';
-import { ButtonHTMLAttributes, VNode } from 'vue';
+import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
+import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { ButtonPassThroughOptions } from 'primevue/button'
+import type { MenuItem } from 'primevue/menuitem'
+import type { PassThroughOptions } from 'primevue/passthrough'
+import type { TieredMenuPassThroughOptions, TieredMenuRouterBindProps } from 'primevue/tieredmenu'
+import type { ButtonHTMLAttributes, VNode } from 'vue'
 
-export declare type SplitButtonPassThroughOptionType = SplitButtonPassThroughAttributes | ((options: SplitButtonPassThroughMethodOptions) => SplitButtonPassThroughAttributes | string) | string | null | undefined;
+export declare type SplitButtonPassThroughOptionType = SplitButtonPassThroughAttributes | ((options: SplitButtonPassThroughMethodOptions) => SplitButtonPassThroughAttributes | string) | string | null | undefined
 
 /**
  * Custom passthrough(pt) option method.
  */
 export interface SplitButtonPassThroughMethodOptions {
-    /**
-     * Defines instance.
-     */
-    instance: any;
-    /**
-     * Defines valid properties.
-     */
-    props: SplitButtonProps;
-    /**
-     * Defines current inline state.
-     */
-    state: SplitButtonState;
-    /**
-     * Defines valid attributes.
-     */
-    attrs: any;
-    /**
-     * Defines parent options.
-     */
-    parent: any;
-    /**
-     * Defines passthrough(pt) options in global config.
-     */
-    global: object | undefined;
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: SplitButtonProps
+  /**
+   * Defines current inline state.
+   */
+  state: SplitButtonState
+  /**
+   * Defines valid attributes.
+   */
+  attrs: any
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
 }
 
 /**
  * Custom shared passthrough(pt) option method.
  */
 export interface SplitButtonSharedPassThroughMethodOptions {
-    /**
-     * Defines valid properties.
-     */
-    props: SplitButtonProps;
-    /**
-     * Defines current inline state.
-     */
-    state: SplitButtonState;
+  /**
+   * Defines valid properties.
+   */
+  props: SplitButtonProps
+  /**
+   * Defines current inline state.
+   */
+  state: SplitButtonState
 }
 
 /**
@@ -66,263 +66,263 @@ export interface SplitButtonSharedPassThroughMethodOptions {
  * @see {@link SplitButtonProps.pt}
  */
 export interface SplitButtonPassThroughOptions {
-    /**
-     * Used to pass attributes to the root's DOM element.
-     */
-    root?: SplitButtonPassThroughOptionType;
-    /**
-     * Used to pass attributes to the Button component.
-     * @see {@link ButtonPassThroughOptions}
-     */
-    pcButton?: ButtonPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>;
-    /**
-     * Used to pass attributes to the Button component.
-     * @see {@link ButtonPassThroughOptions}
-     */
-    pcDropdown?: ButtonPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>;
-    /**
-     * Used to pass attributes to the TieredMenu component.
-     * @see {@link TieredMenuPassThroughOptions}
-     */
-    pcMenu?: TieredMenuPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>;
-    /**
-     * Used to manage all lifecycle hooks.
-     * @see {@link BaseComponent.ComponentHooks}
-     */
-    hooks?: ComponentHooks;
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: SplitButtonPassThroughOptionType
+  /**
+   * Used to pass attributes to the Button component.
+   * @see {@link ButtonPassThroughOptions}
+   */
+  pcButton?: ButtonPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>
+  /**
+   * Used to pass attributes to the Button component.
+   * @see {@link ButtonPassThroughOptions}
+   */
+  pcDropdown?: ButtonPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>
+  /**
+   * Used to pass attributes to the TieredMenu component.
+   * @see {@link TieredMenuPassThroughOptions}
+   */
+  pcMenu?: TieredMenuPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
 }
 
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SplitButtonPassThroughAttributes {
-    [key: string]: any;
+  [key: string]: any
 }
 
 /**
  * Defines current inline state in SplitButton component.
  */
 export interface SplitButtonState {
-    /**
-     * Current expanded state as a boolean.
-     * @defaultValue false
-     */
-    isExpanded: boolean;
+  /**
+   * Current expanded state as a boolean.
+   * @defaultValue false
+   */
+  isExpanded: boolean
 }
 
 /**
  * Defines valid properties in SplitButton component.
  */
 export interface SplitButtonProps {
-    /**
-     * Text of the button.
-     */
-    label?: string | undefined;
-    /**
-     * Name of the icon.
-     */
-    icon?: string | undefined;
-    /**
-     * MenuModel instance to define the overlay items.
-     */
-    model?: MenuItem[] | undefined;
-    /**
-     * Whether to automatically manage layering.
-     * @defaultValue true
-     */
-    autoZIndex?: boolean | undefined;
-    /**
-     * Base zIndex value to use in layering.
-     * @defaultValue 0
-     */
-    baseZIndex?: number | undefined;
-    /**
-     * A valid query selector or an HTMLElement to specify where the overlay gets attached.
-     * Special keywords are 'body' for document body and 'self' for the element itself.
-     * @defaultValue body
-     */
-    appendTo?: HintedString<'body' | 'self'> | undefined | HTMLElement;
-    /**
-     * When present, it specifies that the element should be disabled.
-     * @defaultValue false
-     */
-    disabled?: boolean | undefined;
-    /**
-     * Spans 100% width of the container when enabled.
-     * @defaultValue null
-     */
-    fluid?: boolean | undefined;
-    /**
-     * Style class of the component.
-     */
-    class?: any | undefined;
-    /**
-     * Inline style of the component.
-     */
-    style?: any | undefined;
-    /**
-     * Used to pass all properties of the HTMLButtonElement to the default button.
-     */
-    buttonProps?: ButtonHTMLAttributes | undefined;
-    /**
-     * Used to pass all properties of the HTMLButtonElement to the menu button.
-     */
-    menuButtonProps?: ButtonHTMLAttributes | undefined;
-    /**
-     * Name of the menu button icon.
-     */
-    menuButtonIcon?: string | undefined;
-    /**
-     * Name of the menu button icon.
-     */
-    dropdownIcon?: string | undefined;
-    /**
-     * Defines the style of the button.
-     */
-    severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined;
-    /**
-     * Add a shadow to indicate elevation.
-     * @defaultValue false
-     */
-    raised?: boolean | undefined;
-    /**
-     * Add a circular border radius to the button.
-     * @defaultValue false
-     */
-    rounded?: boolean | undefined;
-    /**
-     * Add a textual class to the button without a background initially.
-     * @defaultValue false
-     */
-    text?: boolean | undefined;
-    /**
-     * Add a border class without a background initially.
-     * @defaultValue false
-     */
-    outlined?: boolean | undefined;
-    /**
-     * Defines the size of the button.
-     */
-    size?: HintedString<'small' | 'large'> | undefined;
-    /**
-     * Add a plain textual class to the button without a background initially.
-     * @defaultValue false
-     */
-    plain?: boolean | undefined;
-    /**
-     * It generates scoped CSS variables using design tokens for the component.
-     */
-    dt?: DesignToken<any>;
-    /**
-     * Used to pass attributes to DOM elements inside the component.
-     * @type {SplitButtonPassThroughOptions}
-     */
-    pt?: PassThrough<SplitButtonPassThroughOptions>;
-    /**
-     * Used to configure passthrough(pt) options of the component.
-     * @type {PassThroughOptions}
-     */
-    ptOptions?: PassThroughOptions;
-    /**
-     * When enabled, it removes component related styles in the core.
-     * @defaultValue false
-     */
-    unstyled?: boolean;
+  /**
+   * Text of the button.
+   */
+  label?: string | undefined
+  /**
+   * Name of the icon.
+   */
+  icon?: string | undefined
+  /**
+   * MenuModel instance to define the overlay items.
+   */
+  model?: MenuItem[] | undefined
+  /**
+   * Whether to automatically manage layering.
+   * @defaultValue true
+   */
+  autoZIndex?: boolean | undefined
+  /**
+   * Base zIndex value to use in layering.
+   * @defaultValue 0
+   */
+  baseZIndex?: number | undefined
+  /**
+   * A valid query selector or an HTMLElement to specify where the overlay gets attached.
+   * Special keywords are 'body' for document body and 'self' for the element itself.
+   * @defaultValue body
+   */
+  appendTo?: HintedString<'body' | 'self'> | undefined | HTMLElement
+  /**
+   * When present, it specifies that the element should be disabled.
+   * @defaultValue false
+   */
+  disabled?: boolean | undefined
+  /**
+   * Spans 100% width of the container when enabled.
+   * @defaultValue null
+   */
+  fluid?: boolean | undefined
+  /**
+   * Style class of the component.
+   */
+  class?: any | undefined
+  /**
+   * Inline style of the component.
+   */
+  style?: any | undefined
+  /**
+   * Used to pass all properties of the HTMLButtonElement to the default button.
+   */
+  buttonProps?: ButtonHTMLAttributes | undefined
+  /**
+   * Used to pass all properties of the HTMLButtonElement to the menu button.
+   */
+  menuButtonProps?: ButtonHTMLAttributes | undefined
+  /**
+   * Name of the menu button icon.
+   */
+  menuButtonIcon?: string | undefined
+  /**
+   * Name of the menu button icon.
+   */
+  dropdownIcon?: string | undefined
+  /**
+   * Defines the style of the button.
+   */
+  severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined
+  /**
+   * Add a shadow to indicate elevation.
+   * @defaultValue false
+   */
+  raised?: boolean | undefined
+  /**
+   * Add a circular border radius to the button.
+   * @defaultValue false
+   */
+  rounded?: boolean | undefined
+  /**
+   * Add a textual class to the button without a background initially.
+   * @defaultValue false
+   */
+  text?: boolean | undefined
+  /**
+   * Add a border class without a background initially.
+   * @defaultValue false
+   */
+  outlined?: boolean | undefined
+  /**
+   * Defines the size of the button.
+   */
+  size?: HintedString<'small' | 'large'> | undefined
+  /**
+   * Add a plain textual class to the button without a background initially.
+   * @defaultValue false
+   */
+  plain?: boolean | undefined
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {SplitButtonPassThroughOptions}
+   */
+  pt?: PassThrough<SplitButtonPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
 
 /**
  * Defines valid slots in SplitButton component.
  */
 export interface SplitButtonSlots {
+  /**
+   * Button part of the content can easily be customized with the default slot instead of using the built-in modes.
+   */
+  default: () => VNode[]
+  /**
+   * Command button part of the content can easily be customized with the button content slot.
+   */
+  buttoncontent: () => VNode[]
+  /**
+   * Custom button icon template.
+   * @param {object} scope - icon slot's params.
+   */
+  icon: (scope: {
     /**
-     * Button part of the content can easily be customized with the default slot instead of using the built-in modes.
+     * Style class of the icon.
      */
-    default(): VNode[];
+    class: string
+  }) => VNode[]
+  /**
+   * @deprecated since v4.0. Use dropdownicon slot instead.
+   * Custom menu button icon template.
+   * @param {object} scope - menubuttonicon slot's params.
+   */
+  menubuttonicon: (scope: {
     /**
-     * Command button part of the content can easily be customized with the button content slot.
+     * Style class of the icon.
      */
-    buttoncontent(): VNode[];
+    class: string
+  }) => VNode[]
+  /**
+   * Custom menu button icon template.
+   * @param {object} scope - menubuttonicon slot's params.
+   */
+  dropdownicon: (scope: {
     /**
-     * Custom button icon template.
-     * @param {Object} scope - icon slot's params.
+     * Style class of the icon.
      */
-    icon(scope: {
-        /**
-         * Style class of the icon.
-         */
-        class: string;
-    }): VNode[];
+    class: string
+  }) => VNode[]
+  /**
+   * Custom menu item icon template.
+   * @param {object} scope - menuitemicon slot's params.
+   */
+  menuitemicon: (scope: {
     /**
-     * @deprecated since v4.0. Use dropdownicon slot instead.
-     * Custom menu button icon template.
-     * @param {Object} scope - menubuttonicon slot's params.
+     * Menuitem instance
      */
-    menubuttonicon(scope: {
-        /**
-         * Style class of the icon.
-         */
-        class: string;
-    }): VNode[];
+    item: MenuItem
     /**
-     * Custom menu button icon template.
-     * @param {Object} scope - menubuttonicon slot's params.
+     * Style class of the item icon element.
      */
-    dropdownicon(scope: {
-        /**
-         * Style class of the icon.
-         */
-        class: string;
-    }): VNode[];
+    class: any
+  }) => VNode[]
+  /**
+   * Custom content for each menu item.
+   * @param {object} scope - item slot's params.
+   */
+  item: (scope: {
     /**
-     * Custom menu item icon template.
-     * @param {Object} scope - menuitemicon slot's params.
+     * Menuitem instance
      */
-    menuitemicon(scope: {
-        /**
-         * Menuitem instance
-         */
-        item: MenuItem;
-        /**
-         * Style class of the item icon element.
-         */
-        class: any;
-    }): VNode[];
+    item: MenuItem
     /**
-     * Custom content for each menu item.
-     * @param {Object} scope - item slot's params.
+     * Label property of the menuitem
      */
-    item(scope: {
-        /**
-         * Menuitem instance
-         */
-        item: MenuItem;
-        /**
-         * Label property of the menuitem
-         */
-        label: string | ((...args: any) => string) | undefined;
-        /**
-         * Binding properties of the menuitem
-         */
-        props: TieredMenuRouterBindProps;
-        /**
-         * Whether or not there is a submenu
-         */
-        hasSubmenu: boolean;
-    }): VNode[];
+    label: string | ((...args: any) => string) | undefined
+    /**
+     * Binding properties of the menuitem
+     */
+    props: TieredMenuRouterBindProps
+    /**
+     * Whether or not there is a submenu
+     */
+    hasSubmenu: boolean
+  }) => VNode[]
 }
 
 /**
  * Defines valid emits in SplitButton component.
  */
 export interface SplitButtonEmitsOptions {
-    /**
-     * Callback to invoke when main button is clicked.
-     * @param {Event} event - Browser event.
-     */
-    click(event: Event): void;
+  /**
+   * Callback to invoke when main button is clicked.
+   * @param {Event} event - Browser event.
+   */
+  click: (event: Event) => void
 }
 
-export declare type SplitButtonEmits = EmitFn<SplitButtonEmitsOptions>;
+export declare type SplitButtonEmits = EmitFn<SplitButtonEmitsOptions>
 
 /**
  * **PrimeVue - SplitButton**
@@ -336,12 +336,12 @@ export declare type SplitButtonEmits = EmitFn<SplitButtonEmitsOptions>;
  * @group Component
  *
  */
-declare const SplitButton: DefineComponent<SplitButtonProps, SplitButtonSlots, SplitButtonEmits>;
+declare const SplitButton: DefineComponent<SplitButtonProps, SplitButtonSlots, SplitButtonEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        SplitButton: DefineComponent<SplitButtonProps, SplitButtonSlots, SplitButtonEmits>;
-    }
+  export interface GlobalComponents {
+    SplitButton: DefineComponent<SplitButtonProps, SplitButtonSlots, SplitButtonEmits>
+  }
 }
 
-export default SplitButton;
+export default SplitButton

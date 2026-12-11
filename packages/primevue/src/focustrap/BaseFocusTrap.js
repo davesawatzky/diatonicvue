@@ -1,8 +1,8 @@
-import BaseDirective from '@primevue/core/basedirective';
-import FocusTrapStyle from 'primevue/focustrap/style';
+import BaseDirective from '@primevue/core/basedirective'
+import FocusTrapStyle from 'primevue/focustrap/style'
 
 const BaseFocusTrap = BaseDirective.extend({
-    style: FocusTrapStyle
-});
+  style: FocusTrapStyle,
+})
 
-export default BaseFocusTrap;
+export default BaseFocusTrap

@@ -1,23 +1,11 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>SelectButton provides <i>small</i> and <i>large</i> sizes as alternatives to the base.</p>
-    </DocSectionText>
-    <div class="card flex flex-col items-center gap-4">
-        <SelectButton v-model="value1" :options="options" size="small" />
-        <SelectButton v-model="value2" :options="options" />
-        <SelectButton v-model="value3" :options="options" size="large" />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script setup lang="ts">
-import SelectButton from '@/volt/SelectButton.vue';
-import { ref } from 'vue';
+import { ref } from 'vue'
+import SelectButton from '@/volt/SelectButton.vue'
 
-const value1 = ref(null);
-const value2 = ref('Beginner');
-const value3 = ref('Expert');
-const options = ref(['Beginner', 'Expert']);
+const value1 = ref(null)
+const value2 = ref('Beginner')
+const value3 = ref('Expert')
+const options = ref(['Beginner', 'Expert'])
 
 const code = ref(`
 <template>
@@ -37,5 +25,17 @@ const value2 = ref('Beginner');
 const value3 = ref('Expert');
 const options = ref(['Beginner', 'Expert']);
 <\/script>
-`);
+`)
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>SelectButton provides <i>small</i> and <i>large</i> sizes as alternatives to the base.</p>
+  </DocSectionText>
+  <div class="card flex flex-col items-center gap-4">
+    <SelectButton v-model="value1" :options="options" size="small" />
+    <SelectButton v-model="value2" :options="options" />
+    <SelectButton v-model="value3" :options="options" size="large" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

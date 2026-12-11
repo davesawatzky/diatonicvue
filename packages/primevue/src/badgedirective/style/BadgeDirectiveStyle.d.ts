@@ -7,10 +7,10 @@
  * @module badgedirectivestyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum BadgeDirectiveClasses {
-    root = 'p-badge'
+  root = 'p-badge',
 }
 
 export interface BadgeDirectiveStyle extends BaseStyle {}

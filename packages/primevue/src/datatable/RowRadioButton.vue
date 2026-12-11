@@ -1,59 +1,61 @@
-<template>
-    <RadioButton :modelValue="checked" :binary="true" :disabled="$attrs.disabled" :name="name" @change="onChange" :unstyled="unstyled" :pt="getColumnPT('pcRowRadiobutton')" />
-</template>
-
 <script>
-import BaseComponent from '@primevue/core/basecomponent';
-import RadioButton from 'primevue/radiobutton';
-import { mergeProps } from 'vue';
+import BaseComponent from '@primevue/core/basecomponent'
+import RadioButton from 'primevue/radiobutton'
+import { mergeProps } from 'vue'
 
 export default {
-    name: 'RowRadioButton',
-    hostName: 'DataTable',
-    extends: BaseComponent,
-    emits: ['change'],
-    props: {
-        value: null,
-        checked: null,
-        name: null,
-        column: null,
-        index: {
-            type: Number,
-            default: null
-        }
+  name: 'RowRadioButton',
+  hostName: 'DataTable',
+  components: {
+    RadioButton,
+  },
+  extends: BaseComponent,
+  props: {
+    value: null,
+    checked: null,
+    name: null,
+    column: null,
+    index: {
+      type: Number,
+      default: null,
     },
-    methods: {
-        getColumnPT(key) {
-            const columnMetaData = {
-                props: this.column.props,
-                parent: {
-                    instance: this,
-                    props: this.$props,
-                    state: this.$data
-                },
-                context: {
-                    index: this.index,
-                    checked: this.checked,
-                    disabled: this.$attrs.disabled
-                }
-            };
+  },
+  emits: ['change'],
+  methods: {
+    getColumnPT(key) {
+      const columnMetaData = {
+        props: this.column.props,
+        parent: {
+          instance: this,
+          props: this.$props,
+          state: this.$data,
+        },
+        context: {
+          index: this.index,
+          checked: this.checked,
+          disabled: this.$attrs.disabled,
+        },
+      }
 
-            return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData));
-        },
-        getColumnProp() {
-            return this.column.props && this.column.props.pt ? this.column.props.pt : undefined; //@todo:
-        },
-        onChange(event) {
-            if (!this.$attrs.disabled) {
-                this.$emit('change', {
-                    originalEvent: event,
-                    data: this.value
-                });
-            }
-        }
+      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData))
     },
-    components: {
-        RadioButton
-    }
-};
+    getColumnProp() {
+      return this.column.props && this.column.props.pt
+        ? this.column.props.pt
+        : undefined // @todo:
+    },
+    onChange(event) {
+      if (!this.$attrs.disabled) {
+        this.$emit('change', {
+          originalEvent: event,
+          data: this.value,
+        })
+      }
+    },
+  },
+}
 </script>
+
+<template>
+  <RadioButton :model-value="checked" :binary="true" :disabled="$attrs.disabled" :name="name" :unstyled="unstyled" :pt="getColumnPT('pcRowRadiobutton')" @change="onChange" />
+</template>

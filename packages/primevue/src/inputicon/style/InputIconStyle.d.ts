@@ -7,13 +7,13 @@
  * @module inputiconstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum InputIconClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-inputicon'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-inputicon',
 }
 
 export interface InputIconStyle extends BaseStyle {}

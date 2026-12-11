@@ -7,13 +7,13 @@
  * @module chartstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum ChartClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-chart'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-chart',
 }
 
 export interface ChartStyle extends BaseStyle {}

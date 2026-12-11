@@ -1,49 +1,42 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Raised buttons display a shadow to indicate elevation.</p>
-    </DocSectionText>
-    <div class="card flex justify-center flex-wrap gap-4">
-        <SplitButton label="Save" :model="items" @click="save" raised></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="secondary"></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="success"></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="info"></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="warn"></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="help"></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="danger"></SplitButton>
-        <SplitButton label="Save" :model="items" @click="save" raised severity="contrast"></SplitButton>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            items: [
-                {
-                    label: 'Update',
-                    command: () => {
-                        this.$toast.add({ severity: 'success', summary: 'Updated', detail: 'Data Updated', life: 3000 });
-                    }
-                },
-                {
-                    label: 'Delete',
-                    command: () => {
-                        this.$toast.add({ severity: 'warn', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
-                    }
-                },
-                {
-                    separator: true
-                },
-                {
-                    label: 'Quit',
-                    command: () => {
-                        window.location.href = 'https://vuejs.org/';
-                    }
-                }
-            ],
-            code: {
-                basic: `
+  data() {
+    return {
+      items: [
+        {
+          label: 'Update',
+          command: () => {
+            this.$toast.add({
+              severity: 'success',
+              summary: 'Updated',
+              detail: 'Data Updated',
+              life: 3000,
+            })
+          },
+        },
+        {
+          label: 'Delete',
+          command: () => {
+            this.$toast.add({
+              severity: 'warn',
+              summary: 'Delete',
+              detail: 'Data Deleted',
+              life: 3000,
+            })
+          },
+        },
+        {
+          separator: true,
+        },
+        {
+          label: 'Quit',
+          command: () => {
+            window.location.href = 'https://vuejs.org/'
+          },
+        },
+      ],
+      code: {
+        basic: `
 <SplitButton label="Save" :model="items" @click="save" raised></SplitButton>
 <SplitButton label="Save" :model="items" @click="save" raised severity="secondary"></SplitButton>
 <SplitButton label="Save" :model="items" @click="save" raised severity="success"></SplitButton>
@@ -53,7 +46,7 @@ export default {
 <SplitButton label="Save" :model="items" @click="save" raised severity="danger"></SplitButton>
 <SplitButton label="Save" :model="items" @click="save" raised severity="contrast"></SplitButton>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Toast />
@@ -105,7 +98,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Toast />
@@ -152,14 +145,36 @@ const save = () => {
     toast.add({ severity: 'success', summary: 'Success', detail: 'Data Saved', life: 3000 });
 };
 <\/script>
-`
-            }
-        };
-    },
-    methods: {
-        save() {
-            this.$toast.add({ severity: 'success', summary: 'Success', detail: 'Data Saved', life: 3000 });
-        }
+`,
+      },
     }
-};
+  },
+  methods: {
+    save() {
+      this.$toast.add({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'Data Saved',
+        life: 3000,
+      })
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Raised buttons display a shadow to indicate elevation.</p>
+  </DocSectionText>
+  <div class="card flex justify-center flex-wrap gap-4">
+    <SplitButton label="Save" :model="items" raised @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="secondary" @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="success" @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="info" @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="warn" @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="help" @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="danger" @click="save" />
+    <SplitButton label="Save" :model="items" raised severity="contrast" @click="save" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

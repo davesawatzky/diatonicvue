@@ -1,22 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>ProgressBar is used with the <i>value</i> property.</p>
-    </DocSectionText>
-    <div class="card">
-        <ProgressBar :value="50"></ProgressBar>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <ProgressBar :value="50"></ProgressBar>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <ProgressBar :value="50"></ProgressBar>
@@ -27,7 +17,7 @@ export default {
 
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <ProgressBar :value="50"></ProgressBar>
@@ -37,9 +27,19 @@ export default {
 <script setup>
 
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>ProgressBar is used with the <i>value</i> property.</p>
+  </DocSectionText>
+  <div class="card">
+    <ProgressBar :value="50" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

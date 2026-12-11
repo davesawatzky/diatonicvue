@@ -1,11 +1,11 @@
 {
-    "main": "./SortAmountUpAltIcon.vue",
-    "module": "./SortAmountUpAltIcon.vue",
-    "types": "./SortAmountUpAltIcon.d.ts",
-    "browser": {
-        "./sfc": "./SortAmountUpAltIcon.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./SortAmountUpAltIcon.vue",
+  "module": "./SortAmountUpAltIcon.vue",
+  "types": "./SortAmountUpAltIcon.d.ts",
+  "browser": {
+    "./sfc": "./SortAmountUpAltIcon.vue"
+  }
 }

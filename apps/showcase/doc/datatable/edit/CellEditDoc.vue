@@ -1,56 +1,18 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Cell editing is enabled by setting <i>editMode</i> as <i>cell</i>, defining input elements with <i>editor</i> templating of a Column and implementing <i>cell-edit-complete</i> to update the state.</p>
-    </DocSectionText>
-    <DeferredDemo @load="loadDemoData">
-        <div class="card">
-            <DataTable
-                :value="products"
-                editMode="cell"
-                @cell-edit-complete="onCellEditComplete"
-                :pt="{
-                    table: { style: 'min-width: 50rem' },
-                    column: {
-                        bodycell: ({ state }) => ({
-                            class: [{ '!py-0': state['d_editing'] }]
-                        })
-                    }
-                }"
-            >
-                <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header" style="width: 25%">
-                    <template #body="{ data, field }">
-                        {{ field === 'price' ? formatCurrency(data[field]) : data[field] }}
-                    </template>
-                    <template #editor="{ data, field }">
-                        <template v-if="field !== 'price'">
-                            <InputText v-model="data[field]" autofocus fluid />
-                        </template>
-                        <template v-else>
-                            <InputNumber v-model="data[field]" mode="currency" currency="USD" locale="en-US" autofocus fluid />
-                        </template>
-                    </template>
-                </Column>
-            </DataTable>
-        </div>
-    </DeferredDemo>
-    <DocSectionCode :code="code" :service="['ProductService']" :dependencies="{ sass: '1.45.0', 'sass-loader': '8.0.2' }" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            columns: [
-                { field: 'code', header: 'Code' },
-                { field: 'name', header: 'Name' },
-                { field: 'quantity', header: 'Quantity' },
-                { field: 'price', header: 'Price' }
-            ],
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      columns: [
+        { field: 'code', header: 'Code' },
+        { field: 'name', header: 'Name' },
+        { field: 'quantity', header: 'Quantity' },
+        { field: 'price', header: 'Price' },
+      ],
+      code: {
+        basic: `
 <DataTable :value="products" editMode="cell" @cell-edit-complete="onCellEditComplete"
     :pt="{
         table: { style: 'min-width: 50rem' },
@@ -76,7 +38,7 @@ export default {
     </Column>
 </DataTable>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <DataTable :value="products" editMode="cell" @cell-edit-complete="onCellEditComplete"
@@ -162,7 +124,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <DataTable :value="products" editMode="cell" @cell-edit-complete="onCellEditComplete"
@@ -244,7 +206,7 @@ const formatCurrency = (value) => {
 
 <\/script>
 `,
-                data: `
+        data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -258,47 +220,87 @@ const formatCurrency = (value) => {
     rating: 5
 },
 ...
-        `
-            }
-        };
-    },
-    methods: {
-        loadDemoData() {
-            ProductService.getProductsMini().then((data) => (this.products = data));
-        },
-        onCellEditComplete(event) {
-            let { data, newValue, field } = event;
-
-            switch (field) {
-                case 'quantity':
-                case 'price':
-                    if (this.isPositiveInteger(newValue)) data[field] = newValue;
-                    else event.preventDefault();
-                    break;
-
-                default:
-                    if (newValue.trim().length > 0) data[field] = newValue;
-                    else event.preventDefault();
-                    break;
-            }
-        },
-        isPositiveInteger(val) {
-            let str = String(val);
-
-            str = str.trim();
-
-            if (!str) {
-                return false;
-            }
-
-            str = str.replace(/^0+/, '') || '0';
-            var n = Math.floor(Number(str));
-
-            return n !== Infinity && String(n) === str && n >= 0;
-        },
-        formatCurrency(value) {
-            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
-        }
+        `,
+      },
     }
-};
+  },
+  methods: {
+    loadDemoData() {
+      ProductService.getProductsMini().then(data => (this.products = data))
+    },
+    onCellEditComplete(event) {
+      const { data, newValue, field } = event
+
+      switch (field) {
+        case 'quantity':
+        case 'price':
+          if (this.isPositiveInteger(newValue))
+            data[field] = newValue
+          else event.preventDefault()
+          break
+
+        default:
+          if (newValue.trim().length > 0)
+            data[field] = newValue
+          else event.preventDefault()
+          break
+      }
+    },
+    isPositiveInteger(val) {
+      let str = String(val)
+
+      str = str.trim()
+
+      if (!str) {
+        return false
+      }
+
+      str = str.replace(/^0+/, '') || '0'
+      const n = Math.floor(Number(str))
+
+      return n !== Infinity && String(n) === str && n >= 0
+    },
+    formatCurrency(value) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+    },
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Cell editing is enabled by setting <i>editMode</i> as <i>cell</i>, defining input elements with <i>editor</i> templating of a Column and implementing <i>cell-edit-complete</i> to update the state.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable
+        :value="products"
+        edit-mode="cell"
+        :pt="{
+          table: { style: 'min-width: 50rem' },
+          column: {
+            bodycell: ({ state }) => ({
+              class: [{ '!py-0': state.d_editing }],
+            }),
+          },
+        }"
+        @cell-edit-complete="onCellEditComplete"
+      >
+        <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header" style="width: 25%">
+          <template #body="{ data, field }">
+            {{ field === 'price' ? formatCurrency(data[field]) : data[field] }}
+          </template>
+          <template #editor="{ data, field }">
+            <template v-if="field !== 'price'">
+              <InputText v-model="data[field]" autofocus fluid />
+            </template>
+            <template v-else>
+              <InputNumber v-model="data[field]" mode="currency" currency="USD" locale="en-US" autofocus fluid />
+            </template>
+          </template>
+        </Column>
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['ProductService']" :dependencies="{ 'sass': '1.45.0', 'sass-loader': '8.0.2' }" />
+</template>

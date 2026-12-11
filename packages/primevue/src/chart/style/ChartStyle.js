@@ -1,15 +1,15 @@
-import BaseStyle from '@primevue/core/base/style';
+import BaseStyle from '@primevue/core/base/style'
 
 const inlineStyles = {
-    root: { position: 'relative' }
-};
+  root: { position: 'relative' },
+}
 
 const classes = {
-    root: 'p-chart'
-};
+  root: 'p-chart',
+}
 
 export default BaseStyle.extend({
-    name: 'chart',
-    classes,
-    inlineStyles
-});
+  name: 'chart',
+  classes,
+  inlineStyles,
+})

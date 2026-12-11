@@ -1,33 +1,19 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>PickList requires a multidimensional array as its value bound with the <i>v-model </i>directive and a template for its content that gets the <i>option</i> instance and the index via slotProps.</p>
-    </DocSectionText>
-    <div class="card">
-        <PickList v-model="products" dataKey="id" breakpoint="1400px">
-            <template #option="{ option }">
-                {{ option.name }}
-            </template>
-        </PickList>
-    </div>
-    <DocSectionCode :code="code" v-bind="$attrs" :service="['ProductService']" />
-</template>
-
 <script>
-import { ProductService } from '@/service/ProductService';
+import { ProductService } from '@/service/ProductService'
 
 export default {
-    data() {
-        return {
-            products: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      products: null,
+      code: {
+        basic: `
 <PickList v-model="products" dataKey="id" breakpoint="1400px">
     <template #option="{ option  }">
         {{ option.name }}
     </template>
 </PickList>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <PickList v-model="products" dataKey="id" breakpoint="1400px">
@@ -52,7 +38,7 @@ export default {
 };
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <PickList v-model="products" dataKey="id" breakpoint="1400px">
@@ -74,7 +60,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-                data: `
+        data: `
 /* ProductService */
 {
     id: '1000',
@@ -89,12 +75,26 @@ onMounted(() => {
     rating: 5
 },
 ...
-        `
-            }
-        };
-    },
-    mounted() {
-        ProductService.getProductsSmall().then((data) => (this.products = [data, []]));
+        `,
+      },
     }
-};
+  },
+  mounted() {
+    ProductService.getProductsSmall().then(data => (this.products = [data, []]))
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>PickList requires a multidimensional array as its value bound with the <i>v-model </i>directive and a template for its content that gets the <i>option</i> instance and the index via slotProps.</p>
+  </DocSectionText>
+  <div class="card">
+    <PickList v-model="products" data-key="id" breakpoint="1400px">
+      <template #option="{ option }">
+        {{ option.name }}
+      </template>
+    </PickList>
+  </div>
+  <DocSectionCode :code="code" v-bind="$attrs" :service="['ProductService']" />
+</template>

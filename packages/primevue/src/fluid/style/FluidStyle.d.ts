@@ -7,13 +7,13 @@
  * @module fluidstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum FluidClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-fluid'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-fluid',
 }
 
 export interface FluidStyle extends BaseStyle {}

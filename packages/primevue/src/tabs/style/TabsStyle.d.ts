@@ -7,13 +7,13 @@
  * @module tabsstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum TabsClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-tabs'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-tabs',
 }
 
 export interface TabsStyle extends BaseStyle {}

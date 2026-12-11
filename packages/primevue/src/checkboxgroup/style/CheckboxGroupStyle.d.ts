@@ -7,13 +7,13 @@
  * @module checkboxgroupstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum CheckboxGroupClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-checkbox-group'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-checkbox-group',
 }
 
 export interface CheckboxGroupStyle extends BaseStyle {}

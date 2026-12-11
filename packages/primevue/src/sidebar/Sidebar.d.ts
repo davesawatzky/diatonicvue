@@ -7,9 +7,9 @@
  * @module sidebar
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
-import * as Drawer from 'primevue/drawer';
-import 'vue';
+import type { DefineComponent, EmitFn } from '@primevue/core'
+import type * as Drawer from 'primevue/drawer'
+import 'vue'
 
 /**
  * Custom passthrough(pt) option method.
@@ -52,7 +52,7 @@ export interface SidebarSlots extends Drawer.DrawerSlots {}
  */
 export interface SidebarEmitsOptions {}
 
-export declare type SidebarEmits = EmitFn<SidebarEmitsOptions> & Drawer.DrawerEmits;
+export declare type SidebarEmits = EmitFn<SidebarEmitsOptions> & Drawer.DrawerEmits
 
 /**
  * @deprecated since v4. Use Drawer component instead.
@@ -68,12 +68,12 @@ export declare type SidebarEmits = EmitFn<SidebarEmitsOptions> & Drawer.DrawerEm
  * @group Component
  *
  */
-declare const Sidebar: DefineComponent<SidebarProps, SidebarSlots, SidebarEmits>;
+declare const Sidebar: DefineComponent<SidebarProps, SidebarSlots, SidebarEmits>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        Sidebar: DefineComponent<SidebarProps, SidebarSlots, SidebarEmits>;
-    }
+  export interface GlobalComponents {
+    Sidebar: DefineComponent<SidebarProps, SidebarSlots, SidebarEmits>
+  }
 }
 
-export default Sidebar;
+export default Sidebar

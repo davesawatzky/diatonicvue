@@ -1,6 +1,6 @@
 {
-    "main": "./TextareaStyle.js",
-    "module": "./TextareaStyle.js",
-    "types": "./TextareaStyle.d.ts",
-    "sideEffects": false
+  "sideEffects": false,
+  "main": "./TextareaStyle.js",
+  "module": "./TextareaStyle.js",
+  "types": "./TextareaStyle.d.ts"
 }

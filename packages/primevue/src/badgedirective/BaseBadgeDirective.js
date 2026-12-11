@@ -1,8 +1,8 @@
-import BaseDirective from '@primevue/core/basedirective';
-import BadgeDirectiveStyle from 'primevue/badgedirective/style';
+import BaseDirective from '@primevue/core/basedirective'
+import BadgeDirectiveStyle from 'primevue/badgedirective/style'
 
 const BaseBadgeDirective = BaseDirective.extend({
-    style: BadgeDirectiveStyle
-});
+  style: BadgeDirectiveStyle,
+})
 
-export default BaseBadgeDirective;
+export default BaseBadgeDirective

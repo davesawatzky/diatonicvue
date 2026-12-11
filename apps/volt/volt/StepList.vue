@@ -1,24 +1,25 @@
-<template>
-    <StepList
-        unstyled
-        :pt="theme"
-        :ptOptions="{
-            mergeProps: ptViewMerge
-        }"
-    >
-        <slot></slot>
-    </StepList>
-</template>
-
 <script setup lang="ts">
-import StepList, { type StepListPassThroughOptions, type StepListProps } from 'primevue/steplist';
-import { ref } from 'vue';
-import { ptViewMerge } from './utils';
+import type { StepListPassThroughOptions, StepListProps } from 'primevue/steplist'
+import StepList from 'primevue/steplist'
+import { ref } from 'vue'
+import { ptViewMerge } from './utils'
 
 interface Props extends /* @vue-ignore */ StepListProps {}
-defineProps<Props>();
+defineProps<Props>()
 
 const theme = ref<StepListPassThroughOptions>({
-    root: `relative flex justify-between items-center m-0 p-0 list-none overflow-x-auto`
-});
+  root: `relative flex justify-between items-center m-0 p-0 list-none overflow-x-auto`,
+})
 </script>
+
+<template>
+  <StepList
+    unstyled
+    :pt="theme"
+    :pt-options="{
+      mergeProps: ptViewMerge,
+    }"
+  >
+    <slot />
+  </StepList>
+</template>

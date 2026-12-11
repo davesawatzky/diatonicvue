@@ -5,7 +5,7 @@
  * @module dynamicdialogoptions
  *
  */
-import type { DialogProps } from 'primevue/dialog';
+import type { DialogProps } from 'primevue/dialog'
 
 /**
  * Custom dialog templates.
@@ -13,14 +13,14 @@ import type { DialogProps } from 'primevue/dialog';
  * @group Interfaces
  */
 export interface DynamicDialogTemplates {
-    /**
-     * Custom header template.
-     */
-    header?: any;
-    /**
-     * Custom footer template.
-     */
-    footer?: any;
+  /**
+   * Custom header template.
+   */
+  header?: any
+  /**
+   * Custom footer template.
+   */
+  footer?: any
 }
 
 /**
@@ -29,14 +29,14 @@ export interface DynamicDialogTemplates {
  * @group Interfaces
  */
 export interface DynamicDialogCloseOptions<T = any> {
-    /**
-     * Custom data object
-     */
-    data?: T;
-    /**
-     * Close type
-     */
-    type: 'config-close' | 'dialog-close' | undefined;
+  /**
+   * Custom data object
+   */
+  data?: T
+  /**
+   * Close type
+   */
+  type: 'config-close' | 'dialog-close' | undefined
 }
 
 /**
@@ -45,26 +45,26 @@ export interface DynamicDialogCloseOptions<T = any> {
  * @group Interfaces
  */
 export interface DynamicDialogOptions {
-    /**
-     * Dialog Props
-     */
-    props?: DialogProps;
-    /**
-     * Dialog Slots
-     */
-    templates?: DynamicDialogTemplates;
-    /**
-     * Custom data object
-     */
-    data?: any;
-    /**
-     * Closes the dialog.
-     */
-    onClose?(options?: DynamicDialogCloseOptions): void;
-    /**
-     * Optional
-     */
-    [key: string]: any;
+  /**
+   * Dialog Props
+   */
+  props?: DialogProps
+  /**
+   * Dialog Slots
+   */
+  templates?: DynamicDialogTemplates
+  /**
+   * Custom data object
+   */
+  data?: any
+  /**
+   * Closes the dialog.
+   */
+  onClose?: (options?: DynamicDialogCloseOptions) => void
+  /**
+   * Optional
+   */
+  [key: string]: any
 }
 
 /**
@@ -73,21 +73,21 @@ export interface DynamicDialogOptions {
  * @group Interfaces
  */
 export interface DynamicDialogInstance {
-    /**
-     * Dynamic component for content template
-     */
-    content: any;
-    /**
-     * Instance options
-     */
-    options: DynamicDialogOptions;
-    /**
-     * Custom data object
-     */
-    data: any;
-    /**
-     * Closes the dialog.
-     * @param {*} params - Parameters sent by the user to the root instance
-     */
-    close: (params?: any) => void;
+  /**
+   * Dynamic component for content template
+   */
+  content: any
+  /**
+   * Instance options
+   */
+  options: DynamicDialogOptions
+  /**
+   * Custom data object
+   */
+  data: any
+  /**
+   * Closes the dialog.
+   * @param {*} params - Parameters sent by the user to the root instance
+   */
+  close: (params?: any) => void
 }

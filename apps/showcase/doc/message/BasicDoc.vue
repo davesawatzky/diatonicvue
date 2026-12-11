@@ -1,22 +1,12 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Message component requires a content to display.</p>
-    </DocSectionText>
-    <div class="card">
-        <Message>Message Content</Message>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code: {
-                basic: `
+  data() {
+    return {
+      code: {
+        basic: `
 <Message>Message Content</Message>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Message>Message Content</Message>
@@ -26,7 +16,7 @@ export default {
 <script>
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Message>Message Content</Message>
@@ -35,9 +25,19 @@ export default {
 
 <script setup>
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Message component requires a content to display.</p>
+  </DocSectionText>
+  <div class="card">
+    <Message>Message Content</Message>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

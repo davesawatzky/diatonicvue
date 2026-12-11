@@ -1,21 +1,9 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Second parameter of the use function can be used to initiate the locale during PrimeVue installation.</p>
-
-        <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
-
-        <p>The locale configuration is reactive so that any changes are instantly reflected in the UI. Suppose you are doing a multi language application and need to change the language dynamically.</p>
-
-        <DocSectionCode :code="code2" hideToggleCode importCode hideStackBlitz />
-    </DocSectionText>
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            code1: {
-                basic: `
+  data() {
+    return {
+      code1: {
+        basic: `
 app.use(PrimeVue, {
     locale: {
         accept: 'Aceptar',
@@ -23,10 +11,10 @@ app.use(PrimeVue, {
         //...
     }
 });
-`
-            },
-            code2: {
-                basic: `
+`,
+      },
+      code2: {
+        basic: `
 import { defineComponent, onMounted } from "vue";
 import { usePrimeVue } from "primevue/config";
 
@@ -43,9 +31,21 @@ export default defineComponent({
         })
     }
 });
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Second parameter of the use function can be used to initiate the locale during PrimeVue installation.</p>
+
+    <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
+
+    <p>The locale configuration is reactive so that any changes are instantly reflected in the UI. Suppose you are doing a multi language application and need to change the language dynamically.</p>
+
+    <DocSectionCode :code="code2" hide-toggle-code import-code hide-stack-blitz />
+  </DocSectionText>
+</template>

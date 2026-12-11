@@ -7,9 +7,9 @@
  * @module overlaypanel
  *
  */
-import type { DefineComponent, EmitFn } from '@primevue/core';
-import * as Popover from 'primevue/popover';
-import 'vue';
+import type { DefineComponent, EmitFn } from '@primevue/core'
+import type * as Popover from 'primevue/popover'
+import 'vue'
 
 /**
  * Custom passthrough(pt) option method.
@@ -26,7 +26,7 @@ export interface OverlayPanelPassThroughOptions extends Popover.PopoverPassThrou
  * Custom passthrough attributes for each DOM elements
  */
 export interface OverlayPanelPassThroughAttributes extends Popover.PopoverPassThroughAttributes {
-    [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -54,35 +54,35 @@ export interface OverlayPanelSlots extends Popover.PopoverSlots {}
  */
 export interface OverlayPanelEmitsOptions {}
 
-export declare type OverlayPanelEmits = EmitFn<OverlayPanelEmitsOptions> & Popover.PopoverEmits;
+export declare type OverlayPanelEmits = EmitFn<OverlayPanelEmitsOptions> & Popover.PopoverEmits
 
 export interface OverlayPanelMethods {
-    /**
-     * Aligns overlay panel based on the current position of the container.
-     */
-    alignOverlay(): void;
-    /**
-     * Toggles the visibility of the overlay.
-     * @param {Event} event - Browser event.
-     * @param {*} [target] - Optional target if event.currentTarget should not be used.
-     *
-     * @memberof OverlayPanel
-     */
-    toggle(event: Event, target?: any): void;
-    /**
-     * Shows the overlay.
-     * @param {Event} event - Browser event.
-     * @param {*} [target] - Optional target if event.currentTarget should not be used.
-     *
-     * @memberof OverlayPanel
-     */
-    show(event: Event, target?: any): void;
-    /**
-     * Hides the overlay.
-     *
-     * @memberof OverlayPanel
-     */
-    hide(): void;
+  /**
+   * Aligns overlay panel based on the current position of the container.
+   */
+  alignOverlay: () => void
+  /**
+   * Toggles the visibility of the overlay.
+   * @param {Event} event - Browser event.
+   * @param {*} [target] - Optional target if event.currentTarget should not be used.
+   *
+   * @memberof OverlayPanel
+   */
+  toggle: (event: Event, target?: any) => void
+  /**
+   * Shows the overlay.
+   * @param {Event} event - Browser event.
+   * @param {*} [target] - Optional target if event.currentTarget should not be used.
+   *
+   * @memberof OverlayPanel
+   */
+  show: (event: Event, target?: any) => void
+  /**
+   * Hides the overlay.
+   *
+   * @memberof OverlayPanel
+   */
+  hide: () => void
 }
 
 /**
@@ -99,12 +99,12 @@ export interface OverlayPanelMethods {
  * @group Component
  *
  */
-declare const OverlayPanel: DefineComponent<OverlayPanelProps, OverlayPanelSlots, OverlayPanelEmits, OverlayPanelMethods>;
+declare const OverlayPanel: DefineComponent<OverlayPanelProps, OverlayPanelSlots, OverlayPanelEmits, OverlayPanelMethods>
 
 declare module 'vue' {
-    export interface GlobalComponents {
-        OverlayPanel: DefineComponent<OverlayPanelProps, OverlayPanelSlots, OverlayPanelEmits, OverlayPanelMethods>;
-    }
+  export interface GlobalComponents {
+    OverlayPanel: DefineComponent<OverlayPanelProps, OverlayPanelSlots, OverlayPanelEmits, OverlayPanelMethods>
+  }
 }
 
-export default OverlayPanel;
+export default OverlayPanel

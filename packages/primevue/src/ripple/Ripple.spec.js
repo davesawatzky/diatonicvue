@@ -1,32 +1,32 @@
-import { config, mount } from '@vue/test-utils';
-import Ripple from './Ripple';
+import { config, mount } from '@vue/test-utils'
+import Ripple from './Ripple'
 
 config.global.mocks = {
-    $primevue: {
-        config: {
-            ripple: true
-        }
-    }
-};
+  $primevue: {
+    config: {
+      ripple: true,
+    },
+  },
+}
 
 config.global.directives = {
-    Ripple
-};
+  Ripple,
+}
 
-describe('Ripple', () => {
-    it('should exist', async () => {
-        const wrapper = mount({
-            template: `
+describe('ripple', () => {
+  it('should exist', async () => {
+    const wrapper = mount({
+      template: `
                 <div class="card p-ripple" v-ripple>Default</div>
-            `
-        });
+            `,
+    })
 
-        const card = wrapper.find('.card');
+    const card = wrapper.find('.card')
 
-        expect(wrapper.find('.p-ink').exists()).toBe(true);
+    expect(wrapper.find('.p-ink').exists()).toBe(true)
 
-        await card.trigger('mousedown');
+    await card.trigger('mousedown')
 
-        expect(wrapper.find('.p-ink').classes()).toContain('p-ink-active');
-    });
-});
+    expect(wrapper.find('.p-ink').classes()).toContain('p-ink-active')
+  })
+})

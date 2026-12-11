@@ -1,30 +1,16 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>Selection of multiple nodes via checkboxes is enabled by configuring <i>selectionMode</i> as <i>checkbox</i>.</p>
-        <p>
-            In checkbox selection mode, value binding should be a key-value pair where key is the node key and value is an object that has <i>checked</i> and <i>partialChecked</i> properties to represent the checked state of a node object to indicate
-            selection.
-        </p>
-    </DocSectionText>
-    <div class="card">
-        <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" class="w-full md:w-[30rem]"></Tree>
-    </div>
-    <DocSectionCode :code="code" v-bind="$attrs" :service="['NodeService']" />
-</template>
-
 <script>
-import { NodeService } from '@/service/NodeService';
+import { NodeService } from '@/service/NodeService'
 
 export default {
-    data() {
-        return {
-            nodes: null,
-            selectedKey: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      nodes: null,
+      selectedKey: null,
+      code: {
+        basic: `
 <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" class="w-full md:w-[30rem]"></Tree>
 `,
-                options: `
+        options: `
 <template>
     <div class="card">
         <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" class="w-full md:w-[30rem]"></Tree>
@@ -47,7 +33,7 @@ export default {
 }
 <\/script>
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card">
         <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" class="w-full md:w-[30rem]"></Tree>
@@ -66,7 +52,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-                data: `
+        data: `
 {
     key: '0',
     label: 'Documents',
@@ -92,12 +78,26 @@ onMounted(() => {
         }
     ]
 },
-...`
-            }
-        };
-    },
-    mounted() {
-        NodeService.getTreeNodes().then((data) => (this.nodes = data));
+...`,
+      },
     }
-};
+  },
+  mounted() {
+    NodeService.getTreeNodes().then(data => (this.nodes = data))
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Selection of multiple nodes via checkboxes is enabled by configuring <i>selectionMode</i> as <i>checkbox</i>.</p>
+    <p>
+      In checkbox selection mode, value binding should be a key-value pair where key is the node key and value is an object that has <i>checked</i> and <i>partialChecked</i> properties to represent the checked state of a node object to indicate
+      selection.
+    </p>
+  </DocSectionText>
+  <div class="card">
+    <Tree v-model:selection-keys="selectedKey" :value="nodes" selection-mode="checkbox" class="w-full md:w-[30rem]" />
+  </div>
+  <DocSectionCode :code="code" v-bind="$attrs" :service="['NodeService']" />
+</template>

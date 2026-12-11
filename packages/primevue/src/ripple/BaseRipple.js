@@ -1,8 +1,8 @@
-import BaseDirective from '@primevue/core/basedirective';
-import RippleStyle from 'primevue/ripple/style';
+import BaseDirective from '@primevue/core/basedirective'
+import RippleStyle from 'primevue/ripple/style'
 
 const BaseRipple = BaseDirective.extend({
-    style: RippleStyle
-});
+  style: RippleStyle,
+})
 
-export default BaseRipple;
+export default BaseRipple

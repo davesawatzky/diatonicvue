@@ -1,11 +1,11 @@
 {
-    "main": "./AccordionTab.vue",
-    "module": "./AccordionTab.vue",
-    "types": "./AccordionTab.d.ts",
-    "browser": {
-        "./sfc": "./AccordionTab.vue"
-    },
-    "sideEffects": [
-        "*.vue"
-    ]
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./AccordionTab.vue",
+  "module": "./AccordionTab.vue",
+  "types": "./AccordionTab.d.ts",
+  "browser": {
+    "./sfc": "./AccordionTab.vue"
+  }
 }

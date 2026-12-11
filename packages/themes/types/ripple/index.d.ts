@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/ripple';
+export * from '@primeuix/themes/types/ripple'

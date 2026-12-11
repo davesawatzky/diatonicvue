@@ -1,8 +1,8 @@
-import BaseDirective from '@primevue/core/basedirective';
-import TooltipStyle from 'primevue/tooltip/style';
+import BaseDirective from '@primevue/core/basedirective'
+import TooltipStyle from 'primevue/tooltip/style'
 
 const BaseTooltip = BaseDirective.extend({
-    style: TooltipStyle
-});
+  style: TooltipStyle,
+})
 
-export default BaseTooltip;
+export default BaseTooltip

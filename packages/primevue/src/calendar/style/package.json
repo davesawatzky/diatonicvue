@@ -1,6 +1,6 @@
 {
-    "main": "./CalendarStyle.js",
-    "module": "./CalendarStyle.js",
-    "types": "./CalendarStyle.d.ts",
-    "sideEffects": false
+  "sideEffects": false,
+  "main": "./CalendarStyle.js",
+  "module": "./CalendarStyle.js",
+  "types": "./CalendarStyle.d.ts"
 }

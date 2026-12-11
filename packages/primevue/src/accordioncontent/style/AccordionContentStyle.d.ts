@@ -7,17 +7,17 @@
  * @module accordioncontentstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum AccordionContentClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-accordioncontent',
-    /**
-     * Class name of the content element
-     */
-    content = 'p-accordioncontent-content'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-accordioncontent',
+  /**
+   * Class name of the content element
+   */
+  content = 'p-accordioncontent-content',
 }
 
 export interface AccordionContentStyle extends BaseStyle {}

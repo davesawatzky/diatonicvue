@@ -7,17 +7,17 @@
  * @module stepperstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum StepperClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-stepper',
-    /**
-     * Class name of the separator element
-     */
-    separator = 'p-stepper-separator'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-stepper',
+  /**
+   * Class name of the separator element
+   */
+  separator = 'p-stepper-separator',
 }
 
 export interface StepperStyle extends BaseStyle {}

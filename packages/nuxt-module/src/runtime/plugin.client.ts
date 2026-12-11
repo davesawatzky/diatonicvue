@@ -1,3 +1,3 @@
-import { defineNuxtPlugin } from '#imports';
+import { defineNuxtPlugin } from '#imports'
 
-export default defineNuxtPlugin(({ vueApp }) => {});
+export default defineNuxtPlugin(({ vueApp }) => {})

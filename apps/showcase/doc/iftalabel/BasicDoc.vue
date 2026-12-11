@@ -1,29 +1,16 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>IftaLabel is used by wrapping the input and its label.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <IftaLabel>
-            <InputText id="username" v-model="value" autocomplete="off" />
-            <label for="username">Username</label>
-        </IftaLabel>
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: null,
-            code: {
-                basic: `
+  data() {
+    return {
+      value: null,
+      code: {
+        basic: `
 <IftaLabel>
     <InputText id="username" v-model="value" />
     <label for="username">Username</label>
 </IftaLabel>
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -44,7 +31,7 @@ export default {
 <\/script>
 
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -59,9 +46,22 @@ import { ref } from 'vue';
 
 const value = ref(null);
 <\/script>
-`
-            }
-        };
+`,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>IftaLabel is used by wrapping the input and its label.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <IftaLabel>
+      <InputText id="username" v-model="value" autocomplete="off" />
+      <label for="username">Username</label>
+    </IftaLabel>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

@@ -1,8 +1,8 @@
 const ToastSeverities = {
-    INFO: 'info',
-    WARN: 'warn',
-    ERROR: 'error',
-    SUCCESS: 'success'
-};
+  INFO: 'info',
+  WARN: 'warn',
+  ERROR: 'error',
+  SUCCESS: 'success',
+}
 
-export default ToastSeverities;
+export default ToastSeverities

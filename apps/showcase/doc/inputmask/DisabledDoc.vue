@@ -1,23 +1,13 @@
-<template>
-    <DocSectionText v-bind="$attrs">
-        <p>When <i>disabled</i> is present, the element cannot be edited and focused.</p>
-    </DocSectionText>
-    <div class="card flex justify-center">
-        <InputMask mask="99-999999" placeholder="Disabled" disabled />
-    </div>
-    <DocSectionCode :code="code" />
-</template>
-
 <script>
 export default {
-    data() {
-        return {
-            value: '',
-            code: {
-                basic: `
+  data() {
+    return {
+      value: '',
+      code: {
+        basic: `
 <InputMask mask="99-999999" placeholder="Disabled" disabled />
 `,
-                options: `
+        options: `
 <template>
     <div class="card flex justify-center">
         <InputMask mask="99-999999" placeholder="Disabled" disabled />
@@ -35,7 +25,7 @@ export default {
 <\/script>
         
 `,
-                composition: `
+        composition: `
 <template>
     <div class="card flex justify-center">
         <InputMask mask="99-999999" placeholder="Disabled" disabled />
@@ -47,9 +37,19 @@ import { ref } from 'vue';
 
 const value = ref('');
 <\/script>
-        `
-            }
-        };
+        `,
+      },
     }
-};
+  },
+}
 </script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>When <i>disabled</i> is present, the element cannot be edited and focused.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <InputMask mask="99-999999" placeholder="Disabled" disabled />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

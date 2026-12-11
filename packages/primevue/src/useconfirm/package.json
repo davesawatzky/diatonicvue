@@ -1,5 +1,5 @@
 {
-    "main": "./UseConfirm.js",
-    "module": "./UseConfirm.js",
-    "types": "./UseConfirm.d.ts"
+  "main": "./UseConfirm.js",
+  "module": "./UseConfirm.js",
+  "types": "./UseConfirm.d.ts"
 }

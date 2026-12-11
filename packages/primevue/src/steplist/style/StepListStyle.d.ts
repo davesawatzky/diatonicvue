@@ -7,13 +7,13 @@
  * @module stepliststyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style';
+import type { BaseStyle } from '@primevue/core/base/style'
 
 export enum StepListClasses {
-    /**
-     * Class name of the root element
-     */
-    root = 'p-steplist'
+  /**
+   * Class name of the root element
+   */
+  root = 'p-steplist',
 }
 
 export interface StepListStyle extends BaseStyle {}

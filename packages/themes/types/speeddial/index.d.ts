@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/speeddial';
+export * from '@primeuix/themes/types/speeddial'

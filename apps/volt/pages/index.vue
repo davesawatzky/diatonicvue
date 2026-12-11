@@ -1,29 +1,29 @@
-<template>
-    <div :class="landingClass">
-        <AppNews />
-        <AppTopBar :showMenuButton="false" />
-        <LandingHero />
-        <LandingComponents />
-        <LandingFeatures />
-        <LandingFooter />
-    </div>
-</template>
-
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 definePageMeta({
-    layout: 'landing'
-});
+  layout: 'landing',
+})
 
-const { layoutState } = useLayout();
+const { layoutState } = useLayout()
 
 const landingClass = computed(() => {
-    return [
-        'pt-16',
-        {
-            'layout-news-active pt-24': layoutState.newsActive
-        }
-    ];
-});
+  return [
+    'pt-16',
+    {
+      'layout-news-active pt-24': layoutState.newsActive,
+    },
+  ]
+})
 </script>
+
+<template>
+  <div :class="landingClass">
+    <AppNews />
+    <AppTopBar :show-menu-button="false" />
+    <LandingHero />
+    <LandingComponents />
+    <LandingFeatures />
+    <LandingFooter />
+  </div>
+</template>

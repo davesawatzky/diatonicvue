@@ -1,6 +1,6 @@
 {
-    "main": "./InputMaskStyle.js",
-    "module": "./InputMaskStyle.js",
-    "types": "./InputMaskStyle.d.ts",
-    "sideEffects": false
+  "sideEffects": false,
+  "main": "./InputMaskStyle.js",
+  "module": "./InputMaskStyle.js",
+  "types": "./InputMaskStyle.d.ts"
 }

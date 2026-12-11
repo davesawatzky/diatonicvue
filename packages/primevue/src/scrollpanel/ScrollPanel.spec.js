@@ -1,13 +1,13 @@
-import { shallowMount } from '@vue/test-utils';
-import ScrollPanel from './ScrollPanel.vue';
+import { shallowMount } from '@vue/test-utils'
+import ScrollPanel from './ScrollPanel.vue'
 
-describe('ScrollPanel.vue', () => {
-    let wrapper;
+describe('scrollPanel.vue', () => {
+  let wrapper
 
-    beforeEach(() => {
-        wrapper = shallowMount(ScrollPanel, {
-            slots: {
-                default: `
+  beforeEach(() => {
+    wrapper = shallowMount(ScrollPanel, {
+      slots: {
+        default: `
                     <p>
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                         Vitae et leo duis ut diam.
@@ -21,31 +21,37 @@ describe('ScrollPanel.vue', () => {
                         Eget egestas purus viverra accumsan in nisl nisi. Suscipit adipiscing bibendum est ultricies integer.
                         Mattis aliquam faucibus purus in massa tempor nec.
                     </p>
-                `
-            }
-        });
+                `,
+      },
+    })
 
-        wrapper.element.setAttribute('width', '200px');
-        wrapper.element.setAttribute('height', '200px');
-    });
+    wrapper.element.setAttribute('width', '200px')
+    wrapper.element.setAttribute('height', '200px')
+  })
 
-    it('should exist', () => {
-        expect(wrapper.find('.p-scrollpanel.p-component').exists()).toBe(true);
-    });
+  it('should exist', () => {
+    expect(wrapper.find('.p-scrollpanel.p-component').exists()).toBe(true)
+  })
 
-    it('should scroll down y', async () => {
-        const event = { pageY: 100, preventDefault: () => {} };
+  it('should scroll down y', async () => {
+    const event = {
+      pageY: 100,
+      preventDefault: () => {},
+    }
 
-        await wrapper.vm.onYBarMouseDown(event);
+    await wrapper.vm.onYBarMouseDown(event)
 
-        expect(wrapper.find('.p-scrollpanel-bar-y').classes()).toContain('p-scrollpanel-grabbed');
-    });
+    expect(wrapper.find('.p-scrollpanel-bar-y').classes()).toContain('p-scrollpanel-grabbed')
+  })
 
-    it('should scroll down x', async () => {
-        const event = { pageX: 100, preventDefault: () => {} };
+  it('should scroll down x', async () => {
+    const event = {
+      pageX: 100,
+      preventDefault: () => {},
+    }
 
-        await wrapper.vm.onXBarMouseDown(event);
+    await wrapper.vm.onXBarMouseDown(event)
 
-        expect(wrapper.find('.p-scrollpanel-bar-x').classes()).toContain('p-scrollpanel-grabbed');
-    });
-});
+    expect(wrapper.find('.p-scrollpanel-bar-x').classes()).toContain('p-scrollpanel-grabbed')
+  })
+})

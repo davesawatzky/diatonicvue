@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/card';
+export * from '@primeuix/themes/types/card'

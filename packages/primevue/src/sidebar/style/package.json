@@ -1,6 +1,6 @@
 {
-    "main": "./SidebarStyle.js",
-    "module": "./SidebarStyle.js",
-    "types": "./SidebarStyle.d.ts",
-    "sideEffects": false
+  "sideEffects": false,
+  "main": "./SidebarStyle.js",
+  "module": "./SidebarStyle.js",
+  "types": "./SidebarStyle.d.ts"
 }
