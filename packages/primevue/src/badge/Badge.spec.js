@@ -22,4 +22,11 @@ describe('badge.vue', () => {
 
     expect(wrapper.vm.containerClass).not.toBe('p-overlay-badge')
   })
+
+  it('should render empty badge without value', () => {
+    const empty = mount(Badge)
+
+    expect(empty.find('.p-badge.p-component').exists()).toBe(true)
+    expect(empty.attributes('data-p')).toContain('empty')
+  })
 })

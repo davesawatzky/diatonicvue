@@ -2,7 +2,7 @@
 import { cn } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import BadgeStyle from 'primevue/badge/style'
-import { computed, provide } from 'vue'
+import { computed, provide, useSlots } from 'vue'
 
 defineOptions({
   name: 'Badge',
@@ -32,10 +32,14 @@ const base = useBaseComponent(props, {
 provide('$pcBadge', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
+// $slots is a template-only convenience — in <script setup> code it is a free
+// identifier (ReferenceError); use useSlots()
+const slots = useSlots()
+
 const dataP = computed(() => {
   return cn({
     circle: props.value != null && String(props.value).length === 1,
-    empty: props.value == null && !$slots.default,
+    empty: props.value == null && !slots.default,
     [props.severity]: props.severity,
     [props.size]: props.size,
   })
