@@ -1,169 +1,209 @@
-<script>
+<script setup lang="ts">
 import { nestedPosition } from '@primeuix/utils/dom'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleRightIcon from '@primevue/icons/angleright'
-import Ripple from 'primevue/ripple'
+import vRipple from 'primevue/ripple'
 import { mergeProps } from 'vue'
 
-export default {
+defineOptions({
   name: 'ContextMenuSub',
-  hostName: 'ContextMenu',
+})
 
-  components: {
-    AngleRightIcon,
+const props = defineProps({
+  ...baseComponentProps,
+  // The original's own props (verbatim — <script setup> has no props inheritance)
+  items: {
+    type: Array,
+    default: null,
   },
-  directives: {
-    ripple: Ripple,
+  menuId: {
+    type: String,
+    default: null,
   },
-  extends: BaseComponent,
-  props: {
-    items: {
-      type: Array,
-      default: null,
-    },
-    menuId: {
-      type: String,
-      default: null,
-    },
-    focusedItemId: {
-      type: String,
-      default: null,
-    },
-    root: {
-      type: Boolean,
-      default: false,
-    },
-    visible: {
-      type: Boolean,
-      default: false,
-    },
-    level: {
-      type: Number,
-      default: 0,
-    },
-    templates: {
-      type: Object,
-      default: null,
-    },
-    activeItemPath: {
-      type: Object,
-      default: null,
-    },
-    tabindex: {
-      type: Number,
-      default: 0,
-    },
+  focusedItemId: {
+    type: String,
+    default: null,
   },
-  emits: ['item-click', 'item-mouseenter', 'item-mousemove'],
-  methods: {
-    getItemId(processedItem) {
-      return `${this.menuId}_${processedItem.key}`
-    },
-    getItemKey(processedItem) {
-      return this.getItemId(processedItem)
-    },
-    getItemProp(processedItem, name, params) {
-      return processedItem && processedItem.item
-        ? resolve(processedItem.item[name], params)
-        : undefined
-    },
-    getItemLabel(processedItem) {
-      return this.getItemProp(processedItem, 'label')
-    },
-    getItemLabelId(processedItem) {
-      return `${this.menuId}_${processedItem.key}_label`
-    },
-    getPTOptions(key, processedItem, index) {
-      return this.ptm(key, {
-        context: {
-          item: processedItem.item,
-          active: this.isItemActive(processedItem),
-          focused: this.isItemFocused(processedItem),
-          disabled: this.isItemDisabled(processedItem),
-          index,
-        },
-      })
-    },
-    isItemActive(processedItem) {
-      return this.activeItemPath.some(path => path.key === processedItem.key)
-    },
-    isItemVisible(processedItem) {
-      return this.getItemProp(processedItem, 'visible') !== false
-    },
-    isItemDisabled(processedItem) {
-      return this.getItemProp(processedItem, 'disabled')
-    },
-    isItemFocused(processedItem) {
-      return this.focusedItemId === this.getItemId(processedItem)
-    },
-    isItemGroup(processedItem) {
-      return isNotEmpty(processedItem.items)
-    },
-    onItemClick(event, processedItem) {
-      this.getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item })
-      this.$emit('item-click', { originalEvent: event, processedItem, isFocus: true })
-    },
-    onItemMouseEnter(event, processedItem) {
-      this.$emit('item-mouseenter', { originalEvent: event, processedItem })
-    },
-    onItemMouseMove(event, processedItem) {
-      this.$emit('item-mousemove', { originalEvent: event, processedItem, isFocus: true })
-    },
-    getAriaSetSize() {
-      return this.items.filter(processedItem => this.isItemVisible(processedItem) && !this.getItemProp(processedItem, 'separator')).length
-    },
-    getAriaPosInset(index) {
-      return index - this.items.slice(0, index).filter(processedItem => this.isItemVisible(processedItem) && this.getItemProp(processedItem, 'separator')).length + 1
-    },
-    onEnter() {
-      nestedPosition(this.$refs.container, this.level)
-    },
-    getMenuItemProps(processedItem, index) {
-      return {
-        action: mergeProps(
-          {
-            class: this.cx('itemLink'),
-            tabindex: -1,
-          },
-          this.getPTOptions('itemLink', processedItem, index),
-        ),
-        icon: mergeProps(
-          {
-            class: [
-              this.cx('itemIcon'),
-              this.getItemProp(processedItem, 'icon'),
-            ],
-          },
-          this.getPTOptions('itemIcon', processedItem, index),
-        ),
-        label: mergeProps(
-          {
-            class: this.cx('itemLabel'),
-          },
-          this.getPTOptions('itemLabel', processedItem, index),
-        ),
-        submenuicon: mergeProps(
-          {
-            class: this.cx('submenuIcon'),
-          },
-          this.getPTOptions('submenuicon', processedItem, index),
-        ),
-      }
-    },
+  root: {
+    type: Boolean,
+    default: false,
   },
+  visible: {
+    type: Boolean,
+    default: false,
+  },
+  level: {
+    type: Number,
+    default: 0,
+  },
+  templates: {
+    type: Object,
+    default: null,
+  },
+  activeItemPath: {
+    type: Object,
+    default: null,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+})
+
+const emit = defineEmits(['item-click', 'item-mouseenter', 'item-mousemove'])
+
+// ContextMenuStyle's item callback reads isItemActive/isItemFocused/
+// isItemDisabled through the caller's facade → styleExposed (MegaMenuSub
+// precedent; the exposed object is filled after the composable call — the
+// functions below are hoisted declarations).
+const styleExposed: Record<string, any> = {}
+
+// hostName: the original declares `hostName: 'ContextMenu'` on itself — the
+// composable's $getHostInstance walker resolves the ContextMenu host's $style
+// (no own `style:` option, exactly like the original). Self-recursion works
+// via the filename-derived name (standard <script setup> behavior).
+const base = useBaseComponent(props, {
+  hostName: 'ContextMenu',
+  exposed: styleExposed,
+})
+
+Object.assign(styleExposed, {
+  isItemActive,
+  isItemFocused,
+  isItemDisabled,
+})
+
+// The original's `ref="container"` string ref read by onEnter via
+// `this.$refs.container` → function ref (Menu containerRef precedent).
+let container: any = null
+
+function containerRef(el: any) {
+  container = el
+}
+
+function getItemId(processedItem: any) {
+  return `${props.menuId}_${processedItem.key}`
+}
+
+function getItemKey(processedItem: any) {
+  return getItemId(processedItem)
+}
+
+function getItemProp(processedItem: any, name: string, params?: any) {
+  return processedItem && processedItem.item
+    ? resolve(processedItem.item[name], params)
+    : undefined
+}
+
+function getItemLabel(processedItem: any) {
+  return getItemProp(processedItem, 'label')
+}
+
+function getItemLabelId(processedItem: any) {
+  return `${props.menuId}_${processedItem.key}_label`
+}
+
+function getPTOptions(key: string, processedItem: any, index: number) {
+  return base.ptm(key, {
+    context: {
+      item: processedItem.item,
+      active: isItemActive(processedItem),
+      focused: isItemFocused(processedItem),
+      disabled: isItemDisabled(processedItem),
+      index,
+    },
+  })
+}
+
+function isItemActive(processedItem: any) {
+  return props.activeItemPath.some((path: any) => path.key === processedItem.key)
+}
+
+function isItemVisible(processedItem: any) {
+  return getItemProp(processedItem, 'visible') !== false
+}
+
+function isItemDisabled(processedItem: any) {
+  return getItemProp(processedItem, 'disabled')
+}
+
+function isItemFocused(processedItem: any) {
+  return props.focusedItemId === getItemId(processedItem)
+}
+
+function isItemGroup(processedItem: any) {
+  return isNotEmpty(processedItem.items)
+}
+
+function onItemClick(event: any, processedItem: any) {
+  getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item })
+  emit('item-click', { originalEvent: event, processedItem, isFocus: true })
+}
+
+function onItemMouseEnter(event: any, processedItem: any) {
+  emit('item-mouseenter', { originalEvent: event, processedItem })
+}
+
+function onItemMouseMove(event: any, processedItem: any) {
+  emit('item-mousemove', { originalEvent: event, processedItem, isFocus: true })
+}
+
+function getAriaSetSize() {
+  return props.items.filter((processedItem: any) => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
+}
+
+function getAriaPosInset(index: number) {
+  return index - props.items.slice(0, index).filter((processedItem: any) => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1
+}
+
+function onEnter() {
+  nestedPosition(container, props.level)
+}
+
+function getMenuItemProps(processedItem: any, index: number) {
+  return {
+    action: mergeProps(
+      {
+        class: base.cx('itemLink'),
+        tabindex: -1,
+      },
+      getPTOptions('itemLink', processedItem, index),
+    ),
+    icon: mergeProps(
+      {
+        class: [
+          base.cx('itemIcon'),
+          getItemProp(processedItem, 'icon'),
+        ],
+      },
+      getPTOptions('itemIcon', processedItem, index),
+    ),
+    label: mergeProps(
+      {
+        class: base.cx('itemLabel'),
+      },
+      getPTOptions('itemLabel', processedItem, index),
+    ),
+    submenuicon: mergeProps(
+      {
+        class: base.cx('submenuIcon'),
+      },
+      getPTOptions('submenuicon', processedItem, index),
+    ),
+  }
 }
 </script>
 
 <template>
-  <transition name="p-anchored-overlay" v-bind="ptm('menu.transition')" @enter="onEnter">
-    <ul v-if="root ? true : visible" ref="container" :tabindex="tabindex" v-bind="ptm('rootList')">
+  <transition name="p-anchored-overlay" v-bind="base.ptm('menu.transition')" @enter="onEnter">
+    <ul v-if="root ? true : visible" :ref="containerRef" :tabindex="tabindex" v-bind="base.ptm('rootList')">
       <template v-for="(processedItem, index) of items" :key="getItemKey(processedItem)">
         <li
           v-if="isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')"
           :id="getItemId(processedItem)"
           :style="getItemProp(processedItem, 'style')"
-          :class="[cx('item', { processedItem }), getItemProp(processedItem, 'class')]"
+          :class="[base.cx('item', { processedItem }), getItemProp(processedItem, 'class')]"
           role="menuitem"
           :aria-label="getItemLabel(processedItem)"
           :aria-disabled="isItemDisabled(processedItem) || undefined"
@@ -178,20 +218,20 @@ export default {
           :data-p-disabled="isItemDisabled(processedItem)"
         >
           <div
-            :class="cx('itemContent')"
+            :class="base.cx('itemContent')"
             v-bind="getPTOptions('itemContent', processedItem, index)"
             @click="onItemClick($event, processedItem)"
             @mouseenter="onItemMouseEnter($event, processedItem)"
             @mousemove="onItemMouseMove($event, processedItem)"
           >
             <template v-if="!templates.item">
-              <a v-ripple :href="getItemProp(processedItem, 'url')" :class="cx('itemLink')" :target="getItemProp(processedItem, 'target')" tabindex="-1" v-bind="getPTOptions('itemLink', processedItem, index)">
-                <component :is="templates.itemicon" v-if="templates.itemicon" :item="processedItem.item" :class="cx('itemIcon')" />
-                <span v-else-if="getItemProp(processedItem, 'icon')" :class="[cx('itemIcon'), getItemProp(processedItem, 'icon')]" v-bind="getPTOptions('itemIcon', processedItem, index)" />
-                <span :id="getItemLabelId(processedItem)" :class="cx('itemLabel')" v-bind="getPTOptions('itemLabel', processedItem, index)">{{ getItemLabel(processedItem) }}</span>
+              <a v-ripple :href="getItemProp(processedItem, 'url')" :class="base.cx('itemLink')" :target="getItemProp(processedItem, 'target')" tabindex="-1" v-bind="getPTOptions('itemLink', processedItem, index)">
+                <component :is="templates.itemicon" v-if="templates.itemicon" :item="processedItem.item" :class="base.cx('itemIcon')" />
+                <span v-else-if="getItemProp(processedItem, 'icon')" :class="[base.cx('itemIcon'), getItemProp(processedItem, 'icon')]" v-bind="getPTOptions('itemIcon', processedItem, index)" />
+                <span :id="getItemLabelId(processedItem)" :class="base.cx('itemLabel')" v-bind="getPTOptions('itemLabel', processedItem, index)">{{ getItemLabel(processedItem) }}</span>
                 <template v-if="getItemProp(processedItem, 'items')">
-                  <component :is="templates.submenuicon" v-if="templates.submenuicon" :active="isItemActive(processedItem)" :class="cx('submenuIcon')" />
-                  <AngleRightIcon v-else :class="cx('submenuIcon')" v-bind="getPTOptions('submenuicon', processedItem, index)" />
+                  <component :is="templates.submenuicon" v-if="templates.submenuicon" :active="isItemActive(processedItem)" :class="base.cx('submenuIcon')" />
+                  <AngleRightIcon v-else :class="base.cx('submenuIcon')" v-bind="getPTOptions('submenuicon', processedItem, index)" />
                 </template>
               </a>
             </template>
@@ -201,7 +241,7 @@ export default {
             v-if="isItemVisible(processedItem) && isItemGroup(processedItem)"
             :id="`${getItemId(processedItem)}_list`"
             role="menu"
-            :class="cx('submenu')"
+            :class="base.cx('submenu')"
             :menu-id="menuId"
             :focused-item-id="focusedItemId"
             :items="processedItem.items"
@@ -212,7 +252,7 @@ export default {
             :pt="pt"
             :unstyled="unstyled"
             :aria-labelledby="getItemLabelId(processedItem)"
-            v-bind="ptm('submenu')"
+            v-bind="base.ptm('submenu')"
             @item-click="$emit('item-click', $event)"
             @item-mouseenter="$emit('item-mouseenter', $event)"
             @item-mousemove="$emit('item-mousemove', $event)"
@@ -222,9 +262,9 @@ export default {
           v-if="isItemVisible(processedItem) && getItemProp(processedItem, 'separator')"
           :id="getItemId(processedItem)"
           :style="getItemProp(processedItem, 'style')"
-          :class="[cx('separator'), getItemProp(processedItem, 'class')]"
+          :class="[base.cx('separator'), getItemProp(processedItem, 'class')]"
           role="separator"
-          v-bind="ptm('separator')"
+          v-bind="base.ptm('separator')"
         />
       </template>
     </ul>

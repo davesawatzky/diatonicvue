@@ -1,666 +1,819 @@
-<script>
+<script setup lang="ts">
 import { addStyle, findSingle, focus, getHiddenElementOuterHeight, getHiddenElementOuterWidth, getViewport, isTouchDevice } from '@primeuix/utils/dom'
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import ContextMenuStyle from 'primevue/contextmenu/style'
 import Portal from 'primevue/portal'
-import BaseContextMenu from './BaseContextMenu.vue'
+import { computed, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import ContextMenuSub from './ContextMenuSub.vue'
 
-export default {
+defineOptions({
   name: 'ContextMenu',
-  components: {
-    ContextMenuSub,
-    Portal,
-  },
-  extends: BaseContextMenu,
   inheritAttrs: false,
-  emits: [
-    'focus',
-    'blur',
-    'show',
-    'hide',
-    'before-show',
-    'before-hide',
-  ],
-  target: null,
-  outsideClickListener: null,
-  resizeListener: null,
-  documentContextMenuListener: null,
-  matchMediaListener: null,
-  pageX: null,
-  pageY: null,
-  container: null,
-  list: null,
-  data() {
-    return {
-      focused: false,
-      focusedItemInfo: { index: -1, level: 0, parentKey: '' },
-      activeItemPath: [],
-      visible: false,
-      submenuVisible: false,
-      query: null,
-      queryMatches: false,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseContextMenu.vue props (verbatim — <script setup> has no props inheritance)
+  model: {
+    type: Array,
+    default: null,
+  },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
+  },
+  autoZIndex: {
+    type: Boolean,
+    default: true,
+  },
+  baseZIndex: {
+    type: Number,
+    default: 0,
+  },
+  global: {
+    type: Boolean,
+    default: false,
+  },
+  breakpoint: {
+    type: String,
+    default: '960px',
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'focus',
+  'blur',
+  'show',
+  'hide',
+  'before-show',
+  'before-hide',
+])
+
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` (ContextMenu.d.ts declares ContextMenuState { id,
+// focused, focusedItemInfo, activeItemPath, visible, submenuVisible } —
+// `id` excluded because the original $data never carried it; the facade
+// exposes `$id` separately). `query`/`queryMatches` are internal-only
+// (not in ContextMenuState): `query` becomes a closure let (a
+// MediaQueryList, never read from the template) and `queryMatches` stays
+// a top-level ref because ContextMenuStyle's root class map reads
+// `instance.queryMatches` through the facade.
+const focused = ref(false)
+const focusedItemInfo = ref<any>({ index: -1, level: 0, parentKey: '' })
+const activeItemPath = ref<any[]>([])
+const visible = ref(false)
+const submenuVisible = ref(false)
+const queryMatches = ref(false)
+const state = reactive({
+  focused,
+  focusedItemInfo,
+  activeItemPath,
+  visible,
+  submenuVisible,
+})
+
+// The original's mutable instance fields (root-level custom options) →
+// closure lets. `container`/`list` are set through the containerRef/
+// listRef template refs; `target`/`pageX`/`pageY` through show().
+let target: any = null
+let outsideClickListener: any = null
+let resizeListener: any = null
+let documentContextMenuListener: any = null
+let matchMediaListener: any = null
+let pageX: any = null
+let pageY: any = null
+let container: any = null
+let list: any = null
+// Fields assigned but never declared in the original (implicit non-reactive
+// instance fields) → closure lets. `searchValue` starts undefined (the
+// original reads `this.searchValue || ''`), `searchTimeout` is a timer id.
+let searchValue: any
+let searchTimeout: any = null
+// MediaQueryList handle (reactive data in the original; only read from JS
+// in unbindMatchMediaListener) → closure let.
+let query: any = null
+// `this.popup` in onArrowUpKey/onEscapeKey — undeclared in the original
+// (no such prop/data/custom option on ContextMenu/BaseContextMenu/
+// BaseComponent; a TieredMenu copy-paste leftover) → reads undefined.
+// Mirrored as a closure let for byte fidelity of the reads.
+let popup: any
+
+// ContextMenuStyle's root class map reads `instance.queryMatches` through
+// the caller's facade → styleExposed (Dialog `maximized` precedent). The
+// spied public methods (show/hide — ContextMenu.spec spies them through
+// wrapper.vm) stay top-level setup bindings and are deliberately NOT in
+// `exposed` (VTU reads `exposed` before setupState).
+const styleExposed: Record<string, any> = { queryMatches }
+
+const base = useBaseComponent(props, {
+  style: ContextMenuStyle,
+  state,
+  exposed: styleExposed,
+})
+
+// Provide topology mirrors BaseContextMenu's provide() ($pcContextMenu/
+// $parentInstance: this) via the hostInstance facade.
+provide('$pcContextMenu', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const { $id } = base
+
+const processedItems = computed(() => createProcessedItems(props.model || []))
+
+const visibleItems = computed(() => {
+  const processedItem = activeItemPath.value.find((p: any) => p.key === focusedItemInfo.value.parentKey)
+
+  return processedItem ? processedItem.items : processedItems.value
+})
+
+const focusedItemIdx = computed(() => {
+  return focusedItemInfo.value.index !== -1
+    ? `${$id.value}${isNotEmpty(focusedItemInfo.value.parentKey)
+      ? `_${focusedItemInfo.value.parentKey}`
+      : ''}_${focusedItemInfo.value.index}`
+    : null
+})
+
+watch(activeItemPath, (newPath: any[]) => {
+  if (isNotEmpty(newPath)) {
+    bindOutsideClickListener()
+    bindResizeListener()
+  }
+  else if (!visible.value) {
+    unbindOutsideClickListener()
+    unbindResizeListener()
+  }
+})
+
+onMounted(() => {
+  bindMatchMediaListener()
+
+  if (props.global) {
+    bindDocumentContextMenuListener()
+  }
+})
+
+onBeforeUnmount(() => {
+  unbindResizeListener()
+  unbindOutsideClickListener()
+  unbindDocumentContextMenuListener()
+  unbindMatchMediaListener()
+
+  if (container && props.autoZIndex) {
+    ZIndex.clear(container)
+  }
+
+  target = null
+  container = null
+})
+
+function getItemProp(item: any, name: string) {
+  return item
+    ? resolve(item[name])
+    : undefined
+}
+
+function getItemLabel(item: any) {
+  return getItemProp(item, 'label')
+}
+
+function isItemDisabled(item: any) {
+  return getItemProp(item, 'disabled')
+}
+
+function isItemVisible(item: any) {
+  return getItemProp(item, 'visible') !== false
+}
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- isItemGroup kept for API parity (public method on the original; not read internally)
+function isItemGroup(item: any) {
+  return isNotEmpty(getItemProp(item, 'items'))
+}
+
+function isItemSeparator(item: any) {
+  return getItemProp(item, 'separator')
+}
+
+function getProccessedItemLabel(processedItem: any) {
+  return processedItem
+    ? getItemLabel(processedItem.item)
+    : undefined
+}
+
+function isProccessedItemGroup(processedItem: any) {
+  return processedItem && isNotEmpty(processedItem.items)
+}
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- toggle kept for API parity (public method on the original; not referenced from the template)
+function toggle(event: any) {
+  visible.value
+    ? hide()
+    : show(event)
+}
+
+function show(event: any) {
+  emit('before-show')
+  activeItemPath.value = []
+  focusedItemInfo.value = { index: -1, level: 0, parentKey: '' }
+  focus(list)
+
+  pageX = event.pageX
+  pageY = event.pageY
+  visible.value
+    ? position()
+    : (visible.value = true)
+
+  event.stopPropagation()
+  event.preventDefault()
+}
+
+function hide() {
+  emit('before-hide')
+  visible.value = false
+  activeItemPath.value = []
+  focusedItemInfo.value = { index: -1, level: 0, parentKey: '' }
+}
+
+function onFocus(event: any) {
+  focused.value = true
+  focusedItemInfo.value = focusedItemInfo.value.index !== -1
+    ? focusedItemInfo.value
+    : { index: -1, level: 0, parentKey: '' }
+  emit('focus', event)
+}
+
+function onBlur(event: any) {
+  focused.value = false
+  focusedItemInfo.value = { index: -1, level: 0, parentKey: '' }
+  searchValue = ''
+  emit('blur', event)
+}
+
+function onKeyDown(event: any) {
+  const metaKey = event.metaKey || event.ctrlKey
+
+  switch (event.code) {
+    case 'ArrowDown':
+      onArrowDownKey(event)
+      break
+
+    case 'ArrowUp':
+      onArrowUpKey(event)
+      break
+
+    case 'ArrowLeft':
+      onArrowLeftKey(event)
+      break
+
+    case 'ArrowRight':
+      onArrowRightKey(event)
+      break
+
+    case 'Home':
+      onHomeKey(event)
+      break
+
+    case 'End':
+      onEndKey(event)
+      break
+
+    case 'Space':
+      onSpaceKey(event)
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+      onEnterKey(event)
+      break
+
+    case 'Escape':
+      onEscapeKey(event)
+      break
+
+    case 'Tab':
+      onTabKey(event)
+      break
+
+    case 'PageDown':
+    case 'PageUp':
+    case 'Backspace':
+    case 'ShiftLeft':
+    case 'ShiftRight':
+      // NOOP
+      break
+
+    default:
+      if (!metaKey && isPrintableCharacter(event.key)) {
+        searchItems(event, event.key)
+      }
+
+      break
+  }
+}
+
+function onItemChange(event: any, type?: string) {
+  const { processedItem, isFocus } = event
+
+  if (isEmpty(processedItem))
+    return
+
+  const { index, key, level, parentKey, items } = processedItem
+  const grouped = isNotEmpty(items)
+  // Local renamed from the original's `activeItemPath` — in `<script setup>`
+  // a same-named local TDZ-shadows the outer ref on the right-hand side
+  // (6c rule).
+  const newItemPath = activeItemPath.value.filter((p: any) => p.parentKey !== parentKey && p.parentKey !== key)
+
+  if (grouped) {
+    newItemPath.push(processedItem)
+    submenuVisible.value = true
+  }
+
+  focusedItemInfo.value = { index, level, parentKey }
+
+  isFocus && focus(list)
+
+  if (type === 'hover' && queryMatches.value) {
+    return
+  }
+
+  activeItemPath.value = newItemPath
+}
+
+function onItemClick(event: any) {
+  const { processedItem } = event
+  const grouped = isProccessedItemGroup(processedItem)
+  const selected = isSelected(processedItem)
+
+  if (selected) {
+    const { index, key, level, parentKey } = processedItem
+
+    activeItemPath.value = activeItemPath.value.filter((p: any) => key !== p.key && key.startsWith(p.key))
+    focusedItemInfo.value = { index, level, parentKey }
+
+    focus(list)
+  }
+  else {
+    grouped
+      ? onItemChange(event)
+      : hide()
+  }
+}
+
+function onItemMouseEnter(event: any) {
+  onItemChange(event, 'hover')
+}
+
+function onItemMouseMove(event: any) {
+  if (focused.value) {
+    changeFocusedItemIndex(event, event.processedItem.index)
+  }
+}
+
+function onArrowDownKey(event: any) {
+  const itemIndex = focusedItemInfo.value.index !== -1
+    ? findNextItemIndex(focusedItemInfo.value.index)
+    : findFirstFocusedItemIndex()
+
+  changeFocusedItemIndex(event, itemIndex)
+  event.preventDefault()
+}
+
+function onArrowUpKey(event: any) {
+  if (event.altKey) {
+    if (focusedItemInfo.value.index !== -1) {
+      const processedItem = visibleItems.value[focusedItemInfo.value.index]
+      const grouped = isProccessedItemGroup(processedItem)
+
+      !grouped && onItemChange({ originalEvent: event, processedItem })
     }
-  },
-  computed: {
-    processedItems() {
-      return this.createProcessedItems(this.model || [])
-    },
-    visibleItems() {
-      const processedItem = this.activeItemPath.find(p => p.key === this.focusedItemInfo.parentKey)
 
-      return processedItem ? processedItem.items : this.processedItems
-    },
-    focusedItemIdx() {
-      return this.focusedItemInfo.index !== -1
-        ? `${this.$id}${isNotEmpty(this.focusedItemInfo.parentKey)
-          ? `_${this.focusedItemInfo.parentKey}`
-          : ''}_${this.focusedItemInfo.index}`
-        : null
-    },
-  },
-  watch: {
-    activeItemPath(newPath) {
-      if (isNotEmpty(newPath)) {
-        this.bindOutsideClickListener()
-        this.bindResizeListener()
-      }
-      else if (!this.visible) {
-        this.unbindOutsideClickListener()
-        this.unbindResizeListener()
-      }
-    },
-  },
-  mounted() {
-    this.bindMatchMediaListener()
+    popup && hide()
+    event.preventDefault()
+  }
+  else {
+    const itemIndex = focusedItemInfo.value.index !== -1
+      ? findPrevItemIndex(focusedItemInfo.value.index)
+      : findLastFocusedItemIndex()
 
-    if (this.global) {
-      this.bindDocumentContextMenuListener()
+    changeFocusedItemIndex(event, itemIndex)
+    event.preventDefault()
+  }
+}
+
+function onArrowLeftKey(event: any) {
+  const processedItem = visibleItems.value[focusedItemInfo.value.index]
+  const parentItem = activeItemPath.value.find((p: any) => p.key === processedItem.parentKey)
+  const root = isEmpty(processedItem.parent)
+
+  if (!root) {
+    focusedItemInfo.value = {
+      index: -1,
+      parentKey: parentItem ? parentItem.parentKey : '',
     }
-  },
-  beforeUnmount() {
-    this.unbindResizeListener()
-    this.unbindOutsideClickListener()
-    this.unbindDocumentContextMenuListener()
-    this.unbindMatchMediaListener()
+    searchValue = ''
+    onArrowDownKey(event)
+  }
 
-    if (this.container && this.autoZIndex) {
-      ZIndex.clear(this.container)
+  activeItemPath.value = activeItemPath.value.filter((p: any) => p.parentKey !== focusedItemInfo.value.parentKey)
+
+  event.preventDefault()
+}
+
+function onArrowRightKey(event: any) {
+  const processedItem = visibleItems.value[focusedItemInfo.value.index]
+  const grouped = isProccessedItemGroup(processedItem)
+
+  if (grouped) {
+    onItemChange({ originalEvent: event, processedItem })
+    // Verbatim: the original omits `level` here (object shape differs from
+    // the other focusedItemInfo assignments).
+    focusedItemInfo.value = { index: -1, parentKey: processedItem.key }
+    searchValue = ''
+    onArrowDownKey(event)
+  }
+
+  event.preventDefault()
+}
+
+function onHomeKey(event: any) {
+  changeFocusedItemIndex(event, findFirstItemIndex())
+  event.preventDefault()
+}
+
+function onEndKey(event: any) {
+  changeFocusedItemIndex(event, findLastItemIndex())
+  event.preventDefault()
+}
+
+function onEnterKey(event: any) {
+  if (focusedItemInfo.value.index !== -1) {
+    const element = findSingle(list, `li[id="${`${focusedItemIdx.value}`}"]`)
+    const anchorElement = element && findSingle(element, '[data-pc-section="itemlink"]')
+
+    anchorElement
+      ? anchorElement.click()
+      : element && element.click()
+    const processedItem = visibleItems.value[focusedItemInfo.value.index]
+    const grouped = isProccessedItemGroup(processedItem)
+
+    !grouped && (focusedItemInfo.value.index = findFirstFocusedItemIndex())
+  }
+
+  event.preventDefault()
+}
+
+function onSpaceKey(event: any) {
+  onEnterKey(event)
+}
+
+function onEscapeKey(event: any) {
+  hide()
+  !popup && (focusedItemInfo.value.index = findFirstFocusedItemIndex())
+
+  event.preventDefault()
+}
+
+function onTabKey(event: any) {
+  if (focusedItemInfo.value.index !== -1) {
+    const processedItem = visibleItems.value[focusedItemInfo.value.index]
+    const grouped = isProccessedItemGroup(processedItem)
+
+    !grouped && onItemChange({ originalEvent: event, processedItem })
+  }
+
+  hide()
+}
+
+function onEnter(el: any) {
+  addStyle(el, { position: 'absolute' })
+  position()
+
+  if (props.autoZIndex) {
+    ZIndex.set('menu', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.menu)
+  }
+}
+
+function onAfterEnter() {
+  bindOutsideClickListener()
+  bindResizeListener()
+
+  emit('show')
+  focus(list)
+}
+
+function onLeave() {
+  emit('hide')
+  container = null
+}
+
+function onAfterLeave(el: any) {
+  if (props.autoZIndex) {
+    ZIndex.clear(el)
+  }
+
+  unbindOutsideClickListener()
+  unbindResizeListener()
+}
+
+function position() {
+  let left = pageX + 1
+  let top = pageY + 1
+  const width = container.offsetParent
+    ? container.offsetWidth
+    : getHiddenElementOuterWidth(container)
+  const height = container.offsetParent
+    ? container.offsetHeight
+    : getHiddenElementOuterHeight(container)
+  const viewport = getViewport()
+  const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
+  const scrollLeft = window.scrollX || document.documentElement.scrollLeft || document.body.scrollLeft || 0
+
+  // flip
+  if (left + width - scrollLeft > viewport.width) {
+    left -= width
+  }
+
+  // flip
+  if (top + height - scrollTop > viewport.height) {
+    top -= height
+  }
+
+  // fit
+  if (left < scrollLeft) {
+    left = scrollLeft
+  }
+
+  // fit
+  if (top < scrollTop) {
+    top = scrollTop
+  }
+
+  container.style.left = `${left}px`
+  container.style.top = `${top}px`
+}
+
+function bindOutsideClickListener() {
+  if (!outsideClickListener) {
+    outsideClickListener = (event: any) => {
+      const isOutsideContainer = container && !container.contains(event.target)
+      const isOutsideTarget = visible.value
+        ? !(target && (target === event.target || target.contains(event.target)))
+        : true
+
+      if (isOutsideContainer && isOutsideTarget) {
+        hide()
+      }
     }
 
-    this.target = null
-    this.container = null
-  },
-  methods: {
-    getItemProp(item, name) {
-      return item
-        ? resolve(item[name])
-        : undefined
-    },
-    getItemLabel(item) {
-      return this.getItemProp(item, 'label')
-    },
-    isItemDisabled(item) {
-      return this.getItemProp(item, 'disabled')
-    },
-    isItemVisible(item) {
-      return this.getItemProp(item, 'visible') !== false
-    },
-    isItemGroup(item) {
-      return isNotEmpty(this.getItemProp(item, 'items'))
-    },
-    isItemSeparator(item) {
-      return this.getItemProp(item, 'separator')
-    },
-    getProccessedItemLabel(processedItem) {
-      return processedItem
-        ? this.getItemLabel(processedItem.item)
-        : undefined
-    },
-    isProccessedItemGroup(processedItem) {
-      return processedItem && isNotEmpty(processedItem.items)
-    },
-    toggle(event) {
-      this.visible
-        ? this.hide()
-        : this.show(event)
-    },
-    show(event) {
-      this.$emit('before-show')
-      this.activeItemPath = []
-      this.focusedItemInfo = { index: -1, level: 0, parentKey: '' }
-      focus(this.list)
+    document.addEventListener('click', outsideClickListener, true)
+  }
+}
 
-      this.pageX = event.pageX
-      this.pageY = event.pageY
-      this.visible
-        ? this.position()
-        : (this.visible = true)
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener, true)
+    outsideClickListener = null
+  }
+}
 
-      event.stopPropagation()
-      event.preventDefault()
-    },
-    hide() {
-      this.$emit('before-hide')
-      this.visible = false
-      this.activeItemPath = []
-      this.focusedItemInfo = { index: -1, level: 0, parentKey: '' }
-    },
-    onFocus(event) {
-      this.focused = true
-      this.focusedItemInfo = this.focusedItemInfo.index !== -1
-        ? this.focusedItemInfo
-        : { index: -1, level: 0, parentKey: '' }
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.focused = false
-      this.focusedItemInfo = { index: -1, level: 0, parentKey: '' }
-      this.searchValue = ''
-      this.$emit('blur', event)
-    },
-    onKeyDown(event) {
-      const metaKey = event.metaKey || event.ctrlKey
-
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onArrowDownKey(event)
-          break
-
-        case 'ArrowUp':
-          this.onArrowUpKey(event)
-          break
-
-        case 'ArrowLeft':
-          this.onArrowLeftKey(event)
-          break
-
-        case 'ArrowRight':
-          this.onArrowRightKey(event)
-          break
-
-        case 'Home':
-          this.onHomeKey(event)
-          break
-
-        case 'End':
-          this.onEndKey(event)
-          break
-
-        case 'Space':
-          this.onSpaceKey(event)
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-          this.onEnterKey(event)
-          break
-
-        case 'Escape':
-          this.onEscapeKey(event)
-          break
-
-        case 'Tab':
-          this.onTabKey(event)
-          break
-
-        case 'PageDown':
-        case 'PageUp':
-        case 'Backspace':
-        case 'ShiftLeft':
-        case 'ShiftRight':
-          // NOOP
-          break
-
-        default:
-          if (!metaKey && isPrintableCharacter(event.key)) {
-            this.searchItems(event, event.key)
-          }
-
-          break
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (visible.value && !isTouchDevice()) {
+        hide()
       }
-    },
-    onItemChange(event, type) {
-      const { processedItem, isFocus } = event
+    }
 
-      if (isEmpty(processedItem))
-        return
+    window.addEventListener('resize', resizeListener)
+  }
+}
 
-      const { index, key, level, parentKey, items } = processedItem
-      const grouped = isNotEmpty(items)
-      const activeItemPath = this.activeItemPath.filter(p => p.parentKey !== parentKey && p.parentKey !== key)
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
 
-      if (grouped) {
-        activeItemPath.push(processedItem)
-        this.submenuVisible = true
-      }
+function bindDocumentContextMenuListener() {
+  if (!documentContextMenuListener) {
+    documentContextMenuListener = (event: any) => {
+      event.button === 2 && show(event)
+    }
 
-      this.focusedItemInfo = { index, level, parentKey }
+    document.addEventListener('contextmenu', documentContextMenuListener)
+  }
+}
 
-      isFocus && focus(this.list)
+function unbindDocumentContextMenuListener() {
+  if (documentContextMenuListener) {
+    document.removeEventListener('contextmenu', documentContextMenuListener)
+    documentContextMenuListener = null
+  }
+}
 
-      if (type === 'hover' && this.queryMatches) {
-        return
-      }
+function bindMatchMediaListener() {
+  if (!matchMediaListener) {
+    // Local renamed from the original's `query` — a same-named local would
+    // shadow the outer `query` closure let the handler writes to (6c rule).
+    const mediaQuery = matchMedia(`(max-width: ${props.breakpoint})`)
 
-      this.activeItemPath = activeItemPath
-    },
-    onItemClick(event) {
-      const { processedItem } = event
-      const grouped = this.isProccessedItemGroup(processedItem)
-      const selected = this.isSelected(processedItem)
+    query = mediaQuery
+    queryMatches.value = mediaQuery.matches
 
-      if (selected) {
-        const { index, key, level, parentKey } = processedItem
+    matchMediaListener = () => {
+      queryMatches.value = mediaQuery.matches
+    }
 
-        this.activeItemPath = this.activeItemPath.filter(p => key !== p.key && key.startsWith(p.key))
-        this.focusedItemInfo = { index, level, parentKey }
+    mediaQuery.addEventListener('change', matchMediaListener)
+  }
+}
 
-        focus(this.list)
-      }
-      else {
-        grouped
-          ? this.onItemChange(event)
-          : this.hide()
-      }
-    },
-    onItemMouseEnter(event) {
-      this.onItemChange(event, 'hover')
-    },
-    onItemMouseMove(event) {
-      if (this.focused) {
-        this.changeFocusedItemIndex(event, event.processedItem.index)
-      }
-    },
-    onArrowDownKey(event) {
-      const itemIndex = this.focusedItemInfo.index !== -1
-        ? this.findNextItemIndex(this.focusedItemInfo.index)
-        : this.findFirstFocusedItemIndex()
+function unbindMatchMediaListener() {
+  if (matchMediaListener) {
+    query.removeEventListener('change', matchMediaListener)
+    matchMediaListener = null
+  }
+}
 
-      this.changeFocusedItemIndex(event, itemIndex)
-      event.preventDefault()
-    },
-    onArrowUpKey(event) {
-      if (event.altKey) {
-        if (this.focusedItemInfo.index !== -1) {
-          const processedItem = this.visibleItems[this.focusedItemInfo.index]
-          const grouped = this.isProccessedItemGroup(processedItem)
+function isItemMatched(processedItem: any) {
+  return isValidItem(processedItem) && getProccessedItemLabel(processedItem)?.toLocaleLowerCase().startsWith(searchValue.toLocaleLowerCase())
+}
 
-          !grouped && this.onItemChange({ originalEvent: event, processedItem })
-        }
+function isValidItem(processedItem: any) {
+  return !!processedItem && !isItemDisabled(processedItem.item) && !isItemSeparator(processedItem.item) && isItemVisible(processedItem.item)
+}
 
-        this.popup && this.hide()
-        event.preventDefault()
-      }
-      else {
-        const itemIndex = this.focusedItemInfo.index !== -1
-          ? this.findPrevItemIndex(this.focusedItemInfo.index)
-          : this.findLastFocusedItemIndex()
+function isValidSelectedItem(processedItem: any) {
+  return isValidItem(processedItem) && isSelected(processedItem)
+}
 
-        this.changeFocusedItemIndex(event, itemIndex)
-        event.preventDefault()
-      }
-    },
-    onArrowLeftKey(event) {
-      const processedItem = this.visibleItems[this.focusedItemInfo.index]
-      const parentItem = this.activeItemPath.find(p => p.key === processedItem.parentKey)
-      const root = isEmpty(processedItem.parent)
+function isSelected(processedItem: any) {
+  return activeItemPath.value.some((p: any) => p.key === processedItem.key)
+}
 
-      if (!root) {
-        this.focusedItemInfo = {
-          index: -1,
-          parentKey: parentItem ? parentItem.parentKey : '',
-        }
-        this.searchValue = ''
-        this.onArrowDownKey(event)
-      }
+function findFirstItemIndex() {
+  return visibleItems.value.findIndex((processedItem: any) => isValidItem(processedItem))
+}
 
-      this.activeItemPath = this.activeItemPath.filter(p => p.parentKey !== this.focusedItemInfo.parentKey)
+function findLastItemIndex() {
+  return findLastIndex(visibleItems.value, (processedItem: any) => isValidItem(processedItem))
+}
 
-      event.preventDefault()
-    },
-    onArrowRightKey(event) {
-      const processedItem = this.visibleItems[this.focusedItemInfo.index]
-      const grouped = this.isProccessedItemGroup(processedItem)
+function findNextItemIndex(index: number) {
+  const matchedItemIndex = index < visibleItems.value.length - 1
+    ? visibleItems.value.slice(index + 1).findIndex((processedItem: any) => isValidItem(processedItem))
+    : -1
 
-      if (grouped) {
-        this.onItemChange({ originalEvent: event, processedItem })
-        this.focusedItemInfo = { index: -1, parentKey: processedItem.key }
-        this.searchValue = ''
-        this.onArrowDownKey(event)
-      }
+  return matchedItemIndex > -1
+    ? matchedItemIndex + index + 1
+    : index
+}
 
-      event.preventDefault()
-    },
-    onHomeKey(event) {
-      this.changeFocusedItemIndex(event, this.findFirstItemIndex())
-      event.preventDefault()
-    },
-    onEndKey(event) {
-      this.changeFocusedItemIndex(event, this.findLastItemIndex())
-      event.preventDefault()
-    },
-    onEnterKey(event) {
-      if (this.focusedItemInfo.index !== -1) {
-        const element = findSingle(this.list, `li[id="${`${this.focusedItemIdx}`}"]`)
-        const anchorElement = element && findSingle(element, '[data-pc-section="itemlink"]')
+function findPrevItemIndex(index: number) {
+  const matchedItemIndex = index > 0
+    ? findLastIndex(visibleItems.value.slice(0, index), (processedItem: any) => isValidItem(processedItem))
+    : -1
 
-        anchorElement
-          ? anchorElement.click()
-          : element && element.click()
-        const processedItem = this.visibleItems[this.focusedItemInfo.index]
-        const grouped = this.isProccessedItemGroup(processedItem)
+  return matchedItemIndex > -1
+    ? matchedItemIndex
+    : index
+}
 
-        !grouped && (this.focusedItemInfo.index = this.findFirstFocusedItemIndex())
-      }
+function findSelectedItemIndex() {
+  return visibleItems.value.findIndex((processedItem: any) => isValidSelectedItem(processedItem))
+}
 
-      event.preventDefault()
-    },
-    onSpaceKey(event) {
-      this.onEnterKey(event)
-    },
-    onEscapeKey(event) {
-      this.hide()
-      !this.popup && (this.focusedItemInfo.index = this.findFirstFocusedItemIndex())
+function findFirstFocusedItemIndex() {
+  const selectedIndex = findSelectedItemIndex()
 
-      event.preventDefault()
-    },
-    onTabKey(event) {
-      if (this.focusedItemInfo.index !== -1) {
-        const processedItem = this.visibleItems[this.focusedItemInfo.index]
-        const grouped = this.isProccessedItemGroup(processedItem)
+  return selectedIndex < 0
+    ? findFirstItemIndex()
+    : selectedIndex
+}
 
-        !grouped && this.onItemChange({ originalEvent: event, processedItem })
-      }
+function findLastFocusedItemIndex() {
+  const selectedIndex = findSelectedItemIndex()
 
-      this.hide()
-    },
-    onEnter(el) {
-      addStyle(el, { position: 'absolute' })
-      this.position()
+  return selectedIndex < 0
+    ? findLastItemIndex()
+    : selectedIndex
+}
 
-      if (this.autoZIndex) {
-        ZIndex.set('menu', el, this.baseZIndex || this.$primevue.config.zIndex.menu)
-      }
-    },
-    onAfterEnter() {
-      this.bindOutsideClickListener()
-      this.bindResizeListener()
+function searchItems(event: any, char: string) {
+  searchValue = (searchValue || '') + char
 
-      this.$emit('show')
-      focus(this.list)
-    },
-    onLeave() {
-      this.$emit('hide')
-      this.container = null
-    },
-    onAfterLeave(el) {
-      if (this.autoZIndex) {
-        ZIndex.clear(el)
-      }
+  let itemIndex = -1
+  let matched = false
 
-      this.unbindOutsideClickListener()
-      this.unbindResizeListener()
-    },
-    position() {
-      let left = this.pageX + 1
-      let top = this.pageY + 1
-      const width = this.container.offsetParent
-        ? this.container.offsetWidth
-        : getHiddenElementOuterWidth(this.container)
-      const height = this.container.offsetParent
-        ? this.container.offsetHeight
-        : getHiddenElementOuterHeight(this.container)
-      const viewport = getViewport()
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
-      const scrollLeft = window.scrollX || document.documentElement.scrollLeft || document.body.scrollLeft || 0
+  if (focusedItemInfo.value.index !== -1) {
+    itemIndex = visibleItems.value.slice(focusedItemInfo.value.index).findIndex((processedItem: any) => isItemMatched(processedItem))
+    itemIndex = itemIndex === -1
+      ? visibleItems.value.slice(0, focusedItemInfo.value.index).findIndex((processedItem: any) => isItemMatched(processedItem))
+      : itemIndex + focusedItemInfo.value.index
+  }
+  else {
+    itemIndex = visibleItems.value.findIndex((processedItem: any) => isItemMatched(processedItem))
+  }
 
-      // flip
-      if (left + width - scrollLeft > viewport.width) {
-        left -= width
-      }
+  if (itemIndex !== -1) {
+    matched = true
+  }
 
-      // flip
-      if (top + height - scrollTop > viewport.height) {
-        top -= height
-      }
+  if (itemIndex === -1 && focusedItemInfo.value.index === -1) {
+    itemIndex = findFirstFocusedItemIndex()
+  }
 
-      // fit
-      if (left < scrollLeft) {
-        left = scrollLeft
-      }
+  if (itemIndex !== -1) {
+    changeFocusedItemIndex(event, itemIndex)
+  }
 
-      // fit
-      if (top < scrollTop) {
-        top = scrollTop
-      }
+  if (searchTimeout) {
+    clearTimeout(searchTimeout)
+  }
 
-      this.container.style.left = `${left}px`
-      this.container.style.top = `${top}px`
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          const isOutsideContainer = this.container && !this.container.contains(event.target)
-          const isOutsideTarget = this.visible
-            ? !(this.target && (this.target === event.target || this.target.contains(event.target)))
-            : true
+  searchTimeout = setTimeout(() => {
+    searchValue = ''
+    searchTimeout = null
+  }, 500)
 
-          if (isOutsideContainer && isOutsideTarget) {
-            this.hide()
-          }
-        }
+  return matched
+}
 
-        document.addEventListener('click', this.outsideClickListener, true)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener, true)
-        this.outsideClickListener = null
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.visible && !isTouchDevice()) {
-            this.hide()
-          }
-        }
+function changeFocusedItemIndex(event: any, index: number) {
+  if (focusedItemInfo.value.index !== index) {
+    focusedItemInfo.value.index = index
+    scrollInView()
+  }
+}
 
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-    bindDocumentContextMenuListener() {
-      if (!this.documentContextMenuListener) {
-        this.documentContextMenuListener = (event) => {
-          event.button === 2 && this.show(event)
-        }
+function scrollInView(index = -1) {
+  const id = index !== -1
+    ? `${$id.value}_${index}`
+    : focusedItemIdx.value
+  const element = findSingle(list, `li[id="${id}"]`)
 
-        document.addEventListener('contextmenu', this.documentContextMenuListener)
-      }
-    },
-    unbindDocumentContextMenuListener() {
-      if (this.documentContextMenuListener) {
-        document.removeEventListener('contextmenu', this.documentContextMenuListener)
-        this.documentContextMenuListener = null
-      }
-    },
-    bindMatchMediaListener() {
-      if (!this.matchMediaListener) {
-        const query = matchMedia(`(max-width: ${this.breakpoint})`)
+  if (element) {
+    element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'start' })
+  }
+}
 
-        this.query = query
-        this.queryMatches = query.matches
+function createProcessedItems(items: any[], level = 0, parent: any = {}, parentKey = '') {
+  const processedItems: any[] = []
 
-        this.matchMediaListener = () => {
-          this.queryMatches = query.matches
-        }
+  items
+  && items.forEach((item, index) => {
+    const key = (parentKey !== ''
+      ? `${parentKey}_`
+      : '') + index
+    const newItem = {
+      item,
+      index,
+      level,
+      key,
+      parent,
+      parentKey,
+    }
 
-        this.query.addEventListener('change', this.matchMediaListener)
-      }
-    },
-    unbindMatchMediaListener() {
-      if (this.matchMediaListener) {
-        this.query.removeEventListener('change', this.matchMediaListener)
-        this.matchMediaListener = null
-      }
-    },
-    isItemMatched(processedItem) {
-      return this.isValidItem(processedItem) && this.getProccessedItemLabel(processedItem)?.toLocaleLowerCase().startsWith(this.searchValue.toLocaleLowerCase())
-    },
-    isValidItem(processedItem) {
-      return !!processedItem && !this.isItemDisabled(processedItem.item) && !this.isItemSeparator(processedItem.item) && this.isItemVisible(processedItem.item)
-    },
-    isValidSelectedItem(processedItem) {
-      return this.isValidItem(processedItem) && this.isSelected(processedItem)
-    },
-    isSelected(processedItem) {
-      return this.activeItemPath.some(p => p.key === processedItem.key)
-    },
-    findFirstItemIndex() {
-      return this.visibleItems.findIndex(processedItem => this.isValidItem(processedItem))
-    },
-    findLastItemIndex() {
-      return findLastIndex(this.visibleItems, processedItem => this.isValidItem(processedItem))
-    },
-    findNextItemIndex(index) {
-      const matchedItemIndex = index < this.visibleItems.length - 1
-        ? this.visibleItems.slice(index + 1).findIndex(processedItem => this.isValidItem(processedItem))
-        : -1
+    newItem.items = createProcessedItems(item.items, level + 1, newItem, key)
+    processedItems.push(newItem)
+  })
 
-      return matchedItemIndex > -1
-        ? matchedItemIndex + index + 1
-        : index
-    },
-    findPrevItemIndex(index) {
-      const matchedItemIndex = index > 0
-        ? findLastIndex(this.visibleItems.slice(0, index), processedItem => this.isValidItem(processedItem))
-        : -1
+  return processedItems
+}
 
-      return matchedItemIndex > -1
-        ? matchedItemIndex
-        : index
-    },
-    findSelectedItemIndex() {
-      return this.visibleItems.findIndex(processedItem => this.isValidSelectedItem(processedItem))
-    },
-    findFirstFocusedItemIndex() {
-      const selectedIndex = this.findSelectedItemIndex()
+function containerRef(el: any) {
+  container = el
+}
 
-      return selectedIndex < 0
-        ? this.findFirstItemIndex()
-        : selectedIndex
-    },
-    findLastFocusedItemIndex() {
-      const selectedIndex = this.findSelectedItemIndex()
-
-      return selectedIndex < 0
-        ? this.findLastItemIndex()
-        : selectedIndex
-    },
-    searchItems(event, char) {
-      this.searchValue = (this.searchValue || '') + char
-
-      let itemIndex = -1
-      let matched = false
-
-      if (this.focusedItemInfo.index !== -1) {
-        itemIndex = this.visibleItems.slice(this.focusedItemInfo.index).findIndex(processedItem => this.isItemMatched(processedItem))
-        itemIndex = itemIndex === -1
-          ? this.visibleItems.slice(0, this.focusedItemInfo.index).findIndex(processedItem => this.isItemMatched(processedItem))
-          : itemIndex + this.focusedItemInfo.index
-      }
-      else {
-        itemIndex = this.visibleItems.findIndex(processedItem => this.isItemMatched(processedItem))
-      }
-
-      if (itemIndex !== -1) {
-        matched = true
-      }
-
-      if (itemIndex === -1 && this.focusedItemInfo.index === -1) {
-        itemIndex = this.findFirstFocusedItemIndex()
-      }
-
-      if (itemIndex !== -1) {
-        this.changeFocusedItemIndex(event, itemIndex)
-      }
-
-      if (this.searchTimeout) {
-        clearTimeout(this.searchTimeout)
-      }
-
-      this.searchTimeout = setTimeout(() => {
-        this.searchValue = ''
-        this.searchTimeout = null
-      }, 500)
-
-      return matched
-    },
-    changeFocusedItemIndex(event, index) {
-      if (this.focusedItemInfo.index !== index) {
-        this.focusedItemInfo.index = index
-        this.scrollInView()
-      }
-    },
-    scrollInView(index = -1) {
-      const id = index !== -1
-        ? `${this.$id}_${index}`
-        : this.focusedItemIdx
-      const element = findSingle(this.list, `li[id="${id}"]`)
-
-      if (element) {
-        element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'start' })
-      }
-    },
-    createProcessedItems(items, level = 0, parent = {}, parentKey = '') {
-      const processedItems = []
-
-      items
-      && items.forEach((item, index) => {
-        const key = (parentKey !== ''
-          ? `${parentKey}_`
-          : '') + index
-        const newItem = {
-          item,
-          index,
-          level,
-          key,
-          parent,
-          parentKey,
-        }
-
-        newItem.items = this.createProcessedItems(item.items, level + 1, newItem, key)
-        processedItems.push(newItem)
-      })
-
-      return processedItems
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    listRef(el) {
-      this.list = el ? el.$el : undefined
-    },
-  },
+function listRef(el: any) {
+  list = el ? el.$el : undefined
 }
 </script>
 
 <template>
   <Portal :append-to="appendTo">
-    <transition name="p-anchored-overlay" v-bind="ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave" @after-leave="onAfterLeave">
-      <div v-if="visible" :ref="containerRef" :class="cx('root')" v-bind="ptmi('root')">
+    <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave" @after-leave="onAfterLeave">
+      <div v-if="visible" :ref="containerRef" :class="base.cx('root')" v-bind="base.ptmi('root')">
         <ContextMenuSub
           :id="`${$id}_list`"
           :ref="listRef"
-          :class="cx('rootList')"
+          :class="base.cx('rootList')"
           role="menubar"
           :root="true"
           :tabindex="tabindex"
