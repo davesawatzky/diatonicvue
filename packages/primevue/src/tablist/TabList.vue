@@ -1,210 +1,234 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { findSingle, getHeight, getOffset, getOuterHeight, getOuterWidth, getWidth, isRTL } from '@primeuix/utils/dom'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronLeftIcon from '@primevue/icons/chevronleft'
 import ChevronRightIcon from '@primevue/icons/chevronright'
-import Ripple from 'primevue/ripple'
-import BaseTabList from './BaseTabList.vue'
+import vRipple from 'primevue/ripple'
+import TabListStyle from 'primevue/tablist/style'
+import { computed, inject, onBeforeUnmount, onMounted, onUpdated, provide, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'TabList',
-  components: {
-    ChevronLeftIcon,
-    ChevronRightIcon,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseTabList,
-  inject: ['$pcTabs'],
   inheritAttrs: false,
-  data() {
-    return {
-      isPrevButtonEnabled: false,
-      isNextButtonEnabled: true,
-    }
-  },
-  resizeObserver: undefined,
-  inkBarObserver: undefined,
-  computed: {
-    templates() {
-      return this.$pcTabs.$slots
-    },
-    activeValue() {
-      return this.$pcTabs.d_value
-    },
-    showNavigators() {
-      return this.$pcTabs.showNavigators
-    },
-    prevButtonAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.previous : undefined
-    },
-    nextButtonAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.next : undefined
-    },
-    dataP() {
-      return cn({
-        scrollable: this.$pcTabs.scrollable,
-      })
-    },
-  },
-  watch: {
-    showNavigators(newValue) {
-      newValue
-        ? this.bindResizeObserver()
-        : this.unbindResizeObserver()
-    },
-    activeValue: {
-      flush: 'post',
-      handler() {
-        this.updateInkBar()
-        this.bindInkBarObserver()
-      },
-    },
-  },
-  mounted() {
-    setTimeout(() => {
-      this.updateInkBar()
-      this.bindInkBarObserver()
-    }, 150)
+})
 
-    if (this.showNavigators) {
-      this.updateButtonState()
-      this.bindResizeObserver()
-    }
-  },
-  updated() {
-    this.showNavigators && this.updateButtonState()
-  },
-  beforeUnmount() {
-    this.unbindResizeObserver()
-    this.unbindInkBarObserver()
-  },
-  methods: {
-    onScroll(event) {
-      this.showNavigators && this.updateButtonState()
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseTabList.vue declares no props of its own (`props: {}`).
+})
 
-      event.preventDefault()
-    },
-    onPrevButtonClick() {
-      const content = this.$refs.content
-      const buttonWidths = this.getVisibleButtonWidths()
-      const width = getWidth(content) - buttonWidths
-      const currentScrollLeft = Math.abs(content.scrollLeft)
-      const scrollStep = width * 0.8
-      const targetScrollLeft = currentScrollLeft - scrollStep
-      const scrollLeft = Math.max(targetScrollLeft, 0)
+// The Tabs host ($pcTabs) — required inject, exactly like the original's
+// `inject: ['$pcTabs']` (BaseTabView provides the key as `undefined` for
+// backwards compatibility, but TabList is only used inside Tabs).
+const $pcTabs = inject('$pcTabs')
 
-      content.scrollLeft = isRTL(content)
-        ? -1 * scrollLeft
-        : scrollLeft
-    },
-    onNextButtonClick() {
-      const content = this.$refs.content
-      const buttonWidths = this.getVisibleButtonWidths()
-      const width = getWidth(content) - buttonWidths
-      const currentScrollLeft = Math.abs(content.scrollLeft)
-      const scrollStep = width * 0.8
-      const targetScrollLeft = currentScrollLeft + scrollStep
-      const maxScrollLeft = content.scrollWidth - width
-      const scrollLeft = Math.min(targetScrollLeft, maxScrollLeft)
+// TabListStyle is a pure class map — no instance reads, no styleExposed.
+const base = useBaseComponent(props, { style: TabListStyle })
 
-      content.scrollLeft = isRTL(content)
-        ? -1 * scrollLeft
-        : scrollLeft
-    },
-    bindResizeObserver() {
-      this.resizeObserver = new ResizeObserver(() => this.updateButtonState())
-      this.resizeObserver.observe(this.$refs.list)
-    },
-    unbindResizeObserver() {
-      this.resizeObserver?.unobserve(this.$refs.list)
-      this.resizeObserver = undefined
-    },
-    bindInkBarObserver() {
-      this.unbindInkBarObserver()
+// Provide $pcTabList and $parentInstance (mirroring BaseTabList's provide topology)
+provide('$pcTabList', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 
-      const { content } = this.$refs
-      const activeTab = findSingle(content, '[data-pc-name="tab"][data-p-active="true"]')
+// Mirrors the original's `data()` state.
+const isPrevButtonEnabled = ref(false)
+const isNextButtonEnabled = ref(true)
 
-      if (activeTab) {
-        this.inkBarObserver = new ResizeObserver(() => this.updateInkBar())
-        this.inkBarObserver.observe(activeTab)
-      }
-    },
-    unbindInkBarObserver() {
-      this.inkBarObserver?.disconnect()
-      this.inkBarObserver = undefined
-    },
-    updateInkBar() {
-      const { content, inkbar, tabs } = this.$refs
+// String template refs (the original read `this.$refs.list` & co.).
+const list = ref<any>(null)
+const prevButton = ref<any>(null)
+const content = ref<any>(null)
+const tabs = ref<any>(null)
+const inkbar = ref<any>(null)
+const nextButton = ref<any>(null)
 
-      if (!inkbar)
-        return
+// Non-reactive instance fields from the original's custom options.
+let resizeObserver: any
+let inkBarObserver: any
 
-      const activeTab = findSingle(content, '[data-pc-name="tab"][data-p-active="true"]')
+const templates = computed(() => {
+  return $pcTabs.$slots
+})
+const activeValue = computed(() => {
+  return $pcTabs.d_value
+})
+const showNavigators = computed(() => {
+  return $pcTabs.showNavigators
+})
+const prevButtonAriaLabel = computed(() => {
+  // `$primevue` channel: the facade bridges the test-env mocks
+  // (globalProperties in prod, VTU global.mocks via the instance.proxy
+  // fallback in tests) — same as the original's `this.$primevue`.
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.previous : undefined
+})
+const nextButtonAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.next : undefined
+})
+const dataP = computed(() => {
+  return cn({
+    scrollable: $pcTabs.scrollable,
+  })
+})
 
-      if (this.$pcTabs.isVertical()) {
-        inkbar.style.height = `${getOuterHeight(activeTab)}px`
-        inkbar.style.top = `${getOffset(activeTab).top - getOffset(tabs).top}px`
-      }
-      else {
-        inkbar.style.width = `${getOuterWidth(activeTab)}px`
-        inkbar.style.left = `${getOffset(activeTab).left - getOffset(tabs).left}px`
-      }
-    },
-    updateButtonState() {
-      const { list, content } = this.$refs
-      const { scrollTop, scrollWidth, scrollHeight, offsetWidth, offsetHeight } = content
-      const scrollLeft = Math.abs(content.scrollLeft)
-      const [width, height] = [
-        getWidth(content),
-        getHeight(content),
-      ]
+watch(showNavigators, (newValue) => {
+  newValue
+    ? bindResizeObserver()
+    : unbindResizeObserver()
+})
 
-      if (this.$pcTabs.isVertical()) {
-        this.isPrevButtonEnabled = scrollTop !== 0
-        this.isNextButtonEnabled = list.offsetHeight >= offsetHeight && parseInt(scrollTop) !== scrollHeight - height
-      }
-      else {
-        this.isPrevButtonEnabled = scrollLeft !== 0
-        this.isNextButtonEnabled = list.offsetWidth >= offsetWidth && parseInt(scrollLeft) !== scrollWidth - width
-      }
-    },
-    getVisibleButtonWidths() {
-      const { prevButton, nextButton } = this.$refs
-      let width = 0
+watch(activeValue, () => {
+  updateInkBar()
+  bindInkBarObserver()
+}, { flush: 'post' })
 
-      if (this.showNavigators) {
-        width = (prevButton?.offsetWidth || 0) + (nextButton?.offsetWidth || 0)
-      }
+onMounted(() => {
+  setTimeout(() => {
+    updateInkBar()
+    bindInkBarObserver()
+  }, 150)
 
-      return width
-    },
-  },
+  if (showNavigators.value) {
+    updateButtonState()
+    bindResizeObserver()
+  }
+})
+
+onUpdated(() => {
+  showNavigators.value && updateButtonState()
+})
+
+onBeforeUnmount(() => {
+  unbindResizeObserver()
+  unbindInkBarObserver()
+})
+
+function onScroll(event: any) {
+  showNavigators.value && updateButtonState()
+
+  event.preventDefault()
+}
+
+function onPrevButtonClick() {
+  const contentEl = content.value
+  const buttonWidths = getVisibleButtonWidths()
+  const width = getWidth(contentEl) - buttonWidths
+  const currentScrollLeft = Math.abs(contentEl.scrollLeft)
+  const scrollStep = width * 0.8
+  const targetScrollLeft = currentScrollLeft - scrollStep
+  const scrollLeft = Math.max(targetScrollLeft, 0)
+
+  contentEl.scrollLeft = isRTL(contentEl)
+    ? -1 * scrollLeft
+    : scrollLeft
+}
+
+function onNextButtonClick() {
+  const contentEl = content.value
+  const buttonWidths = getVisibleButtonWidths()
+  const width = getWidth(contentEl) - buttonWidths
+  const currentScrollLeft = Math.abs(contentEl.scrollLeft)
+  const scrollStep = width * 0.8
+  const targetScrollLeft = currentScrollLeft + scrollStep
+  const maxScrollLeft = contentEl.scrollWidth - width
+  const scrollLeft = Math.min(targetScrollLeft, maxScrollLeft)
+
+  contentEl.scrollLeft = isRTL(contentEl)
+    ? -1 * scrollLeft
+    : scrollLeft
+}
+
+function bindResizeObserver() {
+  resizeObserver = new ResizeObserver(() => updateButtonState())
+  resizeObserver.observe(list.value)
+}
+
+function unbindResizeObserver() {
+  resizeObserver?.unobserve(list.value)
+  resizeObserver = undefined
+}
+
+function bindInkBarObserver() {
+  unbindInkBarObserver()
+
+  const activeTab = findSingle(content.value, '[data-pc-name="tab"][data-p-active="true"]')
+
+  if (activeTab) {
+    inkBarObserver = new ResizeObserver(() => updateInkBar())
+    inkBarObserver.observe(activeTab)
+  }
+}
+
+function unbindInkBarObserver() {
+  inkBarObserver?.disconnect()
+  inkBarObserver = undefined
+}
+
+function updateInkBar() {
+  if (!inkbar.value) {
+    return
+  }
+
+  const activeTab = findSingle(content.value, '[data-pc-name="tab"][data-p-active="true"]')
+
+  if ($pcTabs.isVertical()) {
+    inkbar.value.style.height = `${getOuterHeight(activeTab)}px`
+    inkbar.value.style.top = `${getOffset(activeTab).top - getOffset(tabs.value).top}px`
+  }
+  else {
+    inkbar.value.style.width = `${getOuterWidth(activeTab)}px`
+    inkbar.value.style.left = `${getOffset(activeTab).left - getOffset(tabs.value).left}px`
+  }
+}
+
+function updateButtonState() {
+  const { scrollTop, scrollWidth, scrollHeight, offsetWidth, offsetHeight } = content.value
+  const scrollLeft = Math.abs(content.value.scrollLeft)
+  const [width, height] = [
+    getWidth(content.value),
+    getHeight(content.value),
+  ]
+
+  if ($pcTabs.isVertical()) {
+    isPrevButtonEnabled.value = scrollTop !== 0
+    isNextButtonEnabled.value = list.value.offsetHeight >= offsetHeight && parseInt(scrollTop) !== scrollHeight - height
+  }
+  else {
+    isPrevButtonEnabled.value = scrollLeft !== 0
+    isNextButtonEnabled.value = list.value.offsetWidth >= offsetWidth && parseInt(scrollLeft) !== scrollWidth - width
+  }
+}
+
+function getVisibleButtonWidths() {
+  let width = 0
+
+  if (showNavigators.value) {
+    width = (prevButton.value?.offsetWidth || 0) + (nextButton.value?.offsetWidth || 0)
+  }
+
+  return width
 }
 </script>
 
 <template>
-  <div ref="list" :class="cx('root')" :data-p="dataP" v-bind="ptmi('root')">
+  <div ref="list" :class="base.cx('root')" :data-p="dataP" v-bind="base.ptmi('root')">
     <button
       v-if="showNavigators && isPrevButtonEnabled"
       ref="prevButton"
       v-ripple
       type="button"
-      :class="cx('prevButton')"
+      :class="base.cx('prevButton')"
       :aria-label="prevButtonAriaLabel"
       :tabindex="$pcTabs.tabindex"
-      v-bind="ptm('prevButton')"
+      v-bind="base.ptm('prevButton')"
       data-pc-group-section="navigator"
       @click="onPrevButtonClick"
     >
-      <component :is="templates.previcon || 'ChevronLeftIcon'" aria-hidden="true" v-bind="ptm('prevIcon')" />
+      <component :is="templates.previcon || ChevronLeftIcon" aria-hidden="true" v-bind="base.ptm('prevIcon')" />
     </button>
-    <div ref="content" :class="cx('content')" :data-p="dataP" v-bind="ptm('content')" @scroll="onScroll">
-      <div ref="tabs" :class="cx('tabList')" role="tablist" :aria-orientation="$pcTabs.orientation || 'horizontal'" v-bind="ptm('tabList')">
+    <div ref="content" :class="base.cx('content')" :data-p="dataP" v-bind="base.ptm('content')" @scroll="onScroll">
+      <div ref="tabs" :class="base.cx('tabList')" role="tablist" :aria-orientation="$pcTabs.orientation || 'horizontal'" v-bind="base.ptm('tabList')">
         <slot />
-        <span ref="inkbar" :class="cx('activeBar')" role="presentation" aria-hidden="true" v-bind="ptm('activeBar')" />
+        <span ref="inkbar" :class="base.cx('activeBar')" role="presentation" aria-hidden="true" v-bind="base.ptm('activeBar')" />
       </div>
     </div>
     <button
@@ -212,14 +236,14 @@ export default {
       ref="nextButton"
       v-ripple
       type="button"
-      :class="cx('nextButton')"
+      :class="base.cx('nextButton')"
       :aria-label="nextButtonAriaLabel"
       :tabindex="$pcTabs.tabindex"
-      v-bind="ptm('nextButton')"
+      v-bind="base.ptm('nextButton')"
       data-pc-group-section="navigator"
       @click="onNextButtonClick"
     >
-      <component :is="templates.nexticon || 'ChevronRightIcon'" aria-hidden="true" v-bind="ptm('nextIcon')" />
+      <component :is="templates.nexticon || ChevronRightIcon" aria-hidden="true" v-bind="base.ptm('nextIcon')" />
     </button>
   </div>
 </template>

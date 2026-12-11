@@ -1,189 +1,238 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { findSingle, focus, getAttribute } from '@primeuix/utils/dom'
 import { equals } from '@primeuix/utils/object'
-import Ripple from 'primevue/ripple'
-import { mergeProps } from 'vue'
-import BaseTab from './BaseTab.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import vRipple from 'primevue/ripple'
+import TabStyle from 'primevue/tab/style'
+import { computed, inject, mergeProps, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'Tab',
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseTab,
-  inject: ['$pcTabs', '$pcTabList'],
   inheritAttrs: false,
-  computed: {
-    active() {
-      return equals(this.$pcTabs?.d_value, this.value)
-    },
-    id() {
-      return `${this.$pcTabs?.$id}_tab_${this.value}`
-    },
-    ariaControls() {
-      return `${this.$pcTabs?.$id}_tabpanel_${this.value}`
-    },
-    attrs() {
-      return mergeProps(this.asAttrs, this.a11yAttrs, this.ptmi('root', this.ptParams))
-    },
-    asAttrs() {
-      return this.as === 'BUTTON'
-        ? { type: 'button', disabled: this.disabled }
-        : undefined
-    },
-    a11yAttrs() {
-      return {
-        'id': this.id,
-        'tabindex': this.active
-          ? this.$pcTabs.tabindex
-          : -1,
-        'role': 'tab',
-        'aria-selected': this.active,
-        'aria-controls': this.ariaControls,
-        'data-pc-name': 'tab',
-        'data-p-disabled': this.disabled,
-        'data-p-active': this.active,
-        'onFocus': this.onFocus,
-        'onKeydown': this.onKeydown,
-      }
-    },
-    ptParams() {
-      return {
-        context: {
-          active: this.active,
-        },
-      }
-    },
-    dataP() {
-      return cn({
-        active: this.active,
-      })
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseTab.vue props (verbatim — <script setup> has no props inheritance)
+  value: {
+    type: [String, Number],
+    default: undefined,
   },
-  methods: {
-    onFocus() {
-      this.$pcTabs.selectOnFocus && this.changeActiveValue()
-    },
-    onClick() {
-      this.changeActiveValue()
-    },
-    onKeydown(event) {
-      switch (event.code) {
-        case 'ArrowRight':
-          this.onArrowRightKey(event)
-          break
-
-        case 'ArrowLeft':
-          this.onArrowLeftKey(event)
-          break
-
-        case 'Home':
-          this.onHomeKey(event)
-          break
-
-        case 'End':
-          this.onEndKey(event)
-          break
-
-        case 'PageDown':
-          this.onPageDownKey(event)
-          break
-
-        case 'PageUp':
-          this.onPageUpKey(event)
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-        case 'Space':
-          this.onEnterKey(event)
-          break
-
-        default:
-          break
-      }
-    },
-    onArrowRightKey(event) {
-      const nextTab = this.findNextTab(event.currentTarget)
-
-      nextTab
-        ? this.changeFocusedTab(event, nextTab)
-        : this.onHomeKey(event)
-      event.preventDefault()
-    },
-    onArrowLeftKey(event) {
-      const prevTab = this.findPrevTab(event.currentTarget)
-
-      prevTab
-        ? this.changeFocusedTab(event, prevTab)
-        : this.onEndKey(event)
-      event.preventDefault()
-    },
-    onHomeKey(event) {
-      const firstTab = this.findFirstTab()
-
-      this.changeFocusedTab(event, firstTab)
-      event.preventDefault()
-    },
-    onEndKey(event) {
-      const lastTab = this.findLastTab()
-
-      this.changeFocusedTab(event, lastTab)
-      event.preventDefault()
-    },
-    onPageDownKey(event) {
-      this.scrollInView(this.findLastTab())
-      event.preventDefault()
-    },
-    onPageUpKey(event) {
-      this.scrollInView(this.findFirstTab())
-      event.preventDefault()
-    },
-    onEnterKey(event) {
-      this.changeActiveValue()
-    },
-    findNextTab(tabElement, selfCheck = false) {
-      const element = selfCheck ? tabElement : tabElement.nextElementSibling
-
-      return element
-        ? (getAttribute(element, 'data-p-disabled') || getAttribute(element, 'data-pc-section') === 'activebar'
-            ? this.findNextTab(element)
-            : findSingle(element, '[data-pc-name="tab"]'))
-        : null
-    },
-    findPrevTab(tabElement, selfCheck = false) {
-      const element = selfCheck ? tabElement : tabElement.previousElementSibling
-
-      return element
-        ? (getAttribute(element, 'data-p-disabled') || getAttribute(element, 'data-pc-section') === 'activebar'
-            ? this.findPrevTab(element)
-            : findSingle(element, '[data-pc-name="tab"]'))
-        : null
-    },
-    findFirstTab() {
-      return this.findNextTab(this.$pcTabList.$refs.tabs.firstElementChild, true)
-    },
-    findLastTab() {
-      return this.findPrevTab(this.$pcTabList.$refs.tabs.lastElementChild, true)
-    },
-    changeActiveValue() {
-      this.$pcTabs.updateValue(this.value)
-    },
-    changeFocusedTab(event, element) {
-      focus(element)
-      this.scrollInView(element)
-    },
-    scrollInView(element) {
-      element?.scrollIntoView?.({ block: 'nearest' })
-    },
+  disabled: {
+    type: Boolean,
+    default: false,
   },
+  as: {
+    type: [String, Object],
+    default: 'BUTTON',
+  },
+  asChild: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+// The Tabs host ($pcTabs) and the enclosing TabList ($pcTabList) — required
+// injects, exactly like the original's `inject: ['$pcTabs', '$pcTabList']`.
+const $pcTabs = inject('$pcTabs')
+const $pcTabList = inject('$pcTabList')
+
+// TabStyle's root callback reads instance.active through the facade; the
+// exposed object is filled after the composable call (the computeds below
+// are hoisted refs defined after it).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { style: TabStyle, exposed: styleExposed })
+
+// Provide $pcTab and $parentInstance (mirroring BaseTab's provide topology)
+provide('$pcTab', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const active = computed(() => {
+  return equals($pcTabs?.d_value, props.value)
+})
+const id = computed(() => {
+  return `${$pcTabs?.$id}_tab_${props.value}`
+})
+const ariaControls = computed(() => {
+  return `${$pcTabs?.$id}_tabpanel_${props.value}`
+})
+const asAttrs = computed(() => {
+  return props.as === 'BUTTON'
+    ? { type: 'button', disabled: props.disabled }
+    : undefined
+})
+const a11yAttrs = computed(() => {
+  return {
+    'id': id.value,
+    'tabindex': active.value
+      ? $pcTabs.tabindex
+      : -1,
+    'role': 'tab',
+    'aria-selected': active.value,
+    'aria-controls': ariaControls.value,
+    'data-pc-name': 'tab',
+    'data-p-disabled': props.disabled,
+    'data-p-active': active.value,
+    'onFocus': onFocus,
+    'onKeydown': onKeydown,
+  }
+})
+const ptParams = computed(() => {
+  return {
+    context: {
+      active: active.value,
+    },
+  }
+})
+const attrs = computed(() => {
+  return mergeProps(asAttrs.value, a11yAttrs.value, base.ptmi('root', ptParams.value))
+})
+const dataP = computed(() => {
+  return cn({
+    active: active.value,
+  })
+})
+
+Object.assign(styleExposed, { active })
+
+function onFocus() {
+  $pcTabs.selectOnFocus && changeActiveValue()
+}
+
+function onClick() {
+  changeActiveValue()
+}
+
+function onKeydown(event: any) {
+  switch (event.code) {
+    case 'ArrowRight':
+      onArrowRightKey(event)
+      break
+
+    case 'ArrowLeft':
+      onArrowLeftKey(event)
+      break
+
+    case 'Home':
+      onHomeKey(event)
+      break
+
+    case 'End':
+      onEndKey(event)
+      break
+
+    case 'PageDown':
+      onPageDownKey(event)
+      break
+
+    case 'PageUp':
+      onPageUpKey(event)
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+    case 'Space':
+      onEnterKey(event)
+      break
+
+    default:
+      break
+  }
+}
+
+function onArrowRightKey(event: any) {
+  const nextTab = findNextTab(event.currentTarget)
+
+  nextTab
+    ? changeFocusedTab(event, nextTab)
+    : onHomeKey(event)
+  event.preventDefault()
+}
+
+function onArrowLeftKey(event: any) {
+  const prevTab = findPrevTab(event.currentTarget)
+
+  prevTab
+    ? changeFocusedTab(event, prevTab)
+    : onEndKey(event)
+  event.preventDefault()
+}
+
+function onHomeKey(event: any) {
+  const firstTab = findFirstTab()
+
+  changeFocusedTab(event, firstTab)
+  event.preventDefault()
+}
+
+function onEndKey(event: any) {
+  const lastTab = findLastTab()
+
+  changeFocusedTab(event, lastTab)
+  event.preventDefault()
+}
+
+function onPageDownKey(event: any) {
+  scrollInView(findLastTab())
+  event.preventDefault()
+}
+
+function onPageUpKey(event: any) {
+  scrollInView(findFirstTab())
+  event.preventDefault()
+}
+
+function onEnterKey(_event: any) {
+  changeActiveValue()
+}
+
+function findNextTab(tabElement: any, selfCheck = false) {
+  const element = selfCheck ? tabElement : tabElement.nextElementSibling
+
+  return element
+    ? (getAttribute(element, 'data-p-disabled') || getAttribute(element, 'data-pc-section') === 'activebar'
+        ? findNextTab(element)
+        : findSingle(element, '[data-pc-name="tab"]'))
+    : null
+}
+
+function findPrevTab(tabElement: any, selfCheck = false) {
+  const element = selfCheck ? tabElement : tabElement.previousElementSibling
+
+  return element
+    ? (getAttribute(element, 'data-p-disabled') || getAttribute(element, 'data-pc-section') === 'activebar'
+        ? findPrevTab(element)
+        : findSingle(element, '[data-pc-name="tab"]'))
+    : null
+}
+
+function findFirstTab() {
+  return findNextTab($pcTabList.$refs.tabs.firstElementChild, true)
+}
+
+function findLastTab() {
+  return findPrevTab($pcTabList.$refs.tabs.lastElementChild, true)
+}
+
+function changeActiveValue() {
+  $pcTabs.updateValue(props.value)
+}
+
+function changeFocusedTab(event: any, element: any) {
+  focus(element)
+  scrollInView(element)
+}
+
+function scrollInView(element: any) {
+  element?.scrollIntoView?.({ block: 'nearest' })
 }
 </script>
 
 <template>
-  <component :is="as" v-if="!asChild" v-ripple :class="cx('root')" :data-p="dataP" v-bind="attrs" @click="onClick">
+  <component :is="as" v-if="!asChild" v-ripple :class="base.cx('root')" :data-p="dataP" v-bind="attrs" @click="onClick">
     <slot />
   </component>
-  <slot v-else :data-p="dataP" :class="cx('root')" :active="active" :a11y-attrs="a11yAttrs" :on-click="onClick" />
+  <slot v-else :data-p="dataP" :class="base.cx('root')" :active="active" :a11y-attrs="a11yAttrs" :on-click="onClick" />
 </template>
