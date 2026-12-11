@@ -1,79 +1,136 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseToggleSwitch from './BaseToggleSwitch.vue'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps, useBaseEditableHolder } from '@primevue/core/usebaseeditableholder'
+import ToggleSwitchStyle from 'primevue/toggleswitch/style'
+import { computed, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'ToggleSwitch',
-  extends: BaseToggleSwitch,
   inheritAttrs: false,
-  emits: ['change', 'focus', 'blur'],
-  computed: {
-    checked() {
-      return this.d_value === this.trueValue
-    },
-    dataP() {
-      return cn({
-        checked: this.checked,
-        disabled: this.disabled,
-        invalid: this.$invalid,
-      })
-    },
-  },
-  methods: {
-    getPTOptions(key) {
-      const _ptm = key === 'root'
-        ? this.ptmi
-        : this.ptm
+})
 
-      return _ptm(key, {
-        context: {
-          checked: this.checked,
-          disabled: this.disabled,
-        },
-      })
-    },
-    onChange(event) {
-      if (!this.disabled && !this.readonly) {
-        const newValue = this.checked ? this.falseValue : this.trueValue
-
-        this.writeValue(newValue, event)
-        this.$emit('change', event)
-      }
-    },
-    onFocus(event) {
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.$emit('blur', event)
-      this.formField.onBlur?.(event)
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  trueValue: {
+    type: null,
+    default: true,
   },
+  falseValue: {
+    type: null,
+    default: false,
+  },
+  readonly: {
+    type: Boolean,
+    default: false,
+  },
+  tabindex: {
+    type: Number,
+    default: null,
+  },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+  'focus',
+  'blur',
+])
+
+// Style callbacks read checked/$invalid through the facade; the exposed object
+// is filled after the call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseEditableHolder(props, {
+  style: ToggleSwitchStyle,
+  exposed: styleExposed,
+})
+
+const { d_value, writeValue } = base
+
+const checked = computed(() => {
+  return d_value.value === props.trueValue
+})
+
+const dataP = computed(() => {
+  return cn({
+    checked: checked.value,
+    disabled: props.disabled,
+    invalid: base.$invalid.value,
+  })
+})
+
+Object.assign(styleExposed, {
+  checked,
+  $invalid: base.$invalid,
+})
+
+// Provide $pcToggleSwitch and $parentInstance (mirroring BaseToggleSwitch's provide topology)
+provide('$pcToggleSwitch', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+function getPTOptions(key: string) {
+  const _ptm = key === 'root'
+    ? base.ptmi
+    : base.ptm
+
+  return _ptm(key, {
+    context: {
+      checked: checked.value,
+      disabled: props.disabled,
+    },
+  })
+}
+
+function onChange(event: Event) {
+  if (!props.disabled && !props.readonly) {
+    const newValue = checked.value ? props.falseValue : props.trueValue
+
+    writeValue(newValue, event)
+    emit('change', event)
+  }
+}
+
+function onFocus(event: Event) {
+  emit('focus', event)
+}
+
+function onBlur(event: Event) {
+  emit('blur', event)
+  base.formField.value.onBlur?.(event)
 }
 </script>
 
 <template>
-  <div :class="cx('root')" :style="sx('root')" v-bind="getPTOptions('root')" :data-p-checked="checked" :data-p-disabled="disabled" :data-p="dataP">
+  <div :class="base.cx('root')" :style="base.sx('root')" v-bind="getPTOptions('root')" :data-p-checked="checked" :data-p-disabled="disabled" :data-p="dataP">
     <input
-      :id="inputId"
-      type="checkbox"
-      role="switch"
-      :class="[cx('input'), inputClass]"
-      :style="inputStyle"
-      :checked="checked"
-      :tabindex="tabindex"
-      :disabled="disabled"
-      :readonly="readonly"
-      :aria-checked="checked"
-      :aria-labelledby="ariaLabelledby"
-      :aria-label="ariaLabel"
-      :aria-invalid="invalid || undefined"
-      v-bind="getPTOptions('input')"
-      @focus="onFocus"
-      @blur="onBlur"
-      @change="onChange"
+      :id="inputId" type="checkbox" role="switch" :class="[base.cx('input'), inputClass]" :style="inputStyle" :checked="checked" :tabindex="tabindex" :disabled="disabled" :readonly="readonly"
+      :aria-checked="checked" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" :aria-invalid="invalid || undefined" v-bind="getPTOptions('input')" @focus="onFocus" @blur="onBlur" @change="onChange"
     >
-    <div :class="cx('slider')" v-bind="getPTOptions('slider')" :data-p="dataP">
-      <div :class="cx('handle')" v-bind="getPTOptions('handle')" :data-p="dataP">
+    <div :class="base.cx('slider')" v-bind="getPTOptions('slider')" :data-p="dataP">
+      <div :class="base.cx('handle')" v-bind="getPTOptions('handle')" :data-p="dataP">
         <slot name="handle" :checked="checked" />
       </div>
     </div>

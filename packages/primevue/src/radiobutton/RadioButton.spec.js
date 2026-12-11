@@ -47,23 +47,25 @@ describe('radioButton.vue', () => {
   })
 
   it('when component focused onFocus method should be called', async () => {
+    // Behavioral equivalent of the `wrapper.vm` spy: script setup binds the
+    // template event handler at render time, so a post-render vm spy (which
+    // writes setupState) cannot intercept the dispatch (Chip precedent).
+    // Assert the wiring through the observable effect: focus emits 'focus'.
     await wrapper.setProps({ inputId: 'test' })
-
-    const spy = vi.spyOn(wrapper.vm, 'onFocus')
 
     await wrapper.find('#test').trigger('focus')
 
-    expect(spy).toHaveBeenCalled()
+    expect(wrapper.emitted().focus?.length).toBe(1)
   })
 
   it('when component blur onBlur method should be called', async () => {
+    // Behavioral equivalent of the `wrapper.vm` spy (see test above): blur
+    // emits 'blur' through the real handler wiring.
     await wrapper.setProps({ inputId: 'test' })
-
-    const blurSpy = vi.spyOn(wrapper.vm, 'onBlur')
 
     await wrapper.find('#test').trigger('blur')
 
-    expect(blurSpy).toHaveBeenCalled()
+    expect(wrapper.emitted().blur?.length).toBe(1)
   })
 
   it('when onBlur method triggered, false should be false', async () => {

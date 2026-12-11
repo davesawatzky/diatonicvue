@@ -1,98 +1,154 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { equals } from '@primeuix/utils/object'
-import BaseRadioButton from './BaseRadioButton.vue'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps } from '@primevue/core/usebaseeditableholder'
+import { baseInputProps, useBaseInput } from '@primevue/core/usebaseinput'
+import RadioButtonStyle from 'primevue/radiobutton/style'
+import { computed, inject, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'RadioButton',
-  extends: BaseRadioButton,
-  inject: {
-    $pcRadioButtonGroup: {
-      default: undefined,
-    },
-  },
   inheritAttrs: false,
-  emits: ['change', 'focus', 'blur'],
-  computed: {
-    groupName() {
-      return this.$pcRadioButtonGroup ? this.$pcRadioButtonGroup.groupName : this.$formName
-    },
-    checked() {
-      const value = this.$pcRadioButtonGroup ? this.$pcRadioButtonGroup.d_value : this.d_value
+})
 
-      return value != null && (this.binary
-        ? !!value
-        : equals(value, this.value))
-    },
-    dataP() {
-      return cn({
-        invalid: this.$invalid,
-        checked: this.checked,
-        disabled: this.disabled,
-        filled: this.$variant === 'filled',
-        [this.size]: this.size,
-      })
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  ...baseInputProps,
+  // untyped/null-type props mirror BaseRadioButton (`value: null` normalizes to `{}`)
+  value: null,
+  binary: Boolean,
+  readonly: {
+    type: Boolean,
+    default: false,
   },
-  methods: {
-    getPTOptions(key) {
-      const _ptm = key === 'root'
-        ? this.ptmi
-        : this.ptm
-
-      return _ptm(key, {
-        context: {
-          checked: this.checked,
-          disabled: this.disabled,
-        },
-      })
-    },
-    onChange(event) {
-      if (!this.disabled && !this.readonly) {
-        const newModelValue = this.binary
-          ? !this.checked
-          : this.value
-
-        this.$pcRadioButtonGroup
-          ? this.$pcRadioButtonGroup.writeValue(newModelValue, event)
-          : this.writeValue(newModelValue, event)
-        this.$emit('change', event)
-      }
-    },
-    onFocus(event) {
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.$emit('blur', event)
-      this.formField.onBlur?.(event)
-    },
+  tabindex: {
+    type: Number,
+    default: null,
   },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+  'focus',
+  'blur',
+])
+
+// BaseRadioButton injects $pcRadioButtonGroup (provided by RadioButtonGroup;
+// the style callback reads it through the facade, so it is exposed below).
+const $pcRadioButtonGroup = inject<any>('$pcRadioButtonGroup', undefined)
+
+// Style callbacks read checked/$pcRadioButtonGroup/$invalid/$variant through
+// the facade; the exposed object is filled after the call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseInput(props, {
+  style: RadioButtonStyle,
+  exposed: styleExposed,
+})
+
+const { d_value, writeValue, $invalid, $variant, $formName } = base
+
+const groupName = computed(() => {
+  return $pcRadioButtonGroup ? $pcRadioButtonGroup.groupName : $formName.value
+})
+
+const checked = computed(() => {
+  const value = $pcRadioButtonGroup ? $pcRadioButtonGroup.d_value : d_value.value
+
+  return value != null && (props.binary
+    ? !!value
+    : equals(value, props.value))
+})
+
+const dataP = computed(() => {
+  return cn({
+    invalid: $invalid.value,
+    checked: checked.value,
+    disabled: props.disabled,
+    filled: $variant.value === 'filled',
+    [props.size]: props.size,
+  })
+})
+
+Object.assign(styleExposed, {
+  checked,
+  $pcRadioButtonGroup,
+  $invalid,
+  $variant,
+})
+
+// Provide $pcRadioButton and $parentInstance (mirroring BaseRadioButton's provide topology)
+provide('$pcRadioButton', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+function getPTOptions(key: string) {
+  const _ptm = key === 'root'
+    ? base.ptmi
+    : base.ptm
+
+  return _ptm(key, {
+    context: {
+      checked: checked.value,
+      disabled: props.disabled,
+    },
+  })
+}
+
+function onChange(event: Event) {
+  if (!props.disabled && !props.readonly) {
+    const newModelValue = props.binary
+      ? !checked.value
+      : props.value
+
+    $pcRadioButtonGroup
+      ? $pcRadioButtonGroup.writeValue(newModelValue, event)
+      : writeValue(newModelValue, event)
+    emit('change', event)
+  }
+}
+
+function onFocus(event: Event) {
+  emit('focus', event)
+}
+
+function onBlur(event: Event) {
+  emit('blur', event)
+  base.formField.value.onBlur?.(event)
 }
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="getPTOptions('root')" :data-p-checked="checked" :data-p-disabled="disabled" :data-p="dataP">
+  <div :class="base.cx('root')" v-bind="getPTOptions('root')" :data-p-checked="checked" :data-p-disabled="disabled" :data-p="dataP">
     <input
-      :id="inputId"
-      type="radio"
-      :class="[cx('input'), inputClass]"
-      :style="inputStyle"
-      :value="value"
-      :name="groupName"
-      :checked="checked"
-      :tabindex="tabindex"
-      :disabled="disabled"
-      :readonly="readonly"
-      :aria-labelledby="ariaLabelledby"
-      :aria-label="ariaLabel"
-      :aria-invalid="invalid || undefined"
-      v-bind="getPTOptions('input')"
-      @focus="onFocus"
-      @blur="onBlur"
-      @change="onChange"
+      :id="inputId" type="radio" :class="[base.cx('input'), inputClass]" :style="inputStyle" :value="value" :name="groupName" :checked="checked" :tabindex="tabindex" :disabled="disabled" :readonly="readonly"
+      :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" :aria-invalid="invalid || undefined" v-bind="getPTOptions('input')" @focus="onFocus" @blur="onBlur" @change="onChange"
     >
-    <div :class="cx('box')" v-bind="getPTOptions('box')" :data-p="dataP">
-      <div :class="cx('icon')" v-bind="getPTOptions('icon')" :data-p="dataP" />
+    <div :class="base.cx('box')" v-bind="getPTOptions('box')" :data-p="dataP">
+      <div :class="base.cx('icon')" v-bind="getPTOptions('icon')" :data-p="dataP" />
     </div>
   </div>
 </template>
