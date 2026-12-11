@@ -1,9 +1,12 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isAndroid, isTouchDevice, isVisible, relativePosition } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isNotEmpty, isPrintableCharacter, resolveFieldData } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { FilterService } from '@primevue/core/api'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps } from '@primevue/core/usebaseeditableholder'
+import { baseInputProps, useBaseInput } from '@primevue/core/usebaseinput'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
 import BlankIcon from '@primevue/icons/blank'
 import CheckIcon from '@primevue/icons/check'
@@ -16,1024 +19,1276 @@ import InputIcon from 'primevue/inputicon'
 import InputText from 'primevue/inputtext'
 import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
-import Ripple from 'primevue/ripple'
+import vRipple from 'primevue/ripple'
+import SelectStyle from 'primevue/select/style'
 import VirtualScroller from 'primevue/virtualscroller'
-import BaseSelect from './BaseSelect.vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, useSlots, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Select',
-  directives: {
-    ripple: Ripple,
-  },
-  components: {
-    InputText,
-    VirtualScroller,
-    Portal,
-    InputIcon,
-    IconField,
-    TimesIcon,
-    ChevronDownIcon,
-    SpinnerIcon,
-    SearchIcon,
-    CheckIcon,
-    BlankIcon,
-  },
-  extends: BaseSelect,
   inheritAttrs: false,
-  emits: [
-    'change',
-    'focus',
-    'blur',
-    'before-show',
-    'before-hide',
-    'show',
-    'hide',
-    'filter',
-  ],
-  outsideClickListener: null,
-  scrollHandler: null,
-  resizeListener: null,
-  labelClickListener: null,
-  matchMediaOrientationListener: null,
-  overlay: null,
-  list: null,
-  virtualScroller: null,
-  searchTimeout: null,
-  searchValue: null,
-  isModelValueChanged: false,
-  data() {
-    return {
-      clicked: false,
-      focused: false,
-      focusedOptionIndex: -1,
-      filterValue: null,
-      overlayVisible: false,
-      queryOrientation: null,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  ...baseInputProps,
+  // BaseSelect.vue props (verbatim — <script setup> has no props inheritance)
+  options: Array,
+  optionLabel: [String, Function],
+  optionValue: [String, Function],
+  optionDisabled: [String, Function],
+  optionGroupLabel: [String, Function],
+  optionGroupChildren: [String, Function],
+  scrollHeight: {
+    type: String,
+    default: '14rem',
   },
-  computed: {
-    visibleOptions() {
-      const options = this.optionGroupLabel
-        ? this.flatOptions(this.options)
-        : this.options || []
+  filter: Boolean,
+  filterPlaceholder: String,
+  filterLocale: String,
+  filterMatchMode: {
+    type: String,
+    default: 'contains',
+  },
+  filterFields: {
+    type: Array,
+    default: null,
+  },
+  editable: Boolean,
+  placeholder: {
+    type: String,
+    default: null,
+  },
+  dataKey: null,
+  showClear: {
+    type: Boolean,
+    default: false,
+  },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  labelId: {
+    type: String,
+    default: null,
+  },
+  labelClass: {
+    type: [String, Object],
+    default: null,
+  },
+  labelStyle: {
+    type: Object,
+    default: null,
+  },
+  panelClass: {
+    type: [String, Object],
+    default: null,
+  },
+  overlayStyle: {
+    type: Object,
+    default: null,
+  },
+  overlayClass: {
+    type: [String, Object],
+    default: null,
+  },
+  panelStyle: {
+    type: [String, Object],
+    default: null,
+  },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
+  },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
+  clearIcon: {
+    type: String,
+    default: undefined,
+  },
+  dropdownIcon: {
+    type: String,
+    default: undefined,
+  },
+  filterIcon: {
+    type: String,
+    default: undefined,
+  },
+  loadingIcon: {
+    type: String,
+    default: undefined,
+  },
+  resetFilterOnHide: {
+    type: Boolean,
+    default: false,
+  },
+  resetFilterOnClear: {
+    type: Boolean,
+    default: false,
+  },
+  virtualScrollerOptions: {
+    type: Object,
+    default: null,
+  },
+  autoOptionFocus: {
+    type: Boolean,
+    default: false,
+  },
+  autoFilterFocus: {
+    type: Boolean,
+    default: false,
+  },
+  selectOnFocus: {
+    type: Boolean,
+    default: false,
+  },
+  focusOnHover: {
+    type: Boolean,
+    default: true,
+  },
+  highlightOnSelect: {
+    type: Boolean,
+    default: true,
+  },
+  checkmark: {
+    type: Boolean,
+    default: false,
+  },
+  filterMessage: {
+    type: String,
+    default: null,
+  },
+  selectionMessage: {
+    type: String,
+    default: null,
+  },
+  emptySelectionMessage: {
+    type: String,
+    default: null,
+  },
+  emptyFilterMessage: {
+    type: String,
+    default: null,
+  },
+  emptyMessage: {
+    type: String,
+    default: null,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+})
 
-      if (this.filterValue) {
-        const filteredOptions = FilterService.filter(options, this.searchFields, this.filterValue, this.filterMatchMode, this.filterLocale)
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+  'focus',
+  'blur',
+  'before-show',
+  'before-hide',
+  'show',
+  'hide',
+  'filter',
+])
 
-        if (this.optionGroupLabel) {
-          const optionGroups = this.options || []
-          const filtered = []
+// Mirrors the original's `data()` state.
+const clicked = ref(false)
+const focused = ref(false)
+const focusedOptionIndex = ref(-1)
+const filterValue = ref<any>(null)
+const overlayVisible = ref(false)
+const queryOrientation = ref<any>(null)
 
-          optionGroups.forEach((group) => {
-            const groupChildren = this.getOptionGroupChildren(group)
-            const filteredItems = groupChildren.filter(item => filteredOptions.includes(item))
+// The original's instance-level (non-reactive) custom options — per-instance closure state.
+let outsideClickListener: any = null
+let scrollHandler: any = null
+let resizeListener: any = null
+let labelClickListener: any = null
+let matchMediaOrientationListener: any = null
+let overlay: any = null
+let list: any = null
+let virtualScroller: any = null
+let searchTimeout: any = null
+let searchValue: any = null
+let isModelValueChanged = false
 
-            if (filteredItems.length > 0) {
-              filtered.push({
-                ...group,
-                [typeof this.optionGroupChildren === 'string'
-                  ? this.optionGroupChildren
-                  : 'items']: [...filteredItems],
-              })
+// Template refs: the label element (the original's $refs.focusInput), the
+// filter input (the original's $refs.filterInput), the root (the original's
+// $refs.container — also stands in for `this.$el`, the same root element) and
+// the overlay's hidden focusable sentinels.
+const focusInput = ref<any>(null)
+const filterInput = ref<any>(null)
+const container = ref<HTMLElement | null>(null)
+const firstHiddenFocusableElementOnOverlay = ref<any>(null)
+const lastHiddenFocusableElementOnOverlay = ref<any>(null)
+
+const slots = useSlots()
+
+// Style callbacks read $invalid/$variant/$filled/$fluid/label/isSelected/
+// isOptionDisabled through the facade and focused/overlayVisible/
+// focusedOptionIndex through `state`; the exposed object is filled AFTER the
+// call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseInput(props, {
+  style: SelectStyle,
+  exposed: styleExposed,
+  state: reactive({ focused, overlayVisible, focusedOptionIndex }),
+})
+
+// Provide $pcSelect and $parentInstance (mirroring BaseSelect's provide topology)
+provide('$pcSelect', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const { d_value, $filled, writeValue, $id } = base
+
+const searchFields = computed(() => props.filterFields || [props.optionLabel])
+const visibleOptions = computed(() => {
+  const options = props.optionGroupLabel
+    ? flatOptions(props.options)
+    : props.options || []
+
+  if (filterValue.value) {
+    const filteredOptions = FilterService.filter(options, searchFields.value, filterValue.value, props.filterMatchMode, props.filterLocale)
+
+    if (props.optionGroupLabel) {
+      const optionGroups = props.options || []
+      const filtered: any[] = []
+
+      optionGroups.forEach((group: any) => {
+        const groupChildren = getOptionGroupChildren(group)
+        const filteredItems = groupChildren.filter((item: any) => filteredOptions.includes(item))
+
+        if (filteredItems.length > 0) {
+          filtered.push({
+            ...group,
+            [typeof props.optionGroupChildren === 'string'
+              ? props.optionGroupChildren
+              : 'items']: [...filteredItems],
+          })
+        }
+      })
+
+      return flatOptions(filtered)
+    }
+
+    return filteredOptions
+  }
+
+  return options
+})
+// @deprecated use $filled instead
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- deprecated computed on the Options API original instance (kept for API parity)
+const hasSelectedOption = computed(() => $filled.value)
+const label = computed(() => {
+  const selectedOptionIndex = findSelectedOptionIndex()
+
+  return selectedOptionIndex !== -1
+    ? getOptionLabel(visibleOptions.value[selectedOptionIndex])
+    : props.placeholder || 'p-emptylabel'
+})
+const editableInputValue = computed(() => {
+  const selectedOptionIndex = findSelectedOptionIndex()
+
+  return selectedOptionIndex !== -1
+    ? getOptionLabel(visibleOptions.value[selectedOptionIndex])
+    : d_value.value || ''
+})
+const equalityKey = computed(() => props.optionValue ? null : props.dataKey)
+const filterMessageText = computed(() => props.filterMessage || base.hostInstance.$primevue.config.locale.searchMessage || '')
+const emptyFilterMessageText = computed(() => props.emptyFilterMessage || base.hostInstance.$primevue.config.locale.emptySearchMessage || base.hostInstance.$primevue.config.locale.emptyFilterMessage || '')
+const filterResultMessageText = computed(() => {
+  return isNotEmpty(visibleOptions.value)
+    ? filterMessageText.value.replaceAll('{0}', visibleOptions.value.length)
+    : emptyFilterMessageText.value
+})
+const emptyMessageText = computed(() => props.emptyMessage || base.hostInstance.$primevue.config.locale.emptyMessage || '')
+const selectionMessageText = computed(() => props.selectionMessage || base.hostInstance.$primevue.config.locale.selectionMessage || '')
+const emptySelectionMessageText = computed(() => props.emptySelectionMessage || base.hostInstance.$primevue.config.locale.emptySelectionMessage || '')
+const selectedMessageText = computed(() => {
+  return $filled.value
+    ? selectionMessageText.value.replaceAll('{0}', '1')
+    : emptySelectionMessageText.value
+})
+const focusedOptionId = computed(() => {
+  return focusedOptionIndex.value !== -1
+    ? `${$id.value}_${focusedOptionIndex.value}`
+    : null
+})
+const ariaSetSize = computed(() => visibleOptions.value.filter((option: any) => !isOptionGroup(option)).length)
+const isClearIconVisible = computed(() => {
+  return props.showClear && d_value.value != null && !props.disabled && !props.loading
+})
+const virtualScrollerDisabled = computed(() => !props.virtualScrollerOptions)
+const containerDataP = computed(() => {
+  return cn({
+    invalid: base.$invalid.value,
+    disabled: props.disabled,
+    focus: focused.value,
+    fluid: base.$fluid.value,
+    filled: base.$variant.value === 'filled',
+    [props.size]: props.size,
+  })
+})
+const labelDataP = computed(() => {
+  return cn({
+    placeholder: !props.editable && label.value === props.placeholder,
+    clearable: props.showClear,
+    disabled: props.disabled,
+    editable: props.editable,
+    [props.size]: props.size,
+    empty: !props.editable && !slots.value && (label.value === 'p-emptylabel' || label.value.length === 0),
+  })
+})
+const dropdownIconDataP = computed(() => {
+  return cn({
+    [props.size]: props.size,
+  })
+})
+const overlayDataP = computed(() => {
+  return cn({
+    [`portal-${props.appendTo}`]: `portal-${props.appendTo}`,
+  })
+})
+
+Object.assign(styleExposed, {
+  $invalid: base.$invalid,
+  $variant: base.$variant,
+  $filled: base.$filled,
+  $fluid: base.$fluid,
+  label,
+  isSelected,
+  isOptionDisabled,
+})
+
+watch(() => props.modelValue, () => {
+  isModelValueChanged = true
+})
+
+watch(() => props.options, () => {
+  autoUpdateModel()
+})
+
+onMounted(() => {
+  autoUpdateModel()
+  bindLabelClickListener()
+  bindMatchMediaOrientationListener()
+})
+
+onUpdated(() => {
+  if (overlayVisible.value && isModelValueChanged) {
+    scrollInView(findSelectedOptionIndex())
+  }
+
+  isModelValueChanged = false
+})
+
+onBeforeUnmount(() => {
+  unbindOutsideClickListener()
+  unbindResizeListener()
+  unbindLabelClickListener()
+  unbindMatchMediaOrientationListener()
+
+  if (scrollHandler) {
+    scrollHandler.destroy()
+    scrollHandler = null
+  }
+
+  if (overlay) {
+    ZIndex.clear(overlay)
+    overlay = null
+  }
+})
+
+function getOptionIndex(index: any, fn: any) {
+  return virtualScrollerDisabled.value
+    ? index
+    : fn && fn(index).index
+}
+
+function getOptionLabel(option: any) {
+  return props.optionLabel
+    ? resolveFieldData(option, props.optionLabel)
+    : option
+}
+
+function getOptionValue(option: any) {
+  return props.optionValue
+    ? resolveFieldData(option, props.optionValue)
+    : option
+}
+
+function getOptionRenderKey(option: any, index: any) {
+  return `${props.dataKey
+    ? resolveFieldData(option, props.dataKey)
+    : getOptionLabel(option)}_${index}`
+}
+
+function getPTItemOptions(option: any, itemOptions: any, index: any, key: string) {
+  return base.ptm(key, {
+    context: {
+      option,
+      index,
+      selected: isSelected(option),
+      focused: focusedOptionIndex.value === getOptionIndex(index, itemOptions),
+      disabled: isOptionDisabled(option),
+    },
+  })
+}
+
+function isOptionDisabled(option: any) {
+  return props.optionDisabled
+    ? resolveFieldData(option, props.optionDisabled)
+    : false
+}
+
+function isOptionGroup(option: any) {
+  return props.optionGroupLabel && option.optionGroup && option.group
+}
+
+function getOptionGroupLabel(optionGroup: any) {
+  return resolveFieldData(optionGroup, props.optionGroupLabel)
+}
+
+function getOptionGroupChildren(optionGroup: any) {
+  return resolveFieldData(optionGroup, props.optionGroupChildren)
+}
+
+function getAriaPosInset(index: any) {
+  return (props.optionGroupLabel
+    ? index - visibleOptions.value.slice(0, index).filter((option: any) => isOptionGroup(option)).length
+    : index) + 1
+}
+
+function show(isFocus?: boolean) {
+  emit('before-show')
+  overlayVisible.value = true
+  focusedOptionIndex.value = focusedOptionIndex.value !== -1
+    ? focusedOptionIndex.value
+    : props.autoOptionFocus
+      ? findFirstFocusedOptionIndex()
+      : props.editable
+        ? -1
+        : findSelectedOptionIndex()
+
+  isFocus && focus(focusInput.value)
+}
+
+function hide(isFocus?: boolean) {
+  const _hide = () => {
+    emit('before-hide')
+    overlayVisible.value = false
+    clicked.value = false
+    focusedOptionIndex.value = -1
+    searchValue = ''
+
+    props.resetFilterOnHide && (filterValue.value = null)
+    isFocus && focus(focusInput.value)
+  }
+
+  setTimeout(() => {
+    _hide()
+  }, 0) // For ScreenReaders
+}
+
+function onFocus(event: any) {
+  if (props.disabled) {
+    // For ScreenReaders
+    return
+  }
+
+  focused.value = true
+
+  if (overlayVisible.value) {
+    focusedOptionIndex.value = focusedOptionIndex.value !== -1
+      ? focusedOptionIndex.value
+      : props.autoOptionFocus
+        ? findFirstFocusedOptionIndex()
+        : props.editable
+          ? -1
+          : findSelectedOptionIndex()
+    scrollInView(focusedOptionIndex.value)
+  }
+
+  emit('focus', event)
+}
+
+function onBlur(event: any) {
+  setTimeout(() => {
+    focused.value = false
+    focusedOptionIndex.value = -1
+    searchValue = ''
+    emit('blur', event)
+    base.formField.value.onBlur?.(event)
+  }, 100)
+}
+
+function onKeyDown(event: any) {
+  if (props.disabled) {
+    event.preventDefault()
+
+    return
+  }
+
+  if (isAndroid()) {
+    switch (event.code) {
+      case 'Backspace':
+        onBackspaceKey(event, props.editable)
+        break
+      case 'Enter':
+      case 'NumpadDecimal':
+        onEnterKey(event)
+        break
+      default:
+        event.preventDefault()
+        return
+    }
+  }
+
+  const metaKey = event.metaKey || event.ctrlKey
+
+  switch (event.code) {
+    case 'ArrowDown':
+      onArrowDownKey(event)
+      break
+
+    case 'ArrowUp':
+      onArrowUpKey(event, props.editable)
+      break
+
+    case 'ArrowLeft':
+    case 'ArrowRight':
+      onArrowLeftKey(event, props.editable)
+      break
+
+    case 'Home':
+      onHomeKey(event, props.editable)
+      break
+
+    case 'End':
+      onEndKey(event, props.editable)
+      break
+
+    case 'PageDown':
+      onPageDownKey(event)
+      break
+
+    case 'PageUp':
+      onPageUpKey(event)
+      break
+
+    case 'Space':
+      onSpaceKey(event, props.editable)
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+      onEnterKey(event)
+      break
+
+    case 'Escape':
+      onEscapeKey(event)
+      break
+
+    case 'Tab':
+      onTabKey(event)
+      break
+
+    case 'Backspace':
+      onBackspaceKey(event, props.editable)
+      break
+
+    case 'ShiftLeft':
+    case 'ShiftRight':
+      // NOOP
+      break
+
+    default:
+      if (!metaKey && isPrintableCharacter(event.key)) {
+        !overlayVisible.value && show()
+        !props.editable && searchOptions(event, event.key)
+
+        if (props.filter) {
+          nextTick(() => {
+            if (filterInput.value) {
+              focus(filterInput.value.$el)
             }
           })
-
-          return this.flatOptions(filtered)
         }
-
-        return filteredOptions
       }
 
-      return options
-    },
-    // @deprecated use $filled instead
-    hasSelectedOption() {
-      return this.$filled
-    },
-    label() {
-      const selectedOptionIndex = this.findSelectedOptionIndex()
+      break
+  }
 
-      return selectedOptionIndex !== -1
-        ? this.getOptionLabel(this.visibleOptions[selectedOptionIndex])
-        : this.placeholder || 'p-emptylabel'
-    },
-    editableInputValue() {
-      const selectedOptionIndex = this.findSelectedOptionIndex()
+  clicked.value = false
+}
 
-      return selectedOptionIndex !== -1
-        ? this.getOptionLabel(this.visibleOptions[selectedOptionIndex])
-        : this.d_value || ''
-    },
-    equalityKey() {
-      return this.optionValue ? null : this.dataKey
-    },
-    searchFields() {
-      return this.filterFields || [this.optionLabel]
-    },
-    filterResultMessageText() {
-      return isNotEmpty(this.visibleOptions)
-        ? this.filterMessageText.replaceAll('{0}', this.visibleOptions.length)
-        : this.emptyFilterMessageText
-    },
-    filterMessageText() {
-      return this.filterMessage || this.$primevue.config.locale.searchMessage || ''
-    },
-    emptyFilterMessageText() {
-      return this.emptyFilterMessage || this.$primevue.config.locale.emptySearchMessage || this.$primevue.config.locale.emptyFilterMessage || ''
-    },
-    emptyMessageText() {
-      return this.emptyMessage || this.$primevue.config.locale.emptyMessage || ''
-    },
-    selectionMessageText() {
-      return this.selectionMessage || this.$primevue.config.locale.selectionMessage || ''
-    },
-    emptySelectionMessageText() {
-      return this.emptySelectionMessage || this.$primevue.config.locale.emptySelectionMessage || ''
-    },
-    selectedMessageText() {
-      return this.$filled
-        ? this.selectionMessageText.replaceAll('{0}', '1')
-        : this.emptySelectionMessageText
-    },
-    focusedOptionId() {
-      return this.focusedOptionIndex !== -1
-        ? `${this.$id}_${this.focusedOptionIndex}`
-        : null
-    },
-    ariaSetSize() {
-      return this.visibleOptions.filter(option => !this.isOptionGroup(option)).length
-    },
-    isClearIconVisible() {
-      return this.showClear && this.d_value != null && !this.disabled && !this.loading
-    },
-    virtualScrollerDisabled() {
-      return !this.virtualScrollerOptions
-    },
-    containerDataP() {
-      return cn({
-        invalid: this.$invalid,
-        disabled: this.disabled,
-        focus: this.focused,
-        fluid: this.$fluid,
-        filled: this.$variant === 'filled',
-        [this.size]: this.size,
-      })
-    },
-    labelDataP() {
-      return cn({
-        placeholder: !this.editable && this.label === this.placeholder,
-        clearable: this.showClear,
-        disabled: this.disabled,
-        editable: this.editable,
-        [this.size]: this.size,
-        empty: !this.editable && !this.$slots.value && (this.label === 'p-emptylabel' || this.label.length === 0),
-      })
-    },
-    dropdownIconDataP() {
-      return cn({
-        [this.size]: this.size,
-      })
-    },
-    overlayDataP() {
-      return cn({
-        [`portal-${this.appendTo}`]: `portal-${this.appendTo}`,
-      })
-    },
-  },
-  watch: {
-    modelValue() {
-      this.isModelValueChanged = true
-    },
-    options() {
-      this.autoUpdateModel()
-    },
-  },
-  mounted() {
-    this.autoUpdateModel()
-    this.bindLabelClickListener()
-    this.bindMatchMediaOrientationListener()
-  },
-  updated() {
-    if (this.overlayVisible && this.isModelValueChanged) {
-      this.scrollInView(this.findSelectedOptionIndex())
+function onEditableInput(event: any) {
+  const value = event.target.value
+
+  searchValue = ''
+  const matched = searchOptions(event, value)
+
+  !matched && (focusedOptionIndex.value = -1)
+
+  updateModel(event, value)
+
+  !overlayVisible.value && isNotEmpty(value) && show()
+}
+
+function onContainerClick(event: any) {
+  if (props.disabled || props.loading) {
+    return
+  }
+
+  if (event.target.tagName === 'INPUT' || event.target.getAttribute('data-pc-section') === 'clearicon' || event.target.closest('[data-pc-section="clearicon"]')) {
+    return
+  }
+  else if (!overlay || !overlay.contains(event.target)) {
+    overlayVisible.value
+      ? hide(true)
+      : show(true)
+  }
+
+  clicked.value = true
+}
+
+function onClearClick(event: any) {
+  updateModel(event, null)
+  props.resetFilterOnClear && (filterValue.value = null)
+}
+
+function onFirstHiddenFocus(event: any) {
+  const focusableEl = event.relatedTarget === focusInput.value
+    ? getFirstFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    : focusInput.value
+
+  focus(focusableEl)
+}
+
+function onLastHiddenFocus(event: any) {
+  const focusableEl = event.relatedTarget === focusInput.value
+    ? getLastFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    : focusInput.value
+
+  focus(focusableEl)
+}
+
+function onOptionSelect(event: any, option: any, isHide = true) {
+  if (!overlayVisible.value)
+    return
+
+  const value = getOptionValue(option)
+  updateModel(event, value)
+  isHide && hide(true)
+}
+
+function onOptionMouseMove(event: any, index: any) {
+  if (props.focusOnHover) {
+    changeFocusedOptionIndex(event, index)
+  }
+}
+
+function onFilterChange(event: any) {
+  const value = event.target.value
+
+  filterValue.value = value
+  focusedOptionIndex.value = -1
+  emit('filter', { originalEvent: event, value })
+
+  !virtualScrollerDisabled.value && virtualScroller.scrollToIndex(0)
+}
+
+function onFilterKeyDown(event: any) {
+  // Check if the event is part of a text composition process (e.g., for Asian languages).
+  // If event.isComposing is true, it means the user is still composing text and the input is not finalized.
+  if (event.isComposing)
+    return
+
+  switch (event.code) {
+    case 'ArrowDown':
+      onArrowDownKey(event)
+      break
+
+    case 'ArrowUp':
+      onArrowUpKey(event, true)
+      break
+
+    case 'ArrowLeft':
+    case 'ArrowRight':
+      onArrowLeftKey(event, true)
+      break
+
+    case 'Home':
+      onHomeKey(event, true)
+      break
+
+    case 'End':
+      onEndKey(event, true)
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+      onEnterKey(event)
+      break
+
+    case 'Escape':
+      onEscapeKey(event)
+      break
+
+    case 'Tab':
+      onTabKey(event)
+      break
+
+    default:
+      break
+  }
+}
+
+function onFilterBlur() {
+  focusedOptionIndex.value = -1
+}
+
+function onFilterUpdated() {
+  if (overlayVisible.value) {
+    alignOverlay()
+  }
+}
+
+function onOverlayClick(event: any) {
+  OverlayEventBus.emit('overlay-click', {
+    originalEvent: event,
+    target: container.value,
+  })
+}
+
+function onOverlayKeyDown(event: any) {
+  switch (event.code) {
+    case 'Escape':
+      onEscapeKey(event)
+      break
+
+    default:
+      break
+  }
+}
+
+function onArrowDownKey(event: any) {
+  if (!overlayVisible.value) {
+    show()
+    props.editable && changeFocusedOptionIndex(event, findSelectedOptionIndex())
+  }
+  else {
+    const optionIndex = focusedOptionIndex.value !== -1
+      ? findNextOptionIndex(focusedOptionIndex.value)
+      : clicked.value
+        ? findFirstOptionIndex()
+        : findFirstFocusedOptionIndex()
+
+    changeFocusedOptionIndex(event, optionIndex)
+  }
+
+  event.preventDefault()
+}
+
+function onArrowUpKey(event: any, pressedInInputText = false) {
+  if (event.altKey && !pressedInInputText) {
+    if (focusedOptionIndex.value !== -1) {
+      onOptionSelect(event, visibleOptions.value[focusedOptionIndex.value])
     }
 
-    this.isModelValueChanged = false
-  },
-  beforeUnmount() {
-    this.unbindOutsideClickListener()
-    this.unbindResizeListener()
-    this.unbindLabelClickListener()
-    this.unbindMatchMediaOrientationListener()
+    overlayVisible.value && hide()
+    event.preventDefault()
+  }
+  else {
+    const optionIndex = focusedOptionIndex.value !== -1
+      ? findPrevOptionIndex(focusedOptionIndex.value)
+      : clicked.value
+        ? findLastOptionIndex()
+        : findLastFocusedOptionIndex()
 
-    if (this.scrollHandler) {
-      this.scrollHandler.destroy()
-      this.scrollHandler = null
+    changeFocusedOptionIndex(event, optionIndex)
+
+    !overlayVisible.value && show()
+    event.preventDefault()
+  }
+}
+
+function onArrowLeftKey(event: any, pressedInInputText = false) {
+  pressedInInputText && (focusedOptionIndex.value = -1)
+}
+
+function onHomeKey(event: any, pressedInInputText = false) {
+  if (pressedInInputText) {
+    const target = event.currentTarget
+
+    if (event.shiftKey) {
+      target.setSelectionRange(0, event.target.selectionStart)
+    }
+    else {
+      target.setSelectionRange(0, 0)
+      focusedOptionIndex.value = -1
+    }
+  }
+  else {
+    changeFocusedOptionIndex(event, findFirstOptionIndex())
+
+    !overlayVisible.value && show()
+  }
+
+  event.preventDefault()
+}
+
+function onEndKey(event: any, pressedInInputText = false) {
+  if (pressedInInputText) {
+    const target = event.currentTarget
+
+    if (event.shiftKey) {
+      target.setSelectionRange(event.target.selectionStart, event.target.value.length)
+    }
+    else {
+      const len = event.target.value.length
+
+      target.setSelectionRange(len, len)
+      focusedOptionIndex.value = -1
+    }
+  }
+  else {
+    changeFocusedOptionIndex(event, findLastOptionIndex())
+
+    !overlayVisible.value && show()
+  }
+
+  event.preventDefault()
+}
+
+function onPageUpKey(event: any) {
+  scrollInView(0)
+  event.preventDefault()
+}
+
+function onPageDownKey(event: any) {
+  scrollInView(visibleOptions.value.length - 1)
+  event.preventDefault()
+}
+
+function onEnterKey(event: any) {
+  if (!overlayVisible.value) {
+    focusedOptionIndex.value = -1 // reset
+    onArrowDownKey(event)
+  }
+  else {
+    if (focusedOptionIndex.value !== -1) {
+      onOptionSelect(event, visibleOptions.value[focusedOptionIndex.value])
     }
 
-    if (this.overlay) {
-      ZIndex.clear(this.overlay)
-      this.overlay = null
+    hide(true)
+  }
+
+  event.preventDefault()
+}
+
+function onSpaceKey(event: any, pressedInInputText = false) {
+  !pressedInInputText && onEnterKey(event)
+}
+
+function onEscapeKey(event: any) {
+  overlayVisible.value && hide(true)
+  event.preventDefault()
+  event.stopPropagation() // @todo will be changed next versionss
+}
+
+function onTabKey(event: any, pressedInInputText = false) {
+  if (!pressedInInputText) {
+    if (overlayVisible.value && hasFocusableElements()) {
+      focus(firstHiddenFocusableElementOnOverlay.value)
+
+      event.preventDefault()
     }
-  },
-  methods: {
-    getOptionIndex(index, fn) {
-      return this.virtualScrollerDisabled
+    else {
+      if (focusedOptionIndex.value !== -1) {
+        onOptionSelect(event, visibleOptions.value[focusedOptionIndex.value])
+      }
+
+      overlayVisible.value && hide(props.filter)
+    }
+  }
+}
+
+function onBackspaceKey(event: any, pressedInInputText = false) {
+  if (pressedInInputText) {
+    !overlayVisible.value && show()
+  }
+}
+
+function onOverlayEnter(el: any) {
+  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+
+  addStyle(el, { position: 'absolute', top: '0' })
+  alignOverlay()
+  scrollInView()
+
+  // Issue: #7508
+  base.$attrSelector && el.setAttribute(base.$attrSelector, '')
+
+  setTimeout(() => {
+    props.autoFilterFocus && props.filter && focus(filterInput.value.$el)
+    autoUpdateModel()
+  }, 1)
+}
+
+function onOverlayAfterEnter() {
+  bindOutsideClickListener()
+  bindScrollListener()
+  bindResizeListener()
+
+  emit('show')
+}
+
+function onOverlayLeave(el: any) {
+  el.style.pointerEvents = 'none'
+  unbindOutsideClickListener()
+  unbindScrollListener()
+  unbindResizeListener()
+
+  if (props.autoFilterFocus && props.filter && !props.editable) {
+    nextTick(() => {
+      if (filterInput.value) {
+        focus(filterInput.value.$el)
+      }
+    })
+  }
+
+  emit('hide')
+  overlay = null
+}
+
+function onOverlayAfterLeave(el: any) {
+  ZIndex.clear(el)
+}
+
+function alignOverlay() {
+  if (props.appendTo === 'self') {
+    relativePosition(overlay, container.value)
+  }
+  else {
+    if (overlay) {
+      overlay.style.minWidth = `${getOuterWidth(container.value)}px`
+      absolutePosition(overlay, container.value)
+    }
+  }
+}
+
+function bindOutsideClickListener() {
+  if (!outsideClickListener) {
+    outsideClickListener = (event: any) => {
+      const composedPath = event.composedPath()
+      if (overlayVisible.value && overlay && !composedPath.includes(container.value) && !composedPath.includes(overlay)) {
+        hide()
+      }
+    }
+
+    document.addEventListener('click', outsideClickListener, true)
+  }
+}
+
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener, true)
+    outsideClickListener = null
+  }
+}
+
+function bindScrollListener() {
+  if (!scrollHandler) {
+    scrollHandler = new ConnectedOverlayScrollHandler(container.value, () => {
+      if (overlayVisible.value) {
+        hide()
+      }
+    })
+  }
+
+  scrollHandler.bindScrollListener()
+}
+
+function unbindScrollListener() {
+  if (scrollHandler) {
+    scrollHandler.unbindScrollListener()
+  }
+}
+
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (overlayVisible.value && !isTouchDevice()) {
+        hide()
+      }
+    }
+
+    window.addEventListener('resize', resizeListener)
+  }
+}
+
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
+
+function bindLabelClickListener() {
+  if (!props.editable && !labelClickListener) {
+    const label = document.querySelector(`label[for="${props.labelId}"]`)
+
+    if (label && isVisible(label)) {
+      labelClickListener = () => {
+        focus(focusInput.value)
+      }
+
+      label.addEventListener('click', labelClickListener)
+    }
+  }
+}
+
+function unbindLabelClickListener() {
+  if (labelClickListener) {
+    const label = document.querySelector(`label[for="${props.labelId}"]`)
+
+    if (label) {
+      label.removeEventListener('click', labelClickListener)
+    }
+  }
+}
+
+function bindMatchMediaOrientationListener() {
+  if (!matchMediaOrientationListener) {
+    const query = matchMedia(`(orientation: portrait)`)
+
+    queryOrientation.value = query
+
+    matchMediaOrientationListener = () => {
+      alignOverlay()
+    }
+
+    queryOrientation.value.addEventListener('change', matchMediaOrientationListener)
+  }
+}
+
+function unbindMatchMediaOrientationListener() {
+  queryOrientation.value.removeEventListener('change', matchMediaOrientationListener)
+  queryOrientation.value = null
+}
+
+function hasFocusableElements() {
+  return getFocusableElements(overlay, ':not([data-p-hidden-focusable="true"])').length > 0
+}
+
+function isOptionExactMatched(option: any) {
+  return isValidOption(option) && typeof getOptionLabel(option) === 'string' && getOptionLabel(option)?.toLocaleLowerCase(props.filterLocale) === searchValue.toLocaleLowerCase(props.filterLocale)
+}
+
+function isOptionStartsWith(option: any) {
+  return isValidOption(option) && typeof getOptionLabel(option) === 'string' && getOptionLabel(option)?.toLocaleLowerCase(props.filterLocale).startsWith(searchValue.toLocaleLowerCase(props.filterLocale))
+}
+
+function isValidOption(option: any) {
+  return isNotEmpty(option) && !(isOptionDisabled(option) || isOptionGroup(option))
+}
+
+function isValidSelectedOption(option: any) {
+  return isValidOption(option) && isSelected(option)
+}
+
+function isSelected(option: any) {
+  return equals(d_value.value, getOptionValue(option), equalityKey.value)
+}
+
+function findFirstOptionIndex() {
+  return visibleOptions.value.findIndex((option: any) => isValidOption(option))
+}
+
+function findLastOptionIndex() {
+  return findLastIndex(visibleOptions.value, (option: any) => isValidOption(option))
+}
+
+function findNextOptionIndex(index: any) {
+  const matchedOptionIndex = index < visibleOptions.value.length - 1
+    ? visibleOptions.value.slice(index + 1).findIndex((option: any) => isValidOption(option))
+    : -1
+
+  return matchedOptionIndex > -1
+    ? matchedOptionIndex + index + 1
+    : index
+}
+
+function findPrevOptionIndex(index: any) {
+  const matchedOptionIndex = index > 0
+    ? findLastIndex(visibleOptions.value.slice(0, index), (option: any) => isValidOption(option))
+    : -1
+
+  return matchedOptionIndex > -1
+    ? matchedOptionIndex
+    : index
+}
+
+function findSelectedOptionIndex() {
+  return visibleOptions.value.findIndex((option: any) => isValidSelectedOption(option))
+}
+
+function findFirstFocusedOptionIndex() {
+  const selectedIndex = findSelectedOptionIndex()
+
+  return selectedIndex < 0
+    ? findFirstOptionIndex()
+    : selectedIndex
+}
+
+function findLastFocusedOptionIndex() {
+  const selectedIndex = findSelectedOptionIndex()
+
+  return selectedIndex < 0
+    ? findLastOptionIndex()
+    : selectedIndex
+}
+
+function searchOptions(event: any, char: string) {
+  searchValue = (searchValue || '') + char
+
+  let optionIndex = -1
+  let matched = false
+
+  if (isNotEmpty(searchValue)) {
+    optionIndex = visibleOptions.value.findIndex((option: any) => isOptionExactMatched(option))
+
+    if (optionIndex === -1) {
+      optionIndex = visibleOptions.value.findIndex((option: any) => isOptionStartsWith(option))
+    }
+
+    if (optionIndex !== -1) {
+      matched = true
+    }
+
+    if (optionIndex === -1 && focusedOptionIndex.value === -1) {
+      optionIndex = findFirstFocusedOptionIndex()
+    }
+
+    if (optionIndex !== -1) {
+      changeFocusedOptionIndex(event, optionIndex)
+    }
+  }
+
+  if (searchTimeout) {
+    clearTimeout(searchTimeout)
+  }
+
+  searchTimeout = setTimeout(() => {
+    searchValue = ''
+    searchTimeout = null
+  }, 500)
+
+  return matched
+}
+
+function changeFocusedOptionIndex(event: any, index: any) {
+  if (focusedOptionIndex.value !== index) {
+    focusedOptionIndex.value = index
+    scrollInView()
+
+    if (props.selectOnFocus) {
+      onOptionSelect(event, visibleOptions.value[index], false)
+    }
+  }
+}
+
+function scrollInView(index = -1) {
+  nextTick(() => {
+    const id = index !== -1
+      ? `${$id.value}_${index}`
+      : focusedOptionId.value
+    const element = findSingle(list, `li[id="${id}"]`)
+
+    if (element) {
+      element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+    else if (!virtualScrollerDisabled.value) {
+      virtualScroller && virtualScroller.scrollToIndex(index !== -1
         ? index
-        : fn && fn(index).index
-    },
-    getOptionLabel(option) {
-      return this.optionLabel
-        ? resolveFieldData(option, this.optionLabel)
-        : option
-    },
-    getOptionValue(option) {
-      return this.optionValue
-        ? resolveFieldData(option, this.optionValue)
-        : option
-    },
-    getOptionRenderKey(option, index) {
-      return `${this.dataKey
-        ? resolveFieldData(option, this.dataKey)
-        : this.getOptionLabel(option)}_${index}`
-    },
-    getPTItemOptions(option, itemOptions, index, key) {
-      return this.ptm(key, {
-        context: {
-          option,
-          index,
-          selected: this.isSelected(option),
-          focused: this.focusedOptionIndex === this.getOptionIndex(index, itemOptions),
-          disabled: this.isOptionDisabled(option),
-        },
-      })
-    },
-    isOptionDisabled(option) {
-      return this.optionDisabled
-        ? resolveFieldData(option, this.optionDisabled)
-        : false
-    },
-    isOptionGroup(option) {
-      return this.optionGroupLabel && option.optionGroup && option.group
-    },
-    getOptionGroupLabel(optionGroup) {
-      return resolveFieldData(optionGroup, this.optionGroupLabel)
-    },
-    getOptionGroupChildren(optionGroup) {
-      return resolveFieldData(optionGroup, this.optionGroupChildren)
-    },
-    getAriaPosInset(index) {
-      return (this.optionGroupLabel
-        ? index - this.visibleOptions.slice(0, index).filter(option => this.isOptionGroup(option)).length
-        : index) + 1
-    },
-    show(isFocus) {
-      this.$emit('before-show')
-      this.overlayVisible = true
-      this.focusedOptionIndex = this.focusedOptionIndex !== -1
-        ? this.focusedOptionIndex
-        : this.autoOptionFocus
-          ? this.findFirstFocusedOptionIndex()
-          : this.editable
-            ? -1
-            : this.findSelectedOptionIndex()
-
-      isFocus && focus(this.$refs.focusInput)
-    },
-    hide(isFocus) {
-      const _hide = () => {
-        this.$emit('before-hide')
-        this.overlayVisible = false
-        this.clicked = false
-        this.focusedOptionIndex = -1
-        this.searchValue = ''
-
-        this.resetFilterOnHide && (this.filterValue = null)
-        isFocus && focus(this.$refs.focusInput)
-      }
-
-      setTimeout(() => {
-        _hide()
-      }, 0) // For ScreenReaders
-    },
-    onFocus(event) {
-      if (this.disabled) {
-        // For ScreenReaders
-        return
-      }
-
-      this.focused = true
-
-      if (this.overlayVisible) {
-        this.focusedOptionIndex = this.focusedOptionIndex !== -1
-          ? this.focusedOptionIndex
-          : this.autoOptionFocus
-            ? this.findFirstFocusedOptionIndex()
-            : this.editable
-              ? -1
-              : this.findSelectedOptionIndex()
-        this.scrollInView(this.focusedOptionIndex)
-      }
-
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      setTimeout(() => {
-        this.focused = false
-        this.focusedOptionIndex = -1
-        this.searchValue = ''
-        this.$emit('blur', event)
-        this.formField.onBlur?.(event)
-      }, 100)
-    },
-    onKeyDown(event) {
-      if (this.disabled) {
-        event.preventDefault()
-
-        return
-      }
-
-      if (isAndroid()) {
-        switch (event.code) {
-          case 'Backspace':
-            this.onBackspaceKey(event, this.editable)
-            break
-          case 'Enter':
-          case 'NumpadDecimal':
-            this.onEnterKey(event)
-            break
-          default:
-            event.preventDefault()
-            return
-        }
-      }
-
-      const metaKey = event.metaKey || event.ctrlKey
-
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onArrowDownKey(event)
-          break
-
-        case 'ArrowUp':
-          this.onArrowUpKey(event, this.editable)
-          break
-
-        case 'ArrowLeft':
-        case 'ArrowRight':
-          this.onArrowLeftKey(event, this.editable)
-          break
-
-        case 'Home':
-          this.onHomeKey(event, this.editable)
-          break
-
-        case 'End':
-          this.onEndKey(event, this.editable)
-          break
-
-        case 'PageDown':
-          this.onPageDownKey(event)
-          break
-
-        case 'PageUp':
-          this.onPageUpKey(event)
-          break
-
-        case 'Space':
-          this.onSpaceKey(event, this.editable)
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-          this.onEnterKey(event)
-          break
-
-        case 'Escape':
-          this.onEscapeKey(event)
-          break
-
-        case 'Tab':
-          this.onTabKey(event)
-          break
-
-        case 'Backspace':
-          this.onBackspaceKey(event, this.editable)
-          break
-
-        case 'ShiftLeft':
-        case 'ShiftRight':
-          // NOOP
-          break
-
-        default:
-          if (!metaKey && isPrintableCharacter(event.key)) {
-            !this.overlayVisible && this.show()
-            !this.editable && this.searchOptions(event, event.key)
-
-            if (this.filter) {
-              this.$nextTick(() => {
-                if (this.$refs.filterInput) {
-                  focus(this.$refs.filterInput.$el)
-                }
-              })
-            }
-          }
-
-          break
-      }
-
-      this.clicked = false
-    },
-    onEditableInput(event) {
-      const value = event.target.value
-
-      this.searchValue = ''
-      const matched = this.searchOptions(event, value)
-
-      !matched && (this.focusedOptionIndex = -1)
-
-      this.updateModel(event, value)
-
-      !this.overlayVisible && isNotEmpty(value) && this.show()
-    },
-    onContainerClick(event) {
-      if (this.disabled || this.loading) {
-        return
-      }
-
-      if (event.target.tagName === 'INPUT' || event.target.getAttribute('data-pc-section') === 'clearicon' || event.target.closest('[data-pc-section="clearicon"]')) {
-        return
-      }
-      else if (!this.overlay || !this.overlay.contains(event.target)) {
-        this.overlayVisible
-          ? this.hide(true)
-          : this.show(true)
-      }
-
-      this.clicked = true
-    },
-    onClearClick(event) {
-      this.updateModel(event, null)
-      this.resetFilterOnClear && (this.filterValue = null)
-    },
-    onFirstHiddenFocus(event) {
-      const focusableEl = event.relatedTarget === this.$refs.focusInput
-        ? getFirstFocusableElement(this.overlay, ':not([data-p-hidden-focusable="true"])')
-        : this.$refs.focusInput
-
-      focus(focusableEl)
-    },
-    onLastHiddenFocus(event) {
-      const focusableEl = event.relatedTarget === this.$refs.focusInput
-        ? getLastFocusableElement(this.overlay, ':not([data-p-hidden-focusable="true"])')
-        : this.$refs.focusInput
-
-      focus(focusableEl)
-    },
-    onOptionSelect(event, option, isHide = true) {
-      if (!this.overlayVisible)
-        return
-
-      const value = this.getOptionValue(option)
-      this.updateModel(event, value)
-      isHide && this.hide(true)
-    },
-    onOptionMouseMove(event, index) {
-      if (this.focusOnHover) {
-        this.changeFocusedOptionIndex(event, index)
-      }
-    },
-    onFilterChange(event) {
-      const value = event.target.value
-
-      this.filterValue = value
-      this.focusedOptionIndex = -1
-      this.$emit('filter', { originalEvent: event, value })
-
-      !this.virtualScrollerDisabled && this.virtualScroller.scrollToIndex(0)
-    },
-    onFilterKeyDown(event) {
-      // Check if the event is part of a text composition process (e.g., for Asian languages).
-      // If event.isComposing is true, it means the user is still composing text and the input is not finalized.
-      if (event.isComposing)
-        return
-
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onArrowDownKey(event)
-          break
-
-        case 'ArrowUp':
-          this.onArrowUpKey(event, true)
-          break
-
-        case 'ArrowLeft':
-        case 'ArrowRight':
-          this.onArrowLeftKey(event, true)
-          break
-
-        case 'Home':
-          this.onHomeKey(event, true)
-          break
-
-        case 'End':
-          this.onEndKey(event, true)
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-          this.onEnterKey(event)
-          break
-
-        case 'Escape':
-          this.onEscapeKey(event)
-          break
-
-        case 'Tab':
-          this.onTabKey(event)
-          break
-
-        default:
-          break
-      }
-    },
-    onFilterBlur() {
-      this.focusedOptionIndex = -1
-    },
-    onFilterUpdated() {
-      if (this.overlayVisible) {
-        this.alignOverlay()
-      }
-    },
-    onOverlayClick(event) {
-      OverlayEventBus.emit('overlay-click', {
-        originalEvent: event,
-        target: this.$el,
-      })
-    },
-    onOverlayKeyDown(event) {
-      switch (event.code) {
-        case 'Escape':
-          this.onEscapeKey(event)
-          break
-
-        default:
-          break
-      }
-    },
-    onArrowDownKey(event) {
-      if (!this.overlayVisible) {
-        this.show()
-        this.editable && this.changeFocusedOptionIndex(event, this.findSelectedOptionIndex())
-      }
-      else {
-        const optionIndex = this.focusedOptionIndex !== -1
-          ? this.findNextOptionIndex(this.focusedOptionIndex)
-          : this.clicked
-            ? this.findFirstOptionIndex()
-            : this.findFirstFocusedOptionIndex()
-
-        this.changeFocusedOptionIndex(event, optionIndex)
-      }
-
-      event.preventDefault()
-    },
-    onArrowUpKey(event, pressedInInputText = false) {
-      if (event.altKey && !pressedInInputText) {
-        if (this.focusedOptionIndex !== -1) {
-          this.onOptionSelect(event, this.visibleOptions[this.focusedOptionIndex])
-        }
-
-        this.overlayVisible && this.hide()
-        event.preventDefault()
-      }
-      else {
-        const optionIndex = this.focusedOptionIndex !== -1
-          ? this.findPrevOptionIndex(this.focusedOptionIndex)
-          : this.clicked
-            ? this.findLastOptionIndex()
-            : this.findLastFocusedOptionIndex()
-
-        this.changeFocusedOptionIndex(event, optionIndex)
-
-        !this.overlayVisible && this.show()
-        event.preventDefault()
-      }
-    },
-    onArrowLeftKey(event, pressedInInputText = false) {
-      pressedInInputText && (this.focusedOptionIndex = -1)
-    },
-    onHomeKey(event, pressedInInputText = false) {
-      if (pressedInInputText) {
-        const target = event.currentTarget
-
-        if (event.shiftKey) {
-          target.setSelectionRange(0, event.target.selectionStart)
-        }
-        else {
-          target.setSelectionRange(0, 0)
-          this.focusedOptionIndex = -1
-        }
-      }
-      else {
-        this.changeFocusedOptionIndex(event, this.findFirstOptionIndex())
-
-        !this.overlayVisible && this.show()
-      }
-
-      event.preventDefault()
-    },
-    onEndKey(event, pressedInInputText = false) {
-      if (pressedInInputText) {
-        const target = event.currentTarget
-
-        if (event.shiftKey) {
-          target.setSelectionRange(event.target.selectionStart, target.value.length)
-        }
-        else {
-          const len = target.value.length
-
-          target.setSelectionRange(len, len)
-          this.focusedOptionIndex = -1
-        }
-      }
-      else {
-        this.changeFocusedOptionIndex(event, this.findLastOptionIndex())
-
-        !this.overlayVisible && this.show()
-      }
-
-      event.preventDefault()
-    },
-    onPageUpKey(event) {
-      this.scrollInView(0)
-      event.preventDefault()
-    },
-    onPageDownKey(event) {
-      this.scrollInView(this.visibleOptions.length - 1)
-      event.preventDefault()
-    },
-    onEnterKey(event) {
-      if (!this.overlayVisible) {
-        this.focusedOptionIndex = -1 // reset
-        this.onArrowDownKey(event)
-      }
-      else {
-        if (this.focusedOptionIndex !== -1) {
-          this.onOptionSelect(event, this.visibleOptions[this.focusedOptionIndex])
-        }
-
-        this.hide(true)
-      }
-
-      event.preventDefault()
-    },
-    onSpaceKey(event, pressedInInputText = false) {
-      !pressedInInputText && this.onEnterKey(event)
-    },
-    onEscapeKey(event) {
-      this.overlayVisible && this.hide(true)
-      event.preventDefault()
-      event.stopPropagation() // @todo will be changed next versionss
-    },
-    onTabKey(event, pressedInInputText = false) {
-      if (!pressedInInputText) {
-        if (this.overlayVisible && this.hasFocusableElements()) {
-          focus(this.$refs.firstHiddenFocusableElementOnOverlay)
-
-          event.preventDefault()
-        }
-        else {
-          if (this.focusedOptionIndex !== -1) {
-            this.onOptionSelect(event, this.visibleOptions[this.focusedOptionIndex])
-          }
-
-          this.overlayVisible && this.hide(this.filter)
-        }
-      }
-    },
-    onBackspaceKey(event, pressedInInputText = false) {
-      if (pressedInInputText) {
-        !this.overlayVisible && this.show()
-      }
-    },
-    onOverlayEnter(el) {
-      ZIndex.set('overlay', el, this.$primevue.config.zIndex.overlay)
-
-      addStyle(el, { position: 'absolute', top: '0' })
-      this.alignOverlay()
-      this.scrollInView()
-
-      // Issue: #7508
-      this.$attrSelector && el.setAttribute(this.$attrSelector, '')
-
-      setTimeout(() => {
-        this.autoFilterFocus && this.filter && focus(this.$refs.filterInput.$el)
-        this.autoUpdateModel()
-      }, 1)
-    },
-    onOverlayAfterEnter() {
-      this.bindOutsideClickListener()
-      this.bindScrollListener()
-      this.bindResizeListener()
-
-      this.$emit('show')
-    },
-    onOverlayLeave(el) {
-      el.style.pointerEvents = 'none'
-      this.unbindOutsideClickListener()
-      this.unbindScrollListener()
-      this.unbindResizeListener()
-
-      if (this.autoFilterFocus && this.filter && !this.editable) {
-        this.$nextTick(() => {
-          if (this.$refs.filterInput) {
-            focus(this.$refs.filterInput.$el)
-          }
-        })
-      }
-
-      this.$emit('hide')
-      this.overlay = null
-    },
-    onOverlayAfterLeave(el) {
-      ZIndex.clear(el)
-    },
-    alignOverlay() {
-      if (this.appendTo === 'self') {
-        relativePosition(this.overlay, this.$el)
-      }
-      else {
-        if (this.overlay) {
-          this.overlay.style.minWidth = `${getOuterWidth(this.$el)}px`
-          absolutePosition(this.overlay, this.$el)
-        }
-      }
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          const composedPath = event.composedPath()
-          if (this.overlayVisible && this.overlay && !composedPath.includes(this.$el) && !composedPath.includes(this.overlay)) {
-            this.hide()
-          }
-        }
-
-        document.addEventListener('click', this.outsideClickListener, true)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener, true)
-        this.outsideClickListener = null
-      }
-    },
-    bindScrollListener() {
-      if (!this.scrollHandler) {
-        this.scrollHandler = new ConnectedOverlayScrollHandler(this.$refs.container, () => {
-          if (this.overlayVisible) {
-            this.hide()
-          }
-        })
-      }
-
-      this.scrollHandler.bindScrollListener()
-    },
-    unbindScrollListener() {
-      if (this.scrollHandler) {
-        this.scrollHandler.unbindScrollListener()
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.overlayVisible && !isTouchDevice()) {
-            this.hide()
-          }
-        }
-
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-    bindLabelClickListener() {
-      if (!this.editable && !this.labelClickListener) {
-        const label = document.querySelector(`label[for="${this.labelId}"]`)
-
-        if (label && isVisible(label)) {
-          this.labelClickListener = () => {
-            focus(this.$refs.focusInput)
-          }
-
-          label.addEventListener('click', this.labelClickListener)
-        }
-      }
-    },
-    unbindLabelClickListener() {
-      if (this.labelClickListener) {
-        const label = document.querySelector(`label[for="${this.labelId}"]`)
-
-        if (label && isVisible(label)) {
-          label.removeEventListener('click', this.labelClickListener)
-        }
-      }
-    },
-    bindMatchMediaOrientationListener() {
-      if (!this.matchMediaOrientationListener) {
-        const query = matchMedia(`(orientation: portrait)`)
-
-        this.queryOrientation = query
-
-        this.matchMediaOrientationListener = () => {
-          this.alignOverlay()
-        }
-
-        this.queryOrientation.addEventListener('change', this.matchMediaOrientationListener)
-      }
-    },
-    unbindMatchMediaOrientationListener() {
-      if (this.matchMediaOrientationListener) {
-        this.queryOrientation.removeEventListener('change', this.matchMediaOrientationListener)
-        this.queryOrientation = null
-        this.matchMediaOrientationListener = null
-      }
-    },
-    hasFocusableElements() {
-      return getFocusableElements(this.overlay, ':not([data-p-hidden-focusable="true"])').length > 0
-    },
-    isOptionExactMatched(option) {
-      return this.isValidOption(option) && typeof this.getOptionLabel(option) === 'string' && this.getOptionLabel(option)?.toLocaleLowerCase(this.filterLocale) == this.searchValue.toLocaleLowerCase(this.filterLocale)
-    },
-    isOptionStartsWith(option) {
-      return this.isValidOption(option) && typeof this.getOptionLabel(option) === 'string' && this.getOptionLabel(option)?.toLocaleLowerCase(this.filterLocale).startsWith(this.searchValue.toLocaleLowerCase(this.filterLocale))
-    },
-    isValidOption(option) {
-      return isNotEmpty(option) && !(this.isOptionDisabled(option) || this.isOptionGroup(option))
-    },
-    isValidSelectedOption(option) {
-      return this.isValidOption(option) && this.isSelected(option)
-    },
-    isSelected(option) {
-      return equals(this.d_value, this.getOptionValue(option), this.equalityKey)
-    },
-    findFirstOptionIndex() {
-      return this.visibleOptions.findIndex(option => this.isValidOption(option))
-    },
-    findLastOptionIndex() {
-      return findLastIndex(this.visibleOptions, option => this.isValidOption(option))
-    },
-    findNextOptionIndex(index) {
-      const matchedOptionIndex = index < this.visibleOptions.length - 1
-        ? this.visibleOptions.slice(index + 1).findIndex(option => this.isValidOption(option))
-        : -1
-
-      return matchedOptionIndex > -1
-        ? matchedOptionIndex + index + 1
-        : index
-    },
-    findPrevOptionIndex(index) {
-      const matchedOptionIndex = index > 0
-        ? findLastIndex(this.visibleOptions.slice(0, index), option => this.isValidOption(option))
-        : -1
-
-      return matchedOptionIndex > -1
-        ? matchedOptionIndex
-        : index
-    },
-    findSelectedOptionIndex() {
-      return this.visibleOptions.findIndex(option => this.isValidSelectedOption(option))
-    },
-    findFirstFocusedOptionIndex() {
-      const selectedIndex = this.findSelectedOptionIndex()
-
-      return selectedIndex < 0
-        ? this.findFirstOptionIndex()
-        : selectedIndex
-    },
-    findLastFocusedOptionIndex() {
-      const selectedIndex = this.findSelectedOptionIndex()
-
-      return selectedIndex < 0
-        ? this.findLastOptionIndex()
-        : selectedIndex
-    },
-    searchOptions(event, char) {
-      this.searchValue = (this.searchValue || '') + char
-
-      let optionIndex = -1
-      let matched = false
-
-      if (isNotEmpty(this.searchValue)) {
-        optionIndex = this.visibleOptions.findIndex(option => this.isOptionExactMatched(option))
-
-        if (optionIndex === -1) {
-          optionIndex = this.visibleOptions.findIndex(option => this.isOptionStartsWith(option))
-        }
-
-        if (optionIndex !== -1) {
-          matched = true
-        }
-
-        if (optionIndex === -1 && this.focusedOptionIndex === -1) {
-          optionIndex = this.findFirstFocusedOptionIndex()
-        }
-
-        if (optionIndex !== -1) {
-          this.changeFocusedOptionIndex(event, optionIndex)
-        }
-      }
-
-      if (this.searchTimeout) {
-        clearTimeout(this.searchTimeout)
-      }
-
-      this.searchTimeout = setTimeout(() => {
-        this.searchValue = ''
-        this.searchTimeout = null
-      }, 500)
-
-      return matched
-    },
-    changeFocusedOptionIndex(event, index) {
-      if (this.focusedOptionIndex !== index) {
-        this.focusedOptionIndex = index
-        this.scrollInView()
-
-        if (this.selectOnFocus) {
-          this.onOptionSelect(event, this.visibleOptions[index], false)
-        }
-      }
-    },
-    scrollInView(index = -1) {
-      this.$nextTick(() => {
-        const id = index !== -1
-          ? `${this.$id}_${index}`
-          : this.focusedOptionId
-        const element = findSingle(this.list, `li[id="${id}"]`)
-
-        if (element) {
-          element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-        }
-        else if (!this.virtualScrollerDisabled) {
-          this.virtualScroller && this.virtualScroller.scrollToIndex(index !== -1
-            ? index
-            : this.focusedOptionIndex)
-        }
-      })
-    },
-    autoUpdateModel() {
-      if (this.autoOptionFocus) {
-        this.focusedOptionIndex = this.findFirstFocusedOptionIndex()
-      }
-
-      if (this.selectOnFocus && this.autoOptionFocus && !this.$filled) {
-        this.onOptionSelect(null, this.visibleOptions[this.focusedOptionIndex], false)
-      }
-    },
-    updateModel(event, value) {
-      this.writeValue(value, event)
-      this.$emit('change', { originalEvent: event, value })
-    },
-    flatOptions(options) {
-      return (options || []).reduce((result, option, index) => {
-        result.push({ optionGroup: option, group: true, index })
-
-        const optionGroupChildren = this.getOptionGroupChildren(option)
-
-        optionGroupChildren && optionGroupChildren.forEach(o => result.push(o))
-
-        return result
-      }, [])
-    },
-    overlayRef(el) {
-      this.overlay = el
-    },
-    listRef(el, contentRef) {
-      this.list = el
-      contentRef && contentRef(el) // For VirtualScroller
-    },
-    virtualScrollerRef(el) {
-      this.virtualScroller = el
-    },
-  },
+        : focusedOptionIndex.value)
+    }
+  })
+}
+
+function autoUpdateModel() {
+  if (props.autoOptionFocus) {
+    focusedOptionIndex.value = findFirstFocusedOptionIndex()
+  }
+
+  if (props.selectOnFocus && props.autoOptionFocus && !$filled.value) {
+    onOptionSelect(null, visibleOptions.value[focusedOptionIndex.value], false)
+  }
+}
+
+function updateModel(event: any, value: any) {
+  writeValue(value, event)
+  emit('change', { originalEvent: event, value })
+}
+
+function flatOptions(options: any) {
+  return (options || []).reduce((result: any, option: any, index: any) => {
+    result.push({ optionGroup: option, group: true, index })
+
+    const optionGroupChildren = getOptionGroupChildren(option)
+
+    optionGroupChildren && optionGroupChildren.forEach((o: any) => result.push(o))
+
+    return result
+  }, [])
+}
+
+function overlayRef(el: any) {
+  overlay = el
+}
+
+function listRef(el: any, contentRef: any) {
+  list = el
+  contentRef && contentRef(el) // For VirtualScroller
+}
+
+function virtualScrollerRef(el: any) {
+  virtualScroller = el
 }
 </script>
 
 <template>
-  <div :id="$id" ref="container" :class="cx('root')" :data-p="containerDataP" v-bind="ptmi('root')" @click="onContainerClick">
+  <div :id="$id" ref="container" :class="base.cx('root')" :data-p="containerDataP" v-bind="base.ptmi('root')" @click="onContainerClick">
     <input
       v-if="editable"
       :id="labelId || inputId"
       ref="focusInput"
       :name="name"
       type="text"
-      :class="[cx('label'), inputClass, labelClass]"
+      :class="[base.cx('label'), inputClass, labelClass]"
       :style="[inputStyle, labelStyle]"
       :value="editableInputValue"
       :placeholder="placeholder"
@@ -1049,7 +1304,7 @@ export default {
       :aria-activedescendant="focused ? focusedOptionId : undefined"
       :aria-invalid="invalid || undefined"
       :data-p="labelDataP"
-      v-bind="ptm('label')"
+      v-bind="base.ptm('label')"
       @focus="onFocus"
       @blur="onBlur"
       @keydown="onKeyDown"
@@ -1060,7 +1315,7 @@ export default {
       :id="labelId || inputId"
       ref="focusInput"
       :name="name"
-      :class="[cx('label'), inputClass, labelClass]"
+      :class="[base.cx('label'), inputClass, labelClass]"
       :style="[inputStyle, labelStyle]"
       :tabindex="!disabled ? tabindex : -1"
       role="combobox"
@@ -1073,47 +1328,48 @@ export default {
       :aria-invalid="invalid || undefined"
       :aria-disabled="disabled"
       :data-p="labelDataP"
-      v-bind="ptm('label')"
+      v-bind="base.ptm('label')"
       @focus="onFocus"
       @blur="onBlur"
       @keydown="onKeyDown"
     >
       <slot name="value" :value="d_value" :placeholder="placeholder">{{ label === 'p-emptylabel' ? '&nbsp;' : (label ?? 'empty') }}</slot>
     </span>
-    <slot v-if="isClearIconVisible" name="clearicon" :class="cx('clearIcon')" :clear-callback="onClearClick">
-      <component :is="clearIcon ? 'i' : 'TimesIcon'" ref="clearIcon" :class="[cx('clearIcon'), clearIcon]" v-bind="ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
+    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick">
+      <!-- eslint-disable-next-line vue/no-unused-refs -- $refs topology kept verbatim from the Options API original (dead but public plumbing) -->
+      <component :is="clearIcon ? 'i' : TimesIcon" ref="clearIcon" :class="[base.cx('clearIcon'), clearIcon]" v-bind="base.ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
     </slot>
-    <div :class="cx('dropdown')" v-bind="ptm('dropdown')">
-      <slot v-if="loading" name="loadingicon" :class="cx('loadingIcon')">
-        <span v-if="loadingIcon" class="pi-spin" :class="[cx('loadingIcon'), loadingIcon]" aria-hidden="true" v-bind="ptm('loadingIcon')" />
-        <SpinnerIcon v-else :class="cx('loadingIcon')" spin aria-hidden="true" v-bind="ptm('loadingIcon')" />
+    <div :class="base.cx('dropdown')" v-bind="base.ptm('dropdown')">
+      <slot v-if="loading" name="loadingicon" :class="base.cx('loadingIcon')">
+        <span v-if="loadingIcon" class="pi-spin" :class="[base.cx('loadingIcon'), loadingIcon]" aria-hidden="true" v-bind="base.ptm('loadingIcon')" />
+        <SpinnerIcon v-else :class="base.cx('loadingIcon')" spin aria-hidden="true" v-bind="base.ptm('loadingIcon')" />
       </slot>
-      <slot v-else name="dropdownicon" :class="cx('dropdownIcon')">
-        <component :is="dropdownIcon ? 'span' : 'ChevronDownIcon'" :class="[cx('dropdownIcon'), dropdownIcon]" aria-hidden="true" :data-p="dropdownIconDataP" v-bind="ptm('dropdownIcon')" />
+      <slot v-else name="dropdownicon" :class="base.cx('dropdownIcon')">
+        <component :is="dropdownIcon ? 'span' : ChevronDownIcon" :class="[base.cx('dropdownIcon'), dropdownIcon]" aria-hidden="true" :data-p="dropdownIconDataP" v-bind="base.ptm('dropdownIcon')" />
       </slot>
     </div>
     <Portal :append-to="appendTo">
-      <transition name="p-anchored-overlay" v-bind="ptm('transition')" @enter="onOverlayEnter" @after-enter="onOverlayAfterEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
-        <div v-if="overlayVisible" :ref="overlayRef" :class="[cx('overlay'), panelClass, overlayClass]" :style="[panelStyle, overlayStyle]" :data-p="overlayDataP" v-bind="ptm('overlay')" @click="onOverlayClick" @keydown="onOverlayKeyDown">
+      <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onOverlayEnter" @after-enter="onOverlayAfterEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
+        <div v-if="overlayVisible" :ref="overlayRef" :class="[base.cx('overlay'), panelClass, overlayClass]" :style="[panelStyle, overlayStyle]" :data-p="overlayDataP" v-bind="base.ptm('overlay')" @click="onOverlayClick" @keydown="onOverlayKeyDown">
           <span
             ref="firstHiddenFocusableElementOnOverlay"
             role="presentation"
             aria-hidden="true"
             class="p-hidden-accessible p-hidden-focusable"
             :tabindex="0"
-            v-bind="ptm('hiddenFirstFocusableEl')"
+            v-bind="base.ptm('hiddenFirstFocusableEl')"
             :data-p-hidden-accessible="true"
             :data-p-hidden-focusable="true"
             @focus="onFirstHiddenFocus"
           />
           <slot name="header" :value="d_value" :options="visibleOptions" />
-          <div v-if="filter" :class="cx('header')" v-bind="ptm('header')">
-            <IconField :unstyled="unstyled" :pt="ptm('pcFilterContainer')">
+          <div v-if="filter" :class="base.cx('header')" v-bind="base.ptm('header')">
+            <IconField :unstyled="unstyled" :pt="base.ptm('pcFilterContainer')">
               <InputText
                 ref="filterInput"
                 type="text"
                 :value="filterValue"
-                :class="cx('pcFilter')"
+                :class="base.cx('pcFilter')"
                 :placeholder="filterPlaceholder"
                 :variant="variant"
                 :unstyled="unstyled"
@@ -1121,7 +1377,7 @@ export default {
                 autocomplete="off"
                 :aria-owns="`${$id}_list`"
                 :aria-activedescendant="focusedOptionId"
-                :pt="ptm('pcFilter')"
+                :pt="base.ptm('pcFilter')"
                 :form-control="{ novalidate: true }"
                 @vue:mounted="onFilterUpdated"
                 @vue:updated="onFilterUpdated"
@@ -1129,39 +1385,39 @@ export default {
                 @blur="onFilterBlur"
                 @input="onFilterChange"
               />
-              <InputIcon :unstyled="unstyled" :pt="ptm('pcFilterIconContainer')">
+              <InputIcon :unstyled="unstyled" :pt="base.ptm('pcFilterIconContainer')">
                 <slot name="filtericon">
-                  <span v-if="filterIcon" :class="filterIcon" v-bind="ptm('filterIcon')" />
-                  <SearchIcon v-else v-bind="ptm('filterIcon')" />
+                  <span v-if="filterIcon" :class="filterIcon" v-bind="base.ptm('filterIcon')" />
+                  <SearchIcon v-else v-bind="base.ptm('filterIcon')" />
                 </slot>
               </InputIcon>
             </IconField>
-            <span role="status" aria-live="polite" class="p-hidden-accessible" v-bind="ptm('hiddenFilterResult')" :data-p-hidden-accessible="true">
+            <span role="status" aria-live="polite" class="p-hidden-accessible" v-bind="base.ptm('hiddenFilterResult')" :data-p-hidden-accessible="true">
               {{ filterResultMessageText }}
             </span>
           </div>
-          <div :class="cx('listContainer')" :style="{ 'max-height': virtualScrollerDisabled ? scrollHeight : '' }" v-bind="ptm('listContainer')">
-            <VirtualScroller :ref="virtualScrollerRef" v-bind="virtualScrollerOptions" :items="visibleOptions" :style="{ height: scrollHeight }" :tabindex="-1" :disabled="virtualScrollerDisabled" :pt="ptm('virtualScroller')">
+          <div :class="base.cx('listContainer')" :style="{ 'max-height': virtualScrollerDisabled ? scrollHeight : '' }" v-bind="base.ptm('listContainer')">
+            <VirtualScroller :ref="virtualScrollerRef" v-bind="virtualScrollerOptions" :items="visibleOptions" :style="{ height: scrollHeight }" :tabindex="-1" :disabled="virtualScrollerDisabled" :pt="base.ptm('virtualScroller')">
               <template #content="{ styleClass, contentRef, items, getItemOptions, contentStyle, itemSize }">
-                <ul :id="`${$id}_list`" :ref="(el) => listRef(el, contentRef)" :class="[cx('list'), styleClass]" :style="contentStyle" role="listbox" v-bind="ptm('list')">
+                <ul :id="`${$id}_list`" :ref="(el) => listRef(el, contentRef)" :class="[base.cx('list'), styleClass]" :style="contentStyle" role="listbox" v-bind="base.ptm('list')">
                   <template v-for="(option, i) of items" :key="getOptionRenderKey(option, getOptionIndex(i, getItemOptions))">
                     <li
                       v-if="isOptionGroup(option)"
                       :id="`${$id}_${getOptionIndex(i, getItemOptions)}`"
                       :style="{ height: itemSize ? `${itemSize}px` : undefined }"
-                      :class="cx('optionGroup')"
+                      :class="base.cx('optionGroup')"
                       role="option"
-                      v-bind="ptm('optionGroup')"
+                      v-bind="base.ptm('optionGroup')"
                     >
                       <slot name="optiongroup" :option="option.optionGroup" :index="getOptionIndex(i, getItemOptions)">
-                        <span :class="cx('optionGroupLabel')" v-bind="ptm('optionGroupLabel')">{{ getOptionGroupLabel(option.optionGroup) }}</span>
+                        <span :class="base.cx('optionGroupLabel')" v-bind="base.ptm('optionGroupLabel')">{{ getOptionGroupLabel(option.optionGroup) }}</span>
                       </slot>
                     </li>
                     <li
                       v-else
                       :id="`${$id}_${getOptionIndex(i, getItemOptions)}`"
                       v-ripple
-                      :class="cx('option', { option, focusedOption: getOptionIndex(i, getItemOptions) })"
+                      :class="base.cx('option', { option, focusedOption: getOptionIndex(i, getItemOptions) })"
                       :style="{ height: itemSize ? `${itemSize}px` : undefined }"
                       role="option"
                       :aria-label="getOptionLabel(option)"
@@ -1178,20 +1434,20 @@ export default {
                       @click.stop
                     >
                       <template v-if="checkmark">
-                        <CheckIcon v-if="isSelected(option)" :class="cx('optionCheckIcon')" v-bind="ptm('optionCheckIcon')" />
-                        <BlankIcon v-else :class="cx('optionBlankIcon')" v-bind="ptm('optionBlankIcon')" />
+                        <CheckIcon v-if="isSelected(option)" :class="base.cx('optionCheckIcon')" v-bind="base.ptm('optionCheckIcon')" />
+                        <BlankIcon v-else :class="base.cx('optionBlankIcon')" v-bind="base.ptm('optionBlankIcon')" />
                       </template>
                       <slot name="option" :option="option" :selected="isSelected(option)" :index="getOptionIndex(i, getItemOptions)">
-                        <span :class="cx('optionLabel')" v-bind="ptm('optionLabel')">{{ getOptionLabel(option) }}</span>
+                        <span :class="base.cx('optionLabel')" v-bind="base.ptm('optionLabel')">{{ getOptionLabel(option) }}</span>
                       </slot>
                     </li>
                   </template>
-                  <li v-if="filterValue && (!items || (items && items.length === 0))" :class="cx('emptyMessage')" role="option" v-bind="ptm('emptyMessage')" :data-p-hidden-accessible="true">
+                  <li v-if="filterValue && (!items || (items && items.length === 0))" :class="base.cx('emptyMessage')" role="option" v-bind="base.ptm('emptyMessage')" :data-p-hidden-accessible="true">
                     <slot name="emptyfilter">
                       {{ emptyFilterMessageText }}
                     </slot>
                   </li>
-                  <li v-else-if="!options || (options && options.length === 0)" :class="cx('emptyMessage')" role="option" v-bind="ptm('emptyMessage')" :data-p-hidden-accessible="true">
+                  <li v-else-if="!options || (options && options.length === 0)" :class="base.cx('emptyMessage')" role="option" v-bind="base.ptm('emptyMessage')" :data-p-hidden-accessible="true">
                     <slot name="empty">
                       {{ emptyMessageText }}
                     </slot>
@@ -1204,10 +1460,10 @@ export default {
             </VirtualScroller>
           </div>
           <slot name="footer" :value="d_value" :options="visibleOptions" />
-          <span v-if="!options || (options && options.length === 0)" role="status" aria-live="polite" class="p-hidden-accessible" v-bind="ptm('hiddenEmptyMessage')" :data-p-hidden-accessible="true">
+          <span v-if="!options || (options && options.length === 0)" role="status" aria-live="polite" class="p-hidden-accessible" v-bind="base.ptm('hiddenEmptyMessage')" :data-p-hidden-accessible="true">
             {{ emptyMessageText }}
           </span>
-          <span role="status" aria-live="polite" class="p-hidden-accessible" v-bind="ptm('hiddenSelectedMessage')" :data-p-hidden-accessible="true">
+          <span role="status" aria-live="polite" class="p-hidden-accessible" v-bind="base.ptm('hiddenSelectedMessage')" :data-p-hidden-accessible="true">
             {{ selectedMessageText }}
           </span>
           <span
@@ -1216,7 +1472,7 @@ export default {
             aria-hidden="true"
             class="p-hidden-accessible p-hidden-focusable"
             :tabindex="0"
-            v-bind="ptm('hiddenLastFocusableEl')"
+            v-bind="base.ptm('hiddenLastFocusableEl')"
             :data-p-hidden-accessible="true"
             :data-p-hidden-focusable="true"
             @focus="onLastHiddenFocus"
