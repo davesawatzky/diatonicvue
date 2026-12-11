@@ -1,300 +1,470 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps } from '@primevue/core/usebaseeditableholder'
+import { baseInputProps, useBaseInput } from '@primevue/core/usebaseinput'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
 import EyeIcon from '@primevue/icons/eye'
 import EyeSlashIcon from '@primevue/icons/eyeslash'
 import TimesIcon from '@primevue/icons/times'
 import InputText from 'primevue/inputtext'
 import OverlayEventBus from 'primevue/overlayeventbus'
+import PasswordStyle from 'primevue/password/style'
 import Portal from 'primevue/portal'
-import BasePassword from './BasePassword.vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'Password',
-  components: {
-    InputText,
-    Portal,
-    EyeSlashIcon,
-    EyeIcon,
-    TimesIcon,
-  },
-  extends: BasePassword,
-  inject: {
-    $pcFluid: { default: null },
-  },
   inheritAttrs: false,
-  emits: ['change', 'focus', 'blur', 'invalid'],
-  data() {
-    return {
-      overlayVisible: false,
-      meter: null,
-      infoText: null,
-      focused: false,
-      unmasked: false,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  ...baseInputProps,
+  promptLabel: {
+    type: String,
+    default: null,
+  },
+  mediumRegex: {
+    type: [String, RegExp],
+    default: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})',
+  },
+  strongRegex: {
+    type: [String, RegExp],
+    default: '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})',
+  },
+  weakLabel: {
+    type: String,
+    default: null,
+  },
+  mediumLabel: {
+    type: String,
+    default: null,
+  },
+  strongLabel: {
+    type: String,
+    default: null,
+  },
+  feedback: {
+    type: Boolean,
+    default: true,
+  },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
+  },
+  toggleMask: {
+    type: Boolean,
+    default: false,
+  },
+  hideIcon: {
+    type: String,
+    default: undefined,
+  },
+  maskIcon: {
+    type: String,
+    default: undefined,
+  },
+  showIcon: {
+    type: String,
+    default: undefined,
+  },
+  unmaskIcon: {
+    type: String,
+    default: undefined,
+  },
+  showClear: {
+    type: Boolean,
+    default: false,
+  },
+  placeholder: {
+    type: String,
+    default: null,
+  },
+  required: {
+    type: Boolean,
+    default: false,
+  },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  inputProps: {
+    type: null,
+    default: null,
+  },
+  panelId: {
+    type: String,
+    default: null,
+  },
+  panelClass: {
+    type: [String, Object],
+    default: null,
+  },
+  panelStyle: {
+    type: Object,
+    default: null,
+  },
+  panelProps: {
+    type: null,
+    default: null,
+  },
+  overlayId: {
+    type: String,
+    default: null,
+  },
+  overlayClass: {
+    type: [String, Object],
+    default: null,
+  },
+  overlayStyle: {
+    type: Object,
+    default: null,
+  },
+  overlayProps: {
+    type: null,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+  autofocus: {
+    type: Boolean,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+  'focus',
+  'blur',
+  'invalid',
+])
+
+// Mirrors the original's `data()` state.
+const overlayVisible = ref(false)
+const meter = ref<any>(null)
+const infoText = ref<any>(null)
+const focused = ref(false)
+const unmasked = ref(false)
+
+// Template refs: the InputText child (its `$el` resolves through the
+// facade the composable assigns to `instance.exposed`) and the component root.
+const input = ref<any>(null)
+const rootEl = ref<HTMLElement | null>(null)
+
+// The original's vestigial `$pcFluid` inject is dropped — only the `$fluid`
+// computed (provided by useBaseInput) is read by this component.
+
+// Style callbacks read $filled/focused/$fluid/meter through the facade; the
+// exposed object is filled AFTER the call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseInput(props, {
+  style: PasswordStyle,
+  exposed: styleExposed,
+})
+
+Object.assign(styleExposed, {
+  $filled: base.$filled,
+  focused,
+  $fluid: base.$fluid,
+  meter,
+})
+
+// Provide $pcPassword and $parentInstance (mirroring BasePassword's provide topology)
+provide('$pcPassword', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const { d_value, writeValue, $formName, $id } = base
+
+// The original's instance-level (non-reactive) fields — per-instance closure state.
+let mediumCheckRegExp: RegExp
+let strongCheckRegExp: RegExp
+let resizeListener: (() => void) | null = null
+let scrollHandler: any = null
+let overlay: any = null
+
+// Locale reads go through the facade's `instance.proxy` fallback — the same
+// channel as Options API `this.$primevue` (globalProperties in production,
+// VTU mocks through the component proxy in tests; Rating rule).
+const weakText = computed(() => props.weakLabel || base.hostInstance.$primevue.config.locale.weak)
+const mediumText = computed(() => props.mediumLabel || base.hostInstance.$primevue.config.locale.medium)
+const strongText = computed(() => props.strongLabel || base.hostInstance.$primevue.config.locale.strong)
+const promptText = computed(() => props.promptLabel || base.hostInstance.$primevue.config.locale.passwordPrompt)
+
+const inputType = computed(() => unmasked.value ? 'text' : 'password')
+const isClearIconVisible = computed(() => props.showClear && base.$filled.value && !props.disabled)
+const overlayUniqueId = computed(() => `${$id.value}_overlay`)
+const containerDataP = computed(() => {
+  return cn({
+    fluid: base.$fluid.value,
+  })
+})
+const meterDataP = computed(() => {
+  return cn({
+    [meter.value?.strength]: meter.value?.strength,
+  })
+})
+const overlayDataP = computed(() => {
+  return cn({
+    [`portal-${props.appendTo}`]: `portal-${props.appendTo}`,
+  })
+})
+
+onMounted(() => {
+  infoText.value = promptText.value
+  mediumCheckRegExp = new RegExp(props.mediumRegex)
+  strongCheckRegExp = new RegExp(props.strongRegex)
+})
+
+onBeforeUnmount(() => {
+  unbindResizeListener()
+
+  if (scrollHandler) {
+    scrollHandler.destroy()
+    scrollHandler = null
+  }
+
+  if (overlay) {
+    ZIndex.clear(overlay)
+    overlay = null
+  }
+})
+
+function onOverlayEnter(el: any) {
+  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+
+  addStyle(el, { position: 'absolute', top: '0' })
+  alignOverlay()
+  bindScrollListener()
+  bindResizeListener()
+
+  // Issue: #7508
+  base.$attrSelector && el.setAttribute(base.$attrSelector, '')
+}
+
+function onOverlayLeave() {
+  unbindScrollListener()
+  unbindResizeListener()
+  overlay = null
+}
+
+function onOverlayAfterLeave(el: any) {
+  ZIndex.clear(el)
+}
+
+function alignOverlay() {
+  if (props.appendTo === 'self') {
+    relativePosition(overlay, input.value.$el)
+  }
+  else {
+    overlay.style.minWidth = `${getOuterWidth(input.value.$el)}px`
+    absolutePosition(overlay, input.value.$el)
+  }
+}
+
+function testStrength(str: string) {
+  let level = 0
+
+  if (strongCheckRegExp.test(str))
+    level = 3
+  else if (mediumCheckRegExp.test(str))
+    level = 2
+  else if (str.length)
+    level = 1
+
+  return level
+}
+
+function onInput(event: any) {
+  writeValue(event.target.value, event)
+  emit('change', event)
+}
+
+function onFocus(event: any) {
+  focused.value = true
+
+  if (props.feedback) {
+    setPasswordMeter()
+    overlayVisible.value = true
+  }
+
+  emit('focus', event)
+}
+
+function onBlur(event: any) {
+  focused.value = false
+
+  if (props.feedback) {
+    overlayVisible.value = false
+  }
+
+  emit('blur', event)
+}
+
+function onKeyUp(event: any) {
+  if (props.feedback) {
+    const value = event.target.value
+    const strength = checkPasswordStrength(value)
+
+    meter.value = strength.meter
+    infoText.value = strength.label
+
+    if (event.code === 'Escape') {
+      overlayVisible.value && (overlayVisible.value = false)
+
+      return
     }
-  },
-  mediumCheckRegExp: null,
-  strongCheckRegExp: null,
-  resizeListener: null,
-  scrollHandler: null,
-  overlay: null,
-  computed: {
-    inputType() {
-      return this.unmasked ? 'text' : 'password'
-    },
-    weakText() {
-      return this.weakLabel || this.$primevue.config.locale.weak
-    },
-    mediumText() {
-      return this.mediumLabel || this.$primevue.config.locale.medium
-    },
-    strongText() {
-      return this.strongLabel || this.$primevue.config.locale.strong
-    },
-    promptText() {
-      return this.promptLabel || this.$primevue.config.locale.passwordPrompt
-    },
-    isClearIconVisible() {
-      return this.showClear && this.$filled && !this.disabled
-    },
-    overlayUniqueId() {
-      return `${this.$id}_overlay`
-    },
-    containerDataP() {
-      return cn({
-        fluid: this.$fluid,
-      })
-    },
-    meterDataP() {
-      return cn({
-        [this.meter?.strength]: this.meter?.strength,
-      })
-    },
-    overlayDataP() {
-      return cn({
-        [`portal-${this.appendTo}`]: `portal-${this.appendTo}`,
-      })
-    },
-  },
-  mounted() {
-    this.infoText = this.promptText
-    this.mediumCheckRegExp = new RegExp(this.mediumRegex)
-    this.strongCheckRegExp = new RegExp(this.strongRegex)
-  },
-  beforeUnmount() {
-    this.unbindResizeListener()
 
-    if (this.scrollHandler) {
-      this.scrollHandler.destroy()
-      this.scrollHandler = null
+    if (!overlayVisible.value) {
+      overlayVisible.value = true
+    }
+  }
+}
+
+function setPasswordMeter() {
+  if (!d_value.value) {
+    meter.value = null
+    infoText.value = promptText.value
+
+    return
+  }
+
+  const strength = checkPasswordStrength(d_value.value)
+
+  meter.value = strength.meter
+  infoText.value = strength.label
+
+  if (!overlayVisible.value) {
+    overlayVisible.value = true
+  }
+}
+
+function checkPasswordStrength(value: any) {
+  let label: any = null
+  let strength: any = null
+
+  switch (testStrength(value)) {
+    case 1:
+      label = weakText.value
+      strength = {
+        strength: 'weak',
+        width: '33.33%',
+      }
+      break
+
+    case 2:
+      label = mediumText.value
+      strength = {
+        strength: 'medium',
+        width: '66.66%',
+      }
+      break
+
+    case 3:
+      label = strongText.value
+      strength = {
+        strength: 'strong',
+        width: '100%',
+      }
+      break
+
+    default:
+      label = promptText.value
+      strength = null
+      break
+  }
+
+  return { label, meter: strength }
+}
+
+function onInvalid(event: any) {
+  emit('invalid', event)
+}
+
+function bindScrollListener() {
+  if (!scrollHandler) {
+    scrollHandler = new ConnectedOverlayScrollHandler(input.value.$el, () => {
+      if (overlayVisible.value) {
+        overlayVisible.value = false
+      }
+    })
+  }
+
+  scrollHandler.bindScrollListener()
+}
+
+function unbindScrollListener() {
+  if (scrollHandler) {
+    scrollHandler.unbindScrollListener()
+  }
+}
+
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (overlayVisible.value && !isTouchDevice()) {
+        overlayVisible.value = false
+      }
     }
 
-    if (this.overlay) {
-      ZIndex.clear(this.overlay)
-      this.overlay = null
-    }
-  },
-  methods: {
-    onOverlayEnter(el) {
-      ZIndex.set('overlay', el, this.$primevue.config.zIndex.overlay)
+    window.addEventListener('resize', resizeListener)
+  }
+}
 
-      addStyle(el, { position: 'absolute', top: '0' })
-      this.alignOverlay()
-      this.bindScrollListener()
-      this.bindResizeListener()
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
 
-      // Issue: #7508
-      this.$attrSelector && el.setAttribute(this.$attrSelector, '')
-    },
-    onOverlayLeave() {
-      this.unbindScrollListener()
-      this.unbindResizeListener()
-      this.overlay = null
-    },
-    onOverlayAfterLeave(el) {
-      ZIndex.clear(el)
-    },
-    alignOverlay() {
-      if (this.appendTo === 'self') {
-        relativePosition(this.overlay, this.$refs.input.$el)
-      }
-      else {
-        this.overlay.style.minWidth = `${getOuterWidth(this.$refs.input.$el)}px`
-        absolutePosition(this.overlay, this.$refs.input.$el)
-      }
-    },
-    testStrength(str) {
-      let level = 0
+function overlayRef(el: any) {
+  overlay = el
+}
 
-      if (this.strongCheckRegExp.test(str))
-        level = 3
-      else if (this.mediumCheckRegExp.test(str))
-        level = 2
-      else if (str.length)
-        level = 1
+function onMaskToggle() {
+  unmasked.value = !unmasked.value
+}
 
-      return level
-    },
-    onInput(event) {
-      this.writeValue(event.target.value, event)
-      this.$emit('change', event)
-    },
-    onFocus(event) {
-      this.focused = true
+function onClearClick(_event: any) {
+  writeValue(null, {})
+}
 
-      if (this.feedback) {
-        this.setPasswordMeter(this.d_value)
-        this.overlayVisible = true
-      }
-
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.focused = false
-
-      if (this.feedback) {
-        this.overlayVisible = false
-      }
-
-      this.$emit('blur', event)
-    },
-    onKeyUp(event) {
-      if (this.feedback) {
-        const value = event.target.value
-        const { meter, label } = this.checkPasswordStrength(value)
-
-        this.meter = meter
-        this.infoText = label
-
-        if (event.code === 'Escape') {
-          this.overlayVisible && (this.overlayVisible = false)
-
-          return
-        }
-
-        if (!this.overlayVisible) {
-          this.overlayVisible = true
-        }
-      }
-    },
-    setPasswordMeter() {
-      if (!this.d_value) {
-        this.meter = null
-        this.infoText = this.promptText
-
-        return
-      }
-
-      const { meter, label } = this.checkPasswordStrength(this.d_value)
-
-      this.meter = meter
-      this.infoText = label
-
-      if (!this.overlayVisible) {
-        this.overlayVisible = true
-      }
-    },
-    checkPasswordStrength(value) {
-      let label = null
-      let meter = null
-
-      switch (this.testStrength(value)) {
-        case 1:
-          label = this.weakText
-          meter = {
-            strength: 'weak',
-            width: '33.33%',
-          }
-          break
-
-        case 2:
-          label = this.mediumText
-          meter = {
-            strength: 'medium',
-            width: '66.66%',
-          }
-          break
-
-        case 3:
-          label = this.strongText
-          meter = {
-            strength: 'strong',
-            width: '100%',
-          }
-          break
-
-        default:
-          label = this.promptText
-          meter = null
-          break
-      }
-
-      return { label, meter }
-    },
-    onInvalid(event) {
-      this.$emit('invalid', event)
-    },
-    bindScrollListener() {
-      if (!this.scrollHandler) {
-        this.scrollHandler = new ConnectedOverlayScrollHandler(this.$refs.input.$el, () => {
-          if (this.overlayVisible) {
-            this.overlayVisible = false
-          }
-        })
-      }
-
-      this.scrollHandler.bindScrollListener()
-    },
-    unbindScrollListener() {
-      if (this.scrollHandler) {
-        this.scrollHandler.unbindScrollListener()
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.overlayVisible && !isTouchDevice()) {
-            this.overlayVisible = false
-          }
-        }
-
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-    overlayRef(el) {
-      this.overlay = el
-    },
-    onMaskToggle() {
-      this.unmasked = !this.unmasked
-    },
-    onClearClick(event) {
-      this.writeValue(null, {})
-    },
-    onOverlayClick(event) {
-      OverlayEventBus.emit('overlay-click', {
-        originalEvent: event,
-        target: this.$el,
-      })
-    },
-  },
+function onOverlayClick(event: any) {
+  OverlayEventBus.emit('overlay-click', {
+    originalEvent: event,
+    target: rootEl.value,
+  })
 }
 </script>
 
 <template>
-  <div :class="cx('root')" :style="sx('root')" :data-p="containerDataP" v-bind="ptmi('root')">
+  <div ref="rootEl" :class="base.cx('root')" :style="base.sx('root')" :data-p="containerDataP" v-bind="base.ptmi('root')">
     <InputText
       :id="inputId"
       ref="input"
       :type="inputType"
-      :class="[cx('pcInputText'), inputClass]"
+      :class="[base.cx('pcInputText'), inputClass]"
       :style="inputStyle"
       :default-value="d_value"
       :name="$formName"
@@ -313,7 +483,7 @@ export default {
       :autofocus="autofocus"
       v-bind="inputProps"
       :data-p-has-e-icon="toggleMask"
-      :pt="ptm('pcInputText')"
+      :pt="base.ptm('pcInputText')"
       :unstyled="unstyled"
       @input="onInput"
       @focus="onFocus"
@@ -322,39 +492,39 @@ export default {
       @invalid="onInvalid"
     />
     <!-- TODO: hideicon and showicon slots are deprecated since v4.0 -->
-    <slot v-if="toggleMask && unmasked" :name="$slots.maskicon ? 'maskicon' : 'hideicon'" :toggle-callback="onMaskToggle" :class="[cx('maskIcon'), maskIcon]" v-bind="ptm('maskIcon')">
-      <component :is="maskIcon ? 'i' : 'EyeSlashIcon'" :class="[cx('maskIcon'), maskIcon]" v-bind="ptm('maskIcon')" @click="onMaskToggle" />
+    <slot v-if="toggleMask && unmasked" :name="$slots.maskicon ? 'maskicon' : 'hideicon'" :toggle-callback="onMaskToggle" :class="[base.cx('maskIcon'), maskIcon]" v-bind="base.ptm('maskIcon')">
+      <component :is="maskIcon ? 'i' : EyeSlashIcon" :class="[base.cx('maskIcon'), maskIcon]" v-bind="base.ptm('maskIcon')" @click="onMaskToggle" />
     </slot>
-    <slot v-if="toggleMask && !unmasked" :name="$slots.unmaskicon ? 'unmaskicon' : 'showicon'" :toggle-callback="onMaskToggle" :class="[cx('unmaskIcon')]" v-bind="ptm('unmaskIcon')">
-      <component :is="unmaskIcon ? 'i' : 'EyeIcon'" :class="[cx('unmaskIcon'), unmaskIcon]" v-bind="ptm('unmaskIcon')" @click="onMaskToggle" />
+    <slot v-if="toggleMask && !unmasked" :name="$slots.unmaskicon ? 'unmaskicon' : 'showicon'" :toggle-callback="onMaskToggle" :class="[base.cx('unmaskIcon')]" v-bind="base.ptm('unmaskIcon')">
+      <component :is="unmaskIcon ? 'i' : EyeIcon" :class="[base.cx('unmaskIcon'), unmaskIcon]" v-bind="base.ptm('unmaskIcon')" @click="onMaskToggle" />
     </slot>
-    <slot v-if="isClearIconVisible" name="clearicon" :class="cx('clearIcon')" :clear-callback="onClearClick" v-bind="ptm('clearIcon')">
-      <TimesIcon :class="[cx('clearIcon')]" v-bind="ptm('clearIcon')" @click="onClearClick" />
+    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick" v-bind="base.ptm('clearIcon')">
+      <TimesIcon :class="[base.cx('clearIcon')]" v-bind="base.ptm('clearIcon')" @click="onClearClick" />
     </slot>
-    <span class="p-hidden-accessible" aria-live="polite" v-bind="ptm('hiddenAccesible')" :data-p-hidden-accessible="true">
+    <span class="p-hidden-accessible" aria-live="polite" v-bind="base.ptm('hiddenAccesible')" :data-p-hidden-accessible="true">
       {{ infoText }}
     </span>
     <Portal :append-to="appendTo">
-      <transition name="p-anchored-overlay" v-bind="ptm('transition')" @enter="onOverlayEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
+      <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onOverlayEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
         <div
           v-if="overlayVisible"
           :id="overlayId || panelId || overlayUniqueId"
           :ref="overlayRef"
-          :class="[cx('overlay'), panelClass, overlayClass]"
+          :class="[base.cx('overlay'), panelClass, overlayClass]"
           :style="[overlayStyle, panelStyle]"
           :data-p="overlayDataP"
           role="dialog"
           aria-live="polite"
-          v-bind="{ ...panelProps, ...overlayProps, ...ptm('overlay') }"
+          v-bind="{ ...panelProps, ...overlayProps, ...base.ptm('overlay') }"
           @click="onOverlayClick"
         >
           <slot name="header" />
           <slot name="content">
-            <div :class="cx('content')" v-bind="ptm('content')">
-              <div :class="cx('meter')" v-bind="ptm('meter')">
-                <div :class="cx('meterLabel')" :style="{ width: meter ? meter.width : '' }" :data-p="meterDataP" v-bind="ptm('meterLabel')" />
+            <div :class="base.cx('content')" v-bind="base.ptm('content')">
+              <div :class="base.cx('meter')" v-bind="base.ptm('meter')">
+                <div :class="base.cx('meterLabel')" :style="{ width: meter ? meter.width : '' }" :data-p="meterDataP" v-bind="base.ptm('meterLabel')" />
               </div>
-              <div :class="cx('meterText')" v-bind="ptm('meterText')">
+              <div :class="base.cx('meterText')" v-bind="base.ptm('meterText')">
                 {{ infoText }}
               </div>
             </div>

@@ -1,238 +1,348 @@
-<script>
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import Chip from 'primevue/chip'
-import BaseInputChips from './BaseInputChips.vue'
+import InputChipsStyle from 'primevue/inputchips/style'
+import { computed, onMounted, provide, reactive, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'InputChips',
-  components: {
-    Chip,
-  },
-  extends: BaseInputChips,
   inheritAttrs: false,
-  emits: [
-    'update:modelValue',
-    'add',
-    'remove',
-    'focus',
-    'blur',
-  ],
-  data() {
-    return {
-      inputValue: null,
-      focused: false,
-      focusedIndex: null,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  modelValue: {
+    type: Array,
+    default: null,
   },
-  computed: {
-    maxedOut() {
-      return this.max && this.modelValue && this.max === this.modelValue.length
-    },
-    focusedOptionId() {
-      return this.focusedIndex !== null
-        ? `${this.$id}_inputchips_item_${this.focusedIndex}`
-        : null
-    },
+  max: {
+    type: Number,
+    default: null,
   },
-  mounted() {
-    console.warn('Deprecated since v4. Use AutoComplete component instead with its typeahead property.')
+  separator: {
+    type: [String, Object],
+    default: null,
   },
-  methods: {
-    onWrapperClick() {
-      this.$refs.input.focus()
-    },
-    onInput(event) {
-      this.inputValue = event.target.value
-      this.focusedIndex = null
-    },
-    onFocus(event) {
-      this.focused = true
-      this.focusedIndex = null
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.focused = false
-      this.focusedIndex = null
+  addOnBlur: {
+    type: Boolean,
+    default: null,
+  },
+  allowDuplicate: {
+    type: Boolean,
+    default: true,
+  },
+  placeholder: {
+    type: String,
+    default: null,
+  },
+  variant: {
+    type: String,
+    default: null,
+  },
+  invalid: {
+    type: Boolean,
+    default: false,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  inputProps: {
+    type: null,
+    default: null,
+  },
+  removeTokenIcon: {
+    type: String,
+    default: undefined,
+  },
+  chipIcon: {
+    type: String,
+    default: undefined,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
 
-      if (this.addOnBlur) {
-        this.addItem(event, event.target.value, false)
-      }
+const emit = defineEmits([
+  'update:modelValue',
+  'add',
+  'remove',
+  'focus',
+  'blur',
+])
 
-      this.$emit('blur', event)
-    },
-    onKeyDown(event) {
-      const inputValue = event.target.value
+// Mirrors the original's `data()` state.
+const inputValue = ref<any>(null)
+const focused = ref(false)
+const focusedIndex = ref<number | null>(null)
 
-      switch (event.code) {
-        case 'Backspace':
-          if (inputValue.length === 0 && this.modelValue && this.modelValue.length > 0) {
-            if (this.focusedIndex !== null) {
-              this.removeItem(event, this.focusedIndex)
-            }
-            else {
-              this.removeItem(event, this.modelValue.length - 1)
-            }
-          }
+// InputChipsStyle.chipItem reads `state.focusedIndex` (the original's `$data`);
+// reactive() unwraps the nested ref on read so the style callback stays tracked.
+const state = reactive({ focusedIndex })
 
-          break
+// Template refs (the original's `$refs.input` / `$refs.container`).
+const input = ref<HTMLInputElement | null>(null)
+const container = ref<HTMLElement | null>(null)
 
-        case 'Enter':
-        case 'NumpadEnter':
-          if (inputValue && inputValue.trim().length && !this.maxedOut) {
-            this.addItem(event, inputValue, true)
-          }
+// Style callbacks read focused/inputValue through the facade; the exposed
+// object is filled AFTER the call (lazy trap reads). The `input` callback's
+// `$primevue.config` read is bridged by the facade's `instance.proxy` fallback.
+const styleExposed: Record<string, any> = {}
 
-          break
+const base = useBaseComponent(props, {
+  style: InputChipsStyle,
+  exposed: styleExposed,
+  state,
+})
 
-        case 'ArrowLeft':
-          if (inputValue.length === 0 && this.modelValue && this.modelValue.length > 0) {
-            this.$refs.container.focus()
-          }
+Object.assign(styleExposed, {
+  focused,
+  inputValue,
+})
 
-          break
+// Provide $pcInputChips and $parentInstance (mirroring BaseInputChips' provide topology)
+provide('$pcInputChips', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 
-        case 'ArrowRight':
-          event.stopPropagation()
-          break
+const { $id } = base
 
-        default:
-          if (this.separator) {
-            if (this.separator === event.key || event.key.match(this.separator)) {
-              this.addItem(event, inputValue, true)
-            }
-          }
+const maxedOut = computed(() => props.max && props.modelValue && props.max === props.modelValue.length)
+const focusedOptionId = computed(() => {
+  return focusedIndex.value !== null
+    ? `${$id.value}_inputchips_item_${focusedIndex.value}`
+    : null
+})
 
-          break
-      }
-    },
-    onPaste(event) {
-      if (this.separator) {
-        const separator = this.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t')
-        const pastedData = (event.clipboardData || window.clipboardData).getData('Text')
+onMounted(() => {
+  console.warn('Deprecated since v4. Use AutoComplete component instead with its typeahead property.')
+})
 
-        if (pastedData) {
-          let value = this.modelValue || []
-          let pastedValues = pastedData.split(separator)
+function onWrapperClick() {
+  input.value!.focus()
+}
 
-          pastedValues = pastedValues.filter(val => this.allowDuplicate || !value.includes(val))
-          value = [
-            ...value,
-            ...pastedValues,
-          ]
-          this.updateModel(event, value, true)
-        }
-      }
-    },
-    onContainerFocus() {
-      this.focused = true
-    },
-    onContainerBlur() {
-      this.focusedIndex = -1
-      this.focused = false
-    },
-    onContainerKeyDown(event) {
-      switch (event.code) {
-        case 'ArrowLeft':
-          this.onArrowLeftKeyOn(event)
-          break
+function onInput(event: any) {
+  inputValue.value = event.target.value
+  focusedIndex.value = null
+}
 
-        case 'ArrowRight':
-          this.onArrowRightKeyOn(event)
-          break
+function onFocus(event: any) {
+  focused.value = true
+  focusedIndex.value = null
+  emit('focus', event)
+}
 
-        case 'Backspace':
-          this.onBackspaceKeyOn(event)
-          break
+function onBlur(event: any) {
+  focused.value = false
+  focusedIndex.value = null
 
-        default:
-          break
-      }
-    },
-    onArrowLeftKeyOn() {
-      if (this.inputValue.length === 0 && this.modelValue && this.modelValue.length > 0) {
-        this.focusedIndex = this.focusedIndex === null
-          ? this.modelValue.length - 1
-          : this.focusedIndex - 1
-        if (this.focusedIndex < 0)
-          this.focusedIndex = 0
-      }
-    },
-    onArrowRightKeyOn() {
-      if (this.inputValue.length === 0 && this.modelValue && this.modelValue.length > 0) {
-        if (this.focusedIndex === this.modelValue.length - 1) {
-          this.focusedIndex = null
-          this.$refs.input.focus()
+  if (props.addOnBlur) {
+    addItem(event, event.target.value, false)
+  }
+
+  emit('blur', event)
+}
+
+function onKeyDown(event: any) {
+  const inputValue = event.target.value
+
+  switch (event.code) {
+    case 'Backspace':
+      if (inputValue.length === 0 && props.modelValue && props.modelValue.length > 0) {
+        if (focusedIndex.value !== null) {
+          removeItem(event, focusedIndex.value)
         }
         else {
-          this.focusedIndex++
+          removeItem(event, props.modelValue.length - 1)
         }
       }
-    },
-    onBackspaceKeyOn(event) {
-      if (this.focusedIndex !== null) {
-        this.removeItem(event, this.focusedIndex)
+
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+      if (inputValue && inputValue.trim().length && !maxedOut.value) {
+        addItem(event, inputValue, true)
       }
-    },
-    updateModel(event, value, preventDefault) {
-      this.$emit('update:modelValue', value)
-      this.$emit('add', {
-        originalEvent: event,
-        value,
-      })
-      this.$refs.input.value = ''
-      this.inputValue = ''
 
-      setTimeout(() => {
-        this.maxedOut && (this.focused = false)
-      }, 0)
+      break
 
-      if (preventDefault) {
-        event.preventDefault()
+    case 'ArrowLeft':
+      if (inputValue.length === 0 && props.modelValue && props.modelValue.length > 0) {
+        container.value!.focus()
       }
-    },
-    addItem(event, item, preventDefault) {
-      if (item && item.trim().length) {
-        const value = this.modelValue
-          ? [...this.modelValue]
-          : []
 
-        if (this.allowDuplicate || !value.includes(item)) {
-          value.push(item)
-          this.updateModel(event, value, preventDefault)
+      break
+
+    case 'ArrowRight':
+      event.stopPropagation()
+      break
+
+    default:
+      if (props.separator) {
+        if (props.separator === event.key || event.key.match(props.separator)) {
+          addItem(event, inputValue, true)
         }
       }
-    },
-    removeItem(event, index) {
-      if (this.disabled) {
-        return
-      }
 
-      const values = [...this.modelValue]
-      const removedItem = values.splice(index, 1)
+      break
+  }
+}
 
-      this.focusedIndex = null
-      this.$refs.input.focus()
-      this.$emit('update:modelValue', values)
-      this.$emit('remove', {
-        originalEvent: event,
-        value: removedItem,
-      })
-    },
-  },
+function onPaste(event: any) {
+  if (props.separator) {
+    const separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t')
+    const pastedData = (event.clipboardData || window.clipboardData).getData('Text')
+
+    if (pastedData) {
+      let value = props.modelValue || []
+      let pastedValues = pastedData.split(separator)
+
+      pastedValues = pastedValues.filter(val => props.allowDuplicate || !value.includes(val))
+      value = [
+        ...value,
+        ...pastedValues,
+      ]
+      updateModel(event, value, true)
+    }
+  }
+}
+
+function onContainerFocus() {
+  focused.value = true
+}
+
+function onContainerBlur() {
+  focusedIndex.value = -1
+  focused.value = false
+}
+
+function onContainerKeyDown(event: any) {
+  switch (event.code) {
+    case 'ArrowLeft':
+      onArrowLeftKeyOn(event)
+      break
+
+    case 'ArrowRight':
+      onArrowRightKeyOn(event)
+      break
+
+    case 'Backspace':
+      onBackspaceKeyOn(event)
+      break
+
+    default:
+      break
+  }
+}
+
+function onArrowLeftKeyOn() {
+  if (inputValue.value.length === 0 && props.modelValue && props.modelValue.length > 0) {
+    focusedIndex.value = focusedIndex.value === null
+      ? props.modelValue.length - 1
+      : focusedIndex.value - 1
+    if (focusedIndex.value < 0)
+      focusedIndex.value = 0
+  }
+}
+
+function onArrowRightKeyOn() {
+  if (inputValue.value.length === 0 && props.modelValue && props.modelValue.length > 0) {
+    if (focusedIndex.value === props.modelValue.length - 1) {
+      focusedIndex.value = null
+      input.value!.focus()
+    }
+    else {
+      focusedIndex.value!++
+    }
+  }
+}
+
+function onBackspaceKeyOn(event: any) {
+  if (focusedIndex.value !== null) {
+    removeItem(event, focusedIndex.value)
+  }
+}
+
+function updateModel(event: any, value: any, preventDefault: any) {
+  emit('update:modelValue', value)
+  emit('add', {
+    originalEvent: event,
+    value,
+  })
+  input.value!.value = ''
+  inputValue.value = ''
+
+  setTimeout(() => {
+    maxedOut.value && (focused.value = false)
+  }, 0)
+
+  if (preventDefault) {
+    event.preventDefault()
+  }
+}
+
+function addItem(event: any, item: any, preventDefault: any) {
+  if (item && item.trim().length) {
+    const value = props.modelValue
+      ? [...props.modelValue]
+      : []
+
+    if (props.allowDuplicate || !value.includes(item)) {
+      value.push(item)
+      updateModel(event, value, preventDefault)
+    }
+  }
+}
+
+function removeItem(event: any, index: any) {
+  if (props.disabled) {
+    return
+  }
+
+  const values = [...props.modelValue]
+  const removedItem = values.splice(index, 1)
+
+  focusedIndex.value = null
+  input.value!.focus()
+  emit('update:modelValue', values)
+  emit('remove', {
+    originalEvent: event,
+    value: removedItem,
+  })
 }
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
     <ul
       ref="container"
-      :class="cx('input')"
+      :class="base.cx('input')"
       tabindex="-1"
       role="listbox"
       aria-orientation="horizontal"
       :aria-labelledby="ariaLabelledby"
       :aria-label="ariaLabel"
       :aria-activedescendant="focused ? focusedOptionId : undefined"
-      v-bind="ptm('input')"
+      v-bind="base.ptm('input')"
       @click="onWrapperClick()"
       @focus="onContainerFocus"
       @blur="onContainerBlur"
@@ -243,24 +353,24 @@ export default {
         :id="`${$id}_inputchips_item_${i}`"
         :key="`${i}_${val}`"
         role="option"
-        :class="cx('chipItem', { index: i })"
+        :class="base.cx('chipItem', { index: i })"
         :aria-label="val"
         :aria-selected="true"
         :aria-setsize="modelValue.length"
         :aria-posinset="i + 1"
-        v-bind="ptm('chipItem')"
+        v-bind="base.ptm('chipItem')"
         :data-p-focused="focusedIndex === i"
       >
-        <slot name="chip" :class="cx('pcChip')" :index="i" :value="val" :remove-callback="(event) => removeOption(event, i)">
+        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :remove-callback="(event) => removeOption(event, i)">
           <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
-          <Chip :class="cx('pcChip')" :label="val" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="ptm('pcChip')" @remove="removeItem($event, i)">
+          <Chip :class="base.cx('pcChip')" :label="val" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeItem($event, i)">
             <template #removeicon>
-              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="cx('chipIcon')" :index="i" :remove-callback="(event) => removeItem(event, i)" />
+              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :remove-callback="(event) => removeItem(event, i)" />
             </template>
           </Chip>
         </slot>
       </li>
-      <li :class="cx('inputItem')" role="option" v-bind="ptm('inputItem')">
+      <li :class="base.cx('inputItem')" role="option" v-bind="base.ptm('inputItem')">
         <input
           :id="inputId"
           ref="input"
@@ -270,7 +380,7 @@ export default {
           :disabled="disabled || maxedOut"
           :placeholder="placeholder"
           :aria-invalid="invalid || undefined"
-          v-bind="{ ...inputProps, ...ptm('inputItemField') }"
+          v-bind="{ ...inputProps, ...base.ptm('inputItemField') }"
           @focus="onFocus($event)"
           @blur="onBlur($event)"
           @input="onInput"
