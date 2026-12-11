@@ -59,7 +59,7 @@ User decisions (2026-12-11): core-first full scope · antfu default style · eve
 ### Phase 3: Composition API — core backbone (TypeScript throughout — see tasks/todo.md TS directive)
 - [x] T10a: TS build foundation — babel TS plugin + `.ts` support in the 5 rollup configs; core tsconfig modernization (target es2022) — DONE (records in todo.md)
 - [x] T10: Design note + `useBaseComponent()` composable (`packages/core/src/usebase/UseBaseComponent.ts` + hand-written `.d.ts` mirror), keep old file working until callers migrate — DONE 6/6 parity spec (records in todo.md)
-- [ ] T11: Convert `BaseInput.vue`, `BaseEditableHolder.vue` (script setup, `lang="ts"`)
+- [x] T11: Convert `BaseInput.vue`, `BaseEditableHolder.vue` (script setup, `lang="ts"`) — DONE 12/12 parity spec (records in todo.md)
 - [ ] T12: Pilot families: Divider, Badge, Button (+`useBaseButton`), Panel — specs green; style files ride with family conversion
 - [ ] Checkpoint 3: pilot specs + full unit suite green · build green · public API spot-check (template-ref methods) · `tsc` clean on new `.ts` sources
 
