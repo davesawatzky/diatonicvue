@@ -1,144 +1,244 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { setAttribute } from '@primeuix/utils/dom'
 import { isEmpty } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import Portal from 'primevue/portal'
+import ToastStyle from 'primevue/toast/style'
 import ToastEventBus from 'primevue/toasteventbus'
-import BaseToast from './BaseToast.vue'
+import { computed, onBeforeUnmount, onMounted, provide, reactive, ref } from 'vue'
 import ToastMessage from './ToastMessage.vue'
 
-let messageIdx = 0
-
-export default {
+defineOptions({
   name: 'Toast',
-  components: {
-    ToastMessage,
-    Portal,
-  },
-  extends: BaseToast,
   inheritAttrs: false,
-  emits: ['close', 'life-end'],
-  data() {
-    return {
-      messages: [],
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseToast.vue props (verbatim — <script setup> has no props inheritance)
+  group: {
+    type: String,
+    default: null,
   },
-  styleElement: null,
-  computed: {
-    dataP() {
-      return cn({
-        [this.position]: this.position,
-      })
-    },
+  position: {
+    type: String,
+    default: 'top-right',
   },
-  mounted() {
-    ToastEventBus.on('add', this.onAdd)
-    ToastEventBus.on('remove', this.onRemove)
-    ToastEventBus.on('remove-group', this.onRemoveGroup)
-    ToastEventBus.on('remove-all-groups', this.onRemoveAllGroups)
-
-    if (this.breakpoints) {
-      this.createStyle()
-    }
+  autoZIndex: {
+    type: Boolean,
+    default: true,
   },
-  beforeUnmount() {
-    this.destroyStyle()
-
-    if (this.$refs.container && this.autoZIndex) {
-      ZIndex.clear(this.$refs.container)
-    }
-
-    ToastEventBus.off('add', this.onAdd)
-    ToastEventBus.off('remove', this.onRemove)
-    ToastEventBus.off('remove-group', this.onRemoveGroup)
-    ToastEventBus.off('remove-all-groups', this.onRemoveAllGroups)
+  baseZIndex: {
+    type: Number,
+    default: 0,
   },
-  methods: {
-    add(message) {
-      message.id ??= messageIdx++
+  breakpoints: {
+    type: Object,
+    default: null,
+  },
+  closeIcon: {
+    type: String,
+    default: undefined,
+  },
+  infoIcon: {
+    type: String,
+    default: undefined,
+  },
+  warnIcon: {
+    type: String,
+    default: undefined,
+  },
+  errorIcon: {
+    type: String,
+    default: undefined,
+  },
+  successIcon: {
+    type: String,
+    default: undefined,
+  },
+  closeButtonProps: {
+    type: null,
+    default: null,
+  },
+  onMouseEnter: {
+    type: Function,
+    default: undefined,
+  },
+  onMouseLeave: {
+    type: Function,
+    default: undefined,
+  },
+  onClick: {
+    type: Function,
+    default: undefined,
+  },
+})
 
-      this.messages = [...this.messages, message]
-    },
-    remove(params) {
-      const index = this.messages.findIndex(m => m.id === params.message.id)
+const emit = defineEmits(['close', 'life-end'])
 
-      if (index !== -1) {
-        this.messages.splice(index, 1)
-        this.$emit(params.type, { message: params.message })
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` / PT `state` context (Toast.d.ts declares ToastState
+// { messages }); top-level ref so VTU's mount `data()` option and `setData`
+// (which merge into setupState) land on it.
+const messages = ref<any[]>([])
+const state = reactive({
+  messages,
+})
+
+// The original's mutable instance field (root-level custom option) →
+// closure let. `container` is set through the containerRef template ref.
+let styleElement: any = null
+let container: any = null
+
+// ToastStyle reads props only (zero instance reads) → no styleExposed. The
+// public methods (add/remove/onRemoveAllGroups/... — Toast.spec calls them
+// through wrapper.vm) stay top-level setup bindings and are deliberately NOT
+// in `exposed` (VTU reads `exposed` before setupState).
+const base = useBaseComponent(props, {
+  style: ToastStyle,
+  state,
+})
+
+// Provide topology mirrors BaseToast's provide() ($pcToast/$parentInstance:
+// this) via the hostInstance facade.
+provide('$pcToast', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const dataP = computed(() => {
+  return cn({
+    [props.position]: props.position,
+  })
+})
+
+function containerRef(el: any) {
+  container = el
+}
+
+function add(message: any) {
+  message.id ??= messageIdx++
+
+  messages.value = [...messages.value, message]
+}
+
+function remove(params: any) {
+  const index = messages.value.findIndex(m => m.id === params.message.id)
+
+  if (index !== -1) {
+    messages.value.splice(index, 1)
+    emit(params.type, { message: params.message })
+  }
+}
+
+function onAdd(message: any) {
+  if (props.group == message.group) {
+    add(message)
+  }
+}
+
+function onRemove(message: any) {
+  remove({ message, type: 'close' })
+}
+
+function onRemoveGroup(group: any) {
+  if (props.group === group) {
+    messages.value = []
+  }
+}
+
+function onRemoveAllGroups() {
+  messages.value.forEach(message => emit('close', { message }))
+  messages.value = []
+}
+
+function onEnter() {
+  if (props.autoZIndex) {
+    ZIndex.set('modal', container, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+  }
+}
+
+function onLeave() {
+  if (container && props.autoZIndex && isEmpty(messages.value)) {
+    setTimeout(() => {
+      ZIndex.clear(container)
+    }, 200)
+  }
+}
+
+function createStyle() {
+  if (!styleElement && !base.isUnstyled.value) {
+    styleElement = document.createElement('style')
+    styleElement.type = 'text/css'
+    setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+    document.head.appendChild(styleElement)
+
+    let innerHTML = ''
+
+    for (const breakpoint in props.breakpoints) {
+      let breakpointStyle = ''
+
+      for (const styleProp in props.breakpoints[breakpoint]) {
+        breakpointStyle += `${styleProp}:${props.breakpoints[breakpoint][styleProp]}!important;`
       }
-    },
-    onAdd(message) {
-      if (this.group == message.group) {
-        this.add(message)
-      }
-    },
-    onRemove(message) {
-      this.remove({ message, type: 'close' })
-    },
-    onRemoveGroup(group) {
-      if (this.group === group) {
-        this.messages = []
-      }
-    },
-    onRemoveAllGroups() {
-      this.messages.forEach(message => this.$emit('close', { message }))
-      this.messages = []
-    },
-    onEnter() {
-      if (this.autoZIndex) {
-        ZIndex.set('modal', this.$refs.container, this.baseZIndex || this.$primevue.config.zIndex.modal)
-      }
-    },
-    onLeave() {
-      if (this.$refs.container && this.autoZIndex && isEmpty(this.messages)) {
-        setTimeout(() => {
-          ZIndex.clear(this.$refs.container)
-        }, 200)
-      }
-    },
-    createStyle() {
-      if (!this.styleElement && !this.isUnstyled) {
-        this.styleElement = document.createElement('style')
-        this.styleElement.type = 'text/css'
-        setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.head.appendChild(this.styleElement)
 
-        let innerHTML = ''
-
-        for (const breakpoint in this.breakpoints) {
-          let breakpointStyle = ''
-
-          for (const styleProp in this.breakpoints[breakpoint]) {
-            breakpointStyle += `${styleProp}:${this.breakpoints[breakpoint][styleProp]}!important;`
-          }
-
-          innerHTML += `
+      innerHTML += `
                         @media screen and (max-width: ${breakpoint}) {
-                            .p-toast[${this.$attrSelector}] {
+                            .p-toast[${base.$attrSelector}] {
                                 ${breakpointStyle}
                             }
                         }
                     `
-        }
+    }
 
-        this.styleElement.innerHTML = innerHTML
-      }
-    },
-    destroyStyle() {
-      if (this.styleElement) {
-        document.head.removeChild(this.styleElement)
-        this.styleElement = null
-      }
-    },
-  },
+    styleElement.innerHTML = innerHTML
+  }
 }
+
+function destroyStyle() {
+  if (styleElement) {
+    document.head.removeChild(styleElement)
+    styleElement = null
+  }
+}
+
+onMounted(() => {
+  ToastEventBus.on('add', onAdd)
+  ToastEventBus.on('remove', onRemove)
+  ToastEventBus.on('remove-group', onRemoveGroup)
+  ToastEventBus.on('remove-all-groups', onRemoveAllGroups)
+
+  if (props.breakpoints) {
+    createStyle()
+  }
+})
+
+onBeforeUnmount(() => {
+  destroyStyle()
+
+  if (container && props.autoZIndex) {
+    ZIndex.clear(container)
+  }
+
+  ToastEventBus.off('add', onAdd)
+  ToastEventBus.off('remove', onRemove)
+  ToastEventBus.off('remove-group', onRemoveGroup)
+  ToastEventBus.off('remove-all-groups', onRemoveAllGroups)
+})
+</script>
+
+<script lang="ts">
+// Module-scope shared message counter (original: `let messageIdx = 0` at
+// module scope, shared across every Toast instance). Kept in a plain
+// <script> block because <script setup> contents run per instance — the
+// Vue compiler hoists it to module scope regardless of block order.
+let messageIdx = 0
 </script>
 
 <template>
   <Portal>
-    <div ref="container" :class="cx('root')" :style="sx('root', true, { position })" :data-p="dataP" v-bind="ptmi('root')">
-      <transition-group name="p-toast-message" tag="div" v-bind="{ ...ptm('transition') }" @enter="onEnter" @leave="onLeave">
+    <div :ref="containerRef" :class="base.cx('root')" :style="base.sx('root', true, { position })" :data-p="dataP" v-bind="base.ptmi('root')">
+      <transition-group name="p-toast-message" tag="div" v-bind="{ ...base.ptm('transition') }" @enter="onEnter" @leave="onLeave">
         <ToastMessage
           v-for="msg of messages"
           :key="msg.id"

@@ -1,458 +1,593 @@
-<script>
+<script setup lang="ts">
 import { $dt } from '@primeuix/styled'
 import { find, findSingle, focus } from '@primeuix/utils/dom'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import PlusIcon from '@primevue/icons/plus'
 import Button from 'primevue/button'
-import Ripple from 'primevue/ripple'
-import Tooltip from 'primevue/tooltip'
-import BaseSpeedDial from './BaseSpeedDial.vue'
+import SpeedDialStyle from 'primevue/speeddial/style'
+import vTooltip from 'primevue/tooltip'
+import { computed, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 
-// Set fix value for SSR.
+defineOptions({
+  name: 'SpeedDial',
+  inheritAttrs: false,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseSpeedDial.vue props (verbatim — <script setup> has no props inheritance)
+  model: null,
+  visible: {
+    type: Boolean,
+    default: false,
+  },
+  direction: {
+    type: String,
+    default: 'up',
+  },
+  transitionDelay: {
+    type: Number,
+    default: 30,
+  },
+  type: {
+    type: String,
+    default: 'linear',
+  },
+  radius: {
+    type: Number,
+    default: 0,
+  },
+  mask: {
+    type: Boolean,
+    default: false,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  hideOnClickOutside: {
+    type: Boolean,
+    default: true,
+  },
+  buttonClass: null,
+  maskStyle: null,
+  maskClass: null,
+  showIcon: {
+    type: String,
+    default: undefined,
+  },
+  hideIcon: {
+    type: String,
+    default: undefined,
+  },
+  rotateAnimation: {
+    type: Boolean,
+    default: true,
+  },
+  tooltipOptions: null,
+  style: null,
+  class: null,
+  buttonProps: {
+    type: Object,
+    default() {
+      return { rounded: true }
+    },
+  },
+  actionButtonProps: {
+    type: Object,
+    default() {
+      return { severity: 'secondary', rounded: true, size: 'small' }
+    },
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'click',
+  'show',
+  'hide',
+  'focus',
+  'blur',
+])
+
+// Set fix value for SSR. (Original: module-scope const — a non-mutated
+// primitive, so a per-instance copy is behaviorally identical.)
 const Math_PI = 3.14159265358979
 
-export default {
-  name: 'SpeedDial',
-  components: {
-    Button,
-    PlusIcon,
-  },
-  directives: {
-    ripple: Ripple,
-    tooltip: Tooltip,
-  },
-  extends: BaseSpeedDial,
-  inheritAttrs: false,
-  emits: [
-    'click',
-    'show',
-    'hide',
-    'focus',
-    'blur',
-  ],
-  documentClickListener: null,
-  container: null,
-  list: null,
-  data() {
-    return {
-      d_visible: this.visible,
-      isItemClicked: false,
-      focused: false,
-      focusedOptionIndex: -1,
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` / PT `state` context (SpeedDial.d.ts declares
+// SpeedDialState { id, d_visible, isItemClicked, focused, focusedOptionIndex }
+// — `id` excluded because the original $data never carried it; the facade
+// exposes `$id` separately). `focused` is dead in the original (assigned once
+// by data(), never read) but is part of SpeedDialState → kept as a ref.
+const d_visible = ref(props.visible)
+const isItemClicked = ref(false)
+const focused = ref(false)
+const focusedOptionIndex = ref(-1)
+const state = reactive({
+  d_visible,
+  isItemClicked,
+  focused,
+  focusedOptionIndex,
+})
+
+// The original's mutable instance fields (root-level custom options) →
+// closure lets. `container`/`list` are set through the containerRef/listRef
+// template refs; `documentClickListener` through bind/unbind.
+let documentClickListener: any = null
+let container: any = null
+let list: any = null
+
+// SpeedDialStyle's root class map reads `instance.d_visible` through the
+// caller's facade → styleExposed (Dialog `maximized` precedent). The public
+// methods (onClick/show/hide — SpeedDial.spec calls them through wrapper.vm)
+// stay top-level setup bindings and are deliberately NOT in `exposed` (VTU
+// reads `exposed` before setupState).
+const styleExposed: Record<string, any> = { d_visible }
+
+const base = useBaseComponent(props, {
+  style: SpeedDialStyle,
+  state,
+  exposed: styleExposed,
+})
+
+// Provide topology mirrors BaseSpeedDial's provide() ($pcSpeedDial/
+// $parentInstance: this) via the hostInstance facade.
+provide('$pcSpeedDial', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const { $id } = base
+
+const containerClass = computed(() => {
+  return [
+    base.cx('root'),
+    props.class,
+  ]
+})
+
+const focusedOptionId = computed(() => {
+  return focusedOptionIndex.value !== -1
+    ? focusedOptionIndex.value
+    : null
+})
+
+watch(() => props.visible, (newValue) => {
+  d_visible.value = newValue
+})
+
+onMounted(() => {
+  if (props.type !== 'linear') {
+    const button = findSingle(container, '[data-pc-name="pcbutton"]')
+    const firstItem = findSingle(list, '[data-pc-section="item"]')
+
+    if (button && firstItem) {
+      const wDiff = Math.abs(button.offsetWidth - firstItem.offsetWidth)
+      const hDiff = Math.abs(button.offsetHeight - firstItem.offsetHeight)
+
+      list.style.setProperty($dt('item.diff.x').name, `${wDiff / 2}px`)
+      list.style.setProperty($dt('item.diff.y').name, `${hDiff / 2}px`)
     }
-  },
-  computed: {
-    containerClass() {
-      return [
-        this.cx('root'),
-        this.class,
-      ]
+  }
+
+  if (props.hideOnClickOutside) {
+    bindDocumentClickListener()
+  }
+})
+
+onBeforeUnmount(() => {
+  unbindDocumentClickListener()
+})
+
+function getPTOptions(id: any, key: string) {
+  return base.ptm(key, {
+    context: {
+      active: isItemActive(id),
+      hidden: !d_visible.value,
     },
-    focusedOptionId() {
-      return this.focusedOptionIndex !== -1
-        ? this.focusedOptionIndex
-        : null
-    },
-  },
-  watch: {
-    visible(newValue) {
-      this.d_visible = newValue
-    },
-  },
-  mounted() {
-    if (this.type !== 'linear') {
-      const button = findSingle(this.container, '[data-pc-name="pcbutton"]')
-      const firstItem = findSingle(this.list, '[data-pc-section="item"]')
+  })
+}
 
-      if (button && firstItem) {
-        const wDiff = Math.abs(button.offsetWidth - firstItem.offsetWidth)
-        const hDiff = Math.abs(button.offsetHeight - firstItem.offsetHeight)
+function onFocus(event: any) {
+  emit('focus', event)
+}
 
-        this.list.style.setProperty($dt('item.diff.x').name, `${wDiff / 2}px`)
-        this.list.style.setProperty($dt('item.diff.y').name, `${hDiff / 2}px`)
-      }
-    }
+function onBlur(event: any) {
+  focusedOptionIndex.value = -1
+  emit('blur', event)
+}
 
-    if (this.hideOnClickOutside) {
-      this.bindDocumentClickListener()
-    }
-  },
-  beforeUnmount() {
-    this.unbindDocumentClickListener()
-  },
-  methods: {
-    getPTOptions(id, key) {
-      return this.ptm(key, {
-        context: {
-          active: this.isItemActive(id),
-          hidden: !this.d_visible,
-        },
-      })
-    },
-    onFocus(event) {
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.focusedOptionIndex = -1
-      this.$emit('blur', event)
-    },
-    onItemClick(e, item) {
-      if (this.isItemDisabled(item)) {
-        e.preventDefault()
+function onItemClick(e: any, item: any) {
+  if (isItemDisabled(item)) {
+    e.preventDefault()
 
-        return
-      }
+    return
+  }
 
-      if (item.command) {
-        item.command({ originalEvent: e, item })
-      }
+  if (item.command) {
+    item.command({ originalEvent: e, item })
+  }
 
-      this.hide()
+  hide()
 
-      this.isItemClicked = true
-      e.preventDefault()
-    },
-    onClick(event) {
-      this.d_visible
-        ? this.hide()
-        : this.show()
-      this.isItemClicked = true
-      this.$emit('click', event)
-    },
-    show() {
-      this.d_visible = true
-      this.$emit('show')
-    },
-    hide() {
-      this.d_visible = false
-      this.$emit('hide')
-    },
-    calculateTransitionDelay(index) {
-      const length = this.model.length
-      const visible = this.d_visible
+  isItemClicked.value = true
+  e.preventDefault()
+}
 
-      return (visible
-        ? index
-        : length - index - 1) * this.transitionDelay
-    },
-    onTogglerKeydown(event) {
-      switch (event.code) {
-        case 'ArrowDown':
-        case 'ArrowLeft':
-          this.onTogglerArrowDown(event)
+function onClick(event: any) {
+  d_visible.value
+    ? hide()
+    : show()
+  isItemClicked.value = true
+  emit('click', event)
+}
 
-          break
+function show() {
+  d_visible.value = true
+  emit('show')
+}
 
-        case 'ArrowUp':
-        case 'ArrowRight':
-          this.onTogglerArrowUp(event)
+function hide() {
+  d_visible.value = false
+  emit('hide')
+}
 
-          break
+function calculateTransitionDelay(index: number) {
+  const length = props.model.length
+  const visible = d_visible.value
 
-        case 'Escape':
-          this.onEscapeKey()
+  return (visible
+    ? index
+    : length - index - 1) * props.transitionDelay
+}
 
-          break
+function onTogglerKeydown(event: any) {
+  switch (event.code) {
+    case 'ArrowDown':
+    case 'ArrowLeft':
+      onTogglerArrowDown(event)
 
-        default:
-          break
-      }
-    },
-    onKeyDown(event) {
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onArrowDown(event)
-          break
+      break
 
-        case 'ArrowUp':
-          this.onArrowUp(event)
-          break
+    case 'ArrowUp':
+    case 'ArrowRight':
+      onTogglerArrowUp(event)
 
-        case 'ArrowLeft':
-          this.onArrowLeft(event)
-          break
+      break
 
-        case 'ArrowRight':
-          this.onArrowRight(event)
-          break
+    case 'Escape':
+      onEscapeKey()
 
-        case 'Enter':
-        case 'NumpadEnter':
-        case 'Space':
-          this.onEnterKey(event)
-          break
+      break
 
-        case 'Escape':
-          this.onEscapeKey(event)
-          break
+    default:
+      break
+  }
+}
 
-        case 'Home':
-          this.onHomeKey(event)
-          break
+function onKeyDown(event: any) {
+  switch (event.code) {
+    case 'ArrowDown':
+      onArrowDown(event)
+      break
 
-        case 'End':
-          this.onEndKey(event)
-          break
+    case 'ArrowUp':
+      onArrowUp(event)
+      break
 
-        default:
-          break
-      }
-    },
-    onTogglerArrowUp(event) {
-      this.show()
-      this.navigatePrevItem(event)
+    case 'ArrowLeft':
+      onArrowLeft(event)
+      break
 
-      event.preventDefault()
-    },
-    onTogglerArrowDown(event) {
-      this.show()
-      this.navigateNextItem(event)
+    case 'ArrowRight':
+      onArrowRight(event)
+      break
 
-      event.preventDefault()
-    },
-    onEnterKey(event) {
-      const items = find(this.container, '[data-pc-section="item"]')
-      const itemIndex = [...items].findIndex(item => item.id === this.focusedOptionIndex)
-      const buttonEl = findSingle(this.container, 'button')
+    case 'Enter':
+    case 'NumpadEnter':
+    case 'Space':
+      onEnterKey(event)
+      break
 
-      this.onItemClick(event, this.model[itemIndex])
-      this.onBlur(event)
+    case 'Escape':
+      onEscapeKey(event)
+      break
 
-      buttonEl && focus(buttonEl)
-    },
-    onEscapeKey() {
-      this.hide()
+    case 'Home':
+      onHomeKey(event)
+      break
 
-      const buttonEl = findSingle(this.container, 'button')
+    case 'End':
+      onEndKey(event)
+      break
 
-      buttonEl && focus(buttonEl)
-    },
-    onArrowUp(event) {
-      if (this.direction === 'down') {
-        this.navigatePrevItem(event)
-      }
-      else {
-        this.navigateNextItem(event)
-      }
-    },
-    onArrowDown(event) {
-      if (this.direction === 'down') {
-        this.navigateNextItem(event)
-      }
-      else {
-        this.navigatePrevItem(event)
-      }
-    },
+    default:
+      break
+  }
+}
 
-    onArrowLeft(event) {
-      const leftValidDirections = ['left', 'up-right', 'down-left']
-      const rightValidDirections = ['right', 'up-left', 'down-right']
+function onTogglerArrowUp(event: any) {
+  show()
+  navigatePrevItem(event)
 
-      if (leftValidDirections.includes(this.direction)) {
-        this.navigateNextItem(event)
-      }
-      else if (rightValidDirections.includes(this.direction)) {
-        this.navigatePrevItem(event)
-      }
-      else {
-        this.navigatePrevItem(event)
-      }
-    },
+  event.preventDefault()
+}
 
-    onArrowRight(event) {
-      const leftValidDirections = ['left', 'up-right', 'down-left']
-      const rightValidDirections = ['right', 'up-left', 'down-right']
+function onTogglerArrowDown(event: any) {
+  show()
+  navigateNextItem(event)
 
-      if (leftValidDirections.includes(this.direction)) {
-        this.navigatePrevItem(event)
-      }
-      else if (rightValidDirections.includes(this.direction)) {
-        this.navigateNextItem(event)
-      }
-      else {
-        this.navigateNextItem(event)
-      }
-    },
-    onEndKey(event) {
-      event.preventDefault()
+  event.preventDefault()
+}
 
-      this.focusedOptionIndex = -1
-      this.navigatePrevItem(event)
-    },
-    onHomeKey(event) {
-      event.preventDefault()
+function onEnterKey(event: any) {
+  const items = find(container, '[data-pc-section="item"]')
+  const itemIndex = [...items].findIndex(item => item.id === focusedOptionIndex.value)
+  const buttonEl = findSingle(container, 'button')
 
-      this.focusedOptionIndex = -1
-      this.navigateNextItem(event)
-    },
-    navigateNextItem(event) {
-      const optionIndex = this.findNextOptionIndex(this.focusedOptionIndex)
+  onItemClick(event, props.model[itemIndex])
+  onBlur(event)
 
-      this.changeFocusedOptionIndex(optionIndex)
+  buttonEl && focus(buttonEl)
+}
 
-      event.preventDefault()
-    },
-    navigatePrevItem(event) {
-      const optionIndex = this.findPrevOptionIndex(this.focusedOptionIndex)
+function onEscapeKey() {
+  hide()
 
-      this.changeFocusedOptionIndex(optionIndex)
+  const buttonEl = findSingle(container, 'button')
 
-      event.preventDefault()
-    },
-    changeFocusedOptionIndex(index) {
-      const items = find(this.container, '[data-pc-section="item"]')
-      const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
+  buttonEl && focus(buttonEl)
+}
 
-      if (filteredItems[index]) {
-        this.focusedOptionIndex = filteredItems[index].getAttribute('id')
-        const buttonEl = findSingle(filteredItems[index], '[type="button"]')
+function onArrowUp(event: any) {
+  if (props.direction === 'down') {
+    navigatePrevItem(event)
+  }
+  else {
+    navigateNextItem(event)
+  }
+}
 
-        buttonEl && focus(buttonEl)
-      }
-    },
-    findPrevOptionIndex(index) {
-      const items = find(this.container, '[data-pc-section="item"]')
-      const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
-      const newIndex = index === -1
-        ? filteredItems[filteredItems.length - 1].id
-        : index
-      let matchedOptionIndex = filteredItems.findIndex(link => link.getAttribute('id') === newIndex)
+function onArrowDown(event: any) {
+  if (props.direction === 'down') {
+    navigateNextItem(event)
+  }
+  else {
+    navigatePrevItem(event)
+  }
+}
 
-      matchedOptionIndex = index === -1
-        ? filteredItems.length - 1
-        : matchedOptionIndex - 1
+function onArrowLeft(event: any) {
+  const leftValidDirections = ['left', 'up-right', 'down-left']
+  const rightValidDirections = ['right', 'up-left', 'down-right']
 
-      return matchedOptionIndex
-    },
-    findNextOptionIndex(index) {
-      const items = find(this.container, '[data-pc-section="item"]')
-      const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
-      const newIndex = index === -1
-        ? filteredItems[0].id
-        : index
-      let matchedOptionIndex = filteredItems.findIndex(link => link.getAttribute('id') === newIndex)
+  if (leftValidDirections.includes(props.direction)) {
+    navigateNextItem(event)
+  }
+  else if (rightValidDirections.includes(props.direction)) {
+    navigatePrevItem(event)
+  }
+  else {
+    navigatePrevItem(event)
+  }
+}
 
-      matchedOptionIndex = index === -1
-        ? 0
-        : matchedOptionIndex + 1
+function onArrowRight(event: any) {
+  const leftValidDirections = ['left', 'up-right', 'down-left']
+  const rightValidDirections = ['right', 'up-left', 'down-right']
 
-      return matchedOptionIndex
-    },
-    calculatePointStyle(index) {
-      const type = this.type
+  if (leftValidDirections.includes(props.direction)) {
+    navigateNextItem(event)
+  }
+  else if (rightValidDirections.includes(props.direction)) {
+    navigatePrevItem(event)
+  }
+  else {
+    navigateNextItem(event)
+  }
+}
 
-      if (type !== 'linear') {
-        const length = this.model.length
-        const radius = this.radius || length * 20
+function onEndKey(event: any) {
+  event.preventDefault()
 
-        if (type === 'circle') {
-          const step = (2 * Math_PI) / length
+  focusedOptionIndex.value = -1
+  navigatePrevItem(event)
+}
 
-          return {
-            left: `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`,
-            top: `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`,
-          }
-        }
-        else if (type === 'semi-circle') {
-          const direction = this.direction
-          const step = Math_PI / (length - 1)
-          const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`
-          const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`
+function onHomeKey(event: any) {
+  event.preventDefault()
 
-          if (direction === 'up') {
-            return { left: x, bottom: y }
-          }
-          else if (direction === 'down') {
-            return { left: x, top: y }
-          }
-          else if (direction === 'left') {
-            return { right: y, top: x }
-          }
-          else if (direction === 'right') {
-            return { left: y, top: x }
-          }
-        }
-        else if (type === 'quarter-circle') {
-          const direction = this.direction
-          const step = Math_PI / (2 * (length - 1))
-          const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`
-          const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`
+  focusedOptionIndex.value = -1
+  navigateNextItem(event)
+}
 
-          if (direction === 'up-left') {
-            return { right: x, bottom: y }
-          }
-          else if (direction === 'up-right') {
-            return { left: x, bottom: y }
-          }
-          else if (direction === 'down-left') {
-            return { right: y, top: x }
-          }
-          else if (direction === 'down-right') {
-            return { left: y, top: x }
-          }
-        }
-      }
+function navigateNextItem(event: any) {
+  const optionIndex = findNextOptionIndex(focusedOptionIndex.value)
 
-      return {}
-    },
-    getItemStyle(index) {
-      const transitionDelay = this.calculateTransitionDelay(index)
-      const pointStyle = this.calculatePointStyle(index)
+  changeFocusedOptionIndex(optionIndex)
+
+  event.preventDefault()
+}
+
+function navigatePrevItem(event: any) {
+  const optionIndex = findPrevOptionIndex(focusedOptionIndex.value)
+
+  changeFocusedOptionIndex(optionIndex)
+
+  event.preventDefault()
+}
+
+function changeFocusedOptionIndex(index: any) {
+  const items = find(container, '[data-pc-section="item"]')
+  const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
+
+  if (filteredItems[index]) {
+    focusedOptionIndex.value = filteredItems[index].getAttribute('id')
+    const buttonEl = findSingle(filteredItems[index], '[type="button"]')
+
+    buttonEl && focus(buttonEl)
+  }
+}
+
+function findPrevOptionIndex(index: any) {
+  const items = find(container, '[data-pc-section="item"]')
+  const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
+  const newIndex = index === -1
+    ? filteredItems[filteredItems.length - 1].id
+    : index
+  let matchedOptionIndex = filteredItems.findIndex(link => link.getAttribute('id') === newIndex)
+
+  matchedOptionIndex = index === -1
+    ? filteredItems.length - 1
+    : matchedOptionIndex - 1
+
+  return matchedOptionIndex
+}
+
+function findNextOptionIndex(index: any) {
+  const items = find(container, '[data-pc-section="item"]')
+  const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
+  const newIndex = index === -1
+    ? filteredItems[0].id
+    : index
+  let matchedOptionIndex = filteredItems.findIndex(link => link.getAttribute('id') === newIndex)
+
+  matchedOptionIndex = index === -1
+    ? 0
+    : matchedOptionIndex + 1
+
+  return matchedOptionIndex
+}
+
+function calculatePointStyle(index: number) {
+  const type = props.type
+
+  if (type !== 'linear') {
+    const length = props.model.length
+    const radius = props.radius || length * 20
+
+    if (type === 'circle') {
+      const step = (2 * Math_PI) / length
 
       return {
-        transitionDelay: `${transitionDelay}ms`,
-        ...pointStyle,
+        left: `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`,
+        top: `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`,
       }
-    },
-    bindDocumentClickListener() {
-      if (!this.documentClickListener) {
-        this.documentClickListener = (event) => {
-          if (this.d_visible && this.isOutsideClicked(event)) {
-            this.hide()
-          }
+    }
+    else if (type === 'semi-circle') {
+      const direction = props.direction
+      const step = Math_PI / (length - 1)
+      const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`
+      const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`
 
-          this.isItemClicked = false
-        }
+      if (direction === 'up') {
+        return { left: x, bottom: y }
+      }
+      else if (direction === 'down') {
+        return { left: x, top: y }
+      }
+      else if (direction === 'left') {
+        return { right: y, top: x }
+      }
+      else if (direction === 'right') {
+        return { left: y, top: x }
+      }
+    }
+    else if (type === 'quarter-circle') {
+      const direction = props.direction
+      const step = Math_PI / (2 * (length - 1))
+      const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`
+      const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`
 
-        document.addEventListener('click', this.documentClickListener)
+      if (direction === 'up-left') {
+        return { right: x, bottom: y }
       }
-    },
-    unbindDocumentClickListener() {
-      if (this.documentClickListener) {
-        document.removeEventListener('click', this.documentClickListener)
-        this.documentClickListener = null
+      else if (direction === 'up-right') {
+        return { left: x, bottom: y }
       }
-    },
-    isOutsideClicked(event) {
-      return this.container && !(this.container.isSameNode(event.target) || this.container.contains(event.target) || this.isItemClicked)
-    },
-    isItemVisible(item) {
-      return typeof item.visible === 'function'
-        ? item.visible()
-        : item.visible !== false
-    },
-    isItemDisabled(item) {
-      return typeof item.disabled === 'function'
-        ? item.disabled()
-        : !!item.disabled
-    },
-    isItemActive(id) {
-      return id === this.focusedOptionId
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    listRef(el) {
-      this.list = el
-    },
-  },
+      else if (direction === 'down-left') {
+        return { right: y, top: x }
+      }
+      else if (direction === 'down-right') {
+        return { left: y, top: x }
+      }
+    }
+  }
+
+  return {}
+}
+
+function getItemStyle(index: number) {
+  const transitionDelay = calculateTransitionDelay(index)
+  const pointStyle = calculatePointStyle(index)
+
+  return {
+    transitionDelay: `${transitionDelay}ms`,
+    ...pointStyle,
+  }
+}
+
+function bindDocumentClickListener() {
+  if (!documentClickListener) {
+    documentClickListener = (event: any) => {
+      if (d_visible.value && isOutsideClicked(event)) {
+        hide()
+      }
+
+      isItemClicked.value = false
+    }
+
+    document.addEventListener('click', documentClickListener)
+  }
+}
+
+function unbindDocumentClickListener() {
+  if (documentClickListener) {
+    document.removeEventListener('click', documentClickListener)
+    documentClickListener = null
+  }
+}
+
+function isOutsideClicked(event: any) {
+  return container && !(container.isSameNode(event.target) || container.contains(event.target) || isItemClicked.value)
+}
+
+function isItemVisible(item: any) {
+  return typeof item.visible === 'function'
+    ? item.visible()
+    : item.visible !== false
+}
+
+function isItemDisabled(item: any) {
+  return typeof item.disabled === 'function'
+    ? item.disabled()
+    : !!item.disabled
+}
+
+function isItemActive(id: any) {
+  return id === focusedOptionId.value
+}
+
+function containerRef(el: any) {
+  container = el
+}
+
+function listRef(el: any) {
+  list = el
 }
 </script>
 
 <template>
-  <div :ref="containerRef" :class="containerClass" :style="[style, sx('root')]" v-bind="ptmi('root')">
+  <div :ref="containerRef" :class="containerClass" :style="[style, base.sx('root')]" v-bind="base.ptmi('root')">
     <slot name="button" :visible="d_visible" :toggle-callback="onClick">
       <Button
-        :class="[cx('pcButton'), buttonClass]"
+        :class="[base.cx('pcButton'), buttonClass]"
         :disabled="disabled"
         :aria-expanded="d_visible"
         :aria-haspopup="true"
@@ -461,24 +596,24 @@ export default {
         :aria-labelledby="ariaLabelledby"
         :unstyled="unstyled"
         v-bind="buttonProps"
-        :pt="ptm('pcButton')"
+        :pt="base.ptm('pcButton')"
         @click="onClick($event)"
         @keydown="onTogglerKeydown"
       >
         <template #icon="slotProps">
           <slot name="icon" :visible="d_visible">
-            <component :is="hideIcon ? 'span' : 'PlusIcon'" v-if="d_visible && !!hideIcon" :class="[hideIcon, slotProps.class]" v-bind="ptm('pcButton').icon" data-pc-section="icon" />
-            <component :is="showIcon ? 'span' : 'PlusIcon'" v-else :class="[d_visible && !!hideIcon ? hideIcon : showIcon, slotProps.class]" v-bind="ptm('pcButton').icon" data-pc-section="icon" />
+            <component :is="hideIcon ? 'span' : PlusIcon" v-if="d_visible && !!hideIcon" :class="[hideIcon, slotProps.class]" v-bind="base.ptm('pcButton').icon" data-pc-section="icon" />
+            <component :is="showIcon ? 'span' : PlusIcon" v-else :class="[d_visible && !!hideIcon ? hideIcon : showIcon, slotProps.class]" v-bind="base.ptm('pcButton').icon" data-pc-section="icon" />
           </slot>
         </template>
       </Button>
     </slot>
-    <ul :id="`${$id}_list`" :ref="listRef" :class="cx('list')" :style="sx('list')" role="menu" tabindex="-1" v-bind="ptm('list')" @focus="onFocus" @blur="onBlur" @keydown="onKeyDown">
+    <ul :id="`${$id}_list`" :ref="listRef" :class="base.cx('list')" :style="base.sx('list')" role="menu" tabindex="-1" v-bind="base.ptm('list')" @focus="onFocus" @blur="onBlur" @keydown="onKeyDown">
       <template v-for="(item, index) of model" :key="index">
         <li
           v-if="isItemVisible(item)"
           :id="`${$id}_${index}`"
-          :class="cx('item', { id: `${$id}_${index}`, item })"
+          :class="base.cx('item', { id: `${$id}_${index}`, item })"
           :style="getItemStyle(index)"
           role="none"
           :aria-disabled="isItemDisabled(item)"
@@ -491,7 +626,7 @@ export default {
               v-tooltip:[tooltipOptions]="{ value: item.label, disabled: !tooltipOptions }"
               :tabindex="-1"
               role="menuitem"
-              :class="cx('pcAction', { item })"
+              :class="base.cx('pcAction', { item })"
               :aria-label="item.label"
               :disabled="disabled || isItemDisabled(item)"
               :unstyled="unstyled"
@@ -512,6 +647,6 @@ export default {
     </ul>
   </div>
   <Transition name="p-overlay-mask">
-    <div v-if="mask && d_visible" :class="[cx('mask'), maskClass]" :style="maskStyle" v-bind="ptm('mask')" />
+    <div v-if="mask && d_visible" :class="[base.cx('mask'), maskClass]" :style="maskStyle" v-bind="base.ptm('mask')" />
   </Transition>
 </template>

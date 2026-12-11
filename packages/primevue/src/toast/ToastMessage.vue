@@ -1,176 +1,190 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import CheckIcon from '@primevue/icons/check'
 import ExclamationTriangleIcon from '@primevue/icons/exclamationtriangle'
 import InfoCircleIcon from '@primevue/icons/infocircle'
 import TimesIcon from '@primevue/icons/times'
 import TimesCircleIcon from '@primevue/icons/timescircle'
-import Ripple from 'primevue/ripple'
+import vRipple from 'primevue/ripple'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 
-export default {
+defineOptions({
   name: 'ToastMessage',
-  hostName: 'Toast',
-  components: {
-    TimesIcon,
-    InfoCircleIcon,
-    CheckIcon,
-    ExclamationTriangleIcon,
-    TimesCircleIcon,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // Own props (verbatim — ToastMessage extends BaseComponent directly, not
+  // BaseToast; `type: null` normalizes to `{}`, SelectButton precedent)
+  message: {
+    type: null,
+    default: null,
   },
-  directives: {
-    ripple: Ripple,
+  templates: {
+    type: Object,
+    default: null,
   },
-  extends: BaseComponent,
-  props: {
-    message: {
-      type: null,
-      default: null,
-    },
-    templates: {
-      type: Object,
-      default: null,
-    },
-    closeIcon: {
-      type: String,
-      default: null,
-    },
-    infoIcon: {
-      type: String,
-      default: null,
-    },
-    warnIcon: {
-      type: String,
-      default: null,
-    },
-    errorIcon: {
-      type: String,
-      default: null,
-    },
-    successIcon: {
-      type: String,
-      default: null,
-    },
-    closeButtonProps: {
-      type: null,
-      default: null,
-    },
-    onMouseEnter: {
-      type: Function,
-      default: undefined,
-    },
-    onMouseLeave: {
-      type: Function,
-      default: undefined,
-    },
-    onClick: {
-      type: Function,
-      default: undefined,
-    },
+  closeIcon: {
+    type: String,
+    default: null,
   },
-  emits: ['close'],
-  closeTimeout: null,
-  createdAt: null,
-  lifeRemaining: null,
-  computed: {
-    iconComponent() {
-      return {
-        info: !this.infoIcon && InfoCircleIcon,
-        success: !this.successIcon && CheckIcon,
-        warn: !this.warnIcon && ExclamationTriangleIcon,
-        error: !this.errorIcon && TimesCircleIcon,
-      }[this.message.severity]
-    },
-    closeAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.close : undefined
-    },
-    dataP() {
-      return cn({
-        [this.message.severity]: this.message.severity,
-      })
-    },
+  infoIcon: {
+    type: String,
+    default: null,
   },
-  mounted() {
-    if (this.message.life) {
-      this.lifeRemaining = this.message.life
-      this.startTimeout()
+  warnIcon: {
+    type: String,
+    default: null,
+  },
+  errorIcon: {
+    type: String,
+    default: null,
+  },
+  successIcon: {
+    type: String,
+    default: null,
+  },
+  closeButtonProps: {
+    type: null,
+    default: null,
+  },
+  onMouseEnter: {
+    type: Function,
+    default: undefined,
+  },
+  onMouseLeave: {
+    type: Function,
+    default: undefined,
+  },
+  onClick: {
+    type: Function,
+    default: undefined,
+  },
+})
+
+const emit = defineEmits(['close'])
+
+// ToastMessage extends BaseComponent directly (no data()) and declares
+// `hostName: 'Toast'` — the host walker resolves Toast's $style through the
+// `$parentInstance` chain (MegaMenuSub/ContextMenuSub precedent) → no own
+// style, no state, no styleExposed (ToastStyle reads props only).
+const base = useBaseComponent(props, { hostName: 'Toast' })
+
+// The original's mutable instance fields (root-level custom options) →
+// closure lets. All reads happen after assignment (mounted assigns
+// lifeRemaining before startTimeout; handleMouseEnter after startTimeout),
+// so the null init is indistinguishable from the original's first-read
+// undefined.
+let closeTimeout: any = null
+let createdAt: any = null
+let lifeRemaining: any = null
+
+const iconComponent = computed(() => {
+  return {
+    info: !props.infoIcon && InfoCircleIcon,
+    success: !props.successIcon && CheckIcon,
+    warn: !props.warnIcon && ExclamationTriangleIcon,
+    error: !props.errorIcon && TimesCircleIcon,
+  }[props.message.severity]
+})
+
+const closeAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined
+})
+
+const dataP = computed(() => {
+  return cn({
+    [props.message.severity]: props.message.severity,
+  })
+})
+
+onMounted(() => {
+  if (props.message.life) {
+    lifeRemaining = props.message.life
+    startTimeout()
+  }
+})
+
+onBeforeUnmount(() => {
+  clearCloseTimeout()
+})
+
+function startTimeout() {
+  createdAt = new Date().valueOf()
+  closeTimeout = setTimeout(() => {
+    close({ message: props.message, type: 'life-end' })
+  }, lifeRemaining)
+}
+
+function close(params: any) {
+  emit('close', params)
+}
+
+function onCloseClick() {
+  clearCloseTimeout()
+  close({ message: props.message, type: 'close' })
+}
+
+function clearCloseTimeout() {
+  if (closeTimeout) {
+    clearTimeout(closeTimeout)
+    closeTimeout = null
+  }
+}
+
+function onMessageClick(event: any) {
+  props.onClick?.({ originalEvent: event, message: props.message })
+}
+
+function handleMouseEnter(event: any) {
+  if (props.onMouseEnter) {
+    props.onMouseEnter({ originalEvent: event, message: props.message })
+
+    if (event.defaultPrevented) {
+      return
     }
-  },
-  beforeUnmount() {
-    this.clearCloseTimeout()
-  },
-  methods: {
-    startTimeout() {
-      this.createdAt = new Date().valueOf()
-      this.closeTimeout = setTimeout(() => {
-        this.close({ message: this.message, type: 'life-end' })
-      }, this.lifeRemaining)
-    },
-    close(params) {
-      this.$emit('close', params)
-    },
-    onCloseClick() {
-      this.clearCloseTimeout()
-      this.close({ message: this.message, type: 'close' })
-    },
-    clearCloseTimeout() {
-      if (this.closeTimeout) {
-        clearTimeout(this.closeTimeout)
-        this.closeTimeout = null
-      }
-    },
-    onMessageClick(event) {
-      this.onClick?.({ originalEvent: event, message: this.message })
-    },
-    handleMouseEnter(event) {
-      if (this.onMouseEnter) {
-        this.onMouseEnter({ originalEvent: event, message: this.message })
 
-        if (event.defaultPrevented) {
-          return
-        }
+    if (props.message.life) {
+      lifeRemaining = createdAt + lifeRemaining - new Date().valueOf()
+      createdAt = null
+      clearCloseTimeout()
+    }
+  }
+}
 
-        if (this.message.life) {
-          this.lifeRemaining = this.createdAt + this.lifeRemaining - new Date().valueOf()
-          this.createdAt = null
-          this.clearCloseTimeout()
-        }
-      }
-    },
-    handleMouseLeave(event) {
-      if (this.onMouseLeave) {
-        this.onMouseLeave({ originalEvent: event, message: this.message })
+function handleMouseLeave(event: any) {
+  if (props.onMouseLeave) {
+    props.onMouseLeave({ originalEvent: event, message: props.message })
 
-        if (event.defaultPrevented) {
-          return
-        }
+    if (event.defaultPrevented) {
+      return
+    }
 
-        if (this.message.life) {
-          this.startTimeout()
-        }
-      }
-    },
-  },
+    if (props.message.life) {
+      startTimeout()
+    }
+  }
 }
 </script>
 
 <template>
-  <div :class="[cx('message'), message.styleClass]" role="alert" aria-live="assertive" aria-atomic="true" :data-p="dataP" v-bind="ptm('message')" @click="onMessageClick" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
+  <div :class="[base.cx('message'), message.styleClass]" role="alert" aria-live="assertive" aria-atomic="true" :data-p="dataP" v-bind="base.ptm('message')" @click="onMessageClick" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
     <component :is="templates.container" v-if="templates.container" :message="message" :close-callback="onCloseClick" />
-    <div v-else :class="[cx('messageContent'), message.contentStyleClass]" v-bind="ptm('messageContent')">
+    <div v-else :class="[base.cx('messageContent'), message.contentStyleClass]" v-bind="base.ptm('messageContent')">
       <template v-if="!templates.message">
-        <component :is="templates.messageicon ? templates.messageicon : templates.icon ? templates.icon : iconComponent && iconComponent.name ? iconComponent : 'span'" :class="cx('messageIcon')" v-bind="ptm('messageIcon')" />
-        <div :class="cx('messageText')" :data-p="dataP" v-bind="ptm('messageText')">
-          <span :class="cx('summary')" :data-p="dataP" v-bind="ptm('summary')">{{ message.summary }}</span>
-          <div v-if="message.detail" :class="cx('detail')" :data-p="dataP" v-bind="ptm('detail')">
+        <component :is="templates.messageicon ? templates.messageicon : templates.icon ? templates.icon : iconComponent && iconComponent.name ? iconComponent : 'span'" :class="base.cx('messageIcon')" v-bind="base.ptm('messageIcon')" />
+        <div :class="base.cx('messageText')" :data-p="dataP" v-bind="base.ptm('messageText')">
+          <span :class="base.cx('summary')" :data-p="dataP" v-bind="base.ptm('summary')">{{ message.summary }}</span>
+          <div v-if="message.detail" :class="base.cx('detail')" :data-p="dataP" v-bind="base.ptm('detail')">
             {{ message.detail }}
           </div>
         </div>
       </template>
       <component :is="templates.message" v-else :message="message" />
-      <div v-if="message.closable !== false" v-bind="ptm('buttonContainer')">
-        <button v-ripple :class="cx('closeButton')" type="button" :aria-label="closeAriaLabel" autofocus :data-p="dataP" v-bind="{ ...closeButtonProps, ...ptm('closeButton') }" @click="onCloseClick">
-          <component :is="templates.closeicon || 'TimesIcon'" :class="[cx('closeIcon'), closeIcon]" v-bind="ptm('closeIcon')" />
+      <div v-if="message.closable !== false" v-bind="base.ptm('buttonContainer')">
+        <button v-ripple :class="base.cx('closeButton')" type="button" :aria-label="closeAriaLabel" autofocus :data-p="dataP" v-bind="{ ...closeButtonProps, ...base.ptm('closeButton') }" @click="onCloseClick">
+          <component :is="templates.closeicon || TimesIcon" :class="[base.cx('closeIcon'), closeIcon]" v-bind="base.ptm('closeIcon')" />
         </button>
       </div>
     </div>
