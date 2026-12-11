@@ -1,3 +1,9 @@
+# pnpm 12 supply-chain age policy: jsdom@31.2.0 was published same-day
+# (2026-12-11 01:28 UTC); pnpm auto-wrote this exclusion during the T6
+# slice-A install. Key order per yaml/sort-keys (pnpm settings order array).
+minimumReleaseAgeExclude:
+  - jsdom@31.2.0
+
 # pnpm >=11 reads only auth/registry settings from .npmrc; node_modules layout
 # settings moved here (camelCase). shamefullyHoist preserves the pre-pnpm-12
 # `shamefully-hoist=true` behavior the toolchain (vitest 0.29 / vite 4 era,
@@ -37,6 +43,3 @@ catalogs:
     sass: 1.45.0
     sass-loader: 8.0.2
     vite: 6.0.11
-
-minimumReleaseAgeExclude:
-  - jsdom@31.2.0
