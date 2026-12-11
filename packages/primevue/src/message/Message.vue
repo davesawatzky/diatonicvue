@@ -1,75 +1,118 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesIcon from '@primevue/icons/times'
-import Ripple from 'primevue/ripple'
-import BaseMessage from './BaseMessage.vue'
+import MessageStyle from 'primevue/message/style'
+import vRipple from 'primevue/ripple'
+import { computed, onMounted, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'Message',
-  directives: {
-    ripple: Ripple,
-  },
-  components: {
-    TimesIcon,
-  },
-  extends: BaseMessage,
   inheritAttrs: false,
-  emits: ['close', 'life-end'],
-  timeout: null,
-  data() {
-    return {
-      visible: true,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  severity: {
+    type: String,
+    default: 'info',
   },
-  computed: {
-    closeAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.close : undefined
-    },
-    dataP() {
-      return cn({
-        outlined: this.variant === 'outlined',
-        simple: this.variant === 'simple',
-        [this.severity]: this.severity,
-        [this.size]: this.size,
-      })
-    },
+  closable: {
+    type: Boolean,
+    default: false,
   },
-  mounted() {
-    if (this.life) {
-      setTimeout(() => {
-        this.visible = false
-        this.$emit('life-end')
-      }, this.life)
-    }
+  life: {
+    type: Number,
+    default: null,
   },
-  methods: {
-    close(event) {
-      this.visible = false
-      this.$emit('close', event)
-    },
+  icon: {
+    type: String,
+    default: undefined,
   },
+  closeIcon: {
+    type: String,
+    default: undefined,
+  },
+  closeButtonProps: {
+    type: null,
+    default: null,
+  },
+  size: {
+    type: String,
+    default: null,
+  },
+  variant: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits(['close', 'life-end'])
+
+const base = useBaseComponent(props, {
+  style: MessageStyle,
+})
+
+// Provide $pcMessage and $parentInstance (mirroring BaseMessage's provide topology)
+provide('$pcMessage', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// The original's `timeout: null` custom option is dropped (custom component
+// options are not declarable in script setup; nothing reads it and it is not
+// part of Message.d.ts).
+const visible = ref(true)
+
+// Read through the host facade: in production this resolves
+// globalProperties.$primevue (app.use(PrimeVue)); in the test env the VTU
+// mocks mixin exposes `$primevue` through the component proxy — the same
+// channel Options API `this.$primevue` used.
+const closeAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined
+})
+
+const dataP = computed(() => {
+  return cn({
+    outlined: props.variant === 'outlined',
+    simple: props.variant === 'simple',
+    [props.severity]: props.severity,
+    [props.size]: props.size,
+  })
+})
+
+function close(event: Event) {
+  visible.value = false
+  emit('close', event)
 }
+
+onMounted(() => {
+  if (props.life) {
+    setTimeout(() => {
+      visible.value = false
+      emit('life-end')
+    }, props.life)
+  }
+})
 </script>
 
 <template>
-  <transition name="p-message" appear v-bind="ptmi('transition')">
-    <div v-if="visible" :class="cx('root')" role="alert" aria-live="assertive" aria-atomic="true" :data-p="dataP" v-bind="ptm('root')">
-      <div :class="cx('contentWrapper')" v-bind="ptm('contentWrapper')">
+  <transition name="p-message" appear v-bind="base.ptmi('transition')">
+    <div v-if="visible" :class="base.cx('root')" role="alert" aria-live="assertive" aria-atomic="true" :data-p="dataP" v-bind="base.ptm('root')">
+      <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper')">
         <slot v-if="$slots.container" name="container" :close-callback="close" />
-        <div v-else :class="cx('content')" :data-p="dataP" v-bind="ptm('content')">
-          <slot name="icon" :class="cx('icon')">
-            <component :is="icon ? 'span' : null" :class="[cx('icon'), icon]" :data-p="dataP" v-bind="ptm('icon')" />
+        <div v-else :class="base.cx('content')" :data-p="dataP" v-bind="base.ptm('content')">
+          <slot name="icon" :class="base.cx('icon')">
+            <component :is="icon ? 'span' : null" :class="[base.cx('icon'), icon]" :data-p="dataP" v-bind="base.ptm('icon')" />
           </slot>
-          <div v-if="$slots.default" :class="cx('text')" :data-p="dataP" v-bind="ptm('text')">
+          <div v-if="$slots.default" :class="base.cx('text')" :data-p="dataP" v-bind="base.ptm('text')">
             <slot />
           </div>
           <button
-            v-if="closable" v-ripple :class="cx('closeButton')" :aria-label="closeAriaLabel" type="button" :data-p="dataP" v-bind="{ ...closeButtonProps, ...ptm('closeButton') }"
+            v-if="closable" v-ripple :class="base.cx('closeButton')" :aria-label="closeAriaLabel" type="button" :data-p="dataP" v-bind="{ ...closeButtonProps, ...base.ptm('closeButton') }"
             @click="close($event)"
           >
             <slot name="closeicon">
-              <i v-if="closeIcon" :class="[cx('closeIcon'), closeIcon]" :data-p="dataP" v-bind="ptm('closeIcon')" />
-              <TimesIcon v-else :class="[cx('closeIcon'), closeIcon]" :data-p="dataP" v-bind="ptm('closeIcon')" />
+              <i v-if="closeIcon" :class="[base.cx('closeIcon'), closeIcon]" :data-p="dataP" v-bind="base.ptm('closeIcon')" />
+              <TimesIcon v-else :class="[base.cx('closeIcon'), closeIcon]" :data-p="dataP" v-bind="base.ptm('closeIcon')" />
             </slot>
           </button>
         </div>

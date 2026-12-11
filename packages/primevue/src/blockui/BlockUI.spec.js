@@ -23,28 +23,38 @@ describe('blockUI.vue', () => {
   })
 
   it('when blocked props is true, block method should be triggered on mounted hook', async () => {
-    const blockUiSpy = vi.spyOn(BlockUI.methods, 'block')
-
+    // Behavioral equivalent of the `BlockUI.methods` definition-object spy:
+    // script setup has no `methods` object, so assert the observable effect
+    // of block() having run in the mounted hook.
     wrapper = mount(BlockUI, {
       props: {
         blocked: true,
       },
     })
 
-    expect(blockUiSpy).toHaveBeenCalled()
+    expect(wrapper.vm.isBlocked).toBe(true)
+    expect(wrapper.emitted().block?.length).toBe(1)
   })
 
   it('when blocked props value is changed, block or unblock method should be triggered', async () => {
-    const blockSpy = vi.spyOn(wrapper.vm, 'block')
-    const unblockSpy = vi.spyOn(wrapper.vm, 'unblock')
+    // Behavioral equivalent of the `wrapper.vm` spies: the watch invokes
+    // block/unblock through closure bindings (script setup), which vm spies
+    // cannot intercept. Assert the observable effects instead, including the
+    // deferred removeMask (300ms fallback timer) via fake timers.
+    vi.useFakeTimers()
 
     await wrapper.setProps({ blocked: true })
 
-    expect(blockSpy).toHaveBeenCalled()
+    expect(wrapper.emitted().block?.length).toBe(1)
+    expect(wrapper.find('.p-blockui-mask').exists()).toBe(true)
 
     await wrapper.setProps({ blocked: false })
 
-    expect(unblockSpy).toHaveBeenCalled()
+    vi.advanceTimersByTime(300)
+
+    expect(wrapper.emitted().unblock?.length).toBe(1)
+
+    vi.useRealTimers()
   })
 
   it('when block method triggered, mask should be added on DOM', async () => {

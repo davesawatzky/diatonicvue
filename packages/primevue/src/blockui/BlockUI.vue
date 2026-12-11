@@ -1,120 +1,163 @@
-<script>
+<script setup lang="ts">
 import { addClass, createElement, hasCSSAnimation } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import BlockUIStyle from 'primevue/blockui/style'
 import { blockBodyScroll, unblockBodyScroll } from 'primevue/utils'
-import BaseBlockUI from './BaseBlockUI.vue'
+import { onMounted, provide, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'BlockUI',
-  extends: BaseBlockUI,
   inheritAttrs: false,
-  emits: ['block', 'unblock'],
-  mask: null,
-  data() {
-    return {
-      isBlocked: false,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  blocked: {
+    type: Boolean,
+    default: false,
   },
-  watch: {
-    blocked(newValue) {
-      if (newValue === true)
-        this.block()
-      else this.unblock()
-    },
+  fullScreen: {
+    type: Boolean,
+    default: false,
   },
-  mounted() {
-    if (this.blocked) {
-      this.block()
-    }
+  baseZIndex: {
+    type: Number,
+    default: 0,
   },
-  methods: {
-    block() {
-      let styleClass = 'p-blockui-mask p-overlay-mask p-overlay-mask-enter-active'
-
-      if (this.fullScreen) {
-        styleClass += ' p-blockui-mask-document'
-
-        this.mask = createElement('div', {
-          'style': {
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-          },
-          'class': !this.isUnstyled && styleClass,
-          'p-bind': this.ptm('mask'),
-        })
-
-        document.body.appendChild(this.mask)
-        blockBodyScroll()
-        document.activeElement.blur()
-      }
-      else {
-        this.mask = createElement('div', {
-          'style': {
-            position: 'absolute',
-            top: '0',
-            left: '0',
-            width: '100%',
-            height: '100%',
-          },
-          'class': !this.isUnstyled && styleClass,
-          'p-bind': this.ptm('mask'),
-        })
-        this.$refs.container.appendChild(this.mask)
-      }
-
-      if (this.autoZIndex) {
-        ZIndex.set('modal', this.mask, this.baseZIndex || this.$primevue.config.zIndex.modal)
-      }
-
-      this.isBlocked = true
-      this.$emit('block')
-    },
-    unblock() {
-      if (this.mask) {
-        !this.isUnstyled && addClass(this.mask, 'p-overlay-mask-leave-active')
-
-        const handleAnimationEnd = () => {
-          clearTimeout(fallbackTimer)
-          this.mask.removeEventListener('animationend', handleAnimationEnd)
-          this.mask.removeEventListener('webkitAnimationEnd', handleAnimationEnd)
-        }
-
-        const fallbackTimer = setTimeout(() => {
-          this.removeMask()
-        }, 300)
-
-        if (hasCSSAnimation(this.mask) > 0) {
-          this.mask.addEventListener('animationend', handleAnimationEnd)
-          this.mask.addEventListener('webkitAnimationEnd', handleAnimationEnd)
-        }
-      }
-      else {
-        this.removeMask()
-      }
-    },
-    removeMask() {
-      ZIndex.clear(this.mask)
-
-      if (this.fullScreen) {
-        document.body.removeChild(this.mask)
-        unblockBodyScroll()
-      }
-      else {
-        this.$refs.container?.removeChild(this.mask)
-      }
-
-      this.isBlocked = false
-      this.$emit('unblock')
-    },
+  autoZIndex: {
+    type: Boolean,
+    default: true,
   },
+})
+
+const emit = defineEmits(['block', 'unblock'])
+
+const container = ref<HTMLElement | null>(null)
+
+const isBlocked = ref(false)
+
+// Mirrors the original's custom `mask: null` component option: a per-instance
+// mutable slot (the setup scope runs per instance).
+let mask: any = null
+
+const base = useBaseComponent(props, {
+  style: BlockUIStyle,
+  // BlockUI.d.ts declares `isBlocked: boolean` as public instance state;
+  // exposing the ref keeps it unwrapped through the facade/ref channel.
+  exposed: { isBlocked },
+})
+
+// Provide $pcBlockUI and $parentInstance (mirroring BaseBlockUI's provide topology)
+provide('$pcBlockUI', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+function block() {
+  let styleClass = 'p-blockui-mask p-overlay-mask p-overlay-mask-enter-active'
+
+  if (props.fullScreen) {
+    styleClass += ' p-blockui-mask-document'
+
+    mask = createElement('div', {
+      'style': {
+        position: 'fixed',
+        top: '0',
+        left: '0',
+        width: '100%',
+        height: '100%',
+      },
+      'class': !base.isUnstyled.value && styleClass,
+      'p-bind': base.ptm('mask'),
+    })
+
+    document.body.appendChild(mask)
+    blockBodyScroll()
+    document.activeElement?.blur()
+  }
+  else {
+    mask = createElement('div', {
+      'style': {
+        position: 'absolute',
+        top: '0',
+        left: '0',
+        width: '100%',
+        height: '100%',
+      },
+      'class': !base.isUnstyled.value && styleClass,
+      'p-bind': base.ptm('mask'),
+    })
+    container.value?.appendChild(mask)
+  }
+
+  if (props.autoZIndex) {
+    // Same channel as Options API `this.$primevue.config...`: globalProperties
+    // in production, VTU mocks through the component proxy in tests.
+    ZIndex.set('modal', mask, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+  }
+
+  isBlocked.value = true
+  emit('block')
 }
+
+function unblock() {
+  if (mask) {
+    !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+
+    // `let` before the closure avoids the no-use-before-define warning the
+    // original's `const handleAnimationEnd` / `const fallbackTimer` order had;
+    // semantics identical (the listener is only registered after assignment).
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined
+
+    const handleAnimationEnd = () => {
+      clearTimeout(fallbackTimer)
+      mask?.removeEventListener('animationend', handleAnimationEnd)
+      mask?.removeEventListener('webkitAnimationEnd', handleAnimationEnd)
+    }
+
+    fallbackTimer = setTimeout(() => {
+      removeMask()
+    }, 300)
+
+    if (hasCSSAnimation(mask) > 0) {
+      mask.addEventListener('animationend', handleAnimationEnd)
+      mask.addEventListener('webkitAnimationEnd', handleAnimationEnd)
+    }
+  }
+  else {
+    removeMask()
+  }
+}
+
+function removeMask() {
+  ZIndex.clear(mask)
+
+  if (props.fullScreen) {
+    document.body.removeChild(mask)
+    unblockBodyScroll()
+  }
+  else {
+    container.value?.removeChild(mask)
+  }
+
+  isBlocked.value = false
+  emit('unblock')
+}
+
+watch(() => props.blocked, (newValue) => {
+  if (newValue === true)
+    block()
+  else unblock()
+})
+
+onMounted(() => {
+  if (props.blocked) {
+    block()
+  }
+})
 </script>
 
 <template>
-  <div ref="container" :class="cx('root')" :aria-busy="isBlocked" v-bind="ptmi('root')">
+  <div ref="container" :class="base.cx('root')" :aria-busy="isBlocked" v-bind="base.ptmi('root')">
     <slot />
   </div>
 </template>

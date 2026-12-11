@@ -1,46 +1,71 @@
-<script>
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import CheckIcon from '@primevue/icons/check'
 import ExclamationTriangleIcon from '@primevue/icons/exclamationtriangle'
 import InfoCircleIcon from '@primevue/icons/infocircle'
 import TimesCircleIcon from '@primevue/icons/timescircle'
-import BaseInlineMessage from './BaseInlineMessage.vue'
+import InlineMessageStyle from 'primevue/inlinemessage/style'
+import { computed, onMounted, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'InlineMessage',
-  extends: BaseInlineMessage,
   inheritAttrs: false,
-  timeout: null,
-  data() {
-    return {
-      visible: true,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  severity: {
+    type: String,
+    default: 'error',
   },
-  computed: {
-    iconComponent() {
-      return {
-        info: InfoCircleIcon,
-        success: CheckIcon,
-        warn: ExclamationTriangleIcon,
-        error: TimesCircleIcon,
-      }[this.severity]
-    },
+  icon: {
+    type: String,
+    default: undefined,
   },
-  mounted() {
-    if (!this.sticky) {
-      setTimeout(() => {
-        this.visible = false
-      }, this.life)
-    }
-  },
-}
+})
+
+const base = useBaseComponent(props, {
+  style: InlineMessageStyle,
+})
+
+// Provide $pcInlineMessage and $parentInstance (mirroring BaseInlineMessage's provide topology)
+provide('$pcInlineMessage', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// Mirrors the Options API original 1:1: `visible` is declared but never read
+// by the template (vestigial), and the original's `timeout: null` custom
+// option is dropped (custom component options are not declarable in script
+// setup; nothing reads it and it is not part of InlineMessage.d.ts).
+const visible = ref(true)
+
+const iconComponent = computed(() => {
+  return {
+    info: InfoCircleIcon,
+    success: CheckIcon,
+    warn: ExclamationTriangleIcon,
+    error: TimesCircleIcon,
+  }[props.severity]
+})
+
+onMounted(() => {
+  // `sticky`/`life` are not props of this component (vestigial in the
+  // original — likely copy-paste from Message), so `!sticky` is always true,
+  // the timeout schedules with an undefined delay, and the `visible`
+  // assignment is a no-op. Kept faithful rather than "fixed".
+  if (!(props as any).sticky) {
+    setTimeout(() => {
+      visible.value = false
+    }, (props as any).life)
+  }
+})
 </script>
 
 <template>
-  <div role="alert" aria-live="assertive" aria-atomic="true" :class="cx('root')" v-bind="ptmi('root')">
+  <div role="alert" aria-live="assertive" aria-atomic="true" :class="base.cx('root')" v-bind="base.ptmi('root')">
     <slot name="icon">
-      <component :is="icon ? 'span' : iconComponent" :class="cx('icon')" v-bind="ptm('icon')" />
+      <component :is="icon ? 'span' : iconComponent" :class="base.cx('icon')" v-bind="base.ptm('icon')" />
     </slot>
-    <div v-if="$slots.default" :class="cx('text')" v-bind="ptm('text')">
+    <div v-if="$slots.default" :class="base.cx('text')" v-bind="base.ptm('text')">
       <slot />
     </div>
   </div>
