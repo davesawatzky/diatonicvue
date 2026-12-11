@@ -30,7 +30,7 @@
     "passthrough"
   ],
   "engines": {
-    "node": ">=12.11.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "build": "pnpm run build:prebuild && pnpm run build:llmdocs && nuxt build",
