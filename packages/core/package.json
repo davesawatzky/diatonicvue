@@ -27,6 +27,8 @@
     "./service": "./src/service/PrimeVueService.js",
     "./useattrselector": "./src/useattrselector/UseAttrSelector.js",
     "./usebase": "./src/usebase/UseBaseComponent.ts",
+    "./usebaseeditableholder": "./src/usebaseeditableholder/UseBaseEditableHolder.ts",
+    "./usebaseinput": "./src/usebaseinput/UseBaseInput.ts",
     "./usestyle": "./src/usestyle/UseStyle.js",
     "./utils": "./src/utils/Utils.js"
   },

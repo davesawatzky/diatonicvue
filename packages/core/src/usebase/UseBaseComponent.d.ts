@@ -15,6 +15,14 @@ export interface UseBaseComponentOptions {
    */
   style?: any
   /**
+   * Defer the `onCreated` PT hook so a derived composable (e.g.
+   * `useBaseEditableHolder`) can register its own immediate watchers first,
+   * matching the Options API `extends` order: base watchers → derived
+   * watchers → `created()`. The caller must invoke the returned
+   * `_fireCreated()` once its watchers are set up. Defaults to `false`.
+   */
+  deferCreated?: boolean
+  /**
    * Reactive state surfaced as `$params.state` / `$data` for PT callbacks
    * (`<script setup>` has no `$data`). Defaults to `{}`, mirroring the empty
    * data object of a component without `data()`.
@@ -62,6 +70,13 @@ export interface UseBaseComponentReturn {
   sx: (key?: string, when?: boolean, params?: Record<string, any>) => [any, any] | undefined
   // internal helpers (used by converted families during migration)
   _hook: (hookName: string) => void
+  /**
+   * Fires the deferred `onCreated` PT hook. Only relevant when
+   * `options.deferCreated` is `true`; no-op otherwise (the hook already
+   * fired). Derived composables call this after registering their own
+   * immediate watchers.
+   */
+  _fireCreated: () => void
   _mergeProps: (...args: any[]) => any
   _load: () => void
   _loadStyles: () => void

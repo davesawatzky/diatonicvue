@@ -106,6 +106,14 @@ const ALIAS_ENTRIES = [
     replacement: path.resolve(__dirname, '../core/src/usebase/UseBaseComponent.ts'),
   },
   {
+    find: '@primevue/core/usebaseeditableholder',
+    replacement: path.resolve(__dirname, '../core/src/usebaseeditableholder/UseBaseEditableHolder.ts'),
+  },
+  {
+    find: '@primevue/core/usebaseinput',
+    replacement: path.resolve(__dirname, '../core/src/usebaseinput/UseBaseInput.ts'),
+  },
+  {
     find: '@primevue/core/useid',
     replacement: path.resolve(__dirname, '../core/src/useid/UseId.js'),
   },
