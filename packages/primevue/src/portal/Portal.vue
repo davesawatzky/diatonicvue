@@ -1,32 +1,32 @@
-<script>
+<script setup lang="ts">
 import { isClient } from '@primeuix/utils/dom'
+import { computed, onMounted, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'Portal',
-  props: {
-    appendTo: {
-      type: [String, Object],
-      default: 'body',
-    },
-    disabled: {
-      type: Boolean,
-      default: false,
-    },
+})
+
+const props = defineProps({
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
   },
-  data() {
-    return {
-      mounted: false,
-    }
+  disabled: {
+    type: Boolean,
+    default: false,
   },
-  computed: {
-    inline() {
-      return this.disabled || this.appendTo === 'self'
-    },
-  },
-  mounted() {
-    this.mounted = isClient()
-  },
-}
+})
+
+// Mirrors the original's `data()` state.
+const mounted = ref(false)
+
+const inline = computed(() => {
+  return props.disabled || props.appendTo === 'self'
+})
+
+onMounted(() => {
+  mounted.value = isClient()
+})
 </script>
 
 <template>

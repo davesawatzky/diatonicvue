@@ -1,329 +1,368 @@
-<script>
+<script setup lang="ts">
 import { $dt } from '@primeuix/styled'
-import { absolutePosition, addClass, addStyle, focus, getOffset, isClient, isTouchDevice, setAttribute } from '@primeuix/utils/dom'
+import { absolutePosition, addClass, addStyle, focus as focusElement, getOffset, isClient, isTouchDevice, setAttribute } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
-import FocusTrap from 'primevue/focustrap'
+import vFocustrap from 'primevue/focustrap'
 import OverlayEventBus from 'primevue/overlayeventbus'
+import PopoverStyle from 'primevue/popover/style'
 import Portal from 'primevue/portal'
-import Ripple from 'primevue/ripple'
-import BasePopover from './BasePopover.vue'
+import { onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Popover',
-  directives: {
-    focustrap: FocusTrap,
-    ripple: Ripple,
-  },
-  components: {
-    Portal,
-  },
-  extends: BasePopover,
   inheritAttrs: false,
-  emits: ['show', 'hide'],
-  data() {
-    return {
-      visible: false,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BasePopover.vue props (verbatim — <script setup> has no props inheritance)
+  dismissable: {
+    type: Boolean,
+    default: true,
   },
-  watch: {
-    dismissable: {
-      immediate: true,
-      handler(newValue) {
-        if (newValue) {
-          this.bindOutsideClickListener()
-        }
-        else {
-          this.unbindOutsideClickListener()
-        }
-      },
-    },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
   },
-  selfClick: false,
-  target: null,
-  eventTarget: null,
-  outsideClickListener: null,
-  scrollHandler: null,
-  resizeListener: null,
-  container: null,
-  styleElement: null,
-  overlayEventListener: null,
-  documentKeydownListener: null,
-  contentResizeObserver: null,
-  beforeUnmount() {
-    if (this.dismissable) {
-      this.unbindOutsideClickListener()
-    }
-
-    if (this.scrollHandler) {
-      this.scrollHandler.destroy()
-      this.scrollHandler = null
-    }
-
-    this.destroyStyle()
-    this.unbindResizeListener()
-    this.unbindContentResizeListener()
-    this.target = null
-
-    if (this.container && this.autoZIndex) {
-      ZIndex.clear(this.container)
-    }
-
-    if (this.overlayEventListener) {
-      OverlayEventBus.off('overlay-click', this.overlayEventListener)
-      this.overlayEventListener = null
-    }
-
-    this.container = null
+  baseZIndex: {
+    type: Number,
+    default: 0,
   },
-  mounted() {
-    if (this.breakpoints) {
-      this.createStyle()
-    }
+  autoZIndex: {
+    type: Boolean,
+    default: true,
   },
-  methods: {
-    toggle(event, target) {
-      if (this.visible)
-        this.hide()
-      else this.show(event, target)
-    },
-    show(event, target) {
-      this.visible = true
-      this.eventTarget = event.currentTarget
-      this.target = target || event.currentTarget
-    },
-    hide() {
-      this.visible = false
-    },
-    onContentClick() {
-      this.selfClick = true
-    },
-    onEnter(el) {
-      addStyle(el, { position: 'absolute', top: '0' })
-      this.alignOverlay()
+  breakpoints: {
+    type: Object,
+    default: null,
+  },
+  closeOnEscape: {
+    type: Boolean,
+    default: true,
+  },
+})
 
-      if (this.dismissable) {
-        this.bindOutsideClickListener()
+const emit = defineEmits(['show', 'hide'])
+
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` (Popover.d.ts declares PopoverState.visible) — the same
+// channel that exposes `state` to user PT functions (TabView/Select precedent).
+const visible = ref(false)
+const state = reactive({ visible })
+
+// PopoverStyle is a pure class map (root/content — no instance/state reads),
+// so there is no styleExposed surface. The public methods (toggle/show/hide/
+// alignOverlay) stay top-level bindings — specs reach them via `wrapper.vm.x`
+// (VTU setupState proxy), matching the repo-wide convention.
+const base = useBaseComponent(props, { style: PopoverStyle, state })
+
+// Provide $pcPopover and $parentInstance (mirroring BasePopover's provide topology)
+provide('$pcPopover', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// The original's mutable custom options (non-reactive, per-instance) → closure
+// lets. NB: `target` is renamed `targetEl` so `show(event, target)`'s parameter
+// does not shadow it (the original assigned `this.target`, a distinct channel).
+let selfClick = false
+let targetEl: any = null
+let eventTarget: any = null
+let outsideClickListener: any = null
+let scrollHandler: any = null
+let resizeListener: any = null
+let container: any = null
+let styleElement: any = null
+let overlayEventListener: any = null
+let documentKeydownListener: any = null
+let contentResizeObserver: any = null
+
+watch(() => props.dismissable, (newValue) => {
+  if (newValue) {
+    bindOutsideClickListener()
+  }
+  else {
+    unbindOutsideClickListener()
+  }
+}, { immediate: true })
+
+onMounted(() => {
+  if (props.breakpoints) {
+    createStyle()
+  }
+})
+
+onBeforeUnmount(() => {
+  if (props.dismissable) {
+    unbindOutsideClickListener()
+  }
+
+  if (scrollHandler) {
+    scrollHandler.destroy()
+    scrollHandler = null
+  }
+
+  destroyStyle()
+  unbindResizeListener()
+  unbindContentResizeListener()
+  targetEl = null
+
+  if (container && props.autoZIndex) {
+    ZIndex.clear(container)
+  }
+
+  if (overlayEventListener) {
+    OverlayEventBus.off('overlay-click', overlayEventListener)
+    overlayEventListener = null
+  }
+
+  container = null
+})
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- public API (Popover.d.ts `toggle`); called externally (spec: wrapper.vm.toggle), never internally
+function toggle(event: any, target?: any) {
+  if (visible.value)
+    hide()
+  else show(event, target)
+}
+function show(event: any, target?: any) {
+  visible.value = true
+  eventTarget = event.currentTarget
+  targetEl = target || event.currentTarget
+}
+function hide() {
+  visible.value = false
+}
+function onContentClick() {
+  selfClick = true
+}
+function onEnter(el: any) {
+  addStyle(el, { position: 'absolute', top: '0' })
+  alignOverlay()
+
+  if (props.dismissable) {
+    bindOutsideClickListener()
+  }
+
+  bindScrollListener()
+  bindResizeListener()
+
+  if (props.autoZIndex) {
+    ZIndex.set('overlay', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
+  }
+
+  overlayEventListener = (e) => {
+    if (container.contains(e.target)) {
+      selfClick = true
+    }
+  }
+
+  bindContentResizeListener()
+  focus()
+  OverlayEventBus.on('overlay-click', overlayEventListener)
+  emit('show')
+
+  if (props.closeOnEscape) {
+    bindDocumentKeyDownListener()
+  }
+}
+function onLeave() {
+  unbindOutsideClickListener()
+  unbindScrollListener()
+  unbindResizeListener()
+  unbindDocumentKeyDownListener()
+  unbindContentResizeListener()
+  OverlayEventBus.off('overlay-click', overlayEventListener)
+  overlayEventListener = null
+  emit('hide')
+}
+function onAfterLeave(el: any) {
+  if (props.autoZIndex) {
+    ZIndex.clear(el)
+  }
+}
+function alignOverlay() {
+  absolutePosition(container, targetEl, false)
+
+  const containerOffset = getOffset(container)
+  const targetOffset = getOffset(targetEl)
+  let arrowLeft = 0
+
+  if (containerOffset.left < targetOffset.left) {
+    arrowLeft = targetOffset.left - containerOffset.left
+  }
+
+  container.style.setProperty($dt('popover.arrow.left').name, `${arrowLeft}px`)
+
+  if (containerOffset.top < targetOffset.top) {
+    container.setAttribute('data-p-popover-flipped', 'true')
+    !props.isUnstyled && addClass(container, 'p-popover-flipped')
+  }
+}
+function onContentKeydown(event: any) {
+  if (event.code === 'Escape' && props.closeOnEscape) {
+    hide()
+    focusElement(targetEl)
+  }
+}
+function onButtonKeydown(event: any) {
+  switch (event.code) {
+    case 'ArrowDown':
+    case 'ArrowUp':
+    case 'ArrowLeft':
+    case 'ArrowRight':
+      event.preventDefault()
+
+    default:
+      break
+  }
+}
+function focus() {
+  const focusTarget = container.querySelector('[autofocus]')
+
+  if (focusTarget) {
+    focusTarget.focus()
+  }
+}
+function onKeyDown(event: any) {
+  if (event.code === 'Escape' && props.closeOnEscape) {
+    visible.value = false
+  }
+}
+function bindDocumentKeyDownListener() {
+  if (!documentKeydownListener) {
+    documentKeydownListener = onKeyDown
+    window.document.addEventListener('keydown', documentKeydownListener)
+  }
+}
+function unbindDocumentKeyDownListener() {
+  if (documentKeydownListener) {
+    window.document.removeEventListener('keydown', documentKeydownListener)
+    documentKeydownListener = null
+  }
+}
+function bindOutsideClickListener() {
+  if (!outsideClickListener && isClient()) {
+    outsideClickListener = (event) => {
+      if (visible.value && !selfClick && !isTargetClicked(event)) {
+        visible.value = false
       }
 
-      this.bindScrollListener()
-      this.bindResizeListener()
+      selfClick = false
+    }
 
-      if (this.autoZIndex) {
-        ZIndex.set('overlay', el, this.baseZIndex || this.$primevue.config.zIndex.overlay)
+    document.addEventListener('click', outsideClickListener)
+  }
+}
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener)
+    outsideClickListener = null
+    selfClick = false
+  }
+}
+function bindScrollListener() {
+  if (!scrollHandler) {
+    scrollHandler = new ConnectedOverlayScrollHandler(targetEl, () => {
+      if (visible.value) {
+        visible.value = false
       }
+    })
+  }
 
-      this.overlayEventListener = (e) => {
-        if (this.container.contains(e.target)) {
-          this.selfClick = true
-        }
+  scrollHandler.bindScrollListener()
+}
+function unbindScrollListener() {
+  if (scrollHandler) {
+    scrollHandler.unbindScrollListener()
+  }
+}
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (visible.value && !isTouchDevice()) {
+        visible.value = false
       }
+    }
 
-      this.bindContentResizeListener()
-      this.focus()
-      OverlayEventBus.on('overlay-click', this.overlayEventListener)
-      this.$emit('show')
+    window.addEventListener('resize', resizeListener)
+  }
+}
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
+function bindContentResizeListener() {
+  if (!contentResizeObserver) {
+    contentResizeObserver = new ResizeObserver(() => {
+      if (visible.value) {
+        alignOverlay()
+      }
+    })
 
-      if (this.closeOnEscape) {
-        this.bindDocumentKeyDownListener()
-      }
-    },
-    onLeave() {
-      this.unbindOutsideClickListener()
-      this.unbindScrollListener()
-      this.unbindResizeListener()
-      this.unbindDocumentKeyDownListener()
-      this.unbindContentResizeListener()
-      OverlayEventBus.off('overlay-click', this.overlayEventListener)
-      this.overlayEventListener = null
-      this.$emit('hide')
-    },
-    onAfterLeave(el) {
-      if (this.autoZIndex) {
-        ZIndex.clear(el)
-      }
-    },
-    alignOverlay() {
-      absolutePosition(this.container, this.target, false)
+    contentResizeObserver.observe(container)
+  }
+}
+function unbindContentResizeListener() {
+  if (contentResizeObserver) {
+    contentResizeObserver.disconnect()
+    contentResizeObserver = null
+  }
+}
+function isTargetClicked(event: any) {
+  return eventTarget && (eventTarget === event.target || eventTarget.contains(event.target))
+}
+function containerRef(el: any) {
+  container = el
+}
+function createStyle() {
+  if (!styleElement && !props.isUnstyled) {
+    styleElement = document.createElement('style')
+    styleElement.type = 'text/css'
+    setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+    document.head.appendChild(styleElement)
 
-      const containerOffset = getOffset(this.container)
-      const targetOffset = getOffset(this.target)
-      let arrowLeft = 0
+    let innerHTML = ''
 
-      if (containerOffset.left < targetOffset.left) {
-        arrowLeft = targetOffset.left - containerOffset.left
-      }
-
-      this.container.style.setProperty($dt('popover.arrow.left').name, `${arrowLeft}px`)
-
-      if (containerOffset.top < targetOffset.top) {
-        this.container.setAttribute('data-p-popover-flipped', 'true')
-        !this.isUnstyled && addClass(this.container, 'p-popover-flipped')
-      }
-    },
-    onContentKeydown(event) {
-      if (event.code === 'Escape' && this.closeOnEscape) {
-        this.hide()
-        focus(this.target)
-      }
-    },
-    onButtonKeydown(event) {
-      switch (event.code) {
-        case 'ArrowDown':
-        case 'ArrowUp':
-        case 'ArrowLeft':
-        case 'ArrowRight':
-          event.preventDefault()
-
-        default:
-          break
-      }
-    },
-    focus() {
-      const focusTarget = this.container.querySelector('[autofocus]')
-
-      if (focusTarget) {
-        focusTarget.focus()
-      }
-    },
-    onKeyDown(event) {
-      if (event.code === 'Escape' && this.closeOnEscape) {
-        this.visible = false
-      }
-    },
-    bindDocumentKeyDownListener() {
-      if (!this.documentKeydownListener) {
-        this.documentKeydownListener = this.onKeyDown.bind(this)
-        window.document.addEventListener('keydown', this.documentKeydownListener)
-      }
-    },
-    unbindDocumentKeyDownListener() {
-      if (this.documentKeydownListener) {
-        window.document.removeEventListener('keydown', this.documentKeydownListener)
-        this.documentKeydownListener = null
-      }
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener && isClient()) {
-        this.outsideClickListener = (event) => {
-          if (this.visible && !this.selfClick && !this.isTargetClicked(event)) {
-            this.visible = false
-          }
-
-          this.selfClick = false
-        }
-
-        document.addEventListener('click', this.outsideClickListener)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener)
-        this.outsideClickListener = null
-        this.selfClick = false
-      }
-    },
-    bindScrollListener() {
-      if (!this.scrollHandler) {
-        this.scrollHandler = new ConnectedOverlayScrollHandler(this.target, () => {
-          if (this.visible) {
-            this.visible = false
-          }
-        })
-      }
-
-      this.scrollHandler.bindScrollListener()
-    },
-    unbindScrollListener() {
-      if (this.scrollHandler) {
-        this.scrollHandler.unbindScrollListener()
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.visible && !isTouchDevice()) {
-            this.visible = false
-          }
-        }
-
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-    bindContentResizeListener() {
-      if (!this.contentResizeObserver) {
-        this.contentResizeObserver = new ResizeObserver(() => {
-          if (this.visible) {
-            this.alignOverlay()
-          }
-        })
-
-        this.contentResizeObserver.observe(this.container)
-      }
-    },
-    unbindContentResizeListener() {
-      if (this.contentResizeObserver) {
-        this.contentResizeObserver.disconnect()
-        this.contentResizeObserver = null
-      }
-    },
-    isTargetClicked(event) {
-      return this.eventTarget && (this.eventTarget === event.target || this.eventTarget.contains(event.target))
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    createStyle() {
-      if (!this.styleElement && !this.isUnstyled) {
-        this.styleElement = document.createElement('style')
-        this.styleElement.type = 'text/css'
-        setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.head.appendChild(this.styleElement)
-
-        let innerHTML = ''
-
-        for (const breakpoint in this.breakpoints) {
-          innerHTML += `
+    for (const breakpoint in props.breakpoints) {
+      // NB: the template literal's whitespace is preserved verbatim from the
+      // original createStyle — the generated CSS is whitespace-insensitive,
+      // but byte-identical output is this refactor's fidelity bar.
+      innerHTML += `
                         @media screen and (max-width: ${breakpoint}) {
-                            .p-popover[${this.$attrSelector}] {
-                                width: ${this.breakpoints[breakpoint]} !important;
+                            .p-popover[${base.hostInstance.$attrSelector}] {
+                                width: ${props.breakpoints[breakpoint]} !important;
                             }
                         }
                     `
-        }
+    }
 
-        this.styleElement.innerHTML = innerHTML
-      }
-    },
-    destroyStyle() {
-      if (this.styleElement) {
-        document.head.removeChild(this.styleElement)
-        this.styleElement = null
-      }
-    },
-    onOverlayClick(event) {
-      OverlayEventBus.emit('overlay-click', {
-        originalEvent: event,
-        target: this.target,
-      })
-    },
-  },
+    styleElement.innerHTML = innerHTML
+  }
+}
+function destroyStyle() {
+  if (styleElement) {
+    document.head.removeChild(styleElement)
+    styleElement = null
+  }
+}
+function onOverlayClick(event: any) {
+  OverlayEventBus.emit('overlay-click', {
+    originalEvent: event,
+    target: targetEl,
+  })
 }
 </script>
 
 <template>
   <Portal :append-to="appendTo">
-    <transition name="p-anchored-overlay" v-bind="ptm('transition')" @enter="onEnter" @leave="onLeave" @after-leave="onAfterLeave">
-      <div v-if="visible" :ref="containerRef" v-focustrap role="dialog" :aria-modal="visible" :class="cx('root')" v-bind="ptmi('root')" @click="onOverlayClick">
+    <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onEnter" @leave="onLeave" @after-leave="onAfterLeave">
+      <div v-if="visible" :ref="containerRef" v-focustrap role="dialog" :aria-modal="visible" :class="base.cx('root')" v-bind="base.ptmi('root')" @click="onOverlayClick">
         <slot v-if="$slots.container" name="container" :close-callback="hide" :keydown-callback="(event) => onButtonKeydown(event)" />
         <template v-else>
-          <div :class="cx('content')" v-bind="ptm('content')" @click="onContentClick" @mousedown="onContentClick" @keydown="onContentKeydown">
+          <div :class="base.cx('content')" v-bind="base.ptm('content')" @click="onContentClick" @mousedown="onContentClick" @keydown="onContentKeydown">
             <slot />
           </div>
         </template>
