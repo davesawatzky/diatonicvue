@@ -1,15 +1,32 @@
-<script>
-import BaseFloatLabel from './BaseFloatLabel.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import FloatLabelStyle from 'primevue/floatlabel/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'FloatLabel',
-  extends: BaseFloatLabel,
   inheritAttrs: false,
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  variant: {
+    type: String,
+    default: 'over',
+  },
+})
+
+const base = useBaseComponent(props, {
+  style: FloatLabelStyle,
+})
+
+// Provide $pcFloatLabel and $parentInstance (mirroring BaseFloatLabel's provide topology)
+provide('$pcFloatLabel', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <span :class="cx('root')" v-bind="ptmi('root')">
+  <span :class="base.cx('root')" v-bind="base.ptmi('root')">
     <slot />
   </span>
 </template>

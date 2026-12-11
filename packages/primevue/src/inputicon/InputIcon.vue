@@ -1,23 +1,39 @@
-<script>
-import BaseInputIcon from './BaseInputIcon.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import InputIconStyle from 'primevue/inputicon/style'
+import { computed, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'InputIcon',
-  extends: BaseInputIcon,
   inheritAttrs: false,
-  computed: {
-    containerClass() {
-      return [
-        this.cx('root'),
-        this.class,
-      ]
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  class: {
+    type: null,
+    default: undefined,
   },
-}
+})
+
+const base = useBaseComponent(props, {
+  style: InputIconStyle,
+})
+
+// Provide $pcInputIcon and $parentInstance (mirroring BaseInputIcon's provide topology)
+provide('$pcInputIcon', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const containerClass = computed(() => {
+  return [
+    base.cx('root'),
+    props.class,
+  ]
+})
 </script>
 
 <template>
-  <span :class="containerClass" v-bind="ptmi('root')" aria-hidden="true">
+  <span :class="containerClass" v-bind="base.ptmi('root')" aria-hidden="true">
     <slot />
   </span>
 </template>

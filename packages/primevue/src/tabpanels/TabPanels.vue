@@ -1,15 +1,28 @@
-<script>
-import BaseTabPanels from './BaseTabPanels.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import TabPanelsStyle from 'primevue/tabpanels/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'TabPanels',
-  extends: BaseTabPanels,
   inheritAttrs: false,
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+})
+
+const base = useBaseComponent(props, {
+  style: TabPanelsStyle,
+})
+
+// Provide $pcTabPanels and $parentInstance (mirroring BaseTabPanels's provide topology)
+provide('$pcTabPanels', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" role="presentation" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" role="presentation" v-bind="base.ptmi('root')">
     <slot />
   </div>
 </template>

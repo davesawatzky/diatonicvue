@@ -1,15 +1,28 @@
-<script>
-import BaseIftaLabel from './BaseIftaLabel.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import IftaLabelStyle from 'primevue/iftalabel/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'IftaLabel',
-  extends: BaseIftaLabel,
   inheritAttrs: false,
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+})
+
+const base = useBaseComponent(props, {
+  style: IftaLabelStyle,
+})
+
+// Provide $pcIftaLabel and $parentInstance (mirroring BaseIftaLabel's provide topology)
+provide('$pcIftaLabel', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <span :class="cx('root')" v-bind="ptmi('root')">
+  <span :class="base.cx('root')" v-bind="base.ptmi('root')">
     <slot />
   </span>
 </template>

@@ -1,15 +1,28 @@
-<script>
-import BaseStepPanels from './BaseStepPanels.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import StepPanelsStyle from 'primevue/steppanels/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'StepPanels',
-  extends: BaseStepPanels,
   inheritAttrs: false,
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+})
+
+const base = useBaseComponent(props, {
+  style: StepPanelsStyle,
+})
+
+// Provide $pcStepPanels and $parentInstance (mirroring BaseStepPanels's provide topology)
+provide('$pcStepPanels', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
     <slot />
   </div>
 </template>

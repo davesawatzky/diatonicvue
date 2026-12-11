@@ -1,15 +1,28 @@
-<script>
-import BaseInputGroup from './BaseInputGroup.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import InputGroupStyle from 'primevue/inputgroup/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'InputGroup',
-  extends: BaseInputGroup,
   inheritAttrs: false,
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+})
+
+const base = useBaseComponent(props, {
+  style: InputGroupStyle,
+})
+
+// Provide $pcInputGroup and $parentInstance (mirroring BaseInputGroup's provide topology)
+provide('$pcInputGroup', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
     <slot />
   </div>
 </template>

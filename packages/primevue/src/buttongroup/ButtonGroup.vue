@@ -1,15 +1,28 @@
-<script>
-import BaseButtonGroup from './BaseButtonGroup.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import ButtonGroupStyle from 'primevue/buttongroup/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'ButtonGroup',
-  extends: BaseButtonGroup,
   inheritAttrs: false,
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+})
+
+const base = useBaseComponent(props, {
+  style: ButtonGroupStyle,
+})
+
+// Provide $pcButtonGroup and $parentInstance (mirroring BaseButtonGroup's provide topology)
+provide('$pcButtonGroup', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <span :class="cx('root')" role="group" v-bind="ptmi('root')">
+  <span :class="base.cx('root')" role="group" v-bind="base.ptmi('root')">
     <slot />
   </span>
 </template>
