@@ -44,11 +44,17 @@ describe('rating.vue', () => {
   })
 
   it('when input changed, onOptionSelect method should triggered', async () => {
-    const onOptionSelectSpy = vi.spyOn(wrapper.vm, 'onOptionSelect')
+    // Behavioral equivalent of the `wrapper.vm` spy: script setup methods call
+    // each other through closure bindings, not `this`, so a post-render vm spy
+    // on `onOptionSelect` cannot intercept the dispatch (Chip precedent).
+    // Assert the same wiring through the observable effect: onChange runs
+    // onOptionSelect, which moves focusedOptionIndex and emits change.
+    await wrapper.vm.onChange({}, 3)
 
-    await wrapper.vm.onChange()
-
-    expect(onOptionSelectSpy).toHaveBeenCalled()
+    expect(wrapper.vm.focusedOptionIndex).toEqual(3)
+    expect(wrapper.emitted().change[0]).toEqual([
+      { originalEvent: {}, value: 3 },
+    ])
   })
 
   it('when input changed, onOptionSelect method should triggered', async () => {

@@ -1,121 +1,172 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { equals, resolveFieldData } from '@primeuix/utils/object'
-import Ripple from 'primevue/ripple'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps, useBaseEditableHolder } from '@primevue/core/usebaseeditableholder'
+import SelectButtonStyle from 'primevue/selectbutton/style'
 import ToggleButton from 'primevue/togglebutton'
-import BaseSelectButton from './BaseSelectButton.vue'
+import { computed, provide } from 'vue'
 
-export default {
+// The original registered a `ripple` directive that the template never uses
+// (vestigial) — dropped; custom component options are not declarable here.
+
+defineOptions({
   name: 'SelectButton',
-  directives: {
-    ripple: Ripple,
-  },
-  components: {
-    ToggleButton,
-  },
-  extends: BaseSelectButton,
   inheritAttrs: false,
-  emits: ['change'],
-  computed: {
-    equalityKey() {
-      return this.optionValue ? null : this.dataKey
-    },
-    dataP() {
-      return cn({
-        invalid: this.$invalid,
-      })
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  options: Array,
+  // untyped/null-type props mirror BaseSelectButton (`type: null` normalizes to `{}`)
+  optionLabel: null,
+  optionValue: null,
+  optionDisabled: null,
+  multiple: Boolean,
+  allowEmpty: {
+    type: Boolean,
+    default: true,
   },
-  methods: {
-    getOptionLabel(option) {
-      return this.optionLabel
-        ? resolveFieldData(option, this.optionLabel)
-        : option
-    },
-    getOptionValue(option) {
-      return this.optionValue
-        ? resolveFieldData(option, this.optionValue)
-        : option
-    },
-    getOptionRenderKey(option) {
-      return this.dataKey
-        ? resolveFieldData(option, this.dataKey)
-        : this.getOptionLabel(option)
-    },
-    isOptionDisabled(option) {
-      return this.optionDisabled
-        ? resolveFieldData(option, this.optionDisabled)
-        : false
-    },
-    isOptionReadonly(option) {
-      if (this.allowEmpty)
-        return false
+  dataKey: null,
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  size: {
+    type: String,
+    default: null,
+  },
+  fluid: {
+    type: Boolean,
+    default: null,
+  },
+})
 
-      const selected = this.isSelected(option)
+const emit = defineEmits(['update:modelValue', 'value-change', 'change'])
 
-      if (this.multiple) {
-        return selected && this.d_value.length === 1
-      }
-      else {
-        return selected
-      }
-    },
-    onOptionSelect(event, option, index) {
-      if (this.disabled || this.isOptionDisabled(option) || this.isOptionReadonly(option)) {
+// Style callbacks read $invalid through the facade; the exposed object is
+// filled after the call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseEditableHolder(props, {
+  style: SelectButtonStyle,
+  exposed: styleExposed,
+})
+
+const { d_value, writeValue, $invalid } = base
+
+Object.assign(styleExposed, {
+  $invalid,
+})
+
+// Provide $pcSelectButton and $parentInstance (mirroring BaseSelectButton's provide topology)
+provide('$pcSelectButton', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const equalityKey = computed(() => {
+  return props.optionValue ? null : props.dataKey
+})
+
+const dataP = computed(() => {
+  return cn({
+    invalid: $invalid.value,
+  })
+})
+
+function getOptionLabel(option: any) {
+  return props.optionLabel
+    ? resolveFieldData(option, props.optionLabel)
+    : option
+}
+
+function getOptionValue(option: any) {
+  return props.optionValue
+    ? resolveFieldData(option, props.optionValue)
+    : option
+}
+
+function getOptionRenderKey(option: any) {
+  return props.dataKey
+    ? resolveFieldData(option, props.dataKey)
+    : getOptionLabel(option)
+}
+
+function isOptionDisabled(option: any) {
+  return props.optionDisabled
+    ? resolveFieldData(option, props.optionDisabled)
+    : false
+}
+
+function isOptionReadonly(option: any) {
+  if (props.allowEmpty)
+    return false
+
+  const selected = isSelected(option)
+
+  if (props.multiple) {
+    return selected && d_value.value.length === 1
+  }
+  else {
+    return selected
+  }
+}
+
+function onOptionSelect(event: any, option: any, index?: number) {
+  if (props.disabled || isOptionDisabled(option) || isOptionReadonly(option)) {
+    return
+  }
+
+  const selected = isSelected(option)
+  const optionValue = getOptionValue(option)
+  let newValue: any
+
+  if (props.multiple) {
+    if (selected) {
+      newValue = d_value.value.filter((val: any) => !equals(val, optionValue, equalityKey.value))
+      if (!props.allowEmpty && newValue.length === 0)
         return
-      }
+    }
+    else {
+      newValue = d_value.value
+        ? [...d_value.value, optionValue]
+        : [optionValue]
+    }
+  }
+  else {
+    if (selected && !props.allowEmpty)
+      return
+    newValue = selected ? null : optionValue
+  }
 
-      const selected = this.isSelected(option)
-      const optionValue = this.getOptionValue(option)
-      let newValue
+  writeValue(newValue, event)
+  emit('change', { originalEvent: event, value: newValue })
+}
 
-      if (this.multiple) {
-        if (selected) {
-          newValue = this.d_value.filter(val => !equals(val, optionValue, this.equalityKey))
-          if (!this.allowEmpty && newValue.length === 0)
-            return
-        }
-        else {
-          newValue = this.d_value
-            ? [...this.d_value, optionValue]
-            : [optionValue]
-        }
-      }
-      else {
-        if (selected && !this.allowEmpty)
-          return
-        newValue = selected ? null : optionValue
-      }
+function isSelected(option: any) {
+  let selected = false
+  const optionValue = getOptionValue(option)
 
-      this.writeValue(newValue, event)
-      this.$emit('change', { originalEvent: event, value: newValue })
-    },
-    isSelected(option) {
-      let selected = false
-      const optionValue = this.getOptionValue(option)
-
-      if (this.multiple) {
-        if (this.d_value) {
-          for (const val of this.d_value) {
-            if (equals(val, optionValue, this.equalityKey)) {
-              selected = true
-              break
-            }
-          }
+  if (props.multiple) {
+    if (d_value.value) {
+      for (const val of d_value.value) {
+        if (equals(val, optionValue, equalityKey.value)) {
+          selected = true
+          break
         }
       }
-      else {
-        selected = equals(this.d_value, optionValue, this.equalityKey)
-      }
+    }
+  }
+  else {
+    selected = equals(d_value.value, optionValue, equalityKey.value)
+  }
 
-      return selected
-    },
-  },
+  return selected
 }
 </script>
 
 <template>
-  <div :class="cx('root')" role="group" :aria-labelledby="ariaLabelledby" v-bind="ptmi('root')" :data-p="dataP">
+  <div :class="base.cx('root')" role="group" :aria-labelledby="ariaLabelledby" v-bind="base.ptmi('root')" :data-p="dataP">
     <template v-for="(option, index) of options" :key="getOptionRenderKey(option)">
       <ToggleButton
         :model-value="isSelected(option)"
@@ -125,12 +176,12 @@ export default {
         :unstyled="unstyled"
         :size="size"
         :readonly="isOptionReadonly(option)"
-        :pt="ptm('pcToggleButton')"
+        :pt="base.ptm('pcToggleButton')"
         @change="onOptionSelect($event, option, index)"
       >
         <template v-if="$slots.option" #default>
           <slot name="option" :option="option" :index="index">
-            <span v-bind="ptm('pcToggleButton').label">{{ getOptionLabel(option) }}</span>
+            <span v-bind="base.ptm('pcToggleButton').label">{{ getOptionLabel(option) }}</span>
           </slot>
         </template>
       </ToggleButton>

@@ -1,159 +1,224 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { contains, equals } from '@primeuix/utils/object'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps } from '@primevue/core/usebaseeditableholder'
+import { baseInputProps, useBaseInput } from '@primevue/core/usebaseinput'
 import CheckIcon from '@primevue/icons/check'
 import MinusIcon from '@primevue/icons/minus'
-import BaseCheckbox from './BaseCheckbox.vue'
+import CheckboxStyle from 'primevue/checkbox/style'
+import { computed, inject, onMounted, onUpdated, provide, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Checkbox',
-  components: {
-    CheckIcon,
-    MinusIcon,
-  },
-  extends: BaseCheckbox,
-  inject: {
-    $pcCheckboxGroup: {
-      default: undefined,
-    },
-  },
   inheritAttrs: false,
-  emits: [
-    'change',
-    'focus',
-    'blur',
-    'update:indeterminate',
-  ],
-  data() {
-    return {
-      d_indeterminate: this.indeterminate,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  ...baseInputProps,
+  // untyped/null-type props mirror BaseCheckbox (`value: null` normalizes to `{}`)
+  value: null,
+  binary: Boolean,
+  indeterminate: {
+    type: Boolean,
+    default: false,
+  },
+  trueValue: {
+    type: null,
+    default: true,
+  },
+  falseValue: {
+    type: null,
+    default: false,
+  },
+  readonly: {
+    type: Boolean,
+    default: false,
+  },
+  required: {
+    type: Boolean,
+    default: false,
+  },
+  tabindex: {
+    type: Number,
+    default: null,
+  },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+  'focus',
+  'blur',
+  'update:indeterminate',
+])
+
+// BaseCheckbox injects $pcCheckboxGroup (provided by CheckboxGroup; the style
+// callback reads it through the facade, so it is exposed below).
+const $pcCheckboxGroup = inject<any>('$pcCheckboxGroup', undefined)
+
+// Mirrors the original's `data() { d_indeterminate }`.
+const d_indeterminate = ref(props.indeterminate)
+
+// Template ref for `this.$refs.input` in updateIndeterminate().
+const input = ref<HTMLInputElement | null>(null)
+
+// Style callbacks read checked/$pcCheckboxGroup/$invalid/$variant through the
+// facade; the exposed object is filled after the call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseInput(props, {
+  style: CheckboxStyle,
+  exposed: styleExposed,
+})
+
+const { d_value, writeValue, $invalid, $variant, $formName } = base
+
+const groupName = computed(() => {
+  return $pcCheckboxGroup ? $pcCheckboxGroup.groupName : $formName.value
+})
+
+const checked = computed(() => {
+  const value = $pcCheckboxGroup ? $pcCheckboxGroup.d_value : d_value.value
+
+  return d_indeterminate.value
+    ? false
+    : props.binary
+      ? value === props.trueValue
+      : contains(props.value, value)
+})
+
+const dataP = computed(() => {
+  return cn({
+    invalid: $invalid.value,
+    checked: checked.value,
+    disabled: props.disabled,
+    filled: $variant.value === 'filled',
+    [props.size]: props.size,
+  })
+})
+
+Object.assign(styleExposed, {
+  checked,
+  $pcCheckboxGroup,
+  $invalid,
+  $variant,
+})
+
+// Provide $pcCheckbox and $parentInstance (mirroring BaseCheckbox's provide topology)
+provide('$pcCheckbox', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+watch(() => props.indeterminate, (newValue) => {
+  d_indeterminate.value = newValue
+
+  updateIndeterminate()
+})
+
+onMounted(() => {
+  updateIndeterminate()
+})
+
+onUpdated(() => {
+  updateIndeterminate()
+})
+
+function getPTOptions(key: string) {
+  const _ptm = key === 'root'
+    ? base.ptmi
+    : base.ptm
+
+  return _ptm(key, {
+    context: {
+      checked: checked.value,
+      indeterminate: d_indeterminate.value,
+      disabled: props.disabled,
+    },
+  })
+}
+
+function onChange(event: Event) {
+  if (!props.disabled && !props.readonly) {
+    const value = $pcCheckboxGroup ? $pcCheckboxGroup.d_value : d_value.value
+    let newModelValue: any
+
+    if (props.binary) {
+      newModelValue = d_indeterminate.value
+        ? props.trueValue
+        : checked.value ? props.falseValue : props.trueValue
     }
-  },
-  computed: {
-    groupName() {
-      return this.$pcCheckboxGroup ? this.$pcCheckboxGroup.groupName : this.$formName
-    },
-    checked() {
-      const value = this.$pcCheckboxGroup ? this.$pcCheckboxGroup.d_value : this.d_value
-
-      return this.d_indeterminate
-        ? false
-        : this.binary
-          ? value === this.trueValue
-          : contains(this.value, value)
-    },
-    dataP() {
-      return cn({
-        invalid: this.$invalid,
-        checked: this.checked,
-        disabled: this.disabled,
-        filled: this.$variant === 'filled',
-        [this.size]: this.size,
-      })
-    },
-  },
-  watch: {
-    indeterminate(newValue) {
-      this.d_indeterminate = newValue
-
-      this.updateIndeterminate()
-    },
-  },
-  mounted() {
-    this.updateIndeterminate()
-  },
-  updated() {
-    this.updateIndeterminate()
-  },
-  methods: {
-    getPTOptions(key) {
-      const _ptm = key === 'root'
-        ? this.ptmi
-        : this.ptm
-
-      return _ptm(key, {
-        context: {
-          checked: this.checked,
-          indeterminate: this.d_indeterminate,
-          disabled: this.disabled,
-        },
-      })
-    },
-    onChange(event) {
-      if (!this.disabled && !this.readonly) {
-        const value = this.$pcCheckboxGroup ? this.$pcCheckboxGroup.d_value : this.d_value
-        let newModelValue
-
-        if (this.binary) {
-          newModelValue = this.d_indeterminate
-            ? this.trueValue
-            : this.checked ? this.falseValue : this.trueValue
-        }
-        else {
-          if (this.checked || this.d_indeterminate) {
-            newModelValue = value.filter(val => !equals(val, this.value))
-          }
-          else {
-            newModelValue = value
-              ? [...value, this.value]
-              : [this.value]
-          }
-        }
-
-        if (this.d_indeterminate) {
-          this.d_indeterminate = false
-          this.$emit('update:indeterminate', this.d_indeterminate)
-        }
-
-        this.$pcCheckboxGroup
-          ? this.$pcCheckboxGroup.writeValue(newModelValue, event)
-          : this.writeValue(newModelValue, event)
-        this.$emit('change', event)
+    else {
+      if (checked.value || d_indeterminate.value) {
+        newModelValue = value.filter((val: any) => !equals(val, props.value))
       }
-    },
-    onFocus(event) {
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.$emit('blur', event)
-      this.formField.onBlur?.(event)
-    },
-    updateIndeterminate() {
-      if (this.$refs.input) {
-        this.$refs.input.indeterminate = this.d_indeterminate
+      else {
+        newModelValue = value
+          ? [...value, props.value]
+          : [props.value]
       }
-    },
-  },
+    }
+
+    if (d_indeterminate.value) {
+      d_indeterminate.value = false
+      emit('update:indeterminate', d_indeterminate.value)
+    }
+
+    $pcCheckboxGroup
+      ? $pcCheckboxGroup.writeValue(newModelValue, event)
+      : writeValue(newModelValue, event)
+    emit('change', event)
+  }
+}
+
+function onFocus(event: Event) {
+  emit('focus', event)
+}
+
+function onBlur(event: Event) {
+  emit('blur', event)
+  base.formField.value.onBlur?.(event)
+}
+
+function updateIndeterminate() {
+  if (input.value) {
+    input.value.indeterminate = d_indeterminate.value
+  }
 }
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="getPTOptions('root')" :data-p-checked="checked" :data-p-indeterminate="d_indeterminate || undefined" :data-p-disabled="disabled" :data-p="dataP">
+  <div :class="base.cx('root')" v-bind="getPTOptions('root')" :data-p-checked="checked" :data-p-indeterminate="d_indeterminate || undefined" :data-p-disabled="disabled" :data-p="dataP">
     <input
-      :id="inputId"
-      ref="input"
-      type="checkbox"
-      :class="[cx('input'), inputClass]"
-      :style="inputStyle"
-      :value="value"
-      :name="groupName"
-      :checked="checked"
-      :tabindex="tabindex"
-      :disabled="disabled"
-      :readonly="readonly"
-      :required="required"
-      :aria-labelledby="ariaLabelledby"
-      :aria-label="ariaLabel"
-      :aria-invalid="invalid || undefined"
-      v-bind="getPTOptions('input')"
-      @focus="onFocus"
-      @blur="onBlur"
-      @change="onChange"
+      :id="inputId" ref="input" type="checkbox" :class="[base.cx('input'), inputClass]" :style="inputStyle" :value="value" :name="groupName" :checked="checked" :tabindex="tabindex" :disabled="disabled" :readonly="readonly"
+      :required="required" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" :aria-invalid="invalid || undefined" v-bind="getPTOptions('input')" @focus="onFocus" @blur="onBlur" @change="onChange"
     >
-    <div :class="cx('box')" v-bind="getPTOptions('box')" :data-p="dataP">
-      <slot name="icon" :checked="checked" :indeterminate="d_indeterminate" :class="cx('icon')" :data-p="dataP">
-        <CheckIcon v-if="checked" :class="cx('icon')" v-bind="getPTOptions('icon')" :data-p="dataP" />
-        <MinusIcon v-else-if="d_indeterminate" :class="cx('icon')" v-bind="getPTOptions('icon')" :data-p="dataP" />
+    <div :class="base.cx('box')" v-bind="getPTOptions('box')" :data-p="dataP">
+      <slot name="icon" :checked="checked" :indeterminate="d_indeterminate" :class="base.cx('icon')" :data-p="dataP">
+        <CheckIcon v-if="checked" :class="base.cx('icon')" v-bind="getPTOptions('icon')" :data-p="dataP" />
+        <MinusIcon v-else-if="d_indeterminate" :class="base.cx('icon')" v-bind="getPTOptions('icon')" :data-p="dataP" />
       </slot>
     </div>
   </div>

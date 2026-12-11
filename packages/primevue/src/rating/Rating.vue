@@ -1,126 +1,174 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { focus, getFirstFocusableElement } from '@primeuix/utils/dom'
-import BanIcon from '@primevue/icons/ban'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps, useBaseEditableHolder } from '@primevue/core/usebaseeditableholder'
 import StarIcon from '@primevue/icons/star'
 import StarFillIcon from '@primevue/icons/starfill'
-import BaseRating from './BaseRating.vue'
+import RatingStyle from 'primevue/rating/style'
+import { computed, provide, ref } from 'vue'
 
-export default {
+// The original registered BanIcon but the template never uses it (vestigial)
+// — dropped.
+
+defineOptions({
   name: 'Rating',
-  components: {
-    StarFillIcon,
-    StarIcon,
-    BanIcon,
-  },
-  extends: BaseRating,
   inheritAttrs: false,
-  emits: ['change', 'focus', 'blur'],
-  data() {
-    return {
-      focusedOptionIndex: -1,
-      isFocusVisibleItem: true,
-    }
-  },
-  computed: {
-    namex() {
-      return this.name || `${this.$attrSelector}_name`
-    },
-    dataP() {
-      return cn({
-        readonly: this.readonly,
-        disabled: this.disabled,
-      })
-    },
-  },
-  methods: {
-    getPTOptions(key, value) {
-      return this.ptm(key, {
-        context: {
-          active: value <= this.d_value,
-          focused: value === this.focusedOptionIndex,
-        },
-      })
-    },
-    onOptionClick(event, value) {
-      if (!this.readonly && !this.disabled) {
-        this.onOptionSelect(event, value)
-        this.isFocusVisibleItem = false
-        const firstFocusableEl = getFirstFocusableElement(event.currentTarget)
+})
 
-        firstFocusableEl && focus(firstFocusableEl)
-      }
-    },
-    onFocus(event, value) {
-      this.focusedOptionIndex = value
-      this.isFocusVisibleItem = event.sourceCapabilities?.firesTouchEvents === false
-
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.focusedOptionIndex = -1
-      this.$emit('blur', event)
-      this.formField.onBlur?.()
-    },
-    onChange(event, value) {
-      this.onOptionSelect(event, value)
-      this.isFocusVisibleItem = true
-    },
-    onOptionSelect(event, value) {
-      if (this.focusedOptionIndex === value || this.d_value === value) {
-        this.focusedOptionIndex = -1
-        this.updateModel(event, null)
-      }
-      else {
-        this.focusedOptionIndex = value
-        this.updateModel(event, value || null)
-      }
-    },
-    updateModel(event, value) {
-      this.writeValue(value, event)
-      this.$emit('change', { originalEvent: event, value })
-    },
-    starAriaLabel(value) {
-      return value === 1
-        ? this.$primevue.config.locale.aria.star
-        : this.$primevue.config.locale.aria.stars.replace(/\{star\}/g, value)
-    },
-    dataOption(value) {
-      return cn({
-        'readonly': this.readonly,
-        'disabled': this.disabled,
-        'active': value <= this.d_value,
-        'focus-visible': value === this.focusedOptionIndex && this.isFocusVisibleItem,
-      })
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  readonly: {
+    type: Boolean,
+    default: false,
   },
+  stars: {
+    type: Number,
+    default: 5,
+  },
+  onIcon: {
+    type: String,
+    default: undefined,
+  },
+  offIcon: {
+    type: String,
+    default: undefined,
+  },
+})
+
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+  'focus',
+  'blur',
+])
+
+// Mirrors the original's `data()` state.
+const focusedOptionIndex = ref(-1)
+const isFocusVisibleItem = ref(true)
+
+// Style callbacks read d_value/focusedOptionIndex/isFocusVisibleItem/$invalid
+// through the facade; the exposed object is filled after the call (lazy trap
+// reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseEditableHolder(props, {
+  style: RatingStyle,
+  exposed: styleExposed,
+})
+
+const { d_value, writeValue, $invalid } = base
+
+Object.assign(styleExposed, {
+  d_value,
+  focusedOptionIndex,
+  isFocusVisibleItem,
+  $invalid,
+})
+
+// Provide $pcRating and $parentInstance (mirroring BaseRating's provide topology)
+provide('$pcRating', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const namex = computed(() => {
+  return props.name || `${base.$attrSelector}_name`
+})
+
+const dataP = computed(() => {
+  return cn({
+    readonly: props.readonly,
+    disabled: props.disabled,
+  })
+})
+
+function getPTOptions(key: string, value: number) {
+  return base.ptm(key, {
+    context: {
+      active: value <= d_value.value,
+      focused: value === focusedOptionIndex.value,
+    },
+  })
+}
+
+function onOptionClick(event: any, value: number) {
+  if (!props.readonly && !props.disabled) {
+    onOptionSelect(event, value)
+    isFocusVisibleItem.value = false
+    const firstFocusableEl = getFirstFocusableElement(event.currentTarget as HTMLElement)
+
+    firstFocusableEl && focus(firstFocusableEl)
+  }
+}
+
+function onFocus(event: any, value: number) {
+  focusedOptionIndex.value = value
+  isFocusVisibleItem.value = (event as any).sourceCapabilities?.firesTouchEvents === false
+
+  emit('focus', event)
+}
+
+function onBlur(event: any) {
+  focusedOptionIndex.value = -1
+  emit('blur', event)
+  base.formField.value.onBlur?.()
+}
+
+function onChange(event: any, value: number) {
+  onOptionSelect(event, value)
+  isFocusVisibleItem.value = true
+}
+
+function onOptionSelect(event: any, value: number) {
+  if (focusedOptionIndex.value === value || d_value.value === value) {
+    focusedOptionIndex.value = -1
+    updateModel(event, null)
+  }
+  else {
+    focusedOptionIndex.value = value
+    updateModel(event, value || null)
+  }
+}
+
+function updateModel(event: any, value: any) {
+  writeValue(value, event)
+  emit('change', { originalEvent: event, value })
+}
+
+function starAriaLabel(value: number) {
+  // Same channel as Options API `this.$primevue...`: globalProperties in
+  // production, VTU mocks through the component proxy in tests (Message rule).
+  return value === 1
+    ? base.hostInstance.$primevue.config.locale.aria.star
+    : base.hostInstance.$primevue.config.locale.aria.stars.replace(/\{star\}/g, value)
+}
+
+function dataOption(value: number) {
+  return cn({
+    'readonly': props.readonly,
+    'disabled': props.disabled,
+    'active': value <= d_value.value,
+    'focus-visible': value === focusedOptionIndex.value && isFocusVisibleItem.value,
+  })
 }
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')" :data-p="dataP">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')" :data-p="dataP">
     <template v-for="value in stars" :key="value">
-      <div :class="cx('option', { value })" v-bind="getPTOptions('option', value)" :data-p-active="value <= d_value" :data-p-focused="value === focusedOptionIndex" :data-p="dataOption(value)" @click="onOptionClick($event, value)">
-        <span class="p-hidden-accessible" v-bind="ptm('hiddenOptionInputContainer')" :data-p-hidden-accessible="true">
+      <div :class="base.cx('option', { value })" v-bind="getPTOptions('option', value)" :data-p-active="value <= d_value" :data-p-focused="value === focusedOptionIndex" :data-p="dataOption(value)" @click="onOptionClick($event, value)">
+        <span class="p-hidden-accessible" v-bind="base.ptm('hiddenOptionInputContainer')" :data-p-hidden-accessible="true">
           <input
-            type="radio"
-            :value="value"
-            :name="namex"
-            :checked="d_value === value"
-            :disabled="disabled"
-            :readonly="readonly"
-            :aria-label="starAriaLabel(value)"
-            v-bind="ptm('hiddenOptionInput')"
-            @focus="onFocus($event, value)"
-            @blur="onBlur"
-            @change="onChange($event, value)"
+            type="radio" :value="value" :name="namex" :checked="d_value === value" :disabled="disabled" :readonly="readonly" :aria-label="starAriaLabel(value)" v-bind="base.ptm('hiddenOptionInput')"
+            @focus="onFocus($event, value)" @blur="onBlur" @change="onChange($event, value)"
           >
         </span>
-        <slot v-if="value <= d_value" name="onicon" :value="value" :toggle-callback="(event) => onChange(event, value)" :class="cx('onIcon')">
-          <component :is="onIcon ? 'span' : 'StarFillIcon'" :class="[cx('onIcon'), onIcon]" v-bind="ptm('onIcon')" />
+        <slot v-if="value <= d_value" name="onicon" :value="value" :toggle-callback="(event) => onChange(event, value)" :class="base.cx('onIcon')">
+          <component :is="onIcon ? 'span' : StarFillIcon" :class="[base.cx('onIcon'), onIcon]" v-bind="base.ptm('onIcon')" />
         </slot>
-        <slot v-else name="officon" :value="value" :class="cx('offIcon')" :toggle-callback="(event) => onChange(event, value)">
-          <component :is="offIcon ? 'span' : 'StarIcon'" :class="[cx('offIcon'), offIcon]" v-bind="ptm('offIcon')" />
+        <slot v-else name="officon" :value="value" :class="base.cx('offIcon')" :toggle-callback="(event) => onChange(event, value)">
+          <component :is="offIcon ? 'span' : StarIcon" :class="[base.cx('offIcon'), offIcon]" v-bind="base.ptm('offIcon')" />
         </slot>
       </div>
     </template>
