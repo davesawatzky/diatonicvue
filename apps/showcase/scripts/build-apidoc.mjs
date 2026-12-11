@@ -801,4 +801,4 @@ const inlineDocs = await getTypeDoc({
 })
 
 !fs.existsSync(outputPath) && fs.mkdirSync(outputPath)
-fs.writeFileSync(path.resolve(outputPath, 'index.json'), JSON.stringify({ ...inlineDocs }, null, 2))
+fs.writeFileSync(path.resolve(outputPath, 'index.json'), `${JSON.stringify({ ...inlineDocs }, null, 2)}\n`)

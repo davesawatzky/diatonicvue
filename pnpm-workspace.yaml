@@ -15,14 +15,6 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
-# pnpm >= 10 blocks dependency install scripts by default; these are required:
-# esbuild links its platform binary, pnpm's postinstall provisions the pinned
-# CLI, @parcel/watcher (nuxt 4.7 optional peer) builds its native watcher.
-allowBuilds:
-  '@parcel/watcher': true
-  esbuild: true
-  pnpm: true
-
 # GHSA-mrhx-c7xc-m3w5 (zod DoS, high): patched >=4.6.6. The only vulnerable
 # consumer was the @primeuix/mcp@1.0.1 chain (dead `zod: ^3.25.76` dep — its
 # dist has ZERO zod imports/refs — plus sdk 1.32.2's zod peer resolved to the
@@ -33,6 +25,14 @@ allowBuilds:
 # tracked as follow-up, not an audit blocker).
 overrides:
   zod: ^4.6.6
+
+# pnpm >= 10 blocks dependency install scripts by default; these are required:
+# esbuild links its platform binary, pnpm's postinstall provisions the pinned
+# CLI, @parcel/watcher (nuxt 4.7 optional peer) builds its native watcher.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  pnpm: true
 
 catalog:
   '@primeuix/forms': ^0.1.0
