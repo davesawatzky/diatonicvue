@@ -1,3 +1,5 @@
+@use './_mixins' as *;
+
 // TEMPLATE FEATURES ANIMATION
 .template-features-animation-card {
     &:hover &-order {
