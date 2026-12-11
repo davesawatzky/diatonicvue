@@ -1,104 +1,125 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { resolve } from '@primeuix/utils/object'
-import BaseComponent from '@primevue/core/basecomponent'
-import Ripple from 'primevue/ripple'
-import { mergeProps } from 'vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import vRipple from 'primevue/ripple'
+import { computed, mergeProps } from 'vue'
 
-export default {
+defineOptions({
   name: 'Menuitem',
-  hostName: 'Menu',
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseComponent,
   inheritAttrs: false,
-  props: {
-    item: null,
-    templates: null,
-    id: null,
-    focusedOptionId: null,
-    index: null,
-  },
-  emits: ['item-click', 'item-mousemove'],
-  computed: {
-    dataP() {
-      return cn({
-        focus: this.isItemFocused(),
-        disabled: this.disabled(),
-      })
-    },
-  },
-  methods: {
-    getItemProp(processedItem, name) {
-      return processedItem && processedItem.item
-        ? resolve(processedItem.item[name])
-        : undefined
-    },
-    getPTOptions(key) {
-      return this.ptm(key, {
-        context: {
-          item: this.item,
-          index: this.index,
-          focused: this.isItemFocused(),
-          disabled: this.disabled(),
-        },
-      })
-    },
-    isItemFocused() {
-      return this.focusedOptionId === this.id
-    },
-    onItemClick(event) {
-      const command = this.getItemProp(this.item, 'command')
+})
 
-      command && command({ originalEvent: event, item: this.item.item })
-      this.$emit('item-click', { originalEvent: event, item: this.item, id: this.id })
+const props = defineProps({
+  ...baseComponentProps,
+  // The original's own props (verbatim — <script setup> has no props inheritance)
+  item: null,
+  templates: null,
+  id: null,
+  focusedOptionId: null,
+  index: null,
+})
+
+const emit = defineEmits(['item-click', 'item-mousemove'])
+
+// MenuStyle (resolved through the host walker below) reads
+// `instance.disabled()` in its item callback; the exposed object is filled
+// after the composable call. `id`/`focusedOptionId` are props and resolve
+// natively through the facade.
+const styleExposed: Record<string, any> = {}
+
+// hostName: the original declares `hostName: 'Menu'` on itself — the
+// composable's $getHostInstance walker resolves the Menu host's $style
+// (no own `style:` option, exactly like the original).
+const base = useBaseComponent(props, {
+  hostName: 'Menu',
+  exposed: styleExposed,
+})
+
+const dataP = computed(() => {
+  return cn({
+    focus: isItemFocused(),
+    disabled: disabled(),
+  })
+})
+
+Object.assign(styleExposed, { disabled })
+
+function getItemProp(processedItem: any, name: string) {
+  return processedItem && processedItem.item
+    ? resolve(processedItem.item[name])
+    : undefined
+}
+
+function getPTOptions(key: string) {
+  return base.ptm(key, {
+    context: {
+      item: props.item,
+      index: props.index,
+      focused: isItemFocused(),
+      disabled: disabled(),
     },
-    onItemMouseMove(event) {
-      this.$emit('item-mousemove', { originalEvent: event, item: this.item, id: this.id })
-    },
-    visible() {
-      return typeof this.item.visible === 'function'
-        ? this.item.visible()
-        : this.item.visible !== false
-    },
-    disabled() {
-      return typeof this.item.disabled === 'function'
-        ? this.item.disabled()
-        : this.item.disabled
-    },
-    label() {
-      return typeof this.item.label === 'function'
-        ? this.item.label()
-        : this.item.label
-    },
-    getMenuItemProps(item) {
-      return {
-        action: mergeProps(
-          {
-            class: this.cx('itemLink'),
-            tabindex: '-1',
-          },
-          this.getPTOptions('itemLink'),
-        ),
-        icon: mergeProps(
-          {
-            class: [
-              this.cx('itemIcon'),
-              item.icon,
-            ],
-          },
-          this.getPTOptions('itemIcon'),
-        ),
-        label: mergeProps(
-          {
-            class: this.cx('itemLabel'),
-          },
-          this.getPTOptions('itemLabel'),
-        ),
-      }
-    },
-  },
+  })
+}
+
+function isItemFocused() {
+  return props.focusedOptionId === props.id
+}
+
+function onItemClick(event: any) {
+  const command = getItemProp(props.item, 'command')
+
+  command && command({ originalEvent: event, item: props.item.item })
+  emit('item-click', { originalEvent: event, item: props.item, id: props.id })
+}
+
+function onItemMouseMove(event: any) {
+  emit('item-mousemove', { originalEvent: event, item: props.item, id: props.id })
+}
+
+function visible() {
+  return typeof props.item.visible === 'function'
+    ? props.item.visible()
+    : props.item.visible !== false
+}
+
+function disabled() {
+  return typeof props.item.disabled === 'function'
+    ? props.item.disabled()
+    : props.item.disabled
+}
+
+function label() {
+  return typeof props.item.label === 'function'
+    ? props.item.label()
+    : props.item.label
+}
+
+function getMenuItemProps(item: any) {
+  return {
+    action: mergeProps(
+      {
+        class: base.cx('itemLink'),
+        tabindex: '-1',
+      },
+      getPTOptions('itemLink'),
+    ),
+    icon: mergeProps(
+      {
+        class: [
+          base.cx('itemIcon'),
+          item.icon,
+        ],
+      },
+      getPTOptions('itemIcon'),
+    ),
+    label: mergeProps(
+      {
+        class: base.cx('itemLabel'),
+      },
+      getPTOptions('itemLabel'),
+    ),
+  }
 }
 </script>
 
@@ -106,7 +127,7 @@ export default {
   <li
     v-if="visible()"
     :id="id"
-    :class="[cx('item'), item.class]"
+    :class="[base.cx('item'), item.class]"
     role="menuitem"
     :style="item.style"
     :aria-label="label()"
@@ -116,12 +137,12 @@ export default {
     :data-p="dataP"
     v-bind="getPTOptions('item')"
   >
-    <div :class="cx('itemContent')" :data-p="dataP" v-bind="getPTOptions('itemContent')" @click="onItemClick($event)" @mousemove="onItemMouseMove($event)">
+    <div :class="base.cx('itemContent')" :data-p="dataP" v-bind="getPTOptions('itemContent')" @click="onItemClick($event)" @mousemove="onItemMouseMove($event)">
       <template v-if="!templates.item">
-        <a v-ripple :href="item.url" :class="cx('itemLink')" :target="item.target" tabindex="-1" v-bind="getPTOptions('itemLink')">
-          <component :is="templates.itemicon" v-if="templates.itemicon" :item="item" :class="cx('itemIcon')" />
-          <span v-else-if="item.icon" :class="[cx('itemIcon'), item.icon]" :data-p="dataP" v-bind="getPTOptions('itemIcon')" />
-          <span :class="cx('itemLabel')" :data-p="dataP" v-bind="getPTOptions('itemLabel')">{{ label() }}</span>
+        <a v-ripple :href="item.url" :class="base.cx('itemLink')" :target="item.target" tabindex="-1" v-bind="getPTOptions('itemLink')">
+          <component :is="templates.itemicon" v-if="templates.itemicon" :item="item" :class="base.cx('itemIcon')" />
+          <span v-else-if="item.icon" :class="[base.cx('itemIcon'), item.icon]" :data-p="dataP" v-bind="getPTOptions('itemIcon')" />
+          <span :class="base.cx('itemLabel')" :data-p="dataP" v-bind="getPTOptions('itemLabel')">{{ label() }}</span>
         </a>
       </template>
       <component :is="templates.item" v-else-if="templates.item" :item="item" :label="label()" :props="getMenuItemProps(item)" />

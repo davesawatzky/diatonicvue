@@ -1,269 +1,328 @@
-<script>
+<script setup lang="ts">
 import { findSingle, focus, getAttribute } from '@primeuix/utils/dom'
 import { equals, isNotEmpty, resolve } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
 import ChevronRightIcon from '@primevue/icons/chevronright'
-import { mergeProps } from 'vue'
-import BasePanelMenu from './BasePanelMenu.vue'
+import PanelMenuStyle from 'primevue/panelmenu/style'
+import { mergeProps, provide, ref } from 'vue'
 import PanelMenuList from './PanelMenuList.vue'
 
-export default {
+defineOptions({
   name: 'PanelMenu',
-  components: {
-    PanelMenuList,
-    ChevronRightIcon,
-    ChevronDownIcon,
-  },
-  extends: BasePanelMenu,
   inheritAttrs: false,
-  emits: ['update:expandedKeys', 'panel-open', 'panel-close'],
-  data() {
-    return {
-      activeItem: null,
-      activeItems: [],
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BasePanelMenu.vue props (verbatim — <script setup> has no props inheritance)
+  model: {
+    type: Array,
+    default: null,
+  },
+  expandedKeys: {
+    type: Object,
+    default: null,
+  },
+  multiple: {
+    type: Boolean,
+    default: false,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+})
+
+const emit = defineEmits(['update:expandedKeys', 'panel-open', 'panel-close'])
+
+// PanelMenuStyle's header callback reads instance.isItemActive /
+// instance.isItemDisabled through the facade; the exposed object is filled
+// after the composable call (the functions below are hoisted declarations).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { style: PanelMenuStyle, exposed: styleExposed })
+
+// Provide $pcPanelMenu and $parentInstance (mirroring BasePanelMenu's provide topology)
+provide('$pcPanelMenu', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const { $id } = base
+
+// Mirrors the original's `data()` state.
+const activeItem = ref<any>(null)
+const activeItems = ref<any[]>([])
+
+Object.assign(styleExposed, {
+  isItemActive,
+  isItemDisabled,
+})
+
+function getItemProp(item: any, name: string) {
+  return item
+    ? resolve(item[name])
+    : undefined
+}
+
+function getItemLabel(item: any) {
+  return getItemProp(item, 'label')
+}
+
+function getPTOptions(key: string, item: any, index: number) {
+  return base.ptm(key, {
+    context: {
+      index,
+      active: isItemActive(item),
+      focused: isItemFocused(item),
+      disabled: isItemDisabled(item),
+    },
+  })
+}
+
+function isItemActive(item: any) {
+  return props.expandedKeys
+    ? props.expandedKeys[getItemProp(item, 'key')]
+    : props.multiple
+      ? activeItems.value.some(subItem => equals(item, subItem))
+      : equals(item, activeItem.value)
+}
+
+function isItemVisible(item: any) {
+  return getItemProp(item, 'visible') !== false
+}
+
+function isItemDisabled(item: any) {
+  return getItemProp(item, 'disabled')
+}
+
+function isItemFocused(item: any) {
+  return equals(item, activeItem.value)
+}
+
+function isItemGroup(item: any) {
+  return isNotEmpty(item.items)
+}
+
+function getPanelId(index: number) {
+  return `${$id.value}_${index}`
+}
+
+function getPanelKey(index: number) {
+  return getPanelId(index)
+}
+
+function getHeaderId(index: number) {
+  return `${getPanelId(index)}_header`
+}
+
+function getContentId(index: number) {
+  return `${getPanelId(index)}_content`
+}
+
+function onHeaderClick(event: any, item: any) {
+  if (isItemDisabled(item)) {
+    event.preventDefault()
+
+    return
+  }
+
+  if (item.command) {
+    item.command({ originalEvent: event, item })
+  }
+
+  changeActiveItem(event, item)
+  focus(event.currentTarget)
+}
+
+function onHeaderKeyDown(event: any, item: any) {
+  switch (event.code) {
+    case 'ArrowDown':
+      onHeaderArrowDownKey(event)
+      break
+
+    case 'ArrowUp':
+      onHeaderArrowUpKey(event)
+      break
+
+    case 'Home':
+      onHeaderHomeKey(event)
+      break
+
+    case 'End':
+      onHeaderEndKey(event)
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+    case 'Space':
+      onHeaderEnterKey(event, item)
+      break
+
+    default:
+      break
+  }
+}
+
+function onHeaderArrowDownKey(event: any) {
+  const rootList = getAttribute(event.currentTarget, 'data-p-active') === true
+    ? findSingle(event.currentTarget.nextElementSibling, '[data-pc-section="rootlist"]')
+    : null
+
+  rootList
+    ? focus(rootList)
+    : updateFocusedHeader({ originalEvent: event, focusOnNext: true })
+  event.preventDefault()
+}
+
+function onHeaderArrowUpKey(event: any) {
+  const prevHeader = findPrevHeader(event.currentTarget.parentElement) || findLastHeader()
+  const rootList = getAttribute(prevHeader, 'data-p-active') === true
+    ? findSingle(prevHeader.nextElementSibling, '[data-pc-section="rootlist"]')
+    : null
+
+  rootList
+    ? focus(rootList)
+    : updateFocusedHeader({ originalEvent: event, focusOnNext: false })
+  event.preventDefault()
+}
+
+function onHeaderHomeKey(event: any) {
+  changeFocusedHeader(event, findFirstHeader())
+  event.preventDefault()
+}
+
+function onHeaderEndKey(event: any) {
+  changeFocusedHeader(event, findLastHeader())
+  event.preventDefault()
+}
+
+function onHeaderEnterKey(event: any, item: any) {
+  const headerAction = findSingle(event.currentTarget, '[data-pc-section="headerlink"]')
+
+  headerAction
+    ? headerAction.click()
+    : onHeaderClick(event, item)
+  event.preventDefault()
+}
+
+function findNextHeader(panelElement: any, selfCheck = false) {
+  const nextPanelElement = selfCheck ? panelElement : panelElement.nextElementSibling
+  const headerElement = findSingle(nextPanelElement, '[data-pc-section="header"]')
+
+  return headerElement
+    ? (getAttribute(headerElement, 'data-p-disabled')
+        ? findNextHeader(headerElement.parentElement)
+        : headerElement)
+    : null
+}
+
+function findPrevHeader(panelElement: any, selfCheck = false) {
+  const prevPanelElement = selfCheck ? panelElement : panelElement.previousElementSibling
+  const headerElement = findSingle(prevPanelElement, '[data-pc-section="header"]')
+
+  return headerElement
+    ? (getAttribute(headerElement, 'data-p-disabled')
+        ? findPrevHeader(headerElement.parentElement)
+        : headerElement)
+    : null
+}
+
+function findFirstHeader() {
+  return findNextHeader(base.hostInstance.$el.firstElementChild, true)
+}
+
+function findLastHeader() {
+  return findPrevHeader(base.hostInstance.$el.lastElementChild, true)
+}
+
+function updateFocusedHeader(event: any) {
+  const { originalEvent, focusOnNext, selfCheck } = event
+  const panelElement = originalEvent.currentTarget.closest('[data-pc-section="panel"]')
+  const header = selfCheck
+    ? findSingle(panelElement, '[data-pc-section="header"]')
+    : focusOnNext
+      ? findNextHeader(panelElement)
+      : findPrevHeader(panelElement)
+
+  header
+    ? changeFocusedHeader(originalEvent, header)
+    : focusOnNext
+      ? onHeaderHomeKey(originalEvent)
+      : onHeaderEndKey(originalEvent)
+}
+
+function changeActiveItem(event: any, item: any, selfActive = false) {
+  if (!isItemDisabled(item)) {
+    const active = isItemActive(item)
+    const eventName = !active
+      ? 'panel-open'
+      : 'panel-close'
+
+    activeItem.value = selfActive
+      ? item
+      : activeItem.value && equals(item, activeItem.value)
+        ? null
+        : item
+
+    if (props.multiple) {
+      // activeItem and activeItems should be separated because it should be only one focused root item
+      if (activeItems.value.some(subItem => equals(item, subItem))) {
+        activeItems.value = activeItems.value.filter(subItem => !equals(item, subItem))
+      }
+      else {
+        activeItems.value.push(item)
+      }
     }
-  },
-  methods: {
-    getItemProp(item, name) {
-      return item
-        ? resolve(item[name])
-        : undefined
-    },
-    getItemLabel(item) {
-      return this.getItemProp(item, 'label')
-    },
-    getPTOptions(key, item, index) {
-      return this.ptm(key, {
-        context: {
-          index,
-          active: this.isItemActive(item),
-          focused: this.isItemFocused(item),
-          disabled: this.isItemDisabled(item),
-        },
-      })
-    },
-    isItemActive(item) {
-      return this.expandedKeys
-        ? this.expandedKeys[this.getItemProp(item, 'key')]
-        : this.multiple
-          ? this.activeItems.some(subItem => equals(item, subItem))
-          : equals(item, this.activeItem)
-    },
-    isItemVisible(item) {
-      return this.getItemProp(item, 'visible') !== false
-    },
-    isItemDisabled(item) {
-      return this.getItemProp(item, 'disabled')
-    },
-    isItemFocused(item) {
-      return equals(item, this.activeItem)
-    },
-    isItemGroup(item) {
-      return isNotEmpty(item.items)
-    },
-    getPanelId(index) {
-      return `${this.$id}_${index}`
-    },
-    getPanelKey(index) {
-      return this.getPanelId(index)
-    },
-    getHeaderId(index) {
-      return `${this.getPanelId(index)}_header`
-    },
-    getContentId(index) {
-      return `${this.getPanelId(index)}_content`
-    },
-    onHeaderClick(event, item) {
-      if (this.isItemDisabled(item)) {
-        event.preventDefault()
 
-        return
-      }
+    changeExpandedKeys({ item, expanded: !active })
+    emit(eventName, { originalEvent: event, item })
+  }
+}
 
-      if (item.command) {
-        item.command({ originalEvent: event, item })
-      }
+function changeExpandedKeys({ item, expanded = false }: any) {
+  if (props.expandedKeys) {
+    const _keys = { ...props.expandedKeys }
 
-      this.changeActiveItem(event, item)
-      focus(event.currentTarget)
-    },
-    onHeaderKeyDown(event, item) {
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onHeaderArrowDownKey(event)
-          break
+    if (expanded)
+      _keys[item.key] = true
+    else delete _keys[item.key]
 
-        case 'ArrowUp':
-          this.onHeaderArrowUpKey(event)
-          break
+    emit('update:expandedKeys', _keys)
+  }
+}
 
-        case 'Home':
-          this.onHeaderHomeKey(event)
-          break
+function changeFocusedHeader(event: any, element: any) {
+  element && focus(element)
+}
 
-        case 'End':
-          this.onHeaderEndKey(event)
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-        case 'Space':
-          this.onHeaderEnterKey(event, item)
-          break
-
-        default:
-          break
-      }
-    },
-    onHeaderArrowDownKey(event) {
-      const rootList = getAttribute(event.currentTarget, 'data-p-active') === true
-        ? findSingle(event.currentTarget.nextElementSibling, '[data-pc-section="rootlist"]')
-        : null
-
-      rootList
-        ? focus(rootList)
-        : this.updateFocusedHeader({ originalEvent: event, focusOnNext: true })
-      event.preventDefault()
-    },
-    onHeaderArrowUpKey(event) {
-      const prevHeader = this.findPrevHeader(event.currentTarget.parentElement) || this.findLastHeader()
-      const rootList = getAttribute(prevHeader, 'data-p-active') === true
-        ? findSingle(prevHeader.nextElementSibling, '[data-pc-section="rootlist"]')
-        : null
-
-      rootList
-        ? focus(rootList)
-        : this.updateFocusedHeader({ originalEvent: event, focusOnNext: false })
-      event.preventDefault()
-    },
-    onHeaderHomeKey(event) {
-      this.changeFocusedHeader(event, this.findFirstHeader())
-      event.preventDefault()
-    },
-    onHeaderEndKey(event) {
-      this.changeFocusedHeader(event, this.findLastHeader())
-      event.preventDefault()
-    },
-    onHeaderEnterKey(event, item) {
-      const headerAction = findSingle(event.currentTarget, '[data-pc-section="headerlink"]')
-
-      headerAction
-        ? headerAction.click()
-        : this.onHeaderClick(event, item)
-      event.preventDefault()
-    },
-    findNextHeader(panelElement, selfCheck = false) {
-      const nextPanelElement = selfCheck ? panelElement : panelElement.nextElementSibling
-      const headerElement = findSingle(nextPanelElement, '[data-pc-section="header"]')
-
-      return headerElement
-        ? (getAttribute(headerElement, 'data-p-disabled')
-            ? this.findNextHeader(headerElement.parentElement)
-            : headerElement)
-        : null
-    },
-    findPrevHeader(panelElement, selfCheck = false) {
-      const prevPanelElement = selfCheck ? panelElement : panelElement.previousElementSibling
-      const headerElement = findSingle(prevPanelElement, '[data-pc-section="header"]')
-
-      return headerElement
-        ? (getAttribute(headerElement, 'data-p-disabled')
-            ? this.findPrevHeader(headerElement.parentElement)
-            : headerElement)
-        : null
-    },
-    findFirstHeader() {
-      return this.findNextHeader(this.$el.firstElementChild, true)
-    },
-    findLastHeader() {
-      return this.findPrevHeader(this.$el.lastElementChild, true)
-    },
-    updateFocusedHeader(event) {
-      const { originalEvent, focusOnNext, selfCheck } = event
-      const panelElement = originalEvent.currentTarget.closest('[data-pc-section="panel"]')
-      const header = selfCheck
-        ? findSingle(panelElement, '[data-pc-section="header"]')
-        : focusOnNext
-          ? this.findNextHeader(panelElement)
-          : this.findPrevHeader(panelElement)
-
-      header
-        ? this.changeFocusedHeader(originalEvent, header)
-        : focusOnNext
-          ? this.onHeaderHomeKey(originalEvent)
-          : this.onHeaderEndKey(originalEvent)
-    },
-    changeActiveItem(event, item, selfActive = false) {
-      if (!this.isItemDisabled(item)) {
-        const active = this.isItemActive(item)
-        const eventName = !active
-          ? 'panel-open'
-          : 'panel-close'
-
-        this.activeItem = selfActive
-          ? item
-          : this.activeItem && equals(item, this.activeItem)
-            ? null
-            : item
-
-        if (this.multiple) {
-          // activeItem and activeItems should be separated because it should be only one focused root item
-          if (this.activeItems.some(subItem => equals(item, subItem))) {
-            this.activeItems = this.activeItems.filter(subItem => !equals(item, subItem))
-          }
-          else {
-            this.activeItems.push(item)
-          }
-        }
-
-        this.changeExpandedKeys({ item, expanded: !active })
-        this.$emit(eventName, { originalEvent: event, item })
-      }
-    },
-    changeExpandedKeys({ item, expanded = false }) {
-      if (this.expandedKeys) {
-        const _keys = { ...this.expandedKeys }
-
-        if (expanded)
-          _keys[item.key] = true
-        else delete _keys[item.key]
-
-        this.$emit('update:expandedKeys', _keys)
-      }
-    },
-    changeFocusedHeader(event, element) {
-      element && focus(element)
-    },
-    getMenuItemProps(item, index) {
-      return {
-        icon: mergeProps(
-          {
-            class: [
-              this.cx('headerIcon'),
-              this.getItemProp(item, 'icon'),
-            ],
-          },
-          this.getPTOptions('headerIcon', item, index),
-        ),
-        label: mergeProps(
-          {
-            class: this.cx('headerLabel'),
-          },
-          this.getPTOptions('headerLabel', item, index),
-        ),
-      }
-    },
-  },
+function getMenuItemProps(item: any, index: number) {
+  return {
+    icon: mergeProps(
+      {
+        class: [
+          base.cx('headerIcon'),
+          getItemProp(item, 'icon'),
+        ],
+      },
+      getPTOptions('headerIcon', item, index),
+    ),
+    label: mergeProps(
+      {
+        class: base.cx('headerLabel'),
+      },
+      getPTOptions('headerLabel', item, index),
+    ),
+  }
 }
 </script>
 
 <template>
-  <div :id="$id" :class="cx('root')" v-bind="ptmi('root')">
+  <div :id="$id" :class="base.cx('root')" v-bind="base.ptmi('root')">
     <template v-for="(item, index) of model" :key="getPanelKey(index)">
-      <div v-if="isItemVisible(item)" :style="getItemProp(item, 'style')" :class="[cx('panel'), getItemProp(item, 'class')]" v-bind="ptm('panel')">
+      <div v-if="isItemVisible(item)" :style="getItemProp(item, 'style')" :class="[base.cx('panel'), getItemProp(item, 'class')]" v-bind="base.ptm('panel')">
         <div
           :id="getHeaderId(index)"
-          :class="[cx('header', { item }), getItemProp(item, 'headerClass')]"
+          :class="[base.cx('header', { item }), getItemProp(item, 'headerClass')]"
           :tabindex="isItemDisabled(item) ? -1 : tabindex"
           role="button"
           :aria-label="getItemLabel(item)"
@@ -276,24 +335,24 @@ export default {
           @click="onHeaderClick($event, item)"
           @keydown="onHeaderKeyDown($event, item)"
         >
-          <div :class="cx('headerContent')" v-bind="getPTOptions('headerContent', item, index)">
+          <div :class="base.cx('headerContent')" v-bind="getPTOptions('headerContent', item, index)">
             <template v-if="!$slots.item">
-              <a :href="getItemProp(item, 'url')" :class="cx('headerLink')" :tabindex="-1" v-bind="getPTOptions('headerLink', item, index)">
+              <a :href="getItemProp(item, 'url')" :class="base.cx('headerLink')" :tabindex="-1" v-bind="getPTOptions('headerLink', item, index)">
                 <slot v-if="getItemProp(item, 'items')" name="submenuicon" :active="isItemActive(item)">
-                  <component :is="isItemActive(item) ? 'ChevronDownIcon' : 'ChevronRightIcon'" :class="cx('submenuIcon')" v-bind="getPTOptions('submenuIcon', item, index)" />
+                  <component :is="isItemActive(item) ? ChevronDownIcon : ChevronRightIcon" :class="base.cx('submenuIcon')" v-bind="getPTOptions('submenuIcon', item, index)" />
                 </slot>
-                <component :is="$slots.headericon" v-if="$slots.headericon" :item="item" :class="[cx('headerIcon'), getItemProp(item, 'icon')]" />
-                <span v-else-if="getItemProp(item, 'icon')" :class="[cx('headerIcon'), getItemProp(item, 'icon')]" v-bind="getPTOptions('headerIcon', item, index)" />
-                <span :class="cx('headerLabel')" v-bind="getPTOptions('headerLabel', item, index)">{{ getItemLabel(item) }}</span>
+                <component :is="$slots.headericon" v-if="$slots.headericon" :item="item" :class="[base.cx('headerIcon'), getItemProp(item, 'icon')]" />
+                <span v-else-if="getItemProp(item, 'icon')" :class="[base.cx('headerIcon'), getItemProp(item, 'icon')]" v-bind="getPTOptions('headerIcon', item, index)" />
+                <span :class="base.cx('headerLabel')" v-bind="getPTOptions('headerLabel', item, index)">{{ getItemLabel(item) }}</span>
               </a>
             </template>
             <component :is="$slots.item" v-else :item="item" :root="true" :active="isItemActive(item)" :has-submenu="isItemGroup(item)" :label="getItemLabel(item)" :props="getMenuItemProps(item, index)" />
           </div>
         </div>
-        <transition name="p-collapsible" v-bind="ptm('transition')">
-          <div v-show="isItemActive(item)" :id="getContentId(index)" :class="cx('contentContainer')" role="region" :aria-labelledby="getHeaderId(index)" v-bind="ptm('contentContainer')">
-            <div :class="cx('contentWrapper')" v-bind="ptm('contentWrapper')">
-              <div v-if="getItemProp(item, 'items')" :class="cx('content')" v-bind="ptm('content')">
+        <transition name="p-collapsible" v-bind="base.ptm('transition')">
+          <div v-show="isItemActive(item)" :id="getContentId(index)" :class="base.cx('contentContainer')" role="region" :aria-labelledby="getHeaderId(index)" v-bind="base.ptm('contentContainer')">
+            <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper')">
+              <div v-if="getItemProp(item, 'items')" :class="base.cx('content')" v-bind="base.ptm('content')">
                 <PanelMenuList
                   :panel-id="getPanelId(index)"
                   :items="getItemProp(item, 'items')"
