@@ -275,7 +275,13 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     $attrs: attrs,
     $data: options.state ?? {},
     $slots: instance.slots,
-    $refs: instance.refs,
+    // NB: a getter, not a captured value — `setRef` REPLACES `instance.refs`
+    // (EMPTY_OBJ → {}) on first template-ref set, which happens AFTER the
+    // facade is created during setup(). Capturing `instance.refs` here would
+    // hand consumers the stale empty object (MultiSelect spec's
+    // `wrapper.vm.$refs.container` regression). Mirrors the public-instance
+    // proxy's dynamic `$refs` read.
+    get $refs() { return instance.refs },
     uid,
     $attrSelector,
     ptm,
