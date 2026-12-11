@@ -1,340 +1,384 @@
-<script>
+<script setup lang="ts">
 import { $dt } from '@primeuix/styled'
-import { absolutePosition, addClass, focus, getOffset, isTouchDevice } from '@primeuix/utils/dom'
+import { absolutePosition, addClass, focus as focusElement, getOffset, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
 import Button from 'primevue/button'
 import ConfirmationEventBus from 'primevue/confirmationeventbus'
-import FocusTrap from 'primevue/focustrap'
+import ConfirmPopupStyle from 'primevue/confirmpopup/style'
+import vFocustrap from 'primevue/focustrap'
 import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
-import BaseConfirmPopup from './BaseConfirmPopup.vue'
+import { computed, onBeforeUnmount, onMounted, provide, reactive, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'ConfirmPopup',
-  components: {
-    Button,
-    Portal,
-  },
-  directives: {
-    focustrap: FocusTrap,
-  },
-  extends: BaseConfirmPopup,
   inheritAttrs: false,
-  data() {
-    return {
-      visible: false,
-      confirmation: null,
-      autoFocusAccept: null,
-      autoFocusReject: null,
-      target: null,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseConfirmPopup.vue props (verbatim — <script setup> has no props inheritance)
+  group: String,
+})
+
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` (ConfirmPopup.d.ts declares ConfirmPopupState
+// { visible, confirmation }); autoFocusAccept/autoFocusReject are
+// internal-only (not in ConfirmPopupState) and stay top-level refs.
+const visible = ref(false)
+const confirmation = ref<any>(null)
+const autoFocusAccept = ref<any>(null)
+const autoFocusReject = ref<any>(null)
+const state = reactive({ visible, confirmation })
+
+// ConfirmPopupStyle is a pure class map (no instance reads) — no styleExposed.
+const base = useBaseComponent(props, { style: ConfirmPopupStyle, state })
+
+// Provide topology mirrors BaseConfirmPopup's provide() ($pcConfirmPopup/
+// $parentInstance: this) via the hostInstance facade.
+provide('$pcConfirmPopup', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// The original's mutable instance fields (root-level options + data()'s
+// reactive `target`) → closure lets. `target` was reactive data in the
+// original but is only ever read from JS (never the template), so a closure
+// let is behavior-identical (Popover 6a precedent for the mutable custom
+// options). `container` is set through the containerRef template ref.
+let target: any = null
+let outsideClickListener: any = null
+let scrollHandler: any = null
+let resizeListener: any = null
+let container: any = null
+let confirmListener: any = null
+let closeListener: any = null
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- message (kept for API parity; the original's template reads confirmation.message directly)
+const message = computed(() => {
+  return confirmation.value ? confirmation.value.message : null
+})
+
+const acceptLabel = computed(() => {
+  if (confirmation.value) {
+    // Local renamed from the original's `confirmation` — in `<script setup>`
+    // a same-named local TDZ-shadows the outer ref on the right-hand side.
+    const confirmationOptions = confirmation.value
+
+    return confirmationOptions.acceptLabel || confirmationOptions.acceptProps?.label || base.hostInstance.$primevue.config.locale.accept
+  }
+
+  return base.hostInstance.$primevue.config.locale.accept
+})
+
+const rejectLabel = computed(() => {
+  if (confirmation.value) {
+    const confirmationOptions = confirmation.value
+
+    return confirmationOptions.rejectLabel || confirmationOptions.rejectProps?.label || base.hostInstance.$primevue.config.locale.reject
+  }
+
+  return base.hostInstance.$primevue.config.locale.reject
+})
+
+// The dead false-branch ternary is preserved verbatim (byte-fidelity bar).
+const acceptIcon = computed(() => {
+  return confirmation.value
+    ? confirmation.value.acceptIcon
+    : confirmation.value?.acceptProps ? confirmation.value.acceptProps.icon : null
+})
+
+const rejectIcon = computed(() => {
+  return confirmation.value
+    ? confirmation.value.rejectIcon
+    : confirmation.value?.rejectProps ? confirmation.value.rejectProps.icon : null
+})
+
+onMounted(() => {
+  confirmListener = (options: any) => {
+    if (!options) {
+      return
     }
-  },
-  target: null,
-  outsideClickListener: null,
-  scrollHandler: null,
-  resizeListener: null,
-  container: null,
-  confirmListener: null,
-  closeListener: null,
-  computed: {
-    message() {
-      return this.confirmation ? this.confirmation.message : null
-    },
-    acceptLabel() {
-      if (this.confirmation) {
-        const confirmation = this.confirmation
 
-        return confirmation.acceptLabel || confirmation.acceptProps?.label || this.$primevue.config.locale.accept
+    if (options.group === props.group) {
+      confirmation.value = options
+      target = options.target
+
+      if (confirmation.value.onShow) {
+        confirmation.value.onShow()
       }
 
-      return this.$primevue.config.locale.accept
-    },
-    rejectLabel() {
-      if (this.confirmation) {
-        const confirmation = this.confirmation
+      visible.value = true
+    }
+  }
 
-        return confirmation.rejectLabel || confirmation.rejectProps?.label || this.$primevue.config.locale.reject
-      }
+  closeListener = () => {
+    visible.value = false
+    confirmation.value = null
+  }
 
-      return this.$primevue.config.locale.reject
-    },
-    acceptIcon() {
-      return this.confirmation
-        ? this.confirmation.acceptIcon
-        : this.confirmation?.acceptProps ? this.confirmation.acceptProps.icon : null
-    },
-    rejectIcon() {
-      return this.confirmation
-        ? this.confirmation.rejectIcon
-        : this.confirmation?.rejectProps ? this.confirmation.rejectProps.icon : null
-    },
-  },
-  mounted() {
-    this.confirmListener = (options) => {
-      if (!options) {
-        return
-      }
+  ConfirmationEventBus.on('confirm', confirmListener)
+  ConfirmationEventBus.on('close', closeListener)
+})
 
-      if (options.group === this.group) {
-        this.confirmation = options
-        this.target = options.target
+onBeforeUnmount(() => {
+  ConfirmationEventBus.off('confirm', confirmListener)
+  ConfirmationEventBus.off('close', closeListener)
 
-        if (this.confirmation.onShow) {
-          this.confirmation.onShow()
+  unbindOutsideClickListener()
+
+  if (scrollHandler) {
+    scrollHandler.destroy()
+    scrollHandler = null
+  }
+
+  unbindResizeListener()
+
+  if (container) {
+    ZIndex.clear(container)
+    container = null
+  }
+
+  target = null
+  confirmation.value = null
+})
+
+function accept() {
+  if (confirmation.value.accept) {
+    confirmation.value.accept()
+  }
+
+  visible.value = false
+}
+
+function reject() {
+  if (confirmation.value.reject) {
+    confirmation.value.reject()
+  }
+
+  visible.value = false
+}
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- onHide (kept for API parity; the original's template never binds it either — external callers only)
+function onHide() {
+  if (confirmation.value.onHide) {
+    confirmation.value.onHide()
+  }
+
+  visible.value = false
+}
+
+function onAcceptKeydown(event: any) {
+  if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
+    accept()
+    focusElement(target)
+    event.preventDefault()
+  }
+}
+
+function onRejectKeydown(event: any) {
+  if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
+    reject()
+    focusElement(target)
+    event.preventDefault()
+  }
+}
+
+function onEnter(el: any) {
+  autoFocusAccept.value = !!(confirmation.value.defaultFocus === undefined || confirmation.value.defaultFocus === 'accept')
+  autoFocusReject.value = confirmation.value.defaultFocus === 'reject'
+
+  target = target || document.activeElement
+
+  bindOutsideClickListener()
+  bindScrollListener()
+  bindResizeListener()
+
+  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+}
+
+function onAfterEnter() {
+  focus()
+}
+
+function onLeave() {
+  autoFocusAccept.value = null
+  autoFocusReject.value = null
+
+  focusElement(target)
+  target = null
+
+  unbindOutsideClickListener()
+  unbindScrollListener()
+  unbindResizeListener()
+}
+
+function onAfterLeave(el: any) {
+  ZIndex.clear(el)
+}
+
+function alignOverlay() {
+  absolutePosition(container, target, false)
+
+  const containerOffset = getOffset(container)
+  const targetOffset = getOffset(target)
+  let arrowLeft = 0
+
+  if (containerOffset.left < targetOffset.left) {
+    arrowLeft = targetOffset.left - containerOffset.left
+  }
+
+  container.style.setProperty($dt('confirmpopup.arrow.left').name, `${arrowLeft}px`)
+
+  if (containerOffset.top < targetOffset.top) {
+    container.setAttribute('data-p-confirmpopup-flipped', 'true')
+    !base.isUnstyled.value && addClass(container, 'p-confirmpopup-flipped')
+  }
+}
+
+function bindOutsideClickListener() {
+  if (!outsideClickListener) {
+    outsideClickListener = (event: any) => {
+      if (visible.value && container && !container.contains(event.target) && !isTargetClicked(event)) {
+        if (confirmation.value.onHide) {
+          confirmation.value.onHide()
         }
 
-        this.visible = true
+        visible.value = false
+      }
+      else {
+        alignOverlay()
       }
     }
 
-    this.closeListener = () => {
-      this.visible = false
-      this.confirmation = null
+    document.addEventListener('click', outsideClickListener)
+  }
+}
+
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener)
+    outsideClickListener = null
+  }
+}
+
+function bindScrollListener() {
+  if (!scrollHandler) {
+    scrollHandler = new ConnectedOverlayScrollHandler(target, () => {
+      if (visible.value) {
+        visible.value = false
+      }
+    })
+  }
+
+  scrollHandler.bindScrollListener()
+}
+
+function unbindScrollListener() {
+  if (scrollHandler) {
+    scrollHandler.unbindScrollListener()
+  }
+}
+
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (visible.value && !isTouchDevice()) {
+        visible.value = false
+      }
     }
 
-    ConfirmationEventBus.on('confirm', this.confirmListener)
-    ConfirmationEventBus.on('close', this.closeListener)
-  },
-  beforeUnmount() {
-    ConfirmationEventBus.off('confirm', this.confirmListener)
-    ConfirmationEventBus.off('close', this.closeListener)
+    window.addEventListener('resize', resizeListener)
+  }
+}
 
-    this.unbindOutsideClickListener()
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
 
-    if (this.scrollHandler) {
-      this.scrollHandler.destroy()
-      this.scrollHandler = null
-    }
+function focus() {
+  const focusTarget = container.querySelector('[autofocus]')
 
-    this.unbindResizeListener()
+  if (focusTarget) {
+    focusTarget.focus({ preventScroll: true }) // Firefox requires preventScroll
+  }
+}
 
-    if (this.container) {
-      ZIndex.clear(this.container)
-      this.container = null
-    }
+function isTargetClicked(event: any) {
+  return target && (target === event.target || target.contains(event.target))
+}
 
-    this.target = null
-    this.confirmation = null
-  },
-  methods: {
-    accept() {
-      if (this.confirmation.accept) {
-        this.confirmation.accept()
-      }
+function containerRef(el: any) {
+  container = el
+}
 
-      this.visible = false
-    },
-    reject() {
-      if (this.confirmation.reject) {
-        this.confirmation.reject()
-      }
+function onOverlayClick(event: any) {
+  OverlayEventBus.emit('overlay-click', {
+    originalEvent: event,
+    target,
+  })
+}
 
-      this.visible = false
-    },
-    onHide() {
-      if (this.confirmation.onHide) {
-        this.confirmation.onHide()
-      }
-
-      this.visible = false
-    },
-    onAcceptKeydown(event) {
-      if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
-        this.accept()
-        focus(this.target)
-        event.preventDefault()
-      }
-    },
-    onRejectKeydown(event) {
-      if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
-        this.reject()
-        focus(this.target)
-        event.preventDefault()
-      }
-    },
-    onEnter(el) {
-      this.autoFocusAccept = !!(this.confirmation.defaultFocus === undefined || this.confirmation.defaultFocus === 'accept')
-      this.autoFocusReject = this.confirmation.defaultFocus === 'reject'
-
-      this.target = this.target || document.activeElement
-
-      this.bindOutsideClickListener()
-      this.bindScrollListener()
-      this.bindResizeListener()
-
-      ZIndex.set('overlay', el, this.$primevue.config.zIndex.overlay)
-    },
-    onAfterEnter() {
-      this.focus()
-    },
-    onLeave() {
-      this.autoFocusAccept = null
-      this.autoFocusReject = null
-
-      focus(this.target)
-      this.target = null
-
-      this.unbindOutsideClickListener()
-      this.unbindScrollListener()
-      this.unbindResizeListener()
-    },
-    onAfterLeave(el) {
-      ZIndex.clear(el)
-    },
-    alignOverlay() {
-      absolutePosition(this.container, this.target, false)
-
-      const containerOffset = getOffset(this.container)
-      const targetOffset = getOffset(this.target)
-      let arrowLeft = 0
-
-      if (containerOffset.left < targetOffset.left) {
-        arrowLeft = targetOffset.left - containerOffset.left
-      }
-
-      this.container.style.setProperty($dt('confirmpopup.arrow.left').name, `${arrowLeft}px`)
-
-      if (containerOffset.top < targetOffset.top) {
-        this.container.setAttribute('data-p-confirmpopup-flipped', 'true')
-        !this.isUnstyled && addClass(this.container, 'p-confirmpopup-flipped')
-      }
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          if (this.visible && this.container && !this.container.contains(event.target) && !this.isTargetClicked(event)) {
-            if (this.confirmation.onHide) {
-              this.confirmation.onHide()
-            }
-
-            this.visible = false
-          }
-          else {
-            this.alignOverlay()
-          }
-        }
-
-        document.addEventListener('click', this.outsideClickListener)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener)
-        this.outsideClickListener = null
-      }
-    },
-    bindScrollListener() {
-      if (!this.scrollHandler) {
-        this.scrollHandler = new ConnectedOverlayScrollHandler(this.target, () => {
-          if (this.visible) {
-            this.visible = false
-          }
-        })
-      }
-
-      this.scrollHandler.bindScrollListener()
-    },
-    unbindScrollListener() {
-      if (this.scrollHandler) {
-        this.scrollHandler.unbindScrollListener()
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.visible && !isTouchDevice()) {
-            this.visible = false
-          }
-        }
-
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-    focus() {
-      const focusTarget = this.container.querySelector('[autofocus]')
-
-      if (focusTarget) {
-        focusTarget.focus({ preventScroll: true }) // Firefox requires preventScroll
-      }
-    },
-    isTargetClicked(event) {
-      return this.target && (this.target === event.target || this.target.contains(event.target))
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    onOverlayClick(event) {
-      OverlayEventBus.emit('overlay-click', {
-        originalEvent: event,
-        target: this.target,
-      })
-    },
-    onOverlayKeydown(event) {
-      if (event.code === 'Escape') {
-        ConfirmationEventBus.emit('close', this.closeListener)
-        focus(this.target)
-      }
-    },
-  },
+function onOverlayKeydown(event: any) {
+  if (event.code === 'Escape') {
+    ConfirmationEventBus.emit('close', closeListener)
+    focusElement(target)
+  }
 }
 </script>
 
 <template>
   <Portal>
-    <transition name="p-anchored-overlay" v-bind="ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave" @after-leave="onAfterLeave">
-      <div v-if="visible" :ref="containerRef" v-focustrap role="alertdialog" :class="cx('root')" :aria-modal="visible" v-bind="ptmi('root')" @click="onOverlayClick" @keydown="onOverlayKeydown">
+    <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave" @after-leave="onAfterLeave">
+      <div v-if="visible" :ref="containerRef" v-focustrap role="alertdialog" :class="base.cx('root')" :aria-modal="visible" v-bind="base.ptmi('root')" @click="onOverlayClick" @keydown="onOverlayKeydown">
         <slot v-if="$slots.container" name="container" :message="confirmation" :accept-callback="accept" :reject-callback="reject" />
         <template v-else>
           <template v-if="!$slots.message">
-            <div :class="cx('content')" v-bind="ptm('content')">
+            <div :class="base.cx('content')" v-bind="base.ptm('content')">
               <slot name="icon">
-                <component :is="$slots.icon" v-if="$slots.icon" :class="cx('icon')" />
-                <span v-else-if="confirmation.icon" :class="[confirmation.icon, cx('icon')]" v-bind="ptm('icon')" />
+                <component :is="$slots.icon" v-if="$slots.icon" :class="base.cx('icon')" />
+                <span v-else-if="confirmation.icon" :class="[confirmation.icon, base.cx('icon')]" v-bind="base.ptm('icon')" />
               </slot>
-              <span :class="cx('message')" v-bind="ptm('message')">{{ confirmation.message }}</span>
+              <span :class="base.cx('message')" v-bind="base.ptm('message')">{{ confirmation.message }}</span>
             </div>
           </template>
           <component :is="$slots.message" v-else :message="confirmation" />
-          <div :class="cx('footer')" v-bind="ptm('footer')">
+          <div :class="base.cx('footer')" v-bind="base.ptm('footer')">
             <Button
-              :class="[cx('pcRejectButton'), confirmation.rejectClass]"
+              :class="[base.cx('pcRejectButton'), confirmation.rejectClass]"
               :autofocus="autoFocusReject"
               :unstyled="unstyled"
               :size="confirmation.rejectProps?.size || 'small'"
               :text="confirmation.rejectProps?.text || false"
               v-bind="confirmation.rejectProps"
               :label="rejectLabel"
-              :pt="ptm('pcRejectButton')"
+              :pt="base.ptm('pcRejectButton')"
               @click="reject()"
               @keydown="onRejectKeydown"
             >
               <template v-if="rejectIcon || $slots.rejecticon" #icon="iconProps">
                 <slot name="rejecticon">
-                  <span :class="[rejectIcon, iconProps.class]" v-bind="ptm('pcRejectButton').icon" data-pc-section="rejectbuttonicon" />
+                  <span :class="[rejectIcon, iconProps.class]" v-bind="base.ptm('pcRejectButton').icon" data-pc-section="rejectbuttonicon" />
                 </slot>
               </template>
             </Button>
             <Button
-              :class="[cx('pcAcceptButton'), confirmation.acceptClass]"
+              :class="[base.cx('pcAcceptButton'), confirmation.acceptClass]"
               :autofocus="autoFocusAccept"
               :unstyled="unstyled"
               :size="confirmation.acceptProps?.size || 'small'"
               v-bind="confirmation.acceptProps"
               :label="acceptLabel"
-              :pt="ptm('pcAcceptButton')"
+              :pt="base.ptm('pcAcceptButton')"
               @click="accept()"
               @keydown="onAcceptKeydown"
             >
               <template v-if="acceptIcon || $slots.accepticon" #icon="iconProps">
                 <slot name="accepticon">
-                  <span :class="[acceptIcon, iconProps.class]" v-bind="ptm('pcAcceptButton').icon" data-pc-section="acceptbuttonicon" />
+                  <span :class="[acceptIcon, iconProps.class]" v-bind="base.ptm('pcAcceptButton').icon" data-pc-section="acceptbuttonicon" />
                 </slot>
               </template>
             </Button>

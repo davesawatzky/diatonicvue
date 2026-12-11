@@ -1,138 +1,180 @@
-<script>
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import Button from 'primevue/button'
 import ConfirmationEventBus from 'primevue/confirmationeventbus'
+import ConfirmDialogStyle from 'primevue/confirmdialog/style'
 import Dialog from 'primevue/dialog'
-import BaseConfirmDialog from './BaseConfirmDialog.vue'
+import { computed, onBeforeUnmount, onMounted, provide, reactive, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'ConfirmDialog',
-  components: {
-    Dialog,
-    Button,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseConfirmDialog.vue props (verbatim — <script setup> has no props inheritance)
+  group: String,
+  breakpoints: {
+    type: Object,
+    default: null,
   },
-  extends: BaseConfirmDialog,
-  confirmListener: null,
-  closeListener: null,
-  data() {
-    return {
-      visible: false,
-      confirmation: null,
+  draggable: {
+    type: Boolean,
+    default: true,
+  },
+})
+
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` (ConfirmDialog.d.ts declares ConfirmDialogState
+// { visible, confirmation }) — the same channel that exposes `state` to
+// user PT functions.
+const visible = ref(false)
+const confirmation = ref<any>(null)
+const state = reactive({ visible, confirmation })
+
+// ConfirmDialogStyle is a pure class map (no instance reads) — no styleExposed.
+const base = useBaseComponent(props, { style: ConfirmDialogStyle, state })
+
+// Provide topology mirrors BaseConfirmDialog's provide() ($pcConfirmDialog/
+// $parentInstance: this) via the hostInstance facade.
+provide('$pcConfirmDialog', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// The original's `confirmListener`/`closeListener` instance fields → closure lets.
+let confirmListener: any = null
+let closeListener: any = null
+
+const appendTo = computed(() => {
+  return confirmation.value ? confirmation.value.appendTo : 'body'
+})
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- target (kept for API parity; the original's template never reads it either)
+const target = computed(() => {
+  return confirmation.value ? confirmation.value.target : null
+})
+
+const modal = computed(() => {
+  return confirmation.value
+    ? (confirmation.value.modal ?? true)
+    : true
+})
+
+const header = computed(() => {
+  return confirmation.value ? confirmation.value.header : null
+})
+
+const message = computed(() => {
+  return confirmation.value ? confirmation.value.message : null
+})
+
+const blockScroll = computed(() => {
+  return confirmation.value ? confirmation.value.blockScroll : true
+})
+
+const position = computed(() => {
+  return confirmation.value ? confirmation.value.position : null
+})
+
+const acceptLabel = computed(() => {
+  if (confirmation.value) {
+    // Local renamed from the original's `confirmation` — in `<script setup>`
+    // a same-named local TDZ-shadows the outer ref on the right-hand side.
+    const confirmationOptions = confirmation.value
+
+    return confirmationOptions.acceptLabel || confirmationOptions.acceptProps?.label || base.hostInstance.$primevue.config.locale.accept
+  }
+
+  return base.hostInstance.$primevue.config.locale.accept
+})
+
+const rejectLabel = computed(() => {
+  if (confirmation.value) {
+    const confirmationOptions = confirmation.value
+
+    return confirmationOptions.rejectLabel || confirmationOptions.rejectProps?.label || base.hostInstance.$primevue.config.locale.reject
+  }
+
+  return base.hostInstance.$primevue.config.locale.reject
+})
+
+// The dead false-branch ternary is preserved verbatim (byte-fidelity bar).
+const acceptIcon = computed(() => {
+  return confirmation.value
+    ? confirmation.value.acceptIcon
+    : confirmation.value?.acceptProps ? confirmation.value.acceptProps.icon : null
+})
+
+const rejectIcon = computed(() => {
+  return confirmation.value
+    ? confirmation.value.rejectIcon
+    : confirmation.value?.rejectProps ? confirmation.value.rejectProps.icon : null
+})
+
+const autoFocusAccept = computed(() => {
+  return !!(confirmation.value.defaultFocus === undefined || confirmation.value.defaultFocus === 'accept')
+})
+
+const autoFocusReject = computed(() => {
+  return confirmation.value.defaultFocus === 'reject'
+})
+
+const closeOnEscape = computed(() => {
+  return confirmation.value ? confirmation.value.closeOnEscape : true
+})
+
+onMounted(() => {
+  confirmListener = (options: any) => {
+    if (!options) {
+      return
     }
-  },
-  computed: {
-    appendTo() {
-      return this.confirmation ? this.confirmation.appendTo : 'body'
-    },
-    target() {
-      return this.confirmation ? this.confirmation.target : null
-    },
-    modal() {
-      return this.confirmation
-        ? (this.confirmation.modal ?? true)
-        : true
-    },
-    header() {
-      return this.confirmation ? this.confirmation.header : null
-    },
-    message() {
-      return this.confirmation ? this.confirmation.message : null
-    },
-    blockScroll() {
-      return this.confirmation ? this.confirmation.blockScroll : true
-    },
-    position() {
-      return this.confirmation ? this.confirmation.position : null
-    },
-    acceptLabel() {
-      if (this.confirmation) {
-        const confirmation = this.confirmation
 
-        return confirmation.acceptLabel || confirmation.acceptProps?.label || this.$primevue.config.locale.accept
+    if (options.group === props.group) {
+      confirmation.value = options
+
+      if (confirmation.value.onShow) {
+        confirmation.value.onShow()
       }
 
-      return this.$primevue.config.locale.accept
-    },
-    rejectLabel() {
-      if (this.confirmation) {
-        const confirmation = this.confirmation
-
-        return confirmation.rejectLabel || confirmation.rejectProps?.label || this.$primevue.config.locale.reject
-      }
-
-      return this.$primevue.config.locale.reject
-    },
-    acceptIcon() {
-      return this.confirmation
-        ? this.confirmation.acceptIcon
-        : this.confirmation?.acceptProps ? this.confirmation.acceptProps.icon : null
-    },
-    rejectIcon() {
-      return this.confirmation
-        ? this.confirmation.rejectIcon
-        : this.confirmation?.rejectProps ? this.confirmation.rejectProps.icon : null
-    },
-    autoFocusAccept() {
-      return !!(this.confirmation.defaultFocus === undefined || this.confirmation.defaultFocus === 'accept')
-    },
-    autoFocusReject() {
-      return this.confirmation.defaultFocus === 'reject'
-    },
-    closeOnEscape() {
-      return this.confirmation ? this.confirmation.closeOnEscape : true
-    },
-  },
-  mounted() {
-    this.confirmListener = (options) => {
-      if (!options) {
-        return
-      }
-
-      if (options.group === this.group) {
-        this.confirmation = options
-
-        if (this.confirmation.onShow) {
-          this.confirmation.onShow()
-        }
-
-        this.visible = true
-      }
+      visible.value = true
     }
+  }
 
-    this.closeListener = () => {
-      this.visible = false
-      this.confirmation = null
-    }
+  closeListener = () => {
+    visible.value = false
+    confirmation.value = null
+  }
 
-    ConfirmationEventBus.on('confirm', this.confirmListener)
-    ConfirmationEventBus.on('close', this.closeListener)
-  },
-  beforeUnmount() {
-    ConfirmationEventBus.off('confirm', this.confirmListener)
-    ConfirmationEventBus.off('close', this.closeListener)
-  },
-  methods: {
-    accept() {
-      if (this.confirmation.accept) {
-        this.confirmation.accept()
-      }
+  ConfirmationEventBus.on('confirm', confirmListener)
+  ConfirmationEventBus.on('close', closeListener)
+})
 
-      this.visible = false
-    },
-    reject() {
-      if (this.confirmation.reject) {
-        this.confirmation.reject()
-      }
+onBeforeUnmount(() => {
+  ConfirmationEventBus.off('confirm', confirmListener)
+  ConfirmationEventBus.off('close', closeListener)
+})
 
-      this.visible = false
-    },
-    onHide() {
-      if (this.confirmation.onHide) {
-        this.confirmation.onHide()
-      }
+function accept() {
+  if (confirmation.value.accept) {
+    confirmation.value.accept()
+  }
 
-      this.visible = false
-    },
-  },
+  visible.value = false
+}
+
+function reject() {
+  if (confirmation.value.reject) {
+    confirmation.value.reject()
+  }
+
+  visible.value = false
+}
+
+function onHide() {
+  if (confirmation.value.onHide) {
+    confirmation.value.onHide()
+  }
+
+  visible.value = false
 }
 </script>
 
@@ -140,7 +182,7 @@ export default {
   <Dialog
     v-model:visible="visible"
     role="alertdialog"
-    :class="cx('root')"
+    :class="base.cx('root')"
     :modal="modal"
     :header="header"
     :block-scroll="blockScroll"
@@ -159,34 +201,34 @@ export default {
     <template v-if="!$slots.container">
       <template v-if="!$slots.message">
         <slot name="icon">
-          <component :is="$slots.icon" v-if="$slots.icon" :class="cx('icon')" />
-          <span v-else-if="confirmation.icon" :class="[confirmation.icon, cx('icon')]" v-bind="ptm('icon')" />
+          <component :is="$slots.icon" v-if="$slots.icon" :class="base.cx('icon')" />
+          <span v-else-if="confirmation.icon" :class="[confirmation.icon, base.cx('icon')]" v-bind="base.ptm('icon')" />
         </slot>
-        <span :class="cx('message')" v-bind="ptm('message')">{{ message }}</span>
+        <span :class="base.cx('message')" v-bind="base.ptm('message')">{{ message }}</span>
       </template>
       <component :is="$slots.message" v-else :message="confirmation" />
     </template>
     <template v-if="!$slots.container" #footer>
       <Button
-        :class="[cx('pcRejectButton'), confirmation.rejectClass]"
+        :class="[base.cx('pcRejectButton'), confirmation.rejectClass]"
         :autofocus="autoFocusReject"
         :unstyled="unstyled"
         :text="confirmation.rejectProps?.text || false"
         v-bind="confirmation.rejectProps"
         :label="rejectLabel"
-        :pt="ptm('pcRejectButton')"
+        :pt="base.ptm('pcRejectButton')"
         @click="reject()"
       >
         <template v-if="rejectIcon || $slots.rejecticon" #icon="iconProps">
           <slot name="rejecticon">
-            <span :class="[rejectIcon, iconProps.class]" v-bind="ptm('pcRejectButton').icon" data-pc-section="rejectbuttonicon" />
+            <span :class="[rejectIcon, iconProps.class]" v-bind="base.ptm('pcRejectButton').icon" data-pc-section="rejectbuttonicon" />
           </slot>
         </template>
       </Button>
-      <Button :label="acceptLabel" :class="[cx('pcAcceptButton'), confirmation.acceptClass]" :autofocus="autoFocusAccept" :unstyled="unstyled" v-bind="confirmation.acceptProps" :pt="ptm('pcAcceptButton')" @click="accept()">
+      <Button :label="acceptLabel" :class="[base.cx('pcAcceptButton'), confirmation.acceptClass]" :autofocus="autoFocusAccept" :unstyled="unstyled" v-bind="confirmation.acceptProps" :pt="base.ptm('pcAcceptButton')" @click="accept()">
         <template v-if="acceptIcon || $slots.accepticon" #icon="iconProps">
           <slot name="accepticon">
-            <span :class="[acceptIcon, iconProps.class]" v-bind="ptm('pcAcceptButton').icon" data-pc-section="acceptbuttonicon" />
+            <span :class="[acceptIcon, iconProps.class]" v-bind="base.ptm('pcAcceptButton').icon" data-pc-section="acceptbuttonicon" />
           </slot>
         </template>
       </Button>

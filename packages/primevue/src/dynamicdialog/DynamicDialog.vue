@@ -1,67 +1,91 @@
-<script>
+<script setup lang="ts">
 import { uuid } from '@primeuix/utils'
-import Dialog from 'primevue/dialog'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import DDialog from 'primevue/dialog'
+import DynamicDialogStyle from 'primevue/dynamicdialog/style'
 import DynamicDialogEventBus from 'primevue/dynamicdialogeventbus'
-import BaseDynamicDialog from './BaseDynamicDialog.vue'
+import { onBeforeUnmount, onMounted, provide, reactive } from 'vue'
 
-export default {
+defineOptions({
   name: 'DynamicDialog',
-  components: {
-    DDialog: Dialog,
-  },
-  extends: BaseDynamicDialog,
   inheritAttrs: false,
-  data() {
-    return {
-      instanceMap: {},
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+})
+
+// Mirrors the original's `data()` state (instanceMap — the original's $data
+// surface; DynamicDialog.d.ts declares no DynamicDialogState, mirrored for
+// parity). reactive() tracks the add/delete mutations the bus listeners do.
+const instanceMap = reactive<Record<string, any>>({})
+const state = reactive({ instanceMap })
+
+// DynamicDialogStyle declares no classes and no instance reads — no styleExposed.
+const base = useBaseComponent(props, { style: DynamicDialogStyle, state })
+
+// Provide topology mirrors BaseDynamicDialog's provide() ($pcDynamicDialog/
+// $parentInstance: this) via the hostInstance facade.
+provide('$pcDynamicDialog', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// The original's `openListener`/`closeListener`/`currentInstance` instance
+// fields → closure lets.
+let openListener: any = null
+let closeListener: any = null
+let currentInstance: any = null
+
+onMounted(() => {
+  openListener = ({ instance }: any) => {
+    const key = `${uuid()}_dynamic_dialog`
+
+    instance.visible = true
+    instance.key = key
+    instanceMap[key] = instance
+  }
+
+  closeListener = ({ instance, params }: any) => {
+    const key = instance.key
+    // The original shadows `currentInstance` with a local const here
+    // (`const currentInstance = this.instanceMap[key]`) before assigning
+    // `this.currentInstance` — a non-shadowing local preserves the logic.
+    const closedInstance = instanceMap[key]
+
+    if (closedInstance) {
+      closedInstance.visible = false
+      closedInstance.options.onClose && closedInstance.options.onClose({ data: params, type: 'config-close' })
+
+      currentInstance = closedInstance
     }
-  },
-  openListener: null,
-  closeListener: null,
-  currentInstance: null,
-  mounted() {
-    this.openListener = ({ instance }) => {
-      const key = `${uuid()}_dynamic_dialog`
+  }
 
-      instance.visible = true
-      instance.key = key
-      this.instanceMap[key] = instance
-    }
+  DynamicDialogEventBus.on('open', openListener)
+  DynamicDialogEventBus.on('close', closeListener)
+})
 
-    this.closeListener = ({ instance, params }) => {
-      const key = instance.key
-      const currentInstance = this.instanceMap[key]
+onBeforeUnmount(() => {
+  DynamicDialogEventBus.off('open', openListener)
+  DynamicDialogEventBus.off('close', closeListener)
+})
 
-      if (currentInstance) {
-        currentInstance.visible = false
-        currentInstance.options.onClose && currentInstance.options.onClose({ data: params, type: 'config-close' })
+function onDialogHide(instance: any) {
+  if (!currentInstance && instance.options.onClose) {
+    instance.options.onClose({ type: 'dialog-close' })
+  }
+}
 
-        this.currentInstance = currentInstance
-      }
-    }
+function onDialogAfterHide(instance: any) {
+  // The original's `this.currentInstance && delete this.currentInstance` is a
+  // no-op quirk on an instance field (delete + immediate reassign to null) —
+  // assigning null to the closure let is behavior-identical.
+  currentInstance = null
+  delete instanceMap[instance.key]
+}
 
-    DynamicDialogEventBus.on('open', this.openListener)
-    DynamicDialogEventBus.on('close', this.closeListener)
-  },
-  beforeUnmount() {
-    DynamicDialogEventBus.off('open', this.openListener)
-    DynamicDialogEventBus.off('close', this.closeListener)
-  },
-  methods: {
-    onDialogHide(instance) {
-      !this.currentInstance && instance.options.onClose && instance.options.onClose({ type: 'dialog-close' })
-    },
-    onDialogAfterHide(instance) {
-      this.currentInstance && delete this.currentInstance
-      this.currentInstance = null
-      delete this.instanceMap[instance.key]
-    },
-    getTemplateItems(template) {
-      return Array.isArray(template)
-        ? template
-        : [template]
-    },
-  },
+function getTemplateItems(template: any) {
+  return Array.isArray(template)
+    ? template
+    : [template]
 }
 </script>
 
