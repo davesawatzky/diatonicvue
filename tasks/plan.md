@@ -1,0 +1,89 @@
+# Implementation Plan: PrimeVue Monorepo Modernization
+
+Source spec: user request (2026-12-11) — refactor entire codebase, update all dependencies to latest, replace Prettier with antfu's ESLint config, update Vue to latest, convert everything to the Composition API.
+
+## Overview
+
+Modernize the PrimeVue monorepo (v4.5.5) in three verified phases:
+
+1. **Tooling** — remove Prettier, adopt `@antfu/eslint-config` (antfu defaults: single quotes, no semicolons, 2-space indent, sorted imports), reformat the repo.
+2. **Dependencies** — update everything to latest: Vue 3.5.47, Nuxt 4.7.1, Vite 8.4.2, pnpm 12.29.0, Vitest 5.x, TypeScript 7 (compatibility permitting), Tailwind 4, zod 4.6.7, chart.js 4, etc. Fix all breakages; make `pnpm audit` pass (baseline currently fails on a zod advisory).
+3. **Composition API** — convert ~1,730 Options API `.vue` files: library core first (BaseComponent backbone → composables), then the 279 component-library files, then icons/forms packages, then the showcase/volt apps. Verified per slice against the existing vitest specs.
+
+User decisions (2026-12-11): core-first full scope · antfu default style · everything to latest majors (Nuxt 4, Vite 8).
+
+## Baseline (recorded before any changes)
+
+- `pnpm lint` (old config): **clean**
+- `prettier --check`: **clean**
+- `pnpm audit --prod --audit-level high`: **FAILS** — zod advisory GHSA-mrhx-c7xc-m3w5 (fixed in zod ≥4.6.6; showcase pins 3.23.8, `@primeuix/mcp` pulls zod 3.25.76 transitively)
+- `pnpm test:unit` (packages/primevue, vitest 0.29.8): **406/410 pass**. Pre-existing failures (not regressions):
+  - `DataTable.spec.js > should save local storage`
+  - `OrderList.spec.js > should change order`
+  - `PickList.spec.js > should dblclick an item from source list`
+  - `PickList.spec.js > should move item up`
+- `pnpm build:packages`: baseline captured in tasks/notes (see todo)
+
+## Architecture Decisions
+
+- **Phase order: tooling → deps → Composition API.** Each phase leaves the repo buildable/lintable/testable at baseline before the next starts. Rationale: style reformat first keeps logic diffs clean; dep fixes then land in the new style.
+- **ESLint**: `@antfu/eslint-config` v10 at repo root, antfu defaults, `vue: true`. Remove `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier`, `eslint-plugin-vue` (bundled), and the `format`/`format:check` scripts. Keep ignores for vendored `prism.js` and generated files. `.editorconfig` → 2-space indent. `.vscode` → ESLint as formatter, drop Prettier extension.
+- **Package manager**: pnpm 12.29.0 (it is a root devDependency + `packageManager` field). Delete the stale `package-lock.json` (pnpm-lock.yaml is canonical). Handle pnpm ≥10 build-script approval (`onlyBuiltDependencies`) for native deps (esbuild, sass, etc.).
+- **Nuxt 4**: run in v3-compatibility mode (no `compatibilityVersion: 4` opt-in) to bound blast radius; directory-structure migration is out of scope.
+- **Version pins only when tooling is incompatible** (e.g. TypeScript 7 vs vue-tsc/typedoc) — deviations from "latest" are reported, never silent.
+- **Composition API target architecture** (the core redesign):
+  - `BaseComponent.vue` (Options API backbone: theming, PT hooks, `cx`/`ptm`/`ptmi`, style loading, `$parentInstance` plumbing) → **composable** `useBaseComponent()` in `@primevue/core`, exported via a new `./usebase` entry.
+  - Intermediate `BaseX.vue` components (BaseButton, BaseBadge, …) → per-family composables `useBaseX()` colocated in the component folder.
+  - Leaf components → `<script setup>` with **explicit `defineProps`** (each component declares its full public prop surface incl. inherited base props — Vue has no props inheritance in `<script setup>`), `defineEmits`, `defineOptions({ inheritAttrs: false })` where used, Vue 3.5 reactive props destructure where convenient.
+  - **Public API preservation is mandatory**: methods reachable via template refs today (e.g. `DataTable.exportCSV()`, `reset()`, overlay `show()`/`hide()`) must stay reachable → `defineExpose()` the public surface. Specs verify behavior per family.
+  - `beforeCreate` PT hooks → invoked at the top of `setup()`; lifecycle hooks map 1:1 (`onMounted`, `onBeforeUnmount`, `watch(..., { immediate: true })`).
+- **Git**: work on branch `refactor/modernization`, atomic commits per verified slice, master untouched until review.
+
+## Task List
+
+### Phase 1: ESLint tooling swap
+- [ ] T1: Install `@antfu/eslint-config` + latest compatible ESLint; remove Prettier-era deps; add `vue` to root devDeps
+- [ ] T2: Rewrite `eslint.config.mjs` (antfu defaults + ignores); delete `.prettierrc.json`/`.prettierignore`; update root scripts (`build:check`, drop `format*`); update `.editorconfig` + `.vscode/*`
+- [ ] T3: Repo-wide `eslint --fix`; triage unfixable fallout rule-by-rule (adjust config only where the rule is wrong for this codebase, with justification)
+- [ ] Checkpoint 1: `pnpm lint` clean · `pnpm build:packages` green · unit tests at baseline (4 pre-existing failures only)
+
+### Phase 2: Dependencies to latest
+- [ ] T4: pnpm 12 migration (`packageManager`, devDep, `onlyBuiltDependencies` approvals; delete `package-lock.json`)
+- [ ] T5: Update `pnpm-workspace.yaml` catalog + root devDeps to latest (verify `@antfu/eslint-config` ESLint peer range first)
+- [ ] T6: Update all workspace package.json deps/devDeps to latest
+- [ ] T7: Nuxt 3→4 for showcase + volt (compat mode; fix config/module fallout; `@primevue/nuxt-module` compat)
+- [ ] T8: Fix major-bump code fallout: chart.js 3→4 demo APIs, zod 3→4 form demos, Tailwind 3→4 (showcase), Vitest 0.29→5 infra, typedoc, jsdom, etc.
+- [ ] T9: Security: `pnpm audit --prod` passes (zod advisory resolved or documented override)
+- [ ] Checkpoint 2: clean install · `pnpm build` fully green (incl. security:check) · tests ≥ baseline
+
+### Phase 3: Composition API — core backbone
+- [ ] T10: Design note + `useBaseComponent()` composable (convert `BaseComponent.vue`), keep old file working until callers migrate
+- [ ] T11: Convert `BaseInput.vue`, `BaseEditableHolder.vue`
+- [ ] T12: Pilot families: Divider, Badge, Button (+`useBaseButton`), Panel — specs green
+- [ ] Checkpoint 3: pilot specs + full unit suite green · build green · public API spot-check (template-ref methods)
+
+### Phase 4: Composition API — component library (279 files, ~90 families)
+- [ ] T13+: family-by-family conversion in batches, each: `BaseX.vue` → composable, `X.vue` → `<script setup>`, `defineExpose` public methods, family specs green. Batch order: simple presentational → form inputs → navigation → overlays → data (DataTable last) → services/directives
+- [ ] Checkpoints every ~10 families: suite green + build green
+
+### Phase 5: icons (48) + forms (4) packages
+### Phase 6: apps — volt (9 files) then showcase (1,387 doc/demo files)
+### Phase 7: Final verification — full build, lint, tests, audit, volt typecheck; update docs (README/CONTRIBUTING references to Prettier)
+
+## Risks and Mitigations
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| BaseComponent redesign subtly changes theming/PT behavior | High | Keep specs green per family; spot-check rendered classes/PT output; pilot before rollout |
+| `defineExpose` misses break consumer template-ref usage | High | Inventory each Options component's public methods before conversion; spec coverage |
+| pnpm 9→12 lockfile/behavior changes break install | Med | Isolated in T4; rollback = restore lockfile + packageManager |
+| Nuxt 4 / Vite 8 breakage in apps | Med | Compat mode; apps build is a checkpoint gate |
+| TypeScript 7 incompatibility (vue-tsc/typedoc) | Med | Probe early in T5; pin latest working TS and report deviation |
+| vitest 0.29→5 changes test semantics | Med | Run suite after upgrade; the 4 pre-existing failures give a diff signal |
+| Enormous diff size (reformat + conversion) obscures review | Med | Atomic commits per slice; reformat isolated in Phase 1 commits |
+
+## Open Questions
+
+- TypeScript 7.0.2 vs vue-tsc 3.4.1 / typedoc 0.28.20 compatibility — resolve empirically in T5; pin latest working version if broken.
+- Showcase Tailwind 3→4 migration depth — if the v4 migration proves destructive for the demo app, pin `tailwindcss@3` latest and report (volt is already on v4).
+- `@primeuix/mcp` transitive zod 3.25.76 — if no release fixes it, use a pnpm `override` for the advisory or document residual risk.
