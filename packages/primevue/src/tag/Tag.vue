@@ -1,28 +1,45 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseTag from './BaseTag.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import TagStyle from 'primevue/tag/style'
+import { computed, provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'Tag',
-  extends: BaseTag,
   inheritAttrs: false,
-  computed: {
-    dataP() {
-      return cn({
-        rounded: this.rounded,
-        [this.severity]: this.severity,
-      })
-    },
-  },
-}
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // untyped/null-type props mirror BaseTag (`value: null` normalizes to `{}`)
+  value: null,
+  severity: null,
+  rounded: Boolean,
+  icon: String,
+})
+
+const base = useBaseComponent(props, {
+  style: TagStyle,
+})
+
+// Provide $pcTag and $parentInstance (mirroring BaseTag's provide topology)
+provide('$pcTag', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const dataP = computed(() => {
+  return cn({
+    rounded: props.rounded,
+    [props.severity]: props.severity,
+  })
+})
 </script>
 
 <template>
-  <span :class="cx('root')" :data-p="dataP" v-bind="ptmi('root')">
-    <component :is="$slots.icon" v-if="$slots.icon" :class="cx('icon')" v-bind="ptm('icon')" />
-    <span v-else-if="icon" :class="[cx('icon'), icon]" v-bind="ptm('icon')" />
+  <span :class="base.cx('root')" :data-p="dataP" v-bind="base.ptmi('root')">
+    <component :is="$slots.icon" v-if="$slots.icon" :class="base.cx('icon')" v-bind="base.ptm('icon')" />
+    <span v-else-if="icon" :class="[base.cx('icon'), icon]" v-bind="base.ptm('icon')" />
     <slot v-if="value != null || $slots.default">
-      <span :class="cx('label')" v-bind="ptm('label')">{{ value }}</span>
+      <span :class="base.cx('label')" v-bind="base.ptm('label')">{{ value }}</span>
     </slot>
   </span>
 </template>

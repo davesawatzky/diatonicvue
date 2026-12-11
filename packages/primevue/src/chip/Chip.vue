@@ -1,54 +1,81 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesCircleIcon from '@primevue/icons/timescircle'
-import BaseChip from './BaseChip.vue'
+import ChipStyle from 'primevue/chip/style'
+import { computed, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'Chip',
-  components: {
-    TimesCircleIcon,
-  },
-  extends: BaseChip,
   inheritAttrs: false,
-  emits: ['remove'],
-  data() {
-    return {
-      visible: true,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  label: {
+    type: [String, Number],
+    default: null,
   },
-  computed: {
-    dataP() {
-      return cn({
-        removable: this.removable,
-      })
-    },
+  icon: {
+    type: String,
+    default: null,
   },
-  methods: {
-    onKeydown(event) {
-      if (event.key === 'Enter' || event.key === 'Backspace') {
-        this.close(event)
-      }
-    },
-    close(event) {
-      this.visible = false
-      this.$emit('remove', event)
-    },
+  image: {
+    type: String,
+    default: null,
   },
+  removable: {
+    type: Boolean,
+    default: false,
+  },
+  removeIcon: {
+    type: String,
+    default: undefined,
+  },
+})
+
+const emit = defineEmits(['remove'])
+
+const base = useBaseComponent(props, {
+  style: ChipStyle,
+})
+
+// Provide $pcChip and $parentInstance (mirroring BaseChip's provide topology)
+provide('$pcChip', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const visible = ref(true)
+
+const dataP = computed(() => {
+  return cn({
+    removable: props.removable,
+  })
+})
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Enter' || event.key === 'Backspace') {
+    close(event)
+  }
+}
+
+function close(event: Event) {
+  visible.value = false
+  emit('remove', event)
 }
 </script>
 
 <template>
-  <div v-if="visible" :class="cx('root')" :aria-label="label" v-bind="ptmi('root')" :data-p="dataP">
+  <div v-if="visible" :class="base.cx('root')" :aria-label="label" v-bind="base.ptmi('root')" :data-p="dataP">
     <slot>
-      <img v-if="image" :src="image" v-bind="ptm('image')" :class="cx('image')">
-      <component :is="$slots.icon" v-else-if="$slots.icon" :class="cx('icon')" v-bind="ptm('icon')" />
-      <span v-else-if="icon" :class="[cx('icon'), icon]" v-bind="ptm('icon')" />
-      <div v-if="label !== null" :class="cx('label')" v-bind="ptm('label')">
+      <img v-if="image" :src="image" v-bind="base.ptm('image')" :class="base.cx('image')">
+      <component :is="$slots.icon" v-else-if="$slots.icon" :class="base.cx('icon')" v-bind="base.ptm('icon')" />
+      <span v-else-if="icon" :class="[base.cx('icon'), icon]" v-bind="base.ptm('icon')" />
+      <div v-if="label !== null" :class="base.cx('label')" v-bind="base.ptm('label')">
         {{ label }}
       </div>
     </slot>
     <slot v-if="removable" name="removeicon" :remove-callback="close" :keydown-callback="onKeydown">
-      <component :is="removeIcon ? 'span' : 'TimesCircleIcon'" :class="[cx('removeIcon'), removeIcon]" v-bind="ptm('removeIcon')" @click="close" @keydown="onKeydown" />
+      <component :is="removeIcon ? 'span' : TimesCircleIcon" :class="[base.cx('removeIcon'), removeIcon]" v-bind="base.ptm('removeIcon')" @click="close" @keydown="onKeydown" />
     </slot>
   </div>
 </template>

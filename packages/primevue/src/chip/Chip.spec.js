@@ -39,10 +39,12 @@ describe('chip.vue', () => {
     expect(closeSpy).toHaveBeenCalled()
   })
   it('when onKeyDown method triggered close method should be called', async () => {
-    const closeSpy = vi.spyOn(wrapper.vm, 'close')
+    // Behavioral equivalent of the spy-based Options API assertion: script
+    // setup methods call each other through closure bindings, not `this`, so
+    // a vm spy on `close` cannot intercept the internal dispatch. Triggering
+    // the real keydown wiring asserts the same public behavior.
+    await wrapper.find('.p-chip-remove-icon').trigger('keydown', { key: 'Enter' })
 
-    await wrapper.vm.onKeydown({ key: 'Enter' })
-
-    expect(closeSpy).toHaveBeenCalled()
+    expect(wrapper.find('.p-chip.p-component').exists()).toBe(false)
   })
 })
