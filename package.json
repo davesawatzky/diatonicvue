@@ -54,6 +54,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@babel/core": "^7.29.17",
+    "@babel/plugin-transform-typescript": "^7.29.17",
     "@babel/preset-env": "^7.29.17",
     "@rollup/plugin-alias": "^6.1.0",
     "@rollup/plugin-babel": "^7.2.1",

@@ -56,11 +56,12 @@ User decisions (2026-12-11): core-first full scope · antfu default style · eve
 - [ ] T9: Security: `pnpm audit --prod` passes (zod advisory resolved or documented override)
 - [ ] Checkpoint 2: clean install · `pnpm build` fully green (incl. security:check) · tests ≥ baseline
 
-### Phase 3: Composition API — core backbone
-- [ ] T10: Design note + `useBaseComponent()` composable (convert `BaseComponent.vue`), keep old file working until callers migrate
-- [ ] T11: Convert `BaseInput.vue`, `BaseEditableHolder.vue`
-- [ ] T12: Pilot families: Divider, Badge, Button (+`useBaseButton`), Panel — specs green
-- [ ] Checkpoint 3: pilot specs + full unit suite green · build green · public API spot-check (template-ref methods)
+### Phase 3: Composition API — core backbone (TypeScript throughout — see tasks/todo.md TS directive)
+- [x] T10a: TS build foundation — babel TS plugin + `.ts` support in the 5 rollup configs; core tsconfig modernization (target es2022) — DONE (records in todo.md)
+- [x] T10: Design note + `useBaseComponent()` composable (`packages/core/src/usebase/UseBaseComponent.ts` + hand-written `.d.ts` mirror), keep old file working until callers migrate — DONE 6/6 parity spec (records in todo.md)
+- [ ] T11: Convert `BaseInput.vue`, `BaseEditableHolder.vue` (script setup, `lang="ts"`)
+- [ ] T12: Pilot families: Divider, Badge, Button (+`useBaseButton`), Panel — specs green; style files ride with family conversion
+- [ ] Checkpoint 3: pilot specs + full unit suite green · build green · public API spot-check (template-ref methods) · `tsc` clean on new `.ts` sources
 
 ### Phase 4: Composition API — component library (279 files, ~90 families)
 - [ ] T13+: family-by-family conversion in batches, each: `BaseX.vue` → composable, `X.vue` → `<script setup>`, `defineExpose` public methods, family specs green. Batch order: simple presentational → form inputs → navigation → overlays → data (DataTable last) → services/directives

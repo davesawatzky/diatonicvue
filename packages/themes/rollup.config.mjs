@@ -30,10 +30,10 @@ const ALIAS_ENTRIES = [
 
 // plugins
 const BABEL_PLUGIN_OPTIONS = {
-  extensions: ['.js', '.vue'],
+  extensions: ['.js', '.vue', '.ts'],
   exclude: 'node_modules/**',
   presets: ['@babel/preset-env'],
-  plugins: [],
+  plugins: ['@babel/plugin-transform-typescript'],
   skipPreflightCheck: true,
   babelHelpers: 'runtime',
   babelrc: false,

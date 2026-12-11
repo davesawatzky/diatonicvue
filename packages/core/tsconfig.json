@@ -1,12 +1,11 @@
 {
   "compilerOptions": {
     "incremental": true,
-    "target": "es5",
+    "target": "es2022",
     "jsx": "preserve",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "baseUrl": ".",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "paths": {
       "@primevue/core/*": ["./src/*"]
     },
@@ -17,7 +16,7 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": false,
-    "skipLibCheck": false
+    "skipLibCheck": true
   },
   "include": ["**/*.ts", "src/*"],
   "exclude": ["node_modules", "dist"]

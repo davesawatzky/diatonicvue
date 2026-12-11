@@ -1,0 +1,5 @@
+{
+  "main": "./UseBaseComponent.ts",
+  "module": "./UseBaseComponent.ts",
+  "types": "./UseBaseComponent.d.ts"
+}

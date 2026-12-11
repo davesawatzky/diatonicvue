@@ -43,7 +43,7 @@ const ALIAS_ENTRIES = [
       const targetFile = files.find((file) => {
         const ext = path.extname(file)
 
-        return ['.vue', '.js'].includes(ext) && path.basename(file, ext).toLowerCase() === fName.toLowerCase()
+        return ['.vue', '.js', '.ts'].includes(ext) && path.basename(file, ext).toLowerCase() === fName.toLowerCase()
       })
 
       return targetFile
@@ -55,10 +55,10 @@ const ALIAS_ENTRIES = [
 
 // plugins
 const BABEL_PLUGIN_OPTIONS = {
-  extensions: ['.js', '.vue'],
+  extensions: ['.js', '.vue', '.ts'],
   exclude: 'node_modules/**',
   presets: ['@babel/preset-env'],
-  plugins: [],
+  plugins: ['@babel/plugin-transform-typescript'],
   skipPreflightCheck: true,
   babelHelpers: 'runtime',
   babelrc: false,
@@ -207,6 +207,8 @@ function addCore() {
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}index.js`, output: `${process.env.OUTPUT_DIR}index` })
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}config/PrimeVue.js`, output: `${process.env.OUTPUT_DIR}config/index` })
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}service/PrimeVueService.js`, output: `${process.env.OUTPUT_DIR}service/index` })
+  // @todo - Remove once every component folder is addFile-discoverable; `usebase/UseBaseComponent.ts` basename does not match its folder name
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}usebase/UseBaseComponent.ts`, output: `${process.env.OUTPUT_DIR}usebase/index` })
 }
 
 function addFile() {
@@ -214,7 +216,7 @@ function addFile() {
     .filter(dir => dir.isDirectory())
     .forEach(({ name: folderName }) => {
       fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName)).forEach((file) => {
-        const name = file.split(/(.vue)$|(.js)$/)[0].toLowerCase()
+        const name = file.split(/(.vue)$|(.js)$|(.ts)$/)[0].toLowerCase()
 
         if (name === folderName) {
           const input = `${process.env.INPUT_DIR + folderName}/${file}`
@@ -232,7 +234,7 @@ function addStyle() {
     .forEach(({ name: folderName }) => {
       try {
         fs.readdirSync(path.resolve(__dirname, `${process.env.INPUT_DIR + folderName}/style`)).forEach((file) => {
-          if (/\.js$/.test(file)) {
+          if (!file.endsWith('.d.ts') && /\.(?:js|ts)$/.test(file)) {
             const input = `${process.env.INPUT_DIR + folderName}/style/${file}`
             const output = `${process.env.OUTPUT_DIR + folderName}/style/index`
 

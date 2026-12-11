@@ -26,6 +26,7 @@
     "./config": "./src/config/PrimeVue.js",
     "./service": "./src/service/PrimeVueService.js",
     "./useattrselector": "./src/useattrselector/UseAttrSelector.js",
+    "./usebase": "./src/usebase/UseBaseComponent.ts",
     "./usestyle": "./src/usestyle/UseStyle.js",
     "./utils": "./src/utils/Utils.js"
   },
