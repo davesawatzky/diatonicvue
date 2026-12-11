@@ -40,16 +40,25 @@ describe('drawer.vue', () => {
   })
 
   it('when mask element triggered, drawer should be hide', async () => {
-    const hideSpy = vi.spyOn(wrapper.vm, 'hide')
-
+    // Behavioral equivalent of the `wrapper.vm` spy on `hide`: the mask handler
+    // dispatches hide() through closure bindings (script setup has no `this`),
+    // so a vm spy cannot intercept the internal call. Asserting the emitted
+    // payload asserts the same public behavior (Chip.spec precedent).
     await wrapper.find('.p-drawer-mask').trigger('mousedown')
 
-    expect(wrapper.emitted()['update:visible'].length).toBe(1)
-    expect(hideSpy).toHaveBeenCalled()
+    expect(wrapper.emitted()['update:visible']).toEqual([
+      [false],
+    ])
   })
 
   it('when transition trigger to onEnter, drawer should be visible', async () => {
-    const focusSpy = vi.spyOn(wrapper.vm, 'focus')
+    // Behavioral equivalent of the `wrapper.vm` spy on `focus`: onEnter calls
+    // focus() through a closure binding, so a vm spy cannot intercept the
+    // internal call. focus() lands on the close button (no [autofocus] element
+    // in the provided slots), so spying the button element's focus proves the
+    // same public behavior (Chip.spec precedent). NB: VTU mounts detached by
+    // default, so document.activeElement cannot change here.
+    const focusSpy = vi.spyOn(wrapper.find('.p-drawer-close-button').element, 'focus')
 
     await wrapper.vm.onEnter()
 
@@ -65,11 +74,19 @@ describe('drawer.vue', () => {
   })
 
   it('when transition trigger to onAfterEnter, enableDocumentSettings should be triggered', async () => {
-    const enableDocumentSettingsSpy = vi.spyOn(wrapper.vm, 'enableDocumentSettings')
-
+    // Behavioral equivalent of the `enableDocumentSettings` vm spy: onAfterEnter
+    // dispatches it through a closure binding, so a vm spy cannot intercept the
+    // internal call. With modal:false the method binds the capture-phase
+    // outside-click listener, so a document click reaching hide() proves the
+    // method ran (Chip.spec precedent).
+    await wrapper.setProps({ modal: false })
     await wrapper.vm.onAfterEnter()
 
-    expect(enableDocumentSettingsSpy).toHaveBeenCalled()
+    document.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+
+    expect(wrapper.emitted()['update:visible']).toEqual([
+      [false],
+    ])
   })
 
   it('when keydown is triggered , hide method should be triggered', async () => {
@@ -87,11 +104,20 @@ describe('drawer.vue', () => {
   })
 
   it('when component is unmount , unbindOutsideClickListenerSpy method should be triggered', async () => {
-    const unbindOutsideClickListenerSpy = vi.spyOn(wrapper.vm, 'unbindOutsideClickListener')
+    // Behavioral equivalent of the `unbindOutsideClickListener` vm spy: the
+    // beforeUnmount hook dispatches it through a closure binding, so a vm spy
+    // cannot intercept the internal call. With modal:false + onAfterEnter the
+    // capture-phase listener is bound, so spying document.removeEventListener
+    // proves the unbind ran (Chip.spec precedent). NB: `Drawer.container` is
+    // the original's options-object field (always null) — preserved verbatim
+    // on the component via defineOptions, asserted below.
+    await wrapper.setProps({ modal: false })
+    await wrapper.vm.onAfterEnter()
 
+    const removeSpy = vi.spyOn(document, 'removeEventListener')
     await wrapper.unmount()
 
-    expect(unbindOutsideClickListenerSpy).toHaveBeenCalled()
+    expect(removeSpy).toHaveBeenCalledWith('click', expect.any(Function), true)
     expect(Drawer.container).toBe(null)
   })
 

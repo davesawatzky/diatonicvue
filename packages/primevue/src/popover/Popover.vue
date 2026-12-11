@@ -196,7 +196,7 @@ function alignOverlay() {
 
   if (containerOffset.top < targetOffset.top) {
     container.setAttribute('data-p-popover-flipped', 'true')
-    !props.isUnstyled && addClass(container, 'p-popover-flipped')
+    !base.isUnstyled.value && addClass(container, 'p-popover-flipped')
   }
 }
 function onContentKeydown(event: any) {
@@ -318,7 +318,7 @@ function containerRef(el: any) {
   container = el
 }
 function createStyle() {
-  if (!styleElement && !props.isUnstyled) {
+  if (!styleElement && !base.isUnstyled.value) {
     styleElement = document.createElement('style')
     styleElement.type = 'text/css'
     setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)

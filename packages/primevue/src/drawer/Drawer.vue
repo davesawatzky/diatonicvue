@@ -1,259 +1,336 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import { addClass, focus } from '@primeuix/utils/dom'
+import { addClass, focus as focusElement } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesIcon from '@primevue/icons/times'
 import Button from 'primevue/button'
-import FocusTrap from 'primevue/focustrap'
+import DrawerStyle from 'primevue/drawer/style'
+import vFocustrap from 'primevue/focustrap'
 import Portal from 'primevue/portal'
 import { blockBodyScroll, unblockBodyScroll } from 'primevue/utils'
-import BaseDrawer from './BaseDrawer.vue'
+import { computed, onBeforeUnmount, onUpdated, provide, reactive, ref, useSlots, watch } from 'vue'
 
-export default {
+// NB: `container` is the original's options-object field (always null — it was
+// never assigned through `this`); Drawer.spec asserts `Drawer.container`.
+defineOptions({
   name: 'Drawer',
-  directives: {
-    focustrap: FocusTrap,
-  },
-  components: {
-    Button,
-    Portal,
-    TimesIcon,
-  },
-  extends: BaseDrawer,
   inheritAttrs: false,
-  emits: [
-    'update:visible',
-    'show',
-    'after-show',
-    'hide',
-    'after-hide',
-    'before-hide',
-  ],
-  data() {
-    return {
-      containerVisible: this.visible,
-    }
-  },
   container: null,
-  mask: null,
-  content: null,
-  headerContainer: null,
-  footerContainer: null,
-  closeButton: null,
-  outsideClickListener: null,
-  documentKeydownListener: null,
-  computed: {
-    fullScreen() {
-      return this.position === 'full'
-    },
-    closeAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.close : undefined
-    },
-    dataP() {
-      return cn({
-        'full-screen': this.position === 'full',
-        [this.position]: this.position,
-        'open': this.containerVisible,
-        'modal': this.modal,
-      })
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseDrawer.vue props (verbatim — <script setup> has no props inheritance)
+  visible: {
+    type: Boolean,
+    default: false,
+  },
+  position: {
+    type: String,
+    default: 'left',
+  },
+  header: {
+    type: null,
+    default: null,
+  },
+  baseZIndex: {
+    type: Number,
+    default: 0,
+  },
+  autoZIndex: {
+    type: Boolean,
+    default: true,
+  },
+  dismissable: {
+    type: Boolean,
+    default: true,
+  },
+  showCloseIcon: {
+    type: Boolean,
+    default: true,
+  },
+  closeButtonProps: {
+    type: Object,
+    default: () => {
+      return {
+        severity: 'secondary',
+        text: true,
+        rounded: true,
+      }
     },
   },
-  watch: {
-    dismissable(newValue) {
-      if (newValue && !this.modal) {
-        this.bindOutsideClickListener()
-      }
-      else {
-        this.unbindOutsideClickListener()
-      }
-    },
+  closeIcon: {
+    type: String,
+    default: undefined,
   },
-  updated() {
-    if (this.visible) {
-      this.containerVisible = this.visible
-    }
+  modal: {
+    type: Boolean,
+    default: true,
   },
-  beforeUnmount() {
-    this.disableDocumentSettings()
-
-    if (this.mask && this.autoZIndex) {
-      ZIndex.clear(this.mask)
-    }
-
-    this.container = null
-    this.mask = null
+  blockScroll: {
+    type: Boolean,
+    default: false,
   },
-  methods: {
-    hide() {
-      this.$emit('update:visible', false)
-    },
-    onEnter() {
-      this.$emit('show')
-      this.focus()
-      this.bindDocumentKeyDownListener()
+  closeOnEscape: {
+    type: Boolean,
+    default: true,
+  },
+})
 
-      if (this.autoZIndex) {
-        ZIndex.set('modal', this.mask, this.baseZIndex || this.$primevue.config.zIndex.modal)
-      }
-    },
-    onAfterEnter() {
-      this.enableDocumentSettings()
-      this.$emit('after-show')
-    },
-    onBeforeLeave() {
-      if (this.modal) {
-        !this.isUnstyled && addClass(this.mask, 'p-overlay-mask-leave-active')
-      }
+const emit = defineEmits([
+  'update:visible',
+  'show',
+  'after-show',
+  'hide',
+  'after-hide',
+  'before-hide',
+])
 
-      this.$emit('before-hide')
-    },
-    onLeave() {
-      this.$emit('hide')
-    },
-    onAfterLeave() {
-      if (this.autoZIndex) {
-        ZIndex.clear(this.mask)
-      }
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` (Drawer.d.ts declares DrawerState { containerVisible }) —
+// the same channel that exposes `state` to user PT functions.
+const containerVisible = ref(props.visible)
+const state = reactive({ containerVisible })
 
-      this.unbindDocumentKeyDownListener()
-      this.containerVisible = false
-      this.disableDocumentSettings()
-      this.$emit('after-hide')
-    },
-    onMaskClick(event) {
-      if (this.dismissable && this.modal && this.mask === event.target) {
-        this.hide()
-      }
-    },
-    focus() {
-      const findFocusableElement = (container) => {
-        return container && container.querySelector('[autofocus]')
-      }
+// DrawerStyle reads `instance.containerVisible` and `instance.fullScreen`
+// (class maps) — exposed members are unref'd through the facade.
+const fullScreen = computed(() => props.position === 'full')
+const styleExposed = { containerVisible, fullScreen }
 
-      let focusTarget = this.$slots.header && findFocusableElement(this.headerContainer)
+const base = useBaseComponent(props, { style: DrawerStyle, state, exposed: styleExposed })
+
+// Provide $pcDrawer and $parentInstance (mirroring BaseDrawer's provide topology)
+provide('$pcDrawer', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const slots = useSlots()
+
+// The original's mutable custom options (non-reactive, per-instance) → closure
+// lets. NB: the `focus` util import is renamed `focusElement` so the public
+// `focus()` method does not shadow it (the original resolved the bare `focus`
+// call to the import, the method to `this`).
+let container: any = null
+let mask: any = null
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only in the original too (content stored via contentRef, never read); kept for structural parity
+let content: any = null
+let headerContainer: any = null
+let footerContainer: any = null
+let closeButton: any = null
+let outsideClickListener: any = null
+let documentKeydownListener: any = null
+
+// String `:is` names do not resolve script-setup bindings (resolveDynamicComponent
+// checks the `components` option / global registry only), so the close icon
+// returns the component object instead — identical DOM output.
+const closeAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined
+})
+const dataP = computed(() => {
+  return cn({
+    'full-screen': props.position === 'full',
+    [props.position]: props.position,
+    'open': containerVisible.value,
+    'modal': props.modal,
+  })
+})
+
+// NB: NON-immediate — mirrors the original's `watch: { dismissable }`. The
+// initial outside-click binding happens via enableDocumentSettings (onAfterEnter).
+watch(() => props.dismissable, (newValue) => {
+  if (newValue && !props.modal) {
+    bindOutsideClickListener()
+  }
+  else {
+    unbindOutsideClickListener()
+  }
+})
+
+onUpdated(() => {
+  if (props.visible) {
+    containerVisible.value = props.visible
+  }
+})
+
+onBeforeUnmount(() => {
+  disableDocumentSettings()
+
+  if (mask && props.autoZIndex) {
+    ZIndex.clear(mask)
+  }
+
+  container = null
+  mask = null
+})
+
+function hide() {
+  emit('update:visible', false)
+}
+function onEnter() {
+  emit('show')
+  focus()
+  bindDocumentKeyDownListener()
+
+  if (props.autoZIndex) {
+    ZIndex.set('modal', mask, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+  }
+}
+function onAfterEnter() {
+  enableDocumentSettings()
+  emit('after-show')
+}
+function onBeforeLeave() {
+  if (props.modal) {
+    !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+  }
+
+  emit('before-hide')
+}
+function onLeave() {
+  emit('hide')
+}
+function onAfterLeave() {
+  if (props.autoZIndex) {
+    ZIndex.clear(mask)
+  }
+
+  unbindDocumentKeyDownListener()
+  containerVisible.value = false
+  disableDocumentSettings()
+  emit('after-hide')
+}
+function onMaskClick(event: any) {
+  if (props.dismissable && props.modal && mask === event.target) {
+    hide()
+  }
+}
+function focus() {
+  const findFocusableElement = (el: any) => {
+    return el && el.querySelector('[autofocus]')
+  }
+
+  let focusTarget = slots.header && findFocusableElement(headerContainer)
+
+  if (!focusTarget) {
+    focusTarget = slots.default && findFocusableElement(container)
+
+    if (!focusTarget) {
+      focusTarget = slots.footer && findFocusableElement(footerContainer)
 
       if (!focusTarget) {
-        focusTarget = this.$slots.default && findFocusableElement(this.container)
+        focusTarget = closeButton
+      }
+    }
+  }
 
-        if (!focusTarget) {
-          focusTarget = this.$slots.footer && findFocusableElement(this.footerContainer)
+  focusTarget && focusElement(focusTarget)
+}
+function enableDocumentSettings() {
+  if (props.dismissable && !props.modal) {
+    bindOutsideClickListener()
+  }
 
-          if (!focusTarget) {
-            focusTarget = this.closeButton
-          }
-        }
-      }
+  if (props.blockScroll) {
+    blockBodyScroll()
+  }
+}
+function disableDocumentSettings() {
+  unbindOutsideClickListener()
 
-      focusTarget && focus(focusTarget)
-    },
-    enableDocumentSettings() {
-      if (this.dismissable && !this.modal) {
-        this.bindOutsideClickListener()
+  if (props.blockScroll) {
+    unblockBodyScroll()
+  }
+}
+function onKeydown(event: any) {
+  if (event.code === 'Escape' && props.closeOnEscape) {
+    hide()
+  }
+}
+function containerRef(el: any) {
+  container = el
+}
+function maskRef(el: any) {
+  mask = el
+}
+function contentRef(el: any) {
+  content = el
+}
+function headerContainerRef(el: any) {
+  headerContainer = el
+}
+function footerContainerRef(el: any) {
+  footerContainer = el
+}
+function closeButtonRef(el: any) {
+  closeButton = el ? el.$el : undefined
+}
+function bindDocumentKeyDownListener() {
+  if (!documentKeydownListener) {
+    documentKeydownListener = onKeydown
+    document.addEventListener('keydown', documentKeydownListener)
+  }
+}
+function unbindDocumentKeyDownListener() {
+  if (documentKeydownListener) {
+    document.removeEventListener('keydown', documentKeydownListener)
+    documentKeydownListener = null
+  }
+}
+function bindOutsideClickListener() {
+  if (!outsideClickListener) {
+    outsideClickListener = (event: any) => {
+      if (isOutsideClicked(event)) {
+        hide()
       }
+    }
 
-      if (this.blockScroll) {
-        blockBodyScroll()
-      }
-    },
-    disableDocumentSettings() {
-      this.unbindOutsideClickListener()
-
-      if (this.blockScroll) {
-        unblockBodyScroll()
-      }
-    },
-    onKeydown(event) {
-      if (event.code === 'Escape' && this.closeOnEscape) {
-        this.hide()
-      }
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    maskRef(el) {
-      this.mask = el
-    },
-    contentRef(el) {
-      this.content = el
-    },
-    headerContainerRef(el) {
-      this.headerContainer = el
-    },
-    footerContainerRef(el) {
-      this.footerContainer = el
-    },
-    closeButtonRef(el) {
-      this.closeButton = el ? el.$el : undefined
-    },
-    bindDocumentKeyDownListener() {
-      if (!this.documentKeydownListener) {
-        this.documentKeydownListener = this.onKeydown
-        document.addEventListener('keydown', this.documentKeydownListener)
-      }
-    },
-    unbindDocumentKeyDownListener() {
-      if (this.documentKeydownListener) {
-        document.removeEventListener('keydown', this.documentKeydownListener)
-        this.documentKeydownListener = null
-      }
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          if (this.isOutsideClicked(event)) {
-            this.hide()
-          }
-        }
-
-        document.addEventListener('click', this.outsideClickListener, true)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener, true)
-        this.outsideClickListener = null
-      }
-    },
-    isOutsideClicked(event) {
-      return this.container && !this.container.contains(event.target)
-    },
-  },
+    document.addEventListener('click', outsideClickListener, true)
+  }
+}
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener, true)
+    outsideClickListener = null
+  }
+}
+function isOutsideClicked(event: any) {
+  return container && !container.contains(event.target)
 }
 </script>
 
 <template>
   <Portal>
-    <div v-if="containerVisible" :ref="maskRef" :class="cx('mask')" :style="sx('mask', true, { position, modal })" :data-p="dataP" v-bind="ptm('mask')" @mousedown="onMaskClick">
-      <transition name="p-drawer" appear v-bind="ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
+    <div v-if="containerVisible" :ref="maskRef" :class="base.cx('mask')" :style="base.sx('mask', true, { position, modal })" :data-p="dataP" v-bind="base.ptm('mask')" @mousedown="onMaskClick">
+      <transition name="p-drawer" appear v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
         <div
-          v-if="visible" :ref="containerRef" v-focustrap :class="cx('root')" :style="sx('root')" :role="modal ? 'dialog' : 'complementary'" :aria-modal="modal ? true : undefined"
-          :data-p="dataP" v-bind="ptmi('root')"
+          v-if="visible" :ref="containerRef" v-focustrap :class="base.cx('root')" :style="base.sx('root')" :role="modal ? 'dialog' : 'complementary'" :aria-modal="modal ? true : undefined"
+          :data-p="dataP" v-bind="base.ptmi('root')"
         >
           <slot v-if="$slots.container" name="container" :close-callback="hide" />
           <template v-else>
-            <div :ref="headerContainerRef" :class="cx('header')" v-bind="ptm('header')">
-              <slot name="header" :class="cx('title')">
-                <div v-if="header" :class="cx('title')" v-bind="ptm('title')">
+            <div :ref="headerContainerRef" :class="base.cx('header')" v-bind="base.ptm('header')">
+              <slot name="header" :class="base.cx('title')">
+                <div v-if="header" :class="base.cx('title')" v-bind="base.ptm('title')">
                   {{ header }}
                 </div>
               </slot>
               <slot v-if="showCloseIcon" name="closebutton" :close-callback="hide">
                 <Button
-                  :ref="closeButtonRef" type="button" :class="cx('pcCloseButton')" :aria-label="closeAriaLabel" :unstyled="unstyled" v-bind="closeButtonProps" :pt="ptm('pcCloseButton')"
+                  :ref="closeButtonRef" type="button" :class="base.cx('pcCloseButton')" :aria-label="closeAriaLabel" :unstyled="unstyled" v-bind="closeButtonProps" :pt="base.ptm('pcCloseButton')"
                   data-pc-group-section="iconcontainer" @click="hide"
                 >
                   <template #icon="slotProps">
                     <slot name="closeicon">
-                      <component :is="closeIcon ? 'span' : 'TimesIcon'" :class="[closeIcon, slotProps.class]" v-bind="ptm('pcCloseButton').icon" />
+                      <component :is="closeIcon ? 'span' : TimesIcon" :class="[closeIcon, slotProps.class]" v-bind="base.ptm('pcCloseButton').icon" />
                     </slot>
                   </template>
                 </Button>
               </slot>
             </div>
-            <div :ref="contentRef" :class="cx('content')" v-bind="ptm('content')">
+            <div :ref="contentRef" :class="base.cx('content')" v-bind="base.ptm('content')">
               <slot />
             </div>
-            <div v-if="$slots.footer" :ref="footerContainerRef" :class="cx('footer')" v-bind="ptm('footer')">
+            <div v-if="$slots.footer" :ref="footerContainerRef" :class="base.cx('footer')" v-bind="base.ptm('footer')">
               <slot name="footer" />
             </div>
           </template>

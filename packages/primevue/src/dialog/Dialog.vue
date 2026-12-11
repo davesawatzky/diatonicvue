@@ -1,415 +1,553 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import { addClass, addStyle, focus, getOuterHeight, getOuterWidth, getViewport, setAttribute } from '@primeuix/utils/dom'
+import { addClass, addStyle, focus as focusElement, getOuterHeight, getOuterWidth, getViewport, setAttribute } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesIcon from '@primevue/icons/times'
 import WindowMaximizeIcon from '@primevue/icons/windowmaximize'
 import WindowMinimizeIcon from '@primevue/icons/windowminimize'
 import Button from 'primevue/button'
-import FocusTrap from 'primevue/focustrap'
+import DialogStyle from 'primevue/dialog/style'
+import vFocustrap from 'primevue/focustrap'
 import Portal from 'primevue/portal'
-import Ripple from 'primevue/ripple'
 import { blockBodyScroll, unblockBodyScroll } from 'primevue/utils'
-import { computed } from 'vue'
-import BaseDialog from './BaseDialog.vue'
+import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, useAttrs, useSlots } from 'vue'
 
-export default {
+defineOptions({
   name: 'Dialog',
-  directives: {
-    ripple: Ripple,
-    focustrap: FocusTrap,
-  },
-  components: {
-    Button,
-    Portal,
-    WindowMinimizeIcon,
-    WindowMaximizeIcon,
-    TimesIcon,
-  },
-  extends: BaseDialog,
-  provide() {
-    return {
-      dialogRef: computed(() => this._instance),
-    }
-  },
   inheritAttrs: false,
-  emits: [
-    'update:visible',
-    'show',
-    'hide',
-    'after-hide',
-    'maximize',
-    'unmaximize',
-    'dragstart',
-    'dragend',
-  ],
-  data() {
-    return {
-      containerVisible: this.visible,
-      maximized: false,
-      focusableMax: null,
-      focusableClose: null,
-      target: null,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // BaseDialog.vue props (verbatim — <script setup> has no props inheritance)
+  header: {
+    type: null,
+    default: null,
   },
-  documentKeydownListener: null,
-  container: null,
-  mask: null,
-  content: null,
-  headerContainer: null,
-  footerContainer: null,
-  maximizableButton: null,
-  closeButton: null,
-  styleElement: null,
-  dragging: null,
-  documentDragListener: null,
-  documentDragEndListener: null,
-  lastPageX: null,
-  lastPageY: null,
-  maskMouseDownTarget: null,
-  computed: {
-    maximizeIconComponent() {
-      return this.maximized
-        ? (this.minimizeIcon ? 'span' : 'WindowMinimizeIcon')
-        : this.maximizeIcon ? 'span' : 'WindowMaximizeIcon'
-    },
-    ariaLabelledById() {
-      return this.header != null || this.$attrs['aria-labelledby'] !== null
-        ? `${this.$id}_header`
-        : null
-    },
-    closeAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.close : undefined
-    },
-    dataP() {
-      return cn({
-        maximized: this.maximized,
-        modal: this.modal,
-      })
+  footer: {
+    type: null,
+    default: null,
+  },
+  visible: {
+    type: Boolean,
+    default: false,
+  },
+  modal: {
+    type: Boolean,
+    default: null,
+  },
+  contentStyle: {
+    type: null,
+    default: null,
+  },
+  contentClass: {
+    type: String,
+    default: null,
+  },
+  contentProps: {
+    type: null,
+    default: null,
+  },
+  maximizable: {
+    type: Boolean,
+    default: false,
+  },
+  dismissableMask: {
+    type: Boolean,
+    default: false,
+  },
+  closable: {
+    type: Boolean,
+    default: true,
+  },
+  closeOnEscape: {
+    type: Boolean,
+    default: true,
+  },
+  showHeader: {
+    type: Boolean,
+    default: true,
+  },
+  blockScroll: {
+    type: Boolean,
+    default: false,
+  },
+  baseZIndex: {
+    type: Number,
+    default: 0,
+  },
+  autoZIndex: {
+    type: Boolean,
+    default: true,
+  },
+  position: {
+    type: String,
+    default: 'center',
+  },
+  breakpoints: {
+    type: Object,
+    default: null,
+  },
+  draggable: {
+    type: Boolean,
+    default: true,
+  },
+  keepInViewport: {
+    type: Boolean,
+    default: true,
+  },
+  minX: {
+    type: Number,
+    default: 0,
+  },
+  minY: {
+    type: Number,
+    default: 0,
+  },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
+  },
+  closeIcon: {
+    type: String,
+    default: undefined,
+  },
+  maximizeIcon: {
+    type: String,
+    default: undefined,
+  },
+  minimizeIcon: {
+    type: String,
+    default: undefined,
+  },
+  closeButtonProps: {
+    type: Object,
+    default: () => {
+      return {
+        severity: 'secondary',
+        text: true,
+        rounded: true,
+      }
     },
   },
-  updated() {
-    if (this.visible) {
-      this.containerVisible = this.visible
-    }
+  maximizeButtonProps: {
+    type: Object,
+    default: () => {
+      return {
+        severity: 'secondary',
+        text: true,
+        rounded: true,
+      }
+    },
   },
-  beforeUnmount() {
-    this.unbindDocumentState()
-    this.unbindGlobalListeners()
-    this.destroyStyle()
+  // eslint-disable-next-line vue/prop-name-casing -- TODO(phase-3): internal prop read by Dialog.vue; renaming is breaking for BaseDialog extenders
+  _instance: null,
+})
 
-    if (this.mask && this.autoZIndex) {
-      ZIndex.clear(this.mask)
-    }
+const emit = defineEmits([
+  'update:visible',
+  'show',
+  'hide',
+  'after-hide',
+  'maximize',
+  'unmaximize',
+  'dragstart',
+  'dragend',
+])
 
-    this.container = null
-    this.mask = null
-  },
-  mounted() {
-    if (this.breakpoints) {
-      this.createStyle()
-    }
-  },
-  methods: {
-    close() {
-      this.$emit('update:visible', false)
-    },
-    onEnter() {
-      this.$emit('show')
-      this.target = document.activeElement
-      this.enableDocumentSettings()
-      this.bindGlobalListeners()
+// Mirrors the original's `data()` state. The reactive mirror backs the
+// facade's `$data` (Dialog.d.ts declares DialogState { containerVisible,
+// maximized }) — the same channel that exposes `state` to user PT functions.
+// The remaining data fields (focusableMax, focusableClose, target) are
+// internal-only (not in DialogState) and stay top-level refs.
+const containerVisible = ref(props.visible)
+const maximized = ref(false)
+const focusableMax = ref<any>(null)
+const focusableClose = ref<any>(null)
+const target = ref<any>(null)
+const state = reactive({ containerVisible, maximized })
 
-      if (this.autoZIndex) {
-        ZIndex.set('modal', this.mask, this.baseZIndex || this.$primevue.config.zIndex.modal)
-      }
-    },
-    onAfterEnter() {
-      this.focus()
-    },
-    onBeforeLeave() {
-      if (this.modal) {
-        !this.isUnstyled && addClass(this.mask, 'p-overlay-mask-leave-active')
-      }
+// DialogStyle reads `instance.maximized` (root class map) — exposed members
+// are unref'd through the facade for style/PT callbacks.
+const styleExposed = { maximized }
 
-      if (this.dragging && this.documentDragEndListener) {
-        this.documentDragEndListener()
-      }
-    },
-    onLeave() {
-      this.$emit('hide')
-      focus(this.target)
-      this.target = null
-      this.focusableClose = null
-      this.focusableMax = null
-    },
-    onAfterLeave() {
-      if (this.autoZIndex) {
-        ZIndex.clear(this.mask)
-      }
+const base = useBaseComponent(props, { style: DialogStyle, state, exposed: styleExposed })
 
-      this.containerVisible = false
-      this.unbindDocumentState()
-      this.unbindGlobalListeners()
-      this.$emit('after-hide')
-    },
-    onMaskMouseDown(event) {
-      this.maskMouseDownTarget = event.target
-    },
-    onMaskMouseUp() {
-      if (this.dismissableMask && this.modal && this.mask === this.maskMouseDownTarget) {
-        this.close()
-      }
-    },
-    focus() {
-      const findFocusableElement = (container) => {
-        return container && container.querySelector('[autofocus]')
-      }
+// Provide $pcDialog, $parentInstance and dialogRef (mirroring BaseDialog's
+// provide topology; dialogRef kept for parity — computed over the _instance prop)
+provide('$pcDialog', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+provide('dialogRef', computed(() => props._instance))
 
-      let focusTarget = this.$slots.footer && findFocusableElement(this.footerContainer)
+const attrs = useAttrs()
+const slots = useSlots()
+
+// The original's mutable custom options (non-reactive, per-instance) → closure
+// lets. NB: the `focus` util import is renamed `focusElement` so the public
+// `focus()` method does not shadow it (the original resolved the bare `focus`
+// call to the import, the method to `this`).
+let documentKeydownListener: any = null
+let container: any = null
+let mask: any = null
+let content: any = null
+let headerContainer: any = null
+let footerContainer: any = null
+let maximizableButton: any = null
+let closeButton: any = null
+let styleElement: any = null
+let dragging: any = null
+let documentDragListener: any = null
+let documentDragEndListener: any = null
+let lastPageX: any = null
+let lastPageY: any = null
+let maskMouseDownTarget: any = null
+
+// String `:is` names do not resolve script-setup bindings (resolveDynamicComponent
+// checks the `components` option / global registry only), so the icon computeds
+// return component objects instead — identical DOM output.
+const maximizeIconComponent = computed(() => {
+  return maximized.value
+    ? (props.minimizeIcon ? 'span' : WindowMinimizeIcon)
+    : props.maximizeIcon ? 'span' : WindowMaximizeIcon
+})
+const ariaLabelledById = computed(() => {
+  return props.header != null || attrs['aria-labelledby'] !== null
+    ? `${base.$id.value}_header`
+    : null
+})
+const closeAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined
+})
+const dataP = computed(() => {
+  return cn({
+    maximized: maximized.value,
+    modal: props.modal,
+  })
+})
+
+onUpdated(() => {
+  if (props.visible) {
+    containerVisible.value = props.visible
+  }
+})
+
+onBeforeUnmount(() => {
+  unbindDocumentState()
+  unbindGlobalListeners()
+  destroyStyle()
+
+  if (mask && props.autoZIndex) {
+    ZIndex.clear(mask)
+  }
+
+  container = null
+  mask = null
+})
+
+onMounted(() => {
+  if (props.breakpoints) {
+    createStyle()
+  }
+})
+
+function close() {
+  emit('update:visible', false)
+}
+function onEnter() {
+  emit('show')
+  target.value = document.activeElement
+  enableDocumentSettings()
+  bindGlobalListeners()
+
+  if (props.autoZIndex) {
+    ZIndex.set('modal', mask, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+  }
+}
+function onAfterEnter() {
+  focus()
+}
+function onBeforeLeave() {
+  if (props.modal) {
+    !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+  }
+
+  if (dragging && documentDragEndListener) {
+    documentDragEndListener()
+  }
+}
+function onLeave() {
+  emit('hide')
+  focusElement(target.value)
+  target.value = null
+  focusableClose.value = null
+  focusableMax.value = null
+}
+function onAfterLeave() {
+  if (props.autoZIndex) {
+    ZIndex.clear(mask)
+  }
+
+  containerVisible.value = false
+  unbindDocumentState()
+  unbindGlobalListeners()
+  emit('after-hide')
+}
+function onMaskMouseDown(event: any) {
+  maskMouseDownTarget = event.target
+}
+function onMaskMouseUp() {
+  if (props.dismissableMask && props.modal && mask === maskMouseDownTarget) {
+    close()
+  }
+}
+function focus() {
+  const findFocusableElement = (el: any) => {
+    return el && el.querySelector('[autofocus]')
+  }
+
+  let focusTarget = slots.footer && findFocusableElement(footerContainer)
+
+  if (!focusTarget) {
+    focusTarget = slots.header && findFocusableElement(headerContainer)
+
+    if (!focusTarget) {
+      focusTarget = slots.default && findFocusableElement(content)
 
       if (!focusTarget) {
-        focusTarget = this.$slots.header && findFocusableElement(this.headerContainer)
-
-        if (!focusTarget) {
-          focusTarget = this.$slots.default && findFocusableElement(this.content)
-
-          if (!focusTarget) {
-            if (this.maximizable) {
-              this.focusableMax = true
-              focusTarget = this.maximizableButton
-            }
-            else {
-              this.focusableClose = true
-              focusTarget = this.closeButton
-            }
-          }
+        if (props.maximizable) {
+          focusableMax.value = true
+          focusTarget = maximizableButton
+        }
+        else {
+          focusableClose.value = true
+          focusTarget = closeButton
         }
       }
+    }
+  }
 
-      if (focusTarget) {
-        focus(focusTarget, { focusVisible: true })
-      }
-    },
-    maximize(event) {
-      if (this.maximized) {
-        this.maximized = false
-        this.$emit('unmaximize', event)
-      }
-      else {
-        this.maximized = true
-        this.$emit('maximize', event)
-      }
+  if (focusTarget) {
+    focusElement(focusTarget, { focusVisible: true })
+  }
+}
+function maximize(event: any) {
+  if (maximized.value) {
+    maximized.value = false
+    emit('unmaximize', event)
+  }
+  else {
+    maximized.value = true
+    emit('maximize', event)
+  }
 
-      if (!this.modal) {
-        this.maximized
-          ? blockBodyScroll()
-          : unblockBodyScroll()
-      }
-    },
-    enableDocumentSettings() {
-      if (this.modal || (!this.modal && this.blockScroll) || (this.maximizable && this.maximized)) {
-        blockBodyScroll()
-      }
-    },
-    unbindDocumentState() {
-      if (this.modal || (!this.modal && this.blockScroll) || (this.maximizable && this.maximized)) {
-        unblockBodyScroll()
-      }
-    },
-    onKeyDown(event) {
-      if (event.code === 'Escape' && this.closeOnEscape && !event.isComposing) {
-        this.close()
-      }
-    },
-    bindDocumentKeyDownListener() {
-      if (!this.documentKeydownListener) {
-        this.documentKeydownListener = this.onKeyDown.bind(this)
-        window.document.addEventListener('keydown', this.documentKeydownListener)
-      }
-    },
-    unbindDocumentKeyDownListener() {
-      if (this.documentKeydownListener) {
-        window.document.removeEventListener('keydown', this.documentKeydownListener)
-        this.documentKeydownListener = null
-      }
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    maskRef(el) {
-      this.mask = el
-    },
-    contentRef(el) {
-      this.content = el
-    },
-    headerContainerRef(el) {
-      this.headerContainer = el
-    },
-    footerContainerRef(el) {
-      this.footerContainer = el
-    },
-    maximizableRef(el) {
-      this.maximizableButton = el ? el.$el : undefined
-    },
-    closeButtonRef(el) {
-      this.closeButton = el ? el.$el : undefined
-    },
-    createStyle() {
-      if (!this.styleElement && !this.isUnstyled) {
-        this.styleElement = document.createElement('style')
-        this.styleElement.type = 'text/css'
-        setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.head.appendChild(this.styleElement)
+  if (!props.modal) {
+    maximized.value
+      ? blockBodyScroll()
+      : unblockBodyScroll()
+  }
+}
+function enableDocumentSettings() {
+  if (props.modal || (!props.modal && props.blockScroll) || (props.maximizable && maximized.value)) {
+    blockBodyScroll()
+  }
+}
+function unbindDocumentState() {
+  if (props.modal || (!props.modal && props.blockScroll) || (props.maximizable && maximized.value)) {
+    unblockBodyScroll()
+  }
+}
+function onKeyDown(event: any) {
+  if (event.code === 'Escape' && props.closeOnEscape && !event.isComposing) {
+    close()
+  }
+}
+function bindDocumentKeyDownListener() {
+  if (!documentKeydownListener) {
+    documentKeydownListener = onKeyDown
+    window.document.addEventListener('keydown', documentKeydownListener)
+  }
+}
+function unbindDocumentKeyDownListener() {
+  if (documentKeydownListener) {
+    window.document.removeEventListener('keydown', documentKeydownListener)
+    documentKeydownListener = null
+  }
+}
+function containerRef(el: any) {
+  container = el
+}
+function maskRef(el: any) {
+  mask = el
+}
+function contentRef(el: any) {
+  content = el
+}
+function headerContainerRef(el: any) {
+  headerContainer = el
+}
+function footerContainerRef(el: any) {
+  footerContainer = el
+}
+function maximizableRef(el: any) {
+  maximizableButton = el ? el.$el : undefined
+}
+function closeButtonRef(el: any) {
+  closeButton = el ? el.$el : undefined
+}
+function createStyle() {
+  if (!styleElement && !base.isUnstyled.value) {
+    styleElement = document.createElement('style')
+    styleElement.type = 'text/css'
+    setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+    document.head.appendChild(styleElement)
 
-        let innerHTML = ''
+    let innerHTML = ''
 
-        for (const breakpoint in this.breakpoints) {
-          innerHTML += `
+    for (const breakpoint in props.breakpoints) {
+      innerHTML += `
                         @media screen and (max-width: ${breakpoint}) {
-                            .p-dialog[${this.$attrSelector}] {
-                                width: ${this.breakpoints[breakpoint]} !important;
+                            .p-dialog[${base.hostInstance.$attrSelector}] {
+                                width: ${props.breakpoints[breakpoint]} !important;
                             }
                         }
                     `
+    }
+
+    styleElement.innerHTML = innerHTML
+  }
+}
+function destroyStyle() {
+  if (styleElement) {
+    document.head.removeChild(styleElement)
+    styleElement = null
+  }
+}
+function initDrag(event: any) {
+  if (event.target.closest('div').getAttribute('data-pc-section') === 'headeractions') {
+    return
+  }
+
+  if (props.draggable) {
+    dragging = true
+    lastPageX = event.pageX
+    lastPageY = event.pageY
+
+    container.style.margin = '0'
+    document.body.setAttribute('data-p-unselectable-text', 'true')
+    !base.isUnstyled.value && addStyle(document.body, { 'user-select': 'none' })
+
+    emit('dragstart', event)
+  }
+}
+function bindGlobalListeners() {
+  if (props.draggable) {
+    bindDocumentDragListener()
+    bindDocumentDragEndListener()
+  }
+
+  if (props.closeOnEscape) {
+    bindDocumentKeyDownListener()
+  }
+}
+function unbindGlobalListeners() {
+  unbindDocumentDragListener()
+  unbindDocumentDragEndListener()
+  unbindDocumentKeyDownListener()
+}
+function bindDocumentDragListener() {
+  documentDragListener = (event: any) => {
+    if (dragging) {
+      const width = getOuterWidth(container)
+      const height = getOuterHeight(container)
+      const deltaX = event.pageX - lastPageX
+      const deltaY = event.pageY - lastPageY
+      const offset = container.getBoundingClientRect()
+      const leftPos = offset.left + deltaX
+      const topPos = offset.top + deltaY
+      const viewport = getViewport()
+      const containerComputedStyle = getComputedStyle(container)
+      const marginLeft = parseFloat(containerComputedStyle.marginLeft)
+      const marginTop = parseFloat(containerComputedStyle.marginTop)
+
+      container.style.position = 'fixed'
+
+      if (props.keepInViewport) {
+        if (leftPos >= props.minX && leftPos + width < viewport.width) {
+          lastPageX = event.pageX
+          container.style.left = `${leftPos - marginLeft}px`
         }
 
-        this.styleElement.innerHTML = innerHTML
-      }
-    },
-    destroyStyle() {
-      if (this.styleElement) {
-        document.head.removeChild(this.styleElement)
-        this.styleElement = null
-      }
-    },
-    initDrag(event) {
-      if (event.target.closest('div').getAttribute('data-pc-section') === 'headeractions') {
-        return
-      }
-
-      if (this.draggable) {
-        this.dragging = true
-        this.lastPageX = event.pageX
-        this.lastPageY = event.pageY
-
-        this.container.style.margin = '0'
-        document.body.setAttribute('data-p-unselectable-text', 'true')
-        !this.isUnstyled && addStyle(document.body, { 'user-select': 'none' })
-
-        this.$emit('dragstart', event)
-      }
-    },
-    bindGlobalListeners() {
-      if (this.draggable) {
-        this.bindDocumentDragListener()
-        this.bindDocumentDragEndListener()
-      }
-
-      if (this.closeOnEscape) {
-        this.bindDocumentKeyDownListener()
-      }
-    },
-    unbindGlobalListeners() {
-      this.unbindDocumentDragListener()
-      this.unbindDocumentDragEndListener()
-      this.unbindDocumentKeyDownListener()
-    },
-    bindDocumentDragListener() {
-      this.documentDragListener = (event) => {
-        if (this.dragging) {
-          const width = getOuterWidth(this.container)
-          const height = getOuterHeight(this.container)
-          const deltaX = event.pageX - this.lastPageX
-          const deltaY = event.pageY - this.lastPageY
-          const offset = this.container.getBoundingClientRect()
-          const leftPos = offset.left + deltaX
-          const topPos = offset.top + deltaY
-          const viewport = getViewport()
-          const containerComputedStyle = getComputedStyle(this.container)
-          const marginLeft = parseFloat(containerComputedStyle.marginLeft)
-          const marginTop = parseFloat(containerComputedStyle.marginTop)
-
-          this.container.style.position = 'fixed'
-
-          if (this.keepInViewport) {
-            if (leftPos >= this.minX && leftPos + width < viewport.width) {
-              this.lastPageX = event.pageX
-              this.container.style.left = `${leftPos - marginLeft}px`
-            }
-
-            if (topPos >= this.minY && topPos + height < viewport.height) {
-              this.lastPageY = event.pageY
-              this.container.style.top = `${topPos - marginTop}px`
-            }
-          }
-          else {
-            this.lastPageX = event.pageX
-            this.container.style.left = `${leftPos - marginLeft}px`
-            this.lastPageY = event.pageY
-            this.container.style.top = `${topPos - marginTop}px`
-          }
+        if (topPos >= props.minY && topPos + height < viewport.height) {
+          lastPageY = event.pageY
+          container.style.top = `${topPos - marginTop}px`
         }
       }
-
-      window.document.addEventListener('mousemove', this.documentDragListener)
-    },
-    unbindDocumentDragListener() {
-      if (this.documentDragListener) {
-        window.document.removeEventListener('mousemove', this.documentDragListener)
-        this.documentDragListener = null
+      else {
+        lastPageX = event.pageX
+        container.style.left = `${leftPos - marginLeft}px`
+        lastPageY = event.pageY
+        container.style.top = `${topPos - marginTop}px`
       }
-    },
-    bindDocumentDragEndListener() {
-      this.documentDragEndListener = (event) => {
-        if (this.dragging) {
-          this.dragging = false
-          document.body.removeAttribute('data-p-unselectable-text')
-          !this.isUnstyled && (document.body.style['user-select'] = '')
+    }
+  }
 
-          this.$emit('dragend', event)
-        }
-      }
+  window.document.addEventListener('mousemove', documentDragListener)
+}
+function unbindDocumentDragListener() {
+  if (documentDragListener) {
+    window.document.removeEventListener('mousemove', documentDragListener)
+    documentDragListener = null
+  }
+}
+function bindDocumentDragEndListener() {
+  documentDragEndListener = (event: any) => {
+    if (dragging) {
+      dragging = false
+      document.body.removeAttribute('data-p-unselectable-text')
+      !base.isUnstyled.value && (document.body.style['user-select'] = '')
 
-      window.document.addEventListener('mouseup', this.documentDragEndListener)
-    },
-    unbindDocumentDragEndListener() {
-      if (this.documentDragEndListener) {
-        window.document.removeEventListener('mouseup', this.documentDragEndListener)
-        this.documentDragEndListener = null
-      }
-    },
-  },
+      emit('dragend', event)
+    }
+  }
+
+  window.document.addEventListener('mouseup', documentDragEndListener)
+}
+function unbindDocumentDragEndListener() {
+  if (documentDragEndListener) {
+    window.document.removeEventListener('mouseup', documentDragEndListener)
+    documentDragEndListener = null
+  }
 }
 </script>
 
 <template>
   <Portal :append-to="appendTo">
-    <div v-if="containerVisible" :ref="maskRef" :class="cx('mask')" :style="sx('mask', true, { position, modal })" :data-p="dataP" v-bind="ptm('mask')" @mousedown="onMaskMouseDown" @mouseup="onMaskMouseUp">
-      <transition name="p-dialog" appear v-bind="ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
-        <div v-if="visible" :ref="containerRef" v-focustrap="{ disabled: !modal }" :class="cx('root')" :style="sx('root')" role="dialog" :aria-labelledby="ariaLabelledById" :aria-modal="modal" :data-p="dataP" v-bind="ptmi('root')">
+    <div v-if="containerVisible" :ref="maskRef" :class="base.cx('mask')" :style="base.sx('mask', true, { position, modal })" :data-p="dataP" v-bind="base.ptm('mask')" @mousedown="onMaskMouseDown" @mouseup="onMaskMouseUp">
+      <transition name="p-dialog" appear v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
+        <div v-if="visible" :ref="containerRef" v-focustrap="{ disabled: !modal }" :class="base.cx('root')" :style="base.sx('root')" role="dialog" :aria-labelledby="ariaLabelledById" :aria-modal="modal" :data-p="dataP" v-bind="base.ptmi('root')">
           <slot v-if="$slots.container" name="container" :close-callback="close" :maximize-callback="(event) => maximize(event)" :init-drag-callback="initDrag" />
           <template v-else>
-            <div v-if="showHeader" :ref="headerContainerRef" :class="cx('header')" v-bind="ptm('header')" @mousedown="initDrag">
-              <slot name="header" :class="cx('title')">
-                <span v-if="header" :id="ariaLabelledById" :class="cx('title')" v-bind="ptm('title')">{{ header }}</span>
+            <div v-if="showHeader" :ref="headerContainerRef" :class="base.cx('header')" v-bind="base.ptm('header')" @mousedown="initDrag">
+              <slot name="header" :class="base.cx('title')">
+                <span v-if="header" :id="ariaLabelledById" :class="base.cx('title')" v-bind="base.ptm('title')">{{ header }}</span>
               </slot>
-              <div :class="cx('headerActions')" v-bind="ptm('headerActions')">
+              <div :class="base.cx('headerActions')" v-bind="base.ptm('headerActions')">
                 <slot v-if="maximizable" name="maximizebutton" :maximized="maximized" :maximize-callback="(event) => maximize(event)">
                   <Button
                     :ref="maximizableRef"
                     :autofocus="focusableMax"
-                    :class="cx('pcMaximizeButton')"
+                    :class="base.cx('pcMaximizeButton')"
                     :tabindex="maximizable ? '0' : '-1'"
                     :unstyled="unstyled"
                     v-bind="maximizeButtonProps"
-                    :pt="ptm('pcMaximizeButton')"
+                    :pt="base.ptm('pcMaximizeButton')"
                     data-pc-group-section="headericon"
                     @click="maximize"
                   >
                     <template #icon="slotProps">
                       <slot name="maximizeicon" :maximized="maximized">
-                        <component :is="maximizeIconComponent" :class="[slotProps.class, maximized ? minimizeIcon : maximizeIcon]" v-bind="ptm('pcMaximizeButton').icon" />
+                        <component :is="maximizeIconComponent" :class="[slotProps.class, maximized ? minimizeIcon : maximizeIcon]" v-bind="base.ptm('pcMaximizeButton').icon" />
                       </slot>
                     </template>
                   </Button>
@@ -418,27 +556,27 @@ export default {
                   <Button
                     :ref="closeButtonRef"
                     :autofocus="focusableClose"
-                    :class="cx('pcCloseButton')"
+                    :class="base.cx('pcCloseButton')"
                     :aria-label="closeAriaLabel"
                     :unstyled="unstyled"
                     v-bind="closeButtonProps"
-                    :pt="ptm('pcCloseButton')"
+                    :pt="base.ptm('pcCloseButton')"
                     data-pc-group-section="headericon"
                     @click="close"
                   >
                     <template #icon="slotProps">
                       <slot name="closeicon">
-                        <component :is="closeIcon ? 'span' : 'TimesIcon'" :class="[closeIcon, slotProps.class]" v-bind="ptm('pcCloseButton').icon" />
+                        <component :is="closeIcon ? 'span' : TimesIcon" :class="[closeIcon, slotProps.class]" v-bind="base.ptm('pcCloseButton').icon" />
                       </slot>
                     </template>
                   </Button>
                 </slot>
               </div>
             </div>
-            <div :ref="contentRef" :class="[cx('content'), contentClass]" :style="contentStyle" :data-p="dataP" v-bind="{ ...contentProps, ...ptm('content') }">
+            <div :ref="contentRef" :class="[base.cx('content'), contentClass]" :style="contentStyle" :data-p="dataP" v-bind="{ ...contentProps, ...base.ptm('content') }">
               <slot />
             </div>
-            <div v-if="footer || $slots.footer" :ref="footerContainerRef" :class="cx('footer')" v-bind="ptm('footer')">
+            <div v-if="footer || $slots.footer" :ref="footerContainerRef" :class="base.cx('footer')" v-bind="base.ptm('footer')">
               <slot name="footer">
                 {{ footer }}
               </slot>
