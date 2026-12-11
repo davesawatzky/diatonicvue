@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import tailwindcss from '@tailwindcss/vite'
 
 const baseUrl = '/'
 
@@ -98,6 +99,9 @@ export default defineNuxtConfig({
       ],
       alias,
     },
+    plugins: [
+      tailwindcss(),
+    ],
   },
   nitro: {
     alias,
@@ -149,12 +153,6 @@ export default defineNuxtConfig({
           'data-manual': true,
         },
       ],
-    },
-  },
-  postcss: {
-    plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
     },
   },
   runtimeConfig: {

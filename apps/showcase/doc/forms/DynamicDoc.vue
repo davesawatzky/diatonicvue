@@ -739,5 +739,5 @@ const props = defineProps({
       <DynamicForm :fields @submit="onFormSubmit('Form 2', $event)" />
     </Fieldset>
   </div>
-  <DocSectionCode :code="code" :ext-files="extFiles" :dependencies="{ zod: '3.23.8', valibot: '0.42.1' }" />
+  <DocSectionCode :code="code" :ext-files="extFiles" :dependencies="{ zod: '4.6.7', valibot: '0.42.1' }" />
 </template>

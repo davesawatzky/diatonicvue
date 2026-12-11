@@ -12,7 +12,7 @@ export default {
       resolver: zodResolver(
         z.object({
           node: z.union([
-            z.record(z.boolean()),
+            z.record(z.string(), z.boolean()),
             z.literal(null),
           ]).refine(obj => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' }),
         }),
@@ -54,7 +54,7 @@ export default {
             },
             resolver: zodResolver(
                 z.object({
-                    node: z.union([z.record(z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
+                    node: z.union([z.record(z.string(), z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
                 })
             ),
             nodes: null,
@@ -97,7 +97,7 @@ const initialValues = ref({
 });
 const resolver = ref(zodResolver(
     z.object({
-        node: z.union([z.record(z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
+        node: z.union([z.record(z.string(), z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
     })
 ));
 
@@ -139,5 +139,5 @@ const onFormSubmit = ({ valid }) => {
       <Button type="submit" severity="secondary" label="Submit" />
     </Form>
   </div>
-  <DocSectionCode :code="code" :dependencies="{ zod: '3.23.8' }" />
+  <DocSectionCode :code="code" :dependencies="{ zod: '4.6.7' }" />
 </template>

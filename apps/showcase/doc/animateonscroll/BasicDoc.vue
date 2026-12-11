@@ -73,7 +73,7 @@ export default {
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div
-        v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 spin-in-[-45deg] slide-in-from-t-16 animate-duration-1000' }"
+        v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 [--p-enter-rotate:-45deg] slide-in-from-t-16 animate-duration-1000' }"
         class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <span class="bg-white/20 text-xl font-medium rounded-xl px-4 py-2">140K</span>
@@ -185,7 +185,7 @@ export default {
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div
-                v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 spin-in-[-45deg] slide-in-from-t-16 animate-duration-1000' }"
+                v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 [--p-enter-rotate:-45deg] slide-in-from-t-16 animate-duration-1000' }"
                 class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <span class="bg-white/20 text-xl font-medium rounded-xl px-4 py-2">140K</span>
@@ -299,7 +299,7 @@ export default {
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div
-                v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 spin-in-[-45deg] slide-in-from-t-16 animate-duration-1000' }"
+                v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 [--p-enter-rotate:-45deg] slide-in-from-t-16 animate-duration-1000' }"
                 class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <span class="bg-white/20 text-xl font-medium rounded-xl px-4 py-2">140K</span>
@@ -421,7 +421,7 @@ export default {
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
       </div>
       <div
-        v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 spin-in-[-45deg] slide-in-from-t-16 animate-duration-1000' }"
+        v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 [--p-enter-rotate:-45deg] slide-in-from-t-16 animate-duration-1000' }"
         class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
       >
         <span class="bg-white/20 text-xl font-medium rounded-xl px-4 py-2">140K</span>

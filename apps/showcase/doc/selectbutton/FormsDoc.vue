@@ -132,5 +132,5 @@ const onFormSubmit = ({ valid }) => {
       <Button type="submit" severity="secondary" label="Submit" />
     </Form>
   </div>
-  <DocSectionCode :code="code" :dependencies="{ zod: '3.23.8' }" />
+  <DocSectionCode :code="code" :dependencies="{ zod: '4.6.7' }" />
 </template>
