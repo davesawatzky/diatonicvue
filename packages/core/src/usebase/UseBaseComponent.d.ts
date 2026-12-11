@@ -32,7 +32,9 @@ export interface UseBaseComponentOptions {
    * The component's public-surface object — the same object given to
    * `defineExpose`. Read through the host instance so PT/style callbacks and
    * injected `$pcX`/`$parentInstance` consumers see component members
-   * (`hasIcon`, `$invalid`, `getOptionIndex`, ...). Refs are unwrapped on read.
+   * (`hasIcon`, `$invalid`, `getOptionIndex`, ...), and — since the whole
+   * facade is assigned to `instance.exposed` — template refs as well. Refs
+   * are unwrapped on read.
    */
   exposed?: Record<string, any>
   /**

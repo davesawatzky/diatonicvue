@@ -30,16 +30,36 @@ const props = defineProps({
 
 const emit = defineEmits(['update:collapsed', 'toggle'])
 
+// Data — declared before useBaseComponent: the `state` option below reads it
+const d_collapsed = ref(props.collapsed)
+
+// Methods — `toggle` is the component's public method, referenced by the
+// `exposed` option below, so it is declared before the call
+function toggle(event: Event) {
+  d_collapsed.value = !d_collapsed.value
+  emit('update:collapsed', d_collapsed.value)
+  emit('toggle', {
+    originalEvent: event,
+    value: d_collapsed.value,
+  })
+}
+
 const base = useBaseComponent(props, {
   style: PanelStyle,
+  // `$params.state` / `$data` for PT callbacks — mirrors the Options API
+  // `data()` object (`Panel.d.ts` documents `state.d_collapsed`)
+  state: {
+    get d_collapsed() {
+      return d_collapsed.value
+    },
+  },
+  // Public surface for template refs and PT/style/injection consumers
+  exposed: { toggle },
 })
 
 // Provide $pcPanel and $parentInstance (mirroring BasePanel's provide topology)
 provide('$pcPanel', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
-
-// Data
-const d_collapsed = ref(props.collapsed)
 
 // Watcher
 watch(() => props.collapsed, (newValue) => {
@@ -58,16 +78,6 @@ const dataP = computed(() => {
     toggleable: props.toggleable,
   })
 })
-
-// Methods
-function toggle(event: Event) {
-  d_collapsed.value = !d_collapsed.value
-  emit('update:collapsed', d_collapsed.value)
-  emit('toggle', {
-    originalEvent: event,
-    value: d_collapsed.value,
-  })
-}
 
 function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {

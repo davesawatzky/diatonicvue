@@ -57,7 +57,9 @@ export interface UseBaseComponentOptions {
    * The component's public-surface object — the same object given to
    * `defineExpose`. Read through the host instance so PT/style callbacks and
    * injected `$pcX`/`$parentInstance` consumers see component members
-   * (`hasIcon`, `$invalid`, `getOptionIndex`, ...). Refs are unwrapped on read.
+   * (`hasIcon`, `$invalid`, `getOptionIndex`, ...), and — since the whole
+   * facade is assigned to `instance.exposed` — template refs as well. Refs
+   * are unwrapped on read.
    */
   exposed?: Record<string, any>
   /**
@@ -146,7 +148,10 @@ export interface UseBaseComponentReturn {
  * `hostInstance` — a Proxy facade reading target → props → exposed (unwrapped)
  * → globalProperties → component proxy — because `<script setup>` proxies do
  * not expose setup bindings, while style files and PT callbacks read the
- * component's own members through the instance.
+ * component's own members through the instance. The same facade is assigned to
+ * `instance.exposed`, so template refs see it too (props, exposed members,
+ * facade members, `$` builtins) — the Options API leaked its whole instance
+ * through refs; the facade is the deliberate public subset.
  */
 export function useBaseComponent(props: Record<string, any>, options: UseBaseComponentOptions = {}): UseBaseComponentReturn {
   const instance = getCurrentInstance()
@@ -321,6 +326,17 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
           : false)
     },
   })
+
+  // Template-ref channel: Vue hands component template refs
+  // `getComponentPublicInstance()`, which for `<script setup>` resolves
+  // through `instance.exposed` (always `{}` without `defineExpose`) wrapped in
+  // `proxyRefs` with a `publicPropertiesMap` fallback. Assigning the facade
+  // makes refs see the same surface as PT/style callbacks and injected
+  // `$pcX`/`$parentInstance` consumers: props, `exposed` members (unwrapped),
+  // facade members, and `$` builtins. NB: a component calling `defineExpose()`
+  // after this replaces the ref surface (standard Vue semantics) — converted
+  // components should extend the `exposed` option instead.
+  instance.exposed = hostInstance
 
   const globalPT = computed(() => _getPT($primevueConfig.value?.pt, undefined, (value: any) => resolve(value, { instance: hostInstance })))
 
