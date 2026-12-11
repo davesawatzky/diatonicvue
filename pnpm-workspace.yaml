@@ -1,6 +1,18 @@
+# pnpm >=11 reads only auth/registry settings from .npmrc; node_modules layout
+# settings moved here (camelCase). shamefullyHoist preserves the pre-pnpm-12
+# `shamefully-hoist=true` behavior the toolchain (vitest 0.29 / vite 4 era,
+# phantom deps) relies on. Revisit dropping it once deps are declared properly.
+shamefullyHoist: true
+
 packages:
   - 'packages/*'
   - 'apps/*'
+
+# pnpm >= 10 blocks dependency install scripts by default; these are required:
+# esbuild links its platform binary, pnpm's postinstall provisions the pinned CLI.
+allowBuilds:
+  esbuild: true
+  pnpm: true
 
 catalog:
   '@primeuix/forms': ^0.1.0

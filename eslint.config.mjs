@@ -42,8 +42,9 @@ export default antfu(
     //   workspace manifests to `catalog:` refs. Catalog consolidation is a
     //   planned, manual task (Phase 2), never a lint side effect.
     // - pnpm/yaml-enforce-settings injects pnpm >=10 supply-chain settings
-    //   (trustPolicy, shellEmulator, minimumReleaseAgeExcludePrune) while this
-    //   repo pins pnpm 9.6.0 via packageManager. Revisit with the pnpm upgrade.
+    //   (trustPolicy, shellEmulator, minimumReleaseAgeExcludePrune). The repo
+    //   now pins pnpm 12.29.0, so the settings are applicable, but the exact
+    //   policy is deferred to the audit task (Phase 2, T9). Re-enable there.
     rules: {
       'pnpm/json-enforce-catalog': 'off',
       'pnpm/yaml-enforce-settings': 'off',

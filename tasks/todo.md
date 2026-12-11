@@ -50,7 +50,17 @@ Downgraded to `warn` (not fixed) because changing them in library code risks beh
 
 ## Phase 2: Dependencies to latest
 
-- [ ] T4 pnpm 12: packageManager pnpm@12.29.0, devDep pnpm ^12.29.0, `onlyBuiltDependencies` in pnpm-workspace.yaml (esbuild, sass-*, etc. as prompted), delete package-lock.json, fresh install
+- [x] T4 pnpm 12 (2026-12-11): packageManager + devDep `pnpm` ^12.29.0 (vite-plus shim honors the field; bootstrap via old pnpm binary); `package-lock.json` deleted.
+  - Build-script gate: pnpm ≥10 blocks dep install scripts → `allowBuilds: {esbuild: true, pnpm: true}` in pnpm-workspace.yaml (pnpm 12 renamed `onlyBuiltDependencies`; `pnpm approve-builds --all` wrote the canonical form).
+  - ⚠️ pnpm 11+ reads ONLY auth/registry settings from `.npmrc` → `.npmrc` deleted; hoisting moved to `shamefullyHoist: true` in pnpm-workspace.yaml. Without it the root public hoist vanished (921 → 10 entries) and 78/78 primevue specs failed on phantom deps (e.g. `@primeuix/styles/base` imported by core's BaseStyle.js but declared only in primevue). With it: tests back to baseline 406/410. Dep-declaration cleanup (core declaring `@primeuix/styles`, self-refs, forms/primevue `vue`, chart.js/quill in primevue src) deferred — scan results in tracker notes below; revisit when dropping shamefullyHoist (T5+).
+  - pnpm 12 lockfile re-recording: +1152/−926 lines — peer suffixes (`debug: 4.4.3(supports-color@…)`), `optional: true`, `os`/`cpu`/`libc` metadata; `lockfileVersion` stays 9.0, zero resolution changes (reruns: "resolution step skipped").
+  - eslint.config.mjs comment updated: `pnpm/yaml-enforce-settings` re-enable deferred to T9 (supply-chain policy decision). Note: `yaml/sort-keys` (antfu) enforces a curated pnpm-workspace key order — `shamefullyHoist` → `packages` → `allowBuilds` → `catalog` → `catalogs` (NOT alphabetical).
+  - Gates: fresh install ✅ · tests 406/410 == baseline ✅ · lint on changed files 0 errors ✅ · install idempotent ✅
+
+  Phantom-dep scan (2026-12-11, `node /tmp/opencode/scan-deps.mjs` — bare imports vs manifests; kept here for the shamefullyHoist-removal slice, T5+):
+  - **Undeclared registry deps (real):** core → `@primeuix/styles` (BaseStyle.js; declared only in primevue — was the 78/78 test break); primevue → `vue` (162 files! no decl at all, not even peer), `chart.js` (Chart.vue), `quill` (Editor.vue — resolve via app-catalog hoist); forms → `vue` (4 files); mcp → `primevue` (src/index.ts).
+  - **Self-references** (work via root workspace symlink under hoist; verify `exports` self-reference before dropping hoist): core → `@primevue/core/usestyle` (12), forms → `@primevue/forms` (5), icons → `@primevue/icons` (97), primevue → `primevue` (380), themes → `@primevue/themes` (4).
+  - **False positives:** nuxt-module `#imports`/`#primevue-style` (nitro virtual modules), `${…}` template strings caught by regex; nuxt-module `nitropack` (transitive of @nuxt/kit — confirm at T6/T7).
 - [ ] T5 catalog + root deps to latest (check @antfu/eslint-config peerDependencies.eslint first; TS 7 probe: vue-tsc + typedoc)
 - [ ] T6 workspace packages to latest (primevue: vitest 5/@vue/test-utils + remove Phase-1 `vite` devDep shim; nuxt-module: @nuxt/kit, unplugin-vue-components, @nuxt/module-builder, vitest, vue-tsc; mcp/metadata: tsup; resolver: tsup/unplugin-vue-components; apps: all)
 - [ ] T7 Nuxt 4 compat-mode upgrade: showcase + volt nuxt.config; @primevue/nuxt-module against nuxt 4; fix fallout
