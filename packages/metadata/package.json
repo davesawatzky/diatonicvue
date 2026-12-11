@@ -42,6 +42,6 @@
     "dev:link": "pnpm link --global && npm link"
   },
   "devDependencies": {
-    "tsup": "^8.1.0"
+    "tsup": "catalog:"
   }
 }

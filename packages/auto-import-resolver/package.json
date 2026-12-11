@@ -45,7 +45,7 @@
     "@primevue/metadata": "workspace:*"
   },
   "devDependencies": {
-    "tsup": "^8.1.0",
+    "tsup": "catalog:",
     "unplugin-vue-components": "^0.27.0"
   }
 }

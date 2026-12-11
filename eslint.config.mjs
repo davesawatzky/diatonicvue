@@ -37,14 +37,18 @@ export default antfu(
     },
   },
   {
-    // pnpm catalog/settings enforcement is deliberately disabled:
-    // - pnpm/json-enforce-catalog rewrites every dependency specifier in all
-    //   workspace manifests to `catalog:` refs. Catalog consolidation is a
-    //   planned, manual task (Phase 2), never a lint side effect.
-    // - pnpm/yaml-enforce-settings injects pnpm >=10 supply-chain settings
-    //   (trustPolicy, shellEmulator, minimumReleaseAgeExcludePrune). The repo
-    //   now pins pnpm 12.29.0, so the settings are applicable, but the exact
-    //   policy is deferred to the audit task (Phase 2, T9). Re-enable there.
+    // pnpm catalog policy (re-evaluated at T5, 2026-12-11): catalog
+    // consolidation landed for SHARED deps (tsup, @stackblitz/sdk,
+    // autoprefixer, postcss + the pre-existing @primeuix/app entries).
+    // pnpm/json-enforce-catalog stays OFF: its semantics are all-or-nothing
+    // (EVERY plain specifier in every workspace manifest is an error; the
+    // fixer invents `conflicts_*` catalogs — Phase 1 incident). Enabling it
+    // requires cataloging every dep, which forces version decisions for the
+    // intentionally fragmented ones (vitest 0.29/3, tailwind 3/4, typedoc
+    // 0.23/0.27, vue-tsc, vite shim, zod 3) that belong to T6-T8. Revisit
+    // after T8 alignment — either full on, or on with an `ignores` list.
+    // pnpm/yaml-enforce-settings stays off until the audit task (T9) decides
+    // the supply-chain policy (trustPolicy, shellEmulator, minimumReleaseAge…).
     rules: {
       'pnpm/json-enforce-catalog': 'off',
       'pnpm/yaml-enforce-settings': 'off',

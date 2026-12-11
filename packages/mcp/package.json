@@ -57,6 +57,6 @@
     "@primeuix/mcp": "catalog:"
   },
   "devDependencies": {
-    "tsup": "^8.1.0"
+    "tsup": "catalog:"
   }
 }
