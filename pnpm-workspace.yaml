@@ -37,3 +37,6 @@ catalogs:
     sass: 1.45.0
     sass-loader: 8.0.2
     vite: 6.0.11
+
+minimumReleaseAgeExclude:
+  - jsdom@31.2.0

@@ -76,34 +76,31 @@ describe('autoComplete.vue', () => {
     expect(wrapper.find('.p-autocomplete-empty-message').exists()).toBe(true)
   })
 
-  it('dropdown', () => {
-    it('should have correct custom icon', async () => {
-      wrapper.setProps({
-        dropdown: true,
-        dropdownIcon: 'pi pi-discord',
-      })
-
-      await nextTick()
-
-      const token = wrapper.find('.p-button').find('span')
-
-      expect(token.classes()).toContain('pi-discord')
+  it('should have correct custom icon when dropdown', async () => {
+    wrapper.setProps({
+      dropdown: true,
+      dropdownIcon: 'pi pi-discord',
     })
+
+    await nextTick()
+
+    // trigger is a plain <button class="p-autocomplete-dropdown"> (not a Button component)
+    const token = wrapper.find('.p-autocomplete-dropdown').find('span')
+
+    expect(token.classes()).toContain('pi-discord')
   })
 
-  it('multiple', () => {
-    it('should have correct custom icon', async () => {
-      wrapper.setProps({
-        multiple: true,
-        removeTokenIcon: 'pi pi-discord',
-        modelValue: ['foo', 'bar'],
-      })
+  it('should have correct custom icon when multiple', async () => {
+    wrapper.setProps({
+      multiple: true,
+      removeTokenIcon: 'pi pi-discord',
+      modelValue: ['foo', 'bar'],
+    })
 
-      await nextTick()
+    await nextTick()
 
-      wrapper.findAll('.p-autocomplete-token-icon').forEach((tokenIcon) => {
-        expect(tokenIcon.classes()).toContain('pi-discord')
-      })
+    wrapper.findAll('.p-autocomplete-token-icon').forEach((tokenIcon) => {
+      expect(tokenIcon.classes()).toContain('pi-discord')
     })
   })
 })
