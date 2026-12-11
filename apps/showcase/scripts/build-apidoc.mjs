@@ -1,7 +1,9 @@
-const fs = require('node:fs')
-const path = require('node:path')
-const TypeDoc = require('typedoc')
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import * as TypeDoc from 'typedoc'
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '../../../')
 const outputPath = path.resolve(rootDir, 'apps/showcase/doc/common/apidoc')
 
@@ -16,14 +18,11 @@ const staticMessages = {
   tokens: 'Define design tokens used by the component.',
 }
 
-function getTypeDoc(typeDocOptions) {
-  const app = new TypeDoc.Application()
-
-  // If you want TypeDoc to load tsconfig.json / typedoc.json files
-  app.options.addReader(new TypeDoc.TSConfigReader())
-  // app.options.addReader(new TypeDoc.TypeDocReader());
-
-  app.bootstrap({
+async function getTypeDoc(typeDocOptions) {
+  // typedoc 0.28: Application.bootstrap is static + async (manual construction is forbidden);
+  // the default readers (TypeDocReader, PackageJsonReader, TSConfigReader) load
+  // tsconfig.json automatically, so the manual TSConfigReader registration is gone.
+  const app = await TypeDoc.Application.bootstrap({
     // typedoc options here
     entryPointStrategy: 'expand',
     hideGenerator: true,
@@ -33,10 +32,18 @@ function getTypeDoc(typeDocOptions) {
     disableSources: true,
     logLevel: 'Error',
     sort: ['source-order'],
+    // pinned for parity with the 0.23 baseline — defaults flipped in typedoc 0.26 / 0.25
+    excludePrivate: false,
+    categorizeByGroup: true,
+    // TS 6.0 flags the app tsconfig's legacy target=ES5 / moduleResolution=node10 as
+    // TS5107 errors, which block convert() through getPreEmitDiagnostics; silence them
+    // via typedoc's compilerOptions override instead of editing the shared app tsconfig.
+    compilerOptions: { ignoreDeprecations: '6.0' },
     ...typeDocOptions,
   })
 
-  const project = app.convert()
+  // convert() is async + error-gated: it returns undefined on any TS diagnostic
+  const project = await app.convert()
 
   if (project) {
     const doc = {}
@@ -96,7 +103,7 @@ function getTypeDoc(typeDocOptions) {
         })
 
         const component_props_id = component.extendedTypes && component.extendedTypes[0].typeArguments && component.extendedTypes[0].typeArguments[0] && component.extendedTypes[0].typeArguments[0]._target
-        const module_properties_group = module.groups.find(g => g.title === 'Properties')
+        const module_properties_group = module.groups?.find(g => g.title === 'Properties')
         const component_props = module_properties_group && module_properties_group.children.find(c => (component_props_id
           ? c.id === component_props_id
           : true))
@@ -336,12 +343,18 @@ function getTypeDoc(typeDocOptions) {
           const content = tag.content[0]
 
           if (content.text.includes('[\'')) {
-            component_prop = `${content.target.name}${content.text}`
+            // typedoc 0.28: a malformed @see ref (e.g. ListboxEmitsOptions.['item-dblclick'])
+            // no longer resolves a target; 0.23 fell back to the module name there
+            component_prop = `${content.target?.name ?? ''}${content.text}`
+          }
+          else if (content.target) {
+            // typedoc 0.28: content.text is the raw reference string and the resolved
+            // member hangs off content.target (0.23 carried the member name in text)
+            component_prop = `${content.target.parent?.name}.${content.target.name}`
           }
           else {
-            component_prop = `${content.text === content.target?.name
-              ? content.target.parent.name
-              : content.target?.name}.${content.text}`
+            // unresolved @see ref — 0.23 emitted `undefined.<raw text>` for these too
+            component_prop = `undefined.${content.text}`
           }
         }
 
@@ -361,18 +374,41 @@ function getTypeDoc(typeDocOptions) {
         const props = []
         const methods = []
 
+        // typedoc 0.28 stopped routing function-type members into a 'Methods' group.
+        // Restore the 0.23 behavior for the interfaces the docs UI reads `.methods`
+        // from (*Slots, *EmitsOptions, *Methods). Other interfaces keep everything in
+        // props — matching the 0.23 baseline, which left inherited `Function`-typed
+        // DOM handlers (e.g. PasswordProps.onCancel) in props.
+        // A function member is either a direct function type (call signature on its
+        // type declaration) or an intersection containing one (e.g. the AutoComplete
+        // `loader` slot). Extract the first callable signature for the method entry.
+        const getMemberSignature = (member) => {
+          const direct = member.type?.declaration?.signatures?.[0]
+          if (direct)
+            return direct
+          if (member.type?.type === 'intersection')
+            return (member.type.types ?? []).map(sub => sub?.declaration?.signatures?.[0]).find(Boolean)
+          return undefined
+        }
+        const isFunctionMember = member => getMemberSignature(member) !== undefined
+        const routeFunctionsToMethods = /(?:Slots|EmitsOptions|Methods)$/.test(event.name)
+
         if (event.groups) {
           const event_props_group = event.groups.find(g => g.title === 'Properties')
 
-          event_props_group
-          && event_props_group.children.forEach((prop) => {
+          const propsChildren = (event_props_group?.children ?? [])
+            .filter(prop => !(routeFunctionsToMethods && isFunctionMember(prop)))
+
+          propsChildren.forEach((prop) => {
             props.push({
               name: prop.name,
               optional: prop.flags.isOptional,
               readonly: prop.flags.isReadonly,
               type: prop.type.toString(),
+              // typedoc 0.28 wraps @defaultValue in a ```ts code fence — strip it to
+              // preserve the plain-value format of the committed baseline.
               default: prop.comment && prop.comment.getTag('@defaultValue')
-                ? prop.comment.getTag('@defaultValue').content[0]?.text || ''
+                ? (prop.comment.getTag('@defaultValue').content[0]?.text || '').replace(/^```\w*\n/, '').replace(/\n```$/, '')
                 : '', // TODO: Check
               description:
                                         prop.comment
@@ -393,13 +429,25 @@ function getTypeDoc(typeDocOptions) {
 
           const event_methods_group = event.groups.find(g => g.title === 'Methods')
 
-          event_methods_group
-          && event_methods_group.children.forEach((method) => {
-            const signature = method.getAllSignatures()[0]
+          // 0.28 keeps function-type members in 'Properties' with the call signature
+          // on their type declaration — rebuild the 0.23-style method list from both.
+          const methodMembers = [
+            ...(event_methods_group?.children ?? []).map(member => ({ member, signature: member.getAllSignatures()[0] })),
+            ...(routeFunctionsToMethods
+              ? (event_props_group?.children ?? [])
+                  .filter(isFunctionMember)
+                  .map(member => ({
+                    member,
+                    signature: getMemberSignature(member),
+                  }))
+              : []),
+          ]
+
+          methodMembers.forEach(({ member, signature }) => {
             const isSlot = event.name.includes('Slots')
 
             methods.push({
-              name: signature.name,
+              name: member.name,
               parameters: signature.parameters.map((param) => {
                 let type = param.type.toString()
 
@@ -426,11 +474,11 @@ function getTypeDoc(typeDocOptions) {
                             functionParameters += `<span class="doc-option-parameter-name">${param.name}</span>: ${param.type?.name}`
                           })
 
-                          if (child.type?.declaration?.signatures[0]?.comment?.getTag('@deprecated')?.content[0]?.text) {
-                            type += `\t <span class="ml-3 doc-option-parameter-name line-through">${child.name}</span>: <span class="doc-option-parameter-type line-through">(${functionParameters}) &rArr; ${child.type?.declaration?.signatures[0]?.type?.name}</span>, <span class="doc-option-parameter-type line-through">// ${child.type?.declaration?.signatures[0]?.comment.summary[0]?.text}</span>\n`
+                          if (child.comment?.getTag('@deprecated')?.content[0]?.text) {
+                            type += `\t <span class="ml-3 doc-option-parameter-name line-through">${child.name}</span>: <span class="doc-option-parameter-type line-through">(${functionParameters}) &rArr; ${child.type?.declaration?.signatures[0]?.type?.name}</span>, <span class="doc-option-parameter-type line-through">// ${child.comment?.summary[0]?.text}</span>\n`
                           }
                           else {
-                            type += `\t <span class="ml-3 doc-option-parameter-name">${child.name}</span>: <span class="doc-option-parameter-type">(${functionParameters}) &rArr; ${child.type?.declaration?.signatures[0]?.type?.name}</span>, <span class="doc-option-parameter-type">// ${child.type?.declaration?.signatures[0]?.comment.summary[0]?.text}</span>\n`
+                            type += `\t <span class="ml-3 doc-option-parameter-name">${child.name}</span>: <span class="doc-option-parameter-type">(${functionParameters}) &rArr; ${child.type?.declaration?.signatures[0]?.type?.name}</span>, <span class="doc-option-parameter-type">// ${child.comment?.summary[0]?.text}</span>\n`
                           }
                         }
                         else {
@@ -453,9 +501,9 @@ function getTypeDoc(typeDocOptions) {
                 }
               }),
               returnType: signature.type.toString(),
-              description: signature.comment && signature.comment.summary.map(s => parseText(s.text || '')).join(' '),
-              deprecated: signature.comment && signature.comment.getTag('@deprecated')
-                ? parseText(signature.comment.getTag('@deprecated').content[0]?.text)
+              description: member.comment && member.comment.summary.map(s => parseText(s.text || '')).join(' '),
+              deprecated: member.comment && member.comment.getTag('@deprecated')
+                ? parseText(member.comment.getTag('@deprecated').content[0]?.text)
                 : undefined,
             })
           })
@@ -743,12 +791,14 @@ function getTypeDoc(typeDocOptions) {
 
     // app.generateJson(project, `./api-generator/typedoc.json`);
   }
+
+  throw new Error('typedoc convert() returned undefined — see the diagnostics logged above')
 }
 
-const inlineDocs = getTypeDoc({
+const inlineDocs = await getTypeDoc({
   name: 'PrimeVue',
   entryPoints: ['../../packages/primevue', '../../packages/forms'],
 })
 
 !fs.existsSync(outputPath) && fs.mkdirSync(outputPath)
-fs.writeFileSync(path.resolve(outputPath, 'index.json'), JSON.stringify({ ...inlineDocs }, null, 4))
+fs.writeFileSync(path.resolve(outputPath, 'index.json'), JSON.stringify({ ...inlineDocs }, null, 2))

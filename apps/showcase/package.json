@@ -39,7 +39,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "build:prebuild": "node ./scripts/prebuild.mjs",
-    "build:apidoc": "node ./scripts/build-apidoc.cjs",
+    "build:apidoc": "node ./scripts/build-apidoc.mjs",
     "build:llmdocs": "node ./scripts/build-llm-docs.mjs"
   },
   "dependencies": {
@@ -68,7 +68,7 @@
     "sass-loader": "catalog:app",
     "tailwindcss": "^4",
     "tailwindcss-primeui": "catalog:",
-    "typedoc": "0.23.23",
+    "typedoc": "0.28.20",
     "vite": "catalog:app"
   }
 }

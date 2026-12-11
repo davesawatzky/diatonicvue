@@ -1,5 +1,3 @@
-// import { ToggleButtonPassThroughOptions } from 'primevue/togglebutton';
-import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 /**
  *
  * SelectButton is used to choose single or multiple items from a list using buttons.
@@ -9,6 +7,8 @@ import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } 
  * @module selectbutton
  *
  */
+// import { ToggleButtonPassThroughOptions } from 'primevue/togglebutton';
+import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
