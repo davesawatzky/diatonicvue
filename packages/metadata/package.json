@@ -1,5 +1,6 @@
 {
   "name": "@primevue/metadata",
+  "type": "module",
   "version": "4.5.5",
   "description": "",
   "author": "PrimeTek Informatics",
@@ -17,14 +18,14 @@
   "module": "./src/index.ts",
   "types": "./src/index.ts",
   "publishConfig": {
-    "main": "./index.mjs",
-    "module": "./index.mjs",
-    "types": "./index.d.mts",
+    "main": "./index.js",
+    "module": "./index.js",
+    "types": "./index.d.ts",
     "exports": {
       ".": {
-        "types": "./index.d.mts",
-        "import": "./index.mjs",
-        "default": "./index.mjs"
+        "types": "./index.d.ts",
+        "import": "./index.js",
+        "default": "./index.js"
       }
     },
     "directory": "dist",
