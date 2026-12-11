@@ -3,6 +3,7 @@
 # slice-A install. Key order per yaml/sort-keys (pnpm settings order array).
 minimumReleaseAgeExclude:
   - jsdom@31.2.0
+  - '@nuxt/test-utils@4.5.0'
 
 # pnpm >=11 reads only auth/registry settings from .npmrc; node_modules layout
 # settings moved here (camelCase). shamefullyHoist preserves the pre-pnpm-12
@@ -38,7 +39,7 @@ catalogs:
   app:
     '@docsearch/js': ^3
     chart.js: 3.3.2
-    nuxt: 3.15.4
+    nuxt: 4.7.1
     quill: 2.0.0
     sass: 1.45.0
     sass-loader: 8.0.2
