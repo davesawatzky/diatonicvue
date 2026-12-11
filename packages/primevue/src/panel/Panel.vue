@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { cn } from '@primeuix/utils'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import MinusIcon from '@primevue/icons/minus'
 import PlusIcon from '@primevue/icons/plus'
 import Button from 'primevue/button'
-import Ripple from 'primevue/ripple'
-import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import PanelStyle from 'primevue/panel/style'
 import { computed, provide, ref, watch } from 'vue'
 
@@ -94,7 +93,7 @@ function onKeyDown(event: KeyboardEvent) {
             <template #icon="slotProps">
               <!-- TODO: togglericon deprecated since v4.0 -->
               <slot :name="$slots.toggleicon ? 'toggleicon' : 'togglericon'" :collapsed="d_collapsed">
-                <component :is="d_collapsed ? 'PlusIcon' : 'MinusIcon'" :class="slotProps.class" v-bind="base.ptm('pcToggleButton').icon" />
+                <component :is="d_collapsed ? PlusIcon : MinusIcon" :class="slotProps.class" v-bind="base.ptm('pcToggleButton').icon" />
               </slot>
             </template>
           </Button>

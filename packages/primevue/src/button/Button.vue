@@ -100,14 +100,6 @@ const props = defineProps({
   },
 })
 
-const base = useBaseComponent(props, {
-  style: ButtonStyle,
-})
-
-// Provide $pcButton and $parentInstance (mirroring BaseButton's provide topology)
-provide('$pcButton', base.hostInstance)
-provide('$parentInstance', base.hostInstance)
-
 // Inject
 const $pcFluid = inject<any>('$pcFluid', null)
 
@@ -181,6 +173,21 @@ const dataLabelP = computed(() => {
     'icon-only': hasIcon.value && !props.label && !props.badge,
   })
 })
+
+const base = useBaseComponent(props, {
+  style: ButtonStyle,
+  // ButtonStyle's root class reads `instance.hasIcon` / `instance.hasFluid`.
+  // <script setup> bindings are deliberately not surfaced on the public instance
+  // proxy (Vue's hasSetupBinding excludes `__isScriptSetup`), so the hostInstance
+  // facade can't resolve them via its `instance.proxy` fallthrough. `exposed` is
+  // the intended channel — the Proxy unwraps these refs on access, so style/PT
+  // callbacks see them as `instance.hasIcon` / `instance.hasFluid`.
+  exposed: { hasIcon, hasFluid },
+})
+
+// Provide $pcButton and $parentInstance (mirroring BaseButton's provide topology)
+provide('$pcButton', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 
 // Methods
 function getPTOptions(key: string) {
