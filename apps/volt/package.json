@@ -39,10 +39,8 @@
   },
   "dependencies": {
     "@docsearch/js": "catalog:app",
-    "chart.js": "catalog:app",
     "primeicons": "catalog:",
-    "primevue": "workspace:*",
-    "quill": "catalog:app"
+    "primevue": "workspace:*"
   },
   "devDependencies": {
     "@stackblitz/sdk": "catalog:",

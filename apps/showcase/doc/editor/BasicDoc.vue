@@ -50,5 +50,5 @@ const value = ref('');
   <div class="card">
     <Editor v-model="value" editor-style="height: 320px" />
   </div>
-  <DocSectionCode :code="code" :dependencies="{ quill: '2.0.0' }" component="Editor" />
+  <DocSectionCode :code="code" :dependencies="{ quill: '2.0.3' }" component="Editor" />
 </template>

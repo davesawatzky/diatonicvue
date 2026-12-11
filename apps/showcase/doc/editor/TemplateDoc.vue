@@ -82,5 +82,5 @@ const value = ref('<div>Hello World!</div><div>PrimeVue <b>Editor</b> Rocks</div
       </template>
     </Editor>
   </div>
-  <DocSectionCode :code="code" :dependencies="{ quill: '2.0.0' }" component="Editor" />
+  <DocSectionCode :code="code" :dependencies="{ quill: '2.0.3' }" component="Editor" />
 </template>

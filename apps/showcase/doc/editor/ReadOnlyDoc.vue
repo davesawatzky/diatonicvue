@@ -50,5 +50,5 @@ const value = ref('Always bet on Prime');
   <div class="card">
     <Editor v-model="value" editor-style="height: 320px" readonly />
   </div>
-  <DocSectionCode :code="code" :dependencies="{ quill: '2.0.0' }" component="Editor" />
+  <DocSectionCode :code="code" :dependencies="{ quill: '2.0.3' }" component="Editor" />
 </template>

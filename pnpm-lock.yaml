@@ -187,14 +187,14 @@ catalogs:
       specifier: ^3
       version: 3.9.0
     chart.js:
-      specifier: 3.3.2
-      version: 3.3.2
+      specifier: 4.6.3
+      version: 4.6.3
     nuxt:
       specifier: 4.7.1
       version: 4.7.1
     quill:
-      specifier: 2.0.0
-      version: 2.0.0
+      specifier: 2.0.3
+      version: 2.0.3
     sass:
       specifier: 1.109.0
       version: 1.109.0
@@ -314,7 +314,7 @@ importers:
         version: link:../../packages/nuxt-module
       chart.js:
         specifier: catalog:app
-        version: 3.3.2
+        version: 4.6.3
       primeicons:
         specifier: 'catalog:'
         version: 7.0.0
@@ -323,7 +323,7 @@ importers:
         version: link:../../packages/primevue
       quill:
         specifier: catalog:app
-        version: 2.0.0
+        version: 2.0.3
       superstruct:
         specifier: ^2.0.2
         version: 2.0.2
@@ -376,18 +376,12 @@ importers:
       '@docsearch/js':
         specifier: catalog:app
         version: 3.9.0(@algolia/client-search@5.65.1)(search-insights@2.17.3)
-      chart.js:
-        specifier: catalog:app
-        version: 3.3.2
       primeicons:
         specifier: 'catalog:'
         version: 7.0.0
       primevue:
         specifier: workspace:*
         version: link:../../packages/primevue
-      quill:
-        specifier: catalog:app
-        version: 2.0.0
     devDependencies:
       '@stackblitz/sdk':
         specifier: 'catalog:'
@@ -2028,6 +2022,9 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
+
+  '@kurkle/color@0.6.6':
+    resolution: {integrity: sha512-Bd1NjGyoe27ExXRIBu13YymFP6k/wFxpUkX97Z3RlofLFV43nECB2G8vETZzcZzz2Ct2oRzwYElX65lxyi5UNg==}
 
   '@mapbox/node-pre-gyp@2.0.3':
     resolution: {integrity: sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg==}
@@ -4088,8 +4085,9 @@ packages:
   character-entities@2.0.2:
     resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
 
-  chart.js@3.3.2:
-    resolution: {integrity: sha512-H0hSO7xqTIrwxoACqnSoNromEMfXvfuVnrbuSt2TuXfBDDofbnto4zuZlRtRvC73/b37q3wGAWZyUU41QPvNbA==}
+  chart.js@4.6.3:
+    resolution: {integrity: sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==}
+    engines: {pnpm: '>=12'}
 
   chokidar@3.6.0:
     resolution: {integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==}
@@ -6865,8 +6863,8 @@ packages:
     resolution: {integrity: sha512-X74oCeRI4/p0ucjb5Ma8adTXd9Scumz367kkMK5V/IatcX6A0vlgLgKbzXWy5nZmCGeNJm2oQX0d2Eqj+ZIlCA==}
     engines: {node: '>= 12.0.0'}
 
-  quill@2.0.0:
-    resolution: {integrity: sha512-rVjwXhUD7svWsHPgzaT/O5D1xbZ5xeJjN2SZ/CxAkX1+WLV1VaALkmBt/elV/OCYNr/VapuXPoEZMYU5e72NPw==}
+  quill@2.0.3:
+    resolution: {integrity: sha512-xEYQBqfYx/sfb33VJiKnSJp8ehloavImQ2A6564GAbqG55PGw1dAWUn1MUbQB62t0azawUS2CZZhWCjO8gRvTw==}
     engines: {npm: '>=8.2.3'}
 
   quote-js-string@0.1.0:
@@ -9804,6 +9802,8 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
+
+  '@kurkle/color@0.6.6': {}
 
   '@mapbox/node-pre-gyp@2.0.3(supports-color@10.2.2)':
     dependencies:
@@ -12751,7 +12751,9 @@ snapshots:
 
   character-entities@2.0.2: {}
 
-  chart.js@3.3.2: {}
+  chart.js@4.6.3:
+    dependencies:
+      '@kurkle/color': 0.6.6
 
   chokidar@3.6.0:
     dependencies:
@@ -16319,7 +16321,7 @@ snapshots:
       lodash.clonedeep: 4.5.0
       lodash.isequal: 4.5.0
 
-  quill@2.0.0:
+  quill@2.0.3:
     dependencies:
       eventemitter3: 5.0.4
       lodash-es: 4.18.1
