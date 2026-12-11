@@ -60,7 +60,7 @@
   "devDependencies": {
     "@stackblitz/sdk": "catalog:",
     "autoprefixer": "catalog:",
-    "jsdom": "^19.0.0",
+    "jsdom": "^31.2.0",
     "nuxt": "catalog:app",
     "postcss": "catalog:",
     "sass": "catalog:app",
