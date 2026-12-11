@@ -43,13 +43,12 @@
     ]
   },
   "publishConfig": {
-    "main": "./dist/module.cjs",
-    "types": "./dist/types.d.ts",
+    "main": "./dist/module.mjs",
+    "types": "./dist/types.d.mts",
     "exports": {
       ".": {
-        "types": "./dist/types.d.ts",
-        "import": "./dist/module.mjs",
-        "require": "./dist/module.cjs"
+        "types": "./dist/types.d.mts",
+        "import": "./dist/module.mjs"
       }
     },
     "access": "public"
@@ -77,21 +76,21 @@
     "@primevue/auto-import-resolver": "workspace:*",
     "@primevue/forms": "workspace:*",
     "@primevue/metadata": "workspace:*",
-    "pathe": "^1.1.2",
+    "pathe": "^2.0.3",
     "primevue": "workspace:*",
-    "unplugin-vue-components": "28.4.1"
+    "unplugin-vue-components": "^32.1.0"
   },
   "devDependencies": {
     "@nuxt/devtools": "^2.1.0",
     "@nuxt/eslint-config": "^1.1.0",
-    "@nuxt/module-builder": "^0.8.4",
+    "@nuxt/module-builder": "^1.0.4",
     "@nuxt/schema": "^3",
-    "@nuxt/test-utils": "^3",
+    "@nuxt/test-utils": "^3.23.0",
     "@primeuix/themes": "catalog:",
     "@types/node": "latest",
     "changelogen": "^0.6.0",
     "nuxt": "catalog:app",
-    "vitest": "^3.0.7",
-    "vue-tsc": "~2.1.6"
+    "vitest": "^3.2.6",
+    "vue-tsc": "~3.4.1"
   }
 }
