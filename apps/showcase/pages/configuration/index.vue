@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import NonceDoc from '@/doc/configuration/csp/NonceDoc.vue'
 import ImportDoc from '@/doc/configuration/ImportDoc.vue'
@@ -13,87 +14,80 @@ import ThemeDoc from '@/doc/configuration/ThemeDoc.vue'
 import UnstyledDoc from '@/doc/configuration/UnstyledDoc.vue'
 import ZIndexDoc from '@/doc/configuration/ZIndexDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'theme',
-          label: 'Theme',
-          component: ThemeDoc,
-        },
-        {
-          id: 'unstyled',
-          label: 'Unstyled',
-          component: UnstyledDoc,
-        },
-        {
-          id: 'pt',
-          label: 'Pass Through',
-          component: PTDoc,
-        },
-        {
-          id: 'ptoptions',
-          label: 'Pass Through Options',
-          component: PTOptionsDoc,
-        },
-        {
-          id: 'ripple',
-          label: 'Ripple',
-          component: RippleDoc,
-        },
-        {
-          id: 'inputvariant',
-          label: 'InputVariant',
-          component: InputVariantDoc,
-        },
-        {
-          id: 'zindex',
-          label: 'ZIndex',
-          component: ZIndexDoc,
-        },
-        {
-          id: 'csp',
-          label: 'CSP',
-          children: [
-            {
-              id: 'nonce',
-              label: 'Nonce',
-              component: NonceDoc,
-            },
-          ],
-        },
-        {
-          id: 'locale',
-          label: 'Locale',
-          children: [
-            {
-              id: 'setlocale',
-              label: 'Set Locale',
-              component: SetLocaleDoc,
-            },
-            {
-              id: 'repository',
-              label: 'Repository',
-              component: RepositoryDoc,
-            },
-            {
-              id: 'localeapi',
-              label: 'API',
-              component: LocaleApiDoc,
-            },
-          ],
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'theme',
+    label: 'Theme',
+    component: ThemeDoc,
+  },
+  {
+    id: 'unstyled',
+    label: 'Unstyled',
+    component: UnstyledDoc,
+  },
+  {
+    id: 'pt',
+    label: 'Pass Through',
+    component: PTDoc,
+  },
+  {
+    id: 'ptoptions',
+    label: 'Pass Through Options',
+    component: PTOptionsDoc,
+  },
+  {
+    id: 'ripple',
+    label: 'Ripple',
+    component: RippleDoc,
+  },
+  {
+    id: 'inputvariant',
+    label: 'InputVariant',
+    component: InputVariantDoc,
+  },
+  {
+    id: 'zindex',
+    label: 'ZIndex',
+    component: ZIndexDoc,
+  },
+  {
+    id: 'csp',
+    label: 'CSP',
+    children: [
+      {
+        id: 'nonce',
+        label: 'Nonce',
+        component: NonceDoc,
+      },
+    ],
+  },
+  {
+    id: 'locale',
+    label: 'Locale',
+    children: [
+      {
+        id: 'setlocale',
+        label: 'Set Locale',
+        component: SetLocaleDoc,
+      },
+      {
+        id: 'repository',
+        label: 'Repository',
+        component: RepositoryDoc,
+      },
+      {
+        id: 'localeapi',
+        label: 'API',
+        component: LocaleApiDoc,
+      },
+    ],
+  },
+])
 </script>
 
 <template>

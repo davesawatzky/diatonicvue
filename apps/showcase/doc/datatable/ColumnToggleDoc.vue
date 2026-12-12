@@ -1,14 +1,12 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      selectedColumns: null,
-      columns: null,
-      products: null,
-      code: {
-        basic: `
+const selectedColumns = ref(null)
+const columns = ref(null)
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <template #header>
         <div style="text-align:left">
@@ -20,7 +18,7 @@ export default {
     <Column v-for="(col, index) of selectedColumns" :field="col.field" :header="col.header" :key="col.field + '_' + index"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div>
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -67,7 +65,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div>
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -104,7 +102,7 @@ const onToggle = (val) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -118,26 +116,30 @@ const onToggle = (val) => {
     rating: 5
 },
 ...`,
-      },
-    }
-  },
-  created() {
-    this.columns = [
-      { field: 'name', header: 'Name' },
-      { field: 'category', header: 'Category' },
-      { field: 'quantity', header: 'Quantity' },
-    ]
-    this.selectedColumns = this.columns
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    onToggle(value) {
-      this.selectedColumns = this.columns.filter(col => value.includes(col))
-    },
-  },
+})
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
 }
+function onToggle(value) {
+  selectedColumns.value = columns.value.filter(col => value.includes(col))
+}
+
+columns.value = [
+  {
+    field: 'name',
+    header: 'Name',
+  },
+  {
+    field: 'category',
+    header: 'Category',
+  },
+  {
+    field: 'quantity',
+    header: 'Quantity',
+  },
+]
+selectedColumns.value = columns.value
 </script>
 
 <template>

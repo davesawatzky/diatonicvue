@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import CreateAppDoc from '@/doc/cdn/CreateAppDoc.vue'
 import ExampleDoc from '@/doc/cdn/ExampleDoc.vue'
@@ -6,40 +7,33 @@ import PluginDoc from '@/doc/cdn/PluginDoc.vue'
 import ScriptDoc from '@/doc/cdn/ScriptDoc.vue'
 import ThemingDoc from '@/doc/cdn/ThemingDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'script',
-          label: 'Script',
-          component: ScriptDoc,
-        },
-        {
-          id: 'createapp',
-          label: 'CreateApp',
-          component: CreateAppDoc,
-        },
-        {
-          id: 'plugin',
-          label: 'Plugin',
-          component: PluginDoc,
-        },
-        {
-          id: 'theming',
-          label: 'Theming',
-          component: ThemingDoc,
-        },
-        {
-          id: 'example',
-          label: 'Example',
-          component: ExampleDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'script',
+    label: 'Script',
+    component: ScriptDoc,
   },
-}
+  {
+    id: 'createapp',
+    label: 'CreateApp',
+    component: CreateAppDoc,
+  },
+  {
+    id: 'plugin',
+    label: 'Plugin',
+    component: PluginDoc,
+  },
+  {
+    id: 'theming',
+    label: 'Theming',
+    component: ThemingDoc,
+  },
+  {
+    id: 'example',
+    label: 'Example',
+    component: ExampleDoc,
+  },
+])
 </script>
 
 <template>

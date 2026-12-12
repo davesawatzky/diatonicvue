@@ -1,25 +1,15 @@
-<script>
+<script setup lang="ts">
 import InfoCircleIcon from '@primevue/icons/infocircle'
 import TimesIcon from '@primevue/icons/times'
-import { markRaw } from 'vue'
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('Toast'),
-          key: 'Toast',
-        },
-      ],
-    }
+const docs = ref([
+  {
+    data: getPTOptions('Toast'),
+    key: 'Toast',
   },
-  components: {
-    InfoCircleIcon: markRaw(InfoCircleIcon),
-    TimesIcon: markRaw(TimesIcon),
-  },
-}
+])
 </script>
 
 <template>

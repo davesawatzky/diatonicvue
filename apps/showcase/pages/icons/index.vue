@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import BasicDoc from '@/doc/icons/BasicDoc.vue'
 import ColorDoc from '@/doc/icons/ColorDoc.vue'
@@ -10,60 +11,53 @@ import ListDoc from '@/doc/icons/ListDoc.vue'
 import SizeDoc from '@/doc/icons/SizeDoc.vue'
 import SpinDoc from '@/doc/icons/SpinDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'download',
-          label: 'Download',
-          component: DownloadDoc,
-        },
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'figma',
-          label: 'Figma',
-          component: FigmaDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'size',
-          label: 'Size',
-          component: SizeDoc,
-        },
-        {
-          id: 'color',
-          label: 'Color',
-          component: ColorDoc,
-        },
-        {
-          id: 'spin',
-          label: 'Spin',
-          component: SpinDoc,
-        },
-        {
-          id: 'constants',
-          label: 'Constants',
-          component: ConstantsDoc,
-        },
-        {
-          id: 'list',
-          label: 'List',
-          component: ListDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'download',
+    label: 'Download',
+    component: DownloadDoc,
   },
-}
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'figma',
+    label: 'Figma',
+    component: FigmaDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'size',
+    label: 'Size',
+    component: SizeDoc,
+  },
+  {
+    id: 'color',
+    label: 'Color',
+    component: ColorDoc,
+  },
+  {
+    id: 'spin',
+    label: 'Spin',
+    component: SpinDoc,
+  },
+  {
+    id: 'constants',
+    label: 'Constants',
+    component: ConstantsDoc,
+  },
+  {
+    id: 'list',
+    label: 'List',
+    component: ListDoc,
+  },
+])
 </script>
 
 <template>

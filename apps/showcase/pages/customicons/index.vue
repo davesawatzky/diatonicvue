@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import FontAwesomeDoc from '@/doc/customicons/FontAwesomeDoc.vue'
 import ImageDoc from '@/doc/customicons/ImageDoc.vue'
@@ -6,40 +7,33 @@ import MaterialDoc from '@/doc/customicons/MaterialDoc.vue'
 import SVGDoc from '@/doc/customicons/SVGDoc.vue'
 import VideoDoc from '@/doc/customicons/VideoDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'material',
-          label: 'Material',
-          component: MaterialDoc,
-        },
-        {
-          id: 'fontawesome',
-          label: 'FontAwesome',
-          component: FontAwesomeDoc,
-        },
-        {
-          id: 'svg',
-          label: 'SVG',
-          component: SVGDoc,
-        },
-        {
-          id: 'image',
-          label: 'Image',
-          component: ImageDoc,
-        },
-        {
-          id: 'video',
-          label: 'Video Tutorial',
-          component: VideoDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'material',
+    label: 'Material',
+    component: MaterialDoc,
   },
-}
+  {
+    id: 'fontawesome',
+    label: 'FontAwesome',
+    component: FontAwesomeDoc,
+  },
+  {
+    id: 'svg',
+    label: 'SVG',
+    component: SVGDoc,
+  },
+  {
+    id: 'image',
+    label: 'Image',
+    component: ImageDoc,
+  },
+  {
+    id: 'video',
+    label: 'Video Tutorial',
+    component: VideoDoc,
+  },
+])
 </script>
 
 <template>

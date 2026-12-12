@@ -1,5 +1,6 @@
-<script>
-import { markRaw } from 'vue'
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { z } from 'zod'
 import DynamicForm from './dynamic/DynamicForm.vue'
 import DynamicFormControl from './dynamic/DynamicFormControl.vue'
@@ -8,68 +9,80 @@ import DynamicFormLabel from './dynamic/DynamicFormLabel.vue'
 import DynamicFormMessage from './dynamic/DynamicFormMessage.vue'
 import DynamicFormSubmit from './dynamic/DynamicFormSubmit.vue'
 
-export default {
-  data() {
-    return {
-      userNameSchema: z.string().min(1, { message: 'Username is required.' }),
-      passwordSchema: z
-        .string()
-        .min(3, { message: 'Password must be at least 3 characters long.' })
-        .max(8, { message: 'Password must not exceed 8 characters.' })
-        .refine(value => /[a-z]/.test(value), {
-          errorType: 'lowercase',
-          message: 'Password must contain at least one lowercase letter.',
-        })
-        .refine(value => /[A-Z]/.test(value), {
-          errorType: 'uppercase',
-          message: 'Password must contain at least one uppercase letter.',
-        })
-        .refine(value => /\d/.test(value), {
-          errorType: 'number',
-          message: 'Password must contain at least one number.',
-        }),
-      fields: {
-        username: {
-          groupId: 'userId_2',
-          label: 'Username',
-          defaultValue: 'PrimeVue',
-          fluid: true,
-          schema: z.string().min(1, { message: 'Username is required.' }),
-        },
-        password: {
-          groupId: 'passId_2',
-          label: 'Password',
-          as: 'Password',
-          feedback: false,
-          toggleMask: true,
-          fluid: true,
-          messages: [
-            { errorType: 'minimum' },
-            { errorType: 'maximum' },
-            { errorType: 'uppercase', severity: 'warn' },
-            { errorType: 'lowercase', severity: 'warn' },
-            { errorType: 'number', severity: 'secondary' },
-          ],
-          schema: z
-            .string()
-            .min(3, { message: 'Password must be at least 3 characters long.' })
-            .max(8, { message: 'Password must not exceed 8 characters.' })
-            .refine(value => /[a-z]/.test(value), {
-              errorType: 'lowercase',
-              message: 'Password must contain at least one lowercase letter.',
-            })
-            .refine(value => /[A-Z]/.test(value), {
-              errorType: 'uppercase',
-              message: 'Password must contain at least one uppercase letter.',
-            })
-            .refine(value => /\d/.test(value), {
-              errorType: 'number',
-              message: 'Password must contain at least one number.',
-            }),
-        },
+const toast = useToast()
+
+const userNameSchema = ref(z.string().min(1, {
+  message: 'Username is required.',
+}))
+const passwordSchema = ref(z.string().min(3, {
+  message: 'Password must be at least 3 characters long.',
+}).max(8, {
+  message: 'Password must not exceed 8 characters.',
+}).refine(value => /[a-z]/.test(value), {
+  errorType: 'lowercase',
+  message: 'Password must contain at least one lowercase letter.',
+}).refine(value => /[A-Z]/.test(value), {
+  errorType: 'uppercase',
+  message: 'Password must contain at least one uppercase letter.',
+}).refine(value => /\d/.test(value), {
+  errorType: 'number',
+  message: 'Password must contain at least one number.',
+}))
+const fields = ref({
+  username: {
+    groupId: 'userId_2',
+    label: 'Username',
+    defaultValue: 'PrimeVue',
+    fluid: true,
+    schema: z.string().min(1, {
+      message: 'Username is required.',
+    }),
+  },
+  password: {
+    groupId: 'passId_2',
+    label: 'Password',
+    as: 'Password',
+    feedback: false,
+    toggleMask: true,
+    fluid: true,
+    messages: [
+      {
+        errorType: 'minimum',
       },
-      code: {
-        basic: `
+      {
+        errorType: 'maximum',
+      },
+      {
+        errorType: 'uppercase',
+        severity: 'warn',
+      },
+      {
+        errorType: 'lowercase',
+        severity: 'warn',
+      },
+      {
+        errorType: 'number',
+        severity: 'secondary',
+      },
+    ],
+    schema: z.string().min(3, {
+      message: 'Password must be at least 3 characters long.',
+    }).max(8, {
+      message: 'Password must not exceed 8 characters.',
+    }).refine(value => /[a-z]/.test(value), {
+      errorType: 'lowercase',
+      message: 'Password must contain at least one lowercase letter.',
+    }).refine(value => /[A-Z]/.test(value), {
+      errorType: 'uppercase',
+      message: 'Password must contain at least one uppercase letter.',
+    }).refine(value => /\d/.test(value), {
+      errorType: 'number',
+      message: 'Password must contain at least one number.',
+    }),
+  },
+})
+const code = ref({
+  basic: `
 <Fieldset legend="Form 1" pt:content:class="flex justify-center">
     <DynamicForm @submit="onFormSubmit('Form 1', $event)">
         <DynamicFormField groupId="userId_1" name="username">
@@ -94,7 +107,7 @@ export default {
     <DynamicForm :fields @submit="onFormSubmit('Form 2', $event)" />
 </Fieldset>
 `,
-        options: `
+  options: `
 <template>
     <div class="card grid md:grid-cols-2 gap-4 w-full">
         <Toast />
@@ -209,7 +222,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card grid md:grid-cols-2 gap-4 w-full">
         <Toast />
@@ -309,11 +322,11 @@ const onFormSubmit = (text, { valid }) => {
 };
 <\/script>
 `,
-      },
-      extFiles: {
-        options: {
-          'src/dynamic/DynamicForm.vue': {
-            content: `<template>
+})
+const extFiles = ref({
+  options: {
+    'src/dynamic/DynamicForm.vue': {
+      content: `<template>
     <Form v-slot="$form" :initialValues="initialValues" :resolver="resolver" @submit="$emit('submit', $event)" class="flex flex-col gap-4 w-full sm:w-56">
         <slot v-bind="$form">
             <template v-for="({ groupId, label, messages, ...rest }, name) in fields" :key="name">
@@ -361,9 +374,9 @@ provide('$fcDynamicForm', {
 });
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormControl.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormControl.vue': {
+      content: `<template>
     <component :is="component" :id :name="name" class="w-full" />
 </template>
 
@@ -392,9 +405,9 @@ const component = computed(() => PrimeVue[props.as] ?? props.as);
 $fcDynamicForm?.addField(name.value, props.schema, props.defaultValue);
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormField.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormField.vue': {
+      content: `<template>
     <FormField class="flex flex-col gap-2">
         <slot />
     </FormField>
@@ -420,9 +433,9 @@ provide('$fcDynamicFormField', {
 });
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormLabel.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormLabel.vue': {
+      content: `<template>
     <label :for="htmlFor">
         <slot />
     </label>
@@ -436,9 +449,9 @@ const $fcDynamicFormField = inject('$fcDynamicFormField', undefined);
 const htmlFor = computed(() => $fcDynamicFormField?.groupId);
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormMessage.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormMessage.vue': {
+      content: `<template>
     <Message v-if="visible" :severity :icon size="small" variant="simple">
         <slot>{{ message }}</slot>
     </Message>
@@ -475,9 +488,9 @@ const message = computed(() => (props.errorType ? error.value?.message : errors.
 const visible = computed(() => invalid.value && (error.value || props.errorType === undefined));
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormSubmit.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormSubmit.vue': {
+      content: `<template>
     <Button type="submit" :severity :label />
 </template>
 
@@ -496,11 +509,11 @@ const props = defineProps({
 });
 <\/script>
 `,
-          },
-        },
-        composition: {
-          'src/dynamic/DynamicForm.vue': {
-            content: `<template>
+    },
+  },
+  composition: {
+    'src/dynamic/DynamicForm.vue': {
+      content: `<template>
     <Form v-slot="$form" :initialValues="initialValues" :resolver="resolver" @submit="$emit('submit', $event)" class="flex flex-col gap-4 w-full sm:w-56">
         <slot v-bind="$form">
             <template v-for="({ groupId, label, messages, ...rest }, name) in fields" :key="name">
@@ -548,9 +561,9 @@ provide('$fcDynamicForm', {
 });
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormControl.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormControl.vue': {
+      content: `<template>
     <component :is="component" :id :name="name" class="w-full" />
 </template>
 
@@ -579,9 +592,9 @@ const component = computed(() => PrimeVue[props.as] ?? props.as);
 $fcDynamicForm?.addField(name.value, props.schema, props.defaultValue);
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormField.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormField.vue': {
+      content: `<template>
     <FormField class="flex flex-col gap-2">
         <slot />
     </FormField>
@@ -607,9 +620,9 @@ provide('$fcDynamicFormField', {
 });
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormLabel.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormLabel.vue': {
+      content: `<template>
     <label :for="htmlFor">
         <slot />
     </label>
@@ -623,9 +636,9 @@ const $fcDynamicFormField = inject('$fcDynamicFormField', undefined);
 const htmlFor = computed(() => $fcDynamicFormField?.groupId);
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormMessage.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormMessage.vue': {
+      content: `<template>
     <Message v-if="visible" :severity :icon size="small" variant="simple">
         <slot>{{ message }}</slot>
     </Message>
@@ -662,9 +675,9 @@ const message = computed(() => (props.errorType ? error.value?.message : errors.
 const visible = computed(() => invalid.value && (error.value || props.errorType === undefined));
 <\/script>
 `,
-          },
-          'src/dynamic/DynamicFormSubmit.vue': {
-            content: `<template>
+    },
+    'src/dynamic/DynamicFormSubmit.vue': {
+      content: `<template>
     <Button type="submit" :severity :label />
 </template>
 
@@ -683,26 +696,20 @@ const props = defineProps({
 });
 <\/script>
 `,
-          },
-        },
-      },
-    }
-  },
-  methods: {
-    onFormSubmit(text, { valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: `${text} is submitted.`, life: 3000 })
-      }
     },
   },
-  components: {
-    DynamicForm: markRaw(DynamicForm),
-    DynamicFormControl: markRaw(DynamicFormControl),
-    DynamicFormField: markRaw(DynamicFormField),
-    DynamicFormLabel: markRaw(DynamicFormLabel),
-    DynamicFormMessage: markRaw(DynamicFormMessage),
-    DynamicFormSubmit: markRaw(DynamicFormSubmit),
-  },
+})
+
+function onFormSubmit(text, {
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: `${text} is submitted.`,
+      life: 3000,
+    })
+  }
 }
 </script>
 

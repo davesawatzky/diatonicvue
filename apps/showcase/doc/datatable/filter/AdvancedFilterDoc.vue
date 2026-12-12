@@ -1,35 +1,63 @@
-<script>
+<script setup lang="ts">
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      filters: null,
-      representatives: [
-        { name: 'Amy Elsner', image: 'amyelsner.png' },
-        { name: 'Anna Fali', image: 'annafali.png' },
-        { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
-        { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
-        { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
-        { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
-        { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
-        { name: 'Onyama Limba', image: 'onyamalimba.png' },
-        { name: 'Stephen Shaw', image: 'stephenshaw.png' },
-        { name: 'XuXue Feng', image: 'xuxuefeng.png' },
-      ],
-      statuses: [
-        'unqualified',
-        'qualified',
-        'new',
-        'negotiation',
-        'renewal',
-        'proposal',
-      ],
-      loading: true,
-      code: {
-        basic: `
+const customers = ref(null)
+const filters = ref(null)
+const representatives = ref([
+  {
+    name: 'Amy Elsner',
+    image: 'amyelsner.png',
+  },
+  {
+    name: 'Anna Fali',
+    image: 'annafali.png',
+  },
+  {
+    name: 'Asiya Javayant',
+    image: 'asiyajavayant.png',
+  },
+  {
+    name: 'Bernardo Dominic',
+    image: 'bernardodominic.png',
+  },
+  {
+    name: 'Elwin Sharvill',
+    image: 'elwinsharvill.png',
+  },
+  {
+    name: 'Ioni Bowcher',
+    image: 'ionibowcher.png',
+  },
+  {
+    name: 'Ivan Magalhaes',
+    image: 'ivanmagalhaes.png',
+  },
+  {
+    name: 'Onyama Limba',
+    image: 'onyamalimba.png',
+  },
+  {
+    name: 'Stephen Shaw',
+    image: 'stephenshaw.png',
+  },
+  {
+    name: 'XuXue Feng',
+    image: 'xuxuefeng.png',
+  },
+])
+const statuses = ref([
+  'unqualified',
+  'qualified',
+  'new',
+  'negotiation',
+  'renewal',
+  'proposal',
+])
+const loading = ref(true)
+const code = ref({
+  basic: `
 <DataTable v-model:filters="filters" :value="customers" paginator showGridlines :rows="10" dataKey="id"
         filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
     <template #header>
@@ -142,7 +170,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable v-model:filters="filters" :value="customers" paginator showGridlines :rows="10" dataKey="id"
@@ -349,7 +377,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable v-model:filters="filters" :value="customers" paginator showGridlines :rows="10" dataKey="id"
@@ -552,7 +580,7 @@ const getSeverity = (status) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -572,102 +600,119 @@ const getSeverity = (status) => {
     balance: 70663
 },
 ...`,
-      },
-    }
-  },
-  created() {
-    this.initFilters()
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then((data) => {
-        this.customers = this.getCustomers(data)
-        this.loading = false
-      })
-    },
-    formatDate(value) {
-      return value.toLocaleDateString('en-US', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      })
-    },
-    formatCurrency(value) {
-      return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-    },
-    clearFilter() {
-      this.initFilters()
-    },
-    initFilters() {
-      this.filters = {
-        'global': { value: null, matchMode: FilterMatchMode.CONTAINS },
-        'name': {
-          operator: FilterOperator.AND,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.STARTS_WITH },
-          ],
-        },
-        'country.name': {
-          operator: FilterOperator.AND,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.STARTS_WITH },
-          ],
-        },
-        'representative': { value: null, matchMode: FilterMatchMode.IN },
-        'date': {
-          operator: FilterOperator.AND,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.DATE_IS },
-          ],
-        },
-        'balance': {
-          operator: FilterOperator.AND,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.EQUALS },
-          ],
-        },
-        'status': {
-          operator: FilterOperator.OR,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.EQUALS },
-          ],
-        },
-        'activity': {
-          value: [0, 100],
-          matchMode: FilterMatchMode.BETWEEN,
-        },
-        'verified': { value: null, matchMode: FilterMatchMode.EQUALS },
-      }
-    },
-    getCustomers(data) {
-      return [
-        ...(data || []),
-      ].map((d) => {
-        d.date = new Date(d.date)
+})
 
-        return d
-      })
-    },
-    getSeverity(status) {
-      switch (status) {
-        case 'unqualified':
-          return 'danger'
-
-        case 'qualified':
-          return 'success'
-
-        case 'new':
-          return 'info'
-
-        case 'negotiation':
-          return 'warn'
-
-        case 'renewal':
-          return null
-      }
-    },
-  },
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then((data) => {
+    customers.value = getCustomers(data)
+    loading.value = false
+  })
 }
+function formatDate(value) {
+  return value.toLocaleDateString('en-US', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+}
+function formatCurrency(value) {
+  return value.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  })
+}
+function clearFilter() {
+  initFilters()
+}
+function initFilters() {
+  filters.value = {
+    'global': {
+      value: null,
+      matchMode: FilterMatchMode.CONTAINS,
+    },
+    'name': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.STARTS_WITH,
+        },
+      ],
+    },
+    'country.name': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.STARTS_WITH,
+        },
+      ],
+    },
+    'representative': {
+      value: null,
+      matchMode: FilterMatchMode.IN,
+    },
+    'date': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.DATE_IS,
+        },
+      ],
+    },
+    'balance': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.EQUALS,
+        },
+      ],
+    },
+    'status': {
+      operator: FilterOperator.OR,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.EQUALS,
+        },
+      ],
+    },
+    'activity': {
+      value: [0, 100],
+      matchMode: FilterMatchMode.BETWEEN,
+    },
+    'verified': {
+      value: null,
+      matchMode: FilterMatchMode.EQUALS,
+    },
+  }
+}
+function getCustomers(data) {
+  return [
+    ...(data || []),
+  ].map((d) => {
+    d.date = new Date(d.date)
+    return d
+  })
+}
+function getSeverity(status) {
+  switch (status) {
+    case 'unqualified':
+      return 'danger'
+    case 'qualified':
+      return 'success'
+    case 'new':
+      return 'info'
+    case 'negotiation':
+      return 'warn'
+    case 'renewal':
+      return null
+  }
+}
+
+initFilters()
 </script>
 
 <template>

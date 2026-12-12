@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import ArchitectureDoc from '@/doc/theming/unstyled/ArchitectureDoc.vue'
 import ExampleDoc from '@/doc/theming/unstyled/ExampleDoc.vue'
@@ -6,40 +7,33 @@ import GlobalDoc from '@/doc/theming/unstyled/GlobalDoc.vue'
 import SetupDoc from '@/doc/theming/unstyled/SetupDoc.vue'
 import VoltDoc from '@/doc/theming/unstyled/VoltDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'architecture',
-          label: 'Architecture',
-          component: ArchitectureDoc,
-        },
-        {
-          id: 'setup',
-          label: 'Setup',
-          component: SetupDoc,
-        },
-        {
-          id: 'example',
-          label: 'Example',
-          component: ExampleDoc,
-        },
-        {
-          id: 'global',
-          label: 'Global',
-          component: GlobalDoc,
-        },
-        {
-          id: 'volt',
-          label: 'Volt',
-          component: VoltDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'architecture',
+    label: 'Architecture',
+    component: ArchitectureDoc,
   },
-}
+  {
+    id: 'setup',
+    label: 'Setup',
+    component: SetupDoc,
+  },
+  {
+    id: 'example',
+    label: 'Example',
+    component: ExampleDoc,
+  },
+  {
+    id: 'global',
+    label: 'Global',
+    component: GlobalDoc,
+  },
+  {
+    id: 'volt',
+    label: 'Volt',
+    component: VoltDoc,
+  },
+])
 </script>
 
 <template>

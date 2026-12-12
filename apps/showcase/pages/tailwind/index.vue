@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import AnimationsDoc from '@/doc/tailwind/AnimationsDoc.vue'
 import DarkModeDoc from '@/doc/tailwind/DarkModeDoc.vue'
@@ -12,77 +13,70 @@ import HeadlessDoc from '@/doc/tailwind/samples/HeadlessDoc.vue'
 import StarterDoc from '@/doc/tailwind/samples/StarterDoc.vue'
 import VoltDoc from '@/doc/tailwind/VoltDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-        {
-          id: 'volt',
-          label: 'Volt UI',
-          component: VoltDoc,
-        },
-        {
-          id: 'plugin',
-          label: 'Plugin',
-          component: PluginDoc,
-        },
-        {
-          id: 'extensions',
-          label: 'Extensions',
-          component: ExtensionsDoc,
-        },
-        {
-          id: 'darkmode',
-          label: 'Dark Mode',
-          component: DarkModeDoc,
-        },
-        {
-          id: 'override',
-          label: 'Override',
-          component: OverrideDoc,
-        },
-        {
-          id: 'samples',
-          label: 'Samples',
-          description: 'Example uses cases with PrimeVue and Tailwind CSS.',
-          children: [
-            {
-              id: 'colorpalette',
-              label: 'Color Palette',
-              component: ColorPaletteDoc,
-            },
-            {
-              id: 'form',
-              label: 'Form',
-              component: FormDoc,
-            },
-            {
-              id: 'headless',
-              label: 'Headless',
-              component: HeadlessDoc,
-            },
-            {
-              id: 'starter',
-              label: 'Starter',
-              component: StarterDoc,
-            },
-          ],
-        },
-        {
-          id: 'animations',
-          label: 'Animations',
-          component: AnimationsDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-}
+  {
+    id: 'volt',
+    label: 'Volt UI',
+    component: VoltDoc,
+  },
+  {
+    id: 'plugin',
+    label: 'Plugin',
+    component: PluginDoc,
+  },
+  {
+    id: 'extensions',
+    label: 'Extensions',
+    component: ExtensionsDoc,
+  },
+  {
+    id: 'darkmode',
+    label: 'Dark Mode',
+    component: DarkModeDoc,
+  },
+  {
+    id: 'override',
+    label: 'Override',
+    component: OverrideDoc,
+  },
+  {
+    id: 'samples',
+    label: 'Samples',
+    description: 'Example uses cases with PrimeVue and Tailwind CSS.',
+    children: [
+      {
+        id: 'colorpalette',
+        label: 'Color Palette',
+        component: ColorPaletteDoc,
+      },
+      {
+        id: 'form',
+        label: 'Form',
+        component: FormDoc,
+      },
+      {
+        id: 'headless',
+        label: 'Headless',
+        component: HeadlessDoc,
+      },
+      {
+        id: 'starter',
+        label: 'Starter',
+        component: StarterDoc,
+      },
+    ],
+  },
+  {
+    id: 'animations',
+    label: 'Animations',
+    component: AnimationsDoc,
+  },
+])
 </script>
 
 <template>

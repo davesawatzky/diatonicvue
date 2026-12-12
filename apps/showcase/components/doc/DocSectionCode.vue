@@ -1,87 +1,84 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { useStackBlitz } from './codeeditor'
 
-export default {
-  inheritAttrs: false,
-  props: {
-    code: {
-      type: null,
-      default: null,
-    },
-    format: {
-      type: String,
-      default: null,
-    },
-    service: {
-      type: Array,
-      default: null,
-    },
-    hideToggleCode: {
-      type: Boolean,
-      default: false,
-    },
-    hideCodeSandbox: {
-      type: Boolean,
-      default: true,
-    },
-    hideStackBlitz: {
-      type: Boolean,
-      default: false,
-    },
-    dependencies: {
-      type: null,
-      default: null,
-    },
-    component: {
-      type: String,
-      default: null,
-    },
-    extFiles: {
-      type: null,
-      default: null,
-    },
-    importCode: {
-      type: Boolean,
-      default: false,
-    },
-    embedded: {
-      type: Boolean,
-      default: false,
-    },
-    scrollable: {
-      type: Boolean,
-      default: false,
-    },
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps({
+  code: {
+    type: null,
+    default: null,
   },
-  data() {
-    return {
-      codeMode: 'basic',
-      codeLang: this.code.options ? 'composition' : 'basic',
-    }
+  format: {
+    type: String,
+    default: null,
   },
-  mounted() {
-    this.embedded && useStackBlitz(this.codeLang, this.code.composition, this.service, this.code.pages, this.dependencies, this.component, this.extFiles, this.embedded)
+  service: {
+    type: Array,
+    default: null,
   },
-  methods: {
-    toggleCodeMode(content) {
-      this.codeMode = this.codeMode === 'basic'
-        ? content
-        : 'basic'
-    },
-    onToggleData() {
-      this.toggleCodeMode('data')
-      this.codeLang = 'data'
-    },
-    async copyCode() {
-      await navigator.clipboard.writeText(this.code[this.codeLang])
-    },
-    showStackblitz() {
-      useStackBlitz(this.codeLang, this.code[this.codeLang === 'data'
-        ? 'options'
-        : this.codeLang], this.service, this.code.pages, this.dependencies, this.component, this.extFiles)
-    },
+  hideToggleCode: {
+    type: Boolean,
+    default: false,
   },
+  hideCodeSandbox: {
+    type: Boolean,
+    default: true,
+  },
+  hideStackBlitz: {
+    type: Boolean,
+    default: false,
+  },
+  dependencies: {
+    type: null,
+    default: null,
+  },
+  component: {
+    type: String,
+    default: null,
+  },
+  extFiles: {
+    type: null,
+    default: null,
+  },
+  importCode: {
+    type: Boolean,
+    default: false,
+  },
+  embedded: {
+    type: Boolean,
+    default: false,
+  },
+  scrollable: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const codeMode = ref('basic')
+const codeLang = ref(props.code.options ? 'composition' : 'basic')
+
+function toggleCodeMode(content) {
+  codeMode.value = codeMode.value === 'basic'
+    ? content
+    : 'basic'
 }
+function onToggleData() {
+  toggleCodeMode('data')
+  codeLang.value = 'data'
+}
+async function copyCode() {
+  await navigator.clipboard.writeText(props.code[codeLang.value])
+}
+function showStackblitz() {
+  useStackBlitz(codeLang.value, props.code[codeLang.value === 'data'
+    ? 'options'
+    : codeLang.value], props.service, props.code.pages, props.dependencies, props.component, props.extFiles)
+}
+
+onMounted(() => {
+  props.embedded && useStackBlitz(codeLang.value, props.code.composition, props.service, props.code.pages, props.dependencies, props.component, props.extFiles, props.embedded)
+})
 </script>
 
 <template>

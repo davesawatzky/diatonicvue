@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      date: null,
-      minDate: null,
-      maxDate: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const date = ref(null)
+const minDate = ref(null)
+const maxDate = ref(null)
+const code = ref({
+  basic: `
 <DatePicker v-model="date" :minDate="minDate" :maxDate="maxDate" :manualInput="false" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <DatePicker v-model="date" :minDate="minDate" :maxDate="maxDate" :manualInput="false" />
@@ -44,7 +43,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <DatePicker v-model="date" :minDate="minDate" :maxDate="maxDate" :manualInput="false" />
@@ -72,34 +71,29 @@ maxDate.value.setMonth(nextMonth);
 maxDate.value.setFullYear(nextYear);
 <\/script>
 `,
-      },
-    }
-  },
-  created() {
-    const today = new Date()
-    const month = today.getMonth()
-    const year = today.getFullYear()
-    const prevMonth = month === 0
-      ? 11
-      : month - 1
-    const prevYear = prevMonth === 11
-      ? year - 1
-      : year
-    const nextMonth = month === 11
-      ? 0
-      : month + 1
-    const nextYear = nextMonth === 0
-      ? year + 1
-      : year
+})
 
-    this.minDate = new Date()
-    this.minDate.setMonth(prevMonth)
-    this.minDate.setFullYear(prevYear)
-    this.maxDate = new Date()
-    this.maxDate.setMonth(nextMonth)
-    this.maxDate.setFullYear(nextYear)
-  },
-}
+const today = new Date()
+const month = today.getMonth()
+const year = today.getFullYear()
+const prevMonth = month === 0
+  ? 11
+  : month - 1
+const prevYear = prevMonth === 11
+  ? year - 1
+  : year
+const nextMonth = month === 11
+  ? 0
+  : month + 1
+const nextYear = nextMonth === 0
+  ? year + 1
+  : year
+minDate.value = new Date()
+minDate.value.setMonth(prevMonth)
+minDate.value.setFullYear(prevYear)
+maxDate.value = new Date()
+maxDate.value.setMonth(nextMonth)
+maxDate.value.setFullYear(nextYear)
 </script>
 
 <template>

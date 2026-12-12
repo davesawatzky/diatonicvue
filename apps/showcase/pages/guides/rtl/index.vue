@@ -1,27 +1,21 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import ConfigurationDoc from '@/doc/guides/rtl/ConfigurationDoc.vue'
 import LimitationsDoc from '@/doc/guides/rtl/LimitationsDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'configuration',
-          label: 'Configuration',
-          component: ConfigurationDoc,
-        },
-        {
-          id: 'tailwindcss',
-          label: 'Limitations',
-          component: LimitationsDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'configuration',
+    label: 'Configuration',
+    component: ConfigurationDoc,
   },
-}
+  {
+    id: 'tailwindcss',
+    label: 'Limitations',
+    component: LimitationsDoc,
+  },
+])
 </script>
 
 <template>

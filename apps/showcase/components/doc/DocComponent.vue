@@ -1,43 +1,39 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import DocCopyMarkdown from './DocCopyMarkdown.vue'
 
-export default {
-  components: {
-    DocCopyMarkdown,
-  },
-  props: [
-    'title',
-    'header',
-    'description',
-    'componentDocs',
-    'apiDocs',
-    'className',
-    'ptTabComponent',
-    'themingDocs',
-  ],
-  data() {
-    return {
-      tab: 0,
-    }
-  },
-  mounted() {
-    this.tab = this.$route.hash.includes('api')
-      ? 1
-      : this.$route.hash.includes('theming')
-        ? 2
-        : this.$route.hash.includes('pt')
-          ? 3
-          : 0
-  },
-  methods: {
-    getComponentName() {
-      // Extract component name from route
-      const path = this.$route.path
-      const segments = path.split('/').filter(Boolean)
-      return segments[segments.length - 1] || null
-    },
-  },
+defineProps([
+  'title',
+  'header',
+  'description',
+  'componentDocs',
+  'apiDocs',
+  'className',
+  'ptTabComponent',
+  'themingDocs',
+])
+
+const route = useRoute()
+
+const tab = ref(0)
+
+function getComponentName() {
+  // Extract component name from route
+  const path = route.path
+  const segments = path.split('/').filter(Boolean)
+  return segments[segments.length - 1] || null
 }
+
+onMounted(() => {
+  tab.value = route.hash.includes('api')
+    ? 1
+    : route.hash.includes('theming')
+      ? 2
+      : route.hash.includes('pt')
+        ? 3
+        : 0
+})
 </script>
 
 <template>

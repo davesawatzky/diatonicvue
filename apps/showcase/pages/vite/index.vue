@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import DownloadDoc from '@/doc/vite/DownloadDoc.vue'
 import ExamplesDoc from '@/doc/vite/ExamplesDoc.vue'
@@ -8,50 +9,43 @@ import ThemeDoc from '@/doc/vite/ThemeDoc.vue'
 import VerifyDoc from '@/doc/vite/VerifyDoc.vue'
 import VideoDoc from '@/doc/vite/VideoDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'download',
-          label: 'Download',
-          component: DownloadDoc,
-        },
-        {
-          id: 'theme',
-          label: 'Plugin',
-          component: PluginDoc,
-        },
-        {
-          id: 'theme',
-          label: 'Theme',
-          component: ThemeDoc,
-        },
-        {
-          id: 'verify',
-          label: 'Verify',
-          component: VerifyDoc,
-        },
-        {
-          id: 'examples',
-          label: 'Examples',
-          component: ExamplesDoc,
-        },
-        {
-          id: 'video',
-          label: 'Video',
-          component: VideoDoc,
-        },
-        {
-          id: 'nextsteps',
-          label: 'Next Steps',
-          component: NextStepsDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'download',
+    label: 'Download',
+    component: DownloadDoc,
   },
-}
+  {
+    id: 'theme',
+    label: 'Plugin',
+    component: PluginDoc,
+  },
+  {
+    id: 'theme',
+    label: 'Theme',
+    component: ThemeDoc,
+  },
+  {
+    id: 'verify',
+    label: 'Verify',
+    component: VerifyDoc,
+  },
+  {
+    id: 'examples',
+    label: 'Examples',
+    component: ExamplesDoc,
+  },
+  {
+    id: 'video',
+    label: 'Video',
+    component: VideoDoc,
+  },
+  {
+    id: 'nextsteps',
+    label: 'Next Steps',
+    component: NextStepsDoc,
+  },
+])
 </script>
 
 <template>

@@ -1,21 +1,15 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import OverviewDoc from '@/doc/guides/dynamicimports/OverviewDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-}
+])
 </script>
 
 <template>

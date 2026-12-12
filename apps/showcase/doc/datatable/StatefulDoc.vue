@@ -1,35 +1,63 @@
-<script>
+<script setup lang="ts">
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      selectedCustomer: null,
-      filters: null,
-      representatives: [
-        { name: 'Amy Elsner', image: 'amyelsner.png' },
-        { name: 'Anna Fali', image: 'annafali.png' },
-        { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
-        { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
-        { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
-        { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
-        { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
-        { name: 'Onyama Limba', image: 'onyamalimba.png' },
-        { name: 'Stephen Shaw', image: 'stephenshaw.png' },
-        { name: 'XuXue Feng', image: 'xuxuefeng.png' },
-      ],
-      statuses: [
-        'unqualified',
-        'qualified',
-        'new',
-        'negotiation',
-        'renewal',
-        'proposal',
-      ],
-      code: {
-        basic: `
+const customers = ref(null)
+const selectedCustomer = ref(null)
+const filters = ref(null)
+const representatives = ref([
+  {
+    name: 'Amy Elsner',
+    image: 'amyelsner.png',
+  },
+  {
+    name: 'Anna Fali',
+    image: 'annafali.png',
+  },
+  {
+    name: 'Asiya Javayant',
+    image: 'asiyajavayant.png',
+  },
+  {
+    name: 'Bernardo Dominic',
+    image: 'bernardodominic.png',
+  },
+  {
+    name: 'Elwin Sharvill',
+    image: 'elwinsharvill.png',
+  },
+  {
+    name: 'Ioni Bowcher',
+    image: 'ionibowcher.png',
+  },
+  {
+    name: 'Ivan Magalhaes',
+    image: 'ivanmagalhaes.png',
+  },
+  {
+    name: 'Onyama Limba',
+    image: 'onyamalimba.png',
+  },
+  {
+    name: 'Stephen Shaw',
+    image: 'stephenshaw.png',
+  },
+  {
+    name: 'XuXue Feng',
+    image: 'xuxuefeng.png',
+  },
+])
+const statuses = ref([
+  'unqualified',
+  'qualified',
+  'new',
+  'negotiation',
+  'renewal',
+  'proposal',
+])
+const code = ref({
+  basic: `
 <DataTable v-model:filters="filters" v-model:selection="selectedCustomer" :value="customers"
     stateStorage="session" stateKey="dt-state-demo-session" paginator :rows="5" filterDisplay="menu"
     selectionMode="single" dataKey="id" :globalFilterFields="['name', 'country.name', 'representative.name', 'status']" tableStyle="min-width: 50rem">
@@ -90,7 +118,7 @@ export default {
     <template #empty> No customers found. </template>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable v-model:filters="filters" v-model:selection="selectedCustomer" :value="customers"
@@ -218,7 +246,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable v-model:filters="filters" v-model:selection="selectedCustomer" :value="customers"
@@ -338,7 +366,7 @@ const getSeverity = (status) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 /* CustomerService */
 {
     id: 1000,
@@ -359,60 +387,66 @@ const getSeverity = (status) => {
     balance: 70663
 },
 ...`,
-      },
-    }
-  },
-  created() {
-    this.initFilters()
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersSmall().then(data => (this.customers = data))
-    },
-    initFilters() {
-      this.filters = {
-        'global': { value: null, matchMode: FilterMatchMode.CONTAINS },
-        'name': {
-          operator: FilterOperator.AND,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.STARTS_WITH },
-          ],
-        },
-        'country.name': {
-          operator: FilterOperator.AND,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.STARTS_WITH },
-          ],
-        },
-        'representative': { value: null, matchMode: FilterMatchMode.IN },
-        'status': {
-          operator: FilterOperator.OR,
-          constraints: [
-            { value: null, matchMode: FilterMatchMode.EQUALS },
-          ],
-        },
-      }
-    },
-    getSeverity(status) {
-      switch (status) {
-        case 'unqualified':
-          return 'danger'
+})
 
-        case 'qualified':
-          return 'success'
-
-        case 'new':
-          return 'info'
-
-        case 'negotiation':
-          return 'warn'
-
-        case 'renewal':
-          return null
-      }
-    },
-  },
+function loadDemoData() {
+  CustomerService.getCustomersSmall().then(data => customers.value = data)
 }
+function initFilters() {
+  filters.value = {
+    'global': {
+      value: null,
+      matchMode: FilterMatchMode.CONTAINS,
+    },
+    'name': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.STARTS_WITH,
+        },
+      ],
+    },
+    'country.name': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.STARTS_WITH,
+        },
+      ],
+    },
+    'representative': {
+      value: null,
+      matchMode: FilterMatchMode.IN,
+    },
+    'status': {
+      operator: FilterOperator.OR,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.EQUALS,
+        },
+      ],
+    },
+  }
+}
+function getSeverity(status) {
+  switch (status) {
+    case 'unqualified':
+      return 'danger'
+    case 'qualified':
+      return 'success'
+    case 'new':
+      return 'info'
+    case 'negotiation':
+      return 'warn'
+    case 'renewal':
+      return null
+  }
+}
+
+initFilters()
 </script>
 
 <template>

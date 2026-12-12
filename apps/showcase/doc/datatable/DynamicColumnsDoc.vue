@@ -1,18 +1,16 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      columns: null,
-      code: {
-        basic: `
+const products = ref(null)
+const columns = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -45,7 +43,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -72,7 +70,7 @@ const columns = [
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -87,23 +85,30 @@ const columns = [
 },
 ...
         `,
-      },
-    }
-  },
-  created() {
-    this.columns = [
-      { field: 'code', header: 'Code' },
-      { field: 'name', header: 'Name' },
-      { field: 'category', header: 'Category' },
-      { field: 'quantity', header: 'Quantity' },
-    ]
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
 }
+
+columns.value = [
+  {
+    field: 'code',
+    header: 'Code',
+  },
+  {
+    field: 'name',
+    header: 'Name',
+  },
+  {
+    field: 'category',
+    header: 'Category',
+  },
+  {
+    field: 'quantity',
+    header: 'Quantity',
+  },
+]
 </script>
 
 <template>

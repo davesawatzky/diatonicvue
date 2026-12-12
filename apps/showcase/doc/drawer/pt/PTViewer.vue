@@ -1,24 +1,14 @@
-<script>
+<script setup lang="ts">
 import TimesIcon from '@primevue/icons/times'
-import { markRaw } from 'vue'
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      visible: true,
-      docs: [
-        {
-          data: getPTOptions('Drawer'),
-          key: 'Drawer',
-        },
-      ],
-    }
+const docs = ref([
+  {
+    data: getPTOptions('Drawer'),
+    key: 'Drawer',
   },
-  components: {
-    TimesIcon: markRaw(TimesIcon),
-  },
-}
+])
 </script>
 
 <template>

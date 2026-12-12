@@ -1,14 +1,12 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedColumns: null,
-      columns: null,
-      code: {
-        basic: `
+const nodes = ref(null)
+const selectedColumns = ref(null)
+const columns = ref(null)
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">
     <template #header>
         <div style="text-align:left">
@@ -19,7 +17,7 @@ export default {
     <Column v-for="col of selectedColumns" :field="col.field" :header="col.header" :key="col.field"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -64,7 +62,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -98,7 +96,7 @@ const onToggle = (val) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -126,26 +124,26 @@ const onToggle = (val) => {
 },
 ...
 `,
-      },
-    }
-  },
-  created() {
-    this.columns = [
-      { field: 'size', header: 'Size' },
-      { field: 'type', header: 'Type' },
-    ]
+})
 
-    this.selectedColumns = this.columns
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-    onToggle(value) {
-      this.selectedColumns = this.columns.filter(col => value.includes(col))
-    },
-  },
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
+function onToggle(value) {
+  selectedColumns.value = columns.value.filter(col => value.includes(col))
+}
+
+columns.value = [
+  {
+    field: 'size',
+    header: 'Size',
+  },
+  {
+    field: 'type',
+    header: 'Type',
+  },
+]
+selectedColumns.value = columns.value
 </script>
 
 <template>

@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import ClaudeCodeDoc from '@/doc/mcp/ClaudeCodeDoc.vue'
 import CursorDoc from '@/doc/mcp/CursorDoc.vue'
@@ -10,66 +11,59 @@ import VSCodeDoc from '@/doc/mcp/VSCodeDoc.vue'
 import WindsurfDoc from '@/doc/mcp/WindsurfDoc.vue'
 import ZedDoc from '@/doc/mcp/ZedDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'introduction',
-          label: 'Introduction',
-          component: IntroductionDoc,
-        },
-        {
-          id: 'installation',
-          label: 'Installation',
-          children: [
-            {
-              id: 'claudecode',
-              label: 'Claude Code',
-              component: ClaudeCodeDoc,
-            },
-            {
-              id: 'vscode',
-              label: 'VS Code',
-              component: VSCodeDoc,
-            },
-            {
-              id: 'openaicodex',
-              label: 'OpenAI Codex',
-              component: OpenAICodexDoc,
-            },
-            {
-              id: 'cursor',
-              label: 'Cursor',
-              component: CursorDoc,
-            },
-            {
-              id: 'windsurf',
-              label: 'Windsurf',
-              component: WindsurfDoc,
-            },
-            {
-              id: 'zed',
-              label: 'Zed',
-              component: ZedDoc,
-            },
-          ],
-        },
-        {
-          id: 'tools',
-          label: 'Available Tools',
-          component: ToolsDoc,
-        },
-        {
-          id: 'examples',
-          label: 'Example Prompts',
-          component: ExamplePromptsDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'introduction',
+    label: 'Introduction',
+    component: IntroductionDoc,
   },
-}
+  {
+    id: 'installation',
+    label: 'Installation',
+    children: [
+      {
+        id: 'claudecode',
+        label: 'Claude Code',
+        component: ClaudeCodeDoc,
+      },
+      {
+        id: 'vscode',
+        label: 'VS Code',
+        component: VSCodeDoc,
+      },
+      {
+        id: 'openaicodex',
+        label: 'OpenAI Codex',
+        component: OpenAICodexDoc,
+      },
+      {
+        id: 'cursor',
+        label: 'Cursor',
+        component: CursorDoc,
+      },
+      {
+        id: 'windsurf',
+        label: 'Windsurf',
+        component: WindsurfDoc,
+      },
+      {
+        id: 'zed',
+        label: 'Zed',
+        component: ZedDoc,
+      },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Available Tools',
+    component: ToolsDoc,
+  },
+  {
+    id: 'examples',
+    label: 'Example Prompts',
+    component: ExamplePromptsDoc,
+  },
+])
 </script>
 
 <template>

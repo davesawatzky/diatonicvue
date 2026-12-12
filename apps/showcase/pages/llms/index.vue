@@ -1,33 +1,27 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import LlmsFullTxtDoc from '@/doc/llms/LlmsFullTxtDoc.vue'
 import LlmsTxtDoc from '@/doc/llms/LlmsTxtDoc.vue'
 import MarkdownExtensionDoc from '@/doc/llms/MarkdownExtensionDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'llmstxt',
-          label: '/llms.txt',
-          component: LlmsTxtDoc,
-        },
-        {
-          id: 'llmsfulltxt',
-          label: '/llms-full.txt',
-          component: LlmsFullTxtDoc,
-        },
-        {
-          id: 'markdown',
-          label: '.md extension',
-          component: MarkdownExtensionDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'llmstxt',
+    label: '/llms.txt',
+    component: LlmsTxtDoc,
   },
-}
+  {
+    id: 'llmsfulltxt',
+    label: '/llms-full.txt',
+    component: LlmsFullTxtDoc,
+  },
+  {
+    id: 'markdown',
+    label: '.md extension',
+    component: MarkdownExtensionDoc,
+  },
+])
 </script>
 
 <template>

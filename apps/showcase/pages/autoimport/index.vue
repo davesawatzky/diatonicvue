@@ -1,27 +1,21 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import OverviewDoc from '@/doc/autoimport/OverviewDoc.vue'
 import UnpluginDoc from '@/doc/autoimport/UnpluginDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-        {
-          id: 'unplugin',
-          label: 'Unplugin',
-          component: UnpluginDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-}
+  {
+    id: 'unplugin',
+    label: 'Unplugin',
+    component: UnpluginDoc,
+  },
+])
 </script>
 
 <template>

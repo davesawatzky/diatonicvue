@@ -1,18 +1,16 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      columns: null,
-      code: {
-        basic: `
+const nodes = ref(null)
+const columns = ref(null)
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">
     <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header" :expander="col.expander"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -44,7 +42,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -69,7 +67,7 @@ const columns = ref([
 ]);
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -97,22 +95,27 @@ const columns = ref([
 },
 ...
 `,
-      },
-    }
-  },
-  created() {
-    this.columns = [
-      { field: 'name', header: 'Name', expander: true },
-      { field: 'size', header: 'Size' },
-      { field: 'type', header: 'Type' },
-    ]
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
+
+columns.value = [
+  {
+    field: 'name',
+    header: 'Name',
+    expander: true,
+  },
+  {
+    field: 'size',
+    header: 'Size',
+  },
+  {
+    field: 'type',
+    header: 'Type',
+  },
+]
 </script>
 
 <template>

@@ -1,40 +1,34 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import BreakingDoc from '@/doc/guides/migration/v4/changes/BreakingDoc.vue'
 import CompatibleDoc from '@/doc/guides/migration/v4/changes/CompatibleDoc.vue'
 import OverviewDoc from '@/doc/guides/migration/v4/OverviewDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-        {
-          id: 'changes',
-          label: 'Changes',
-          description: 'The list of backward compatible and breaking changes.',
-          children: [
-            {
-              id: 'compatible',
-              label: 'Compatible',
-              component: CompatibleDoc,
-            },
-            {
-              id: 'breaking',
-              label: 'Breaking',
-              component: BreakingDoc,
-            },
-          ],
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-}
+  {
+    id: 'changes',
+    label: 'Changes',
+    description: 'The list of backward compatible and breaking changes.',
+    children: [
+      {
+        id: 'compatible',
+        label: 'Compatible',
+        component: CompatibleDoc,
+      },
+      {
+        id: 'breaking',
+        label: 'Breaking',
+        component: BreakingDoc,
+      },
+    ],
+  },
+])
 </script>
 
 <template>

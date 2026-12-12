@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
 import AutoImportDoc from '@/doc/nuxt/AutoImportDoc.vue'
 import ComponentsDoc from '@/doc/nuxt/configuration/ComponentsDoc.vue'
@@ -15,91 +16,84 @@ import NextStepsDoc from '@/doc/nuxt/NextStepsDoc.vue'
 import ThemeDoc from '@/doc/nuxt/ThemeDoc.vue'
 import VerifyDoc from '@/doc/nuxt/VerifyDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'download',
-          label: 'Download',
-          component: DownloadDoc,
-        },
-        {
-          id: 'module',
-          label: 'Module',
-          component: ModuleDoc,
-        },
-        {
-          id: 'theme',
-          label: 'Theme',
-          component: ThemeDoc,
-        },
-        {
-          id: 'verify',
-          label: 'Verify',
-          component: VerifyDoc,
-        },
-        {
-          id: 'configuration',
-          label: 'Configuration',
-          children: [
-            {
-              id: 'useprimevue',
-              label: 'usePrimeVue',
-              component: UsePrimeVueDoc,
-            },
-            {
-              id: 'options',
-              label: 'options',
-              component: OptionsDoc,
-            },
-            {
-              id: 'autoimport',
-              label: 'autoImport',
-              component: AutoImportDoc,
-            },
-            {
-              id: 'importpt',
-              label: 'importPT',
-              component: ImportPTDoc,
-            },
-            {
-              id: 'importtheme',
-              label: 'importTheme',
-              component: ImportThemeDoc,
-            },
-            {
-              id: 'components',
-              label: 'components',
-              component: ComponentsDoc,
-            },
-            {
-              id: 'directives',
-              label: 'directives',
-              component: DirectivesDoc,
-            },
-            {
-              id: 'composables',
-              label: 'composables',
-              component: ComposablesDoc,
-            },
-          ],
-        },
-        {
-          id: 'examples',
-          label: 'Examples',
-          component: ExamplesDoc,
-        },
-        {
-          id: 'nextsteps',
-          label: 'Next Steps',
-          component: NextStepsDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'download',
+    label: 'Download',
+    component: DownloadDoc,
   },
-}
+  {
+    id: 'module',
+    label: 'Module',
+    component: ModuleDoc,
+  },
+  {
+    id: 'theme',
+    label: 'Theme',
+    component: ThemeDoc,
+  },
+  {
+    id: 'verify',
+    label: 'Verify',
+    component: VerifyDoc,
+  },
+  {
+    id: 'configuration',
+    label: 'Configuration',
+    children: [
+      {
+        id: 'useprimevue',
+        label: 'usePrimeVue',
+        component: UsePrimeVueDoc,
+      },
+      {
+        id: 'options',
+        label: 'options',
+        component: OptionsDoc,
+      },
+      {
+        id: 'autoimport',
+        label: 'autoImport',
+        component: AutoImportDoc,
+      },
+      {
+        id: 'importpt',
+        label: 'importPT',
+        component: ImportPTDoc,
+      },
+      {
+        id: 'importtheme',
+        label: 'importTheme',
+        component: ImportThemeDoc,
+      },
+      {
+        id: 'components',
+        label: 'components',
+        component: ComponentsDoc,
+      },
+      {
+        id: 'directives',
+        label: 'directives',
+        component: DirectivesDoc,
+      },
+      {
+        id: 'composables',
+        label: 'composables',
+        component: ComposablesDoc,
+      },
+    ],
+  },
+  {
+    id: 'examples',
+    label: 'Examples',
+    component: ExamplesDoc,
+  },
+  {
+    id: 'nextsteps',
+    label: 'Next Steps',
+    component: NextStepsDoc,
+  },
+])
 </script>
 
 <template>
