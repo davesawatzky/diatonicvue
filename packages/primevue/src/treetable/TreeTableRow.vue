@@ -1,454 +1,542 @@
-<script>
+<script setup lang="ts">
 import { find, findSingle, focus, getAttribute, isClickable } from '@primeuix/utils/dom'
 import { equals, resolveFieldData } from '@primeuix/utils/object'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
-import BodyCell from './BodyCell.vue'
+import { computed, nextTick, ref } from 'vue'
+import TTBodyCell from './BodyCell.vue'
 
-export default {
+defineOptions({
   name: 'TreeTableRow',
+  // The original declares `hostName: 'TreeTable'` — TreeTableRow has no own
+  // style, so the host walk resolves TreeTable's facade (and TreeTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'TreeTable',
-  components: {
-    TTBodyCell: BodyCell,
+})
+
+// Props verbatim from the original TreeTableRow (<script setup> has no props
+// inheritance; `baseComponentProps` covers pt/ptOptions/unstyled/dt).
+const props = defineProps({
+  ...baseComponentProps,
+  node: {
+    type: null,
+    default: null,
   },
-  extends: BaseComponent,
-  props: {
-    node: {
-      type: null,
-      default: null,
-    },
-    dataKey: {
-      type: [String, Function],
-      default: 'key',
-    },
-    parentNode: {
-      type: null,
-      default: null,
-    },
-    columns: {
-      type: null,
-      default: null,
-    },
-    expandedKeys: {
-      type: null,
-      default: null,
-    },
-    selectionKeys: {
-      type: null,
-      default: null,
-    },
-    selectionMode: {
-      type: String,
-      default: null,
-    },
-    level: {
-      type: Number,
-      default: 0,
-    },
-    indentation: {
-      type: Number,
-      default: 1,
-    },
-    tabindex: {
-      type: Number,
-      default: -1,
-    },
-    ariaSetSize: {
-      type: Number,
-      default: null,
-    },
-    ariaPosInset: {
-      type: Number,
-      default: null,
-    },
-    loadingMode: {
-      type: String,
-      default: 'mask',
-    },
-    templates: {
-      type: Object,
-      default: null,
-    },
-    contextMenu: {
-      type: Boolean,
-      default: false,
-    },
-    contextMenuSelection: {
-      type: Object,
-      default: null,
-    },
+  dataKey: {
+    type: [String, Function],
+    default: 'key',
   },
-  emits: [
-    'node-click',
-    'node-toggle',
-    'checkbox-change',
-    'nodeClick',
-    'nodeToggle',
-    'checkboxChange',
-    'row-rightclick',
-    'rowRightclick',
-  ],
-  nodeTouched: false,
-  computed: {
-    containerClass() {
-      return [
-        this.node.styleClass,
-        this.cx('row'),
-      ]
-    },
-    expanded() {
-      return this.expandedKeys && this.expandedKeys[this.nodeKey(this.node)] === true
-    },
-    leaf() {
-      return this.node.leaf === false
-        ? false
-        : !(this.node.children && this.node.children.length)
-    },
-    selected() {
-      return this.selectionMode && this.selectionKeys
-        ? this.selectionKeys[this.nodeKey(this.node)] === true
-        : false
-    },
-    isSelectedWithContextMenu() {
-      if (this.node && this.contextMenuSelection) {
-        return equals(this.node, this.contextMenuSelection, this.dataKey)
-      }
-
-      return false
-    },
-    checked() {
-      return this.selectionKeys
-        ? this.selectionKeys[this.nodeKey(this.node)] && this.selectionKeys[this.nodeKey(this.node)].checked
-        : false
-    },
-    partialChecked() {
-      return this.selectionKeys
-        ? this.selectionKeys[this.nodeKey(this.node)] && this.selectionKeys[this.nodeKey(this.node)].partialChecked
-        : false
-    },
-    getAriaSelected() {
-      return this.selectionMode === 'single' || this.selectionMode === 'multiple'
-        ? this.selected
-        : null
-    },
-    ptmOptions() {
-      return {
-        context: {
-          selectable: this.$parentInstance.rowHover || this.$parentInstance.rowSelectionMode,
-          selected: this.selected,
-          scrollable: this.$parentInstance.scrollable,
-        },
-      }
-    },
+  parentNode: {
+    type: null,
+    default: null,
   },
-  methods: {
-    columnProp(col, prop) {
-      return getVNodeProp(col, prop)
-    },
-    toggle() {
-      this.$emit('node-toggle', this.node)
-    },
-    onClick(event) {
-      if (isClickable(event.target) || getAttribute(event.target, 'data-pc-section') === 'nodetogglebutton' || getAttribute(event.target, 'data-pc-section') === 'nodetoggleicon' || event.target.tagName === 'path') {
-        return
-      }
-
-      this.setTabIndexForSelectionMode(event, this.nodeTouched)
-
-      this.$emit('node-click', {
-        originalEvent: event,
-        nodeTouched: this.nodeTouched,
-        node: this.node,
-      })
-      this.nodeTouched = false
-    },
-    onRowRightClick(event) {
-      this.$emit('row-rightclick', {
-        originalEvent: event,
-        node: this.node,
-      })
-    },
-    onTouchEnd() {
-      this.nodeTouched = true
-    },
-    nodeKey(node) {
-      return resolveFieldData(node, this.dataKey)
-    },
-    onKeyDown(event, item) {
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onArrowDownKey(event)
-          break
-
-        case 'ArrowUp':
-          this.onArrowUpKey(event)
-          break
-
-        case 'ArrowLeft':
-          this.onArrowLeftKey(event)
-          break
-
-        case 'ArrowRight':
-          this.onArrowRightKey(event)
-          break
-
-        case 'Home':
-          this.onHomeKey(event)
-          break
-
-        case 'End':
-          this.onEndKey(event)
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-        case 'Space':
-          if (!isClickable(event.target)) {
-            this.onEnterKey(event, item)
-          }
-
-          break
-
-        case 'Tab':
-          this.onTabKey(event)
-          break
-
-        default:
-          break
-      }
-    },
-    onArrowDownKey(event) {
-      const nextElementSibling = event.currentTarget.nextElementSibling
-
-      nextElementSibling && this.focusRowChange(event.currentTarget, nextElementSibling)
-
-      event.preventDefault()
-    },
-    onArrowUpKey(event) {
-      const previousElementSibling = event.currentTarget.previousElementSibling
-
-      previousElementSibling && this.focusRowChange(event.currentTarget, previousElementSibling)
-
-      event.preventDefault()
-    },
-    onArrowRightKey(event) {
-      const ishiddenIcon = findSingle(event.currentTarget, 'button').style.visibility === 'hidden'
-      const togglerElement = findSingle(this.$refs.node, '[data-pc-section="nodetogglebutton"]')
-
-      if (ishiddenIcon)
-        return
-
-      !this.expanded && togglerElement.click()
-
-      this.$nextTick(() => {
-        this.onArrowDownKey(event)
-      })
-
-      event.preventDefault()
-    },
-    onArrowLeftKey(event) {
-      if (this.level === 0 && !this.expanded) {
-        return
-      }
-
-      const currentTarget = event.currentTarget
-      const ishiddenIcon = findSingle(currentTarget, 'button').style.visibility === 'hidden'
-      const togglerElement = findSingle(currentTarget, '[data-pc-section="nodetogglebutton"]')
-
-      if (this.expanded && !ishiddenIcon) {
-        togglerElement.click()
-
-        return
-      }
-
-      const target = this.findBeforeClickableNode(currentTarget)
-
-      target && this.focusRowChange(currentTarget, target)
-    },
-    onHomeKey(event) {
-      const findFirstElement = findSingle(event.currentTarget.parentElement, `tr[aria-level="${this.level + 1}"]`)
-
-      findFirstElement && focus(findFirstElement)
-
-      event.preventDefault()
-    },
-    onEndKey(event) {
-      const nodes = find(event.currentTarget.parentElement, `tr[aria-level="${this.level + 1}"]`)
-      const findFirstElement = nodes[nodes.length - 1]
-
-      focus(findFirstElement)
-
-      event.preventDefault()
-    },
-    onEnterKey(event) {
-      event.preventDefault()
-      this.setTabIndexForSelectionMode(event, this.nodeTouched)
-
-      if (this.selectionMode === 'checkbox') {
-        this.toggleCheckbox()
-
-        return
-      }
-
-      this.$emit('node-click', {
-        originalEvent: event,
-        nodeTouched: this.nodeTouched,
-        node: this.node,
-      })
-
-      this.nodeTouched = false
-    },
-    onTabKey() {
-      const rows = [
-        ...find(this.$refs.node.parentElement, 'tr'),
-      ]
-      const hasSelectedRow = rows.some(row => getAttribute(row, 'data-p-selected') || row.getAttribute('aria-checked') === 'true')
-
-      rows.forEach((row) => {
-        row.tabIndex = -1
-      })
-
-      if (hasSelectedRow) {
-        const selectedNodes = rows.filter(node => getAttribute(node, 'data-p-selected') || node.getAttribute('aria-checked') === 'true')
-
-        selectedNodes[0].tabIndex = 0
-
-        return
-      }
-
-      rows[0].tabIndex = 0
-    },
-    focusRowChange(firstFocusableRow, currentFocusedRow) {
-      firstFocusableRow.tabIndex = '-1'
-      currentFocusedRow.tabIndex = '0'
-      focus(currentFocusedRow)
-    },
-    findBeforeClickableNode(node) {
-      const prevNode = node.previousElementSibling
-
-      if (prevNode) {
-        const prevNodeButton = prevNode.querySelector('button')
-
-        if (prevNodeButton && prevNodeButton.style.visibility !== 'hidden') {
-          return prevNode
-        }
-
-        return this.findBeforeClickableNode(prevNode)
-      }
-
-      return null
-    },
-    toggleCheckbox() {
-      const _selectionKeys = this.selectionKeys
-        ? { ...this.selectionKeys }
-        : {}
-      const _check = !this.checked
-
-      this.propagateDown(this.node, _check, _selectionKeys)
-
-      this.$emit('checkbox-change', {
-        node: this.node,
-        check: _check,
-        selectionKeys: _selectionKeys,
-      })
-    },
-    propagateDown(node, check, selectionKeys) {
-      if (check)
-        selectionKeys[this.nodeKey(node)] = { checked: true, partialChecked: false }
-      else delete selectionKeys[this.nodeKey(node)]
-
-      if (node.children && node.children.length) {
-        for (const child of node.children) {
-          this.propagateDown(child, check, selectionKeys)
-        }
-      }
-    },
-    propagateUp(event) {
-      const check = event.check
-      const _selectionKeys = { ...event.selectionKeys }
-      let checkedChildCount = 0
-      let childPartialSelected = false
-
-      for (const child of this.node.children) {
-        if (_selectionKeys[this.nodeKey(child)] && _selectionKeys[this.nodeKey(child)].checked)
-          checkedChildCount++
-        else if (_selectionKeys[this.nodeKey(child)] && _selectionKeys[this.nodeKey(child)].partialChecked)
-          childPartialSelected = true
-      }
-
-      if (check && checkedChildCount === this.node.children.length) {
-        _selectionKeys[this.nodeKey(this.node)] = { checked: true, partialChecked: false }
-      }
-      else {
-        if (!check) {
-          delete _selectionKeys[this.nodeKey(this.node)]
-        }
-
-        if (childPartialSelected || (checkedChildCount > 0 && checkedChildCount !== this.node.children.length))
-          _selectionKeys[this.nodeKey(this.node)] = { checked: false, partialChecked: true }
-        else _selectionKeys[this.nodeKey(this.node)] = { checked: false, partialChecked: false }
-      }
-
-      this.$emit('checkbox-change', {
-        node: event.node,
-        check: event.check,
-        selectionKeys: _selectionKeys,
-      })
-    },
-    onCheckboxChange(event) {
-      const check = event.check
-      const _selectionKeys = { ...event.selectionKeys }
-      let checkedChildCount = 0
-      let childPartialSelected = false
-
-      for (const child of this.node.children) {
-        if (_selectionKeys[this.nodeKey(child)] && _selectionKeys[this.nodeKey(child)].checked)
-          checkedChildCount++
-        else if (_selectionKeys[this.nodeKey(child)] && _selectionKeys[this.nodeKey(child)].partialChecked)
-          childPartialSelected = true
-      }
-
-      if (check && checkedChildCount === this.node.children.length) {
-        _selectionKeys[this.nodeKey(this.node)] = { checked: true, partialChecked: false }
-      }
-      else {
-        if (!check) {
-          delete _selectionKeys[this.nodeKey(this.node)]
-        }
-
-        if (childPartialSelected || (checkedChildCount > 0 && checkedChildCount !== this.node.children.length))
-          _selectionKeys[this.nodeKey(this.node)] = { checked: false, partialChecked: true }
-        else _selectionKeys[this.nodeKey(this.node)] = { checked: false, partialChecked: false }
-      }
-
-      this.$emit('checkbox-change', {
-        node: event.node,
-        check: event.check,
-        selectionKeys: _selectionKeys,
-      })
-    },
-    setTabIndexForSelectionMode(event, nodeTouched) {
-      if (this.selectionMode !== null) {
-        const elements = [
-          ...find(this.$refs.node.parentElement, 'tr'),
-        ]
-
-        event.currentTarget.tabIndex = nodeTouched === false
-          ? -1
-          : 0
-
-        if (elements.every(element => element.tabIndex === -1)) {
-          elements[0].tabIndex = 0
-        }
-      }
-    },
+  columns: {
+    type: null,
+    default: null,
   },
+  expandedKeys: {
+    type: null,
+    default: null,
+  },
+  selectionKeys: {
+    type: null,
+    default: null,
+  },
+  selectionMode: {
+    type: String,
+    default: null,
+  },
+  level: {
+    type: Number,
+    default: 0,
+  },
+  indentation: {
+    type: Number,
+    default: 1,
+  },
+  tabindex: {
+    type: Number,
+    default: -1,
+  },
+  ariaSetSize: {
+    type: Number,
+    default: null,
+  },
+  ariaPosInset: {
+    type: Number,
+    default: null,
+  },
+  loadingMode: {
+    type: String,
+    default: 'mask',
+  },
+  templates: {
+    type: Object,
+    default: null,
+  },
+  contextMenu: {
+    type: Boolean,
+    default: false,
+  },
+  contextMenuSelection: {
+    type: Object,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'node-click',
+  'node-toggle',
+  'checkbox-change',
+  'nodeClick',
+  'nodeToggle',
+  'checkboxChange',
+  'row-rightclick',
+  'rowRightclick',
+])
+
+// NB verbatim quirk: the original declares `nodeTouched: false` as a root-level
+// custom option (a sibling of `emits`/`computed`; the original has no `data()`
+// block). Vue does not surface unknown options on the instance, so the original's
+// `this.nodeTouched` is `undefined` until first assigned — the first row click
+// hits `nodeTouched === false ? -1 : 0` with `undefined` and lands on tabIndex 0
+// (the host reads a falsy `event.nodeTouched`, so selection is unaffected). Left
+// uninitialized to reproduce that exactly — do NOT initialize to `false`.
+let nodeTouched: boolean | undefined
+
+// Template ref — renamed from the original `node` (collides with the `node`
+// prop; PickList rule).
+const nodeRef = ref()
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { exposed })
+
+const containerClass = computed(() => {
+  return [
+    props.node.styleClass,
+    base.cx('row'),
+  ]
+})
+
+const expanded = computed(() => {
+  return props.expandedKeys && props.expandedKeys[nodeKey(props.node)] === true
+})
+
+const leaf = computed(() => {
+  return props.node.leaf === false
+    ? false
+    : !(props.node.children && props.node.children.length)
+})
+
+const selected = computed(() => {
+  return props.selectionMode && props.selectionKeys
+    ? props.selectionKeys[nodeKey(props.node)] === true
+    : false
+})
+
+const isSelectedWithContextMenu = computed(() => {
+  if (props.node && props.contextMenuSelection) {
+    return equals(props.node, props.contextMenuSelection, props.dataKey)
+  }
+
+  return false
+})
+
+const checked = computed(() => {
+  return props.selectionKeys
+    ? props.selectionKeys[nodeKey(props.node)] && props.selectionKeys[nodeKey(props.node)].checked
+    : false
+})
+
+const partialChecked = computed(() => {
+  return props.selectionKeys
+    ? props.selectionKeys[nodeKey(props.node)] && props.selectionKeys[nodeKey(props.node)].partialChecked
+    : false
+})
+
+const getAriaSelected = computed(() => {
+  return props.selectionMode === 'single' || props.selectionMode === 'multiple'
+    ? selected.value
+    : null
+})
+
+const ptmOptions = computed(() => {
+  return {
+    context: {
+      selectable: base.hostInstance.$parentInstance.rowHover || base.hostInstance.$parentInstance.rowSelectionMode,
+      selected: selected.value,
+      scrollable: base.hostInstance.$parentInstance.scrollable,
+    },
+  }
+})
+
+function columnProp(col: any, prop: string) {
+  return getVNodeProp(col, prop)
 }
+
+function toggle() {
+  emit('node-toggle', props.node)
+}
+
+function onClick(event: any) {
+  if (isClickable(event.target) || getAttribute(event.target, 'data-pc-section') === 'nodetogglebutton' || getAttribute(event.target, 'data-pc-section') === 'nodetoggleicon' || event.target.tagName === 'path') {
+    return
+  }
+
+  setTabIndexForSelectionMode(event, nodeTouched)
+
+  emit('node-click', {
+    originalEvent: event,
+    nodeTouched,
+    node: props.node,
+  })
+  nodeTouched = false
+}
+
+function onRowRightClick(event: any) {
+  emit('row-rightclick', {
+    originalEvent: event,
+    node: props.node,
+  })
+}
+
+function onTouchEnd() {
+  nodeTouched = true
+}
+
+function nodeKey(node: any) {
+  return resolveFieldData(node, props.dataKey)
+}
+
+function onKeyDown(event: any, item: any) {
+  switch (event.code) {
+    case 'ArrowDown':
+      onArrowDownKey(event)
+      break
+
+    case 'ArrowUp':
+      onArrowUpKey(event)
+      break
+
+    case 'ArrowLeft':
+      onArrowLeftKey(event)
+      break
+
+    case 'ArrowRight':
+      onArrowRightKey(event)
+      break
+
+    case 'Home':
+      onHomeKey(event)
+      break
+
+    case 'End':
+      onEndKey(event)
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+    case 'Space':
+      if (!isClickable(event.target)) {
+        onEnterKey(event, item)
+      }
+
+      break
+
+    case 'Tab':
+      onTabKey(event)
+      break
+
+    default:
+      break
+  }
+}
+
+function onArrowDownKey(event: any) {
+  const nextElementSibling = event.currentTarget.nextElementSibling
+
+  nextElementSibling && focusRowChange(event.currentTarget, nextElementSibling)
+
+  event.preventDefault()
+}
+
+function onArrowUpKey(event: any) {
+  const previousElementSibling = event.currentTarget.previousElementSibling
+
+  previousElementSibling && focusRowChange(event.currentTarget, previousElementSibling)
+
+  event.preventDefault()
+}
+
+function onArrowRightKey(event: any) {
+  const ishiddenIcon = findSingle(event.currentTarget, 'button').style.visibility === 'hidden'
+  const togglerElement = findSingle(nodeRef.value, '[data-pc-section="nodetogglebutton"]')
+
+  if (ishiddenIcon)
+    return
+
+  !expanded.value && togglerElement.click()
+
+  nextTick(() => {
+    onArrowDownKey(event)
+  })
+
+  event.preventDefault()
+}
+
+function onArrowLeftKey(event: any) {
+  if (props.level === 0 && !expanded.value) {
+    return
+  }
+
+  const currentTarget = event.currentTarget
+  const ishiddenIcon = findSingle(currentTarget, 'button').style.visibility === 'hidden'
+  const togglerElement = findSingle(currentTarget, '[data-pc-section="nodetogglebutton"]')
+
+  if (expanded.value && !ishiddenIcon) {
+    togglerElement.click()
+
+    return
+  }
+
+  const target = findBeforeClickableNode(currentTarget)
+
+  target && focusRowChange(currentTarget, target)
+}
+
+function onHomeKey(event: any) {
+  const findFirstElement = findSingle(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`)
+
+  findFirstElement && focus(findFirstElement)
+
+  event.preventDefault()
+}
+
+function onEndKey(event: any) {
+  const nodes = find(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`)
+  const findFirstElement = nodes[nodes.length - 1]
+
+  focus(findFirstElement)
+
+  event.preventDefault()
+}
+
+function onEnterKey(event: any) {
+  event.preventDefault()
+  setTabIndexForSelectionMode(event, nodeTouched)
+
+  if (props.selectionMode === 'checkbox') {
+    toggleCheckbox()
+
+    return
+  }
+
+  emit('node-click', {
+    originalEvent: event,
+    nodeTouched,
+    node: props.node,
+  })
+
+  nodeTouched = false
+}
+
+// NB verbatim quirk: the original declares `onTabKey()` with no parameter but
+// is invoked with the event — kept as-is.
+function onTabKey() {
+  const rows = [
+    ...find(nodeRef.value.parentElement, 'tr'),
+  ]
+  const hasSelectedRow = rows.some(row => getAttribute(row, 'data-p-selected') || row.getAttribute('aria-checked') === 'true')
+
+  rows.forEach((row: any) => {
+    row.tabIndex = -1
+  })
+
+  if (hasSelectedRow) {
+    const selectedNodes = rows.filter((node: any) => getAttribute(node, 'data-p-selected') || node.getAttribute('aria-checked') === 'true')
+
+    selectedNodes[0].tabIndex = 0
+
+    return
+  }
+
+  rows[0].tabIndex = 0
+}
+
+function focusRowChange(firstFocusableRow: any, currentFocusedRow: any) {
+  firstFocusableRow.tabIndex = '-1'
+  currentFocusedRow.tabIndex = '0'
+  focus(currentFocusedRow)
+}
+
+function findBeforeClickableNode(node: any) {
+  const prevNode = node.previousElementSibling
+
+  if (prevNode) {
+    const prevNodeButton = prevNode.querySelector('button')
+
+    if (prevNodeButton && prevNodeButton.style.visibility !== 'hidden') {
+      return prevNode
+    }
+
+    return findBeforeClickableNode(prevNode)
+  }
+
+  return null
+}
+
+function toggleCheckbox() {
+  const _selectionKeys = props.selectionKeys
+    ? { ...props.selectionKeys }
+    : {}
+  const _check = !checked.value
+
+  propagateDown(props.node, _check, _selectionKeys)
+
+  emit('checkbox-change', {
+    node: props.node,
+    check: _check,
+    selectionKeys: _selectionKeys,
+  })
+}
+
+function propagateDown(node: any, check: any, selectionKeys: any) {
+  if (check)
+    selectionKeys[nodeKey(node)] = { checked: true, partialChecked: false }
+  else delete selectionKeys[nodeKey(node)]
+
+  if (node.children && node.children.length) {
+    for (const child of node.children) {
+      propagateDown(child, check, selectionKeys)
+    }
+  }
+}
+
+// NB: near-duplicate of onCheckboxChange() in the original — both kept.
+function propagateUp(event: any) {
+  const check = event.check
+  const _selectionKeys = { ...event.selectionKeys }
+  let checkedChildCount = 0
+  let childPartialSelected = false
+
+  for (const child of props.node.children) {
+    if (_selectionKeys[nodeKey(child)] && _selectionKeys[nodeKey(child)].checked)
+      checkedChildCount++
+    else if (_selectionKeys[nodeKey(child)] && _selectionKeys[nodeKey(child)].partialChecked)
+      childPartialSelected = true
+  }
+
+  if (check && checkedChildCount === props.node.children.length) {
+    _selectionKeys[nodeKey(props.node)] = { checked: true, partialChecked: false }
+  }
+  else {
+    if (!check) {
+      delete _selectionKeys[nodeKey(props.node)]
+    }
+
+    if (childPartialSelected || (checkedChildCount > 0 && checkedChildCount !== props.node.children.length))
+      _selectionKeys[nodeKey(props.node)] = { checked: false, partialChecked: true }
+    else _selectionKeys[nodeKey(props.node)] = { checked: false, partialChecked: false }
+  }
+
+  emit('checkbox-change', {
+    node: event.node,
+    check: event.check,
+    selectionKeys: _selectionKeys,
+  })
+}
+
+function onCheckboxChange(event: any) {
+  const check = event.check
+  const _selectionKeys = { ...event.selectionKeys }
+  let checkedChildCount = 0
+  let childPartialSelected = false
+
+  for (const child of props.node.children) {
+    if (_selectionKeys[nodeKey(child)] && _selectionKeys[nodeKey(child)].checked)
+      checkedChildCount++
+    else if (_selectionKeys[nodeKey(child)] && _selectionKeys[nodeKey(child)].partialChecked)
+      childPartialSelected = true
+  }
+
+  if (check && checkedChildCount === props.node.children.length) {
+    _selectionKeys[nodeKey(props.node)] = { checked: true, partialChecked: false }
+  }
+  else {
+    if (!check) {
+      delete _selectionKeys[nodeKey(props.node)]
+    }
+
+    if (childPartialSelected || (checkedChildCount > 0 && checkedChildCount !== props.node.children.length))
+      _selectionKeys[nodeKey(props.node)] = { checked: false, partialChecked: true }
+    else _selectionKeys[nodeKey(props.node)] = { checked: false, partialChecked: false }
+  }
+
+  emit('checkbox-change', {
+    node: event.node,
+    check: event.check,
+    selectionKeys: _selectionKeys,
+  })
+}
+
+function setTabIndexForSelectionMode(event: any, nodeTouched: any) {
+  if (props.selectionMode !== null) {
+    const elements = [
+      ...find(nodeRef.value.parentElement, 'tr'),
+    ]
+
+    event.currentTarget.tabIndex = nodeTouched === false
+      ? -1
+      : 0
+
+    if (elements.every((element: any) => element.tabIndex === -1)) {
+      elements[0].tabIndex = 0
+    }
+  }
+}
+
+// The full original public surface (computed + methods) on the facade
+// channel — `selected` is read by BodyCell's getColumnPT through the parent
+// instance's exposed surface.
+Object.assign(exposed, {
+  containerClass,
+  expanded,
+  leaf,
+  selected,
+  isSelectedWithContextMenu,
+  checked,
+  partialChecked,
+  getAriaSelected,
+  ptmOptions,
+  columnProp,
+  toggle,
+  onClick,
+  onRowRightClick,
+  onTouchEnd,
+  nodeKey,
+  onKeyDown,
+  onArrowDownKey,
+  onArrowUpKey,
+  onArrowRightKey,
+  onArrowLeftKey,
+  onHomeKey,
+  onEndKey,
+  onEnterKey,
+  onTabKey,
+  focusRowChange,
+  findBeforeClickableNode,
+  toggleCheckbox,
+  propagateDown,
+  propagateUp,
+  onCheckboxChange,
+  setTabIndexForSelectionMode,
+})
 </script>
 
 <template>
   <tr
-    ref="node"
+    ref="nodeRef"
     :class="containerClass"
     :style="node.style"
     :tabindex="tabindex"
@@ -459,7 +547,7 @@ export default {
     :aria-posinset="ariaPosInset"
     :aria-selected="getAriaSelected"
     :aria-checked="checked || undefined"
-    v-bind="ptm('row', ptmOptions)"
+    v-bind="base.ptm('row', ptmOptions)"
     :data-p-selected="selected"
     :data-p-selected-contextmenu="contextMenuSelection && isSelectedWithContextMenu"
     @click="onClick"
