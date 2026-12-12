@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import Button from "primevue/button"
 
 const app = createApp(App);
 app.component('Button', Button);
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Button label="Verify" />
@@ -19,7 +18,7 @@ app.component('Button', Button);
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Button label="Verify" />
@@ -29,10 +28,7 @@ app.component('Button', Button);
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

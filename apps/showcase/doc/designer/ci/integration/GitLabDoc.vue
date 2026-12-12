@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 variables:
     # Set these as GitLab CI/CD variables for security
     DESIGNER_SECRET: \${THEME_DESIGNER_SECRET_KEY}
@@ -50,10 +49,7 @@ generate_theme_tokens:
         - when: manual
 
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

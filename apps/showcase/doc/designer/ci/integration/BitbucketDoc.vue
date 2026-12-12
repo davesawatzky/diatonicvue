@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 image: atlassian/default-image:4
 
 pipelines:
@@ -28,10 +27,7 @@ pipelines:
                   - export OUTPUT_DIR="./acme-theme"
                   - ./pipe.sh
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

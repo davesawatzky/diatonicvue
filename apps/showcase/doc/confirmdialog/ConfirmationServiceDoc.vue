@@ -1,26 +1,22 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import {createApp} from 'vue';
 import ConfirmationService from 'primevue/confirmationservice';
 
 const app = createApp(App);
 app.use(ConfirmationService);
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { useConfirm } from "primevue/useconfirm";
 
 const confirm = useConfirm();
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

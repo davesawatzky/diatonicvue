@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 name: Automated Figma To Theme Code
 
 on:
@@ -33,10 +32,7 @@ jobs:
                   tokens-path: "tokens.json"
                   output-dir: "./acme-theme"
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

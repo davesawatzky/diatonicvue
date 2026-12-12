@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      text: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const text = ref(null)
+const code = ref({
+  basic: `
 <InputText v-model="text" v-keyfilter="{ pattern: /^[+]?(\d{1,12})?$/, validateOnly: true }" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <div>
@@ -27,7 +26,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <div>
@@ -43,10 +42,7 @@ import { ref } from 'vue';
 const text = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

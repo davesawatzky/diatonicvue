@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 https://primeui.store/api/designer/integration/theme/create
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 const response = await fetch(https://primeui.store/api/designer/integration/theme/create, {
       method: 'POST',
       headers: {
@@ -23,9 +22,9 @@ const response = await fetch(https://primeui.store/api/designer/integration/them
       })
 });
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 {
     error: {
         code: 'download_failed',
@@ -33,10 +32,7 @@ const response = await fetch(https://primeui.store/api/designer/integration/them
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

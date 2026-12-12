@@ -1,19 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { createApp } from 'vue';
 import PrimeVue from 'primevue/config';
 
 const app = createApp(App);
 app.use(PrimeVue);
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

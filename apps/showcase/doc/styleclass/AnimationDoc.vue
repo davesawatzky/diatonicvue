@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <div class="card flex items-center justify-center gap-8">
     <div class="flex flex-col items-center">
         <div>
@@ -29,7 +28,7 @@ export default {
     </div>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex items-center justify-center gap-8">
         <div class="flex flex-col items-center">
@@ -92,7 +91,7 @@ export default {
 }
 </style>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex items-center justify-center gap-8">
         <div class="flex flex-col items-center">
@@ -155,10 +154,7 @@ export default {
 }
 </style>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

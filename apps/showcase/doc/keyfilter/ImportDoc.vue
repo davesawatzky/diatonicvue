@@ -1,17 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import KeyFilter from 'primevue/keyfilter';
 
 app.directive('keyfilter', KeyFilter);
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

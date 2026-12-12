@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <!-- <script src="https://unpkg.com/@primeuix/themes/umd/{preset}.js"><\/script> -->
 
 <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
@@ -11,10 +10,7 @@ export default {
 <script src="https://unpkg.com/@primeuix/themes/umd/nora.js"><\/script>
 <script src="https://unpkg.com/@primeuix/themes/umd/material.js"><\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

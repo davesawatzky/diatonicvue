@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 # Using npm
 npm install primevue @primeuix/themes
 
@@ -13,10 +12,7 @@ yarn add primevue @primeuix/themes
 # Using pnpm
 pnpm add primevue @primeuix/themes
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

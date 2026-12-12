@@ -1,9 +1,3 @@
-<script>
-export default {
-  name: 'OverviewDoc',
-}
-</script>
-
 <template>
   <DocSectionText v-bind="$attrs">
     <p>

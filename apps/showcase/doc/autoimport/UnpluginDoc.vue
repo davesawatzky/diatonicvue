@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 npm i unplugin-vue-components -D
 npm i @primevue/auto-import-resolver -D
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import Components from 'unplugin-vue-components/vite';
@@ -27,9 +26,9 @@ export default defineConfig({
   ]
 })
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 import { createApp } from "vue";
 import PrimeVue from "primevue/config";
 import App from './App.vue'
@@ -37,10 +36,7 @@ const app = createApp(App);
 
 app.use(PrimeVue);
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

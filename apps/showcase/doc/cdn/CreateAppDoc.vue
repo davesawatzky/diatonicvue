@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <body>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
 
@@ -23,10 +22,7 @@ export default {
     <\/script>
 </body>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

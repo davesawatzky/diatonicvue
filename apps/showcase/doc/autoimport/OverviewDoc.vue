@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { createApp } from "vue";
 import PrimeVue from "primevue/config";
 import InputText from 'primevue/inputtext';
@@ -15,10 +14,7 @@ app.use(PrimeVue);
 app.component('InputText', InputText);
 app.component('Button', Button);
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

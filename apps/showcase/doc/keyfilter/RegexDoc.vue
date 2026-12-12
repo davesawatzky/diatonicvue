@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      spacekey: null,
-      chars: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const spacekey = ref(null)
+const chars = ref(null)
+const code = ref({
+  basic: `
 <InputText v-model="spacekey" v-keyfilter="/[^\s]/" />
 <InputText v-model="chars" v-keyfilter="/^[^<>*!]+$/" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap gap-3">
         <div class="flex-auto">
@@ -34,7 +33,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap gap-3">
         <div class="flex-auto">
@@ -55,10 +54,7 @@ const spacekey = ref(null);
 const chars = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

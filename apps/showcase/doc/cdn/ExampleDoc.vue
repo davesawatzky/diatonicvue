@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -48,10 +47,7 @@ export default {
     </body>
 </html>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

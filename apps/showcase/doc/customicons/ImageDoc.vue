@@ -1,19 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Select>
     <template #dropdownicon>
         <img alt="dropdown icon" src="/assets/icons/arrow_down.png">
     </template>
 </Select>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

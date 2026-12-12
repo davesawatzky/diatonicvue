@@ -1,15 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Chart type="line" :data="data" :canvasProps="{'role': 'img', 'aria-label': 'Data'}" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
