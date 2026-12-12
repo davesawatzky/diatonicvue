@@ -1,88 +1,87 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'File',
-          icon: 'pi pi-file',
-          items: [
-            {
-              label: 'New',
-              icon: 'pi pi-plus',
-              items: [
-                {
-                  label: 'Document',
-                  icon: 'pi pi-file',
-                  shortcut: '⌘+N',
-                },
-                {
-                  label: 'Image',
-                  icon: 'pi pi-image',
-                  shortcut: '⌘+I',
-                },
-                {
-                  label: 'Video',
-                  icon: 'pi pi-video',
-                  shortcut: '⌘+L',
-                },
-              ],
-            },
-            {
-              label: 'Open',
-              icon: 'pi pi-folder-open',
-              shortcut: '⌘+O',
-            },
-            {
-              label: 'Print',
-              icon: 'pi pi-print',
-              shortcut: '⌘+P',
-            },
-          ],
-        },
-        {
-          label: 'Edit',
-          icon: 'pi pi-file-edit',
-          items: [
-            {
-              label: 'Copy',
-              icon: 'pi pi-copy',
-              shortcut: '⌘+C',
-            },
-            {
-              label: 'Delete',
-              icon: 'pi pi-times',
-              shortcut: '⌘+D',
-            },
-          ],
-        },
-        {
-          label: 'Search',
-          icon: 'pi pi-search',
-          shortcut: '⌘+S',
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'Share',
-          icon: 'pi pi-share-alt',
-          items: [
-            {
-              label: 'Slack',
-              icon: 'pi pi-slack',
-              badge: 2,
-            },
-            {
-              label: 'Whatsapp',
-              icon: 'pi pi-whatsapp',
-              badge: 3,
-            },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    label: 'File',
+    icon: 'pi pi-file',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-plus',
+        items: [
+          {
+            label: 'Document',
+            icon: 'pi pi-file',
+            shortcut: '⌘+N',
+          },
+          {
+            label: 'Image',
+            icon: 'pi pi-image',
+            shortcut: '⌘+I',
+          },
+          {
+            label: 'Video',
+            icon: 'pi pi-video',
+            shortcut: '⌘+L',
+          },
+        ],
+      },
+      {
+        label: 'Open',
+        icon: 'pi pi-folder-open',
+        shortcut: '⌘+O',
+      },
+      {
+        label: 'Print',
+        icon: 'pi pi-print',
+        shortcut: '⌘+P',
+      },
+    ],
+  },
+  {
+    label: 'Edit',
+    icon: 'pi pi-file-edit',
+    items: [
+      {
+        label: 'Copy',
+        icon: 'pi pi-copy',
+        shortcut: '⌘+C',
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-times',
+        shortcut: '⌘+D',
+      },
+    ],
+  },
+  {
+    label: 'Search',
+    icon: 'pi pi-search',
+    shortcut: '⌘+S',
+  },
+  {
+    separator: true,
+  },
+  {
+    label: 'Share',
+    icon: 'pi pi-share-alt',
+    items: [
+      {
+        label: 'Slack',
+        icon: 'pi pi-slack',
+        badge: 2,
+      },
+      {
+        label: 'Whatsapp',
+        icon: 'pi pi-whatsapp',
+        badge: 3,
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <TieredMenu :model="items">
     <template #item="{ item, props, hasSubmenu }">
         <a v-ripple class="flex items-center" v-bind="props.action">
@@ -95,7 +94,7 @@ export default {
     </template>
 </TieredMenu>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <TieredMenu :model="items">
@@ -200,7 +199,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <TieredMenu :model="items">
@@ -301,10 +300,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

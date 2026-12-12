@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <ScrollPanel style="width: 250px; height: 200px">
     <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae et leo duis ut diam. Ultricies mi quis hendrerit dolor magna eget est lorem. Amet consectetur adipiscing
@@ -15,7 +14,7 @@ export default {
     <ScrollTop target="parent" :threshold="100" icon="pi pi-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
 </ScrollPanel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <ScrollPanel style="width: 250px; height: 200px">
@@ -31,7 +30,7 @@ export default {
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <ScrollPanel style="width: 250px; height: 200px">
@@ -47,10 +46,7 @@ export default {
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

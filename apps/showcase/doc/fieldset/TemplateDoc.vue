@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Fieldset>
     <template #legend>
         <div class="flex items-center pl-2">
@@ -17,7 +16,7 @@ export default {
     </p>
 </Fieldset>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Fieldset>
@@ -38,7 +37,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Fieldset>
@@ -59,10 +58,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

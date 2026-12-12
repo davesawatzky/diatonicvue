@@ -1,18 +1,24 @@
-<script>
-export default {
-  data() {
-    return {
-      home: {
-        icon: 'pi pi-home',
-        route: '/introduction',
-      },
-      items: [
-        { label: 'Components' },
-        { label: 'Form' },
-        { label: 'InputText', route: '/inputtext' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const home = ref({
+  icon: 'pi pi-home',
+  route: '/introduction',
+})
+const items = ref([
+  {
+    label: 'Components',
+  },
+  {
+    label: 'Form',
+  },
+  {
+    label: 'InputText',
+    route: '/inputtext',
+  },
+])
+const code = ref({
+  basic: `
 <Breadcrumb :home="home" :model="items">
     <template #item="{ item, props }">
         <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
@@ -27,7 +33,7 @@ export default {
     </template>
 </Breadcrumb>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Breadcrumb :home="home" :model="items">
@@ -64,7 +70,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Breadcrumb :home="home" :model="items">
@@ -97,10 +103,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

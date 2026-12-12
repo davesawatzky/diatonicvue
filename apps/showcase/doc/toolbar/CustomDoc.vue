@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Toolbar style="border-radius: 3rem; padding: 1rem 1rem 1rem 1.5rem">
     <template #start>
         <div class="flex items-center gap-2">
@@ -25,7 +24,7 @@ export default {
     </template>
 </Toolbar>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toolbar style="border-radius: 3rem; padding: 1rem 1rem 1rem 1.5rem">
@@ -60,7 +59,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toolbar style="border-radius: 3rem; padding: 1rem 1rem 1rem 1.5rem">
@@ -95,10 +94,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

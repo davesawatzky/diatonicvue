@@ -1,22 +1,32 @@
-<script>
-export default {
-  data() {
-    return {
-      home: {
-        icon: 'pi pi-home',
-      },
-      items: [
-        { label: 'Electronics' },
-        { label: 'Computer', icon: 'pi pi-desktop' },
-        { label: 'Accessories' },
-        { label: 'Keyboard' },
-        { label: 'Wireless' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const home = ref({
+  icon: 'pi pi-home',
+})
+const items = ref([
+  {
+    label: 'Electronics',
+  },
+  {
+    label: 'Computer',
+    icon: 'pi pi-desktop',
+  },
+  {
+    label: 'Accessories',
+  },
+  {
+    label: 'Keyboard',
+  },
+  {
+    label: 'Wireless',
+  },
+])
+const code = ref({
+  basic: `
 <Breadcrumb :home="home" :model="items" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Breadcrumb :home="home" :model="items" />
@@ -42,7 +52,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Breadcrumb :home="home" :model="items" />
@@ -64,10 +74,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

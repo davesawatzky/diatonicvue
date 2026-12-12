@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Card>
     <template #title>Simple Card</template>
     <template #content>
@@ -14,7 +13,7 @@ export default {
     </template>
 </Card>
 `,
-        options: `
+  options: `
 <template>
     <Card>
         <template #title>Simple Card</template>
@@ -30,7 +29,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <Card>
         <template #title>Simple Card</template>
@@ -46,10 +45,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

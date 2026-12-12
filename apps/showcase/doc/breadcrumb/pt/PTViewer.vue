@@ -1,28 +1,34 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      home: {
-        icon: 'pi pi-home',
-      },
-      items: [
-        { label: 'Electronics' },
-        { label: 'Computer', icon: 'pi pi-desktop' },
-        { label: 'Accessories' },
-        { label: 'Keyboard' },
-        { label: 'Wireless' },
-      ],
-      docs: [
-        {
-          data: getPTOptions('Breadcrumb'),
-          key: 'Breadcrumb',
-        },
-      ],
-    }
+const home = ref({
+  icon: 'pi pi-home',
+})
+const items = ref([
+  {
+    label: 'Electronics',
   },
-}
+  {
+    label: 'Computer',
+    icon: 'pi pi-desktop',
+  },
+  {
+    label: 'Accessories',
+  },
+  {
+    label: 'Keyboard',
+  },
+  {
+    label: 'Wireless',
+  },
+])
+const docs = ref([
+  {
+    data: getPTOptions('Breadcrumb'),
+    key: 'Breadcrumb',
+  },
+])
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <ScrollPanel style="width: 100%; height: 200px">
     <p>
         Lorem ipsum dolor ...
@@ -11,7 +10,7 @@ export default {
 </ScrollPanel>
                 
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <ScrollPanel style="width: 100%; height: 200px">
@@ -38,7 +37,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <ScrollPanel style="width: 100%; height: 200px">
@@ -65,10 +64,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

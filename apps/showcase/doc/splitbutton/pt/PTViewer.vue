@@ -1,30 +1,28 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Update',
-        },
-        {
-          label: 'Delete',
-        },
-        {
-          label: 'Vue Website',
-        },
-        { label: 'Upload', to: '/fileupload' },
-      ],
-      docs: [
-        {
-          data: getPTOptions('SplitButton'),
-          key: 'SplitButton',
-        },
-      ],
-    }
+const items = ref([
+  {
+    label: 'Update',
   },
-}
+  {
+    label: 'Delete',
+  },
+  {
+    label: 'Vue Website',
+  },
+  {
+    label: 'Upload',
+    to: '/fileupload',
+  },
+])
+const docs = ref([
+  {
+    data: getPTOptions('SplitButton'),
+    key: 'SplitButton',
+  },
+])
 </script>
 
 <template>

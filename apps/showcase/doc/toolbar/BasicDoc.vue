@@ -1,19 +1,18 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Update',
-          icon: 'pi pi-refresh',
-        },
-        {
-          label: 'Delete',
-          icon: 'pi pi-times',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    label: 'Update',
+    icon: 'pi pi-refresh',
+  },
+  {
+    label: 'Delete',
+    icon: 'pi pi-times',
+  },
+])
+const code = ref({
+  basic: `
 <Toolbar>
     <template #start>
         <Button icon="pi pi-plus" class="mr-2" severity="secondary" text />
@@ -33,7 +32,7 @@ export default {
     <template #end> <SplitButton label="Save" :model="items"></SplitButton></template>
 </Toolbar>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toolbar>
@@ -76,7 +75,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toolbar>
@@ -115,10 +114,7 @@ const items = ref([
 ])
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,18 +1,13 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('ScrollPanel'),
-          key: 'ScrollPanel',
-        },
-      ],
-    }
+const docs = ref([
+  {
+    data: getPTOptions('ScrollPanel'),
+    key: 'ScrollPanel',
   },
-}
+])
 </script>
 
 <template>
