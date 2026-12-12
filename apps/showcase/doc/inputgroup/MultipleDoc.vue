@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <InputGroup class="sm:!w-96">
     <InputGroupAddon>
         <i class="pi pi-clock"></i>
@@ -16,7 +15,7 @@ export default {
     <InputGroupAddon>.00</InputGroupAddon>
 </InputGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <InputGroup class="sm:!w-96">
@@ -33,7 +32,7 @@ export default {
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <InputGroup class="sm:!w-96">
@@ -50,10 +49,7 @@ export default {
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

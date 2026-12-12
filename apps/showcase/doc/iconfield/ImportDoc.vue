@@ -1,16 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import IconField from 'primevue/iconfield';
 import InputIcon from 'primevue/inputicon';
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

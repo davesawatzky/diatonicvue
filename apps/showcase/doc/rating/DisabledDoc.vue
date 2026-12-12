@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 5,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(5)
+const code = ref({
+  basic: `
 <Rating v-model="value" disabled />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Rating v-model="value" disabled />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Rating v-model="value" disabled />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const value = ref(5);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

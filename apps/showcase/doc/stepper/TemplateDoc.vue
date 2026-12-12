@@ -1,23 +1,22 @@
-<script>
-export default {
-  data() {
-    return {
-      activeStep: 1,
-      name: null,
-      email: null,
-      password: null,
-      option1: false,
-      option2: false,
-      option3: false,
-      option4: false,
-      option5: false,
-      option6: false,
-      option7: false,
-      option8: false,
-      option9: false,
-      option10: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const activeStep = ref(1)
+const name = ref(null)
+const email = ref(null)
+const password = ref(null)
+const option1 = ref(false)
+const option2 = ref(false)
+const option3 = ref(false)
+const option4 = ref(false)
+const option5 = ref(false)
+const option6 = ref(false)
+const option7 = ref(false)
+const option8 = ref(false)
+const option9 = ref(false)
+const option10 = ref(false)
+const code = ref({
+  basic: `
 <Stepper v-model:value="activeStep" class="basis-[40rem]">
     <StepList>
         <Step v-slot="{ activateCallback, value, a11yAttrs }" asChild :value="1">
@@ -118,7 +117,7 @@ export default {
     </StepPanels>
 </Stepper>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Stepper v-model:value="activeStep" class="basis-[40rem]">
@@ -246,7 +245,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Stepper v-model:value="activeStep" class="basis-[40rem]">
@@ -371,10 +370,7 @@ const option10 = ref(false);
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

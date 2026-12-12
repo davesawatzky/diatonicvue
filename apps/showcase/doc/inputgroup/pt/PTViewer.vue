@@ -1,23 +1,18 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      value: null,
-      docs: [
-        {
-          data: getPTOptions('InputGroup'),
-          key: 'InputGroup',
-        },
-        {
-          data: getPTOptions('InputGroupAddon'),
-          key: 'InputGroupAddon',
-        },
-      ],
-    }
+const value = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('InputGroup'),
+    key: 'InputGroup',
   },
-}
+  {
+    data: getPTOptions('InputGroupAddon'),
+    key: 'InputGroupAddon',
+  },
+])
 </script>
 
 <template>

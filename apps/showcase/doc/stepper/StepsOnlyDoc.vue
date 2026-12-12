@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Stepper value="1" class="basis-[50rem]">
     <StepList>
         <Step value="1">Design</Step>
@@ -12,7 +11,7 @@ export default {
     </StepList>
 </Stepper>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Stepper value="1" class="basis-[50rem]">
@@ -25,7 +24,7 @@ export default {
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Stepper value="1" class="basis-[50rem]">
@@ -38,10 +37,7 @@ export default {
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

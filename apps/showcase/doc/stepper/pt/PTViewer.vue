@@ -1,34 +1,29 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('Stepper'),
-          key: 'Stepper',
-        },
-        {
-          data: getPTOptions('StepList'),
-          key: 'StepList',
-        },
-        {
-          data: getPTOptions('Step'),
-          key: 'Step',
-        },
-        {
-          data: getPTOptions('StepPanels'),
-          key: 'StepPanels',
-        },
-        {
-          data: getPTOptions('StepPanel'),
-          key: 'StepPanel',
-        },
-      ],
-    }
+const docs = ref([
+  {
+    data: getPTOptions('Stepper'),
+    key: 'Stepper',
   },
-}
+  {
+    data: getPTOptions('StepList'),
+    key: 'StepList',
+  },
+  {
+    data: getPTOptions('Step'),
+    key: 'Step',
+  },
+  {
+    data: getPTOptions('StepPanels'),
+    key: 'StepPanels',
+  },
+  {
+    data: getPTOptions('StepPanel'),
+    key: 'StepPanel',
+  },
+])
 </script>
 
 <template>

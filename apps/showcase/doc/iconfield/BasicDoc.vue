@@ -1,11 +1,10 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: null,
-      value2: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref(null)
+const value2 = ref(null)
+const code = ref({
+  basic: `
 <IconField>
     <InputIcon class="pi pi-search" />
     <InputText v-model="value1" placeholder="Search" />
@@ -16,7 +15,7 @@ export default {
     <InputIcon class="pi pi-spin pi-spinner" />
 </IconField>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <IconField>
@@ -42,7 +41,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <IconField>
@@ -64,10 +63,7 @@ const value1 = ref(null);
 const value2 = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      checked1: false,
-      checked2: false,
-      radioValue1: '',
-      radioValue2: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked1 = ref(false)
+const checked2 = ref(false)
+const radioValue1 = ref('')
+const radioValue2 = ref('')
+const code = ref({
+  basic: `
 <InputGroup>
     <InputText placeholder="Price" />
     <InputGroupAddon>
@@ -32,7 +31,7 @@ export default {
     </InputGroupAddon>
 </InputGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col md:flex-row gap-4">
         <InputGroup>
@@ -74,7 +73,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col md:flex-row gap-4">
         <InputGroup>
@@ -112,10 +111,7 @@ const radioValue1 = ref('');
 const radioValue2 = ref('');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

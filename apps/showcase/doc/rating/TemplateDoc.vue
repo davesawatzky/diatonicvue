@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <Rating v-model="value">
     <template #onicon>
         <img src="/images/rating/custom-onicon.png" height="24" width="24" />
@@ -14,7 +13,7 @@ export default {
     </template>
 </Rating>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Rating v-model="value">
@@ -38,7 +37,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Rating v-model="value">
@@ -58,10 +57,7 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

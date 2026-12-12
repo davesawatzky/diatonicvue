@@ -1,19 +1,14 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      value: null,
-      docs: [
-        {
-          data: getPTOptions('Rating'),
-          key: 'Rating',
-        },
-      ],
-    }
+const value = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('Rating'),
+    key: 'Rating',
   },
-}
+])
 </script>
 
 <template>

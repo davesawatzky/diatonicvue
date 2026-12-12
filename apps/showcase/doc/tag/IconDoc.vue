@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Tag icon="pi pi-user" value="Primary"></Tag>
 <Tag icon="pi pi-search" severity="secondary" value="Secondary"></Tag>
 <Tag icon="pi pi-check" severity="success" value="Success"></Tag>
@@ -12,7 +11,7 @@ export default {
 <Tag icon="pi pi-times" severity="danger" value="Danger"></Tag>
 <Tag icon="pi pi-cog" severity="contrast" value="Contrast"></Tag>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
         <Tag icon="pi pi-user" value="Primary"></Tag>
@@ -29,7 +28,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
         <Tag icon="pi pi-user" value="Primary"></Tag>
@@ -46,10 +45,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

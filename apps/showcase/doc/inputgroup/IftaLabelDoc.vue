@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 10,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(10)
+const code = ref({
+  basic: `
 <InputGroup class="md:w-80">
     <InputGroupAddon>
         <i class="pi pi-shopping-cart"></i>
@@ -15,7 +14,7 @@ export default {
     </IftaLabel>
 </InputGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <InputGroup class="md:w-80">
@@ -40,7 +39,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <InputGroup class="md:w-80">
@@ -61,10 +60,7 @@ import { ref } from 'vue';
 const value = ref(10);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

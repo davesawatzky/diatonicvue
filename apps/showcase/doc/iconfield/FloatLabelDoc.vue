@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: null,
-      value2: null,
-      value3: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref(null)
+const value2 = ref(null)
+const value3 = ref(null)
+const code = ref({
+  basic: `
 <FloatLabel>
     <IconField>
         <InputIcon class="pi pi-search" />
@@ -31,7 +30,7 @@ export default {
     <label for="on_label">On Label</label>
 </FloatLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
@@ -72,7 +71,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
@@ -109,10 +108,7 @@ const value2 = ref(null);
 const value3 = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
