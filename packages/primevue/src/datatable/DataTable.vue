@@ -1,10 +1,10 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import {
   addClass,
   addStyle,
   clearSelection,
-  exportCSV,
+  exportCSV as exportCSVUtil,
   find,
   findSingle,
   focus,
@@ -20,2061 +20,2645 @@ import {
   removeClass,
   setAttribute,
 } from '@primeuix/utils/dom'
-import { equals, findIndexInList, isEmpty, isNotEmpty, localeComparator, reorderArray, resolveFieldData, sort } from '@primeuix/utils/object'
+import { equals as equalsUtil, findIndexInList, isEmpty, isNotEmpty, localeComparator, reorderArray, resolveFieldData, sort } from '@primeuix/utils/object'
 import { FilterMatchMode, FilterOperator, FilterService } from '@primevue/core/api'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp, HelperSet } from '@primevue/core/utils'
 import ArrowDownIcon from '@primevue/icons/arrowdown'
 import ArrowUpIcon from '@primevue/icons/arrowup'
 import SpinnerIcon from '@primevue/icons/spinner'
-import Paginator from 'primevue/paginator'
-import VirtualScroller from 'primevue/virtualscroller'
-import BaseDataTable from './BaseDataTable.vue'
-import TableBody from './TableBody.vue'
-import TableFooter from './TableFooter.vue'
-import TableHeader from './TableHeader.vue'
+import DataTableStyle from 'primevue/datatable/style'
+import DTPaginator from 'primevue/paginator'
+import DTVirtualScroller from 'primevue/virtualscroller'
+import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, watch } from 'vue'
+import DTTableBody from './TableBody.vue'
+import DTTableFooter from './TableFooter.vue'
+import DTTableHeader from './TableHeader.vue'
 
-export default {
+defineOptions({
   name: 'DataTable',
-  components: {
-    DTPaginator: Paginator,
-    DTTableHeader: TableHeader,
-    DTTableBody: TableBody,
-    DTTableFooter: TableFooter,
-    DTVirtualScroller: VirtualScroller,
-    ArrowDownIcon,
-    ArrowUpIcon,
-    SpinnerIcon,
-  },
-  extends: BaseDataTable,
-  provide() {
-    return {
-      $columns: this.d_columns,
-      $columnGroups: this.d_columnGroups,
-    }
-  },
   inheritAttrs: false,
-  emits: [
-    'value-change',
-    'update:first',
-    'update:rows',
-    'page',
-    'update:sortField',
-    'update:sortOrder',
-    'update:multiSortMeta',
-    'sort',
-    'filter',
-    'row-click',
-    'row-dblclick',
-    'update:selection',
-    'row-select',
-    'row-unselect',
-    'update:contextMenuSelection',
-    'row-contextmenu',
-    'row-unselect-all',
-    'row-select-all',
-    'select-all-change',
-    'column-resize-end',
-    'column-reorder',
-    'row-reorder',
-    'update:expandedRows',
-    'row-collapse',
-    'row-expand',
-    'update:expandedRowGroups',
-    'rowgroup-collapse',
-    'rowgroup-expand',
-    'update:filters',
-    'state-restore',
-    'state-save',
-    'cell-edit-init',
-    'cell-edit-complete',
-    'cell-edit-cancel',
-    'update:editingRows',
-    'row-edit-init',
-    'row-edit-save',
-    'row-edit-cancel',
-    'update:totalRecords',
-  ],
-  data() {
-    return {
-      d_first: this.first,
-      d_rows: this.rows,
-      d_sortField: this.sortField,
-      d_sortOrder: this.sortOrder,
-      d_nullSortOrder: this.nullSortOrder,
-      d_multiSortMeta: this.multiSortMeta
-        ? [...this.multiSortMeta]
-        : [],
-      d_groupRowsSortMeta: null,
-      d_selectionKeys: null,
-      d_columnOrder: null,
-      d_editingRowKeys: null,
-      d_editingMeta: {},
-      d_filters: this.cloneFilters(this.filters),
-      d_columns: new HelperSet({ type: 'Column' }),
-      d_columnGroups: new HelperSet({ type: 'ColumnGroup' }),
-    }
+})
+
+// Props verbatim from BaseDataTable.vue + BaseComponent.vue (`baseComponentProps`
+// covers pt/ptOptions/unstyled/dt) — <script setup> has no props inheritance.
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: Array,
+    default: null,
   },
-  rowTouched: false,
-  anchorRowIndex: null,
-  rangeRowIndex: null,
-  documentColumnResizeListener: null,
-  documentColumnResizeEndListener: null,
-  lastResizeHelperX: null,
-  resizeColumnElement: null,
-  columnResizing: false,
-  colReorderIconWidth: null,
-  colReorderIconHeight: null,
-  draggedColumn: null,
-  draggedColumnElement: null,
-  draggedRowIndex: null,
-  droppedRowIndex: null,
-  rowDragging: null,
-  columnWidthsState: null,
-  tableWidthState: null,
-  columnWidthsRestored: false,
-  computed: {
-    columns() {
-      const cols = this.d_columns.get(this)
-
-      if (cols && this.reorderableColumns && this.d_columnOrder) {
-        const orderedColumns = []
-
-        for (const columnKey of this.d_columnOrder) {
-          const column = this.findColumnByKey(cols, columnKey)
-
-          if (column && !this.columnProp(column, 'hidden')) {
-            orderedColumns.push(column)
-          }
-        }
-
-        return [
-          ...orderedColumns,
-          ...cols.filter(item => !orderedColumns.includes(item)),
-        ]
-      }
-
-      return cols
-    },
-    columnGroups() {
-      return this.d_columnGroups.get(this)
-    },
-    headerColumnGroup() {
-      return this.columnGroups?.find(group => this.columnProp(group, 'type') === 'header')
-    },
-    footerColumnGroup() {
-      return this.columnGroups?.find(group => this.columnProp(group, 'type') === 'footer')
-    },
-    hasFilters() {
-      return this.filters && Object.keys(this.filters).length > 0 && this.filters.constructor === Object
-    },
-    processedData() {
-      let data = this.value || []
-
-      if (!this.lazy && !this.virtualScrollerOptions?.lazy) {
-        if (data && data.length) {
-          if (this.hasFilters) {
-            data = this.filter(data)
-          }
-
-          if (this.sorted) {
-            if (this.sortMode === 'single')
-              data = this.sortSingle(data)
-            else if (this.sortMode === 'multiple')
-              data = this.sortMultiple(data)
-          }
-        }
-      }
-
-      return data
-    },
-    totalRecordsLength() {
-      if (this.lazy) {
-        return this.totalRecords
-      }
-      else {
-        const data = this.processedData
-
-        return data ? data.length : 0
-      }
-    },
-    empty() {
-      const data = this.processedData
-
-      return !data || data.length === 0
-    },
-    paginatorTop() {
-      return this.paginator && (this.paginatorPosition !== 'bottom' || this.paginatorPosition === 'both')
-    },
-    paginatorBottom() {
-      return this.paginator && (this.paginatorPosition !== 'top' || this.paginatorPosition === 'both')
-    },
-    sorted() {
-      return this.d_sortField || (this.d_multiSortMeta && this.d_multiSortMeta.length > 0)
-    },
-    allRowsSelected() {
-      if (this.selectAll !== null) {
-        return this.selectAll
-      }
-      else {
-        const val = this.frozenValue
-          ? [
-              ...this.frozenValue,
-              ...this.processedData,
-            ]
-          : this.processedData
-
-        return isNotEmpty(val) && this.selection && Array.isArray(this.selection) && val.every(v => this.selection.some(s => this.equals(s, v)))
-      }
-    },
-    groupRowSortField() {
-      return this.sortMode === 'single'
-        ? this.sortField
-        : this.d_groupRowsSortMeta ? this.d_groupRowsSortMeta.field : null
-    },
-    headerFilterButtonProps() {
+  dataKey: {
+    type: [String, Function],
+    default: null,
+  },
+  rows: {
+    type: Number,
+    default: 0,
+  },
+  first: {
+    type: Number,
+    default: 0,
+  },
+  totalRecords: {
+    type: Number,
+    default: 0,
+  },
+  paginator: {
+    type: Boolean,
+    default: false,
+  },
+  paginatorPosition: {
+    type: String,
+    default: 'bottom',
+  },
+  alwaysShowPaginator: {
+    type: Boolean,
+    default: true,
+  },
+  paginatorTemplate: {
+    type: [Object, String],
+    default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+  },
+  pageLinkSize: {
+    type: Number,
+    default: 5,
+  },
+  rowsPerPageOptions: {
+    type: Array,
+    default: null,
+  },
+  currentPageReportTemplate: {
+    type: String,
+    default: '({currentPage} of {totalPages})',
+  },
+  lazy: {
+    type: Boolean,
+    default: false,
+  },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
+  loadingIcon: {
+    type: String,
+    default: undefined,
+  },
+  sortField: {
+    type: [String, Function],
+    default: null,
+  },
+  sortOrder: {
+    type: Number,
+    default: null,
+  },
+  defaultSortOrder: {
+    type: Number,
+    default: 1,
+  },
+  nullSortOrder: {
+    type: Number,
+    default: 1,
+  },
+  multiSortMeta: {
+    type: Array,
+    default: null,
+  },
+  sortMode: {
+    type: String,
+    default: 'single',
+  },
+  removableSort: {
+    type: Boolean,
+    default: false,
+  },
+  filters: {
+    type: Object,
+    default: null,
+  },
+  filterDisplay: {
+    type: String,
+    default: null,
+  },
+  globalFilterFields: {
+    type: Array,
+    default: null,
+  },
+  filterLocale: {
+    type: String,
+    default: undefined,
+  },
+  selection: {
+    type: [Array, Object],
+    default: null,
+  },
+  selectionMode: {
+    type: String,
+    default: null,
+  },
+  compareSelectionBy: {
+    type: String,
+    default: 'deepEquals',
+  },
+  metaKeySelection: {
+    type: Boolean,
+    default: false,
+  },
+  contextMenu: {
+    type: Boolean,
+    default: false,
+  },
+  contextMenuSelection: {
+    type: Object,
+    default: null,
+  },
+  selectAll: {
+    type: Boolean,
+    default: null,
+  },
+  rowHover: {
+    type: Boolean,
+    default: false,
+  },
+  csvSeparator: {
+    type: String,
+    default: ',',
+  },
+  exportFilename: {
+    type: String,
+    default: 'download',
+  },
+  exportFunction: {
+    type: Function,
+    default: null,
+  },
+  resizableColumns: {
+    type: Boolean,
+    default: false,
+  },
+  columnResizeMode: {
+    type: String,
+    default: 'fit',
+  },
+  reorderableColumns: {
+    type: Boolean,
+    default: false,
+  },
+  expandedRows: {
+    type: [Array, Object],
+    default: null,
+  },
+  expandedRowIcon: {
+    type: String,
+    default: undefined,
+  },
+  collapsedRowIcon: {
+    type: String,
+    default: undefined,
+  },
+  rowGroupMode: {
+    type: String,
+    default: null,
+  },
+  groupRowsBy: {
+    type: [Array, String, Function],
+    default: null,
+  },
+  expandableRowGroups: {
+    type: Boolean,
+    default: false,
+  },
+  expandedRowGroups: {
+    type: Array,
+    default: null,
+  },
+  stateStorage: {
+    type: String,
+    default: 'session',
+  },
+  stateKey: {
+    type: String,
+    default: null,
+  },
+  editMode: {
+    type: String,
+    default: null,
+  },
+  editingRows: {
+    type: Array,
+    default: null,
+  },
+  rowClass: {
+    type: Function,
+    default: null,
+  },
+  rowStyle: {
+    type: Function,
+    default: null,
+  },
+  scrollable: {
+    type: Boolean,
+    default: false,
+  },
+  virtualScrollerOptions: {
+    type: Object,
+    default: null,
+  },
+  scrollHeight: {
+    type: String,
+    default: null,
+  },
+  frozenValue: {
+    type: Array,
+    default: null,
+  },
+  breakpoint: {
+    type: String,
+    default: '960px',
+  },
+  showHeaders: {
+    type: Boolean,
+    default: true,
+  },
+  showGridlines: {
+    type: Boolean,
+    default: false,
+  },
+  stripedRows: {
+    type: Boolean,
+    default: false,
+  },
+  highlightOnSelect: {
+    type: Boolean,
+    default: false,
+  },
+  size: {
+    type: String,
+    default: null,
+  },
+  tableStyle: {
+    type: null,
+    default: null,
+  },
+  tableClass: {
+    type: [String, Object],
+    default: null,
+  },
+  tableProps: {
+    type: Object,
+    default: null,
+  },
+  filterInputProps: {
+    type: null,
+    default: null,
+  },
+  filterButtonProps: {
+    type: Object,
+    default() {
       return {
         filter: { severity: 'secondary', text: true, rounded: true },
-        ...this.filterButtonProps,
         inline: {
           clear: { severity: 'secondary', text: true, rounded: true },
-          ...this.filterButtonProps.inline,
         },
         popover: {
           addRule: { severity: 'info', text: true, size: 'small' },
           removeRule: { severity: 'danger', text: true, size: 'small' },
           apply: { size: 'small' },
           clear: { outlined: true, size: 'small' },
-          ...this.filterButtonProps.popover,
         },
       }
     },
-    rowEditButtonProps() {
+  },
+  editButtonProps: {
+    type: Object,
+    default() {
       return {
-        ...{
-          init: { severity: 'secondary', text: true, rounded: true },
-          save: { severity: 'secondary', text: true, rounded: true },
-          cancel: { severity: 'secondary', text: true, rounded: true },
-        },
-        ...this.editButtonProps,
+        init: { severity: 'secondary', text: true, rounded: true },
+        save: { severity: 'secondary', text: true, rounded: true },
+        cancel: { severity: 'secondary', text: true, rounded: true },
       }
     },
-    virtualScrollerDisabled() {
-      return isEmpty(this.virtualScrollerOptions) || !this.scrollable
-    },
-    dataP() {
-      return cn({
-        'scrollable': this.scrollable,
-        'flex-scrollable': this.scrollable && this.scrollHeight === 'flex',
-        [this.size]: this.size,
-        'loading': this.loading,
-        'empty': this.empty,
-      })
-    },
   },
-  watch: {
-    first(newValue) {
-      this.d_first = newValue
-    },
-    rows(newValue) {
-      this.d_rows = newValue
-    },
-    sortField(newValue) {
-      this.d_sortField = newValue
-    },
-    sortOrder(newValue) {
-      this.d_sortOrder = newValue
-    },
-    nullSortOrder(newValue) {
-      this.d_nullSortOrder = newValue
-    },
-    multiSortMeta(newValue) {
-      this.d_multiSortMeta = newValue
-    },
-    selection: {
-      immediate: true,
-      handler(newValue) {
-        if (this.dataKey) {
-          this.updateSelectionKeys(newValue)
-        }
-      },
-    },
-    editingRows: {
-      immediate: true,
-      handler(newValue) {
-        if (this.dataKey) {
-          this.updateEditingRowKeys(newValue)
-        }
-      },
-    },
-    filters: {
-      deep: true,
-      handler(newValue) {
-        this.d_filters = this.cloneFilters(newValue)
-      },
-    },
-    totalRecordsLength(newValue) {
-      this.$emit('update:totalRecords', newValue)
-    },
-  },
-  mounted() {
-    if (this.isStateful()) {
-      this.restoreState()
+})
 
-      this.resizableColumns && this.restoreColumnWidths()
+const emit = defineEmits([
+  'value-change',
+  'update:first',
+  'update:rows',
+  'page',
+  'update:sortField',
+  'update:sortOrder',
+  'update:multiSortMeta',
+  'sort',
+  'filter',
+  'row-click',
+  'row-dblclick',
+  'update:selection',
+  'row-select',
+  'row-unselect',
+  'update:contextMenuSelection',
+  'row-contextmenu',
+  'row-unselect-all',
+  'row-select-all',
+  'select-all-change',
+  'column-resize-end',
+  'column-reorder',
+  'row-reorder',
+  'update:expandedRows',
+  'row-collapse',
+  'row-expand',
+  'update:expandedRowGroups',
+  'rowgroup-collapse',
+  'rowgroup-expand',
+  'update:filters',
+  'state-restore',
+  'state-save',
+  'cell-edit-init',
+  'cell-edit-complete',
+  'cell-edit-cancel',
+  'update:editingRows',
+  'row-edit-init',
+  'row-edit-save',
+  'row-edit-cancel',
+  'update:totalRecords',
+])
+
+// Mirrors the original's data() — the reactive mirror backs the `$params.state`
+// / `$data` channel for PT callbacks (TabView/Paginator precedent).
+const d_first = ref(props.first)
+const d_rows = ref(props.rows)
+const d_sortField = ref(props.sortField)
+const d_sortOrder = ref(props.sortOrder)
+const d_nullSortOrder = ref(props.nullSortOrder)
+const d_multiSortMeta = ref(props.multiSortMeta
+  ? [...props.multiSortMeta]
+  : [])
+const d_groupRowsSortMeta = ref<any>(null)
+const d_selectionKeys = ref<any>(null)
+const d_columnOrder = ref<any>(null)
+const d_editingRowKeys = ref<any>(null)
+const d_editingMeta = ref<any>({})
+// cloneFilters is a hoisted function declaration — callable here at init
+// (same position as the original's data() calling this.cloneFilters()).
+const d_filters = ref(cloneFilters(props.filters))
+// The original's data() HelperSets — reactive() so the nested Set is tracked
+// (TableHeader/TableFooter precedent). Column/ColumnGroup inject these and
+// call .add(this.$)/.delete(this.$); the `columns`/`columnGroups` computeds
+// read them back with the host facade as owner (its `$slots` is `instance.slots`).
+const d_columns = reactive(new HelperSet({ type: 'Column' }))
+const d_columnGroups = reactive(new HelperSet({ type: 'ColumnGroup' }))
+
+const state = reactive({
+  d_first,
+  d_rows,
+  d_sortField,
+  d_sortOrder,
+  d_nullSortOrder,
+  d_multiSortMeta,
+  d_groupRowsSortMeta,
+  d_selectionKeys,
+  d_columnOrder,
+  d_editingRowKeys,
+  d_editingMeta,
+  d_filters,
+  d_columns,
+  d_columnGroups,
+})
+
+// The original's root-level custom options (merged onto the Options instance,
+// non-reactive) → closure lets (exact Options semantics; Paginator precedent).
+let rowTouched = false
+let anchorRowIndex: any = null
+let rangeRowIndex: any = null
+let documentColumnResizeListener: any = null
+let documentColumnResizeEndListener: any = null
+let lastResizeHelperX: any = null
+let resizeColumnElement: any = null
+let columnResizing = false
+let colReorderIconWidth: any = null
+let colReorderIconHeight: any = null
+let draggedColumn: any = null
+let draggedColumnElement: any = null
+let draggedRowIndex: any = null
+let droppedRowIndex: any = null
+let rowDragging: any = null
+let columnWidthsState: any = null
+let tableWidthState: any = null
+const columnWidthsRestored = false
+
+// Template refs (original `this.$refs.*`) — same-named setup bindings.
+const virtualScroller = ref()
+const table = ref()
+const frozenBodyRef = ref()
+const bodyRef = ref()
+const resizeHelper = ref()
+const reorderIndicatorUp = ref()
+const reorderIndicatorDown = ref()
+
+// Fields the original never declared (implicitly `undefined` on the Options
+// instance until first assignment) — declared for TS fidelity; the undefined
+// initializers preserve the original semantics exactly.
+let dropPosition: any
+let styleElement: any
+// saveState() compares the serialized state against `_lastSavedState` — the
+// undefined initializer keeps the first-save comparison semantics.
+let _lastSavedState: any
+// Verbatim quirk: onColumnResizeEnd() only ever assigns null to `resizeColumn`
+// (never read anywhere); the original left it undeclared.
+let resizeColumn: any
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { style: DataTableStyle, exposed, state })
+
+// Provide topology: BaseDataTable provided `$pcDataTable`/`$parentInstance`
+// (merged via extends) and the original provided `$columns`/`$columnGroups`.
+// The facade stands in for the Options public instance for injected consumers.
+provide('$pcDataTable', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+provide('$columns', d_columns)
+provide('$columnGroups', d_columnGroups)
+
+const columns = computed(() => {
+  const cols = d_columns.get(base.hostInstance)
+
+  if (cols && props.reorderableColumns && d_columnOrder.value) {
+    const orderedColumns = []
+
+    for (const columnKey of d_columnOrder.value) {
+      const column = findColumnByKey(cols, columnKey)
+
+      if (column && !columnProp(column, 'hidden')) {
+        orderedColumns.push(column)
+      }
     }
 
-    if (this.editMode === 'row' && this.dataKey && !this.d_editingRowKeys) {
-      this.updateEditingRowKeys(this.editingRows)
-    }
-  },
-  beforeUnmount() {
-    this.unbindColumnResizeEvents()
-    this.destroyStyleElement()
+    return [
+      ...orderedColumns,
+      ...cols.filter(item => !orderedColumns.includes(item)),
+    ]
+  }
 
-    this.d_columns.clear()
-    this.d_columnGroups.clear()
-  },
-  updated() {
-    if (this.isStateful()) {
-      this.saveState()
-    }
+  return cols
+})
 
-    if (this.editMode === 'row' && this.dataKey && !this.d_editingRowKeys) {
-      this.updateEditingRowKeys(this.editingRows)
+const columnGroups = computed(() => {
+  return d_columnGroups.get(base.hostInstance)
+})
+
+const headerColumnGroup = computed(() => {
+  return columnGroups.value?.find(group => columnProp(group, 'type') === 'header')
+})
+
+const footerColumnGroup = computed(() => {
+  return columnGroups.value?.find(group => columnProp(group, 'type') === 'footer')
+})
+
+const hasFilters = computed(() => {
+  return props.filters && Object.keys(props.filters).length > 0 && props.filters.constructor === Object
+})
+
+const processedData = computed(() => {
+  let data = props.value || []
+
+  if (!props.lazy && !props.virtualScrollerOptions?.lazy) {
+    if (data && data.length) {
+      if (hasFilters.value) {
+        data = filter(data)
+      }
+
+      if (sorted.value) {
+        if (props.sortMode === 'single')
+          data = sortSingle(data)
+        else if (props.sortMode === 'multiple')
+          data = sortMultiple(data)
+      }
     }
-  },
-  methods: {
-    columnProp(col, prop) {
-      return getVNodeProp(col, prop)
+  }
+
+  return data
+})
+
+const totalRecordsLength = computed(() => {
+  if (props.lazy) {
+    return props.totalRecords
+  }
+  else {
+    const data = processedData.value
+
+    return data ? data.length : 0
+  }
+})
+
+const empty = computed(() => {
+  const data = processedData.value
+
+  return !data || data.length === 0
+})
+
+const paginatorTop = computed(() => {
+  return props.paginator && (props.paginatorPosition !== 'bottom' || props.paginatorPosition === 'both')
+})
+
+const paginatorBottom = computed(() => {
+  return props.paginator && (props.paginatorPosition !== 'top' || props.paginatorPosition === 'both')
+})
+
+const sorted = computed(() => {
+  return d_sortField.value || (d_multiSortMeta.value && d_multiSortMeta.value.length > 0)
+})
+
+const allRowsSelected = computed(() => {
+  if (props.selectAll !== null) {
+    return props.selectAll
+  }
+  else {
+    const val = props.frozenValue
+      ? [
+          ...props.frozenValue,
+          ...processedData.value,
+        ]
+      : processedData.value
+
+    return isNotEmpty(val) && props.selection && Array.isArray(props.selection) && val.every(v => props.selection.some(s => equals(s, v)))
+  }
+})
+
+const groupRowSortField = computed(() => {
+  return props.sortMode === 'single'
+    ? props.sortField
+    : d_groupRowsSortMeta.value ? d_groupRowsSortMeta.value.field : null
+})
+
+const headerFilterButtonProps = computed(() => {
+  return {
+    filter: { severity: 'secondary', text: true, rounded: true },
+    ...props.filterButtonProps,
+    inline: {
+      clear: { severity: 'secondary', text: true, rounded: true },
+      ...props.filterButtonProps.inline,
     },
-    onPage(event) {
-      this.clearEditingMetaData()
-
-      this.d_first = event.first
-      this.d_rows = event.rows
-
-      const pageEvent = this.createLazyLoadEvent(event)
-
-      pageEvent.pageCount = event.pageCount
-      pageEvent.page = event.page
-
-      this.$emit('update:first', this.d_first)
-      this.$emit('update:rows', this.d_rows)
-      this.$emit('page', pageEvent)
-      this.$nextTick(() => {
-        this.$emit('value-change', this.processedData)
-      })
+    popover: {
+      addRule: { severity: 'info', text: true, size: 'small' },
+      removeRule: { severity: 'danger', text: true, size: 'small' },
+      apply: { size: 'small' },
+      clear: { outlined: true, size: 'small' },
+      ...props.filterButtonProps.popover,
     },
-    onColumnHeaderClick(e) {
-      const event = e.originalEvent
-      const column = e.column
+  }
+})
 
-      if (this.columnProp(column, 'sortable')) {
-        const targetNode = event.target
-        const columnField = this.columnProp(column, 'sortField') || this.columnProp(column, 'field')
+const rowEditButtonProps = computed(() => {
+  return {
+    ...{
+      init: { severity: 'secondary', text: true, rounded: true },
+      save: { severity: 'secondary', text: true, rounded: true },
+      cancel: { severity: 'secondary', text: true, rounded: true },
+    },
+    ...props.editButtonProps,
+  }
+})
 
-        if (
-          getAttribute(targetNode, 'data-p-sortable-column') === true
-          || getAttribute(targetNode, 'data-pc-section') === 'columntitle'
-          || getAttribute(targetNode, 'data-pc-section') === 'columnheadercontent'
-          || getAttribute(targetNode, 'data-pc-section') === 'sorticon'
-          || getAttribute(targetNode.parentElement, 'data-pc-section') === 'sorticon'
-          || getAttribute(targetNode.parentElement.parentElement, 'data-pc-section') === 'sorticon'
-          || (targetNode.closest('[data-p-sortable-column="true"]') && !targetNode.closest('[data-pc-section="columnfilterbutton"]') && !isClickable(event.target))
-        ) {
-          clearSelection()
+const virtualScrollerDisabled = computed(() => {
+  return isEmpty(props.virtualScrollerOptions) || !props.scrollable
+})
 
-          if (this.sortMode === 'single') {
-            if (this.d_sortField === columnField) {
-              if (this.removableSort && this.d_sortOrder * -1 === this.defaultSortOrder) {
-                this.d_sortOrder = null
-                this.d_sortField = null
-              }
-              else {
-                this.d_sortOrder = this.d_sortOrder * -1
-              }
-            }
-            else {
-              this.d_sortOrder = this.defaultSortOrder
-              this.d_sortField = columnField
-            }
+const dataP = computed(() => {
+  return cn({
+    'scrollable': props.scrollable,
+    'flex-scrollable': props.scrollable && props.scrollHeight === 'flex',
+    [props.size]: props.size,
+    'loading': props.loading,
+    'empty': empty.value,
+  })
+})
 
-            this.$emit('update:sortField', this.d_sortField)
-            this.$emit('update:sortOrder', this.d_sortOrder)
-            this.resetPage()
+function columnProp(col: any, prop: string) {
+  return getVNodeProp(col, prop)
+}
+
+function onPage(event: any) {
+  clearEditingMetaData()
+
+  d_first.value = event.first
+  d_rows.value = event.rows
+
+  const pageEvent = createLazyLoadEvent(event)
+
+  pageEvent.pageCount = event.pageCount
+  pageEvent.page = event.page
+
+  emit('update:first', d_first.value)
+  emit('update:rows', d_rows.value)
+  emit('page', pageEvent)
+  nextTick(() => {
+    emit('value-change', processedData.value)
+  })
+}
+
+function onColumnHeaderClick(e: any) {
+  const event = e.originalEvent
+  const column = e.column
+
+  if (columnProp(column, 'sortable')) {
+    const targetNode = event.target
+    const columnField = columnProp(column, 'sortField') || columnProp(column, 'field')
+
+    if (
+      getAttribute(targetNode, 'data-p-sortable-column') === true
+      || getAttribute(targetNode, 'data-pc-section') === 'columntitle'
+      || getAttribute(targetNode, 'data-pc-section') === 'columnheadercontent'
+      || getAttribute(targetNode, 'data-pc-section') === 'sorticon'
+      || getAttribute(targetNode.parentElement, 'data-pc-section') === 'sorticon'
+      || getAttribute(targetNode.parentElement.parentElement, 'data-pc-section') === 'sorticon'
+      || (targetNode.closest('[data-p-sortable-column="true"]') && !targetNode.closest('[data-pc-section="columnfilterbutton"]') && !isClickable(event.target))
+    ) {
+      clearSelection()
+
+      if (props.sortMode === 'single') {
+        if (d_sortField.value === columnField) {
+          if (props.removableSort && d_sortOrder.value * -1 === props.defaultSortOrder) {
+            d_sortOrder.value = null
+            d_sortField.value = null
           }
-          else if (this.sortMode === 'multiple') {
-            const metaKey = event.metaKey || event.ctrlKey
+          else {
+            d_sortOrder.value = d_sortOrder.value * -1
+          }
+        }
+        else {
+          d_sortOrder.value = props.defaultSortOrder
+          d_sortField.value = columnField
+        }
 
-            if (!metaKey) {
-              this.d_multiSortMeta = this.d_multiSortMeta.filter(meta => meta.field === columnField)
+        emit('update:sortField', d_sortField.value)
+        emit('update:sortOrder', d_sortOrder.value)
+        resetPage()
+      }
+      else if (props.sortMode === 'multiple') {
+        const metaKey = event.metaKey || event.ctrlKey
+
+        if (!metaKey) {
+          d_multiSortMeta.value = d_multiSortMeta.value.filter(meta => meta.field === columnField)
+        }
+
+        addMultiSortField(columnField)
+        emit('update:multiSortMeta', d_multiSortMeta.value)
+      }
+
+      emit('sort', createLazyLoadEvent(event))
+      nextTick(() => {
+        emit('value-change', processedData.value)
+      })
+    }
+  }
+}
+
+function sortSingle(value: any) {
+  clearEditingMetaData()
+
+  if (props.groupRowsBy && props.groupRowsBy === props.sortField) {
+    d_multiSortMeta.value = [
+      { field: props.sortField, order: props.sortOrder || props.defaultSortOrder },
+      { field: d_sortField.value, order: d_sortOrder.value },
+    ]
+
+    return sortMultiple(value)
+  }
+
+  const data = [...value]
+  const resolvedFieldData = new Map()
+
+  for (const item of data) {
+    resolvedFieldData.set(item, resolveFieldData(item, d_sortField.value))
+  }
+
+  const comparer = localeComparator()
+
+  data.sort((data1, data2) => {
+    const value1 = resolvedFieldData.get(data1)
+    const value2 = resolvedFieldData.get(data2)
+
+    return sort(value1, value2, d_sortOrder.value, comparer, d_nullSortOrder.value)
+  })
+
+  return data
+}
+
+function sortMultiple(value: any) {
+  clearEditingMetaData()
+
+  if (props.groupRowsBy && (d_groupRowsSortMeta.value || (d_multiSortMeta.value.length && props.groupRowsBy === d_multiSortMeta.value[0].field))) {
+    const firstSortMeta = d_multiSortMeta.value[0]
+
+    !d_groupRowsSortMeta.value && (d_groupRowsSortMeta.value = firstSortMeta)
+
+    if (firstSortMeta.field !== d_groupRowsSortMeta.value.field) {
+      d_multiSortMeta.value = [d_groupRowsSortMeta.value, ...d_multiSortMeta.value]
+    }
+  }
+
+  const data = [...value]
+
+  data.sort((data1, data2) => {
+    return multisortField(data1, data2, 0)
+  })
+
+  return data
+}
+
+function multisortField(data1: any, data2: any, index: number) {
+  const value1 = resolveFieldData(data1, d_multiSortMeta.value[index].field)
+  const value2 = resolveFieldData(data2, d_multiSortMeta.value[index].field)
+  const comparer = localeComparator()
+
+  if (value1 === value2) {
+    return d_multiSortMeta.value.length - 1 > index
+      ? multisortField(data1, data2, index + 1)
+      : 0
+  }
+
+  return sort(value1, value2, d_multiSortMeta.value[index].order, comparer, d_nullSortOrder.value)
+}
+
+function addMultiSortField(field: any) {
+  const index = d_multiSortMeta.value.findIndex(meta => meta.field === field)
+
+  if (index >= 0) {
+    if (props.removableSort && d_multiSortMeta.value[index].order * -1 === props.defaultSortOrder)
+      d_multiSortMeta.value.splice(index, 1)
+    else d_multiSortMeta.value[index] = { field, order: d_multiSortMeta.value[index].order * -1 }
+  }
+  else {
+    d_multiSortMeta.value.push({ field, order: props.defaultSortOrder })
+  }
+
+  d_multiSortMeta.value = [...d_multiSortMeta.value]
+}
+
+function getActiveFilters(filters: any) {
+  const removeEmptyFilters = ([key, value]: [any, any]) => {
+    if (value.constraints) {
+      const filteredConstraints = value.constraints.filter(constraint => constraint.value !== null)
+
+      if (filteredConstraints.length > 0) {
+        return [
+          key,
+          { ...value, constraints: filteredConstraints },
+        ]
+      }
+    }
+    else if (value.value !== null) {
+      return [key, value]
+    }
+
+    return undefined
+  }
+
+  const filterValidEntries = entry => entry !== undefined
+  const entries = Object.entries(filters).map(removeEmptyFilters).filter(filterValidEntries)
+
+  return Object.fromEntries(entries)
+}
+
+function filter(data: any) {
+  if (!data) {
+    return
+  }
+
+  clearEditingMetaData()
+
+  const activeFilters = getActiveFilters(props.filters)
+  let globalFilterFieldsArray
+
+  if (activeFilters.global) {
+    globalFilterFieldsArray = props.globalFilterFields || columns.value.map(col => columnProp(col, 'filterField') || columnProp(col, 'field'))
+  }
+
+  let filteredValue = []
+
+  for (let i = 0; i < data.length; i++) {
+    let localMatch = true
+    let globalMatch = false
+    let localFiltered = false
+
+    for (const prop in activeFilters) {
+      if (Object.hasOwn(activeFilters, prop) && prop !== 'global') {
+        localFiltered = true
+        const filterField = prop
+        const filterMeta = activeFilters[filterField]
+
+        if (filterMeta.operator) {
+          for (const filterConstraint of filterMeta.constraints) {
+            localMatch = executeLocalFilter(filterField, data[i], filterConstraint)
+
+            if ((filterMeta.operator === FilterOperator.OR && localMatch) || (filterMeta.operator === FilterOperator.AND && !localMatch)) {
+              break
             }
+          }
+        }
+        else {
+          localMatch = executeLocalFilter(filterField, data[i], filterMeta)
+        }
 
-            this.addMultiSortField(columnField)
-            this.$emit('update:multiSortMeta', this.d_multiSortMeta)
+        if (!localMatch) {
+          break
+        }
+      }
+    }
+
+    if (localMatch && activeFilters.global && !globalMatch && globalFilterFieldsArray) {
+      for (let j = 0; j < globalFilterFieldsArray.length; j++) {
+        const globalFilterField = globalFilterFieldsArray[j]
+
+        globalMatch = FilterService.filters[activeFilters.global.matchMode || FilterMatchMode.CONTAINS](resolveFieldData(data[i], globalFilterField), activeFilters.global.value, props.filterLocale)
+
+        if (globalMatch) {
+          break
+        }
+      }
+    }
+
+    let matches
+
+    if (activeFilters.global) {
+      matches = localFiltered
+        ? localFiltered && localMatch && globalMatch
+        : globalMatch
+    }
+    else {
+      matches = localFiltered && localMatch
+    }
+
+    if (matches) {
+      filteredValue.push(data[i])
+    }
+  }
+
+  if (filteredValue.length === props.value.length || Object.keys(activeFilters).length == 0) {
+    filteredValue = data
+  }
+
+  const filterEvent = createLazyLoadEvent()
+
+  filterEvent.filteredValue = filteredValue
+  emit('filter', filterEvent)
+  emit('value-change', filteredValue)
+
+  return filteredValue
+}
+
+function executeLocalFilter(field: any, rowData: any, filterMeta: any) {
+  const filterValue = filterMeta.value
+  const filterMatchMode = filterMeta.matchMode || FilterMatchMode.STARTS_WITH
+  const dataFieldValue = resolveFieldData(rowData, field)
+  const filterConstraint = FilterService.filters[filterMatchMode]
+
+  return filterConstraint(dataFieldValue, filterValue, props.filterLocale)
+}
+
+function onRowClick(e: any) {
+  const event = e.originalEvent
+  const body = bodyRef.value?.$el
+  const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]')
+
+  if (isClickable(event.target)) {
+    return
+  }
+
+  emit('row-click', e)
+
+  if (props.selectionMode) {
+    const rowData = e.data
+    const rowIndex = d_first.value + e.index
+
+    if (isMultipleSelectionMode() && event.shiftKey && anchorRowIndex != null) {
+      clearSelection()
+      rangeRowIndex = rowIndex
+      selectRange(event)
+    }
+    else {
+      const selected = isSelected(rowData)
+      const metaSelection = rowTouched ? false : props.metaKeySelection
+
+      anchorRowIndex = rowIndex
+      rangeRowIndex = rowIndex
+
+      if (metaSelection) {
+        const metaKey = event.metaKey || event.ctrlKey
+
+        if (selected && metaKey) {
+          if (isSingleSelectionMode()) {
+            emit('update:selection', null)
+          }
+          else {
+            const selectionIndex = findIndexInSelection(rowData)
+            const _selection = props.selection.filter((val, i) => i != selectionIndex)
+
+            emit('update:selection', _selection)
           }
 
-          this.$emit('sort', this.createLazyLoadEvent(event))
-          this.$nextTick(() => {
-            this.$emit('value-change', this.processedData)
+          emit('row-unselect', {
+            originalEvent: event,
+            data: rowData,
+            index: rowIndex,
+            type: 'row',
+          })
+        }
+        else {
+          if (isSingleSelectionMode()) {
+            emit('update:selection', rowData)
+          }
+          else if (isMultipleSelectionMode()) {
+            let _selection = metaKey
+              ? props.selection || []
+              : []
+
+            _selection = [..._selection, rowData]
+            emit('update:selection', _selection)
+          }
+
+          emit('row-select', {
+            originalEvent: event,
+            data: rowData,
+            index: rowIndex,
+            type: 'row',
           })
         }
       }
-    },
-    sortSingle(value) {
-      this.clearEditingMetaData()
-
-      if (this.groupRowsBy && this.groupRowsBy === this.sortField) {
-        this.d_multiSortMeta = [
-          { field: this.sortField, order: this.sortOrder || this.defaultSortOrder },
-          { field: this.d_sortField, order: this.d_sortOrder },
-        ]
-
-        return this.sortMultiple(value)
-      }
-
-      const data = [...value]
-      const resolvedFieldData = new Map()
-
-      for (const item of data) {
-        resolvedFieldData.set(item, resolveFieldData(item, this.d_sortField))
-      }
-
-      const comparer = localeComparator()
-
-      data.sort((data1, data2) => {
-        const value1 = resolvedFieldData.get(data1)
-        const value2 = resolvedFieldData.get(data2)
-
-        return sort(value1, value2, this.d_sortOrder, comparer, this.d_nullSortOrder)
-      })
-
-      return data
-    },
-    sortMultiple(value) {
-      this.clearEditingMetaData()
-
-      if (this.groupRowsBy && (this.d_groupRowsSortMeta || (this.d_multiSortMeta.length && this.groupRowsBy === this.d_multiSortMeta[0].field))) {
-        const firstSortMeta = this.d_multiSortMeta[0]
-
-        !this.d_groupRowsSortMeta && (this.d_groupRowsSortMeta = firstSortMeta)
-
-        if (firstSortMeta.field !== this.d_groupRowsSortMeta.field) {
-          this.d_multiSortMeta = [this.d_groupRowsSortMeta, ...this.d_multiSortMeta]
-        }
-      }
-
-      const data = [...value]
-
-      data.sort((data1, data2) => {
-        return this.multisortField(data1, data2, 0)
-      })
-
-      return data
-    },
-    multisortField(data1, data2, index) {
-      const value1 = resolveFieldData(data1, this.d_multiSortMeta[index].field)
-      const value2 = resolveFieldData(data2, this.d_multiSortMeta[index].field)
-      const comparer = localeComparator()
-
-      if (value1 === value2) {
-        return this.d_multiSortMeta.length - 1 > index
-          ? this.multisortField(data1, data2, index + 1)
-          : 0
-      }
-
-      return sort(value1, value2, this.d_multiSortMeta[index].order, comparer, this.d_nullSortOrder)
-    },
-    addMultiSortField(field) {
-      const index = this.d_multiSortMeta.findIndex(meta => meta.field === field)
-
-      if (index >= 0) {
-        if (this.removableSort && this.d_multiSortMeta[index].order * -1 === this.defaultSortOrder)
-          this.d_multiSortMeta.splice(index, 1)
-        else this.d_multiSortMeta[index] = { field, order: this.d_multiSortMeta[index].order * -1 }
-      }
       else {
-        this.d_multiSortMeta.push({ field, order: this.defaultSortOrder })
-      }
-
-      this.d_multiSortMeta = [...this.d_multiSortMeta]
-    },
-    getActiveFilters(filters) {
-      const removeEmptyFilters = ([key, value]) => {
-        if (value.constraints) {
-          const filteredConstraints = value.constraints.filter(constraint => constraint.value !== null)
-
-          if (filteredConstraints.length > 0) {
-            return [
-              key,
-              { ...value, constraints: filteredConstraints },
-            ]
+        if (props.selectionMode === 'single') {
+          if (selected) {
+            emit('update:selection', null)
+            emit('row-unselect', {
+              originalEvent: event,
+              data: rowData,
+              index: rowIndex,
+              type: 'row',
+            })
+          }
+          else {
+            emit('update:selection', rowData)
+            emit('row-select', {
+              originalEvent: event,
+              data: rowData,
+              index: rowIndex,
+              type: 'row',
+            })
           }
         }
-        else if (value.value !== null) {
-          return [key, value]
-        }
+        else if (props.selectionMode === 'multiple') {
+          if (selected) {
+            const selectionIndex = findIndexInSelection(rowData)
+            const _selection = props.selection.filter((val, i) => i != selectionIndex)
 
-        return undefined
-      }
+            emit('update:selection', _selection)
+            emit('row-unselect', {
+              originalEvent: event,
+              data: rowData,
+              index: rowIndex,
+              type: 'row',
+            })
+          }
+          else {
+            const _selection = props.selection
+              ? [...props.selection, rowData]
+              : [rowData]
 
-      const filterValidEntries = entry => entry !== undefined
-      const entries = Object.entries(filters).map(removeEmptyFilters).filter(filterValidEntries)
-
-      return Object.fromEntries(entries)
-    },
-    filter(data) {
-      if (!data) {
-        return
-      }
-
-      this.clearEditingMetaData()
-
-      const activeFilters = this.getActiveFilters(this.filters)
-      let globalFilterFieldsArray
-
-      if (activeFilters.global) {
-        globalFilterFieldsArray = this.globalFilterFields || this.columns.map(col => this.columnProp(col, 'filterField') || this.columnProp(col, 'field'))
-      }
-
-      let filteredValue = []
-
-      for (let i = 0; i < data.length; i++) {
-        let localMatch = true
-        let globalMatch = false
-        let localFiltered = false
-
-        for (const prop in activeFilters) {
-          if (Object.hasOwn(activeFilters, prop) && prop !== 'global') {
-            localFiltered = true
-            const filterField = prop
-            const filterMeta = activeFilters[filterField]
-
-            if (filterMeta.operator) {
-              for (const filterConstraint of filterMeta.constraints) {
-                localMatch = this.executeLocalFilter(filterField, data[i], filterConstraint)
-
-                if ((filterMeta.operator === FilterOperator.OR && localMatch) || (filterMeta.operator === FilterOperator.AND && !localMatch)) {
-                  break
-                }
-              }
-            }
-            else {
-              localMatch = this.executeLocalFilter(filterField, data[i], filterMeta)
-            }
-
-            if (!localMatch) {
-              break
-            }
+            emit('update:selection', _selection)
+            emit('row-select', {
+              originalEvent: event,
+              data: rowData,
+              index: rowIndex,
+              type: 'row',
+            })
           }
         }
-
-        if (localMatch && activeFilters.global && !globalMatch && globalFilterFieldsArray) {
-          for (let j = 0; j < globalFilterFieldsArray.length; j++) {
-            const globalFilterField = globalFilterFieldsArray[j]
-
-            globalMatch = FilterService.filters[activeFilters.global.matchMode || FilterMatchMode.CONTAINS](resolveFieldData(data[i], globalFilterField), activeFilters.global.value, this.filterLocale)
-
-            if (globalMatch) {
-              break
-            }
-          }
-        }
-
-        let matches
-
-        if (activeFilters.global) {
-          matches = localFiltered
-            ? localFiltered && localMatch && globalMatch
-            : globalMatch
-        }
-        else {
-          matches = localFiltered && localMatch
-        }
-
-        if (matches) {
-          filteredValue.push(data[i])
-        }
       }
+    }
+  }
 
-      if (filteredValue.length === this.value.length || Object.keys(activeFilters).length == 0) {
-        filteredValue = data
-      }
+  rowTouched = false
 
-      const filterEvent = this.createLazyLoadEvent()
+  if (focusedItem) {
+    if (event.target?.getAttribute('data-pc-section') === 'rowtoggleicon')
+      return
 
-      filterEvent.filteredValue = filteredValue
-      this.$emit('filter', filterEvent)
-      this.$emit('value-change', filteredValue)
+    const targetRow = event.currentTarget?.closest('tr[data-p-selectable-row="true"]')
 
-      return filteredValue
-    },
-    executeLocalFilter(field, rowData, filterMeta) {
-      const filterValue = filterMeta.value
-      const filterMatchMode = filterMeta.matchMode || FilterMatchMode.STARTS_WITH
-      const dataFieldValue = resolveFieldData(rowData, field)
-      const filterConstraint = FilterService.filters[filterMatchMode]
+    focusedItem.tabIndex = '-1'
+    if (targetRow)
+      targetRow.tabIndex = '0'
+  }
+}
 
-      return filterConstraint(dataFieldValue, filterValue, this.filterLocale)
-    },
-    onRowClick(e) {
-      const event = e.originalEvent
-      const body = this.$refs.bodyRef && this.$refs.bodyRef.$el
-      const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]')
+function onRowDblClick(e: any) {
+  const event = e.originalEvent
 
-      if (isClickable(event.target)) {
-        return
-      }
+  if (isClickable(event.target)) {
+    return
+  }
 
-      this.$emit('row-click', e)
+  emit('row-dblclick', e)
+}
 
-      if (this.selectionMode) {
-        const rowData = e.data
-        const rowIndex = this.d_first + e.index
+function onRowRightClick(event: any) {
+  if (props.contextMenu) {
+    clearSelection()
+    event.originalEvent.target.focus()
+  }
 
-        if (this.isMultipleSelectionMode() && event.shiftKey && this.anchorRowIndex != null) {
-          clearSelection()
-          this.rangeRowIndex = rowIndex
-          this.selectRange(event)
+  emit('update:contextMenuSelection', event.data)
+  emit('row-contextmenu', event)
+}
+
+function onRowTouchEnd() {
+  rowTouched = true
+}
+
+function onRowKeyDown(e: any, slotProps: any) {
+  const event = e.originalEvent
+  const rowData = e.data
+  const rowIndex = e.index
+  const metaKey = event.metaKey || event.ctrlKey
+
+  if (props.selectionMode) {
+    const row = event.target
+
+    switch (event.code) {
+      case 'ArrowDown':
+        onArrowDownKey(event, row, rowIndex, slotProps)
+        break
+
+      case 'ArrowUp':
+        onArrowUpKey(event, row, rowIndex, slotProps)
+        break
+
+      case 'Home':
+        onHomeKey(event, row, rowIndex, slotProps)
+        break
+
+      case 'End':
+        onEndKey(event, row, rowIndex, slotProps)
+        break
+
+      case 'Enter':
+      case 'NumpadEnter':
+        onEnterKey(event, rowData, rowIndex)
+        break
+
+      case 'Space':
+        onSpaceKey(event, rowData, rowIndex, slotProps)
+        break
+
+      case 'Tab':
+        onTabKey(event, rowIndex)
+        break
+
+      default: {
+        if (event.code === 'KeyA' && metaKey && isMultipleSelectionMode()) {
+          const data = dataToRender(slotProps.rows)
+
+          emit('update:selection', data)
         }
-        else {
-          const selected = this.isSelected(rowData)
-          const metaSelection = this.rowTouched ? false : this.metaKeySelection
 
-          this.anchorRowIndex = rowIndex
-          this.rangeRowIndex = rowIndex
+        const isCopyShortcut = event.code === 'KeyC' && metaKey
 
-          if (metaSelection) {
-            const metaKey = event.metaKey || event.ctrlKey
+        if (!isCopyShortcut)
+          event.preventDefault()
 
-            if (selected && metaKey) {
-              if (this.isSingleSelectionMode()) {
-                this.$emit('update:selection', null)
-              }
-              else {
-                const selectionIndex = this.findIndexInSelection(rowData)
-                const _selection = this.selection.filter((val, i) => i != selectionIndex)
+        break
+      }
+    }
+  }
+}
 
-                this.$emit('update:selection', _selection)
-              }
+function onArrowDownKey(event: any, row: any, rowIndex: number, slotProps: any) {
+  const nextRow = findNextSelectableRow(row)
 
-              this.$emit('row-unselect', {
-                originalEvent: event,
-                data: rowData,
-                index: rowIndex,
-                type: 'row',
+  nextRow && focusRowChange(row, nextRow)
+
+  if (event.shiftKey) {
+    const data = dataToRender(slotProps.rows)
+    const nextRowIndex = rowIndex + 1 >= data.length
+      ? data.length - 1
+      : rowIndex + 1
+
+    onRowClick({ originalEvent: event, data: data[nextRowIndex], index: nextRowIndex })
+  }
+
+  event.preventDefault()
+}
+
+function onArrowUpKey(event: any, row: any, rowIndex: number, slotProps: any) {
+  const prevRow = findPrevSelectableRow(row)
+
+  prevRow && focusRowChange(row, prevRow)
+
+  if (event.shiftKey) {
+    const data = dataToRender(slotProps.rows)
+    const prevRowIndex = rowIndex - 1 <= 0
+      ? 0
+      : rowIndex - 1
+
+    onRowClick({ originalEvent: event, data: data[prevRowIndex], index: prevRowIndex })
+  }
+
+  event.preventDefault()
+}
+
+function onHomeKey(event: any, row: any, rowIndex: number, slotProps: any) {
+  const firstRow = findFirstSelectableRow()
+
+  firstRow && focusRowChange(row, firstRow)
+
+  if (event.ctrlKey && event.shiftKey) {
+    const data = dataToRender(slotProps.rows)
+
+    emit('update:selection', data.slice(0, rowIndex + 1))
+  }
+
+  event.preventDefault()
+}
+
+function onEndKey(event: any, row: any, rowIndex: number, slotProps: any) {
+  const lastRow = findLastSelectableRow()
+
+  lastRow && focusRowChange(row, lastRow)
+
+  if (event.ctrlKey && event.shiftKey) {
+    const data = dataToRender(slotProps.rows)
+
+    emit('update:selection', data.slice(rowIndex, data.length))
+  }
+
+  event.preventDefault()
+}
+
+function onEnterKey(event: any, rowData: any, rowIndex: number) {
+  onRowClick({ originalEvent: event, data: rowData, index: rowIndex })
+  event.preventDefault()
+}
+
+function onSpaceKey(event: any, rowData: any, rowIndex: number, slotProps: any) {
+  onEnterKey(event, rowData, rowIndex)
+
+  if (event.shiftKey && props.selection !== null) {
+    const data = dataToRender(slotProps.rows)
+    let index
+
+    if (props.selection.length > 0) {
+      const firstSelectedRowIndex = findIndexInList(props.selection[0], data)
+      const lastSelectedRowIndex = findIndexInList(props.selection[props.selection.length - 1], data)
+
+      index = rowIndex <= firstSelectedRowIndex
+        ? lastSelectedRowIndex
+        : firstSelectedRowIndex
+    }
+    else {
+      index = findIndexInList(props.selection, data)
+    }
+
+    const _selection = index !== rowIndex
+      ? data.slice(Math.min(index, rowIndex), Math.max(index, rowIndex) + 1)
+      : rowData
+
+    emit('update:selection', _selection)
+  }
+}
+
+function onTabKey(event: any, rowIndex: number) {
+  const body = bodyRef.value?.$el
+  const rows = find(body, 'tr[data-p-selectable-row="true"]')
+
+  if (event.code === 'Tab' && rows && rows.length > 0) {
+    const firstSelectedRow = findSingle(body, 'tr[data-p-selected="true"]')
+    const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]')
+
+    if (firstSelectedRow) {
+      firstSelectedRow.tabIndex = '0'
+      focusedItem && focusedItem !== firstSelectedRow && (focusedItem.tabIndex = '-1')
+    }
+    else {
+      rows[0].tabIndex = '0'
+      focusedItem !== rows[0] && rows[rowIndex] && (rows[rowIndex].tabIndex = '-1')
+    }
+  }
+}
+
+function findNextSelectableRow(row: any) {
+  const nextRow = row.nextElementSibling
+
+  if (nextRow) {
+    if (getAttribute(nextRow, 'data-p-selectable-row') === true)
+      return nextRow
+    else return findNextSelectableRow(nextRow)
+  }
+  else {
+    return null
+  }
+}
+
+function findPrevSelectableRow(row: any) {
+  const prevRow = row.previousElementSibling
+
+  if (prevRow) {
+    if (getAttribute(prevRow, 'data-p-selectable-row') === true)
+      return prevRow
+    else return findPrevSelectableRow(prevRow)
+  }
+  else {
+    return null
+  }
+}
+
+function findFirstSelectableRow() {
+  const firstRow = findSingle(table.value, 'tr[data-p-selectable-row="true"]')
+
+  return firstRow
+}
+
+function findLastSelectableRow() {
+  const rows = find(table.value, 'tr[data-p-selectable-row="true"]')
+
+  return rows
+    ? rows[rows.length - 1]
+    : null
+}
+
+function focusRowChange(firstFocusableRow: any, currentFocusedRow: any) {
+  firstFocusableRow.tabIndex = '-1'
+  currentFocusedRow.tabIndex = '0'
+  focus(currentFocusedRow)
+}
+
+function toggleRowWithRadio(event: any) {
+  const rowData = event.data
+
+  if (isSelected(rowData)) {
+    emit('update:selection', null)
+    emit('row-unselect', {
+      originalEvent: event.originalEvent,
+      data: rowData,
+      index: event.index,
+      type: 'radiobutton',
+    })
+  }
+  else {
+    emit('update:selection', rowData)
+    emit('row-select', {
+      originalEvent: event.originalEvent,
+      data: rowData,
+      index: event.index,
+      type: 'radiobutton',
+    })
+  }
+}
+
+function toggleRowWithCheckbox(event: any) {
+  const rowData = event.data
+
+  if (isSelected(rowData)) {
+    const selectionIndex = findIndexInSelection(rowData)
+    const _selection = props.selection.filter((val, i) => i != selectionIndex)
+
+    emit('update:selection', _selection)
+    emit('row-unselect', {
+      originalEvent: event.originalEvent,
+      data: rowData,
+      index: event.index,
+      type: 'checkbox',
+    })
+  }
+  else {
+    let _selection = props.selection
+      ? [...props.selection]
+      : []
+
+    _selection = [..._selection, rowData]
+    emit('update:selection', _selection)
+    emit('row-select', {
+      originalEvent: event.originalEvent,
+      data: rowData,
+      index: event.index,
+      type: 'checkbox',
+    })
+  }
+}
+
+function toggleRowsWithCheckbox(event: any) {
+  if (props.selectAll !== null) {
+    emit('select-all-change', event)
+  }
+  else {
+    const { originalEvent, checked } = event
+    let _selection = []
+
+    if (checked) {
+      _selection = props.frozenValue
+        ? [
+            ...props.frozenValue,
+            ...processedData.value,
+          ]
+        : processedData.value
+      emit('row-select-all', { originalEvent, data: _selection })
+    }
+    else {
+      emit('row-unselect-all', { originalEvent })
+    }
+
+    emit('update:selection', _selection)
+  }
+}
+
+function isSingleSelectionMode() {
+  return props.selectionMode === 'single'
+}
+
+function isMultipleSelectionMode() {
+  return props.selectionMode === 'multiple'
+}
+
+function isSelected(rowData: any) {
+  if (rowData && props.selection) {
+    if (props.dataKey) {
+      return d_selectionKeys.value
+        ? d_selectionKeys.value[resolveFieldData(rowData, props.dataKey)] !== undefined
+        : false
+    }
+    else {
+      if (props.selection instanceof Array)
+        return findIndexInSelection(rowData) > -1
+      else return equals(rowData, props.selection)
+    }
+  }
+
+  return false
+}
+
+function findIndexInSelection(rowData: any) {
+  return findIndex(rowData, props.selection)
+}
+
+function findIndex(rowData: any, collection: any) {
+  let index = -1
+
+  if (collection && collection.length) {
+    for (let i = 0; i < collection.length; i++) {
+      if (equals(rowData, collection[i])) {
+        index = i
+        break
+      }
+    }
+  }
+
+  return index
+}
+
+function updateSelectionKeys(selection: any) {
+  d_selectionKeys.value = {}
+
+  if (Array.isArray(selection)) {
+    for (const data of selection) {
+      d_selectionKeys.value[String(resolveFieldData(data, props.dataKey))] = 1
+    }
+  }
+  else {
+    d_selectionKeys.value[String(resolveFieldData(selection, props.dataKey))] = 1
+  }
+}
+
+function updateEditingRowKeys(editingRows: any) {
+  if (editingRows && editingRows.length) {
+    d_editingRowKeys.value = {}
+
+    for (const data of editingRows) {
+      d_editingRowKeys.value[String(resolveFieldData(data, props.dataKey))] = 1
+    }
+  }
+  else {
+    d_editingRowKeys.value = null
+  }
+}
+
+function equals(data1: any, data2: any) {
+  return props.compareSelectionBy === 'equals'
+    ? data1 === data2
+    : equalsUtil(data1, data2, props.dataKey)
+}
+
+function selectRange(event: any) {
+  let rangeStart, rangeEnd
+
+  if (rangeRowIndex > anchorRowIndex) {
+    rangeStart = anchorRowIndex
+    rangeEnd = rangeRowIndex
+  }
+  else if (rangeRowIndex < anchorRowIndex) {
+    rangeStart = rangeRowIndex
+    rangeEnd = anchorRowIndex
+  }
+  else {
+    rangeStart = rangeRowIndex
+    rangeEnd = rangeRowIndex
+  }
+
+  if (props.lazy && props.paginator) {
+    rangeStart -= d_first.value
+    rangeEnd -= d_first.value
+  }
+
+  const value = processedData.value
+  const _selection = []
+
+  for (let i = rangeStart; i <= rangeEnd; i++) {
+    const rangeRowData = value[i]
+
+    _selection.push(rangeRowData)
+    emit('row-select', { originalEvent: event, data: rangeRowData, type: 'row' })
+  }
+
+  emit('update:selection', _selection)
+}
+
+function generateCSV(options: any, data: any) {
+  let csv = '\ufeff'
+
+  if (!data) {
+    data = processedData.value
+
+    if (options && options.selectionOnly) {
+      data = props.selection || []
+    }
+    else if (props.frozenValue) {
+      data = data
+        ? [
+            ...props.frozenValue,
+            ...data,
+          ]
+        : props.frozenValue
+    }
+  }
+
+  // headers
+  let headerInitiated = false
+
+  for (let i = 0; i < columns.value.length; i++) {
+    const column = columns.value[i]
+
+    if (columnProp(column, 'exportable') !== false && columnProp(column, 'field')) {
+      if (headerInitiated)
+        csv += props.csvSeparator
+      else headerInitiated = true
+
+      csv += `"${columnProp(column, 'exportHeader') || columnProp(column, 'header') || columnProp(column, 'field')}"`
+    }
+  }
+
+  // body
+  if (data) {
+    data.forEach((record) => {
+      csv += '\n'
+      let rowInitiated = false
+
+      for (let i = 0; i < columns.value.length; i++) {
+        const column = columns.value[i]
+
+        if (columnProp(column, 'exportable') !== false && columnProp(column, 'field')) {
+          if (rowInitiated)
+            csv += props.csvSeparator
+          else rowInitiated = true
+
+          let cellData = resolveFieldData(record, columnProp(column, 'field'))
+
+          if (cellData != null) {
+            if (props.exportFunction) {
+              cellData = props.exportFunction({
+                data: cellData,
+                field: columnProp(column, 'field'),
               })
             }
             else {
-              if (this.isSingleSelectionMode()) {
-                this.$emit('update:selection', rowData)
-              }
-              else if (this.isMultipleSelectionMode()) {
-                let _selection = metaKey
-                  ? this.selection || []
-                  : []
-
-                _selection = [..._selection, rowData]
-                this.$emit('update:selection', _selection)
-              }
-
-              this.$emit('row-select', {
-                originalEvent: event,
-                data: rowData,
-                index: rowIndex,
-                type: 'row',
-              })
+              cellData = String(cellData).replace(/"/g, '""')
             }
           }
           else {
-            if (this.selectionMode === 'single') {
-              if (selected) {
-                this.$emit('update:selection', null)
-                this.$emit('row-unselect', {
-                  originalEvent: event,
-                  data: rowData,
-                  index: rowIndex,
-                  type: 'row',
-                })
-              }
-              else {
-                this.$emit('update:selection', rowData)
-                this.$emit('row-select', {
-                  originalEvent: event,
-                  data: rowData,
-                  index: rowIndex,
-                  type: 'row',
-                })
-              }
-            }
-            else if (this.selectionMode === 'multiple') {
-              if (selected) {
-                const selectionIndex = this.findIndexInSelection(rowData)
-                const _selection = this.selection.filter((val, i) => i != selectionIndex)
-
-                this.$emit('update:selection', _selection)
-                this.$emit('row-unselect', {
-                  originalEvent: event,
-                  data: rowData,
-                  index: rowIndex,
-                  type: 'row',
-                })
-              }
-              else {
-                const _selection = this.selection
-                  ? [...this.selection, rowData]
-                  : [rowData]
-
-                this.$emit('update:selection', _selection)
-                this.$emit('row-select', {
-                  originalEvent: event,
-                  data: rowData,
-                  index: rowIndex,
-                  type: 'row',
-                })
-              }
-            }
-          }
-        }
-      }
-
-      this.rowTouched = false
-
-      if (focusedItem) {
-        if (event.target?.getAttribute('data-pc-section') === 'rowtoggleicon')
-          return
-
-        const targetRow = event.currentTarget?.closest('tr[data-p-selectable-row="true"]')
-
-        focusedItem.tabIndex = '-1'
-        if (targetRow)
-          targetRow.tabIndex = '0'
-      }
-    },
-    onRowDblClick(e) {
-      const event = e.originalEvent
-
-      if (isClickable(event.target)) {
-        return
-      }
-
-      this.$emit('row-dblclick', e)
-    },
-    onRowRightClick(event) {
-      if (this.contextMenu) {
-        clearSelection()
-        event.originalEvent.target.focus()
-      }
-
-      this.$emit('update:contextMenuSelection', event.data)
-      this.$emit('row-contextmenu', event)
-    },
-    onRowTouchEnd() {
-      this.rowTouched = true
-    },
-    onRowKeyDown(e, slotProps) {
-      const event = e.originalEvent
-      const rowData = e.data
-      const rowIndex = e.index
-      const metaKey = event.metaKey || event.ctrlKey
-
-      if (this.selectionMode) {
-        const row = event.target
-
-        switch (event.code) {
-          case 'ArrowDown':
-            this.onArrowDownKey(event, row, rowIndex, slotProps)
-            break
-
-          case 'ArrowUp':
-            this.onArrowUpKey(event, row, rowIndex, slotProps)
-            break
-
-          case 'Home':
-            this.onHomeKey(event, row, rowIndex, slotProps)
-            break
-
-          case 'End':
-            this.onEndKey(event, row, rowIndex, slotProps)
-            break
-
-          case 'Enter':
-          case 'NumpadEnter':
-            this.onEnterKey(event, rowData, rowIndex)
-            break
-
-          case 'Space':
-            this.onSpaceKey(event, rowData, rowIndex, slotProps)
-            break
-
-          case 'Tab':
-            this.onTabKey(event, rowIndex)
-            break
-
-          default: {
-            if (event.code === 'KeyA' && metaKey && this.isMultipleSelectionMode()) {
-              const data = this.dataToRender(slotProps.rows)
-
-              this.$emit('update:selection', data)
-            }
-
-            const isCopyShortcut = event.code === 'KeyC' && metaKey
-
-            if (!isCopyShortcut)
-              event.preventDefault()
-
-            break
-          }
-        }
-      }
-    },
-    onArrowDownKey(event, row, rowIndex, slotProps) {
-      const nextRow = this.findNextSelectableRow(row)
-
-      nextRow && this.focusRowChange(row, nextRow)
-
-      if (event.shiftKey) {
-        const data = this.dataToRender(slotProps.rows)
-        const nextRowIndex = rowIndex + 1 >= data.length
-          ? data.length - 1
-          : rowIndex + 1
-
-        this.onRowClick({ originalEvent: event, data: data[nextRowIndex], index: nextRowIndex })
-      }
-
-      event.preventDefault()
-    },
-    onArrowUpKey(event, row, rowIndex, slotProps) {
-      const prevRow = this.findPrevSelectableRow(row)
-
-      prevRow && this.focusRowChange(row, prevRow)
-
-      if (event.shiftKey) {
-        const data = this.dataToRender(slotProps.rows)
-        const prevRowIndex = rowIndex - 1 <= 0
-          ? 0
-          : rowIndex - 1
-
-        this.onRowClick({ originalEvent: event, data: data[prevRowIndex], index: prevRowIndex })
-      }
-
-      event.preventDefault()
-    },
-    onHomeKey(event, row, rowIndex, slotProps) {
-      const firstRow = this.findFirstSelectableRow()
-
-      firstRow && this.focusRowChange(row, firstRow)
-
-      if (event.ctrlKey && event.shiftKey) {
-        const data = this.dataToRender(slotProps.rows)
-
-        this.$emit('update:selection', data.slice(0, rowIndex + 1))
-      }
-
-      event.preventDefault()
-    },
-    onEndKey(event, row, rowIndex, slotProps) {
-      const lastRow = this.findLastSelectableRow()
-
-      lastRow && this.focusRowChange(row, lastRow)
-
-      if (event.ctrlKey && event.shiftKey) {
-        const data = this.dataToRender(slotProps.rows)
-
-        this.$emit('update:selection', data.slice(rowIndex, data.length))
-      }
-
-      event.preventDefault()
-    },
-    onEnterKey(event, rowData, rowIndex) {
-      this.onRowClick({ originalEvent: event, data: rowData, index: rowIndex })
-      event.preventDefault()
-    },
-    onSpaceKey(event, rowData, rowIndex, slotProps) {
-      this.onEnterKey(event, rowData, rowIndex)
-
-      if (event.shiftKey && this.selection !== null) {
-        const data = this.dataToRender(slotProps.rows)
-        let index
-
-        if (this.selection.length > 0) {
-          const firstSelectedRowIndex = findIndexInList(this.selection[0], data)
-          const lastSelectedRowIndex = findIndexInList(this.selection[this.selection.length - 1], data)
-
-          index = rowIndex <= firstSelectedRowIndex
-            ? lastSelectedRowIndex
-            : firstSelectedRowIndex
-        }
-        else {
-          index = findIndexInList(this.selection, data)
-        }
-
-        const _selection = index !== rowIndex
-          ? data.slice(Math.min(index, rowIndex), Math.max(index, rowIndex) + 1)
-          : rowData
-
-        this.$emit('update:selection', _selection)
-      }
-    },
-    onTabKey(event, rowIndex) {
-      const body = this.$refs.bodyRef && this.$refs.bodyRef.$el
-      const rows = find(body, 'tr[data-p-selectable-row="true"]')
-
-      if (event.code === 'Tab' && rows && rows.length > 0) {
-        const firstSelectedRow = findSingle(body, 'tr[data-p-selected="true"]')
-        const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]')
-
-        if (firstSelectedRow) {
-          firstSelectedRow.tabIndex = '0'
-          focusedItem && focusedItem !== firstSelectedRow && (focusedItem.tabIndex = '-1')
-        }
-        else {
-          rows[0].tabIndex = '0'
-          focusedItem !== rows[0] && rows[rowIndex] && (rows[rowIndex].tabIndex = '-1')
-        }
-      }
-    },
-    findNextSelectableRow(row) {
-      const nextRow = row.nextElementSibling
-
-      if (nextRow) {
-        if (getAttribute(nextRow, 'data-p-selectable-row') === true)
-          return nextRow
-        else return this.findNextSelectableRow(nextRow)
-      }
-      else {
-        return null
-      }
-    },
-    findPrevSelectableRow(row) {
-      const prevRow = row.previousElementSibling
-
-      if (prevRow) {
-        if (getAttribute(prevRow, 'data-p-selectable-row') === true)
-          return prevRow
-        else return this.findPrevSelectableRow(prevRow)
-      }
-      else {
-        return null
-      }
-    },
-    findFirstSelectableRow() {
-      const firstRow = findSingle(this.$refs.table, 'tr[data-p-selectable-row="true"]')
-
-      return firstRow
-    },
-    findLastSelectableRow() {
-      const rows = find(this.$refs.table, 'tr[data-p-selectable-row="true"]')
-
-      return rows
-        ? rows[rows.length - 1]
-        : null
-    },
-    focusRowChange(firstFocusableRow, currentFocusedRow) {
-      firstFocusableRow.tabIndex = '-1'
-      currentFocusedRow.tabIndex = '0'
-      focus(currentFocusedRow)
-    },
-    toggleRowWithRadio(event) {
-      const rowData = event.data
-
-      if (this.isSelected(rowData)) {
-        this.$emit('update:selection', null)
-        this.$emit('row-unselect', {
-          originalEvent: event.originalEvent,
-          data: rowData,
-          index: event.index,
-          type: 'radiobutton',
-        })
-      }
-      else {
-        this.$emit('update:selection', rowData)
-        this.$emit('row-select', {
-          originalEvent: event.originalEvent,
-          data: rowData,
-          index: event.index,
-          type: 'radiobutton',
-        })
-      }
-    },
-    toggleRowWithCheckbox(event) {
-      const rowData = event.data
-
-      if (this.isSelected(rowData)) {
-        const selectionIndex = this.findIndexInSelection(rowData)
-        const _selection = this.selection.filter((val, i) => i != selectionIndex)
-
-        this.$emit('update:selection', _selection)
-        this.$emit('row-unselect', {
-          originalEvent: event.originalEvent,
-          data: rowData,
-          index: event.index,
-          type: 'checkbox',
-        })
-      }
-      else {
-        let _selection = this.selection
-          ? [...this.selection]
-          : []
-
-        _selection = [..._selection, rowData]
-        this.$emit('update:selection', _selection)
-        this.$emit('row-select', {
-          originalEvent: event.originalEvent,
-          data: rowData,
-          index: event.index,
-          type: 'checkbox',
-        })
-      }
-    },
-    toggleRowsWithCheckbox(event) {
-      if (this.selectAll !== null) {
-        this.$emit('select-all-change', event)
-      }
-      else {
-        const { originalEvent, checked } = event
-        let _selection = []
-
-        if (checked) {
-          _selection = this.frozenValue
-            ? [
-                ...this.frozenValue,
-                ...this.processedData,
-              ]
-            : this.processedData
-          this.$emit('row-select-all', { originalEvent, data: _selection })
-        }
-        else {
-          this.$emit('row-unselect-all', { originalEvent })
-        }
-
-        this.$emit('update:selection', _selection)
-      }
-    },
-    isSingleSelectionMode() {
-      return this.selectionMode === 'single'
-    },
-    isMultipleSelectionMode() {
-      return this.selectionMode === 'multiple'
-    },
-    isSelected(rowData) {
-      if (rowData && this.selection) {
-        if (this.dataKey) {
-          return this.d_selectionKeys
-            ? this.d_selectionKeys[resolveFieldData(rowData, this.dataKey)] !== undefined
-            : false
-        }
-        else {
-          if (this.selection instanceof Array)
-            return this.findIndexInSelection(rowData) > -1
-          else return this.equals(rowData, this.selection)
-        }
-      }
-
-      return false
-    },
-    findIndexInSelection(rowData) {
-      return this.findIndex(rowData, this.selection)
-    },
-    findIndex(rowData, collection) {
-      let index = -1
-
-      if (collection && collection.length) {
-        for (let i = 0; i < collection.length; i++) {
-          if (this.equals(rowData, collection[i])) {
-            index = i
-            break
-          }
-        }
-      }
-
-      return index
-    },
-    updateSelectionKeys(selection) {
-      this.d_selectionKeys = {}
-
-      if (Array.isArray(selection)) {
-        for (const data of selection) {
-          this.d_selectionKeys[String(resolveFieldData(data, this.dataKey))] = 1
-        }
-      }
-      else {
-        this.d_selectionKeys[String(resolveFieldData(selection, this.dataKey))] = 1
-      }
-    },
-    updateEditingRowKeys(editingRows) {
-      if (editingRows && editingRows.length) {
-        this.d_editingRowKeys = {}
-
-        for (const data of editingRows) {
-          this.d_editingRowKeys[String(resolveFieldData(data, this.dataKey))] = 1
-        }
-      }
-      else {
-        this.d_editingRowKeys = null
-      }
-    },
-    equals(data1, data2) {
-      return this.compareSelectionBy === 'equals'
-        ? data1 === data2
-        : equals(data1, data2, this.dataKey)
-    },
-    selectRange(event) {
-      let rangeStart, rangeEnd
-
-      if (this.rangeRowIndex > this.anchorRowIndex) {
-        rangeStart = this.anchorRowIndex
-        rangeEnd = this.rangeRowIndex
-      }
-      else if (this.rangeRowIndex < this.anchorRowIndex) {
-        rangeStart = this.rangeRowIndex
-        rangeEnd = this.anchorRowIndex
-      }
-      else {
-        rangeStart = this.rangeRowIndex
-        rangeEnd = this.rangeRowIndex
-      }
-
-      if (this.lazy && this.paginator) {
-        rangeStart -= this.d_first
-        rangeEnd -= this.d_first
-      }
-
-      const value = this.processedData
-      const _selection = []
-
-      for (let i = rangeStart; i <= rangeEnd; i++) {
-        const rangeRowData = value[i]
-
-        _selection.push(rangeRowData)
-        this.$emit('row-select', { originalEvent: event, data: rangeRowData, type: 'row' })
-      }
-
-      this.$emit('update:selection', _selection)
-    },
-    generateCSV(options, data) {
-      let csv = '\ufeff'
-
-      if (!data) {
-        data = this.processedData
-
-        if (options && options.selectionOnly) {
-          data = this.selection || []
-        }
-        else if (this.frozenValue) {
-          data = data
-            ? [
-                ...this.frozenValue,
-                ...data,
-              ]
-            : this.frozenValue
-        }
-      }
-
-      // headers
-      let headerInitiated = false
-
-      for (let i = 0; i < this.columns.length; i++) {
-        const column = this.columns[i]
-
-        if (this.columnProp(column, 'exportable') !== false && this.columnProp(column, 'field')) {
-          if (headerInitiated)
-            csv += this.csvSeparator
-          else headerInitiated = true
-
-          csv += `"${this.columnProp(column, 'exportHeader') || this.columnProp(column, 'header') || this.columnProp(column, 'field')}"`
-        }
-      }
-
-      // body
-      if (data) {
-        data.forEach((record) => {
-          csv += '\n'
-          let rowInitiated = false
-
-          for (let i = 0; i < this.columns.length; i++) {
-            const column = this.columns[i]
-
-            if (this.columnProp(column, 'exportable') !== false && this.columnProp(column, 'field')) {
-              if (rowInitiated)
-                csv += this.csvSeparator
-              else rowInitiated = true
-
-              let cellData = resolveFieldData(record, this.columnProp(column, 'field'))
-
-              if (cellData != null) {
-                if (this.exportFunction) {
-                  cellData = this.exportFunction({
-                    data: cellData,
-                    field: this.columnProp(column, 'field'),
-                  })
-                }
-                else {
-                  cellData = String(cellData).replace(/"/g, '""')
-                }
-              }
-              else {
-                cellData = ''
-              }
-
-              csv += `"${cellData}"`
-            }
-          }
-        })
-      }
-
-      // footers
-      let footerInitiated = false
-
-      for (let i = 0; i < this.columns.length; i++) {
-        const column = this.columns[i]
-
-        if (i === 0)
-          csv += '\n'
-
-        if (this.columnProp(column, 'exportable') !== false && this.columnProp(column, 'exportFooter')) {
-          if (footerInitiated)
-            csv += this.csvSeparator
-          else footerInitiated = true
-
-          csv += `"${this.columnProp(column, 'exportFooter') || this.columnProp(column, 'footer') || this.columnProp(column, 'field')}"`
-        }
-      }
-
-      return csv
-    },
-    exportCSV(options, data) {
-      const csv = this.generateCSV(options, data)
-      exportCSV(csv, this.exportFilename)
-    },
-    resetPage() {
-      this.d_first = 0
-      this.$emit('update:first', this.d_first)
-    },
-    onColumnResizeStart(event) {
-      const containerLeft = getOffset(this.$el).left
-
-      this.resizeColumnElement = event.target.parentElement
-      this.columnResizing = true
-      this.lastResizeHelperX = event.pageX - containerLeft + this.$el.scrollLeft
-
-      this.bindColumnResizeEvents()
-    },
-    onColumnResize(event) {
-      const containerLeft = getOffset(this.$el).left
-
-      this.$el.setAttribute('data-p-unselectable-text', 'true')
-      !this.isUnstyled && addStyle(this.$el, { 'user-select': 'none' })
-      this.$refs.resizeHelper.style.height = `${this.$el.offsetHeight}px`
-      this.$refs.resizeHelper.style.top = `${0}px`
-      this.$refs.resizeHelper.style.left = `${event.pageX - containerLeft + this.$el.scrollLeft}px`
-
-      this.$refs.resizeHelper.style.display = 'block'
-    },
-    onColumnResizeEnd() {
-      const delta = isRTL(this.$el)
-        ? this.lastResizeHelperX - this.$refs.resizeHelper.offsetLeft
-        : this.$refs.resizeHelper.offsetLeft - this.lastResizeHelperX
-      const columnWidth = this.resizeColumnElement.offsetWidth
-      const newColumnWidth = columnWidth + delta
-      const minWidth = this.resizeColumnElement.style.minWidth || 15
-
-      if (columnWidth + delta > parseInt(minWidth, 10)) {
-        if (this.columnResizeMode === 'fit') {
-          const nextColumn = this.resizeColumnElement.nextElementSibling
-          const nextColumnWidth = nextColumn.offsetWidth - delta
-
-          if (newColumnWidth > 15 && nextColumnWidth > 15) {
-            this.resizeTableCells(newColumnWidth, nextColumnWidth)
-          }
-        }
-        else if (this.columnResizeMode === 'expand') {
-          const tableWidth = `${this.$refs.table.offsetWidth + delta}px`
-
-          const updateTableWidth = (el) => {
-            !!el && (el.style.width = el.style.minWidth = tableWidth)
+            cellData = ''
           }
 
-          // Reasoning: resize table cells before updating the table width so that it can use existing computed cell widths and adjust only the one column.
-          this.resizeTableCells(newColumnWidth)
-          updateTableWidth(this.$refs.table)
-
-          if (!this.virtualScrollerDisabled) {
-            const body = this.$refs.bodyRef && this.$refs.bodyRef.$el
-            const frozenBody = this.$refs.frozenBodyRef && this.$refs.frozenBodyRef.$el
-
-            updateTableWidth(body)
-            updateTableWidth(frozenBody)
-          }
+          csv += `"${cellData}"`
         }
+      }
+    })
+  }
 
-        this.$emit('column-resize-end', {
-          element: this.resizeColumnElement,
-          delta,
-        })
+  // footers
+  let footerInitiated = false
+
+  for (let i = 0; i < columns.value.length; i++) {
+    const column = columns.value[i]
+
+    if (i === 0)
+      csv += '\n'
+
+    if (columnProp(column, 'exportable') !== false && columnProp(column, 'exportFooter')) {
+      if (footerInitiated)
+        csv += props.csvSeparator
+      else footerInitiated = true
+
+      csv += `"${columnProp(column, 'exportFooter') || columnProp(column, 'footer') || columnProp(column, 'field')}"`
+    }
+  }
+
+  return csv
+}
+
+function exportCSV(options: any, data: any) {
+  const csv = generateCSV(options, data)
+  exportCSVUtil(csv, props.exportFilename)
+}
+
+function resetPage() {
+  d_first.value = 0
+  emit('update:first', d_first.value)
+}
+
+function onColumnResizeStart(event: any) {
+  const containerLeft = getOffset(base.hostInstance.$el).left
+
+  resizeColumnElement = event.target.parentElement
+  columnResizing = true
+  lastResizeHelperX = event.pageX - containerLeft + base.hostInstance.$el.scrollLeft
+
+  bindColumnResizeEvents()
+}
+
+function onColumnResize(event: any) {
+  const containerLeft = getOffset(base.hostInstance.$el).left
+
+  base.hostInstance.$el.setAttribute('data-p-unselectable-text', 'true')
+  !base.isUnstyled.value && addStyle(base.hostInstance.$el, { 'user-select': 'none' })
+  resizeHelper.value.style.height = `${base.hostInstance.$el.offsetHeight}px`
+  resizeHelper.value.style.top = `${0}px`
+  resizeHelper.value.style.left = `${event.pageX - containerLeft + base.hostInstance.$el.scrollLeft}px`
+
+  resizeHelper.value.style.display = 'block'
+}
+
+function onColumnResizeEnd() {
+  const delta = isRTL(base.hostInstance.$el)
+    ? lastResizeHelperX - resizeHelper.value.offsetLeft
+    : resizeHelper.value.offsetLeft - lastResizeHelperX
+  const columnWidth = resizeColumnElement.offsetWidth
+  const newColumnWidth = columnWidth + delta
+  const minWidth = resizeColumnElement.style.minWidth || 15
+
+  if (columnWidth + delta > parseInt(minWidth, 10)) {
+    if (props.columnResizeMode === 'fit') {
+      const nextColumn = resizeColumnElement.nextElementSibling
+      const nextColumnWidth = nextColumn.offsetWidth - delta
+
+      if (newColumnWidth > 15 && nextColumnWidth > 15) {
+        resizeTableCells(newColumnWidth, nextColumnWidth)
+      }
+    }
+    else if (props.columnResizeMode === 'expand') {
+      const tableWidth = `${table.value.offsetWidth + delta}px`
+
+      const updateTableWidth = (el) => {
+        !!el && (el.style.width = el.style.minWidth = tableWidth)
       }
 
-      this.$refs.resizeHelper.style.display = 'none'
-      this.resizeColumn = null
-      this.$el.removeAttribute('data-p-unselectable-text')
-      !this.isUnstyled && (this.$el.style['user-select'] = '')
+      // Reasoning: resize table cells before updating the table width so that it can use existing computed cell widths and adjust only the one column.
+      resizeTableCells(newColumnWidth)
+      updateTableWidth(table.value)
 
-      this.unbindColumnResizeEvents()
+      if (!virtualScrollerDisabled.value) {
+        const body = bodyRef.value?.$el
+        const frozenBody = frozenBodyRef.value?.$el
 
-      if (this.isStateful()) {
-        this.saveState()
+        updateTableWidth(body)
+        updateTableWidth(frozenBody)
       }
-    },
-    resizeTableCells(newColumnWidth, nextColumnWidth) {
-      const colIndex = getIndex(this.resizeColumnElement)
-      const widths = []
-      const headers = find(this.$refs.table, 'thead[data-pc-section="thead"] > tr > th')
+    }
 
-      headers.forEach(header => widths.push(getOuterWidth(header)))
+    emit('column-resize-end', {
+      element: resizeColumnElement,
+      delta,
+    })
+  }
 
-      this.destroyStyleElement()
-      this.createStyleElement()
+  resizeHelper.value.style.display = 'none'
+  resizeColumn = null
+  base.hostInstance.$el.removeAttribute('data-p-unselectable-text')
+  !base.isUnstyled.value && (base.hostInstance.$el.style['user-select'] = '')
 
-      let innerHTML = ''
-      const selector = `[data-pc-name="datatable"][${this.$attrSelector}] > [data-pc-section="tablecontainer"] ${this.virtualScrollerDisabled ? '' : '> [data-pc-name="virtualscroller"]'} > table[data-pc-section="table"]`
+  unbindColumnResizeEvents()
 
-      widths.forEach((width, index) => {
-        const colWidth = index === colIndex
-          ? newColumnWidth
-          : nextColumnWidth && index === colIndex + 1
-            ? nextColumnWidth
-            : width
-        const style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important`
+  if (isStateful()) {
+    saveState()
+  }
+}
 
-        innerHTML += `
+function resizeTableCells(newColumnWidth: number, nextColumnWidth: number) {
+  const colIndex = getIndex(resizeColumnElement)
+  const widths = []
+  const headers = find(table.value, 'thead[data-pc-section="thead"] > tr > th')
+
+  headers.forEach(header => widths.push(getOuterWidth(header)))
+
+  destroyStyleElement()
+  createStyleElement()
+
+  let innerHTML = ''
+  const selector = `[data-pc-name="datatable"][${base.$attrSelector}] > [data-pc-section="tablecontainer"] ${virtualScrollerDisabled.value ? '' : '> [data-pc-name="virtualscroller"]'} > table[data-pc-section="table"]`
+
+  widths.forEach((width, index) => {
+    const colWidth = index === colIndex
+      ? newColumnWidth
+      : nextColumnWidth && index === colIndex + 1
+        ? nextColumnWidth
+        : width
+    const style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important`
+
+    innerHTML += `
                     ${selector} > thead[data-pc-section="thead"] > tr > th:nth-child(${index + 1}),
                     ${selector} > tbody[data-pc-section="tbody"] > tr > td:nth-child(${index + 1}),
                     ${selector} > tfoot[data-pc-section="tfoot"] > tr > td:nth-child(${index + 1}) {
                         ${style}
                     }
                 `
-      })
+  })
 
-      this.styleElement.innerHTML = innerHTML
-    },
-    bindColumnResizeEvents() {
-      if (!this.documentColumnResizeListener) {
-        this.documentColumnResizeListener = (event) => {
-          if (this.columnResizing) {
-            this.onColumnResize(event)
-          }
-        }
+  styleElement.innerHTML = innerHTML
+}
 
-        document.addEventListener('mousemove', this.documentColumnResizeListener)
+function bindColumnResizeEvents() {
+  if (!documentColumnResizeListener) {
+    documentColumnResizeListener = (event) => {
+      if (columnResizing) {
+        onColumnResize(event)
       }
+    }
 
-      if (!this.documentColumnResizeEndListener) {
-        this.documentColumnResizeEndListener = () => {
-          if (this.columnResizing) {
-            this.columnResizing = false
-            this.onColumnResizeEnd()
-          }
-        }
+    document.addEventListener('mousemove', documentColumnResizeListener)
+  }
 
-        document.addEventListener('mouseup', this.documentColumnResizeEndListener)
+  if (!documentColumnResizeEndListener) {
+    documentColumnResizeEndListener = () => {
+      if (columnResizing) {
+        columnResizing = false
+        onColumnResizeEnd()
       }
-    },
-    unbindColumnResizeEvents() {
-      if (this.documentColumnResizeListener) {
-        document.removeEventListener('document', this.documentColumnResizeListener)
-        this.documentColumnResizeListener = null
-      }
+    }
 
-      if (this.documentColumnResizeEndListener) {
-        document.removeEventListener('document', this.documentColumnResizeEndListener)
-        this.documentColumnResizeEndListener = null
-      }
-    },
-    onColumnHeaderMouseDown(e) {
-      const event = e.originalEvent
-      const column = e.column
+    document.addEventListener('mouseup', documentColumnResizeEndListener)
+  }
+}
 
-      if (this.reorderableColumns && this.columnProp(column, 'reorderableColumn') !== false) {
-        if (event.target.nodeName === 'INPUT' || event.target.nodeName === 'TEXTAREA' || getAttribute(event.target, '[data-pc-section="columnresizer"]'))
-          event.currentTarget.draggable = false
-        else event.currentTarget.draggable = true
-      }
-    },
-    onColumnHeaderDragStart(e) {
-      const { originalEvent: event, column } = e
+function unbindColumnResizeEvents() {
+  if (documentColumnResizeListener) {
+    document.removeEventListener('document', documentColumnResizeListener)
+    documentColumnResizeListener = null
+  }
 
-      if (this.columnResizing) {
-        event.preventDefault()
+  if (documentColumnResizeEndListener) {
+    document.removeEventListener('document', documentColumnResizeEndListener)
+    documentColumnResizeEndListener = null
+  }
+}
 
-        return
-      }
+function onColumnHeaderMouseDown(e: any) {
+  const event = e.originalEvent
+  const column = e.column
 
-      this.colReorderIconWidth = getHiddenElementOuterWidth(this.$refs.reorderIndicatorUp)
-      this.colReorderIconHeight = getHiddenElementOuterHeight(this.$refs.reorderIndicatorUp)
-
-      this.draggedColumn = column
-      this.draggedColumnElement = this.findParentHeader(event.target)
-      event.dataTransfer.setData('text', 'b') // Firefox requires this to make dragging possible
-    },
-    onColumnHeaderDragOver(e) {
-      const { originalEvent: event, column } = e
-      const dropHeader = this.findParentHeader(event.target)
-
-      if (this.reorderableColumns && this.draggedColumnElement && dropHeader && !this.columnProp(column, 'frozen')) {
-        event.preventDefault()
-        const containerOffset = getOffset(this.$el)
-        const dropHeaderOffset = getOffset(dropHeader)
-
-        if (this.draggedColumnElement !== dropHeader) {
-          const targetLeft = dropHeaderOffset.left - containerOffset.left
-          const columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2
-
-          this.$refs.reorderIndicatorUp.style.top = `${dropHeaderOffset.top - containerOffset.top - (this.colReorderIconHeight - 1)}px`
-          this.$refs.reorderIndicatorDown.style.top = `${dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight}px`
-
-          if (event.pageX > columnCenter) {
-            this.$refs.reorderIndicatorUp.style.left = `${targetLeft + dropHeader.offsetWidth - Math.ceil(this.colReorderIconWidth / 2)}px`
-            this.$refs.reorderIndicatorDown.style.left = `${targetLeft + dropHeader.offsetWidth - Math.ceil(this.colReorderIconWidth / 2)}px`
-            this.dropPosition = 1
-          }
-          else {
-            this.$refs.reorderIndicatorUp.style.left = `${targetLeft - Math.ceil(this.colReorderIconWidth / 2)}px`
-            this.$refs.reorderIndicatorDown.style.left = `${targetLeft - Math.ceil(this.colReorderIconWidth / 2)}px`
-            this.dropPosition = -1
-          }
-
-          this.$refs.reorderIndicatorUp.style.display = 'block'
-          this.$refs.reorderIndicatorDown.style.display = 'block'
-        }
-      }
-    },
-    onColumnHeaderDragLeave(e) {
-      const { originalEvent: event } = e
-
-      if (this.reorderableColumns && this.draggedColumnElement) {
-        event.preventDefault()
-        this.$refs.reorderIndicatorUp.style.display = 'none'
-        this.$refs.reorderIndicatorDown.style.display = 'none'
-      }
-    },
-    onColumnHeaderDrop(e) {
-      const { originalEvent: event, column } = e
-
-      event.preventDefault()
-
-      if (this.draggedColumnElement) {
-        const dragIndex = getIndex(this.draggedColumnElement)
-        const dropIndex = getIndex(this.findParentHeader(event.target))
-        let allowDrop = dragIndex !== dropIndex
-
-        if (allowDrop && ((dropIndex - dragIndex === 1 && this.dropPosition === -1) || (dropIndex - dragIndex === -1 && this.dropPosition === 1))) {
-          allowDrop = false
-        }
-
-        if (allowDrop) {
-          const isSameColumn = (col1, col2) =>
-            this.columnProp(col1, 'columnKey') || this.columnProp(col2, 'columnKey')
-              ? this.columnProp(col1, 'columnKey') === this.columnProp(col2, 'columnKey')
-              : this.columnProp(col1, 'field') === this.columnProp(col2, 'field')
-          const dragColIndex = this.columns.findIndex(child => isSameColumn(child, this.draggedColumn))
-          let dropColIndex = this.columns.findIndex(child => isSameColumn(child, column))
-          const widths = []
-          const headers = find(this.$el, 'thead[data-pc-section="thead"] > tr > th')
-
-          headers.forEach(header => widths.push(getOuterWidth(header)))
-          const movedItem = widths.find((_, index) => index === dragColIndex)
-          const remainingItems = widths.filter((_, index) => index !== dragColIndex)
-          const reorderedWidths = [
-            ...remainingItems.slice(0, dropColIndex),
-            movedItem,
-            ...remainingItems.slice(dropColIndex),
-          ]
-
-          this.addColumnWidthStyles(reorderedWidths)
-
-          if (dropColIndex < dragColIndex && this.dropPosition === 1) {
-            dropColIndex++
-          }
-
-          if (dropColIndex > dragColIndex && this.dropPosition === -1) {
-            dropColIndex--
-          }
-
-          reorderArray(this.columns, dragColIndex, dropColIndex)
-          this.updateReorderableColumns()
-
-          this.$emit('column-reorder', {
-            originalEvent: event,
-            dragIndex: dragColIndex,
-            dropIndex: dropColIndex,
-          })
-        }
-
-        this.$refs.reorderIndicatorUp.style.display = 'none'
-        this.$refs.reorderIndicatorDown.style.display = 'none'
-        this.draggedColumnElement.draggable = false
-        this.draggedColumnElement = null
-        this.draggedColumn = null
-        this.dropPosition = null
-      }
-    },
-    findParentHeader(element) {
-      if (element.nodeName === 'TH') {
-        return element
-      }
-      else {
-        let parent = element.parentElement
-
-        while (parent.nodeName !== 'TH') {
-          parent = parent.parentElement
-          if (!parent)
-            break
-        }
-
-        return parent
-      }
-    },
-    findColumnByKey(columns, key) {
-      if (columns && columns.length) {
-        for (let i = 0; i < columns.length; i++) {
-          const column = columns[i]
-
-          if (this.columnProp(column, 'columnKey') === key || this.columnProp(column, 'field') === key) {
-            return column
-          }
-        }
-      }
-
-      return null
-    },
-    onRowMouseDown(event) {
-      if (getAttribute(event.target, 'data-pc-section') === 'reorderablerowhandle' || getAttribute(event.target.parentElement, 'data-pc-section') === 'reorderablerowhandle')
-        event.currentTarget.draggable = true
-      else event.currentTarget.draggable = false
-    },
-    onRowDragStart(e) {
-      const event = e.originalEvent
-      const index = e.index
-
-      this.rowDragging = true
-      this.draggedRowIndex = index
-      event.dataTransfer.setData('text', 'b') // For firefox
-    },
-    onRowDragOver(e) {
-      const event = e.originalEvent
-      const index = e.index
-
-      if (this.rowDragging && this.draggedRowIndex !== index) {
-        const rowElement = event.currentTarget
-        const rowY = getOffset(rowElement).top
-        const pageY = event.pageY
-        const rowMidY = rowY + getOuterHeight(rowElement) / 2
-        const prevRowElement = rowElement.previousElementSibling
-
-        if (pageY < rowMidY) {
-          rowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
-          !this.isUnstyled && removeClass(rowElement, 'p-datatable-dragpoint-bottom')
-
-          this.droppedRowIndex = index
-
-          if (prevRowElement) {
-            prevRowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'true')
-            !this.isUnstyled && addClass(prevRowElement, 'p-datatable-dragpoint-bottom')
-          }
-          else {
-            rowElement.setAttribute('data-p-datatable-dragpoint-top', 'true')
-            !this.isUnstyled && addClass(rowElement, 'p-datatable-dragpoint-top')
-          }
-        }
-        else {
-          if (prevRowElement) {
-            prevRowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
-            !this.isUnstyled && removeClass(prevRowElement, 'p-datatable-dragpoint-bottom')
-          }
-          else {
-            rowElement.setAttribute('data-p-datatable-dragpoint-top', 'true')
-            !this.isUnstyled && addClass(rowElement, 'p-datatable-dragpoint-top')
-          }
-
-          this.droppedRowIndex = index + 1
-          rowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'true')
-          !this.isUnstyled && addClass(rowElement, 'p-datatable-dragpoint-bottom')
-        }
-
-        event.preventDefault()
-      }
-    },
-    onRowDragLeave(event) {
-      const rowElement = event.currentTarget
-      const prevRowElement = rowElement.previousElementSibling
-
-      if (prevRowElement) {
-        prevRowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
-        !this.isUnstyled && removeClass(prevRowElement, 'p-datatable-dragpoint-bottom')
-      }
-
-      rowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
-      !this.isUnstyled && removeClass(rowElement, 'p-datatable-dragpoint-bottom')
-      rowElement.setAttribute('data-p-datatable-dragpoint-top', 'false')
-      !this.isUnstyled && removeClass(rowElement, 'p-datatable-dragpoint-top')
-    },
-    onRowDragEnd(event) {
-      this.rowDragging = false
-      this.draggedRowIndex = null
-      this.droppedRowIndex = null
+  if (props.reorderableColumns && columnProp(column, 'reorderableColumn') !== false) {
+    if (event.target.nodeName === 'INPUT' || event.target.nodeName === 'TEXTAREA' || getAttribute(event.target, '[data-pc-section="columnresizer"]'))
       event.currentTarget.draggable = false
-    },
-    onRowDrop(event) {
-      if (this.droppedRowIndex != null) {
-        const dropIndex = this.draggedRowIndex > this.droppedRowIndex
-          ? this.droppedRowIndex
-          : this.droppedRowIndex === 0
-            ? 0
-            : this.droppedRowIndex - 1
-        const processedData = [...this.processedData]
+    else event.currentTarget.draggable = true
+  }
+}
 
-        reorderArray(processedData, this.draggedRowIndex + this.d_first, dropIndex + this.d_first)
+function onColumnHeaderDragStart(e: any) {
+  const { originalEvent: event, column } = e
 
-        this.$emit('row-reorder', {
-          originalEvent: event,
-          dragIndex: this.draggedRowIndex,
-          dropIndex,
-          value: processedData,
-        })
-      }
+  if (columnResizing) {
+    event.preventDefault()
 
-      // cleanup
-      this.onRowDragLeave(event)
-      this.onRowDragEnd(event)
-      event.preventDefault()
-    },
-    toggleRow(event) {
-      const { expanded, ...rest } = event
-      const rowData = event.data
-      let expandedRows
+    return
+  }
 
-      if (this.dataKey) {
-        const value = resolveFieldData(rowData, this.dataKey)
+  colReorderIconWidth = getHiddenElementOuterWidth(reorderIndicatorUp.value)
+  colReorderIconHeight = getHiddenElementOuterHeight(reorderIndicatorUp.value)
 
-        expandedRows = this.expandedRows
-          ? { ...this.expandedRows }
-          : {}
-        expanded
-          ? (expandedRows[value] = true)
-          : delete expandedRows[value]
-      }
-      else {
-        expandedRows = this.expandedRows
-          ? [...this.expandedRows]
-          : []
-        expanded
-          ? expandedRows.push(rowData)
-          : (expandedRows = expandedRows.filter(d => !this.equals(rowData, d)))
-      }
+  draggedColumn = column
+  draggedColumnElement = findParentHeader(event.target)
+  event.dataTransfer.setData('text', 'b') // Firefox requires this to make dragging possible
+}
 
-      this.$emit('update:expandedRows', expandedRows)
-      expanded
-        ? this.$emit('row-expand', rest)
-        : this.$emit('row-collapse', rest)
-    },
-    toggleRowGroup(e) {
-      const event = e.originalEvent
-      const data = e.data
-      const groupFieldValue = resolveFieldData(data, this.groupRowsBy)
-      let _expandedRowGroups = this.expandedRowGroups
-        ? [...this.expandedRowGroups]
-        : []
+function onColumnHeaderDragOver(e: any) {
+  const { originalEvent: event, column } = e
+  const dropHeader = findParentHeader(event.target)
 
-      if (this.isRowGroupExpanded(data)) {
-        _expandedRowGroups = _expandedRowGroups.filter(group => group !== groupFieldValue)
-        this.$emit('update:expandedRowGroups', _expandedRowGroups)
-        this.$emit('rowgroup-collapse', { originalEvent: event, data: groupFieldValue })
+  if (props.reorderableColumns && draggedColumnElement && dropHeader && !columnProp(column, 'frozen')) {
+    event.preventDefault()
+    const containerOffset = getOffset(base.hostInstance.$el)
+    const dropHeaderOffset = getOffset(dropHeader)
+
+    if (draggedColumnElement !== dropHeader) {
+      const targetLeft = dropHeaderOffset.left - containerOffset.left
+      const columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2
+
+      reorderIndicatorUp.value.style.top = `${dropHeaderOffset.top - containerOffset.top - (colReorderIconHeight - 1)}px`
+      reorderIndicatorDown.value.style.top = `${dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight}px`
+
+      if (event.pageX > columnCenter) {
+        reorderIndicatorUp.value.style.left = `${targetLeft + dropHeader.offsetWidth - Math.ceil(colReorderIconWidth / 2)}px`
+        reorderIndicatorDown.value.style.left = `${targetLeft + dropHeader.offsetWidth - Math.ceil(colReorderIconWidth / 2)}px`
+        dropPosition = 1
       }
       else {
-        _expandedRowGroups.push(groupFieldValue)
-        this.$emit('update:expandedRowGroups', _expandedRowGroups)
-        this.$emit('rowgroup-expand', { originalEvent: event, data: groupFieldValue })
-      }
-    },
-    isRowGroupExpanded(rowData) {
-      if (this.expandableRowGroups && this.expandedRowGroups) {
-        const groupFieldValue = resolveFieldData(rowData, this.groupRowsBy)
-
-        return this.expandedRowGroups.includes(groupFieldValue)
+        reorderIndicatorUp.value.style.left = `${targetLeft - Math.ceil(colReorderIconWidth / 2)}px`
+        reorderIndicatorDown.value.style.left = `${targetLeft - Math.ceil(colReorderIconWidth / 2)}px`
+        dropPosition = -1
       }
 
-      return false
-    },
-    isStateful() {
-      return this.stateKey != null
-    },
-    getStorage() {
-      switch (this.stateStorage) {
-        case 'local':
-          return window.localStorage
+      reorderIndicatorUp.value.style.display = 'block'
+      reorderIndicatorDown.value.style.display = 'block'
+    }
+  }
+}
 
-        case 'session':
-          return window.sessionStorage
+function onColumnHeaderDragLeave(e: any) {
+  const { originalEvent: event } = e
 
-        default:
-          throw new Error(`${this.stateStorage} is not a valid value for the state storage, supported values are "local" and "session".`)
-      }
-    },
-    saveState() {
-      const storage = this.getStorage()
-      const state = {}
+  if (props.reorderableColumns && draggedColumnElement) {
+    event.preventDefault()
+    reorderIndicatorUp.value.style.display = 'none'
+    reorderIndicatorDown.value.style.display = 'none'
+  }
+}
 
-      if (this.paginator) {
-        state.first = this.d_first
-        state.rows = this.d_rows
-      }
+function onColumnHeaderDrop(e: any) {
+  const { originalEvent: event, column } = e
 
-      if (this.d_sortField) {
-        // Functions can't be serialized, so don't attempt to save them
-        if (typeof this.d_sortField !== 'function')
-          state.sortField = this.d_sortField
-        state.sortOrder = this.d_sortOrder
-      }
+  event.preventDefault()
 
-      if (this.d_multiSortMeta) {
-        state.multiSortMeta = this.d_multiSortMeta
-      }
+  if (draggedColumnElement) {
+    const dragIndex = getIndex(draggedColumnElement)
+    const dropIndex = getIndex(findParentHeader(event.target))
+    let allowDrop = dragIndex !== dropIndex
 
-      if (this.hasFilters) {
-        state.filters = this.filters
-      }
+    if (allowDrop && ((dropIndex - dragIndex === 1 && dropPosition === -1) || (dropIndex - dragIndex === -1 && dropPosition === 1))) {
+      allowDrop = false
+    }
 
-      if (this.resizableColumns) {
-        this.saveColumnWidths(state)
-      }
-
-      if (this.reorderableColumns) {
-        state.columnOrder = this.d_columnOrder
-      }
-
-      if (this.expandedRows) {
-        state.expandedRows = this.expandedRows
-      }
-
-      if (this.expandedRowGroups) {
-        state.expandedRowGroups = this.expandedRowGroups
-      }
-
-      if (this.selection) {
-        state.selection = this.selection
-        state.selectionKeys = this.d_selectionKeys
-      }
-
-      if (Object.keys(state).length) {
-        const serializedState = JSON.stringify(state)
-
-        if (serializedState !== this._lastSavedState) {
-          storage.setItem(this.stateKey, serializedState)
-          this._lastSavedState = serializedState
-          this.$emit('state-save', state)
-        }
-      }
-    },
-    restoreState() {
-      const storage = this.getStorage()
-      const stateString = storage.getItem(this.stateKey)
-      const dateFormat = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z/
-
-      const reviver = function (key, value) {
-        if (typeof value === 'string' && dateFormat.test(value)) {
-          return new Date(value)
-        }
-
-        return value
-      }
-
-      let parsedState
-      try {
-        parsedState = JSON.parse(stateString, reviver)
-      }
-      catch (error) {}
-      if (!parsedState || typeof parsedState !== 'object') {
-        storage.removeItem(this.stateKey)
-        return
-      }
-
-      const restoredState = {}
-
-      if (this.paginator) {
-        if (typeof parsedState.first === 'number') {
-          this.d_first = parsedState.first
-          this.$emit('update:first', this.d_first)
-          restoredState.first = this.d_first
-        }
-        if (typeof parsedState.rows === 'number') {
-          this.d_rows = parsedState.rows
-          this.$emit('update:rows', this.d_rows)
-          restoredState.rows = this.d_rows
-        }
-      }
-
-      if (typeof parsedState.sortField === 'string') {
-        this.d_sortField = parsedState.sortField
-        this.$emit('update:sortField', this.d_sortField)
-        restoredState.sortField = this.d_sortField
-      }
-
-      if (typeof parsedState.sortOrder === 'number') {
-        this.d_sortOrder = parsedState.sortOrder
-        this.$emit('update:sortOrder', this.d_sortOrder)
-        restoredState.sortOrder = this.d_sortOrder
-      }
-
-      if (Array.isArray(parsedState.multiSortMeta)) {
-        this.d_multiSortMeta = parsedState.multiSortMeta
-        this.$emit('update:multiSortMeta', this.d_multiSortMeta)
-        restoredState.multiSortMeta = this.d_multiSortMeta
-      }
-
-      if (this.hasFilters && typeof parsedState.filters === 'object' && parsedState.filters !== null) {
-        this.d_filters = this.cloneFilters(parsedState.filters)
-        this.$emit('update:filters', this.d_filters)
-        restoredState.filters = this.d_filters
-      }
-
-      if (this.resizableColumns) {
-        if (typeof parsedState.columnWidths === 'string') {
-          this.columnWidthsState = parsedState.columnWidths
-          restoredState.columnWidths = this.columnWidthsState
-        }
-        if (typeof parsedState.tableWidth === 'string') {
-          this.tableWidthState = parsedState.tableWidth
-          restoredState.tableWidth = this.tableWidthState
-        }
-      }
-
-      if (this.reorderableColumns && Array.isArray(parsedState.columnOrder)) {
-        this.d_columnOrder = parsedState.columnOrder
-        restoredState.columnOrder = this.d_columnOrder
-      }
-
-      if (typeof parsedState.expandedRows === 'object' && parsedState.expandedRows !== null) {
-        this.$emit('update:expandedRows', parsedState.expandedRows)
-        restoredState.expandedRows = parsedState.expandedRows
-      }
-
-      if (Array.isArray(parsedState.expandedRowGroups)) {
-        this.$emit('update:expandedRowGroups', parsedState.expandedRowGroups)
-        restoredState.expandedRowGroups = parsedState.expandedRowGroups
-      }
-
-      if (typeof parsedState.selection === 'object' && parsedState.selection !== null) {
-        if (typeof parsedState.selectionKeys === 'object' && parsedState.selectionKeys !== null) {
-          this.d_selectionKeys = parsedState.selectionKeys
-          restoredState.selectionKeys = this.d_selectionKeys
-        }
-        this.$emit('update:selection', parsedState.selection)
-        restoredState.selection = parsedState.selection
-      }
-
-      this.$emit('state-restore', restoredState)
-    },
-    saveColumnWidths(state) {
+    if (allowDrop) {
+      const isSameColumn = (col1, col2) =>
+        columnProp(col1, 'columnKey') || columnProp(col2, 'columnKey')
+          ? columnProp(col1, 'columnKey') === columnProp(col2, 'columnKey')
+          : columnProp(col1, 'field') === columnProp(col2, 'field')
+      const dragColIndex = columns.value.findIndex(child => isSameColumn(child, draggedColumn))
+      let dropColIndex = columns.value.findIndex(child => isSameColumn(child, column))
       const widths = []
-      const headers = find(this.$el, 'thead[data-pc-section="thead"] > tr > th')
+      const headers = find(base.hostInstance.$el, 'thead[data-pc-section="thead"] > tr > th')
 
       headers.forEach(header => widths.push(getOuterWidth(header)))
-      state.columnWidths = widths.join(',')
+      const movedItem = widths.find((_, index) => index === dragColIndex)
+      const remainingItems = widths.filter((_, index) => index !== dragColIndex)
+      const reorderedWidths = [
+        ...remainingItems.slice(0, dropColIndex),
+        movedItem,
+        ...remainingItems.slice(dropColIndex),
+      ]
 
-      if (this.columnResizeMode === 'expand') {
-        state.tableWidth = `${getOuterWidth(this.$refs.table)}px`
+      addColumnWidthStyles(reorderedWidths)
+
+      if (dropColIndex < dragColIndex && dropPosition === 1) {
+        dropColIndex++
       }
-    },
-    addColumnWidthStyles(widths) {
-      this.createStyleElement()
 
-      let innerHTML = ''
-      const selector = `[data-pc-name="datatable"][${this.$attrSelector}] > [data-pc-section="tablecontainer"] ${this.virtualScrollerDisabled ? '' : '> [data-pc-name="virtualscroller"]'} > table[data-pc-section="table"]`
+      if (dropColIndex > dragColIndex && dropPosition === -1) {
+        dropColIndex--
+      }
 
-      widths.forEach((width, index) => {
-        const style = `width: ${width}px !important; max-width: ${width}px !important`
+      reorderArray(columns.value, dragColIndex, dropColIndex)
+      updateReorderableColumns()
 
-        innerHTML += `
+      emit('column-reorder', {
+        originalEvent: event,
+        dragIndex: dragColIndex,
+        dropIndex: dropColIndex,
+      })
+    }
+
+    reorderIndicatorUp.value.style.display = 'none'
+    reorderIndicatorDown.value.style.display = 'none'
+    draggedColumnElement.draggable = false
+    draggedColumnElement = null
+    draggedColumn = null
+    dropPosition = null
+  }
+}
+
+function findParentHeader(element: any) {
+  if (element.nodeName === 'TH') {
+    return element
+  }
+  else {
+    let parent = element.parentElement
+
+    while (parent.nodeName !== 'TH') {
+      parent = parent.parentElement
+      if (!parent)
+        break
+    }
+
+    return parent
+  }
+}
+
+function findColumnByKey(columns: any, key: any) {
+  if (columns && columns.length) {
+    for (let i = 0; i < columns.length; i++) {
+      const column = columns[i]
+
+      if (columnProp(column, 'columnKey') === key || columnProp(column, 'field') === key) {
+        return column
+      }
+    }
+  }
+
+  return null
+}
+
+function onRowMouseDown(event: any) {
+  if (getAttribute(event.target, 'data-pc-section') === 'reorderablerowhandle' || getAttribute(event.target.parentElement, 'data-pc-section') === 'reorderablerowhandle')
+    event.currentTarget.draggable = true
+  else event.currentTarget.draggable = false
+}
+
+function onRowDragStart(e: any) {
+  const event = e.originalEvent
+  const index = e.index
+
+  rowDragging = true
+  draggedRowIndex = index
+  event.dataTransfer.setData('text', 'b') // For firefox
+}
+
+function onRowDragOver(e: any) {
+  const event = e.originalEvent
+  const index = e.index
+
+  if (rowDragging && draggedRowIndex !== index) {
+    const rowElement = event.currentTarget
+    const rowY = getOffset(rowElement).top
+    const pageY = event.pageY
+    const rowMidY = rowY + getOuterHeight(rowElement) / 2
+    const prevRowElement = rowElement.previousElementSibling
+
+    if (pageY < rowMidY) {
+      rowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
+      !base.isUnstyled.value && removeClass(rowElement, 'p-datatable-dragpoint-bottom')
+
+      droppedRowIndex = index
+
+      if (prevRowElement) {
+        prevRowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'true')
+        !base.isUnstyled.value && addClass(prevRowElement, 'p-datatable-dragpoint-bottom')
+      }
+      else {
+        rowElement.setAttribute('data-p-datatable-dragpoint-top', 'true')
+        !base.isUnstyled.value && addClass(rowElement, 'p-datatable-dragpoint-top')
+      }
+    }
+    else {
+      if (prevRowElement) {
+        prevRowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
+        !base.isUnstyled.value && removeClass(prevRowElement, 'p-datatable-dragpoint-bottom')
+      }
+      else {
+        rowElement.setAttribute('data-p-datatable-dragpoint-top', 'true')
+        !base.isUnstyled.value && addClass(rowElement, 'p-datatable-dragpoint-top')
+      }
+
+      droppedRowIndex = index + 1
+      rowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'true')
+      !base.isUnstyled.value && addClass(rowElement, 'p-datatable-dragpoint-bottom')
+    }
+
+    event.preventDefault()
+  }
+}
+
+function onRowDragLeave(event: any) {
+  const rowElement = event.currentTarget
+  const prevRowElement = rowElement.previousElementSibling
+
+  if (prevRowElement) {
+    prevRowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
+    !base.isUnstyled.value && removeClass(prevRowElement, 'p-datatable-dragpoint-bottom')
+  }
+
+  rowElement.setAttribute('data-p-datatable-dragpoint-bottom', 'false')
+  !base.isUnstyled.value && removeClass(rowElement, 'p-datatable-dragpoint-bottom')
+  rowElement.setAttribute('data-p-datatable-dragpoint-top', 'false')
+  !base.isUnstyled.value && removeClass(rowElement, 'p-datatable-dragpoint-top')
+}
+
+function onRowDragEnd(event: any) {
+  rowDragging = false
+  draggedRowIndex = null
+  droppedRowIndex = null
+  event.currentTarget.draggable = false
+}
+
+function onRowDrop(event: any) {
+  if (droppedRowIndex != null) {
+    const dropIndex = draggedRowIndex > droppedRowIndex
+      ? droppedRowIndex
+      : droppedRowIndex === 0
+        ? 0
+        : droppedRowIndex - 1
+    // Original local const was named `processedData` (shadowing the computed,
+    // harmless in Options API) — renamed here: a same-named setup binding in
+    // <script setup> would TDZ-ReferenceError in the initializer.
+    const reorderedData = [...processedData.value]
+
+    reorderArray(reorderedData, draggedRowIndex + d_first.value, dropIndex + d_first.value)
+
+    emit('row-reorder', {
+      originalEvent: event,
+      dragIndex: draggedRowIndex,
+      dropIndex,
+      value: reorderedData,
+    })
+  }
+
+  // cleanup
+  onRowDragLeave(event)
+  onRowDragEnd(event)
+  event.preventDefault()
+}
+
+function toggleRow(event: any) {
+  const { expanded, ...rest } = event
+  const rowData = event.data
+  let expandedRows
+
+  if (props.dataKey) {
+    const value = resolveFieldData(rowData, props.dataKey)
+
+    expandedRows = props.expandedRows
+      ? { ...props.expandedRows }
+      : {}
+    expanded
+      ? (expandedRows[value] = true)
+      : delete expandedRows[value]
+  }
+  else {
+    expandedRows = props.expandedRows
+      ? [...props.expandedRows]
+      : []
+    expanded
+      ? expandedRows.push(rowData)
+      : (expandedRows = expandedRows.filter(d => !equals(rowData, d)))
+  }
+
+  emit('update:expandedRows', expandedRows)
+  expanded
+    ? emit('row-expand', rest)
+    : emit('row-collapse', rest)
+}
+
+function toggleRowGroup(e: any) {
+  const event = e.originalEvent
+  const data = e.data
+  const groupFieldValue = resolveFieldData(data, props.groupRowsBy)
+  let _expandedRowGroups = props.expandedRowGroups
+    ? [...props.expandedRowGroups]
+    : []
+
+  if (isRowGroupExpanded(data)) {
+    _expandedRowGroups = _expandedRowGroups.filter(group => group !== groupFieldValue)
+    emit('update:expandedRowGroups', _expandedRowGroups)
+    emit('rowgroup-collapse', { originalEvent: event, data: groupFieldValue })
+  }
+  else {
+    _expandedRowGroups.push(groupFieldValue)
+    emit('update:expandedRowGroups', _expandedRowGroups)
+    emit('rowgroup-expand', { originalEvent: event, data: groupFieldValue })
+  }
+}
+
+function isRowGroupExpanded(rowData: any) {
+  if (props.expandableRowGroups && props.expandedRowGroups) {
+    const groupFieldValue = resolveFieldData(rowData, props.groupRowsBy)
+
+    return props.expandedRowGroups.includes(groupFieldValue)
+  }
+
+  return false
+}
+
+function isStateful() {
+  return props.stateKey != null
+}
+
+function getStorage() {
+  switch (props.stateStorage) {
+    case 'local':
+      return window.localStorage
+
+    case 'session':
+      return window.sessionStorage
+
+    default:
+      throw new Error(`${props.stateStorage} is not a valid value for the state storage, supported values are "local" and "session".`)
+  }
+}
+
+function saveState() {
+  const storage = getStorage()
+  const state = {}
+
+  if (props.paginator) {
+    state.first = d_first.value
+    state.rows = d_rows.value
+  }
+
+  if (d_sortField.value) {
+    // Functions can't be serialized, so don't attempt to save them
+    if (typeof d_sortField.value !== 'function')
+      state.sortField = d_sortField.value
+    state.sortOrder = d_sortOrder.value
+  }
+
+  if (d_multiSortMeta.value) {
+    state.multiSortMeta = d_multiSortMeta.value
+  }
+
+  if (hasFilters.value) {
+    state.filters = props.filters
+  }
+
+  if (props.resizableColumns) {
+    saveColumnWidths(state)
+  }
+
+  if (props.reorderableColumns) {
+    state.columnOrder = d_columnOrder.value
+  }
+
+  if (props.expandedRows) {
+    state.expandedRows = props.expandedRows
+  }
+
+  if (props.expandedRowGroups) {
+    state.expandedRowGroups = props.expandedRowGroups
+  }
+
+  if (props.selection) {
+    state.selection = props.selection
+    state.selectionKeys = d_selectionKeys.value
+  }
+
+  if (Object.keys(state).length) {
+    const serializedState = JSON.stringify(state)
+
+    if (serializedState !== _lastSavedState) {
+      storage.setItem(props.stateKey, serializedState)
+      _lastSavedState = serializedState
+      emit('state-save', state)
+    }
+  }
+}
+
+function restoreState() {
+  const storage = getStorage()
+  const stateString = storage.getItem(props.stateKey)
+  const dateFormat = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z/
+
+  const reviver = function (key, value) {
+    if (typeof value === 'string' && dateFormat.test(value)) {
+      return new Date(value)
+    }
+
+    return value
+  }
+
+  let parsedState
+  try {
+    parsedState = JSON.parse(stateString, reviver)
+  }
+  catch (error) {}
+  if (!parsedState || typeof parsedState !== 'object') {
+    storage.removeItem(props.stateKey)
+    return
+  }
+
+  const restoredState = {}
+
+  if (props.paginator) {
+    if (typeof parsedState.first === 'number') {
+      d_first.value = parsedState.first
+      emit('update:first', d_first.value)
+      restoredState.first = d_first.value
+    }
+    if (typeof parsedState.rows === 'number') {
+      d_rows.value = parsedState.rows
+      emit('update:rows', d_rows.value)
+      restoredState.rows = d_rows.value
+    }
+  }
+
+  if (typeof parsedState.sortField === 'string') {
+    d_sortField.value = parsedState.sortField
+    emit('update:sortField', d_sortField.value)
+    restoredState.sortField = d_sortField.value
+  }
+
+  if (typeof parsedState.sortOrder === 'number') {
+    d_sortOrder.value = parsedState.sortOrder
+    emit('update:sortOrder', d_sortOrder.value)
+    restoredState.sortOrder = d_sortOrder.value
+  }
+
+  if (Array.isArray(parsedState.multiSortMeta)) {
+    d_multiSortMeta.value = parsedState.multiSortMeta
+    emit('update:multiSortMeta', d_multiSortMeta.value)
+    restoredState.multiSortMeta = d_multiSortMeta.value
+  }
+
+  if (hasFilters.value && typeof parsedState.filters === 'object' && parsedState.filters !== null) {
+    d_filters.value = cloneFilters(parsedState.filters)
+    emit('update:filters', d_filters.value)
+    restoredState.filters = d_filters.value
+  }
+
+  if (props.resizableColumns) {
+    if (typeof parsedState.columnWidths === 'string') {
+      columnWidthsState = parsedState.columnWidths
+      restoredState.columnWidths = columnWidthsState
+    }
+    if (typeof parsedState.tableWidth === 'string') {
+      tableWidthState = parsedState.tableWidth
+      restoredState.tableWidth = tableWidthState
+    }
+  }
+
+  if (props.reorderableColumns && Array.isArray(parsedState.columnOrder)) {
+    d_columnOrder.value = parsedState.columnOrder
+    restoredState.columnOrder = d_columnOrder.value
+  }
+
+  if (typeof parsedState.expandedRows === 'object' && parsedState.expandedRows !== null) {
+    emit('update:expandedRows', parsedState.expandedRows)
+    restoredState.expandedRows = parsedState.expandedRows
+  }
+
+  if (Array.isArray(parsedState.expandedRowGroups)) {
+    emit('update:expandedRowGroups', parsedState.expandedRowGroups)
+    restoredState.expandedRowGroups = parsedState.expandedRowGroups
+  }
+
+  if (typeof parsedState.selection === 'object' && parsedState.selection !== null) {
+    if (typeof parsedState.selectionKeys === 'object' && parsedState.selectionKeys !== null) {
+      d_selectionKeys.value = parsedState.selectionKeys
+      restoredState.selectionKeys = d_selectionKeys.value
+    }
+    emit('update:selection', parsedState.selection)
+    restoredState.selection = parsedState.selection
+  }
+
+  emit('state-restore', restoredState)
+}
+
+function saveColumnWidths(state: any) {
+  const widths = []
+  const headers = find(base.hostInstance.$el, 'thead[data-pc-section="thead"] > tr > th')
+
+  headers.forEach(header => widths.push(getOuterWidth(header)))
+  state.columnWidths = widths.join(',')
+
+  if (props.columnResizeMode === 'expand') {
+    state.tableWidth = `${getOuterWidth(table.value)}px`
+  }
+}
+
+function addColumnWidthStyles(widths: any) {
+  createStyleElement()
+
+  let innerHTML = ''
+  const selector = `[data-pc-name="datatable"][${base.$attrSelector}] > [data-pc-section="tablecontainer"] ${virtualScrollerDisabled.value ? '' : '> [data-pc-name="virtualscroller"]'} > table[data-pc-section="table"]`
+
+  widths.forEach((width, index) => {
+    const style = `width: ${width}px !important; max-width: ${width}px !important`
+
+    innerHTML += `
         ${selector} > thead[data-pc-section="thead"] > tr > th:nth-child(${index + 1}),
         ${selector} > tbody[data-pc-section="tbody"] > tr > td:nth-child(${index + 1}),
         ${selector} > tfoot[data-pc-section="tfoot"] > tr > td:nth-child(${index + 1}) {
             ${style}
         }
     `
-      })
+  })
 
-      this.styleElement.innerHTML = innerHTML
-    },
-    restoreColumnWidths() {
-      if (this.columnWidthsState) {
-        const widths = this.columnWidthsState.split(',')
-
-        if (this.columnResizeMode === 'expand' && this.tableWidthState) {
-          this.$refs.table.style.width = this.tableWidthState
-          this.$refs.table.style.minWidth = this.tableWidthState
-        }
-
-        if (isNotEmpty(widths)) {
-          this.addColumnWidthStyles(widths)
-        }
-      }
-    },
-    onCellEditInit(event) {
-      this.$emit('cell-edit-init', event)
-    },
-    onCellEditComplete(event) {
-      this.$emit('cell-edit-complete', event)
-    },
-    onCellEditCancel(event) {
-      this.$emit('cell-edit-cancel', event)
-    },
-    onRowEditInit(event) {
-      const _editingRows = this.editingRows
-        ? [...this.editingRows]
-        : []
-
-      _editingRows.push(event.data)
-      this.$emit('update:editingRows', _editingRows)
-      this.$emit('row-edit-init', event)
-    },
-    onRowEditSave(event) {
-      const _editingRows = [...this.editingRows]
-
-      _editingRows.splice(this.findIndex(event.data, _editingRows), 1)
-      this.$emit('update:editingRows', _editingRows)
-      this.$emit('row-edit-save', event)
-    },
-    onRowEditCancel(event) {
-      const _editingRows = [...this.editingRows]
-
-      _editingRows.splice(this.findIndex(event.data, _editingRows), 1)
-      this.$emit('update:editingRows', _editingRows)
-      this.$emit('row-edit-cancel', event)
-    },
-    onEditingMetaChange(event) {
-      const { data, field, index, editing } = event
-      const editingMeta = { ...this.d_editingMeta }
-      let meta = editingMeta[index]
-
-      if (editing) {
-        !meta && (meta = editingMeta[index] = {
-          data: { ...data },
-          fields: [],
-        })
-        meta.fields.push(field)
-      }
-      else if (meta) {
-        const fields = meta.fields.filter(f => f !== field)
-
-        !fields.length
-          ? delete editingMeta[index]
-          : (meta.fields = fields)
-      }
-
-      this.d_editingMeta = editingMeta
-    },
-    clearEditingMetaData() {
-      if (this.editMode) {
-        this.d_editingMeta = {}
-      }
-    },
-    createLazyLoadEvent(event) {
-      return {
-        originalEvent: event,
-        first: this.d_first,
-        rows: this.d_rows,
-        sortField: this.d_sortField,
-        sortOrder: this.d_sortOrder,
-        multiSortMeta: this.d_multiSortMeta,
-        filters: this.d_filters,
-      }
-    },
-    hasGlobalFilter() {
-      return this.filters && Object.hasOwn(this.filters, 'global')
-    },
-    onFilterChange(filters) {
-      this.d_filters = filters
-    },
-    onFilterApply() {
-      this.d_first = 0
-      this.$emit('update:first', this.d_first)
-      this.$emit('update:filters', this.d_filters)
-
-      if (this.lazy) {
-        this.$emit('filter', this.createLazyLoadEvent())
-      }
-    },
-    cloneFilters(filters) {
-      const cloned = {}
-
-      if (filters) {
-        Object.entries(filters).forEach(([prop, value]) => {
-          cloned[prop] = value.operator
-            ? {
-                operator: value.operator,
-                constraints: value.constraints.map((constraint) => {
-                  return { ...constraint }
-                }),
-              }
-            : { ...value }
-        })
-      }
-
-      return cloned
-    },
-    updateReorderableColumns() {
-      const columnOrder = []
-
-      this.columns.forEach(col => columnOrder.push(this.columnProp(col, 'columnKey') || this.columnProp(col, 'field')))
-      this.d_columnOrder = columnOrder
-    },
-    createStyleElement() {
-      this.styleElement = document.createElement('style')
-      this.styleElement.type = 'text/css'
-      setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-      document.head.appendChild(this.styleElement)
-    },
-    destroyStyleElement() {
-      if (this.styleElement) {
-        document.head.removeChild(this.styleElement)
-        this.styleElement = null
-      }
-    },
-    dataToRender(data) {
-      const _data = data || this.processedData
-
-      if (_data && this.paginator) {
-        const first = this.lazy ? 0 : this.d_first
-
-        return _data.slice(first, first + this.d_rows)
-      }
-
-      return _data
-    },
-    getVirtualScrollerRef() {
-      return this.$refs.virtualScroller
-    },
-    hasSpacerStyle(style) {
-      return isNotEmpty(style)
-    },
-  },
+  styleElement.innerHTML = innerHTML
 }
+
+function restoreColumnWidths() {
+  if (columnWidthsState) {
+    const widths = columnWidthsState.split(',')
+
+    if (props.columnResizeMode === 'expand' && tableWidthState) {
+      table.value.style.width = tableWidthState
+      table.value.style.minWidth = tableWidthState
+    }
+
+    if (isNotEmpty(widths)) {
+      addColumnWidthStyles(widths)
+    }
+  }
+}
+
+function onCellEditInit(event: any) {
+  emit('cell-edit-init', event)
+}
+
+function onCellEditComplete(event: any) {
+  emit('cell-edit-complete', event)
+}
+
+function onCellEditCancel(event: any) {
+  emit('cell-edit-cancel', event)
+}
+
+function onRowEditInit(event: any) {
+  const _editingRows = props.editingRows
+    ? [...props.editingRows]
+    : []
+
+  _editingRows.push(event.data)
+  emit('update:editingRows', _editingRows)
+  emit('row-edit-init', event)
+}
+
+function onRowEditSave(event: any) {
+  const _editingRows = [...props.editingRows]
+
+  _editingRows.splice(findIndex(event.data, _editingRows), 1)
+  emit('update:editingRows', _editingRows)
+  emit('row-edit-save', event)
+}
+
+function onRowEditCancel(event: any) {
+  const _editingRows = [...props.editingRows]
+
+  _editingRows.splice(findIndex(event.data, _editingRows), 1)
+  emit('update:editingRows', _editingRows)
+  emit('row-edit-cancel', event)
+}
+
+function onEditingMetaChange(event: any) {
+  const { data, field, index, editing } = event
+  const editingMeta = { ...d_editingMeta.value }
+  let meta = editingMeta[index]
+
+  if (editing) {
+    !meta && (meta = editingMeta[index] = {
+      data: { ...data },
+      fields: [],
+    })
+    meta.fields.push(field)
+  }
+  else if (meta) {
+    const fields = meta.fields.filter(f => f !== field)
+
+    !fields.length
+      ? delete editingMeta[index]
+      : (meta.fields = fields)
+  }
+
+  d_editingMeta.value = editingMeta
+}
+
+function clearEditingMetaData() {
+  if (props.editMode) {
+    d_editingMeta.value = {}
+  }
+}
+
+function createLazyLoadEvent(event?: any) {
+  return {
+    originalEvent: event,
+    first: d_first.value,
+    rows: d_rows.value,
+    sortField: d_sortField.value,
+    sortOrder: d_sortOrder.value,
+    multiSortMeta: d_multiSortMeta.value,
+    filters: d_filters.value,
+  }
+}
+
+function hasGlobalFilter() {
+  return props.filters && Object.hasOwn(props.filters, 'global')
+}
+
+function onFilterChange(filters: any) {
+  d_filters.value = filters
+}
+
+function onFilterApply() {
+  d_first.value = 0
+  emit('update:first', d_first.value)
+  emit('update:filters', d_filters.value)
+
+  if (props.lazy) {
+    emit('filter', createLazyLoadEvent())
+  }
+}
+
+function cloneFilters(filters: any) {
+  const cloned = {}
+
+  if (filters) {
+    Object.entries(filters).forEach(([prop, value]) => {
+      cloned[prop] = value.operator
+        ? {
+            operator: value.operator,
+            constraints: value.constraints.map((constraint) => {
+              return { ...constraint }
+            }),
+          }
+        : { ...value }
+    })
+  }
+
+  return cloned
+}
+
+function updateReorderableColumns() {
+  const columnOrder = []
+
+  columns.value.forEach(col => columnOrder.push(columnProp(col, 'columnKey') || columnProp(col, 'field')))
+  d_columnOrder.value = columnOrder
+}
+
+function createStyleElement() {
+  styleElement = document.createElement('style')
+  styleElement.type = 'text/css'
+  setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+  document.head.appendChild(styleElement)
+}
+
+function destroyStyleElement() {
+  if (styleElement) {
+    document.head.removeChild(styleElement)
+    styleElement = null
+  }
+}
+
+function dataToRender(data: any) {
+  const _data = data || processedData.value
+
+  if (_data && props.paginator) {
+    const first = props.lazy ? 0 : d_first.value
+
+    return _data.slice(first, first + d_rows.value)
+  }
+
+  return _data
+}
+
+function getVirtualScrollerRef() {
+  return virtualScroller.value
+}
+
+function hasSpacerStyle(style: any) {
+  return isNotEmpty(style)
+}
+
+// Watchers — registered after every ref/computed they touch. The immediate
+// selection/editingRows callbacks call hoisted function declarations (exact
+// Options API semantics). The multiSortMeta watcher assigns WITHOUT a spread
+// (verbatim original quirk — data() spreads, the watcher does not).
+watch(() => props.first, (newValue) => {
+  d_first.value = newValue
+})
+
+watch(() => props.rows, (newValue) => {
+  d_rows.value = newValue
+})
+
+watch(() => props.sortField, (newValue) => {
+  d_sortField.value = newValue
+})
+
+watch(() => props.sortOrder, (newValue) => {
+  d_sortOrder.value = newValue
+})
+
+watch(() => props.nullSortOrder, (newValue) => {
+  d_nullSortOrder.value = newValue
+})
+
+watch(() => props.multiSortMeta, (newValue) => {
+  d_multiSortMeta.value = newValue
+})
+
+watch(() => props.selection, (newValue) => {
+  if (props.dataKey) {
+    updateSelectionKeys(newValue)
+  }
+}, { immediate: true })
+
+watch(() => props.editingRows, (newValue) => {
+  if (props.dataKey) {
+    updateEditingRowKeys(newValue)
+  }
+}, { immediate: true })
+
+watch(() => props.filters, (newValue) => {
+  d_filters.value = cloneFilters(newValue)
+}, { deep: true })
+
+watch(totalRecordsLength, (newValue) => {
+  emit('update:totalRecords', newValue)
+})
+
+onMounted(() => {
+  if (isStateful()) {
+    restoreState()
+
+    props.resizableColumns && restoreColumnWidths()
+  }
+
+  if (props.editMode === 'row' && props.dataKey && !d_editingRowKeys.value) {
+    updateEditingRowKeys(props.editingRows)
+  }
+})
+
+onUpdated(() => {
+  if (isStateful()) {
+    saveState()
+  }
+
+  if (props.editMode === 'row' && props.dataKey && !d_editingRowKeys.value) {
+    updateEditingRowKeys(props.editingRows)
+  }
+})
+
+onBeforeUnmount(() => {
+  unbindColumnResizeEvents()
+  destroyStyleElement()
+
+  d_columns.clear()
+  d_columnGroups.clear()
+})
+
+// The full original public surface (data + computed + methods) on the facade
+// channel — Options API leaked its whole instance through `$pcDataTable`,
+// template refs and PT callbacks; the exposed surface is the deliberate subset.
+Object.assign(exposed, {
+  d_first,
+  d_rows,
+  d_sortField,
+  d_sortOrder,
+  d_nullSortOrder,
+  d_multiSortMeta,
+  d_groupRowsSortMeta,
+  d_selectionKeys,
+  d_columnOrder,
+  d_editingRowKeys,
+  d_editingMeta,
+  d_filters,
+  d_columns,
+  d_columnGroups,
+  columns,
+  columnGroups,
+  headerColumnGroup,
+  footerColumnGroup,
+  hasFilters,
+  processedData,
+  totalRecordsLength,
+  empty,
+  paginatorTop,
+  paginatorBottom,
+  sorted,
+  allRowsSelected,
+  groupRowSortField,
+  headerFilterButtonProps,
+  rowEditButtonProps,
+  virtualScrollerDisabled,
+  dataP,
+  columnProp,
+  onPage,
+  onColumnHeaderClick,
+  sortSingle,
+  sortMultiple,
+  multisortField,
+  addMultiSortField,
+  getActiveFilters,
+  filter,
+  executeLocalFilter,
+  onRowClick,
+  onRowDblClick,
+  onRowRightClick,
+  onRowTouchEnd,
+  onRowKeyDown,
+  onArrowDownKey,
+  onArrowUpKey,
+  onHomeKey,
+  onEndKey,
+  onEnterKey,
+  onSpaceKey,
+  onTabKey,
+  findNextSelectableRow,
+  findPrevSelectableRow,
+  findFirstSelectableRow,
+  findLastSelectableRow,
+  focusRowChange,
+  toggleRowWithRadio,
+  toggleRowWithCheckbox,
+  toggleRowsWithCheckbox,
+  isSingleSelectionMode,
+  isMultipleSelectionMode,
+  isSelected,
+  findIndexInSelection,
+  findIndex,
+  updateSelectionKeys,
+  updateEditingRowKeys,
+  equals,
+  selectRange,
+  generateCSV,
+  exportCSV,
+  resetPage,
+  onColumnResizeStart,
+  onColumnResize,
+  onColumnResizeEnd,
+  resizeTableCells,
+  bindColumnResizeEvents,
+  unbindColumnResizeEvents,
+  onColumnHeaderMouseDown,
+  onColumnHeaderDragStart,
+  onColumnHeaderDragOver,
+  onColumnHeaderDragLeave,
+  onColumnHeaderDrop,
+  findParentHeader,
+  findColumnByKey,
+  onRowMouseDown,
+  onRowDragStart,
+  onRowDragOver,
+  onRowDragLeave,
+  onRowDragEnd,
+  onRowDrop,
+  toggleRow,
+  toggleRowGroup,
+  isRowGroupExpanded,
+  isStateful,
+  getStorage,
+  saveState,
+  restoreState,
+  saveColumnWidths,
+  addColumnWidthStyles,
+  restoreColumnWidths,
+  onCellEditInit,
+  onCellEditComplete,
+  onCellEditCancel,
+  onRowEditInit,
+  onRowEditSave,
+  onRowEditCancel,
+  onEditingMetaChange,
+  clearEditingMetaData,
+  createLazyLoadEvent,
+  hasGlobalFilter,
+  onFilterChange,
+  onFilterApply,
+  cloneFilters,
+  updateReorderableColumns,
+  createStyleElement,
+  destroyStyleElement,
+  dataToRender,
+  getVirtualScrollerRef,
+  hasSpacerStyle,
+})
 </script>
 
 <template>
-  <div :class="cx('root')" data-scrollselectors=".p-datatable-wrapper" :data-p="dataP" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" data-scrollselectors=".p-datatable-wrapper" :data-p="dataP" v-bind="base.ptmi('root')">
     <slot />
     <transition name="p-overlay-mask">
-      <div v-if="loading" :class="cx('mask')" v-bind="ptm('mask')">
+      <div v-if="loading" :class="base.cx('mask')" v-bind="base.ptm('mask')">
         <slot v-if="$slots.loading" name="loading" />
         <template v-else>
-          <component :is="$slots.loadingicon" v-if="$slots.loadingicon" :class="cx('loadingIcon')" />
-          <i v-else-if="loadingIcon" class="pi-spin" :class="[cx('loadingIcon'), loadingIcon]" v-bind="ptm('loadingIcon')" />
-          <SpinnerIcon v-else spin :class="cx('loadingIcon')" v-bind="ptm('loadingIcon')" />
+          <component :is="$slots.loadingicon" v-if="$slots.loadingicon" :class="base.cx('loadingIcon')" />
+          <i v-else-if="loadingIcon" class="pi-spin" :class="[base.cx('loadingIcon'), loadingIcon]" v-bind="base.ptm('loadingIcon')" />
+          <SpinnerIcon v-else spin :class="base.cx('loadingIcon')" v-bind="base.ptm('loadingIcon')" />
         </template>
       </div>
     </transition>
-    <div v-if="$slots.header" :class="cx('header')" v-bind="ptm('header')">
+    <div v-if="$slots.header" :class="base.cx('header')" v-bind="base.ptm('header')">
       <slot name="header" />
     </div>
     <DTPaginator
@@ -2086,11 +2670,11 @@ export default {
       :template="paginatorTemplate"
       :rows-per-page-options="rowsPerPageOptions"
       :current-page-report-template="currentPageReportTemplate"
-      :class="cx('pcPaginator', { position: 'top' })"
+      :class="base.cx('pcPaginator', { position: 'top' })"
       :always-show="alwaysShowPaginator"
       :unstyled="unstyled"
       :data-p-top="true"
-      :pt="ptm('pcPaginator')"
+      :pt="base.ptm('pcPaginator')"
       @page="onPage($event)"
     >
       <template v-if="$slots.paginatorcontainer" #container="slotProps">
@@ -2136,7 +2720,7 @@ export default {
         <slot name="paginatorrowsperpagedropdownicon" :class="slotProps.class" />
       </template>
     </DTPaginator>
-    <div :class="cx('tableContainer')" :style="[sx('tableContainer'), { maxHeight: virtualScrollerDisabled ? scrollHeight : '' }]" :data-p="dataP" v-bind="ptm('tableContainer')">
+    <div :class="base.cx('tableContainer')" :style="[base.sx('tableContainer'), { maxHeight: virtualScrollerDisabled ? scrollHeight : '' }]" :data-p="dataP" v-bind="base.ptm('tableContainer')">
       <DTVirtualScroller
         ref="virtualScroller"
         v-bind="virtualScrollerOptions"
@@ -2149,10 +2733,10 @@ export default {
         inline
         auto-size
         :show-spacer="false"
-        :pt="ptm('virtualScroller')"
+        :pt="base.ptm('virtualScroller')"
       >
         <template #content="slotProps">
-          <table ref="table" role="table" :class="[cx('table'), tableClass]" :style="[tableStyle, slotProps.spacerStyle]" v-bind="{ ...tableProps, ...ptm('table') }">
+          <table ref="table" role="table" :class="[base.cx('table'), tableClass]" :style="[tableStyle, slotProps.spacerStyle]" v-bind="{ ...tableProps, ...base.ptm('table') }">
             <DTTableHeader
               v-if="showHeaders"
               :column-group="headerColumnGroup"
@@ -2304,9 +2888,9 @@ export default {
             />
             <tbody
               v-if="hasSpacerStyle(slotProps.spacerStyle)"
-              :class="cx('virtualScrollerSpacer')"
+              :class="base.cx('virtualScrollerSpacer')"
               :style="{ height: `calc(${slotProps.spacerStyle.height} - ${slotProps.rows.length * slotProps.itemSize}px)` }"
-              v-bind="ptm('virtualScrollerSpacer')"
+              v-bind="base.ptm('virtualScrollerSpacer')"
             />
             <DTTableFooter :column-group="footerColumnGroup" :columns="slotProps.columns" :pt="pt" />
           </table>
@@ -2322,11 +2906,11 @@ export default {
       :template="paginatorTemplate"
       :rows-per-page-options="rowsPerPageOptions"
       :current-page-report-template="currentPageReportTemplate"
-      :class="cx('pcPaginator', { position: 'bottom' })"
+      :class="base.cx('pcPaginator', { position: 'bottom' })"
       :always-show="alwaysShowPaginator"
       :unstyled="unstyled"
       :data-p-bottom="true"
-      :pt="ptm('pcPaginator')"
+      :pt="base.ptm('pcPaginator')"
       @page="onPage($event)"
     >
       <template v-if="$slots.paginatorcontainer" #container="slotProps">
@@ -2372,15 +2956,15 @@ export default {
         <slot name="paginatorrowsperpagedropdownicon" :class="slotProps.class" />
       </template>
     </DTPaginator>
-    <div v-if="$slots.footer" :class="cx('footer')" v-bind="ptm('footer')">
+    <div v-if="$slots.footer" :class="base.cx('footer')" v-bind="base.ptm('footer')">
       <slot name="footer" />
     </div>
-    <div ref="resizeHelper" :class="cx('columnResizeIndicator')" style="display: none" v-bind="ptm('columnResizeIndicator')" />
-    <span v-if="reorderableColumns" ref="reorderIndicatorUp" :class="cx('rowReorderIndicatorUp')" style="position: absolute; display: none" v-bind="ptm('rowReorderIndicatorUp')">
-      <component :is="$slots.rowreorderindicatorupicon || $slots.reorderindicatorupicon || 'ArrowDownIcon'" />
+    <div ref="resizeHelper" :class="base.cx('columnResizeIndicator')" style="display: none" v-bind="base.ptm('columnResizeIndicator')" />
+    <span v-if="reorderableColumns" ref="reorderIndicatorUp" :class="base.cx('rowReorderIndicatorUp')" style="position: absolute; display: none" v-bind="base.ptm('rowReorderIndicatorUp')">
+      <component :is="$slots.rowreorderindicatorupicon || $slots.reorderindicatorupicon || ArrowDownIcon" />
     </span>
-    <span v-if="reorderableColumns" ref="reorderIndicatorDown" :class="cx('rowReorderIndicatorDown')" style="position: absolute; display: none" v-bind="ptm('rowReorderIndicatorDown')">
-      <component :is="$slots.rowreorderindicatordownicon || $slots.reorderindicatordownicon || 'ArrowUpIcon'" />
+    <span v-if="reorderableColumns" ref="reorderIndicatorDown" :class="base.cx('rowReorderIndicatorDown')" style="position: absolute; display: none" v-bind="base.ptm('rowReorderIndicatorDown')">
+      <component :is="$slots.rowreorderindicatordownicon || $slots.reorderindicatordownicon || ArrowUpIcon" />
     </span>
   </div>
 </template>

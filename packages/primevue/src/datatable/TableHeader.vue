@@ -1,240 +1,270 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp, HelperSet } from '@primevue/core/utils'
-import { mergeProps } from 'vue'
+import { computed, inject, mergeProps, onBeforeUnmount, provide, reactive } from 'vue'
 import FilterHeaderCell from './FilterHeaderCell.vue'
 import HeaderCell from './HeaderCell.vue'
 
-export default {
+defineOptions({
   name: 'TableHeader',
+  // The original declares `hostName: 'DataTable'` — TableHeader has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  components: {
-    DTHeaderCell: HeaderCell,
-    DTFilterHeaderCell: FilterHeaderCell,
-  },
-  extends: BaseComponent,
-  provide() {
-    return {
-      $rows: this.d_headerRows,
-      $columns: this.d_headerColumns,
-    }
-  },
-  props: {
-    columnGroup: {
-      type: null,
-      default: null,
-    },
-    columns: {
-      type: null,
-      default: null,
-    },
-    rowGroupMode: {
-      type: String,
-      default: null,
-    },
-    groupRowsBy: {
-      type: [Array, String, Function],
-      default: null,
-    },
-    resizableColumns: {
-      type: Boolean,
-      default: false,
-    },
-    allRowsSelected: {
-      type: Boolean,
-      default: false,
-    },
-    empty: {
-      type: Boolean,
-      default: false,
-    },
-    sortMode: {
-      type: String,
-      default: 'single',
-    },
-    groupRowSortField: {
-      type: [String, Function],
-      default: null,
-    },
-    sortField: {
-      type: [String, Function],
-      default: null,
-    },
-    sortOrder: {
-      type: Number,
-      default: null,
-    },
-    multiSortMeta: {
-      type: Array,
-      default: null,
-    },
-    filterDisplay: {
-      type: String,
-      default: null,
-    },
-    filters: {
-      type: Object,
-      default: null,
-    },
-    filtersStore: {
-      type: Object,
-      default: null,
-    },
-    reorderableColumns: {
-      type: Boolean,
-      default: false,
-    },
-    first: {
-      type: Number,
-      default: 0,
-    },
-    filterInputProps: {
-      type: null,
-      default: null,
-    },
-    filterButtonProps: {
-      type: null,
-      default: null,
-    },
-  },
-  emits: [
-    'column-click',
-    'column-mousedown',
-    'column-dragstart',
-    'column-dragover',
-    'column-dragleave',
-    'column-drop',
-    'column-resizestart',
-    'checkbox-change',
-    'filter-change',
-    'filter-apply',
-    'operator-change',
-    'matchmode-change',
-    'constraint-add',
-    'constraint-remove',
-    'filter-clear',
-    'apply-click',
-  ],
-  data() {
-    return {
-      d_headerRows: new HelperSet({ type: 'Row' }),
-      d_headerColumns: new HelperSet({ type: 'Column' }),
-    }
-  },
-  computed: {
-    ptmTHeadOptions() {
-      return {
-        context: {
-          scrollable: this.$parentInstance?.$parentInstance?.scrollable,
-        },
-      }
-    },
-  },
-  beforeUnmount() {
-    this.d_headerRows.clear()
-    this.d_headerColumns.clear()
-  },
-  methods: {
-    columnProp(col, prop) {
-      return getVNodeProp(col, prop)
-    },
-    getColumnGroupPT(key) {
-      const columnGroupMetaData = {
-        props: this.getColumnGroupProps(),
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          type: 'header',
-          scrollable: this.$parentInstance?.$parentInstance?.scrollable,
-        },
-      }
+})
 
-      return mergeProps(this.ptm(`columnGroup.${key}`, { columnGroup: columnGroupMetaData }), this.ptm(`columnGroup.${key}`, columnGroupMetaData), this.ptmo(this.getColumnGroupProps(), key, columnGroupMetaData))
-    },
-    getColumnGroupProps() {
-      return this.columnGroup && this.columnGroup.props && this.columnGroup.props.pt
-        ? this.columnGroup.props.pt
-        : undefined // @todo
-    },
-    getRowPT(row, key, index) {
-      const rowMetaData = {
-        props: row.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          index,
-        },
-      }
-
-      return mergeProps(this.ptm(`row.${key}`, { row: rowMetaData }), this.ptm(`row.${key}`, rowMetaData), this.ptmo(this.getRowProp(row), key, rowMetaData))
-    },
-    getRowProp(row) {
-      return row.props && row.props.pt
-        ? row.props.pt
-        : undefined // @todo
-    },
-    getColumnPT(column, key, index) {
-      const columnMetaData = {
-        props: column.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          index,
-        },
-      }
-
-      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(column), key, columnMetaData))
-    },
-    getColumnProp(column) {
-      return column.props && column.props.pt
-        ? column.props.pt
-        : undefined // @todo
-    },
-    getFilterColumnHeaderClass(column) {
-      return [
-        this.cx('headerCell', { column }),
-        this.columnProp(column, 'filterHeaderClass'),
-        this.columnProp(column, 'class'),
-      ]
-    },
-    getFilterColumnHeaderStyle(column) {
-      return [
-        this.columnProp(column, 'filterHeaderStyle'),
-        this.columnProp(column, 'style'),
-      ]
-    },
-    getHeaderRows() {
-      return this.d_headerRows?.get(this.columnGroup, this.columnGroup.children)
-    },
-    getHeaderColumns(row) {
-      return this.d_headerColumns?.get(row, row.children)
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  columnGroup: {
+    type: null,
+    default: null,
   },
+  columns: {
+    type: null,
+    default: null,
+  },
+  rowGroupMode: {
+    type: String,
+    default: null,
+  },
+  groupRowsBy: {
+    type: [Array, String, Function],
+    default: null,
+  },
+  resizableColumns: {
+    type: Boolean,
+    default: false,
+  },
+  allRowsSelected: {
+    type: Boolean,
+    default: false,
+  },
+  empty: {
+    type: Boolean,
+    default: false,
+  },
+  sortMode: {
+    type: String,
+    default: 'single',
+  },
+  groupRowSortField: {
+    type: [String, Function],
+    default: null,
+  },
+  sortField: {
+    type: [String, Function],
+    default: null,
+  },
+  sortOrder: {
+    type: Number,
+    default: null,
+  },
+  multiSortMeta: {
+    type: Array,
+    default: null,
+  },
+  filterDisplay: {
+    type: String,
+    default: null,
+  },
+  filters: {
+    type: Object,
+    default: null,
+  },
+  filtersStore: {
+    type: Object,
+    default: null,
+  },
+  reorderableColumns: {
+    type: Boolean,
+    default: false,
+  },
+  first: {
+    type: Number,
+    default: 0,
+  },
+  filterInputProps: {
+    type: null,
+    default: null,
+  },
+  filterButtonProps: {
+    type: null,
+    default: null,
+  },
+})
+
+defineEmits([
+  'column-click',
+  'column-mousedown',
+  'column-dragstart',
+  'column-dragover',
+  'column-dragleave',
+  'column-drop',
+  'column-resizestart',
+  'checkbox-change',
+  'filter-change',
+  'filter-apply',
+  'operator-change',
+  'matchmode-change',
+  'constraint-add',
+  'constraint-remove',
+  'filter-clear',
+  'apply-click',
+])
+
+// Mirrors the original inject option (BaseComponent) — the template and the
+// PT builders read `$parentInstance?.$parentInstance?.scrollable` (double-hop:
+// TableHeader -> DataTable provider).
+const $parentInstance = inject<any>('$parentInstance', undefined)
+
+// Mirrors the original's data() HelperSets — reactive() so the nested Set is
+// instrumented and the Row/Column wrappers' `.add()` re-renders are tracked,
+// exactly like the original's reactive data() object.
+const d_headerRows = reactive(new HelperSet({ type: 'Row' }))
+const d_headerColumns = reactive(new HelperSet({ type: 'Column' }))
+const state = reactive({ d_headerRows, d_headerColumns })
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { state, exposed })
+
+provide('$rows', d_headerRows)
+provide('$columns', d_headerColumns)
+
+const columnProp = (col: any, prop: string) => getVNodeProp(col, prop)
+
+const ptmTHeadOptions = computed(() => {
+  return {
+    context: {
+      scrollable: $parentInstance?.$parentInstance?.scrollable,
+    },
+  }
+})
+
+function getColumnGroupPT(key: string) {
+  const columnGroupMetaData = {
+    props: getColumnGroupProps(),
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    context: {
+      type: 'header',
+      scrollable: $parentInstance?.$parentInstance?.scrollable,
+    },
+  }
+
+  return mergeProps(base.ptm(`columnGroup.${key}`, { columnGroup: columnGroupMetaData }), base.ptm(`columnGroup.${key}`, columnGroupMetaData), base.ptmo(getColumnGroupProps(), key, columnGroupMetaData))
 }
+
+function getColumnGroupProps() {
+  return props.columnGroup && props.columnGroup.props && props.columnGroup.props.pt
+    ? props.columnGroup.props.pt
+    : undefined // @todo
+}
+
+function getRowPT(row: any, key: string, index: number) {
+  const rowMetaData = {
+    props: row.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    context: {
+      index,
+    },
+  }
+
+  return mergeProps(base.ptm(`row.${key}`, { row: rowMetaData }), base.ptm(`row.${key}`, rowMetaData), base.ptmo(getRowProp(row), key, rowMetaData))
+}
+
+function getRowProp(row: any) {
+  return row.props && row.props.pt
+    ? row.props.pt
+    : undefined // @todo
+}
+
+function getColumnPT(column: any, key: string, index: number) {
+  const columnMetaData = {
+    props: column.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    context: {
+      index,
+    },
+  }
+
+  return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(column), key, columnMetaData))
+}
+
+function getColumnProp(column: any) {
+  return column.props && column.props.pt
+    ? column.props.pt
+    : undefined // @todo
+}
+
+function getFilterColumnHeaderClass(column: any) {
+  return [
+    base.cx('headerCell', { column }),
+    columnProp(column, 'filterHeaderClass'),
+    columnProp(column, 'class'),
+  ]
+}
+
+function getFilterColumnHeaderStyle(column: any) {
+  return [
+    columnProp(column, 'filterHeaderStyle'),
+    columnProp(column, 'style'),
+  ]
+}
+
+function getHeaderRows() {
+  return d_headerRows?.get(props.columnGroup, props.columnGroup.children)
+}
+
+function getHeaderColumns(row: any) {
+  return d_headerColumns?.get(row, row.children)
+}
+
+onBeforeUnmount(() => {
+  d_headerRows.clear()
+  d_headerColumns.clear()
+})
+
+Object.assign(exposed, {
+  ptmTHeadOptions,
+  columnProp,
+  getColumnGroupPT,
+  getColumnGroupProps,
+  getRowPT,
+  getRowProp,
+  getColumnPT,
+  getColumnProp,
+  getFilterColumnHeaderClass,
+  getFilterColumnHeaderStyle,
+  getHeaderRows,
+  getHeaderColumns,
+})
 </script>
 
 <template>
   <thead
-    :class="cx('thead')"
-    :style="sx('thead')"
+    :class="base.cx('thead')"
+    :style="base.sx('thead')"
     role="rowgroup"
-    v-bind="columnGroup ? { ...ptm('thead', ptmTHeadOptions), ...getColumnGroupPT('root') } : ptm('thead', ptmTHeadOptions)"
+    v-bind="columnGroup ? { ...base.ptm('thead', ptmTHeadOptions), ...getColumnGroupPT('root') } : base.ptm('thead', ptmTHeadOptions)"
     :data-p-scrollable="$parentInstance?.$parentInstance?.scrollable"
     data-pc-section="thead"
   >
     <template v-if="!columnGroup">
-      <tr role="row" v-bind="ptm('headerRow')">
+      <tr role="row" v-bind="base.ptm('headerRow')">
         <template v-for="(col, i) of columns" :key="columnProp(col, 'columnKey') || columnProp(col, 'field') || i">
-          <DTHeaderCell
+          <HeaderCell
             v-if="!columnProp(col, 'hidden') && (rowGroupMode !== 'subheader' || groupRowsBy !== columnProp(col, 'field'))"
             :column="col"
             :index="i"
@@ -251,16 +281,16 @@ export default {
             :filters="filters"
             :filter-display="filterDisplay"
             :filters-store="filtersStore"
-            @column-click="$emit('column-click', $event)"
             :filter-input-props="filterInputProps"
-            @column-mousedown="$emit('column-mousedown', $event)"
             :filter-button-props="filterButtonProps"
-            @column-dragstart="$emit('column-dragstart', $event)"
             :first="first"
-            @column-dragover="$emit('column-dragover', $event)"
             :unstyled="unstyled"
-            @column-dragleave="$emit('column-dragleave', $event)"
             :pt="pt"
+            @column-click="$emit('column-click', $event)"
+            @column-mousedown="$emit('column-mousedown', $event)"
+            @column-dragstart="$emit('column-dragstart', $event)"
+            @column-dragover="$emit('column-dragover', $event)"
+            @column-dragleave="$emit('column-dragleave', $event)"
             @column-drop="$emit('column-drop', $event)"
             @column-resizestart="$emit('column-resizestart', $event)"
             @checkbox-change="$emit('checkbox-change', $event)"
@@ -276,9 +306,9 @@ export default {
       </tr>
     </template>
     <template v-else>
-      <tr v-for="(row, i) of getHeaderRows()" :key="i" role="row" v-bind="{ ...ptm('headerRow'), ...getRowPT(row, 'root', i) }">
+      <tr v-for="(row, i) of getHeaderRows()" :key="i" role="row" v-bind="{ ...base.ptm('headerRow'), ...getRowPT(row, 'root', i) }">
         <template v-for="(col, j) of getHeaderColumns(row)" :key="columnProp(col, 'columnKey') || columnProp(col, 'field') || j">
-          <DTHeaderCell
+          <HeaderCell
             v-if="!columnProp(col, 'hidden') && (rowGroupMode !== 'subheader' || groupRowsBy !== columnProp(col, 'field')) && typeof col.children !== 'string'"
             :column="col"
             :group-rows-by="groupRowsBy"
@@ -310,9 +340,9 @@ export default {
         </template>
       </tr>
     </template>
-    <tr v-if="filterDisplay === 'row'" role="row" v-bind="ptm('headerRow')">
+    <tr v-if="filterDisplay === 'row'" role="row" v-bind="base.ptm('headerRow')">
       <template v-for="(col, i) of columns" :key="columnProp(col, 'columnKey') || columnProp(col, 'field') || i">
-        <DTFilterHeaderCell
+        <FilterHeaderCell
           v-if="!columnProp(col, 'hidden') && (rowGroupMode !== 'subheader' || groupRowsBy !== columnProp(col, 'field'))"
           :column="col"
           :index="i"

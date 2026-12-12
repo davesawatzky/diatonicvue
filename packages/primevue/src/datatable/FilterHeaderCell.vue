@@ -1,166 +1,182 @@
-<script>
+<script setup lang="ts">
 import { getNextElementSibling, getOuterWidth, getPreviousElementSibling } from '@primeuix/utils/dom'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
-import { mergeProps } from 'vue'
+import { computed, mergeProps, onMounted, onUpdated, reactive } from 'vue'
 import ColumnFilter from './ColumnFilter.vue'
 import HeaderCheckbox from './HeaderCheckbox.vue'
 
-export default {
+defineOptions({
   name: 'FilterHeaderCell',
+  // The original declares `hostName: 'DataTable'` — FilterHeaderCell has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  components: {
-    DTHeaderCheckbox: HeaderCheckbox,
-    DTColumnFilter: ColumnFilter,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  column: {
+    type: Object,
+    default: null,
   },
-  extends: BaseComponent,
-  props: {
-    column: {
-      type: Object,
-      default: null,
-    },
-    index: {
-      type: Number,
-      default: null,
-    },
-    allRowsSelected: {
-      type: Boolean,
-      default: false,
-    },
-    empty: {
-      type: Boolean,
-      default: false,
-    },
-    display: {
-      type: String,
-      default: 'row',
-    },
-    filters: {
-      type: Object,
-      default: null,
-    },
-    filtersStore: {
-      type: Object,
-      default: null,
-    },
-    rowGroupMode: {
-      type: String,
-      default: null,
-    },
-    groupRowsBy: {
-      type: [Array, String, Function],
-      default: null,
-    },
-    filterInputProps: {
-      type: null,
-      default: null,
-    },
-    filterButtonProps: {
-      type: null,
-      default: null,
-    },
+  index: {
+    type: Number,
+    default: null,
   },
-  emits: [
-    'checkbox-change',
-    'filter-change',
-    'filter-apply',
-    'operator-change',
-    'matchmode-change',
-    'constraint-add',
-    'constraint-remove',
-    'apply-click',
-  ],
-  data() {
-    return {
-      styleObject: {},
-    }
+  allRowsSelected: {
+    type: Boolean,
+    default: false,
   },
-  computed: {
-    getFilterColumnHeaderClass() {
-      return [
-        this.cx('headerCell', { column: this.column }),
-        this.columnProp('filterHeaderClass'),
-        this.columnProp('class'),
+  empty: {
+    type: Boolean,
+    default: false,
+  },
+  display: {
+    type: String,
+    default: 'row',
+  },
+  filters: {
+    type: Object,
+    default: null,
+  },
+  filtersStore: {
+    type: Object,
+    default: null,
+  },
+  rowGroupMode: {
+    type: String,
+    default: null,
+  },
+  groupRowsBy: {
+    type: [Array, String, Function],
+    default: null,
+  },
+  filterInputProps: {
+    type: null,
+    default: null,
+  },
+  filterButtonProps: {
+    type: null,
+    default: null,
+  },
+})
+
+defineEmits([
+  'checkbox-change',
+  'filter-change',
+  'filter-apply',
+  'operator-change',
+  'matchmode-change',
+  'constraint-add',
+  'constraint-remove',
+  'apply-click',
+])
+
+// Mirrors the original's data() { styleObject } — the $data surface PT
+// callbacks read (`parent.state`). Declared before useBaseComponent so the
+// facade's `$data` picks it up.
+const styleObject = reactive<Record<string, any>>({})
+const state = reactive({ styleObject })
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { state, exposed })
+
+const columnProp = (prop: string) => getVNodeProp(props.column, prop)
+
+const getFilterColumnHeaderClass = computed(() => [
+  base.cx('headerCell', { column: props.column }),
+  columnProp('filterHeaderClass'),
+  columnProp('class'),
+])
+
+const getFilterColumnHeaderStyle = computed(() => {
+  return columnProp('frozen')
+    ? [
+        columnProp('filterHeaderStyle'),
+        columnProp('style'),
+        styleObject,
       ]
+    : [
+        columnProp('filterHeaderStyle'),
+        columnProp('style'),
+      ]
+})
+
+function getColumnPT(key: string) {
+  if (!props.column)
+    return null
+
+  const columnMetaData = {
+    props: props.column.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
     },
-    getFilterColumnHeaderStyle() {
-      return this.columnProp('frozen')
-        ? [
-            this.columnProp('filterHeaderStyle'),
-            this.columnProp('style'),
-            this.styleObject,
-          ]
-        : [
-            this.columnProp('filterHeaderStyle'),
-            this.columnProp('style'),
-          ]
+    context: {
+      index: props.index,
     },
-  },
-  mounted() {
-    if (this.columnProp('frozen')) {
-      this.updateStickyPosition()
-    }
-  },
-  updated() {
-    if (this.columnProp('frozen')) {
-      this.updateStickyPosition()
-    }
-  },
-  methods: {
-    columnProp(prop) {
-      return getVNodeProp(this.column, prop)
-    },
-    getColumnPT(key) {
-      if (!this.column)
-        return null
+  }
 
-      const columnMetaData = {
-        props: this.column.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          index: this.index,
-        },
-      }
-
-      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData))
-    },
-    getColumnProp() {
-      return this.column.props && this.column.props.pt
-        ? this.column.props.pt
-        : undefined // @todo
-    },
-    updateStickyPosition() {
-      if (this.columnProp('frozen')) {
-        const align = this.columnProp('alignFrozen')
-
-        if (align === 'right') {
-          let pos = 0
-          const next = getNextElementSibling(this.$el, '[data-p-frozen-column="true"]')
-
-          if (next) {
-            pos = getOuterWidth(next) + parseFloat(next.style['inset-inline-end'] || 0)
-          }
-
-          this.styleObject.insetInlineEnd = `${pos}px`
-        }
-        else {
-          let pos = 0
-          const prev = getPreviousElementSibling(this.$el, '[data-p-frozen-column="true"]')
-
-          if (prev) {
-            pos = getOuterWidth(prev) + parseFloat(prev.style['inset-inline-start'] || 0)
-          }
-
-          this.styleObject.insetInlineStart = `${pos}px`
-        }
-      }
-    },
-  },
+  return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(), key, columnMetaData))
 }
+
+function getColumnProp() {
+  return props.column.props && props.column.props.pt
+    ? props.column.props.pt
+    : undefined // @todo
+}
+
+function updateStickyPosition() {
+  if (columnProp('frozen')) {
+    const align = columnProp('alignFrozen')
+
+    if (align === 'right') {
+      let pos = 0
+      const next = getNextElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]')
+
+      if (next) {
+        pos = getOuterWidth(next) + parseFloat(next.style['inset-inline-end'] || 0)
+      }
+
+      styleObject.insetInlineEnd = `${pos}px`
+    }
+    else {
+      let pos = 0
+      const prev = getPreviousElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]')
+
+      if (prev) {
+        pos = getOuterWidth(prev) + parseFloat(prev.style['inset-inline-start'] || 0)
+      }
+
+      styleObject.insetInlineStart = `${pos}px`
+    }
+  }
+}
+
+onMounted(() => {
+  if (columnProp('frozen')) {
+    updateStickyPosition()
+  }
+})
+
+onUpdated(() => {
+  if (columnProp('frozen')) {
+    updateStickyPosition()
+  }
+})
+
+Object.assign(exposed, {
+  styleObject,
+  getFilterColumnHeaderClass,
+  getFilterColumnHeaderStyle,
+  columnProp,
+  getColumnPT,
+  getColumnProp,
+  updateStickyPosition,
+})
 </script>
 
 <template>
@@ -171,8 +187,8 @@ export default {
     v-bind="{ ...getColumnPT('root'), ...getColumnPT('headerCell') }"
     :data-p-frozen-column="columnProp('frozen')"
   >
-    <DTHeaderCheckbox v-if="columnProp('selectionMode') === 'multiple'" :checked="allRowsSelected" :disabled="empty" :column="column" :unstyled="unstyled" :pt="pt" @change="$emit('checkbox-change', $event)" />
-    <DTColumnFilter
+    <HeaderCheckbox v-if="columnProp('selectionMode') === 'multiple'" :checked="allRowsSelected" :disabled="empty" :column="column" :unstyled="unstyled" :pt="pt" @change="$emit('checkbox-change', $event)" />
+    <ColumnFilter
       v-if="column.children && column.children.filter"
       :field="columnProp('filterField') || columnProp('field')"
       :type="columnProp('dataType')"

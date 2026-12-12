@@ -1,64 +1,76 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
-import CheckIcon from '@primevue/icons/check'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import Checkbox from 'primevue/checkbox'
-import { mergeProps } from 'vue'
+import { computed, mergeProps } from 'vue'
 
-export default {
+defineOptions({
   name: 'HeaderCheckbox',
+  // The original declares `hostName: 'DataTable'` — HeaderCheckbox has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  components: {
-    CheckIcon,
-    Checkbox,
-  },
-  extends: BaseComponent,
-  props: {
-    checked: null,
-    disabled: null,
-    column: null,
-    headerCheckboxIconTemplate: {
-      type: Function,
-      default: null,
-    },
-  },
-  emits: ['change'],
-  computed: {
-    headerCheckboxAriaLabel() {
-      return this.$primevue.config.locale.aria
-        ? (this.checked ? this.$primevue.config.locale.aria.selectAll : this.$primevue.config.locale.aria.unselectAll)
-        : undefined
-    },
-  },
-  methods: {
-    getColumnPT(key) {
-      const columnMetaData = {
-        props: this.column.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          checked: this.checked,
-          disabled: this.disabled,
-        },
-      }
+})
 
-      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData))
-    },
-    getColumnProp() {
-      return this.column.props && this.column.props.pt
-        ? this.column.props.pt
-        : undefined // @todo:
-    },
-    onChange(event) {
-      this.$emit('change', {
-        originalEvent: event,
-        checked: !this.checked,
-      })
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  checked: null,
+  disabled: null,
+  column: null,
+  headerCheckboxIconTemplate: {
+    type: Function,
+    default: null,
   },
+})
+
+const emit = defineEmits(['change'])
+
+// Facade-read surface for the column PT callbacks' `parent.instance` reads.
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { exposed })
+
+const headerCheckboxAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.aria
+    ? (props.checked ? base.hostInstance.$primevue.config.locale.aria.selectAll : base.hostInstance.$primevue.config.locale.aria.unselectAll)
+    : undefined
+})
+
+function getColumnPT(key: string) {
+  const columnMetaData = {
+    props: props.column.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    context: {
+      checked: props.checked,
+      disabled: props.disabled,
+    },
+  }
+
+  return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(), key, columnMetaData))
 }
+
+function getColumnProp() {
+  return props.column.props && props.column.props.pt
+    ? props.column.props.pt
+    : undefined // @todo:
+}
+
+function onChange(event: Event) {
+  emit('change', {
+    originalEvent: event,
+    checked: !props.checked,
+  })
+}
+
+Object.assign(exposed, {
+  headerCheckboxAriaLabel,
+  getColumnPT,
+  getColumnProp,
+  onChange,
+})
 </script>
 
 <template>

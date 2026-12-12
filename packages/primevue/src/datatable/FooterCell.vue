@@ -1,114 +1,133 @@
-<script>
+<script setup lang="ts">
 import { getNextElementSibling, getOuterWidth, getPreviousElementSibling } from '@primeuix/utils/dom'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
-import { mergeProps } from 'vue'
+import { computed, mergeProps, onMounted, onUpdated, reactive } from 'vue'
 
-export default {
+defineOptions({
   name: 'FooterCell',
+  // The original declares `hostName: 'DataTable'` — FooterCell has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  extends: BaseComponent,
-  props: {
-    column: {
-      type: Object,
-      default: null,
-    },
-    index: {
-      type: Number,
-      default: null,
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  column: {
+    type: Object,
+    default: null,
   },
-  data() {
-    return {
-      styleObject: {},
-    }
+  index: {
+    type: Number,
+    default: null,
   },
-  computed: {
-    containerClass() {
-      return [
-        this.columnProp('footerClass'),
-        this.columnProp('class'),
-        this.cx('footerCell'),
-      ]
+})
+
+// Mirrors the original's data() { styleObject } — the $data surface PT
+// callbacks read (`parent.state`). Declared before useBaseComponent so the
+// facade's `$data` picks it up.
+const styleObject = reactive<Record<string, any>>({})
+const state = reactive({ styleObject })
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { state, exposed })
+
+const columnProp = (prop: string) => getVNodeProp(props.column, prop)
+
+const containerClass = computed(() => [
+  columnProp('footerClass'),
+  columnProp('class'),
+  base.cx('footerCell'),
+])
+
+const containerStyle = computed(() => {
+  const bodyStyle = columnProp('footerStyle')
+  const columnStyle = columnProp('style')
+
+  return columnProp('frozen')
+    ? [columnStyle, bodyStyle, styleObject]
+    : [columnStyle, bodyStyle]
+})
+
+function getColumnPT(key: string) {
+  const columnMetaData = {
+    props: props.column.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
     },
-    containerStyle() {
-      const bodyStyle = this.columnProp('footerStyle')
-      const columnStyle = this.columnProp('style')
-
-      return this.columnProp('frozen')
-        ? [columnStyle, bodyStyle, this.styleObject]
-        : [columnStyle, bodyStyle]
+    context: {
+      index: props.index,
+      size: base.hostInstance.$parentInstance?.$parentInstance?.size,
+      showGridlines: base.hostInstance.$parentInstance?.$parentInstance?.showGridlines || false,
     },
-  },
-  mounted() {
-    if (this.columnProp('frozen')) {
-      this.updateStickyPosition()
-    }
-  },
-  updated() {
-    if (this.columnProp('frozen')) {
-      this.updateStickyPosition()
-    }
-  },
-  methods: {
-    columnProp(prop) {
-      return getVNodeProp(this.column, prop)
-    },
-    getColumnPT(key) {
-      const columnMetaData = {
-        props: this.column.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          index: this.index,
-          size: this.$parentInstance?.$parentInstance?.size,
-          showGridlines: this.$parentInstance?.$parentInstance?.showGridlines || false,
-        },
-      }
+  }
 
-      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData))
-    },
-    getColumnProp() {
-      return this.column.props && this.column.props.pt
-        ? this.column.props.pt
-        : undefined
-    },
-    updateStickyPosition() {
-      if (this.columnProp('frozen')) {
-        const align = this.columnProp('alignFrozen')
-
-        if (align === 'right') {
-          let pos = 0
-          const next = getNextElementSibling(this.$el, '[data-p-frozen-column="true"]')
-
-          if (next) {
-            pos = getOuterWidth(next) + parseFloat(next.style['inset-inline-end'] || 0)
-          }
-
-          this.styleObject.insetInlineEnd = `${pos}px`
-        }
-        else {
-          let pos = 0
-          const prev = getPreviousElementSibling(this.$el, '[data-p-frozen-column="true"]')
-
-          if (prev) {
-            pos = getOuterWidth(prev) + parseFloat(prev.style['inset-inline-start'] || 0)
-          }
-
-          this.styleObject.insetInlineStart = `${pos}px`
-        }
-      }
-    },
-  },
+  return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(), key, columnMetaData))
 }
+
+function getColumnProp() {
+  return props.column.props && props.column.props.pt
+    ? props.column.props.pt
+    : undefined
+}
+
+function updateStickyPosition() {
+  if (columnProp('frozen')) {
+    const align = columnProp('alignFrozen')
+
+    if (align === 'right') {
+      let pos = 0
+      const next = getNextElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]')
+
+      if (next) {
+        pos = getOuterWidth(next) + parseFloat(next.style['inset-inline-end'] || 0)
+      }
+
+      styleObject.insetInlineEnd = `${pos}px`
+    }
+    else {
+      let pos = 0
+      const prev = getPreviousElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]')
+
+      if (prev) {
+        pos = getOuterWidth(prev) + parseFloat(prev.style['inset-inline-start'] || 0)
+      }
+
+      styleObject.insetInlineStart = `${pos}px`
+    }
+  }
+}
+
+onMounted(() => {
+  if (columnProp('frozen')) {
+    updateStickyPosition()
+  }
+})
+
+onUpdated(() => {
+  if (columnProp('frozen')) {
+    updateStickyPosition()
+  }
+})
+
+Object.assign(exposed, {
+  styleObject,
+  containerClass,
+  containerStyle,
+  columnProp,
+  getColumnPT,
+  getColumnProp,
+  updateStickyPosition,
+})
 </script>
 
 <template>
   <td :style="containerStyle" :class="containerClass" role="cell" :colspan="columnProp('colspan')" :rowspan="columnProp('rowspan')" v-bind="{ ...getColumnPT('root'), ...getColumnPT('footerCell') }" :data-p-frozen-column="columnProp('frozen')">
     <component :is="column.children.footer" v-if="column.children && column.children.footer" :column="column" />
-    <span v-if="columnProp('footer')" :class="cx('columnFooter')" v-bind="getColumnPT('columnFooter')">{{ columnProp('footer') }}</span>
+    <span v-if="columnProp('footer')" :class="base.cx('columnFooter')" v-bind="getColumnPT('columnFooter')">{{ columnProp('footer') }}</span>
   </td>
 </template>

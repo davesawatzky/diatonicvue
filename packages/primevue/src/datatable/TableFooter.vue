@@ -1,142 +1,166 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp, HelperSet } from '@primevue/core/utils'
-import { mergeProps } from 'vue'
+import { computed, inject, mergeProps, onBeforeUnmount, provide, reactive } from 'vue'
 import FooterCell from './FooterCell.vue'
 
-export default {
+defineOptions({
   name: 'TableFooter',
+  // The original declares `hostName: 'DataTable'` — TableFooter has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  components: {
-    DTFooterCell: FooterCell,
-  },
-  extends: BaseComponent,
-  provide() {
-    return {
-      $rows: this.d_footerRows,
-      $columns: this.d_footerColumns,
-    }
-  },
-  props: {
-    columnGroup: {
-      type: null,
-      default: null,
-    },
-    columns: {
-      type: Object,
-      default: null,
-    },
-  },
-  data() {
-    return {
-      d_footerRows: new HelperSet({ type: 'Row' }),
-      d_footerColumns: new HelperSet({ type: 'Column' }),
-    }
-  },
-  computed: {
-    hasFooter() {
-      let hasFooter = false
+})
 
-      if (this.columnGroup) {
+const props = defineProps({
+  ...baseComponentProps,
+  columnGroup: {
+    type: null,
+    default: null,
+  },
+  columns: {
+    type: Object,
+    default: null,
+  },
+})
+
+// Mirrors the original inject option (BaseComponent) — the template and
+// `ptmTFootOptions` read `$parentInstance?.$parentInstance?.scrollable`
+// (double-hop: TableFooter -> DataTable provider).
+const $parentInstance = inject<any>('$parentInstance', undefined)
+
+// Mirrors the original's data() HelperSets — reactive() so the nested Set is
+// instrumented and the Row/Column wrappers' `.add()` re-renders are tracked,
+// exactly like the original's reactive data() object.
+const d_footerRows = reactive(new HelperSet({ type: 'Row' }))
+const d_footerColumns = reactive(new HelperSet({ type: 'Column' }))
+const state = reactive({ d_footerRows, d_footerColumns })
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { state, exposed })
+
+provide('$rows', d_footerRows)
+provide('$columns', d_footerColumns)
+
+const columnProp = (col: any, prop: string) => getVNodeProp(col, prop)
+
+const hasFooter = computed(() => {
+  let hasFooter = false
+
+  if (props.columnGroup) {
+    hasFooter = true
+  }
+  else if (props.columns) {
+    for (const col of props.columns) {
+      if (columnProp(col, 'footer') || (col.children && col.children.footer)) {
         hasFooter = true
+        break
       }
-      else if (this.columns) {
-        for (const col of this.columns) {
-          if (this.columnProp(col, 'footer') || (col.children && col.children.footer)) {
-            hasFooter = true
-            break
-          }
-        }
-      }
+    }
+  }
 
-      return hasFooter
-    },
-    ptmTFootOptions() {
-      return {
-        context: {
-          scrollable: this.$parentInstance?.$parentInstance?.scrollable,
-        },
-      }
-    },
-  },
-  beforeUnmount() {
-    this.d_footerRows.clear()
-    this.d_footerColumns.clear()
-  },
-  methods: {
-    columnProp(col, prop) {
-      return getVNodeProp(col, prop)
-    },
-    getColumnGroupPT(key) {
-      const columnGroupMetaData = {
-        props: this.getColumnGroupProps(),
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          type: 'footer',
-          scrollable: this.ptmTFootOptions.context.scrollable,
-        },
-      }
+  return hasFooter
+})
 
-      return mergeProps(this.ptm(`columnGroup.${key}`, { columnGroup: columnGroupMetaData }), this.ptm(`columnGroup.${key}`, columnGroupMetaData), this.ptmo(this.getColumnGroupProps(), key, columnGroupMetaData))
+const ptmTFootOptions = computed(() => {
+  return {
+    context: {
+      scrollable: $parentInstance?.$parentInstance?.scrollable,
     },
-    getColumnGroupProps() {
-      return this.columnGroup && this.columnGroup.props && this.columnGroup.props.pt
-        ? this.columnGroup.props.pt
-        : undefined // @todo
-    },
-    getRowPT(row, key, index) {
-      const rowMetaData = {
-        props: row.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          index,
-        },
-      }
+  }
+})
 
-      return mergeProps(this.ptm(`row.${key}`, { row: rowMetaData }), this.ptm(`row.${key}`, rowMetaData), this.ptmo(this.getRowProp(row), key, rowMetaData))
+function getColumnGroupPT(key: string) {
+  const columnGroupMetaData = {
+    props: getColumnGroupProps(),
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
     },
-    getRowProp(row) {
-      return row.props && row.props.pt
-        ? row.props.pt
-        : undefined // @todo
+    context: {
+      type: 'footer',
+      scrollable: ptmTFootOptions.value.context.scrollable,
     },
-    getFooterRows() {
-      return this.d_footerRows?.get(this.columnGroup, this.columnGroup.children)
-    },
-    getFooterColumns(row) {
-      return this.d_footerColumns?.get(row, row.children)
-    },
-  },
+  }
+
+  return mergeProps(base.ptm(`columnGroup.${key}`, { columnGroup: columnGroupMetaData }), base.ptm(`columnGroup.${key}`, columnGroupMetaData), base.ptmo(getColumnGroupProps(), key, columnGroupMetaData))
 }
+
+function getColumnGroupProps() {
+  return props.columnGroup && props.columnGroup.props && props.columnGroup.props.pt
+    ? props.columnGroup.props.pt
+    : undefined // @todo
+}
+
+function getRowPT(row: any, key: string, index: number) {
+  const rowMetaData = {
+    props: row.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    context: {
+      index,
+    },
+  }
+
+  return mergeProps(base.ptm(`row.${key}`, { row: rowMetaData }), base.ptm(`row.${key}`, rowMetaData), base.ptmo(getRowProp(row), key, rowMetaData))
+}
+
+function getRowProp(row: any) {
+  return row.props && row.props.pt
+    ? row.props.pt
+    : undefined // @todo
+}
+
+function getFooterRows() {
+  return d_footerRows?.get(props.columnGroup, props.columnGroup.children)
+}
+
+function getFooterColumns(row: any) {
+  return d_footerColumns?.get(row, row.children)
+}
+
+onBeforeUnmount(() => {
+  d_footerRows.clear()
+  d_footerColumns.clear()
+})
+
+Object.assign(exposed, {
+  hasFooter,
+  ptmTFootOptions,
+  columnProp,
+  getColumnGroupPT,
+  getColumnGroupProps,
+  getRowPT,
+  getRowProp,
+  getFooterRows,
+  getFooterColumns,
+})
 </script>
 
 <template>
   <tfoot
     v-if="hasFooter"
-    :class="cx('tfoot')"
-    :style="sx('tfoot')"
+    :class="base.cx('tfoot')"
+    :style="base.sx('tfoot')"
     role="rowgroup"
-    v-bind="columnGroup ? { ...ptm('tfoot', ptmTFootOptions), ...getColumnGroupPT('root') } : ptm('tfoot', ptmTFootOptions)"
+    v-bind="columnGroup ? { ...base.ptm('tfoot', ptmTFootOptions), ...getColumnGroupPT('root') } : base.ptm('tfoot', ptmTFootOptions)"
     :data-p-scrollable="$parentInstance?.$parentInstance?.scrollable"
     data-pc-section="tfoot"
   >
-    <tr v-if="!columnGroup" role="row" v-bind="ptm('footerRow')">
+    <tr v-if="!columnGroup" role="row" v-bind="base.ptm('footerRow')">
       <template v-for="(col, i) of columns" :key="columnProp(col, 'columnKey') || columnProp(col, 'field') || i">
-        <DTFooterCell v-if="!columnProp(col, 'hidden')" :column="col" :pt="pt" />
+        <FooterCell v-if="!columnProp(col, 'hidden')" :column="col" :pt="pt" />
       </template>
     </tr>
     <template v-else>
-      <tr v-for="(row, i) of getFooterRows()" :key="i" role="row" v-bind="{ ...ptm('footerRow'), ...getRowPT(row, 'root', i) }">
+      <tr v-for="(row, i) of getFooterRows()" :key="i" role="row" v-bind="{ ...base.ptm('footerRow'), ...getRowPT(row, 'root', i) }">
         <template v-for="(col, j) of getFooterColumns(row)" :key="columnProp(col, 'columnKey') || columnProp(col, 'field') || j">
-          <DTFooterCell v-if="!columnProp(col, 'hidden')" :column="col" :index="i" :pt="pt" />
+          <FooterCell v-if="!columnProp(col, 'hidden')" :column="col" :index="i" :pt="pt" />
         </template>
       </tr>
     </template>

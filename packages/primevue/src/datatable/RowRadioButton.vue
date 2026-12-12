@@ -1,59 +1,74 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import RadioButton from 'primevue/radiobutton'
-import { mergeProps } from 'vue'
+import { mergeProps, useAttrs } from 'vue'
 
-export default {
+defineOptions({
   name: 'RowRadioButton',
+  // The original declares `hostName: 'DataTable'` — RowRadioButton has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  components: {
-    RadioButton,
-  },
-  extends: BaseComponent,
-  props: {
-    value: null,
-    checked: null,
-    name: null,
-    column: null,
-    index: {
-      type: Number,
-      default: null,
-    },
-  },
-  emits: ['change'],
-  methods: {
-    getColumnPT(key) {
-      const columnMetaData = {
-        props: this.column.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        context: {
-          index: this.index,
-          checked: this.checked,
-          disabled: this.$attrs.disabled,
-        },
-      }
+})
 
-      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData))
-    },
-    getColumnProp() {
-      return this.column.props && this.column.props.pt
-        ? this.column.props.pt
-        : undefined // @todo:
-    },
-    onChange(event) {
-      if (!this.$attrs.disabled) {
-        this.$emit('change', {
-          originalEvent: event,
-          data: this.value,
-        })
-      }
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  value: null,
+  checked: null,
+  name: null,
+  column: null,
+  index: {
+    type: Number,
+    default: null,
   },
+})
+
+const emit = defineEmits(['change'])
+const attrs = useAttrs()
+
+// Facade-read surface for the column PT callbacks' `parent.instance` reads.
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { exposed })
+
+function getColumnPT(key: string) {
+  const columnMetaData = {
+    props: props.column.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    context: {
+      index: props.index,
+      checked: props.checked,
+      disabled: attrs.disabled,
+    },
+  }
+
+  return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(), key, columnMetaData))
 }
+
+function getColumnProp() {
+  return props.column.props && props.column.props.pt
+    ? props.column.props.pt
+    : undefined // @todo:
+}
+
+function onChange(event: Event) {
+  if (!attrs.disabled) {
+    emit('change', {
+      originalEvent: event,
+      data: props.value,
+    })
+  }
+}
+
+Object.assign(exposed, {
+  getColumnPT,
+  getColumnProp,
+  onChange,
+})
 </script>
 
 <template>

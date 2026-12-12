@@ -1,608 +1,736 @@
-<script>
+<script setup lang="ts">
 import { absolutePosition, addStyle, focus, getAttribute, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { FilterOperator } from '@primevue/core/api'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
 import FilterIcon from '@primevue/icons/filter'
 import FilterFillIcon from '@primevue/icons/filterfill'
-import FilterSlashIcon from '@primevue/icons/filterslash'
 import PlusIcon from '@primevue/icons/plus'
 import TrashIcon from '@primevue/icons/trash'
 import Button from 'primevue/button'
-import FocusTrap from 'primevue/focustrap'
+import vFocustrap from 'primevue/focustrap'
 import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
 import Select from 'primevue/select'
-import { mergeProps } from 'vue'
+import { computed, mergeProps, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 
-export default {
+// NB: the original imports `FilterSlashIcon` and registers it under
+// `components` but never references it (no template tag, no string `:is`
+// fallback) → dead import, removed.
+
+defineOptions({
   name: 'ColumnFilter',
+  // The original declares `hostName: 'DataTable'` — ColumnFilter has no own
+  // style, so the host walk resolves DataTable's facade (and DataTableStyle)
+  // through the `$parentInstance` chain (ToastMessage/TreeNode precedent).
   hostName: 'DataTable',
-  components: {
-    Select,
-    Button,
-    Portal,
-    FilterSlashIcon,
-    FilterFillIcon,
-    FilterIcon,
-    TrashIcon,
-    PlusIcon,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  field: {
+    type: String,
+    default: null,
   },
-  directives: {
-    focustrap: FocusTrap,
+  type: {
+    type: String,
+    default: 'text',
   },
-  extends: BaseComponent,
-  props: {
-    field: {
-      type: String,
-      default: null,
-    },
-    type: {
-      type: String,
-      default: 'text',
-    },
-    display: {
-      type: String,
-      default: null,
-    },
-    showMenu: {
-      type: Boolean,
-      default: true,
-    },
-    matchMode: {
-      type: String,
-      default: null,
-    },
-    showOperator: {
-      type: Boolean,
-      default: true,
-    },
-    showClearButton: {
-      type: Boolean,
-      default: true,
-    },
-    showApplyButton: {
-      type: Boolean,
-      default: true,
-    },
-    showMatchModes: {
-      type: Boolean,
-      default: true,
-    },
-    showAddButton: {
-      type: Boolean,
-      default: true,
-    },
-    matchModeOptions: {
-      type: Array,
-      default: null,
-    },
-    maxConstraints: {
-      type: Number,
-      default: 2,
-    },
-    filterElement: {
-      type: Function,
-      default: null,
-    },
-    filterHeaderTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterFooterTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterClearTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterApplyTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterIconTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterAddIconTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterRemoveIconTemplate: {
-      type: Function,
-      default: null,
-    },
-    filterClearIconTemplate: {
-      type: Function,
-      default: null,
-    },
-    filters: {
-      type: Object,
-      default: null,
-    },
-    filtersStore: {
-      type: Object,
-      default: null,
-    },
-    filterMenuClass: {
-      type: String,
-      default: null,
-    },
-    filterMenuStyle: {
-      type: null,
-      default: null,
-    },
-    filterInputProps: {
-      type: null,
-      default: null,
-    },
-    filterButtonProps: {
-      type: null,
-      default: null,
-    },
-    column: null,
+  display: {
+    type: String,
+    default: null,
   },
-  emits: [
-    'filter-change',
-    'filter-apply',
-    'operator-change',
-    'matchmode-change',
-    'constraint-add',
-    'constraint-remove',
-    'filter-clear',
-    'apply-click',
-  ],
-  data() {
-    return {
-      overlayVisible: false,
-      defaultMatchMode: null,
-      defaultOperator: null,
+  showMenu: {
+    type: Boolean,
+    default: true,
+  },
+  matchMode: {
+    type: String,
+    default: null,
+  },
+  showOperator: {
+    type: Boolean,
+    default: true,
+  },
+  showClearButton: {
+    type: Boolean,
+    default: true,
+  },
+  showApplyButton: {
+    type: Boolean,
+    default: true,
+  },
+  showMatchModes: {
+    type: Boolean,
+    default: true,
+  },
+  showAddButton: {
+    type: Boolean,
+    default: true,
+  },
+  matchModeOptions: {
+    type: Array,
+    default: null,
+  },
+  maxConstraints: {
+    type: Number,
+    default: 2,
+  },
+  filterElement: {
+    type: Function,
+    default: null,
+  },
+  filterHeaderTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterFooterTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterClearTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterApplyTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterIconTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterAddIconTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterRemoveIconTemplate: {
+    type: Function,
+    default: null,
+  },
+  filterClearIconTemplate: {
+    type: Function,
+    default: null,
+  },
+  filters: {
+    type: Object,
+    default: null,
+  },
+  filtersStore: {
+    type: Object,
+    default: null,
+  },
+  filterMenuClass: {
+    type: String,
+    default: null,
+  },
+  filterMenuStyle: {
+    type: null,
+    default: null,
+  },
+  filterInputProps: {
+    type: null,
+    default: null,
+  },
+  filterButtonProps: {
+    type: null,
+    default: null,
+  },
+  // NB: the original declares `column: null` (runtime-normalizes to `{}` —
+  // any type, no default) → kept byte-identical.
+  column: null,
+})
+
+const emit = defineEmits([
+  'filter-change',
+  'filter-apply',
+  'operator-change',
+  'matchmode-change',
+  'constraint-add',
+  'constraint-remove',
+  'filter-clear',
+  'apply-click',
+])
+
+// The original's mutable instance fields (root-level custom options) →
+// closure lets with the original initial values. `outsideClickListener`,
+// `scrollHandler` and `resizeListener` were NOT declared on the original
+// (implicitly undefined until assigned) → no initializer here either.
+let overlay: any = null
+let selfClick = false
+let overlayEventListener: any = null
+let outsideClickListener: any
+let scrollHandler: any
+let resizeListener: any
+
+// Mirrors the original's data() { overlayVisible, defaultMatchMode,
+// defaultOperator } — refs for reactivity + the reactive mirror for the
+// facade's `$data` surface PT callbacks read (`parent.state`).
+const overlayVisible = ref(false)
+const defaultMatchMode = ref(null)
+const defaultOperator = ref(null)
+const state = reactive({ overlayVisible, defaultMatchMode, defaultOperator })
+
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { state, exposed })
+
+const showMenuButton = computed(() => {
+  return props.showMenu && (props.display === 'row'
+    ? props.type !== 'boolean'
+    : true)
+})
+
+const overlayId = computed(() => {
+  return `${base.hostInstance.$id}_overlay`
+})
+
+const matchModes = computed(() => {
+  return (
+    props.matchModeOptions
+    || base.hostInstance.$primevue.config.filterMatchModeOptions[props.type].map((key: string) => {
+      return { label: base.hostInstance.$primevue.config.locale[key], value: key }
+    })
+  )
+})
+
+const isShowMatchModes = computed(() => {
+  return props.type !== 'boolean' && props.showMatchModes && matchModes.value
+})
+
+const operatorOptions = computed(() => {
+  return [
+    { label: base.hostInstance.$primevue.config.locale.matchAll, value: FilterOperator.AND },
+    { label: base.hostInstance.$primevue.config.locale.matchAny, value: FilterOperator.OR },
+  ]
+})
+
+const noFilterLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.noFilter : undefined
+})
+
+const isShowOperator = computed(() => {
+  return props.showOperator && props.filters[props.field].operator
+})
+
+const operator = computed(() => {
+  return props.filters[props.field].operator
+})
+
+const fieldConstraints = computed(() => {
+  return props.filters[props.field].constraints || [props.filters[props.field]]
+})
+
+const showRemoveIcon = computed(() => {
+  return fieldConstraints.value.length > 1
+})
+
+const removeRuleButtonLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.removeRule : undefined
+})
+
+const addRuleButtonLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.addRule : undefined
+})
+
+const isShowAddConstraint = computed(() => {
+  return props.showAddButton && props.filters[props.field].operator && fieldConstraints.value && fieldConstraints.value.length < props.maxConstraints
+})
+
+const clearButtonLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.clear : undefined
+})
+
+const applyButtonLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.apply : undefined
+})
+
+const columnFilterButtonAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale?.aria
+    ? (overlayVisible.value ? base.hostInstance.$primevue.config.locale.aria.hideFilterMenu : base.hostInstance.$primevue.config.locale.aria.showFilterMenu)
+    : undefined
+})
+
+const filterOperatorAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.filterOperator : undefined
+})
+
+const filterRuleAriaLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale ? base.hostInstance.$primevue.config.locale.filterConstraint : undefined
+})
+
+const ptmHeaderFilterClearParams = computed(() => {
+  return {
+    context: {
+      hidden: hasRowFilter(),
+    },
+  }
+})
+
+const ptmFilterMenuParams = computed(() => {
+  return {
+    context: {
+      overlayVisible: overlayVisible.value,
+      active: hasFilter(),
+    },
+  }
+})
+
+function getColumnPT(key: string, params?: any) {
+  const columnMetaData = {
+    props: props.column.props,
+    parent: {
+      instance: base.hostInstance,
+      props,
+      state: base.hostInstance.$data,
+    },
+    ...params,
+  }
+
+  return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(), key, columnMetaData))
+}
+
+function getColumnProp() {
+  return props.column.props && props.column.props.pt
+    ? props.column.props.pt
+    : undefined
+}
+
+function ptmFilterConstraintOptions(matchMode: any) {
+  return {
+    context: {
+      highlighted: matchMode && isRowMatchModeSelected(matchMode.value),
+    },
+  }
+}
+
+function clearFilter() {
+  const _filters = { ...props.filters }
+
+  if (_filters[props.field].operator) {
+    _filters[props.field].constraints.splice(1)
+    _filters[props.field].operator = defaultOperator.value
+    _filters[props.field].constraints[0] = { value: null, matchMode: defaultMatchMode.value }
+  }
+  else {
+    _filters[props.field].value = null
+    _filters[props.field].matchMode = defaultMatchMode.value
+  }
+
+  emit('filter-clear')
+  emit('filter-change', _filters)
+  emit('filter-apply')
+  hide()
+}
+
+function applyFilter() {
+  emit('apply-click', { field: props.field, constraints: props.filters[props.field] })
+  emit('filter-apply')
+  hide()
+}
+
+function hasFilter() {
+  if (props.filtersStore) {
+    const fieldFilter = props.filtersStore[props.field]
+
+    if (fieldFilter) {
+      if (fieldFilter.operator)
+        return !isFilterBlank(fieldFilter.constraints[0].value)
+      else return !isFilterBlank(fieldFilter.value)
     }
-  },
-  overlay: null,
-  selfClick: false,
-  overlayEventListener: null,
-  computed: {
-    showMenuButton() {
-      return this.showMenu && (this.display === 'row'
-        ? this.type !== 'boolean'
-        : true)
-    },
-    overlayId() {
-      return `${this.$id}_overlay`
-    },
-    matchModes() {
-      return (
-        this.matchModeOptions
-        || this.$primevue.config.filterMatchModeOptions[this.type].map((key) => {
-          return { label: this.$primevue.config.locale[key], value: key }
-        })
-      )
-    },
-    isShowMatchModes() {
-      return this.type !== 'boolean' && this.showMatchModes && this.matchModes
-    },
-    operatorOptions() {
-      return [
-        { label: this.$primevue.config.locale.matchAll, value: FilterOperator.AND },
-        { label: this.$primevue.config.locale.matchAny, value: FilterOperator.OR },
-      ]
-    },
-    noFilterLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.noFilter : undefined
-    },
-    isShowOperator() {
-      return this.showOperator && this.filters[this.field].operator
-    },
-    operator() {
-      return this.filters[this.field].operator
-    },
-    fieldConstraints() {
-      return this.filters[this.field].constraints || [this.filters[this.field]]
-    },
-    showRemoveIcon() {
-      return this.fieldConstraints.length > 1
-    },
-    removeRuleButtonLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.removeRule : undefined
-    },
-    addRuleButtonLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.addRule : undefined
-    },
-    isShowAddConstraint() {
-      return this.showAddButton && this.filters[this.field].operator && this.fieldConstraints && this.fieldConstraints.length < this.maxConstraints
-    },
-    clearButtonLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.clear : undefined
-    },
-    applyButtonLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.apply : undefined
-    },
-    columnFilterButtonAriaLabel() {
-      return this.$primevue.config.locale?.aria
-        ? (this.overlayVisible ? this.$primevue.config.locale.aria.hideFilterMenu : this.$primevue.config.locale.aria.showFilterMenu)
-        : undefined
-    },
-    filterOperatorAriaLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.filterOperator : undefined
-    },
-    filterRuleAriaLabel() {
-      return this.$primevue.config.locale ? this.$primevue.config.locale.filterConstraint : undefined
-    },
-    ptmHeaderFilterClearParams() {
-      return {
-        context: {
-          hidden: this.hasRowFilter(),
-        },
-      }
-    },
-    ptmFilterMenuParams() {
-      return {
-        context: {
-          overlayVisible: this.overlayVisible,
-          active: this.hasFilter(),
-        },
-      }
-    },
-  },
-  beforeUnmount() {
-    if (this.overlayEventListener) {
-      OverlayEventBus.off('overlay-click', this.overlayEventListener)
-      this.overlayEventListener = null
-    }
+  }
 
-    if (this.overlay) {
-      ZIndex.clear(this.overlay)
-      this.onOverlayHide()
-    }
-  },
-  mounted() {
-    if (this.filters && this.filters[this.field]) {
-      const fieldFilters = this.filters[this.field]
+  return false
+}
 
-      if (fieldFilters.operator) {
-        this.defaultMatchMode = fieldFilters.constraints[0].matchMode
-        this.defaultOperator = fieldFilters.operator
-      }
-      else {
-        this.defaultMatchMode = this.filters[this.field].matchMode
-      }
-    }
-  },
-  methods: {
-    getColumnPT(key, params) {
-      const columnMetaData = {
-        props: this.column.props,
-        parent: {
-          instance: this,
-          props: this.$props,
-          state: this.$data,
-        },
-        ...params,
-      }
+function hasRowFilter() {
+  return props.filters[props.field] && !isFilterBlank(props.filters[props.field].value)
+}
 
-      return mergeProps(this.ptm(`column.${key}`, { column: columnMetaData }), this.ptm(`column.${key}`, columnMetaData), this.ptmo(this.getColumnProp(), key, columnMetaData))
-    },
-    getColumnProp() {
-      return this.column.props && this.column.props.pt
-        ? this.column.props.pt
-        : undefined
-    },
-    ptmFilterConstraintOptions(matchMode) {
-      return {
-        context: {
-          highlighted: matchMode && this.isRowMatchModeSelected(matchMode.value),
-        },
-      }
-    },
-    clearFilter() {
-      const _filters = { ...this.filters }
-
-      if (_filters[this.field].operator) {
-        _filters[this.field].constraints.splice(1)
-        _filters[this.field].operator = this.defaultOperator
-        _filters[this.field].constraints[0] = { value: null, matchMode: this.defaultMatchMode }
-      }
-      else {
-        _filters[this.field].value = null
-        _filters[this.field].matchMode = this.defaultMatchMode
-      }
-
-      this.$emit('filter-clear')
-      this.$emit('filter-change', _filters)
-      this.$emit('filter-apply')
-      this.hide()
-    },
-    applyFilter() {
-      this.$emit('apply-click', { field: this.field, constraints: this.filters[this.field] })
-      this.$emit('filter-apply')
-      this.hide()
-    },
-    hasFilter() {
-      if (this.filtersStore) {
-        const fieldFilter = this.filtersStore[this.field]
-
-        if (fieldFilter) {
-          if (fieldFilter.operator)
-            return !this.isFilterBlank(fieldFilter.constraints[0].value)
-          else return !this.isFilterBlank(fieldFilter.value)
-        }
-      }
-
-      return false
-    },
-    hasRowFilter() {
-      return this.filters[this.field] && !this.isFilterBlank(this.filters[this.field].value)
-    },
-    isFilterBlank(filter) {
-      if (filter !== null && filter !== undefined) {
-        if ((typeof filter === 'string' && filter.trim().length == 0) || (filter instanceof Array && filter.length == 0))
-          return true
-        else return false
-      }
-
+function isFilterBlank(filter: any) {
+  if (filter !== null && filter !== undefined) {
+    if ((typeof filter === 'string' && filter.trim().length == 0) || (filter instanceof Array && filter.length == 0))
       return true
-    },
-    toggleMenu(event) {
-      this.overlayVisible = !this.overlayVisible
+    else return false
+  }
 
-      event.preventDefault()
-    },
-    onToggleButtonKeyDown(event) {
-      switch (event.code) {
-        case 'Enter':
-        case 'NumpadEnter':
-        case 'Space':
-          this.toggleMenu(event)
+  return true
+}
 
-          break
+function toggleMenu(event: any) {
+  overlayVisible.value = !overlayVisible.value
 
-        case 'Escape':
-          this.overlayVisible = false
-          break
-      }
-    },
-    onRowMatchModeChange(matchMode) {
-      const _filters = { ...this.filters }
+  event.preventDefault()
+}
 
-      _filters[this.field].matchMode = matchMode
-      this.$emit('matchmode-change', { field: this.field, matchMode })
-      this.$emit('filter-change', _filters)
-      this.$emit('filter-apply')
-      this.hide()
-    },
-    onRowMatchModeKeyDown(event) {
-      const item = event.target
+function onToggleButtonKeyDown(event: any) {
+  switch (event.code) {
+    case 'Enter':
+    case 'NumpadEnter':
+    case 'Space':
+      toggleMenu(event)
 
-      switch (event.code) {
-        case 'ArrowDown': {
-          const nextItem = this.findNextItem(item)
+      break
 
-          if (nextItem) {
-            item.removeAttribute('tabindex')
-            nextItem.tabIndex = '0'
-            nextItem.focus()
-          }
+    case 'Escape':
+      overlayVisible.value = false
+      break
+  }
+}
 
-          event.preventDefault()
-          break
-        }
+function onRowMatchModeChange(matchMode: any) {
+  const _filters = { ...props.filters }
 
-        case 'ArrowUp': {
-          const prevItem = this.findPrevItem(item)
+  _filters[props.field].matchMode = matchMode
+  emit('matchmode-change', { field: props.field, matchMode })
+  emit('filter-change', _filters)
+  emit('filter-apply')
+  hide()
+}
 
-          if (prevItem) {
-            item.removeAttribute('tabindex')
-            prevItem.tabIndex = '0'
-            prevItem.focus()
-          }
+function onRowMatchModeKeyDown(event: any) {
+  const item = event.target
 
-          event.preventDefault()
-          break
-        }
-      }
-    },
-    isRowMatchModeSelected(matchMode) {
-      return this.filters[this.field].matchMode === matchMode
-    },
-    onOperatorChange(value) {
-      const _filters = { ...this.filters }
-
-      _filters[this.field].operator = value
-      this.$emit('filter-change', _filters)
-
-      this.$emit('operator-change', { field: this.field, operator: value })
-
-      if (!this.showApplyButton) {
-        this.$emit('filter-apply')
-      }
-    },
-    onMenuMatchModeChange(value, index) {
-      const _filters = { ...this.filters }
-
-      _filters[this.field].constraints[index].matchMode = value
-      this.$emit('matchmode-change', { field: this.field, matchMode: value, index })
-
-      if (!this.showApplyButton) {
-        this.$emit('filter-apply')
-      }
-    },
-    addConstraint() {
-      const _filters = { ...this.filters }
-      const newConstraint = { value: null, matchMode: this.defaultMatchMode }
-
-      _filters[this.field].constraints.push(newConstraint)
-      this.$emit('constraint-add', { field: this.field, constraint: newConstraint })
-      this.$emit('filter-change', _filters)
-
-      if (!this.showApplyButton) {
-        this.$emit('filter-apply')
-      }
-    },
-    removeConstraint(index) {
-      const _filters = { ...this.filters }
-      const removedConstraint = _filters[this.field].constraints.splice(index, 1)
-
-      this.$emit('constraint-remove', { field: this.field, constraint: removedConstraint })
-      this.$emit('filter-change', _filters)
-
-      if (!this.showApplyButton) {
-        this.$emit('filter-apply')
-      }
-    },
-    filterCallback() {
-      this.$emit('filter-apply')
-    },
-    findNextItem(item) {
-      const nextItem = item.nextElementSibling
+  switch (event.code) {
+    case 'ArrowDown': {
+      const nextItem = findNextItem(item)
 
       if (nextItem) {
-        return getAttribute(nextItem, 'data-pc-section') === 'filterconstraintseparator'
-          ? this.findNextItem(nextItem)
-          : nextItem
+        item.removeAttribute('tabindex')
+        nextItem.tabIndex = '0'
+        nextItem.focus()
       }
-      else {
-        return item.parentElement.firstElementChild
-      }
-    },
-    findPrevItem(item) {
-      const prevItem = item.previousElementSibling
+
+      event.preventDefault()
+      break
+    }
+
+    case 'ArrowUp': {
+      const prevItem = findPrevItem(item)
 
       if (prevItem) {
-        return getAttribute(prevItem, 'data-pc-section') === 'filterconstraintseparator'
-          ? this.findPrevItem(prevItem)
-          : prevItem
-      }
-      else {
-        return item.parentElement.lastElementChild
-      }
-    },
-    hide() {
-      this.overlayVisible = false
-
-      this.showMenuButton && focus(this.$refs.icon.$el)
-    },
-    onContentClick(event) {
-      this.selfClick = true
-
-      OverlayEventBus.emit('overlay-click', {
-        originalEvent: event,
-        target: this.overlay,
-      })
-
-      this.selfClick = false
-    },
-    onContentMouseDown() {
-      this.selfClick = true
-    },
-    onOverlayEnter(el) {
-      if (this.filterMenuStyle) {
-        addStyle(this.overlay, this.filterMenuStyle)
+        item.removeAttribute('tabindex')
+        prevItem.tabIndex = '0'
+        prevItem.focus()
       }
 
-      ZIndex.set('overlay', el, this.$primevue.config.zIndex.overlay)
-      addStyle(el, { position: 'absolute', top: '0' })
-      absolutePosition(this.overlay, this.$refs.icon.$el)
-      this.bindOutsideClickListener()
-      this.bindScrollListener()
-      this.bindResizeListener()
-
-      this.overlayEventListener = (e) => {
-        if (!this.isOutsideClicked(e.target)) {
-          this.selfClick = true
-        }
-      }
-
-      OverlayEventBus.on('overlay-click', this.overlayEventListener)
-    },
-    onOverlayAfterEnter() {
-      this.overlay?.$focustrap?.autoFocus()
-    },
-    onOverlayLeave() {
-      this.onOverlayHide()
-    },
-    onOverlayAfterLeave(el) {
-      ZIndex.clear(el)
-    },
-    onOverlayHide() {
-      this.unbindOutsideClickListener()
-      this.unbindResizeListener()
-      this.unbindScrollListener()
-      this.overlay = null
-      OverlayEventBus.off('overlay-click', this.overlayEventListener)
-      this.overlayEventListener = null
-    },
-    overlayRef(el) {
-      this.overlay = el
-    },
-    isOutsideClicked(target) {
-      return !this.isTargetClicked(target) && this.overlay && !(this.overlay.isSameNode(target) || this.overlay.contains(target))
-    },
-    isTargetClicked(target) {
-      return this.$refs.icon && (this.$refs.icon.$el.isSameNode(target) || this.$refs.icon.$el.contains(target))
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          if (this.overlayVisible && !this.selfClick && this.isOutsideClicked(event.target)) {
-            this.overlayVisible = false
-          }
-
-          this.selfClick = false
-        }
-
-        document.addEventListener('click', this.outsideClickListener, true)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener, true)
-        this.outsideClickListener = null
-        this.selfClick = false
-      }
-    },
-    bindScrollListener() {
-      if (!this.scrollHandler) {
-        this.scrollHandler = new ConnectedOverlayScrollHandler(this.$refs.icon.$el, () => {
-          if (this.overlayVisible) {
-            this.hide()
-          }
-        })
-      }
-
-      this.scrollHandler.bindScrollListener()
-    },
-    unbindScrollListener() {
-      if (this.scrollHandler) {
-        this.scrollHandler.unbindScrollListener()
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.overlayVisible && !isTouchDevice()) {
-            this.hide()
-          }
-        }
-
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-  },
+      event.preventDefault()
+      break
+    }
+  }
 }
+
+function isRowMatchModeSelected(matchMode: any) {
+  return props.filters[props.field].matchMode === matchMode
+}
+
+function onOperatorChange(value: any) {
+  const _filters = { ...props.filters }
+
+  _filters[props.field].operator = value
+  emit('filter-change', _filters)
+
+  emit('operator-change', { field: props.field, operator: value })
+
+  if (!props.showApplyButton) {
+    emit('filter-apply')
+  }
+}
+
+function onMenuMatchModeChange(value: any, index: number) {
+  const _filters = { ...props.filters }
+
+  _filters[props.field].constraints[index].matchMode = value
+  emit('matchmode-change', { field: props.field, matchMode: value, index })
+
+  if (!props.showApplyButton) {
+    emit('filter-apply')
+  }
+}
+
+function addConstraint() {
+  const _filters = { ...props.filters }
+  const newConstraint = { value: null, matchMode: defaultMatchMode.value }
+
+  _filters[props.field].constraints.push(newConstraint)
+  emit('constraint-add', { field: props.field, constraint: newConstraint })
+  emit('filter-change', _filters)
+
+  if (!props.showApplyButton) {
+    emit('filter-apply')
+  }
+}
+
+function removeConstraint(index: number) {
+  const _filters = { ...props.filters }
+  const removedConstraint = _filters[props.field].constraints.splice(index, 1)
+
+  emit('constraint-remove', { field: props.field, constraint: removedConstraint })
+  emit('filter-change', _filters)
+
+  if (!props.showApplyButton) {
+    emit('filter-apply')
+  }
+}
+
+function filterCallback() {
+  emit('filter-apply')
+}
+
+function findNextItem(item: any) {
+  const nextItem = item.nextElementSibling
+
+  if (nextItem) {
+    return getAttribute(nextItem, 'data-pc-section') === 'filterconstraintseparator'
+      ? findNextItem(nextItem)
+      : nextItem
+  }
+  else {
+    return item.parentElement.firstElementChild
+  }
+}
+
+function findPrevItem(item: any) {
+  const prevItem = item.previousElementSibling
+
+  if (prevItem) {
+    return getAttribute(prevItem, 'data-pc-section') === 'filterconstraintseparator'
+      ? findPrevItem(prevItem)
+      : prevItem
+  }
+  else {
+    return item.parentElement.lastElementChild
+  }
+}
+
+function hide() {
+  overlayVisible.value = false
+
+  showMenuButton.value && focus(base.hostInstance.$refs.icon.$el)
+}
+
+function onContentClick(event: any) {
+  selfClick = true
+
+  OverlayEventBus.emit('overlay-click', {
+    originalEvent: event,
+    target: overlay,
+  })
+
+  selfClick = false
+}
+
+function onContentMouseDown() {
+  selfClick = true
+}
+
+function onOverlayEnter(el: any) {
+  if (props.filterMenuStyle) {
+    addStyle(overlay, props.filterMenuStyle)
+  }
+
+  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+  addStyle(el, { position: 'absolute', top: '0' })
+  absolutePosition(overlay, base.hostInstance.$refs.icon.$el)
+  bindOutsideClickListener()
+  bindScrollListener()
+  bindResizeListener()
+
+  overlayEventListener = (e: any) => {
+    if (!isOutsideClicked(e.target)) {
+      selfClick = true
+    }
+  }
+
+  OverlayEventBus.on('overlay-click', overlayEventListener)
+}
+
+function onOverlayAfterEnter() {
+  overlay?.$focustrap?.autoFocus()
+}
+
+function onOverlayLeave() {
+  onOverlayHide()
+}
+
+function onOverlayAfterLeave(el: any) {
+  ZIndex.clear(el)
+}
+
+function onOverlayHide() {
+  unbindOutsideClickListener()
+  unbindResizeListener()
+  unbindScrollListener()
+  overlay = null
+  OverlayEventBus.off('overlay-click', overlayEventListener)
+  overlayEventListener = null
+}
+
+function overlayRef(el: any) {
+  overlay = el
+}
+
+function isOutsideClicked(target: any) {
+  return !isTargetClicked(target) && overlay && !(overlay.isSameNode(target) || overlay.contains(target))
+}
+
+function isTargetClicked(target: any) {
+  return base.hostInstance.$refs.icon && (base.hostInstance.$refs.icon.$el.isSameNode(target) || base.hostInstance.$refs.icon.$el.contains(target))
+}
+
+function bindOutsideClickListener() {
+  if (!outsideClickListener) {
+    outsideClickListener = (event: any) => {
+      if (overlayVisible.value && !selfClick && isOutsideClicked(event.target)) {
+        overlayVisible.value = false
+      }
+
+      selfClick = false
+    }
+
+    document.addEventListener('click', outsideClickListener, true)
+  }
+}
+
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener, true)
+    outsideClickListener = null
+    selfClick = false
+  }
+}
+
+function bindScrollListener() {
+  if (!scrollHandler) {
+    scrollHandler = new ConnectedOverlayScrollHandler(base.hostInstance.$refs.icon.$el, () => {
+      if (overlayVisible.value) {
+        hide()
+      }
+    })
+  }
+
+  scrollHandler.bindScrollListener()
+}
+
+function unbindScrollListener() {
+  if (scrollHandler) {
+    scrollHandler.unbindScrollListener()
+  }
+}
+
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (overlayVisible.value && !isTouchDevice()) {
+        hide()
+      }
+    }
+
+    window.addEventListener('resize', resizeListener)
+  }
+}
+
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
+
+onMounted(() => {
+  if (props.filters && props.filters[props.field]) {
+    const fieldFilters = props.filters[props.field]
+
+    if (fieldFilters.operator) {
+      defaultMatchMode.value = fieldFilters.constraints[0].matchMode
+      defaultOperator.value = fieldFilters.operator
+    }
+    else {
+      defaultMatchMode.value = props.filters[props.field].matchMode
+    }
+  }
+})
+
+onBeforeUnmount(() => {
+  if (overlayEventListener) {
+    OverlayEventBus.off('overlay-click', overlayEventListener)
+    overlayEventListener = null
+  }
+
+  if (overlay) {
+    ZIndex.clear(overlay)
+    onOverlayHide()
+  }
+})
+
+Object.assign(exposed, {
+  overlayVisible,
+  defaultMatchMode,
+  defaultOperator,
+  showMenuButton,
+  overlayId,
+  matchModes,
+  isShowMatchModes,
+  operatorOptions,
+  noFilterLabel,
+  isShowOperator,
+  operator,
+  fieldConstraints,
+  showRemoveIcon,
+  removeRuleButtonLabel,
+  addRuleButtonLabel,
+  isShowAddConstraint,
+  clearButtonLabel,
+  applyButtonLabel,
+  columnFilterButtonAriaLabel,
+  filterOperatorAriaLabel,
+  filterRuleAriaLabel,
+  ptmHeaderFilterClearParams,
+  ptmFilterMenuParams,
+  getColumnPT,
+  getColumnProp,
+  ptmFilterConstraintOptions,
+  clearFilter,
+  applyFilter,
+  hasFilter,
+  hasRowFilter,
+  isFilterBlank,
+  toggleMenu,
+  onToggleButtonKeyDown,
+  onRowMatchModeChange,
+  onRowMatchModeKeyDown,
+  isRowMatchModeSelected,
+  onOperatorChange,
+  onMenuMatchModeChange,
+  addConstraint,
+  removeConstraint,
+  filterCallback,
+  findNextItem,
+  findPrevItem,
+  hide,
+  onContentClick,
+  onContentMouseDown,
+  onOverlayEnter,
+  onOverlayAfterEnter,
+  onOverlayLeave,
+  onOverlayAfterLeave,
+  onOverlayHide,
+  overlayRef,
+  isOutsideClicked,
+  isTargetClicked,
+  bindOutsideClickListener,
+  unbindOutsideClickListener,
+  bindScrollListener,
+  unbindScrollListener,
+  bindResizeListener,
+  unbindResizeListener,
+})
 </script>
 
 <template>
-  <div :class="cx('filter')" v-bind="getColumnPT('filter')">
-    <div v-if="display === 'row'" :class="cx('filterElementContainer')" v-bind="{ ...filterInputProps, ...getColumnPT('filterElementContainer') }">
+  <div :class="base.cx('filter')" v-bind="getColumnPT('filter')">
+    <div v-if="display === 'row'" :class="base.cx('filterElementContainer')" v-bind="{ ...filterInputProps, ...getColumnPT('filterElementContainer') }">
       <component :is="filterElement" :field="field" :filter-model="filters[field]" :filter-callback="filterCallback" />
     </div>
     <Button
@@ -612,14 +740,14 @@ export default {
       aria-haspopup="true"
       :aria-expanded="overlayVisible"
       :aria-controls="overlayVisible ? overlayId : undefined"
-      :class="cx('pcColumnFilterButton')"
+      :class="base.cx('pcColumnFilterButton')"
       :unstyled="unstyled"
       v-bind="{ ...getColumnPT('pcColumnFilterButton', ptmFilterMenuParams), ...filterButtonProps.filter }"
       @click="toggleMenu($event)"
       @keydown="onToggleButtonKeyDown($event)"
     >
       <template #icon="slotProps">
-        <component :is="filterIconTemplate || (hasFilter() ? 'FilterFillIcon' : 'FilterIcon')" :class="slotProps.class" v-bind="getColumnPT('filterMenuIcon')" />
+        <component :is="filterIconTemplate || (hasFilter() ? FilterFillIcon : FilterIcon)" :class="slotProps.class" v-bind="getColumnPT('filterMenuIcon')" />
       </template>
     </Button>
     <Portal>
@@ -631,7 +759,7 @@ export default {
           v-focustrap
           :aria-modal="overlayVisible"
           role="dialog"
-          :class="[cx('filterOverlay'), filterMenuClass]"
+          :class="[base.cx('filterOverlay'), filterMenuClass]"
           v-bind="getColumnPT('filterOverlay')"
           @keydown.escape="hide"
           @click="onContentClick"
@@ -639,11 +767,11 @@ export default {
         >
           <component :is="filterHeaderTemplate" :field="field" :filter-model="filters[field]" :filter-callback="filterCallback" />
           <template v-if="display === 'row'">
-            <ul :class="cx('filterConstraintList')" v-bind="getColumnPT('filterConstraintList')">
+            <ul :class="base.cx('filterConstraintList')" v-bind="getColumnPT('filterConstraintList')">
               <li
                 v-for="(matchMode, i) of matchModes"
                 :key="matchMode.label"
-                :class="cx('filterConstraint', { matchMode })"
+                :class="base.cx('filterConstraint', { matchMode })"
                 :tabindex="i === 0 ? '0' : null"
                 v-bind="getColumnPT('filterConstraint', ptmFilterConstraintOptions(matchMode))"
                 @click="onRowMatchModeChange(matchMode.value)"
@@ -652,19 +780,19 @@ export default {
               >
                 {{ matchMode.label }}
               </li>
-              <li :class="cx('filterConstraintSeparator')" v-bind="getColumnPT('filterConstraintSeparator')" />
-              <li :class="cx('filterConstraint')" v-bind="getColumnPT('filterConstraint')" @click="clearFilter()" @keydown="onRowMatchModeKeyDown($event)" @keydown.enter="onRowClearItemClick()">
+              <li :class="base.cx('filterConstraintSeparator')" v-bind="getColumnPT('filterConstraintSeparator')" />
+              <li :class="base.cx('filterConstraint')" v-bind="getColumnPT('filterConstraint')" @click="clearFilter()" @keydown="onRowMatchModeKeyDown($event)" @keydown.enter="onRowClearItemClick()">
                 {{ noFilterLabel }}
               </li>
             </ul>
           </template>
           <template v-else>
-            <div v-if="isShowOperator" :class="cx('filterOperator')" v-bind="getColumnPT('filterOperator')">
+            <div v-if="isShowOperator" :class="base.cx('filterOperator')" v-bind="getColumnPT('filterOperator')">
               <Select
                 :options="operatorOptions"
                 :model-value="operator"
                 :aria-label="filterOperatorAriaLabel"
-                :class="cx('pcFilterOperatorDropdown')"
+                :class="base.cx('pcFilterOperatorDropdown')"
                 option-label="label"
                 option-value="value"
                 :unstyled="unstyled"
@@ -672,13 +800,13 @@ export default {
                 @update:model-value="onOperatorChange($event)"
               />
             </div>
-            <div :class="cx('filterRuleList')" v-bind="getColumnPT('filterRuleList')">
-              <div v-for="(fieldConstraint, i) of fieldConstraints" :key="i" :class="cx('filterRule')" v-bind="getColumnPT('filterRule')">
+            <div :class="base.cx('filterRuleList')" v-bind="getColumnPT('filterRuleList')">
+              <div v-for="(fieldConstraint, i) of fieldConstraints" :key="i" :class="base.cx('filterRule')" v-bind="getColumnPT('filterRule')">
                 <Select
                   v-if="isShowMatchModes"
                   :options="matchModes"
                   :model-value="fieldConstraint.matchMode"
-                  :class="cx('pcFilterConstraintDropdown')"
+                  :class="base.cx('pcFilterConstraintDropdown')"
                   option-label="label"
                   option-value="value"
                   :aria-label="filterRuleAriaLabel"
@@ -690,7 +818,7 @@ export default {
                 <div v-if="showRemoveIcon" v-bind="getColumnPT('filterRemove')">
                   <Button
                     type="button"
-                    :class="cx('pcFilterRemoveRuleButton')"
+                    :class="base.cx('pcFilterRemoveRuleButton')"
                     :label="removeRuleButtonLabel"
                     :unstyled="unstyled"
                     v-bind="filterButtonProps.popover.removeRule"
@@ -698,7 +826,7 @@ export default {
                     @click="removeConstraint(i)"
                   >
                     <template #icon="iconProps">
-                      <component :is="filterRemoveIconTemplate || 'TrashIcon'" :class="iconProps.class" v-bind="getColumnPT('pcFilterRemoveRuleButton').icon" />
+                      <component :is="filterRemoveIconTemplate || TrashIcon" :class="iconProps.class" v-bind="getColumnPT('pcFilterRemoveRuleButton').icon" />
                     </template>
                   </Button>
                 </div>
@@ -709,22 +837,22 @@ export default {
                 type="button"
                 :label="addRuleButtonLabel"
                 icon-pos="left"
-                :class="cx('pcFilterAddRuleButton')"
+                :class="base.cx('pcFilterAddRuleButton')"
                 :unstyled="unstyled"
                 v-bind="filterButtonProps.popover.addRule"
                 :pt="getColumnPT('pcFilterAddRuleButton')"
                 @click="addConstraint()"
               >
                 <template #icon="iconProps">
-                  <component :is="filterAddIconTemplate || 'PlusIcon'" :class="iconProps.class" v-bind="getColumnPT('pcFilterAddRuleButton').icon" />
+                  <component :is="filterAddIconTemplate || PlusIcon" :class="iconProps.class" v-bind="getColumnPT('pcFilterAddRuleButton').icon" />
                 </template>
               </Button>
             </div>
-            <div :class="cx('filterButtonbar')" v-bind="getColumnPT('filterButtonbar')">
+            <div :class="base.cx('filterButtonbar')" v-bind="getColumnPT('filterButtonbar')">
               <Button
                 v-if="!filterClearTemplate && showClearButton"
                 type="button"
-                :class="cx('pcFilterClearButton')"
+                :class="base.cx('pcFilterClearButton')"
                 :label="clearButtonLabel"
                 :unstyled="unstyled"
                 v-bind="filterButtonProps.popover.clear"
@@ -736,7 +864,7 @@ export default {
                 <Button
                   v-if="!filterApplyTemplate"
                   type="button"
-                  :class="cx('pcFilterApplyButton')"
+                  :class="base.cx('pcFilterApplyButton')"
                   :label="applyButtonLabel"
                   :unstyled="unstyled"
                   v-bind="filterButtonProps.popover.apply"
