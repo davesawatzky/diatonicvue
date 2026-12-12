@@ -2,6 +2,7 @@
 
 Branch `master` — **157 commits**, fast-forward merged to `origin/master` (davesawatzky/diatonicvue) on 2026-12-12. Review baseline: `4543b3484`.
 Overall diff: **4,645 files changed, +346,753 / −329,615**
+Post-merge follow-through (Phase 8, see §10): legacy Options API elimination — 8 more commits, 182 files, +1,058 / −7,924; zero Options API left under `packages/`.
 
 ## 1. Scope delivered
 
@@ -70,7 +71,7 @@ Every conversion batch is paired with a `docs(tasks)` record commit (full gate m
 
 | Remainder | Count | Why |
 |---|---|---|
-| `Base*` hosts (primevue 119, core 3, forms 2, icons 1) | 125 | `extends: BaseComponent` topology requires Options API hosts (plan rule) |
+| ~~`Base*` hosts (primevue 119, core 3, forms 2, icons 1)~~ | ~~125~~ | **Eliminated in Phase 8** (§10): 115 dead hosts deleted (T1), 47 icons migrated to `useBaseIcon` + `BaseIcon.vue` → thin script-setup (T3), 3 core Options bases deleted with exports repointed to their `.d.ts` (T5). The "plan rule" (Options API hosts needed for the `extends:` topology) died with the topology itself. |
 | ~~Deprecated aliases: Chips, Dropdown, OverlayPanel, Sidebar, Calendar, InputSwitch~~ | ~~6~~ | **Removed post-merge** (user-approved cleanup): zero usages verified repo-wide → source folders, build-registry entries, exports, metadata + type references deleted. Suite baseline 436 → 434 (alias spec + its setupFile smoke-marker copy). This table originally listed 5 — InputSwitch was missing from it. |
 | Editor.vue, Toast.vue | 2 | Two-script shape: `<script setup>` + plain `<script lang="ts">` for module-load-time side effects (QuillJS IIFE / Toast service) — intentional |
 | showcase/selectbutton/AccessibilityDoc.vue | 1 | Reverted batch 21: dead `code` object IS published in LLM artifacts → conversion would break neutrality |
@@ -91,3 +92,21 @@ Every conversion batch is paired with a `docs(tasks)` record commit (full gate m
 3. **Core composables + 2 core fixes** — the load-bearing runtime changes; read `useBaseComponent` facade + `exposed` parity.
 4. **Spot-check one batch per shape class** rather than all 47: e.g. batch 20 (pilot, converter origin), batch 36 (service globals), batch 43 (first harness), batch 46 (provide/setup-return, most complex), batch 47 (dead-cluster drop). Full per-batch gate matrices: `tasks/plan.md`.
 5. **Re-run the gates yourself**: §5 commands are the exact gate set; expect the documented baselines.
+
+## 10. Phase 8 — legacy Options API elimination (post-merge follow-through)
+
+Spec: `spec/SPEC-legacy-options-api-elimination.md` (user-approved). 8 commits (`0ef4a79e7` … `a6ddee7a2` + the records commit), 182 files, **+1,058 / −7,924**. Each step lands in a revertable commit; every gate re-run at each step.
+
+| Step | Content | Key commit |
+|---|---|---|
+| T1 | Deleted **115 dead hosts** (113 primevue `Base*.vue` + forms `BaseForm.vue`/`BaseFormField.vue`) — zero importers repo-wide, proven before delete | `23abfad30` |
+| T2 | `useBaseIcon` composable infrastructure (inert — no consumers yet) | `22ab5a3d5` |
+| T3 | Atomic icon migration: 47 icons off `defineOptions({ extends: BaseIcon })` onto `useBaseIcon`; `BaseIcon.vue` → renderless thin `<script setup>` (kept for the `@primevue/icons/baseicon` surface). SSR DOM **byte-identical** (47 icons × 6 variants) | `c0d49f9d0` |
+| T4 | The 2 base parity specs rewritten as **pure-composable tests** (legacy side-by-side mounts dropped); suite baseline 434 → 437 (−1 legacy-only anchor, +4 new contract tests closing the coverage checklist: global⊕self⊕datasets PT resolution · `ptOptions` mergeProps/mergeSections · `$id`/`isUnstyled`/`$style` · style load/unload) | `2bb80acc9` |
+| T5 | **Retired the 3 core Options bases** (`BaseComponent.vue`/`BaseEditableHolder.vue`/`BaseInput.vue` deleted); exports entries repointed to their `.d.ts` (type surface frozen — ~250 `import type` consumers keep resolving); value re-exports stripped from core `index.js` (`BaseComponentStyle` kept); dangling rollup aliases removed | `a6ddee7a2` |
+
+**Checkpoint proof**: 210 `.vue` files under `packages/*/src`, **0** with `extends:` — zero Options API left. Remaining plain `<script>` blocks (Toast `messageIdx`, Editor QuillJS loader) are module-scope helpers beside `<script setup>` (intentional, §7).
+
+**Gate baselines after Phase 8** (vs Phase 7): suite **3F/434P of 437** (the 3 = OrderList + PickList ×2 pre-existing, unchanged; count delta fully explained in `tasks/todo.md`) · repo eslint **0E/305W** (308 → 306 → 305: dead-symbol and legacy-mount warnings died with the removed code, no new warnings) · volt typecheck **186** (unchanged) · core `tsc --noEmit` **0** · `pnpm build` **exit 0** · `pnpm audit --prod --audit-level high` **exit 0**.
+
+**Public-surface deltas** (user-approved): `@primevue/core` no longer value-exports `BaseComponent`/`BaseEditableHolder`/`BaseInput` (type exports unchanged); `@primevue/icons` `BaseIcon` default export survives (thin component). No DOM/props/events/PT/theming/provide-topology changes — all verified by the spec suite.

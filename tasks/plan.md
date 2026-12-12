@@ -208,7 +208,7 @@ Recon facts (2026-12-12, all verified):
 - [x] Zero Options API `.vue` under `packages/*/src` (grep proof) · zero `extends:` base refs · all gates re-run. — 210 `.vue` files, 0 with `extends:`; only provenance comments + the two out-of-scope module-scope `<script>` helper blocks (Toast `messageIdx`, Editor QuillJS loader) remain · eslint 0E/305W (−1 vs 306W: old BaseComponent.vue unused `oldValue` arg dies with the file).
 
 #### M4 — final
-- [ ] T6: Full gate sweep (build · eslint · suite · volt typecheck · core tsc · audit) + update `review-summary.md` + records + push.
+- [x] T6: Full gate sweep (build · eslint · suite · volt typecheck · core tsc · audit) + update `review-summary.md` + records + push. — DONE 2026-12-12. All gates at/above baseline: build 0 · eslint 0E/305W · suite 3F/434P/437 · volt 186 · core tsc 0 · audit 0 (1 low + 3 moderate, below threshold). review-summary.md: header Phase 8 note + §7 Base* row struck as eliminated + new §10 (step table, checkpoint proof, new baselines, public-surface deltas). Pushed to origin/master.
 
 ### Risks and Mitigations
 
