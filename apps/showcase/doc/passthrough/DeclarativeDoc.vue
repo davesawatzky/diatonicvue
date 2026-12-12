@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 <ComponentTag pt:[passthrough_key]:[attribute]="value" />
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 <Panel
     :pt="{
         root: {
@@ -22,9 +21,9 @@ export default {
     }"
 >
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 <Panel
     pt:root:class="border border-solid"
     pt:header:id="headerId"
@@ -33,10 +32,7 @@ export default {
     :pt:header:onClick="onHeaderClick"
 >
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <span id="image_label">Compare Images</span>
 <ImageCompare class="shadow-lg rounded-2xl" aria-labelledby="image-label">
     ...
@@ -13,10 +12,7 @@ export default {
     ...
 </ImageCompare>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

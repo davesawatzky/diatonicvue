@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <ProgressSpinner style="width: 50px; height: 50px" strokeWidth="8" fill="transparent"
     animationDuration=".5s" aria-label="Custom ProgressSpinner" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <ProgressSpinner style="width: 50px; height: 50px" strokeWidth="8" fill="transparent"
@@ -18,7 +17,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <ProgressSpinner style="width: 50px; height: 50px" strokeWidth="8" fill="transparent"
@@ -29,10 +28,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

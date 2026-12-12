@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: '',
-      value2: '',
-      value3: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref('')
+const value2 = ref('')
+const value3 = ref('')
+const code = ref({
+  basic: `
 <FloatLabel>
     <InputText id="value1" v-model="value1" :invalid="!value1" />
     <label for="value1">Username</label>
@@ -22,7 +21,7 @@ export default {
     <label for="value3">Username</label>
 </FloatLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
@@ -55,7 +54,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
@@ -83,10 +82,7 @@ const value2 = ref('');
 const value3 = ref('');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

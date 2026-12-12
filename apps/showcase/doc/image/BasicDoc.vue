@@ -1,29 +1,25 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Image src="/image.jpg" alt="Image" width="250" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" />
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" />
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

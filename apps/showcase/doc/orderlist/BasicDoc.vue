@@ -1,19 +1,17 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const products = ref(null)
+const code = ref({
+  basic: `
 <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
     <template #option="{ option }">
         {{ option.name }}
     </template>
 </OrderList>
 `,
-        options: `
+  options: `
 <template>
     <div class="card sm:flex sm:justify-center">
         <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
@@ -38,7 +36,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card sm:flex sm:justify-center">
         <OrderList v-model="products" dataKey="id" breakpoint="575px" pt:pcListbox:root="w-full sm:w-56">
@@ -60,7 +58,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 /* ProductService */
 {
     id: '1000',
@@ -75,13 +73,11 @@ onMounted(() => {
     rating: 5
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = data))
-  },
-}
+})
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = data)
+})
 </script>
 
 <template>

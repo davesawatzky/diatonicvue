@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Panel header="Header" :pt="panelPT">
     Content
 </Panel>
 `,
-        options: `
+  options: `
 <template>
     <Panel header="Header" :pt="panelPT">
         Content
@@ -34,7 +33,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <Panel header="Header" :pt="panelPT">
         Content
@@ -56,10 +55,7 @@ const panelPt = ref({
 );
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -167,12 +167,48 @@ function extractCodeExamples(content) {
       let braceDepth = 1
       let endIndex = -1
 
-      // Find the matching closing brace for the code object
+      // Find the matching closing brace for the code object, skipping braces
+      // inside template literals and string literals: demo code strings are
+      // sample code and may contain unbalanced braces (e.g. a sample missing a
+      // closing brace), which would otherwise skew the depth count. Escape
+      // handling mirrors extractBetweenBackticks below.
+      let inTemplate = false
+      let inString = null
       for (let i = startIndex; i < scriptContent.length; i++) {
-        if (scriptContent[i] === '{') {
+        const ch = scriptContent[i]
+
+        if (inTemplate) {
+          if (ch === '\\')
+            i++
+          else if (ch === '`')
+            inTemplate = false
+
+          continue
+        }
+
+        if (inString) {
+          if (ch === '\\')
+            i++
+          else if (ch === inString)
+            inString = null
+
+          continue
+        }
+
+        if (ch === '`') {
+          inTemplate = true
+          continue
+        }
+
+        if (ch === '\'' || ch === '"') {
+          inString = ch
+          continue
+        }
+
+        if (ch === '{') {
           braceDepth++
         }
-        else if (scriptContent[i] === '}') {
+        else if (ch === '}') {
           braceDepth--
 
           if (braceDepth === 0) {

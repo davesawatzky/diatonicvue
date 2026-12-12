@@ -1,23 +1,19 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      docs: [
-        {
-          data: getPTOptions('PickList'),
-          key: 'PickList',
-        },
-      ],
-    }
+const products = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('PickList'),
+    key: 'PickList',
   },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = [data, []]))
-  },
-}
+])
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = [data, []])
+})
 </script>
 
 <template>

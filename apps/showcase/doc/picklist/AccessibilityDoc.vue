@@ -1,18 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <span id="lb">Options</span>
 <PickList aria-labelledby="lb" />
 
 <PickList aria-label="City" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

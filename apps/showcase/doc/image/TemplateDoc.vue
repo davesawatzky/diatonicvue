@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Image alt="Image" preview>
     <template #previewicon>
         <i class="pi pi-search"></i>
@@ -16,7 +15,7 @@ export default {
     </template>
 </Image>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Image alt="Image" preview>
@@ -33,7 +32,7 @@ export default {
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Image alt="Image" preview>
@@ -50,10 +49,7 @@ export default {
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

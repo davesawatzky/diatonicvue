@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
  <Button
     type="button"
     label="Messages"
@@ -21,7 +20,7 @@ export default {
     }"
 />
 `,
-        options: `
+  options: `
 <template>
      <Button
         type="button"
@@ -41,7 +40,7 @@ export default {
     />
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <Button
         type="button"
@@ -61,10 +60,7 @@ export default {
     />
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <ImageCompare class="sm:!w-96 shadow-lg rounded-2xl">
     <template #left>
         <img src="~/assets/images/island1.jpg" />
@@ -13,7 +12,7 @@ export default {
     </template>
 </ImageCompare>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <ImageCompare class="sm:!w-96 shadow-lg rounde-2xl">
@@ -27,7 +26,7 @@ export default {
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <ImageCompare class="sm:!w-96 shadow-lg">
@@ -41,10 +40,7 @@ export default {
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

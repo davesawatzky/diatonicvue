@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import { createApp } from "vue";
 import PrimeVue from "primevue/config";
 import { usePassThrough } from "primevue/passthrough";
@@ -28,9 +27,9 @@ const CustomPreset = usePassThrough(
 
 app.use(PrimeVue, { unstyled: true, pt: CustomPreset });
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 const CustomPreset = usePassThrough(
     BasePreset,
     {
@@ -45,9 +44,9 @@ const CustomPreset = usePassThrough(
 // panel.header.class => 'my_panel_header'
 // panel.title.class => Tailwind.panel.title.class
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 const CustomPreset = usePassThrough(
     BasePreset,
     {
@@ -62,9 +61,9 @@ const CustomPreset = usePassThrough(
 // panel.header.class => [Tailwind.panel.header.class, 'my_panel_header']
 // panel.title.class => Tailwind.panel.title.class
 `,
-      },
-      code4: {
-        basic: `
+})
+const code4 = ref({
+  basic: `
 const CustomPreset = usePassThrough(
     BasePreset,
     {
@@ -79,9 +78,9 @@ const CustomPreset = usePassThrough(
 // panel.header.class => [Tailwind.panel.header.class, 'my_panel_header']
 // panel.title.class => undefined
 `,
-      },
-      code5: {
-        basic: `
+})
+const code5 = ref({
+  basic: `
 const CustomPreset = usePassThrough(
     BasePreset,
     {
@@ -96,10 +95,7 @@ const CustomPreset = usePassThrough(
 // panel.header.class => 'my_panel_header'
 // panel.title.class => undefined
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,52 +1,51 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          separator: true,
-        },
-        {
-          label: 'Documents',
-          items: [
-            {
-              label: 'New',
-              icon: 'pi pi-plus',
-              shortcut: '⌘+N',
-            },
-            {
-              label: 'Search',
-              icon: 'pi pi-search',
-              shortcut: '⌘+S',
-            },
-          ],
-        },
-        {
-          label: 'Profile',
-          items: [
-            {
-              label: 'Settings',
-              icon: 'pi pi-cog',
-              shortcut: '⌘+O',
-            },
-            {
-              label: 'Messages',
-              icon: 'pi pi-inbox',
-              badge: 2,
-            },
-            {
-              label: 'Logout',
-              icon: 'pi pi-sign-out',
-              shortcut: '⌘+Q',
-            },
-          ],
-        },
-        {
-          separator: true,
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    separator: true,
+  },
+  {
+    label: 'Documents',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-plus',
+        shortcut: '⌘+N',
+      },
+      {
+        label: 'Search',
+        icon: 'pi pi-search',
+        shortcut: '⌘+S',
+      },
+    ],
+  },
+  {
+    label: 'Profile',
+    items: [
+      {
+        label: 'Settings',
+        icon: 'pi pi-cog',
+        shortcut: '⌘+O',
+      },
+      {
+        label: 'Messages',
+        icon: 'pi pi-inbox',
+        badge: 2,
+      },
+      {
+        label: 'Logout',
+        icon: 'pi pi-sign-out',
+        shortcut: '⌘+Q',
+      },
+    ],
+  },
+  {
+    separator: true,
+  },
+])
+const code = ref({
+  basic: `
 <Menu :model="items" class="w-full md:w-60">
     <template #start>
         <span class="inline-flex items-center gap-1 px-2 py-2">
@@ -79,7 +78,7 @@ export default {
     </template>
 </Menu>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" class="w-full md:w-60">
@@ -174,7 +173,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" class="w-full md:w-60">
@@ -265,10 +264,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

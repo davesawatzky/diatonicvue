@@ -1,16 +1,21 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        { label: 'New', icon: 'pi pi-plus' },
-        { label: 'Search', icon: 'pi pi-search' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    label: 'New',
+    icon: 'pi pi-plus',
+  },
+  {
+    label: 'Search',
+    icon: 'pi pi-search',
+  },
+])
+const code = ref({
+  basic: `
 <Menu :model="items" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" />
@@ -30,7 +35,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" />
@@ -46,10 +51,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
