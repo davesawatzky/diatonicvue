@@ -160,6 +160,19 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     throw new Error('[PrimeVue] useBaseComponent() must be called inside setup().')
 
   const attrs = useAttrs()
+  // Attrs reads go through the PUBLIC INSTANCE PROXY, mirroring the Options
+  // API original's `this.$attrs`: the proxy getter UNCONDITIONALLY registers
+  // `track(instance.attrs, 'get', '')` (runtime-core PublicInstanceProxyHandlers),
+  // which is the dep `updateProps` triggers (`trigger(instance.attrs, 'set',
+  // '')`) when fallthrough attrs change. The `useAttrs()` proxy only tracks
+  // per-key reads, so `Object.entries(attrs)` over an EMPTY attrs snapshot
+  // registered no dep at all — the ptmi attrs merge went stale when a parent
+  // later added a fallthrough attr (ToggleButton spec catch:
+  // `setProps({ style })` never reached the root).
+  // NB: `$params.parent.attrs` keeps the facade read — a converted parent
+  // facade has no track hook (tracked core follow-up), but the data itself is
+  // a live object reference.
+  const $trackedAttrs = (): Record<string, any> => (instance.proxy as any)?.$attrs || attrs || {}
   const parentInstance = inject<any>('$parentInstance', undefined)
   const globalProperties = instance.appContext.config.globalProperties
   const componentName = (instance.type as any).name
@@ -251,7 +264,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
       instance: hostInstance,
       props,
       state: options.state ?? {},
-      attrs,
+      attrs: $trackedAttrs(),
       parent: {
         instance: parent,
         props: parent?.$props,
@@ -272,7 +285,11 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     $: instance,
     $parentInstance: parentInstance,
     $props: props,
-    $attrs: attrs,
+    // Tracked read (see $trackedAttrs) — mirrors the original's `this.$attrs`
+    // (public-proxy getter) so style callbacks reading `instance.$attrs.*`
+    // (Galleria/Paginator patterns) register the same dep. Static capture of
+    // the useAttrs() proxy would hand out a live object but never track.
+    get $attrs() { return $trackedAttrs() },
     $data: options.state ?? {},
     $slots: instance.slots,
     // NB: a getter, not a captured value — `setRef` REPLACES `instance.refs`
@@ -348,7 +365,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
 
   const defaultPT = computed(() => _getPT($primevueConfig.value?.pt, undefined, (value: any) => _getOptionValue(value, $name.value, { ...$params.value }) || resolve(value, { ...$params.value })))
 
-  const $_attrsPT = computed(() => Object.entries(attrs || {})
+  const $_attrsPT = computed(() => Object.entries($trackedAttrs())
     .filter(([key]) => key?.startsWith('pt:'))
     .reduce((result, [key, value]) => {
       const [, ...rest] = key.split(':')
@@ -364,7 +381,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
       return result
     }, {} as Record<string, any>))
 
-  const $_attrsWithoutPT = computed(() => Object.entries(attrs || {})
+  const $_attrsWithoutPT = computed(() => Object.entries($trackedAttrs())
     .filter(([key]) => !key?.startsWith('pt:'))
     .reduce((acc, [key, value]) => {
       acc[key] = value
