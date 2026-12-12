@@ -1,494 +1,700 @@
-<script>
-import { absolutePosition, addStyle, find, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
-import { isEmpty, isNotEmpty } from '@primeuix/utils/object'
+<script setup lang="ts">
+import { absolutePosition, addStyle, find, findSingle, focus as focusUtility, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
+import { isNotEmpty } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps } from '@primevue/core/usebaseeditableholder'
+import { baseInputProps, useBaseInput } from '@primevue/core/usebaseinput'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
 import TimesIcon from '@primevue/icons/times'
 import Chip from 'primevue/chip'
 import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
-import Ripple from 'primevue/ripple'
-import Tree from 'primevue/tree'
-import BaseTreeSelect from './BaseTreeSelect.vue'
+import TSTree from 'primevue/tree'
+import TreeSelectStyle from 'primevue/treeselect/style'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'TreeSelect',
-  components: {
-    TSTree: Tree,
-    Chip,
-    Portal,
-    ChevronDownIcon,
-    TimesIcon,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseTreeSelect,
-  inject: {
-    $pcFluid: { default: null },
-  },
   inheritAttrs: false,
-  emits: [
-    'before-show',
-    'before-hide',
-    'change',
-    'show',
-    'hide',
-    'node-select',
-    'node-unselect',
-    'node-expand',
-    'node-collapse',
-    'filter',
-    'focus',
-    'blur',
-    'update:expandedKeys',
-  ],
-  data() {
-    return {
-      focused: false,
-      overlayVisible: false,
-      d_expandedKeys: this.expandedKeys || {},
+  // NB: the original also registered a `ripple` directive, but the template
+  // never uses `v-ripple` — dead registration, dropped in the conversion.
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  ...baseInputProps,
+  // BaseTreeSelect.vue props (verbatim — <script setup> has no props inheritance)
+  options: Array,
+  scrollHeight: {
+    type: String,
+    default: '20rem',
+  },
+  placeholder: {
+    type: String,
+    default: null,
+  },
+  tabindex: {
+    type: Number,
+    default: null,
+  },
+  selectionMode: {
+    type: String,
+    default: 'single',
+  },
+  selectedItemsLabel: {
+    type: String,
+    default: null,
+  },
+  maxSelectedLabels: {
+    type: Number,
+    default: null,
+  },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
+  },
+  emptyMessage: {
+    type: String,
+    default: null,
+  },
+  display: {
+    type: String,
+    default: 'comma',
+  },
+  metaKeySelection: {
+    type: Boolean,
+    default: false,
+  },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
+  loadingIcon: {
+    type: String,
+    default: undefined,
+  },
+  loadingMode: {
+    type: String,
+    default: 'mask',
+  },
+  showClear: {
+    type: Boolean,
+    default: false,
+  },
+  clearIcon: {
+    type: String,
+    default: undefined,
+  },
+  filter: {
+    type: Boolean,
+    default: false,
+  },
+  filterBy: {
+    type: [String, Function],
+    default: 'label',
+  },
+  filterMode: {
+    type: String,
+    default: 'lenient',
+  },
+  filterPlaceholder: {
+    type: String,
+    default: null,
+  },
+  filterLocale: {
+    type: String,
+    default: undefined,
+  },
+  inputId: {
+    type: String,
+    default: null,
+  },
+  inputClass: {
+    type: [String, Object],
+    default: null,
+  },
+  inputStyle: {
+    type: Object,
+    default: null,
+  },
+  inputProps: {
+    type: null,
+    default: null,
+  },
+  panelClass: {
+    type: [String, Object],
+    default: null,
+  },
+  panelProps: {
+    type: null,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+  expandedKeys: {
+    type: null,
+    default: null,
+  },
+})
+
+// BaseEditableHolder declares ['update:modelValue', 'value-change']; the
+// original merged them with TreeSelect's own emits.
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'before-show',
+  'before-hide',
+  'change',
+  'show',
+  'hide',
+  'node-select',
+  'node-unselect',
+  'node-expand',
+  'node-collapse',
+  'filter',
+  'focus',
+  'blur',
+  'update:expandedKeys',
+])
+
+// Mirrors the original's `data()` state.
+const focused = ref(false)
+const overlayVisible = ref(false)
+const d_expandedKeys = ref<any>(props.expandedKeys || {})
+
+// The original's instance-level (non-reactive) custom options — per-instance
+// closure state (Options API `ctx` storage, initialized on first write).
+let outsideClickListener: any = null
+let resizeListener: any = null
+let scrollHandler: any = null
+let overlay: any = null
+let selfChange = false
+let selfClick = false
+
+// Template refs (originally `this.$refs.*`). NB: `clearIcon` is a template-only
+// ref (never read by the original script) and the expression `clearIcon`
+// resolves to the PROP (Select.vue precedent) — it falls back to `instance.refs`
+// like before.
+const focusInput = ref<any>(null)
+const tree = ref<any>(null)
+const container = ref<HTMLElement | null>(null)
+const firstHiddenFocusableElementOnOverlay = ref<any>(null)
+const lastHiddenFocusableElementOnOverlay = ref<any>(null)
+
+// Style callbacks read $invalid/$variant/$filled/$fluid/hasFluid/label/emptyValue
+// AND focused/overlayVisible through the facade (TreeSelectStyle reads
+// `instance.focused`, not `$params.state.focused`); the exposed object is
+// filled AFTER the definitions (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseInput(props, {
+  style: TreeSelectStyle,
+  exposed: styleExposed,
+  state: reactive({ focused, overlayVisible, d_expandedKeys }),
+})
+
+// Provide $pcTreeSelect and $parentInstance (mirroring BaseTreeSelect's provide topology)
+provide('$pcTreeSelect', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const { d_value, $filled, writeValue, $id } = base
+
+const nodeMap = computed(() => {
+  const nodeMap: Record<string, any> = {}
+
+  props.options?.forEach(node => fillNodeMap(node, nodeMap))
+
+  return nodeMap
+})
+
+const selectedNodes = computed(() => {
+  const selectedNodes: any[] = []
+
+  if (d_value.value && props.options && props.options.length > 0) {
+    Object.keys(d_value.value).forEach((key) => {
+      const node = nodeMap.value[key]
+
+      if (isSelected(node, d_value.value)) {
+        selectedNodes.push(node)
+      }
+    })
+  }
+
+  return selectedNodes
+})
+
+const label = computed(() => {
+  const value = selectedNodes.value
+  let label: any
+
+  if (value.length) {
+    if (isNotEmpty(props.maxSelectedLabels) && value.length > props.maxSelectedLabels) {
+      label = getSelectedItemsLabel()
     }
-  },
-  computed: {
-    nodeMap() {
-      const nodeMap = {}
-
-      this.options?.forEach(node => this.fillNodeMap(node, nodeMap))
-
-      return nodeMap
-    },
-    selectedNodes() {
-      const selectedNodes = []
-
-      if (this.d_value && this.options && this.options.length > 0) {
-        Object.keys(this.d_value).forEach((key) => {
-          const node = this.nodeMap[key]
-
-          if (this.isSelected(node, this.d_value)) {
-            selectedNodes.push(node)
-          }
-        })
-      }
-
-      return selectedNodes
-    },
-    label() {
-      const value = this.selectedNodes
-      let label
-
-      if (value.length) {
-        if (isNotEmpty(this.maxSelectedLabels) && value.length > this.maxSelectedLabels) {
-          label = this.getSelectedItemsLabel()
-        }
-        else {
-          label = value.map(node => node.label).join(', ')
-        }
-      }
-      else {
-        label = this.placeholder
-      }
-
-      return label
-    },
-    chipSelectedItems() {
-      return isNotEmpty(this.maxSelectedLabels) && this.d_value && Object.keys(this.d_value).length > this.maxSelectedLabels
-    },
-    emptyMessageText() {
-      return this.emptyMessage || this.$primevue.config.locale.emptyMessage
-    },
-    emptyValue() {
-      return !this.$filled
-    },
-    emptyOptions() {
-      return !this.options || this.options.length === 0
-    },
-    listId() {
-      return `${this.$id}_list`
-    },
-    hasFluid() {
-      return isEmpty(this.fluid)
-        ? !!this.$pcFluid
-        : this.fluid
-    },
-    isClearIconVisible() {
-      return this.showClear && this.d_value != null && isNotEmpty(this.options) && !this.disabled && !this.loading
-    },
-  },
-  watch: {
-    modelValue: {
-      handler() {
-        if (!this.selfChange) {
-          this.updateTreeState()
-        }
-
-        this.selfChange = false
-      },
-      immediate: true,
-    },
-    options() {
-      this.updateTreeState()
-    },
-    expandedKeys(value) {
-      this.d_expandedKeys = value
-    },
-  },
-  outsideClickListener: null,
-  resizeListener: null,
-  scrollHandler: null,
-  overlay: null,
-  selfChange: false,
-  selfClick: false,
-  beforeUnmount() {
-    this.unbindOutsideClickListener()
-    this.unbindResizeListener()
-
-    if (this.scrollHandler) {
-      this.scrollHandler.destroy()
-      this.scrollHandler = null
+    else {
+      label = value.map(node => node.label).join(', ')
     }
+  }
+  else {
+    label = props.placeholder
+  }
 
-    if (this.overlay) {
-      ZIndex.clear(this.overlay)
-      this.overlay = null
-    }
-  },
-  mounted() {
-    this.updateTreeState()
-  },
-  methods: {
-    show() {
-      this.$emit('before-show')
-      this.overlayVisible = true
-    },
-    hide() {
-      this.$emit('before-hide')
-      this.overlayVisible = false
-      this.$refs.focusInput.focus()
-    },
-    onFocus(event) {
-      this.focused = true
-      this.$emit('focus', event)
-    },
-    onBlur(event) {
-      this.focused = false
-      this.$emit('blur', event)
-      this.formField.onBlur?.()
-    },
-    onClick(event) {
-      if (this.disabled) {
-        return
-      }
+  return label
+})
 
-      if (
-        event.target.tagName === 'INPUT'
-        || event.target.getAttribute('data-pc-section') === 'clearicon'
-        || event.target.closest('[data-pc-section="clearicon"]')
-      ) {
-        return
-      }
+const chipSelectedItems = computed(() => isNotEmpty(props.maxSelectedLabels) && d_value.value && Object.keys(d_value.value).length > props.maxSelectedLabels)
 
-      if (!this.overlay || !this.overlay.contains(event.target)) {
-        if (this.overlayVisible)
-          this.hide()
-        else this.show()
+const emptyMessageText = computed(() => props.emptyMessage || base.hostInstance.$primevue.config.locale.emptyMessage)
 
-        focus(this.$refs.focusInput)
-      }
-    },
-    onClearClick() {
-      this.onSelectionChange(null)
-    },
-    onSelectionChange(keys) {
-      this.selfChange = true
-      this.writeValue(keys)
-      this.$emit('change', keys)
-    },
-    onNodeSelect(node) {
-      this.$emit('node-select', node)
+const emptyValue = computed(() => !$filled.value)
 
-      if (this.selectionMode === 'single') {
-        this.hide()
-      }
-    },
-    onNodeUnselect(node) {
-      this.$emit('node-unselect', node)
-    },
-    onNodeToggle(keys) {
-      this.d_expandedKeys = keys
+const emptyOptions = computed(() => !props.options || props.options.length === 0)
 
-      this.$emit('update:expandedKeys', this.d_expandedKeys)
-    },
-    getSelectedItemsLabel() {
-      const pattern = /\{(.*?)\}/
-      const selectedItemsLabel = this.selectedItemsLabel || this.$primevue.config.locale.selectionMessage
+const listId = computed(() => `${$id.value}_list`)
 
-      if (pattern.test(selectedItemsLabel)) {
-        return selectedItemsLabel.replace(selectedItemsLabel.match(pattern)[0], `${Object.keys(this.d_value).length}`)
-      }
+// NB: the original's own `hasFluid` computed (overriding BaseInput's
+// deprecated one: `isEmpty(fluid) ? !!$pcFluid : fluid`) is equivalent to
+// the composable's `$fluid` (`fluid ?? !!$pcFluid`) for the boolean prop
+// domain, so it is re-surfaced as an alias of `base.hasFluid` — the vm
+// surface (Options API computeds are public) must keep it.
+const hasFluid = base.hasFluid
 
-      return selectedItemsLabel
-    },
-    onFirstHiddenFocus(event) {
-      const focusableEl = event.relatedTarget === this.$refs.focusInput
-        ? getFirstFocusableElement(this.overlay, ':not([data-p-hidden-focusable="true"])')
-        : this.$refs.focusInput
+const isClearIconVisible = computed(() => props.showClear && d_value.value != null && isNotEmpty(props.options) && !props.disabled && !props.loading)
 
-      focus(focusableEl)
-    },
-    onLastHiddenFocus(event) {
-      const focusableEl = event.relatedTarget === this.$refs.focusInput
-        ? getLastFocusableElement(this.overlay, ':not([data-p-hidden-focusable="true"])')
-        : this.$refs.focusInput
+Object.assign(styleExposed, {
+  $filled: base.$filled,
+  $invalid: base.$invalid,
+  $variant: base.$variant,
+  $fluid: base.$fluid,
+  hasFluid,
+  label,
+  emptyValue,
+  // NB: TreeSelectStyle's root reads `instance.focused`/`instance.overlayVisible`
+  // (unlike SelectStyle, which reads `$params.state.focused`). The public-proxy
+  // fallback cannot serve script-setup bindings (`hasSetupBinding` excludes
+  // `__isScriptSetup`), so they must ride the `exposed` channel. Refs are
+  // unwrapped by the facade trap — reactivity preserved.
+  focused,
+  overlayVisible,
+})
 
-      focus(focusableEl)
-    },
-    onKeyDown(event) {
-      switch (event.code) {
-        case 'ArrowDown':
-          this.onArrowDownKey(event)
-          break
+// Watchers (mirroring the Options API `watch` option; modelValue is immediate)
+watch(() => props.modelValue, () => {
+  if (!selfChange) {
+    updateTreeState()
+  }
 
-        case 'Space':
-        case 'Enter':
-        case 'NumpadEnter':
-          this.onEnterKey(event)
-          break
+  selfChange = false
+}, { immediate: true })
 
-        case 'Escape':
-          this.onEscapeKey(event)
-          break
+watch(() => props.options, () => {
+  updateTreeState()
+})
 
-        case 'Tab':
-          this.onTabKey(event)
-          break
+watch(() => props.expandedKeys, (value) => {
+  d_expandedKeys.value = value
+})
 
-        default:
-          break
-      }
-    },
-    onArrowDownKey(event) {
-      if (this.overlayVisible)
-        return
+onMounted(() => {
+  updateTreeState()
+})
 
-      this.show()
+onBeforeUnmount(() => {
+  unbindOutsideClickListener()
+  unbindResizeListener()
 
-      this.$nextTick(() => {
-        const treeNodeEl = find(this.$refs.tree.$el, '[data-pc-section="treeitem"]')
-        const focusedElement = [...treeNodeEl].find(item => item.getAttribute('tabindex') === '0')
+  if (scrollHandler) {
+    scrollHandler.destroy()
+    scrollHandler = null
+  }
 
-        focus(focusedElement)
-      })
+  if (overlay) {
+    ZIndex.clear(overlay)
+    overlay = null
+  }
+})
+
+function show() {
+  emit('before-show')
+  overlayVisible.value = true
+}
+
+function hide() {
+  emit('before-hide')
+  overlayVisible.value = false
+  focusInput.value.focus()
+}
+
+function onFocus(event: any) {
+  focused.value = true
+  emit('focus', event)
+}
+
+function onBlur(event: any) {
+  focused.value = false
+  emit('blur', event)
+  base.formField.value.onBlur?.()
+}
+
+function onClick(event: any) {
+  if (props.disabled) {
+    return
+  }
+
+  if (
+    event.target.tagName === 'INPUT'
+    || event.target.getAttribute('data-pc-section') === 'clearicon'
+    || event.target.closest('[data-pc-section="clearicon"]')
+  ) {
+    return
+  }
+
+  if (!overlay || !overlay.contains(event.target)) {
+    if (overlayVisible.value)
+      hide()
+    else show()
+
+    focusUtility(focusInput.value)
+  }
+}
+
+function onClearClick() {
+  onSelectionChange(null)
+}
+
+function onSelectionChange(keys: any) {
+  selfChange = true
+  writeValue(keys)
+  emit('change', keys)
+}
+
+function onNodeSelect(node: any) {
+  emit('node-select', node)
+
+  if (props.selectionMode === 'single') {
+    hide()
+  }
+}
+
+function onNodeUnselect(node: any) {
+  emit('node-unselect', node)
+}
+
+function onNodeToggle(keys: any) {
+  d_expandedKeys.value = keys
+
+  emit('update:expandedKeys', d_expandedKeys.value)
+}
+
+function getSelectedItemsLabel() {
+  const pattern = /\{(.*?)\}/
+  const selectedItemsLabel = props.selectedItemsLabel || base.hostInstance.$primevue.config.locale.selectionMessage
+
+  if (pattern.test(selectedItemsLabel)) {
+    return selectedItemsLabel.replace(selectedItemsLabel.match(pattern)[0], `${Object.keys(d_value.value).length}`)
+  }
+
+  return selectedItemsLabel
+}
+
+function onFirstHiddenFocus(event: any) {
+  const focusableEl = event.relatedTarget === focusInput.value
+    ? getFirstFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    : focusInput.value
+
+  focusUtility(focusableEl)
+}
+
+function onLastHiddenFocus(event: any) {
+  const focusableEl = event.relatedTarget === focusInput.value
+    ? getLastFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    : focusInput.value
+
+  focusUtility(focusableEl)
+}
+
+function onKeyDown(event: any) {
+  switch (event.code) {
+    case 'ArrowDown':
+      onArrowDownKey(event)
+      break
+
+    case 'Space':
+    case 'Enter':
+    case 'NumpadEnter':
+      onEnterKey(event)
+      break
+
+    case 'Escape':
+      onEscapeKey(event)
+      break
+
+    case 'Tab':
+      onTabKey(event)
+      break
+
+    default:
+      break
+  }
+}
+
+function onArrowDownKey(event: any) {
+  if (overlayVisible.value)
+    return
+
+  show()
+
+  nextTick(() => {
+    const treeNodeEl = find(tree.value.$el, '[data-pc-section="treeitem"]')
+    const focusedElement = [...treeNodeEl].find(item => item.getAttribute('tabindex') === '0')
+
+    focusUtility(focusedElement)
+  })
+
+  event.preventDefault()
+}
+
+function onEnterKey(event: any) {
+  if (overlayVisible.value) {
+    hide()
+  }
+  else {
+    onArrowDownKey(event)
+  }
+
+  event.preventDefault()
+}
+
+function onEscapeKey(event: any) {
+  if (overlayVisible.value) {
+    hide()
+    event.preventDefault()
+  }
+}
+
+function onTabKey(event: any, pressedInInputText = false) {
+  if (!pressedInInputText) {
+    if (overlayVisible.value && hasFocusableElements()) {
+      focusUtility(firstHiddenFocusableElementOnOverlay.value)
 
       event.preventDefault()
-    },
-    onEnterKey(event) {
-      if (this.overlayVisible) {
-        this.hide()
-      }
-      else {
-        this.onArrowDownKey(event)
+    }
+  }
+}
+
+function hasFocusableElements() {
+  return getFocusableElements(overlay, ':not([data-p-hidden-focusable="true"])').length > 0
+}
+
+function onOverlayEnter(el: any) {
+  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+
+  addStyle(el, { position: 'absolute', top: '0' })
+  alignOverlay()
+  focus()
+
+  // Issue: #7508
+  base.$attrSelector && el.setAttribute(base.$attrSelector, '')
+}
+
+function onOverlayAfterEnter() {
+  bindOutsideClickListener()
+  bindScrollListener()
+  bindResizeListener()
+  scrollValueInView()
+  emit('show')
+}
+
+function onOverlayLeave() {
+  unbindOutsideClickListener()
+  unbindScrollListener()
+  unbindResizeListener()
+  emit('hide')
+  overlay = null
+}
+
+function onOverlayAfterLeave(el: any) {
+  ZIndex.clear(el)
+}
+
+// NB: the imported DOM `focus` utility is aliased to `focusUtility` — the
+// original's `focus()` METHOD keeps its name (onOverlayEnter calls it); the
+// two lived in different namespaces (module vs `this`) in the Options API.
+function focus() {
+  const focusableElements = getFocusableElements(overlay)
+
+  if (focusableElements && focusableElements.length > 0) {
+    focusableElements[0].focus()
+  }
+}
+
+function alignOverlay() {
+  if (props.appendTo === 'self') {
+    relativePosition(overlay, base.hostInstance.$el)
+  }
+  else {
+    overlay.style.minWidth = `${getOuterWidth(base.hostInstance.$el)}px`
+    absolutePosition(overlay, base.hostInstance.$el)
+  }
+}
+
+function bindOutsideClickListener() {
+  if (!outsideClickListener) {
+    outsideClickListener = (event: any) => {
+      if (overlayVisible.value && !selfClick && isOutsideClicked(event)) {
+        hide()
       }
 
-      event.preventDefault()
-    },
-    onEscapeKey(event) {
-      if (this.overlayVisible) {
-        this.hide()
-        event.preventDefault()
-      }
-    },
-    onTabKey(event, pressedInInputText = false) {
-      if (!pressedInInputText) {
-        if (this.overlayVisible && this.hasFocusableElements()) {
-          focus(this.$refs.firstHiddenFocusableElementOnOverlay)
+      selfClick = false
+    }
 
-          event.preventDefault()
-        }
-      }
-    },
-    hasFocusableElements() {
-      return getFocusableElements(this.overlay, ':not([data-p-hidden-focusable="true"])').length > 0
-    },
-    onOverlayEnter(el) {
-      ZIndex.set('overlay', el, this.$primevue.config.zIndex.overlay)
+    document.addEventListener('click', outsideClickListener, true)
+  }
+}
 
-      addStyle(el, { position: 'absolute', top: '0' })
-      this.alignOverlay()
-      this.focus()
+function unbindOutsideClickListener() {
+  if (outsideClickListener) {
+    document.removeEventListener('click', outsideClickListener, true)
+    outsideClickListener = null
+  }
+}
 
-      // Issue: #7508
-      this.$attrSelector && el.setAttribute(this.$attrSelector, '')
-    },
-    onOverlayAfterEnter() {
-      this.bindOutsideClickListener()
-      this.bindScrollListener()
-      this.bindResizeListener()
-      this.scrollValueInView()
-      this.$emit('show')
-    },
-    onOverlayLeave() {
-      this.unbindOutsideClickListener()
-      this.unbindScrollListener()
-      this.unbindResizeListener()
-      this.$emit('hide')
-      this.overlay = null
-    },
-    onOverlayAfterLeave(el) {
-      ZIndex.clear(el)
-    },
-    focus() {
-      const focusableElements = getFocusableElements(this.overlay)
+function bindScrollListener() {
+  if (!scrollHandler) {
+    scrollHandler = new ConnectedOverlayScrollHandler(container.value, () => {
+      if (overlayVisible.value) {
+        hide()
+      }
+    })
+  }
 
-      if (focusableElements && focusableElements.length > 0) {
-        focusableElements[0].focus()
-      }
-    },
-    alignOverlay() {
-      if (this.appendTo === 'self') {
-        relativePosition(this.overlay, this.$el)
-      }
-      else {
-        this.overlay.style.minWidth = `${getOuterWidth(this.$el)}px`
-        absolutePosition(this.overlay, this.$el)
-      }
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          if (this.overlayVisible && !this.selfClick && this.isOutsideClicked(event)) {
-            this.hide()
-          }
+  scrollHandler.bindScrollListener()
+}
 
-          this.selfClick = false
-        }
+function unbindScrollListener() {
+  if (scrollHandler) {
+    scrollHandler.unbindScrollListener()
+  }
+}
 
-        document.addEventListener('click', this.outsideClickListener, true)
+function bindResizeListener() {
+  if (!resizeListener) {
+    resizeListener = () => {
+      if (overlayVisible.value && !isTouchDevice()) {
+        hide()
       }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener, true)
-        this.outsideClickListener = null
-      }
-    },
-    bindScrollListener() {
-      if (!this.scrollHandler) {
-        this.scrollHandler = new ConnectedOverlayScrollHandler(this.$refs.container, () => {
-          if (this.overlayVisible) {
-            this.hide()
-          }
-        })
-      }
+    }
 
-      this.scrollHandler.bindScrollListener()
-    },
-    unbindScrollListener() {
-      if (this.scrollHandler) {
-        this.scrollHandler.unbindScrollListener()
-      }
-    },
-    bindResizeListener() {
-      if (!this.resizeListener) {
-        this.resizeListener = () => {
-          if (this.overlayVisible && !isTouchDevice()) {
-            this.hide()
-          }
-        }
+    window.addEventListener('resize', resizeListener)
+  }
+}
 
-        window.addEventListener('resize', this.resizeListener)
-      }
-    },
-    unbindResizeListener() {
-      if (this.resizeListener) {
-        window.removeEventListener('resize', this.resizeListener)
-        this.resizeListener = null
-      }
-    },
-    isOutsideClicked(event) {
-      return !(this.$el.isSameNode(event.target) || this.$el.contains(event.target) || (this.overlay && this.overlay.contains(event.target)))
-    },
-    overlayRef(el) {
-      this.overlay = el
-    },
-    onOverlayClick(event) {
-      OverlayEventBus.emit('overlay-click', {
-        originalEvent: event,
-        target: this.$el,
-      })
+function unbindResizeListener() {
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener)
+    resizeListener = null
+  }
+}
 
-      this.selfClick = true
-    },
-    onOverlayKeydown(event) {
-      if (event.code === 'Escape')
-        this.hide()
-    },
-    fillNodeMap(node, nodeMap) {
-      nodeMap[node.key] = node
+function isOutsideClicked(event: any) {
+  return !(base.hostInstance.$el.isSameNode(event.target) || base.hostInstance.$el.contains(event.target) || (overlay && overlay.contains(event.target)))
+}
 
-      if (node.children && node.children.length > 0) {
-        node.children.forEach(children => this.fillNodeMap(children, nodeMap))
-      }
-    },
-    isSelected(node, keys) {
-      return this.selectionMode === 'checkbox'
-        ? keys[node?.key] && keys[node?.key].checked
-        : keys[node?.key]
-    },
-    updateTreeState() {
-      const keys = { ...this.d_value }
+function overlayRef(el: any) {
+  overlay = el
+}
 
-      if (keys && this.options && this.options.length > 0) {
-        this.updateTreeBranchState(null, null, keys)
-      }
-    },
-    updateTreeBranchState(node, path, keys) {
-      if (node) {
-        if (this.isSelected(node, keys)) {
-          this.expandPath(path)
-          delete keys[node.key]
-        }
+function onOverlayClick(event: any) {
+  OverlayEventBus.emit('overlay-click', {
+    originalEvent: event,
+    target: base.hostInstance.$el,
+  })
 
-        if (Object.keys(keys).length && node.children) {
-          for (const childNode of node.children) {
-            path.push(node.key)
-            this.updateTreeBranchState(childNode, path, keys)
-          }
-        }
-      }
-      else {
-        for (const childNode of this.options) {
-          this.updateTreeBranchState(childNode, [], keys)
-        }
-      }
-    },
-    expandPath(path) {
-      if (path.length > 0) {
-        for (const key of path) {
-          this.d_expandedKeys[key] = true
-        }
+  selfClick = true
+}
 
-        this.d_expandedKeys = { ...this.d_expandedKeys }
-        this.$emit('update:expandedKeys', this.d_expandedKeys)
-      }
-    },
-    scrollValueInView() {
-      if (this.overlay) {
-        const selectedItem = findSingle(this.overlay, '[data-p-selected="true"]')
+function onOverlayKeydown(event: any) {
+  if (event.code === 'Escape')
+    hide()
+}
 
-        if (selectedItem) {
-          selectedItem.scrollIntoView({ block: 'nearest', inline: 'start' })
-        }
+function fillNodeMap(node: any, nodeMap: Record<string, any>) {
+  nodeMap[node.key] = node
+
+  if (node.children && node.children.length > 0) {
+    node.children.forEach(children => fillNodeMap(children, nodeMap))
+  }
+}
+
+function isSelected(node: any, keys: any) {
+  return props.selectionMode === 'checkbox'
+    ? keys[node?.key] && keys[node?.key].checked
+    : keys[node?.key]
+}
+
+function updateTreeState() {
+  const keys = { ...d_value.value }
+
+  if (keys && props.options && props.options.length > 0) {
+    updateTreeBranchState(null, null, keys)
+  }
+}
+
+function updateTreeBranchState(node: any, path: any, keys: any) {
+  if (node) {
+    if (isSelected(node, keys)) {
+      expandPath(path)
+      delete keys[node.key]
+    }
+
+    if (Object.keys(keys).length && node.children) {
+      for (const childNode of node.children) {
+        path.push(node.key)
+        updateTreeBranchState(childNode, path, keys)
       }
-    },
-  },
+    }
+  }
+  else {
+    for (const childNode of props.options) {
+      updateTreeBranchState(childNode, [], keys)
+    }
+  }
+}
+
+function expandPath(path: any) {
+  if (path.length > 0) {
+    for (const key of path) {
+      d_expandedKeys.value[key] = true
+    }
+
+    d_expandedKeys.value = { ...d_expandedKeys.value }
+    emit('update:expandedKeys', d_expandedKeys.value)
+  }
+}
+
+function scrollValueInView() {
+  if (overlay) {
+    const selectedItem = findSingle(overlay, '[data-p-selected="true"]')
+
+    if (selectedItem) {
+      selectedItem.scrollIntoView({ block: 'nearest', inline: 'start' })
+    }
+  }
 }
 </script>
 
 <template>
-  <div ref="container" :class="cx('root')" :style="sx('root')" v-bind="ptmi('root')" @click="onClick">
-    <div class="p-hidden-accessible" v-bind="ptm('hiddenInputContainer')" :data-p-hidden-accessible="true">
+  <div ref="container" :class="base.cx('root')" :style="base.sx('root')" v-bind="base.ptmi('root')" @click="onClick">
+    <div class="p-hidden-accessible" v-bind="base.ptm('hiddenInputContainer')" :data-p-hidden-accessible="true">
       <input
         :id="inputId"
         ref="focusInput"
@@ -504,14 +710,14 @@ export default {
         aria-haspopup="tree"
         :aria-expanded="overlayVisible"
         :aria-controls="overlayVisible ? listId : undefined"
-        v-bind="{ ...inputProps, ...ptm('hiddenInput') }"
+        v-bind="{ ...inputProps, ...base.ptm('hiddenInput') }"
         @focus="onFocus($event)"
         @blur="onBlur($event)"
         @keydown="onKeyDown($event)"
       >
     </div>
-    <div :class="cx('labelContainer')" v-bind="ptm('labelContainer')">
-      <div :class="cx('label')" v-bind="ptm('label')">
+    <div :class="base.cx('labelContainer')" v-bind="base.ptm('labelContainer')">
+      <div :class="base.cx('label')" v-bind="base.ptm('label')">
         <slot name="value" :value="selectedNodes" :placeholder="placeholder">
           <template v-if="display === 'comma'">
             {{ label || 'empty' }}
@@ -521,8 +727,8 @@ export default {
               <span>{{ label }}</span>
             </template>
             <template v-else>
-              <div v-for="node of selectedNodes" :key="node.key" :class="cx('chipItem')" v-bind="ptm('chipItem')">
-                <Chip :class="cx('pcChip')" :label="node.label" :unstyled="unstyled" :pt="ptm('pcChip')" />
+              <div v-for="node of selectedNodes" :key="node.key" :class="base.cx('chipItem')" v-bind="base.ptm('chipItem')">
+                <Chip :class="base.cx('pcChip')" :label="node.label" :unstyled="unstyled" :pt="base.ptm('pcChip')" />
               </div>
               <template v-if="emptyValue">
                 {{ placeholder || 'empty' }}
@@ -532,31 +738,32 @@ export default {
         </slot>
       </div>
     </div>
-    <slot v-if="isClearIconVisible" name="clearicon" :class="cx('clearIcon')" :clear-callback="onClearClick">
-      <component :is="clearIcon ? 'i' : 'TimesIcon'" ref="clearIcon" :class="[cx('clearIcon'), clearIcon]" v-bind="ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
+    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick">
+      <!-- eslint-disable-next-line vue/no-unused-refs -- $refs topology kept verbatim from the Options API original (dead but public plumbing) -->
+      <component :is="clearIcon ? 'i' : TimesIcon" ref="clearIcon" :class="[base.cx('clearIcon'), clearIcon]" v-bind="base.ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
     </slot>
-    <div :class="cx('dropdown')" role="button" aria-haspopup="tree" :aria-expanded="overlayVisible" v-bind="ptm('dropdown')">
+    <div :class="base.cx('dropdown')" role="button" aria-haspopup="tree" :aria-expanded="overlayVisible" v-bind="base.ptm('dropdown')">
       <!-- TODO: triggericon is deprecated since v4.0 -->
-      <slot :name="$slots.dropdownicon ? 'dropdownicon' : 'triggericon'" :class="cx('dropdownIcon')">
+      <slot :name="$slots.dropdownicon ? 'dropdownicon' : 'triggericon'" :class="base.cx('dropdownIcon')">
         <!-- eslint-disable-next-line vue/require-component-is -- static `is` compiles to resolveDynamicComponent (verified); a literal `:is` is rewritten back by vue/no-useless-v-bind; revisit in phase 3 -->
-        <component is="ChevronDownIcon" :class="cx('dropdownIcon')" v-bind="ptm('dropdownIcon')" />
+        <component :is="ChevronDownIcon" :class="base.cx('dropdownIcon')" v-bind="base.ptm('dropdownIcon')" />
       </slot>
     </div>
     <Portal :append-to="appendTo">
-      <transition name="p-anchored-overlay" v-bind="ptm('transition')" @enter="onOverlayEnter" @after-enter="onOverlayAfterEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
-        <div v-if="overlayVisible" :ref="overlayRef" :class="[cx('panel'), panelClass]" v-bind="{ ...panelProps, ...ptm('panel') }" @click="onOverlayClick" @keydown="onOverlayKeydown">
+      <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onOverlayEnter" @after-enter="onOverlayAfterEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
+        <div v-if="overlayVisible" :ref="overlayRef" :class="[base.cx('panel'), panelClass]" v-bind="{ ...panelProps, ...base.ptm('panel') }" @click="onOverlayClick" @keydown="onOverlayKeydown">
           <span
             ref="firstHiddenFocusableElementOnOverlay"
             role="presentation"
             class="p-hidden-accessible p-hidden-focusable"
             :tabindex="0"
-            v-bind="ptm('hiddenFirstFocusableEl')"
+            v-bind="base.ptm('hiddenFirstFocusableEl')"
             :data-p-hidden-accessible="true"
             :data-p-hidden-focusable="true"
             @focus="onFirstHiddenFocus"
           />
           <slot name="header" :value="d_value" :options="options" />
-          <div :class="cx('treeContainer')" :style="{ 'max-height': scrollHeight }" v-bind="ptm('treeContainer')">
+          <div :class="base.cx('treeContainer')" :style="{ 'max-height': scrollHeight }" v-bind="base.ptm('treeContainer')">
             <TSTree
               v-if="options && options.length > 0"
               :id="listId"
@@ -576,7 +783,7 @@ export default {
               :meta-key-selection="metaKeySelection"
               :level="0"
               :unstyled="unstyled"
-              :pt="ptm('pcTree')"
+              :pt="base.ptm('pcTree')"
               @update:selection-keys="onSelectionChange"
               @update:expanded-keys="onNodeToggle"
               @node-expand="$emit('node-expand', $event)"
@@ -600,7 +807,7 @@ export default {
                 <slot name="itemcheckboxicon" :checked="iconSlotProps.checked" :partial-checked="iconSlotProps.partialChecked" :class="iconSlotProps.class" />
               </template>
             </TSTree>
-            <div v-if="emptyOptions && !loading" :class="cx('emptyMessage')" v-bind="ptm('emptyMessage')">
+            <div v-if="emptyOptions && !loading" :class="base.cx('emptyMessage')" v-bind="base.ptm('emptyMessage')">
               <slot name="empty">
                 {{ emptyMessageText }}
               </slot>
@@ -612,7 +819,7 @@ export default {
             role="presentation"
             class="p-hidden-accessible p-hidden-focusable"
             :tabindex="0"
-            v-bind="ptm('hiddenLastFocusableEl')"
+            v-bind="base.ptm('hiddenLastFocusableEl')"
             :data-p-hidden-accessible="true"
             :data-p-hidden-focusable="true"
             @focus="onLastHiddenFocus"
