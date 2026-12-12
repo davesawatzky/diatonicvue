@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      events: ['2020', '2021', '2022', '2023'],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const events = ref(['2020', '2021', '2022', '2023'])
+const code = ref({
+  basic: `
 <Timeline :value="events" layout="horizontal" align="top">
     <template #content="slotProps">
         {{ slotProps.item }}
@@ -24,7 +23,7 @@ export default {
     </template>
 </Timeline>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col gap-4">
         <Timeline :value="events" layout="horizontal" align="top">
@@ -58,7 +57,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col gap-4">
         <Timeline :value="events" layout="horizontal" align="top">
@@ -88,10 +87,7 @@ import { ref } from "vue";
 const events = ref(['2020', '2021', '2022', '2023']);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

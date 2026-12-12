@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="switch1">Remember Me</label>
 <ToggleSwitch inputId="switch1" />
 
@@ -12,10 +11,7 @@ export default {
 
 <ToggleSwitch aria-label="Remember Me" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

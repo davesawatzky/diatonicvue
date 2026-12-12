@@ -1,14 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      first: 0,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Paginator :rows="10" :totalRecords="120" template="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
     currentPageReportTemplate="Showing {first} to {last} of {totalRecords}" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Paginator :rows="10" :totalRecords="120" template="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
@@ -26,7 +24,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Paginator :rows="10" :totalRecords="120" template="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
@@ -40,10 +38,7 @@ import { ref } from "vue";
 const first = ref(0);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

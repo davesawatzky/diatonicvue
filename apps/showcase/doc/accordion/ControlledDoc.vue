@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      active: '0',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const active = ref('0')
+const code = ref({
+  basic: `
 <div class="flex mb-4 gap-2 justify-end">
     <Button @click="active = '0'" rounded label="1" class="w-8 h-8 p-0" :outlined="active !== '0'" />
     <Button @click="active = '1'" rounded label="2" class="w-8 h-8 p-0" :outlined="active !== '1'" />
@@ -41,7 +40,7 @@ export default {
     </AccordionPanel>
 </Accordion>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex mb-4 gap-2 justify-end">
@@ -92,7 +91,7 @@ export default {
     }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex mb-4 gap-2 justify-end">
@@ -139,10 +138,7 @@ import { ref } from 'vue';
 const active = ref('0');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

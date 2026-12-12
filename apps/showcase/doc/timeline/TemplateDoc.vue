@@ -1,36 +1,35 @@
-<script>
-export default {
-  data() {
-    return {
-      events: [
-        {
-          status: 'Ordered',
-          date: '15/10/2020 10:30',
-          icon: 'pi pi-shopping-cart',
-          color: '#9C27B0',
-          image: 'game-controller.jpg',
-        },
-        {
-          status: 'Processing',
-          date: '15/10/2020 14:00',
-          icon: 'pi pi-cog',
-          color: '#673AB7',
-        },
-        {
-          status: 'Shipped',
-          date: '15/10/2020 16:15',
-          icon: 'pi pi-shopping-cart',
-          color: '#FF9800',
-        },
-        {
-          status: 'Delivered',
-          date: '16/10/2020 10:00',
-          icon: 'pi pi-check',
-          color: '#607D8B',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const events = ref([
+  {
+    status: 'Ordered',
+    date: '15/10/2020 10:30',
+    icon: 'pi pi-shopping-cart',
+    color: '#9C27B0',
+    image: 'game-controller.jpg',
+  },
+  {
+    status: 'Processing',
+    date: '15/10/2020 14:00',
+    icon: 'pi pi-cog',
+    color: '#673AB7',
+  },
+  {
+    status: 'Shipped',
+    date: '15/10/2020 16:15',
+    icon: 'pi pi-shopping-cart',
+    color: '#FF9800',
+  },
+  {
+    status: 'Delivered',
+    date: '16/10/2020 10:00',
+    icon: 'pi pi-check',
+    color: '#607D8B',
+  },
+])
+const code = ref({
+  basic: `
 <Timeline :value="events" align="alternate" class="customized-timeline">
     <template #marker="slotProps">
         <span class="flex w-8 h-8 items-center justify-center text-white rounded-full z-10 shadow-sm" :style="{ backgroundColor: slotProps.item.color }">
@@ -57,7 +56,7 @@ export default {
     </template>
 </Timeline>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Timeline :value="events" align="alternate" class="customized-timeline">
@@ -121,7 +120,7 @@ export default {
 }
 </style>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Timeline :value="events" align="alternate" class="customized-timeline">
@@ -182,10 +181,7 @@ const events = ref([
 }
 </style>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

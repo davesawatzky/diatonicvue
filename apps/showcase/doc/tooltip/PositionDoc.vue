@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <InputText v-tooltip="'Enter your username'" type="text" placeholder="Right" />
 <InputText v-tooltip.top="'Enter your username'" type="text" placeholder="Top" />
 <InputText v-tooltip.bottom="'Enter your username'" type="text" placeholder="Bottom" />
 <InputText v-tooltip.left="'Enter your username'" type="text" placeholder="Left" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
         <InputText v-tooltip="'Enter your username'" type="text" placeholder="Right" />
@@ -19,7 +18,7 @@ export default {
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
         <InputText v-tooltip="'Enter your username'" type="text" placeholder="Right" />
@@ -29,10 +28,7 @@ export default {
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Paginator :rows="10" :totalRecords="120">
     <template #container="{ first, last, page, pageCount, prevPageCallback, nextPageCallback, totalRecords }">
         <div class="flex items-center gap-4 border border-primary bg-transparent rounded-full w-full py-1 px-2 justify-between">
@@ -17,7 +16,7 @@ export default {
     </template>
 </Paginator>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Paginator :rows="10" :totalRecords="120">
@@ -38,7 +37,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Paginator :rows="10" :totalRecords="120">
@@ -59,10 +58,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

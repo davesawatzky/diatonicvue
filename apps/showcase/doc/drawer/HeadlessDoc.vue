@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visible = ref(false)
+const code = ref({
+  basic: `
 <Drawer v-model:visible="visible">
     <template #container="{ closeCallback }">
         <div class="flex flex-col h-full">
@@ -185,7 +184,7 @@ export default {
 </Drawer>
 <Button icon="pi pi-bars" @click="visible = true" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Drawer v-model:visible="visible">
@@ -386,7 +385,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Drawer v-model:visible="visible">
@@ -583,10 +582,7 @@ import { ref } from "vue";
 const visible = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

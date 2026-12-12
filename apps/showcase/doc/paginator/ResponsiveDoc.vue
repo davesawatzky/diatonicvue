@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Paginator
     :template="{
         '640px': 'PrevPageLink CurrentPageReport NextPageLink',
@@ -15,7 +14,7 @@ export default {
     :totalRecords="120">
 </Paginator>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Paginator
@@ -34,7 +33,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Paginator
@@ -53,10 +52,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

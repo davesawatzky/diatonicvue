@@ -1,19 +1,14 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      checked: false,
-      docs: [
-        {
-          data: getPTOptions('ToggleSwitch'),
-          key: 'ToggleSwitch',
-        },
-      ],
-    }
+const checked = ref(false)
+const docs = ref([
+  {
+    data: getPTOptions('ToggleSwitch'),
+    key: 'ToggleSwitch',
   },
-}
+])
 </script>
 
 <template>

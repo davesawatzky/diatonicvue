@@ -1,17 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      checked: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked = ref(false)
+const code = ref({
+  basic: `
 <ToggleSwitch v-model="checked">
     <template #handle="{ checked }">
         <i :class="['!text-xs pi', { 'pi-check': checked, 'pi-times': !checked }]" />
     </template>
 </ToggleSwitch>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <ToggleSwitch v-model="checked">
@@ -32,7 +31,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <ToggleSwitch v-model="checked">
@@ -49,10 +48,7 @@ import { ref } from 'vue';
 const checked = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

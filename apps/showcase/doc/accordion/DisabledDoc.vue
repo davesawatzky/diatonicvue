@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Accordion :value="['0']" multiple>
     <AccordionPanel value="0">
         <AccordionHeader>Header I</AccordionHeader>
@@ -37,7 +36,7 @@ export default {
     </AccordionPanel>
 </Accordion>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Accordion :value="['0']" multiple>
@@ -78,7 +77,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Accordion :value="['0']" multiple>
@@ -119,10 +118,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

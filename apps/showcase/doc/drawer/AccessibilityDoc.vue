@@ -1,19 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Button label="Show" icon="pi pi-external-link" @click="visible = true" :aria-controls="visible ? 'sbar' : null" :aria-expanded="visible"/>
 
 <Drawer id="sbar" v-model:visible="visible" role="region" >
     <p>Content</p>
 </Drawer>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

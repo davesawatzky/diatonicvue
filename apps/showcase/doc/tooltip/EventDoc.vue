@@ -1,29 +1,25 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <InputText v-tooltip.focus.top="'Enter your username'" type="text" placeholder="Focus" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center">
         <InputText v-tooltip.focus.top="'Enter your username'" type="text" placeholder="Focus" />
     </div>
 </template>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center">
         <InputText v-tooltip.focus.top="'Enter your username'" type="text" placeholder="Focus" />
     </div>
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

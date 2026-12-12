@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      visibleLeft: false,
-      visibleRight: false,
-      visibleTop: false,
-      visibleBottom: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visibleLeft = ref(false)
+const visibleRight = ref(false)
+const visibleTop = ref(false)
+const visibleBottom = ref(false)
+const code = ref({
+  basic: `
 <div class="flex gap-2 justify-center">
     <Button icon="pi pi-arrow-right" @click="visibleLeft = true" />
     <Button icon="pi pi-arrow-left" @click="visibleRight = true" />
@@ -31,7 +30,7 @@ export default {
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
 </Drawer>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex gap-2 justify-center">
@@ -72,7 +71,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex gap-2 justify-center">
@@ -109,10 +108,7 @@ const visibleTop = ref(false);
 const visibleBottom = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
