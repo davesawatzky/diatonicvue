@@ -1,17 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <DeferredContent role="region" aria-live="polite" aria-label="Content loaded after page scrolled down">
     Content
 </DeferredContent>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

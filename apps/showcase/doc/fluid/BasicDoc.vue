@@ -1,10 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <div>
     <label for="non-fluid" class="font-bold mb-2 block">Non-Fluid</label>
     <InputText id="non-fluid" />
@@ -25,7 +23,7 @@ export default {
     </div>
 </Fluid>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col gap-6">
         <div>
@@ -55,7 +53,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col gap-6">
         <div>
@@ -84,10 +82,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

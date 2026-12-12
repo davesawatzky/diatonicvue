@@ -1,40 +1,35 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Add',
-          icon: 'pi pi-pencil',
-        },
-        {
-          label: 'Update',
-          icon: 'pi pi-refresh',
-        },
-        {
-          label: 'Delete',
-          icon: 'pi pi-trash',
-        },
-        {
-          label: 'Upload',
-          icon: 'pi pi-upload',
-        },
-        {
-          label: 'Vue Website',
-          icon: 'pi pi-external-link',
-        },
-      ],
-      docs: [
-        {
-          data: getPTOptions('SpeedDial'),
-          key: 'SpeedDial',
-        },
-      ],
-    }
+const items = ref([
+  {
+    label: 'Add',
+    icon: 'pi pi-pencil',
   },
-}
+  {
+    label: 'Update',
+    icon: 'pi pi-refresh',
+  },
+  {
+    label: 'Delete',
+    icon: 'pi pi-trash',
+  },
+  {
+    label: 'Upload',
+    icon: 'pi pi-upload',
+  },
+  {
+    label: 'Vue Website',
+    icon: 'pi pi-external-link',
+  },
+])
+const docs = ref([
+  {
+    data: getPTOptions('SpeedDial'),
+    key: 'SpeedDial',
+  },
+])
 </script>
 
 <template>

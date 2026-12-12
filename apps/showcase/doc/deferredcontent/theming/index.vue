@@ -1,19 +1,14 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import StyledDoc from './StyledDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'theming.styled',
-          label: 'Styled',
-          component: StyledDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'theming.styled',
+    label: 'Styled',
+    component: StyledDoc,
   },
-}
+])
 </script>
 
 <template>

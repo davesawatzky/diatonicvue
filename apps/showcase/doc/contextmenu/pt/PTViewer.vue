@@ -1,22 +1,23 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      items: [
-        { label: 'Copy', icon: 'pi pi-copy' },
-        { label: 'Rename', icon: 'pi pi-file-edit' },
-      ],
-      docs: [
-        {
-          data: getPTOptions('ContextMenu'),
-          key: 'ContextMenu',
-        },
-      ],
-    }
+const items = ref([
+  {
+    label: 'Copy',
+    icon: 'pi pi-copy',
   },
-}
+  {
+    label: 'Rename',
+    icon: 'pi pi-file-edit',
+  },
+])
+const docs = ref([
+  {
+    data: getPTOptions('ContextMenu'),
+    key: 'ContextMenu',
+  },
+])
 </script>
 
 <template>

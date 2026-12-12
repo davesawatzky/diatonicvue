@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 <ConfirmPopup id="confirm" aria-label="popup" />
 
 <Button @click="openPopup($event)" label="Confirm" id="confirmButton" :aria-expanded="isVisible" :aria-controls="isVisible ? 'confirm' : null" />
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 <script setup>
 const confirm = useConfirm();
 const isVisible = ref(false);
@@ -29,10 +28,7 @@ const openPopup = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
