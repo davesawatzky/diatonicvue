@@ -1,537 +1,709 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { isFunction, resolveFieldData } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import SearchIcon from '@primevue/icons/search'
 import SpinnerIcon from '@primevue/icons/spinner'
 import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
 import InputText from 'primevue/inputtext'
-import BaseTree from './BaseTree.vue'
+import TreeStyle from 'primevue/tree/style'
+import { computed, inject, onBeforeUnmount, onMounted, provide, reactive, watch } from 'vue'
 import { useTreeDragDropService } from './TreeDragDropService'
 import TreeNode from './TreeNode.vue'
 
-export default {
+defineOptions({
   name: 'Tree',
-  components: {
-    TreeNode,
-    InputText,
-    InputIcon,
-    IconField,
-    SearchIcon,
-    SpinnerIcon,
-  },
-  extends: BaseTree,
-  inject: {
-    $pcTreeSelect: { default: null },
-  },
   inheritAttrs: false,
-  emits: [
-    'node-expand',
-    'node-collapse',
-    'update:expandedKeys',
-    'update:selectionKeys',
-    'node-select',
-    'node-unselect',
-    'filter',
-    'node-drop',
-    'node-dragenter',
-    'node-dragleave',
-    'update:value',
-    'drag-enter',
-    'drag-leave',
-  ],
-  data() {
-    return {
-      d_expandedKeys: this.expandedKeys || {},
-      filterValue: null,
-      dragNode: null,
-      dragNodeSubNodes: null,
-      dragNodeIndex: null,
-      dragNodeScope: null,
-      dragHover: null,
+})
+
+// Props verbatim from BaseTree.vue (<script setup> has no props inheritance;
+// the original Tree extended BaseTree which carried BaseComponent's props and
+// `style: TreeStyle` — the style is passed to useBaseComponent below).
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: null,
+    default: null,
+  },
+  expandedKeys: {
+    type: null,
+    default: null,
+  },
+  selectionKeys: {
+    type: null,
+    default: null,
+  },
+  selectionMode: {
+    type: String,
+    default: null,
+  },
+  metaKeySelection: {
+    type: Boolean,
+    default: false,
+  },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
+  loadingIcon: {
+    type: String,
+    default: undefined,
+  },
+  loadingMode: {
+    type: String,
+    default: 'mask',
+  },
+  filter: {
+    type: Boolean,
+    default: false,
+  },
+  filterBy: {
+    type: [String, Function],
+    default: 'label',
+  },
+  filterMode: {
+    type: String,
+    default: 'lenient',
+  },
+  filterPlaceholder: {
+    type: String,
+    default: null,
+  },
+  filterLocale: {
+    type: String,
+    default: undefined,
+  },
+  highlightOnSelect: {
+    type: Boolean,
+    default: false,
+  },
+  scrollHeight: {
+    type: String,
+    default: null,
+  },
+  level: {
+    type: Number,
+    default: 0,
+  },
+  draggableNodes: {
+    type: Boolean,
+    default: null,
+  },
+  droppableNodes: {
+    type: Boolean,
+    default: null,
+  },
+  draggableScope: {
+    type: [String, Array],
+    default: null,
+  },
+  droppableScope: {
+    type: [String, Array],
+    default: null,
+  },
+  validateDrop: {
+    type: Boolean,
+    default: false,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'node-expand',
+  'node-collapse',
+  'update:expandedKeys',
+  'update:selectionKeys',
+  'node-select',
+  'node-unselect',
+  'filter',
+  'node-drop',
+  'node-dragenter',
+  'node-dragleave',
+  'update:value',
+  'drag-enter',
+  'drag-leave',
+])
+
+// The original's mutable non-reactive instance fields (root-level custom
+// options `dragDropService`/`dragStartCleanup`/`dragStopCleanup`) → closure
+// lets (exact Options semantics: no reactivity, persist across renders). NB:
+// the option-level `= null` initializers were dead — Vue never proxies unknown
+// options, so the first read was `undefined` (verified empirically) → lets
+// carry no initializer.
+let dragDropService: any
+let dragStartCleanup: any
+let dragStopCleanup: any
+
+// Mirrors the original's `data()` state; backs the `$params.state`/`$data`
+// channel (TreeStyle's root reads `state.dragHover`) and the exposed channel
+// TreeNode reads through `$pcTree`.
+const state = reactive({
+  d_expandedKeys: props.expandedKeys || {} as any,
+  filterValue: null as any,
+  dragNode: null as any,
+  dragNodeSubNodes: null as any,
+  dragNodeIndex: null as any,
+  dragNodeScope: null as any,
+  dragHover: null as any,
+})
+
+// Facade-read members for TreeNode's `$pcTree.*` reads and the style
+// callbacks; filled after their definitions (TabView precedent).
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { style: TreeStyle, exposed, state })
+
+// Provide $pcTree and $parentInstance (mirroring BaseTree's provide topology)
+// so TreeNode and legacy $parentInstance consumers see this instance.
+provide('$pcTree', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+// BaseTreeSelect provides `$pcTreeSelect` (unchanged Options API component);
+// the original Tree injected it to suppress the empty message.
+const $pcTreeSelect = inject('$pcTreeSelect', null)
+
+const filteredValue = computed(() => {
+  const filteredNodes: any[] = []
+  const searchFields = isFunction(props.filterBy)
+    ? [props.filterBy]
+    : (props.filterBy as string).split(',')
+  const filterText = state.filterValue.trim().toLocaleLowerCase(props.filterLocale)
+  const strict = props.filterMode === 'strict'
+
+  for (const node of props.value as any[]) {
+    const _node = { ...node }
+    const paramsWithoutNode = { searchFields, filterText, strict }
+
+    if (
+      (strict && (findFilteredNodes(_node, paramsWithoutNode) || isFilterMatched(_node, paramsWithoutNode)))
+      || (!strict && (isFilterMatched(_node, paramsWithoutNode) || findFilteredNodes(_node, paramsWithoutNode)))
+    ) {
+      filteredNodes.push(_node)
     }
-  },
-  dragDropService: null,
-  dragStartCleanup: null,
-  dragStopCleanup: null,
-  computed: {
-    filteredValue() {
-      const filteredNodes = []
-      const searchFields = isFunction(this.filterBy)
-        ? [this.filterBy]
-        : this.filterBy.split(',')
-      const filterText = this.filterValue.trim().toLocaleLowerCase(this.filterLocale)
-      const strict = this.filterMode === 'strict'
+  }
 
-      for (const node of this.value) {
-        const _node = { ...node }
-        const paramsWithoutNode = { searchFields, filterText, strict }
+  return filteredNodes
+})
 
-        if (
-          (strict && (this.findFilteredNodes(_node, paramsWithoutNode) || this.isFilterMatched(_node, paramsWithoutNode)))
-          || (!strict && (this.isFilterMatched(_node, paramsWithoutNode) || this.findFilteredNodes(_node, paramsWithoutNode)))
-        ) {
-          filteredNodes.push(_node)
-        }
-      }
+const valueToRender = computed(() => {
+  if (state.filterValue && state.filterValue.trim().length > 0)
+    return filteredValue.value
+  else return props.value
+})
 
-      return filteredNodes
-    },
-    valueToRender() {
-      if (this.filterValue && this.filterValue.trim().length > 0)
-        return this.filteredValue
-      else return this.value
-    },
-    empty() {
-      return !this.valueToRender || this.valueToRender.length === 0
-    },
-    emptyMessageText() {
-      return this.$primevue.config?.locale?.emptyMessage || ''
-    },
-    containerDataP() {
-      return cn({
-        loading: this.loading,
-        scrollable: this.scrollHeight === 'flex',
-      })
-    },
-    wrapperDataP() {
-      return cn({
-        scrollable: this.scrollHeight === 'flex',
-      })
-    },
-  },
-  watch: {
-    expandedKeys(newValue) {
-      this.d_expandedKeys = newValue
-    },
-    droppableNodes(newValue) {
-      if (newValue) {
-        this.initDragDropService()
-      }
-      else {
-        this.cleanupDragDropService()
-      }
-    },
-  },
-  mounted() {
-    if (this.droppableNodes) {
-      this.initDragDropService()
-    }
-  },
-  beforeUnmount() {
-    this.cleanupDragDropService()
-  },
-  methods: {
-    initDragDropService() {
-      if (this.dragDropService)
-        return
+const empty = computed(() => {
+  return !valueToRender.value || (valueToRender.value as any[]).length === 0
+})
 
-      this.dragDropService = useTreeDragDropService()
+const emptyMessageText = computed(() => {
+  return (base.hostInstance as any).$primevue.config?.locale?.emptyMessage || ''
+})
 
-      this.dragStartCleanup = this.dragDropService.onDragStart((event) => {
-        this.dragNode = event.node
-        this.dragNodeSubNodes = event.subNodes
-        this.dragNodeIndex = event.index
-        this.dragNodeScope = event.scope
-      })
+const containerDataP = computed(() => {
+  return cn({
+    loading: props.loading,
+    scrollable: props.scrollHeight === 'flex',
+  })
+})
 
-      this.dragStopCleanup = this.dragDropService.onDragStop(() => {
-        this.dragNode = null
-        this.dragNodeSubNodes = null
-        this.dragNodeIndex = null
-        this.dragNodeScope = null
-        this.dragHover = false
-      })
-    },
-    cleanupDragDropService() {
-      if (this.dragStartCleanup) {
-        this.dragStartCleanup()
-        this.dragStartCleanup = null
-      }
+const wrapperDataP = computed(() => {
+  return cn({
+    scrollable: props.scrollHeight === 'flex',
+  })
+})
 
-      if (this.dragStopCleanup) {
-        this.dragStopCleanup()
-        this.dragStopCleanup = null
-      }
+watch(() => props.expandedKeys, (newValue) => {
+  state.d_expandedKeys = newValue
+})
 
-      this.dragDropService = null
-    },
-    onNodeToggle(node) {
-      const key = node.key
+watch(() => props.droppableNodes, (newValue) => {
+  if (newValue) {
+    initDragDropService()
+  }
+  else {
+    cleanupDragDropService()
+  }
+})
 
-      if (this.d_expandedKeys[key]) {
-        delete this.d_expandedKeys[key]
-        this.$emit('node-collapse', node)
-      }
-      else {
-        this.d_expandedKeys[key] = true
-        this.$emit('node-expand', node)
-      }
+onMounted(() => {
+  if (props.droppableNodes) {
+    initDragDropService()
+  }
+})
 
-      this.d_expandedKeys = { ...this.d_expandedKeys }
-      this.$emit('update:expandedKeys', this.d_expandedKeys)
-    },
-    onNodeClick(event) {
-      if (this.selectionMode != null && event.node.selectable !== false) {
-        const metaSelection = event.nodeTouched ? false : this.metaKeySelection
-        const _selectionKeys = metaSelection
-          ? this.handleSelectionWithMetaKey(event)
-          : this.handleSelectionWithoutMetaKey(event)
+onBeforeUnmount(() => {
+  cleanupDragDropService()
+})
 
-        this.$emit('update:selectionKeys', _selectionKeys)
-      }
-    },
-    onCheckboxChange(event) {
-      this.$emit('update:selectionKeys', event.selectionKeys)
+function initDragDropService() {
+  if (dragDropService)
+    return
 
-      if (event.check)
-        this.$emit('node-select', event.node)
-      else this.$emit('node-unselect', event.node)
-    },
-    handleSelectionWithMetaKey(event) {
-      const originalEvent = event.originalEvent
-      const node = event.node
-      const metaKey = originalEvent.metaKey || originalEvent.ctrlKey
-      const selected = this.isNodeSelected(node)
-      let _selectionKeys
+  dragDropService = useTreeDragDropService()
 
-      if (selected && metaKey) {
-        if (this.isSingleSelectionMode()) {
-          _selectionKeys = {}
-        }
-        else {
-          _selectionKeys = { ...this.selectionKeys }
-          delete _selectionKeys[node.key]
-        }
+  dragStartCleanup = dragDropService.onDragStart((event: any) => {
+    state.dragNode = event.node
+    state.dragNodeSubNodes = event.subNodes
+    state.dragNodeIndex = event.index
+    state.dragNodeScope = event.scope
+  })
 
-        this.$emit('node-unselect', node)
-      }
-      else {
-        if (this.isSingleSelectionMode()) {
-          _selectionKeys = {}
-        }
-        else if (this.isMultipleSelectionMode()) {
-          _selectionKeys = !metaKey
-            ? {}
-            : this.selectionKeys
-              ? { ...this.selectionKeys }
-              : {}
-        }
-
-        _selectionKeys[node.key] = true
-        this.$emit('node-select', node)
-      }
-
-      return _selectionKeys
-    },
-    handleSelectionWithoutMetaKey(event) {
-      const node = event.node
-      const selected = this.isNodeSelected(node)
-      let _selectionKeys
-
-      if (this.isSingleSelectionMode()) {
-        if (selected) {
-          _selectionKeys = {}
-          this.$emit('node-unselect', node)
-        }
-        else {
-          _selectionKeys = {}
-          _selectionKeys[node.key] = true
-          this.$emit('node-select', node)
-        }
-      }
-      else {
-        if (selected) {
-          _selectionKeys = { ...this.selectionKeys }
-          delete _selectionKeys[node.key]
-
-          this.$emit('node-unselect', node)
-        }
-        else {
-          _selectionKeys = this.selectionKeys
-            ? { ...this.selectionKeys }
-            : {}
-          _selectionKeys[node.key] = true
-
-          this.$emit('node-select', node)
-        }
-      }
-
-      return _selectionKeys
-    },
-    isSingleSelectionMode() {
-      return this.selectionMode === 'single'
-    },
-    isMultipleSelectionMode() {
-      return this.selectionMode === 'multiple'
-    },
-    isNodeSelected(node) {
-      return this.selectionMode && this.selectionKeys
-        ? this.selectionKeys[node.key] === true
-        : false
-    },
-    isChecked(node) {
-      return this.selectionKeys
-        ? this.selectionKeys[node.key] && this.selectionKeys[node.key].checked
-        : false
-    },
-    isNodeLeaf(node) {
-      return node.leaf === false
-        ? false
-        : !(node.children && node.children.length)
-    },
-    onFilterKeyup(event) {
-      if (event.code === 'Enter' || event.code === 'NumpadEnter') {
-        event.preventDefault()
-      }
-
-      this.$emit('filter', { originalEvent: event, value: event.target.value, filteredNodes: this.valueToRender })
-    },
-    findFilteredNodes(node, paramsWithoutNode) {
-      if (node) {
-        let matched = false
-
-        if (node.children) {
-          const childNodes = [...node.children]
-
-          node.children = []
-
-          for (const childNode of childNodes) {
-            const copyChildNode = { ...childNode }
-
-            if (this.isFilterMatched(copyChildNode, paramsWithoutNode)) {
-              matched = true
-              node.children.push(copyChildNode)
-            }
-          }
-        }
-
-        if (matched) {
-          return true
-        }
-      }
-    },
-    isFilterMatched(node, { searchFields, filterText, strict }) {
-      let matched = false
-
-      for (const field of searchFields) {
-        const fieldValue = String(resolveFieldData(node, field)).toLocaleLowerCase(this.filterLocale)
-
-        if (fieldValue.includes(filterText)) {
-          matched = true
-        }
-      }
-
-      if (!matched || (strict && !this.isNodeLeaf(node))) {
-        matched = this.findFilteredNodes(node, { searchFields, filterText, strict }) || matched
-      }
-
-      return matched
-    },
-    onNodeDrop(event) {
-      this.$emit('node-drop', event)
-    },
-    onNodeDragEnter(event) {
-      this.$emit('node-dragenter', event)
-    },
-    onNodeDragLeave(event) {
-      this.$emit('node-dragleave', event)
-    },
-    onValueChanged(event) {
-      this.dragNodeSubNodes.splice(this.dragNodeIndex, 1)
-      this.$emit('update:value', event.nodes)
-    },
-    isDescendantOf(node, target) {
-      if (!node || !node.children) {
-        return false
-      }
-
-      for (const child of node.children) {
-        if (child === target || this.isDescendantOf(child, target)) {
-          return true
-        }
-      }
-
-      return false
-    },
-    allowDrop(dragNode, dropNode, dragNodeScope) {
-      if (!dragNode) {
-        return false
-      }
-
-      if (!this.isValidDragScope(dragNodeScope)) {
-        return false
-      }
-
-      if (dropNode && (dragNode === dropNode || this.isDescendantOf(dragNode, dropNode))) {
-        return false
-      }
-
-      return true
-    },
-    allowNodeDrop(dropNode) {
-      return this.allowDrop(this.dragNode, dropNode, this.dragNodeScope)
-    },
-    hasCommonScope(dragScope, dropScope) {
-      if (dragScope === null && dropScope === null) {
-        return true
-      }
-      else if (dragScope === null || dropScope === null) {
-        return false
-      }
-
-      if (typeof dropScope === 'string') {
-        if (typeof dragScope === 'string') {
-          return dragScope === dropScope
-        }
-        else if (Array.isArray(dragScope)) {
-          return dragScope.includes(dropScope)
-        }
-      }
-      else if (Array.isArray(dropScope)) {
-        if (typeof dragScope === 'string') {
-          return dropScope.includes(dragScope)
-        }
-        else if (Array.isArray(dragScope)) {
-          for (const ds of dragScope) {
-            if (dropScope.includes(ds)) {
-              return true
-            }
-          }
-          return false
-        }
-      }
-
-      return false
-    },
-    isValidDragScope(dragScope) {
-      if (this.droppableScope === null) {
-        return true
-      }
-
-      return this.hasCommonScope(dragScope, this.droppableScope)
-    },
-    isSameTreeScope(dragScope) {
-      return this.hasCommonScope(dragScope, this.draggableScope)
-    },
-    onDragOver(event) {
-      if (this.droppableNodes && this.allowDrop(this.dragNode, null, this.dragNodeScope)) {
-        event.dataTransfer.dropEffect = 'copy'
-      }
-      else {
-        event.dataTransfer.dropEffect = 'none'
-      }
-
-      event.preventDefault()
-    },
-    onDragEnter(event) {
-      if (this.droppableNodes && this.allowDrop(this.dragNode, null, this.dragNodeScope)) {
-        this.dragHover = true
-
-        this.$emit('drag-enter', {
-          originalEvent: event,
-          value: this.value,
-          dragNode: this.dragNode,
-          dragNodeScope: this.dragNodeScope,
-        })
-      }
-    },
-    onDragLeave(event) {
-      if (this.droppableNodes) {
-        const rect = event.currentTarget.getBoundingClientRect()
-
-        if (event.x >= parseInt(rect.right) || event.x <= parseInt(rect.left) || event.y >= parseInt(rect.bottom) || event.y <= parseInt(rect.top)) {
-          this.dragHover = false
-        }
-
-        this.$emit('drag-leave', {
-          originalEvent: event,
-          value: this.value,
-          dragNode: this.dragNode,
-          dragNodeScope: this.dragNodeScope,
-        })
-      }
-    },
-    processTreeDrop(dragNode, dragNodeIndex) {
-      this.dragNodeSubNodes.splice(dragNodeIndex, 1)
-      const newValue = [
-        ...(this.value || []),
-        dragNode,
-      ]
-      this.$emit('update:value', newValue)
-
-      this.dragDropService.stopDrag({
-        node: dragNode,
-      })
-    },
-    onDrop(event) {
-      if (this.droppableNodes) {
-        event.preventDefault()
-        const dragNode = this.dragNode
-
-        if (this.allowDrop(dragNode, null, this.dragNodeScope)) {
-          const dragNodeIndex = this.dragNodeIndex
-
-          if (this.isSameTreeScope(this.dragNodeScope)) {
-            this.dragDropService.stopDrag({
-              node: dragNode,
-            })
-
-            return
-          }
-
-          if (this.validateDrop) {
-            this.$emit('node-drop', {
-              originalEvent: event,
-              value: this.value,
-              dragNode,
-              dropNode: null,
-              index: dragNodeIndex,
-              accept: () => {
-                this.processTreeDrop(dragNode, dragNodeIndex)
-              },
-            })
-          }
-          else {
-            this.$emit('node-drop', {
-              originalEvent: event,
-              value: this.value,
-              dragNode,
-              dropNode: null,
-              index: dragNodeIndex,
-            })
-
-            this.processTreeDrop(dragNode, dragNodeIndex)
-          }
-        }
-      }
-    },
-  },
+  dragStopCleanup = dragDropService.onDragStop(() => {
+    state.dragNode = null
+    state.dragNodeSubNodes = null
+    state.dragNodeIndex = null
+    state.dragNodeScope = null
+    state.dragHover = false
+  })
 }
+
+function cleanupDragDropService() {
+  if (dragStartCleanup) {
+    dragStartCleanup()
+    dragStartCleanup = null
+  }
+
+  if (dragStopCleanup) {
+    dragStopCleanup()
+    dragStopCleanup = null
+  }
+
+  dragDropService = null
+}
+
+function onNodeToggle(node: any) {
+  const key = node.key
+
+  if (state.d_expandedKeys[key]) {
+    delete state.d_expandedKeys[key]
+    emit('node-collapse', node)
+  }
+  else {
+    state.d_expandedKeys[key] = true
+    emit('node-expand', node)
+  }
+
+  state.d_expandedKeys = { ...state.d_expandedKeys }
+  emit('update:expandedKeys', state.d_expandedKeys)
+}
+
+function onNodeClick(event: any) {
+  if (props.selectionMode != null && event.node.selectable !== false) {
+    const metaSelection = event.nodeTouched ? false : props.metaKeySelection
+    const _selectionKeys = metaSelection
+      ? handleSelectionWithMetaKey(event)
+      : handleSelectionWithoutMetaKey(event)
+
+    emit('update:selectionKeys', _selectionKeys)
+  }
+}
+
+function onCheckboxChange(event: any) {
+  emit('update:selectionKeys', event.selectionKeys)
+
+  if (event.check)
+    emit('node-select', event.node)
+  else emit('node-unselect', event.node)
+}
+
+function handleSelectionWithMetaKey(event: any) {
+  const originalEvent = event.originalEvent
+  const node = event.node
+  const metaKey = originalEvent.metaKey || originalEvent.ctrlKey
+  const selected = isNodeSelected(node)
+  let _selectionKeys
+
+  if (selected && metaKey) {
+    if (isSingleSelectionMode()) {
+      _selectionKeys = {}
+    }
+    else {
+      _selectionKeys = { ...props.selectionKeys }
+      delete _selectionKeys[node.key]
+    }
+
+    emit('node-unselect', node)
+  }
+  else {
+    if (isSingleSelectionMode()) {
+      _selectionKeys = {}
+    }
+    else if (isMultipleSelectionMode()) {
+      _selectionKeys = !metaKey
+        ? {}
+        : props.selectionKeys
+          ? { ...props.selectionKeys }
+          : {}
+    }
+
+    _selectionKeys[node.key] = true
+    emit('node-select', node)
+  }
+
+  return _selectionKeys
+}
+
+function handleSelectionWithoutMetaKey(event: any) {
+  const node = event.node
+  const selected = isNodeSelected(node)
+  let _selectionKeys
+
+  if (isSingleSelectionMode()) {
+    if (selected) {
+      _selectionKeys = {}
+      emit('node-unselect', node)
+    }
+    else {
+      _selectionKeys = {}
+      _selectionKeys[node.key] = true
+      emit('node-select', node)
+    }
+  }
+  else {
+    if (selected) {
+      _selectionKeys = { ...props.selectionKeys }
+      delete _selectionKeys[node.key]
+
+      emit('node-unselect', node)
+    }
+    else {
+      _selectionKeys = props.selectionKeys
+        ? { ...props.selectionKeys }
+        : {}
+      _selectionKeys[node.key] = true
+
+      emit('node-select', node)
+    }
+  }
+
+  return _selectionKeys
+}
+
+function isSingleSelectionMode() {
+  return props.selectionMode === 'single'
+}
+
+function isMultipleSelectionMode() {
+  return props.selectionMode === 'multiple'
+}
+
+function isNodeSelected(node: any) {
+  return props.selectionMode && props.selectionKeys
+    ? props.selectionKeys[node.key] === true
+    : false
+}
+
+// NB: dead in the original (no caller — the checkbox flow reads TreeNode's own
+// `checked`); kept for API parity.
+function isChecked(node: any) {
+  return props.selectionKeys
+    ? props.selectionKeys[node.key] && props.selectionKeys[node.key].checked
+    : false
+}
+
+function isNodeLeaf(node: any) {
+  return node.leaf === false
+    ? false
+    : !(node.children && node.children.length)
+}
+
+function onFilterKeyup(event: any) {
+  if (event.code === 'Enter' || event.code === 'NumpadEnter') {
+    event.preventDefault()
+  }
+
+  emit('filter', { originalEvent: event, value: event.target.value, filteredNodes: valueToRender.value })
+}
+
+function findFilteredNodes(node: any, paramsWithoutNode: any) {
+  if (node) {
+    let matched = false
+
+    if (node.children) {
+      const childNodes = [...node.children]
+
+      node.children = []
+
+      for (const childNode of childNodes) {
+        const copyChildNode = { ...childNode }
+
+        if (isFilterMatched(copyChildNode, paramsWithoutNode)) {
+          matched = true
+          node.children.push(copyChildNode)
+        }
+      }
+    }
+
+    if (matched) {
+      return true
+    }
+  }
+}
+
+function isFilterMatched(node: any, { searchFields, filterText, strict }: any) {
+  let matched = false
+
+  for (const field of searchFields) {
+    const fieldValue = String(resolveFieldData(node, field)).toLocaleLowerCase(props.filterLocale)
+
+    if (fieldValue.includes(filterText)) {
+      matched = true
+    }
+  }
+
+  if (!matched || (strict && !isNodeLeaf(node))) {
+    matched = findFilteredNodes(node, { searchFields, filterText, strict }) || matched
+  }
+
+  return matched
+}
+
+function onNodeDrop(event: any) {
+  emit('node-drop', event)
+}
+
+function onNodeDragEnter(event: any) {
+  emit('node-dragenter', event)
+}
+
+function onNodeDragLeave(event: any) {
+  emit('node-dragleave', event)
+}
+
+function onValueChanged(event: any) {
+  state.dragNodeSubNodes.splice(state.dragNodeIndex, 1)
+  emit('update:value', event.nodes)
+}
+
+function isDescendantOf(node: any, target: any) {
+  if (!node || !node.children) {
+    return false
+  }
+
+  for (const child of node.children) {
+    if (child === target || isDescendantOf(child, target)) {
+      return true
+    }
+  }
+
+  return false
+}
+
+function allowDrop(dragNode: any, dropNode: any, dragNodeScope: any) {
+  if (!dragNode) {
+    return false
+  }
+
+  if (!isValidDragScope(dragNodeScope)) {
+    return false
+  }
+
+  if (dropNode && (dragNode === dropNode || isDescendantOf(dragNode, dropNode))) {
+    return false
+  }
+
+  return true
+}
+
+function allowNodeDrop(dropNode: any) {
+  return allowDrop(state.dragNode, dropNode, state.dragNodeScope)
+}
+
+function hasCommonScope(dragScope: any, dropScope: any) {
+  if (dragScope === null && dropScope === null) {
+    return true
+  }
+  else if (dragScope === null || dropScope === null) {
+    return false
+  }
+
+  if (typeof dropScope === 'string') {
+    if (typeof dragScope === 'string') {
+      return dragScope === dropScope
+    }
+    else if (Array.isArray(dragScope)) {
+      return dragScope.includes(dropScope)
+    }
+  }
+  else if (Array.isArray(dropScope)) {
+    if (typeof dragScope === 'string') {
+      return dropScope.includes(dragScope)
+    }
+    else if (Array.isArray(dragScope)) {
+      for (const ds of dragScope) {
+        if (dropScope.includes(ds)) {
+          return true
+        }
+      }
+      return false
+    }
+  }
+
+  return false
+}
+
+function isValidDragScope(dragScope: any) {
+  if (props.droppableScope === null) {
+    return true
+  }
+
+  return hasCommonScope(dragScope, props.droppableScope)
+}
+
+function isSameTreeScope(dragScope: any) {
+  return hasCommonScope(dragScope, props.draggableScope)
+}
+
+function onDragOver(event: any) {
+  if (props.droppableNodes && allowDrop(state.dragNode, null, state.dragNodeScope)) {
+    event.dataTransfer.dropEffect = 'copy'
+  }
+  else {
+    event.dataTransfer.dropEffect = 'none'
+  }
+
+  event.preventDefault()
+}
+
+function onDragEnter(event: any) {
+  if (props.droppableNodes && allowDrop(state.dragNode, null, state.dragNodeScope)) {
+    state.dragHover = true
+
+    emit('drag-enter', {
+      originalEvent: event,
+      value: props.value,
+      dragNode: state.dragNode,
+      dragNodeScope: state.dragNodeScope,
+    })
+  }
+}
+
+function onDragLeave(event: any) {
+  if (props.droppableNodes) {
+    const rect = event.currentTarget.getBoundingClientRect()
+
+    if (event.x >= parseInt(rect.right) || event.x <= parseInt(rect.left) || event.y >= parseInt(rect.bottom) || event.y <= parseInt(rect.top)) {
+      state.dragHover = false
+    }
+
+    emit('drag-leave', {
+      originalEvent: event,
+      value: props.value,
+      dragNode: state.dragNode,
+      dragNodeScope: state.dragNodeScope,
+    })
+  }
+}
+
+function processTreeDrop(dragNode: any, dragNodeIndex: any) {
+  state.dragNodeSubNodes.splice(dragNodeIndex, 1)
+  const newValue = [
+    ...(props.value || []),
+    dragNode,
+  ]
+  emit('update:value', newValue)
+
+  dragDropService.stopDrag({
+    node: dragNode,
+  })
+}
+
+function onDrop(event: any) {
+  if (props.droppableNodes) {
+    event.preventDefault()
+    const dragNode = state.dragNode
+
+    if (allowDrop(dragNode, null, state.dragNodeScope)) {
+      const dragNodeIndex = state.dragNodeIndex
+
+      if (isSameTreeScope(state.dragNodeScope)) {
+        dragDropService.stopDrag({
+          node: dragNode,
+        })
+
+        return
+      }
+
+      if (props.validateDrop) {
+        emit('node-drop', {
+          originalEvent: event,
+          value: props.value,
+          dragNode,
+          dropNode: null,
+          index: dragNodeIndex,
+          accept: () => {
+            processTreeDrop(dragNode, dragNodeIndex)
+          },
+        })
+      }
+      else {
+        emit('node-drop', {
+          originalEvent: event,
+          value: props.value,
+          dragNode,
+          dropNode: null,
+          index: dragNodeIndex,
+        })
+
+        processTreeDrop(dragNode, dragNodeIndex)
+      }
+    }
+  }
+}
+
+// Facade-read surface for TreeNode (its `$pcTree` inject resolves to this
+// component's host facade): drag state refs stay live through the facade's
+// unref-on-read; `dragDropService` is a closure let reassigned by
+// init/cleanup — a computed would cache its first (empty) value forever, so
+// it gets a live getter instead (Object.assign would copy the null value at
+// fill time).
+Object.defineProperties(exposed, {
+  dragDropService: {
+    get: () => dragDropService,
+    enumerable: true,
+    configurable: true,
+  },
+})
+
+Object.assign(exposed, {
+  allowNodeDrop,
+  dragNode: computed(() => state.dragNode),
+  dragNodeIndex: computed(() => state.dragNodeIndex),
+  dragNodeSubNodes: computed(() => state.dragNodeSubNodes),
+  dragNodeScope: computed(() => state.dragNodeScope),
+})
 </script>
 
 <template>
-  <div :class="cx('root')" :data-p="containerDataP" v-bind="ptmi('root')" @dragover="onDragOver" @dragenter="onDragEnter" @dragleave="onDragLeave" @drop="onDrop">
+  <div :class="base.cx('root')" :data-p="containerDataP" v-bind="base.ptmi('root')" @dragover="onDragOver" @dragenter="onDragEnter" @dragleave="onDragLeave" @drop="onDrop">
     <transition name="p-overlay-mask">
-      <div v-if="loading && loadingMode === 'mask'" :class="cx('mask')" v-bind="ptm('mask')">
-        <slot name="loadingicon" :class="cx('loadingIcon')">
-          <i v-if="loadingIcon" class="pi-spin" :class="[cx('loadingIcon'), loadingIcon]" v-bind="ptm('loadingIcon')" />
-          <SpinnerIcon v-else spin :class="cx('loadingIcon')" v-bind="ptm('loadingIcon')" />
+      <div v-if="loading && loadingMode === 'mask'" :class="base.cx('mask')" v-bind="base.ptm('mask')">
+        <slot name="loadingicon" :class="base.cx('loadingIcon')">
+          <i v-if="loadingIcon" class="pi-spin" :class="[base.cx('loadingIcon'), loadingIcon]" v-bind="base.ptm('loadingIcon')" />
+          <SpinnerIcon v-else spin :class="base.cx('loadingIcon')" v-bind="base.ptm('loadingIcon')" />
         </slot>
       </div>
     </transition>
-    <IconField v-if="filter" :unstyled="unstyled" :pt="{ ...ptm('pcFilter'), ...ptm('pcFilterContainer') }" :class="cx('pcFilterContainer')">
-      <InputText v-model="filterValue" autocomplete="off" :class="cx('pcFilterInput')" :placeholder="filterPlaceholder" :unstyled="unstyled" :pt="ptm('pcFilterInput')" @keyup="onFilterKeyup" />
-      <InputIcon :unstyled="unstyled" :pt="ptm('pcFilterIconContainer')">
+    <IconField v-if="filter" :unstyled="unstyled" :pt="{ ...base.ptm('pcFilter'), ...base.ptm('pcFilterContainer') }" :class="base.cx('pcFilterContainer')">
+      <InputText v-model="state.filterValue" autocomplete="off" :class="base.cx('pcFilterInput')" :placeholder="filterPlaceholder" :unstyled="unstyled" :pt="base.ptm('pcFilterInput')" @keyup="onFilterKeyup" />
+      <InputIcon :unstyled="unstyled" :pt="base.ptm('pcFilterIconContainer')">
         <!-- TODO: searchicon deprecated since v4.0 -->
-        <slot :name="$slots.filtericon ? 'filtericon' : 'searchicon'" :class="cx('filterIcon')">
-          <SearchIcon :class="cx('filterIcon')" v-bind="ptm('filterIcon')" />
+        <slot :name="$slots.filtericon ? 'filtericon' : 'searchicon'" :class="base.cx('filterIcon')">
+          <SearchIcon :class="base.cx('filterIcon')" v-bind="base.ptm('filterIcon')" />
         </slot>
       </InputIcon>
     </IconField>
-    <div :class="cx('wrapper')" :style="{ maxHeight: scrollHeight }" :data-p="wrapperDataP" v-bind="ptm('wrapper')">
+    <div :class="base.cx('wrapper')" :style="{ maxHeight: scrollHeight }" :data-p="wrapperDataP" v-bind="base.ptm('wrapper')">
       <slot name="header" :value="value" :expanded-keys="expandedKeys" :selection-keys="selectionKeys" />
-      <ul v-if="!empty" :class="cx('rootChildren')" role="tree" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="ptm('rootChildren')">
+      <ul v-if="!empty" :class="base.cx('rootChildren')" role="tree" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="base.ptm('rootChildren')">
         <TreeNode
           v-for="(node, index) of valueToRender"
           :key="node.key"
@@ -540,7 +712,7 @@ export default {
           :templates="$slots"
           :level="level + 1"
           :index="index"
-          :expanded-keys="d_expandedKeys"
+          :expanded-keys="state.d_expandedKeys"
           :selection-mode="selectionMode"
           :selection-keys="selectionKeys"
           :loading-mode="loadingMode"
@@ -559,7 +731,7 @@ export default {
           @value-change="onValueChanged"
         />
       </ul>
-      <div v-else-if="empty && !$pcTreeSelect" :class="cx('emptyMessage')" v-bind="ptm('emptyMessage')">
+      <div v-else-if="empty && !$pcTreeSelect" :class="base.cx('emptyMessage')" v-bind="base.ptm('emptyMessage')">
         <slot name="empty">
           {{ emptyMessageText }}
         </slot>

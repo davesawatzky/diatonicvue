@@ -1,542 +1,610 @@
-<script>
+<script setup lang="ts">
 import { addClass, find, findSingle, getAttribute, removeClass, setAttribute } from '@primeuix/utils/dom'
 import { localeComparator, sort } from '@primeuix/utils/object'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
 import ChevronLeftIcon from '@primevue/icons/chevronleft'
 import ChevronRightIcon from '@primevue/icons/chevronright'
 import ChevronUpIcon from '@primevue/icons/chevronup'
-import Ripple from 'primevue/ripple'
+import vRipple from 'primevue/ripple'
+import { computed, onBeforeUnmount, onMounted, onUpdated, reactive, ref, watch } from 'vue'
 
-export default {
+// NB: the template's `:is` icon fallbacks bind the imported components
+// (ChevronUpIcon/ChevronLeftIcon/ChevronDownIcon/ChevronRightIcon — the
+// isVertical ternaries) instead of the original's string names — string `:is`
+// names do not resolve against <script setup> bindings at runtime
+// (resolveDynamicComponent → resolveAsset checks registrations, not setup scope).
+
+defineOptions({
   name: 'GalleriaThumbnails',
+  // hostName: the original declares `hostName: 'Galleria'` on itself — the
+  // component has no own style, so the host walk resolves Galleria's facade
+  // (and its GalleriaStyle) through the `$parentInstance` chain.
   hostName: 'Galleria',
-  components: {
-    ChevronLeftIcon,
-    ChevronRightIcon,
-    ChevronUpIcon,
-    ChevronDownIcon,
+})
+
+// Props verbatim from the original (extends BaseComponent → baseComponentProps).
+const props = defineProps({
+  ...baseComponentProps,
+  containerId: {
+    type: String,
+    default: null,
   },
-  directives: {
-    ripple: Ripple,
+  value: {
+    type: Array,
+    default: null,
   },
-  extends: BaseComponent,
-  props: {
-    containerId: {
-      type: String,
-      default: null,
-    },
-    value: {
-      type: Array,
-      default: null,
-    },
-    numVisible: {
-      type: Number,
-      default: 3,
-    },
-    activeIndex: {
-      type: Number,
-      default: 0,
-    },
-    isVertical: {
-      type: Boolean,
-      default: false,
-    },
-    slideShowActive: {
-      type: Boolean,
-      default: false,
-    },
-    circular: {
-      type: Boolean,
-      default: false,
-    },
-    responsiveOptions: {
-      type: Array,
-      default: null,
-    },
-    contentHeight: {
-      type: String,
-      default: '300px',
-    },
-    showThumbnailNavigators: {
-      type: Boolean,
-      default: true,
-    },
-    templates: {
-      type: null,
-      default: null,
-    },
-    prevButtonProps: {
-      type: null,
-      default: null,
-    },
-    nextButtonProps: {
-      type: null,
-      default: null,
-    },
+  numVisible: {
+    type: Number,
+    default: 3,
   },
-  emits: ['stop-slideshow', 'update:activeIndex'],
-  startPos: null,
-  thumbnailsStyle: null,
-  sortedResponsiveOptions: null,
-  data() {
-    return {
-      d_numVisible: this.numVisible,
-      d_oldNumVisible: this.numVisible,
-      d_activeIndex: this.activeIndex,
-      d_oldActiveItemIndex: this.activeIndex,
-      totalShiftedItems: 0,
-      page: 0,
+  activeIndex: {
+    type: Number,
+    default: 0,
+  },
+  isVertical: {
+    type: Boolean,
+    default: false,
+  },
+  slideShowActive: {
+    type: Boolean,
+    default: false,
+  },
+  circular: {
+    type: Boolean,
+    default: false,
+  },
+  responsiveOptions: {
+    type: Array,
+    default: null,
+  },
+  contentHeight: {
+    type: String,
+    default: '300px',
+  },
+  showThumbnailNavigators: {
+    type: Boolean,
+    default: true,
+  },
+  templates: {
+    type: null,
+    default: null,
+  },
+  prevButtonProps: {
+    type: null,
+    default: null,
+  },
+  nextButtonProps: {
+    type: null,
+    default: null,
+  },
+})
+
+const emit = defineEmits(['stop-slideshow', 'update:activeIndex'])
+
+// The original's mutable non-reactive instance fields → closure lets (exact
+// Options semantics). NB: `startPos`/`thumbnailsStyle`/`sortedResponsiveOptions`
+// were declared as root-level custom options with `= null` initializers — dead
+// declarations (Vue never proxies unknown options, so the first read was
+// `undefined`, verified empirically) → lets carry no initializer.
+// `documentResizeListener` was not even declared in the original.
+let startPos: any
+let thumbnailsStyle: any
+let sortedResponsiveOptions: any
+let documentResizeListener: any
+
+// Template ref for the items container (the original read `this.$refs.itemsContainer`).
+const itemsContainer = ref<any>(null)
+
+// Mirrors the original's `data()` state; backs the `$params.state`/`$data`
+// channel. NB: the original's dead `page: 0` data member (no reads anywhere)
+// is deleted.
+const state = reactive({
+  d_numVisible: props.numVisible,
+  d_oldNumVisible: props.numVisible,
+  d_activeIndex: props.activeIndex,
+  d_oldActiveItemIndex: props.activeIndex,
+  totalShiftedItems: 0,
+})
+
+// Facade-read surface for GalleriaStyle's thumbnailPrevButton/thumbnailNextButton/
+// thumbnailItem callbacks (called through this component's `ptm`): the computeds
+// stay live through the facade's unref-on-read. Filled after the definitions
+// (TabView precedent).
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { exposed, state })
+
+const ariaPrevButtonLabel = computed(() => {
+  return (base.hostInstance as any).$primevue.config.locale.aria ? (base.hostInstance as any).$primevue.config.locale.aria.prevPageLabel : undefined
+})
+
+const ariaNextButtonLabel = computed(() => {
+  return (base.hostInstance as any).$primevue.config.locale.aria ? (base.hostInstance as any).$primevue.config.locale.aria.nextPageLabel : undefined
+})
+
+const isNavBackwardDisabled = computed(() => {
+  return (!props.circular && state.d_activeIndex === 0) || (props.value as any[]).length <= state.d_numVisible
+})
+
+const isNavForwardDisabled = computed(() => {
+  return (!props.circular && state.d_activeIndex === (props.value as any[]).length - 1) || (props.value as any[]).length <= state.d_numVisible
+})
+
+watch(() => props.numVisible, (newValue, oldValue) => {
+  state.d_numVisible = newValue
+  state.d_oldNumVisible = oldValue
+})
+
+watch(() => props.activeIndex, (newValue, oldValue) => {
+  state.d_activeIndex = newValue
+  state.d_oldActiveItemIndex = oldValue
+})
+
+onMounted(() => {
+  createStyle()
+  calculatePosition()
+
+  if (props.responsiveOptions) {
+    bindDocumentListeners()
+  }
+})
+
+onUpdated(() => {
+  let totalShiftedItems = state.totalShiftedItems
+
+  if (state.d_oldNumVisible !== state.d_numVisible || state.d_oldActiveItemIndex !== state.d_activeIndex) {
+    if (state.d_activeIndex <= getMedianItemIndex()) {
+      totalShiftedItems = 0
     }
-  },
-  computed: {
-    ariaPrevButtonLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.prevPageLabel : undefined
-    },
-    ariaNextButtonLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.nextPageLabel : undefined
-    },
-    isNavBackwardDisabled() {
-      return (!this.circular && this.d_activeIndex === 0) || this.value.length <= this.d_numVisible
-    },
-    isNavForwardDisabled() {
-      return (!this.circular && this.d_activeIndex === this.value.length - 1) || this.value.length <= this.d_numVisible
-    },
-  },
-  watch: {
-    numVisible(newValue, oldValue) {
-      this.d_numVisible = newValue
-      this.d_oldNumVisible = oldValue
-    },
-    activeIndex(newValue, oldValue) {
-      this.d_activeIndex = newValue
-      this.d_oldActiveItemIndex = oldValue
-    },
-  },
-  mounted() {
-    this.createStyle()
-    this.calculatePosition()
-
-    if (this.responsiveOptions) {
-      this.bindDocumentListeners()
+    else if ((props.value as any[]).length - state.d_numVisible + getMedianItemIndex() < state.d_activeIndex) {
+      totalShiftedItems = state.d_numVisible - (props.value as any[]).length
     }
-  },
-  updated() {
-    let totalShiftedItems = this.totalShiftedItems
-
-    if (this.d_oldNumVisible !== this.d_numVisible || this.d_oldActiveItemIndex !== this.d_activeIndex) {
-      if (this.d_activeIndex <= this.getMedianItemIndex()) {
-        totalShiftedItems = 0
-      }
-      else if (this.value.length - this.d_numVisible + this.getMedianItemIndex() < this.d_activeIndex) {
-        totalShiftedItems = this.d_numVisible - this.value.length
-      }
-      else if (this.value.length - this.d_numVisible < this.d_activeIndex && this.d_numVisible % 2 === 0) {
-        totalShiftedItems = this.d_activeIndex * -1 + this.getMedianItemIndex() + 1
-      }
-      else {
-        totalShiftedItems = this.d_activeIndex * -1 + this.getMedianItemIndex()
-      }
-
-      if (totalShiftedItems !== this.totalShiftedItems) {
-        this.totalShiftedItems = totalShiftedItems
-      }
-
-      this.$refs.itemsContainer.style.transform = this.isVertical
-        ? `translate3d(0, ${totalShiftedItems * (100 / this.d_numVisible)}%, 0)`
-        : `translate3d(${totalShiftedItems * (100 / this.d_numVisible)}%, 0, 0)`
-
-      if (this.d_oldActiveItemIndex !== this.d_activeIndex) {
-        document.body.setAttribute('data-p-items-hidden', 'false')
-        !this.isUnstyled && removeClass(this.$refs.itemsContainer, 'p-items-hidden')
-        this.$refs.itemsContainer.style.transition = 'transform 500ms ease 0s'
-      }
-
-      this.d_oldActiveItemIndex = this.d_activeIndex
-      this.d_oldNumVisible = this.d_numVisible
+    else if ((props.value as any[]).length - state.d_numVisible < state.d_activeIndex && state.d_numVisible % 2 === 0) {
+      totalShiftedItems = state.d_activeIndex * -1 + getMedianItemIndex() + 1
     }
-  },
-  beforeUnmount() {
-    if (this.responsiveOptions) {
-      this.unbindDocumentListeners()
+    else {
+      totalShiftedItems = state.d_activeIndex * -1 + getMedianItemIndex()
     }
 
-    if (this.thumbnailsStyle) {
-      this.thumbnailsStyle.parentNode.removeChild(this.thumbnailsStyle)
+    if (totalShiftedItems !== state.totalShiftedItems) {
+      state.totalShiftedItems = totalShiftedItems
     }
-  },
-  methods: {
-    step(dir) {
-      let totalShiftedItems = this.totalShiftedItems + dir
 
-      if (dir < 0 && -1 * totalShiftedItems + this.d_numVisible > this.value.length - 1) {
-        totalShiftedItems = this.d_numVisible - this.value.length
+    itemsContainer.value.style.transform = props.isVertical
+      ? `translate3d(0, ${totalShiftedItems * (100 / state.d_numVisible)}%, 0)`
+      : `translate3d(${totalShiftedItems * (100 / state.d_numVisible)}%, 0, 0)`
+
+    if (state.d_oldActiveItemIndex !== state.d_activeIndex) {
+      document.body.setAttribute('data-p-items-hidden', 'false')
+      !base.isUnstyled.value && removeClass(itemsContainer.value, 'p-items-hidden')
+      itemsContainer.value.style.transition = 'transform 500ms ease 0s'
+    }
+
+    state.d_oldActiveItemIndex = state.d_activeIndex
+    state.d_oldNumVisible = state.d_numVisible
+  }
+})
+
+onBeforeUnmount(() => {
+  if (props.responsiveOptions) {
+    unbindDocumentListeners()
+  }
+
+  if (thumbnailsStyle) {
+    thumbnailsStyle.parentNode.removeChild(thumbnailsStyle)
+  }
+})
+
+function step(dir: number) {
+  let totalShiftedItems = state.totalShiftedItems + dir
+
+  if (dir < 0 && -1 * totalShiftedItems + state.d_numVisible > (props.value as any[]).length - 1) {
+    totalShiftedItems = state.d_numVisible - (props.value as any[]).length
+  }
+  else if (dir > 0 && totalShiftedItems > 0) {
+    totalShiftedItems = 0
+  }
+
+  if (props.circular) {
+    if (dir < 0 && (props.value as any[]).length - 1 === state.d_activeIndex) {
+      totalShiftedItems = 0
+    }
+    else if (dir > 0 && state.d_activeIndex === 0) {
+      totalShiftedItems = state.d_numVisible - (props.value as any[]).length
+    }
+  }
+
+  if (itemsContainer.value) {
+    document.body.setAttribute('data-p-items-hidden', 'false')
+    !base.isUnstyled.value && removeClass(itemsContainer.value, 'p-items-hidden')
+    itemsContainer.value.style.transform = props.isVertical
+      ? `translate3d(0, ${totalShiftedItems * (100 / state.d_numVisible)}%, 0)`
+      : `translate3d(${totalShiftedItems * (100 / state.d_numVisible)}%, 0, 0)`
+    itemsContainer.value.style.transition = 'transform 500ms ease 0s'
+  }
+
+  state.totalShiftedItems = totalShiftedItems
+}
+
+// NB: original quirk kept verbatim — `this.stopSlideShow` is a self-reference
+// (always truthy), so the condition reduces to `slideShowActive && true`.
+function stopSlideShow() {
+  if (props.slideShowActive && stopSlideShow) {
+    emit('stop-slideshow')
+  }
+}
+
+function getMedianItemIndex() {
+  const index = Math.floor(state.d_numVisible / 2)
+
+  return state.d_numVisible % 2
+    ? index
+    : index - 1
+}
+
+function navBackward(e: any) {
+  stopSlideShow()
+
+  const prevItemIndex = state.d_activeIndex !== 0
+    ? state.d_activeIndex - 1
+    : 0
+  const diff = prevItemIndex + state.totalShiftedItems
+
+  if (state.d_numVisible - diff - 1 > getMedianItemIndex() && (-1 * state.totalShiftedItems !== 0 || props.circular)) {
+    step(1)
+  }
+
+  const activeIndex = props.circular && state.d_activeIndex === 0
+    ? (props.value as any[]).length - 1
+    : prevItemIndex
+
+  emit('update:activeIndex', activeIndex)
+
+  if (e.cancelable) {
+    e.preventDefault()
+  }
+}
+
+function navForward(e: any) {
+  stopSlideShow()
+
+  const nextItemIndex = state.d_activeIndex === (props.value as any[]).length - 1
+    ? (props.value as any[]).length - 1
+    : state.d_activeIndex + 1
+
+  if (nextItemIndex + state.totalShiftedItems > getMedianItemIndex() && (-1 * state.totalShiftedItems < getTotalPageNumber() - 1 || props.circular)) {
+    step(-1)
+  }
+
+  const activeIndex = props.circular && (props.value as any[]).length - 1 === state.d_activeIndex
+    ? 0
+    : nextItemIndex
+
+  emit('update:activeIndex', activeIndex)
+
+  if (e.cancelable) {
+    e.preventDefault()
+  }
+}
+
+function onItemClick(index: number) {
+  stopSlideShow()
+
+  const selectedItemIndex = index
+
+  if (selectedItemIndex !== state.d_activeIndex) {
+    const diff = selectedItemIndex + state.totalShiftedItems
+    let dir = 0
+
+    if (selectedItemIndex < state.d_activeIndex) {
+      dir = state.d_numVisible - diff - 1 - getMedianItemIndex()
+
+      if (dir > 0 && -1 * state.totalShiftedItems !== 0) {
+        step(dir)
       }
-      else if (dir > 0 && totalShiftedItems > 0) {
-        totalShiftedItems = 0
+    }
+    else {
+      dir = getMedianItemIndex() - diff
+
+      if (dir < 0 && -1 * state.totalShiftedItems < getTotalPageNumber() - 1) {
+        step(dir)
       }
+    }
 
-      if (this.circular) {
-        if (dir < 0 && this.value.length - 1 === this.d_activeIndex) {
-          totalShiftedItems = 0
-        }
-        else if (dir > 0 && this.d_activeIndex === 0) {
-          totalShiftedItems = this.d_numVisible - this.value.length
-        }
-      }
+    emit('update:activeIndex', selectedItemIndex)
+  }
+}
 
-      if (this.$refs.itemsContainer) {
-        document.body.setAttribute('data-p-items-hidden', 'false')
-        !this.isUnstyled && removeClass(this.$refs.itemsContainer, 'p-items-hidden')
-        this.$refs.itemsContainer.style.transform = this.isVertical
-          ? `translate3d(0, ${totalShiftedItems * (100 / this.d_numVisible)}%, 0)`
-          : `translate3d(${totalShiftedItems * (100 / this.d_numVisible)}%, 0, 0)`
-        this.$refs.itemsContainer.style.transition = 'transform 500ms ease 0s'
-      }
+function onThumbnailKeydown(event: any, index: number) {
+  if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
+    onItemClick(index)
+    event.preventDefault()
+  }
 
-      this.totalShiftedItems = totalShiftedItems
-    },
-    stopSlideShow() {
-      if (this.slideShowActive && this.stopSlideShow) {
-        this.$emit('stop-slideshow')
-      }
-    },
-    getMedianItemIndex() {
-      const index = Math.floor(this.d_numVisible / 2)
+  switch (event.code) {
+    case 'ArrowRight':
+      onRightKey()
+      break
 
-      return this.d_numVisible % 2
-        ? index
-        : index - 1
-    },
-    navBackward(e) {
-      this.stopSlideShow()
+    case 'ArrowLeft':
+      onLeftKey()
+      break
 
-      const prevItemIndex = this.d_activeIndex !== 0
-        ? this.d_activeIndex - 1
-        : 0
-      const diff = prevItemIndex + this.totalShiftedItems
+    case 'Home':
+      onHomeKey()
+      event.preventDefault()
+      break
 
-      if (this.d_numVisible - diff - 1 > this.getMedianItemIndex() && (-1 * this.totalShiftedItems !== 0 || this.circular)) {
-        this.step(1)
-      }
+    case 'End':
+      onEndKey()
+      event.preventDefault()
+      break
 
-      const activeIndex = this.circular && this.d_activeIndex === 0
-        ? this.value.length - 1
-        : prevItemIndex
+    case 'ArrowUp':
+    case 'ArrowDown':
+      event.preventDefault()
+      break
 
-      this.$emit('update:activeIndex', activeIndex)
+    case 'Tab':
+      onTabKey()
+      break
 
-      if (e.cancelable) {
-        e.preventDefault()
-      }
-    },
-    navForward(e) {
-      this.stopSlideShow()
+    default:
+      break
+  }
+}
 
-      const nextItemIndex = this.d_activeIndex === this.value.length - 1
-        ? this.value.length - 1
-        : this.d_activeIndex + 1
+function onRightKey() {
+  const indicators = find(itemsContainer.value, '[data-pc-section="thumbnailitem"]')
+  const activeIndex = findFocusedIndicatorIndex()
 
-      if (nextItemIndex + this.totalShiftedItems > this.getMedianItemIndex() && (-1 * this.totalShiftedItems < this.getTotalPageNumber() - 1 || this.circular)) {
-        this.step(-1)
-      }
+  changedFocusedIndicator(activeIndex, activeIndex + 1 === indicators.length
+    ? indicators.length - 1
+    : activeIndex + 1)
+}
 
-      const activeIndex = this.circular && this.value.length - 1 === this.d_activeIndex
-        ? 0
-        : nextItemIndex
+function onLeftKey() {
+  const activeIndex = findFocusedIndicatorIndex()
 
-      this.$emit('update:activeIndex', activeIndex)
+  changedFocusedIndicator(activeIndex, activeIndex - 1 <= 0
+    ? 0
+    : activeIndex - 1)
+}
 
-      if (e.cancelable) {
-        e.preventDefault()
-      }
-    },
-    onItemClick(index) {
-      this.stopSlideShow()
+function onHomeKey() {
+  const activeIndex = findFocusedIndicatorIndex()
 
-      const selectedItemIndex = index
+  changedFocusedIndicator(activeIndex, 0)
+}
 
-      if (selectedItemIndex !== this.d_activeIndex) {
-        const diff = selectedItemIndex + this.totalShiftedItems
-        let dir = 0
+function onEndKey() {
+  const indicators = find(itemsContainer.value, '[data-pc-section="thumbnailitem"]')
+  const activeIndex = findFocusedIndicatorIndex()
 
-        if (selectedItemIndex < this.d_activeIndex) {
-          dir = this.d_numVisible - diff - 1 - this.getMedianItemIndex()
+  changedFocusedIndicator(activeIndex, indicators.length - 1)
+}
 
-          if (dir > 0 && -1 * this.totalShiftedItems !== 0) {
-            this.step(dir)
-          }
-        }
-        else {
-          dir = this.getMedianItemIndex() - diff
+function onTabKey() {
+  const indicators = [
+    ...find(itemsContainer.value, '[data-pc-section="thumbnailitem"]'),
+  ]
+  const highlightedIndex = indicators.findIndex(ind => getAttribute(ind, 'data-p-active') === true)
 
-          if (dir < 0 && -1 * this.totalShiftedItems < this.getTotalPageNumber() - 1) {
-            this.step(dir)
-          }
-        }
+  const activeIndicator = findSingle(itemsContainer.value, '[tabindex="0"]')
 
-        this.$emit('update:activeIndex', selectedItemIndex)
-      }
-    },
-    onThumbnailKeydown(event, index) {
-      if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
-        this.onItemClick(index)
-        event.preventDefault()
-      }
+  const activeIndex = indicators.findIndex(ind => ind === activeIndicator.parentElement)
 
-      switch (event.code) {
-        case 'ArrowRight':
-          this.onRightKey()
-          break
+  indicators[activeIndex].children[0].tabIndex = '-1'
+  indicators[highlightedIndex].children[0].tabIndex = '0'
+}
 
-        case 'ArrowLeft':
-          this.onLeftKey()
-          break
+function findFocusedIndicatorIndex() {
+  const indicators = [
+    ...find(itemsContainer.value, '[data-pc-section="thumbnailitem"]'),
+  ]
+  const activeIndicator = findSingle(itemsContainer.value, '[data-pc-section="thumbnailitem"] > [tabindex="0"]')
 
-        case 'Home':
-          this.onHomeKey()
-          event.preventDefault()
-          break
+  return indicators.findIndex(ind => ind === activeIndicator.parentElement)
+}
 
-        case 'End':
-          this.onEndKey()
-          event.preventDefault()
-          break
+function changedFocusedIndicator(prevInd: number, nextInd: number) {
+  const indicators = find(itemsContainer.value, '[data-pc-section="thumbnailitem"]')
 
-        case 'ArrowUp':
-        case 'ArrowDown':
-          event.preventDefault()
-          break
+  indicators[prevInd].children[0].tabIndex = '-1'
+  indicators[nextInd].children[0].tabIndex = '0'
+  indicators[nextInd].children[0].focus()
+}
 
-        case 'Tab':
-          this.onTabKey()
-          break
+function onTransitionEnd(e: any) {
+  if (itemsContainer.value && e.propertyName === 'transform') {
+    document.body.setAttribute('data-p-items-hidden', 'true')
+    !base.isUnstyled.value && addClass(itemsContainer.value, 'p-items-hidden')
+    itemsContainer.value.style.transition = ''
+  }
+}
 
-        default:
-          break
-      }
-    },
-    onRightKey() {
-      const indicators = find(this.$refs.itemsContainer, '[data-pc-section="thumbnailitem"]')
-      const activeIndex = this.findFocusedIndicatorIndex()
+function onTouchStart(e: any) {
+  const touchobj = e.changedTouches[0]
 
-      this.changedFocusedIndicator(activeIndex, activeIndex + 1 === indicators.length
-        ? indicators.length - 1
-        : activeIndex + 1)
-    },
-    onLeftKey() {
-      const activeIndex = this.findFocusedIndicatorIndex()
+  startPos = {
+    x: touchobj.pageX,
+    y: touchobj.pageY,
+  }
+}
 
-      this.changedFocusedIndicator(activeIndex, activeIndex - 1 <= 0
-        ? 0
-        : activeIndex - 1)
-    },
-    onHomeKey() {
-      const activeIndex = this.findFocusedIndicatorIndex()
+function onTouchMove(e: any) {
+  if (e.cancelable) {
+    e.preventDefault()
+  }
+}
 
-      this.changedFocusedIndicator(activeIndex, 0)
-    },
-    onEndKey() {
-      const indicators = find(this.$refs.itemsContainer, '[data-pc-section="thumbnailitem"]')
-      const activeIndex = this.findFocusedIndicatorIndex()
+function onTouchEnd(e: any) {
+  const touchobj = e.changedTouches[0]
 
-      this.changedFocusedIndicator(activeIndex, indicators.length - 1)
-    },
-    onTabKey() {
-      const indicators = [
-        ...find(this.$refs.itemsContainer, '[data-pc-section="thumbnailitem"]'),
-      ]
-      const highlightedIndex = indicators.findIndex(ind => getAttribute(ind, 'data-p-active') === true)
+  if (props.isVertical) {
+    changePageOnTouch(e, touchobj.pageY - startPos.y)
+  }
+  else {
+    changePageOnTouch(e, touchobj.pageX - startPos.x)
+  }
+}
 
-      const activeIndicator = findSingle(this.$refs.itemsContainer, '[tabindex="0"]')
+function changePageOnTouch(e: any, diff: number) {
+  const touchThreshold = 10
 
-      const activeIndex = indicators.findIndex(ind => ind === activeIndicator.parentElement)
+  if (Math.abs(diff) < touchThreshold) {
+    // only a click/tap
+    return
+  }
+  if (diff < 0) {
+    // left
+    navForward(e)
+  }
+  else {
+    // right
+    navBackward(e)
+  }
+}
 
-      indicators[activeIndex].children[0].tabIndex = '-1'
-      indicators[highlightedIndex].children[0].tabIndex = '0'
-    },
-    findFocusedIndicatorIndex() {
-      const indicators = [
-        ...find(this.$refs.itemsContainer, '[data-pc-section="thumbnailitem"]'),
-      ]
-      const activeIndicator = findSingle(this.$refs.itemsContainer, '[data-pc-section="thumbnailitem"] > [tabindex="0"]')
+function getTotalPageNumber() {
+  return (props.value as any[]).length > state.d_numVisible
+    ? (props.value as any[]).length - state.d_numVisible + 1
+    : 0
+}
 
-      return indicators.findIndex(ind => ind === activeIndicator.parentElement)
-    },
-    changedFocusedIndicator(prevInd, nextInd) {
-      const indicators = find(this.$refs.itemsContainer, '[data-pc-section="thumbnailitem"]')
+function createStyle() {
+  if (!thumbnailsStyle) {
+    thumbnailsStyle = document.createElement('style')
+    thumbnailsStyle.type = 'text/css'
+    setAttribute(thumbnailsStyle, 'nonce', (base.hostInstance as any).$primevue?.config?.csp?.nonce)
+    document.body.appendChild(thumbnailsStyle)
+  }
 
-      indicators[prevInd].children[0].tabIndex = '-1'
-      indicators[nextInd].children[0].tabIndex = '0'
-      indicators[nextInd].children[0].focus()
-    },
-    onTransitionEnd(e) {
-      if (this.$refs.itemsContainer && e.propertyName === 'transform') {
-        document.body.setAttribute('data-p-items-hidden', 'true')
-        !this.isUnstyled && addClass(this.$refs.itemsContainer, 'p-items-hidden')
-        this.$refs.itemsContainer.style.transition = ''
-      }
-    },
-    onTouchStart(e) {
-      const touchobj = e.changedTouches[0]
-
-      this.startPos = {
-        x: touchobj.pageX,
-        y: touchobj.pageY,
-      }
-    },
-    onTouchMove(e) {
-      if (e.cancelable) {
-        e.preventDefault()
-      }
-    },
-    onTouchEnd(e) {
-      const touchobj = e.changedTouches[0]
-
-      if (this.isVertical) {
-        this.changePageOnTouch(e, touchobj.pageY - this.startPos.y)
-      }
-      else {
-        this.changePageOnTouch(e, touchobj.pageX - this.startPos.x)
-      }
-    },
-    changePageOnTouch(e, diff) {
-      const touchThreshold = 10
-
-      if (Math.abs(diff) < touchThreshold) {
-        // only a click/tap
-        return
-      }
-      if (diff < 0) {
-        // left
-        this.navForward(e)
-      }
-      else {
-        // right
-        this.navBackward(e)
-      }
-    },
-    getTotalPageNumber() {
-      return this.value.length > this.d_numVisible
-        ? this.value.length - this.d_numVisible + 1
-        : 0
-    },
-    createStyle() {
-      if (!this.thumbnailsStyle) {
-        this.thumbnailsStyle = document.createElement('style')
-        this.thumbnailsStyle.type = 'text/css'
-        setAttribute(this.thumbnailsStyle, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.body.appendChild(this.thumbnailsStyle)
-      }
-
-      let innerHTML = `
-                #${this.containerId} [data-pc-section="thumbnailitem"] {
-                    flex: 1 0 ${100 / this.d_numVisible}%
+  // NB: the template literal's inner indentation is byte-relevant (the string
+  // becomes a <style> element's innerHTML) — kept verbatim from the original.
+  let innerHTML = `
+                #${props.containerId} [data-pc-section="thumbnailitem"] {
+                    flex: 1 0 ${100 / state.d_numVisible}%
                 }
             `
 
-      if (this.responsiveOptions && !this.isUnstyled) {
-        this.sortedResponsiveOptions = [...this.responsiveOptions]
-        const comparer = localeComparator()
+  if (props.responsiveOptions && !base.isUnstyled.value) {
+    sortedResponsiveOptions = [...props.responsiveOptions]
+    const comparer = localeComparator()
 
-        this.sortedResponsiveOptions.sort((data1, data2) => {
-          const value1 = data1.breakpoint
-          const value2 = data2.breakpoint
+    sortedResponsiveOptions.sort((data1: any, data2: any) => {
+      const value1 = data1.breakpoint
+      const value2 = data2.breakpoint
 
-          return sort(value1, value2, -1, comparer)
-        })
+      return sort(value1, value2, -1, comparer)
+    })
 
-        for (let i = 0; i < this.sortedResponsiveOptions.length; i++) {
-          const res = this.sortedResponsiveOptions[i]
+    for (let i = 0; i < sortedResponsiveOptions.length; i++) {
+      const res = sortedResponsiveOptions[i]
 
-          innerHTML += `
+      innerHTML += `
                         @media screen and (max-width: ${res.breakpoint}) {
-                            #${this.containerId} .p-galleria-thumbnail-item {
+                            #${props.containerId} .p-galleria-thumbnail-item {
                                 flex: 1 0 ${100 / res.numVisible}%
                             }
                         }
                     `
-        }
-      }
+    }
+  }
 
-      this.thumbnailsStyle.innerHTML = innerHTML
-    },
-    calculatePosition() {
-      if (this.$refs.itemsContainer && this.sortedResponsiveOptions) {
-        const windowWidth = window.innerWidth
-        let matchedResponsiveData = {
-          numVisible: this.numVisible,
-        }
-
-        for (let i = 0; i < this.sortedResponsiveOptions.length; i++) {
-          const res = this.sortedResponsiveOptions[i]
-
-          if (parseInt(res.breakpoint, 10) >= windowWidth) {
-            matchedResponsiveData = res
-          }
-        }
-
-        if (this.d_numVisible !== matchedResponsiveData.numVisible) {
-          this.d_numVisible = matchedResponsiveData.numVisible
-        }
-      }
-    },
-    bindDocumentListeners() {
-      if (!this.documentResizeListener) {
-        this.documentResizeListener = () => {
-          this.calculatePosition()
-        }
-
-        window.addEventListener('resize', this.documentResizeListener)
-      }
-    },
-    unbindDocumentListeners() {
-      if (this.documentResizeListener) {
-        window.removeEventListener('resize', this.documentResizeListener)
-        this.documentResizeListener = null
-      }
-    },
-
-    firstItemAciveIndex() {
-      return this.totalShiftedItems * -1
-    },
-    lastItemActiveIndex() {
-      return this.firstItemAciveIndex() + this.d_numVisible - 1
-    },
-    isItemActive(index) {
-      return this.firstItemAciveIndex() <= index && this.lastItemActiveIndex() >= index
-    },
-    ariaPageLabel(value) {
-      return this.$primevue.config.locale.aria
-        ? this.$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
-        : undefined
-    },
-  },
+  thumbnailsStyle.innerHTML = innerHTML
 }
+
+function calculatePosition() {
+  if (itemsContainer.value && sortedResponsiveOptions) {
+    const windowWidth = window.innerWidth
+    let matchedResponsiveData = {
+      numVisible: props.numVisible,
+    }
+
+    for (let i = 0; i < sortedResponsiveOptions.length; i++) {
+      const res = sortedResponsiveOptions[i]
+
+      if (parseInt(res.breakpoint, 10) >= windowWidth) {
+        matchedResponsiveData = res
+      }
+    }
+
+    if (state.d_numVisible !== matchedResponsiveData.numVisible) {
+      state.d_numVisible = matchedResponsiveData.numVisible
+    }
+  }
+}
+
+function bindDocumentListeners() {
+  if (!documentResizeListener) {
+    documentResizeListener = () => {
+      calculatePosition()
+    }
+
+    window.addEventListener('resize', documentResizeListener)
+  }
+}
+
+function unbindDocumentListeners() {
+  if (documentResizeListener) {
+    window.removeEventListener('resize', documentResizeListener)
+    documentResizeListener = null
+  }
+}
+
+// NB: the typo `firstItemAciveIndex` is in the original (read by GalleriaStyle's
+// thumbnailItem callback and the template) — preserved verbatim.
+function firstItemAciveIndex() {
+  return state.totalShiftedItems * -1
+}
+
+function lastItemActiveIndex() {
+  return firstItemAciveIndex() + state.d_numVisible - 1
+}
+
+function isItemActive(index: number) {
+  return firstItemAciveIndex() <= index && lastItemActiveIndex() >= index
+}
+
+function ariaPageLabel(value: number) {
+  return (base.hostInstance as any).$primevue.config.locale.aria
+    ? (base.hostInstance as any).$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
+    : undefined
+}
+
+Object.assign(exposed, {
+  isNavBackwardDisabled,
+  isNavForwardDisabled,
+  isItemActive,
+  firstItemAciveIndex,
+  lastItemActiveIndex,
+})
 </script>
 
 <template>
-  <div :class="cx('thumbnails')" v-bind="ptm('thumbnails')">
-    <div :class="cx('thumbnailContent')" v-bind="ptm('thumbnailContent')">
+  <div :class="base.cx('thumbnails')" v-bind="base.ptm('thumbnails')">
+    <div :class="base.cx('thumbnailContent')" v-bind="base.ptm('thumbnailContent')">
       <button
         v-if="showThumbnailNavigators"
         v-ripple
-        :class="cx('thumbnailPrevButton')"
+        :class="base.cx('thumbnailPrevButton')"
         :disabled="isNavBackwardDisabled"
         type="button"
         :aria-label="ariaPrevButtonLabel"
-        v-bind="{ ...prevButtonProps, ...ptm('thumbnailPrevButton') }"
+        v-bind="{ ...prevButtonProps, ...base.ptm('thumbnailPrevButton') }"
         data-pc-group-section="thumbnailnavigator"
         @click="navBackward($event)"
       >
-        <component :is="templates.previousthumbnailicon || (isVertical ? 'ChevronUpIcon' : 'ChevronLeftIcon')" :class="cx('thumbnailPrevIcon')" v-bind="ptm('thumbnailPrevIcon')" />
+        <component :is="templates.previousthumbnailicon || (isVertical ? ChevronUpIcon : ChevronLeftIcon)" :class="base.cx('thumbnailPrevIcon')" v-bind="base.ptm('thumbnailPrevIcon')" />
       </button>
-      <div :class="cx('thumbnailsViewport')" :style="{ height: isVertical ? contentHeight : '' }" v-bind="ptm('thumbnailsViewport')">
+      <div :class="base.cx('thumbnailsViewport')" :style="{ height: isVertical ? contentHeight : '' }" v-bind="base.ptm('thumbnailsViewport')">
         <div
           ref="itemsContainer"
-          :class="cx('thumbnailItems')"
+          :class="base.cx('thumbnailItems')"
           role="tablist"
-          v-bind="ptm('thumbnailItems')"
+          v-bind="base.ptm('thumbnailItems')"
           @transitionend="onTransitionEnd($event)"
           @touchstart="onTouchStart($event)"
           @touchmove="onTouchMove($event)"
@@ -545,12 +613,12 @@ export default {
           <div
             v-for="(item, index) of value"
             :key="`p-galleria-thumbnail-item-${index}`"
-            :class="cx('thumbnailItem', { index, activeIndex })"
+            :class="base.cx('thumbnailItem', { index, activeIndex })"
             role="tab"
             :data-p-active="activeIndex === index"
             :aria-selected="activeIndex === index"
             :aria-controls="`${containerId}_item_${index}`"
-            v-bind="ptm('thumbnailItem')"
+            v-bind="base.ptm('thumbnailItem')"
             :data-p-galleria-thumbnail-item-current="activeIndex === index"
             :data-p-galleria-thumbnail-item-active="isItemActive(index)"
             :data-p-galleria-thumbnail-item-start="firstItemAciveIndex() === index"
@@ -558,11 +626,11 @@ export default {
             @keydown="onThumbnailKeydown($event, index)"
           >
             <div
-              :class="cx('thumbnail')"
+              :class="base.cx('thumbnail')"
               :tabindex="activeIndex === index ? '0' : '-1'"
               :aria-label="ariaPageLabel(index + 1)"
               :aria-current="activeIndex === index ? 'page' : undefined"
-              v-bind="ptm('thumbnail')"
+              v-bind="base.ptm('thumbnail')"
               @click="onItemClick(index)"
             >
               <component :is="templates.thumbnail" v-if="templates.thumbnail" :item="item" />
@@ -573,15 +641,15 @@ export default {
       <button
         v-if="showThumbnailNavigators"
         v-ripple
-        :class="cx('thumbnailNextButton')"
+        :class="base.cx('thumbnailNextButton')"
         :disabled="isNavForwardDisabled"
         type="button"
         :aria-label="ariaNextButtonLabel"
-        v-bind="{ ...nextButtonProps, ...ptm('thumbnailNextButton') }"
+        v-bind="{ ...nextButtonProps, ...base.ptm('thumbnailNextButton') }"
         data-pc-group-section="thumbnailnavigator"
         @click="navForward($event)"
       >
-        <component :is="templates.nextthumbnailicon || (isVertical ? 'ChevronDownIcon' : 'ChevronRightIcon')" :class="cx('thumbnailNextIcon')" v-bind="ptm('thumbnailNextIcon')" />
+        <component :is="templates.nextthumbnailicon || (isVertical ? ChevronDownIcon : ChevronRightIcon)" :class="base.cx('thumbnailNextIcon')" v-bind="base.ptm('thumbnailNextIcon')" />
       </button>
     </div>
   </div>
