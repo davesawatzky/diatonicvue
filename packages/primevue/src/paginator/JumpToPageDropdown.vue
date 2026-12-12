@@ -1,40 +1,45 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
-import Select from 'primevue/select'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import JTPSelect from 'primevue/select'
+import { computed } from 'vue'
 
-export default {
+defineOptions({
   name: 'JumpToPageDropdown',
-  hostName: 'Paginator',
-  components: {
-    JTPSelect: Select,
-  },
-  extends: BaseComponent,
-  props: {
-    page: Number,
-    pageCount: Number,
-    disabled: Boolean,
-    templates: null,
-  },
-  emits: ['page-change'],
-  computed: {
-    pageOptions() {
-      const opts = []
+})
 
-      for (let i = 0; i < this.pageCount; i++) {
-        opts.push({
-          label: String(i + 1),
-          value: i,
-        })
-      }
+const props = defineProps({
+  ...baseComponentProps,
+  // Own props (verbatim — JumpToPageDropdown extends BaseComponent directly;
+  // `templates: null` normalizes to `{}` untyped, compiler passes the option
+  // through verbatim).
+  page: Number,
+  pageCount: Number,
+  disabled: Boolean,
+  templates: null,
+})
 
-      return opts
-    },
-  },
-  methods: {
-    onChange(value) {
-      this.$emit('page-change', value)
-    },
-  },
+const emit = defineEmits(['page-change'])
+
+// Declares `hostName: 'Paginator'` — the host walker resolves Paginator's
+// $style through the `$parentInstance` chain (DockSub/ToastMessage
+// precedent) → no own style, no state, no exposed.
+const base = useBaseComponent(props, { hostName: 'Paginator' })
+
+const pageOptions = computed(() => {
+  const opts: any[] = []
+
+  for (let i = 0; i < props.pageCount; i++) {
+    opts.push({
+      label: String(i + 1),
+      value: i,
+    })
+  }
+
+  return opts
+})
+
+function onChange(value: any) {
+  emit('page-change', value)
 }
 </script>
 
@@ -44,10 +49,10 @@ export default {
     :options="pageOptions"
     option-label="label"
     option-value="value"
-    :class="cx('pcJumpToPageDropdown')"
+    :class="base.cx('pcJumpToPageDropdown')"
     :disabled="disabled"
     :unstyled="unstyled"
-    :pt="ptm('pcJumpToPageDropdown')"
+    :pt="base.ptm('pcJumpToPageDropdown')"
     data-pc-group-section="pagedropdown"
     @update:model-value="onChange($event)"
   >

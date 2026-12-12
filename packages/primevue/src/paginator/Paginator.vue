@@ -1,7 +1,9 @@
-<script>
+<script setup lang="ts">
 import { setAttribute } from '@primeuix/utils/dom'
-import BasePaginator from './BasePaginator.vue'
-import CurrrentPageReport from './CurrentPageReport.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import PaginatorStyle from 'primevue/paginator/style'
+import { computed, onMounted, provide, reactive, ref, watch } from 'vue'
+import CurrentPageReport from './CurrentPageReport.vue'
 import FirstPageLink from './FirstPageLink.vue'
 import JumpToPageDropdown from './JumpToPageDropdown.vue'
 import JumpToPageInput from './JumpToPageInput.vue'
@@ -11,218 +13,290 @@ import PageLinks from './PageLinks.vue'
 import PrevPageLink from './PrevPageLink.vue'
 import RowsPerPageDropdown from './RowsPerPageDropdown.vue'
 
-export default {
+defineOptions({
   name: 'Paginator',
-  components: {
-    CurrentPageReport: CurrrentPageReport,
-    FirstPageLink,
-    LastPageLink,
-    NextPageLink,
-    PageLinks,
-    PrevPageLink,
-    RowsPerPageDropdown,
-    JumpToPageDropdown,
-    JumpToPageInput,
-  },
-  extends: BasePaginator,
   inheritAttrs: false,
-  emits: ['update:first', 'update:rows', 'page'],
-  data() {
-    return {
-      d_first: this.first,
-      d_rows: this.rows,
-    }
+})
+
+// Props verbatim from BasePaginator.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  totalRecords: {
+    type: Number,
+    default: 0,
   },
-  computed: {
-    templateItems() {
-      let keys = {}
+  rows: {
+    type: Number,
+    default: 0,
+  },
+  first: {
+    type: Number,
+    default: 0,
+  },
+  pageLinkSize: {
+    type: Number,
+    default: 5,
+  },
+  rowsPerPageOptions: {
+    type: Array,
+    default: null,
+  },
+  template: {
+    type: [Object, String],
+    default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown',
+  },
+  currentPageReportTemplate: {
+    type: null,
+    default: '({currentPage} of {totalPages})',
+  },
+  alwaysShow: {
+    type: Boolean,
+    default: true,
+  },
+})
 
-      if (this.hasBreakpoints()) {
-        keys = this.template
+const emit = defineEmits(['update:first', 'update:rows', 'page'])
 
-        if (!keys.default) {
-          keys.default = 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
-        }
+// Mirrors the original's `data()` state (PaginatorState contract). The
+// reactive mirror backs the `$params.state` / `$data` channel for PT
+// callbacks (TabView precedent).
+const d_first = ref(props.first)
+const d_rows = ref(props.rows)
+const state = reactive({ d_first, d_rows })
 
-        for (const item in keys) {
-          keys[item] = this.template[item].split(' ').map((value) => {
-            return value.trim()
-          })
-        }
+// The original's mutable non-reactive instance field (root-level custom
+// option) → closure let (exact Options semantics; Dialog precedent).
+let styleElement: any = null
 
-        return keys
-      }
+function hasBreakpoints() {
+  return typeof props.template === 'object'
+}
 
-      keys.default = this.template.split(' ').map((value) => {
+const templateItems = computed(() => {
+  let keys: any = {}
+
+  if (hasBreakpoints()) {
+    keys = props.template
+
+    if (!keys.default) {
+      keys.default = 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
+    }
+
+    for (const item in keys) {
+      keys[item] = (props.template as any)[item].split(' ').map((value: string) => {
         return value.trim()
       })
+    }
 
-      return keys
-    },
-    page() {
-      return Math.floor(this.d_first / this.d_rows)
-    },
-    pageCount() {
-      return Math.ceil(this.totalRecords / this.d_rows)
-    },
-    isFirstPage() {
-      return this.page === 0
-    },
-    isLastPage() {
-      return this.page === this.pageCount - 1
-    },
-    calculatePageLinkBoundaries() {
-      const numberOfPages = this.pageCount
-      const visiblePages = Math.min(this.pageLinkSize, numberOfPages)
+    return keys
+  }
 
-      // calculate range, keep current in middle if necessary
-      let start = Math.max(0, Math.ceil(this.page - visiblePages / 2))
-      const end = Math.min(numberOfPages - 1, start + visiblePages - 1)
+  keys.default = (props.template as string).split(' ').map((value: string) => {
+    return value.trim()
+  })
 
-      // check when approaching to last page
-      const delta = this.pageLinkSize - (end - start + 1)
+  return keys
+})
 
-      start = Math.max(0, start - delta)
+const page = computed(() => {
+  return Math.floor(d_first.value / d_rows.value)
+})
 
-      return [start, end]
-    },
-    pageLinks() {
-      const pageLinks = []
-      const boundaries = this.calculatePageLinkBoundaries
-      const start = boundaries[0]
-      const end = boundaries[1]
+const pageCount = computed(() => {
+  return Math.ceil(props.totalRecords / d_rows.value)
+})
 
-      for (let i = start; i <= end; i++) {
-        pageLinks.push(i + 1)
+const isFirstPage = computed(() => {
+  return page.value === 0
+})
+
+const isLastPage = computed(() => {
+  return page.value === pageCount.value - 1
+})
+
+const calculatePageLinkBoundaries = computed(() => {
+  const numberOfPages = pageCount.value
+  const visiblePages = Math.min(props.pageLinkSize, numberOfPages)
+
+  // calculate range, keep current in middle if necessary
+  let start = Math.max(0, Math.ceil(page.value - visiblePages / 2))
+  const end = Math.min(numberOfPages - 1, start + visiblePages - 1)
+
+  // check when approaching to last page
+  const delta = props.pageLinkSize - (end - start + 1)
+
+  start = Math.max(0, start - delta)
+
+  return [start, end]
+})
+
+const pageLinks = computed(() => {
+  const pageLinks = []
+  const boundaries = calculatePageLinkBoundaries.value
+  const start = boundaries[0]
+  const end = boundaries[1]
+
+  for (let i = start; i <= end; i++) {
+    pageLinks.push(i + 1)
+  }
+
+  return pageLinks
+})
+
+const currentState = computed(() => {
+  return {
+    page: page.value,
+    first: d_first.value,
+    rows: d_rows.value,
+  }
+})
+
+const empty = computed(() => {
+  return pageCount.value === 0
+})
+
+const currentPage = computed(() => {
+  return pageCount.value > 0
+    ? page.value + 1
+    : 0
+})
+
+const last = computed(() => {
+  return Math.min(d_first.value + props.rows, props.totalRecords)
+})
+
+function changePage(p: number) {
+  const pc = pageCount.value
+
+  if (p >= 0 && p < pc) {
+    d_first.value = d_rows.value * p
+    const state = {
+      page: p,
+      first: d_first.value,
+      rows: d_rows.value,
+      pageCount: pc,
+    }
+
+    emit('update:first', d_first.value)
+    emit('update:rows', d_rows.value)
+    emit('page', state)
+  }
+}
+
+function changePageToFirst(event: any) {
+  if (!isFirstPage.value) {
+    changePage(0)
+  }
+
+  event.preventDefault()
+}
+
+function changePageToPrev(event: any) {
+  changePage(page.value - 1)
+  event.preventDefault()
+}
+
+function changePageLink(event: any) {
+  changePage(event.value - 1)
+  event.originalEvent.preventDefault()
+}
+
+function changePageToNext(event: any) {
+  changePage(page.value + 1)
+  event.preventDefault()
+}
+
+function changePageToLast(event: any) {
+  if (!isLastPage.value) {
+    changePage(pageCount.value - 1)
+  }
+
+  event.preventDefault()
+}
+
+function onRowChange(value: number) {
+  d_rows.value = value
+  changePage(page.value)
+}
+
+watch(() => props.first, (newValue) => {
+  d_first.value = newValue
+})
+
+watch(() => props.rows, (newValue) => {
+  d_rows.value = newValue
+})
+
+watch(() => props.totalRecords, (newValue) => {
+  if (page.value > 0 && newValue && d_first.value >= newValue) {
+    changePage(pageCount.value - 1)
+  }
+})
+
+// Style-read + spec-read members surfaced through the facade:
+// PaginatorStyle's paginator class reads `instance.hasBreakpoints()` and the
+// spec reads pageCount/d_rows and calls changePageToLast/onRowChange.
+const exposed: Record<string, any> = {
+  hasBreakpoints,
+  pageCount,
+  d_rows,
+  changePageToLast,
+  onRowChange,
+}
+
+const base = useBaseComponent(props, { style: PaginatorStyle, exposed, state })
+
+// Provide $pcPaginator and $parentInstance (mirroring BasePaginator's
+// provide topology) so child components and legacy $parentInstance
+// consumers see this instance.
+provide('$pcPaginator', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+function createStyle() {
+  if (hasBreakpoints() && !base.isUnstyled.value) {
+    styleElement = document.createElement('style')
+    styleElement.type = 'text/css'
+    setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+    document.body.appendChild(styleElement)
+
+    let innerHTML = ''
+
+    const keys = Object.keys(props.template as any)
+    const sortedBreakpoints: any = {}
+
+    keys.sort((a, b) => parseInt(a) - parseInt(b)).forEach((key) => {
+      sortedBreakpoints[key] = (props.template as any)[key]
+    })
+
+    for (const [index, [key]] of Object.entries(Object.entries(sortedBreakpoints))) {
+      let calculatedMinValue
+
+      if (key !== 'default' && typeof Object.keys(sortedBreakpoints)[index - 1] === 'string') {
+        calculatedMinValue = `${Number(Object.keys(sortedBreakpoints)[index - 1].slice(0, -2)) + 1}px`
+      }
+      else {
+        calculatedMinValue = Object.keys(sortedBreakpoints)[index - 1]
       }
 
-      return pageLinks
-    },
-    currentState() {
-      return {
-        page: this.page,
-        first: this.d_first,
-        rows: this.d_rows,
-      }
-    },
-    empty() {
-      return this.pageCount === 0
-    },
-    currentPage() {
-      return this.pageCount > 0
-        ? this.page + 1
-        : 0
-    },
-    last() {
-      return Math.min(this.d_first + this.rows, this.totalRecords)
-    },
-  },
-  watch: {
-    first(newValue) {
-      this.d_first = newValue
-    },
-    rows(newValue) {
-      this.d_rows = newValue
-    },
-    totalRecords(newValue) {
-      if (this.page > 0 && newValue && this.d_first >= newValue) {
-        this.changePage(this.pageCount - 1)
-      }
-    },
-  },
-  mounted() {
-    this.createStyle()
-  },
-  methods: {
-    changePage(p) {
-      const pc = this.pageCount
+      const minValue = Object.entries(sortedBreakpoints)[index - 1]
+        ? `and (min-width:${calculatedMinValue})`
+        : ''
 
-      if (p >= 0 && p < pc) {
-        this.d_first = this.d_rows * p
-        const state = {
-          page: p,
-          first: this.d_first,
-          rows: this.d_rows,
-          pageCount: pc,
-        }
-
-        this.$emit('update:first', this.d_first)
-        this.$emit('update:rows', this.d_rows)
-        this.$emit('page', state)
-      }
-    },
-
-    changePageToFirst(event) {
-      if (!this.isFirstPage) {
-        this.changePage(0)
-      }
-
-      event.preventDefault()
-    },
-    changePageToPrev(event) {
-      this.changePage(this.page - 1)
-      event.preventDefault()
-    },
-    changePageLink(event) {
-      this.changePage(event.value - 1)
-      event.originalEvent.preventDefault()
-    },
-    changePageToNext(event) {
-      this.changePage(this.page + 1)
-      event.preventDefault()
-    },
-    changePageToLast(event) {
-      if (!this.isLastPage) {
-        this.changePage(this.pageCount - 1)
-      }
-
-      event.preventDefault()
-    },
-    onRowChange(value) {
-      this.d_rows = value
-      this.changePage(this.page)
-    },
-    createStyle() {
-      if (this.hasBreakpoints() && !this.isUnstyled) {
-        this.styleElement = document.createElement('style')
-        this.styleElement.type = 'text/css'
-        setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.body.appendChild(this.styleElement)
-
-        let innerHTML = ''
-
-        const keys = Object.keys(this.template)
-        const sortedBreakpoints = {}
-
-        keys.sort((a, b) => parseInt(a) - parseInt(b)).forEach((key) => {
-          sortedBreakpoints[key] = this.template[key]
-        })
-
-        for (const [index, [key]] of Object.entries(Object.entries(sortedBreakpoints))) {
-          let calculatedMinValue
-
-          if (key !== 'default' && typeof Object.keys(sortedBreakpoints)[index - 1] === 'string') {
-            calculatedMinValue = `${Number(Object.keys(sortedBreakpoints)[index - 1].slice(0, -2)) + 1}px`
-          }
-          else {
-            calculatedMinValue = Object.keys(sortedBreakpoints)[index - 1]
-          }
-
-          const minValue = Object.entries(sortedBreakpoints)[index - 1]
-            ? `and (min-width:${calculatedMinValue})`
-            : ''
-
-          if (key === 'default') {
-            innerHTML += `
+      if (key === 'default') {
+        // NB: template-literal indentation is byte-faithful to the original
+        // (probe-verified) — the literal's inner spacing is independent of
+        // this block's code indentation.
+        innerHTML += `
                             @media screen ${minValue} {
-                                .p-paginator[${this.$attrSelector}],
+                                .p-paginator[${base.hostInstance.$attrSelector}],
                                     display: flex;
                                 }
                             }
                         `
-          }
-          else {
-            innerHTML += `
+      }
+      else {
+        innerHTML += `
 .p-paginator-${key} {
     display: none;
 }
@@ -236,25 +310,25 @@ export default {
     }
 }
                     `
-          }
-        }
-
-        this.styleElement.innerHTML = innerHTML
       }
-    },
-    hasBreakpoints() {
-      return typeof this.template === 'object'
-    },
-    getAriaLabel(labelType) {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria[labelType] : undefined
-    },
-  },
+    }
+
+    styleElement.innerHTML = innerHTML
+  }
 }
+
+function getAriaLabel(labelType: string) {
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria[labelType] : undefined
+}
+
+onMounted(() => {
+  createStyle()
+})
 </script>
 
 <template>
-  <nav v-if="alwaysShow ? true : pageLinks && pageLinks.length > 1" v-bind="ptmi('paginatorContainer')">
-    <div v-for="(value, key) in templateItems" :key="key" ref="paginator" :class="cx('paginator', { key })" v-bind="ptm('root')">
+  <nav v-if="alwaysShow ? true : pageLinks && pageLinks.length > 1" v-bind="base.ptmi('paginatorContainer')">
+    <div v-for="(value, key) in templateItems" :key="key" ref="paginator" :class="base.cx('paginator', { key })" v-bind="base.ptm('root')">
       <slot
         v-if="$slots.container"
         name="container"
@@ -273,10 +347,10 @@ export default {
         :change-page-callback="changePage"
       />
       <template v-else>
-        <div v-if="$slots.start" :class="cx('contentStart')" v-bind="ptm('contentStart')">
+        <div v-if="$slots.start" :class="base.cx('contentStart')" v-bind="base.ptm('contentStart')">
           <slot name="start" :state="currentState" />
         </div>
-        <div :class="cx('content')" v-bind="ptm('content')">
+        <div :class="base.cx('content')" v-bind="base.ptm('content')">
           <template v-for="item in value" :key="item">
             <FirstPageLink
               v-if="item === 'FirstPageLink'"
@@ -353,7 +427,7 @@ export default {
             <JumpToPageInput v-else-if="item === 'JumpToPageInput'" :page="currentPage" :disabled="empty" :unstyled="unstyled" :pt="pt" @page-change="changePage($event)" />
           </template>
         </div>
-        <div v-if="$slots.end" :class="cx('contentEnd')" v-bind="ptm('contentEnd')">
+        <div v-if="$slots.end" :class="base.cx('contentEnd')" v-bind="base.ptm('contentEnd')">
           <slot name="end" :state="currentState" />
         </div>
       </template>

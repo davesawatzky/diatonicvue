@@ -1,290 +1,413 @@
-<script>
+<script setup lang="ts">
 import { find, findSingle, scrollInView, setAttribute } from '@primeuix/utils/dom'
 import { findIndexInList, isNotEmpty } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleDoubleDownIcon from '@primevue/icons/angledoubledown'
 import AngleDoubleUpIcon from '@primevue/icons/angledoubleup'
 import AngleDownIcon from '@primevue/icons/angledown'
 import AngleUpIcon from '@primevue/icons/angleup'
 import Button from 'primevue/button'
 import Listbox from 'primevue/listbox'
-import Ripple from 'primevue/ripple'
-import BaseOrderList from './BaseOrderList.vue'
+import OrderListStyle from 'primevue/orderlist/style'
+import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'OrderList',
-  components: {
-    Listbox,
-    Button,
-    AngleUpIcon,
-    AngleDownIcon,
-    AngleDoubleUpIcon,
-    AngleDoubleDownIcon,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseOrderList,
   inheritAttrs: false,
-  emits: [
-    'update:modelValue',
-    'reorder',
-    'update:selection',
-    'selection-change',
-    'focus',
-    'blur',
-  ],
-  itemTouched: false,
-  reorderDirection: null,
-  styleElement: null,
-  list: null,
-  data() {
-    return {
-      d_selection: this.selection,
+})
+
+// Props verbatim from BaseOrderList.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  modelValue: {
+    type: Array,
+    default: null,
+  },
+  selection: {
+    type: Array,
+    default: null,
+  },
+  dataKey: {
+    type: String,
+    default: null,
+  },
+  listStyle: {
+    type: null,
+    default: null,
+  },
+  metaKeySelection: {
+    type: Boolean,
+    default: false,
+  },
+  autoOptionFocus: {
+    type: Boolean,
+    default: true,
+  },
+  focusOnHover: {
+    type: Boolean,
+    default: true,
+  },
+  responsive: {
+    type: Boolean,
+    default: true,
+  },
+  breakpoint: {
+    type: String,
+    default: '960px',
+  },
+  striped: {
+    type: Boolean,
+    default: false,
+  },
+  scrollHeight: {
+    type: String,
+    default: '14rem',
+  },
+  buttonProps: {
+    type: Object,
+    default() {
+      return { severity: 'secondary' }
+    },
+  },
+  moveUpButtonProps: {
+    type: null,
+    default: null,
+  },
+  moveTopButtonProps: {
+    type: null,
+    default: null,
+  },
+  moveDownButtonProps: {
+    type: null,
+    default: null,
+  },
+  moveBottomButtonProps: {
+    type: null,
+    default: null,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits([
+  'update:modelValue',
+  'reorder',
+  'update:selection',
+  'selection-change',
+  'focus',
+  'blur',
+])
+
+// NB: the original's root-level `itemTouched: false` custom option was dead
+// (declared, never read or written — PickList's counterpart is live but out
+// of scope) → deleted. The original's registered-but-unused `ripple`
+// directive import (no `v-ripple` in the template) → deleted.
+
+// The original's mutable non-reactive instance fields (root-level custom
+// options) → closure lets (exact Options semantics: no reactivity, persist
+// across renders).
+let reorderDirection: any = null
+let styleElement: any = null
+let list: any = null
+
+// Mirrors the original's `data()` state. Top-level ref so VTU's setData
+// (`__isScriptSetup` → setupState merge) can write it (OrderList spec).
+const d_selection = ref<any>(props.selection)
+
+// The reactive mirror backs the `$params.state` / `$data` channel for PT
+// callbacks. NB: the OrderListState d.ts `id` field is stale — the original's
+// `$data` only ever held `d_selection` (both d.ts fields carry the same
+// copy-pasted comment).
+const state = reactive({ d_selection })
+
+// Template ref for the Listbox (the original read `this.$refs.listbox.$el`).
+const listbox = ref<any>(null)
+
+// Spec-read members surfaced through the facade (OrderList spec calls the
+// move handlers via wrapper.vm); filled after their definitions (TabView
+// precedent).
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { style: OrderListStyle, exposed, state })
+
+const { $id } = base
+
+// Provide $pcOrderList and $parentInstance (mirroring BaseOrderList's
+// provide topology) so child components and legacy $parentInstance
+// consumers see this instance.
+provide('$pcOrderList', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const moveUpAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveUp : undefined)
+const moveTopAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveTop : undefined)
+const moveDownAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveDown : undefined)
+const moveBottomAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveBottom : undefined)
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- hasSelectedOption kept for API parity (computed on the original; not read internally)
+const hasSelectedOption = computed(() => {
+  return isNotEmpty(d_selection.value)
+})
+
+function updateSelection(event: any) {
+  emit('update:selection', d_selection.value)
+  emit('selection-change', {
+    originalEvent: event,
+    value: d_selection.value,
+  })
+}
+
+function onChangeSelection(params: any) {
+  d_selection.value = params.value
+  updateSelection(params.event)
+}
+
+function onListFocus(event: any) {
+  emit('focus', event)
+}
+
+function onListBlur(event: any) {
+  emit('blur', event)
+}
+
+function onReorderUpdate(event: any, value: any) {
+  emit('update:modelValue', value)
+  emit('reorder', {
+    originalEvent: event,
+    value,
+    direction: reorderDirection,
+  })
+}
+
+function moveUp(event: any) {
+  if (d_selection.value) {
+    const value = [...props.modelValue]
+
+    for (let i = 0; i < d_selection.value.length; i++) {
+      const selectedItem = d_selection.value[i]
+      const selectedItemIndex = findIndexInList(selectedItem, value)
+
+      if (selectedItemIndex !== 0) {
+        const movedItem = value[selectedItemIndex]
+        const temp = value[selectedItemIndex - 1]
+
+        value[selectedItemIndex - 1] = movedItem
+        value[selectedItemIndex] = temp
+      }
+      else {
+        break
+      }
     }
-  },
-  computed: {
-    moveUpAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveUp : undefined
-    },
-    moveTopAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveTop : undefined
-    },
-    moveDownAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveDown : undefined
-    },
-    moveBottomAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveBottom : undefined
-    },
-    hasSelectedOption() {
-      return isNotEmpty(this.d_selection)
-    },
-  },
-  beforeUnmount() {
-    this.destroyStyle()
-  },
-  updated() {
-    if (this.reorderDirection) {
-      this.updateListScroll()
-      this.reorderDirection = null
+
+    reorderDirection = 'up'
+    onReorderUpdate(event, value)
+  }
+}
+
+function moveTop(event: any) {
+  if (d_selection.value) {
+    const value = [...props.modelValue]
+
+    for (let i = 0; i < d_selection.value.length; i++) {
+      const selectedItem = d_selection.value[i]
+      const selectedItemIndex = findIndexInList(selectedItem, value)
+
+      if (selectedItemIndex !== 0) {
+        const movedItem = value.splice(selectedItemIndex, 1)[0]
+
+        value.unshift(movedItem)
+      }
+      else {
+        break
+      }
     }
-  },
-  mounted() {
-    if (this.responsive) {
-      this.createStyle()
+
+    reorderDirection = 'top'
+    onReorderUpdate(event, value)
+  }
+}
+
+function moveDown(event: any) {
+  if (d_selection.value) {
+    const value = [...props.modelValue]
+
+    for (let i = d_selection.value.length - 1; i >= 0; i--) {
+      const selectedItem = d_selection.value[i]
+      const selectedItemIndex = findIndexInList(selectedItem, value)
+
+      if (selectedItemIndex !== value.length - 1) {
+        const movedItem = value[selectedItemIndex]
+        const temp = value[selectedItemIndex + 1]
+
+        value[selectedItemIndex + 1] = movedItem
+        value[selectedItemIndex] = temp
+      }
+      else {
+        break
+      }
     }
-  },
-  methods: {
-    updateSelection(event) {
-      this.$emit('update:selection', this.d_selection)
-      this.$emit('selection-change', {
-        originalEvent: event,
-        value: this.d_selection,
-      })
-    },
-    onChangeSelection(params) {
-      this.d_selection = params.value
-      this.updateSelection(params.event)
-    },
-    onListFocus(event) {
-      this.$emit('focus', event)
-    },
-    onListBlur(event) {
-      this.$emit('blur', event)
-    },
-    onReorderUpdate(event, value) {
-      this.$emit('update:modelValue', value)
-      this.$emit('reorder', {
-        originalEvent: event,
-        value,
-        direction: this.reorderDirection,
-      })
-    },
-    moveUp(event) {
-      if (this.d_selection) {
-        const value = [...this.modelValue]
 
-        for (let i = 0; i < this.d_selection.length; i++) {
-          const selectedItem = this.d_selection[i]
-          const selectedItemIndex = findIndexInList(selectedItem, value)
+    reorderDirection = 'down'
+    onReorderUpdate(event, value)
+  }
+}
 
-          if (selectedItemIndex !== 0) {
-            const movedItem = value[selectedItemIndex]
-            const temp = value[selectedItemIndex - 1]
+function moveBottom(event: any) {
+  if (d_selection.value) {
+    const value = [...props.modelValue]
 
-            value[selectedItemIndex - 1] = movedItem
-            value[selectedItemIndex] = temp
-          }
-          else {
-            break
-          }
-        }
+    for (let i = d_selection.value.length - 1; i >= 0; i--) {
+      const selectedItem = d_selection.value[i]
+      const selectedItemIndex = findIndexInList(selectedItem, value)
 
-        this.reorderDirection = 'up'
-        this.onReorderUpdate(event, value)
+      if (selectedItemIndex !== value.length - 1) {
+        const movedItem = value.splice(selectedItemIndex, 1)[0]
+
+        value.push(movedItem)
       }
-    },
-    moveTop(event) {
-      if (this.d_selection) {
-        const value = [...this.modelValue]
-
-        for (let i = 0; i < this.d_selection.length; i++) {
-          const selectedItem = this.d_selection[i]
-          const selectedItemIndex = findIndexInList(selectedItem, value)
-
-          if (selectedItemIndex !== 0) {
-            const movedItem = value.splice(selectedItemIndex, 1)[0]
-
-            value.unshift(movedItem)
-          }
-          else {
-            break
-          }
-        }
-
-        this.reorderDirection = 'top'
-        this.onReorderUpdate(event, value)
+      else {
+        break
       }
-    },
-    moveDown(event) {
-      if (this.d_selection) {
-        const value = [...this.modelValue]
+    }
 
-        for (let i = this.d_selection.length - 1; i >= 0; i--) {
-          const selectedItem = this.d_selection[i]
-          const selectedItemIndex = findIndexInList(selectedItem, value)
+    reorderDirection = 'bottom'
+    onReorderUpdate(event, value)
+  }
+}
 
-          if (selectedItemIndex !== value.length - 1) {
-            const movedItem = value[selectedItemIndex]
-            const temp = value[selectedItemIndex + 1]
+// Spec-read move surface (see `exposed` above).
+Object.assign(exposed, {
+  moveUp,
+  moveTop,
+  moveDown,
+  moveBottom,
+})
 
-            value[selectedItemIndex + 1] = movedItem
-            value[selectedItemIndex] = temp
-          }
-          else {
-            break
-          }
-        }
+function updateListScroll() {
+  list = findSingle(listbox.value.$el, '[data-pc-section="list"]')
 
-        this.reorderDirection = 'down'
-        this.onReorderUpdate(event, value)
-      }
-    },
-    moveBottom(event) {
-      if (this.d_selection) {
-        const value = [...this.modelValue]
+  const listItems = find(list, '[data-pc-section="item"][data-p-selected="true"]')
 
-        for (let i = this.d_selection.length - 1; i >= 0; i--) {
-          const selectedItem = this.d_selection[i]
-          const selectedItemIndex = findIndexInList(selectedItem, value)
+  if (listItems && listItems.length) {
+    switch (reorderDirection) {
+      case 'up':
+        scrollInView(list, listItems[0])
+        break
 
-          if (selectedItemIndex !== value.length - 1) {
-            const movedItem = value.splice(selectedItemIndex, 1)[0]
+      case 'top':
+        list.scrollTop = 0
+        break
 
-            value.push(movedItem)
-          }
-          else {
-            break
-          }
-        }
+      case 'down':
+        scrollInView(list, listItems[listItems.length - 1])
+        break
 
-        this.reorderDirection = 'bottom'
-        this.onReorderUpdate(event, value)
-      }
-    },
-    updateListScroll() {
-      this.list = findSingle(this.$refs.listbox.$el, '[data-pc-section="list"]')
+      case 'bottom':
+        list.scrollTop = list.scrollHeight
+        break
 
-      const listItems = find(this.list, '[data-pc-section="item"][data-p-selected="true"]')
+      default:
+        break
+    }
+  }
+}
 
-      if (listItems && listItems.length) {
-        switch (this.reorderDirection) {
-          case 'up':
-            scrollInView(this.list, listItems[0])
-            break
+function createStyle() {
+  if (!styleElement && !base.isUnstyled.value) {
+    styleElement = document.createElement('style')
+    styleElement.type = 'text/css'
+    setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+    document.head.appendChild(styleElement)
 
-          case 'top':
-            this.list.scrollTop = 0
-            break
-
-          case 'down':
-            scrollInView(this.list, listItems[listItems.length - 1])
-            break
-
-          case 'bottom':
-            this.list.scrollTop = this.list.scrollHeight
-            break
-
-          default:
-            break
-        }
-      }
-    },
-    createStyle() {
-      if (!this.styleElement && !this.isUnstyled) {
-        this.styleElement = document.createElement('style')
-        this.styleElement.type = 'text/css'
-        setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.head.appendChild(this.styleElement)
-
-        const innerHTML = `
-@media screen and (max-width: ${this.breakpoint}) {
-    .p-orderlist[${this.$attrSelector}] {
+    const innerHTML = `
+@media screen and (max-width: ${props.breakpoint}) {
+    .p-orderlist[${base.hostInstance.$attrSelector}] {
         flex-direction: column;
     }
 
-    .p-orderlist[${this.$attrSelector}] .p-orderlist-controls {
+    .p-orderlist[${base.hostInstance.$attrSelector}] .p-orderlist-controls {
         flex-direction: row;
     }
 }
 `
 
-        this.styleElement.innerHTML = innerHTML
-      }
-    },
-    destroyStyle() {
-      if (this.styleElement) {
-        document.head.removeChild(this.styleElement)
-        this.styleElement = null
-      }
-    },
-    moveDisabled() {
-      return this.disabled
-        ? true
-        : !!(!this.d_selection || !this.d_selection.length)
-    },
-  },
+    styleElement.innerHTML = innerHTML
+  }
 }
+
+function destroyStyle() {
+  if (styleElement) {
+    document.head.removeChild(styleElement)
+    styleElement = null
+  }
+}
+
+function moveDisabled() {
+  return props.disabled
+    ? true
+    : !!(!d_selection.value || !d_selection.value.length)
+}
+
+onBeforeUnmount(() => {
+  destroyStyle()
+})
+
+onUpdated(() => {
+  if (reorderDirection) {
+    updateListScroll()
+    reorderDirection = null
+  }
+})
+
+onMounted(() => {
+  if (props.responsive) {
+    createStyle()
+  }
+})
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
-    <div :class="cx('controls')" v-bind="ptm('controls')">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <div :class="base.cx('controls')" v-bind="base.ptm('controls')">
       <slot name="controlsstart" />
-      <Button :aria-label="moveUpAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveUpButtonProps }" :pt="ptm('pcMoveUpButton')" :unstyled="unstyled" @click="moveUp">
+      <Button :aria-label="moveUpAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveUpButtonProps }" :pt="base.ptm('pcMoveUpButton')" :unstyled="unstyled" @click="moveUp">
         <template #icon>
           <slot name="moveupicon">
-            <AngleUpIcon v-bind="ptm('pcMoveUpButton').icon" data-pc-section="moveupicon" />
+            <AngleUpIcon v-bind="base.ptm('pcMoveUpButton').icon" data-pc-section="moveupicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveTopAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveTopButtonProps }" :pt="ptm('pcMoveTopButton')" :unstyled="unstyled" @click="moveTop">
+      <Button :aria-label="moveTopAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveTopButtonProps }" :pt="base.ptm('pcMoveTopButton')" :unstyled="unstyled" @click="moveTop">
         <template #icon>
           <slot name="movetopicon">
-            <AngleDoubleUpIcon v-bind="ptm('pcMoveTopButton').icon" data-pc-section="movetopicon" />
+            <AngleDoubleUpIcon v-bind="base.ptm('pcMoveTopButton').icon" data-pc-section="movetopicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveDownAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveDownButtonProps }" :pt="ptm('pcMoveDownButton')" :unstyled="unstyled" @click="moveDown">
+      <Button :aria-label="moveDownAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveDownButtonProps }" :pt="base.ptm('pcMoveDownButton')" :unstyled="unstyled" @click="moveDown">
         <template #icon>
           <slot name="movedownicon">
-            <AngleDownIcon v-bind="ptm('pcMoveDownButton').icon" data-pc-section="movedownicon" />
+            <AngleDownIcon v-bind="base.ptm('pcMoveDownButton').icon" data-pc-section="movedownicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveBottomAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveBottomButtonProps }" :pt="ptm('pcMoveBottomButton')" :unstyled="unstyled" @click="moveBottom">
+      <Button :aria-label="moveBottomAriaLabel" :disabled="moveDisabled()" v-bind="{ ...buttonProps, ...moveBottomButtonProps }" :pt="base.ptm('pcMoveBottomButton')" :unstyled="unstyled" @click="moveBottom">
         <template #icon>
           <slot name="movebottomicon">
-            <AngleDoubleDownIcon v-bind="ptm('pcMoveBottomButton').icon" data-pc-section="movebottomicon" />
+            <AngleDoubleDownIcon v-bind="base.ptm('pcMoveBottomButton').icon" data-pc-section="movebottomicon" />
           </slot>
         </template>
       </Button>
@@ -307,7 +430,7 @@ export default {
       :disabled="disabled"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
-      :pt="ptm('pcListbox')"
+      :pt="base.ptm('pcListbox')"
       :unstyled="unstyled"
       @focus="onListFocus"
       @blur="onListBlur"

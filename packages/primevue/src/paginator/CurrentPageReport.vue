@@ -1,58 +1,64 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import { computed } from 'vue'
 
-export default {
+defineOptions({
   name: 'CurrentPageReport',
-  hostName: 'Paginator',
-  extends: BaseComponent,
-  props: {
-    pageCount: {
-      type: Number,
-      default: 0,
-    },
-    currentPage: {
-      type: Number,
-      default: 0,
-    },
-    page: {
-      type: Number,
-      default: 0,
-    },
-    first: {
-      type: Number,
-      default: 0,
-    },
-    rows: {
-      type: Number,
-      default: 0,
-    },
-    totalRecords: {
-      type: Number,
-      default: 0,
-    },
-    template: {
-      type: String,
-      default: '({currentPage} of {totalPages})',
-    },
-  },
-  computed: {
-    text() {
-      const text = this.template
-        .replace('{currentPage}', this.currentPage)
-        .replace('{totalPages}', this.pageCount)
-        .replace('{first}', this.pageCount > 0
-          ? this.first + 1
-          : 0)
-        .replace('{last}', Math.min(this.first + this.rows, this.totalRecords))
-        .replace('{rows}', this.rows)
-        .replace('{totalRecords}', this.totalRecords)
+})
 
-      return text
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  // Own props (verbatim — CurrentPageReport extends BaseComponent directly).
+  pageCount: {
+    type: Number,
+    default: 0,
   },
-}
+  currentPage: {
+    type: Number,
+    default: 0,
+  },
+  page: {
+    type: Number,
+    default: 0,
+  },
+  first: {
+    type: Number,
+    default: 0,
+  },
+  rows: {
+    type: Number,
+    default: 0,
+  },
+  totalRecords: {
+    type: Number,
+    default: 0,
+  },
+  template: {
+    type: String,
+    default: '({currentPage} of {totalPages})',
+  },
+})
+
+// Declares `hostName: 'Paginator'` — the host walker resolves Paginator's
+// $style through the `$parentInstance` chain (DockSub/ToastMessage
+// precedent) → no own style, no state, no exposed.
+const base = useBaseComponent(props, { hostName: 'Paginator' })
+
+const text = computed(() => {
+  const text = props.template
+    .replace('{currentPage}', props.currentPage)
+    .replace('{totalPages}', props.pageCount)
+    .replace('{first}', props.pageCount > 0
+      ? props.first + 1
+      : 0)
+    .replace('{last}', Math.min(props.first + props.rows, props.totalRecords))
+    .replace('{rows}', props.rows)
+    .replace('{totalRecords}', props.totalRecords)
+
+  return text
+})
 </script>
 
 <template>
-  <span :class="cx('current')" v-bind="ptm('current')">{{ text }}</span>
+  <span :class="base.cx('current')" v-bind="base.ptm('current')">{{ text }}</span>
 </template>

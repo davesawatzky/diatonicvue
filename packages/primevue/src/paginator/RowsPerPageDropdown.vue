@@ -1,42 +1,47 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
-import Select from 'primevue/select'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import RPPSelect from 'primevue/select'
+import { computed } from 'vue'
 
-export default {
+defineOptions({
   name: 'RowsPerPageDropdown',
-  hostName: 'Paginator',
-  components: {
-    RPPSelect: Select,
-  },
-  extends: BaseComponent,
-  props: {
-    options: Array,
-    rows: Number,
-    disabled: Boolean,
-    templates: null,
-  },
-  emits: ['rows-change'],
-  computed: {
-    rowsOptions() {
-      const opts = []
+})
 
-      if (this.options) {
-        for (let i = 0; i < this.options.length; i++) {
-          opts.push({
-            label: String(this.options[i]),
-            value: this.options[i],
-          })
-        }
-      }
+const props = defineProps({
+  ...baseComponentProps,
+  // Own props (verbatim — RowsPerPageDropdown extends BaseComponent
+  // directly; `templates: null` normalizes to `{}` untyped, compiler passes
+  // the option through verbatim).
+  options: Array,
+  rows: Number,
+  disabled: Boolean,
+  templates: null,
+})
 
-      return opts
-    },
-  },
-  methods: {
-    onChange(value) {
-      this.$emit('rows-change', value)
-    },
-  },
+const emit = defineEmits(['rows-change'])
+
+// Declares `hostName: 'Paginator'` — the host walker resolves Paginator's
+// $style through the `$parentInstance` chain (DockSub/ToastMessage
+// precedent) → no own style, no state, no exposed.
+const base = useBaseComponent(props, { hostName: 'Paginator' })
+
+const rowsOptions = computed(() => {
+  const opts: any[] = []
+
+  if (props.options) {
+    for (let i = 0; i < props.options.length; i++) {
+      opts.push({
+        label: String(props.options[i]),
+        value: props.options[i],
+      })
+    }
+  }
+
+  return opts
+})
+
+function onChange(value: any) {
+  emit('rows-change', value)
 }
 </script>
 
@@ -46,10 +51,10 @@ export default {
     :options="rowsOptions"
     option-label="label"
     option-value="value"
-    :class="cx('pcRowPerPageDropdown')"
+    :class="base.cx('pcRowPerPageDropdown')"
     :disabled="disabled"
     :unstyled="unstyled"
-    :pt="ptm('pcRowPerPageDropdown')"
+    :pt="base.ptm('pcRowPerPageDropdown')"
     data-pc-group-section="pagedropdown"
     @update:model-value="onChange($event)"
   >

@@ -1,50 +1,55 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
-import Ripple from 'primevue/ripple'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import vRipple from 'primevue/ripple'
 
-export default {
+defineOptions({
   name: 'PageLinks',
-  hostName: 'Paginator',
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseComponent,
   inheritAttrs: false,
-  props: {
-    value: Array,
-    page: Number,
-  },
-  emits: ['click'],
-  methods: {
-    getPTOptions(pageLink, key) {
-      return this.ptm(key, {
-        context: {
-          active: pageLink === this.page,
-        },
-      })
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // Own props (verbatim — PageLinks extends BaseComponent directly).
+  value: Array,
+  page: Number,
+})
+
+const emit = defineEmits(['click'])
+
+// Declares `hostName: 'Paginator'` — the host walker resolves Paginator's
+// $style through the `$parentInstance` chain (DockSub/ToastMessage
+// precedent) → no own style, no state, no exposed.
+const base = useBaseComponent(props, { hostName: 'Paginator' })
+
+function getPTOptions(pageLink: number, key: string) {
+  return base.ptm(key, {
+    context: {
+      active: pageLink === props.page,
     },
-    onPageLinkClick(event, pageLink) {
-      this.$emit('click', {
-        originalEvent: event,
-        value: pageLink,
-      })
-    },
-    ariaPageLabel(value) {
-      return this.$primevue.config.locale.aria
-        ? this.$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
-        : undefined
-    },
-  },
+  })
+}
+
+function onPageLinkClick(event: any, pageLink: number) {
+  emit('click', {
+    originalEvent: event,
+    value: pageLink,
+  })
+}
+
+function ariaPageLabel(value: number) {
+  return base.hostInstance.$primevue.config.locale.aria
+    ? base.hostInstance.$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
+    : undefined
 }
 </script>
 
 <template>
-  <span :class="cx('pages')" v-bind="ptm('pages')">
+  <span :class="base.cx('pages')" v-bind="base.ptm('pages')">
     <button
       v-for="pageLink of value"
       :key="pageLink"
       v-ripple
-      :class="cx('page', { pageLink })"
+      :class="base.cx('page', { pageLink })"
       type="button"
       :aria-label="ariaPageLabel(pageLink)"
       :aria-current="pageLink - 1 === page ? 'page' : undefined"

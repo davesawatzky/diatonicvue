@@ -1,38 +1,45 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleDoubleLeftIcon from '@primevue/icons/angledoubleleft'
-import Ripple from 'primevue/ripple'
+import vRipple from 'primevue/ripple'
+import { useAttrs } from 'vue'
 
-export default {
+defineOptions({
   name: 'FirstPageLink',
-  hostName: 'Paginator',
-  components: {
-    AngleDoubleLeftIcon,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // Own prop (verbatim — FirstPageLink extends BaseComponent directly).
+  template: {
+    type: Function,
+    default: null,
   },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseComponent,
-  props: {
-    template: {
-      type: Function,
-      default: null,
+})
+
+const attrs = useAttrs()
+
+// Declares `hostName: 'Paginator'` — the host walker resolves Paginator's
+// $style through the `$parentInstance` chain (DockSub/ToastMessage
+// precedent) → no own style, no state, no exposed.
+const base = useBaseComponent(props, { hostName: 'Paginator' })
+
+function getPTOptions(key: string) {
+  return base.ptm(key, {
+    context: {
+      disabled: attrs.disabled,
     },
-  },
-  methods: {
-    getPTOptions(key) {
-      return this.ptm(key, {
-        context: {
-          disabled: this.$attrs.disabled,
-        },
-      })
-    },
-  },
+  })
 }
+
+// NB: the original's `:is="template || 'AngleDoubleLeftIcon'"` string
+// fallback does not resolve script-setup bindings (resolveAsset checks the
+// `components` option / global registry only) → binding form, identical DOM
+// output (ToastMessage/Dialog precedent).
 </script>
 
 <template>
-  <button v-ripple :class="cx('first')" type="button" v-bind="getPTOptions('first')" data-pc-group-section="pagebutton">
-    <component :is="template || 'AngleDoubleLeftIcon'" :class="cx('firstIcon')" v-bind="getPTOptions('firstIcon')" />
+  <button v-ripple :class="base.cx('first')" type="button" v-bind="getPTOptions('first')" data-pc-group-section="pagebutton">
+    <component :is="template || AngleDoubleLeftIcon" :class="base.cx('firstIcon')" v-bind="getPTOptions('firstIcon')" />
   </button>
 </template>

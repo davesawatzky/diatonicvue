@@ -1,38 +1,45 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleLeftIcon from '@primevue/icons/angleleft'
-import Ripple from 'primevue/ripple'
+import vRipple from 'primevue/ripple'
+import { useAttrs } from 'vue'
 
-export default {
+defineOptions({
   name: 'PrevPageLink',
-  hostName: 'Paginator',
-  components: {
-    AngleLeftIcon,
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  // Own prop (verbatim — PrevPageLink extends BaseComponent directly).
+  template: {
+    type: Function,
+    default: null,
   },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseComponent,
-  props: {
-    template: {
-      type: Function,
-      default: null,
+})
+
+const attrs = useAttrs()
+
+// Declares `hostName: 'Paginator'` — the host walker resolves Paginator's
+// $style through the `$parentInstance` chain (DockSub/ToastMessage
+// precedent) → no own style, no state, no exposed.
+const base = useBaseComponent(props, { hostName: 'Paginator' })
+
+function getPTOptions(key: string) {
+  return base.ptm(key, {
+    context: {
+      disabled: attrs.disabled,
     },
-  },
-  methods: {
-    getPTOptions(key) {
-      return this.ptm(key, {
-        context: {
-          disabled: this.$attrs.disabled,
-        },
-      })
-    },
-  },
+  })
 }
+
+// NB: the original's `:is="template || 'AngleLeftIcon'"` string fallback does
+// not resolve script-setup bindings (resolveAsset checks the `components`
+// option / global registry only) → binding form, identical DOM output
+// (ToastMessage/Dialog precedent).
 </script>
 
 <template>
-  <button v-ripple :class="cx('prev')" type="button" v-bind="getPTOptions('prev')" data-pc-group-section="pagebutton">
-    <component :is="template || 'AngleLeftIcon'" :class="cx('prevIcon')" v-bind="getPTOptions('prevIcon')" />
+  <button v-ripple :class="base.cx('prev')" type="button" v-bind="getPTOptions('prev')" data-pc-group-section="pagebutton">
+    <component :is="template || AngleLeftIcon" :class="base.cx('prevIcon')" v-bind="getPTOptions('prevIcon')" />
   </button>
 </template>
