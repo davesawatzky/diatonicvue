@@ -1,17 +1,14 @@
-<script>
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 
-export default {
-  redrawListener: null,
-  data() {
-    return {
-      chartData: null,
-      chartOptions: null,
-      code: {
-        basic: `
+const chartData = ref(null)
+const chartOptions = ref(null)
+const code = ref({
+  basic: `
 <Chart type="pie" :data="chartData" :options="chartOptions" class="w-full md:w-[30rem]" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Chart type="pie" :data="chartData" :options="chartOptions" class="w-full md:w-[30rem]" />
@@ -64,7 +61,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Chart type="pie" :data="chartData" :options="chartOptions" class="w-full md:w-[30rem]" />
@@ -114,64 +111,59 @@ const setChartOptions = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  beforeUnmount() {
-    EventBus.off('dark-mode-toggle-complete', this.redrawListener)
-    EventBus.off('theme-palette-change', this.redrawListener)
-  },
-  mounted() {
-    this.chartData = this.setChartData()
-    this.chartOptions = this.setChartOptions()
+})
 
-    this.redrawListener = () => {
-      this.chartOptions = this.setChartOptions()
-    }
+let redrawListener = null
 
-    EventBus.on('theme-palette-change', this.redrawListener)
-    EventBus.on('dark-mode-toggle-complete', this.redrawListener)
-  },
-  methods: {
-    setChartData() {
-      const documentStyle = getComputedStyle(document.documentElement)
-
-      return {
-        labels: ['A', 'B', 'C'],
-        datasets: [
-          {
-            data: [540, 325, 702],
-            backgroundColor: [
-              documentStyle.getPropertyValue('--p-cyan-500'),
-              documentStyle.getPropertyValue('--p-orange-500'),
-              documentStyle.getPropertyValue('--p-gray-500'),
-            ],
-            hoverBackgroundColor: [
-              documentStyle.getPropertyValue('--p-cyan-400'),
-              documentStyle.getPropertyValue('--p-orange-400'),
-              documentStyle.getPropertyValue('--p-gray-400'),
-            ],
-          },
+function setChartData() {
+  const documentStyle = getComputedStyle(document.documentElement)
+  return {
+    labels: ['A', 'B', 'C'],
+    datasets: [
+      {
+        data: [540, 325, 702],
+        backgroundColor: [
+          documentStyle.getPropertyValue('--p-cyan-500'),
+          documentStyle.getPropertyValue('--p-orange-500'),
+          documentStyle.getPropertyValue('--p-gray-500'),
         ],
-      }
-    },
-    setChartOptions() {
-      const documentStyle = getComputedStyle(document.documentElement)
-      const textColor = documentStyle.getPropertyValue('--p-text-color')
-
-      return {
-        plugins: {
-          legend: {
-            labels: {
-              usePointStyle: true,
-              color: textColor,
-            },
-          },
-        },
-      }
-    },
-  },
+        hoverBackgroundColor: [
+          documentStyle.getPropertyValue('--p-cyan-400'),
+          documentStyle.getPropertyValue('--p-orange-400'),
+          documentStyle.getPropertyValue('--p-gray-400'),
+        ],
+      },
+    ],
+  }
 }
+function setChartOptions() {
+  const documentStyle = getComputedStyle(document.documentElement)
+  const textColor = documentStyle.getPropertyValue('--p-text-color')
+  return {
+    plugins: {
+      legend: {
+        labels: {
+          usePointStyle: true,
+          color: textColor,
+        },
+      },
+    },
+  }
+}
+
+onBeforeUnmount(() => {
+  EventBus.off('dark-mode-toggle-complete', redrawListener)
+  EventBus.off('theme-palette-change', redrawListener)
+})
+onMounted(() => {
+  chartData.value = setChartData()
+  chartOptions.value = setChartOptions()
+  redrawListener = () => {
+    chartOptions.value = setChartOptions()
+  }
+  EventBus.on('theme-palette-change', redrawListener)
+  EventBus.on('dark-mode-toggle-complete', redrawListener)
+})
 </script>
 
 <template>

@@ -1,28 +1,16 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import menudata from '@/assets/menu/menu.json'
 import AppMenuItem from './AppMenuItem.vue'
 
-export default {
-  components: {
-    AppMenuItem,
+defineProps({
+  active: {
+    type: Boolean,
+    default: true,
   },
-  props: {
-    active: {
-      type: Boolean,
-      default: true,
-    },
-  },
-  data() {
-    return {
-      menu: menudata.data,
-    }
-  },
-  computed: {
-    darkTheme() {
-      return this.$appState.darkTheme === true
-    },
-  },
-}
+})
+
+const menu = ref(menudata.data)
 </script>
 
 <template>

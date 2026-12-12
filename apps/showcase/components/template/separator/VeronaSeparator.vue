@@ -1,11 +1,12 @@
-<script>
-export default {
-  computed: {
-    fillColor() {
-      return this.$appState.darkTheme ? 'var(--p-surface-0)' : 'var(--p-surface-900)'
-    },
-  },
-}
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const appState = useAppState()
+
+const fillColor = computed(() => {
+  return appState.darkTheme ? 'var(--p-surface-0)' : 'var(--p-surface-900)'
+})
 </script>
 
 <template>

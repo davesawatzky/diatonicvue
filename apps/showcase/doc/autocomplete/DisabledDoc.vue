@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <AutoComplete disabled placeholder="Disabled" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete disabled placeholder="Disabled" />
@@ -17,7 +16,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete disabled placeholder="Disabled" />
@@ -28,17 +27,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    search(event) {
-      this.items = [
-        ...Array(10).keys(),
-      ].map(item => `${event.query}-${item}`)
-    },
-  },
-}
+})
 </script>
 
 <template>

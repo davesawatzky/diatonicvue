@@ -1,37 +1,35 @@
-<script>
+<script setup lang="ts">
+import { onMounted } from 'vue'
 import News from '@/assets/data/news.json'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  mounted() {
-    const itemString = localStorage.getItem(this.$appState.storageKey)
+const appState = useAppState()
 
-    if (itemString) {
-      const item = JSON.parse(itemString)
+function onClose() {
+  appState.newsActive = false
+  const item = {
+    hiddenNews: appState.announcement.id,
+  }
+  localStorage.setItem(appState.storageKey, JSON.stringify(item))
+}
 
-      if (!item.hiddenNews || item.hiddenNews !== News.id) {
-        this.$appState.newsActive = true
-        this.$appState.announcement = News
-      }
-      else {
-        this.$appState.newsActive = false
-      }
+onMounted(() => {
+  const itemString = localStorage.getItem(appState.storageKey)
+  if (itemString) {
+    const item = JSON.parse(itemString)
+    if (!item.hiddenNews || item.hiddenNews !== News.id) {
+      appState.newsActive = true
+      appState.announcement = News
     }
     else {
-      this.$appState.announcement = News
-      this.$appState.newsActive = true
+      appState.newsActive = false
     }
-  },
-  methods: {
-    onClose() {
-      this.$appState.newsActive = false
-      const item = {
-        hiddenNews: this.$appState.announcement.id,
-      }
-
-      localStorage.setItem(this.$appState.storageKey, JSON.stringify(item))
-    },
-  },
-}
+  }
+  else {
+    appState.announcement = News
+    appState.newsActive = true
+  }
+})
 </script>
 
 <template>

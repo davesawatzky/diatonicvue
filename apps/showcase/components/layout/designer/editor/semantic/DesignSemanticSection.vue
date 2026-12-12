@@ -1,102 +1,91 @@
-<script>
-export default {
-  name: 'DesignSemanticSection',
-  props: {
-    path: {
-      type: String,
-      default: null,
-    },
-    root: {
-      type: Boolean,
-      default: false,
-    },
-    switchable: {
-      type: Boolean,
-      default: false,
-    },
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const props = defineProps({
+  path: {
+    type: String,
+    default: null,
   },
-  computed: {
-    sectionName() {
-      const names = this.path.split('.')
-      const filtered = names.filter(n => n !== 'colorScheme' && n !== 'light' && n !== 'dark')
-      const lastPart = filtered[filtered.length - 1]
-
-      return this.capitalize(this.camelCaseToSpaces(lastPart))
-    },
-    tokens() {
-      const source = this.$appState.designer.theme.preset.semantic
-
-      return this.getObjectProperty(source, this.path)
-    },
-    primitiveTokens() {
-      const primitives = {}
-      const obj = this.tokens
-
-      for (const key in obj) {
-        if (Object.hasOwn(obj, key)) {
-          const value = obj[key]
-
-          if (!this.isObject(value)) {
-            primitives[key] = value
-          }
-        }
-      }
-
-      return primitives
-    },
-    hasPrimitiveTokens() {
-      return Object.keys(this.primitiveTokens).length > 0
-    },
-    nestedTokens() {
-      const groups = {}
-      const obj = this.tokens
-
-      for (const key in obj) {
-        if (Object.hasOwn(obj, key)) {
-          const value = obj[key]
-
-          if (this.isObject(value)) {
-            groups[key] = value
-          }
-        }
-      }
-
-      return groups
-    },
-    hasNestedTokens() {
-      return Object.keys(this.nestedTokens).length > 0
-    },
+  root: {
+    type: Boolean,
+    default: false,
   },
-  methods: {
-    camelCaseToSpaces(val) {
-      return val.replace(/([a-z])([A-Z])/g, '$1 $2')
-    },
-    isObject(val) {
-      return val !== null && typeof val === 'object'
-    },
-    getObjectProperty(obj, path) {
-      const keys = path.split('.')
-      let current = obj
-
-      for (const key of keys) {
-        if (current[key] !== undefined) {
-          current = current[key]
-        }
-        else {
-          return undefined
-        }
-      }
-
-      return current
-    },
-    capitalize(str) {
-      if (typeof str !== 'string' || str.length === 0) {
-        return str
-      }
-
-      return str.charAt(0).toUpperCase() + str.slice(1)
-    },
+  switchable: {
+    type: Boolean,
+    default: false,
   },
+})
+
+const appState = useAppState()
+
+const sectionName = computed(() => {
+  const names = props.path.split('.')
+  const filtered = names.filter(n => n !== 'colorScheme' && n !== 'light' && n !== 'dark')
+  const lastPart = filtered[filtered.length - 1]
+  return capitalize(camelCaseToSpaces(lastPart))
+})
+const tokens = computed(() => {
+  const source = appState.designer.theme.preset.semantic
+  return getObjectProperty(source, props.path)
+})
+const primitiveTokens = computed(() => {
+  const primitives = {}
+  const obj = tokens.value
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key)) {
+      const value = obj[key]
+      if (!isObject(value)) {
+        primitives[key] = value
+      }
+    }
+  }
+  return primitives
+})
+const hasPrimitiveTokens = computed(() => {
+  return Object.keys(primitiveTokens.value).length > 0
+})
+const nestedTokens = computed(() => {
+  const groups = {}
+  const obj = tokens.value
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key)) {
+      const value = obj[key]
+      if (isObject(value)) {
+        groups[key] = value
+      }
+    }
+  }
+  return groups
+})
+const hasNestedTokens = computed(() => {
+  return Object.keys(nestedTokens.value).length > 0
+})
+
+function camelCaseToSpaces(val) {
+  return val.replace(/([a-z])([A-Z])/g, '$1 $2')
+}
+function isObject(val) {
+  return val !== null && typeof val === 'object'
+}
+function getObjectProperty(obj, path) {
+  const keys = path.split('.')
+  let current = obj
+  for (const key of keys) {
+    if (current[key] !== undefined) {
+      current = current[key]
+    }
+    else {
+      return undefined
+    }
+  }
+  return current
+}
+function capitalize(str) {
+  if (typeof str !== 'string' || str.length === 0) {
+    return str
+  }
+  return str.charAt(0).toUpperCase() + str.slice(1)
 }
 </script>
 

@@ -1,39 +1,40 @@
-<script>
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import EventBus from '@/app/AppEventBus'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  computed: {
-    componentKey() {
-      return this.$route.name
-    },
-    tokens() {
-      return this.$appState.designer.theme.preset.components[this.componentKey]
-    },
-    lightTokens() {
-      return this.tokens.colorScheme?.light
-    },
-    darkTokens() {
-      return this.tokens.colorScheme?.dark
-    },
-    hasColorScheme() {
-      return this.tokens.colorScheme != undefined
-    },
-    hasCommonTokens() {
-      return (
-        Object.keys(this.tokens).some((name) => {
-          return name !== 'colorScheme' && name !== 'css'
-        })
-      )
-    },
-    activeColorScheme() {
-      return this.$appState.darkTheme ? 'cs-1' : 'cs-0'
-    },
-  },
-  methods: {
-    onColorSchemeChange() {
-      EventBus.emit('dark-mode-toggle', { dark: !this.$appState.darkTheme })
-    },
-  },
+const route = useRoute()
+const appState = useAppState()
+
+const componentKey = computed(() => {
+  return route.name
+})
+const tokens = computed(() => {
+  return appState.designer.theme.preset.components[componentKey.value]
+})
+const lightTokens = computed(() => {
+  return tokens.value.colorScheme?.light
+})
+const darkTokens = computed(() => {
+  return tokens.value.colorScheme?.dark
+})
+const hasColorScheme = computed(() => {
+  return tokens.value.colorScheme != undefined
+})
+const hasCommonTokens = computed(() => {
+  return Object.keys(tokens.value).some((name) => {
+    return name !== 'colorScheme' && name !== 'css'
+  })
+})
+const activeColorScheme = computed(() => {
+  return appState.darkTheme ? 'cs-1' : 'cs-0'
+})
+
+function onColorSchemeChange() {
+  EventBus.emit('dark-mode-toggle', {
+    dark: !appState.darkTheme,
+  })
 }
 </script>
 

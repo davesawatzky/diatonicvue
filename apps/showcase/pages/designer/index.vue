@@ -1,16 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      termsVisible: false,
-    }
-  },
-  computed: {
-    coverImage() {
-      return this.$appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/hero-dark.png' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/hero.png'
-    },
-  },
-}
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const appState = useAppState()
+
+const termsVisible = ref(false)
+
+const coverImage = computed(() => {
+  return appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/hero-dark.png' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/hero.png'
+})
 </script>
 
 <template>

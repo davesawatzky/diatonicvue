@@ -1,47 +1,45 @@
-<script>
-export default {
-  data() {
-    return {
-      usersData: [
-        'fox',
-        'airbus',
-        'mercedes',
-        'ebay',
-        'ford',
-        'vw',
-        'intel',
-        'unicredit',
-        'lufthansa',
-        'nvidia',
-        'verizon',
-        'amex',
-      ],
-      users: null,
-    }
-  },
-  computed: {
-    colorScheme() {
-      return this.$appState.darkTheme ? 'light' : 'dark'
-    },
-  },
-  mounted() {
-    this.users = [
-      {
-        slicedUsers: this.usersData.slice(0, 6),
-        reverse: false,
-      },
-      {
-        slicedUsers: this.usersData.slice(6),
-        reverse: true,
-      },
-    ]
-  },
-  methods: {
-    imgSrc(brand) {
-      return `https://primefaces.org/cdn/primevue/images/landing/whouses/${brand}-${this.colorScheme}.svg`
-    },
-  },
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const appState = useAppState()
+
+const usersData = ref([
+  'fox',
+  'airbus',
+  'mercedes',
+  'ebay',
+  'ford',
+  'vw',
+  'intel',
+  'unicredit',
+  'lufthansa',
+  'nvidia',
+  'verizon',
+  'amex',
+])
+const users = ref(null)
+
+const colorScheme = computed(() => {
+  return appState.darkTheme ? 'light' : 'dark'
+})
+
+function imgSrc(brand) {
+  return `https://primefaces.org/cdn/primevue/images/landing/whouses/${brand}-${colorScheme.value}.svg`
 }
+
+onMounted(() => {
+  users.value = [
+    {
+      slicedUsers: usersData.value.slice(0, 6),
+      reverse: false,
+    },
+    {
+      slicedUsers: usersData.value.slice(6),
+      reverse: true,
+    },
+  ]
+})
 </script>
 
 <template>

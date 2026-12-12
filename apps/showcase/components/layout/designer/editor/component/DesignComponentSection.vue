@@ -1,79 +1,69 @@
-<script>
-export default {
-  props: {
-    componentKey: {
-      type: null,
-      default: null,
-    },
-    path: {
-      type: null,
-      default: null,
-    },
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const props = defineProps({
+  componentKey: {
+    type: null,
+    default: null,
   },
-  computed: {
-    sectionName() {
-      const names = this.path.split('.')
-
-      return names
-        .filter(n => n !== 'colorScheme' && n !== 'light' && n !== 'dark')
-        .map(n => this.capitalize(this.camelCaseToSpaces(n)))
-        .join(' ')
-    },
-    tokens() {
-      const source = this.$appState.designer.theme.preset.components[this.componentKey]
-
-      return this.getObjectProperty(source, this.path)
-    },
-    nestedTokens() {
-      const groups = {}
-      const obj = this.tokens
-
-      for (const key in obj) {
-        if (Object.hasOwn(obj, key)) {
-          const value = obj[key]
-
-          if (this.isObject(value)) {
-            groups[key] = value
-          }
-        }
-      }
-
-      return groups
-    },
-    hasNestedTokens() {
-      return Object.keys(this.nestedTokens).length > 0
-    },
+  path: {
+    type: null,
+    default: null,
   },
-  methods: {
-    camelCaseToSpaces(val) {
-      return val.replace(/([a-z])([A-Z])/g, '$1 $2')
-    },
-    isObject(val) {
-      return val !== null && typeof val === 'object'
-    },
-    getObjectProperty(obj, path) {
-      const keys = path.split('.')
-      let current = obj
+})
 
-      for (const key of keys) {
-        if (current[key] !== undefined) {
-          current = current[key]
-        }
-        else {
-          return undefined
-        }
+const appState = useAppState()
+
+const sectionName = computed(() => {
+  const names = props.path.split('.')
+  return names.filter(n => n !== 'colorScheme' && n !== 'light' && n !== 'dark').map(n => capitalize(camelCaseToSpaces(n))).join(' ')
+})
+const tokens = computed(() => {
+  const source = appState.designer.theme.preset.components[props.componentKey]
+  return getObjectProperty(source, props.path)
+})
+const nestedTokens = computed(() => {
+  const groups = {}
+  const obj = tokens.value
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key)) {
+      const value = obj[key]
+      if (isObject(value)) {
+        groups[key] = value
       }
+    }
+  }
+  return groups
+})
+const hasNestedTokens = computed(() => {
+  return Object.keys(nestedTokens.value).length > 0
+})
 
-      return current
-    },
-    capitalize(str) {
-      if (typeof str !== 'string' || str.length === 0) {
-        return str
-      }
-
-      return str.charAt(0).toUpperCase() + str.slice(1)
-    },
-  },
+function camelCaseToSpaces(val) {
+  return val.replace(/([a-z])([A-Z])/g, '$1 $2')
+}
+function isObject(val) {
+  return val !== null && typeof val === 'object'
+}
+function getObjectProperty(obj, path) {
+  const keys = path.split('.')
+  let current = obj
+  for (const key of keys) {
+    if (current[key] !== undefined) {
+      current = current[key]
+    }
+    else {
+      return undefined
+    }
+  }
+  return current
+}
+function capitalize(str) {
+  if (typeof str !== 'string' || str.length === 0) {
+    return str
+  }
+  return str.charAt(0).toUpperCase() + str.slice(1)
 }
 </script>
 

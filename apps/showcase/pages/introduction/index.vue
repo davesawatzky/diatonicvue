@@ -1,53 +1,49 @@
-<script>
+<script setup lang="ts">
+import { computed, ref } from 'vue'
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
+import { useAppState } from '@/composables/useAppState'
 import AccessibilityDoc from '@/doc/introduction/AccessibilityDoc.vue'
 import AddOnsDoc from '@/doc/introduction/AddOnsDoc.vue'
 import OverviewDoc from '@/doc/introduction/OverviewDoc.vue'
 import PassThroughDoc from '@/doc/introduction/PassThroughDoc.vue'
 import ThemingDoc from '@/doc/introduction/ThemingDoc.vue'
 
-export default {
-  components: { DocCopyMarkdown },
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-        {
-          id: 'theming',
-          label: 'Theming',
-          component: ThemingDoc,
-        },
-        {
-          id: 'passthrough',
-          label: 'Pass Through',
-          component: PassThroughDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-        {
-          id: 'add-ons',
-          label: 'Add-Ons',
-          component: AddOnsDoc,
-        },
-      ],
-    }
+const appState = useAppState()
+
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-  computed: {
-    introDesktopImg() {
-      return `https://primefaces.org/cdn/primevue/images/overview${this.$appState.darkTheme ? '-dark' : ''}.png`
-    },
-    introMobileImg() {
-      return `https://primefaces.org/cdn/primevue/images/overview${this.$appState.darkTheme ? '-dark' : ''}-mobile.png`
-    },
+  {
+    id: 'theming',
+    label: 'Theming',
+    component: ThemingDoc,
   },
-}
+  {
+    id: 'passthrough',
+    label: 'Pass Through',
+    component: PassThroughDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+  {
+    id: 'add-ons',
+    label: 'Add-Ons',
+    component: AddOnsDoc,
+  },
+])
+
+const introDesktopImg = computed(() => {
+  return `https://primefaces.org/cdn/primevue/images/overview${appState.darkTheme ? '-dark' : ''}.png`
+})
+const introMobileImg = computed(() => {
+  return `https://primefaces.org/cdn/primevue/images/overview${appState.darkTheme ? '-dark' : ''}-mobile.png`
+})
 </script>
 
 <template>

@@ -1,27 +1,25 @@
-<script>
-export default {
-  data() {
-    return {
-      setAnimation: false,
-    }
-  },
-  mounted() {
-    this.setAnimation = true
-  },
-  methods: {
-    imageBg(template) {
-      const isDark = this.$appState.darkTheme
-      const url = template === 'templates-text'
-        ? 'png'
-        : 'jpg'
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
 
-      return `url('https://primefaces.org/cdn/primevue/images/landing/templates/${template}-${isDark ? 'dark' : 'light'}.${url}')`
-    },
-    templateImg() {
-      return `https://primefaces.org/cdn/primevue/images/landing/templates/templates-text-noir-${this.$appState.darkTheme ? 'dark' : 'light'}.png`
-    },
-  },
+const appState = useAppState()
+
+const setAnimation = ref(false)
+
+function imageBg(template) {
+  const isDark = appState.darkTheme
+  const url = template === 'templates-text'
+    ? 'png'
+    : 'jpg'
+  return `url('https://primefaces.org/cdn/primevue/images/landing/templates/${template}-${isDark ? 'dark' : 'light'}.${url}')`
 }
+function templateImg() {
+  return `https://primefaces.org/cdn/primevue/images/landing/templates/templates-text-noir-${appState.darkTheme ? 'dark' : 'light'}.png`
+}
+
+onMounted(() => {
+  setAnimation.value = true
+})
 </script>
 
 <template>

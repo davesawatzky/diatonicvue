@@ -1,11 +1,12 @@
-<script>
-export default {
-  computed: {
-    coverImage() {
-      return this.$appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/primeone-cover-dark.jpg' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/primeone-cover-light.jpg'
-    },
-  },
-}
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const appState = useAppState()
+
+const coverImage = computed(() => {
+  return appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/primeone-cover-dark.jpg' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/primeone-cover-light.jpg'
+})
 </script>
 
 <template>
