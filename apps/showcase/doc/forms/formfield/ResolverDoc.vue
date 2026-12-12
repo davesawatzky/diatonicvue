@@ -1,27 +1,30 @@
-<script>
+<script setup lang="ts">
 import { valibotResolver } from '@primevue/forms/resolvers/valibot'
 import { yupResolver } from '@primevue/forms/resolvers/yup'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { useToast } from 'primevue/usetoast'
 import * as v from 'valibot'
+import { ref } from 'vue'
 import * as yup from 'yup'
 import { z } from 'zod'
 
-export default {
-  data() {
-    return {
-      initialValues: {
-        details: '',
-      },
-      resolver: zodResolver(
-        z.object({
-          details: z.string().min(1, { message: 'Details is required via Form Resolver.' }),
-        }),
-      ),
-      zodUserNameResolver: zodResolver(z.string().min(1, { message: 'Username is required via Zod.' })),
-      yupFirstNameResolver: yupResolver(yup.string().required('First name is required via Yup.')),
-      valibotLastNameResolver: valibotResolver(v.pipe(v.string(), v.minLength(1, 'Last name is required via Valibot.'))),
-      code: {
-        basic: `
+const toast = useToast()
+
+const initialValues = ref({
+  details: '',
+})
+const resolver = ref(zodResolver(z.object({
+  details: z.string().min(1, {
+    message: 'Details is required via Form Resolver.',
+  }),
+})))
+const zodUserNameResolver = ref(zodResolver(z.string().min(1, {
+  message: 'Username is required via Zod.',
+})))
+const yupFirstNameResolver = ref(yupResolver(yup.string().required('First name is required via Yup.')))
+const valibotLastNameResolver = ref(valibotResolver(v.pipe(v.string(), v.minLength(1, 'Last name is required via Valibot.'))))
+const code = ref({
+  basic: `
 <Form :initialValues :resolver @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-80">
     <FormField v-slot="$field" name="username" initialValue="" :resolver="zodUserNameResolver" class="flex flex-col gap-1">
         <InputText type="text" placeholder="Username" />
@@ -46,7 +49,7 @@ export default {
     <Button type="submit" severity="secondary" label="Submit" />
 </Form>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -122,7 +125,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Form :initialValues :resolver @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-80">
@@ -196,27 +199,31 @@ const onFormSubmit = ({ valid }) => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    customPasswordResolver: ({ value }) => {
-      const errors = []
+})
 
-      if (!value) {
-        errors.push({ message: 'Password is required via Custom.' })
-      }
-
-      return {
-        errors,
-      }
-    },
-    onFormSubmit({ valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
-      }
-    },
-  },
+function customPasswordResolver({
+  value,
+}) {
+  const errors = []
+  if (!value) {
+    errors.push({
+      message: 'Password is required via Custom.',
+    })
+  }
+  return {
+    errors,
+  }
+}
+function onFormSubmit({
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
 }
 </script>
 
