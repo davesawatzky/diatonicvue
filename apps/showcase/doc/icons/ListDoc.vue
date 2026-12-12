@@ -1,58 +1,38 @@
-<script>
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
 import { IconService } from '@/service/IconService'
 
-export default {
-  data() {
-    return {
-      icons: null,
-      filter: null,
-    }
-  },
-  computed: {
-    filteredIcons() {
-      const sanitizedInput = this.filter?.replace(/[^\w\s]/g, '').replace(/\s/g, '')
+const icons = ref(null)
+const filter = ref(null)
 
-      if (this.filter) {
-        return this.icons.filter((icon) => {
-          return (
-            icon.icon.tags.some(tag =>
-              tag
-                .replace(/[^\w\s]/g, '')
-                .replace(/\s/g, '')
-                .includes(sanitizedInput.toLowerCase()),
-            )
-            || icon.properties.name
-              .replace(/[^\w\s]/g, '')
-              .replace(/\s/g, '')
-              .toLowerCase()
-              .includes(sanitizedInput.toLowerCase())
-          )
-        })
-      }
-      else {
-        return this.icons
-      }
-    },
-  },
-  mounted() {
-    IconService.getIcons().then((data) => {
-      const d_data = data
-      const d_icons = d_data.filter((value) => {
-        return !value.icon.tags.includes('deprecate')
-      })
-
-      d_icons.sort((icon1, icon2) => {
-        if (icon1.properties.name < icon2.properties.name)
-          return -1
-        else if (icon1.properties.name < icon2.properties.name)
-          return 1
-        else return 0
-      })
-
-      this.icons = d_icons
+const filteredIcons = computed(() => {
+  const sanitizedInput = filter.value?.replace(/[^\w\s]/g, '').replace(/\s/g, '')
+  if (filter.value) {
+    return icons.value.filter((icon) => {
+      return icon.icon.tags.some(tag => tag.replace(/[^\w\s]/g, '').replace(/\s/g, '').includes(sanitizedInput.toLowerCase())) || icon.properties.name.replace(/[^\w\s]/g, '').replace(/\s/g, '').toLowerCase().includes(sanitizedInput.toLowerCase())
     })
-  },
-}
+  }
+  else {
+    return icons.value
+  }
+})
+
+onMounted(() => {
+  IconService.getIcons().then((data) => {
+    const d_data = data
+    const d_icons = d_data.filter((value) => {
+      return !value.icon.tags.includes('deprecate')
+    })
+    d_icons.sort((icon1, icon2) => {
+      if (icon1.properties.name < icon2.properties.name)
+        return -1
+      else if (icon1.properties.name < icon2.properties.name)
+        return 1
+      else return 0
+    })
+    icons.value = d_icons
+  })
+})
 </script>
 
 <template>

@@ -1,20 +1,24 @@
-<script>
+<script setup lang="ts">
 import { PrimeIcons } from '@primevue/core/api'
+import { ref } from 'vue'
 
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'File',
-          items: [
-            { label: 'New', icon: PrimeIcons.PLUS },
-            { label: 'Open', icon: PrimeIcons.DOWNLOAD },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+const items = ref([
+  {
+    label: 'File',
+    items: [
+      {
+        label: 'New',
+        icon: PrimeIcons.PLUS,
+      },
+      {
+        label: 'Open',
+        icon: PrimeIcons.DOWNLOAD,
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" />
@@ -41,10 +45,7 @@ export default {
 };
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

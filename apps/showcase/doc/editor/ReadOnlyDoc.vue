@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 'Always bet on Prime',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('Always bet on Prime')
+const code = ref({
+  basic: `
 <Editor v-model="value" editorStyle="height: 320px" readonly />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Editor v-model="value" editorStyle="height: 320px" readonly />
@@ -24,7 +23,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Editor v-model="value" editorStyle="height: 320px" readonly />
@@ -37,10 +36,7 @@ import { ref } from "vue";
 const value = ref('Always bet on Prime');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

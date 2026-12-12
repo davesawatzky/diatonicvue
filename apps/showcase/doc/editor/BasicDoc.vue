@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+const code = ref({
+  basic: `
 <Editor v-model="value" editorStyle="height: 320px" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Editor v-model="value" editorStyle="height: 320px" />
@@ -24,7 +23,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Editor v-model="value" editorStyle="height: 320px" />
@@ -37,10 +36,7 @@ import { ref } from "vue";
 const value = ref('');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

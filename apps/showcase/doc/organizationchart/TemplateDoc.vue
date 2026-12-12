@@ -1,58 +1,57 @@
-<script>
-export default {
-  data() {
-    return {
-      data: {
-        key: '0',
-        type: 'country',
-        label: 'Argentina',
-        data: 'ar',
-        children: [
-          {
-            key: '0_0',
-            type: 'country',
-            label: 'Argentina',
-            data: 'ar',
-            children: [
-              {
-                key: '0_0_0',
-                type: 'country',
-                label: 'Argentina',
-                data: 'ar',
-              },
-              {
-                key: '0_0_1',
-                type: 'country',
-                label: 'Croatia',
-                data: 'hr',
-              },
-            ],
-          },
-          {
-            key: '0_1',
-            type: 'country',
-            label: 'France',
-            data: 'fr',
-            children: [
-              {
-                key: '0_1_0',
-                type: 'country',
-                label: 'France',
-                data: 'fr',
-              },
-              {
-                key: '0_1_1',
-                type: 'country',
-                label: 'Morocco',
-                data: 'ma',
-              },
-            ],
-          },
-        ],
-      },
-      selection: {},
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const data = ref({
+  key: '0',
+  type: 'country',
+  label: 'Argentina',
+  data: 'ar',
+  children: [
+    {
+      key: '0_0',
+      type: 'country',
+      label: 'Argentina',
+      data: 'ar',
+      children: [
+        {
+          key: '0_0_0',
+          type: 'country',
+          label: 'Argentina',
+          data: 'ar',
+        },
+        {
+          key: '0_0_1',
+          type: 'country',
+          label: 'Croatia',
+          data: 'hr',
+        },
+      ],
+    },
+    {
+      key: '0_1',
+      type: 'country',
+      label: 'France',
+      data: 'fr',
+      children: [
+        {
+          key: '0_1_0',
+          type: 'country',
+          label: 'France',
+          data: 'fr',
+        },
+        {
+          key: '0_1_1',
+          type: 'country',
+          label: 'Morocco',
+          data: 'ma',
+        },
+      ],
+    },
+  ],
+})
+const selection = ref({})
+const code = ref({
+  basic: `
 <OrganizationChart v-model:selectionKeys="selection" :value="data" collapsible selectionMode="single">
     <template #country="slotProps">
         <div class="flex flex-col items-center">
@@ -65,7 +64,7 @@ export default {
     </template>
 </OrganizationChart>
 `,
-        options: `
+  options: `
 <template>
     <div class="card overflow-x-auto">
         <OrganizationChart v-model:selectionKeys="selection" :value="data" collapsible selectionMode="single">
@@ -140,7 +139,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card overflow-x-auto">
         <OrganizationChart v-model:selectionKeys="selection" :value="data" collapsible selectionMode="single">
@@ -211,10 +210,7 @@ const data = ref({
 });
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

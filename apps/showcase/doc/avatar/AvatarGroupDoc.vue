@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <AvatarGroup>
     <Avatar image="/images/avatar/amyelsner.png" shape="circle" />
     <Avatar image="/images/avatar/asiyajavayant.png" shape="circle" />
@@ -13,7 +12,7 @@ export default {
     <Avatar label="+2" shape="circle" />
 </AvatarGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <AvatarGroup>
@@ -31,7 +30,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <AvatarGroup>
@@ -49,10 +48,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

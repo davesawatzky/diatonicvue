@@ -1,13 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: '\nimport \'primeicons/primeicons.css\'\n',
-      },
-    }
-  },
-}
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: '\nimport \'primeicons/primeicons.css\'\n',
+})
 </script>
 
 <template>

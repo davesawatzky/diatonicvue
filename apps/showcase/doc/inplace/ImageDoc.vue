@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Inplace>
     <template #display>
         <span class="inline-flex items-center gap-2">
@@ -16,7 +15,7 @@ export default {
     </template>
 </Inplace>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Inplace>
@@ -36,7 +35,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Inplace>
@@ -57,10 +56,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

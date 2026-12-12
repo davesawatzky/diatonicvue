@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Chip class="py-0 pl-0 pr-4">
     <span class="bg-primary text-primary-contrast rounded-full w-8 h-8 flex items-center justify-center">P</span>
     <span class="ml-2 font-medium">PRIME</span>
 </Chip>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Chip class="py-0 pl-0 pr-4">
@@ -23,7 +22,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Chip class="py-0 pl-0 pr-4">
@@ -37,10 +36,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

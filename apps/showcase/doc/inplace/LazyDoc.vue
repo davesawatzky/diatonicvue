@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const products = ref(null)
+const code = ref({
+  basic: `
 <Inplace @open="loadData">
     <template #display> View Data </template>
     <template #content>
@@ -19,7 +17,7 @@ export default {
     </template>
 </Inplace>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Inplace @open="loadData">
@@ -53,7 +51,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Inplace @open="loadData">
@@ -81,14 +79,10 @@ const loadData = () => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    loadData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-  },
+})
+
+function loadData() {
+  ProductService.getProductsMini().then(data => products.value = data)
 }
 </script>
 

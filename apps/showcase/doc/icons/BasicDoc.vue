@@ -1,18 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <i class="pi pi-check"></i>
 <i class="pi pi-times"></i>
 <span class="pi pi-search"></span>
 <span class="pi pi-user"></span>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

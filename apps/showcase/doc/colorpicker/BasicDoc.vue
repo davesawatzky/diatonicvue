@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      color: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const color = ref(null)
+const code = ref({
+  basic: `
 <ColorPicker v-model="color" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <ColorPicker v-model="color" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <ColorPicker v-model="color" />
@@ -37,10 +36,7 @@ import { ref } from "vue";
 const color = ref();
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

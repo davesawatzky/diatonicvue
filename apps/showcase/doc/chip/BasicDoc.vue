@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Chip label="Action" />
 <Chip label="Comedy" />
 <Chip label="Mystery" />
 <Chip label="Thriller" removable />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap gap-2">
         <Chip label="Action" />
@@ -23,7 +22,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap gap-2">
         <Chip label="Action" />
@@ -37,10 +36,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

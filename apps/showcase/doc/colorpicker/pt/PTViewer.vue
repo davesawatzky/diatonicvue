@@ -1,19 +1,14 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      color: null,
-      docs: [
-        {
-          data: getPTOptions('ColorPicker'),
-          key: 'ColorPicker',
-        },
-      ],
-    }
+const color = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('ColorPicker'),
+    key: 'ColorPicker',
   },
-}
+])
 </script>
 
 <template>

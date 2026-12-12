@@ -1,43 +1,42 @@
-<script>
-export default {
-  data() {
-    return {
-      data: {
-        label: 'Argentina',
-        children: [
-          {
-            label: 'Argentina',
-            children: [
-              {
-                label: 'Argentina',
-              },
-              {
-                label: 'Croatia',
-              },
-            ],
-          },
-          {
-            label: 'France',
-            children: [
-              {
-                label: 'France',
-              },
-              {
-                label: 'Morocco',
-              },
-            ],
-          },
-        ],
-      },
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const data = ref({
+  label: 'Argentina',
+  children: [
+    {
+      label: 'Argentina',
+      children: [
+        {
+          label: 'Argentina',
+        },
+        {
+          label: 'Croatia',
+        },
+      ],
+    },
+    {
+      label: 'France',
+      children: [
+        {
+          label: 'France',
+        },
+        {
+          label: 'Morocco',
+        },
+      ],
+    },
+  ],
+})
+const code = ref({
+  basic: `
 <OrganizationChart :value="data">
     <template #default="slotProps">
         <span>{{ slotProps.node.label }}</span>
     </template>
 </OrganizationChart>
 `,
-        options: `
+  options: `
 <template>
     <div class="card overflow-x-auto">
         <OrganizationChart :value="data">
@@ -84,7 +83,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card overflow-x-auto">
         <OrganizationChart :value="data">
@@ -127,10 +126,7 @@ const data = ref({
 });
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

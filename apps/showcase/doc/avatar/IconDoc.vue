@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Avatar icon="pi pi-user" class="mr-2" size="xlarge" />
 <Avatar icon="pi pi-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" />
 <Avatar icon="pi pi-user" style="background-color: #dee9fc; color: #1a2551" />
@@ -16,7 +15,7 @@ export default {
     <Avatar icon="pi pi-user" size="xlarge" />
 </OverlayBadge>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-8">
@@ -48,7 +47,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-8">
@@ -80,10 +79,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
