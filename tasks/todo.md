@@ -518,6 +518,13 @@ Each family task: BaseX → composable · X.vue → `<script setup>` · defineEx
   - 3 dead-symbol drops: drawer/PTViewer visible · guides/accessibility + guides/animations checked.
   - **Gates**: batch eslint 0E/4W (pre-existing) · sweep clean · templates 34/34 · artifact-neutral · build exit 0 (35.5s) · suite 3F/433P · repo eslint **0E/309W** (−3: order-in-components died with dropped components) · SSR smoke :4338 18 routes 200 zero markers.
   - **Remaining manual**: 99 (98 flagged + selectbutton/AccessibilityDoc) — $appState ×~24 · $refs ×~17 · redrawListener ×20 · designer unsupported-keys ×~15 · resolver-arrow ×4 · misc.
+- [x] Batch 38 — THIRD MANUAL (2026-12-12): showcase — 47 files ($appState shape): app.vue · landing (HeroSection/UsersSection/TemplateSection/logo×2/samples Inbox+Movies) · pages (introduction/designer) · designer/editor components · chart/autocomplete/select docs · components/doc.
+  - convert.mjs extended: **$appState → useAppState()** SERVICE_GLOBAL + new `composables/useAppState.js` (getCurrentInstance().appContext.config.globalProperties.$appState — returns the reactive object, NOT a ref; zero plugin changes, app-state.js untouched) · **instance props** (3b liveness scan: declared-but-unread `X: null` → drop · used-in-script → `let X = null` · 4b implicit-assignment scan: `this.X = ...` with no declaration → `let X = null`) · **Babel-7 node-type fix** (ObjectProperty/ObjectMethod — the `Property` check never matched).
+  - **Shadow bug #6**: select/LazyVirtualScrollDoc local `const items` shadowed the data ref (TDZ on RHS + `.value` write onto array) → renamed local `newItems` (behavior-preserving).
+  - **2 dead-symbol drops** (dead in HEAD, gates-proven): autocomplete/DisabledDoc `search` + `items` (search never bound in template; write-only implicit prop) · layout/AppMenu `darkTheme` computed (dead in HEAD) + orphaned `computed`/`useAppState` imports.
+  - **Style fix ×1**: app.vue if/else line shape (Babel collapsed → max-statements-per-line; HEAD shape restored, semantics identical).
+  - **Gates**: batch eslint **0E/12W** (all pre-existing) · sweep clean (1 benign InboxApp param-shadow) · templates **47/47** · artifact-neutral · build **exit 0** (35.1s) · suite **3F/433P** · repo eslint **0E/309W** (baseline exactly) · SSR smoke :4339 9 routes **200** zero markers.
+  - **Remaining manual**: 51 (flag51.txt) — $refs/$nextTick/$attrs ×24 (batch-39 target; 23 convertible + AppTopBar dynamic-ref) · designer unsupported-keys ×17 · $el ×3 · resolver-arrow ×4 · $primevue ×3.
 - [ ] (continue; update as work proceeds)
 
 ## Phase 5: icons (48) + forms (4)
