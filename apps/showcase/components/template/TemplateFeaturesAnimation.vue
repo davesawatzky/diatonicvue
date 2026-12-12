@@ -1,97 +1,93 @@
-<script>
-export default {
-  props: {
-    featuresData: {
-      type: null,
-      default: null,
-    },
-    title: {
-      type: String,
-      default: null,
-    },
+<script setup lang="ts">
+import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
+
+const props = defineProps({
+  featuresData: {
+    type: null,
+    default: null,
   },
-  observer: null,
-  timeout: null,
-  data() {
-    return {
-      selectedID: 1,
-      intervalIds: [],
-      cancelInterval: false,
-      hoveredID: null,
-      visible: false,
-      animationSeconds: 8000,
-    }
+  title: {
+    type: String,
+    default: null,
   },
-  mounted() {
-    this.observer = new IntersectionObserver(([entry]) => {
-      clearTimeout(this.timeout)
+})
 
-      if (entry.isIntersecting) {
-        this.timeout = setTimeout(
-          () => {
-            this.visible = entry.isIntersecting
-            this.createInterval()
-            this.observer.unobserve(this.$el)
-          },
-          { threshold: 0.2 },
-        )
-      }
-    })
+const instance = getCurrentInstance()
 
-    this.observer.observe(this.$el)
-  },
-  beforeUnmount() {
-    !this.visible && this.$el && this.observer?.unobserve(this.$el)
-    this.intervalIds = []
-  },
-  methods: {
-    enterCardArea(id) {
-      this.hoveredID = id
-      this.handleHover(id, 'onMouseEnter')
-    },
-    leaveCardArea(id) {
-      this.hoveredID = null
-      this.handleHover(id, 'onMouseLeave')
-    },
-    orderNumber(index) {
-      return (index + 1).toLocaleString('en-US', { minimumIntegerDigits: 2, useGrouping: false })
-    },
-    clearAllIntervals() {
-      if (this.intervalIds.length <= 0) {
-        return
-      }
+const selectedID = ref(1)
+const intervalIds = ref([])
+const cancelInterval = ref(false)
+const hoveredID = ref(null)
+const visible = ref(false)
+const animationSeconds = ref(8000)
 
-      this.intervalIds.forEach(intervalId => clearInterval(intervalId))
-      this.intervalIds = []
-    },
-    createInterval() {
-      const interval = setInterval(() => {
-        this.selectedID = this.selectedID === this.featuresData.length
-          ? 1
-          : this.selectedID + 1
-      }, 4000)
+let observer = null
+let timeout = null
 
-      this.intervalIds = [...this.intervalIds, interval]
-    },
-    handleClick(cardId) {
-      this.clearAllIntervals()
-      this.selectedID = cardId
-      this.cancelInterval = true
-    },
-    handleHover(cardId, type) {
-      if (this.cancelInterval || cardId !== this.selectedID) {
-        return
-      }
-
-      this.clearAllIntervals()
-
-      if (type === 'onMouseLeave') {
-        this.selectedID = cardId
-        this.createInterval()
-      }
-    },
-  },
+function enterCardArea(id) {
+  hoveredID.value = id
+  handleHover(id, 'onMouseEnter')
 }
+function leaveCardArea(id) {
+  hoveredID.value = null
+  handleHover(id, 'onMouseLeave')
+}
+function orderNumber(index) {
+  return (index + 1).toLocaleString('en-US', {
+    minimumIntegerDigits: 2,
+    useGrouping: false,
+  })
+}
+function clearAllIntervals() {
+  if (intervalIds.value.length <= 0) {
+    return
+  }
+  intervalIds.value.forEach(intervalId => clearInterval(intervalId))
+  intervalIds.value = []
+}
+function createInterval() {
+  const interval = setInterval(() => {
+    selectedID.value = selectedID.value === props.featuresData.length
+      ? 1
+      : selectedID.value + 1
+  }, 4000)
+  intervalIds.value = [...intervalIds.value, interval]
+}
+function handleClick(cardId) {
+  clearAllIntervals()
+  selectedID.value = cardId
+  cancelInterval.value = true
+}
+function handleHover(cardId, type) {
+  if (cancelInterval.value || cardId !== selectedID.value) {
+    return
+  }
+  clearAllIntervals()
+  if (type === 'onMouseLeave') {
+    selectedID.value = cardId
+    createInterval()
+  }
+}
+
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    clearTimeout(timeout)
+    if (entry.isIntersecting) {
+      timeout = setTimeout(() => {
+        visible.value = entry.isIntersecting
+        createInterval()
+        observer.unobserve(instance.proxy.$el)
+      }, {
+        threshold: 0.2,
+      })
+    }
+  })
+  observer.observe(instance.proxy.$el)
+})
+onBeforeUnmount(() => {
+  !visible.value && instance.proxy.$el && observer?.unobserve(instance.proxy.$el)
+  intervalIds.value = []
+})
 </script>
 
 <template>

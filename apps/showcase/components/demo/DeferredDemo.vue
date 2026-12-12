@@ -1,46 +1,45 @@
-<script>
-export default {
-  name: 'DeferredDemo',
-  props: {
-    options: {
-      type: Object,
-      default: null,
-    },
+<script setup lang="ts">
+import { getCurrentInstance, onBeforeUnmount, onMounted, onUnmounted, ref } from 'vue'
+
+const props = defineProps({
+  options: {
+    type: Object,
+    default: null,
   },
-  emits: ['load'],
-  data() {
-    return {
-      visible: false,
+})
+
+const emit = defineEmits(['load'])
+
+const instance = getCurrentInstance()
+
+const visible = ref(false)
+
+let observer = null
+let timeout = null
+
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    clearTimeout(timeout)
+    if (entry.isIntersecting) {
+      timeout = setTimeout(() => {
+        visible.value = true
+        observer.unobserve(instance.proxy.$el)
+        emit('load')
+      }, 350)
     }
-  },
-  observer: null,
-  timeout: null,
-  mounted() {
-    this.observer = new IntersectionObserver(([entry]) => {
-      clearTimeout(this.timeout)
-
-      if (entry.isIntersecting) {
-        this.timeout = setTimeout(() => {
-          this.visible = true
-          this.observer.unobserve(this.$el)
-          this.$emit('load')
-        }, 350)
-      }
-    }, this.options)
-
-    this.observer.observe(this.$el)
-  },
-  beforeUnmount() {
-    // `this.$el` may be `#text`, which `nodeType === 3` and `nodeName === '#text'`.
-    // That is not a valid `Element`, the `unobserve` method will throw errors.
-    this.$el instanceof Element && this.observer?.unobserve(this.$el)
-    clearTimeout(this.timeout)
-  },
-  unmounted() {
-    this.observer?.disconnect()
-    this.observer = null
-  },
-}
+  }, props.options)
+  observer.observe(instance.proxy.$el)
+})
+onBeforeUnmount(() => {
+  // `this.$el` may be `#text`, which `nodeType === 3` and `nodeName === '#text'`.
+  // That is not a valid `Element`, the `unobserve` method will throw errors.
+  instance.proxy.$el instanceof Element && observer?.unobserve(instance.proxy.$el)
+  clearTimeout(timeout)
+})
+onUnmounted(() => {
+  observer?.disconnect()
+  observer = null
+})
 </script>
 
 <template>

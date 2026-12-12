@@ -1,83 +1,80 @@
-<script>
-export default {
-  props: {
-    inlineFeaturesData: {
-      type: null,
-      default: null,
-    },
-    parentHandleClick: {
-      type: null,
-      default: null,
-    },
-    parentHandleHover: {
-      type: null,
-      default: null,
-    },
-    parentID: {
-      type: null,
-      default: null,
-    },
-    inlineSeconds: {
-      type: Number,
-      default: 1000,
-    },
-  },
-  observer: null,
-  timeout: null,
-  data() {
-    return {
-      selectedID: 1,
-      hoveredID: null,
-      intervalId: null,
-    }
-  },
-  mounted() {
-    this.observer = new IntersectionObserver(([entry]) => {
-      clearTimeout(this.timeout)
+<script setup lang="ts">
+import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
 
-      if (entry.isIntersecting) {
-        this.timeout = setTimeout(
-          () => {
-            this.startInterval()
-            this.observer.unobserve(this.$el)
-          },
-          { threshold: 0.2 },
-        )
-      }
-    })
+const props = defineProps({
+  inlineFeaturesData: {
+    type: null,
+    default: null,
+  },
+  parentHandleClick: {
+    type: null,
+    default: null,
+  },
+  parentHandleHover: {
+    type: null,
+    default: null,
+  },
+  parentID: {
+    type: null,
+    default: null,
+  },
+  inlineSeconds: {
+    type: Number,
+    default: 1000,
+  },
+})
 
-    this.observer.observe(this.$el)
-  },
-  beforeUnmount() {
-    this.$el && this.observer?.unobserve(this.$el)
-    clearInterval(this.intervalId)
-  },
-  methods: {
-    handleClick(id) {
-      this.selectedID = id
-    },
-    handleBtnClick(id) {
-      this.handleClick(id)
-      this.parentHandleClick(this.parentID)
-      clearInterval(this.intervalId)
-    },
-    startInterval() {
-      this.intervalId = setInterval(() => {
-        this.selectedID = this.selectedID === this.inlineFeaturesData.length
-          ? 1
-          : this.selectedID + 1
-      }, this.inlineSeconds)
-    },
-    enterCardArea(id) {
-      this.hoveredID = id
-      this.parentHandleHover(this.parentID, 'onMouseEnter')
-    },
-    leaveCardArea() {
-      this.hoveredID = null
-      this.parentHandleHover(this.parentID, 'onMouseLeave')
-    },
-  },
+const instance = getCurrentInstance()
+
+const selectedID = ref(1)
+const hoveredID = ref(null)
+const intervalId = ref(null)
+
+let observer = null
+let timeout = null
+
+function handleClick(id) {
+  selectedID.value = id
 }
+function handleBtnClick(id) {
+  handleClick(id)
+  props.parentHandleClick(props.parentID)
+  clearInterval(intervalId.value)
+}
+function startInterval() {
+  intervalId.value = setInterval(() => {
+    selectedID.value = selectedID.value === props.inlineFeaturesData.length
+      ? 1
+      : selectedID.value + 1
+  }, props.inlineSeconds)
+}
+function enterCardArea(id) {
+  hoveredID.value = id
+  props.parentHandleHover(props.parentID, 'onMouseEnter')
+}
+function leaveCardArea() {
+  hoveredID.value = null
+  props.parentHandleHover(props.parentID, 'onMouseLeave')
+}
+
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    clearTimeout(timeout)
+    if (entry.isIntersecting) {
+      timeout = setTimeout(() => {
+        startInterval()
+        observer.unobserve(instance.proxy.$el)
+      }, {
+        threshold: 0.2,
+      })
+    }
+  })
+  observer.observe(instance.proxy.$el)
+})
+onBeforeUnmount(() => {
+  instance.proxy.$el && observer?.unobserve(instance.proxy.$el)
+  clearInterval(intervalId.value)
+})
 </script>
 
 <template>
