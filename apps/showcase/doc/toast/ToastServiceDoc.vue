@@ -1,26 +1,22 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import {createApp} from 'vue';
 import ToastService from 'primevue/toastservice';
 
 const app = createApp(App);
 app.use(ToastService);
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { useToast } from 'primevue/usetoast';
 
 const toast = useToast();
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

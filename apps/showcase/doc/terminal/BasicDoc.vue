@@ -1,18 +1,16 @@
-<script>
+<script setup lang="ts">
 import TerminalService from 'primevue/terminalservice'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+const code = ref({
+  basic: `
 <Terminal
     welcomeMessage="Welcome to PrimeVue"
     prompt="primevue $"
     aria-label="PrimeVue Terminal Service"
 />
 `,
-        options: `
+  options: `
 <template>
     <div>
         <p>Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
@@ -63,7 +61,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div>
         <p>Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
@@ -113,44 +111,36 @@ const commandHandler = (text) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  mounted() {
-    TerminalService.on('command', this.commandHandler)
-  },
-  beforeUnmount() {
-    TerminalService.off('command', this.commandHandler)
-  },
-  methods: {
-    commandHandler(text) {
-      let response
-      const argsIndex = text.indexOf(' ')
-      const command = argsIndex !== -1
-        ? text.substring(0, argsIndex)
-        : text
+})
 
-      switch (command) {
-        case 'date':
-          response = `Today is ${new Date().toDateString()}`
-          break
-
-        case 'greet':
-          response = `Hola ${text.substring(argsIndex + 1)}`
-          break
-
-        case 'random':
-          response = Math.floor(Math.random() * 100)
-          break
-
-        default:
-          response = `Unknown command: ${command}`
-      }
-
-      TerminalService.emit('response', response)
-    },
-  },
+function commandHandler(text) {
+  let response
+  const argsIndex = text.indexOf(' ')
+  const command = argsIndex !== -1
+    ? text.substring(0, argsIndex)
+    : text
+  switch (command) {
+    case 'date':
+      response = `Today is ${new Date().toDateString()}`
+      break
+    case 'greet':
+      response = `Hola ${text.substring(argsIndex + 1)}`
+      break
+    case 'random':
+      response = Math.floor(Math.random() * 100)
+      break
+    default:
+      response = `Unknown command: ${command}`
+  }
+  TerminalService.emit('response', response)
 }
+
+onMounted(() => {
+  TerminalService.on('command', commandHandler)
+})
+onBeforeUnmount(() => {
+  TerminalService.off('command', commandHandler)
+})
 </script>
 
 <template>

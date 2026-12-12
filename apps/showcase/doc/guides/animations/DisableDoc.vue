@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 @media (prefers-reduced-motion: reduce) {
     .p-anchored-overlay-enter-active,
     .p-anchored-overlay-leave-active {
@@ -11,10 +10,7 @@ export default {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

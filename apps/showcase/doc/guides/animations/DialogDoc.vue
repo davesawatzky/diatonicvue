@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visible = ref(false)
+const code = ref({
+  basic: `
 .p-dialog-enter-active {
     animation: demo-dialog-in 500ms ease-out;
 }
@@ -28,10 +27,7 @@ export default {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

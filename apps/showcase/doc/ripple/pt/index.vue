@@ -1,21 +1,16 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocApiTable from '@/components/doc/DocApiTable.vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'pt.doc.ripple',
-          label: 'Ripple PT Options',
-          component: DocApiTable,
-          data: getPTOptions('Ripple'),
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'pt.doc.ripple',
+    label: 'Ripple PT Options',
+    component: DocApiTable,
+    data: getPTOptions('Ripple'),
   },
-}
+])
 </script>
 
 <template>

@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      blocked: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const blocked = ref(false)
+const code = ref({
+  basic: `
 <div class="mb-4">
     <Button label="Block" @click="blocked = true" class="me-2" severity="secondary"></Button>
     <Button label="Unblock" @click="blocked = false" severity="secondary"></Button>
@@ -18,7 +17,7 @@ export default {
     </Panel>
 </BlockUI>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="mb-4">
@@ -46,7 +45,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="mb-4">
@@ -70,10 +69,7 @@ import { ref } from "vue";
 const blocked = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <div v-ripple class="ripple-box">Default</div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div v-ripple class="ripple-box">Default</div>
@@ -30,7 +29,7 @@ export default {
 }
 <\/style>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div v-ripple class="ripple-box">Default</div>
@@ -54,10 +53,7 @@ export default {
 }
 <\/style>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

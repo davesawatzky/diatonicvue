@@ -1,26 +1,22 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import { createApp } from 'vue';
 import PrimeVue from 'primevue/config';
 const app = createApp(App);
 
 app.use(PrimeVue, { ripple: true });
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import Ripple from 'primevue/ripple';
 
 app.directive('ripple', Ripple);
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

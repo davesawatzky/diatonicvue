@@ -1,29 +1,25 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 mounted() {
     this.$primevue.config.ripple = true;
 }
 `,
-        options: `
+  options: `
 mounted() {
     this.$primevue.config.ripple = true;
 }
 `,
-        composition: `
+  composition: `
 import { usePrimeVue } from 'primevue/config';
 
 const PrimeVue = usePrimeVue();
 
 PrimeVue.config.ripple = true;
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,20 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 npm install -g primeclt
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 prime pf2tw
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      blocked: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const blocked = ref(false)
+const code = ref({
+  basic: `
 <BlockUI :blocked="blocked" fullScreen />
 <Button label="Block" @click="blocked = true" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <BlockUI :blocked="blocked" fullScreen />
@@ -35,7 +34,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <BlockUI :blocked="blocked" fullScreen />
@@ -56,18 +55,13 @@ const blockDocument = () => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    blockDocument() {
-      this.blocked = true
+})
 
-      setTimeout(() => {
-        this.blocked = false
-      }, 3000)
-    },
-  },
+function blockDocument() {
+  blocked.value = true
+  setTimeout(() => {
+    blocked.value = false
+  }, 3000)
 }
 </script>
 

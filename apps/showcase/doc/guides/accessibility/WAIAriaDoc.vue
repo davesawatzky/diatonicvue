@@ -1,11 +1,7 @@
-<script>
-export default {
-  data() {
-    return {
-      checked: false,
-    }
-  },
-}
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked = ref(false)
 </script>
 
 <template>
