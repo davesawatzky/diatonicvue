@@ -1,13 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <FileUpload ref="fileupload" mode="basic" name="demo[]" url="/api/upload" accept="image/*" :maxFileSize="1000000" @upload="onUpload" />
 <Button label="Upload" @click="upload" severity="secondary" />
 `,
-        options: `
+  options: `
 <template>
     <Toast />
     <div class="card flex flex-wrap gap-6 items-center justify-between">
@@ -29,7 +31,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <Toast />
     <div class="card flex flex-wrap gap-6 items-center justify-between">
@@ -53,22 +55,19 @@ const onUpload = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    upload() {
-      this.$refs.fileupload.upload()
-    },
-    onUpload() {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Success',
-        detail: 'File Uploaded',
-        life: 3000,
-      })
-    },
-  },
+})
+const fileupload = ref(null)
+
+function upload() {
+  fileupload.value.upload()
+}
+function onUpload() {
+  toast.add({
+    severity: 'info',
+    summary: 'Success',
+    detail: 'File Uploaded',
+    life: 3000,
+  })
 }
 </script>
 

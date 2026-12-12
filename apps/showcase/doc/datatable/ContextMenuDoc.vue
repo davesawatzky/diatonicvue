@@ -1,25 +1,26 @@
-<script>
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      selectedProduct: null,
-      menuModel: [
-        {
-          label: 'View',
-          icon: 'pi pi-fw pi-search',
-          command: () => this.viewProduct(this.selectedProduct),
-        },
-        {
-          label: 'Delete',
-          icon: 'pi pi-fw pi-times',
-          command: () => this.deleteProduct(this.selectedProduct),
-        },
-      ],
-      code: {
-        basic: `
+const toast = useToast()
+
+const products = ref(null)
+const selectedProduct = ref(null)
+const menuModel = ref([
+  {
+    label: 'View',
+    icon: 'pi pi-fw pi-search',
+    command: () => viewProduct(selectedProduct.value),
+  },
+  {
+    label: 'Delete',
+    icon: 'pi pi-fw pi-times',
+    command: () => deleteProduct(selectedProduct.value),
+  },
+])
+const code = ref({
+  basic: `
 <ContextMenu ref="cm" :model="menuModel" @hide="selectedProduct = null" />
 <DataTable v-model:contextMenuSelection="selectedProduct" :value="products" contextMenu
         @row-contextmenu="onRowContextMenu" tableStyle="min-width: 50rem">
@@ -33,7 +34,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <ContextMenu ref="cm" :model="menuModel" @hide="selectedProduct = null" />
@@ -89,7 +90,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <ContextMenu ref="cm" :model="menuModel" @hide="selectedProduct = null" />
@@ -142,7 +143,7 @@ const formatCurrency = (value) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 /* ProductService */
 {
     id: '1000',
@@ -157,38 +158,38 @@ const formatCurrency = (value) => {
     rating: 5
 },
 ...`,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    onRowContextMenu(event) {
-      this.$refs.cm.show(event.originalEvent)
-    },
-    viewProduct(product) {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Product Selected',
-        detail: product.name,
-        life: 3000,
-      })
-    },
-    deleteProduct(product) {
-      this.products = this.products.filter(p => p.id !== product.id)
-      this.$toast.add({
-        severity: 'error',
-        summary: 'Product Deleted',
-        detail: product.name,
-        life: 3000,
-      })
-      this.selectedProduct = null
-    },
-    formatCurrency(value) {
-      return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-    },
-  },
+})
+const cm = ref(null)
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+function onRowContextMenu(event) {
+  cm.value.show(event.originalEvent)
+}
+function viewProduct(product) {
+  toast.add({
+    severity: 'info',
+    summary: 'Product Selected',
+    detail: product.name,
+    life: 3000,
+  })
+}
+function deleteProduct(product) {
+  products.value = products.value.filter(p => p.id !== product.id)
+  toast.add({
+    severity: 'error',
+    summary: 'Product Deleted',
+    detail: product.name,
+    life: 3000,
+  })
+  selectedProduct.value = null
+}
+function formatCurrency(value) {
+  return value.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  })
 }
 </script>
 

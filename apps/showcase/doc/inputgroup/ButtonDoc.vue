@@ -1,14 +1,19 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        { label: 'Web Search' },
-        { label: 'AI Assistant' },
-        { label: 'History' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    label: 'Web Search',
+  },
+  {
+    label: 'AI Assistant',
+  },
+  {
+    label: 'History',
+  },
+])
+const code = ref({
+  basic: `
 <InputGroup>
     <Button label="Search" />
     <InputText placeholder="Keyword" />
@@ -32,7 +37,7 @@ export default {
     </InputGroupAddon>
 </InputGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col md:flex-row gap-4">
         <InputGroup>
@@ -75,7 +80,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col md:flex-row gap-4">
         <InputGroup>
@@ -114,14 +119,11 @@ const toggle = (event) => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    toggle(event) {
-      this.$refs.menu.toggle(event)
-    },
-  },
+})
+const menu = ref(null)
+
+function toggle(event) {
+  menu.value.toggle(event)
 }
 </script>
 

@@ -1,28 +1,30 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Router Link',
-          icon: 'pi pi-palette',
-          route: '/theming/unstyled',
-        },
-        {
-          label: 'Programmatic',
-          icon: 'pi pi-link',
-          command: () => {
-            this.$router.push('/introduction')
-          },
-        },
-        {
-          label: 'External',
-          icon: 'pi pi-home',
-          url: 'https://vuejs.org/',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const items = ref([
+  {
+    label: 'Router Link',
+    icon: 'pi pi-palette',
+    route: '/theming/unstyled',
+  },
+  {
+    label: 'Programmatic',
+    icon: 'pi pi-link',
+    command: () => {
+      router.push('/introduction')
+    },
+  },
+  {
+    label: 'External',
+    icon: 'pi pi-home',
+    url: 'https://vuejs.org/',
+  },
+])
+const code = ref({
+  basic: `
 <span class="inline-flex items-center justify-center border-2 border-primary rounded w-16 h-16" @contextmenu="onRightClick" aria-haspopup="true">
     <svg width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="..." fill="var(--p-primary-color)" />
@@ -44,7 +46,7 @@ export default {
     </template>
 </ContextMenu>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <span class="inline-flex items-center justify-center border-2 border-primary rounded w-16 h-16" @contextmenu="onRightClick" aria-haspopup="true">
@@ -109,7 +111,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <span class="inline-flex items-center justify-center border-2 border-primary rounded w-16 h-16" @contextmenu="onRightClick" aria-haspopup="true">
@@ -173,14 +175,11 @@ const onRightClick = (event) => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    onRightClick(event) {
-      this.$refs.routemenu.show(event)
-    },
-  },
+})
+const routemenu = ref(null)
+
+function onRightClick(event) {
+  routemenu.value.show(event)
 }
 </script>
 

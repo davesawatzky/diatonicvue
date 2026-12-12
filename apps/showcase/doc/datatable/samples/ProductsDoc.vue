@@ -1,25 +1,35 @@
-<script>
+<script setup lang="ts">
 import { FilterMatchMode } from '@primevue/core/api'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      productDialog: false,
-      deleteProductDialog: false,
-      deleteProductsDialog: false,
-      product: {},
-      selectedProducts: null,
-      filters: {},
-      submitted: false,
-      statuses: [
-        { label: 'INSTOCK', value: 'instock' },
-        { label: 'LOWSTOCK', value: 'lowstock' },
-        { label: 'OUTOFSTOCK', value: 'outofstock' },
-      ],
-      code: {
-        basic: `
+const toast = useToast()
+
+const products = ref(null)
+const productDialog = ref(false)
+const deleteProductDialog = ref(false)
+const deleteProductsDialog = ref(false)
+const product = ref({})
+const selectedProducts = ref(null)
+const filters = ref({})
+const submitted = ref(false)
+const statuses = ref([
+  {
+    label: 'INSTOCK',
+    value: 'instock',
+  },
+  {
+    label: 'LOWSTOCK',
+    value: 'lowstock',
+  },
+  {
+    label: 'OUTOFSTOCK',
+    value: 'outofstock',
+  },
+])
+const code = ref({
+  basic: `
 <Toolbar class="mb-6">
     <template #start>
         <Button label="New" icon="pi pi-plus" class="mr-2" @click="openNew" />
@@ -88,7 +98,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div>
         <div class="card">
@@ -380,7 +390,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div>
         <div class="card">
@@ -665,7 +675,7 @@ const getStatusLabel = (status) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -679,141 +689,137 @@ const getStatusLabel = (status) => {
     rating: 5
 },
 ...`,
-      },
-    }
-  },
-  created() {
-    this.initFilters()
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProducts().then(data => (this.products = data))
-    },
-    formatCurrency(value) {
-      if (value)
-        return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-    },
-    openNew() {
-      this.product = {}
-      this.submitted = false
-      this.productDialog = true
-    },
-    hideDialog() {
-      this.productDialog = false
-      this.submitted = false
-    },
-    saveProduct() {
-      this.submitted = true
+})
+const dt = ref(null)
 
-      if (this.product?.name?.trim()) {
-        if (this.product.id) {
-          this.product.inventoryStatus = this.product.inventoryStatus.value ? this.product.inventoryStatus.value : this.product.inventoryStatus
-          this.products[this.findIndexById(this.product.id)] = this.product
-          this.$toast.add({
-            severity: 'success',
-            summary: 'Successful',
-            detail: 'Product Updated',
-            life: 3000,
-          })
-        }
-        else {
-          this.product.id = this.createId()
-          this.product.code = this.createId()
-          this.product.image = 'product-placeholder.svg'
-          this.product.inventoryStatus = this.product.inventoryStatus ? this.product.inventoryStatus.value : 'INSTOCK'
-          this.products.push(this.product)
-          this.$toast.add({
-            severity: 'success',
-            summary: 'Successful',
-            detail: 'Product Created',
-            life: 3000,
-          })
-        }
-
-        this.productDialog = false
-        this.product = {}
-      }
-    },
-    editProduct(product) {
-      this.product = { ...product }
-      this.productDialog = true
-    },
-    confirmDeleteProduct(product) {
-      this.product = product
-      this.deleteProductDialog = true
-    },
-    deleteProduct() {
-      this.products = this.products.filter(val => val.id !== this.product.id)
-      this.deleteProductDialog = false
-      this.product = {}
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Successful',
-        detail: 'Product Deleted',
-        life: 3000,
-      })
-    },
-    findIndexById(id) {
-      let index = -1
-
-      for (let i = 0; i < this.products.length; i++) {
-        if (this.products[i].id === id) {
-          index = i
-          break
-        }
-      }
-
-      return index
-    },
-    createId() {
-      let id = ''
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
-
-      for (let i = 0; i < 5; i++) {
-        id += chars.charAt(Math.floor(Math.random() * chars.length))
-      }
-
-      return id
-    },
-    exportCSV() {
-      this.$refs.dt.exportCSV()
-    },
-    confirmDeleteSelected() {
-      this.deleteProductsDialog = true
-    },
-    deleteSelectedProducts() {
-      this.products = this.products.filter(val => !this.selectedProducts.includes(val))
-      this.deleteProductsDialog = false
-      this.selectedProducts = null
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Successful',
-        detail: 'Products Deleted',
-        life: 3000,
-      })
-    },
-    initFilters() {
-      this.filters = {
-        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
-      }
-    },
-    getStatusLabel(status) {
-      switch (status) {
-        case 'INSTOCK':
-          return 'success'
-
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
-  },
+function loadDemoData() {
+  ProductService.getProducts().then(data => products.value = data)
 }
+function formatCurrency(value) {
+  if (value) {
+    return value.toLocaleString('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    })
+  }
+}
+function openNew() {
+  product.value = {}
+  submitted.value = false
+  productDialog.value = true
+}
+function hideDialog() {
+  productDialog.value = false
+  submitted.value = false
+}
+function saveProduct() {
+  submitted.value = true
+  if (product.value?.name?.trim()) {
+    if (product.value.id) {
+      product.value.inventoryStatus = product.value.inventoryStatus.value ? product.value.inventoryStatus.value : product.value.inventoryStatus
+      products.value[findIndexById(product.value.id)] = product.value
+      toast.add({
+        severity: 'success',
+        summary: 'Successful',
+        detail: 'Product Updated',
+        life: 3000,
+      })
+    }
+    else {
+      product.value.id = createId()
+      product.value.code = createId()
+      product.value.image = 'product-placeholder.svg'
+      product.value.inventoryStatus = product.value.inventoryStatus ? product.value.inventoryStatus.value : 'INSTOCK'
+      products.value.push(product.value)
+      toast.add({
+        severity: 'success',
+        summary: 'Successful',
+        detail: 'Product Created',
+        life: 3000,
+      })
+    }
+    productDialog.value = false
+    product.value = {}
+  }
+}
+function editProduct(prod) {
+  product.value = {
+    ...prod,
+  }
+  productDialog.value = true
+}
+function confirmDeleteProduct(prod) {
+  product.value = prod
+  deleteProductDialog.value = true
+}
+function deleteProduct() {
+  products.value = products.value.filter(val => val.id !== product.value.id)
+  deleteProductDialog.value = false
+  product.value = {}
+  toast.add({
+    severity: 'success',
+    summary: 'Successful',
+    detail: 'Product Deleted',
+    life: 3000,
+  })
+}
+function findIndexById(id) {
+  let index = -1
+  for (let i = 0; i < products.value.length; i++) {
+    if (products.value[i].id === id) {
+      index = i
+      break
+    }
+  }
+  return index
+}
+function createId() {
+  let id = ''
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+  for (let i = 0; i < 5; i++) {
+    id += chars.charAt(Math.floor(Math.random() * chars.length))
+  }
+  return id
+}
+function exportCSV() {
+  dt.value.exportCSV()
+}
+function confirmDeleteSelected() {
+  deleteProductsDialog.value = true
+}
+function deleteSelectedProducts() {
+  products.value = products.value.filter(val => !selectedProducts.value.includes(val))
+  deleteProductsDialog.value = false
+  selectedProducts.value = null
+  toast.add({
+    severity: 'success',
+    summary: 'Successful',
+    detail: 'Products Deleted',
+    life: 3000,
+  })
+}
+function initFilters() {
+  filters.value = {
+    global: {
+      value: null,
+      matchMode: FilterMatchMode.CONTAINS,
+    },
+  }
+}
+function getStatusLabel(status) {
+  switch (status) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
+}
+
+initFilters()
 </script>
 
 <template>

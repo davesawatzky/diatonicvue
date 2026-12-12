@@ -1,29 +1,28 @@
-<script>
-export default {
-  data() {
-    return {
-      members: [
-        {
-          name: 'Amy Elsner',
-          image: 'amyelsner.png',
-          email: 'amy@email.com',
-          role: 'Owner',
-        },
-        {
-          name: 'Bernardo Dominic',
-          image: 'bernardodominic.png',
-          email: 'bernardo@email.com',
-          role: 'Editor',
-        },
-        {
-          name: 'Ioni Bowcher',
-          image: 'ionibowcher.png',
-          email: 'ioni@email.com',
-          role: 'Viewer',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const members = ref([
+  {
+    name: 'Amy Elsner',
+    image: 'amyelsner.png',
+    email: 'amy@email.com',
+    role: 'Owner',
+  },
+  {
+    name: 'Bernardo Dominic',
+    image: 'bernardodominic.png',
+    email: 'bernardo@email.com',
+    role: 'Editor',
+  },
+  {
+    name: 'Ioni Bowcher',
+    image: 'ionibowcher.png',
+    email: 'ioni@email.com',
+    role: 'Viewer',
+  },
+])
+const code = ref({
+  basic: `
 <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
 
 <Popover ref="op">
@@ -63,7 +62,7 @@ export default {
     </div>
 </Popover>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
@@ -126,7 +125,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
@@ -185,14 +184,11 @@ const toggle = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    toggle(event) {
-      this.$refs.op.toggle(event)
-    },
-  },
+})
+const op = ref(null)
+
+function toggle(event) {
+  op.value.toggle(event)
 }
 </script>
 

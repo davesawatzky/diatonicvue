@@ -1,30 +1,29 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedMember: null,
-      members: [
-        {
-          name: 'Amy Elsner',
-          image: 'amyelsner.png',
-          email: 'amy@email.com',
-          role: 'Owner',
-        },
-        {
-          name: 'Bernardo Dominic',
-          image: 'bernardodominic.png',
-          email: 'bernardo@email.com',
-          role: 'Editor',
-        },
-        {
-          name: 'Ioni Bowcher',
-          image: 'ionibowcher.png',
-          email: 'ioni@email.com',
-          role: 'Viewer',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedMember = ref(null)
+const members = ref([
+  {
+    name: 'Amy Elsner',
+    image: 'amyelsner.png',
+    email: 'amy@email.com',
+    role: 'Owner',
+  },
+  {
+    name: 'Bernardo Dominic',
+    image: 'bernardodominic.png',
+    email: 'bernardo@email.com',
+    role: 'Editor',
+  },
+  {
+    name: 'Ioni Bowcher',
+    image: 'ionibowcher.png',
+    email: 'ioni@email.com',
+    role: 'Viewer',
+  },
+])
+const code = ref({
+  basic: `
 <Button type="button" :label="selectedMember ? selectedMember.name : 'Select Member'" @click="toggle" class="min-w-48" />
 
 <Popover ref="op">
@@ -44,7 +43,7 @@ export default {
     </div>
 </Popover>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Button type="button" :label="selectedMember ? selectedMember.name : 'Select Member'" @click="toggle" class="min-w-48" />
@@ -92,7 +91,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Button type="button" :label="selectedMember ? selectedMember.name : 'Select Member'" @click="toggle" class="min-w-48" />
@@ -137,18 +136,15 @@ const selectMember = (member) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    toggle(event) {
-      this.$refs.op.toggle(event)
-    },
-    selectMember(member) {
-      this.selectedMember = member
-      this.$refs.op.hide()
-    },
-  },
+})
+const op = ref(null)
+
+function toggle(event) {
+  op.value.toggle(event)
+}
+function selectMember(member) {
+  selectedMember.value = member
+  op.value.hide()
 }
 </script>
 

@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
     <template #header>
         <div class="text-end pb-4">
@@ -19,7 +17,7 @@ export default {
     <Column field="quantity" header="Quantity"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div>
         <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
@@ -57,7 +55,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div>
         <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
@@ -89,7 +87,7 @@ const exportCSV = () => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 /* ProductService */
 {
     id: '1000',
@@ -104,17 +102,14 @@ const exportCSV = () => {
     rating: 5
 },
 ...`,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    exportCSV() {
-      this.$refs.dt.exportCSV()
-    },
-  },
+})
+const dt = ref(null)
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+function exportCSV() {
+  dt.value.exportCSV()
 }
 </script>
 

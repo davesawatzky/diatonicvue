@@ -1,42 +1,37 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      members: [
-        {
-          name: 'Amy Elsner',
-          image: 'amyelsner.png',
-          email: 'amy@email.com',
-          role: 'Owner',
-        },
-        {
-          name: 'Bernardo Dominic',
-          image: 'bernardodominic.png',
-          email: 'bernardo@email.com',
-          role: 'Editor',
-        },
-        {
-          name: 'Ioni Bowcher',
-          image: 'ionibowcher.png',
-          email: 'ioni@email.com',
-          role: 'Viewer',
-        },
-      ],
-      docs: [
-        {
-          data: getPTOptions('Popover'),
-          key: 'Popover',
-        },
-      ],
-    }
+const members = ref([
+  {
+    name: 'Amy Elsner',
+    image: 'amyelsner.png',
+    email: 'amy@email.com',
+    role: 'Owner',
   },
-  methods: {
-    toggle(event) {
-      this.$refs.op.show(event)
-    },
+  {
+    name: 'Bernardo Dominic',
+    image: 'bernardodominic.png',
+    email: 'bernardo@email.com',
+    role: 'Editor',
   },
+  {
+    name: 'Ioni Bowcher',
+    image: 'ionibowcher.png',
+    email: 'ioni@email.com',
+    role: 'Viewer',
+  },
+])
+const docs = ref([
+  {
+    data: getPTOptions('Popover'),
+    key: 'Popover',
+  },
+])
+const op = ref(null)
+
+function toggle(event) {
+  op.value.show(event)
 }
 </script>
 

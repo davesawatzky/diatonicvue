@@ -1,44 +1,42 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      selectedId: null,
-      items: [
-        {
-          label: 'Favorite',
-          icon: 'pi pi-star',
-          shortcut: '⌘+D',
-        },
-        {
-          label: 'Add',
-          icon: 'pi pi-shopping-cart',
-          shortcut: '⌘+A',
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'Share',
-          icon: 'pi pi-share-alt',
-          items: [
-            {
-              label: 'Whatsapp',
-              icon: 'pi pi-whatsapp',
-              badge: 2,
-            },
-            {
-              label: 'Instagram',
-              icon: 'pi pi-instagram',
-              badge: 3,
-            },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+const products = ref(null)
+const selectedId = ref(null)
+const items = ref([
+  {
+    label: 'Favorite',
+    icon: 'pi pi-star',
+    shortcut: '⌘+D',
+  },
+  {
+    label: 'Add',
+    icon: 'pi pi-shopping-cart',
+    shortcut: '⌘+A',
+  },
+  {
+    separator: true,
+  },
+  {
+    label: 'Share',
+    icon: 'pi pi-share-alt',
+    items: [
+      {
+        label: 'Whatsapp',
+        icon: 'pi pi-whatsapp',
+        badge: 2,
+      },
+      {
+        label: 'Instagram',
+        icon: 'pi pi-instagram',
+        badge: 3,
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]">
     <li
         v-for="product in products"
@@ -71,7 +69,7 @@ export default {
     </template>
 </ContextMenu>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex md:justify-center">
         <ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]">
@@ -161,7 +159,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex md:justify-center">
         <ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]" @hide="selectedId = null">
@@ -249,34 +247,17 @@ const onRightClick = (event, id) => {
 
 <\/script>
 `,
-      },
-      data: `
-/* ProductService */        
-{
-    id: '1000',
-    code: 'f230fh0g3',
-    name: 'Bamboo Watch',
-    description: 'Product Description',
-    image: 'bamboo-watch.jpg',
-    price: 65,
-    category: 'Accessories',
-    quantity: 24,
-    inventoryStatus: 'INSTOCK',
-    rating: 5
-},
-...`,
-    }
-  },
-  mounted() {
-    ProductService.getProductsMini().then(data => (this.products = data))
-  },
-  methods: {
-    onRightClick(event, id) {
-      this.selectedId = id
-      this.$refs.menu.show(event)
-    },
-  },
+})
+const menu = ref(null)
+
+function onRightClick(event, id) {
+  selectedId.value = id
+  menu.value.show(event)
 }
+
+onMounted(() => {
+  ProductService.getProductsMini().then(data => products.value = data)
+})
 </script>
 
 <template>

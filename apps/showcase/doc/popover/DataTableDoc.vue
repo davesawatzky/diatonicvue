@@ -1,13 +1,11 @@
-<script>
+<script setup lang="ts">
+import { nextTick, onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      selectedProduct: null,
-      code: {
-        basic: `
+const products = ref(null)
+const selectedProduct = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" :rows="5" paginator tableStyle="min-width: 50rem">
     <Column field="id" header="Id" class="w-1/6"></Column>
     <Column field="code" header="Code" class="w-1/6"></Column>
@@ -56,7 +54,7 @@ export default {
     </div>
 </Popover>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" :rows="5" paginator tableStyle="min-width: 50rem">
@@ -158,7 +156,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" :rows="5" paginator tableStyle="min-width: 50rem">
@@ -259,7 +257,7 @@ const getSeverity = (product) => {
 }
 <\/script>
 `,
-        data: `
+  data: `
 /* ProductService */
 {
     id: '1000',
@@ -275,47 +273,40 @@ const getSeverity = (product) => {
 },
 ...
         `,
-      },
-    }
-  },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = data))
-  },
-  methods: {
-    displayProduct(event, product) {
-      this.$refs.op.hide()
+})
+const op = ref(null)
 
-      if (this.selectedProduct?.id === product.id) {
-        this.selectedProduct = null
-      }
-      else {
-        this.selectedProduct = product
-
-        this.$nextTick(() => {
-          this.$refs.op.show(event)
-        })
-      }
-    },
-    hidePopover() {
-      this.$refs.op.hide()
-    },
-    getSeverity(product) {
-      switch (product.inventoryStatus) {
-        case 'INSTOCK':
-          return 'success'
-
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
-  },
+function displayProduct(event, product) {
+  op.value.hide()
+  if (selectedProduct.value?.id === product.id) {
+    selectedProduct.value = null
+  }
+  else {
+    selectedProduct.value = product
+    nextTick(() => {
+      op.value.show(event)
+    })
+  }
 }
+function hidePopover() {
+  op.value.hide()
+}
+function getSeverity(product) {
+  switch (product.inventoryStatus) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
+}
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = data)
+})
 </script>
 
 <template>

@@ -1,26 +1,25 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Refresh',
-          icon: 'pi pi-refresh',
-        },
-        {
-          label: 'Search',
-          icon: 'pi pi-search',
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'Delete',
-          icon: 'pi pi-times',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    label: 'Refresh',
+    icon: 'pi pi-refresh',
+  },
+  {
+    label: 'Search',
+    icon: 'pi pi-search',
+  },
+  {
+    separator: true,
+  },
+  {
+    label: 'Delete',
+    icon: 'pi pi-times',
+  },
+])
+const code = ref({
+  basic: `
 <Panel toggleable>
     <template #header>
         <div class="flex items-center gap-2">
@@ -47,7 +46,7 @@ export default {
     </p>
 </Panel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast />
@@ -113,7 +112,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast />
@@ -182,22 +181,11 @@ const save = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    toggle(event) {
-      this.$refs.menu.toggle(event)
-    },
-    save() {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Data Saved',
-        life: 3000,
-      })
-    },
-  },
+})
+const menu = ref(null)
+
+function toggle(event) {
+  menu.value.toggle(event)
 }
 </script>
 

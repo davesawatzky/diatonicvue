@@ -1,112 +1,96 @@
-<script>
+<script setup lang="ts">
 import { addClass, find, removeClass } from '@primeuix/utils/dom'
 import { defaultOptions } from '@primevue/core/config'
+import { ref } from 'vue'
 
-export default {
-  props: ['docs'],
-  data() {
-    return {
-      hoveredElements: [],
+const props = defineProps(['docs'])
+
+const hoveredElements = ref([])
+const container = ref(null)
+
+function findComponentName(label, doc) {
+  let text = ''
+  if (props.docs.length > 1) {
+    text += `| ${doc.key}`
+  }
+  if (label.includes('pc')) {
+    const reservedNames = [
+      'Decrement',
+      'File',
+      'Increment',
+      'JumpToPage',
+      'Maximize',
+      'Node',
+      'Option',
+      'Prev',
+      'Remove',
+      'RowPerPage',
+      'Source',
+      'Target',
+      'MoveAllTo',
+      'MoveAll',
+      'MoveTop',
+      'MoveTo',
+    ] // the order of this list is important!
+    const whiteList = [
+      ...reservedNames,
+      ...Object.keys(defaultOptions.locale),
+      ...Object.keys(defaultOptions.locale.aria),
+    ]
+    let elemName = label.replace('pc', '')
+    if (elemName.includes('FilterContainer'))
+      elemName = elemName.replace('FilterContainer', 'IconField')
+    else if (elemName.includes('FilterIconContainer'))
+      elemName = elemName.replace('FilterIconContainer', 'InputIcon')
+    else if (elemName.includes('Filter'))
+      elemName = elemName.replace('Filter', 'InputText')
+    if (elemName.includes('Action'))
+      elemName = elemName.replace('Action', 'Button')
+    if (elemName.includes('Dropdown'))
+      elemName = elemName.replace('Dropdown', 'Select')
+    for (const word of whiteList) {
+      if (elemName.toLowerCase().includes(word.toLowerCase())) {
+        const regex = new RegExp(word, 'gi')
+        elemName = elemName.replace(regex, '')
+      }
     }
-  },
-  methods: {
-    findComponentName(label, doc) {
-      let text = ''
+    text += ` | ${elemName}`
+  }
+  return text
+}
+function enterSection(item, componentName) {
+  let selector
+  let cmpName = componentName
+  if (componentName === 'ConfirmDialog')
+    cmpName = 'Dialog'
+  else if (componentName === 'Galleria')
+    cmpName = 'GalleriaContent'
+  if (componentName === 'ScrollTop')
+    selector = `[data-pc-extend="button"][data-pc-section="root"]`
+  else if (item.label === 'root')
+    selector = `[data-pc-name="${cmpName.toLowerCase()}"]`
+  else if (item.label.startsWith('pc'))
+    selector = `[data-pc-name="${item.label.toLowerCase()}"]`
+  else if (componentName === 'InputMask')
+    selector = `[data-pc-name="inputtext"][data-pc-section="root"]`
+  else
+    selector = `[data-pc-section="${item.label.toLowerCase()}"]`
+  hoveredElements.value = find(container.value, selector)
+  if (hoveredElements.value.length === 0)
+    hoveredElements.value = find(document.querySelector('body'), selector) // TODO:
 
-      if (this.docs.length > 1) {
-        text += `| ${doc.key}`
-      }
-
-      if (label.includes('pc')) {
-        const reservedNames = [
-          'Decrement',
-          'File',
-          'Increment',
-          'JumpToPage',
-          'Maximize',
-          'Node',
-          'Option',
-          'Prev',
-          'Remove',
-          'RowPerPage',
-          'Source',
-          'Target',
-          'MoveAllTo',
-          'MoveAll',
-          'MoveTop',
-          'MoveTo',
-        ] // the order of this list is important!
-        const whiteList = [
-          ...reservedNames,
-          ...Object.keys(defaultOptions.locale),
-          ...Object.keys(defaultOptions.locale.aria),
-        ]
-        let elemName = label.replace('pc', '')
-
-        if (elemName.includes('FilterContainer'))
-          elemName = elemName.replace('FilterContainer', 'IconField')
-        else if (elemName.includes('FilterIconContainer'))
-          elemName = elemName.replace('FilterIconContainer', 'InputIcon')
-        else if (elemName.includes('Filter'))
-          elemName = elemName.replace('Filter', 'InputText')
-
-        if (elemName.includes('Action'))
-          elemName = elemName.replace('Action', 'Button')
-        if (elemName.includes('Dropdown'))
-          elemName = elemName.replace('Dropdown', 'Select')
-
-        for (const word of whiteList) {
-          if (elemName.toLowerCase().includes(word.toLowerCase())) {
-            const regex = new RegExp(word, 'gi')
-
-            elemName = elemName.replace(regex, '')
-          }
-        }
-
-        text += ` | ${elemName}`
-      }
-
-      return text
-    },
-    enterSection(item, componentName) {
-      let selector
-      let cmpName = componentName
-
-      if (componentName === 'ConfirmDialog')
-        cmpName = 'Dialog'
-      else if (componentName === 'Galleria')
-        cmpName = 'GalleriaContent'
-
-      if (componentName === 'ScrollTop')
-        selector = `[data-pc-extend="button"][data-pc-section="root"]`
-      else if (item.label === 'root')
-        selector = `[data-pc-name="${cmpName.toLowerCase()}"]`
-      else if (item.label.startsWith('pc'))
-        selector = `[data-pc-name="${item.label.toLowerCase()}"]`
-      else if (componentName === 'InputMask')
-        selector = `[data-pc-name="inputtext"][data-pc-section="root"]`
-      else selector = `[data-pc-section="${item.label.toLowerCase()}"]`
-
-      this.hoveredElements = find(this.$refs.container, selector)
-
-      if (this.hoveredElements.length === 0)
-        this.hoveredElements = find(document.querySelector('body'), selector) // TODO:
-
-      this.hoveredElements?.forEach((el) => {
-        addClass(el, '!ring !ring-blue-500 !z-10')
-      })
-    },
-    leaveSection() {
-      this.hoveredElements.forEach((el) => {
-        removeClass(el, '!ring !ring-blue-500 !z-10')
-      })
-
-      this.hoveredElements = []
-    },
-    handleData(doc) {
-      return doc.filter(item => item.label !== 'hooks' && item.label !== 'transition' && !item.label.includes('hidden'))
-    },
-  },
+  hoveredElements.value?.forEach((el) => {
+    addClass(el, '!ring !ring-blue-500 !z-10')
+  })
+}
+function leaveSection() {
+  hoveredElements.value.forEach((el) => {
+    removeClass(el, '!ring !ring-blue-500 !z-10')
+  })
+  hoveredElements.value = []
+}
+function handleData(doc) {
+  return doc.filter(item => item.label !== 'hooks' && item.label !== 'transition' && !item.label.includes('hidden'))
 }
 </script>
 
