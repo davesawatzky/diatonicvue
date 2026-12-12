@@ -1,61 +1,49 @@
-<script>
+<script setup lang="ts">
 import { blockBodyScroll, unblockBodyScroll } from '@primeuix/utils/dom'
+import { useToast } from 'primevue/usetoast'
+import { computed, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  data() {
-    return {
-      sidebarActive: false,
-    }
-  },
-  computed: {
-    containerClass() {
-      return [
-        'layout-wrapper',
-        {
-          'layout-news-active': this.$appState.newsActive,
-        },
-      ]
-    },
-  },
-  watch: {
-    $route: {
-      immediate: true,
-      handler() {
-        if (!process.client || typeof window === 'undefined') {
-          return
-        }
+const router = useRouter()
+const appState = useAppState()
+const toast = useToast()
 
-        this.sidebarActive = false
-        unblockBodyScroll('blocked-scroll')
-        this.$toast.removeAllGroups()
-      },
-    },
-  },
-  methods: {
-    onMenuButtonClick() {
-      if (this.sidebarActive) {
-        this.sidebarActive = false
-        unblockBodyScroll('blocked-scroll')
-      }
-      else {
-        this.sidebarActive = true
-        blockBodyScroll('blocked-scroll')
-      }
-    },
-    onMaskClick() {
-      this.sidebarActive = false
-      unblockBodyScroll('blocked-scroll')
-    },
-    isOutdatedIE() {
-      const ua = window.navigator.userAgent
+const sidebarActive = ref(false)
 
-      if (ua.indexOf('MSIE ') > 0 || ua.indexOf('Trident/') > 0) {
-        return true
-      }
-
-      return false
+const containerClass = computed(() => {
+  return [
+    'layout-wrapper',
+    {
+      'layout-news-active': appState.newsActive,
     },
-  },
+  ]
+})
+
+watch(() => router.currentRoute.value, () => {
+  if (!process.client || typeof window === 'undefined') {
+    return
+  }
+  sidebarActive.value = false
+  unblockBodyScroll('blocked-scroll')
+  toast.removeAllGroups()
+}, {
+  immediate: true,
+})
+
+function onMenuButtonClick() {
+  if (sidebarActive.value) {
+    sidebarActive.value = false
+    unblockBodyScroll('blocked-scroll')
+  }
+  else {
+    sidebarActive.value = true
+    blockBodyScroll('blocked-scroll')
+  }
+}
+function onMaskClick() {
+  sidebarActive.value = false
+  unblockBodyScroll('blocked-scroll')
 }
 </script>
 

@@ -1,4 +1,6 @@
-<script>
+<script setup lang="ts">
+import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import BlockSection from '@/components/landing/BlockSection.vue'
 import FeaturesSection from '@/components/landing/FeaturesSection.vue'
 import FooterSection from '@/components/landing/FooterSection.vue'
@@ -6,51 +8,42 @@ import HeroSection from '@/components/landing/HeroSection.vue'
 import TemplateSection from '@/components/landing/TemplateSection.vue'
 import ThemeSection from '@/components/landing/ThemeSection.vue'
 import UsersSection from '@/components/landing/UsersSection.vue'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  components: {
-    HeroSection,
-    ThemeSection,
-    BlockSection,
-    TemplateSection,
-    UsersSection,
-    FeaturesSection,
-    FooterSection,
+defineProps({
+  theme: {
+    type: String,
+    default: null,
   },
-  props: {
-    theme: {
-      type: String,
-      default: null,
+})
+
+definePageMeta({
+  layout: 'custom',
+})
+
+const appState = useAppState()
+const route = useRoute()
+
+const containerClass = computed(() => {
+  return [
+    'landing',
+    {
+      'layout-news-active': appState?.newsActive,
     },
-  },
-  setup() {
-    definePageMeta({
-      layout: 'custom',
-    })
-  },
-  computed: {
-    containerClass() {
-      return [
-        'landing',
-        { 'layout-news-active': this.$appState?.newsActive },
-      ]
-    },
-  },
-  created() {
-    this.$appState.designer.active = false
-  },
-  mounted() {
-    const afId = this.$route.query.af_id
+  ]
+})
 
-    if (afId) {
-      const today = new Date()
-      const expire = new Date()
+appState.designer.active = false
 
-      expire.setTime(today.getTime() + 3600000 * 24 * 7)
-      document.cookie = `primeaffiliateid=${afId};expires=${expire.toUTCString()};path=/; domain:primefaces.org`
-    }
-  },
-}
+onMounted(() => {
+  const afId = route.query.af_id
+  if (afId) {
+    const today = new Date()
+    const expire = new Date()
+    expire.setTime(today.getTime() + 3600000 * 24 * 7)
+    document.cookie = `primeaffiliateid=${afId};expires=${expire.toUTCString()};path=/; domain:primefaces.org`
+  }
+})
 </script>
 
 <template>
