@@ -1,112 +1,114 @@
-<script lang="ts">
+<script setup lang="ts">
 import { findSingle, getHeight, getOffset, getWindowScrollTop, isVisible } from '@primeuix/utils/dom'
 import { isNotEmpty } from '@primeuix/utils/object'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { useRouter } from 'vue-router'
 
-export default {
-  props: ['docs'],
-  data() {
-    return {
-      activeId: null,
-      isScrollBlocked: false,
-      scrollEndTimer: null,
-      topbarHeight: 0,
-    }
-  },
-  computed: {
-    checkRouteName() {
-      const path = this.$router.currentRoute.value.path
+const props = defineProps(['docs'])
 
-      if (path.lastIndexOf('/') === path.length - 1) {
-        return path.slice(0, -1)
+const router = useRouter()
+const nav = useTemplateRef<HTMLElement>('nav')
+
+const activeId = ref<string | null>(null)
+
+let isScrollBlocked = false
+let scrollEndTimer: ReturnType<typeof setTimeout> | undefined
+let topbarHeight = 0
+
+const checkRouteName = computed(() => {
+  const path = router.currentRoute.value.path
+
+  if (path.lastIndexOf('/') === path.length - 1) {
+    return path.slice(0, -1)
+  }
+
+  return path
+})
+
+watch(() => router.currentRoute.value.hash, () => {
+  scrollCurrentUrl()
+})
+
+onMounted(() => {
+  scrollCurrentUrl()
+
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  // passive omitted on removal: the DOM ignores it there (and TS 6's EventListenerOptions lacks it)
+  window.removeEventListener('scroll', onScroll)
+})
+
+function onScroll() {
+  if (!isScrollBlocked) {
+    const labels = [
+      ...document.querySelectorAll<HTMLElement>(':is(h1,h2,h3).doc-section-label'),
+    ].filter(el => isVisible(el))
+
+    const windowScrollTop = getWindowScrollTop()
+
+    labels.forEach((label) => {
+      const { top } = getOffset(label)
+      const threshold = getThreshold(label)
+
+      if ((top as number) - threshold <= windowScrollTop) {
+        const link = findSingle(label, 'a')
+
+        activeId.value = link!.id
       }
+    })
+  }
 
-      return path
-    },
-  },
-  watch: {
-    '$route.hash': function () {
-      this.scrollCurrentUrl()
-    },
-  },
-  mounted() {
-    this.scrollCurrentUrl()
+  clearTimeout(scrollEndTimer)
+  scrollEndTimer = setTimeout(() => {
+    isScrollBlocked = false
 
-    window.addEventListener('scroll', this.onScroll, { passive: true })
-  },
-  beforeUnmount() {
-    window.removeEventListener('scroll', this.onScroll, { passive: true })
-  },
-  methods: {
-    onScroll() {
-      if (!this.isScrollBlocked) {
-        const labels = [
-          ...document.querySelectorAll(':is(h1,h2,h3).doc-section-label'),
-        ].filter(el => isVisible(el))
+    const activeItem = findSingle(nav.value!, '.active-navbar-item')
 
-        const windowScrollTop = getWindowScrollTop()
+    activeItem && activeItem.scrollIntoView({ block: 'nearest', inline: 'start' })
+  }, 50)
+}
 
-        labels.forEach((label) => {
-          const { top } = getOffset(label)
-          const threshold = this.getThreshold(label)
+function scrollToLabelById(id: string, behavior: ScrollBehavior = 'smooth') {
+  const label = document.getElementById(id)
 
-          if ((top as number) - threshold <= windowScrollTop) {
-            const link = findSingle(label, 'a')
+  label && label.parentElement?.scrollIntoView({ block: 'start', behavior })
+}
 
-            this.activeId = link.id
-          }
-        })
-      }
+function onButtonClick(doc: { id: string }) {
+  router.push(`${checkRouteName.value}/#${doc.id}`)
+  setTimeout(() => {
+    activeId.value = doc.id
+    scrollToLabelById(doc.id, 'smooth')
+    isScrollBlocked = true
+  }, 1)
+}
 
-      clearTimeout(this.scrollEndTimer)
-      this.scrollEndTimer = setTimeout(() => {
-        this.isScrollBlocked = false
+function getThreshold(label: HTMLElement) {
+  if (!topbarHeight) {
+    const topbar = findSingle(document.body, '.layout-topbar') as HTMLElement | null
 
-        const activeItem = findSingle(this.$refs.nav, '.active-navbar-item')
+    topbarHeight = topbar
+      ? getHeight(topbar)
+      : 0
+  }
 
-        activeItem && activeItem.scrollIntoView({ block: 'nearest', inline: 'start' })
-      }, 50)
-    },
-    scrollToLabelById(id: string, behavior: ScrollBehavior = 'smooth') {
-      const label = document.getElementById(id)
+  return topbarHeight + getHeight(label) * 1.5
+}
 
-      label && label.parentElement?.scrollIntoView({ block: 'start', behavior })
-    },
-    onButtonClick(doc) {
-      this.$router.push(`${this.checkRouteName}/#${doc.id}`)
-      setTimeout(() => {
-        this.activeId = doc.id
-        this.scrollToLabelById(doc.id, 'smooth')
-        this.isScrollBlocked = true
-      }, 1)
-    },
-    getThreshold(label) {
-      if (!this.topbarHeight) {
-        const topbar = findSingle(document.body, '.layout-topbar')
+function scrollCurrentUrl() {
+  const hash = window.location.hash.substring(1)
+  const hasHash = isNotEmpty(hash)
+  const id = hasHash
+    ? hash
+    : (props.docs[0] || {}).id
 
-        this.topbarHeight = topbar
-          ? getHeight(topbar)
-          : 0
-      }
-
-      return this.topbarHeight + getHeight(label) * 1.5
-    },
-    getIdOfTheSection(section) {
-      return section.querySelector('a').getAttribute('id')
-    },
-    scrollCurrentUrl() {
-      const hash = window.location.hash.substring(1)
-      const hasHash = isNotEmpty(hash)
-      const id = hasHash
-        ? hash
-        : (this.docs[0] || {}).id
-
-      this.activeId = id
-      hasHash
-      && setTimeout(() => {
-        this.scrollToLabelById(id)
-      }, 1)
-    },
-  },
+  activeId.value = id
+  hasHash
+  && setTimeout(() => {
+    scrollToLabelById(id)
+  }, 1)
 }
 </script>
 

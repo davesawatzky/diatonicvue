@@ -1,48 +1,51 @@
-<script lang="ts">
-export default {
-  inheritAttrs: false,
-  computed: {
-    checkRouteName() {
-      const path = this.$router.currentRoute.value.path
+<script setup lang="ts">
+import { computed, useAttrs } from 'vue'
+import { useRouter } from 'vue-router'
 
-      if (path.lastIndexOf('/') === path.length - 1) {
-        return path.slice(0, -1)
-      }
+defineOptions({ inheritAttrs: false })
 
-      return path
-    },
-    headerTag() {
-      if (this.$attrs.level === 3) {
-        return 'h4'
-      }
-      else if (this.$attrs.level === 2) {
-        return 'h3'
-      }
+const router = useRouter()
+const attrs = useAttrs() as { id?: string, label?: string, level?: number }
 
-      return 'h2'
-    },
-  },
-  methods: {
-    onClick(event) {
-      const parentElement = event.currentTarget.parentElement
-      const hash = window.location.hash.substring(1)
+const checkRouteName = computed(() => {
+  const path = router.currentRoute.value.path
 
-      hash === this.$attrs.id && event.preventDefault()
+  if (path.lastIndexOf('/') === path.length - 1) {
+    return path.slice(0, -1)
+  }
 
-      setTimeout(() => {
-        parentElement.scrollIntoView({ block: 'start' })
-      }, 0)
-    },
-  },
+  return path
+})
+
+const headerTag = computed(() => {
+  if (attrs.level === 3) {
+    return 'h4'
+  }
+  else if (attrs.level === 2) {
+    return 'h3'
+  }
+
+  return 'h2'
+})
+
+function onClick(event: MouseEvent) {
+  const parentElement = (event.currentTarget as HTMLElement).parentElement
+  const hash = window.location.hash.substring(1)
+
+  hash === attrs.id && event.preventDefault()
+
+  setTimeout(() => {
+    parentElement!.scrollIntoView({ block: 'start' })
+  }, 0)
 }
 </script>
 
 <template>
   <component :is="headerTag" class="doc-section-label">
-    {{ $attrs.label }}
-    <NuxtLink :id="$attrs.id" :to="`${checkRouteName}/#${$attrs.id}`" target="_self" @click="onClick"> # </NuxtLink>
+    {{ attrs.label }}
+    <NuxtLink :id="attrs.id" :to="`${checkRouteName}/#${attrs.id}`" target="_self" @click="onClick"> # </NuxtLink>
   </component>
-  <div v-if="$attrs" class="doc-section-description">
+  <div v-if="attrs" class="doc-section-description">
     <slot />
   </div>
 </template>

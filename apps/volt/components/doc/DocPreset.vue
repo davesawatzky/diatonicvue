@@ -1,30 +1,28 @@
-<script lang="ts">
-export default {
-  props: {
-    presetKey: {
-      type: String,
-      default: null,
-    },
-    introText: {
-      type: String,
-      default: null,
-    },
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const props = defineProps({
+  presetKey: {
+    type: String,
+    default: null,
   },
-  data() {
-    return {
-      code: '',
-      loading: false,
-    }
+  introText: {
+    type: String,
+    default: null,
   },
-  async mounted() {
-    if (this.presetKey) {
-      this.loading = true
-      const content = await import(`../../volt/${this.presetKey}.vue?raw`)
-      this.loading = false
-      this.code = `\n${content.default}`
-    }
-  },
-}
+})
+
+const code = ref('')
+const loading = ref(false)
+
+onMounted(async () => {
+  if (props.presetKey) {
+    loading.value = true
+    const content = await import(`../../volt/${props.presetKey}.vue?raw`)
+    loading.value = false
+    code.value = `\n${content.default}`
+  }
+})
 </script>
 
 <template>

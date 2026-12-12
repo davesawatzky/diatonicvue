@@ -1,20 +1,17 @@
-<script>
-export default {
-  props: {
-    code: {
-      type: null,
-      default: null,
-    },
-    lang: {
-      type: String,
-      default: null,
-    },
+<script setup lang="ts">
+const props = defineProps({
+  code: {
+    type: null,
+    default: null,
   },
-  methods: {
-    async copyCode() {
-      await navigator.clipboard.writeText(this.code)
-    },
+  lang: {
+    type: String,
+    default: null,
   },
+})
+
+async function copyCode() {
+  await navigator.clipboard.writeText(props.code)
 }
 </script>
 

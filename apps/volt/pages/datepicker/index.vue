@@ -1,4 +1,5 @@
-<script lang="ts">
+<script setup lang="ts">
+import { ref } from 'vue'
 import BasicDoc from '@/doc/datepicker/BasicDoc.vue'
 import ButtonBarDoc from '@/doc/datepicker/ButtonBarDoc.vue'
 import DateTemplateDoc from '@/doc/datepicker/DateTemplateDoc.vue'
@@ -20,114 +21,108 @@ import SizesDoc from '@/doc/datepicker/SizesDoc.vue'
 import TimeDoc from '@/doc/datepicker/TimeDoc.vue'
 import YearPickerDoc from '@/doc/datepicker/YearPickerDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'download',
-          label: 'Download',
-          component: DownloadDoc,
-        },
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'format',
-          label: 'Format',
-          component: FormatDoc,
-        },
-        {
-          id: 'locale',
-          label: 'Locale',
-          component: LocaleDoc,
-        },
-        {
-          id: 'icon',
-          label: 'Icon',
-          component: IconDoc,
-        },
-        {
-          id: 'minmax',
-          label: 'Min / Max',
-          component: MinMaxDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'range',
-          label: 'Range',
-          component: RangeDoc,
-        },
-        {
-          id: 'button',
-          label: 'Button Bar',
-          component: ButtonBarDoc,
-        },
-        {
-          id: 'time',
-          label: 'Time',
-          component: TimeDoc,
-        },
-        {
-          id: 'monthpicker',
-          label: 'Month Picker',
-          component: MonthPickerDoc,
-        },
-        {
-          id: 'yearpicker',
-          label: 'Year Picker',
-          component: YearPickerDoc,
-        },
-        {
-          id: 'multiplemonths',
-          label: 'Multiple Months',
-          component: MultipleMonthsDoc,
-        },
-        {
-          id: 'datetemplate',
-          label: 'Date Template',
-          component: DateTemplateDoc,
-        },
-        {
-          id: 'inline',
-          label: 'Inline',
-          component: InlineDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'download',
+    label: 'Download',
+    component: DownloadDoc,
   },
-}
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'format',
+    label: 'Format',
+    component: FormatDoc,
+  },
+  {
+    id: 'locale',
+    label: 'Locale',
+    component: LocaleDoc,
+  },
+  {
+    id: 'icon',
+    label: 'Icon',
+    component: IconDoc,
+  },
+  {
+    id: 'minmax',
+    label: 'Min / Max',
+    component: MinMaxDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'range',
+    label: 'Range',
+    component: RangeDoc,
+  },
+  {
+    id: 'button',
+    label: 'Button Bar',
+    component: ButtonBarDoc,
+  },
+  {
+    id: 'time',
+    label: 'Time',
+    component: TimeDoc,
+  },
+  {
+    id: 'monthpicker',
+    label: 'Month Picker',
+    component: MonthPickerDoc,
+  },
+  {
+    id: 'yearpicker',
+    label: 'Year Picker',
+    component: YearPickerDoc,
+  },
+  {
+    id: 'multiplemonths',
+    label: 'Multiple Months',
+    component: MultipleMonthsDoc,
+  },
+  {
+    id: 'datetemplate',
+    label: 'Date Template',
+    component: DateTemplateDoc,
+  },
+  {
+    id: 'inline',
+    label: 'Inline',
+    component: InlineDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+])
 </script>
 
 <template>

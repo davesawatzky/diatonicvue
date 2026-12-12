@@ -1,44 +1,45 @@
-<script lang="ts">
-export default {
-  name: 'DeferredDemo',
-  props: {
-    options: {
-      type: Object,
-      default: null,
-    },
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+
+const props = defineProps({
+  options: {
+    type: Object,
+    default: null,
   },
-  emits: ['load'],
-  data() {
-    return {
-      visible: false,
+})
+
+const emit = defineEmits(['load'])
+
+const visible = ref(false)
+const root = useTemplateRef<HTMLElement>('root')
+
+let observer: IntersectionObserver | null = null
+let timeout: ReturnType<typeof setTimeout> | undefined
+
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    clearTimeout(timeout)
+
+    if (entry!.isIntersecting) {
+      timeout = setTimeout(() => {
+        visible.value = true
+        observer?.unobserve(root.value!)
+        emit('load')
+      }, 350)
     }
-  },
-  observer: null,
-  timeout: null,
-  mounted() {
-    this.observer = new IntersectionObserver(([entry]) => {
-      clearTimeout(this.timeout)
+  }, props.options)
 
-      if (entry.isIntersecting) {
-        this.timeout = setTimeout(() => {
-          this.visible = true
-          this.observer.unobserve(this.$el)
-          this.$emit('load')
-        }, 350)
-      }
-    }, this.options)
+  observer.observe(root.value!)
+})
 
-    this.observer.observe(this.$el)
-  },
-  beforeUnmount() {
-    !this.visible && this.$el && this.observer?.unobserve(this.$el)
-    clearTimeout(this.timeout)
-  },
-}
+onBeforeUnmount(() => {
+  !visible.value && root.value && observer?.unobserve(root.value)
+  clearTimeout(timeout)
+})
 </script>
 
 <template>
-  <div v-if="!visible">
+  <div v-if="!visible" ref="root">
     <div class="card">
       <div class="deferred-demo-loading" />
     </div>
