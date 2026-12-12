@@ -16,6 +16,8 @@ export declare class HelperSet {
   get(parentInstance?: any, slots?: any): any[] | null | undefined
 }
 
+export declare function getVNodeProp(vnode: any, prop: string): any
+
 /**
  * @deprecated since v4.3.0. Use `uuid` from @primeuix/utils instead.
  * @param {string} prefix

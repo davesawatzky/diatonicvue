@@ -13,7 +13,14 @@ export function getVNodeProp(vnode, prop) {
         ? kebabProp
         : prop
 
-      return vnode.type.extends.props[prop].type === Boolean && props[propName] === ''
+      // Legacy Options API components declare props on their `extends` base
+      // (one hop — the original read `extends.props` verbatim); <script setup>
+      // components declare props directly on their type, so fall back to
+      // `type.props`. Undeclared props degrade to the raw vnode value instead
+      // of throwing.
+      const declaredProps = vnode.type.extends?.props ?? vnode.type.props
+
+      return declaredProps?.[prop]?.type === Boolean && props[propName] === ''
         ? true
         : props[propName]
     }
