@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/password/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/password/BasicDoc.vue'
 import ClearIconDoc from '@/doc/password/ClearIconDoc.vue'
@@ -18,96 +19,90 @@ import TemplateDoc from '@/doc/password/TemplateDoc.vue'
 import ThemingDoc from '@/doc/password/theming/index.vue'
 import ToggleMaskDoc from '@/doc/password/ToggleMaskDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'meter',
-          label: 'Meter',
-          component: MeterDoc,
-        },
-        {
-          id: 'locale',
-          label: 'Locale',
-          component: LocaleDoc,
-        },
-        {
-          id: 'togglemask',
-          label: 'ToggleMask',
-          component: ToggleMaskDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'floatlabel',
-          label: 'Float Label',
-          component: FloatLabelDoc,
-        },
-        {
-          id: 'iftalabel',
-          label: 'Ifta Label',
-          component: IftaLabelDoc,
-        },
-        {
-          id: 'clearicon',
-          label: 'Clear Icon',
-          component: ClearIconDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'fluid',
-          label: 'Fluid',
-          component: FluidDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'meter',
+    label: 'Meter',
+    component: MeterDoc,
+  },
+  {
+    id: 'locale',
+    label: 'Locale',
+    component: LocaleDoc,
+  },
+  {
+    id: 'togglemask',
+    label: 'ToggleMask',
+    component: ToggleMaskDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'floatlabel',
+    label: 'Float Label',
+    component: FloatLabelDoc,
+  },
+  {
+    id: 'iftalabel',
+    label: 'Ifta Label',
+    component: IftaLabelDoc,
+  },
+  {
+    id: 'clearicon',
+    label: 'Clear Icon',
+    component: ClearIconDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'fluid',
+    label: 'Fluid',
+    component: FluidDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

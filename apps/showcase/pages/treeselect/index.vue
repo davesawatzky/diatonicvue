@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/treeselect/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/treeselect/BasicDoc.vue'
 import CheckboxDoc from '@/doc/treeselect/CheckboxDoc.vue'
@@ -19,101 +20,95 @@ import SizesDoc from '@/doc/treeselect/SizesDoc.vue'
 import TemplateDoc from '@/doc/treeselect/TemplateDoc.vue'
 import ThemingDoc from '@/doc/treeselect/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'checkbox',
-          label: 'Checkbox',
-          component: CheckboxDoc,
-        },
-        {
-          id: 'lazy',
-          label: 'Lazy',
-          component: LazyDoc,
-        },
-        {
-          id: 'filter',
-          label: 'Filter',
-          component: FilterDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'floatlabel',
-          label: 'Float Label',
-          component: FloatLabelDoc,
-        },
-        {
-          id: 'iftalabel',
-          label: 'Ifta Label',
-          component: IftaLabelDoc,
-        },
-        {
-          id: 'clearicon',
-          label: 'Clear Icon',
-          component: ClearIconDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'fluid',
-          label: 'Fluid',
-          component: FluidDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'checkbox',
+    label: 'Checkbox',
+    component: CheckboxDoc,
+  },
+  {
+    id: 'lazy',
+    label: 'Lazy',
+    component: LazyDoc,
+  },
+  {
+    id: 'filter',
+    label: 'Filter',
+    component: FilterDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'floatlabel',
+    label: 'Float Label',
+    component: FloatLabelDoc,
+  },
+  {
+    id: 'iftalabel',
+    label: 'Ifta Label',
+    component: IftaLabelDoc,
+  },
+  {
+    id: 'clearicon',
+    label: 'Clear Icon',
+    component: ClearIconDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'fluid',
+    label: 'Fluid',
+    component: FluidDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

@@ -1,19 +1,17 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { NodeService } from '/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedValue: null,
-      code: {
-        basic: `
+const nodes = ref(null)
+const selectedValue = ref(null)
+const code = ref({
+  basic: `
 <IftaLabel class="w-full md:w-80">
     <TreeSelect v-model="selectedValue" inputId="t_file" :options="nodes" class="w-full" variant="filled" />
     <label for="t_file">File</label>
 </IftaLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel class="w-full md:w-80">
@@ -39,7 +37,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel class="w-full md:w-80">
@@ -61,7 +59,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -88,13 +86,11 @@ onMounted(() => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-}
+})
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

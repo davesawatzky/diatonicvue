@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="pwd1">Password</label>
 <Password inputId="pwd1" />
 
@@ -12,10 +11,7 @@ export default {
 
 <Password aria-label="Password"/>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

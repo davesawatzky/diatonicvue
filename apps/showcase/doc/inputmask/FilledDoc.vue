@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+const code = ref({
+  basic: `
 <InputMask id="basic" v-model="value" variant="filled" mask="99-999999" placeholder="99-999999" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <InputMask id="basic" v-model="value" variant="filled" mask="99-999999" placeholder="99-999999" />
@@ -25,7 +24,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <InputMask id="basic" v-model="value" variant="filled" mask="99-999999" placeholder="99-999999" />
@@ -38,10 +37,7 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
         `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

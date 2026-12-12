@@ -1,19 +1,18 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: 20,
-      value2: 50,
-      value3: 10,
-      value4: 20,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref(20)
+const value2 = ref(50)
+const value3 = ref(10)
+const value4 = ref(20)
+const code = ref({
+  basic: `
 <InputNumber v-model="value1" inputId="mile" suffix=" mi" fluid />
 <InputNumber v-model="value2" inputId="percent" prefix="%" fluid />
 <InputNumber v-model="value3" inputId="expiry" prefix="Expires in " suffix=" days" fluid />
 <InputNumber v-model="value4" inputId="temperature" prefix="&uarr; " suffix="℃" :min="0" :max="40" fluid />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap gap-4">
         <div class="flex-auto">
@@ -48,7 +47,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap gap-4">
         <div class="flex-auto">
@@ -79,10 +78,7 @@ const value3 = ref(10);
 const value4 = ref(20);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 50,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(50)
+const code = ref({
+  basic: `
 <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
     <template #incrementbuttonicon>
         <span class="pi pi-plus" />
@@ -14,7 +13,7 @@ export default {
     </template>
 </InputNumber>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
@@ -38,7 +37,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
@@ -58,10 +57,7 @@ import { ref } from "vue";
 const value = ref(50);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

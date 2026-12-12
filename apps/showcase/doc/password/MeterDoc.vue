@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <Password v-model="value" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Password v-model="value" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Password v-model="value" />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

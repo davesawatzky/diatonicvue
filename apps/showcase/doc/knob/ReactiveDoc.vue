@@ -1,17 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 0,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(0)
+const code = ref({
+  basic: `
 <Knob v-model="value" :size="150" readonly />
 <div class="flex gap-2">
     <Button icon="pi pi-plus" @click="value++" :disabled="value >= 100" />
     <Button icon="pi pi-minus" @click="value--" :disabled="value <= 0" />
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center gap-2">
         <Knob v-model="value" :size="150" readonly />
@@ -32,7 +31,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center gap-2">
         <Knob v-model="value" :size="150" readonly />
@@ -49,10 +48,7 @@ import { ref } from 'vue';
 const value = ref(0);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

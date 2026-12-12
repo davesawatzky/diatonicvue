@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <IftaLabel>
     <InputMask id="ssn" v-model="value" mask="999-99-9999" variant="filled" />
     <label for="ssn">SSN</label>
 </IftaLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -30,7 +29,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -46,10 +45,7 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

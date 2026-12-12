@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/knob/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/knob/BasicDoc.vue'
 import ColorDoc from '@/doc/knob/ColorDoc.vue'
@@ -15,81 +16,75 @@ import StrokeDoc from '@/doc/knob/StrokeDoc.vue'
 import TemplateDoc from '@/doc/knob/TemplateDoc.vue'
 import ThemingDoc from '@/doc/knob/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'minmax',
-          label: 'Min/Max',
-          component: MinMaxDoc,
-        },
-        {
-          id: 'step',
-          label: 'Step',
-          component: StepDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'stroke',
-          label: 'Stroke',
-          component: StrokeDoc,
-        },
-        {
-          id: 'size',
-          label: 'Size',
-          component: SizeDoc,
-        },
-        {
-          id: 'color',
-          label: 'Color',
-          component: ColorDoc,
-        },
-        {
-          id: 'reactive',
-          label: 'Reactive',
-          component: ReactiveDoc,
-        },
-        {
-          id: 'readonly',
-          label: 'ReadOnly',
-          component: ReadOnlyDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'minmax',
+    label: 'Min/Max',
+    component: MinMaxDoc,
+  },
+  {
+    id: 'step',
+    label: 'Step',
+    component: StepDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'stroke',
+    label: 'Stroke',
+    component: StrokeDoc,
+  },
+  {
+    id: 'size',
+    label: 'Size',
+    component: SizeDoc,
+  },
+  {
+    id: 'color',
+    label: 'Color',
+    component: ColorDoc,
+  },
+  {
+    id: 'reactive',
+    label: 'Reactive',
+    component: ReactiveDoc,
+  },
+  {
+    id: 'readonly',
+    label: 'ReadOnly',
+    component: ReadOnlyDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

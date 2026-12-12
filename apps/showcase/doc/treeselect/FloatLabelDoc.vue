@@ -1,15 +1,13 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { NodeService } from '/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      value1: null,
-      value2: null,
-      value3: null,
-      code: {
-        basic: `
+const nodes = ref(null)
+const value1 = ref(null)
+const value2 = ref(null)
+const value3 = ref(null)
+const code = ref({
+  basic: `
 <FloatLabel class="w-full md:w-80">
     <TreeSelect v-model="value1" inputId="over_label" :options="nodes" class="w-full" />
     <label for="over_label">Over Label</label>
@@ -25,7 +23,7 @@ export default {
     <label for="on_label">On Label</label>
 </FloatLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel class="w-full md:w-80">
@@ -63,7 +61,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel class="w-full md:w-80">
@@ -97,7 +95,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -124,13 +122,11 @@ onMounted(() => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-}
+})
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

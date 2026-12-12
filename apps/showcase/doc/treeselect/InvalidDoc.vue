@@ -1,18 +1,16 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { NodeService } from '/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedValue1: {},
-      selectedValue2: {},
-      code: {
-        basic: `
+const nodes = ref(null)
+const selectedValue1 = ref({})
+const selectedValue2 = ref({})
+const code = ref({
+  basic: `
 <TreeSelect v-model="selectedValue1" :invalid="Object.keys(selectedValue1).length === 0" class="md:w-80 w-full" :options="nodes" placeholder="TreeSelect" />
 <TreeSelect v-model="selectedValue2" :invalid="Object.keys(selectedValue2).length === 0" class="md:w-80 w-full" :options="nodes" placeholder="TreeSelect" variant="filled" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <TreeSelect v-model="selectedValue1" :invalid="Object.keys(selectedValue1).length === 0" class="md:w-80 w-full" :options="nodes" placeholder="TreeSelect" />
@@ -37,7 +35,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <TreeSelect v-model="selectedValue1" :invalid="Object.keys(selectedValue1).length === 0" class="md:w-80 w-full" :options="nodes" placeholder="TreeSelect" />
@@ -58,7 +56,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -85,13 +83,11 @@ onMounted(() => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-}
+})
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

@@ -1,19 +1,18 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: null,
-      value2: null,
-      value3: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref(null)
+const value2 = ref(null)
+const value3 = ref(null)
+const code = ref({
+  basic: `
 <div class="card flex flex-col items-center gap-4">
     <Password v-model="value1" size="small" placeholder="Small" />
     <Password v-model="value2" placeholder="Normal" />
     <Password v-model="value3" size="large" placeholder="Large" />
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <Password v-model="value1" size="small" placeholder="Small" />
@@ -34,7 +33,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <Password v-model="value1" size="small" placeholder="Small" />
@@ -51,10 +50,7 @@ const value2 = ref(null);
 const value3 = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

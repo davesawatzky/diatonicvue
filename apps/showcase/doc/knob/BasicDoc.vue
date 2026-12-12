@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 0,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(0)
+const code = ref({
+  basic: `
 <Knob v-model="value" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Knob v-model="value" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Knob v-model="value" />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const value = ref(0);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

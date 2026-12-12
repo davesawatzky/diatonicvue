@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <InputNumber v-model="value" fluid mode="currency" currency="USD" locale="en-US" />
@@ -37,10 +36,7 @@ import { ref } from "vue";
 const value = ref();
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
