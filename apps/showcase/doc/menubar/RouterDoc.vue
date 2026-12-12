@@ -1,46 +1,48 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Router',
-          icon: 'pi pi-palette',
-          items: [
-            {
-              label: 'Styled',
-              route: '/theming/styled',
-            },
-            {
-              label: 'Unstyled',
-              route: '/theming/unstyled',
-            },
-          ],
-        },
-        {
-          label: 'Programmatic',
-          icon: 'pi pi-link',
-          command: () => {
-            this.$router.push('/introduction')
-          },
-        },
-        {
-          label: 'External',
-          icon: 'pi pi-home',
-          items: [
-            {
-              label: 'Vue.js',
-              url: 'https://vuejs.org/',
-            },
-            {
-              label: 'Vite.js',
-              url: 'https://vitejs.dev/',
-            },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const items = ref([
+  {
+    label: 'Router',
+    icon: 'pi pi-palette',
+    items: [
+      {
+        label: 'Styled',
+        route: '/theming/styled',
+      },
+      {
+        label: 'Unstyled',
+        route: '/theming/unstyled',
+      },
+    ],
+  },
+  {
+    label: 'Programmatic',
+    icon: 'pi pi-link',
+    command: () => {
+      router.push('/introduction')
+    },
+  },
+  {
+    label: 'External',
+    icon: 'pi pi-home',
+    items: [
+      {
+        label: 'Vue.js',
+        url: 'https://vuejs.org/',
+      },
+      {
+        label: 'Vite.js',
+        url: 'https://vitejs.dev/',
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <Menubar :model="items">
     <template #item="{ item, props, hasSubmenu }">
         <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
@@ -57,7 +59,7 @@ export default {
     </template>
 </Menubar>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Menubar :model="items">
@@ -124,7 +126,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Menubar :model="items">
@@ -190,10 +192,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

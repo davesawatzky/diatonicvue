@@ -1,13 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <Toast />
 <Button label="Multiple" @click="showMultiple()" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -28,7 +30,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -48,37 +50,33 @@ const showMultiple = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    showMultiple() {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Message Content',
-        life: 3000,
-      })
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Info',
-        detail: 'Message Content',
-        life: 3050,
-      })
-      this.$toast.add({
-        severity: 'warn',
-        summary: 'Warn',
-        detail: 'Message Content',
-        life: 3100,
-      })
-      this.$toast.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: 'Message Content',
-        life: 3150,
-      })
-    },
-  },
+})
+
+function showMultiple() {
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Message Content',
+    life: 3000,
+  })
+  toast.add({
+    severity: 'info',
+    summary: 'Info',
+    detail: 'Message Content',
+    life: 3050,
+  })
+  toast.add({
+    severity: 'warn',
+    summary: 'Warn',
+    detail: 'Message Content',
+    life: 3100,
+  })
+  toast.add({
+    severity: 'error',
+    summary: 'Error',
+    detail: 'Message Content',
+    life: 3150,
+  })
 }
 </script>
 

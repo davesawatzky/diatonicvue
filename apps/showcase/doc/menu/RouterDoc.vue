@@ -1,33 +1,35 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Navigate',
-          items: [
-            {
-              label: 'Router Link',
-              icon: 'pi pi-palette',
-              route: '/theming/unstyled',
-            },
-            {
-              label: 'Programmatic',
-              icon: 'pi pi-link',
-              command: () => {
-                this.$router.push('/introduction')
-              },
-            },
-            {
-              label: 'External',
-              icon: 'pi pi-home',
-              url: 'https://vuejs.org/',
-            },
-          ],
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const items = ref([
+  {
+    label: 'Navigate',
+    items: [
+      {
+        label: 'Router Link',
+        icon: 'pi pi-palette',
+        route: '/theming/unstyled',
+      },
+      {
+        label: 'Programmatic',
+        icon: 'pi pi-link',
+        command: () => {
+          router.push('/introduction')
         },
-      ],
-      code: {
-        basic: `
+      },
+      {
+        label: 'External',
+        icon: 'pi pi-home',
+        url: 'https://vuejs.org/',
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <Menu :model="items">
     <template #item="{ item, props }">
         <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
@@ -43,7 +45,7 @@ export default {
     </template>
 </Menu>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items">
@@ -91,7 +93,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items">
@@ -138,10 +140,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

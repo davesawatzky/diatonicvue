@@ -1,17 +1,18 @@
-<script>
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedKey: null,
-      code: {
-        basic: `
+const toast = useToast()
+
+const nodes = ref(null)
+const selectedKey = ref(null)
+const code = ref({
+  basic: `
 <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" :metaKeySelection="false"
     @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect" @nodeExpand="onNodeExpand" @nodeCollapse="onNodeCollapse" class="w-full md:w-[30rem]"></Tree>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast />
@@ -49,7 +50,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast />
@@ -88,7 +89,7 @@ const onNodeCollapse = (node) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -115,47 +116,44 @@ const onNodeCollapse = (node) => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-  methods: {
-    onNodeSelect(node) {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Node Selected',
-        detail: node.label,
-        life: 3000,
-      })
-    },
-    onNodeUnselect(node) {
-      this.$toast.add({
-        severity: 'warn',
-        summary: 'Node Unselected',
-        detail: node.label,
-        life: 3000,
-      })
-    },
-    onNodeExpand(node) {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Node Expanded',
-        detail: node.label,
-        life: 3000,
-      })
-    },
-    onNodeCollapse(node) {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Node Collapsed',
-        detail: node.label,
-        life: 3000,
-      })
-    },
-  },
+})
+
+function onNodeSelect(node) {
+  toast.add({
+    severity: 'success',
+    summary: 'Node Selected',
+    detail: node.label,
+    life: 3000,
+  })
 }
+function onNodeUnselect(node) {
+  toast.add({
+    severity: 'warn',
+    summary: 'Node Unselected',
+    detail: node.label,
+    life: 3000,
+  })
+}
+function onNodeExpand(node) {
+  toast.add({
+    severity: 'info',
+    summary: 'Node Expanded',
+    detail: node.label,
+    life: 3000,
+  })
+}
+function onNodeCollapse(node) {
+  toast.add({
+    severity: 'info',
+    summary: 'Node Collapsed',
+    detail: node.label,
+    life: 3000,
+  })
+}
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

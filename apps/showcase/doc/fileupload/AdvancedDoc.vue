@@ -1,16 +1,18 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <FileUpload name="demo[]" url="/api/upload" @upload="onAdvancedUpload($event)" :multiple="true" accept="image/*" :maxFileSize="1000000">
     <template #empty>
         <span>Drag and drop files to here to upload.</span>
     </template>
 </FileUpload>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast />
@@ -32,7 +34,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast />
@@ -53,19 +55,15 @@ const onAdvancedUpload = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    onAdvancedUpload() {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Success',
-        detail: 'File Uploaded',
-        life: 3000,
-      })
-    },
-  },
+})
+
+function onAdvancedUpload() {
+  toast.add({
+    severity: 'info',
+    summary: 'Success',
+    detail: 'File Uploaded',
+    life: 3000,
+  })
 }
 </script>
 

@@ -1,11 +1,12 @@
-<script>
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { ProductService } from '/service/ProductService'
 
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <DeferredContent @load="onDataLoad" role="region" aria-live="polite" aria-label="Content loaded after page scrolled down">
     <DataTable :value="products">
         <Column field="code" header="Code"></Column>
@@ -15,7 +16,7 @@ export default {
     </DataTable>
 </DeferredContent>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast />
@@ -50,7 +51,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast />
@@ -79,21 +80,17 @@ const onDataLoad = () => {
 };
 <\/script>
 `,
-      },
-      products: null,
-    }
-  },
-  methods: {
-    onDataLoad() {
-      ProductService.getProductsSmall().then(data => (this.products = data))
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Data Initialized',
-        detail: 'Render Completed',
-        life: 2000,
-      })
-    },
-  },
+})
+const products = ref(null)
+
+function onDataLoad() {
+  ProductService.getProductsSmall().then(data => products.value = data)
+  toast.add({
+    severity: 'success',
+    summary: 'Data Initialized',
+    detail: 'Render Completed',
+    life: 2000,
+  })
 }
 </script>
 

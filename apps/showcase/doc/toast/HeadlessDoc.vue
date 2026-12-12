@@ -1,12 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      progress: 0,
-      interval: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { onBeforeUnmount, ref } from 'vue'
+
+const toast = useToast()
+
+const visible = ref(false)
+const progress = ref(0)
+const interval = ref(null)
+const code = ref({
+  basic: `
 <Toast position="top-center" group="headless" @close="visible = false">
     <template #container="{ message, closeCallback }">
         <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
@@ -27,7 +29,7 @@ export default {
 </Toast>
 <Button @click="show" label="View" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast position="top-center" group="headless" @close="visible = false">
@@ -93,7 +95,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast position="top-center" group="headless" @close="visible = false">
@@ -156,44 +158,38 @@ const show = () => {
 };
 <\/script>
 `,
-      },
+})
+
+function show() {
+  if (!visible.value) {
+    toast.add({
+      severity: 'custom',
+      summary: 'Uploading your files.',
+      group: 'headless',
+      styleClass: 'backdrop-blur-lg rounded-2xl',
+    })
+    visible.value = true
+    progress.value = 0
+    if (interval.value) {
+      clearInterval(interval.value)
     }
-  },
-  beforeUnmount() {
-    if (this.interval) {
-      clearInterval(this.interval)
-    }
-  },
-  methods: {
-    show() {
-      if (!this.visible) {
-        this.$toast.add({
-          severity: 'custom',
-          summary: 'Uploading your files.',
-          group: 'headless',
-          styleClass: 'backdrop-blur-lg rounded-2xl',
-        })
-        this.visible = true
-        this.progress = 0
-
-        if (this.interval) {
-          clearInterval(this.interval)
-        }
-
-        this.interval = setInterval(() => {
-          if (this.progress <= 100) {
-            this.progress = this.progress + 20
-          }
-
-          if (this.progress >= 100) {
-            this.progress = 100
-            clearInterval(this.interval)
-          }
-        }, 1000)
+    interval.value = setInterval(() => {
+      if (progress.value <= 100) {
+        progress.value = progress.value + 20
       }
-    },
-  },
+      if (progress.value >= 100) {
+        progress.value = 100
+        clearInterval(interval.value)
+      }
+    }, 1000)
+  }
 }
+
+onBeforeUnmount(() => {
+  if (interval.value) {
+    clearInterval(interval.value)
+  }
+})
 </script>
 
 <template>

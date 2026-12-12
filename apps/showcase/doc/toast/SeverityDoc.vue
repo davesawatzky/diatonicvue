@@ -1,9 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <Toast />
 <Button label="Success" severity="success" @click="showSuccess" />
 <Button label="Info" severity="info" @click="showInfo" />
@@ -12,7 +14,7 @@ export default {
 <Button label="Secondary" severity="secondary" @click="showSecondary" />
 <Button label="Contrast" severity="contrast" @click="showContrast" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -52,7 +54,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -96,59 +98,55 @@ const showContrast = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    showSuccess() {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success Message',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-    showInfo() {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Info Message',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-    showWarn() {
-      this.$toast.add({
-        severity: 'warn',
-        summary: 'Warn Message',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-    showError() {
-      this.$toast.add({
-        severity: 'error',
-        summary: 'Error Message',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-    showSecondary() {
-      this.$toast.add({
-        severity: 'secondary',
-        summary: 'Secondary Message',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-    showContrast() {
-      this.$toast.add({
-        severity: 'contrast',
-        summary: 'Contrast Message',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-  },
+})
+
+function showSuccess() {
+  toast.add({
+    severity: 'success',
+    summary: 'Success Message',
+    detail: 'Message Content',
+    life: 3000,
+  })
+}
+function showInfo() {
+  toast.add({
+    severity: 'info',
+    summary: 'Info Message',
+    detail: 'Message Content',
+    life: 3000,
+  })
+}
+function showWarn() {
+  toast.add({
+    severity: 'warn',
+    summary: 'Warn Message',
+    detail: 'Message Content',
+    life: 3000,
+  })
+}
+function showError() {
+  toast.add({
+    severity: 'error',
+    summary: 'Error Message',
+    detail: 'Message Content',
+    life: 3000,
+  })
+}
+function showSecondary() {
+  toast.add({
+    severity: 'secondary',
+    summary: 'Secondary Message',
+    detail: 'Message Content',
+    life: 3000,
+  })
+}
+function showContrast() {
+  toast.add({
+    severity: 'contrast',
+    summary: 'Contrast Message',
+    detail: 'Message Content',
+    life: 3000,
+  })
 }
 </script>
 

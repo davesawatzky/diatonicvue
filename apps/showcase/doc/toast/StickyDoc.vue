@@ -1,14 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <Toast />
 <Button @click="showSticky" label="Sticky" />
 <Button label="Clear" severity="secondary" @click="clear()" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -32,7 +34,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -56,17 +58,17 @@ const clear = () => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    showSticky() {
-      this.$toast.add({ severity: 'info', summary: 'Sticky Message', detail: 'Message Content' })
-    },
-    clear() {
-      this.$toast.removeAllGroups()
-    },
-  },
+})
+
+function showSticky() {
+  toast.add({
+    severity: 'info',
+    summary: 'Sticky Message',
+    detail: 'Message Content',
+  })
+}
+function clear() {
+  toast.removeAllGroups()
 }
 </script>
 

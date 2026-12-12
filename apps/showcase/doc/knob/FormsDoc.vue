@@ -1,20 +1,23 @@
-<script>
+<script setup lang="ts">
 import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { z } from 'zod'
 
-export default {
-  data() {
-    return {
-      initialValues: {
-        knob: 15,
-      },
-      resolver: zodResolver(
-        z.object({
-          knob: z.number().gt(25, { message: 'Must be greater than 25.' }).lt(75, { message: 'Must be less than 75.' }),
-        }),
-      ),
-      code: {
-        basic: `
+const toast = useToast()
+
+const initialValues = ref({
+  knob: 15,
+})
+const resolver = ref(zodResolver(z.object({
+  knob: z.number().gt(25, {
+    message: 'Must be greater than 25.',
+  }).lt(75, {
+    message: 'Must be less than 75.',
+  }),
+})))
+const code = ref({
+  basic: `
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
     <div class="flex flex-col items-center gap-1">
         <Knob name="knob" />
@@ -23,7 +26,7 @@ export default {
     <Button type="submit" severity="secondary" label="Submit" />
 </Form>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
@@ -65,7 +68,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
@@ -103,16 +106,18 @@ const onFormSubmit = ({ valid }) => {
 };
 <\/script>
         `,
-      },
-    }
-  },
-  methods: {
-    onFormSubmit({ valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
-      }
-    },
-  },
+})
+
+function onFormSubmit({
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
 }
 </script>
 

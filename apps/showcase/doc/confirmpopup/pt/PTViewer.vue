@@ -1,50 +1,49 @@
-<script>
+<script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('ConfirmPopup'),
-          key: 'ConfirmPopup',
-        },
-      ],
-    }
+const confirm = useConfirm()
+const toast = useToast()
+
+const docs = ref([
+  {
+    data: getPTOptions('ConfirmPopup'),
+    key: 'ConfirmPopup',
   },
-  methods: {
-    confirm1(event) {
-      this.$confirm.require({
-        target: event.currentTarget,
-        message: 'Are you sure you want to proceed?',
-        icon: 'pi pi-exclamation-triangle',
-        rejectProps: {
-          label: 'Cancel',
-          severity: 'secondary',
-          outlined: true,
-        },
-        acceptProps: {
-          label: 'Save',
-        },
-        accept: () => {
-          this.$toast.add({
-            severity: 'info',
-            summary: 'Confirmed',
-            detail: 'You have accepted',
-            life: 3000,
-          })
-        },
-        reject: () => {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'Rejected',
-            detail: 'You have rejected',
-            life: 3000,
-          })
-        },
+])
+
+function confirm1(event) {
+  confirm.require({
+    target: event.currentTarget,
+    message: 'Are you sure you want to proceed?',
+    icon: 'pi pi-exclamation-triangle',
+    rejectProps: {
+      label: 'Cancel',
+      severity: 'secondary',
+      outlined: true,
+    },
+    acceptProps: {
+      label: 'Save',
+    },
+    accept: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Confirmed',
+        detail: 'You have accepted',
+        life: 3000,
       })
     },
-  },
+    reject: () => {
+      toast.add({
+        severity: 'error',
+        summary: 'Rejected',
+        detail: 'You have rejected',
+        life: 3000,
+      })
+    },
+  })
 }
 </script>
 

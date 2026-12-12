@@ -1,61 +1,65 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Add',
-          icon: 'pi pi-pencil',
-          command: () => {
-            this.$toast.add({
-              severity: 'info',
-              summary: 'Add',
-              detail: 'Data Added',
-              life: 3000,
-            })
-          },
-        },
-        {
-          label: 'Update',
-          icon: 'pi pi-refresh',
-          command: () => {
-            this.$toast.add({
-              severity: 'success',
-              summary: 'Update',
-              detail: 'Data Updated',
-              life: 3000,
-            })
-          },
-        },
-        {
-          label: 'Delete',
-          icon: 'pi pi-trash',
-          command: () => {
-            this.$toast.add({
-              severity: 'error',
-              summary: 'Delete',
-              detail: 'Data Deleted',
-              life: 3000,
-            })
-          },
-        },
-        {
-          label: 'Upload',
-          icon: 'pi pi-upload',
-          command: () => {
-            this.$router.push('/fileupload')
-          },
-        },
-        {
-          label: 'Website',
-          icon: 'pi pi-external-link',
-          command: () => {
-            window.location.href = 'https://vuejs.org/'
-          },
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const toast = useToast()
+const router = useRouter()
+
+const items = ref([
+  {
+    label: 'Add',
+    icon: 'pi pi-pencil',
+    command: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Add',
+        detail: 'Data Added',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Update',
+    icon: 'pi pi-refresh',
+    command: () => {
+      toast.add({
+        severity: 'success',
+        summary: 'Update',
+        detail: 'Data Updated',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Delete',
+    icon: 'pi pi-trash',
+    command: () => {
+      toast.add({
+        severity: 'error',
+        summary: 'Delete',
+        detail: 'Data Deleted',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Upload',
+    icon: 'pi pi-upload',
+    command: () => {
+      router.push('/fileupload')
+    },
+  },
+  {
+    label: 'Website',
+    icon: 'pi pi-external-link',
+    command: () => {
+      window.location.href = 'https://vuejs.org/'
+    },
+  },
+])
+const code = ref({
+  basic: `
 <SpeedDial :model="items" direction="up" :transitionDelay="80" :style="{ position: 'absolute' }" pt:menuitem="m-2">
     <template #button="{ toggleCallback }">
         <Button variant="outlined" class="border" @click="toggleCallback">
@@ -75,7 +79,7 @@ export default {
     </template>
 </SpeedDial>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex items-end justify-center" :style="{ position: 'relative', height: '400px' }">
@@ -148,7 +152,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex items-end justify-center" :style="{ position: 'relative', height: '400px' }">
@@ -222,10 +226,7 @@ const items = ref([
 ])
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

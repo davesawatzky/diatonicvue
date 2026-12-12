@@ -1,9 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const confirm = useConfirm()
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <ConfirmPopup group="templating">
     <template #message="slotProps">
         <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700 p-4 mb-4 pb-0">
@@ -14,7 +18,7 @@ export default {
 </ConfirmPopup>
 <Button @click="showTemplate($event)" label="Save"></Button>
 `,
-        options: `
+  options: `
 <template>
     <Toast />
     <ConfirmPopup group="templating">
@@ -60,7 +64,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <Toast />
     <ConfirmPopup group="templating">
@@ -108,44 +112,40 @@ const showTemplate = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    showTemplate(event) {
-      this.$confirm.require({
-        target: event.currentTarget,
-        group: 'templating',
-        message: 'Please confirm to proceed moving forward.',
-        icon: 'pi pi-exclamation-circle',
-        rejectProps: {
-          icon: 'pi pi-times',
-          label: 'Cancel',
-          outlined: true,
-        },
-        acceptProps: {
-          icon: 'pi pi-check',
-          label: 'Confirm',
-        },
-        accept: () => {
-          this.$toast.add({
-            severity: 'info',
-            summary: 'Confirmed',
-            detail: 'You have accepted',
-            life: 3000,
-          })
-        },
-        reject: () => {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'Rejected',
-            detail: 'You have rejected',
-            life: 3000,
-          })
-        },
+})
+
+function showTemplate(event) {
+  confirm.require({
+    target: event.currentTarget,
+    group: 'templating',
+    message: 'Please confirm to proceed moving forward.',
+    icon: 'pi pi-exclamation-circle',
+    rejectProps: {
+      icon: 'pi pi-times',
+      label: 'Cancel',
+      outlined: true,
+    },
+    acceptProps: {
+      icon: 'pi pi-check',
+      label: 'Confirm',
+    },
+    accept: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Confirmed',
+        detail: 'You have accepted',
+        life: 3000,
       })
     },
-  },
+    reject: () => {
+      toast.add({
+        severity: 'error',
+        summary: 'Rejected',
+        detail: 'You have rejected',
+        life: 3000,
+      })
+    },
+  })
 }
 </script>
 

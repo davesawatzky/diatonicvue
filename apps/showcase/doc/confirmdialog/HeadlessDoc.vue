@@ -1,9 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const confirm = useConfirm()
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <ConfirmDialog group="headless">
     <template #container="{ message, acceptCallback, rejectCallback }">
         <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded">
@@ -21,7 +25,7 @@ export default {
 </ConfirmDialog>
 <Button @click="requireConfirmation()" label="Save"></Button>
 `,
-        options: `
+  options: `
 <template>
     <ConfirmDialog group="headless">
         <template #container="{ message, acceptCallback, rejectCallback }">
@@ -64,7 +68,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <ConfirmDialog group="headless">
         <template #container="{ message, acceptCallback, rejectCallback }">
@@ -109,34 +113,30 @@ const requireConfirmation = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    requireConfirmation() {
-      this.$confirm.require({
-        group: 'headless',
-        header: 'Are you sure?',
-        message: 'Please confirm to proceed.',
-        accept: () => {
-          this.$toast.add({
-            severity: 'info',
-            summary: 'Confirmed',
-            detail: 'You have accepted',
-            life: 3000,
-          })
-        },
-        reject: () => {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'Rejected',
-            detail: 'You have rejected',
-            life: 3000,
-          })
-        },
+})
+
+function requireConfirmation() {
+  confirm.require({
+    group: 'headless',
+    header: 'Are you sure?',
+    message: 'Please confirm to proceed.',
+    accept: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Confirmed',
+        detail: 'You have accepted',
+        life: 3000,
       })
     },
-  },
+    reject: () => {
+      toast.add({
+        severity: 'error',
+        summary: 'Rejected',
+        detail: 'You have rejected',
+        life: 3000,
+      })
+    },
+  })
 }
 </script>
 

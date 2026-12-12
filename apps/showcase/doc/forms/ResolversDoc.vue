@@ -1,27 +1,28 @@
-<script>
+<script setup lang="ts">
 import { superStructResolver } from '@primevue/forms/resolvers/superstruct'
 import { valibotResolver } from '@primevue/forms/resolvers/valibot'
 import { yupResolver } from '@primevue/forms/resolvers/yup'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { useToast } from 'primevue/usetoast'
 import * as s from 'superstruct'
 import * as v from 'valibot'
+import { ref } from 'vue'
 import * as yup from 'yup'
 import { z } from 'zod'
 
-export default {
-  data() {
-    return {
-      initialValues: {
-        username: '',
-      },
-      selectedSchema: 'Zod',
-      resolver: zodResolver(
-        z.object({
-          username: z.string().min(1, { message: 'Username is required via Zod.' }),
-        }),
-      ),
-      code: {
-        basic: `
+const toast = useToast()
+
+const initialValues = ref({
+  username: '',
+})
+const selectedSchema = ref('Zod')
+const resolver = ref(zodResolver(z.object({
+  username: z.string().min(1, {
+    message: 'Username is required via Zod.',
+  }),
+})))
+const code = ref({
+  basic: `
 <Form v-slot="$form" :initialValues :resolver="resolver" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
     <div class="flex flex-col gap-1">
         <InputText name="username" type="text" placeholder="Username" fluid />
@@ -30,7 +31,7 @@ export default {
     <Button type="submit" severity="secondary" label="Submit" />
 </Form>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center gap-5">
         <Toast />
@@ -144,7 +145,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center gap-5">
         <Toast />
@@ -261,62 +262,60 @@ const onFormSubmit = ({ valid }) => {
 }
 <\/script>
 `,
-      },
+})
+
+function changeResolver(schema) {
+  if (schema === 'Zod') {
+    resolver.value = zodResolver(z.object({
+      username: z.string().min(1, {
+        message: 'Username is required via Zod.',
+      }),
+    }))
+  }
+  else if (schema === 'Yup') {
+    resolver.value = yupResolver(yup.object().shape({
+      username: yup.string().required('Username is required via Yup.'),
+    }))
+  }
+  else if (schema === 'Valibot') {
+    resolver.value = valibotResolver(v.object({
+      username: v.pipe(v.string(), v.minLength(1, 'Username is required via Valibot.')),
+    }))
+  }
+  else if (schema === 'SuperStruct') {
+    resolver.value = superStructResolver(s.object({
+      username: s.nonempty(s.string()),
+    }))
+  }
+  else if (schema === 'Custom') {
+    resolver.value = ({
+      values,
+    }) => {
+      const errors = {}
+      if (!values.username) {
+        errors.username = [
+          {
+            message: 'Username is required.',
+          },
+        ]
+      }
+      return {
+        values,
+        errors,
+      }
     }
-  },
-  methods: {
-    changeResolver(schema) {
-      if (schema === 'Zod') {
-        this.resolver = zodResolver(
-          z.object({
-            username: z.string().min(1, { message: 'Username is required via Zod.' }),
-          }),
-        )
-      }
-      else if (schema === 'Yup') {
-        this.resolver = yupResolver(
-          yup.object().shape({
-            username: yup.string().required('Username is required via Yup.'),
-          }),
-        )
-      }
-      else if (schema === 'Valibot') {
-        this.resolver = valibotResolver(
-          v.object({
-            username: v.pipe(v.string(), v.minLength(1, 'Username is required via Valibot.')),
-          }),
-        )
-      }
-      else if (schema === 'SuperStruct') {
-        this.resolver = superStructResolver(
-          s.object({
-            username: s.nonempty(s.string()),
-          }),
-        )
-      }
-      else if (schema === 'Custom') {
-        this.resolver = ({ values }) => {
-          const errors = {}
-
-          if (!values.username) {
-            errors.username = [
-              { message: 'Username is required.' },
-            ]
-          }
-
-          return {
-            values,
-            errors,
-          }
-        }
-      }
-    },
-    onFormSubmit({ valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
-      }
-    },
-  },
+  }
+}
+function onFormSubmit({
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
 }
 </script>
 

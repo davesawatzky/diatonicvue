@@ -1,9 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const confirm = useConfirm()
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <ConfirmPopup group="headless">
     <template #container="{ message, acceptCallback, rejectCallback }">
         <div class="rounded p-4">
@@ -17,7 +21,7 @@ export default {
 </ConfirmPopup>
 <Button @click="requireConfirmation($event)" label="Save"></Button>
 `,
-        options: `
+  options: `
 <template>
     <Toast />
     <ConfirmPopup group="headless">
@@ -56,7 +60,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <Toast />
     <ConfirmPopup group="headless">
@@ -97,34 +101,30 @@ const requireConfirmation = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    requireConfirmation(event) {
-      this.$confirm.require({
-        target: event.currentTarget,
-        group: 'headless',
-        message: 'Save your current process?',
-        accept: () => {
-          this.$toast.add({
-            severity: 'info',
-            summary: 'Confirmed',
-            detail: 'You have accepted',
-            life: 3000,
-          })
-        },
-        reject: () => {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'Rejected',
-            detail: 'You have rejected',
-            life: 3000,
-          })
-        },
+})
+
+function requireConfirmation(event) {
+  confirm.require({
+    target: event.currentTarget,
+    group: 'headless',
+    message: 'Save your current process?',
+    accept: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Confirmed',
+        detail: 'You have accepted',
+        life: 3000,
       })
     },
-  },
+    reject: () => {
+      toast.add({
+        severity: 'error',
+        summary: 'Rejected',
+        detail: 'You have rejected',
+        life: 3000,
+      })
+    },
+  })
 }
 </script>
 

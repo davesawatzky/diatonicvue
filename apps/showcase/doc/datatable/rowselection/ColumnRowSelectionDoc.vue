@@ -1,12 +1,13 @@
-<script>
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const toast = useToast()
+
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <Column field="code" header="Code"></Column>
     <Column field="name" header="Name"></Column>
@@ -19,7 +20,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -57,7 +58,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -91,7 +92,7 @@ const selectRow = (data) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -106,22 +107,18 @@ const selectRow = (data) => {
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    selectRow(data) {
-      this.$toast.add({
-        severity: 'info',
-        summary: data.name,
-        detail: `${data.inventoryStatus} | $${data.price}`,
-        life: 3000,
-      })
-    },
-  },
+})
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+function selectRow(data) {
+  toast.add({
+    severity: 'info',
+    summary: data.name,
+    detail: `${data.inventoryStatus} | $${data.price}`,
+    life: 3000,
+  })
 }
 </script>
 

@@ -1,34 +1,37 @@
-<script>
+<script setup lang="ts">
 import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { z } from 'zod'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('Form'),
-          key: 'Form',
-        },
-      ],
-      initialValues: {
-        username: '',
-      },
-      resolver: zodResolver(
-        z.object({
-          username: z.string().min(1, { message: 'Username is required.' }),
-        }),
-      ),
-    }
+const toast = useToast()
+
+const docs = ref([
+  {
+    data: getPTOptions('Form'),
+    key: 'Form',
   },
-  methods: {
-    onFormSubmit({ valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
-      }
-    },
-  },
+])
+const initialValues = ref({
+  username: '',
+})
+const resolver = ref(zodResolver(z.object({
+  username: z.string().min(1, {
+    message: 'Username is required.',
+  }),
+})))
+
+function onFormSubmit({
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
 }
 </script>
 

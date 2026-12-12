@@ -1,23 +1,21 @@
-<script>
-export default {
-  props: {
-    root: {
-      type: Boolean,
-      default: true,
-    },
-    menu: {
-      type: Object,
-      default: null,
-    },
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
+
+defineProps({
+  root: {
+    type: Boolean,
+    default: true,
   },
-  methods: {
-    isActiveRootmenuItem(menuitem) {
-      return (
-        menuitem.children
-        && !menuitem.children.some(item => item.to === `/${this.$router.currentRoute.value?.name?.replaceAll('-', '/')}` || (item.children && item.children.some(it => it.to === `/${this.$router.currentRoute.value.name}`)))
-      )
-    },
+  menu: {
+    type: Object,
+    default: null,
   },
+})
+
+const router = useRouter()
+
+function isActiveRootmenuItem(menuitem) {
+  return menuitem.children && !menuitem.children.some(item => item.to === `/${router.currentRoute.value?.name?.replaceAll('-', '/')}` || (item.children && item.children.some(it => it.to === `/${router.currentRoute.value.name}`)))
 }
 </script>
 

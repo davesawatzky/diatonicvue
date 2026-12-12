@@ -1,13 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      expandedRowGroups: null,
-      code: {
-        basic: `
+const customers = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="customers" rowGroupMode="rowspan" groupRowsBy="representative.name" sortMode="single" sortField="representative.name" :sortOrder="1" tableStyle="min-width: 50rem">
     <Column header="#" headerStyle="width:3rem">
         <template #body="slotProps">
@@ -39,7 +36,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="customers" rowGroupMode="rowspan" groupRowsBy="representative.name" sortMode="single" sortField="representative.name" :sortOrder="1" tableStyle="min-width: 50rem">
@@ -110,7 +107,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="customers" rowGroupMode="rowspan" groupRowsBy="representative.name" sortMode="single" sortField="representative.name" :sortOrder="1" tableStyle="min-width: 50rem">
@@ -176,7 +173,7 @@ const getSeverity = (status) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -196,61 +193,24 @@ const getSeverity = (status) => {
     balance: 70663
 },
 ...`,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then(data => (this.customers = data))
-    },
-    onRowGroupExpand(event) {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Row Group Expanded',
-        detail: `Value: ${event.data}`,
-        life: 3000,
-      })
-    },
-    onRowGroupCollapse(event) {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Row Group Collapsed',
-        detail: `Value: ${event.data}`,
-        life: 3000,
-      })
-    },
-    calculateCustomerTotal(name) {
-      let total = 0
+})
 
-      if (this.customers) {
-        for (const customer of this.customers) {
-          if (customer.representative.name === name) {
-            total++
-          }
-        }
-      }
-
-      return total
-    },
-    getSeverity(status) {
-      switch (status) {
-        case 'unqualified':
-          return 'danger'
-
-        case 'qualified':
-          return 'success'
-
-        case 'new':
-          return 'info'
-
-        case 'negotiation':
-          return 'warn'
-
-        case 'renewal':
-          return null
-      }
-    },
-  },
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then(data => customers.value = data)
+}
+function getSeverity(status) {
+  switch (status) {
+    case 'unqualified':
+      return 'danger'
+    case 'qualified':
+      return 'success'
+    case 'new':
+      return 'info'
+    case 'negotiation':
+      return 'warn'
+    case 'renewal':
+      return null
+  }
 }
 </script>
 

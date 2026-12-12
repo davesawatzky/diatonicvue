@@ -1,47 +1,49 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Update',
-          command: () => {
-            this.$toast.add({
-              severity: 'success',
-              summary: 'Updated',
-              detail: 'Data Updated',
-              life: 3000,
-            })
-          },
-        },
-        {
-          label: 'Delete',
-          command: () => {
-            this.$toast.add({
-              severity: 'warn',
-              summary: 'Delete',
-              detail: 'Data Deleted',
-              life: 3000,
-            })
-          },
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'Quit',
-          command: () => {
-            window.location.href = 'https://vuejs.org/'
-          },
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const items = ref([
+  {
+    label: 'Update',
+    command: () => {
+      toast.add({
+        severity: 'success',
+        summary: 'Updated',
+        detail: 'Data Updated',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Delete',
+    command: () => {
+      toast.add({
+        severity: 'warn',
+        summary: 'Delete',
+        detail: 'Data Deleted',
+        life: 3000,
+      })
+    },
+  },
+  {
+    separator: true,
+  },
+  {
+    label: 'Quit',
+    command: () => {
+      window.location.href = 'https://vuejs.org/'
+    },
+  },
+])
+const code = ref({
+  basic: `
 <SplitButton label="Save" :model="items" icon="pi pi-plus" size="small"></SplitButton>
 <SplitButton label="Save" :model="items" icon="pi pi-plus"></SplitButton>
 <SplitButton label="Save" :model="items" icon="pi pi-plus" size="large"></SplitButton>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex items-center justify-center flex-wrap gap-4">
         <Toast />
@@ -88,7 +90,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex items-center justify-center flex-wrap gap-4">
         <Toast />
@@ -131,20 +133,7 @@ const save = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    save() {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Data Saved',
-        life: 3000,
-      })
-    },
-  },
-}
+})
 </script>
 
 <template>

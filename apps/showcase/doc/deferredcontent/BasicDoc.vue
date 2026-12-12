@@ -1,14 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <DeferredContent @load="onImageLoad">
     <img src="/images/nature/nature4.jpg" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
 </DeferredContent>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast />
@@ -30,7 +32,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast />
@@ -50,19 +52,15 @@ const onImageLoad = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    onImageLoad() {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Image loaded',
-        life: 2000,
-      })
-    },
-  },
+})
+
+function onImageLoad() {
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Image loaded',
+    life: 2000,
+  })
 }
 </script>
 

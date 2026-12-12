@@ -1,48 +1,50 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'Update',
-          icon: 'pi pi-refresh',
-          command: () => {
-            this.$toast.add({
-              severity: 'success',
-              summary: 'Updated',
-              detail: 'Data Updated',
-              life: 3000,
-            })
-          },
-        },
-        {
-          label: 'Delete',
-          icon: 'pi pi-times',
-          command: () => {
-            this.$toast.add({
-              severity: 'warn',
-              summary: 'Delete',
-              detail: 'Data Deleted',
-              life: 3000,
-            })
-          },
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'Quit',
-          icon: 'pi pi-power-off',
-          command: () => {
-            window.location.href = 'https://vuejs.org/'
-          },
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const items = ref([
+  {
+    label: 'Update',
+    icon: 'pi pi-refresh',
+    command: () => {
+      toast.add({
+        severity: 'success',
+        summary: 'Updated',
+        detail: 'Data Updated',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Delete',
+    icon: 'pi pi-times',
+    command: () => {
+      toast.add({
+        severity: 'warn',
+        summary: 'Delete',
+        detail: 'Data Deleted',
+        life: 3000,
+      })
+    },
+  },
+  {
+    separator: true,
+  },
+  {
+    label: 'Quit',
+    icon: 'pi pi-power-off',
+    command: () => {
+      window.location.href = 'https://vuejs.org/'
+    },
+  },
+])
+const code = ref({
+  basic: `
 <SplitButton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" @click="save" :model="items" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -90,7 +92,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -134,19 +136,15 @@ const save = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    save() {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Data Saved',
-        life: 3000,
-      })
-    },
-  },
+})
+
+function save() {
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Data Saved',
+    life: 3000,
+  })
 }
 </script>
 

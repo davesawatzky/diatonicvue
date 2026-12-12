@@ -1,22 +1,27 @@
-<script>
+<script setup lang="ts">
 import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { z } from 'zod'
 
-export default {
-  data() {
-    return {
-      initialValues: {
-        username: '',
-        email: '',
-      },
-      resolver: zodResolver(
-        z.object({
-          username: z.string().min(1, { message: 'Username is required.' }),
-          email: z.string().min(1, { message: 'Email is required.' }).email({ message: 'Invalid email address.' }),
-        }),
-      ),
-      code: {
-        basic: `
+const toast = useToast()
+
+const initialValues = ref({
+  username: '',
+  email: '',
+})
+const resolver = ref(zodResolver(z.object({
+  username: z.string().min(1, {
+    message: 'Username is required.',
+  }),
+  email: z.string().min(1, {
+    message: 'Email is required.',
+  }).email({
+    message: 'Invalid email address.',
+  }),
+})))
+const code = ref({
+  basic: `
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex justify-center flex-col gap-4">
     <div class="flex flex-col gap-1">
         <InputText name="username" type="text" placeholder="Username" />
@@ -29,7 +34,7 @@ export default {
     <Button type="submit" severity="secondary" label="Submit" />
 </Form>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -76,7 +81,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -119,16 +124,18 @@ const onFormSubmit = ({ valid }) => {
 };
 <\/script>
         `,
-      },
-    }
-  },
-  methods: {
-    onFormSubmit({ valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
-      }
-    },
-  },
+})
+
+function onFormSubmit({
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
 }
 </script>
 

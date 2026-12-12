@@ -1,20 +1,23 @@
-<script>
+<script setup lang="ts">
 import { zodResolver } from '@primevue/forms/resolvers/zod'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { z } from 'zod'
 
-export default {
-  data() {
-    return {
-      initialValues: {
-        slider: 0,
-      },
-      resolver: zodResolver(
-        z.object({
-          slider: z.number().gt(25, { message: 'Must be greater than 25.' }).lt(75, { message: 'Must be less than 75.' }),
-        }),
-      ),
-      code: {
-        basic: `
+const toast = useToast()
+
+const initialValues = ref({
+  slider: 0,
+})
+const resolver = ref(zodResolver(z.object({
+  slider: z.number().gt(25, {
+    message: 'Must be greater than 25.',
+  }).lt(75, {
+    message: 'Must be less than 75.',
+  }),
+})))
+const code = ref({
+  basic: `
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
     <div class="flex flex-col gap-4">
         <Slider name="slider" />
@@ -23,7 +26,7 @@ export default {
     <Button type="submit" severity="secondary" label="Submit" />
 </Form>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -64,7 +67,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -100,16 +103,18 @@ const onFormSubmit = ({ valid }) => {
 };
 <\/script>
         `,
-      },
-    }
-  },
-  methods: {
-    onFormSubmit({ valid }) {
-      if (valid) {
-        this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 })
-      }
-    },
-  },
+})
+
+function onFormSubmit({
+  valid,
+}) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
 }
 </script>
 

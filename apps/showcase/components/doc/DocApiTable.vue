@@ -1,111 +1,105 @@
-<script>
-export default {
-  props: {
-    id: {
-      type: String,
-    },
-    label: {
-      type: String,
-    },
-    data: {
-      type: Array,
-      default: () => [],
-    },
-    description: {
-      type: String,
-    },
-    relatedProp: {
-      type: String,
-    },
-    level: {
-      type: Number,
-      default: 1,
-    },
-    badge: null,
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
+const props = defineProps({
+  id: {
+    type: String,
   },
-  computed: {
-    componentLevel() {
-      if (this.label === 'Interfaces' || this.label === 'Events') {
-        return 2
-      }
-      else if (this.level === 3) {
-        return 3
-      }
-
-      return this.data[0].data ? 1 : 2
-    },
+  label: {
+    type: String,
   },
-  methods: {
-    getType(value) {
-      if (this.label === 'Slots') {
-        return value?.split('|')
-      }
-
-      return value?.split('|').map((item) => {
-        return item.replace(/(\|\|<).*$/gm, '').trim()
-      })
-    },
-    isLinkType(value) {
-      if (this.label === 'Slots' || value.includes('SharedPassThroughOption') || value.includes('PassThrough<'))
-        return false
-      const validValues = ['confirmationoptions', 'toastmessageoptions']
-
-      return value.toLowerCase().includes(this.id.split('.')[1]) || validValues.includes(value.toLowerCase())
-    },
-    setLinkPath(value, type) {
-      const currentRoute = this.$router.currentRoute.value.name
-      let componentName = this.id.split('.')[1]
-
-      const validValues = ['menuitem', 'confirmationoptions']
-      const definationType = type || (value.includes('Type')
-        ? 'types'
-        : value.includes('Event')
-          ? 'events'
-          : validValues.includes(value.toLowerCase())
-            ? 'options'
-            : 'interfaces')
-
-      if (componentName.includes('toast')) {
-        componentName = 'toast'
-      }
-
-      return definationType === 'options'
-        ? `/${currentRoute}/#api.${definationType}.${value}`
-        : `/${currentRoute}/#api.${componentName}.${definationType}.${value}`
-    },
-    relatedPropValue(value) {
-      return this.findRelatedProps(value).secondPart
-    },
-    setRelatedPropPath(value) {
-      let { firstPart, secondPart } = this.findRelatedProps(value)
-
-      const docName = this.$route.name
-
-      firstPart = firstPart.toLowerCase().replace(docName, '')
-
-      return this.setLinkPath(secondPart, firstPart)
-    },
-    findRelatedProps(value) {
-      let firstPart = ''
-      let secondPart = ''
-
-      if (value.includes('.')) {
-        const parts = value.split('.')
-
-        firstPart = parts[0].trim()
-        secondPart = parts[1].trim()
-      }
-      else if (value.includes('[')) {
-        const start = value.indexOf('[\'') + 2
-        const end = value.indexOf('\']')
-
-        firstPart = value.slice(0, start - 2).trim()
-        secondPart = value.slice(start, end).trim()
-      }
-
-      return { firstPart, secondPart }
-    },
+  data: {
+    type: Array,
+    default: () => [],
   },
+  description: {
+    type: String,
+  },
+  relatedProp: {
+    type: String,
+  },
+  level: {
+    type: Number,
+    default: 1,
+  },
+  badge: null,
+})
+const router = useRouter()
+const route = useRoute()
+
+const componentLevel = computed(() => {
+  if (props.label === 'Interfaces' || props.label === 'Events') {
+    return 2
+  }
+  else if (props.level === 3) {
+    return 3
+  }
+  return props.data[0].data ? 1 : 2
+})
+
+function getType(value) {
+  if (props.label === 'Slots') {
+    return value?.split('|')
+  }
+  return value?.split('|').map((item) => {
+    return item.replace(/(\|\|<).*$/gm, '').trim()
+  })
+}
+function isLinkType(value) {
+  if (props.label === 'Slots' || value.includes('SharedPassThroughOption') || value.includes('PassThrough<'))
+    return false
+  const validValues = ['confirmationoptions', 'toastmessageoptions']
+  return value.toLowerCase().includes(props.id.split('.')[1]) || validValues.includes(value.toLowerCase())
+}
+function setLinkPath(value, type) {
+  const currentRoute = router.currentRoute.value.name
+  let componentName = props.id.split('.')[1]
+  const validValues = ['menuitem', 'confirmationoptions']
+  const definationType = type || (value.includes('Type')
+    ? 'types'
+    : value.includes('Event')
+      ? 'events'
+      : validValues.includes(value.toLowerCase())
+        ? 'options'
+        : 'interfaces')
+  if (componentName.includes('toast')) {
+    componentName = 'toast'
+  }
+  return definationType === 'options'
+    ? `/${currentRoute}/#api.${definationType}.${value}`
+    : `/${currentRoute}/#api.${componentName}.${definationType}.${value}`
+}
+function relatedPropValue(value) {
+  return findRelatedProps(value).secondPart
+}
+function setRelatedPropPath(value) {
+  let {
+    firstPart,
+    secondPart,
+  } = findRelatedProps(value)
+  const docName = route.name
+  firstPart = firstPart.toLowerCase().replace(docName, '')
+  return setLinkPath(secondPart, firstPart)
+}
+function findRelatedProps(value) {
+  let firstPart = ''
+  let secondPart = ''
+  if (value.includes('.')) {
+    const parts = value.split('.')
+    firstPart = parts[0].trim()
+    secondPart = parts[1].trim()
+  }
+  else if (value.includes('[')) {
+    const start = value.indexOf('[\'') + 2
+    const end = value.indexOf('\']')
+    firstPart = value.slice(0, start - 2).trim()
+    secondPart = value.slice(start, end).trim()
+  }
+  return {
+    firstPart,
+    secondPart,
+  }
 }
 </script>
 

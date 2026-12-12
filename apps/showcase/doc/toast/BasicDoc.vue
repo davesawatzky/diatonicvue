@@ -1,13 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <Toast />
 <Button label="Show" @click="show()" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -25,7 +27,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast />
@@ -42,19 +44,15 @@ const show = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    show() {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Info',
-        detail: 'Message Content',
-        life: 3000,
-      })
-    },
-  },
+})
+
+function show() {
+  toast.add({
+    severity: 'info',
+    summary: 'Info',
+    detail: 'Message Content',
+    life: 3000,
+  })
 }
 </script>
 

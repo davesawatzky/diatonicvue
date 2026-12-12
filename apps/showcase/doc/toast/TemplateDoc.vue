@@ -1,10 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const visible = ref(false)
+const code = ref({
+  basic: `
 <Toast position="bottom-center" group="bc" @close="onClose">
     <template #message="slotProps">
         <div class="flex flex-col items-start flex-auto">
@@ -19,7 +21,7 @@ export default {
 </Toast>
 <Button @click="showTemplate" label="View" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Toast position="bottom-center" group="bc" @close="onClose">
@@ -63,7 +65,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Toast position="bottom-center" group="bc" @close="onClose">
@@ -105,24 +107,24 @@ const onClose = () => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    showTemplate() {
-      if (!this.visible) {
-        this.$toast.add({ severity: 'success', summary: 'Can you send me the report?', group: 'bc' })
-        this.visible = true
-      }
-    },
-    onReply() {
-      this.$toast.removeGroup('bc')
-      this.visible = false
-    },
-    onClose() {
-      this.visible = false
-    },
-  },
+})
+
+function showTemplate() {
+  if (!visible.value) {
+    toast.add({
+      severity: 'success',
+      summary: 'Can you send me the report?',
+      group: 'bc',
+    })
+    visible.value = true
+  }
+}
+function onReply() {
+  toast.removeGroup('bc')
+  visible.value = false
+}
+function onClose() {
+  visible.value = false
 }
 </script>
 

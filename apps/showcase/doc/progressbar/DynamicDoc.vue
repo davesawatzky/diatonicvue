@@ -1,14 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 0,
-      interval: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+const toast = useToast()
+
+const value = ref(0)
+const interval = ref(null)
+const code = ref({
+  basic: `
 <ProgressBar :value="value"></ProgressBar>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast></Toast>
@@ -51,7 +53,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast></Toast>
@@ -90,40 +92,35 @@ const endProgress = () => {
 };
 <\/script>
 `,
-      },
+})
+
+function startProgress() {
+  interval.value = setInterval(() => {
+    let newValue = value.value + Math.floor(Math.random() * 10) + 1
+    if (newValue >= 100) {
+      newValue = 100
+      toast.add({
+        severity: 'info',
+        summary: 'Success',
+        detail: 'Process Completed',
+        life: 1000,
+      })
+      endProgress()
     }
-  },
-  mounted() {
-    this.startProgress()
-  },
-  beforeUnmount() {
-    this.endProgress()
-  },
-  methods: {
-    startProgress() {
-      this.interval = setInterval(() => {
-        let newValue = this.value + Math.floor(Math.random() * 10) + 1
-
-        if (newValue >= 100) {
-          newValue = 100
-          this.$toast.add({
-            severity: 'info',
-            summary: 'Success',
-            detail: 'Process Completed',
-            life: 1000,
-          })
-          this.endProgress()
-        }
-
-        this.value = newValue
-      }, 2000)
-    },
-    endProgress() {
-      clearInterval(this.interval)
-      this.interval = null
-    },
-  },
+    value.value = newValue
+  }, 2000)
 }
+function endProgress() {
+  clearInterval(interval.value)
+  interval.value = null
+}
+
+onMounted(() => {
+  startProgress()
+})
+onBeforeUnmount(() => {
+  endProgress()
+})
 </script>
 
 <template>

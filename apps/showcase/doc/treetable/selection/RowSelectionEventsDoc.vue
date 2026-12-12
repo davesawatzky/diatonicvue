@@ -1,20 +1,21 @@
-<script>
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedKey: null,
-      code: {
-        basic: `
+const toast = useToast()
+
+const nodes = ref(null)
+const selectedKey = ref(null)
+const code = ref({
+  basic: `
 <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect" :metaKeySelection="false" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander style="width: 34%"></Column>
     <Column field="size" header="Size" style="width: 33%"></Column>
     <Column field="type" header="Type" style="width: 33%"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect" :metaKeySelection="false" tableStyle="min-width: 50rem">
@@ -50,7 +51,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect" :metaKeySelection="false" tableStyle="min-width: 50rem">
@@ -82,7 +83,7 @@ const onNodeUnselect = (node) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -110,30 +111,26 @@ const onNodeUnselect = (node) => {
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-    onNodeSelect(node) {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Node Selected',
-        detail: node.data.name,
-        life: 3000,
-      })
-    },
-    onNodeUnselect(node) {
-      this.$toast.add({
-        severity: 'warn',
-        summary: 'Node Unselected',
-        detail: node.data.name,
-        life: 3000,
-      })
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
+}
+function onNodeSelect(node) {
+  toast.add({
+    severity: 'success',
+    summary: 'Node Selected',
+    detail: node.data.name,
+    life: 3000,
+  })
+}
+function onNodeUnselect(node) {
+  toast.add({
+    severity: 'warn',
+    summary: 'Node Unselected',
+    detail: node.data.name,
+    life: 3000,
+  })
 }
 </script>
 

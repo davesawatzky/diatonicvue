@@ -1,9 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const confirm = useConfirm()
+const toast = useToast()
+
+const code = ref({
+  basic: `
 <ConfirmDialog group="positioned"></ConfirmDialog>
 <div class="flex flex-wrap justify-center gap-2 mb-4">
     <Button @click="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
@@ -20,7 +24,7 @@ export default {
     <Button @click="confirmPosition('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <Toast />
     <ConfirmDialog group="positioned"></ConfirmDialog>
@@ -74,7 +78,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <Toast />
     <ConfirmDialog group="positioned"></ConfirmDialog>
@@ -129,45 +133,41 @@ const confirmPosition = (position) => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    confirmPosition(position) {
-      this.$confirm.require({
-        group: 'positioned',
-        message: 'Are you sure you want to proceed?',
-        header: 'Confirmation',
-        icon: 'pi pi-info-circle',
-        position,
-        rejectProps: {
-          label: 'Cancel',
-          severity: 'secondary',
-          text: true,
-        },
-        acceptProps: {
-          label: 'Save',
-          text: true,
-        },
-        accept: () => {
-          this.$toast.add({
-            severity: 'info',
-            summary: 'Confirmed',
-            detail: 'Request submitted',
-            life: 3000,
-          })
-        },
-        reject: () => {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'Rejected',
-            detail: 'Process incomplete',
-            life: 3000,
-          })
-        },
+})
+
+function confirmPosition(position) {
+  confirm.require({
+    group: 'positioned',
+    message: 'Are you sure you want to proceed?',
+    header: 'Confirmation',
+    icon: 'pi pi-info-circle',
+    position,
+    rejectProps: {
+      label: 'Cancel',
+      severity: 'secondary',
+      text: true,
+    },
+    acceptProps: {
+      label: 'Save',
+      text: true,
+    },
+    accept: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Confirmed',
+        detail: 'Request submitted',
+        life: 3000,
       })
     },
-  },
+    reject: () => {
+      toast.add({
+        severity: 'error',
+        summary: 'Rejected',
+        detail: 'Process incomplete',
+        life: 3000,
+      })
+    },
+  })
 }
 </script>
 

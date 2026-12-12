@@ -1,206 +1,211 @@
-<script>
+<script setup lang="ts">
 import TerminalService from 'primevue/terminalservice'
+import { useToast } from 'primevue/usetoast'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      displayFinder: false,
-      displayTerminal: false,
-      displayPhotos: false,
-      images: null,
-      nodes: null,
-      items: [
-        {
-          label: 'Finder',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/finder.svg',
-          command: () => {
-            this.displayFinder = true
+const toast = useToast()
+
+const displayFinder = ref(false)
+const displayTerminal = ref(false)
+const displayPhotos = ref(false)
+const images = ref(null)
+const nodes = ref(null)
+const items = ref([
+  {
+    label: 'Finder',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/finder.svg',
+    command: () => {
+      displayFinder.value = true
+    },
+  },
+  {
+    label: 'Terminal',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/terminal.svg',
+    command: () => {
+      displayTerminal.value = true
+    },
+  },
+  {
+    label: 'App Store',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/appstore.svg',
+    url: 'https://www.apple.com/app-store/',
+  },
+  {
+    label: 'Safari',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/safari.svg',
+    command: () => {
+      toast.add({
+        severity: 'warn',
+        summary: 'Safari has stopped working',
+        group: 'tc',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Photos',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/photos.svg',
+    command: () => {
+      displayPhotos.value = true
+    },
+  },
+  {
+    label: 'GitHub',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
+    url: 'https://github.com/primefaces/primevue',
+  },
+  {
+    label: 'Trash',
+    icon: 'https://primefaces.org/cdn/primevue/images/dock/trash.png',
+    command: () => {
+      toast.add({
+        severity: 'info',
+        summary: 'Trash is empty',
+        life: 3000,
+      })
+    },
+  },
+])
+const menubarItems = ref([
+  {
+    label: 'Finder',
+    class: 'menubar-root',
+  },
+  {
+    label: 'File',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-plus',
+        items: [
+          {
+            label: 'Bookmark',
+            icon: 'pi pi-fw pi-bookmark',
           },
-        },
-        {
-          label: 'Terminal',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/terminal.svg',
-          command: () => {
-            this.displayTerminal = true
+          {
+            label: 'Video',
+            icon: 'pi pi-fw pi-video',
           },
-        },
-        {
-          label: 'App Store',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/appstore.svg',
-          url: 'https://www.apple.com/app-store/',
-        },
-        {
-          label: 'Safari',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/safari.svg',
-          command: () => {
-            this.$toast.add({
-              severity: 'warn',
-              summary: 'Safari has stopped working',
-              group: 'tc',
-              life: 3000,
-            })
+        ],
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-trash',
+      },
+      {
+        separator: true,
+      },
+      {
+        label: 'Export',
+        icon: 'pi pi-fw pi-external-link',
+      },
+    ],
+  },
+  {
+    label: 'Edit',
+    items: [
+      {
+        label: 'Left',
+        icon: 'pi pi-fw pi-align-left',
+      },
+      {
+        label: 'Right',
+        icon: 'pi pi-fw pi-align-right',
+      },
+      {
+        label: 'Center',
+        icon: 'pi pi-fw pi-align-center',
+      },
+      {
+        label: 'Justify',
+        icon: 'pi pi-fw pi-align-justify',
+      },
+    ],
+  },
+  {
+    label: 'Users',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-user-plus',
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-user-minus',
+      },
+      {
+        label: 'Search',
+        icon: 'pi pi-fw pi-users',
+        items: [
+          {
+            label: 'Filter',
+            icon: 'pi pi-fw pi-filter',
+            items: [
+              {
+                label: 'Print',
+                icon: 'pi pi-fw pi-print',
+              },
+            ],
           },
-        },
-        {
-          label: 'Photos',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/photos.svg',
-          command: () => {
-            this.displayPhotos = true
+          {
+            icon: 'pi pi-fw pi-bars',
+            label: 'List',
           },
-        },
-        {
-          label: 'GitHub',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-          url: 'https://github.com/primefaces/primevue',
-        },
-        {
-          label: 'Trash',
-          icon: 'https://primefaces.org/cdn/primevue/images/dock/trash.png',
-          command: () => {
-            this.$toast.add({ severity: 'info', summary: 'Trash is empty', life: 3000 })
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Events',
+    items: [
+      {
+        label: 'Edit',
+        icon: 'pi pi-fw pi-pencil',
+        items: [
+          {
+            label: 'Save',
+            icon: 'pi pi-fw pi-calendar-plus',
           },
-        },
-      ],
-      menubarItems: [
-        {
-          label: 'Finder',
-          class: 'menubar-root',
-        },
-        {
-          label: 'File',
-          items: [
-            {
-              label: 'New',
-              icon: 'pi pi-fw pi-plus',
-              items: [
-                {
-                  label: 'Bookmark',
-                  icon: 'pi pi-fw pi-bookmark',
-                },
-                {
-                  label: 'Video',
-                  icon: 'pi pi-fw pi-video',
-                },
-              ],
-            },
-            {
-              label: 'Delete',
-              icon: 'pi pi-fw pi-trash',
-            },
-            {
-              separator: true,
-            },
-            {
-              label: 'Export',
-              icon: 'pi pi-fw pi-external-link',
-            },
-          ],
-        },
-        {
-          label: 'Edit',
-          items: [
-            {
-              label: 'Left',
-              icon: 'pi pi-fw pi-align-left',
-            },
-            {
-              label: 'Right',
-              icon: 'pi pi-fw pi-align-right',
-            },
-            {
-              label: 'Center',
-              icon: 'pi pi-fw pi-align-center',
-            },
-            {
-              label: 'Justify',
-              icon: 'pi pi-fw pi-align-justify',
-            },
-          ],
-        },
-        {
-          label: 'Users',
-          items: [
-            {
-              label: 'New',
-              icon: 'pi pi-fw pi-user-plus',
-            },
-            {
-              label: 'Delete',
-              icon: 'pi pi-fw pi-user-minus',
-            },
-            {
-              label: 'Search',
-              icon: 'pi pi-fw pi-users',
-              items: [
-                {
-                  label: 'Filter',
-                  icon: 'pi pi-fw pi-filter',
-                  items: [
-                    {
-                      label: 'Print',
-                      icon: 'pi pi-fw pi-print',
-                    },
-                  ],
-                },
-                {
-                  icon: 'pi pi-fw pi-bars',
-                  label: 'List',
-                },
-              ],
-            },
-          ],
-        },
-        {
-          label: 'Events',
-          items: [
-            {
-              label: 'Edit',
-              icon: 'pi pi-fw pi-pencil',
-              items: [
-                {
-                  label: 'Save',
-                  icon: 'pi pi-fw pi-calendar-plus',
-                },
-                {
-                  label: 'Delete',
-                  icon: 'pi pi-fw pi-calendar-minus',
-                },
-              ],
-            },
-            {
-              label: 'Archive',
-              icon: 'pi pi-fw pi-calendar-times',
-              items: [
-                {
-                  label: 'Remove',
-                  icon: 'pi pi-fw pi-calendar-minus',
-                },
-              ],
-            },
-          ],
-        },
-        {
-          label: 'Quit',
-        },
-      ],
-      responsiveOptions: [
-        {
-          breakpoint: '1024px',
-          numVisible: 3,
-        },
-        {
-          breakpoint: '768px',
-          numVisible: 2,
-        },
-        {
-          breakpoint: '560px',
-          numVisible: 1,
-        },
-      ],
-      code: {
-        basic: `
+          {
+            label: 'Delete',
+            icon: 'pi pi-fw pi-calendar-minus',
+          },
+        ],
+      },
+      {
+        label: 'Archive',
+        icon: 'pi pi-fw pi-calendar-times',
+        items: [
+          {
+            label: 'Remove',
+            icon: 'pi pi-fw pi-calendar-minus',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Quit',
+  },
+])
+const responsiveOptions = ref([
+  {
+    breakpoint: '1024px',
+    numVisible: 3,
+  },
+  {
+    breakpoint: '768px',
+    numVisible: 2,
+  },
+  {
+    breakpoint: '560px',
+    numVisible: 1,
+  },
+])
+const code = ref({
+  basic: `
 <Dock :model="items">
     <template #item="{ item }">
         <a v-tooltip.top="item.label" href="#" class="p-dock-item-link" @click="onDockItemClick($event, item)">
@@ -209,7 +214,7 @@ export default {
     </template>
 </Dock>
 `,
-        options: `
+  options: `
 <template>
     <div class="card dock-demo">
         <Toast position="top-center" group="tc" />
@@ -511,7 +516,7 @@ export default {
 }
 </style>
 `,
-        composition: `
+  composition: `
 <template>
     <div>
         <div class="card dock-demo">
@@ -819,53 +824,44 @@ const commandHandler = (text) => {
 }
 </style>
 `,
-      },
-    }
-  },
-  mounted() {
-    PhotoService.getImages().then(data => (this.images = data))
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-    TerminalService.on('command', this.commandHandler)
-  },
-  beforeUnmount() {
-    TerminalService.off('command', this.commandHandler)
-  },
-  methods: {
-    onDockItemClick(event, item) {
-      if (item.command) {
-        item.command()
-      }
+})
 
-      event.preventDefault()
-    },
-    commandHandler(text) {
-      let response
-      const argsIndex = text.indexOf(' ')
-      const command = argsIndex !== -1
-        ? text.substring(0, argsIndex)
-        : text
-
-      switch (command) {
-        case 'date':
-          response = `Today is ${new Date().toDateString()}`
-          break
-
-        case 'greet':
-          response = `Hola ${text.substring(argsIndex + 1)}`
-          break
-
-        case 'random':
-          response = Math.floor(Math.random() * 100)
-          break
-
-        default:
-          response = `Unknown command: ${command}`
-      }
-
-      TerminalService.emit('response', response)
-    },
-  },
+function onDockItemClick(event, item) {
+  if (item.command) {
+    item.command()
+  }
+  event.preventDefault()
 }
+function commandHandler(text) {
+  let response
+  const argsIndex = text.indexOf(' ')
+  const command = argsIndex !== -1
+    ? text.substring(0, argsIndex)
+    : text
+  switch (command) {
+    case 'date':
+      response = `Today is ${new Date().toDateString()}`
+      break
+    case 'greet':
+      response = `Hola ${text.substring(argsIndex + 1)}`
+      break
+    case 'random':
+      response = Math.floor(Math.random() * 100)
+      break
+    default:
+      response = `Unknown command: ${command}`
+  }
+  TerminalService.emit('response', response)
+}
+
+onMounted(() => {
+  PhotoService.getImages().then(data => images.value = data)
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+  TerminalService.on('command', commandHandler)
+})
+onBeforeUnmount(() => {
+  TerminalService.off('command', commandHandler)
+})
 </script>
 
 <template>

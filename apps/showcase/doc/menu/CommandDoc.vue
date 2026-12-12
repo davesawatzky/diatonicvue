@@ -1,39 +1,41 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        {
-          label: 'New',
-          icon: 'pi pi-plus',
-          command: () => {
-            this.$toast.add({
-              severity: 'success',
-              summary: 'Success',
-              detail: 'File created',
-              life: 3000,
-            })
-          },
-        },
-        {
-          label: 'Search',
-          icon: 'pi pi-search',
-          command: () => {
-            this.$toast.add({
-              severity: 'warn',
-              summary: 'Search Completed',
-              detail: 'No results found',
-              life: 3000,
-            })
-          },
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const items = ref([
+  {
+    label: 'New',
+    icon: 'pi pi-plus',
+    command: () => {
+      toast.add({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'File created',
+        life: 3000,
+      })
+    },
+  },
+  {
+    label: 'Search',
+    icon: 'pi pi-search',
+    command: () => {
+      toast.add({
+        severity: 'warn',
+        summary: 'Search Completed',
+        detail: 'No results found',
+        life: 3000,
+      })
+    },
+  },
+])
+const code = ref({
+  basic: `
 <Menu :model="items" />
 <Toast />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" />
@@ -66,7 +68,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Menu :model="items" />
@@ -98,10 +100,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,13 +1,14 @@
-<script>
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      expandedRowGroups: null,
-      code: {
-        basic: `
+const toast = useToast()
+
+const customers = ref(null)
+const expandedRowGroups = ref(null)
+const code = ref({
+  basic: `
 <DataTable v-model:expandedRowGroups="expandedRowGroups" :value="customers" tableStyle="min-width: 50rem"
         expandableRowGroups rowGroupMode="subheader" groupRowsBy="representative.name" @rowgroup-expand="onRowGroupExpand" @rowgroup-collapse="onRowGroupCollapse"
         sortMode="single" sortField="representative.name" :sortOrder="1">
@@ -37,7 +38,7 @@ export default {
     </template>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable v-model:expandedRowGroups="expandedRowGroups" :value="customers" tableStyle="min-width: 50rem"
@@ -127,7 +128,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable v-model:expandedRowGroups="expandedRowGroups" :value="customers" tableStyle="min-width: 50rem"
@@ -213,7 +214,7 @@ const getSeverity = (status) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -233,61 +234,51 @@ const getSeverity = (status) => {
     balance: 70663
 },
 ...`,
-      },
+})
+
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then(data => customers.value = data)
+}
+function onRowGroupExpand(event) {
+  toast.add({
+    severity: 'info',
+    summary: 'Row Group Expanded',
+    detail: `Value: ${event.data}`,
+    life: 3000,
+  })
+}
+function onRowGroupCollapse(event) {
+  toast.add({
+    severity: 'success',
+    summary: 'Row Group Collapsed',
+    detail: `Value: ${event.data}`,
+    life: 3000,
+  })
+}
+function calculateCustomerTotal(name) {
+  let total = 0
+  if (customers.value) {
+    for (const customer of customers.value) {
+      if (customer.representative.name === name) {
+        total++
+      }
     }
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then(data => (this.customers = data))
-    },
-    onRowGroupExpand(event) {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Row Group Expanded',
-        detail: `Value: ${event.data}`,
-        life: 3000,
-      })
-    },
-    onRowGroupCollapse(event) {
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Row Group Collapsed',
-        detail: `Value: ${event.data}`,
-        life: 3000,
-      })
-    },
-    calculateCustomerTotal(name) {
-      let total = 0
-
-      if (this.customers) {
-        for (const customer of this.customers) {
-          if (customer.representative.name === name) {
-            total++
-          }
-        }
-      }
-
-      return total
-    },
-    getSeverity(status) {
-      switch (status) {
-        case 'unqualified':
-          return 'danger'
-
-        case 'qualified':
-          return 'success'
-
-        case 'new':
-          return 'info'
-
-        case 'negotiation':
-          return 'warn'
-
-        case 'renewal':
-          return null
-      }
-    },
-  },
+  }
+  return total
+}
+function getSeverity(status) {
+  switch (status) {
+    case 'unqualified':
+      return 'danger'
+    case 'qualified':
+      return 'success'
+    case 'new':
+      return 'info'
+    case 'negotiation':
+      return 'warn'
+    case 'renewal':
+      return null
+  }
 }
 </script>
 
