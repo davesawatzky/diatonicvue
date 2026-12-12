@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visible = ref(false)
+const code = ref({
+  basic: `
 <Button label="Show" @click="showMessage" :disabled="visible" class="mb-4" />
 <Message v-if="visible" severity="success" :life="3000">Auto Disappear Message</Message>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center justify-center">
         <Button label="Show" @click="showMessage" :disabled="visible" class="mb-4" />
@@ -35,7 +34,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center justify-center">
         <Button label="Show" @click="showMessage" :disabled="visible" class="mb-4" />
@@ -57,18 +56,13 @@ const showMessage = () => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    showMessage() {
-      this.visible = true
+})
 
-      setTimeout(() => {
-        this.visible = false
-      }, 3500)
-    },
-  },
+function showMessage() {
+  visible.value = true
+  setTimeout(() => {
+    visible.value = false
+  }, 3500)
 }
 </script>
 

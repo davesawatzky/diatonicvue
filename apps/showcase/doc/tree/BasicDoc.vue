@@ -1,15 +1,13 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      code: {
-        basic: `
+const nodes = ref(null)
+const code = ref({
+  basic: `
 <Tree :value="nodes" class="w-full md:w-[30rem]"></Tree>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Tree :value="nodes" class="w-full md:w-[30rem]"></Tree>
@@ -31,7 +29,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Tree :value="nodes" class="w-full md:w-[30rem]"></Tree>
@@ -49,7 +47,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -76,13 +74,11 @@ onMounted(() => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-}
+})
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

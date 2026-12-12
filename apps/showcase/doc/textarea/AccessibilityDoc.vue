@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="address1">Address 1</label>
 <Textarea id="address1" />
 
@@ -12,10 +11,7 @@ export default {
 
 <Textarea aria-label="Address Details"/>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

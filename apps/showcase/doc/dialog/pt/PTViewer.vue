@@ -1,19 +1,14 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      visible: true,
-      docs: [
-        {
-          data: getPTOptions('Dialog'),
-          key: 'Dialog',
-        },
-      ],
-    }
+const visible = ref(true)
+const docs = ref([
+  {
+    data: getPTOptions('Dialog'),
+    key: 'Dialog',
   },
-}
+])
 </script>
 
 <template>

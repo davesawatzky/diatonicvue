@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="firstname">Firstname</label>
 <InputText id="firstname" />
 
@@ -12,10 +11,7 @@ export default {
 
 <InputText aria-label="Age"/>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

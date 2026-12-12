@@ -1,71 +1,70 @@
-<script>
-export default {
-  data() {
-    return {
-      nodes: [
-        {
-          key: '0',
-          label: 'Introduction',
-          children: [
-            {
-              key: '0-0',
-              label: 'What is Vue.js?',
-              data: 'https://vuejs.org/guide/introduction.html#what-is-vue',
-              type: 'url',
-            },
-            {
-              key: '0-1',
-              label: 'Quick Start',
-              data: 'https://vuejs.org/guide/quick-start.html#quick-start',
-              type: 'url',
-            },
-            {
-              key: '0-2',
-              label: 'Creating a Vue Application',
-              data: 'https://vuejs.org/guide/essentials/application.html#creating-a-vue-application',
-              type: 'url',
-            },
-            {
-              key: '0-3',
-              label: 'Conditional Rendering',
-              data: 'https://vuejs.org/guide/essentials/conditional.html#conditional-rendering',
-              type: 'url',
-            },
-          ],
-        },
-        {
-          key: '1',
-          label: 'Components In-Depth',
-          children: [
-            {
-              key: '1-0',
-              label: 'Component Registration',
-              data: 'https://vuejs.org/guide/components/registration.html#component-registration',
-              type: 'url',
-            },
-            {
-              key: '1-1',
-              label: 'Props',
-              data: 'https://vuejs.org/guide/components/props.html#props',
-              type: 'url',
-            },
-            {
-              key: '1-2',
-              label: 'Components Events',
-              data: 'https://vuejs.org/guide/components/events.html#component-events',
-              type: 'url',
-            },
-            {
-              key: '1-3',
-              label: 'Slots',
-              data: 'https://vuejs.org/guide/components/slots.html#slots',
-              type: 'url',
-            },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const nodes = ref([
+  {
+    key: '0',
+    label: 'Introduction',
+    children: [
+      {
+        key: '0-0',
+        label: 'What is Vue.js?',
+        data: 'https://vuejs.org/guide/introduction.html#what-is-vue',
+        type: 'url',
+      },
+      {
+        key: '0-1',
+        label: 'Quick Start',
+        data: 'https://vuejs.org/guide/quick-start.html#quick-start',
+        type: 'url',
+      },
+      {
+        key: '0-2',
+        label: 'Creating a Vue Application',
+        data: 'https://vuejs.org/guide/essentials/application.html#creating-a-vue-application',
+        type: 'url',
+      },
+      {
+        key: '0-3',
+        label: 'Conditional Rendering',
+        data: 'https://vuejs.org/guide/essentials/conditional.html#conditional-rendering',
+        type: 'url',
+      },
+    ],
+  },
+  {
+    key: '1',
+    label: 'Components In-Depth',
+    children: [
+      {
+        key: '1-0',
+        label: 'Component Registration',
+        data: 'https://vuejs.org/guide/components/registration.html#component-registration',
+        type: 'url',
+      },
+      {
+        key: '1-1',
+        label: 'Props',
+        data: 'https://vuejs.org/guide/components/props.html#props',
+        type: 'url',
+      },
+      {
+        key: '1-2',
+        label: 'Components Events',
+        data: 'https://vuejs.org/guide/components/events.html#component-events',
+        type: 'url',
+      },
+      {
+        key: '1-3',
+        label: 'Slots',
+        data: 'https://vuejs.org/guide/components/slots.html#slots',
+        type: 'url',
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <Tree :value="nodes" class="w-full md:w-[30rem]">
     <template #default="slotProps">
         <b>{{ slotProps.node.label }}</b>
@@ -75,7 +74,7 @@ export default {
     </template>
 </Tree>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Tree :value="nodes" class="w-full md:w-[30rem]">
@@ -120,7 +119,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Tree :value="nodes" class="w-full md:w-[30rem]">
@@ -161,7 +160,7 @@ const nodes = ref([
 ]);
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Introduction',
@@ -183,10 +182,7 @@ const nodes = ref([
     ]
 },
 ...`,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

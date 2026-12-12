@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 'Disabled',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('Disabled')
+const code = ref({
+  basic: `
 <Textarea v-model="value" rows="5" cols="30" disabled />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Textarea v-model="value" rows="5" cols="30" disabled />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Textarea v-model="value" rows="5" cols="30" disabled />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const value = ref('Disabled');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

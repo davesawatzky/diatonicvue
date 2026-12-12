@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      nodes: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const nodes = ref(null)
+const code = ref({
+  basic: `
 <Tree :value="nodes" @node-expand="onNodeExpand" loadingMode="icon" class="w-full md:w-[30rem]"></Tree>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Tree :value="nodes" @node-expand="onNodeExpand" loadingMode="icon" class="w-full md:w-[30rem]"></Tree>
@@ -79,7 +78,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Tree :value="nodes" @node-expand="onNodeExpand" loadingMode="icon" class="w-full md:w-[30rem]"></Tree>
@@ -149,65 +148,62 @@ const initiateNodes = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  mounted() {
-    this.nodes = this.initiateNodes()
+})
 
+function onNodeExpand(node) {
+  if (!node.children) {
+    node.loading = true
     setTimeout(() => {
-      this.nodes.map(node => (node.loading = false))
-    }, 2000)
-  },
-  methods: {
-    onNodeExpand(node) {
-      if (!node.children) {
-        node.loading = true
-
-        setTimeout(() => {
-          const _node = { ...node }
-
-          _node.children = []
-
-          for (let i = 0; i < 3; i++) {
-            _node.children.push({
-              key: `${node.key}-${i}`,
-              label: `Lazy ${node.label}-${i}`,
-            })
-          }
-
-          const _nodes = { ...this.nodes }
-
-          _nodes[parseInt(node.key, 10)] = { ..._node, loading: false }
-
-          this.nodes = _nodes
-        }, 500)
+      const _node = {
+        ...node,
       }
-    },
-    initiateNodes() {
-      return [
-        {
-          key: '0',
-          label: 'Node 0',
-          leaf: false,
-          loading: true,
-        },
-        {
-          key: '1',
-          label: 'Node 1',
-          leaf: false,
-          loading: true,
-        },
-        {
-          key: '2',
-          label: 'Node 2',
-          leaf: false,
-          loading: true,
-        },
-      ]
-    },
-  },
+      _node.children = []
+      for (let i = 0; i < 3; i++) {
+        _node.children.push({
+          key: `${node.key}-${i}`,
+          label: `Lazy ${node.label}-${i}`,
+        })
+      }
+      const _nodes = {
+        ...nodes.value,
+      }
+      _nodes[parseInt(node.key, 10)] = {
+        ..._node,
+        loading: false,
+      }
+      nodes.value = _nodes
+    }, 500)
+  }
 }
+function initiateNodes() {
+  return [
+    {
+      key: '0',
+      label: 'Node 0',
+      leaf: false,
+      loading: true,
+    },
+    {
+      key: '1',
+      label: 'Node 1',
+      leaf: false,
+      loading: true,
+    },
+    {
+      key: '2',
+      label: 'Node 2',
+      leaf: false,
+      loading: true,
+    },
+  ]
+}
+
+onMounted(() => {
+  nodes.value = initiateNodes()
+  setTimeout(() => {
+    nodes.value.map(node => node.loading = false)
+  }, 2000)
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Message severity="info" icon="pi pi-send">Info Message</Message>
 <Message severity="success">
     <template #icon>
@@ -12,7 +11,7 @@ export default {
     <span class="ml-2">How may I help you?</span>
 </Message>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center gap-4">
         <Message severity="info" icon="pi pi-send">Info Message</Message>
@@ -28,7 +27,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center gap-4">
         <Message severity="info" icon="pi pi-send">Info Message</Message>
@@ -44,10 +43,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

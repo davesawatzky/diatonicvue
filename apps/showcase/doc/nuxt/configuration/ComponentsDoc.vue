@@ -1,18 +1,17 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 primevue: {
     components: {
         include: ['Button', 'DataTable']
     }
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 primevue: {
     components: {
         include: '*',
@@ -20,18 +19,18 @@ primevue: {
     }
 }
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 primevue: {
     components: {
         exclude: []
     }
 }
 `,
-      },
-      code4: {
-        basic: `
+})
+const code4 = ref({
+  basic: `
 primevue: {
     components: {
         prefix: 'Prime'
@@ -39,9 +38,9 @@ primevue: {
     }
 }
 `,
-      },
-      code5: {
-        basic: `
+})
+const code5 = ref({
+  basic: `
 primevue: {
     components: {
         name: ({ name, as, from }) => {
@@ -51,10 +50,7 @@ primevue: {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

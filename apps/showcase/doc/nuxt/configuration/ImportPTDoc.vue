@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 primevue: {
     importPT: { from: '@/passthrough/mycustompt.js' }
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 const MyCustomPT = {
     ...
     button: {
@@ -22,10 +21,7 @@ const MyCustomPT = {
 
 export default MyCustomPT;
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

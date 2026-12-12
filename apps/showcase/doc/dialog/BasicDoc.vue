@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visible = ref(false)
+const code = ref({
+  basic: `
 <Button label="Show" @click="visible = true" />
 
 <Dialog v-model:visible="visible" modal header="Edit Profile" :style="{ width: '25rem' }">
@@ -23,7 +22,7 @@ export default {
     </div>
 </Dialog>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Button label="Show" @click="visible = true" />
@@ -55,7 +54,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Button label="Show" @click="visible = true" />
@@ -83,10 +82,7 @@ import { ref } from "vue";
 const visible = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

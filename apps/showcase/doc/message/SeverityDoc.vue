@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Message severity="success">Success Message</Message>
 <Message severity="info">Info Message</Message>
 <Message severity="warn">Warn Message</Message>
@@ -11,7 +10,7 @@ export default {
 <Message severity="secondary">Secondary Message</Message>
 <Message severity="contrast">Contrast Message</Message>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap gap-4 justify-center">
         <Message severity="success">Success Message</Message>
@@ -26,7 +25,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap gap-4 justify-center">
         <Message severity="success">Success Message</Message>
@@ -41,10 +40,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

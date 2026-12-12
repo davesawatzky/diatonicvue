@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+const code = ref({
+  basic: `
 <Textarea v-model="value" autoResize rows="5" cols="30" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Textarea v-model="value" autoResize rows="5" cols="30" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Textarea v-model="value" autoResize rows="5" cols="30" />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const value = ref('');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

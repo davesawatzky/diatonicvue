@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 export default defineNuxtConfig({
     modules: [
         '@primevue/nuxt-module'
@@ -13,10 +12,7 @@ export default defineNuxtConfig({
     }
 })
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

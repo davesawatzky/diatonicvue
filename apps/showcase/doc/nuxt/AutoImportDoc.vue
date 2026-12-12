@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 primevue: {
     autoImport: true|false
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 primevue: {
     autoImport: true|false,
     components: {
@@ -21,10 +20,7 @@ primevue: {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

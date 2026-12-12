@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: '',
-      value2: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref('')
+const value2 = ref('')
+const code = ref({
+  basic: `
 <InputText v-model="value1" :invalid="!value1" placeholder="Name" />
 <InputText v-model="value2" :invalid="!value2" variant="filled" placeholder="Name" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <InputText v-model="value1" :invalid="!value1" placeholder="Name" />
@@ -28,7 +27,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <InputText v-model="value1" :invalid="!value1" placeholder="Name" />
@@ -43,10 +42,7 @@ const value1 = ref('');
 const value2 = ref('');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

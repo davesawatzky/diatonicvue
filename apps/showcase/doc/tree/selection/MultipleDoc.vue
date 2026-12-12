@@ -1,18 +1,16 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      checked: false,
-      nodes: null,
-      selectedKeys: null,
-      code: {
-        basic: `
+const checked = ref(false)
+const nodes = ref(null)
+const selectedKeys = ref(null)
+const code = ref({
+  basic: `
 <Tree v-model:selectionKeys="selectedKeys" :value="nodes"
     selectionMode="multiple" :metaKeySelection="checked"></Tree>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex items-center mb-6 gap-2">
@@ -40,7 +38,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex items-center mb-6 gap-2">
@@ -64,7 +62,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -91,13 +89,11 @@ onMounted(() => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-}
+})
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 primevue: {
     importTheme: { from: '@/themes/mytheme.js' },
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
@@ -40,10 +39,7 @@ export default {
 };
 
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

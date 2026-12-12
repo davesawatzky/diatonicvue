@@ -1,18 +1,17 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 primevue: {
     directives: {
         include: ['Ripple', 'Tooltip']
     }
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 primevue: {
     directives: {
         include: '*',
@@ -20,9 +19,9 @@ primevue: {
     }
 }
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 primevue: {
     directives: {
         prefix: 'p'
@@ -30,10 +29,7 @@ primevue: {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

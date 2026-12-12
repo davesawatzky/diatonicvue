@@ -1,20 +1,18 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      expandedKeys: {},
-      code: {
-        basic: `
+const nodes = ref(null)
+const expandedKeys = ref({})
+const code = ref({
+  basic: `
 <div class="flex flex-wrap gap-2 mb-6">
     <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
     <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
 </div>
 <Tree v-model:expandedKeys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]"></Tree>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-2 mb-6">
@@ -62,7 +60,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-2 mb-6">
@@ -107,7 +105,7 @@ const expandNode = (node) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -134,34 +132,31 @@ const expandNode = (node) => {
     ]
 },
 ...`,
-      },
-    }
-  },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-  methods: {
-    expandAll() {
-      for (const node of this.nodes) {
-        this.expandNode(node)
-      }
+})
 
-      this.expandedKeys = { ...this.expandedKeys }
-    },
-    collapseAll() {
-      this.expandedKeys = {}
-    },
-    expandNode(node) {
-      if (node.children && node.children.length) {
-        this.expandedKeys[node.key] = true
-
-        for (const child of node.children) {
-          this.expandNode(child)
-        }
-      }
-    },
-  },
+function expandAll() {
+  for (const node of nodes.value) {
+    expandNode(node)
+  }
+  expandedKeys.value = {
+    ...expandedKeys.value,
+  }
 }
+function collapseAll() {
+  expandedKeys.value = {}
+}
+function expandNode(node) {
+  if (node.children && node.children.length) {
+    expandedKeys.value[node.key] = true
+    for (const child of node.children) {
+      expandNode(child)
+    }
+  }
+}
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

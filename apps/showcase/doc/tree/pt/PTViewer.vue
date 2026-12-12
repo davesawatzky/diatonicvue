@@ -1,24 +1,20 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedKey: null,
-      docs: [
-        {
-          data: getPTOptions('Tree'),
-          key: 'Tree',
-        },
-      ],
-    }
+const nodes = ref(null)
+const selectedKey = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('Tree'),
+    key: 'Tree',
   },
-  mounted() {
-    NodeService.getTreeNodes().then(data => (this.nodes = data))
-  },
-}
+])
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
 </script>
 
 <template>

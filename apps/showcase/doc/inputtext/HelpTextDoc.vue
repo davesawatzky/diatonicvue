@@ -1,17 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <div class="flex flex-col gap-2">
     <label for="username">Username</label>
     <InputText id="username" v-model="value" aria-describedby="username-help" />
     <Message size="small" severity="secondary" variant="simple">Enter your username to reset your password.</Message>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col gap-2">
@@ -32,7 +31,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col gap-2">
@@ -49,10 +48,7 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

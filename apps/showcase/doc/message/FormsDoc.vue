@@ -1,11 +1,10 @@
-<script>
-export default {
-  data() {
-    return {
-      username: null,
-      email: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const username = ref(null)
+const email = ref(null)
+const code = ref({
+  basic: `
 <Message v-if="!username || !email" severity="error" icon="pi pi-times-circle" class="mb-2">Validation error</Message>
 <Message v-if="username && email" severity="success" icon="pi pi-times-circle" class="mb-2">Form is valid</Message>
 <div class="flex flex-col gap-1">
@@ -17,7 +16,7 @@ export default {
     <Message v-show="!email" severity="error" variant="simple" size="small">Email is not valid</Message>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="flex flex-col gap-4">
         <Message v-if="!username || !email" severity="error" icon="pi pi-times-circle" class="mb-2">Validation error</Message>
@@ -36,7 +35,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="flex flex-col gap-4">
         <Message v-if="!username || !email" severity="error" icon="pi pi-times-circle" class="mb-2">Validation error</Message>
@@ -59,10 +58,7 @@ const username = ref(null);
 const email = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
