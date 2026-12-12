@@ -1,109 +1,140 @@
-<script>
-export default {
-  name: 'Cards',
-  redrawListener: null,
-  components: {},
-  data() {
-    return {
-      files: [],
-      totalSize: 0,
-      totalSizePercent: 0,
-      jobApplication: false,
-      userProfiles: 'Chilling',
-      userProfilesOptions: ['Chilling', 'Do Not Disturb'],
-      userProfilesValues: [true, true, false, false, true, false],
-      forgotPasswordOTP: '023',
-      priceRange: [0, 10000],
-      priceMinVal: 0,
-      priceMaxVal: 100000,
-      priceRangePopularSpecs: [
-        { value: 'Furnished', checked: true },
-        { value: 'Unfurnished', checked: false },
-        { value: 'Detached', checked: true },
-        { value: 'Underfloor heating', checked: false },
-        { value: 'Balcony', checked: true },
-        { value: 'Duplex', checked: false },
-        { value: 'Triplex', checked: false },
-        { value: 'Garden', checked: false },
-        { value: 'Central location', checked: false },
-        { value: 'Sea view', checked: true },
-      ],
-      priceRangePopularSpecsChecked: [
-        'Furnished',
-        'Detached',
-        'Balcony',
-        'Sea view',
-      ],
-      userSelectButtonOptions: ['Joined', 'Hosted'],
-      selectedUserSelectButtonOption: 'Joined',
-      darkMode: false,
-      emailChips: [],
-      memberSelectedTypes: ['O', 'E', 'V'],
-      memberTypes: [
-        { name: 'Owner', code: 'O' },
-        { name: 'Editor', code: 'E' },
-        { name: 'Viewer', code: 'V' },
-      ],
-      copiedText: 'https://www.example.com/shared-files/user123/document-collection/file12345',
-      documentName: 'Aura Theme',
-      filesTag: ['ui', 'redesign', 'dashboard'],
-      selectedPermission: 'Everyone',
-      permissions: [
-        { name: 'Everyone', icon: 'pi pi-globe', key: 'E' },
-        { name: 'Admins only', icon: 'pi pi-users', key: 'A' },
-      ],
-    }
+<script setup lang="ts">
+import { usePrimeVue } from 'primevue/config'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+defineOptions({ name: 'Cards' })
+const toast = useToast()
+const $primevue = usePrimeVue()
+
+const files = ref([])
+const totalSize = ref(0)
+const totalSizePercent = ref(0)
+const jobApplication = ref(false)
+const userProfiles = ref('Chilling')
+const userProfilesOptions = ref(['Chilling', 'Do Not Disturb'])
+const userProfilesValues = ref([true, true, false, false, true, false])
+const forgotPasswordOTP = ref('023')
+const priceRange = ref([0, 10000])
+const priceRangePopularSpecs = ref([
+  {
+    value: 'Furnished',
+    checked: true,
   },
-  methods: {
-    onRemoveTemplatingFile(file, removeFileCallback, index) {
-      removeFileCallback(index)
-      this.totalSize -= parseInt(this.formatSize(file.size))
-      this.totalSizePercent = this.totalSize / 10
-    },
-    onClearTemplatingUpload(clear) {
-      clear()
-      this.totalSize = 0
-      this.totalSizePercent = 0
-    },
-    onSelectedFiles(event) {
-      this.files = event.files
-      this.files.forEach((file) => {
-        this.totalSize += parseInt(this.formatSize(file.size))
-      })
-    },
-    uploadEvent(callback) {
-      this.totalSizePercent = this.totalSize / 10
-      callback()
-    },
-    onTemplatedUpload() {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Success',
-        detail: 'File Uploaded',
-        life: 3000,
-      })
-    },
-    formatSize(bytes) {
-      const k = 1024
-      const dm = 3
-      const sizes = this.$primevue.config.locale.fileSizeTypes
-
-      if (bytes === 0) {
-        return `0 ${sizes[0]}`
-      }
-
-      const i = Math.floor(Math.log(bytes) / Math.log(k))
-      const formattedSize = parseFloat((bytes / k ** i).toFixed(dm))
-
-      return `${formattedSize} ${sizes[i]}`
-    },
-    search(event) {
-      this.items = [
-        ...Array(10).keys(),
-      ].map(item => `${event.query}-${item}`)
-    },
+  {
+    value: 'Unfurnished',
+    checked: false,
   },
+  {
+    value: 'Detached',
+    checked: true,
+  },
+  {
+    value: 'Underfloor heating',
+    checked: false,
+  },
+  {
+    value: 'Balcony',
+    checked: true,
+  },
+  {
+    value: 'Duplex',
+    checked: false,
+  },
+  {
+    value: 'Triplex',
+    checked: false,
+  },
+  {
+    value: 'Garden',
+    checked: false,
+  },
+  {
+    value: 'Central location',
+    checked: false,
+  },
+  {
+    value: 'Sea view',
+    checked: true,
+  },
+])
+const priceRangePopularSpecsChecked = ref([
+  'Furnished',
+  'Detached',
+  'Balcony',
+  'Sea view',
+])
+const userSelectButtonOptions = ref(['Joined', 'Hosted'])
+const selectedUserSelectButtonOption = ref('Joined')
+const darkMode = ref(false)
+const emailChips = ref([])
+const memberSelectedTypes = ref(['O', 'E', 'V'])
+const memberTypes = ref([
+  {
+    name: 'Owner',
+    code: 'O',
+  },
+  {
+    name: 'Editor',
+    code: 'E',
+  },
+  {
+    name: 'Viewer',
+    code: 'V',
+  },
+])
+const copiedText = ref('https://www.example.com/shared-files/user123/document-collection/file12345')
+const documentName = ref('Aura Theme')
+const filesTag = ref(['ui', 'redesign', 'dashboard'])
+const selectedPermission = ref('Everyone')
+const permissions = ref([
+  {
+    name: 'Everyone',
+    icon: 'pi pi-globe',
+    key: 'E',
+  },
+  {
+    name: 'Admins only',
+    icon: 'pi pi-users',
+    key: 'A',
+  },
+])
+
+function onRemoveTemplatingFile(file, removeFileCallback, index) {
+  removeFileCallback(index)
+  totalSize.value -= parseInt(formatSize(file.size))
+  totalSizePercent.value = totalSize.value / 10
 }
+function onSelectedFiles(event) {
+  files.value = event.files
+  files.value.forEach((file) => {
+    totalSize.value += parseInt(formatSize(file.size))
+  })
+}
+function uploadEvent(callback) {
+  totalSizePercent.value = totalSize.value / 10
+  callback()
+}
+function onTemplatedUpload() {
+  toast.add({
+    severity: 'info',
+    summary: 'Success',
+    detail: 'File Uploaded',
+    life: 3000,
+  })
+}
+function formatSize(bytes) {
+  const k = 1024
+  const dm = 3
+  const sizes = $primevue.config.locale.fileSizeTypes
+  if (bytes === 0) {
+    return `0 ${sizes[0]}`
+  }
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const formattedSize = parseFloat((bytes / k ** i).toFixed(dm))
+  return `${formattedSize} ${sizes[i]}`
+}
+function search() {}
 </script>
 
 <template>

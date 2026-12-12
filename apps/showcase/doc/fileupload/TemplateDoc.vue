@@ -1,12 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      files: [],
-      totalSize: 0,
-      totalSizePercent: 0,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { usePrimeVue } from 'primevue/config'
+import { useToast } from 'primevue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+const $primevue = usePrimeVue()
+
+const files = ref([])
+const totalSize = ref(0)
+const totalSizePercent = ref(0)
+const code = ref({
+  basic: `
 <FileUpload name="demo[]" url="/api/upload" @upload="onTemplatedUpload($event)" :multiple="true" accept="image/*" :maxFileSize="1000000" @select="onSelectedFiles">
     <template #header="{ chooseCallback, uploadCallback, clearCallback, files }">
         <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
@@ -65,7 +69,7 @@ export default {
     </template>
 </FileUpload>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Toast />
@@ -180,7 +184,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Toast />
@@ -296,53 +300,41 @@ const formatSize = (bytes) => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    onRemoveTemplatingFile(file, removeFileCallback, index) {
-      removeFileCallback(index)
-      this.totalSize -= parseInt(this.formatSize(file.size))
-      this.totalSizePercent = this.totalSize / 10
-    },
-    onClearTemplatingUpload(clear) {
-      clear()
-      this.totalSize = 0
-      this.totalSizePercent = 0
-    },
-    onSelectedFiles(event) {
-      this.files = event.files
-      this.files.forEach((file) => {
-        this.totalSize += parseInt(this.formatSize(file.size))
-      })
-      this.totalSizePercent = this.totalSize / 10
-    },
-    uploadEvent(callback) {
-      callback()
-    },
-    onTemplatedUpload() {
-      this.$toast.add({
-        severity: 'info',
-        summary: 'Success',
-        detail: 'File Uploaded',
-        life: 3000,
-      })
-    },
-    formatSize(bytes) {
-      const k = 1024
-      const dm = 3
-      const sizes = this.$primevue.config.locale.fileSizeTypes
+})
 
-      if (bytes === 0) {
-        return `0 ${sizes[0]}`
-      }
-
-      const i = Math.floor(Math.log(bytes) / Math.log(k))
-      const formattedSize = parseFloat((bytes / k ** i).toFixed(dm))
-
-      return `${formattedSize} ${sizes[i]}`
-    },
-  },
+function onRemoveTemplatingFile(file, removeFileCallback, index) {
+  removeFileCallback(index)
+  totalSize.value -= parseInt(formatSize(file.size))
+  totalSizePercent.value = totalSize.value / 10
+}
+function onSelectedFiles(event) {
+  files.value = event.files
+  files.value.forEach((file) => {
+    totalSize.value += parseInt(formatSize(file.size))
+  })
+  totalSizePercent.value = totalSize.value / 10
+}
+function uploadEvent(callback) {
+  callback()
+}
+function onTemplatedUpload() {
+  toast.add({
+    severity: 'info',
+    summary: 'Success',
+    detail: 'File Uploaded',
+    life: 3000,
+  })
+}
+function formatSize(bytes) {
+  const k = 1024
+  const dm = 3
+  const sizes = $primevue.config.locale.fileSizeTypes
+  if (bytes === 0) {
+    return `0 ${sizes[0]}`
+  }
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const formattedSize = parseFloat((bytes / k ** i).toFixed(dm))
+  return `${formattedSize} ${sizes[i]}`
 }
 </script>
 
