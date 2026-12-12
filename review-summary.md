@@ -81,7 +81,7 @@ Every conversion batch is paired with a `docs(tasks)` record commit (full gate m
 
 - **Content-cleanup pass** (~15 items): AccessibilityDoc dead sample removal (+ artifact regen), AdvancedDoc demo staleness, AppDesigner `error.message` in `response.error` branch, galleria/passthrough/message demo-string fixes, icons/ListDoc duplicated `<`, InputChips slot, BaseDialog `_instance` prop, Tabs undeclared `orientation`, etc.
 - Showcase LLM-artifact staleness predating this branch (regen separately).
-- Migration guide `doc/guides/migration/v4/changes/CompatibleDoc.vue` still says old alias names are "deprecated but still functional" — false since the alias removal; update prose (+ artifact regen) or keep as historical, needs a decision.
+- ~~Migration guide `doc/guides/migration/v4/changes/CompatibleDoc.vue` still says old alias names are "deprecated but still functional"~~ — **RESOLVED** (follow-up to the alias removal): prose now "deprecated and have been removed"; mirrored minimally into the published artifacts (llms `components.json` / `llms-full.txt` / `pages/v4.md` + mcp `data/components.json` — exact phrase swap, JSON-validated, diff = 5 files +6/−5). The full artifact regen remains deferred (committed snapshots predate the current generator — whitespace churn, see staleness note above).
 - core `setupState` Proxy fallback · volt Sass `@import` (done) → remaining volt typecheck 186 · @primeuix/mcp 2.x migration · `shamefullyHoist` removal · nuxt engines range mismatch.
 
 ## 9. Suggested review order
