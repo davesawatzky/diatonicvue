@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 40,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(40)
+const code = ref({
+  basic: `
 <ProgressBar :value="40"> {{ value }}/100 </ProgressBar>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <ProgressBar :value="40"> {{ value }}/100 </ProgressBar>
@@ -24,7 +23,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <ProgressBar :value="40"> {{ value }}/100 </ProgressBar>
@@ -37,10 +36,7 @@ import { ref } from "vue";
 const value = ref(40);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,22 +1,17 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('Badge'),
-          key: 'Badge',
-        },
-        {
-          data: getPTOptions('OverlayBadge'),
-          key: 'OverlayBadge',
-        },
-      ],
-    }
+const docs = ref([
+  {
+    data: getPTOptions('Badge'),
+    key: 'Badge',
   },
-}
+  {
+    data: getPTOptions('OverlayBadge'),
+    key: 'OverlayBadge',
+  },
+])
 </script>
 
 <template>

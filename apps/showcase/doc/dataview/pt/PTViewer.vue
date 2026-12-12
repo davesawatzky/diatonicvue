@@ -1,40 +1,32 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      docs: [
-        {
-          data: getPTOptions('DataView'),
-          key: 'DataView',
-        },
-      ],
-    }
+const products = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('DataView'),
+    key: 'DataView',
   },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = data.slice(0, 3)))
-  },
-  methods: {
-    getSeverity(product) {
-      switch (product.inventoryStatus) {
-        case 'INSTOCK':
-          return 'success'
+])
 
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
-  },
+function getSeverity(product) {
+  switch (product.inventoryStatus) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
 }
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = data.slice(0, 3))
+})
 </script>
 
 <template>

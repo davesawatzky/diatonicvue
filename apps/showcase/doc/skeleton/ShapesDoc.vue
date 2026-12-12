@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <h5>Rectangle</h5>
 <Skeleton class="mb-2"></Skeleton>
 <Skeleton width="10rem" class="mb-2"></Skeleton>
@@ -30,7 +29,7 @@ export default {
 <Skeleton shape="circle" size="4rem" class="mr-2"></Skeleton>
 <Skeleton shape="circle" size="5rem"></Skeleton>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex flex-wrap">
@@ -75,7 +74,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex flex-wrap">
@@ -120,10 +119,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

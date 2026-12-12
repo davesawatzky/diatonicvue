@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Badge value="8" size="xlarge" severity="success"></Badge>
 <Badge value="6" size="large" severity="warn"></Badge>
 <Badge value="4" severity="info"></Badge>
 <Badge value="2" size="small"></Badge>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-2">
         <Badge value="8" size="xlarge" severity="success"></Badge>
@@ -23,7 +22,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-2">
         <Badge value="8" size="xlarge" severity="success"></Badge>
@@ -37,10 +36,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

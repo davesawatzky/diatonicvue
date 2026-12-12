@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Splitter style="height: 300px">
     <SplitterPanel class="flex items-center justify-center" :size="20" :minSize="10"> Panel 1 </SplitterPanel>
     <SplitterPanel :size="80">
@@ -19,7 +18,7 @@ export default {
     </SplitterPanel>
 </Splitter>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Splitter style="height: 300px">
@@ -42,7 +41,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Splitter style="height: 300px">
@@ -65,10 +64,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,18 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <span id="label_status" />
 <ProgressBar aria-labelledby="label_status" />
 
 <ProgressBar aria-label="Status" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

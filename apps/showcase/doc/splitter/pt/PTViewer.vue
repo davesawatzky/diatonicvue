@@ -1,22 +1,17 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          data: getPTOptions('Splitter'),
-          key: 'Splitter',
-        },
-        {
-          data: getPTOptions('SplitterPanel'),
-          key: 'SplitterPanel',
-        },
-      ],
-    }
+const docs = ref([
+  {
+    data: getPTOptions('Splitter'),
+    key: 'Splitter',
   },
-}
+  {
+    data: getPTOptions('SplitterPanel'),
+    key: 'SplitterPanel',
+  },
+])
 </script>
 
 <template>

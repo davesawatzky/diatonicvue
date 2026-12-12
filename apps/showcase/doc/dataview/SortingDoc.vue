@@ -1,19 +1,23 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      sortKey: null,
-      sortOrder: null,
-      sortField: null,
-      sortOptions: [
-        { label: 'Price High to Low', value: '!price' },
-        { label: 'Price Low to High', value: 'price' },
-      ],
-      code: {
-        basic: `
+const products = ref(null)
+const sortKey = ref(null)
+const sortOrder = ref(null)
+const sortField = ref(null)
+const sortOptions = ref([
+  {
+    label: 'Price High to Low',
+    value: '!price',
+  },
+  {
+    label: 'Price Low to High',
+    value: 'price',
+  },
+])
+const code = ref({
+  basic: `
 <DataView :value="products" :sortOrder="sortOrder" :sortField="sortField">
     <template #header>
         <Select v-model="sortKey" :options="sortOptions" optionLabel="label" placeholder="Sort By Price" @change="onSortChange($event)" />
@@ -55,7 +59,7 @@ export default {
     </template>
 </DataView>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataView :value="products" :sortOrder="sortOrder" :sortField="sortField">
@@ -154,7 +158,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataView :value="products" :sortOrder="sortOrder" :sortField="sortField">
@@ -248,7 +252,7 @@ const getSeverity = (product) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 /* ProductService */
 {
     id: '1000',
@@ -264,45 +268,38 @@ const getSeverity = (product) => {
 },
 ...
         `,
-      },
-    }
-  },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = data.slice(0, 5)))
-  },
-  methods: {
-    getSeverity(product) {
-      switch (product.inventoryStatus) {
-        case 'INSTOCK':
-          return 'success'
+})
 
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
-    onSortChange(event) {
-      const value = event.value.value
-      const sortValue = event.value
-
-      if (value.indexOf('!') === 0) {
-        this.sortOrder = -1
-        this.sortField = value.substring(1, value.length)
-        this.sortKey = sortValue
-      }
-      else {
-        this.sortOrder = 1
-        this.sortField = value
-        this.sortKey = sortValue
-      }
-    },
-  },
+function getSeverity(product) {
+  switch (product.inventoryStatus) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
 }
+function onSortChange(event) {
+  const value = event.value.value
+  const sortValue = event.value
+  if (value.indexOf('!') === 0) {
+    sortOrder.value = -1
+    sortField.value = value.substring(1, value.length)
+    sortKey.value = sortValue
+  }
+  else {
+    sortOrder.value = 1
+    sortField.value = value
+    sortKey.value = sortValue
+  }
+}
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = data.slice(0, 5))
+})
 </script>
 
 <template>

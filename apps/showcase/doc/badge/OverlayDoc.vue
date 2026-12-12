@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <OverlayBadge value="2">
     <i class="pi pi-bell" style="font-size: 2rem" />
 </OverlayBadge>
@@ -14,7 +13,7 @@ export default {
     <i class="pi pi-envelope" style="font-size: 2rem" />
 </OverlayBadge>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-6">
         <OverlayBadge value="2">
@@ -33,7 +32,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-6">
         <OverlayBadge value="2">
@@ -52,10 +51,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

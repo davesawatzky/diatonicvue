@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <DataTable :value="products">
     <Column field="code" header="Code">
         <template #body>
@@ -27,7 +26,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products">
@@ -65,7 +64,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products">
@@ -99,11 +98,8 @@ import { ref } from 'vue';
 const products = ref(new Array(4));
 <\/script>
 `,
-      },
-      products: new Array(4),
-    }
-  },
-}
+})
+const products = ref(new Array(4))
 </script>
 
 <template>
