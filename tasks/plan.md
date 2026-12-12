@@ -194,8 +194,7 @@ Recon facts (2026-12-12, all verified):
 - [x] Suite green (3F) · build exit 0 · grep clean — recorded in this file.
 
 #### M2 — baseicon-composable
-- [ ] T2: Composable infrastructure (inert — nothing imports it yet): `packages/icons/src/usebaseicon/UseBaseIcon.ts` (+ `UseBaseIcon.d.ts` + folder `package.json` mirroring core `usebase/`) + `./usebaseicon` export in `packages/icons/package.json`.
-  - Acceptance: eslint 0E on new files; `pnpm --filter @primevue/icons build` exit 0 producing `dist/usebaseicon/index.mjs` + `index.d.ts`.
+- [x] T2: Composable infrastructure (inert — nothing imports it yet): `packages/icons/src/usebaseicon/UseBaseIcon.ts` (+ `UseBaseIcon.d.ts` + folder `package.json` mirroring core `usebase/`) + `./usebaseicon` export in `packages/icons/package.json`. — DONE 2026-12-12 (`22ab5a3d5`). Gates: eslint 0E · icons build exit 0 → `dist/usebaseicon/index.{mjs,d.ts}` · regenerated exports map = committed + one entry · barrel unchanged. Hardening: `.d.ts` mirrors skipped in prebuild split so only the real module owns the exports entry (readdir-order determinism).
 - [ ] T3: Atomic migration: `BaseIcon.vue` → thin `<script setup lang="ts">` using `useBaseIcon`; 47 icons drop `extends: BaseIcon` for `defineOptions({ name })` + verbatim props spread + `useBaseIcon(props)`. One commit.
   - Acceptance: zero `extends: BaseIcon` in `packages/icons/src`; icon SSR DOM **byte-identical** before/after (sampled set incl. label/spin/unstyled variants); suite 3F baseline; repo eslint 0E.
 
