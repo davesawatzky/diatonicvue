@@ -1,6 +1,7 @@
-<script>
+<script setup lang="ts">
 import { find, scrollInView, setAttribute } from '@primeuix/utils/dom'
 import { findIndexInList, isEmpty } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleDoubleDownIcon from '@primevue/icons/angledoubledown'
 import AngleDoubleLeftIcon from '@primevue/icons/angledoubleleft'
 import AngleDoubleRightIcon from '@primevue/icons/angledoubleright'
@@ -11,557 +12,730 @@ import AngleRightIcon from '@primevue/icons/angleright'
 import AngleUpIcon from '@primevue/icons/angleup'
 import Button from 'primevue/button'
 import Listbox from 'primevue/listbox'
-import Ripple from 'primevue/ripple'
-import BasePickList from './BasePickList.vue'
+import PickListStyle from 'primevue/picklist/style'
+import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, unref, watch } from 'vue'
 
-export default {
+// NB: the original's `directives: { ripple: Ripple }` registration is dropped —
+// `v-ripple` is used NOWHERE in the template (9a dead-import rule; OrderList/
+// Carousel precedent).
+
+// NB: transfer-button icon bindings use component references (AngleRightIcon
+// etc.), NOT the original's string `:is="'AngleRight'"` form — resolveAsset
+// cannot resolve script-setup component names from raw strings (Paginator
+// rule). The template refs were renamed sourceList/targetList →
+// sourceListBox/targetListBox (setupState collision — see NB below).
+
+defineOptions({
   name: 'PickList',
-  components: {
-    Listbox,
-    Button,
-    AngleRightIcon,
-    AngleLeftIcon,
-    AngleDownIcon,
-    AngleUpIcon,
-    AngleDoubleRightIcon,
-    AngleDoubleLeftIcon,
-    AngleDoubleDownIcon,
-    AngleDoubleUpIcon,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BasePickList,
   inheritAttrs: false,
-  emits: [
-    'update:modelValue',
-    'reorder',
-    'update:selection',
-    'selection-change',
-    'move-to-target',
-    'move-to-source',
-    'move-all-to-target',
-    'move-all-to-source',
-    'focus',
-    'blur',
-  ],
-  itemTouched: false,
-  reorderDirection: null,
-  styleElement: null,
-  media: null,
-  mediaChangeListener: null,
-  data() {
-    return {
-      d_selection: this.selection,
-      viewChanged: false,
-    }
+})
+
+// Props verbatim from BasePickList.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  modelValue: {
+    type: Array,
+    default: () => [[], []],
   },
-  computed: {
-    idSource() {
-      return `${this.$id}_source`
-    },
-    idTarget() {
-      return `${this.$id}_target`
-    },
-    sourceList() {
-      return this.modelValue && this.modelValue[0]
-        ? this.modelValue[0]
-        : null
-    },
-    targetList() {
-      return this.modelValue && this.modelValue[1]
-        ? this.modelValue[1]
-        : null
-    },
-    moveUpAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveUp : undefined
-    },
-    moveTopAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveTop : undefined
-    },
-    moveDownAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveDown : undefined
-    },
-    moveBottomAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveBottom : undefined
-    },
-    moveToTargetAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveToTarget : undefined
-    },
-    moveAllToTargetAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveAllToTarget : undefined
-    },
-    moveToSourceAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveToSource : undefined
-    },
-    moveAllToSourceAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.moveAllToSource : undefined
-    },
+  selection: {
+    type: Array,
+    default: () => [[], []],
   },
-  watch: {
-    selection(newValue) {
-      this.d_selection = newValue
-    },
-    breakpoint() {
-      this.destroyMedia()
-      this.initMedia()
+  dataKey: {
+    type: String,
+    default: null,
+  },
+  listStyle: {
+    type: null,
+    default: null,
+  },
+  metaKeySelection: {
+    type: Boolean,
+    default: false,
+  },
+  autoOptionFocus: {
+    type: Boolean,
+    default: true,
+  },
+  focusOnHover: {
+    type: Boolean,
+    default: true,
+  },
+  responsive: {
+    type: Boolean,
+    default: true,
+  },
+  breakpoint: {
+    type: String,
+    default: '960px',
+  },
+  striped: {
+    type: Boolean,
+    default: false,
+  },
+  scrollHeight: {
+    type: String,
+    default: '14rem',
+  },
+  showSourceControls: {
+    type: Boolean,
+    default: true,
+  },
+  showTargetControls: {
+    type: Boolean,
+    default: true,
+  },
+  buttonProps: {
+    type: Object,
+    default() {
+      return { severity: 'secondary' }
     },
   },
-  updated() {
-    if (this.reorderDirection) {
-      this.updateListScroll(this.$refs.sourceList.$el)
-      this.updateListScroll(this.$refs.targetList.$el)
-      this.reorderDirection = null
-    }
+  moveUpButtonProps: {
+    type: null,
+    default: null,
   },
-  beforeUnmount() {
-    this.destroyStyle()
-    this.destroyMedia()
+  moveTopButtonProps: {
+    type: null,
+    default: null,
   },
-  mounted() {
-    if (this.responsive) {
-      this.createStyle()
-      this.initMedia()
-    }
+  moveDownButtonProps: {
+    type: null,
+    default: null,
   },
-  methods: {
-    updateSelection(event) {
-      this.$emit('update:selection', this.d_selection)
-      this.$emit('selection-change', {
-        originalEvent: event,
-        value: this.d_selection,
-      })
-    },
-    onChangeSelection(params, listIndex) {
-      this.d_selection[listIndex] = params.value
-      this.updateSelection(params.event)
-    },
-    onListFocus(event, listType) {
-      this.$emit('focus', event, listType)
-    },
-    onListBlur(event, listType) {
-      this.$emit('blur', event, listType)
-    },
-    onReorderUpdate(event, value, listIndex) {
-      this.$emit('update:modelValue', value)
-      this.$emit('reorder', {
-        originalEvent: event,
-        value,
-        direction: this.reorderDirection,
-        listIndex,
-      })
-    },
-    onItemDblClick(event, listIndex) {
-      if (listIndex === 0)
-        this.moveToTarget({ event: event.originalEvent })
-      else if (listIndex === 1)
-        this.moveToSource({ event: event.originalEvent })
-    },
-    moveUp(event, listIndex) {
-      if (this.d_selection && this.d_selection[listIndex]) {
-        const valueList = [...this.modelValue[listIndex]]
-        const selectionList = this.d_selection[listIndex]
-        const selectedIndices = selectionList.map(item => findIndexInList(item, valueList)).sort((a, b) => a - b)
+  moveBottomButtonProps: {
+    type: null,
+    default: null,
+  },
+  moveToTargetProps: {
+    type: null,
+    default: null,
+  },
+  moveAllToTargetProps: {
+    type: null,
+    default: null,
+  },
+  moveToSourceProps: {
+    type: null,
+    default: null,
+  },
+  moveAllToSourceProps: {
+    type: null,
+    default: null,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+})
 
-        for (let i = 0; i < selectedIndices.length; i++) {
-          const selectedItemIndex = selectedIndices[i]
+const emit = defineEmits([
+  'update:modelValue',
+  'reorder',
+  'update:selection',
+  'selection-change',
+  'move-to-target',
+  'move-to-source',
+  'move-all-to-target',
+  'move-all-to-source',
+  'focus',
+  'blur',
+])
 
-          if (selectedItemIndex !== 0) {
-            const movedItem = valueList[selectedItemIndex]
-            const temp = valueList[selectedItemIndex - 1]
+// The original's mutable non-reactive instance fields (root-level custom
+// options) → closure lets (exact Options semantics: no reactivity, persist
+// across renders). NB: NONE of them carry an initializer — component-level
+// custom options are NOT seeded onto the instance (first read `undefined`,
+// the declared `null`/`false` values are dead; FileUpload `duplicateIEEvent`
+// precedent). Every read path is a truthiness check or follows a write, so
+// undefined-vs-null is unobservable; the writes land on ctx in the original.
+// `focusedOptionIndex` was UNDECLARED in the original entirely (the write
+// lands on ctx) → closure let, no initializer (Image `previewClick` precedent).
+let reorderDirection: any
+let styleElement: any
+let media: any
+let mediaChangeListener: any
+let itemTouched: any
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only member (the original's onItemClick write lands on ctx and is never read — parity mirror)
+let focusedOptionIndex: any
 
-            valueList[selectedItemIndex - 1] = movedItem
-            valueList[selectedItemIndex] = temp
-          }
-          else {
-            break
-          }
-        }
+// Mirrors the original's `data()` state. Top-level refs so VTU's setData
+// (`__isScriptSetup` → setupState merge) can write them.
+const d_selection = ref<any>(props.selection)
+const viewChanged = ref(false)
 
-        const value = [...this.modelValue]
-        value[listIndex] = valueList
+// The reactive mirror backs the `$params.state` / `$data` channel for PT
+// callbacks. NB: the PickListState d.ts `id` field is stale — the original's
+// `$data` only ever held d_selection + viewChanged (OrderListState NB
+// precedent).
+const state = reactive({ d_selection, viewChanged })
 
-        this.reorderDirection = 'up'
-        this.onReorderUpdate(event, value, listIndex)
-      }
-    },
-    moveTop(event, listIndex) {
-      if (this.d_selection) {
-        const valueList = [...this.modelValue[listIndex]]
-        const selectionList = this.d_selection[listIndex]
+// Template refs for the Listboxes (the original's `$refs.sourceList.$el` /
+// `$refs.targetList.$el`). RENAMED from sourceList/targetList: a string ref
+// whose name collides with a setup binding is routed into setupState
+// (canSetSetupRef — runtime-core setRef), so the computed sourceList/
+// targetList would take the write (silently fails, value unchanged —
+// empirically verified on 3.5.47) and the dedicated ref would never bind.
+const sourceListBox = ref<any>(null)
+const targetListBox = ref<any>(null)
 
-        for (let i = 0; i < selectionList.length; i++) {
-          const selectedItem = selectionList[i]
-          const selectedItemIndex = findIndexInList(selectedItem, valueList)
+// Spec-read members surfaced through the facade (PickList spec reads
+// sourceList/targetList + calls onItemDblClick/moveUp/moveAllToTarget via
+// wrapper.vm); filled after their definitions (OrderList/TabView precedent).
+const exposed: Record<string, any> = {}
 
-          if (selectedItemIndex !== 0) {
-            const movedItem = valueList.splice(selectedItemIndex, 1)[0]
+const base = useBaseComponent(props, { style: PickListStyle, exposed, state })
 
-            valueList.unshift(movedItem)
-          }
-          else {
-            break
-          }
-        }
+const { $id } = base
 
-        const value = [...this.modelValue]
-        value[listIndex] = valueList
+// Provide $pcPickList and $parentInstance (mirroring BasePickList's provide
+// topology) so child components and legacy $parentInstance consumers see this
+// instance.
+provide('$pcPickList', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 
-        this.reorderDirection = 'top'
-        this.onReorderUpdate(event, value, listIndex)
-      }
-    },
-    moveDown(event, listIndex) {
-      if (this.d_selection && this.d_selection[listIndex]) {
-        const valueList = [...this.modelValue[listIndex]]
-        const selectionList = this.d_selection[listIndex]
+const idSource = computed(() => `${$id.value}_source`)
+const idTarget = computed(() => `${$id.value}_target`)
+const sourceList = computed(() => {
+  return props.modelValue && props.modelValue[0]
+    ? props.modelValue[0]
+    : null
+})
+const targetList = computed(() => {
+  return props.modelValue && props.modelValue[1]
+    ? props.modelValue[1]
+    : null
+})
 
-        const selectedIndices = selectionList.map(item => findIndexInList(item, valueList)).sort((a, b) => b - a)
+// Dynamic-lookup maps mirroring the original's `this.$refs[listType]`
+// (onItemClick) and `this[list]` (moveAllDisabled) reads — the keys are the
+// original's $refs names / computed names ('sourceList' | 'targetList').
+const refLookup: Record<string, any> = { sourceList: sourceListBox, targetList: targetListBox }
+const listLookup: Record<string, any> = { sourceList, targetList }
+const moveUpAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveUp : undefined)
+const moveTopAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveTop : undefined)
+const moveDownAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveDown : undefined)
+const moveBottomAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveBottom : undefined)
+const moveToTargetAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveToTarget : undefined)
+const moveAllToTargetAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveAllToTarget : undefined)
+const moveToSourceAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveToSource : undefined)
+const moveAllToSourceAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveAllToSource : undefined)
 
-        for (let i = 0; i < selectedIndices.length; i++) {
-          const selectedItemIndex = selectedIndices[i]
+watch(() => props.selection, (newValue: any) => {
+  d_selection.value = newValue
+})
+watch(() => props.breakpoint, () => {
+  destroyMedia()
+  initMedia()
+})
 
-          if (selectedItemIndex !== valueList.length - 1) {
-            const movedItem = valueList[selectedItemIndex]
-            const temp = valueList[selectedItemIndex + 1]
+onUpdated(() => {
+  if (reorderDirection) {
+    updateListScroll(sourceListBox.value.$el)
+    updateListScroll(targetListBox.value.$el)
+    reorderDirection = null
+  }
+})
 
-            valueList[selectedItemIndex + 1] = movedItem
-            valueList[selectedItemIndex] = temp
-          }
-          else {
-            break
-          }
-        }
+onBeforeUnmount(() => {
+  destroyStyle()
+  destroyMedia()
+})
 
-        const value = [...this.modelValue]
-        value[listIndex] = valueList
+onMounted(() => {
+  if (props.responsive) {
+    createStyle()
+    initMedia()
+  }
+})
 
-        this.reorderDirection = 'down'
-        this.onReorderUpdate(event, value, listIndex)
-      }
-    },
-    moveBottom(event, listIndex) {
-      if (this.d_selection) {
-        const valueList = [...this.modelValue[listIndex]]
-        const selectionList = this.d_selection[listIndex]
+function updateSelection(event: any) {
+  emit('update:selection', d_selection.value)
+  emit('selection-change', {
+    originalEvent: event,
+    value: d_selection.value,
+  })
+}
 
-        for (let i = selectionList.length - 1; i >= 0; i--) {
-          const selectedItem = selectionList[i]
-          const selectedItemIndex = findIndexInList(selectedItem, valueList)
+function onChangeSelection(params: any, listIndex: number) {
+  d_selection.value[listIndex] = params.value
+  updateSelection(params.event)
+}
 
-          if (selectedItemIndex !== valueList.length - 1) {
-            const movedItem = valueList.splice(selectedItemIndex, 1)[0]
+function onListFocus(event: any, listType: string) {
+  emit('focus', event, listType)
+}
 
-            valueList.push(movedItem)
-          }
-          else {
-            break
-          }
-        }
+function onListBlur(event: any, listType: string) {
+  emit('blur', event, listType)
+}
 
-        const value = [...this.modelValue]
-        value[listIndex] = valueList
+function onReorderUpdate(event: any, value: any, listIndex: number) {
+  emit('update:modelValue', value)
+  emit('reorder', {
+    originalEvent: event,
+    value,
+    direction: reorderDirection,
+    listIndex,
+  })
+}
 
-        this.reorderDirection = 'bottom'
-        this.onReorderUpdate(event, value, listIndex)
-      }
-    },
-    moveToTarget(event) {
-      const selection = this.d_selection && this.d_selection[0]
-        ? this.d_selection[0]
-        : null
-      const sourceList = [...this.modelValue[0]]
-      const targetList = [...this.modelValue[1]]
+function onItemDblClick(event: any, listIndex: number) {
+  if (listIndex === 0)
+    moveToTarget({ event: event.originalEvent })
+  else if (listIndex === 1)
+    moveToSource({ event: event.originalEvent })
+}
 
-      if (selection) {
-        for (let i = 0; i < selection.length; i++) {
-          const selectedItem = selection[i]
+function moveUp(event: any, listIndex: number) {
+  if (d_selection.value && d_selection.value[listIndex]) {
+    const valueList = [...props.modelValue[listIndex]]
+    const selectionList = d_selection.value[listIndex]
+    const selectedIndices = selectionList.map(item => findIndexInList(item, valueList)).sort((a, b) => a - b)
 
-          if (findIndexInList(selectedItem, targetList) == -1) {
-            targetList.push(sourceList.splice(findIndexInList(selectedItem, sourceList), 1)[0])
-          }
-        }
+    for (let i = 0; i < selectedIndices.length; i++) {
+      const selectedItemIndex = selectedIndices[i]
 
-        const value = [...this.modelValue]
+      if (selectedItemIndex !== 0) {
+        const movedItem = valueList[selectedItemIndex]
+        const temp = valueList[selectedItemIndex - 1]
 
-        value[0] = sourceList
-        value[1] = targetList
-        this.$emit('update:modelValue', value)
-
-        this.$emit('move-to-target', {
-          originalEvent: event,
-          items: [
-            ...new Set(selection),
-          ],
-        })
-
-        this.d_selection[0] = []
-        this.updateSelection(event)
-      }
-    },
-    moveAllToTarget(event) {
-      if (this.modelValue[0]) {
-        let sourceList = [...this.modelValue[0]]
-        let targetList = [...this.modelValue[1]]
-
-        this.$emit('move-all-to-target', {
-          originalEvent: event,
-          items: sourceList,
-        })
-
-        targetList = [
-          ...targetList,
-          ...sourceList,
-        ]
-        sourceList = []
-
-        const value = [...this.modelValue]
-
-        value[0] = sourceList
-        value[1] = targetList
-        this.$emit('update:modelValue', value)
-
-        this.d_selection = [[], []]
-        this.updateSelection(event)
-      }
-    },
-    moveToSource(event) {
-      const selection = this.d_selection && this.d_selection[1]
-        ? this.d_selection[1]
-        : null
-      const sourceList = [...this.modelValue[0]]
-      const targetList = [...this.modelValue[1]]
-
-      if (selection) {
-        for (let i = 0; i < selection.length; i++) {
-          const selectedItem = selection[i]
-
-          if (findIndexInList(selectedItem, sourceList) == -1) {
-            sourceList.push(targetList.splice(findIndexInList(selectedItem, targetList), 1)[0])
-          }
-        }
-
-        const value = [...this.modelValue]
-
-        value[0] = sourceList
-        value[1] = targetList
-        this.$emit('update:modelValue', value)
-
-        this.$emit('move-to-source', {
-          originalEvent: event,
-          items: [
-            ...new Set(selection),
-          ],
-        })
-
-        this.d_selection[1] = []
-        this.updateSelection(event)
-      }
-    },
-    moveAllToSource(event) {
-      if (this.modelValue[1]) {
-        let sourceList = [...this.modelValue[0]]
-        let targetList = [...this.modelValue[1]]
-
-        this.$emit('move-all-to-source', {
-          originalEvent: event,
-          items: targetList,
-        })
-
-        sourceList = [
-          ...sourceList,
-          ...targetList,
-        ]
-        targetList = []
-
-        const value = [...this.modelValue]
-
-        value[0] = sourceList
-        value[1] = targetList
-        this.$emit('update:modelValue', value)
-
-        this.d_selection = [[], []]
-        this.updateSelection(event)
-      }
-    },
-    onItemClick(event, item, index, listIndex) {
-      const listType = listIndex === 0
-        ? 'sourceList'
-        : 'targetList'
-
-      this.itemTouched = false
-      const selectionList = this.d_selection[listIndex]
-      const selectedIndex = findIndexInList(item, selectionList)
-      const selected = selectedIndex != -1
-      const metaSelection = this.itemTouched ? false : this.metaKeySelection
-      const selectedId = find(this.$refs[listType].$el, '[data-pc-section="item"]')[index].getAttribute('id')
-
-      this.focusedOptionIndex = selectedId
-      let _selection
-
-      if (metaSelection) {
-        const metaKey = event.metaKey || event.ctrlKey
-
-        if (selected && metaKey) {
-          _selection = selectionList.filter((val, index) => index !== selectedIndex)
-        }
-        else {
-          _selection = metaKey
-            ? (selectionList
-                ? [...selectionList]
-                : [])
-            : []
-          _selection.push(item)
-        }
+        valueList[selectedItemIndex - 1] = movedItem
+        valueList[selectedItemIndex] = temp
       }
       else {
-        if (selected) {
-          _selection = selectionList.filter((val, index) => index !== selectedIndex)
-        }
-        else {
-          _selection = selectionList
+        break
+      }
+    }
+
+    const value = [...props.modelValue]
+    value[listIndex] = valueList
+
+    reorderDirection = 'up'
+    onReorderUpdate(event, value, listIndex)
+  }
+}
+
+function moveTop(event: any, listIndex: number) {
+  if (d_selection.value) {
+    const valueList = [...props.modelValue[listIndex]]
+    const selectionList = d_selection.value[listIndex]
+
+    for (let i = 0; i < selectionList.length; i++) {
+      const selectedItem = selectionList[i]
+      const selectedItemIndex = findIndexInList(selectedItem, valueList)
+
+      if (selectedItemIndex !== 0) {
+        const movedItem = valueList.splice(selectedItemIndex, 1)[0]
+
+        valueList.unshift(movedItem)
+      }
+      else {
+        break
+      }
+    }
+
+    const value = [...props.modelValue]
+    value[listIndex] = valueList
+
+    reorderDirection = 'top'
+    onReorderUpdate(event, value, listIndex)
+  }
+}
+
+function moveDown(event: any, listIndex: number) {
+  if (d_selection.value && d_selection.value[listIndex]) {
+    const valueList = [...props.modelValue[listIndex]]
+    const selectionList = d_selection.value[listIndex]
+
+    const selectedIndices = selectionList.map(item => findIndexInList(item, valueList)).sort((a, b) => b - a)
+
+    for (let i = 0; i < selectedIndices.length; i++) {
+      const selectedItemIndex = selectedIndices[i]
+
+      if (selectedItemIndex !== valueList.length - 1) {
+        const movedItem = valueList[selectedItemIndex]
+        const temp = valueList[selectedItemIndex + 1]
+
+        valueList[selectedItemIndex + 1] = movedItem
+        valueList[selectedItemIndex] = temp
+      }
+      else {
+        break
+      }
+    }
+
+    const value = [...props.modelValue]
+    value[listIndex] = valueList
+
+    reorderDirection = 'down'
+    onReorderUpdate(event, value, listIndex)
+  }
+}
+
+function moveBottom(event: any, listIndex: number) {
+  if (d_selection.value) {
+    const valueList = [...props.modelValue[listIndex]]
+    const selectionList = d_selection.value[listIndex]
+
+    for (let i = selectionList.length - 1; i >= 0; i--) {
+      const selectedItem = selectionList[i]
+      const selectedItemIndex = findIndexInList(selectedItem, valueList)
+
+      if (selectedItemIndex !== valueList.length - 1) {
+        const movedItem = valueList.splice(selectedItemIndex, 1)[0]
+
+        valueList.push(movedItem)
+      }
+      else {
+        break
+      }
+    }
+
+    const value = [...props.modelValue]
+    value[listIndex] = valueList
+
+    reorderDirection = 'bottom'
+    onReorderUpdate(event, value, listIndex)
+  }
+}
+
+function moveToTarget(event: any) {
+  const selection = d_selection.value && d_selection.value[0]
+    ? d_selection.value[0]
+    : null
+  const sourceList = [...props.modelValue[0]]
+  const targetList = [...props.modelValue[1]]
+
+  if (selection) {
+    for (let i = 0; i < selection.length; i++) {
+      const selectedItem = selection[i]
+
+      // NB: loose `==` kept verbatim (the original's comparison; already in
+      // the lint-warning baseline — eqeqeq is a repo 'warn').
+      if (findIndexInList(selectedItem, targetList) == -1) {
+        targetList.push(sourceList.splice(findIndexInList(selectedItem, sourceList), 1)[0])
+      }
+    }
+
+    const value = [...props.modelValue]
+
+    value[0] = sourceList
+    value[1] = targetList
+    emit('update:modelValue', value)
+
+    emit('move-to-target', {
+      originalEvent: event,
+      items: [
+        ...new Set(selection),
+      ],
+    })
+
+    d_selection.value[0] = []
+    updateSelection(event)
+  }
+}
+
+function moveAllToTarget(event: any) {
+  if (props.modelValue[0]) {
+    let sourceList = [...props.modelValue[0]]
+    let targetList = [...props.modelValue[1]]
+
+    emit('move-all-to-target', {
+      originalEvent: event,
+      items: sourceList,
+    })
+
+    targetList = [
+      ...targetList,
+      ...sourceList,
+    ]
+    sourceList = []
+
+    const value = [...props.modelValue]
+
+    value[0] = sourceList
+    value[1] = targetList
+    emit('update:modelValue', value)
+
+    d_selection.value = [[], []]
+    updateSelection(event)
+  }
+}
+
+function moveToSource(event: any) {
+  const selection = d_selection.value && d_selection.value[1]
+    ? d_selection.value[1]
+    : null
+  const sourceList = [...props.modelValue[0]]
+  const targetList = [...props.modelValue[1]]
+
+  if (selection) {
+    for (let i = 0; i < selection.length; i++) {
+      const selectedItem = selection[i]
+
+      // NB: loose `==` kept verbatim (see moveToTarget NB).
+      if (findIndexInList(selectedItem, sourceList) == -1) {
+        sourceList.push(targetList.splice(findIndexInList(selectedItem, targetList), 1)[0])
+      }
+    }
+
+    const value = [...props.modelValue]
+
+    value[0] = sourceList
+    value[1] = targetList
+    emit('update:modelValue', value)
+
+    emit('move-to-source', {
+      originalEvent: event,
+      items: [
+        ...new Set(selection),
+      ],
+    })
+
+    d_selection.value[1] = []
+    updateSelection(event)
+  }
+}
+
+function moveAllToSource(event: any) {
+  if (props.modelValue[1]) {
+    let sourceList = [...props.modelValue[0]]
+    let targetList = [...props.modelValue[1]]
+
+    emit('move-all-to-source', {
+      originalEvent: event,
+      items: targetList,
+    })
+
+    sourceList = [
+      ...sourceList,
+      ...targetList,
+    ]
+    targetList = []
+
+    const value = [...props.modelValue]
+
+    value[0] = sourceList
+    value[1] = targetList
+    emit('update:modelValue', value)
+
+    d_selection.value = [[], []]
+    updateSelection(event)
+  }
+}
+
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- onItemClick kept for API parity (public method on the original; wired NOWHERE — the original template never binds it; DataView getKey precedent)
+function onItemClick(event: any, item: any, index: number, listIndex: number) {
+  const listType = listIndex === 0
+    ? 'sourceList'
+    : 'targetList'
+
+  itemTouched = false
+  const selectionList = d_selection.value[listIndex]
+  const selectedIndex = findIndexInList(item, selectionList)
+  // NB: loose `!=` kept verbatim (see moveToTarget NB).
+  const selected = selectedIndex != -1
+  const metaSelection = itemTouched ? false : props.metaKeySelection
+  const selectedId = find(refLookup[listType].value.$el, '[data-pc-section="item"]')[index].getAttribute('id')
+
+  focusedOptionIndex = selectedId
+  let _selection: any
+
+  if (metaSelection) {
+    const metaKey = event.metaKey || event.ctrlKey
+
+    if (selected && metaKey) {
+      _selection = selectionList.filter((val, index) => index !== selectedIndex)
+    }
+    else {
+      _selection = metaKey
+        ? (selectionList
             ? [...selectionList]
-            : []
-          _selection.push(item)
-        }
-      }
+            : [])
+        : []
+      _selection.push(item)
+    }
+  }
+  else {
+    if (selected) {
+      _selection = selectionList.filter((val, index) => index !== selectedIndex)
+    }
+    else {
+      _selection = selectionList
+        ? [...selectionList]
+        : []
+      _selection.push(item)
+    }
+  }
 
-      const newSelection = [...this.d_selection]
+  const newSelection = [...d_selection.value]
 
-      newSelection[listIndex] = _selection
-      this.d_selection = newSelection
+  newSelection[listIndex] = _selection
+  d_selection.value = newSelection
 
-      this.updateSelection(event)
-    },
-    updateListScroll(listElement) {
-      const listItems = find(listElement, '[data-pc-section="item"][data-p-selected="true"]')
+  updateSelection(event)
+}
 
-      if (listItems && listItems.length) {
-        switch (this.reorderDirection) {
-          case 'up':
-            scrollInView(listElement, listItems[0])
-            break
+function updateListScroll(listElement: any) {
+  const listItems = find(listElement, '[data-pc-section="item"][data-p-selected="true"]')
 
-          case 'top':
-            listElement.scrollTop = 0
-            break
+  if (listItems && listItems.length) {
+    switch (reorderDirection) {
+      case 'up':
+        scrollInView(listElement, listItems[0])
+        break
 
-          case 'down':
-            scrollInView(listElement, listItems[listItems.length - 1])
-            break
+      case 'top':
+        listElement.scrollTop = 0
+        break
 
-          case 'bottom':
-            listElement.scrollTop = listElement.scrollHeight
-            break
+      case 'down':
+        scrollInView(listElement, listItems[listItems.length - 1])
+        break
 
-          default:
-            break
-        }
-      }
-    },
-    initMedia() {
-      this.media = window.matchMedia(`(max-width: ${this.breakpoint})`)
-      this.viewChanged = this.media.matches
-      this.bindMediaChangeListener()
-    },
-    destroyMedia() {
-      this.unbindMediaChangeListener()
-    },
-    bindMediaChangeListener() {
-      if (this.media && !this.mediaChangeListener) {
-        this.mediaChangeListener = (event) => {
-          this.viewChanged = event.matches
-        }
+      case 'bottom':
+        listElement.scrollTop = listElement.scrollHeight
+        break
 
-        this.media.addEventListener('change', this.mediaChangeListener)
-      }
-    },
-    unbindMediaChangeListener() {
-      if (this.media && this.mediaChangeListener) {
-        this.media.removeEventListener('change', this.mediaChangeListener)
-        this.mediaChangeListener = null
-      }
-    },
-    createStyle() {
-      if (!this.styleElement && !this.isUnstyled) {
-        this.styleElement = document.createElement('style')
-        this.styleElement.type = 'text/css'
-        setAttribute(this.styleElement, 'nonce', this.$primevue?.config?.csp?.nonce)
-        document.head.appendChild(this.styleElement)
+      default:
+        break
+    }
+  }
+}
 
-        const innerHTML = `
-@media screen and (max-width: ${this.breakpoint}) {
-    .p-picklist[${this.$attrSelector}] {
+function initMedia() {
+  media = window.matchMedia(`(max-width: ${props.breakpoint})`)
+  viewChanged.value = media.matches
+  bindMediaChangeListener()
+}
+
+function destroyMedia() {
+  unbindMediaChangeListener()
+}
+
+function bindMediaChangeListener() {
+  if (media && !mediaChangeListener) {
+    mediaChangeListener = (event: any) => {
+      viewChanged.value = event.matches
+    }
+
+    media.addEventListener('change', mediaChangeListener)
+  }
+}
+
+function unbindMediaChangeListener() {
+  if (media && mediaChangeListener) {
+    media.removeEventListener('change', mediaChangeListener)
+    mediaChangeListener = null
+  }
+}
+
+function createStyle() {
+  if (!styleElement && !base.isUnstyled.value) {
+    styleElement = document.createElement('style')
+    styleElement.type = 'text/css'
+    setAttribute(styleElement, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
+    document.head.appendChild(styleElement)
+
+    // NB: the template literal's inner spacing is INDEPENDENT of the code
+    // indentation below (6e/Paginator byte-fidelity rule) — do not reindent.
+    const innerHTML = `
+@media screen and (max-width: ${props.breakpoint}) {
+    .p-picklist[${base.$attrSelector}] {
         flex-direction: column;
     }
 
-    .p-picklist[${this.$attrSelector}] .p-picklist-controls {
+    .p-picklist[${base.$attrSelector}] .p-picklist-controls {
         flex-direction: row;
     }
 }
 `
 
-        this.styleElement.innerHTML = innerHTML
-      }
-    },
-    destroyStyle() {
-      if (this.styleElement) {
-        document.head.removeChild(this.styleElement)
-        this.styleElement = null
-      }
-    },
-    moveDisabled(index) {
-      return this.disabled
-        ? true
-        : !!(this.d_selection && (!this.d_selection[index] || !this.d_selection[index].length))
-    },
-    moveAllDisabled(list) {
-      return this.disabled
-        ? true
-        : isEmpty(this[list])
-    },
-  },
+    styleElement.innerHTML = innerHTML
+  }
 }
+
+function destroyStyle() {
+  if (styleElement) {
+    document.head.removeChild(styleElement)
+    styleElement = null
+  }
+}
+
+function moveDisabled(index: number) {
+  return props.disabled
+    ? true
+    : !!(d_selection.value && (!d_selection.value[index] || !d_selection.value[index].length))
+}
+
+function moveAllDisabled(list: string) {
+  // Original dynamic `this[list]` read (the public proxy unrefs the
+  // computed) — listLookup preserves the exact semantics incl. unknown
+  // keys (undefined → isEmpty → true).
+  return props.disabled
+    ? true
+    : isEmpty(unref(listLookup[list]))
+}
+
+Object.assign(exposed, {
+  sourceList,
+  targetList,
+  onItemDblClick,
+  moveUp,
+  moveTop,
+  moveDown,
+  moveBottom,
+  moveToTarget,
+  moveToSource,
+  moveAllToTarget,
+  moveAllToSource,
+})
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
-    <div v-if="showSourceControls" :class="cx('sourceControls')" v-bind="ptm('sourceControls')" data-pc-group-section="controls">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <div v-if="showSourceControls" :class="base.cx('sourceControls')" v-bind="base.ptm('sourceControls')" data-pc-group-section="controls">
       <slot name="sourcecontrolsstart" />
-      <Button :aria-label="moveUpAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveUpButtonProps }" :pt="ptm('pcSourceMoveUpButton')" :unstyled="unstyled" @click="moveUp($event, 0)">
+      <Button :aria-label="moveUpAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveUpButtonProps }" :pt="base.ptm('pcSourceMoveUpButton')" :unstyled="unstyled" @click="moveUp($event, 0)">
         <template #icon>
           <slot name="moveupicon">
-            <AngleUpIcon v-bind="ptm('pcSourceMoveUpButton').icon" data-pc-section="moveupicon" />
+            <AngleUpIcon v-bind="base.ptm('pcSourceMoveUpButton').icon" data-pc-section="moveupicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveTopAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveTopButtonProps }" :pt="ptm('pcSourceMoveTopButton')" :unstyled="unstyled" @click="moveTop($event, 0)">
+      <Button :aria-label="moveTopAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveTopButtonProps }" :pt="base.ptm('pcSourceMoveTopButton')" :unstyled="unstyled" @click="moveTop($event, 0)">
         <template #icon>
           <slot name="movetopicon">
-            <AngleDoubleUpIcon v-bind="ptm('pcSourceMoveTopButton').icon" data-pc-section="movetopicon" />
+            <AngleDoubleUpIcon v-bind="base.ptm('pcSourceMoveTopButton').icon" data-pc-section="movetopicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveDownAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveDownButtonProps }" :pt="ptm('pcSourceMoveDownButton')" :unstyled="unstyled" @click="moveDown($event, 0)">
+      <Button :aria-label="moveDownAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveDownButtonProps }" :pt="base.ptm('pcSourceMoveDownButton')" :unstyled="unstyled" @click="moveDown($event, 0)">
         <template #icon>
           <slot name="movedownicon">
-            <AngleDownIcon v-bind="ptm('pcSourceMoveDownButton').icon" data-pc-section="movedownicon" />
+            <AngleDownIcon v-bind="base.ptm('pcSourceMoveDownButton').icon" data-pc-section="movedownicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveBottomAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveBottomButtonProps }" :pt="ptm('pcSourceMoveBottomButton')" :unstyled="unstyled" @click="moveBottom($event, 0)">
+      <Button :aria-label="moveBottomAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveBottomButtonProps }" :pt="base.ptm('pcSourceMoveBottomButton')" :unstyled="unstyled" @click="moveBottom($event, 0)">
         <template #icon>
           <slot name="movebottomicon">
-            <AngleDoubleDownIcon v-bind="ptm('pcSourceMoveBottomButton').icon" data-pc-section="movebottomicon" />
+            <AngleDoubleDownIcon v-bind="base.ptm('pcSourceMoveBottomButton').icon" data-pc-section="movebottomicon" />
           </slot>
         </template>
       </Button>
       <slot name="sourcecontrolsend" />
     </div>
-    <div :class="cx('sourceListContainer')" v-bind="ptm('sourceListContainer')" data-pc-group-section="listcontainer">
+    <div :class="base.cx('sourceListContainer')" v-bind="base.ptm('sourceListContainer')" data-pc-group-section="listcontainer">
       <Listbox
         :id="`${idSource}_list`"
-        ref="sourceList"
+        ref="sourceListBox"
         :model-value="d_selection[0]"
         :options="sourceList"
         multiple
@@ -574,7 +748,7 @@ export default {
         :focus-on-hover="focusOnHover"
         :striped="striped"
         :disabled="disabled"
-        :pt="ptm('pcListbox')"
+        :pt="base.ptm('pcListbox')"
         :unstyled="unstyled"
         data-pc-group-section="list"
         @focus="onListFocus($event, 'sourceList')"
@@ -591,42 +765,42 @@ export default {
         <!-- //TODO: item slot deprecated since v4.0. Use option slot. -->
       </Listbox>
     </div>
-    <div :class="cx('transferControls')" v-bind="ptm('transferControls')" data-pc-group-section="controls">
+    <div :class="base.cx('transferControls')" v-bind="base.ptm('transferControls')" data-pc-group-section="controls">
       <slot name="movecontrolsstart" />
-      <Button :aria-label="moveToTargetAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveToTargetProps }" :pt="ptm('pcMoveToTargetButton')" :unstyled="unstyled" @click="moveToTarget">
+      <Button :aria-label="moveToTargetAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveToTargetProps }" :pt="base.ptm('pcMoveToTargetButton')" :unstyled="unstyled" @click="moveToTarget">
         <template #icon>
           <slot name="movetotargeticon" :view-changed="viewChanged">
-            <component :is="viewChanged ? 'AngleDownIcon' : 'AngleRightIcon'" v-bind="ptm('pcMoveToTargetButton').icon" data-pc-section="movetotargeticon" />
+            <component :is="viewChanged ? AngleDownIcon : AngleRightIcon" v-bind="base.ptm('pcMoveToTargetButton').icon" data-pc-section="movetotargeticon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveAllToTargetAriaLabel" :disabled="moveAllDisabled('sourceList')" v-bind="{ ...buttonProps, ...moveAllToTargetProps }" :pt="ptm('pcMoveAllToTargetButton')" :unstyled="unstyled" @click="moveAllToTarget">
+      <Button :aria-label="moveAllToTargetAriaLabel" :disabled="moveAllDisabled('sourceList')" v-bind="{ ...buttonProps, ...moveAllToTargetProps }" :pt="base.ptm('pcMoveAllToTargetButton')" :unstyled="unstyled" @click="moveAllToTarget">
         <template #icon>
           <slot name="movealltotargeticon" :view-changed="viewChanged">
-            <component :is="viewChanged ? 'AngleDoubleDownIcon' : 'AngleDoubleRightIcon'" v-bind="ptm('pcMoveAllToTargetButton').icon" data-pc-section="movealltotargeticon" />
+            <component :is="viewChanged ? AngleDoubleDownIcon : AngleDoubleRightIcon" v-bind="base.ptm('pcMoveAllToTargetButton').icon" data-pc-section="movealltotargeticon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveToSourceAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveToSourceProps }" :pt="ptm('pcMoveToSourceButton')" :unstyled="unstyled" @click="moveToSource">
+      <Button :aria-label="moveToSourceAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveToSourceProps }" :pt="base.ptm('pcMoveToSourceButton')" :unstyled="unstyled" @click="moveToSource">
         <template #icon>
           <slot name="movetosourceicon" :view-changed="viewChanged">
-            <component :is="viewChanged ? 'AngleUpIcon' : 'AngleLeftIcon'" v-bind="ptm('pcMoveToSourceButton').icon" data-pc-section="movetosourceicon" />
+            <component :is="viewChanged ? AngleUpIcon : AngleLeftIcon" v-bind="base.ptm('pcMoveToSourceButton').icon" data-pc-section="movetosourceicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveAllToSourceAriaLabel" :disabled="moveAllDisabled('targetList')" v-bind="{ ...buttonProps, ...moveAllToSourceProps }" :pt="ptm('pcMoveAllToSourceButton')" :unstyled="unstyled" @click="moveAllToSource">
+      <Button :aria-label="moveAllToSourceAriaLabel" :disabled="moveAllDisabled('targetList')" v-bind="{ ...buttonProps, ...moveAllToSourceProps }" :pt="base.ptm('pcMoveAllToSourceButton')" :unstyled="unstyled" @click="moveAllToSource">
         <template #icon>
           <slot name="movealltosourceicon" :view-changed="viewChanged">
-            <component :is="viewChanged ? 'AngleDoubleUpIcon' : 'AngleDoubleLeftIcon'" v-bind="ptm('pcMoveAllToSourceButton').icon" data-pc-section="movealltosourceicon" />
+            <component :is="viewChanged ? AngleDoubleUpIcon : AngleDoubleLeftIcon" v-bind="base.ptm('pcMoveAllToSourceButton').icon" data-pc-section="movealltosourceicon" />
           </slot>
         </template>
       </Button>
       <slot name="movecontrolsend" />
     </div>
-    <div :class="cx('targetListContainer')" v-bind="ptm('targetListContainer')" data-pc-group-section="listcontainer">
+    <div :class="base.cx('targetListContainer')" v-bind="base.ptm('targetListContainer')" data-pc-group-section="listcontainer">
       <Listbox
         :id="`${idTarget}_list`"
-        ref="targetList"
+        ref="targetListBox"
         :model-value="d_selection[1]"
         :options="targetList"
         multiple
@@ -639,7 +813,7 @@ export default {
         :focus-on-hover="focusOnHover"
         :striped="striped"
         :disabled="disabled"
-        :pt="ptm('pcListbox')"
+        :pt="base.ptm('pcListbox')"
         :unstyled="unstyled"
         data-pc-group-section="list"
         @focus="onListFocus($event, 'targetList')"
@@ -656,33 +830,33 @@ export default {
         <!-- //TODO: item slot deprecated since v4.0. Use option slot. -->
       </Listbox>
     </div>
-    <div v-if="showTargetControls" :class="cx('targetControls')" v-bind="ptm('targetControls')" data-pc-group-section="controls">
+    <div v-if="showTargetControls" :class="base.cx('targetControls')" v-bind="base.ptm('targetControls')" data-pc-group-section="controls">
       <slot name="targetcontrolsstart" />
-      <Button :aria-label="moveUpAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveUpButtonProps }" :pt="ptm('pcTargetMoveUpButton')" :unstyled="unstyled" @click="moveUp($event, 1)">
+      <Button :aria-label="moveUpAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveUpButtonProps }" :pt="base.ptm('pcTargetMoveUpButton')" :unstyled="unstyled" @click="moveUp($event, 1)">
         <template #icon>
           <slot name="moveupicon">
-            <AngleUpIcon v-bind="ptm('pcTargetMoveUpButton').icon" data-pc-section="moveupicon" />
+            <AngleUpIcon v-bind="base.ptm('pcTargetMoveUpButton').icon" data-pc-section="moveupicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveTopAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveTopButtonProps }" :pt="ptm('pcTargetMoveTopButton')" :unstyled="unstyled" @click="moveTop($event, 1)">
+      <Button :aria-label="moveTopAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveTopButtonProps }" :pt="base.ptm('pcTargetMoveTopButton')" :unstyled="unstyled" @click="moveTop($event, 1)">
         <template #icon>
           <slot name="movetopicon">
-            <AngleDoubleUpIcon v-bind="ptm('pcTargetMoveTopButton').icon" data-pc-section="movetopicon" />
+            <AngleDoubleUpIcon v-bind="base.ptm('pcTargetMoveTopButton').icon" data-pc-section="movetopicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveDownAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveDownButtonProps }" :pt="ptm('pcTargetMoveDownButton')" :unstyled="unstyled" @click="moveDown($event, 1)">
+      <Button :aria-label="moveDownAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveDownButtonProps }" :pt="base.ptm('pcTargetMoveDownButton')" :unstyled="unstyled" @click="moveDown($event, 1)">
         <template #icon>
           <slot name="movedownicon">
-            <AngleDownIcon v-bind="ptm('pcTargetMoveDownButton').icon" data-pc-section="movedownicon" />
+            <AngleDownIcon v-bind="base.ptm('pcTargetMoveDownButton').icon" data-pc-section="movedownicon" />
           </slot>
         </template>
       </Button>
-      <Button :aria-label="moveBottomAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveBottomButtonProps }" :pt="ptm('pcTargetMoveBottomButton')" :unstyled="unstyled" @click="moveBottom($event, 1)">
+      <Button :aria-label="moveBottomAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveBottomButtonProps }" :pt="base.ptm('pcTargetMoveBottomButton')" :unstyled="unstyled" @click="moveBottom($event, 1)">
         <template #icon>
           <slot name="movebottomicon">
-            <AngleDoubleDownIcon v-bind="ptm('pcTargetMoveBottomButton').icon" data-pc-section="movebottomicon" />
+            <AngleDoubleDownIcon v-bind="base.ptm('pcTargetMoveBottomButton').icon" data-pc-section="movebottomicon" />
           </slot>
         </template>
       </Button>

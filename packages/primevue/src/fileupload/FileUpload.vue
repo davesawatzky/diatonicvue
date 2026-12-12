@@ -1,419 +1,609 @@
-<script>
+<script setup lang="ts">
 import { addClass, removeClass } from '@primeuix/utils/dom'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import PlusIcon from '@primevue/icons/plus'
 import TimesIcon from '@primevue/icons/times'
 import UploadIcon from '@primevue/icons/upload'
 import Button from 'primevue/button'
+import FileUploadStyle from 'primevue/fileupload/style'
 import Message from 'primevue/message'
 import ProgressBar from 'primevue/progressbar'
-import Ripple from 'primevue/ripple'
-import BaseFileUpload from './BaseFileUpload.vue'
+import { computed, provide, reactive, ref } from 'vue'
 import FileContent from './FileContent.vue'
 
-export default {
+// NB: icon bindings use component references (PlusIcon/UploadIcon/TimesIcon),
+// NOT the original's string `:is="'PlusIcon'"` form — resolveAsset cannot
+// resolve script-setup component names from raw strings (Paginator rule).
+
+// NB: the original's `directives: { ripple: Ripple }` registration is dropped —
+// `v-ripple` is used NOWHERE in the template (9a dead-import rule; OrderList/
+// Carousel precedent).
+
+defineOptions({
   name: 'FileUpload',
-  components: {
-    Button,
-    ProgressBar,
-    Message,
-    FileContent,
-    PlusIcon,
-    UploadIcon,
-    TimesIcon,
-  },
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseFileUpload,
   inheritAttrs: false,
-  emits: [
-    'select',
-    'uploader',
-    'before-upload',
-    'progress',
-    'upload',
-    'error',
-    'before-send',
-    'clear',
-    'remove',
-    'remove-uploaded-file',
-  ],
-  duplicateIEEvent: false,
-  data() {
-    return {
-      uploadedFileCount: 0,
-      files: [],
-      messages: [],
-      focused: false,
-      progress: null,
-      uploadedFiles: [],
-    }
+})
+
+// Props verbatim from BaseFileUpload.vue (<script setup> has no props
+// inheritance). NB: `style` and `class` ARE declared props on the original
+// (type: null) — `chooseButtonClass` reads `this.class` = props.class.
+const props = defineProps({
+  ...baseComponentProps,
+  name: {
+    type: String,
+    default: null,
   },
-  computed: {
-    isAdvanced() {
-      return this.mode === 'advanced'
-    },
-    isBasic() {
-      return this.mode === 'basic'
-    },
-    chooseButtonClass() {
-      return [
-        this.cx('pcChooseButton'),
-        this.class,
-      ]
-    },
-    basicFileChosenLabel() {
-      if (this.auto) {
-        return this.chooseButtonLabel
-      }
-      else if (this.hasFiles) {
-        if (this.files && this.files.length === 1)
-          return this.files[0].name
-
-        return this.$primevue.config.locale?.fileChosenMessage?.replace('{0}', this.files.length)
-      }
-
-      return this.$primevue.config.locale?.noFileChosenMessage || ''
-    },
-    hasFiles() {
-      return this.files && this.files.length > 0
-    },
-    hasUploadedFiles() {
-      return this.uploadedFiles && this.uploadedFiles.length > 0
-    },
-    chooseDisabled() {
-      return this.disabled || (this.fileLimit && this.fileLimit <= this.files.length + this.uploadedFileCount)
-    },
-    uploadDisabled() {
-      return this.disabled || !this.hasFiles || (this.fileLimit && this.fileLimit < this.files.length)
-    },
-    cancelDisabled() {
-      return this.disabled || !this.hasFiles
-    },
-    chooseButtonLabel() {
-      return this.chooseLabel || this.$primevue.config.locale.choose
-    },
-    uploadButtonLabel() {
-      return this.uploadLabel || this.$primevue.config.locale.upload
-    },
-    cancelButtonLabel() {
-      return this.cancelLabel || this.$primevue.config.locale.cancel
-    },
-    completedLabel() {
-      return this.$primevue.config.locale.completed
-    },
-    pendingLabel() {
-      return this.$primevue.config.locale.pending
-    },
+  url: {
+    type: String,
+    default: null,
   },
-  methods: {
-    upload() {
-      if (this.hasFiles)
-        this.uploader()
-    },
-    onBasicUploaderClick(event) {
-      if (event.button === 0)
-        this.$refs.fileInput.click()
-    },
-    onFileSelect(event) {
-      if (event.type !== 'drop' && this.isIE11() && this.duplicateIEEvent) {
-        this.duplicateIEEvent = false
-
-        return
-      }
-
-      if (this.isBasic && this.hasFiles) {
-        this.files = []
-      }
-
-      this.messages = []
-      this.files = this.files || []
-      const files = event.dataTransfer ? event.dataTransfer.files : event.target.files
-
-      for (const file of files) {
-        if (!this.isFileSelected(file) && !this.isFileLimitExceeded()) {
-          if (this.validate(file)) {
-            if (this.isImage(file)) {
-              file.objectURL = window.URL.createObjectURL(file)
-            }
-
-            this.files.push(file)
-          }
-        }
-      }
-
-      this.$emit('select', { originalEvent: event, files: this.files })
-
-      if (this.fileLimit) {
-        this.checkFileLimit()
-      }
-
-      if (this.auto && this.hasFiles && !this.isFileLimitExceeded()) {
-        this.uploader()
-      }
-
-      if (event.type !== 'drop' && this.isIE11()) {
-        this.clearIEInput()
-      }
-      else {
-        this.clearInputElement()
-      }
-    },
-    choose() {
-      this.$refs.fileInput.click()
-    },
-    uploader() {
-      if (this.customUpload) {
-        if (this.fileLimit) {
-          this.uploadedFileCount += this.files.length
-        }
-
-        this.$emit('uploader', { files: this.files })
-      }
-      else {
-        const xhr = new XMLHttpRequest()
-        const formData = new FormData()
-
-        this.$emit('before-upload', {
-          xhr,
-          formData,
-        })
-
-        for (const file of this.files) {
-          formData.append(this.name, file, file.name)
-        }
-
-        xhr.upload.addEventListener('progress', (event) => {
-          if (event.lengthComputable) {
-            this.progress = Math.round((event.loaded * 100) / event.total)
-          }
-
-          this.$emit('progress', {
-            originalEvent: event,
-            progress: this.progress,
-          })
-        })
-
-        xhr.onreadystatechange = () => {
-          if (xhr.readyState === 4) {
-            this.progress = 0
-
-            if (xhr.status >= 200 && xhr.status < 300) {
-              if (this.fileLimit) {
-                this.uploadedFileCount += this.files.length
-              }
-
-              this.$emit('upload', {
-                xhr,
-                files: this.files,
-              })
-              this.uploadedFiles.push(...this.files)
-            }
-            else {
-              this.$emit('error', {
-                xhr,
-                files: this.files,
-              })
-            }
-
-            this.clear()
-          }
-        }
-
-        if (this.url) {
-          xhr.open('POST', this.url, true)
-
-          this.$emit('before-send', {
-            xhr,
-            formData,
-          })
-
-          xhr.withCredentials = this.withCredentials
-
-          xhr.send(formData)
-        }
-      }
-    },
-    clear() {
-      this.files = []
-      this.messages = null
-      this.$emit('clear')
-
-      if (this.isAdvanced) {
-        this.clearInputElement()
-      }
-    },
-    onFocus() {
-      this.focused = true
-    },
-    onBlur() {
-      this.focused = false
-    },
-    isFileSelected(file) {
-      if (this.files && this.files.length) {
-        for (const sFile of this.files) {
-          if (sFile.name + sFile.type + sFile.size === file.name + file.type + file.size)
-            return true
-        }
-      }
-
-      return false
-    },
-    isIE11() {
-      return !!window.MSInputMethodContext && !!document.documentMode
-    },
-    validate(file) {
-      if (this.accept && !this.isFileTypeValid(file)) {
-        this.messages.push(this.invalidFileTypeMessage.replace('{0}', file.name).replace('{1}', this.accept))
-
-        return false
-      }
-
-      if (this.maxFileSize && file.size > this.maxFileSize) {
-        this.messages.push(this.invalidFileSizeMessage.replace('{0}', file.name).replace('{1}', this.formatSize(this.maxFileSize)))
-
-        return false
-      }
-
-      return true
-    },
-    isFileTypeValid(file) {
-      const acceptableTypes = this.accept.split(',').map(type => type.trim())
-
-      for (const type of acceptableTypes) {
-        const acceptable = this.isWildcard(type)
-          ? this.getTypeClass(file.type) === this.getTypeClass(type)
-          : file.type == type || this.getFileExtension(file).toLowerCase() === type.toLowerCase()
-
-        if (acceptable) {
-          return true
-        }
-      }
-
-      return false
-    },
-    getTypeClass(fileType) {
-      return fileType.substring(0, fileType.indexOf('/'))
-    },
-    isWildcard(fileType) {
-      return fileType.includes('*')
-    },
-    getFileExtension(file) {
-      return `.${file.name.split('.').pop()}`
-    },
-    isImage(file) {
-      return /^image\//.test(file.type)
-    },
-    onDragEnter(event) {
-      if (!this.disabled && (!this.hasFiles || this.multiple)) {
-        event.stopPropagation()
-        event.preventDefault()
-      }
-    },
-    onDragOver(event) {
-      if (!this.disabled && (!this.hasFiles || this.multiple)) {
-        !this.isUnstyled && addClass(this.$refs.content, 'p-fileupload-highlight')
-        this.$refs.content && this.$refs.content.setAttribute('data-p-highlight', true)
-        event.stopPropagation()
-        event.preventDefault()
-      }
-    },
-    onDragLeave() {
-      if (!this.disabled) {
-        !this.isUnstyled && removeClass(this.$refs.content, 'p-fileupload-highlight')
-        this.$refs.content && this.$refs.content.setAttribute('data-p-highlight', false)
-      }
-    },
-    onDrop(event) {
-      if (!this.disabled) {
-        !this.isUnstyled && removeClass(this.$refs.content, 'p-fileupload-highlight')
-        this.$refs.content && this.$refs.content.setAttribute('data-p-highlight', false)
-        event.stopPropagation()
-        event.preventDefault()
-
-        const files = event.dataTransfer ? event.dataTransfer.files : event.target.files
-        const allowDrop = this.multiple || (files && files.length === 1)
-
-        if (allowDrop) {
-          this.onFileSelect(event)
-        }
-      }
-    },
-    remove(index) {
-      this.clearInputElement()
-      const removedFile = this.files.splice(index, 1)[0]
-
-      this.files = [...this.files]
-      this.$emit('remove', {
-        file: removedFile,
-        files: this.files,
-      })
-    },
-    removeUploadedFile(index) {
-      const removedFile = this.uploadedFiles.splice(index, 1)[0]
-
-      this.uploadedFiles = [...this.uploadedFiles]
-      this.$emit('remove-uploaded-file', {
-        file: removedFile,
-        files: this.uploadedFiles,
-      })
-    },
-    clearInputElement() {
-      this.$refs.fileInput.value = ''
-    },
-    clearIEInput() {
-      if (this.$refs.fileInput) {
-        this.duplicateIEEvent = true // IE11 fix to prevent onFileChange trigger again
-        this.$refs.fileInput.value = ''
-      }
-    },
-    formatSize(bytes) {
-      const k = 1024
-      const dm = 3
-      const sizes = this.$primevue.config.locale?.fileSizeTypes || [
-        'B',
-        'KB',
-        'MB',
-        'GB',
-        'TB',
-        'PB',
-        'EB',
-        'ZB',
-        'YB',
-      ]
-
-      if (bytes === 0) {
-        return `0 ${sizes[0]}`
-      }
-
-      const i = Math.floor(Math.log(bytes) / Math.log(k))
-      const formattedSize = parseFloat((bytes / k ** i).toFixed(dm))
-
-      return `${formattedSize} ${sizes[i]}`
-    },
-    isFileLimitExceeded() {
-      if (this.fileLimit && this.fileLimit <= this.files.length + this.uploadedFileCount && this.focused) {
-        this.focused = false
-      }
-
-      return this.fileLimit && this.fileLimit < this.files.length + this.uploadedFileCount
-    },
-    checkFileLimit() {
-      if (this.isFileLimitExceeded()) {
-        this.messages.push(this.invalidFileLimitMessage.replace('{0}', this.fileLimit.toString()))
-      }
-    },
-    onMessageClose() {
-      this.messages = null
+  mode: {
+    type: String,
+    default: 'advanced',
+  },
+  multiple: {
+    type: Boolean,
+    default: false,
+  },
+  accept: {
+    type: String,
+    default: null,
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  auto: {
+    type: Boolean,
+    default: false,
+  },
+  maxFileSize: {
+    type: Number,
+    default: null,
+  },
+  invalidFileSizeMessage: {
+    type: String,
+    default: '{0}: Invalid file size, file size should be smaller than {1}.',
+  },
+  invalidFileTypeMessage: {
+    type: String,
+    default: '{0}: Invalid file type, allowed file types: {1}.',
+  },
+  fileLimit: {
+    type: Number,
+    default: null,
+  },
+  invalidFileLimitMessage: {
+    type: String,
+    default: 'Maximum number of files exceeded, limit is {0} at most.',
+  },
+  withCredentials: {
+    type: Boolean,
+    default: false,
+  },
+  previewWidth: {
+    type: Number,
+    default: 50,
+  },
+  chooseLabel: {
+    type: String,
+    default: null,
+  },
+  uploadLabel: {
+    type: String,
+    default: null,
+  },
+  cancelLabel: {
+    type: String,
+    default: null,
+  },
+  customUpload: {
+    type: Boolean,
+    default: false,
+  },
+  showUploadButton: {
+    type: Boolean,
+    default: true,
+  },
+  showCancelButton: {
+    type: Boolean,
+    default: true,
+  },
+  chooseIcon: {
+    type: String,
+    default: undefined,
+  },
+  uploadIcon: {
+    type: String,
+    default: undefined,
+  },
+  cancelIcon: {
+    type: String,
+    default: undefined,
+  },
+  style: null,
+  class: null,
+  chooseButtonProps: {
+    type: null,
+    default: null,
+  },
+  uploadButtonProps: {
+    type: Object,
+    default() {
+      return { severity: 'secondary' }
     },
   },
+  cancelButtonProps: {
+    type: Object,
+    default() {
+      return { severity: 'secondary' }
+    },
+  },
+})
+
+const emit = defineEmits([
+  'select',
+  'uploader',
+  'before-upload',
+  'progress',
+  'upload',
+  'error',
+  'before-send',
+  'clear',
+  'remove',
+  'remove-uploaded-file',
+])
+
+// The original's mutable non-reactive instance field (root-level custom
+// option) → closure let (exact Options semantics). NB: NO initializer —
+// component-level custom options are NOT seeded onto the instance (first read
+// `undefined`, the declared `false` is dead; truthiness-equivalent). The
+// clearIEInput write precedes the next onFileSelect read anyway.
+let duplicateIEEvent: any
+
+// Mirrors the original's `data()` state. Top-level refs so VTU's setData
+// (`__isScriptSetup` → setupState merge) can write them.
+const uploadedFileCount = ref(0)
+const files = ref<any[]>([])
+const messages = ref<any>([])
+const focused = ref(false)
+const progress = ref<any>(null)
+const uploadedFiles = ref<any[]>([])
+
+// The reactive mirror backs the `$params.state` / `$data` channel for PT
+// callbacks. NB: the FileUploadState d.ts is stale — it lists 5 fields, the
+// original's `$data` also carried `focused` (OrderListState NB precedent:
+// mirror the original data(), not the d.ts).
+const state = reactive({
+  uploadedFileCount,
+  files,
+  messages,
+  focused,
+  progress,
+  uploadedFiles,
+})
+
+// Template refs (the original's string refs `fileInput` — advanced AND basic
+// branches, only one renders at a time — and `content`).
+const fileInput = ref<any>(null)
+const content = ref<any>(null)
+
+// Public surface via the facade `exposed:` channel (never defineExpose — the
+// composable assigns instance.exposed = hostInstance, so template refs and the
+// $pcFileUpload inject channel see this). FileUploadMethods declares `upload`
+// ONLY; the slot-callback-reachable methods (choose/uploader/clear/remove/
+// removeUploadedFile — handed to user code via the header/content slot props)
+// plus `upload` were Options-API-public (ref-reachable) in the original and
+// stay exposed (Chart precedent). Everything else (onFileSelect, validate,
+// isIE11, clearInputElement, ...) is template/internal-only → internal.
+const exposed: Record<string, any> = {}
+
+const base = useBaseComponent(props, { style: FileUploadStyle, exposed, state })
+
+// Provide $pcFileUpload and $parentInstance (mirroring BaseFileUpload's
+// provide topology) so child components and legacy $parentInstance consumers
+// see this instance.
+provide('$pcFileUpload', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+const isAdvanced = computed(() => props.mode === 'advanced')
+const isBasic = computed(() => props.mode === 'basic')
+const chooseButtonClass = computed(() => {
+  return [
+    base.cx('pcChooseButton'),
+    props.class,
+  ]
+})
+const basicFileChosenLabel = computed(() => {
+  if (props.auto) {
+    return chooseButtonLabel.value
+  }
+  else if (hasFiles.value) {
+    if (files.value && files.value.length === 1)
+      return files.value[0].name
+
+    return base.hostInstance.$primevue.config.locale?.fileChosenMessage?.replace('{0}', files.value.length)
+  }
+
+  return base.hostInstance.$primevue.config.locale?.noFileChosenMessage || ''
+})
+const hasFiles = computed(() => {
+  return files.value && files.value.length > 0
+})
+const hasUploadedFiles = computed(() => {
+  return uploadedFiles.value && uploadedFiles.value.length > 0
+})
+const chooseDisabled = computed(() => {
+  return props.disabled || (props.fileLimit && props.fileLimit <= files.value.length + uploadedFileCount.value)
+})
+const uploadDisabled = computed(() => {
+  return props.disabled || !hasFiles.value || (props.fileLimit && props.fileLimit < files.value.length)
+})
+const cancelDisabled = computed(() => {
+  return props.disabled || !hasFiles.value
+})
+const chooseButtonLabel = computed(() => {
+  return props.chooseLabel || base.hostInstance.$primevue.config.locale.choose
+})
+const uploadButtonLabel = computed(() => {
+  return props.uploadLabel || base.hostInstance.$primevue.config.locale.upload
+})
+const cancelButtonLabel = computed(() => {
+  return props.cancelLabel || base.hostInstance.$primevue.config.locale.cancel
+})
+const completedLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.completed
+})
+const pendingLabel = computed(() => {
+  return base.hostInstance.$primevue.config.locale.pending
+})
+
+function upload() {
+  if (hasFiles.value)
+    uploader()
 }
+
+function onBasicUploaderClick(event: any) {
+  if (event.button === 0)
+    fileInput.value.click()
+}
+
+function onFileSelect(event: any) {
+  if (event.type !== 'drop' && isIE11() && duplicateIEEvent) {
+    duplicateIEEvent = false
+
+    return
+  }
+
+  if (isBasic.value && hasFiles.value) {
+    files.value = []
+  }
+
+  messages.value = []
+  files.value = files.value || []
+  // NB: local renamed from `files` — the original's `const files` (event
+  // FileList) shadowed nothing in Options API (data lives on `this`), but in
+  // <script setup> it would shadow the `files` ref (TS + runtime break).
+  const eventFiles = event.dataTransfer ? event.dataTransfer.files : event.target.files
+
+  for (const file of eventFiles) {
+    if (!isFileSelected(file) && !isFileLimitExceeded()) {
+      if (validate(file)) {
+        if (isImage(file)) {
+          file.objectURL = window.URL.createObjectURL(file)
+        }
+
+        files.value.push(file)
+      }
+    }
+  }
+
+  emit('select', { originalEvent: event, files: files.value })
+
+  if (props.fileLimit) {
+    checkFileLimit()
+  }
+
+  if (props.auto && hasFiles.value && !isFileLimitExceeded()) {
+    uploader()
+  }
+
+  if (event.type !== 'drop' && isIE11()) {
+    clearIEInput()
+  }
+  else {
+    clearInputElement()
+  }
+}
+
+function choose() {
+  fileInput.value.click()
+}
+
+function uploader() {
+  if (props.customUpload) {
+    if (props.fileLimit) {
+      uploadedFileCount.value += files.value.length
+    }
+
+    emit('uploader', { files: files.value })
+  }
+  else {
+    const xhr = new XMLHttpRequest()
+    const formData = new FormData()
+
+    emit('before-upload', {
+      xhr,
+      formData,
+    })
+
+    for (const file of files.value) {
+      formData.append(props.name, file, file.name)
+    }
+
+    xhr.upload.addEventListener('progress', (event: any) => {
+      if (event.lengthComputable) {
+        progress.value = Math.round((event.loaded * 100) / event.total)
+      }
+
+      emit('progress', {
+        originalEvent: event,
+        progress: progress.value,
+      })
+    })
+
+    xhr.onreadystatechange = () => {
+      if (xhr.readyState === 4) {
+        progress.value = 0
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          if (props.fileLimit) {
+            uploadedFileCount.value += files.value.length
+          }
+
+          emit('upload', {
+            xhr,
+            files: files.value,
+          })
+          uploadedFiles.value.push(...files.value)
+        }
+        else {
+          emit('error', {
+            xhr,
+            files: files.value,
+          })
+        }
+
+        clear()
+      }
+    }
+
+    if (props.url) {
+      xhr.open('POST', props.url, true)
+
+      emit('before-send', {
+        xhr,
+        formData,
+      })
+
+      xhr.withCredentials = props.withCredentials
+
+      xhr.send(formData)
+    }
+  }
+}
+
+function clear() {
+  files.value = []
+  messages.value = null
+  emit('clear')
+
+  if (isAdvanced.value) {
+    clearInputElement()
+  }
+}
+
+function onFocus() {
+  focused.value = true
+}
+
+function onBlur() {
+  focused.value = false
+}
+
+function isFileSelected(file: any) {
+  if (files.value && files.value.length) {
+    for (const sFile of files.value) {
+      if (sFile.name + sFile.type + sFile.size === file.name + file.type + file.size)
+        return true
+    }
+  }
+
+  return false
+}
+
+function isIE11() {
+  return !!(window as any).MSInputMethodContext && !!(document as any).documentMode
+}
+
+function validate(file: any) {
+  if (props.accept && !isFileTypeValid(file)) {
+    messages.value.push(props.invalidFileTypeMessage.replace('{0}', file.name).replace('{1}', props.accept))
+
+    return false
+  }
+
+  if (props.maxFileSize && file.size > props.maxFileSize) {
+    messages.value.push(props.invalidFileSizeMessage.replace('{0}', file.name).replace('{1}', formatSize(props.maxFileSize)))
+
+    return false
+  }
+
+  return true
+}
+
+function isFileTypeValid(file: any) {
+  const acceptableTypes = props.accept!.split(',').map((type: string) => type.trim())
+
+  for (const type of acceptableTypes) {
+    // NB: loose `==` kept verbatim (the original's comparison; eqeqeq is a
+    // repo 'warn' — already in the baseline).
+    const acceptable = isWildcard(type)
+      ? getTypeClass(file.type) === getTypeClass(type)
+      : file.type == type || getFileExtension(file).toLowerCase() === type.toLowerCase()
+
+    if (acceptable) {
+      return true
+    }
+  }
+
+  return false
+}
+
+function getTypeClass(fileType: string) {
+  return fileType.substring(0, fileType.indexOf('/'))
+}
+
+function isWildcard(fileType: string) {
+  return fileType.includes('*')
+}
+
+function getFileExtension(file: any) {
+  return `.${file.name.split('.').pop()}`
+}
+
+function isImage(file: any) {
+  return /^image\//.test(file.type)
+}
+
+function onDragEnter(event: any) {
+  if (!props.disabled && (!hasFiles.value || props.multiple)) {
+    event.stopPropagation()
+    event.preventDefault()
+  }
+}
+
+function onDragOver(event: any) {
+  if (!props.disabled && (!hasFiles.value || props.multiple)) {
+    !base.isUnstyled.value && addClass(content.value, 'p-fileupload-highlight')
+    content.value && content.value.setAttribute('data-p-highlight', true)
+    event.stopPropagation()
+    event.preventDefault()
+  }
+}
+
+function onDragLeave() {
+  if (!props.disabled) {
+    !base.isUnstyled.value && removeClass(content.value, 'p-fileupload-highlight')
+    content.value && content.value.setAttribute('data-p-highlight', false)
+  }
+}
+
+function onDrop(event: any) {
+  if (!props.disabled) {
+    !base.isUnstyled.value && removeClass(content.value, 'p-fileupload-highlight')
+    content.value && content.value.setAttribute('data-p-highlight', false)
+    event.stopPropagation()
+    event.preventDefault()
+
+    const files = event.dataTransfer ? event.dataTransfer.files : event.target.files
+    const allowDrop = props.multiple || (files && files.length === 1)
+
+    if (allowDrop) {
+      onFileSelect(event)
+    }
+  }
+}
+
+function remove(index: number) {
+  clearInputElement()
+  const removedFile = files.value.splice(index, 1)[0]
+
+  files.value = [...files.value]
+  emit('remove', {
+    file: removedFile,
+    files: files.value,
+  })
+}
+
+function removeUploadedFile(index: number) {
+  const removedFile = uploadedFiles.value.splice(index, 1)[0]
+
+  uploadedFiles.value = [...uploadedFiles.value]
+  emit('remove-uploaded-file', {
+    file: removedFile,
+    files: uploadedFiles.value,
+  })
+}
+
+function clearInputElement() {
+  fileInput.value.value = ''
+}
+
+function clearIEInput() {
+  if (fileInput.value) {
+    duplicateIEEvent = true // IE11 fix to prevent onFileChange trigger again
+    fileInput.value.value = ''
+  }
+}
+
+function formatSize(bytes: any) {
+  const k = 1024
+  const dm = 3
+  const sizes = base.hostInstance.$primevue.config.locale?.fileSizeTypes || [
+    'B',
+    'KB',
+    'MB',
+    'GB',
+    'TB',
+    'PB',
+    'EB',
+    'ZB',
+    'YB',
+  ]
+
+  if (bytes === 0) {
+    return `0 ${sizes[0]}`
+  }
+
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const formattedSize = parseFloat((bytes / k ** i).toFixed(dm))
+
+  return `${formattedSize} ${sizes[i]}`
+}
+
+function isFileLimitExceeded() {
+  if (props.fileLimit && props.fileLimit <= files.value.length + uploadedFileCount.value && focused.value) {
+    focused.value = false
+  }
+
+  return props.fileLimit && props.fileLimit < files.value.length + uploadedFileCount.value
+}
+
+function checkFileLimit() {
+  if (isFileLimitExceeded()) {
+    messages.value.push(props.invalidFileLimitMessage.replace('{0}', props.fileLimit!.toString()))
+  }
+}
+
+function onMessageClose() {
+  messages.value = null
+}
+
+Object.assign(exposed, {
+  upload,
+  choose,
+  uploader,
+  clear,
+  remove,
+  removeUploadedFile,
+})
 </script>
 
 <template>
-  <div v-if="isAdvanced" :class="cx('root')" v-bind="ptmi('root')">
-    <input ref="fileInput" type="file" :multiple="multiple" :accept="accept" :disabled="chooseDisabled" v-bind="ptm('input')" @change="onFileSelect">
-    <div :class="cx('header')" v-bind="ptm('header')">
+  <div v-if="isAdvanced" :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <input ref="fileInput" type="file" :multiple="multiple" :accept="accept" :disabled="chooseDisabled" v-bind="base.ptm('input')" @change="onFileSelect">
+    <div :class="base.cx('header')" v-bind="base.ptm('header')">
       <slot name="header" :files="files" :uploaded-files="uploadedFiles" :choose-callback="choose" :upload-callback="uploader" :clear-callback="clear">
         <Button
           :label="chooseButtonLabel"
@@ -422,7 +612,7 @@ export default {
           :disabled="disabled"
           :unstyled="unstyled"
           v-bind="chooseButtonProps"
-          :pt="ptm('pcChooseButton')"
+          :pt="base.ptm('pcChooseButton')"
           @click="choose"
           @keydown.enter="choose"
           @focus="onFocus"
@@ -430,49 +620,49 @@ export default {
         >
           <template #icon="iconProps">
             <slot name="chooseicon">
-              <component :is="chooseIcon ? 'span' : 'PlusIcon'" :class="[iconProps.class, chooseIcon]" aria-hidden="true" v-bind="ptm('pcChooseButton').icon" />
+              <component :is="chooseIcon ? 'span' : PlusIcon" :class="[iconProps.class, chooseIcon]" aria-hidden="true" v-bind="base.ptm('pcChooseButton').icon" />
             </slot>
           </template>
         </Button>
-        <Button v-if="showUploadButton" :class="cx('pcUploadButton')" :label="uploadButtonLabel" :disabled="uploadDisabled" :unstyled="unstyled" v-bind="uploadButtonProps" :pt="ptm('pcUploadButton')" @click="uploader">
+        <Button v-if="showUploadButton" :class="base.cx('pcUploadButton')" :label="uploadButtonLabel" :disabled="uploadDisabled" :unstyled="unstyled" v-bind="uploadButtonProps" :pt="base.ptm('pcUploadButton')" @click="uploader">
           <template #icon="iconProps">
             <slot name="uploadicon">
-              <component :is="uploadIcon ? 'span' : 'UploadIcon'" :class="[iconProps.class, uploadIcon]" aria-hidden="true" v-bind="ptm('pcUploadButton').icon" data-pc-section="uploadbuttonicon" />
+              <component :is="uploadIcon ? 'span' : UploadIcon" :class="[iconProps.class, uploadIcon]" aria-hidden="true" v-bind="base.ptm('pcUploadButton').icon" data-pc-section="uploadbuttonicon" />
             </slot>
           </template>
         </Button>
-        <Button v-if="showCancelButton" :class="cx('pcCancelButton')" :label="cancelButtonLabel" :disabled="cancelDisabled" :unstyled="unstyled" v-bind="cancelButtonProps" :pt="ptm('pcCancelButton')" @click="clear">
+        <Button v-if="showCancelButton" :class="base.cx('pcCancelButton')" :label="cancelButtonLabel" :disabled="cancelDisabled" :unstyled="unstyled" v-bind="cancelButtonProps" :pt="base.ptm('pcCancelButton')" @click="clear">
           <template #icon="iconProps">
             <slot name="cancelicon">
-              <component :is="cancelIcon ? 'span' : 'TimesIcon'" :class="[iconProps.class, cancelIcon]" aria-hidden="true" v-bind="ptm('pcCancelButton').icon" data-pc-section="cancelbuttonicon" />
+              <component :is="cancelIcon ? 'span' : TimesIcon" :class="[iconProps.class, cancelIcon]" aria-hidden="true" v-bind="base.ptm('pcCancelButton').icon" data-pc-section="cancelbuttonicon" />
             </slot>
           </template>
         </Button>
       </slot>
     </div>
-    <div ref="content" :class="cx('content')" v-bind="ptm('content')" :data-p-highlight="false" @dragenter="onDragEnter" @dragover="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
+    <div ref="content" :class="base.cx('content')" v-bind="base.ptm('content')" :data-p-highlight="false" @dragenter="onDragEnter" @dragover="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
       <slot name="content" :files="files" :uploaded-files="uploadedFiles" :remove-uploaded-file-callback="removeUploadedFile" :remove-file-callback="remove" :progress="progress" :messages="messages">
-        <ProgressBar v-if="hasFiles" :value="progress" :show-value="false" :unstyled="unstyled" :pt="ptm('pcProgressbar')" />
-        <Message v-for="msg of messages" :key="msg" severity="error" :unstyled="unstyled" :pt="ptm('pcMessage')" @close="onMessageClose">
+        <ProgressBar v-if="hasFiles" :value="progress" :show-value="false" :unstyled="unstyled" :pt="base.ptm('pcProgressbar')" />
+        <Message v-for="msg of messages" :key="msg" severity="error" :unstyled="unstyled" :pt="base.ptm('pcMessage')" @close="onMessageClose">
           {{ msg }}
         </Message>
-        <div v-if="hasFiles" :class="cx('fileList')">
+        <div v-if="hasFiles" :class="base.cx('fileList')">
           <FileContent :files="files" :badge-value="pendingLabel" :preview-width="previewWidth" :templates="$slots" :unstyled="unstyled" :pt="pt" @remove="remove" />
         </div>
-        <div v-if="hasUploadedFiles" :class="cx('fileList')">
+        <div v-if="hasUploadedFiles" :class="base.cx('fileList')">
           <FileContent :files="uploadedFiles" :badge-value="completedLabel" badge-severity="success" :preview-width="previewWidth" :templates="$slots" :unstyled="unstyled" :pt="pt" @remove="removeUploadedFile" />
         </div>
       </slot>
-      <div v-if="$slots.empty && !hasFiles && !hasUploadedFiles" v-bind="ptm('empty')">
+      <div v-if="$slots.empty && !hasFiles && !hasUploadedFiles" v-bind="base.ptm('empty')">
         <slot name="empty" />
       </div>
     </div>
   </div>
-  <div v-else-if="isBasic" :class="cx('root')" v-bind="ptmi('root')">
-    <Message v-for="msg of messages" :key="msg" severity="error" :unstyled="unstyled" :pt="ptm('pcMessage')" @close="onMessageClose">
+  <div v-else-if="isBasic" :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <Message v-for="msg of messages" :key="msg" severity="error" :unstyled="unstyled" :pt="base.ptm('pcMessage')" @close="onMessageClose">
       {{ msg }}
     </Message>
-    <div :class="cx('basicContent')" v-bind="ptm('basicContent')">
+    <div :class="base.cx('basicContent')" v-bind="base.ptm('basicContent')">
       <Button
         :label="chooseButtonLabel"
         :class="chooseButtonClass"
@@ -480,7 +670,7 @@ export default {
         :disabled="disabled"
         :unstyled="unstyled"
         v-bind="chooseButtonProps"
-        :pt="ptm('pcChooseButton')"
+        :pt="base.ptm('pcChooseButton')"
         @mouseup="onBasicUploaderClick"
         @keydown.enter="choose"
         @focus="onFocus"
@@ -488,16 +678,16 @@ export default {
       >
         <template #icon="iconProps">
           <slot name="chooseicon">
-            <component :is="chooseIcon ? 'span' : 'PlusIcon'" :class="[iconProps.class, chooseIcon]" aria-hidden="true" v-bind="ptm('pcChooseButton').icon" />
+            <component :is="chooseIcon ? 'span' : PlusIcon" :class="[iconProps.class, chooseIcon]" aria-hidden="true" v-bind="base.ptm('pcChooseButton').icon" />
           </slot>
         </template>
       </Button>
-      <slot v-if="!auto" name="filelabel" :class="cx('filelabel')" :files="files">
-        <span :class="cx('filelabel')">
+      <slot v-if="!auto" name="filelabel" :class="base.cx('filelabel')" :files="files">
+        <span :class="base.cx('filelabel')">
           {{ basicFileChosenLabel }}
         </span>
       </slot>
-      <input ref="fileInput" type="file" :accept="accept" :disabled="disabled" :multiple="multiple" v-bind="ptm('input')" @change="onFileSelect" @focus="onFocus" @blur="onBlur">
+      <input ref="fileInput" type="file" :accept="accept" :disabled="disabled" :multiple="multiple" v-bind="base.ptm('input')" @change="onFileSelect" @focus="onFocus" @blur="onBlur">
     </div>
   </div>
 </template>
