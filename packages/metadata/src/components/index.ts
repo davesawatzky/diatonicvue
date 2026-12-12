@@ -3,14 +3,11 @@ import { toMeta } from '../index'
 
 export const form: MetaType[] = toMeta([
   'AutoComplete',
-  'Calendar',
   'CascadeSelect',
   'Checkbox',
   'CheckboxGroup',
-  'Chips',
   'ColorPicker',
   'DatePicker',
-  'Dropdown',
   'Editor',
   'FloatLabel',
   'Fluid',
@@ -23,7 +20,6 @@ export const form: MetaType[] = toMeta([
   'InputMask',
   'InputNumber',
   'InputOtp',
-  'InputSwitch',
   'InputText',
   'Knob',
   'Listbox',
@@ -108,9 +104,7 @@ export const overlay: MetaType[] = toMeta([
     name: 'DynamicDialog',
     use: { as: 'DialogService' },
   },
-  'OverlayPanel',
   'Popover',
-  'Sidebar',
 ])
 
 export const file: MetaType[] = toMeta(['FileUpload'])

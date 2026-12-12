@@ -9,9 +9,9 @@
  */
 import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
-import type { DropdownPassThroughOptions } from 'primevue/dropdown'
 import type { InputNumberPassThroughOptions } from 'primevue/inputnumber'
 import type { PassThroughOptions } from 'primevue/passthrough'
+import type { SelectPassThroughOptions } from 'primevue/select'
 import type { VNode } from 'vue'
 
 export declare type PaginatorPassThroughOptionType<T = any> = PaginatorPassThroughAttributes | ((options: PaginatorPassThroughMethodOptions<T>) => PaginatorPassThroughAttributes | string) | string | null | undefined
@@ -127,14 +127,14 @@ export interface PaginatorPassThroughOptions<T = any> {
   current?: PaginatorPassThroughOptionType<T>
   /**
    * Used to pass attributes to the Dropdown component.
-   * @see {@link DropdownPassThroughOptions}
+   * @see {@link SelectPassThroughOptions}
    */
-  pcRowPerPageDropdown?: DropdownPassThroughOptions<PaginatorSharedPassThroughMethodOptions>
+  pcRowPerPageDropdown?: SelectPassThroughOptions<PaginatorSharedPassThroughMethodOptions>
   /**
    * Used to pass attributes to the Dropdown component.
-   * @see {@link DropdownPassThroughOptions}
+   * @see {@link SelectPassThroughOptions}
    */
-  pcJumpToPageDropdown?: DropdownPassThroughOptions<PaginatorSharedPassThroughMethodOptions>
+  pcJumpToPageDropdown?: SelectPassThroughOptions<PaginatorSharedPassThroughMethodOptions>
   /**
    * Used to pass attributes to the Dropdown component.
    * @see {@link InputNumberPassThroughOptions}

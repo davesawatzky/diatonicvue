@@ -127,12 +127,6 @@ export { default as ButtonGroup } from '../buttongroup/ButtonGroup.vue';
 export * from '../buttongroup/style/ButtonGroupStyle.js';
 export { default as ButtonGroupStyle } from '../buttongroup/style/ButtonGroupStyle.js';
 
-// Calendar
-export * from '../calendar/Calendar.vue';
-export { default as Calendar } from '../calendar/Calendar.vue';
-export * from '../calendar/style/CalendarStyle.js';
-export { default as CalendarStyle } from '../calendar/style/CalendarStyle.js';
-
 // Card
 export * from '../card/Card.vue';
 export { default as Card } from '../card/Card.vue';
@@ -168,12 +162,6 @@ export * from '../chip/Chip.vue';
 export { default as Chip } from '../chip/Chip.vue';
 export * from '../chip/style/ChipStyle.js';
 export { default as ChipStyle } from '../chip/style/ChipStyle.js';
-
-// Chips
-export * from '../chips/Chips.vue';
-export { default as Chips } from '../chips/Chips.vue';
-export * from '../chips/style/ChipsStyle.js';
-export { default as ChipsStyle } from '../chips/style/ChipsStyle.js';
 
 // ColorPicker
 export * from '../colorpicker/ColorPicker.vue';
@@ -274,12 +262,6 @@ export * from '../drawer/Drawer.vue';
 export { default as Drawer } from '../drawer/Drawer.vue';
 export * from '../drawer/style/DrawerStyle.js';
 export { default as DrawerStyle } from '../drawer/style/DrawerStyle.js';
-
-// Dropdown
-export * from '../dropdown/Dropdown.vue';
-export { default as Dropdown } from '../dropdown/Dropdown.vue';
-export * from '../dropdown/style/DropdownStyle.js';
-export { default as DropdownStyle } from '../dropdown/style/DropdownStyle.js';
 
 // DynamicDialog
 export * from '../dynamicdialog/DynamicDialog.vue';
@@ -405,12 +387,6 @@ export { default as InputOtp } from '../inputotp/InputOtp.vue';
 export * from '../inputotp/style/InputOtpStyle.js';
 export { default as InputOtpStyle } from '../inputotp/style/InputOtpStyle.js';
 
-// InputSwitch
-export * from '../inputswitch/InputSwitch.vue';
-export { default as InputSwitch } from '../inputswitch/InputSwitch.vue';
-export * from '../inputswitch/style/InputSwitchStyle.js';
-export { default as InputSwitchStyle } from '../inputswitch/style/InputSwitchStyle.js';
-
 // InputText
 export * from '../inputtext/InputText.vue';
 export { default as InputText } from '../inputtext/InputText.vue';
@@ -492,12 +468,6 @@ export { default as OverlayBadgeStyle } from '../overlaybadge/style/OverlayBadge
 // OverlayEventBus
 export * from '../overlayeventbus/OverlayEventBus.js';
 export { default as OverlayEventBus } from '../overlayeventbus/OverlayEventBus.js';
-
-// OverlayPanel
-export * from '../overlaypanel/OverlayPanel.vue';
-export { default as OverlayPanel } from '../overlaypanel/OverlayPanel.vue';
-export * from '../overlaypanel/style/OverlayPanelStyle.js';
-export { default as OverlayPanelStyle } from '../overlaypanel/style/OverlayPanelStyle.js';
 
 // Paginator
 export * from '../paginator/Paginator.vue';
@@ -606,12 +576,6 @@ export * from '../selectbutton/SelectButton.vue';
 export { default as SelectButton } from '../selectbutton/SelectButton.vue';
 export * from '../selectbutton/style/SelectButtonStyle.js';
 export { default as SelectButtonStyle } from '../selectbutton/style/SelectButtonStyle.js';
-
-// Sidebar
-export * from '../sidebar/Sidebar.vue';
-export { default as Sidebar } from '../sidebar/Sidebar.vue';
-export * from '../sidebar/style/SidebarStyle.js';
-export { default as SidebarStyle } from '../sidebar/style/SidebarStyle.js';
 
 // Skeleton
 export * from '../skeleton/Skeleton.vue';

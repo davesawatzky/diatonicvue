@@ -15,7 +15,7 @@ import type { BlockUIPassThroughOptions } from 'primevue/blockui'
 import type { BreadcrumbPassThroughOptions } from 'primevue/breadcrumb'
 import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { ButtonGroupPassThroughOptions } from 'primevue/buttongroup'
-import type { CalendarPassThroughOptions } from 'primevue/calendar'
+
 import type { CardPassThroughOptions } from 'primevue/card'
 import type { CarouselPassThroughOptions } from 'primevue/carousel'
 import type { CascadeSelectPassThroughOptions } from 'primevue/cascadeselect'
@@ -23,7 +23,7 @@ import type { ChartPassThroughOptions } from 'primevue/chart'
 import type { CheckboxPassThroughOptions } from 'primevue/checkbox'
 import type { CheckboxGroupPassThroughOptions } from 'primevue/checkboxgroup'
 import type { ChipPassThroughOptions } from 'primevue/chip'
-import type { ChipsPassThroughOptions } from 'primevue/chips'
+
 import type { ColorPickerPassThroughOptions } from 'primevue/colorpicker'
 import type { ColumnPassThroughOptions } from 'primevue/column'
 import type { ColumnGroupPassThroughOptions } from 'primevue/columngroup'
@@ -38,7 +38,7 @@ import type { DialogPassThroughOptions } from 'primevue/dialog'
 import type { DividerPassThroughOptions } from 'primevue/divider'
 import type { DockPassThroughOptions } from 'primevue/dock'
 import type { DrawerPassThroughOptions } from 'primevue/drawer'
-import type { DropdownPassThroughOptions } from 'primevue/dropdown'
+
 import type { EditorPassThroughOptions } from 'primevue/editor'
 import type { FieldsetPassThroughOptions } from 'primevue/fieldset'
 import type { FileUploadPassThroughOptions } from 'primevue/fileupload'
@@ -59,7 +59,7 @@ import type { InputIconPassThroughOptions } from 'primevue/inputicon'
 import type { InputMaskPassThroughOptions } from 'primevue/inputmask'
 import type { InputNumberPassThroughOptions } from 'primevue/inputnumber'
 import type { InputOtpPassThroughOptions } from 'primevue/inputotp'
-import type { InputSwitchPassThroughOptions } from 'primevue/inputswitch'
+
 import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { KeyFilterDirectivePassThroughOptions } from 'primevue/keyfilter'
 import type { KnobPassThroughOptions } from 'primevue/knob'
@@ -73,7 +73,7 @@ import type { MultiSelectPassThroughOptions } from 'primevue/multiselect'
 import type { OrderListPassThroughOptions } from 'primevue/orderlist'
 import type { OrganizationChartPassThroughOptions } from 'primevue/organizationchart'
 import type { OverlayBadgePassThroughOptions } from 'primevue/overlaybadge'
-import type { OverlayPanelPassThroughOptions } from 'primevue/overlaypanel'
+
 import type { PaginatorPassThroughOptions } from 'primevue/paginator'
 import type { PanelPassThroughOptions } from 'primevue/panel'
 import type { PanelMenuPassThroughOptions } from 'primevue/panelmenu'
@@ -92,7 +92,7 @@ import type { ScrollPanelPassThroughOptions } from 'primevue/scrollpanel'
 import type { ScrollTopPassThroughOptions } from 'primevue/scrolltop'
 import type { SelectPassThroughOptions } from 'primevue/select'
 import type { SelectButtonPassThroughOptions } from 'primevue/selectbutton'
-import type { SidebarPassThroughOptions } from 'primevue/sidebar'
+
 import type { SkeletonPassThroughOptions } from 'primevue/skeleton'
 import type { SliderPassThroughOptions } from 'primevue/slider'
 import type { SpeedDialPassThroughOptions } from 'primevue/speeddial'
@@ -166,10 +166,6 @@ export interface PrimeVuePTOptions {
   breadcrumb?: DefaultPassThrough<BreadcrumbPassThroughOptions>
   button?: DefaultPassThrough<ButtonPassThroughOptions>
   buttongroup?: DefaultPassThrough<ButtonGroupPassThroughOptions>
-  /**
-   * @deprecated since v4. Use the new structure of DatePicker instead.
-   */
-  calendar?: DefaultPassThrough<CalendarPassThroughOptions>
   card?: DefaultPassThrough<CardPassThroughOptions>
   carousel?: DefaultPassThrough<CarouselPassThroughOptions>
   cascadeselect?: DefaultPassThrough<CascadeSelectPassThroughOptions>
@@ -177,10 +173,6 @@ export interface PrimeVuePTOptions {
   checkbox?: DefaultPassThrough<CheckboxPassThroughOptions>
   checkboxgroup?: DefaultPassThrough<CheckboxGroupPassThroughOptions>
   chip?: DefaultPassThrough<ChipPassThroughOptions>
-  /**
-   * @deprecated since v4. Use the new structure of InputChips instead.
-   */
-  chips?: DefaultPassThrough<ChipsPassThroughOptions>
   colorpicker?: DefaultPassThrough<ColorPickerPassThroughOptions>
   column?: DefaultPassThrough<ColumnPassThroughOptions>
   columngroup?: DefaultPassThrough<ColumnGroupPassThroughOptions>
@@ -195,10 +187,6 @@ export interface PrimeVuePTOptions {
   dialog?: DefaultPassThrough<DialogPassThroughOptions>
   dock?: DefaultPassThrough<DockPassThroughOptions>
   drawer?: DefaultPassThrough<DrawerPassThroughOptions>
-  /**
-   * @deprecated since v4. Use the new structure of Select instead.
-   */
-  dropdown?: DefaultPassThrough<DropdownPassThroughOptions>
   dynamicdialog?: DefaultPassThrough<DialogPassThroughOptions>
   editor?: DefaultPassThrough<EditorPassThroughOptions>
   fieldset?: DefaultPassThrough<FieldsetPassThroughOptions>
@@ -218,11 +206,7 @@ export interface PrimeVuePTOptions {
   inputicon?: DefaultPassThrough<InputIconPassThroughOptions>
   inputmask?: DefaultPassThrough<InputMaskPassThroughOptions>
   inputnumber?: DefaultPassThrough<InputNumberPassThroughOptions>
-  /**
-   * @deprecated since v4. Use the new structure of ToggleSwitch instead.
-   */
   inputotp?: DefaultPassThrough<InputOtpPassThroughOptions>
-  inputswitch?: DefaultPassThrough<InputSwitchPassThroughOptions>
   inputtext?: DefaultPassThrough<InputTextPassThroughOptions>
   knob?: DefaultPassThrough<KnobPassThroughOptions>
   listbox?: DefaultPassThrough<ListboxPassThroughOptions>
@@ -235,10 +219,6 @@ export interface PrimeVuePTOptions {
   orderlist?: DefaultPassThrough<OrderListPassThroughOptions>
   organizationchart?: DefaultPassThrough<OrganizationChartPassThroughOptions>
   overlaybadge?: DefaultPassThrough<OverlayBadgePassThroughOptions>
-  /**
-   * @deprecated since v4. Use the new structure of Popover instead.
-   */
-  overlaypanel?: DefaultPassThrough<OverlayPanelPassThroughOptions>
   paginator?: DefaultPassThrough<PaginatorPassThroughOptions>
   panel?: DefaultPassThrough<PanelPassThroughOptions>
   panelmenu?: DefaultPassThrough<PanelMenuPassThroughOptions>
@@ -253,10 +233,6 @@ export interface PrimeVuePTOptions {
   row?: DefaultPassThrough<RowPassThroughOptions>
   scrollpanel?: DefaultPassThrough<ScrollPanelPassThroughOptions>
   scrolltop?: DefaultPassThrough<ScrollTopPassThroughOptions>
-  /**
-   * @deprecated since v4. Use the new structure of Drawer instead.
-   */
-  sidebar?: DefaultPassThrough<SidebarPassThroughOptions>
   skeleton?: DefaultPassThrough<SkeletonPassThroughOptions>
   slider?: DefaultPassThrough<SliderPassThroughOptions>
   speeddial?: DefaultPassThrough<SpeedDialPassThroughOptions>

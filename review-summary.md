@@ -71,7 +71,7 @@ Every conversion batch is paired with a `docs(tasks)` record commit (full gate m
 | Remainder | Count | Why |
 |---|---|---|
 | `Base*` hosts (primevue 119, core 3, forms 2, icons 1) | 125 | `extends: BaseComponent` topology requires Options API hosts (plan rule) |
-| Deprecated aliases: Chips, Dropdown, OverlayPanel, Sidebar, Calendar | 5 | `extends` cannot inherit `setup()` from script-setup components (runtime-core reads raw type) → explicit `setup()` delegation with explanatory comments |
+| ~~Deprecated aliases: Chips, Dropdown, OverlayPanel, Sidebar, Calendar, InputSwitch~~ | ~~6~~ | **Removed post-merge** (user-approved cleanup): zero usages verified repo-wide → source folders, build-registry entries, exports, metadata + type references deleted. Suite baseline 436 → 434 (alias spec + its setupFile smoke-marker copy). This table originally listed 5 — InputSwitch was missing from it. |
 | Editor.vue, Toast.vue | 2 | Two-script shape: `<script setup>` + plain `<script lang="ts">` for module-load-time side effects (QuillJS IIFE / Toast service) — intentional |
 | showcase/selectbutton/AccessibilityDoc.vue | 1 | Reverted batch 21: dead `code` object IS published in LLM artifacts → conversion would break neutrality |
 | showcase/galleria/AdvancedDoc.vue | 1 | Reverted batch 39: demo-string staleness needs explicit content change + artifact regen |
@@ -81,6 +81,7 @@ Every conversion batch is paired with a `docs(tasks)` record commit (full gate m
 
 - **Content-cleanup pass** (~15 items): AccessibilityDoc dead sample removal (+ artifact regen), AdvancedDoc demo staleness, AppDesigner `error.message` in `response.error` branch, galleria/passthrough/message demo-string fixes, icons/ListDoc duplicated `<`, InputChips slot, BaseDialog `_instance` prop, Tabs undeclared `orientation`, etc.
 - Showcase LLM-artifact staleness predating this branch (regen separately).
+- Migration guide `doc/guides/migration/v4/changes/CompatibleDoc.vue` still says old alias names are "deprecated but still functional" — false since the alias removal; update prose (+ artifact regen) or keep as historical, needs a decision.
 - core `setupState` Proxy fallback · volt Sass `@import` (done) → remaining volt typecheck 186 · @primeuix/mcp 2.x migration · `shamefullyHoist` removal · nuxt engines range mismatch.
 
 ## 9. Suggested review order

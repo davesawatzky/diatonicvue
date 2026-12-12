@@ -1,6 +1,0 @@
-{
-  "sideEffects": false,
-  "main": "./InputSwitchStyle.js",
-  "module": "./InputSwitchStyle.js",
-  "types": "./InputSwitchStyle.d.ts"
-}

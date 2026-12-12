@@ -105,12 +105,6 @@ export { default as ButtonGroup } from 'primevue/buttongroup';
 export * from 'primevue/buttongroup/style';
 export { default as ButtonGroupStyle } from 'primevue/buttongroup/style';
 
-// Calendar
-export * from 'primevue/calendar';
-export { default as Calendar } from 'primevue/calendar';
-export * from 'primevue/calendar/style';
-export { default as CalendarStyle } from 'primevue/calendar/style';
-
 // Card
 export * from 'primevue/card';
 export { default as Card } from 'primevue/card';
@@ -146,12 +140,6 @@ export * from 'primevue/chip';
 export { default as Chip } from 'primevue/chip';
 export * from 'primevue/chip/style';
 export { default as ChipStyle } from 'primevue/chip/style';
-
-// Chips
-export * from 'primevue/chips';
-export { default as Chips } from 'primevue/chips';
-export * from 'primevue/chips/style';
-export { default as ChipsStyle } from 'primevue/chips/style';
 
 // ColorPicker
 export * from 'primevue/colorpicker';
@@ -252,12 +240,6 @@ export * from 'primevue/drawer';
 export { default as Drawer } from 'primevue/drawer';
 export * from 'primevue/drawer/style';
 export { default as DrawerStyle } from 'primevue/drawer/style';
-
-// Dropdown
-export * from 'primevue/dropdown';
-export { default as Dropdown } from 'primevue/dropdown';
-export * from 'primevue/dropdown/style';
-export { default as DropdownStyle } from 'primevue/dropdown/style';
 
 // DynamicDialog
 export * from 'primevue/dynamicdialog';
@@ -383,12 +365,6 @@ export { default as InputOtp } from 'primevue/inputotp';
 export * from 'primevue/inputotp/style';
 export { default as InputOtpStyle } from 'primevue/inputotp/style';
 
-// InputSwitch
-export * from 'primevue/inputswitch';
-export { default as InputSwitch } from 'primevue/inputswitch';
-export * from 'primevue/inputswitch/style';
-export { default as InputSwitchStyle } from 'primevue/inputswitch/style';
-
 // InputText
 export * from 'primevue/inputtext';
 export { default as InputText } from 'primevue/inputtext';
@@ -470,12 +446,6 @@ export { default as OverlayBadgeStyle } from 'primevue/overlaybadge/style';
 // OverlayEventBus
 export * from 'primevue/overlayeventbus';
 export { default as OverlayEventBus } from 'primevue/overlayeventbus';
-
-// OverlayPanel
-export * from 'primevue/overlaypanel';
-export { default as OverlayPanel } from 'primevue/overlaypanel';
-export * from 'primevue/overlaypanel/style';
-export { default as OverlayPanelStyle } from 'primevue/overlaypanel/style';
 
 // Paginator
 export * from 'primevue/paginator';
@@ -584,12 +554,6 @@ export * from 'primevue/selectbutton';
 export { default as SelectButton } from 'primevue/selectbutton';
 export * from 'primevue/selectbutton/style';
 export { default as SelectButtonStyle } from 'primevue/selectbutton/style';
-
-// Sidebar
-export * from 'primevue/sidebar';
-export { default as Sidebar } from 'primevue/sidebar';
-export * from 'primevue/sidebar/style';
-export { default as SidebarStyle } from 'primevue/sidebar/style';
 
 // Skeleton
 export * from 'primevue/skeleton';
