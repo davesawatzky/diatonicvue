@@ -1,77 +1,196 @@
-<script>
+<script setup lang="ts">
 import { isEmpty } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
-import Button from 'primevue/button'
-import TieredMenu from 'primevue/tieredmenu'
-import BaseSplitButton from './BaseSplitButton.vue'
+import PVSButton from 'primevue/button'
+import SplitButtonStyle from 'primevue/splitbutton/style'
+import PVSMenu from 'primevue/tieredmenu'
+import { computed, inject, provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'SplitButton',
-  components: {
-    PVSButton: Button,
-    PVSMenu: TieredMenu,
-    ChevronDownIcon,
-  },
-  extends: BaseSplitButton,
-  inject: {
-    $pcFluid: { default: null },
-  },
   inheritAttrs: false,
-  emits: ['click'],
-  data() {
-    return {
-      isExpanded: false,
-    }
-  },
-  computed: {
-    containerClass() {
-      return [
-        this.cx('root'),
-        this.class,
-      ]
-    },
-    hasFluid() {
-      return isEmpty(this.fluid)
-        ? !!this.$pcFluid
-        : this.fluid
-    },
-  },
-  mounted() {
-    this.$watch('$refs.menu.visible', (newValue) => {
-      this.isExpanded = newValue
-    })
-  },
-  methods: {
-    onDropdownButtonClick(event) {
-      if (event) {
-        event.preventDefault()
-      }
+})
 
-      this.$refs.menu.toggle({ currentTarget: this.$el, relatedTarget: this.$refs.button.$el })
-      this.isExpanded = this.$refs.menu.visible
-    },
-    onDropdownKeydown(event) {
-      if (event.code === 'ArrowDown' || event.code === 'ArrowUp') {
-        this.onDropdownButtonClick()
-        event.preventDefault()
-      }
-    },
-    onDefaultButtonClick(event) {
-      if (this.isExpanded) {
-        this.$refs.menu.hide(event)
-      }
-
-      this.$emit('click', event)
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  label: {
+    type: String,
+    default: null,
   },
+  icon: {
+    type: String,
+    default: null,
+  },
+  model: {
+    type: Array,
+    default: null,
+  },
+  autoZIndex: {
+    type: Boolean,
+    default: true,
+  },
+  baseZIndex: {
+    type: Number,
+    default: 0,
+  },
+  appendTo: {
+    type: [String, Object],
+    default: 'body',
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  fluid: {
+    type: Boolean,
+    default: null,
+  },
+  // NB: `class`/`style` are DECLARED props in BaseSplitButton (original
+  // quirk) — the attrs never reach `$attrs`; `containerClass`/`:style` pick
+  // them up from props.
+  class: {
+    type: null,
+    default: null,
+  },
+  style: {
+    type: null,
+    default: null,
+  },
+  buttonProps: {
+    type: null,
+    default: null,
+  },
+  menuButtonProps: {
+    type: null,
+    default: null,
+  },
+  menuButtonIcon: {
+    type: String,
+    default: undefined,
+  },
+  dropdownIcon: {
+    type: String,
+    default: undefined,
+  },
+  severity: {
+    type: String,
+    default: null,
+  },
+  raised: {
+    type: Boolean,
+    default: false,
+  },
+  rounded: {
+    type: Boolean,
+    default: false,
+  },
+  text: {
+    type: Boolean,
+    default: false,
+  },
+  outlined: {
+    type: Boolean,
+    default: false,
+  },
+  size: {
+    type: String,
+    default: null,
+  },
+  plain: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const emit = defineEmits(['click'])
+
+// Original's `inject: { $pcFluid: { default: null } }` — plain injected value
+// (the Fluid facade), truthiness-checked only.
+const $pcFluid = inject<any>('$pcFluid', null)
+
+// Mirrors the original's `data() { isExpanded }`. Rides `state` for the
+// `$params.state`/`$data` surface (SplitButtonState contract).
+const isExpanded = ref(false)
+
+const state = reactive({ isExpanded })
+
+// Template refs — `menu` resolves to the (Options API) TieredMenu public
+// instance; `button` to the converted Button's facade (`.$el` rides the
+// facade target getter, InputNumber precedent).
+const menu = ref()
+const button = ref()
+
+const hasFluid = computed(() => {
+  return isEmpty(props.fluid)
+    ? !!$pcFluid
+    : props.fluid
+})
+
+// SplitButtonStyle reads `instance.hasFluid` through the facade.
+const exposed: Record<string, any> = { hasFluid }
+
+const base = useBaseComponent(props, {
+  style: SplitButtonStyle,
+  exposed,
+  state,
+})
+
+const containerClass = computed(() => {
+  return [
+    base.cx('root'),
+    props.class,
+  ]
+})
+
+// Mirrors the original's `mounted() { this.$watch('$refs.menu.visible',
+// ...) }`. Registered at setup scope (guaranteed auto-disposal);
+// behaviorally identical — the template ref is unset during setup (the
+// getter yields undefined, matching the menu's initial `visible: false`
+// baseline) and re-evaluates once `menu` mounts, tracking TieredMenu's
+// reactive `visible` data from then on.
+watch(() => menu.value?.visible, (newValue) => {
+  isExpanded.value = newValue
+})
+
+// Spec-gated: `wrapper.vm.onDropdownButtonClick()` / `onDefaultButtonClick()`
+// are DIRECT vm calls — kept as top-level bindings (not in facade `exposed`)
+// per the VTU spy-routing rule.
+function onDropdownButtonClick(event?: any) {
+  if (event) {
+    event.preventDefault()
+  }
+
+  menu.value.toggle({ currentTarget: base.rootEl.value, relatedTarget: button.value.$el })
+  isExpanded.value = menu.value.visible
 }
+
+function onDropdownKeydown(event: any) {
+  if (event.code === 'ArrowDown' || event.code === 'ArrowUp') {
+    onDropdownButtonClick()
+    event.preventDefault()
+  }
+}
+
+function onDefaultButtonClick(event?: any) {
+  if (isExpanded.value) {
+    menu.value.hide(event)
+  }
+
+  emit('click', event)
+}
+
+// Provide $pcSplitButton and $parentInstance (mirroring BaseSplitButton's
+// provide topology)
+provide('$pcSplitButton', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="containerClass" :style="style" v-bind="ptmi('root')" :data-p-severity="severity">
+  <div :class="containerClass" :style="style" v-bind="base.ptmi('root')" :data-p-severity="severity">
     <PVSButton
       type="button"
-      :class="cx('pcButton')"
+      :class="base.cx('pcButton')"
       :label="label"
       :disabled="disabled"
       :severity="severity"
@@ -82,13 +201,13 @@ export default {
       :fluid="fluid"
       :aria-label="label"
       v-bind="buttonProps"
-      :pt="ptm('pcButton')"
+      :pt="base.ptm('pcButton')"
       :unstyled="unstyled"
       @click="onDefaultButtonClick"
     >
       <template v-if="$slots.icon" #icon="slotProps">
         <slot name="icon" :class="slotProps.class">
-          <span :class="[icon, slotProps.class]" v-bind="ptm('pcButton').icon" data-pc-section="buttonicon" />
+          <span :class="[icon, slotProps.class]" v-bind="base.ptm('pcButton').icon" data-pc-section="buttonicon" />
         </slot>
       </template>
       <template #default>
@@ -98,29 +217,29 @@ export default {
     <PVSButton
       ref="button"
       type="button"
-      :class="cx('pcDropdown')"
+      :class="base.cx('pcDropdown')"
       :disabled="disabled"
       aria-haspopup="true"
       :aria-expanded="isExpanded"
-      :aria-controls="isExpanded ? `${$id}_overlay` : undefined"
+      :aria-controls="isExpanded ? `${base.$id.value}_overlay` : undefined"
       :severity="severity"
       :text="text"
       :outlined="outlined"
       :size="size"
       :unstyled="unstyled"
       v-bind="menuButtonProps"
-      :pt="ptm('pcDropdown')"
+      :pt="base.ptm('pcDropdown')"
       @click="onDropdownButtonClick"
       @keydown="onDropdownKeydown"
     >
       <template #icon="slotProps">
         <!-- TODO: menubuttonicon and menuButtonIcon deprecated since v4.0 -->
         <slot :name="$slots.dropdownicon ? 'dropdownicon' : 'menubuttonicon'" :class="slotProps.class">
-          <component :is="menuButtonIcon || dropdownIcon ? 'span' : 'ChevronDownIcon'" :class="[dropdownIcon || menuButtonIcon, slotProps.class]" v-bind="ptm('pcDropdown').icon" data-pc-section="menubuttonicon" />
+          <component :is="menuButtonIcon || dropdownIcon ? 'span' : ChevronDownIcon" :class="[dropdownIcon || menuButtonIcon, slotProps.class]" v-bind="base.ptm('pcDropdown').icon" data-pc-section="menubuttonicon" />
         </slot>
       </template>
     </PVSButton>
-    <PVSMenu :id="`${$id}_overlay`" ref="menu" :model="model" :popup="true" :auto-z-index="autoZIndex" :base-z-index="baseZIndex" :append-to="appendTo" :unstyled="unstyled" :pt="ptm('pcMenu')">
+    <PVSMenu :id="`${base.$id.value}_overlay`" ref="menu" :model="model" :popup="true" :auto-z-index="autoZIndex" :base-z-index="baseZIndex" :append-to="appendTo" :unstyled="unstyled" :pt="base.ptm('pcMenu')">
       <template v-if="$slots.menuitemicon" #itemicon="slotProps">
         <slot name="menuitemicon" :item="slotProps.item" :class="slotProps.class" />
       </template>

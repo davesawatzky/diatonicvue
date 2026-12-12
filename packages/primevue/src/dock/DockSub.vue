@@ -1,263 +1,302 @@
-<script>
+<script setup lang="ts">
 import { find, findSingle } from '@primeuix/utils/dom'
 import { resolve } from '@primeuix/utils/object'
-import BaseComponent from '@primevue/core/basecomponent'
-import Ripple from 'primevue/ripple'
-import Tooltip from 'primevue/tooltip'
-import { mergeProps } from 'vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import vRipple from 'primevue/ripple'
+import vTooltip from 'primevue/tooltip'
+import { computed, mergeProps, reactive, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'DockSub',
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  position: {
+    type: String,
+    default: 'bottom',
+  },
+  model: {
+    type: Array,
+    default: null,
+  },
+  templates: {
+    type: null,
+    default: null,
+  },
+  tooltipOptions: {
+    type: null,
+  },
+  menuId: {
+    type: String,
+    default: null,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+})
+
+const emit = defineEmits(['focus', 'blur'])
+
+// Mirrors the original's `data() { currentIndex, focused,
+// focusedOptionIndex }`. Rides `state` for the `$params.state`/`$data`
+// surface. NB: `focusedOptionIndex` is DECLARED as -1 but assigned string
+// item ids in `changeFocusedOptionIndex` (original quirk) → `any`.
+const currentIndex = ref(-3)
+const focused = ref(false)
+const focusedOptionIndex = ref<any>(-1)
+
+const state = reactive({ currentIndex, focused, focusedOptionIndex })
+
+// Template ref — the original's `this.$refs.list`.
+const list = ref()
+
+// DockSub extends BaseComponent directly and declares `hostName: 'Dock'` —
+// the host walker resolves Dock's $style through the `$parentInstance`
+// chain (ToastMessage/MegaMenuSub precedent) → no own style, no style
+// loading. DockStyle's `item` class callback reads `instance.isItemActive`/
+// `instance.disabled` through THIS facade (DockSub calls `cx('item')`
+// itself) → both in `exposed`. Declared before the `useBaseComponent` call
+// (function declarations hoist; order kept explicit for readability).
+function isItemActive(id: any) {
+  return id === focusedOptionIndex.value
+}
+
+function disabled(item: any) {
+  return typeof item.disabled === 'function'
+    ? item.disabled()
+    : item.disabled
+}
+
+const exposed: Record<string, any> = { isItemActive, disabled }
+
+const base = useBaseComponent(props, {
   hostName: 'Dock',
-  directives: {
-    ripple: Ripple,
-    tooltip: Tooltip,
-  },
-  extends: BaseComponent,
-  props: {
-    position: {
-      type: String,
-      default: 'bottom',
+  state,
+  exposed,
+})
+
+const focusedOptionId = computed(() => {
+  return focusedOptionIndex.value !== -1
+    ? focusedOptionIndex.value
+    : null
+})
+
+const idx = computed(() => {
+  return props.menuId || base.$id.value
+})
+
+function getItemId(index: number) {
+  return `${idx.value}_${index}`
+}
+
+function getItemProp(processedItem: any, name: string) {
+  return processedItem && processedItem.item
+    ? resolve(processedItem.item[name])
+    : undefined
+}
+
+function getPTOptions(key: string, item: any, index: number) {
+  return base.ptm(key, {
+    context: {
+      index,
+      item,
+      active: isItemActive(getItemId(index)),
     },
-    model: {
-      type: Array,
-      default: null,
-    },
-    templates: {
-      type: null,
-      default: null,
-    },
-    tooltipOptions: null,
-    menuId: {
-      type: String,
-      default: null,
-    },
-    tabindex: {
-      type: Number,
-      default: 0,
-    },
-    ariaLabel: {
-      type: String,
-      default: null,
-    },
-    ariaLabelledby: {
-      type: String,
-      default: null,
-    },
-  },
-  emits: ['focus', 'blur'],
-  data() {
-    return {
-      currentIndex: -3,
-      focused: false,
-      focusedOptionIndex: -1,
+  })
+}
+
+function isSameMenuItem(event: any) {
+  return event.currentTarget && (event.currentTarget.isSameNode(event.target) || event.currentTarget.isSameNode(event.target.closest('[data-pc-section="item"]')))
+}
+
+function onListMouseLeave() {
+  currentIndex.value = -3
+}
+
+function onItemMouseEnter(index: number) {
+  currentIndex.value = index
+}
+
+function onItemClick(event: any, processedItem: any) {
+  if (isSameMenuItem(event)) {
+    const command = getItemProp(processedItem, 'command')
+
+    command && command({ originalEvent: event, item: processedItem.item })
+  }
+}
+
+function onListFocus(event: any) {
+  focused.value = true
+  changeFocusedOptionIndex(0)
+  emit('focus', event)
+}
+
+function onListBlur(event: any) {
+  focused.value = false
+  focusedOptionIndex.value = -1
+  emit('blur', event)
+}
+
+function onListKeyDown(event: any) {
+  switch (event.code) {
+    case 'ArrowDown': {
+      if (props.position === 'left' || props.position === 'right')
+        onArrowDownKey()
+      event.preventDefault()
+      break
     }
-  },
-  computed: {
-    focusedOptionId() {
-      return this.focusedOptionIndex !== -1
-        ? this.focusedOptionIndex
-        : null
-    },
-    idx() {
-      return this.menuId || this.$id
-    },
-  },
-  methods: {
-    getItemId(index) {
-      return `${this.idx}_${index}`
-    },
-    getItemProp(processedItem, name) {
-      return processedItem && processedItem.item
-        ? resolve(processedItem.item[name])
-        : undefined
-    },
-    getPTOptions(key, item, index) {
-      return this.ptm(key, {
-        context: {
-          index,
-          item,
-          active: this.isItemActive(this.getItemId(index)),
-        },
-      })
-    },
-    isSameMenuItem(event) {
-      return event.currentTarget && (event.currentTarget.isSameNode(event.target) || event.currentTarget.isSameNode(event.target.closest('[data-pc-section="item"]')))
-    },
-    isItemActive(id) {
-      return id === this.focusedOptionIndex
-    },
-    onListMouseLeave() {
-      this.currentIndex = -3
-    },
-    onItemMouseEnter(index) {
-      this.currentIndex = index
-    },
-    onItemClick(event, processedItem) {
-      if (this.isSameMenuItem(event)) {
-        const command = this.getItemProp(processedItem, 'command')
 
-        command && command({ originalEvent: event, item: processedItem.item })
-      }
-    },
-    onListFocus(event) {
-      this.focused = true
-      this.changeFocusedOptionIndex(0)
-      this.$emit('focus', event)
-    },
-    onListBlur(event) {
-      this.focused = false
-      this.focusedOptionIndex = -1
-      this.$emit('blur', event)
-    },
-    onListKeyDown(event) {
-      switch (event.code) {
-        case 'ArrowDown': {
-          if (this.position === 'left' || this.position === 'right')
-            this.onArrowDownKey()
-          event.preventDefault()
-          break
-        }
+    case 'ArrowUp': {
+      if (props.position === 'left' || props.position === 'right')
+        onArrowUpKey()
+      event.preventDefault()
+      break
+    }
 
-        case 'ArrowUp': {
-          if (this.position === 'left' || this.position === 'right')
-            this.onArrowUpKey()
-          event.preventDefault()
-          break
-        }
+    case 'ArrowRight': {
+      if (props.position === 'top' || props.position === 'bottom')
+        onArrowDownKey()
+      event.preventDefault()
+      break
+    }
 
-        case 'ArrowRight': {
-          if (this.position === 'top' || this.position === 'bottom')
-            this.onArrowDownKey()
-          event.preventDefault()
-          break
-        }
+    case 'ArrowLeft': {
+      if (props.position === 'top' || props.position === 'bottom')
+        onArrowUpKey()
+      event.preventDefault()
+      break
+    }
 
-        case 'ArrowLeft': {
-          if (this.position === 'top' || this.position === 'bottom')
-            this.onArrowUpKey()
-          event.preventDefault()
-          break
-        }
+    case 'Home': {
+      onHomeKey()
+      event.preventDefault()
+      break
+    }
 
-        case 'Home': {
-          this.onHomeKey()
-          event.preventDefault()
-          break
-        }
+    case 'End': {
+      onEndKey()
+      event.preventDefault()
+      break
+    }
 
-        case 'End': {
-          this.onEndKey()
-          event.preventDefault()
-          break
-        }
+    case 'Enter':
+    case 'NumpadEnter':
 
-        case 'Enter':
-        case 'NumpadEnter':
+    case 'Space': {
+      onSpaceKey(event)
+      event.preventDefault()
+      break
+    }
 
-        case 'Space': {
-          this.onSpaceKey(event)
-          event.preventDefault()
-          break
-        }
+    default:
+      break
+  }
+}
 
-        default:
-          break
-      }
-    },
-    onArrowDownKey() {
-      const optionIndex = this.findNextOptionIndex(this.focusedOptionIndex)
+function onArrowDownKey() {
+  const optionIndex = findNextOptionIndex(focusedOptionIndex.value)
 
-      this.changeFocusedOptionIndex(optionIndex)
-    },
-    onArrowUpKey() {
-      const optionIndex = this.findPrevOptionIndex(this.focusedOptionIndex)
+  changeFocusedOptionIndex(optionIndex)
+}
 
-      this.changeFocusedOptionIndex(optionIndex)
-    },
-    onHomeKey() {
-      this.changeFocusedOptionIndex(0)
-    },
-    onEndKey() {
-      this.changeFocusedOptionIndex(find(this.$refs.list, 'li[data-pc-section="item"][data-p-disabled="false"]').length - 1)
-    },
-    onSpaceKey() {
-      const element = findSingle(this.$refs.list, `li[id="${`${this.focusedOptionIndex}`}"]`)
-      const anchorElement = element && findSingle(element, '[data-pc-section="itemlink"]')
+function onArrowUpKey() {
+  const optionIndex = findPrevOptionIndex(focusedOptionIndex.value)
 
-      anchorElement
-        ? anchorElement.click()
-        : element && element.click()
-    },
-    findNextOptionIndex(index) {
-      const menuitems = find(this.$refs.list, 'li[data-pc-section="item"][data-p-disabled="false"]')
-      const matchedOptionIndex = [...menuitems].findIndex(link => link.id === index)
+  changeFocusedOptionIndex(optionIndex)
+}
 
-      return matchedOptionIndex > -1
-        ? matchedOptionIndex + 1
-        : 0
-    },
-    findPrevOptionIndex(index) {
-      const menuitems = find(this.$refs.list, 'li[data-pc-section="item"][data-p-disabled="false"]')
-      const matchedOptionIndex = [...menuitems].findIndex(link => link.id === index)
+function onHomeKey() {
+  changeFocusedOptionIndex(0)
+}
 
-      return matchedOptionIndex > -1
-        ? matchedOptionIndex - 1
-        : 0
-    },
-    changeFocusedOptionIndex(index) {
-      const menuitems = find(this.$refs.list, 'li[data-pc-section="item"][data-p-disabled="false"]')
+function onEndKey() {
+  changeFocusedOptionIndex(find(list.value, 'li[data-pc-section="item"][data-p-disabled="false"]').length - 1)
+}
 
-      const order = index >= menuitems.length
-        ? menuitems.length - 1
-        : index < 0
-          ? 0
-          : index
+function onSpaceKey() {
+  const element = findSingle(list.value, `li[id="${`${focusedOptionIndex.value}`}"]`)
+  const anchorElement = element && findSingle(element, '[data-pc-section="itemlink"]')
 
-      this.focusedOptionIndex = menuitems[order].getAttribute('id')
-    },
-    disabled(item) {
-      return typeof item.disabled === 'function'
-        ? item.disabled()
-        : item.disabled
-    },
-    getMenuItemProps(item, index) {
-      return {
-        action: mergeProps(
-          {
-            tabindex: -1,
-            class: this.cx('itemLink'),
-          },
-          this.getPTOptions('itemLink', item, index),
-        ),
-        icon: mergeProps(
-          {
-            class: [
-              this.cx('itemIcon'),
-              item.icon,
-            ],
-          },
-          this.getPTOptions('itemIcon', item, index),
-        ),
-      }
-    },
-  },
+  anchorElement
+    ? anchorElement.click()
+    : element && element.click()
+}
+
+function findNextOptionIndex(index: any) {
+  const menuitems = find(list.value, 'li[data-pc-section="item"][data-p-disabled="false"]')
+  const matchedOptionIndex = [...menuitems].findIndex(link => link.id === index)
+
+  return matchedOptionIndex > -1
+    ? matchedOptionIndex + 1
+    : 0
+}
+
+function findPrevOptionIndex(index: any) {
+  const menuitems = find(list.value, 'li[data-pc-section="item"][data-p-disabled="false"]')
+  const matchedOptionIndex = [...menuitems].findIndex(link => link.id === index)
+
+  return matchedOptionIndex > -1
+    ? matchedOptionIndex - 1
+    : 0
+}
+
+function changeFocusedOptionIndex(index: number) {
+  const menuitems = find(list.value, 'li[data-pc-section="item"][data-p-disabled="false"]')
+
+  const order = index >= menuitems.length
+    ? menuitems.length - 1
+    : index < 0
+      ? 0
+      : index
+
+  focusedOptionIndex.value = menuitems[order].getAttribute('id')
+}
+
+function getMenuItemProps(item: any, index: number) {
+  return {
+    action: mergeProps(
+      {
+        tabindex: -1,
+        class: base.cx('itemLink'),
+      },
+      getPTOptions('itemLink', item, index),
+    ),
+    icon: mergeProps(
+      {
+        class: [
+          base.cx('itemIcon'),
+          item.icon,
+        ],
+      },
+      getPTOptions('itemIcon', item, index),
+    ),
+  }
 }
 </script>
 
 <template>
-  <div :class="cx('listContainer')" v-bind="ptm('listContainer')">
+  <div :class="base.cx('listContainer')" v-bind="base.ptm('listContainer')">
     <ul
       :id="idx"
       ref="list"
-      :class="cx('list')"
+      :class="base.cx('list')"
       role="menu"
       :aria-orientation="position === 'bottom' || position === 'top' ? 'horizontal' : 'vertical'"
       :aria-activedescendant="focused ? focusedOptionId : undefined"
       :tabindex="tabindex"
       :aria-label="ariaLabel"
       :aria-labelledby="ariaLabelledby"
-      v-bind="ptm('list')"
+      v-bind="base.ptm('list')"
       @focus="onListFocus"
       @blur="onListBlur"
       @keydown="onListKeyDown"
@@ -266,7 +305,7 @@ export default {
       <template v-for="(processedItem, index) of model" :key="index">
         <li
           :id="getItemId(index)"
-          :class="cx('item', { processedItem, id: getItemId(index) })"
+          :class="base.cx('item', { processedItem, id: getItemId(index) })"
           role="menuitem"
           :aria-label="processedItem.label"
           :aria-disabled="disabled(processedItem)"
@@ -276,21 +315,21 @@ export default {
           @click="onItemClick($event, processedItem)"
           @mouseenter="onItemMouseEnter(index)"
         >
-          <div :class="cx('itemContent')" v-bind="getPTOptions('itemContent', processedItem, index)">
+          <div :class="base.cx('itemContent')" v-bind="getPTOptions('itemContent', processedItem, index)">
             <template v-if="!templates.item">
               <a
                 v-tooltip:[tooltipOptions]="{ value: processedItem.label, disabled: !tooltipOptions }"
                 :href="processedItem.url"
-                :class="cx('itemLink')"
+                :class="base.cx('itemLink')"
                 :target="processedItem.target"
                 tabindex="-1"
                 v-bind="getPTOptions('itemLink', processedItem, index)"
               >
                 <!-- TODO: icon deprecated since v4.0 -->
                 <template v-if="!templates.icon && !templates.itemicon">
-                  <span v-ripple :class="[cx('itemIcon'), processedItem.icon]" v-bind="getPTOptions('itemIcon', processedItem, index)" />
+                  <span v-ripple :class="[base.cx('itemIcon'), processedItem.icon]" v-bind="getPTOptions('itemIcon', processedItem, index)" />
                 </template>
-                <component :is="templates.icon || templates.itemicon" v-else :item="processedItem" :class="cx('itemIcon')" />
+                <component :is="templates.icon || templates.itemicon" v-else :item="processedItem" :class="base.cx('itemIcon')" />
               </a>
             </template>
             <component :is="templates.item" v-else :item="processedItem" :index="index" :label="processedItem.label" :props="getMenuItemProps(processedItem, index)" />

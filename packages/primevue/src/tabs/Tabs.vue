@@ -1,37 +1,89 @@
-<script>
-import BaseTabs from './BaseTabs.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import TabsStyle from 'primevue/tabs/style'
+import { provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Tabs',
-  extends: BaseTabs,
   inheritAttrs: false,
-  emits: ['update:value'],
-  data() {
-    return {
-      d_value: this.value,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: [String, Number],
+    default: undefined,
   },
-  watch: {
-    value(newValue) {
-      this.d_value = newValue
-    },
+  lazy: {
+    type: Boolean,
+    default: false,
   },
-  methods: {
-    updateValue(newValue) {
-      if (this.d_value !== newValue) {
-        this.d_value = newValue
-        this.$emit('update:value', newValue)
-      }
-    },
-    isVertical() {
-      return this.orientation === 'vertical'
-    },
+  scrollable: {
+    type: Boolean,
+    default: false,
   },
+  showNavigators: {
+    type: Boolean,
+    default: true,
+  },
+  tabindex: {
+    type: Number,
+    default: 0,
+  },
+  selectOnFocus: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const emit = defineEmits(['update:value'])
+
+// Mirrors the original's `data() { d_value }`. Rides `state` for the
+// `$params.state`/`$data` surface AND `exposed` for the inject channel
+// (TabList/Tab read `$pcTabs.d_value` through the facade — the facade has
+// no state fallback, see UseBaseComponent.ts hostInstance get trap).
+const d_value = ref<any>(props.value)
+
+const state = reactive({ d_value })
+
+watch(() => props.value, (newValue) => {
+  d_value.value = newValue
+})
+
+function updateValue(newValue: any) {
+  if (d_value.value !== newValue) {
+    d_value.value = newValue
+    emit('update:value', newValue)
+  }
 }
+
+// Original quirk preserved: `orientation` is NOT a declared prop (carry-over
+// flag) → `this.orientation` was always undefined → isVertical() always false.
+function isVertical() {
+  return (props as any).orientation === 'vertical'
+}
+
+// TabsStyle is a pure class map (no instance reads), but the inject-channel
+// consumers (TabList/Tab) read d_value/isVertical/updateValue via $pcTabs.
+const exposed: Record<string, any> = {
+  d_value,
+  isVertical,
+  updateValue,
+}
+
+const base = useBaseComponent(props, {
+  style: TabsStyle,
+  exposed,
+  state,
+})
+
+// Provide $pcTabs and $parentInstance (mirroring BaseTabs's provide topology)
+provide('$pcTabs', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
     <slot />
   </div>
 </template>

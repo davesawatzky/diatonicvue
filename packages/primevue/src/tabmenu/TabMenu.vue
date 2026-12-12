@@ -1,263 +1,323 @@
-<script>
+<script setup lang="ts">
 import { find, findSingle, getAttribute, getOffset, getWidth } from '@primeuix/utils/dom'
-import Ripple from 'primevue/ripple'
-import { mergeProps } from 'vue'
-import BaseTabMenu from './BaseTabMenu.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import vRipple from 'primevue/ripple'
+import TabMenuStyle from 'primevue/tabmenu/style'
+import { mergeProps, nextTick, onMounted, onUpdated, provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'TabMenu',
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseTabMenu,
   inheritAttrs: false,
-  emits: ['update:activeIndex', 'tab-change'],
-  data() {
-    return {
-      d_activeIndex: this.activeIndex,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  model: {
+    type: Array,
+    default: null,
   },
-  watch: {
-    activeIndex: {
-      flush: 'post',
-      handler(newValue) {
-        this.d_activeIndex = newValue
-        this.updateInkBar()
-      },
-    },
+  activeIndex: {
+    type: Number,
+    default: 0,
   },
-  mounted() {
-    this.$nextTick(() => {
-      this.updateInkBar()
-    })
-
-    const activeItem = this.findActiveItem()
-
-    activeItem && (activeItem.tabIndex = '0')
+  ariaLabelledby: {
+    type: String,
+    default: null,
   },
-  updated() {
-    this.updateInkBar()
+  ariaLabel: {
+    type: String,
+    default: null,
   },
-  methods: {
-    getPTOptions(key, item, index) {
-      return this.ptm(key, {
-        context: {
-          item,
-          index,
-        },
-      })
-    },
-    onItemClick(event, item, index) {
-      if (this.disabled(item)) {
-        event.preventDefault()
+})
 
-        return
-      }
+const emit = defineEmits(['update:activeIndex', 'tab-change'])
 
-      if (item.command) {
-        item.command({
-          originalEvent: event,
-          item,
-        })
-      }
+// Mirrors the original's `data() { d_activeIndex }`. Rides `state` for the
+// `$params.state`/`$data` surface.
+const d_activeIndex = ref(props.activeIndex)
 
-      if (index !== this.d_activeIndex) {
-        this.d_activeIndex = index
-        this.$emit('update:activeIndex', this.d_activeIndex)
-      }
+const state = reactive({ d_activeIndex })
 
-      this.$emit('tab-change', {
-        originalEvent: event,
-        index,
-      })
-    },
-    onKeydownItem(event, item, index) {
-      switch (event.code) {
-        case 'ArrowRight': {
-          this.navigateToNextItem(event.target)
-          event.preventDefault()
-          break
-        }
+// Template refs — the original's `this.$refs.nav`/`this.$refs.inkbar` (read
+// by `updateInkBar`/navigation). The `ref="tab"`/`ref="tabLink"` in the
+// template are dead refs the original never reads — kept unbound in the
+// template for fidelity (binding them would trip unused-vars).
+const nav = ref()
+const inkbar = ref()
 
-        case 'ArrowLeft': {
-          this.navigateToPrevItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'Home': {
-          this.navigateToFirstItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'End': {
-          this.navigateToLastItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'Space':
-        case 'NumpadEnter':
-
-        case 'Enter': {
-          this.onItemClick(event, item, index)
-          event.preventDefault()
-          break
-        }
-
-        case 'Tab': {
-          this.onTabKey()
-          break
-        }
-
-        default:
-          break
-      }
-    },
-    navigateToNextItem(target) {
-      const nextItem = this.findNextItem(target)
-
-      nextItem && this.setFocusToMenuitem(target, nextItem)
-    },
-    navigateToPrevItem(target) {
-      const prevItem = this.findPrevItem(target)
-
-      prevItem && this.setFocusToMenuitem(target, prevItem)
-    },
-    navigateToFirstItem(target) {
-      const firstItem = this.findFirstItem(target)
-
-      firstItem && this.setFocusToMenuitem(target, firstItem)
-    },
-    navigateToLastItem(target) {
-      const lastItem = this.findLastItem(target)
-
-      lastItem && this.setFocusToMenuitem(target, lastItem)
-    },
-    findNextItem(item) {
-      const nextItem = item.parentElement.nextElementSibling
-
-      return nextItem
-        ? (getAttribute(nextItem, 'data-p-disabled') === true
-            ? this.findNextItem(nextItem.children[0])
-            : nextItem.children[0])
-        : null
-    },
-    findPrevItem(item) {
-      const prevItem = item.parentElement.previousElementSibling
-
-      return prevItem
-        ? (getAttribute(prevItem, 'data-p-disabled') === true
-            ? this.findPrevItem(prevItem.children[0])
-            : prevItem.children[0])
-        : null
-    },
-    findFirstItem() {
-      const firstSibling = findSingle(this.$refs.nav, '[data-pc-section="item"][data-p-disabled="false"]')
-
-      return firstSibling ? firstSibling.children[0] : null
-    },
-    findLastItem() {
-      const siblings = find(this.$refs.nav, '[data-pc-section="item"][data-p-disabled="false"]')
-
-      return siblings
-        ? siblings[siblings.length - 1].children[0]
-        : null
-    },
-    findActiveItem() {
-      const activeItem = findSingle(this.$refs.nav, '[data-pc-section="item"][data-p-disabled="false"][data-p-active="true"]')
-
-      return activeItem ? activeItem.children[0] : null
-    },
-    setFocusToMenuitem(target, focusableItem) {
-      target.tabIndex = '-1'
-      focusableItem.tabIndex = '0'
-      focusableItem.focus()
-    },
-    onTabKey() {
-      const activeItem = findSingle(this.$refs.nav, '[data-pc-section="item"][data-p-disabled="false"][data-p-active="true"]')
-      const focusedItem = findSingle(this.$refs.nav, '[data-pc-section="itemlink"][tabindex="0"]')
-
-      if (focusedItem !== activeItem.children[0]) {
-        activeItem && (activeItem.children[0].tabIndex = '0')
-        focusedItem.tabIndex = '-1'
-      }
-    },
-    visible(item) {
-      return typeof item.visible === 'function'
-        ? item.visible()
-        : item.visible !== false
-    },
-    disabled(item) {
-      return typeof item.disabled === 'function'
-        ? item.disabled()
-        : item.disabled === true
-    },
-    label(item) {
-      return typeof item.label === 'function'
-        ? item.label()
-        : item.label
-    },
-    updateInkBar() {
-      const tabs = this.$refs.nav.children
-      let inkHighlighted = false
-
-      for (let i = 0; i < tabs.length; i++) {
-        const tab = tabs[i]
-
-        if (getAttribute(tab, 'data-p-active')) {
-          this.$refs.inkbar.style.width = `${getWidth(tab)}px`
-          this.$refs.inkbar.style.left = `${getOffset(tab).left - getOffset(this.$refs.nav).left}px`
-          inkHighlighted = true
-        }
-      }
-
-      if (!inkHighlighted) {
-        this.$refs.inkbar.style.width = '0px'
-        this.$refs.inkbar.style.left = '0px'
-      }
-    },
-    getMenuItemProps(item, index) {
-      return {
-        action: mergeProps(
-          {
-            class: this.cx('itemLink'),
-            tabindex: -1,
-            onClick: $event => this.onItemClick($event, item, index),
-            onKeyDown: $event => this.onKeydownItem($event, item, index),
-          },
-          this.getPTOptions('itemLink', item, index),
-        ),
-        icon: mergeProps(
-          {
-            class: [
-              this.cx('itemIcon'),
-              item.icon,
-            ],
-          },
-          this.getPTOptions('itemIcon', item, index),
-        ),
-        label: mergeProps(
-          {
-            class: this.cx('itemLabel'),
-          },
-          this.getPTOptions('itemLabel', item, index),
-        ),
-      }
-    },
-  },
+// Style-exposed members first (TabMenuStyle's `item` class callback reads
+// `instance.d_activeIndex` as a PROPERTY and CALLS `instance.disabled(item)`
+// through the facade). NB: `disabled` here resolves `item.disabled === true`
+// (differs from the Steps family's truthiness check — kept per component).
+function disabled(item: any) {
+  return typeof item.disabled === 'function'
+    ? item.disabled()
+    : item.disabled === true
 }
+
+const exposed: Record<string, any> = { d_activeIndex, disabled }
+
+const base = useBaseComponent(props, {
+  style: TabMenuStyle,
+  state,
+  exposed,
+})
+
+watch(() => props.activeIndex, (newValue) => {
+  d_activeIndex.value = newValue
+  updateInkBar()
+}, { flush: 'post' })
+
+function getPTOptions(key: string, item: any, index: number) {
+  return base.ptm(key, {
+    context: {
+      item,
+      index,
+    },
+  })
+}
+
+function onItemClick(event: any, item: any, index: number) {
+  if (disabled(item)) {
+    event.preventDefault()
+
+    return
+  }
+
+  if (item.command) {
+    item.command({
+      originalEvent: event,
+      item,
+    })
+  }
+
+  if (index !== d_activeIndex.value) {
+    d_activeIndex.value = index
+    emit('update:activeIndex', d_activeIndex.value)
+  }
+
+  emit('tab-change', {
+    originalEvent: event,
+    index,
+  })
+}
+
+function onKeydownItem(event: any, item: any, index: number) {
+  switch (event.code) {
+    case 'ArrowRight': {
+      navigateToNextItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'ArrowLeft': {
+      navigateToPrevItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'Home': {
+      navigateToFirstItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'End': {
+      navigateToLastItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'Space':
+    case 'NumpadEnter':
+
+    case 'Enter': {
+      onItemClick(event, item, index)
+      event.preventDefault()
+      break
+    }
+
+    case 'Tab': {
+      onTabKey()
+      break
+    }
+
+    default:
+      break
+  }
+}
+
+function navigateToNextItem(target: any) {
+  const nextItem = findNextItem(target)
+
+  nextItem && setFocusToMenuitem(target, nextItem)
+}
+
+function navigateToPrevItem(target: any) {
+  const prevItem = findPrevItem(target)
+
+  prevItem && setFocusToMenuitem(target, prevItem)
+}
+
+function navigateToFirstItem(target: any) {
+  const firstItem = findFirstItem(target)
+
+  firstItem && setFocusToMenuitem(target, firstItem)
+}
+
+function navigateToLastItem(target: any) {
+  const lastItem = findLastItem(target)
+
+  lastItem && setFocusToMenuitem(target, lastItem)
+}
+
+function findNextItem(item: any) {
+  const nextItem = item.parentElement.nextElementSibling
+
+  return nextItem
+    ? (getAttribute(nextItem, 'data-p-disabled') === true
+        ? findNextItem(nextItem.children[0])
+        : nextItem.children[0])
+    : null
+}
+
+function findPrevItem(item: any) {
+  const prevItem = item.parentElement.previousElementSibling
+
+  return prevItem
+    ? (getAttribute(prevItem, 'data-p-disabled') === true
+        ? findPrevItem(prevItem.children[0])
+        : prevItem.children[0])
+    : null
+}
+
+function findFirstItem() {
+  const firstSibling = findSingle(nav.value, '[data-pc-section="item"][data-p-disabled="false"]')
+
+  return firstSibling ? firstSibling.children[0] : null
+}
+
+function findLastItem() {
+  const siblings = find(nav.value, '[data-pc-section="item"][data-p-disabled="false"]')
+
+  return siblings
+    ? siblings[siblings.length - 1].children[0]
+    : null
+}
+
+function findActiveItem() {
+  const activeItem = findSingle(nav.value, '[data-pc-section="item"][data-p-disabled="false"][data-p-active="true"]')
+
+  return activeItem ? activeItem.children[0] : null
+}
+
+function setFocusToMenuitem(target: any, focusableItem: any) {
+  target.tabIndex = '-1'
+  focusableItem.tabIndex = '0'
+  focusableItem.focus()
+}
+
+function onTabKey() {
+  const activeItem = findSingle(nav.value, '[data-pc-section="item"][data-p-disabled="false"][data-p-active="true"]')
+  const focusedItem = findSingle(nav.value, '[data-pc-section="itemlink"][tabindex="0"]')
+
+  // NB: `activeItem.children[0]` is dereferenced before the null check
+  // (original quirk — kept verbatim).
+  if (focusedItem !== activeItem.children[0]) {
+    activeItem && (activeItem.children[0].tabIndex = '0')
+    focusedItem.tabIndex = '-1'
+  }
+}
+
+function visible(item: any) {
+  return typeof item.visible === 'function'
+    ? item.visible()
+    : item.visible !== false
+}
+
+function label(item: any) {
+  return typeof item.label === 'function'
+    ? item.label()
+    : item.label
+}
+
+function updateInkBar() {
+  const tabs = nav.value.children
+  let inkHighlighted = false
+
+  for (let i = 0; i < tabs.length; i++) {
+    const tab = tabs[i]
+
+    if (getAttribute(tab, 'data-p-active')) {
+      inkbar.value.style.width = `${getWidth(tab)}px`
+      inkbar.value.style.left = `${getOffset(tab).left - getOffset(nav.value).left}px`
+      inkHighlighted = true
+    }
+  }
+
+  if (!inkHighlighted) {
+    inkbar.value.style.width = '0px'
+    inkbar.value.style.left = '0px'
+  }
+}
+
+function getMenuItemProps(item: any, index: number) {
+  return {
+    action: mergeProps(
+      {
+        class: base.cx('itemLink'),
+        tabindex: -1,
+        onClick: $event => onItemClick($event, item, index),
+        onKeyDown: $event => onKeydownItem($event, item, index),
+      },
+      getPTOptions('itemLink', item, index),
+    ),
+    icon: mergeProps(
+      {
+        class: [
+          base.cx('itemIcon'),
+          item.icon,
+        ],
+      },
+      getPTOptions('itemIcon', item, index),
+    ),
+    label: mergeProps(
+      {
+        class: base.cx('itemLabel'),
+      },
+      getPTOptions('itemLabel', item, index),
+    ),
+  }
+}
+
+onMounted(() => {
+  nextTick(() => {
+    updateInkBar()
+  })
+
+  const activeItem = findActiveItem()
+
+  activeItem && (activeItem.tabIndex = '0')
+})
+
+onUpdated(() => {
+  updateInkBar()
+})
+
+// Provide $pcTabMenu and $parentInstance (mirroring BaseTabMenu's provide
+// topology)
+provide('$pcTabMenu', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
-    <ul ref="nav" :class="cx('tablist')" role="menubar" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="ptm('tablist')">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <ul ref="nav" :class="base.cx('tablist')" role="menubar" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="base.ptm('tablist')">
       <template v-for="(item, i) of model" :key="`${label(item)}_${i.toString()}`">
         <li
           v-if="visible(item)"
           ref="tab"
-          :class="[cx('item', { item, index: i }), item.class]"
+          :class="[base.cx('item', { item, index: i }), item.class]"
           role="presentation"
           v-bind="getPTOptions('item', item, i)"
           :data-p-active="d_activeIndex === i"
@@ -266,16 +326,16 @@ export default {
           @keydown="onKeydownItem($event, item, i)"
         >
           <template v-if="!$slots.item">
-            <a ref="tabLink" v-ripple role="menuitem" :href="item.url" :class="cx('itemLink')" :target="item.target" :aria-label="label(item)" :aria-disabled="disabled(item)" :tabindex="-1" v-bind="getPTOptions('itemLink', item, i)">
-              <component :is="$slots.itemicon" v-if="$slots.itemicon" :item="item" :class="cx('itemIcon')" />
-              <span v-else-if="item.icon" :class="[cx('itemIcon'), item.icon]" v-bind="getPTOptions('itemIcon', item, i)" />
-              <span :class="cx('itemLabel')" v-bind="getPTOptions('itemLabel', item, i)">{{ label(item) }}</span>
+            <a ref="tabLink" v-ripple role="menuitem" :href="item.url" :class="base.cx('itemLink')" :target="item.target" :aria-label="label(item)" :aria-disabled="disabled(item)" :tabindex="-1" v-bind="getPTOptions('itemLink', item, i)">
+              <component :is="$slots.itemicon" v-if="$slots.itemicon" :item="item" :class="base.cx('itemIcon')" />
+              <span v-else-if="item.icon" :class="[base.cx('itemIcon'), item.icon]" v-bind="getPTOptions('itemIcon', item, i)" />
+              <span :class="base.cx('itemLabel')" v-bind="getPTOptions('itemLabel', item, i)">{{ label(item) }}</span>
             </a>
           </template>
           <component :is="$slots.item" v-else :item="item" :index="i" :active="i === d_activeIndex" :label="label(item)" :props="getMenuItemProps(item, i)" />
         </li>
       </template>
-      <li ref="inkbar" role="none" :class="cx('activeBar')" v-bind="ptm('activeBar')" />
+      <li ref="inkbar" role="none" :class="base.cx('activeBar')" v-bind="base.ptm('activeBar')" />
     </ul>
   </div>
 </template>

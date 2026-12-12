@@ -1,209 +1,264 @@
-<script>
+<script setup lang="ts">
 import { find, findSingle } from '@primeuix/utils/dom'
-import { mergeProps } from 'vue'
-import BaseSteps from './BaseSteps.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import StepsStyle from 'primevue/steps/style'
+import { mergeProps, onMounted, provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Steps',
-  extends: BaseSteps,
   inheritAttrs: false,
-  emits: ['update:activeStep', 'step-change'],
-  data() {
-    return {
-      d_activeStep: this.activeStep,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  id: {
+    type: String,
   },
-  watch: {
-    activeStep(newValue) {
-      this.d_activeStep = newValue
-    },
+  model: {
+    type: Array,
+    default: null,
   },
-  mounted() {
-    const firstItem = this.findFirstItem()
-
-    firstItem && (firstItem.tabIndex = '0')
+  readonly: {
+    type: Boolean,
+    default: true,
   },
-  methods: {
-    getPTOptions(key, item, index) {
-      return this.ptm(key, {
-        context: {
-          item,
-          index,
-          active: this.isActive(index),
-          disabled: this.isItemDisabled(item, index),
-        },
-      })
-    },
-    onItemClick(event, item, index) {
-      if (this.disabled(item) || this.readonly) {
-        event.preventDefault()
-
-        return
-      }
-
-      if (item.command) {
-        item.command({
-          originalEvent: event,
-          item,
-        })
-      }
-
-      if (index !== this.d_activeStep) {
-        this.d_activeStep = index
-        this.$emit('update:activeStep', this.d_activeStep)
-      }
-
-      this.$emit('step-change', {
-        originalEvent: event,
-        index,
-      })
-    },
-    onItemKeydown(event, item) {
-      switch (event.code) {
-        case 'ArrowRight': {
-          this.navigateToNextItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'ArrowLeft': {
-          this.navigateToPrevItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'Home': {
-          this.navigateToFirstItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'End': {
-          this.navigateToLastItem(event.target)
-          event.preventDefault()
-          break
-        }
-
-        case 'Tab':
-          // no op
-          break
-
-        case 'Enter':
-        case 'NumpadEnter':
-
-        case 'Space': {
-          this.onItemClick(event, item)
-          event.preventDefault()
-          break
-        }
-
-        default:
-          break
-      }
-    },
-    navigateToNextItem(target) {
-      const nextItem = this.findNextItem(target)
-
-      nextItem && this.setFocusToMenuitem(target, nextItem)
-    },
-    navigateToPrevItem(target) {
-      const prevItem = this.findPrevItem(target)
-
-      prevItem && this.setFocusToMenuitem(target, prevItem)
-    },
-    navigateToFirstItem(target) {
-      const firstItem = this.findFirstItem(target)
-
-      firstItem && this.setFocusToMenuitem(target, firstItem)
-    },
-    navigateToLastItem(target) {
-      const lastItem = this.findLastItem(target)
-
-      lastItem && this.setFocusToMenuitem(target, lastItem)
-    },
-    findNextItem(item) {
-      const nextItem = item.parentElement.nextElementSibling
-
-      return nextItem ? nextItem.children[0] : null
-    },
-    findPrevItem(item) {
-      const prevItem = item.parentElement.previousElementSibling
-
-      return prevItem ? prevItem.children[0] : null
-    },
-    findFirstItem() {
-      const firstSibling = findSingle(this.$refs.list, '[data-pc-section="item"]')
-
-      return firstSibling ? firstSibling.children[0] : null
-    },
-    findLastItem() {
-      const siblings = find(this.$refs.list, '[data-pc-section="item"]')
-
-      return siblings
-        ? siblings[siblings.length - 1].children[0]
-        : null
-    },
-    setFocusToMenuitem(target, focusableItem) {
-      target.tabIndex = '-1'
-      focusableItem.tabIndex = '0'
-      focusableItem.focus()
-    },
-    isActive(index) {
-      return index === this.d_activeStep
-    },
-    isItemDisabled(item, index) {
-      return this.disabled(item) || (this.readonly && !this.isActive(index))
-    },
-    visible(item) {
-      return typeof item.visible === 'function'
-        ? item.visible()
-        : item.visible !== false
-    },
-    disabled(item) {
-      return typeof item.disabled === 'function'
-        ? item.disabled()
-        : item.disabled
-    },
-    label(item) {
-      return typeof item.label === 'function'
-        ? item.label()
-        : item.label
-    },
-    getMenuItemProps(item, index) {
-      return {
-        action: mergeProps(
-          {
-            class: this.cx('itemLink'),
-            onClick: $event => this.onItemClick($event, item),
-            onKeyDown: $event => this.onItemKeydown($event, item),
-          },
-          this.getPTOptions('itemLink', item, index),
-        ),
-        step: mergeProps(
-          {
-            class: this.cx('itemNumber'),
-          },
-          this.getPTOptions('itemNumber', item, index),
-        ),
-        label: mergeProps(
-          {
-            class: this.cx('itemLabel'),
-          },
-          this.getPTOptions('itemLabel', item, index),
-        ),
-      }
-    },
+  activeStep: {
+    type: Number,
+    default: 0,
   },
+})
+
+const emit = defineEmits(['update:activeStep', 'step-change'])
+
+// Mirrors the original's `data() { d_activeStep }`. Rides `state` for the
+// `$params.state`/`$data` surface.
+const d_activeStep = ref(props.activeStep)
+
+const state = reactive({ d_activeStep })
+
+watch(() => props.activeStep, (newValue) => {
+  d_activeStep.value = newValue
+})
+
+// Template ref — the original's `this.$refs.list`.
+const list = ref()
+
+// Style-exposed predicates first (StepsStyle's `item` class callback CALLS
+// `instance.isActive(index)`/`instance.isItemDisabled(item, index)` through
+// the facade; `isItemDisabled` needs `disabled`).
+function isActive(index: number) {
+  return index === d_activeStep.value
 }
+
+function disabled(item: any) {
+  return typeof item.disabled === 'function'
+    ? item.disabled()
+    : item.disabled
+}
+
+function isItemDisabled(item: any, index: number) {
+  return disabled(item) || (props.readonly && !isActive(index))
+}
+
+const exposed: Record<string, any> = { isActive, isItemDisabled }
+
+const base = useBaseComponent(props, {
+  style: StepsStyle,
+  state,
+  exposed,
+})
+
+function getPTOptions(key: string, item: any, index: number) {
+  return base.ptm(key, {
+    context: {
+      item,
+      index,
+      active: isActive(index),
+      disabled: isItemDisabled(item, index),
+    },
+  })
+}
+
+function onItemClick(event: any, item: any, index: number) {
+  if (disabled(item) || props.readonly) {
+    event.preventDefault()
+
+    return
+  }
+
+  if (item.command) {
+    item.command({
+      originalEvent: event,
+      item,
+    })
+  }
+
+  if (index !== d_activeStep.value) {
+    d_activeStep.value = index
+    emit('update:activeStep', d_activeStep.value)
+  }
+
+  emit('step-change', {
+    originalEvent: event,
+    index,
+  })
+}
+
+function onItemKeydown(event: any, item: any) {
+  switch (event.code) {
+    case 'ArrowRight': {
+      navigateToNextItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'ArrowLeft': {
+      navigateToPrevItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'Home': {
+      navigateToFirstItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'End': {
+      navigateToLastItem(event.target)
+      event.preventDefault()
+      break
+    }
+
+    case 'Tab':
+      // no op
+      break
+
+    case 'Enter':
+    case 'NumpadEnter':
+
+    case 'Space': {
+      onItemClick(event, item)
+      event.preventDefault()
+      break
+    }
+
+    default:
+      break
+  }
+}
+
+function navigateToNextItem(target: any) {
+  const nextItem = findNextItem(target)
+
+  nextItem && setFocusToMenuitem(target, nextItem)
+}
+
+function navigateToPrevItem(target: any) {
+  const prevItem = findPrevItem(target)
+
+  prevItem && setFocusToMenuitem(target, prevItem)
+}
+
+function navigateToFirstItem(target: any) {
+  const firstItem = findFirstItem(target)
+
+  firstItem && setFocusToMenuitem(target, firstItem)
+}
+
+function navigateToLastItem(target: any) {
+  const lastItem = findLastItem(target)
+
+  lastItem && setFocusToMenuitem(target, lastItem)
+}
+
+function findNextItem(item: any) {
+  const nextItem = item.parentElement.nextElementSibling
+
+  return nextItem ? nextItem.children[0] : null
+}
+
+function findPrevItem(item: any) {
+  const prevItem = item.parentElement.previousElementSibling
+
+  return prevItem ? prevItem.children[0] : null
+}
+
+function findFirstItem() {
+  const firstSibling = findSingle(list.value, '[data-pc-section="item"]')
+
+  return firstSibling ? firstSibling.children[0] : null
+}
+
+function findLastItem() {
+  const siblings = find(list.value, '[data-pc-section="item"]')
+
+  return siblings
+    ? siblings[siblings.length - 1].children[0]
+    : null
+}
+
+function setFocusToMenuitem(target: any, focusableItem: any) {
+  target.tabIndex = '-1'
+  focusableItem.tabIndex = '0'
+  focusableItem.focus()
+}
+
+function visible(item: any) {
+  return typeof item.visible === 'function'
+    ? item.visible()
+    : item.visible !== false
+}
+
+function label(item: any) {
+  return typeof item.label === 'function'
+    ? item.label()
+    : item.label
+}
+
+function getMenuItemProps(item: any, index: number) {
+  return {
+    action: mergeProps(
+      {
+        class: base.cx('itemLink'),
+        onClick: $event => onItemClick($event, item),
+        onKeyDown: $event => onItemKeydown($event, item),
+      },
+      getPTOptions('itemLink', item, index),
+    ),
+    step: mergeProps(
+      {
+        class: base.cx('itemNumber'),
+      },
+      getPTOptions('itemNumber', item, index),
+    ),
+    label: mergeProps(
+      {
+        class: base.cx('itemLabel'),
+      },
+      getPTOptions('itemLabel', item, index),
+    ),
+  }
+}
+
+onMounted(() => {
+  const firstItem = findFirstItem()
+
+  firstItem && (firstItem.tabIndex = '0')
+})
+
+// Provide $pcSteps and $parentInstance (mirroring BaseSteps' provide topology)
+provide('$pcSteps', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <nav :id="id" :class="cx('root')" v-bind="ptmi('root')">
-    <ol ref="list" :class="cx('list')" v-bind="ptm('list')">
+  <nav :id="id" :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <ol ref="list" :class="base.cx('list')" v-bind="base.ptm('list')">
       <template v-for="(item, index) of model" :key="`${label(item)}_${index.toString()}`">
         <li
           v-if="visible(item)"
-          :class="[cx('item', { item, index }), item.class]"
+          :class="[base.cx('item', { item, index }), item.class]"
           :style="item.style"
           :aria-current="isActive(index) ? 'step' : undefined"
           v-bind="getPTOptions('item', item, index)"
@@ -213,9 +268,9 @@ export default {
           @keydown="onItemKeydown($event, item, index)"
         >
           <template v-if="!$slots.item">
-            <span :class="cx('itemLink')" v-bind="getPTOptions('itemLink', item, index)">
-              <span :class="cx('itemNumber')" v-bind="getPTOptions('itemNumber', item, index)">{{ index + 1 }}</span>
-              <span :class="cx('itemLabel')" v-bind="getPTOptions('itemLabel', item, index)">{{ label(item) }}</span>
+            <span :class="base.cx('itemLink')" v-bind="getPTOptions('itemLink', item, index)">
+              <span :class="base.cx('itemNumber')" v-bind="getPTOptions('itemNumber', item, index)">{{ index + 1 }}</span>
+              <span :class="base.cx('itemLabel')" v-bind="getPTOptions('itemLabel', item, index)">{{ label(item) }}</span>
             </span>
           </template>
           <component :is="$slots.item" v-else :item="item" :index="index" :active="index === d_activeStep" :label="label(item)" :props="getMenuItemProps(item, index)" />

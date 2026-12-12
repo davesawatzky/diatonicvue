@@ -1,68 +1,143 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { isNotEmpty } from '@primeuix/utils/object'
-import Ripple from 'primevue/ripple'
-import BaseToggleButton from './BaseToggleButton.vue'
+import { baseComponentProps } from '@primevue/core/usebase'
+import { baseEditableHolderProps, useBaseEditableHolder } from '@primevue/core/usebaseeditableholder'
+import vRipple from 'primevue/ripple'
+import ToggleButtonStyle from 'primevue/togglebutton/style'
+import { computed, provide, reactive } from 'vue'
 
-export default {
+defineOptions({
   name: 'ToggleButton',
-  directives: {
-    ripple: Ripple,
-  },
-  extends: BaseToggleButton,
   inheritAttrs: false,
-  emits: ['change'],
-  computed: {
-    active() {
-      return this.d_value === true
-    },
-    hasLabel() {
-      return isNotEmpty(this.onLabel) && isNotEmpty(this.offLabel)
-    },
-    label() {
-      return this.hasLabel
-        ? (this.d_value ? this.onLabel : this.offLabel)
-        : '\u00A0'
-    },
-    dataP() {
-      return cn({
-        checked: this.active,
-        invalid: this.$invalid,
-        [this.size]: this.size,
-      })
-    },
-  },
-  methods: {
-    getPTOptions(key) {
-      const _ptm = key === 'root'
-        ? this.ptmi
-        : this.ptm
+})
 
-      return _ptm(key, {
-        context: {
-          active: this.active,
-          disabled: this.disabled,
-        },
-      })
-    },
-    onChange(event) {
-      if (!this.disabled && !this.readonly) {
-        this.writeValue(!this.d_value, event)
-        this.$emit('change', event)
-      }
-    },
-    onBlur(event) {
-      this.formField.onBlur?.(event)
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  ...baseEditableHolderProps,
+  onIcon: String,
+  offIcon: String,
+  onLabel: {
+    type: String,
+    default: 'Yes',
   },
+  offLabel: {
+    type: String,
+    default: 'No',
+  },
+  readonly: {
+    type: Boolean,
+    default: false,
+  },
+  tabindex: {
+    type: Number,
+    default: null,
+  },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+  size: {
+    type: String,
+    default: null,
+  },
+  fluid: {
+    type: Boolean,
+    default: null,
+  },
+})
+
+// Base-first emits union (BaseEditableHolder chain + own 'change').
+const emit = defineEmits([
+  'update:modelValue',
+  'value-change',
+  'change',
+])
+
+// Mirrors the original's inherited `$data` ({ d_value } from
+// BaseEditableHolder) for the `$params.state`/`$data` surface.
+const state = reactive({ d_value: undefined as any })
+
+// ToggleButtonStyle reads active/$invalid through the facade; the exposed
+// object is filled after the call (lazy trap reads).
+const styleExposed: Record<string, any> = {}
+
+const base = useBaseEditableHolder(props, {
+  style: ToggleButtonStyle,
+  exposed: styleExposed,
+  state,
+})
+
+state.d_value = base.d_value
+
+const { d_value, writeValue, formField, $invalid } = base
+
+const active = computed(() => {
+  return d_value.value === true
+})
+
+const hasLabel = computed(() => {
+  return isNotEmpty(props.onLabel) && isNotEmpty(props.offLabel)
+})
+
+const label = computed(() => {
+  return hasLabel.value
+    ? (d_value.value ? props.onLabel : props.offLabel)
+    : '\u00A0'
+})
+
+const dataP = computed(() => {
+  return cn({
+    checked: active.value,
+    invalid: $invalid.value,
+    [props.size]: props.size,
+  })
+})
+
+Object.assign(styleExposed, {
+  active,
+  $invalid,
+})
+
+function getPTOptions(key: string) {
+  const _ptm = key === 'root'
+    ? base.ptmi
+    : base.ptm
+
+  return _ptm(key, {
+    context: {
+      active: active.value,
+      disabled: props.disabled,
+    },
+  })
 }
+
+function onChange(event: any) {
+  if (!props.disabled && !props.readonly) {
+    writeValue(!d_value.value, event)
+    emit('change', event)
+  }
+}
+
+function onBlur(event: any) {
+  formField.value.onBlur?.(event)
+}
+
+// Provide $pcToggleButton and $parentInstance (mirroring BaseToggleButton's
+// provide topology)
+provide('$pcToggleButton', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
   <button
     v-ripple
     type="button"
-    :class="cx('root')"
+    :class="base.cx('root')"
     :tabindex="tabindex"
     :disabled="disabled"
     :aria-pressed="d_value"
@@ -75,12 +150,12 @@ export default {
     @click="onChange"
     @blur="onBlur"
   >
-    <span :class="cx('content')" v-bind="getPTOptions('content')" :data-p="dataP">
+    <span :class="base.cx('content')" v-bind="getPTOptions('content')" :data-p="dataP">
       <slot>
-        <slot name="icon" :value="d_value" :class="cx('icon')">
-          <span v-if="onIcon || offIcon" :class="[cx('icon'), d_value ? onIcon : offIcon]" v-bind="getPTOptions('icon')" />
+        <slot name="icon" :value="d_value" :class="base.cx('icon')">
+          <span v-if="onIcon || offIcon" :class="[base.cx('icon'), d_value ? onIcon : offIcon]" v-bind="getPTOptions('icon')" />
         </slot>
-        <span :class="cx('label')" v-bind="getPTOptions('label')">{{ label }}</span>
+        <span :class="base.cx('label')" v-bind="getPTOptions('label')">{{ label }}</span>
       </slot>
     </span>
   </button>

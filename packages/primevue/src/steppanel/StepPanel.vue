@@ -1,111 +1,167 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { find, findSingle } from '@primeuix/utils/dom'
 import { findIndexInList } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import StepPanelStyle from 'primevue/steppanel/style'
+import { computed, inject, onMounted, onUpdated, provide, reactive, ref } from 'vue'
 import StepperSeparator from '../stepper/StepperSeparator.vue'
-import BaseStepPanel from './BaseStepPanel.vue'
 
-export default {
+defineOptions({
   name: 'StepPanel',
-  components: {
-    StepperSeparator,
-  },
-  extends: BaseStepPanel,
-  inject: {
-    $pcStepper: { default: null },
-    $pcStepItem: { default: null },
-    $pcStepList: { default: null },
-  },
   inheritAttrs: false,
-  data() {
-    return {
-      isSeparatorVisible: false,
-    }
-  },
-  computed: {
-    active() {
-      const activeValue = this.$pcStepItem
-        ? this.$pcStepItem?.value
-        : this.value
+})
 
-      return activeValue === this.$pcStepper?.d_value
-    },
-    isVertical() {
-      return !!this.$pcStepItem
-    },
-    activeValue() {
-      return this.isVertical ? this.$pcStepItem?.value : this.value
-    },
-    id() {
-      return `${this.$pcStepper?.$id}_steppanel_${this.activeValue}`
-    },
-    ariaControls() {
-      return `${this.$pcStepper?.$id}_step_${this.activeValue}`
-    },
-    a11yAttrs() {
-      return {
-        'id': this.id,
-        'role': 'tabpanel',
-        'aria-controls': this.ariaControls,
-        'data-pc-name': 'steppanel',
-        'data-p-active': this.active,
-      }
-    },
-    ptParams() {
-      return {
-        context: {
-          active: this.active,
-        },
-      }
-    },
-    dataP() {
-      return cn({
-        vertical: this.$pcStepItem != null,
-      })
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: [String, Number],
+    default: undefined,
   },
-  mounted() {
-    this.updateSeparator()
+  asChild: {
+    type: Boolean,
+    default: false,
   },
-  updated() {
-    this.updateSeparator()
+  as: {
+    type: [String, Object],
+    default: 'DIV',
   },
-  methods: {
-    updateSeparator() {
-      if (this.$el) {
-        const stepElements = find(this.$pcStepper.$el, '[data-pc-name="step"]')
-        const stepPanelEl = findSingle(this.isVertical ? this.$pcStepItem?.$el : this.$pcStepList?.$el, '[data-pc-name="step"]')
-        const stepPanelIndex = findIndexInList(stepPanelEl, stepElements)
+})
 
-        this.isSeparatorVisible = this.isVertical && stepPanelIndex !== stepElements.length - 1
-      }
-    },
-    getPTOptions(key) {
-      const _ptm = key === 'root'
-        ? this.ptmi
-        : this.ptm
+// Original's `inject: { $pcStepper/$pcStepItem/$pcStepList: { default: null } }`
+// — $pcStepper is the (Options API) Stepper's public instance (BaseStepper
+// provides it): `.$el`, `.$id`, `.d_value` and updateValue are read directly.
+// $pcStepItem/$pcStepList are the converted StepItem/StepList facades (`.$el`
+// rides the public-proxy fallback → vnode.el).
+const $pcStepper = inject<any>('$pcStepper', null)
+const $pcStepItem = inject<any>('$pcStepItem', null)
+const $pcStepList = inject<any>('$pcStepList', null)
 
-      return _ptm(key, {
-        context: {
-          active: this.active,
-        },
-      })
+// Mirrors the original's `data() { isSeparatorVisible }`. Rides `state` for
+// the `$params.state`/`$data` surface.
+const isSeparatorVisible = ref(false)
+
+const state = reactive({ isSeparatorVisible })
+
+// Template ref for the root element (the original's `this.$el`) — Slider/
+// Textarea precedent, attached to both non-asChild branches (only one renders
+// at a time). NB: in `asChild` mode the original's `$el` is the slot content's
+// first node while the ref stays null, but `updateSeparator`'s write
+// (isSeparatorVisible) is only rendered in the vertical+!asChild branch → the
+// divergence is invisible.
+const rootEl = ref<HTMLElement | null>(null)
+
+const isVertical = computed(() => {
+  return !!$pcStepItem
+})
+
+const active = computed(() => {
+  // NB: the original recomputes the active value here instead of reading the
+  // `activeValue` computed below (kept verbatim).
+  const activeValue = $pcStepItem
+    ? $pcStepItem?.value
+    : props.value
+
+  return activeValue === $pcStepper?.d_value
+})
+
+// StepPanelStyle's `root` class callback reads `instance.isVertical`/
+// `instance.active` as PROPERTY reads (computeds, not calls) through the
+// facade.
+const exposed: Record<string, any> = { isVertical, active }
+
+const base = useBaseComponent(props, {
+  style: StepPanelStyle,
+  state,
+  exposed,
+})
+
+const activeValue = computed(() => {
+  return isVertical.value
+    ? $pcStepItem?.value
+    : props.value
+})
+
+const id = computed(() => {
+  return `${$pcStepper?.$id}_steppanel_${activeValue.value}`
+})
+
+const ariaControls = computed(() => {
+  return `${$pcStepper?.$id}_step_${activeValue.value}`
+})
+
+const a11yAttrs = computed(() => {
+  return {
+    'id': id.value,
+    'role': 'tabpanel',
+    'aria-controls': ariaControls.value,
+    'data-pc-name': 'steppanel',
+    'data-p-active': active.value,
+  }
+})
+
+const ptParams = computed(() => {
+  return {
+    context: {
+      active: active.value,
     },
-    updateValue(val) {
-      this.$pcStepper.updateValue(val)
-    },
-  },
+  }
+})
+
+const dataP = computed(() => {
+  return cn({
+    vertical: $pcStepItem != null,
+  })
+})
+
+function updateSeparator() {
+  if (rootEl.value) {
+    const stepElements = find($pcStepper.$el, '[data-pc-name="step"]')
+    const stepPanelEl = findSingle(isVertical.value ? $pcStepItem?.$el : $pcStepList?.$el, '[data-pc-name="step"]')
+    const stepPanelIndex = findIndexInList(stepPanelEl, stepElements)
+
+    isSeparatorVisible.value = isVertical.value && stepPanelIndex !== stepElements.length - 1
+  }
 }
+
+function getPTOptions(key: string) {
+  const _ptm = key === 'root'
+    ? base.ptmi
+    : base.ptm
+
+  return _ptm(key, {
+    context: {
+      active: active.value,
+    },
+  })
+}
+
+function updateValue(val: any) {
+  $pcStepper.updateValue(val)
+}
+
+onMounted(() => {
+  updateSeparator()
+})
+
+onUpdated(() => {
+  updateSeparator()
+})
+
+// Provide $pcStepPanel and $parentInstance (mirroring BaseStepPanel's provide
+// topology)
+provide('$pcStepPanel', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
   <template v-if="isVertical">
     <template v-if="!asChild">
-      <transition name="p-collapsible" v-bind="ptm('transition')">
-        <component :is="as" v-show="active" :id="id" :class="cx('root')" role="tabpanel" :aria-controls="ariaControls" :data-p="dataP" v-bind="getPTOptions('root')">
-          <div :class="cx('contentWrapper')" v-bind="ptm('contentWrapper', ptParams)">
+      <transition name="p-collapsible" v-bind="base.ptm('transition')">
+        <component :is="as" v-show="active" :id="id" ref="rootEl" :class="base.cx('root')" role="tabpanel" :aria-controls="ariaControls" :data-p="dataP" v-bind="getPTOptions('root')">
+          <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper', ptParams)">
             <StepperSeparator v-if="isSeparatorVisible" :data-p="dataP" />
-            <div :class="cx('content')" :data-p="dataP" v-bind="getPTOptions('content')">
+            <div :class="base.cx('content')" :data-p="dataP" v-bind="getPTOptions('content')">
               <slot :active="active" :activate-callback="(val) => updateValue(val)" />
             </div>
           </div>
@@ -116,7 +172,7 @@ export default {
   </template>
   <template v-else>
     <template v-if="!asChild">
-      <component :is="as" v-show="active" :id="id" :class="cx('root')" role="tabpanel" :aria-controls="ariaControls" v-bind="getPTOptions('root')">
+      <component :is="as" v-show="active" :id="id" ref="rootEl" :class="base.cx('root')" role="tabpanel" :aria-controls="ariaControls" v-bind="getPTOptions('root')">
         <slot :active="active" :activate-callback="(val) => updateValue(val)" />
       </component>
     </template>
