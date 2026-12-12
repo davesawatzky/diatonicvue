@@ -1,45 +1,60 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseComponent from '@primevue/core/basecomponent'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import { computed, inject } from 'vue'
 
-export default {
+defineOptions({
   name: 'MeterGroupLabel',
-  hostName: 'MeterGroup',
-  extends: BaseComponent,
-  inject: ['$pcMeterGroup'],
   inheritAttrs: false,
-  props: {
-    value: {
-      type: Array,
-      default: null,
-    },
-    labelPosition: {
-      type: String,
-      default: 'end',
-    },
-    labelOrientation: {
-      type: String,
-      default: 'horizontal',
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: Array,
+    default: null,
   },
-  computed: {
-    dataP() {
-      return cn({
-        [this.$pcMeterGroup.labelOrientation]: this.$pcMeterGroup.labelOrientation,
-      })
-    },
+  labelPosition: {
+    type: String,
+    default: 'end',
   },
-}
+  labelOrientation: {
+    type: String,
+    default: 'horizontal',
+  },
+})
+
+// No inject default — mirrors the Options API `inject: ['$pcMeterGroup']`
+// (required; warns when absent). dataP reads the HOST's labelOrientation
+// (the facade resolves it from props).
+const $pcMeterGroup = inject<any>('$pcMeterGroup')
+
+// Mirrors the BaseComponent-inherited `inject: { $parentInstance: { default:
+// undefined } }` — the template reads `$parentInstance.percentValue(...)`
+// (MeterGroup's facade carries percentValue in `exposed`).
+const $parentInstance = inject<any>('$parentInstance', undefined)
+
+const dataP = computed(() => {
+  return cn({
+    [$pcMeterGroup.labelOrientation]: $pcMeterGroup.labelOrientation,
+  })
+})
+
+// hostName: 'MeterGroup' — no own style; host-walk resolves MeterGroupStyle
+// (labelList/label/labelIcon/labelMarker/labelText classes).
+const base = useBaseComponent(props, {
+  hostName: 'MeterGroup',
+})
 </script>
 
 <template>
-  <ol :class="cx('labelList')" :data-p="dataP" v-bind="ptm('labelList')">
-    <li v-for="(val, index) in value" :key="`${index}_label`" :class="cx('label')" v-bind="ptm('label')">
-      <slot name="icon" :value="val" :class="cx('labelIcon')">
-        <i v-if="val.icon" :class="[val.icon, cx('labelIcon')]" :style="{ color: val.color }" v-bind="ptm('labelIcon')" />
-        <span v-else :class="cx('labelMarker')" :style="{ backgroundColor: val.color }" v-bind="ptm('labelMarker')" />
+  <ol :class="base.cx('labelList')" :data-p="dataP" v-bind="base.ptm('labelList')">
+    <li v-for="(val, index) in value" :key="`${index}_label`" :class="base.cx('label')" v-bind="base.ptm('label')">
+      <slot name="icon" :value="val" :class="base.cx('labelIcon')">
+        <i v-if="val.icon" :class="[val.icon, base.cx('labelIcon')]" :style="{ color: val.color }" v-bind="base.ptm('labelIcon')" />
+        <span v-else :class="base.cx('labelMarker')" :style="{ backgroundColor: val.color }" v-bind="base.ptm('labelMarker')" />
       </slot>
-      <span :class="cx('labelText')" v-bind="ptm('labelText')">{{ val.label }} ({{ $parentInstance.percentValue(val.value) }})</span>
+      <span :class="base.cx('labelText')" v-bind="base.ptm('labelText')">{{ val.label }} ({{ $parentInstance.percentValue(val.value) }})</span>
     </li>
   </ol>
 </template>

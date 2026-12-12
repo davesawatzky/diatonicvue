@@ -1,98 +1,161 @@
-<script>
-import BaseChart from './BaseChart.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import ChartStyle from 'primevue/chart/style'
+import { onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Chart',
-  extends: BaseChart,
   inheritAttrs: false,
-  emits: ['select', 'loaded'],
-  chart: null,
-  watch: {
-    /*
-         * Use deep watch to enable triggering watch for changes within structure
-         * otherwise the entire data object needs to be replaced to trigger watch
-         */
-    data: {
-      handler() {
-        this.reinit()
-      },
-      deep: true,
-    },
-    type() {
-      this.reinit()
-    },
-    options() {
-      this.reinit()
-    },
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  type: String,
+  data: null,
+  options: null,
+  plugins: null,
+  width: {
+    type: Number,
+    default: 300,
   },
-  mounted() {
-    this.initChart()
+  height: {
+    type: Number,
+    default: 150,
   },
-  beforeUnmount() {
-    if (this.chart) {
-      this.chart.destroy()
-      this.chart = null
+  canvasProps: {
+    type: null,
+    default: null,
+  },
+})
+
+const emit = defineEmits(['select', 'loaded'])
+
+// Template ref for the original's `this.$refs.canvas`.
+const canvas = ref<any>(null)
+
+// The original's root-level custom option `chart: null` (a non-reactive
+// instance field) → closure let (Dock/ToastMessage precedent).
+let chart: any = null
+
+// Use deep watch to enable triggering watch for changes within structure
+// otherwise the entire data object needs to be replaced to trigger watch
+watch(() => props.data, () => {
+  reinit()
+}, { deep: true })
+
+watch(() => props.type, () => {
+  reinit()
+})
+
+watch(() => props.options, () => {
+  reinit()
+})
+
+function initChart() {
+  import('chart.js/auto').then((ChartModule) => {
+    if (chart) {
+      chart.destroy()
+      chart = null
     }
-  },
-  methods: {
-    initChart() {
-      import('chart.js/auto').then((ChartModule) => {
-        if (this.chart) {
-          this.chart.destroy()
-          this.chart = null
-        }
 
-        if (ChartModule && ChartModule.default) {
-          // eslint-disable-next-line new-cap -- interop: chart.js ESM default export is lowercase 'default' by spec
-          this.chart = new ChartModule.default(this.$refs.canvas, {
-            type: this.type,
-            data: this.data,
-            options: this.options,
-            plugins: this.plugins,
-          })
-        }
-
-        this.$emit('loaded', this.chart)
+    if (ChartModule && ChartModule.default) {
+      // eslint-disable-next-line new-cap -- interop: chart.js ESM default export is lowercase 'default' by spec
+      chart = new ChartModule.default(canvas.value, {
+        type: props.type,
+        data: props.data,
+        options: props.options,
+        plugins: props.plugins,
       })
-    },
-    getCanvas() {
-      return this.$canvas
-    },
-    getChart() {
-      return this.chart
-    },
-    getBase64Image() {
-      return this.chart.toBase64Image()
-    },
-    refresh() {
-      if (this.chart) {
-        this.chart.update()
-      }
-    },
-    reinit() {
-      this.initChart()
-    },
-    onCanvasClick(event) {
-      if (this.chart) {
-        const element = this.chart.getElementsAtEventForMode(event, 'nearest', { intersect: true }, false)
-        const dataset = this.chart.getElementsAtEventForMode(event, 'dataset', { intersect: true }, false)
+    }
 
-        if (element && element[0] && dataset) {
-          this.$emit('select', { originalEvent: event, element: element[0], dataset })
-        }
-      }
-    },
-    generateLegend() {
-      if (this.chart) {
-        return this.chart.generateLegend()
-      }
-    },
-  },
+    emit('loaded', chart)
+  })
 }
+
+// Original quirk: `this.$canvas` is defined nowhere (not a BaseComponent
+// member, prop, or Vue global — grep-verified) → getCanvas() always returned
+// undefined. Kept for API parity.
+function getCanvas() {
+  return undefined
+}
+
+function getChart() {
+  return chart
+}
+
+function getBase64Image() {
+  return chart.toBase64Image()
+}
+
+function refresh() {
+  if (chart) {
+    chart.update()
+  }
+}
+
+function reinit() {
+  initChart()
+}
+
+function onCanvasClick(event: any) {
+  if (chart) {
+    const element = chart.getElementsAtEventForMode(event, 'nearest', { intersect: true }, false)
+    const dataset = chart.getElementsAtEventForMode(event, 'dataset', { intersect: true }, false)
+
+    if (element && element[0] && dataset) {
+      emit('select', { originalEvent: event, element: element[0], dataset })
+    }
+  }
+}
+
+// Latent: chart.js v4 removed generateLegend() (a v3 API) → calling this on a
+// live chart throws. Kept for API parity (TODO(phase-3)).
+function generateLegend() {
+  if (chart) {
+    return chart.generateLegend()
+  }
+}
+
+// Public surface via the facade `exposed:` channel (never defineExpose — the
+// composable assigns instance.exposed = hostInstance, so template refs and the
+// $pcChart inject channel see this). The four ChartMethods declared in
+// Chart.d.ts (refresh/reinit/generateLegend/getChart) PLUS getCanvas/
+// getBase64Image, which were Options-API-public (ref-reachable) in the
+// original but undocumented. ChartStyle reads no instance members, so
+// `exposed` carries only the public-method surface. initChart/onCanvasClick
+// stay internal (template/internal callers only).
+const exposed: Record<string, any> = {
+  refresh,
+  reinit,
+  generateLegend,
+  getChart,
+  getCanvas,
+  getBase64Image,
+}
+
+const base = useBaseComponent(props, {
+  style: ChartStyle,
+  exposed,
+})
+
+// Provide $pcChart and $parentInstance (mirroring BaseChart's provide topology)
+provide('$pcChart', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+
+onMounted(() => {
+  initChart()
+})
+
+onBeforeUnmount(() => {
+  if (chart) {
+    chart.destroy()
+    chart = null
+  }
+})
 </script>
 
 <template>
-  <div :class="cx('root')" :style="sx('root')" v-bind="ptmi('root')">
-    <canvas ref="canvas" :width="width" :height="height" v-bind="{ ...canvasProps, ...ptm('canvas') }" @click="onCanvasClick($event)" />
+  <div :class="base.cx('root')" :style="base.sx('root')" v-bind="base.ptmi('root')">
+    <canvas ref="canvas" :width="width" :height="height" v-bind="{ ...canvasProps, ...base.ptm('canvas') }" @click="onCanvasClick($event)" />
   </div>
 </template>

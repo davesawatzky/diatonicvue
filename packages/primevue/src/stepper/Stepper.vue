@@ -1,40 +1,81 @@
-<script>
-import BaseStepper from './BaseStepper.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import StepperStyle from 'primevue/stepper/style'
+import { provide, reactive, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Stepper',
-  extends: BaseStepper,
   inheritAttrs: false,
-  emits: ['update:value'],
-  data() {
-    return {
-      d_value: this.value,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: [String, Number],
+    default: undefined,
   },
-  watch: {
-    value(newValue) {
-      this.d_value = newValue
-    },
+  linear: {
+    type: Boolean,
+    default: false,
   },
-  methods: {
-    updateValue(newValue) {
-      if (this.d_value !== newValue) {
-        this.d_value = newValue
-        this.$emit('update:value', newValue)
-      }
-    },
-    isStepActive(value) {
-      return this.d_value === value
-    },
-    isStepDisabled() {
-      return this.linear
-    },
-  },
+})
+
+const emit = defineEmits(['update:value'])
+
+// Mirrors the original's `data() { d_value }`. Rides `state` for the
+// `$params.state`/`$data` surface AND `exposed` for the inject channel
+// (StepItem/StepPanel read `$pcStepper.d_value` through the facade — the
+// facade has no state fallback, see UseBaseComponent.ts hostInstance get
+// trap). Same pattern as Tabs (batch 8).
+const d_value = ref<any>(props.value)
+
+const state = reactive({ d_value })
+
+watch(() => props.value, (newValue) => {
+  d_value.value = newValue
+})
+
+function updateValue(newValue: any) {
+  if (d_value.value !== newValue) {
+    d_value.value = newValue
+    emit('update:value', newValue)
+  }
 }
+
+function isStepActive(value: any) {
+  return d_value.value === value
+}
+
+function isStepDisabled() {
+  return props.linear
+}
+
+// StepperStyle is a pure class map (no instance reads), but the inject-channel
+// consumers (Step/StepPanel/StepItem/StepperSeparator) read the members above
+// via $pcStepper.
+const exposed: Record<string, any> = {
+  d_value,
+  isStepActive,
+  isStepDisabled,
+  updateValue,
+}
+
+const base = useBaseComponent(props, {
+  style: StepperStyle,
+  exposed,
+  state,
+})
+
+// Provide $pcStepper/$parentInstance/$pcStepItem (mirroring BaseStepper's
+// provide topology — `$pcStepItem: null` is the default for a Step without a
+// StepItem ancestor; a StepItem's own provide overrides it).
+provide('$pcStepper', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
+provide('$pcStepItem', null)
 </script>
 
 <template>
-  <div :class="cx('root')" role="tablist" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" role="tablist" v-bind="base.ptmi('root')">
     <slot v-if="$slots.start" name="start" />
     <slot />
     <slot v-if="$slots.end" name="end" />

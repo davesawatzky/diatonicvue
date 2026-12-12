@@ -1,26 +1,53 @@
-<script>
+<script setup lang="ts">
 import { $dt } from '@primeuix/styled'
 import { setCSSProperty } from '@primeuix/utils/dom'
-import BaseImageCompare from './BaseImageCompare.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import ImageCompareStyle from 'primevue/imagecompare/style'
+import { provide } from 'vue'
 
-export default {
+defineOptions({
   name: 'ImageCompare',
-  extends: BaseImageCompare,
-  methods: {
-    onSlide(event) {
-      const value = event.target.value
-      const image = event.target.previousElementSibling
+})
 
-      setCSSProperty(image, $dt('imagecompare.scope.x').name, `${value}%`)
-    },
+const props = defineProps({
+  ...baseComponentProps,
+  // NB: `tabindex` is declared by the original but never read in the template
+  // (the range input carries no :tabindex) — kept verbatim for API parity.
+  tabindex: {
+    type: Number,
+    default: 0,
   },
+  ariaLabelledby: {
+    type: String,
+    default: null,
+  },
+  ariaLabel: {
+    type: String,
+    default: null,
+  },
+})
+
+function onSlide(event: any) {
+  const value = event.target.value
+  const image = event.target.previousElementSibling
+
+  setCSSProperty(image, $dt('imagecompare.scope.x').name, `${value}%`)
 }
+
+const base = useBaseComponent(props, {
+  style: ImageCompareStyle,
+})
+
+// Provide $pcImageCompare and $parentInstance (mirroring BaseImageCompare's
+// provide topology)
+provide('$pcImageCompare', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="base.ptmi('root')">
     <slot name="left" />
     <slot name="right" />
-    <input type="range" min="0" max="100" value="50" :class="cx('slider')" v-bind="ptm('slider')" @input="onSlide">
+    <input type="range" min="0" max="100" value="50" :class="base.cx('slider')" v-bind="base.ptm('slider')" @input="onSlide">
   </div>
 </template>

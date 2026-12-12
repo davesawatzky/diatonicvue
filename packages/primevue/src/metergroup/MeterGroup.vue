@@ -1,76 +1,125 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
-import BaseMeterGroup from './BaseMeterGroup.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import MeterGroupStyle from 'primevue/metergroup/style'
+import { computed, provide } from 'vue'
 import MeterGroupLabel from './MeterGroupLabel.vue'
 
-export default {
+defineOptions({
   name: 'MeterGroup',
-  components: {
-    MeterGroupLabel,
-  },
-  extends: BaseMeterGroup,
   inheritAttrs: false,
-  computed: {
-    totalPercent() {
-      return this.roundedPercent(this.value.reduce((total, val) => total + val.value, 0))
-    },
-    percentages() {
-      let sum = 0
-      const sumsArray = []
+})
 
-      this.value.forEach((item) => {
-        sum += item.value
-        sumsArray.push(sum)
-      })
+const props = defineProps({
+  ...baseComponentProps,
+  value: {
+    type: Array,
+    default: null,
+  },
+  min: {
+    type: Number,
+    default: 0,
+  },
+  max: {
+    type: Number,
+    default: 100,
+  },
+  orientation: {
+    type: String,
+    default: 'horizontal',
+  },
+  labelPosition: {
+    type: String,
+    default: 'end',
+  },
+  labelOrientation: {
+    type: String,
+    default: 'horizontal',
+  },
+})
 
-      return sumsArray
-    },
-    dataP() {
-      return cn({
-        [this.orientation]: this.orientation,
-      })
-    },
-  },
-  methods: {
-    getPTOptions(key, value, index) {
-      return this.ptm(key, {
-        context: {
-          value,
-          index,
-        },
-      })
-    },
-    percent(meter = 0) {
-      const percentOfItem = ((meter - this.min) / (this.max - this.min)) * 100
-      return Math.max(0, Math.min(100, percentOfItem))
-    },
-    roundedPercent(meter = 0) {
-      return Math.round(this.percent(meter))
-    },
-    percentValue(meter) {
-      return `${this.roundedPercent(meter)}%`
-    },
-    meterCalculatedStyles(val) {
-      return {
-        backgroundColor: val.color,
-        width: this.orientation === 'horizontal' && `${this.percent(val.value)}%`,
-        height: this.orientation === 'vertical' && `${this.percent(val.value)}%`,
-      }
-    },
-  },
+const totalPercent = computed(() => {
+  return roundedPercent(props.value.reduce((total, val) => total + val.value, 0))
+})
+
+const percentages = computed(() => {
+  let sum = 0
+  const sumsArray = []
+
+  props.value.forEach((item) => {
+    sum += item.value
+    sumsArray.push(sum)
+  })
+
+  return sumsArray
+})
+
+const dataP = computed(() => {
+  return cn({
+    [props.orientation]: props.orientation,
+  })
+})
+
+function percent(meter = 0) {
+  const percentOfItem = ((meter - props.min) / (props.max - props.min)) * 100
+  return Math.max(0, Math.min(100, percentOfItem))
 }
+
+function roundedPercent(meter = 0) {
+  return Math.round(percent(meter))
+}
+
+function percentValue(meter: number) {
+  return `${roundedPercent(meter)}%`
+}
+
+function meterCalculatedStyles(val: any) {
+  return {
+    backgroundColor: val.color,
+    width: props.orientation === 'horizontal' && `${percent(val.value)}%`,
+    height: props.orientation === 'vertical' && `${percent(val.value)}%`,
+  }
+}
+
+// MeterGroupStyle is a pure class map, but MeterGroupLabel (the default
+// label-slot fallback) reads `$parentInstance.percentValue` through the
+// facade → percentValue rides `exposed`.
+const exposed: Record<string, any> = {
+  percentValue,
+}
+
+const base = useBaseComponent(props, {
+  style: MeterGroupStyle,
+  exposed,
+})
+
+// Declared after `base` (no-use-before-define): the template's meter-section
+// PT merge. Internal helper — not d.ts-declared, stays off `exposed`.
+function getPTOptions(key: string, value: any, index: number) {
+  return base.ptm(key, {
+    context: {
+      value,
+      index,
+    },
+  })
+}
+
+// Provide $pcMeterGroup and $parentInstance (mirroring BaseMeterGroup's
+// provide topology)
+provide('$pcMeterGroup', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" role="meter" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="totalPercent" :data-p="dataP" v-bind="ptmi('root')">
+  <div :class="base.cx('root')" role="meter" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="totalPercent" :data-p="dataP" v-bind="base.ptmi('root')">
     <slot v-if="labelPosition === 'start'" name="label" :value="value" :total-percent="totalPercent" :percentages="percentages">
       <MeterGroupLabel :value="value" :label-position="labelPosition" :label-orientation="labelOrientation" :unstyled="unstyled" :pt="pt" />
     </slot>
     <slot name="start" :value="value" :total-percent="totalPercent" :percentages="percentages" />
-    <div :class="cx('meters')" :data-p="dataP" v-bind="ptm('meters')">
+    <div :class="base.cx('meters')" :data-p="dataP" v-bind="base.ptm('meters')">
       <template v-for="(val, index) in value" :key="index">
-        <slot name="meter" :value="val" :index="index" :class="cx('meter')" :orientation="orientation" :size="percentValue(val.value)" :total-percent="totalPercent">
-          <span v-if="roundedPercent(val.value)" :class="cx('meter')" :style="meterCalculatedStyles(val)" :data-p="dataP" v-bind="getPTOptions('meter', val, index)" />
+        <slot name="meter" :value="val" :index="index" :class="base.cx('meter')" :orientation="orientation" :size="percentValue(val.value)" :total-percent="totalPercent">
+          <span v-if="roundedPercent(val.value)" :class="base.cx('meter')" :style="meterCalculatedStyles(val)" :data-p="dataP" v-bind="getPTOptions('meter', val, index)" />
         </slot>
       </template>
     </div>
