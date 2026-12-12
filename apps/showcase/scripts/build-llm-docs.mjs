@@ -150,13 +150,17 @@ function extractCodeFromPreBlocks(content) {
  */
 function extractCodeExamples(content) {
   // First try to extract from code: {} object (component docs pattern)
-  const scriptMatch = content.match(/<script>([\s\S]*?)<\/script>/i)
+  // Matches both `<script>` (Options API) and `<script setup lang="ts">`
+  // (Composition API) blocks; demo code strings escape their closing tags
+  // (`<\/script>`), so the first literal `</script>` is always the real one.
+  const scriptMatch = content.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/i)
 
   if (scriptMatch) {
     const scriptContent = scriptMatch[1]
 
-    // Find the code object with proper brace matching
-    const codeStartMatch = scriptContent.match(/code:\s*\{/)
+    // Find the code object with proper brace matching: `code: {` (Options API
+    // data) or `const code = ref({` (script setup), with proper brace matching
+    const codeStartMatch = scriptContent.match(/code:\s*\{|const\s+code\s*=\s*ref(?:\s*<[^()]*>)?\s*\(\s*\{/)
 
     if (codeStartMatch) {
       const startIndex = codeStartMatch.index + codeStartMatch[0].length
@@ -273,7 +277,8 @@ function getComponentMetadata(componentName) {
   const headerMatch = content.match(/header="([^"]+)"/)
   const descriptionMatch = content.match(/description="([^"]+)"/)
 
-  const docsMatch = content.match(/docs:\s*\[([\s\S]*?)\]/)
+  // docs array: `docs: [` (Options API data) or `const docs = ref([` (script setup)
+  const docsMatch = content.match(/(?:docs:\s*|const\s+docs\s*=\s*ref(?:\s*<[^()]*>)?\s*\(\s*)\[([\s\S]*?)\]/)
   const sections = []
 
   if (docsMatch) {
@@ -1015,8 +1020,9 @@ function getPageMetadata(pageName) {
   const descPropMatch = content.match(/description="([^"]+)"/)
   const headerPropMatch = content.match(/header="([^"]+)"/)
 
-  // Extract docs array to find sections
-  const docsMatch = content.match(/docs:\s*\[([\s\S]*?)\]\s*[,}]/)
+  // Extract docs array to find sections: `docs: [` (Options API data) or
+  // `const docs = ref([` (script setup)
+  const docsMatch = content.match(/(?:docs:\s*|const\s+docs\s*=\s*ref(?:\s*<[^()]*>)?\s*\(\s*)\[([\s\S]*?)\]\s*[,})]/)
   const sections = []
 
   if (docsMatch) {

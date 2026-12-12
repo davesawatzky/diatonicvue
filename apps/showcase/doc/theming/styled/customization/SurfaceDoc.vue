@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 const MyPreset = definePreset(Aura, {
     semantic: {
         colorScheme: {
@@ -43,10 +42,7 @@ const MyPreset = definePreset(Aura, {
     }
 });
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

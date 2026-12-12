@@ -1,40 +1,39 @@
-<script>
-export default {
-  data() {
-    return {
-      checked1: true,
-      checked2: true,
-      amberSwitch: {
-        handle: {
-          borderRadius: '4px',
-        },
-        colorScheme: {
-          light: {
-            root: {
-              checkedBackground: '{amber.500}',
-              checkedHoverBackground: '{amber.600}',
-              borderRadius: '4px',
-            },
-            handle: {
-              checkedBackground: '{amber.50}',
-              checkedHoverBackground: '{amber.100}',
-            },
-          },
-          dark: {
-            root: {
-              checkedBackground: '{amber.400}',
-              checkedHoverBackground: '{amber.300}',
-              borderRadius: '4px',
-            },
-            handle: {
-              checkedBackground: '{amber.900}',
-              checkedHoverBackground: '{amber.800}',
-            },
-          },
-        },
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked1 = ref(true)
+const checked2 = ref(true)
+const amberSwitch = ref({
+  handle: {
+    borderRadius: '4px',
+  },
+  colorScheme: {
+    light: {
+      root: {
+        checkedBackground: '{amber.500}',
+        checkedHoverBackground: '{amber.600}',
+        borderRadius: '4px',
       },
-      code1: {
-        basic: `
+      handle: {
+        checkedBackground: '{amber.50}',
+        checkedHoverBackground: '{amber.100}',
+      },
+    },
+    dark: {
+      root: {
+        checkedBackground: '{amber.400}',
+        checkedHoverBackground: '{amber.300}',
+        borderRadius: '4px',
+      },
+      handle: {
+        checkedBackground: '{amber.900}',
+        checkedHoverBackground: '{amber.800}',
+      },
+    },
+  },
+})
+const code1 = ref({
+  basic: `
 <template>
     <div>
         <ToggleSwitch v-model="checked1" />
@@ -79,10 +78,7 @@ const amberSwitch = ref({
 <\/script>
 
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

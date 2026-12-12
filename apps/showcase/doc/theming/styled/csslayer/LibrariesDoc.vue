@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 @layer bootstrap-reboot, primevue;
 
 @import "bootstrap-reboot.css" layer(bootstrap-rebooot);
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 @layer tailwind-base, primevue, tailwind-utilities;
 
 @layer tailwind-base {
@@ -22,17 +21,14 @@ export default {
     @tailwind utilities;
 }
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 @layer normalize, primevue;
 
 @import "normalize.css" layer(normalize-reset);
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

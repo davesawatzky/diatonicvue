@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { inject } from "vue";
 
 const dialogRef = inject('dialogRef');
@@ -12,10 +11,7 @@ const closeDialog = () => {
     dialogRef.value.close();
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

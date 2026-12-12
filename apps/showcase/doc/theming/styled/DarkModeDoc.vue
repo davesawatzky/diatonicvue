@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -19,26 +18,26 @@ app.use(PrimeVue, {
     }
  });
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 <Button label="Toggle Dark Mode" @click="toggleDarkMode()" />
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 function toggleDarkMode() {
     document.documentElement.classList.toggle('my-app-dark');
 }
 `,
-      },
-      code4: {
-        basic: `
+})
+const code4 = ref({
+  basic: `
 <html class="my-app-dark">
 `,
-      },
-      code5: {
-        basic: `
+})
+const code5 = ref({
+  basic: `
 theme: {
     preset: Aura,
     options: {
@@ -46,10 +45,7 @@ theme: {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

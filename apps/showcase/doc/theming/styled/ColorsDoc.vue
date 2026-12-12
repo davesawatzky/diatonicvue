@@ -1,56 +1,52 @@
-<script>
-export default {
-  data() {
-    return {
-      shades: [
-        50,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        950,
-      ],
-      colors: [
-        'emerald',
-        'green',
-        'lime',
-        'red',
-        'orange',
-        'amber',
-        'yellow',
-        'teal',
-        'cyan',
-        'sky',
-        'blue',
-        'indigo',
-        'violet',
-        'purple',
-        'fuchsia',
-        'pink',
-        'rose',
-        'slate',
-        'gray',
-        'zinc',
-        'neutral',
-        'stone',
-      ],
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const shades = ref([
+  50,
+  100,
+  200,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+  950,
+])
+const colors = ref([
+  'emerald',
+  'green',
+  'lime',
+  'red',
+  'orange',
+  'amber',
+  'yellow',
+  'teal',
+  'cyan',
+  'sky',
+  'blue',
+  'indigo',
+  'violet',
+  'purple',
+  'fuchsia',
+  'pink',
+  'rose',
+  'slate',
+  'gray',
+  'zinc',
+  'neutral',
+  'stone',
+])
+const code1 = ref({
+  basic: `
 // With CSS
 var(--p-blue-500)
 
 // With JS
 $dt('blue.500').value
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

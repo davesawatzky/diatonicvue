@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { palette } from '@primeuix/themes';
 
 // custom color
@@ -12,10 +11,7 @@ const values1 = palette('#10b981');
 // copy an existing token set
 const primaryColor = palette('{blue}');
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

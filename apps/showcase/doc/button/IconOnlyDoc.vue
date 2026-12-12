@@ -1,15 +1,23 @@
-<script>
-export default {
-  data() {
-    return {
-      size: 'normal',
-      sizeOptions: [
-        { label: 'Small', value: 'small' },
-        { label: 'Normal', value: 'normal' },
-        { label: 'Large', value: 'large' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const size = ref('normal')
+const sizeOptions = ref([
+  {
+    label: 'Small',
+    value: 'small',
+  },
+  {
+    label: 'Normal',
+    value: 'normal',
+  },
+  {
+    label: 'Large',
+    value: 'large',
+  },
+])
+const code = ref({
+  basic: `
 <Button icon="pi pi-check" aria-label="Filter" />
 <Button icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" />
 <Button icon="pi pi-search" severity="success" aria-label="Search" />
@@ -55,7 +63,7 @@ export default {
 <Button icon="pi pi-times" severity="danger" variant="text" rounded aria-label="Cancel" />
 <Button icon="pi pi-star" severity="contrast" variant="text" rounded aria-label="Star" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex justify-center mb-8">
@@ -133,7 +141,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex justify-center mb-8">
@@ -207,10 +215,7 @@ const sizeOptions = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

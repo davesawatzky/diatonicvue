@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 <style module>
 .myinput {
     border-radius: 2rem;
@@ -12,17 +11,14 @@ export default {
 }
 </style>
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 <template>
     <InputText :class="$style.myinput" placeholder="Search" />
 </template>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

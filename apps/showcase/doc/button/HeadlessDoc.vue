@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Button v-slot="slotProps" asChild>
     <button
         v-bind="slotProps.a11yAttrs"
@@ -13,7 +12,7 @@ export default {
     </button>
 </Button>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Button v-slot="slotProps" asChild>
@@ -30,7 +29,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Button v-slot="slotProps" asChild>
@@ -47,10 +46,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

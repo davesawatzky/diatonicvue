@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import ProductListDemo from './ProductListDemo';
 import { useDialog } from 'primevue/usedialog';
 
@@ -13,9 +12,9 @@ const showProducts = () => {
     dialog.open(ProductListDemo, {});
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { useDialog } from 'primevue/usedialog';
 
 const dialog = useDialog();
@@ -26,10 +25,7 @@ const showProducts = () => {
     dialog.open(dynamicComponent, {});
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

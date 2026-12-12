@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { $dt } from '@primeuix/themes';
 
 const duration = $dt('transition.duration');
@@ -43,10 +42,7 @@ const primaryColor = $dt('primary.color');
 }
 */
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

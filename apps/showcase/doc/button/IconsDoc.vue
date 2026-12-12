@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Button icon="pi pi-home" aria-label="Save" />
 <Button label="Profile" icon="pi pi-user" />
 <Button label="Save" icon="pi pi-check" iconPos="right" />
 <Button label="Search" icon="pi pi-search" iconPos="top" />
 <Button label="Update" icon="pi pi-refresh" iconPos="bottom" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div class="flex flex-wrap gap-4 justify-center">
@@ -28,7 +27,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div class="flex flex-wrap gap-4 justify-center">
@@ -46,10 +45,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -18,16 +17,16 @@ app.use(PrimeVue, {
     }
  });
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 @custom-variant dark (&:where(.my-app-dark, .my-app-dark *));     //dark mode configuration
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 // tailwind.config.js
 import PrimeUI from 'tailwindcss-primeui';
 
@@ -36,10 +35,7 @@ export default {
     plugins: [PrimeUI]
 };
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

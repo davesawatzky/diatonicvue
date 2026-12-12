@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      visible: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visible = ref(false)
+const code = ref({
+  basic: `
 <Button label="Login" icon="pi pi-user" @click="visible = true" />
 
 <Dialog v-model:visible="visible" pt:root:class="!border-0 !bg-transparent" pt:mask:class="backdrop-blur-sm">
@@ -36,10 +35,7 @@ export default {
     </template>
 </Dialog>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

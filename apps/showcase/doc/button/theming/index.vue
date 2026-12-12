@@ -1,62 +1,57 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocApiTable from '@/components/doc/DocApiTable.vue'
 import DocStyledPreset from '@/components/doc/DocStyledPreset.vue'
 import { getStyleOptions, getTokenOptions } from '@/components/doc/helpers'
 import TailwindDoc from './TailwindDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'theming.styled',
-          label: 'Styled',
-          children: [
-            {
-              id: 'theming.classes.button',
-              label: 'Button CSS Classes',
-              description: 'List of class names used in the styled mode.',
-              component: DocApiTable,
-              data: getStyleOptions('Button'),
-            },
-            {
-              id: 'theming.classes.buttongroup',
-              label: 'ButtonGroup CSS Classes',
-              description: 'List of class names used in the styled mode.',
-              component: DocApiTable,
-              data: getStyleOptions('ButtonGroup'),
-            },
-            {
-              id: 'theming.tokens',
-              label: 'Design Tokens',
-              description: 'List of design tokens.',
-              component: DocApiTable,
-              data: getTokenOptions('Button'),
-            },
-            {
-              id: 'theming.preset',
-              label: 'Built-in Presets',
-              component: DocStyledPreset,
-              data: 'button',
-            },
-          ],
-        },
-        {
-          id: 'theming.unstyled',
-          label: 'Unstyled',
-          description: 'Theming is implemented with the pass through properties in unstyled mode.',
-          children: [
-            {
-              id: 'theming.tailwind',
-              label: 'Tailwind',
-              component: TailwindDoc,
-            },
-          ],
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'theming.styled',
+    label: 'Styled',
+    children: [
+      {
+        id: 'theming.classes.button',
+        label: 'Button CSS Classes',
+        description: 'List of class names used in the styled mode.',
+        component: DocApiTable,
+        data: getStyleOptions('Button'),
+      },
+      {
+        id: 'theming.classes.buttongroup',
+        label: 'ButtonGroup CSS Classes',
+        description: 'List of class names used in the styled mode.',
+        component: DocApiTable,
+        data: getStyleOptions('ButtonGroup'),
+      },
+      {
+        id: 'theming.tokens',
+        label: 'Design Tokens',
+        description: 'List of design tokens.',
+        component: DocApiTable,
+        data: getTokenOptions('Button'),
+      },
+      {
+        id: 'theming.preset',
+        label: 'Built-in Presets',
+        component: DocStyledPreset,
+        data: 'button',
+      },
+    ],
   },
-}
+  {
+    id: 'theming.unstyled',
+    label: 'Unstyled',
+    description: 'Theming is implemented with the pass through properties in unstyled mode.',
+    children: [
+      {
+        id: 'theming.tailwind',
+        label: 'Tailwind',
+        component: TailwindDoc,
+      },
+    ],
+  },
+])
 </script>
 
 <template>

@@ -1,10 +1,8 @@
-<script>
-export default {
-  name: 'OpenAICodexDoc',
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 # Using the CLI
 codex mcp add primevue -- npx -y @primevue/mcp
 
@@ -13,10 +11,7 @@ codex mcp add primevue -- npx -y @primevue/mcp
 command = "npx"
 args = ["-y", "@primevue/mcp"]
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

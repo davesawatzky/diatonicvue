@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { updatePrimaryPalette } from '@primeuix/themes';
 
 const changePrimaryColor() {
@@ -22,10 +21,7 @@ const changePrimaryColor() {
     });
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

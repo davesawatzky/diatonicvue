@@ -1,10 +1,8 @@
-<script>
-export default {
-  name: 'CursorDoc',
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 {
     "mcpServers": {
         "primevue": {
@@ -14,10 +12,7 @@ export default {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

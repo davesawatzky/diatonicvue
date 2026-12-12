@@ -1,62 +1,54 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      responsiveOptions: [
-        {
-          breakpoint: '1400px',
-          numVisible: 2,
-          numScroll: 1,
-        },
-        {
-          breakpoint: '1199px',
-          numVisible: 3,
-          numScroll: 1,
-        },
-        {
-          breakpoint: '767px',
-          numVisible: 2,
-          numScroll: 1,
-        },
-        {
-          breakpoint: '575px',
-          numVisible: 1,
-          numScroll: 1,
-        },
-      ],
-      docs: [
-        {
-          data: getPTOptions('Carousel'),
-          key: 'Carousel',
-        },
-      ],
-    }
+const products = ref(null)
+const responsiveOptions = ref([
+  {
+    breakpoint: '1400px',
+    numVisible: 2,
+    numScroll: 1,
   },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = data.slice(0, 9)))
+  {
+    breakpoint: '1199px',
+    numVisible: 3,
+    numScroll: 1,
   },
-  methods: {
-    getSeverity(status) {
-      switch (status) {
-        case 'INSTOCK':
-          return 'success'
-
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
+  {
+    breakpoint: '767px',
+    numVisible: 2,
+    numScroll: 1,
   },
+  {
+    breakpoint: '575px',
+    numVisible: 1,
+    numScroll: 1,
+  },
+])
+const docs = ref([
+  {
+    data: getPTOptions('Carousel'),
+    key: 'Carousel',
+  },
+])
+
+function getSeverity(status) {
+  switch (status) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
 }
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = data.slice(0, 9))
+})
 </script>
 
 <template>

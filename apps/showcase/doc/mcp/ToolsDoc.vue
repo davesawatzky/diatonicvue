@@ -1,9 +1,3 @@
-<script>
-export default {
-  name: 'ToolsDoc',
-}
-</script>
-
 <template>
   <DocSectionText v-bind="$attrs">
     <h3>Component Information</h3>

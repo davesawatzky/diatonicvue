@@ -1,10 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      checked: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 /* Order */
 @layer reset, primevue;
 
@@ -16,10 +14,7 @@ export default {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

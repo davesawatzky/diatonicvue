@@ -1,23 +1,22 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 <DynamicDialog />
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import {createApp} from 'vue';
 import DialogService from 'primevue/dialogservice';
 
 const app = createApp(App);
 app.use(DialogService);
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 /* Composition API */
 import { useDialog } from 'primevue/usedialog';
 
@@ -26,10 +25,7 @@ const dialog = useDialog();
 /* Options API */
 const dialog = this.$dialog;
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

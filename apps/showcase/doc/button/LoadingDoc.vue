@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      loading: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const loading = ref(false)
+const code = ref({
+  basic: `
 <Button type="button" label="Search" icon="pi pi-search" :loading="loading" @click="load" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Button type="button" label="Search" icon="pi pi-search" :loading="loading" @click="load" />
@@ -32,7 +31,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Button type="button" label="Search" icon="pi pi-search" :loading="loading" @click="load" />
@@ -52,17 +51,13 @@ const load = () => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    load() {
-      this.loading = true
-      setTimeout(() => {
-        this.loading = false
-      }, 2000)
-    },
-  },
+})
+
+function load() {
+  loading.value = true
+  setTimeout(() => {
+    loading.value = false
+  }, 2000)
 }
 </script>
 

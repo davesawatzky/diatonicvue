@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 import PrimeVue from 'primevue/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
@@ -27,9 +26,9 @@ app.use(PrimeVue, {
     }
  });
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 /* Fails as Aura defines highlight tokens in colorScheme */
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -40,9 +39,9 @@ const MyPreset = definePreset(Aura, {
     }
 });
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 /* Works because highlight tokens are defined under colorScheme */
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -67,10 +66,7 @@ const MyPreset = definePreset(Aura, {
     }
 });
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

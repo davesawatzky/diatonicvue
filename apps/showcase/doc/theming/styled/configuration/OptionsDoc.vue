@@ -1,23 +1,22 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 options: {
     prefix: 'my'
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 options: {
     darkModeSelector: '.my-app-dark'
 }
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 options: {
     cssLayer: {
         name: 'primevue',
@@ -25,10 +24,7 @@ options: {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,10 +1,8 @@
-<script>
-export default {
-  name: 'ZedDoc',
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 {
     "context_servers": {
         "primevue": {
@@ -16,10 +14,7 @@ export default {
     }
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

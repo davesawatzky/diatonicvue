@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Button label="Link" variant="link" />
 <Button as="a" label="External" href="https://vuejs.org/" target="_blank" rel="noopener" />
 <Button asChild v-slot="slotProps">
     <RouterLink to="/" :class="slotProps.class">Router</RouterLink>
 </Button>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center gap-4">
         <Button label="Link" variant="link" />
@@ -24,7 +23,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center gap-4">
         <Button label="Link" variant="link" />
@@ -38,10 +37,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

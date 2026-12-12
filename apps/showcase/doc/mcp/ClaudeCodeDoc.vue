@@ -1,20 +1,15 @@
-<script>
-export default {
-  name: 'ClaudeCodeDoc',
-  data() {
-    return {
-      cliCode: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const cliCode = ref({
+  basic: `
 # Add to user config (available in all projects)
 claude mcp add primevue -s user -- npx -y @primevue/mcp
 
 # Or add to current project only
 claude mcp add primevue -- npx -y @primevue/mcp
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

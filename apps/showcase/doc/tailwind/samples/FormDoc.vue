@@ -1,22 +1,51 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedCountry: null,
-      countries: [
-        { name: 'Australia', code: 'AU' },
-        { name: 'Brazil', code: 'BR' },
-        { name: 'China', code: 'CN' },
-        { name: 'Egypt', code: 'EG' },
-        { name: 'France', code: 'FR' },
-        { name: 'Germany', code: 'DE' },
-        { name: 'India', code: 'IN' },
-        { name: 'Japan', code: 'JP' },
-        { name: 'Spain', code: 'ES' },
-        { name: 'United States', code: 'US' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedCountry = ref(null)
+const countries = ref([
+  {
+    name: 'Australia',
+    code: 'AU',
+  },
+  {
+    name: 'Brazil',
+    code: 'BR',
+  },
+  {
+    name: 'China',
+    code: 'CN',
+  },
+  {
+    name: 'Egypt',
+    code: 'EG',
+  },
+  {
+    name: 'France',
+    code: 'FR',
+  },
+  {
+    name: 'Germany',
+    code: 'DE',
+  },
+  {
+    name: 'India',
+    code: 'IN',
+  },
+  {
+    name: 'Japan',
+    code: 'JP',
+  },
+  {
+    name: 'Spain',
+    code: 'ES',
+  },
+  {
+    name: 'United States',
+    code: 'US',
+  },
+])
+const code = ref({
+  basic: `
 <div class="flex flex-col gap-6 w-full sm:w-auto">
     <div class="flex flex-col sm:flex-row sm:items-center gap-6">
         <div class="flex-auto">
@@ -60,10 +89,7 @@ export default {
     </div>
 </div>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

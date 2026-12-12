@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 const dialog = useDialog();
 
 const showProducts = () => {
@@ -14,9 +13,9 @@ const showProducts = () => {
     });
 }
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { inject, onMounted } from "vue";
 
 const dialogRef = inject('dialogRef');
@@ -25,9 +24,9 @@ onMounted(() => {
     const params = dialogRef.value.data; // {user: 'primetime'}
 })
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 const dialog = useDialog();
 
 const showProducts = () => {
@@ -38,9 +37,9 @@ const showProducts = () => {
     });
 }
 `,
-      },
-      code4: {
-        basic: `
+})
+const code4 = ref({
+  basic: `
 import { inject } from "vue";
 
 const dialogRef = inject('dialogRef');
@@ -51,10 +50,7 @@ const closeDialog = () => {
     });
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

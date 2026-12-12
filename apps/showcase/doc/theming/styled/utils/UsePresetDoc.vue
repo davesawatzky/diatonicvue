@@ -1,19 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import { usePreset } from '@primeuix/themes';
 
 const onButtonClick() {
     usePreset(MyPreset);
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Button label="Primary" />
 <Button label="Secondary" severity="secondary" />
 <Button label="Success" severity="success" />
@@ -13,7 +12,7 @@ export default {
 <Button label="Danger" severity="danger" />
 <Button label="Contrast" severity="contrast" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Button label="Primary" />
@@ -30,7 +29,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Button label="Primary" />
@@ -47,10 +46,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

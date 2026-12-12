@@ -1,19 +1,18 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 <InputText placeholder="Overridden" class="p-8!" />
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 <InputText placeholder="Overridden" class="!p-8" />
 `,
-      },
-      code3: {
-        basic: `
+})
+const code3 = ref({
+  basic: `
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -31,15 +30,15 @@ app.use(PrimeVue, {
     }
  });
 `,
-      },
-      code4: {
-        basic: `
+})
+const code4 = ref({
+  basic: `
 @import "tailwindcss";
 @import "tailwindcss-primeui";
 `,
-      },
-      code5: {
-        basic: `
+})
+const code5 = ref({
+  basic: `
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -57,9 +56,9 @@ app.use(PrimeVue, {
     }
  });
 `,
-      },
-      code6: {
-        basic: `
+})
+const code6 = ref({
+  basic: `
 @layer tailwind-base, primevue, tailwind-utilities;
 
 @layer tailwind-base {
@@ -71,10 +70,7 @@ app.use(PrimeVue, {
   @tailwind utilities;
 }
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

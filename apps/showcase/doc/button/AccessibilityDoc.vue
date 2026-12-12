@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Button icon="pi pi-check" aria-label="Submit" />
 
 <Button icon="pi pi-check" label="Submit" />
@@ -13,10 +12,7 @@ export default {
     <span class="px-4">Youtube</span>
 </Button>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

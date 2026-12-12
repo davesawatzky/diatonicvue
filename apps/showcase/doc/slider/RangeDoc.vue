@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value: [20, 80],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref([20, 80])
+const code = ref({
+  basic: `
 <Slider v-model="value" range class="w-56" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Slider v-model="value" range class="w-56" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Slider v-model="value" range class="w-56" />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const value = ref([20, 80]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
