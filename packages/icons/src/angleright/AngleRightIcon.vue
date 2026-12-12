@@ -1,10 +1,10 @@
-<script>
+<script setup lang="ts">
 import BaseIcon from '@primevue/icons/baseicon'
 
-export default {
+defineOptions({
   name: 'AngleRightIcon',
   extends: BaseIcon,
-}
+})
 </script>
 
 <template>
