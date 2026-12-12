@@ -1,6 +1,6 @@
 # Spec: Legacy Options API Elimination — V1
 
-Status: proposed
+Status: approved (2026-12-12 — open questions resolved: exports repointed to `.d.ts`; count-shift recording approved)
 
 ## Objective
 
@@ -207,12 +207,9 @@ new files; hand-maintained `.d.ts` mirrors where the established pattern has the
 
 ## Open Questions
 
-1. **Core exports after M3b:** proposal — keep `./basecomponent` repointed to
-   `BaseComponent.d.ts` (preserves the ~250 `import type { ComponentHooks } from
-   '@primevue/core/basecomponent'` sites), and for `./baseeditableholder` / `./baseinput`
-   either delete the entries or repoint to their `.d.ts` (they also carry
-   `BaseEditableHolderProps` / `BaseInputProps` types that converted components' `.d.ts`
-   files may import). Decision needed before M3b; default if unanswered: repoint all three
-   to their `.d.ts` (most conservative, keeps every type path alive).
-2. **Test-count shift:** M3a removes legacy mounts, so the suite total will drop below 434.
-   Confirm the recorded-explanation approach (alias-removal precedent) is sufficient.
+1. ~~**Core exports after M3b**~~ — **RESOLVED**: repoint all three entries
+   (`./basecomponent`, `./baseeditableholder`, `./baseinput`) to their `.d.ts` files —
+   most conservative, keeps every type path alive (the ~250 `import type { ComponentHooks }`
+   sites and the `BaseEditableHolderProps` / `BaseInputProps` type imports keep working).
+2. ~~**Test-count shift**~~ — **RESOLVED**: approved — record the M3a delta with a full
+   explanation (alias-removal precedent).

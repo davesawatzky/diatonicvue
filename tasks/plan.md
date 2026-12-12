@@ -154,3 +154,77 @@ User decisions (2026-12-11): core-first full scope · antfu default style · eve
 - TypeScript 7.0.2 vs vue-tsc 3.4.1 / typedoc 0.28.20 compatibility — resolve empirically in T5; pin latest working version if broken.
 - Showcase Tailwind 3→4 migration depth — if the v4 migration proves destructive for the demo app, pin `tailwindcss@3` latest and report (volt is already on v4).
 - `@primeuix/mcp` transitive zod 3.25.76 — if no release fixes it, use a pnpm `override` for the advisory or document residual risk.
+---
+
+## Phase 8: Legacy Options API Elimination
+
+Spec: `spec/SPEC-legacy-options-api-elimination.md` — **approved 2026-12-12** (open questions resolved: core exports repointed to `.d.ts`; count-shift recording approved).
+
+### Overview
+
+Eliminate the last 119 Options API `.vue` files under `packages/*/src`: delete the 115 dead hosts (113 primevue + 2 forms — zero runtime references, verified repo-wide twice; never exported, never bundled by the basename rule), migrate `BaseIcon` → a `useBaseIcon` TS composable with the 47 icons (BaseIcon.vue survives as a thin script-setup component), and retire the 3 core Options bases after rewriting the 2 parity specs as pure-composable tests. End state: zero Options API components in `packages/` (Editor.vue/Toast.vue module-scope plain blocks are not components — out of scope).
+
+Recon facts (2026-12-12, all verified):
+- Icons rollup entry discovery **lowercases basenames** (`addIcons`: `file.split(...)[0].toLowerCase() === folderName`) → `usebaseicon/UseBaseIcon.ts` auto-bundles as ES entry; **no manual rollup entry needed** (unlike core's `usebase`).
+- Icons postbuild runs `copyDependencies` + `renameDTSFile` → a hand-written `UseBaseIcon.d.ts` becomes `dist/usebaseicon/index.d.ts` (published type path).
+- Composable folder precedent (core `usebase/`): `X.ts` + `X.d.ts` + folder `package.json` (`main/module: ./X.ts`, `types: ./X.d.ts`).
+- `useBaseComponent` returns `isUnstyled`, `hostInstance`, full PT API → `useBaseIcon` chains it exactly like `UseBaseEditableHolder` chains `useBaseComponent`.
+- All 115 host folders have a real sibling `.vue` → deletion leaves no orphan folders; per-folder `package.json` files name only the real component.
+- No `.d.ts` anywhere references a host; apps import no base values from barrels; UMD (`src/umd/primevue.js`) re-exports the core barrel → M3b's barrel cleanup flows through UMD as intended retirement.
+- Parity specs default-import the `.vue` bases → **M3a (rewrite) must land before M3b (delete)** so the suite is green at every commit.
+- `BaseComponent.d.ts` / `BaseEditableHolder.d.ts` / `BaseInput.d.ts` are types-only and referenced by ~250 `.d.ts` files (`ComponentHooks`, `BaseEditableHolderProps`, `BaseInputProps`) → kept, exports repointed to them (user decision).
+
+### Architecture Decisions
+
+- **AD-1 — Composable chaining**: `useBaseIcon` calls `useBaseComponent(props, { style: BaseIconStyle })` and returns `{ ...base, pti }`; `pti()` output byte-identical to the Options version (`class ['p-icon', {'p-icon-spin': spin}]` only when `!isUnstyled`; `role: 'img'` + `aria-label` when label non-empty, else `aria-hidden: true`).
+- **AD-2 — Internal provides**: `useBaseIcon` calls `provide('$pcIcon', base.hostInstance)` + `provide('$parentInstance', base.hostInstance)` itself (valid — runs synchronously in setup), so each of the 47 icons is one line. Deviates from the manual-provide pattern of converted primevue families, which exist because those families provide component-specific keys; every useBaseIcon consumer is an icon needing exactly `$pcIcon`.
+- **AD-3 — Atomic icon migration**: BaseIcon.vue conversion + 47-icon migration land in ONE commit — `defineOptions({ extends: <compiled script-setup component> })` is not a safe transitional state.
+- **AD-4 — M3 split**: M3a rewrites the parity specs while the bases still exist (suite green); M3b deletes bases + fixes surfaces. Two revertable commits.
+- **AD-5 — Type surface frozen**: all `.d.ts` files kept; the 3 core exports repointed to their `.d.ts`; `index.js` loses the 3 value re-exports (keeps `BaseComponentStyle`); `index.d.ts` unchanged; dangling rollup alias entries removed from `packages/primevue/rollup.config.mjs`.
+- **AD-6 — M1 as one atomic deletion commit**: pure dead-file removal, verified twice repo-wide; a single `git revert` restores everything.
+
+### Tasks
+
+#### M1 — dead-hosts
+- [ ] T1: Delete 113 `packages/primevue/src/*/Base*.vue` + `packages/forms/src/form/BaseForm.vue` + `packages/forms/src/formfield/BaseFormField.vue`. One commit.
+  - Acceptance: zero runtime imports of any deleted host (`git grep "import Base" packages/*/src` → only comments remain); suite 3F baseline; `pnpm build` exit 0 (restore known build-rewrites after).
+  - Files: 115 deletions, nothing else.
+
+#### Checkpoint after T1
+- [ ] Suite green (3F) · build exit 0 · grep clean — recorded in this file.
+
+#### M2 — baseicon-composable
+- [ ] T2: Composable infrastructure (inert — nothing imports it yet): `packages/icons/src/usebaseicon/UseBaseIcon.ts` (+ `UseBaseIcon.d.ts` + folder `package.json` mirroring core `usebase/`) + `./usebaseicon` export in `packages/icons/package.json`.
+  - Acceptance: eslint 0E on new files; `pnpm --filter @primevue/icons build` exit 0 producing `dist/usebaseicon/index.mjs` + `index.d.ts`.
+- [ ] T3: Atomic migration: `BaseIcon.vue` → thin `<script setup lang="ts">` using `useBaseIcon`; 47 icons drop `extends: BaseIcon` for `defineOptions({ name })` + verbatim props spread + `useBaseIcon(props)`. One commit.
+  - Acceptance: zero `extends: BaseIcon` in `packages/icons/src`; icon SSR DOM **byte-identical** before/after (sampled set incl. label/spin/unstyled variants); suite 3F baseline; repo eslint 0E.
+
+#### Checkpoint after T3
+- [ ] Icons DOM byte-identical · suite green · build green — recorded.
+
+#### M3 — core-bases-retirement
+- [ ] T4 (M3a): Rewrite `UseBaseComponent.spec.js` + `UseBaseEditableHolder.spec.js` as pure-composable tests — drop all `LegacyComp { extends: ... }` mounts; preserve coverage: template-ref channel (`instance.exposed = hostInstance`), PT resolution (global ⊕ self ⊕ datasets, mergeSections/mergeProps), lifecycle hook firing, `$params`/`$style`/`$id`/`isUnstyled`, style load/unload, provide/inject chain, editable-holder value lifecycle (`d_value`/`writeValue`/`$filled`/form registration), input computeds (`$variant`/`$fluid`). Record the test-count delta with full explanation (alias-removal precedent, user-approved).
+  - Acceptance: suite green at new baseline; coverage checklist above mapped 1:1 to test names in the commit message.
+- [ ] T5 (M3b): Delete the 3 core `.vue` bases; repoint `./basecomponent` / `./baseeditableholder` / `./baseinput` exports to their `.d.ts`; remove the 3 value re-exports from `packages/core/src/index.js`; remove the 3 dangling rollup alias entries from `packages/primevue/rollup.config.mjs`. Keep `index.d.ts`, `basecomponent/style/`, `base/`, `basedirective/` untouched.
+  - Acceptance: zero `extends: BaseComponent|BaseEditableHolder|BaseInput` in `packages/`; core `tsc --noEmit` exit 0; suite green; `pnpm build` exit 0.
+
+#### Checkpoint after T5
+- [ ] Zero Options API `.vue` under `packages/*/src` (grep proof) · zero `extends:` base refs · all gates re-run.
+
+#### M4 — final
+- [ ] T6: Full gate sweep (build · eslint · suite · volt typecheck · core tsc · audit) + update `review-summary.md` + records + push.
+
+### Risks and Mitigations
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| `pti()` output drifts during icon migration | Med | Byte-identical SSR DOM diff gate (T3) incl. label/spin/unstyled variants; AD-1 pins the exact object shape |
+| `extends` → script-setup transition breaks icons mid-flight | High | AD-3 atomic commit; revert path = single `git revert` |
+| Parity-spec rewrite silently drops coverage | Med | T4 acceptance maps the coverage checklist 1:1 to test names; suite stays green throughout |
+| M3b export repoint breaks a `.d.ts` consumer | Med | Repoint-to-`.d.ts` chosen precisely to keep every type path alive; core `tsc` + full build gate |
+| UMD/global surface loses base values | Low | Intended retirement; verified no app/showcase/volt consumption; full `pnpm build` regenerates UMD |
+| Build rewrites package.json/llm artifacts (known churn) | Low | `git checkout --` restore after build per established procedure |
+
+### Gate Baselines (post alias-removal, carried into Phase 8)
+
+suite **3F/431P of 434** (OrderList + PickList ×2 pre-existing) · repo eslint **0E/308W** · volt typecheck **186** · core `tsc --noEmit` **0** · `pnpm build` **0** · `pnpm audit --prod --audit-level high` **0**.

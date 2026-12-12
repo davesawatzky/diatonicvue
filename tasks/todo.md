@@ -601,3 +601,16 @@ Each family task: BaseX → composable · X.vue → `<script setup>` · defineEx
 ## Post-merge cleanup
 
 - [x] Deprecated alias removal — DONE 2026-12-12: 6 setup-delegation aliases removed (Dropdown/Calendar/Chips/InputSwitch/Sidebar/OverlayPanel) after repo-wide usage verification came back empty; TabView/AccordionTab/InputChips are full deprecated components, NOT aliases — left alone. Suite baseline shifts 436→434 (alias spec + its setupFile smoke-marker copy; per-file stash-diff proof, no collateral). All gates at baseline: build 0 · lint 0E/308W · suite 3F/431P/434 · volt 186 · core tsc 0 · audit 0. Full record in plan.md. Follow-up resolved: CompatibleDoc.vue migration prose updated ("have been removed") + minimal mirror into the 4 published artifact files (full artifact regen still deferred).
+## Phase 8: Legacy Options API elimination (spec approved 2026-12-12 — `spec/SPEC-legacy-options-api-elimination.md`; plan in plan.md "Phase 8")
+
+Goal: zero Options API `.vue` files under `packages/*/src`. Baselines carried in: suite 3F/431P/434 · eslint 0E/308W · volt 186 · core tsc 0 · build 0 · audit 0.
+
+- [ ] T1 (M1): delete 115 dead hosts — 113 `packages/primevue/src/*/Base*.vue` + forms `BaseForm.vue`/`BaseFormField.vue`; one atomic commit; gate: zero runtime imports + suite 3F + build 0.
+- [ ] Checkpoint T1: suite/build/grep recorded.
+- [ ] T2 (M2a): `usebaseicon/UseBaseIcon.ts` composable infra (+ `.d.ts` + folder package.json + `./usebaseicon` export); inert commit; gate: eslint 0E + icons build produces `dist/usebaseicon/index.{mjs,d.ts}`.
+- [ ] T3 (M2b): ATOMIC — BaseIcon.vue → thin script-setup + 47 icons migrated off `extends: BaseIcon`; gate: zero `extends: BaseIcon` + icon SSR DOM byte-identical (label/spin/unstyled variants) + suite 3F.
+- [ ] Checkpoint T3: icons DOM identical · suite green · build green.
+- [ ] T4 (M3a): rewrite the 2 parity specs as pure-composable tests (coverage checklist in plan.md T4); record count delta with explanation.
+- [ ] T5 (M3b): delete 3 core `.vue` bases; repoint 3 exports to `.d.ts`; strip 3 value re-exports from core `index.js`; remove 3 dangling primevue rollup aliases; gate: zero `extends: Base*` + core tsc 0 + suite green + build 0.
+- [ ] Checkpoint T5: zero Options API `.vue` under packages (grep proof) · zero `extends:` base refs · all gates re-run.
+- [ ] T6: final gate sweep + review-summary.md update + records + push.
