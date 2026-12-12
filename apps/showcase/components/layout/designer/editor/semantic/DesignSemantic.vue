@@ -1,133 +1,118 @@
-<script>
+<script setup lang="ts">
+import { computed, inject } from 'vue'
 import EventBus from '@/app/AppEventBus'
+import { useAppState } from '@/composables/useAppState'
 
-const SEMANTIC_ORDER = [
-  'primary',
-  'surface',
-  'focusRing',
-  'formField',
-  'list',
-  'navigation',
-  'overlay',
-  'content',
-  'mask',
-]
+const appState = useAppState()
 
-export default {
-  inject: ['designerService'],
-  computed: {
-    tokens() {
-      return this.$appState.designer.theme.preset.semantic
-    },
-    commonTokens() {
-      const result = {}
+const designerService = inject('designerService')
 
-      for (const key in this.tokens) {
-        if (Object.hasOwn(this.tokens, key) && key !== 'colorScheme') {
-          result[key] = this.tokens[key]
-        }
-      }
+const tokens = computed(() => {
+  return appState.designer.theme.preset.semantic
+})
+const commonTokens = computed(() => {
+  const result = {}
+  for (const key in tokens.value) {
+    if (Object.hasOwn(tokens.value, key) && key !== 'colorScheme') {
+      result[key] = tokens.value[key]
+    }
+  }
+  return result
+})
+const commonPrimitives = computed(() => {
+  return getPrimitives(commonTokens.value)
+})
+const hasCommonPrimitives = computed(() => {
+  return Object.keys(commonPrimitives.value).length > 0
+})
+const commonObjects = computed(() => {
+  return getObjects(commonTokens.value)
+})
+const lightTokens = computed(() => {
+  return tokens.value.colorScheme?.light
+})
+const lightPrimitives = computed(() => {
+  return getPrimitives(lightTokens.value || {})
+})
+const hasLightPrimitives = computed(() => {
+  return Object.keys(lightPrimitives.value).length > 0
+})
+const lightObjects = computed(() => {
+  return getObjects(lightTokens.value || {})
+})
+const darkTokens = computed(() => {
+  return tokens.value.colorScheme?.dark
+})
+const darkPrimitives = computed(() => {
+  return getPrimitives(darkTokens.value || {})
+})
+const hasDarkPrimitives = computed(() => {
+  return Object.keys(darkPrimitives.value).length > 0
+})
+const darkObjects = computed(() => {
+  return getObjects(darkTokens.value || {})
+})
+const activeColorScheme = computed(() => {
+  return appState.darkTheme ? 'cs-1' : 'cs-0'
+})
 
-      return result
-    },
-    commonPrimitives() {
-      return this.getPrimitives(this.commonTokens)
-    },
-    hasCommonPrimitives() {
-      return Object.keys(this.commonPrimitives).length > 0
-    },
-    commonObjects() {
-      return this.getObjects(this.commonTokens)
-    },
-    lightTokens() {
-      return this.tokens.colorScheme?.light
-    },
-    lightPrimitives() {
-      return this.getPrimitives(this.lightTokens || {})
-    },
-    hasLightPrimitives() {
-      return Object.keys(this.lightPrimitives).length > 0
-    },
-    lightObjects() {
-      return this.getObjects(this.lightTokens || {})
-    },
-    darkTokens() {
-      return this.tokens.colorScheme?.dark
-    },
-    darkPrimitives() {
-      return this.getPrimitives(this.darkTokens || {})
-    },
-    hasDarkPrimitives() {
-      return Object.keys(this.darkPrimitives).length > 0
-    },
-    darkObjects() {
-      return this.getObjects(this.darkTokens || {})
-    },
-    activeColorScheme() {
-      return this.$appState.darkTheme ? 'cs-1' : 'cs-0'
-    },
-  },
-  methods: {
-    onKeyDown(event) {
-      if (event.code === 'Enter' || event.code === 'NumpadEnter') {
-        this.designerService.applyTheme(this.$appState.designer.theme)
-        event.preventDefault()
-      }
-    },
-    onColorSchemeChange(value) {
-      if (value === 'cs-0')
-        EventBus.emit('dark-mode-toggle', { dark: false })
-      else if (value === 'cs-1')
-        EventBus.emit('dark-mode-toggle', { dark: true })
-    },
-    camelCaseToSpaces(val) {
-      return val.replace(/([a-z])([A-Z])/g, '$1 $2')
-    },
-    capitalize(str) {
-      if (typeof str !== 'string' || str.length === 0) {
-        return str
-      }
-
-      return str.charAt(0).toUpperCase() + str.slice(1)
-    },
-    isObject(val) {
-      return val !== null && typeof val === 'object'
-    },
-    getPrimitives(obj) {
-      const primitives = {}
-
-      for (const key in obj) {
-        if (Object.hasOwn(obj, key) && !this.isObject(obj[key])) {
-          primitives[key] = obj[key]
-        }
-      }
-
-      return primitives
-    },
-    getObjects(obj) {
-      const objects = {}
-      const keys = Object.keys(obj).filter(key => this.isObject(obj[key]))
-
-      keys.sort((a, b) => {
-        const indexA = SEMANTIC_ORDER.indexOf(a)
-        const indexB = SEMANTIC_ORDER.indexOf(b)
-        const orderA = indexA === -1
-          ? SEMANTIC_ORDER.length
-          : indexA
-        const orderB = indexB === -1
-          ? SEMANTIC_ORDER.length
-          : indexB
-
-        return orderA - orderB
-      })
-
-      for (const key of keys) {
-        objects[key] = obj[key]
-      }
-
-      return objects
-    },
-  },
+function onKeyDown(event) {
+  if (event.code === 'Enter' || event.code === 'NumpadEnter') {
+    designerService.applyTheme(appState.designer.theme)
+    event.preventDefault()
+  }
+}
+function onColorSchemeChange(value) {
+  if (value === 'cs-0') {
+    EventBus.emit('dark-mode-toggle', {
+      dark: false,
+    })
+  }
+  else if (value === 'cs-1') {
+    EventBus.emit('dark-mode-toggle', {
+      dark: true,
+    })
+  }
+}
+function camelCaseToSpaces(val) {
+  return val.replace(/([a-z])([A-Z])/g, '$1 $2')
+}
+function capitalize(str) {
+  if (typeof str !== 'string' || str.length === 0) {
+    return str
+  }
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+function isObject(val) {
+  return val !== null && typeof val === 'object'
+}
+function getPrimitives(obj) {
+  const primitives = {}
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key) && !isObject(obj[key])) {
+      primitives[key] = obj[key]
+    }
+  }
+  return primitives
+}
+function getObjects(obj) {
+  const objects = {}
+  const keys = Object.keys(obj).filter(key => isObject(obj[key]))
+  keys.sort((a, b) => {
+    const indexA = SEMANTIC_ORDER.indexOf(a)
+    const indexB = SEMANTIC_ORDER.indexOf(b)
+    const orderA = indexA === -1
+      ? SEMANTIC_ORDER.length
+      : indexA
+    const orderB = indexB === -1
+      ? SEMANTIC_ORDER.length
+      : indexB
+    return orderA - orderB
+  })
+  for (const key of keys) {
+    objects[key] = obj[key]
+  }
+  return objects
 }
 </script>
 

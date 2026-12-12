@@ -1,16 +1,17 @@
-<script>
+<script setup lang="ts">
 import { palette } from '@primeuix/themes'
+import { inject } from 'vue'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  inject: ['designerService'],
-  methods: {
-    onColorChange(event, color) {
-      this.$appState.designer.theme.preset.primitive[color] = palette(event.target.value)
-    },
-    onBlur() {
-      this.designerService.refreshACTokens()
-    },
-  },
+const appState = useAppState()
+
+const designerService = inject('designerService')
+
+function onColorChange(event, color) {
+  appState.designer.theme.preset.primitive[color] = palette(event.target.value)
+}
+function onBlur() {
+  designerService.refreshACTokens()
 }
 </script>
 

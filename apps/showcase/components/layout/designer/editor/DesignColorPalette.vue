@@ -1,13 +1,14 @@
-<script>
-export default {
-  inject: ['designerService'],
-  props: {
-    value: {
-      type: Object,
-      default: null,
-    },
+<script setup lang="ts">
+import { inject } from 'vue'
+
+defineProps({
+  value: {
+    type: Object,
+    default: null,
   },
-}
+})
+
+const designerService = inject('designerService')
 </script>
 
 <template>

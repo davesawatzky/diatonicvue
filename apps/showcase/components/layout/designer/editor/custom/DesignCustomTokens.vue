@@ -1,103 +1,96 @@
-<script>
+<script setup lang="ts">
 import { usePreset } from '@primeuix/themes'
+import { useToast } from 'primevue/usetoast'
+import { inject, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  inject: ['designerService'],
-  data() {
-    return {
-      tokens: [],
+const appState = useAppState()
+const toast = useToast()
+
+const designerService = inject('designerService')
+
+const tokens = ref([])
+
+function addToken() {
+  tokens.value = [
+    ...tokens.value,
+    ...[{}],
+  ]
+}
+function removeToken(index) {
+  tokens.value.splice(index, 1)
+}
+function save() {
+  appState.designer.theme.preset.extend = {}
+  tokens.value.forEach((token) => {
+    const {
+      name,
+      value,
+    } = token
+    const nestedObj = transformTokenName(name, value)
+    mergeObjects(appState.designer.theme.preset.extend, nestedObj)
+  })
+  if (appState.designer.verified) {
+    designerService.saveTheme(appState.designer.theme)
+  }
+  usePreset(appState.designer.theme.preset)
+  designerService.refreshACTokens()
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Tokens saved',
+    life: 3000,
+  })
+}
+function transformTokenName(token, value) {
+  const parts = token.split('.')
+  const result = {}
+  let current = result
+  for (let i = 0; i < parts.length - 1; i++) {
+    current[parts[i]] = current[parts[i]] || {}
+    current = current[parts[i]]
+  }
+  current[parts[parts.length - 1]] = value
+  return result
+}
+function mergeObjects(target, source) {
+  for (const key in source) {
+    if (Object.hasOwn(source, key)) {
+      if (typeof source[key] === 'object' && source[key] !== null && !Array.isArray(source[key])) {
+        target[key] = target[key] || {}
+        mergeObjects(target[key], source[key])
+      }
+      else {
+        target[key] = source[key]
+      }
     }
-  },
-  created() {
-    const extend = this.$appState.designer.theme.preset.extend
-    this.tokens = []
-
-    if (extend) {
-      this.tokens = this.objectToDotNotation(extend)
+  }
+  return target
+}
+function objectToDotNotation(obj, prefix = '', result = []) {
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key)) {
+      const path = prefix
+        ? `${prefix}.${key}`
+        : key
+      if (typeof obj[key] === 'object' && obj[key] !== null && !Array.isArray(obj[key])) {
+        objectToDotNotation(obj[key], path, result)
+      }
+      else {
+        result.push({
+          name: path,
+          value: obj[key],
+        })
+      }
     }
-  },
-  methods: {
-    addToken() {
-      this.tokens = [
-        ...this.tokens,
-        ...[{}],
-      ]
-    },
-    removeToken(index) {
-      this.tokens.splice(index, 1)
-    },
-    save() {
-      this.$appState.designer.theme.preset.extend = {}
+  }
+  return result
+}
 
-      this.tokens.forEach((token) => {
-        const { name, value } = token
-        const nestedObj = this.transformTokenName(name, value)
-        this.mergeObjects(this.$appState.designer.theme.preset.extend, nestedObj)
-      })
-
-      if (this.$appState.designer.verified) {
-        this.designerService.saveTheme(this.$appState.designer.theme)
-      }
-      usePreset(this.$appState.designer.theme.preset)
-      this.designerService.refreshACTokens()
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Tokens saved',
-        life: 3000,
-      })
-    },
-    transformTokenName(token, value) {
-      const parts = token.split('.')
-      const result = {}
-      let current = result
-
-      for (let i = 0; i < parts.length - 1; i++) {
-        current[parts[i]] = current[parts[i]] || {}
-
-        current = current[parts[i]]
-      }
-
-      current[parts[parts.length - 1]] = value
-
-      return result
-    },
-    mergeObjects(target, source) {
-      for (const key in source) {
-        if (Object.hasOwn(source, key)) {
-          if (typeof source[key] === 'object' && source[key] !== null && !Array.isArray(source[key])) {
-            target[key] = target[key] || {}
-            this.mergeObjects(target[key], source[key])
-          }
-          else {
-            target[key] = source[key]
-          }
-        }
-      }
-      return target
-    },
-    objectToDotNotation(obj, prefix = '', result = []) {
-      for (const key in obj) {
-        if (Object.hasOwn(obj, key)) {
-          const path = prefix
-            ? `${prefix}.${key}`
-            : key
-
-          if (typeof obj[key] === 'object' && obj[key] !== null && !Array.isArray(obj[key])) {
-            this.objectToDotNotation(obj[key], path, result)
-          }
-          else {
-            result.push({
-              name: path,
-              value: obj[key],
-            })
-          }
-        }
-      }
-
-      return result
-    },
-  },
+const extend = appState.designer.theme.preset.extend
+tokens.value = []
+if (extend) {
+  tokens.value = objectToDotNotation(extend)
 }
 </script>
 

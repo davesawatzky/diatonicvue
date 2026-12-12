@@ -1,23 +1,27 @@
-<script>
-export default {
-  inject: ['designerService'],
-  methods: {
-    download() {
-      this.designerService.downloadTheme({
-        t_key: this.$appState.designer.theme.key,
-        t_name: this.$appState.designer.theme.name,
-      })
-    },
-    apply() {
-      this.designerService.applyTheme(this.$appState.designer.theme)
-      this.$toast.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Theme saved',
-        life: 3000,
-      })
-    },
-  },
+<script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
+import { inject } from 'vue'
+import { useAppState } from '@/composables/useAppState'
+
+const appState = useAppState()
+const toast = useToast()
+
+const designerService = inject('designerService')
+
+function download() {
+  designerService.downloadTheme({
+    t_key: appState.designer.theme.key,
+    t_name: appState.designer.theme.name,
+  })
+}
+function apply() {
+  designerService.applyTheme(appState.designer.theme)
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Theme saved',
+    life: 3000,
+  })
 }
 </script>
 
