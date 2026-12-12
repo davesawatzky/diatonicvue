@@ -131,6 +131,8 @@ User decisions (2026-12-11): core-first full scope · antfu default style · eve
 ### Phase 6: apps — volt (9 files) then showcase (1,387 doc/demo files)
 ### Phase 7: Final verification — full build, lint, tests, audit, volt typecheck; update docs (README/CONTRIBUTING references to Prettier)
 
+- [x] Phase 7 — DONE 2026-12-12 (post batch 47 — the batch sequence is COMPLETE): `pnpm run build` **exit 0** (full monorepo incl. both apps; the build rewrote all 10 package.json files + showcase llm artifacts with build-time formatting — restored, tree clean) · `pnpm lint` **0E/308W** exit 0 (−1 vs the 309W baseline: the `==` eqeqeq warning lived inside AppDesigner's dropped dead `getCookie`) · `pnpm audit --prod --audit-level high` **exit 0** (1 low + 3 moderate, below threshold) · `pnpm test:unit` **3F/433P of 436** (baseline exactly) · volt `typecheck` **186 errors** (baseline exactly — TS 7 deferred) · core `tsc --noEmit` **exit 0** · docs: README/.github zero Prettier references, no CONTRIBUTING.md (historical mentions in CHANGELOG_ARCHIVE + task records are accurate history, untouched). **Awaiting user review before merge/push** (branch is ~160 commits ahead of origin/master, NOT pushed). Content-cleanup backlog (AdvancedDoc demo-string + ~15 latent-bug items across batches) and out-of-scope follow-ups (llm-artifact staleness, core setupState Proxy fallback, volt Sass @import, @primeuix/mcp 2.x, shamefullyHoist, nuxt engines range) remain recorded in the batch entries.
+
 ## Risks and Mitigations
 
 | Risk | Impact | Mitigation |
