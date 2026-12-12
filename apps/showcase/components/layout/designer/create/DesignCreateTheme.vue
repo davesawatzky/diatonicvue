@@ -1,9 +1,12 @@
-<script>
+<script setup lang="ts">
 import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 import Lara from '@primeuix/themes/lara'
 import Material from '@primeuix/themes/material'
 import Nora from '@primeuix/themes/nora'
+import { useToast } from 'primevue/usetoast'
+import { inject, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
 
 const presets = {
   Aura,
@@ -12,187 +15,191 @@ const presets = {
   Nora,
 }
 
-export default {
-  inject: ['designerService'],
-  setup() {
-    const runtimeConfig = useRuntimeConfig()
+const runtimeConfig = useRuntimeConfig()
+const designerApiUrl = runtimeConfig.public.designerApiUrl
 
-    return {
-      designerApiUrl: runtimeConfig.public.designerApiUrl,
-    }
+const toast = useToast()
+const appState = useAppState()
+
+const designerService = inject('designerService')
+
+const themeName = ref(null)
+const basePreset = ref('Aura')
+const figmaData = ref(null)
+const presetOptions = ref([
+  {
+    label: 'Aura',
+    value: 'Aura',
   },
-  data() {
-    return {
-      themeName: null,
-      basePreset: 'Aura',
-      figmaData: null,
-      presetOptions: [
-        { label: 'Aura', value: 'Aura' },
-        { label: 'Material', value: 'Material' },
-        { label: 'Lara', value: 'Lara' },
-        { label: 'Nora', value: 'Nora' },
-      ],
-    }
+  {
+    label: 'Material',
+    value: 'Material',
   },
-  methods: {
-    async createThemeFromPreset() {
-      if (this.themeName == null || !this.themeName.trim().length) {
-        this.$toast.add({
+  {
+    label: 'Lara',
+    value: 'Lara',
+  },
+  {
+    label: 'Nora',
+    value: 'Nora',
+  },
+])
+
+async function createThemeFromPreset() {
+  if (themeName.value == null || !themeName.value.trim().length) {
+    toast.add({
+      severity: 'error',
+      summary: 'Error',
+      detail: 'Name is required',
+      life: 3000,
+    })
+  }
+  else {
+    const newPreset = structuredClone(presets[basePreset.value])
+    if (appState.designer.verified) {
+      const {
+        data,
+        error,
+      } = await $fetch(`${designerApiUrl}/theme/create`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'X-CSRF-Token': appState.designer.csrfToken,
+        },
+        body: {
+          name: themeName.value,
+          preset: newPreset,
+          project: 'primevue',
+          base: basePreset.value,
+          config: {
+            font_size: '14px',
+            font_family: 'Inter var',
+          },
+        },
+      })
+      if (error) {
+        toast.add({
           severity: 'error',
-          summary: 'Error',
-          detail: 'Name is required',
+          summary: 'An error occured',
+          detail: error.message,
           life: 3000,
         })
       }
       else {
-        const newPreset = structuredClone(presets[this.basePreset])
-
-        if (this.$appState.designer.verified) {
-          const { data, error } = await $fetch(`${this.designerApiUrl}/theme/create`, {
-            method: 'POST',
-            credentials: 'include',
-            headers: {
-              'X-CSRF-Token': this.$appState.designer.csrfToken,
-            },
-            body: {
-              name: this.themeName,
-              preset: newPreset,
-              project: 'primevue',
-              base: this.basePreset,
-              config: {
-                font_size: '14px',
-                font_family: 'Inter var',
-              },
-            },
-          })
-
-          if (error) {
-            this.$toast.add({
-              severity: 'error',
-              summary: 'An error occured',
-              detail: error.message,
-              life: 3000,
-            })
-          }
-          else {
-            this.loadThemeEditor(data.t_key, newPreset)
-          }
-        }
-        else {
-          this.loadThemeEditor('trial', newPreset)
-        }
+        loadThemeEditor(data.t_key, newPreset)
       }
-    },
-    async createThemeFromFigma() {
-      if (this.themeName == null || !this.themeName.trim().length) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Name is required',
-          life: 3000,
+    }
+    else {
+      loadThemeEditor('trial', newPreset)
+    }
+  }
+}
+async function createThemeFromFigma() {
+  if (themeName.value == null || !themeName.value.trim().length) {
+    toast.add({
+      severity: 'error',
+      summary: 'Error',
+      detail: 'Name is required',
+      life: 3000,
+    })
+  }
+  else {
+    if (figmaData.value) {
+      if (appState.designer.verified) {
+        const {
+          data,
+          error,
+        } = await $fetch(`${designerApiUrl}/theme/figma`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'X-CSRF-Token': appState.designer.csrfToken,
+          },
+          body: {
+            name: themeName.value,
+            figma_tokens: figmaData.value,
+            project: 'primevue',
+            base: 'Figma',
+            config: {
+              font_size: '14px',
+              font_family: 'Inter var',
+            },
+          },
         })
-      }
-      else {
-        if (this.figmaData) {
-          if (this.$appState.designer.verified) {
-            const { data, error } = await $fetch(`${this.designerApiUrl}/theme/figma`, {
-              method: 'POST',
-              credentials: 'include',
-              headers: {
-                'X-CSRF-Token': this.$appState.designer.csrfToken,
-              },
-              body: {
-                name: this.themeName,
-                figma_tokens: this.figmaData,
-                project: 'primevue',
-                base: 'Figma',
-                config: {
-                  font_size: '14px',
-                  font_family: 'Inter var',
-                },
-              },
-            })
-
-            if (error) {
-              this.$toast.add({
-                severity: 'error',
-                summary: 'An error occured',
-                detail: error.message,
-                life: 3000,
-              })
-            }
-            else {
-              this.loadThemeEditor(data.t_key, data.t_preset)
-
-              if (data.lostAndFound?.length) {
-                this.$toast.add({ severity: 'warn', summary: 'Warning', detail: 'There are missing tokens. An update is recommended using the "Migration Assistant" in the settings section.' })
-              }
-            }
-          }
-          else {
-            this.$toast.add({
-              severity: 'error',
-              summary: 'An error occured',
-              detail: 'A valid license required',
-              life: 3000,
-            })
-          }
-        }
-        else {
-          this.$toast.add({
+        if (error) {
+          toast.add({
             severity: 'error',
             summary: 'An error occured',
-            detail: 'File is required',
+            detail: error.message,
             life: 3000,
           })
         }
+        else {
+          loadThemeEditor(data.t_key, data.t_preset)
+          if (data.lostAndFound?.length) {
+            toast.add({
+              severity: 'warn',
+              summary: 'Warning',
+              detail: 'There are missing tokens. An update is recommended using the "Migration Assistant" in the settings section.',
+            })
+          }
+        }
       }
-    },
-    onFileSelect(event) {
-      const file = event.files[0]
-
-      if (!file) {
-        return
-      }
-
-      const reader = new FileReader()
-
-      reader.onload = (e) => {
-        this.figmaData = e.target.result
-      }
-
-      reader.onerror = (e) => {
-        this.$toast.add({
+      else {
+        toast.add({
           severity: 'error',
           summary: 'An error occured',
-          detail: 'Unable to read file',
+          detail: 'A valid license required',
           life: 3000,
         })
       }
-
-      reader.readAsText(file)
+    }
+    else {
+      toast.add({
+        severity: 'error',
+        summary: 'An error occured',
+        detail: 'File is required',
+        life: 3000,
+      })
+    }
+  }
+}
+function onFileSelect(event) {
+  const file = event.files[0]
+  if (!file) {
+    return
+  }
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    figmaData.value = e.target.result
+  }
+  reader.onerror = (e) => {
+    toast.add({
+      severity: 'error',
+      summary: 'An error occured',
+      detail: 'Unable to read file',
+      life: 3000,
+    })
+  }
+  reader.readAsText(file)
+}
+function loadThemeEditor(t_key, preset) {
+  appState.designer.theme = {
+    name: themeName.value,
+    key: t_key,
+    preset,
+    config: {
+      font_size: '14px',
+      font_family: 'Inter var',
     },
-    loadThemeEditor(t_key, preset) {
-      this.$appState.designer.theme = {
-        name: this.themeName,
-        key: t_key,
-        preset,
-        config: {
-          font_size: '14px',
-          font_family: 'Inter var',
-        },
-        origin: 'web',
-      }
-      this.designerService.applyFont('Inter var')
-      document.documentElement.style.fontSize = '14px'
-
-      usePreset(preset)
-      this.designerService.refreshACTokens()
-
-      this.$appState.designer.activeTab = '0'
-      this.$appState.designer.activeView = 'editor'
-    },
-  },
+    origin: 'web',
+  }
+  designerService.applyFont('Inter var')
+  document.documentElement.style.fontSize = '14px'
+  usePreset(preset)
+  designerService.refreshACTokens()
+  appState.designer.activeTab = '0'
+  appState.designer.activeView = 'editor'
 }
 </script>
 

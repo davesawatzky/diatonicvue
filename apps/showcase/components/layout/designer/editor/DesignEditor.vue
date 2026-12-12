@@ -1,34 +1,35 @@
-<script>
-export default {
-  inject: ['designerService'],
-  props: {
-    deferred: {
-      type: Boolean,
-      default: true,
-    },
+<script setup lang="ts">
+import { computed, inject, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useAppState } from '@/composables/useAppState'
+
+defineProps({
+  deferred: {
+    type: Boolean,
+    default: true,
   },
-  computed: {
-    isComponentRoute() {
-      return this.$appState.designer.theme.preset?.components[this.$route.name] != null
-    },
-  },
-  watch: {
-    $route: {
-      handler() {
-        if (!this.isComponentRoute && this.$appState.designer.activeTab === '2') {
-          this.$appState.designer.activeTab = '0'
-        }
-      },
-    },
-  },
-  methods: {
-    onKeyDown(event) {
-      if (event.code === 'Enter' || event.code === 'NumpadEnter') {
-        this.designerService.applyTheme(this.$appState.designer.theme)
-        event.preventDefault()
-      }
-    },
-  },
+})
+const router = useRouter()
+const appState = useAppState()
+const route = useRoute()
+
+const designerService = inject('designerService')
+
+const isComponentRoute = computed(() => {
+  return appState.designer.theme.preset?.components[route.name] != null
+})
+
+watch(() => router.currentRoute.value, () => {
+  if (!isComponentRoute.value && appState.designer.activeTab === '2') {
+    appState.designer.activeTab = '0'
+  }
+})
+
+function onKeyDown(event) {
+  if (event.code === 'Enter' || event.code === 'NumpadEnter') {
+    designerService.applyTheme(appState.designer.theme)
+    event.preventDefault()
+  }
 }
 </script>
 

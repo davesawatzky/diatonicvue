@@ -1,52 +1,44 @@
-<script>
+<script setup lang="ts">
 import { $dt, usePreset } from '@primeuix/themes'
+import { useToast } from 'primevue/usetoast'
+import { computed, provide, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  provide() {
-    return {
-      designerService: {
-        refreshACTokens: this.refreshACTokens,
-        saveTheme: this.saveTheme,
-        downloadTheme: this.downloadTheme,
-        activateTheme: this.activateTheme,
-        applyTheme: this.applyTheme,
-        applyFont: this.applyFont,
-        resolveColor: this.resolveColor,
-        resolveColorPlain: this.resolveColorPlain,
-      },
-    }
-  },
-  setup() {
-    const runtimeConfig = useRuntimeConfig()
+const runtimeConfig = useRuntimeConfig()
+const designerApiUrl = runtimeConfig.public.designerApiUrl
 
-    return {
-      designerApiUrl: runtimeConfig.public.designerApiUrl,
-    }
-  },
-  data() {
-    return {
-      deferredTabs: true,
-    }
-  },
-  computed: {
-    viewTitle() {
-      const view = this.$appState.designer.activeView
+const appState = useAppState()
+const toast = useToast()
 
-      if (view === 'dashboard') {
-        return 'Theme Designer'
-      }
-      else if (view === 'create_theme') {
-        return 'Create Theme'
-      }
-      else if (view === 'editor') {
-        return this.$appState.designer.theme.name
-      }
+provide('designerService', {
+  refreshACTokens,
+  saveTheme,
+  downloadTheme,
+  activateTheme,
+  applyTheme,
+  applyFont,
+  resolveColor,
+  resolveColorPlain,
+})
 
-      return null
-    },
-  },
-  /* async mounted() {
+const deferredTabs = ref(true)
+
+const viewTitle = computed(() => {
+  const view = appState.designer.activeView
+  if (view === 'dashboard') {
+    return 'Theme Designer'
+  }
+  else if (view === 'create_theme') {
+    return 'Create Theme'
+  }
+  else if (view === 'editor') {
+    return appState.designer.theme.name
+  }
+  return null
+})
+
+/* async mounted() {
         const { data, error } = await $fetch(this.designerApiUrl + '/license/restore', {
             credentials: 'include'
         });
@@ -62,238 +54,212 @@ export default {
             }
         }
     }, */
-  methods: {
-    onShow() {
-      this.deferredTabs = false
-    },
-    onHide() {
-      this.deferredTabs = true
-    },
-    async downloadTheme(theme) {
-      if (!this.$appState.designer.verified) {
-        this.$toast.add({
+
+function onShow() {
+  deferredTabs.value = false
+}
+function onHide() {
+  deferredTabs.value = true
+}
+async function downloadTheme(theme) {
+  if (!appState.designer.verified) {
+    toast.add({
+      severity: 'error',
+      summary: 'Not Available',
+      detail: 'A license is required for download.',
+      life: 3000,
+    })
+  }
+  else {
+    try {
+      const response = await $fetch(`${designerApiUrl}/theme/download/${theme.t_key}`, {
+        responseType: 'blob',
+        credentials: 'include',
+        headers: {
+          'X-CSRF-Token': appState.designer.csrfToken,
+        },
+        query: {
+          library: 'primevue',
+        },
+      })
+      if (response.error) {
+        toast.add({
           severity: 'error',
-          summary: 'Not Available',
-          detail: 'A license is required for download.',
+          summary: 'An Error Occurred',
+          detail: error.message,
           life: 3000,
         })
       }
       else {
-        try {
-          const response = await $fetch(`${this.designerApiUrl}/theme/download/${theme.t_key}`, {
-            responseType: 'blob',
-            credentials: 'include',
-            headers: {
-              'X-CSRF-Token': this.$appState.designer.csrfToken,
-            },
-            query: {
-              library: 'primevue',
-            },
-          })
-
-          if (response.error) {
-            this.$toast.add({
-              severity: 'error',
-              summary: 'An Error Occurred',
-              detail: error.message,
-              life: 3000,
-            })
-          }
-          else {
-            const blobUrl = window.URL.createObjectURL(response)
-            const link = document.createElement('a')
-
-            link.href = blobUrl
-            link.download = `${theme.t_name}.zip`
-            document.body.appendChild(link)
-            link.click()
-            document.body.removeChild(link)
-            window.URL.revokeObjectURL(blobUrl)
-          }
-        }
-        catch (err) {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'An Error Occurred',
-            detail: 'Failed to download file',
-            life: 3000,
-          })
-        }
+        const blobUrl = window.URL.createObjectURL(response)
+        const link = document.createElement('a')
+        link.href = blobUrl
+        link.download = `${theme.t_name}.zip`
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        window.URL.revokeObjectURL(blobUrl)
       }
-    },
-    async saveTheme(theme) {
-      if (theme.origin === 'web') {
-        const { error } = await $fetch(`${this.designerApiUrl}/theme/update`, {
-          method: 'PATCH',
-          credentials: 'include',
-          headers: {
-            'X-CSRF-Token': this.$appState.designer.csrfToken,
-          },
-          body: {
-            key: theme.key,
-            preset: theme.preset,
-            config: theme.config,
-          },
+    }
+    catch (err) {
+      toast.add({
+        severity: 'error',
+        summary: 'An Error Occurred',
+        detail: 'Failed to download file',
+        life: 3000,
+      })
+    }
+  }
+}
+async function saveTheme(theme) {
+  if (theme.origin === 'web') {
+    const {
+      error,
+    } = await $fetch(`${designerApiUrl}/theme/update`, {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: {
+        'X-CSRF-Token': appState.designer.csrfToken,
+      },
+      body: {
+        key: theme.key,
+        preset: theme.preset,
+        config: theme.config,
+      },
+    })
+    if (error) {
+      toast.add({
+        severity: 'error',
+        summary: 'An error occured',
+        detail: error.message,
+        life: 3000,
+      })
+    }
+  }
+}
+function applyTheme(theme) {
+  if (appState.designer.verified) {
+    saveTheme(theme)
+    refreshACTokens()
+  }
+  usePreset(theme.preset)
+  EventBus.emit('theme-palette-change')
+}
+function camelCaseToDotCase(name) {
+  return name.replace(/([a-z])([A-Z])/g, '$1.$2').replace(/([a-z])(\d)/gi, '$1.$2').toLowerCase()
+}
+function generateACTokens(parentPath, obj) {
+  for (const key in obj) {
+    if (key === 'dark' || key === 'components' || key === 'directives') {
+      continue
+    }
+    if (key === 'primitive' || key === 'semantic' || key === 'colorScheme' || key === 'light' || key === 'extend') {
+      generateACTokens(null, obj[key])
+    }
+    else {
+      if (typeof obj[key] === 'object') {
+        generateACTokens(parentPath
+          ? `${parentPath}.${key}`
+          : key, obj[key])
+      }
+      else {
+        const regex = /\.\d+$/
+        const tokenName = camelCaseToDotCase(parentPath
+          ? `${parentPath}.${key}`
+          : key)
+        const tokenValue = obj[key]
+        const isColor = tokenName.includes('color') || tokenName.includes('background') || regex.test(tokenName) || tokenValue.startsWith('#') || tokenValue.startsWith('rgb') || tokenValue.startsWith('hsl') || tokenValue.startsWith('oklch')
+        appState.designer.acTokens.push({
+          token: tokenName,
+          label: `{${tokenName}}`,
+          variable: $dt(tokenName).variable,
+          value: tokenValue,
+          isColor,
         })
-
-        if (error) {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'An error occured',
-            detail: error.message,
-            life: 3000,
-          })
-        }
       }
-    },
-    applyTheme(theme) {
-      if (this.$appState.designer.verified) {
-        this.saveTheme(theme)
-        this.refreshACTokens()
-      }
-
-      usePreset(theme.preset)
-      EventBus.emit('theme-palette-change')
-    },
-    camelCaseToDotCase(name) {
-      return name
-        .replace(/([a-z])([A-Z])/g, '$1.$2')
-        .replace(/([a-z])(\d)/gi, '$1.$2')
-        .toLowerCase()
-    },
-    generateACTokens(parentPath, obj) {
-      for (const key in obj) {
-        if (key === 'dark' || key === 'components' || key === 'directives') {
-          continue
-        }
-
-        if (key === 'primitive' || key === 'semantic' || key === 'colorScheme' || key === 'light' || key === 'extend') {
-          this.generateACTokens(null, obj[key])
-        }
-        else {
-          if (typeof obj[key] === 'object') {
-            this.generateACTokens(parentPath
-              ? `${parentPath}.${key}`
-              : key, obj[key])
-          }
-          else {
-            const regex = /\.\d+$/
-
-            const tokenName = this.camelCaseToDotCase(parentPath
-              ? `${parentPath}.${key}`
-              : key)
-            const tokenValue = obj[key]
-            const isColor
-              = tokenName.includes('color') || tokenName.includes('background') || regex.test(tokenName) || tokenValue.startsWith('#') || tokenValue.startsWith('rgb') || tokenValue.startsWith('hsl') || tokenValue.startsWith('oklch')
-
-            this.$appState.designer.acTokens.push({
-              token: tokenName,
-              label: `{${tokenName}}`,
-              variable: $dt(tokenName).variable,
-              value: tokenValue,
-              isColor,
-            })
-          }
-        }
-      }
-    },
-    refreshACTokens() {
-      this.$appState.designer.acTokens = []
-      this.generateACTokens(null, this.$appState.designer.theme.preset)
-    },
-    openDashboard() {
-      this.$appState.designer.activeView = 'dashboard'
-    },
-    applyFont(fontFamily) {
-      if (fontFamily !== 'Inter var') {
-        this.loadFont(fontFamily, 400)
-        this.loadFont(fontFamily, 500)
-        this.loadFont(fontFamily, 600)
-        this.loadFont(fontFamily, 700)
-      }
-      else {
-        document.body.style.fontFamily = `"Inter var", sans-serif`
-      }
-    },
-    async loadFont(fontFamily, weight) {
-      try {
-        const fontFamilyPath = fontFamily.toLowerCase().replace(/\s+/g, '-')
-        const fontUrl = `https://fonts.bunny.net/${fontFamilyPath}/files/${fontFamilyPath}-latin-${weight}-normal.woff2`
-        const font = new FontFace(fontFamily, `url(${fontUrl})`, {
-          weight: weight.toString(),
-          style: 'normal',
-        })
-
-        const loadedFont = await font.load()
-
-        document.fonts.add(loadedFont)
-        document.body.style.fontFamily = `"${fontFamily}", sans-serif`
-
-        return loadedFont
-      }
-      catch (error) {
-        // silent fail as some fonts may have not all the font weights
-      }
-    },
-    toggleDarkMode() {
-      EventBus.emit('dark-mode-toggle', { dark: !this.$appState.darkTheme })
-    },
-    activateTheme(data) {
-      this.$appState.designer.theme = {
-        key: data.t_key,
-        name: data.t_name,
-        preset: typeof data.t_preset === 'string'
-          ? JSON.parse(data.t_preset)
-          : data.t_preset,
-        config: typeof data.t_config === 'string'
-          ? JSON.parse(data.t_config)
-          : data.t_config,
-        origin: data.t_origin,
-      }
-
-      usePreset(this.$appState.designer.theme.preset)
-      this.applyFont(this.$appState.designer.theme.config.font_family)
-      document.documentElement.style.fontSize = this.$appState.designer.theme.config.font_size
-      this.refreshACTokens()
-    },
-    getCookie(name) {
-      const cookieArr = document.cookie.split(';')
-
-      for (let i = 0; i < cookieArr.length; i++) {
-        const cookiePair = cookieArr[i].split('=')
-
-        if (name == cookiePair[0].trim()) {
-          return decodeURIComponent(cookiePair[1])
-        }
-      }
-
-      return null
-    },
-    resolveColor(token) {
-      if (token && token.startsWith('{') && token.endsWith('}')) {
-        const cssVariable = $dt(token).variable.slice(4, -1)
-        const color = getComputedStyle(document.documentElement).getPropertyValue(cssVariable)
-        return this.removeAlphaTransparency(color)
-      }
-      else {
-        return this.removeAlphaTransparency(token)
-      }
-    },
-    resolveColorPlain(color) {
-      if (color && color.startsWith('{') && color.endsWith('}')) {
-        return $dt(color).variable
-      }
-      else {
-        return color
-      }
-    },
-    removeAlphaTransparency(color) {
-      if (color && /^#[0-9a-f]{8}$/i.test(color)) {
-        return color.slice(0, 7)
-      }
-      return color
-    },
-  },
+    }
+  }
+}
+function refreshACTokens() {
+  appState.designer.acTokens = []
+  generateACTokens(null, appState.designer.theme.preset)
+}
+function openDashboard() {
+  appState.designer.activeView = 'dashboard'
+}
+function applyFont(fontFamily) {
+  if (fontFamily !== 'Inter var') {
+    loadFont(fontFamily, 400)
+    loadFont(fontFamily, 500)
+    loadFont(fontFamily, 600)
+    loadFont(fontFamily, 700)
+  }
+  else {
+    document.body.style.fontFamily = `"Inter var", sans-serif`
+  }
+}
+async function loadFont(fontFamily, weight) {
+  try {
+    const fontFamilyPath = fontFamily.toLowerCase().replace(/\s+/g, '-')
+    const fontUrl = `https://fonts.bunny.net/${fontFamilyPath}/files/${fontFamilyPath}-latin-${weight}-normal.woff2`
+    const font = new FontFace(fontFamily, `url(${fontUrl})`, {
+      weight: weight.toString(),
+      style: 'normal',
+    })
+    const loadedFont = await font.load()
+    document.fonts.add(loadedFont)
+    document.body.style.fontFamily = `"${fontFamily}", sans-serif`
+    return loadedFont
+  }
+  catch (error) {
+    // silent fail as some fonts may have not all the font weights
+  }
+}
+function toggleDarkMode() {
+  EventBus.emit('dark-mode-toggle', {
+    dark: !appState.darkTheme,
+  })
+}
+function activateTheme(data) {
+  appState.designer.theme = {
+    key: data.t_key,
+    name: data.t_name,
+    preset: typeof data.t_preset === 'string'
+      ? JSON.parse(data.t_preset)
+      : data.t_preset,
+    config: typeof data.t_config === 'string'
+      ? JSON.parse(data.t_config)
+      : data.t_config,
+    origin: data.t_origin,
+  }
+  usePreset(appState.designer.theme.preset)
+  applyFont(appState.designer.theme.config.font_family)
+  document.documentElement.style.fontSize = appState.designer.theme.config.font_size
+  refreshACTokens()
+}
+function resolveColor(token) {
+  if (token && token.startsWith('{') && token.endsWith('}')) {
+    const cssVariable = $dt(token).variable.slice(4, -1)
+    const color = getComputedStyle(document.documentElement).getPropertyValue(cssVariable)
+    return removeAlphaTransparency(color)
+  }
+  else {
+    return removeAlphaTransparency(token)
+  }
+}
+function resolveColorPlain(color) {
+  if (color && color.startsWith('{') && color.endsWith('}')) {
+    return $dt(color).variable
+  }
+  else {
+    return color
+  }
+}
+function removeAlphaTransparency(color) {
+  if (color && /^#[0-9a-f]{8}$/i.test(color)) {
+    return color.slice(0, 7)
+  }
+  return color
 }
 </script>
 

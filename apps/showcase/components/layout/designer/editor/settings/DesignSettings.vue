@@ -1,125 +1,127 @@
-<script>
-export default {
-  inject: ['designerService'],
-  setup() {
-    const runtimeConfig = useRuntimeConfig()
+<script setup lang="ts">
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { inject, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
 
-    return {
-      designerApiUrl: runtimeConfig.public.designerApiUrl,
-    }
-  },
-  data() {
-    return {
-      missingTokens: [],
-      status: null,
-      fontSizes: ['12px', '13px', '14px', '15px', '16px'],
-      fonts: [
-        'DM Sans',
-        'Dosis',
-        'Figtree',
-        'IBM Plex Sans',
-        'Inter var',
-        'Lato',
-        'Lexend',
-        'Merriweather Sans',
-        'Montserrat',
-        'Noto Sans Display',
-        'Nunito',
-        'Nunito Sans',
-        'Onest',
-        'Open Sans',
-        'Outfit',
-        'Poppins',
-        'PT Sans',
-        'Public Sans',
-        'Quicksand',
-        'Raleway',
-        'Roboto',
-        'Source Sans Pro',
-        'Space Grotesk',
-        'Spline Sans',
-        'Titillium Web',
-        'Ubuntu Sans',
-      ],
-    }
-  },
-  methods: {
-    changeFont() {
-      this.designerService.applyFont(this.$appState.designer.theme.config.font_family)
-      if (this.$appState.designer.verified) {
-        this.designerService.saveTheme(this.$appState.designer.theme)
-      }
-    },
-    changeBaseFontSize() {
-      document.documentElement.style.fontSize = this.$appState.designer.theme.config.font_size
-      if (this.$appState.designer.verified) {
-        this.designerService.saveTheme(this.$appState.designer.theme)
-      }
-    },
-    async preview() {
-      const { data, error } = await $fetch(`${this.designerApiUrl}/theme/migrate/preview/${this.$appState.designer.theme.key}`, {
-        method: 'PATCH',
-        credentials: 'include',
-        headers: {
-          'X-CSRF-Token': this.$appState.designer.csrfToken,
-        },
-      })
+const runtimeConfig = useRuntimeConfig()
+const designerApiUrl = runtimeConfig.public.designerApiUrl
 
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An error occured',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        this.missingTokens = data
-        this.status = 'preview'
-      }
-    },
-    confirmMigration() {
-      this.$confirm.require({
-        group: 'designer',
-        message: 'Are you sure you want to migrate?',
-        header: 'Confirmation',
-        icon: 'pi pi-exclamation-triangle',
-        acceptProps: {
-          severity: 'contrast',
-        },
-        rejectProps: {
-          severity: 'secondary',
-        },
-        accept: () => {
-          this.migrate()
-        },
-      })
-    },
-    async migrate() {
-      const { data, error } = await $fetch(`${this.designerApiUrl}/theme/migrate/execute/${this.$appState.designer.theme.key}`, {
-        method: 'PATCH',
-        credentials: 'include',
-        headers: {
-          'X-CSRF-Token': this.$appState.designer.csrfToken,
-        },
-      })
+const appState = useAppState()
+const toast = useToast()
+const confirm = useConfirm()
 
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An error occured',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        this.status = 'updated'
-        this.missingTokens = []
+const designerService = inject('designerService')
 
-        this.designerService.activateTheme(data)
-      }
+const missingTokens = ref([])
+const status = ref(null)
+const fontSizes = ref(['12px', '13px', '14px', '15px', '16px'])
+const fonts = ref([
+  'DM Sans',
+  'Dosis',
+  'Figtree',
+  'IBM Plex Sans',
+  'Inter var',
+  'Lato',
+  'Lexend',
+  'Merriweather Sans',
+  'Montserrat',
+  'Noto Sans Display',
+  'Nunito',
+  'Nunito Sans',
+  'Onest',
+  'Open Sans',
+  'Outfit',
+  'Poppins',
+  'PT Sans',
+  'Public Sans',
+  'Quicksand',
+  'Raleway',
+  'Roboto',
+  'Source Sans Pro',
+  'Space Grotesk',
+  'Spline Sans',
+  'Titillium Web',
+  'Ubuntu Sans',
+])
+
+function changeFont() {
+  designerService.applyFont(appState.designer.theme.config.font_family)
+  if (appState.designer.verified) {
+    designerService.saveTheme(appState.designer.theme)
+  }
+}
+function changeBaseFontSize() {
+  document.documentElement.style.fontSize = appState.designer.theme.config.font_size
+  if (appState.designer.verified) {
+    designerService.saveTheme(appState.designer.theme)
+  }
+}
+async function preview() {
+  const {
+    data,
+    error,
+  } = await $fetch(`${designerApiUrl}/theme/migrate/preview/${appState.designer.theme.key}`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': appState.designer.csrfToken,
     },
-  },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An error occured',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    missingTokens.value = data
+    status.value = 'preview'
+  }
+}
+function confirmMigration() {
+  confirm.require({
+    group: 'designer',
+    message: 'Are you sure you want to migrate?',
+    header: 'Confirmation',
+    icon: 'pi pi-exclamation-triangle',
+    acceptProps: {
+      severity: 'contrast',
+    },
+    rejectProps: {
+      severity: 'secondary',
+    },
+    accept: () => {
+      migrate()
+    },
+  })
+}
+async function migrate() {
+  const {
+    data,
+    error,
+  } = await $fetch(`${designerApiUrl}/theme/migrate/execute/${appState.designer.theme.key}`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': appState.designer.csrfToken,
+    },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An error occured',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    status.value = 'updated'
+    missingTokens.value = []
+    designerService.activateTheme(data)
+  }
 }
 </script>
 

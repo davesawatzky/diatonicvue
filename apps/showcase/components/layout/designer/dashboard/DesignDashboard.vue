@@ -1,327 +1,327 @@
-<script>
+<script setup lang="ts">
 import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import { computed, inject, onBeforeUnmount, ref } from 'vue'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  scrollListener: null,
-  inject: ['designerService'],
-  setup() {
-    const runtimeConfig = useRuntimeConfig()
+const runtimeConfig = useRuntimeConfig()
+const designerApiUrl = runtimeConfig.public.designerApiUrl
 
-    return {
-      designerApiUrl: runtimeConfig.public.designerApiUrl,
+const confirm = useConfirm()
+const appState = useAppState()
+const toast = useToast()
+
+const designerService = inject('designerService')
+
+const licenseKey = ref(null)
+const otp = ref(null)
+const loading = ref(false)
+const currentTheme = ref(null)
+const themeOptions = ref([
+  {
+    label: 'Delete',
+    icon: 'pi pi-times',
+    command: () => {
+      confirm.require({
+        group: 'designer',
+        message: 'Are you sure you want to delete this theme?',
+        header: 'Confirmation',
+        icon: 'pi pi-exclamation-triangle',
+        acceptProps: {
+          severity: 'contrast',
+        },
+        rejectProps: {
+          severity: 'secondary',
+        },
+        accept: () => {
+          deleteTheme(currentTheme.value)
+        },
+      })
+    },
+  },
+  {
+    label: 'Duplicate',
+    icon: 'pi pi-copy',
+    command: () => {
+      duplicateTheme(currentTheme.value)
+    },
+  },
+  {
+    label: 'Download',
+    icon: 'pi pi-download',
+    command: () => {
+      designerService.downloadTheme(currentTheme.value)
+    },
+  },
+])
+const themeMenu = ref(null)
+
+const themeLimitReached = computed(() => {
+  return appState.designer.themeLimit
+    ? appState.designer.themeLimit === appState.designer.themes.length
+    : false
+})
+const themeUsageRatio = computed(() => {
+  return appState.designer.themeLimit
+    ? 100 * (appState.designer.themes.length / appState.designer.themeLimit)
+    : 0
+})
+const coverImage = computed(() => {
+  return appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/editor-intro-dark.png' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/editor-intro.png'
+})
+
+let scrollListener = null
+
+async function activate() {
+  const {
+    data,
+    error,
+  } = await $fetch(`${designerApiUrl}/license/signin/${licenseKey.value}`, {
+    credentials: 'include',
+    query: {
+      passkey: otp.value,
+    },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An Error Occurred',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    if (data.valid) {
+      appState.designer.verified = true
+      appState.designer.csrfToken = data.csrfToken
+      appState.designer.themeLimit = data.themeLimit
+      loadThemes()
+      toast.add({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'License is activated.',
+        life: 3000,
+      })
     }
-  },
-  data() {
-    return {
-      licenseKey: null,
-      otp: null,
-      loading: false,
-      currentTheme: null,
-      confirmDialogVisible: false,
-      themeOptions: [
-        {
-          label: 'Delete',
-          icon: 'pi pi-times',
-          command: () => {
-            this.$confirm.require({
-              group: 'designer',
-              message: 'Are you sure you want to delete this theme?',
-              header: 'Confirmation',
-              icon: 'pi pi-exclamation-triangle',
-              acceptProps: {
-                severity: 'contrast',
-              },
-              rejectProps: {
-                severity: 'secondary',
-              },
-              accept: () => {
-                this.deleteTheme(this.currentTheme)
-              },
-            })
-          },
-        },
-        {
-          label: 'Duplicate',
-          icon: 'pi pi-copy',
-          command: () => {
-            this.duplicateTheme(this.currentTheme)
-          },
-        },
-        {
-          label: 'Download',
-          icon: 'pi pi-download',
-          command: () => {
-            this.designerService.downloadTheme(this.currentTheme)
-          },
-        },
-      ],
+    else {
+      toast.add({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Invalid key.',
+        life: 3000,
+      })
+      appState.designer.themes = []
     }
-  },
-  computed: {
-    themeLimitReached() {
-      return this.$appState.designer.themeLimit
-        ? this.$appState.designer.themeLimit === this.$appState.designer.themes.length
-        : false
-    },
-    themeUsageRatio() {
-      return this.$appState.designer.themeLimit
-        ? 100 * (this.$appState.designer.themes.length / this.$appState.designer.themeLimit)
-        : 0
-    },
-    coverImage() {
-      return this.$appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/editor-intro-dark.png' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/editor-intro.png'
-    },
-  },
-  beforeUnmount() {
-    this.unbindScrollListener()
-  },
-  created() {
-    if (this.$appState.designer.verified) {
-      this.loadThemes()
-    }
-  },
-  methods: {
-    async activate() {
-      const { data, error } = await $fetch(`${this.designerApiUrl}/license/signin/${this.licenseKey}`, {
-        credentials: 'include',
-        query: {
-          passkey: this.otp,
-        },
-      })
-
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An Error Occurred',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        if (data.valid) {
-          this.$appState.designer.verified = true
-          this.$appState.designer.csrfToken = data.csrfToken
-          this.$appState.designer.themeLimit = data.themeLimit
-
-          this.loadThemes()
-
-          this.$toast.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'License is activated.',
-            life: 3000,
-          })
-        }
-        else {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Invalid key.',
-            life: 3000,
-          })
-          this.$appState.designer.themes = []
-        }
-      }
-    },
-    async signOut() {
-      const { data } = await $fetch(`${this.designerApiUrl}/license/signout/`, {
-        credentials: 'include',
-      })
-
-      if (data.signout) {
-        this.$appState.designer = {
-          verified: false,
-          ticket: null,
-          themeLimit: null,
-          active: true,
-          activeView: 'dashboard',
-          activeTab: '0',
-          theme: {
-            key: null,
-            name: null,
-            preset: null,
-            config: null,
-          },
-          acTokens: [],
-          themes: [],
-        }
-
-        this.licenseKey = null
-        this.otp = null
-        this.currentTheme = null
-
-        usePreset(Aura)
-      }
-    },
-    openNewTheme() {
-      if (!this.themeLimitReached) {
-        this.$appState.designer.activeView = 'create_theme'
-      }
-    },
-    async loadThemes() {
-      this.loading = true
-      const { data, error } = await $fetch(`${this.designerApiUrl}/theme/list/`, {
-        credentials: 'include',
-        headers: {
-          'X-CSRF-Token': this.$appState.designer.csrfToken,
-        },
-      })
-
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An Error Occurred',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        this.$appState.designer.themes = data
-      }
-
-      this.loading = false
-    },
-    async loadTheme(theme) {
-      const { data, error } = await $fetch(`${this.designerApiUrl}/theme/load/${theme.t_key}`, {
-        credentials: 'include',
-        headers: {
-          'X-CSRF-Token': this.$appState.designer.csrfToken,
-        },
-      })
-
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An Error Occurred',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        this.designerService.activateTheme(data)
-        this.$appState.designer.activeTab = '0'
-        this.$appState.designer.activeView = 'editor'
-      }
-    },
-    async renameTheme(theme) {
-      if (theme.t_name && theme.t_name.trim().length && theme.t_origin === 'web') {
-        const { error } = await $fetch(`${this.designerApiUrl}/theme/rename/${theme.t_key}`, {
-          method: 'PATCH',
-          credentials: 'include',
-          headers: {
-            'X-CSRF-Token': this.$appState.designer.csrfToken,
-          },
-          body: {
-            name: theme.t_name,
-          },
-        })
-
-        if (error) {
-          this.$toast.add({
-            severity: 'error',
-            summary: 'An Error Occurred',
-            detail: error.message,
-            life: 3000,
-          })
-        }
-      }
-    },
-    onThemeNameEnterKey(event) {
-      event.target.blur()
-    },
-    onThemeNameEscape(event) {
-      event.target.blur()
-      event.stopPropagation()
-    },
-    async deleteTheme(theme) {
-      const { error } = await $fetch(`${this.designerApiUrl}/theme/delete/${theme.t_key}`, {
-        method: 'DELETE',
-        credentials: 'include',
-        headers: {
-          'X-CSRF-Token': this.$appState.designer.csrfToken,
-        },
-      })
-
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An Error Occurred',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        this.loadThemes()
-      }
-    },
-    async duplicateTheme(theme) {
-      const { error } = await $fetch(`${this.designerApiUrl}/theme/duplicate/${theme.t_key}`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'X-CSRF-Token': this.$appState.designer.csrfToken,
-        },
-      })
-
-      if (error) {
-        this.$toast.add({
-          severity: 'error',
-          summary: 'An Error Occurred',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        this.loadThemes()
-      }
-    },
-    formatTimestamp(timestamp) {
-      const date = new Date(timestamp)
-
-      const options = {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }
-
-      return date.toLocaleString('en-US', options)
-    },
-    toggleMenuOptions(event, theme) {
-      this.currentTheme = theme
-      this.$refs.themeMenu.toggle(event)
-    },
-    onMenuShow() {
-      this.bindScrollListener()
-    },
-    onMenuHide() {
-      this.unbindScrollListener()
-    },
-    bindScrollListener() {
-      if (!this.scrollListener) {
-        this.scrollListener = () => {
-          this.$refs.themeMenu.hide()
-        }
-
-        window.addEventListener('scroll', this.scrollListener)
-      }
-    },
-    unbindScrollListener() {
-      if (this.scrollListener) {
-        window.removeEventListener('scroll', this.scrollListener)
-        this.scrollListener = null
-      }
-    },
-    abbrThemeName(theme) {
-      return theme.t_name
-        ? theme.t_name.substring(0, 2)
-        : 'UT'
-    },
-  },
+  }
 }
+async function signOut() {
+  const {
+    data,
+  } = await $fetch(`${designerApiUrl}/license/signout/`, {
+    credentials: 'include',
+  })
+  if (data.signout) {
+    appState.designer = {
+      verified: false,
+      ticket: null,
+      themeLimit: null,
+      active: true,
+      activeView: 'dashboard',
+      activeTab: '0',
+      theme: {
+        key: null,
+        name: null,
+        preset: null,
+        config: null,
+      },
+      acTokens: [],
+      themes: [],
+    }
+    licenseKey.value = null
+    otp.value = null
+    currentTheme.value = null
+    usePreset(Aura)
+  }
+}
+function openNewTheme() {
+  if (!themeLimitReached.value) {
+    appState.designer.activeView = 'create_theme'
+  }
+}
+async function loadThemes() {
+  loading.value = true
+  const {
+    data,
+    error,
+  } = await $fetch(`${designerApiUrl}/theme/list/`, {
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': appState.designer.csrfToken,
+    },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An Error Occurred',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    appState.designer.themes = data
+  }
+  loading.value = false
+}
+async function loadTheme(theme) {
+  const {
+    data,
+    error,
+  } = await $fetch(`${designerApiUrl}/theme/load/${theme.t_key}`, {
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': appState.designer.csrfToken,
+    },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An Error Occurred',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    designerService.activateTheme(data)
+    appState.designer.activeTab = '0'
+    appState.designer.activeView = 'editor'
+  }
+}
+async function renameTheme(theme) {
+  if (theme.t_name && theme.t_name.trim().length && theme.t_origin === 'web') {
+    const {
+      error,
+    } = await $fetch(`${designerApiUrl}/theme/rename/${theme.t_key}`, {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: {
+        'X-CSRF-Token': appState.designer.csrfToken,
+      },
+      body: {
+        name: theme.t_name,
+      },
+    })
+    if (error) {
+      toast.add({
+        severity: 'error',
+        summary: 'An Error Occurred',
+        detail: error.message,
+        life: 3000,
+      })
+    }
+  }
+}
+function onThemeNameEnterKey(event) {
+  event.target.blur()
+}
+function onThemeNameEscape(event) {
+  event.target.blur()
+  event.stopPropagation()
+}
+async function deleteTheme(theme) {
+  const {
+    error,
+  } = await $fetch(`${designerApiUrl}/theme/delete/${theme.t_key}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': appState.designer.csrfToken,
+    },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An Error Occurred',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    loadThemes()
+  }
+}
+async function duplicateTheme(theme) {
+  const {
+    error,
+  } = await $fetch(`${designerApiUrl}/theme/duplicate/${theme.t_key}`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'X-CSRF-Token': appState.designer.csrfToken,
+    },
+  })
+  if (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'An Error Occurred',
+      detail: error.message,
+      life: 3000,
+    })
+  }
+  else {
+    loadThemes()
+  }
+}
+function formatTimestamp(timestamp) {
+  const date = new Date(timestamp)
+  const options = {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }
+  return date.toLocaleString('en-US', options)
+}
+function toggleMenuOptions(event, theme) {
+  currentTheme.value = theme
+  themeMenu.value.toggle(event)
+}
+function onMenuShow() {
+  bindScrollListener()
+}
+function onMenuHide() {
+  unbindScrollListener()
+}
+function bindScrollListener() {
+  if (!scrollListener) {
+    scrollListener = () => {
+      themeMenu.value.hide()
+    }
+    window.addEventListener('scroll', scrollListener)
+  }
+}
+function unbindScrollListener() {
+  if (scrollListener) {
+    window.removeEventListener('scroll', scrollListener)
+    scrollListener = null
+  }
+}
+function abbrThemeName(theme) {
+  return theme.t_name
+    ? theme.t_name.substring(0, 2)
+    : 'UT'
+}
+
+if (appState.designer.verified) {
+  loadThemes()
+}
+
+onBeforeUnmount(() => {
+  unbindScrollListener()
+})
 </script>
 
 <template>
