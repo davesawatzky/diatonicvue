@@ -6,17 +6,10 @@ export { default as Base } from '@primevue/core/base'
 export { default as BaseStyle } from '@primevue/core/base/style'
 
 // BaseComponent
-export { default as BaseComponent } from '@primevue/core/basecomponent'
 export { default as BaseComponentStyle } from '@primevue/core/basecomponent/style'
 
 // BaseDirective
 export { default as BaseDirective } from '@primevue/core/basedirective'
-
-// BaseEditableHolder
-export { default as BaseEditableHolder } from '@primevue/core/baseeditableholder'
-
-// BaseInput
-export { default as BaseInput } from '@primevue/core/baseinput'
 
 // PrimeVue
 export * from '@primevue/core/config'
