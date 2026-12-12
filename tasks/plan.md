@@ -186,12 +186,12 @@ Recon facts (2026-12-12, all verified):
 ### Tasks
 
 #### M1 — dead-hosts
-- [ ] T1: Delete 113 `packages/primevue/src/*/Base*.vue` + `packages/forms/src/form/BaseForm.vue` + `packages/forms/src/formfield/BaseFormField.vue`. One commit.
+- [x] T1: Delete 113 `packages/primevue/src/*/Base*.vue` + `packages/forms/src/form/BaseForm.vue` + `packages/forms/src/formfield/BaseFormField.vue`. One commit. — DONE 2026-12-12 (−6,623 lines; suite 3F/431P/434 exact · build 0 · eslint 0E/308W · grep clean; incidental: Phase-8 plan H1 lint violation fixed + docs commit amended).
   - Acceptance: zero runtime imports of any deleted host (`git grep "import Base" packages/*/src` → only comments remain); suite 3F baseline; `pnpm build` exit 0 (restore known build-rewrites after).
   - Files: 115 deletions, nothing else.
 
 #### Checkpoint after T1
-- [ ] Suite green (3F) · build exit 0 · grep clean — recorded in this file.
+- [x] Suite green (3F) · build exit 0 · grep clean — recorded in this file.
 
 #### M2 — baseicon-composable
 - [ ] T2: Composable infrastructure (inert — nothing imports it yet): `packages/icons/src/usebaseicon/UseBaseIcon.ts` (+ `UseBaseIcon.d.ts` + folder `package.json` mirroring core `usebase/`) + `./usebaseicon` export in `packages/icons/package.json`.

@@ -605,8 +605,10 @@ Each family task: BaseX → composable · X.vue → `<script setup>` · defineEx
 
 Goal: zero Options API `.vue` files under `packages/*/src`. Baselines carried in: suite 3F/431P/434 · eslint 0E/308W · volt 186 · core tsc 0 · build 0 · audit 0.
 
-- [ ] T1 (M1): delete 115 dead hosts — 113 `packages/primevue/src/*/Base*.vue` + forms `BaseForm.vue`/`BaseFormField.vue`; one atomic commit; gate: zero runtime imports + suite 3F + build 0.
-- [ ] Checkpoint T1: suite/build/grep recorded.
+- [x] T1 (M1): delete 115 dead hosts — DONE 2026-12-12: 113 `packages/primevue/src/*/Base*.vue` + forms `BaseForm.vue`/`BaseFormField.vue` (−6,623 lines, one atomic commit). Pre-delete sanity: all 115 verified plain Options API hosts (`export default {` + `extends:`, no `<script setup>`); all host folders have a real sibling `.vue` (no orphans); hosts absent from every `.d.ts` + per-folder package.json + exports maps.
+    - **Gates**: reference grep clean (zero runtime imports of any deleted host; remaining `import Base` hits = 3 live core bases + BaseIcon/47 icons until M2 + parity specs until M3a + `BaseStyle`/directive-base `.js` layers — out of scope) · suite **3F/431P of 434** (baseline exactly — hosts had no specs) · `pnpm build` **exit 0** · repo eslint **0E/308W** · build-rewrite churn restored.
+    - **Incidental fix**: the Phase 8 plan append had used an H1 (`# Phase 8`), violating `markdown/no-multiple-h1` (build:check lint failed on it — pre-existing in the unpushed docs commit, NOT caused by the deletions; stash-proven lint-neutral). Headings demoted (## / ### / ####) + docs commit amended.
+- [x] Checkpoint T1: suite 3F/431P/434 · build 0 · eslint 0E/308W · grep clean — recorded above.
 - [ ] T2 (M2a): `usebaseicon/UseBaseIcon.ts` composable infra (+ `.d.ts` + folder package.json + `./usebaseicon` export); inert commit; gate: eslint 0E + icons build produces `dist/usebaseicon/index.{mjs,d.ts}`.
 - [ ] T3 (M2b): ATOMIC — BaseIcon.vue → thin script-setup + 47 icons migrated off `extends: BaseIcon`; gate: zero `extends: BaseIcon` + icon SSR DOM byte-identical (label/spin/unstyled variants) + suite 3F.
 - [ ] Checkpoint T3: icons DOM identical · suite green · build green.
