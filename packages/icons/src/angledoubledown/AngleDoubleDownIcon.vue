@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import BaseIcon from '@primevue/icons/baseicon'
+import { baseIconProps, useBaseIcon } from '@primevue/icons/usebaseicon'
 
 defineOptions({
   name: 'AngleDoubleDownIcon',
-  extends: BaseIcon,
 })
+
+const props = defineProps({ ...baseIconProps })
+
+const { pti } = useBaseIcon(props)
 </script>
 
 <template>

@@ -1,50 +1,14 @@
-<script>
-import { isEmpty } from '@primeuix/utils/object'
-import BaseComponent from '@primevue/core/basecomponent'
-import BaseIconStyle from '@primevue/icons/baseicon/style'
+<script setup lang="ts">
+import { baseIconProps, useBaseIcon } from '@primevue/icons/usebaseicon'
 
-export default {
+defineOptions({
   name: 'BaseIcon',
-  extends: BaseComponent,
-  provide() {
-    return {
-      $pcIcon: this,
-      $parentInstance: this,
-    }
-  },
-  props: {
-    label: {
-      type: String,
-      default: undefined,
-    },
-    spin: {
-      type: Boolean,
-      default: false,
-    },
-  },
-  style: BaseIconStyle,
-  methods: {
-    pti() {
-      const isLabelEmpty = isEmpty(this.label)
+})
 
-      return {
-        ...(!this.isUnstyled && {
-          class: [
-            'p-icon',
-            {
-              'p-icon-spin': this.spin,
-            },
-          ],
-        }),
-        'role': !isLabelEmpty
-          ? 'img'
-          : undefined,
-        'aria-label': !isLabelEmpty
-          ? this.label
-          : undefined,
-        'aria-hidden': isLabelEmpty,
-      }
-    },
-  },
-}
+const props = defineProps({ ...baseIconProps })
+
+// Renderless base retained for the `@primevue/icons/baseicon` surface. The
+// composable preserves BaseIcon's runtime behavior ($pcIcon/$parentInstance
+// provides + BaseComponent machinery); pti() is not bound — no template.
+useBaseIcon(props)
 </script>

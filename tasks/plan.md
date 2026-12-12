@@ -195,11 +195,10 @@ Recon facts (2026-12-12, all verified):
 
 #### M2 — baseicon-composable
 - [x] T2: Composable infrastructure (inert — nothing imports it yet): `packages/icons/src/usebaseicon/UseBaseIcon.ts` (+ `UseBaseIcon.d.ts` + folder `package.json` mirroring core `usebase/`) + `./usebaseicon` export in `packages/icons/package.json`. — DONE 2026-12-12 (`22ab5a3d5`). Gates: eslint 0E · icons build exit 0 → `dist/usebaseicon/index.{mjs,d.ts}` · regenerated exports map = committed + one entry · barrel unchanged. Hardening: `.d.ts` mirrors skipped in prebuild split so only the real module owns the exports entry (readdir-order determinism).
-- [ ] T3: Atomic migration: `BaseIcon.vue` → thin `<script setup lang="ts">` using `useBaseIcon`; 47 icons drop `extends: BaseIcon` for `defineOptions({ name })` + verbatim props spread + `useBaseIcon(props)`. One commit.
-  - Acceptance: zero `extends: BaseIcon` in `packages/icons/src`; icon SSR DOM **byte-identical** before/after (sampled set incl. label/spin/unstyled variants); suite 3F baseline; repo eslint 0E.
+- [x] T3: Atomic migration: `BaseIcon.vue` → thin `<script setup lang="ts">` using `useBaseIcon`; 47 icons drop `extends: BaseIcon` for `defineOptions({ name })` + verbatim props spread + `useBaseIcon(props)`. One commit. — DONE 2026-12-12. Acceptance met: zero `extends: BaseIcon` · icon SSR DOM **byte-identical** (47 icons × 6 variants, throwaway `@vue/server-renderer` harness, before/after diff empty, harnesses deleted) · suite 3F/431P/434 · repo eslint 0E/308W · full `pnpm build` exit 0. BaseIcon.vue kept renderless (mirrors the template-less Options base) for the `@primevue/icons/baseicon` surface. Fix-forward: `usebaseicon/package.json` eol-last (T2 oversight) folded in.
 
 #### Checkpoint after T3
-- [ ] Icons DOM byte-identical · suite green · build green — recorded.
+- [x] Icons DOM byte-identical (47×6) · suite 3F/431P/434 · eslint 0E/308W · full build 0 — recorded in todo.md.
 
 #### M3 — core-bases-retirement
 - [ ] T4 (M3a): Rewrite `UseBaseComponent.spec.js` + `UseBaseEditableHolder.spec.js` as pure-composable tests — drop all `LegacyComp { extends: ... }` mounts; preserve coverage: template-ref channel (`instance.exposed = hostInstance`), PT resolution (global ⊕ self ⊕ datasets, mergeSections/mergeProps), lifecycle hook firing, `$params`/`$style`/`$id`/`isUnstyled`, style load/unload, provide/inject chain, editable-holder value lifecycle (`d_value`/`writeValue`/`$filled`/form registration), input computeds (`$variant`/`$fluid`). Record the test-count delta with full explanation (alias-removal precedent, user-approved).
