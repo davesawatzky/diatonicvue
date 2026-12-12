@@ -2,13 +2,14 @@ import path, { dirname } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import alias from '@rollup/plugin-alias'
-import { babel } from '@rollup/plugin-babel'
 import resolve from '@rollup/plugin-node-resolve'
 import terser from '@rollup/plugin-terser'
 
 import fs from 'fs-extra'
 import postcss from 'rollup-plugin-postcss'
 import vue from 'rollup-plugin-vue'
+
+import { tsPlugin } from '../../scripts/rollup-plugin-ts.mjs'
 
 // @todo - Remove
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -29,16 +30,6 @@ const ALIAS_ENTRIES = [
 ]
 
 // plugins
-const BABEL_PLUGIN_OPTIONS = {
-  extensions: ['.js', '.vue', '.ts'],
-  exclude: 'node_modules/**',
-  presets: ['@babel/preset-env'],
-  plugins: ['@babel/plugin-transform-typescript'],
-  skipPreflightCheck: true,
-  babelHelpers: 'runtime',
-  babelrc: false,
-}
-
 const ALIAS_PLUGIN_OPTIONS = {
   entries: ALIAS_ENTRIES,
 }
@@ -58,7 +49,7 @@ const TERSER_PLUGIN_OPTIONS = {
 const PLUGINS = [
   vue(),
   postcss(POSTCSS_PLUGIN_OPTIONS),
-  babel(BABEL_PLUGIN_OPTIONS),
+  tsPlugin(),
 ]
 
 const ENTRY = {

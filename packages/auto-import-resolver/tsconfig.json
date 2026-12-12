@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "target": "es2022",
     "baseUrl": ".",
     "module": "es2022",
     "moduleResolution": "Node",
