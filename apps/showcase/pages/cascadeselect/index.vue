@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/cascadeselect/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/cascadeselect/BasicDoc.vue'
 import ClearIconDoc from '@/doc/cascadeselect/ClearIconDoc.vue'
@@ -16,86 +17,80 @@ import SizesDoc from '@/doc/cascadeselect/SizesDoc.vue'
 import TemplateDoc from '@/doc/cascadeselect/TemplateDoc.vue'
 import ThemingDoc from '@/doc/cascadeselect/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'loadingstate',
-          label: 'Loading State',
-          component: LoadingStateDoc,
-        },
-        {
-          id: 'floatlabel',
-          label: 'Float Label',
-          component: FloatLabelDoc,
-        },
-        {
-          id: 'iftalabel',
-          label: 'Ifta Label',
-          component: IftaLabelDoc,
-        },
-        {
-          id: 'clearicon',
-          label: 'Clear Icon',
-          component: ClearIconDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'fluid',
-          label: 'Fluid',
-          component: FluidDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'loadingstate',
+    label: 'Loading State',
+    component: LoadingStateDoc,
+  },
+  {
+    id: 'floatlabel',
+    label: 'Float Label',
+    component: FloatLabelDoc,
+  },
+  {
+    id: 'iftalabel',
+    label: 'Ifta Label',
+    component: IftaLabelDoc,
+  },
+  {
+    id: 'clearicon',
+    label: 'Clear Icon',
+    component: ClearIconDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'fluid',
+    label: 'Fluid',
+    component: FluidDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

@@ -1,42 +1,77 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedCities: null,
-      groupedCities: [
-        {
-          label: 'Germany',
-          code: 'DE',
-          items: [
-            { label: 'Berlin', value: 'Berlin' },
-            { label: 'Frankfurt', value: 'Frankfurt' },
-            { label: 'Hamburg', value: 'Hamburg' },
-            { label: 'Munich', value: 'Munich' },
-          ],
-        },
-        {
-          label: 'USA',
-          code: 'US',
-          items: [
-            { label: 'Chicago', value: 'Chicago' },
-            { label: 'Los Angeles', value: 'Los Angeles' },
-            { label: 'New York', value: 'New York' },
-            { label: 'San Francisco', value: 'San Francisco' },
-          ],
-        },
-        {
-          label: 'Japan',
-          code: 'JP',
-          items: [
-            { label: 'Kyoto', value: 'Kyoto' },
-            { label: 'Osaka', value: 'Osaka' },
-            { label: 'Tokyo', value: 'Tokyo' },
-            { label: 'Yokohama', value: 'Yokohama' },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedCities = ref(null)
+const groupedCities = ref([
+  {
+    label: 'Germany',
+    code: 'DE',
+    items: [
+      {
+        label: 'Berlin',
+        value: 'Berlin',
+      },
+      {
+        label: 'Frankfurt',
+        value: 'Frankfurt',
+      },
+      {
+        label: 'Hamburg',
+        value: 'Hamburg',
+      },
+      {
+        label: 'Munich',
+        value: 'Munich',
+      },
+    ],
+  },
+  {
+    label: 'USA',
+    code: 'US',
+    items: [
+      {
+        label: 'Chicago',
+        value: 'Chicago',
+      },
+      {
+        label: 'Los Angeles',
+        value: 'Los Angeles',
+      },
+      {
+        label: 'New York',
+        value: 'New York',
+      },
+      {
+        label: 'San Francisco',
+        value: 'San Francisco',
+      },
+    ],
+  },
+  {
+    label: 'Japan',
+    code: 'JP',
+    items: [
+      {
+        label: 'Kyoto',
+        value: 'Kyoto',
+      },
+      {
+        label: 'Osaka',
+        value: 'Osaka',
+      },
+      {
+        label: 'Tokyo',
+        value: 'Tokyo',
+      },
+      {
+        label: 'Yokohama',
+        value: 'Yokohama',
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <MultiSelect v-model="selectedCities" :options="groupedCities" optionLabel="label" filter optionGroupLabel="label" optionGroupChildren="items" display="chip" placeholder="Select Cities" class="w-full md:w-80">
     <template #optiongroup="slotProps">
         <div class="flex items-center">
@@ -46,7 +81,7 @@ export default {
     </template>
 </MultiSelect>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect v-model="selectedCities" :options="groupedCities" optionLabel="label" filter optionGroupLabel="label" optionGroupChildren="items" display="chip" placeholder="Select Cities" class="w-full md:w-80">
@@ -102,7 +137,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect v-model="selectedCities" :options="groupedCities" optionLabel="label" filter optionGroupLabel="label" optionGroupChildren="items" display="chip" placeholder="Select Cities" class="w-full md:w-80">
@@ -154,10 +189,7 @@ const groupedCities = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

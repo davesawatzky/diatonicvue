@@ -1,18 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <span id="rememberme">Remember Me</span>
 <ToggleButton aria-labelledby="rememberme" />
 
 <ToggleButton aria-label="Remember Me" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

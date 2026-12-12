@@ -1,45 +1,79 @@
-<script>
+<script setup lang="ts">
 import { FilterMatchMode, FilterService } from '@primevue/core/api'
+import { ref } from 'vue'
 
-export default {
-  data() {
-    return {
-      selectedCity: null,
-      filteredCities: null,
-      groupedCities: [
-        {
-          label: 'Germany',
-          code: 'DE',
-          items: [
-            { label: 'Berlin', value: 'Berlin' },
-            { label: 'Frankfurt', value: 'Frankfurt' },
-            { label: 'Hamburg', value: 'Hamburg' },
-            { label: 'Munich', value: 'Munich' },
-          ],
-        },
-        {
-          label: 'USA',
-          code: 'US',
-          items: [
-            { label: 'Chicago', value: 'Chicago' },
-            { label: 'Los Angeles', value: 'Los Angeles' },
-            { label: 'New York', value: 'New York' },
-            { label: 'San Francisco', value: 'San Francisco' },
-          ],
-        },
-        {
-          label: 'Japan',
-          code: 'JP',
-          items: [
-            { label: 'Kyoto', value: 'Kyoto' },
-            { label: 'Osaka', value: 'Osaka' },
-            { label: 'Tokyo', value: 'Tokyo' },
-            { label: 'Yokohama', value: 'Yokohama' },
-          ],
-        },
-      ],
-      code: {
-        basic: `
+const selectedCity = ref(null)
+const filteredCities = ref(null)
+const groupedCities = ref([
+  {
+    label: 'Germany',
+    code: 'DE',
+    items: [
+      {
+        label: 'Berlin',
+        value: 'Berlin',
+      },
+      {
+        label: 'Frankfurt',
+        value: 'Frankfurt',
+      },
+      {
+        label: 'Hamburg',
+        value: 'Hamburg',
+      },
+      {
+        label: 'Munich',
+        value: 'Munich',
+      },
+    ],
+  },
+  {
+    label: 'USA',
+    code: 'US',
+    items: [
+      {
+        label: 'Chicago',
+        value: 'Chicago',
+      },
+      {
+        label: 'Los Angeles',
+        value: 'Los Angeles',
+      },
+      {
+        label: 'New York',
+        value: 'New York',
+      },
+      {
+        label: 'San Francisco',
+        value: 'San Francisco',
+      },
+    ],
+  },
+  {
+    label: 'Japan',
+    code: 'JP',
+    items: [
+      {
+        label: 'Kyoto',
+        value: 'Kyoto',
+      },
+      {
+        label: 'Osaka',
+        value: 'Osaka',
+      },
+      {
+        label: 'Tokyo',
+        value: 'Tokyo',
+      },
+      {
+        label: 'Yokohama',
+        value: 'Yokohama',
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
 <AutoComplete v-model="selectedCity" :suggestions="filteredCities" @complete="search" optionLabel="label" optionGroupLabel="label" optionGroupChildren="items" placeholder="Hint: type 'a'">
     <template #optiongroup="slotProps">
         <div class="flex items-center country-item">
@@ -49,7 +83,7 @@ export default {
     </template>
 </AutoComplete>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete v-model="selectedCity" :suggestions="filteredCities" @complete="search" optionLabel="label" optionGroupLabel="label" optionGroupChildren="items" placeholder="Hint: type 'a'">
@@ -124,7 +158,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete v-model="selectedCity" :suggestions="filteredCities" @complete="search" optionLabel="label" optionGroupLabel="label" optionGroupChildren="items" placeholder="Hint: type 'a'">
@@ -193,28 +227,23 @@ const search = (event) => {
 }
 <\/script>
 `,
-      },
+})
+
+function search(event) {
+  const query = event.query
+  const filteredCities = []
+  for (const country of groupedCities.value) {
+    const filteredItems = FilterService.filter(country.items, ['label'], query, FilterMatchMode.CONTAINS)
+    if (filteredItems && filteredItems.length) {
+      filteredCities.push({
+        ...country,
+        ...{
+          items: filteredItems,
+        },
+      })
     }
-  },
-  methods: {
-    search(event) {
-      const query = event.query
-      const filteredCities = []
-
-      for (const country of this.groupedCities) {
-        const filteredItems = FilterService.filter(country.items, ['label'], query, FilterMatchMode.CONTAINS)
-
-        if (filteredItems && filteredItems.length) {
-          filteredCities.push({
-            ...country,
-            ...{ items: filteredItems },
-          })
-        }
-      }
-
-      this.filteredCities = filteredCities
-    },
-  },
+  }
+  filteredCities.value = filteredCities
 }
 </script>
 

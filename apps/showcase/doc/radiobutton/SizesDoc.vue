@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      size: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const size = ref(null)
+const code = ref({
+  basic: `
 <div class="flex flex-wrap gap-4">
     <div class="flex items-center gap-2">
         <RadioButton v-model="size" inputId="size_small" name="size" value="Small" size="small" />
@@ -20,7 +19,7 @@ export default {
     </div>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-wrap gap-4">
@@ -50,7 +49,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-wrap gap-4">
@@ -76,10 +75,7 @@ import { ref } from 'vue';
 const size = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

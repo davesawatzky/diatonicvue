@@ -1,18 +1,26 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      options: [
-        { name: 'Option 1', value: 1 },
-        { name: 'Option 2', value: 2 },
-        { name: 'Option 3', value: 3 },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const options = ref([
+  {
+    name: 'Option 1',
+    value: 1,
+  },
+  {
+    name: 'Option 2',
+    value: 2,
+  },
+  {
+    name: 'Option 3',
+    value: 3,
+  },
+])
+const code = ref({
+  basic: `
 <SelectButton v-model="value" :options="options" optionLabel="name" multiple aria-labelledby="multiple" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <SelectButton v-model="value" :options="options" optionLabel="name" multiple aria-labelledby="multiple" />
@@ -34,7 +42,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <SelectButton v-model="value" :options="options" optionLabel="name" multiple aria-labelledby="multiple" />
@@ -52,10 +60,7 @@ const options = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

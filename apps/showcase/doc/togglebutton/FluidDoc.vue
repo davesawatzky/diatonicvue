@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      checked: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked = ref(false)
+const code = ref({
+  basic: `
 <ToggleButton v-model="checked" onLabel="On" offLabel="Off" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <ToggleButton v-model="checked" fluid onLabel="On" offLabel="Off" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <ToggleButton v-model="checked" fluid onLabel="On" offLabel="Off" />
@@ -37,10 +36,7 @@ import { ref } from 'vue';
 const checked = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/radiobutton/AccessibilityDoc.vue'
 import DisabledDoc from '@/doc/radiobutton/DisabledDoc.vue'
 import DynamicDoc from '@/doc/radiobutton/DynamicDoc.vue'
@@ -11,61 +12,55 @@ import PTComponent from '@/doc/radiobutton/pt/index.vue'
 import SizesDoc from '@/doc/radiobutton/SizesDoc.vue'
 import ThemingDoc from '@/doc/radiobutton/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          component: GroupDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'dynamic',
-          label: 'Dynamic',
-          component: DynamicDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'group',
+    label: 'Group',
+    component: GroupDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'dynamic',
+    label: 'Dynamic',
+    component: DynamicDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

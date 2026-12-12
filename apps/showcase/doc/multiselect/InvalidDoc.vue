@@ -1,24 +1,38 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedCities1: [],
-      selectedCities2: [],
-      cities: [
-        { name: 'New York', code: 'NY' },
-        { name: 'Rome', code: 'RM' },
-        { name: 'London', code: 'LDN' },
-        { name: 'Istanbul', code: 'IST' },
-        { name: 'Paris', code: 'PRS' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedCities1 = ref([])
+const selectedCities2 = ref([])
+const cities = ref([
+  {
+    name: 'New York',
+    code: 'NY',
+  },
+  {
+    name: 'Rome',
+    code: 'RM',
+  },
+  {
+    name: 'London',
+    code: 'LDN',
+  },
+  {
+    name: 'Istanbul',
+    code: 'IST',
+  },
+  {
+    name: 'Paris',
+    code: 'PRS',
+  },
+])
+const code = ref({
+  basic: `
 <MultiSelect v-model="selectedCities1" :options="cities" optionLabel="name" filter placeholder="Select Cities" 
         :maxSelectedLabels="3" :invalid="selectedCities1?.length === 0" class="w-full md:w-80" />
 <MultiSelect v-model="selectedCities2" :options="cities" optionLabel="name" filter placeholder="Select Cities" 
         :maxSelectedLabels="3" :invalid="selectedCities2?.length === 0" class="w-full md:w-80" variant="filled" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <MultiSelect v-model="selectedCities1" :options="cities" optionLabel="name" filter placeholder="Select Cities" 
@@ -46,7 +60,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <MultiSelect v-model="selectedCities1" :options="cities" optionLabel="name" filter placeholder="Select Cities" 
@@ -70,10 +84,7 @@ const cities = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

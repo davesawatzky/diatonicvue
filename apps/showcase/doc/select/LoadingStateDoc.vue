@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <Select placeholder="Loading..." loading class="w-full md:w-56" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Select placeholder="Loading..." loading class="w-full md:w-56" />
@@ -16,7 +15,7 @@ export default {
 <script>
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Select placeholder="Loading..." loading class="w-full md:w-56" />
@@ -26,10 +25,7 @@ export default {
 <script setup>
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

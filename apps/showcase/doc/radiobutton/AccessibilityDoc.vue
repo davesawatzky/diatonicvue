@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="rb1">One</label>
 <RadioButton inputId="rb1" />
 
@@ -12,10 +11,7 @@ export default {
 
 <RadioButton aria-label="Three" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

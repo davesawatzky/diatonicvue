@@ -1,20 +1,15 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      value: 'One-Way',
-      options: ['One-Way', 'Return'],
-      docs: [
-        {
-          data: getPTOptions('SelectButton'),
-          key: 'SelectButton',
-        },
-      ],
-    }
+const value = ref('One-Way')
+const options = ref(['One-Way', 'Return'])
+const docs = ref([
+  {
+    data: getPTOptions('SelectButton'),
+    key: 'SelectButton',
   },
-}
+])
 </script>
 
 <template>

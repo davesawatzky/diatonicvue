@@ -1,18 +1,17 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: null,
-      value2: 'Beginner',
-      value3: 'Expert',
-      options: ['Beginner', 'Expert'],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref(null)
+const value2 = ref('Beginner')
+const value3 = ref('Expert')
+const options = ref(['Beginner', 'Expert'])
+const code = ref({
+  basic: `
 <SelectButton v-model="value1" :options="options" size="small" />
 <SelectButton v-model="value2" :options="options" />
 <SelectButton v-model="value3" :options="options" size="large" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <SelectButton v-model="value1" :options="options" size="small" />
@@ -34,7 +33,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <SelectButton v-model="value1" :options="options" size="small" />
@@ -52,10 +51,7 @@ const value3 = ref('Expert');
 const options = ref(['Beginner', 'Expert']);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

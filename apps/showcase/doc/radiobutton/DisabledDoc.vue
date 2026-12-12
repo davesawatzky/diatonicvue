@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      value: 2,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(2)
+const code = ref({
+  basic: `
 <RadioButton v-model="value" :value="1" disabled />
 <RadioButton v-model="value" :value="2" disabled />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center gap-2">
         <RadioButton v-model="value" :value="1" disabled />
@@ -26,7 +25,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center gap-2">
         <RadioButton v-model="value" :value="1" disabled />
@@ -40,10 +39,7 @@ import { ref } from "vue";
 const value = ref(2);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

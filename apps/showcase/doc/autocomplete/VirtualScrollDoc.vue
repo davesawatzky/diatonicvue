@@ -1,16 +1,20 @@
-<script>
-export default {
-  data() {
-    return {
-      items: Array.from({ length: 1000 }, (_, i) => ({ label: `Item #${i}`, value: i })),
-      selectedItem: null,
-      filteredItems: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref(Array.from({
+  length: 1000,
+}, (_, i) => ({
+  label: `Item #${i}`,
+  value: i,
+})))
+const selectedItem = ref(null)
+const filteredItems = ref(null)
+const code = ref({
+  basic: `
 <AutoComplete v-model="selectedItem" :suggestions="filteredItems" @complete="searchItems"
     :virtualScrollerOptions="{ itemSize: 38 }" optionLabel="label" dropdown />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete v-model="selectedItem" :suggestions="filteredItems" @complete="searchItems" :virtualScrollerOptions="{ itemSize: 38 }" optionLabel="label" dropdown />
@@ -46,7 +50,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete v-model="selectedItem" :suggestions="filteredItems" @complete="searchItems" :virtualScrollerOptions="{ itemSize: 38 }" optionLabel="label" dropdown />
@@ -76,26 +80,19 @@ const searchItems = (event) => {
 };
 <\/script>
 `,
-      },
+})
+
+function searchItems(event) {
+  // in a real application, make a request to a remote url with the query and return filtered results, for demo we filter at client side
+  const query = event.query
+  const _filteredItems = []
+  for (let i = 0; i < items.value.length; i++) {
+    const item = items.value[i]
+    if (item.label.toLowerCase().indexOf(query.toLowerCase()) === 0) {
+      _filteredItems.push(item)
     }
-  },
-  methods: {
-    searchItems(event) {
-      // in a real application, make a request to a remote url with the query and return filtered results, for demo we filter at client side
-      const query = event.query
-      const _filteredItems = []
-
-      for (let i = 0; i < this.items.length; i++) {
-        const item = this.items[i]
-
-        if (item.label.toLowerCase().indexOf(query.toLowerCase()) === 0) {
-          _filteredItems.push(item)
-        }
-      }
-
-      this.filteredItems = _filteredItems
-    },
-  },
+  }
+  filteredItems.value = _filteredItems
 }
 </script>
 

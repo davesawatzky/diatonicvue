@@ -1,17 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      value: '',
-      items: [],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('')
+const items = ref([])
+const code = ref({
+  basic: `
 <IftaLabel>
     <AutoComplete v-model="value" inputId="ac" :suggestions="items" @complete="search" variant="filled" />
     <label for="ac">Identifier</label>
 </IftaLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -37,7 +36,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -58,16 +57,12 @@ const search = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    search(event) {
-      this.items = [
-        ...Array(10).keys(),
-      ].map(item => `${event.query}-${item}`)
-    },
-  },
+})
+
+function search(event) {
+  items.value = [
+    ...Array(10).keys(),
+  ].map(item => `${event.query}-${item}`)
 }
 </script>
 

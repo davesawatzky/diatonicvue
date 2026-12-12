@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      checked: false,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked = ref(false)
+const code = ref({
+  basic: `
 <ToggleButton v-model="checked" disabled onIcon="pi pi-check" offIcon="pi pi-times"
     class="w-full sm:w-40" aria-label="Confirmation" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <ToggleButton v-model="checked" disabled onIcon="pi pi-check" offIcon="pi pi-times"
@@ -26,7 +25,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <ToggleButton v-model="checked" disabled onIcon="pi pi-check" offIcon="pi pi-times"
@@ -40,10 +39,7 @@ import { ref } from 'vue';
 const checked = ref(false);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

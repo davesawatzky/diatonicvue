@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="ac1">;Username</label>
 <AutoComplete inputId="ac1" />
 
@@ -12,10 +11,7 @@ export default {
 
 <AutoComplete aria-label="City" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

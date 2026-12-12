@@ -1,22 +1,33 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedCategories: ['Marketing'],
-      categories: [
-        { name: 'Accounting', key: 'A' },
-        { name: 'Marketing', key: 'M' },
-        { name: 'Production', key: 'P' },
-        { name: 'Research', key: 'R' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedCategories = ref(['Marketing'])
+const categories = ref([
+  {
+    name: 'Accounting',
+    key: 'A',
+  },
+  {
+    name: 'Marketing',
+    key: 'M',
+  },
+  {
+    name: 'Production',
+    key: 'P',
+  },
+  {
+    name: 'Research',
+    key: 'R',
+  },
+])
+const code = ref({
+  basic: `
 <div v-for="category of categories" :key="category.key" class="flex items-center gap-2">
     <Checkbox v-model="selectedCategories" :inputId="category.key" name="category" :value="category.name" />
     <label :for="category.key">{{ category.name }}</label>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col gap-4">
@@ -44,7 +55,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col gap-4">
@@ -68,10 +79,7 @@ const categories = ref([
 const selectedCategories = ref(['Marketing']);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

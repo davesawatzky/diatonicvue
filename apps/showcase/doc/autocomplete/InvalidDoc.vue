@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: '',
-      value2: '',
-      items: [],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref('')
+const value2 = ref('')
+const items = ref([])
+const code = ref({
+  basic: `
 <AutoComplete v-model="value1" :suggestions="items" @complete="search" :invalid="!value1" placeholder="Code" />
 <AutoComplete v-model="value2" :suggestions="items" @complete="search" :invalid="!value2" variant="filled" placeholder="Code" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <AutoComplete v-model="value1" :suggestions="items" @complete="search" :invalid="!value1" placeholder="Code" />
@@ -35,7 +34,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <AutoComplete v-model="value1" :suggestions="items" @complete="search" :invalid="!value1" placeholder="Code" />
@@ -55,16 +54,12 @@ const search = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    search(event) {
-      this.items = [
-        ...Array(10).keys(),
-      ].map(item => `${event.query}-${item}`)
-    },
-  },
+})
+
+function search(event) {
+  items.value = [
+    ...Array(10).keys(),
+  ].map(item => `${event.query}-${item}`)
 }
 </script>
 

@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/autocomplete/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/autocomplete/BasicDoc.vue'
 import ClearIconDoc from '@/doc/autocomplete/ClearIconDoc.vue'
@@ -21,111 +22,105 @@ import TemplateDoc from '@/doc/autocomplete/TemplateDoc.vue'
 import ThemingDoc from '@/doc/autocomplete/theming/index.vue'
 import VirtualScrollDoc from '@/doc/autocomplete/VirtualScrollDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'dropdown',
-          label: 'Dropdown',
-          component: DropdownDoc,
-        },
-        {
-          id: 'objects',
-          label: 'Objects',
-          component: ObjectsDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          component: GroupDoc,
-        },
-        {
-          id: 'forceselection',
-          label: 'Force Selection',
-          component: ForceSelectionDoc,
-        },
-        {
-          id: 'virtualscroll',
-          label: 'Virtual Scroll',
-          component: VirtualScrollDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'floatlabel',
-          label: 'Float Label',
-          component: FloatLabelDoc,
-        },
-        {
-          id: 'iftalabel',
-          label: 'Ifta Label',
-          component: IftaLabelDoc,
-        },
-        {
-          id: 'clearicon',
-          label: 'Clear Icon',
-          component: ClearIconDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'fluid',
-          label: 'Fluid',
-          component: FluidDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'dropdown',
+    label: 'Dropdown',
+    component: DropdownDoc,
+  },
+  {
+    id: 'objects',
+    label: 'Objects',
+    component: ObjectsDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'group',
+    label: 'Group',
+    component: GroupDoc,
+  },
+  {
+    id: 'forceselection',
+    label: 'Force Selection',
+    component: ForceSelectionDoc,
+  },
+  {
+    id: 'virtualscroll',
+    label: 'Virtual Scroll',
+    component: VirtualScrollDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'floatlabel',
+    label: 'Float Label',
+    component: FloatLabelDoc,
+  },
+  {
+    id: 'iftalabel',
+    label: 'Ifta Label',
+    component: IftaLabelDoc,
+  },
+  {
+    id: 'clearicon',
+    label: 'Clear Icon',
+    component: ClearIconDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'fluid',
+    label: 'Fluid',
+    component: FluidDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

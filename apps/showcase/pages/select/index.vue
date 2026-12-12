@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/select/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/select/BasicDoc.vue'
 import CheckmarkDoc from '@/doc/select/CheckmarkDoc.vue'
@@ -22,116 +23,110 @@ import TemplateDoc from '@/doc/select/TemplateDoc.vue'
 import ThemingDoc from '@/doc/select/theming/index.vue'
 import VirtualScrollDoc from '@/doc/select/VirtualScrollDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'checkmark',
-          label: 'Checkmark',
-          component: CheckmarkDoc,
-        },
-        {
-          id: 'editable',
-          label: 'Editable',
-          component: EditableDoc,
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          component: GroupDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'filter',
-          label: 'Filter',
-          component: FilterDoc,
-        },
-        {
-          id: 'loadingstate',
-          label: 'Loading State',
-          component: LoadingStateDoc,
-        },
-        {
-          id: 'virtualscroll',
-          label: 'Virtual Scroll',
-          component: VirtualScrollDoc,
-        },
-        {
-          id: 'lazyvirtualscroll',
-          label: 'Lazy Virtual Scroll',
-          component: LazyVirtualScrollDoc,
-        },
-        {
-          id: 'floatlabel',
-          label: 'Float Label',
-          component: FloatLabelDoc,
-        },
-        {
-          id: 'iftalabel',
-          label: 'Ifta Label',
-          component: IftaLabelDoc,
-        },
-        {
-          id: 'clearicon',
-          label: 'Clear Icon',
-          component: ClearIconDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'fluid',
-          label: 'Fluid',
-          component: FluidDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'checkmark',
+    label: 'Checkmark',
+    component: CheckmarkDoc,
+  },
+  {
+    id: 'editable',
+    label: 'Editable',
+    component: EditableDoc,
+  },
+  {
+    id: 'group',
+    label: 'Group',
+    component: GroupDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'filter',
+    label: 'Filter',
+    component: FilterDoc,
+  },
+  {
+    id: 'loadingstate',
+    label: 'Loading State',
+    component: LoadingStateDoc,
+  },
+  {
+    id: 'virtualscroll',
+    label: 'Virtual Scroll',
+    component: VirtualScrollDoc,
+  },
+  {
+    id: 'lazyvirtualscroll',
+    label: 'Lazy Virtual Scroll',
+    component: LazyVirtualScrollDoc,
+  },
+  {
+    id: 'floatlabel',
+    label: 'Float Label',
+    component: FloatLabelDoc,
+  },
+  {
+    id: 'iftalabel',
+    label: 'Ifta Label',
+    component: IftaLabelDoc,
+  },
+  {
+    id: 'clearicon',
+    label: 'Clear Icon',
+    component: ClearIconDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'fluid',
+    label: 'Fluid',
+    component: FluidDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

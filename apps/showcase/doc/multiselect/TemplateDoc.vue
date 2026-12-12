@@ -1,22 +1,51 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedCountries: null,
-      countries: [
-        { name: 'Australia', code: 'AU' },
-        { name: 'Brazil', code: 'BR' },
-        { name: 'China', code: 'CN' },
-        { name: 'Egypt', code: 'EG' },
-        { name: 'France', code: 'FR' },
-        { name: 'Germany', code: 'DE' },
-        { name: 'India', code: 'IN' },
-        { name: 'Japan', code: 'JP' },
-        { name: 'Spain', code: 'ES' },
-        { name: 'United States', code: 'US' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedCountries = ref(null)
+const countries = ref([
+  {
+    name: 'Australia',
+    code: 'AU',
+  },
+  {
+    name: 'Brazil',
+    code: 'BR',
+  },
+  {
+    name: 'China',
+    code: 'CN',
+  },
+  {
+    name: 'Egypt',
+    code: 'EG',
+  },
+  {
+    name: 'France',
+    code: 'FR',
+  },
+  {
+    name: 'Germany',
+    code: 'DE',
+  },
+  {
+    name: 'India',
+    code: 'IN',
+  },
+  {
+    name: 'Japan',
+    code: 'JP',
+  },
+  {
+    name: 'Spain',
+    code: 'ES',
+  },
+  {
+    name: 'United States',
+    code: 'US',
+  },
+])
+const code = ref({
+  basic: `
 <MultiSelect v-model="selectedCountries" :options="countries" optionLabel="name" filter placeholder="Select Countries" display="chip" class="w-full md:w-80">
     <template #option="slotProps">
         <div class="flex items-center">
@@ -41,7 +70,7 @@ export default {
     </template>
 </MultiSelect>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect v-model="selectedCountries" :options="countries" optionLabel="name" filter placeholder="Select Countries" display="chip" class="w-full md:w-80">
@@ -92,7 +121,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect v-model="selectedCountries" :options="countries" optionLabel="name" filter placeholder="Select Countries" display="chip" class="w-full md:w-80">
@@ -139,10 +168,7 @@ const countries = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

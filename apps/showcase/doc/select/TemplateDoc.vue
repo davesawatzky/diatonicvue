@@ -1,22 +1,51 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedCountry: null,
-      countries: [
-        { name: 'Australia', code: 'AU' },
-        { name: 'Brazil', code: 'BR' },
-        { name: 'China', code: 'CN' },
-        { name: 'Egypt', code: 'EG' },
-        { name: 'France', code: 'FR' },
-        { name: 'Germany', code: 'DE' },
-        { name: 'India', code: 'IN' },
-        { name: 'Japan', code: 'JP' },
-        { name: 'Spain', code: 'ES' },
-        { name: 'United States', code: 'US' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedCountry = ref(null)
+const countries = ref([
+  {
+    name: 'Australia',
+    code: 'AU',
+  },
+  {
+    name: 'Brazil',
+    code: 'BR',
+  },
+  {
+    name: 'China',
+    code: 'CN',
+  },
+  {
+    name: 'Egypt',
+    code: 'EG',
+  },
+  {
+    name: 'France',
+    code: 'FR',
+  },
+  {
+    name: 'Germany',
+    code: 'DE',
+  },
+  {
+    name: 'India',
+    code: 'IN',
+  },
+  {
+    name: 'Japan',
+    code: 'JP',
+  },
+  {
+    name: 'Spain',
+    code: 'ES',
+  },
+  {
+    name: 'United States',
+    code: 'US',
+  },
+])
+const code = ref({
+  basic: `
 <Select v-model="selectedCountry" :options="countries" optionLabel="name" placeholder="Select a Country" class="w-full md:w-56">
     <template #value="slotProps">
         <div v-if="slotProps.value" class="flex items-center">
@@ -46,7 +75,7 @@ export default {
     </template>
 </Select>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Select v-model="selectedCountry" :options="countries" optionLabel="name" placeholder="Select a Country" class="w-full md:w-56">
@@ -102,7 +131,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Select v-model="selectedCountry" :options="countries" optionLabel="name" placeholder="Select a Country" class="w-full md:w-56">
@@ -154,10 +183,7 @@ const countries = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

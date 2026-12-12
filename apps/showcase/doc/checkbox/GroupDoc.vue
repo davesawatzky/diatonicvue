@@ -1,11 +1,10 @@
-<script>
-export default {
-  data() {
-    return {
-      pizza: null,
-      ingredients: [],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const pizza = ref(null)
+const ingredients = ref([])
+const code = ref({
+  basic: `
 <div class="card flex flex-wrap justify-center gap-4">
     <div class="flex items-center gap-2">
         <Checkbox v-model="pizza" inputId="ingredient1" name="pizza" value="Cheese" />
@@ -25,7 +24,7 @@ export default {
     </div>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <div class="flex items-center gap-2">
@@ -57,7 +56,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <div class="flex items-center gap-2">
@@ -85,9 +84,9 @@ import { ref } from "vue";
 const pizza = ref();
 <\/script>
 `,
-      },
-      groupCode: {
-        basic: `
+})
+const groupCode = ref({
+  basic: `
 <CheckboxGroup v-model="ingredients" class="flex flex-wrap gap-4">
     <div class="flex items-center gap-2">
         <Checkbox inputId="ingredient5" value="Cheese" />
@@ -107,7 +106,7 @@ const pizza = ref();
     </div>
 </CheckboxGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <CheckboxGroup v-model="ingredients" class="flex flex-wrap gap-4">
@@ -141,7 +140,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <CheckboxGroup v-model="ingredients" class="flex flex-wrap gap-4">
@@ -171,10 +170,7 @@ import { ref } from "vue";
 const ingredients = ref([]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

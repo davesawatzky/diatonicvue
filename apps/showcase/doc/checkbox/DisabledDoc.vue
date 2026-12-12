@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      checked1: false,
-      checked2: true,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const checked1 = ref(false)
+const checked2 = ref(true)
+const code = ref({
+  basic: `
 <Checkbox v-model="checked1" binary disabled />
 <Checkbox v-model="checked2" binary disabled />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center gap-2">
         <Checkbox v-model="checked1" binary disabled />
@@ -28,7 +27,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center gap-2">
         <Checkbox v-model="checked1" binary disabled />
@@ -43,10 +42,7 @@ const checked1 = ref(false);
 const checked2 = ref(true);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

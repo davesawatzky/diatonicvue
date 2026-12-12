@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      size: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const size = ref(null)
+const code = ref({
+  basic: `
 <div class="card flex flex-wrap justify-center gap-4">
     <div class="flex items-center gap-2">
         <Checkbox v-model="size" inputId="size_small" name="size" value="Small" size="small" />
@@ -20,7 +19,7 @@ export default {
     </div>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <div class="flex items-center gap-2">
@@ -48,7 +47,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <div class="flex items-center gap-2">
@@ -72,10 +71,7 @@ import { ref } from "vue";
 const size = ref();
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

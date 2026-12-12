@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      value1: '',
-      value2: '',
-      value3: '',
-      items: [],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value1 = ref('')
+const value2 = ref('')
+const value3 = ref('')
+const items = ref([])
+const code = ref({
+  basic: `
 <FloatLabel>
     <AutoComplete v-model="value1" inputId="over_label" :suggestions="items" @complete="search" />
     <label for="over_label">Over Label</label>
@@ -23,7 +22,7 @@ export default {
     <label for="on_label">On Label</label>
 </FloatLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
@@ -61,7 +60,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
@@ -94,16 +93,12 @@ const search = (event) => {
 }
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    search(event) {
-      this.items = [
-        ...Array(10).keys(),
-      ].map(item => `${event.query}-${item}`)
-    },
-  },
+})
+
+function search(event) {
+  items.value = [
+    ...Array(10).keys(),
+  ].map(item => `${event.query}-${item}`)
 }
 </script>
 

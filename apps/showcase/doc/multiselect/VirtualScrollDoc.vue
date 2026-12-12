@@ -1,16 +1,20 @@
-<script>
-export default {
-  data() {
-    return {
-      selectedItems: null,
-      selectAll: false,
-      items: Array.from({ length: 100000 }, (_, i) => ({ label: `Item #${i}`, value: i })),
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const selectedItems = ref(null)
+const selectAll = ref(false)
+const items = ref(Array.from({
+  length: 100000,
+}, (_, i) => ({
+  label: `Item #${i}`,
+  value: i,
+})))
+const code = ref({
+  basic: `
 <MultiSelect v-model="selectedItems" :options="items" :maxSelectedLabels="3" :selectAll="selectAll" optionLabel="label" optionValue="value"
     @selectall-change="onSelectAllChange($event)" @change="onChange($event)" :virtualScrollerOptions="{ itemSize: 44 }" filter placeholder="Select Item" class="w-full md:w-80" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect v-model="selectedItems" :options="items" :maxSelectedLabels="3" :selectAll="selectAll" optionLabel="label" optionValue="value"
@@ -39,7 +43,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <MultiSelect v-model="selectedItems" :options="items" :maxSelectedLabels="3" :selectAll="selectAll" optionLabel="label" optionValue="value"
@@ -65,20 +69,16 @@ const onChange = (event) => {
 
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    onSelectAllChange(event) {
-      this.selectedItems = event.checked
-        ? this.items.map(item => item.value)
-        : []
-      this.selectAll = event.checked
-    },
-    onChange(event) {
-      this.selectAll = event.value.length === this.items.length
-    },
-  },
+})
+
+function onSelectAllChange(event) {
+  selectedItems.value = event.checked
+    ? items.value.map(item => item.value)
+    : []
+  selectAll.value = event.checked
+}
+function onChange(event) {
+  selectAll.value = event.value.length === items.value.length
 }
 </script>
 

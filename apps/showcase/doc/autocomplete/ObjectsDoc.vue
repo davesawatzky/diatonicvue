@@ -1,17 +1,15 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { CountryService } from '@/service/CountryService'
 
-export default {
-  data() {
-    return {
-      countries: null,
-      selectedCountry: null,
-      filteredCountries: null,
-      code: {
-        basic: `
+const countries = ref(null)
+const selectedCountry = ref(null)
+const filteredCountries = ref(null)
+const code = ref({
+  basic: `
 <AutoComplete v-model="selectedCountry" optionLabel="name" :suggestions="filteredCountries" @complete="search" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete v-model="selectedCountry" optionLabel="name" :suggestions="filteredCountries" @complete="search" />
@@ -48,7 +46,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <AutoComplete v-model="selectedCountry" optionLabel="name" :suggestions="filteredCountries" @complete="search" />
@@ -81,27 +79,24 @@ const search = (event) => {
 }
 <\/script>
 `,
-      },
+})
+
+function search(event) {
+  setTimeout(() => {
+    if (!event.query.trim().length) {
+      filteredCountries.value = [...countries.value]
     }
-  },
-  mounted() {
-    CountryService.getCountries().then(data => (this.countries = data))
-  },
-  methods: {
-    search(event) {
-      setTimeout(() => {
-        if (!event.query.trim().length) {
-          this.filteredCountries = [...this.countries]
-        }
-        else {
-          this.filteredCountries = this.countries.filter((country) => {
-            return country.name.toLowerCase().startsWith(event.query.toLowerCase())
-          })
-        }
-      }, 250)
-    },
-  },
+    else {
+      filteredCountries.value = countries.value.filter((country) => {
+        return country.name.toLowerCase().startsWith(event.query.toLowerCase())
+      })
+    }
+  }, 250)
 }
+
+onMounted(() => {
+  CountryService.getCountries().then(data => countries.value = data)
+})
 </script>
 
 <template>

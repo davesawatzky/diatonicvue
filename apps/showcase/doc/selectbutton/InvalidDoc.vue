@@ -1,14 +1,13 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      options: ['One-Way', 'Return'],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const options = ref(['One-Way', 'Return'])
+const code = ref({
+  basic: `
 <SelectButton v-model="value" :options="options" aria-labelledby="basic" allowEmpty :invalid="value === null"  />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <SelectButton v-model="value" :options="options" aria-labelledby="basic" allowEmpty :invalid="value === null"  />
@@ -26,7 +25,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <SelectButton v-model="value" :options="options" aria-labelledby="basic" allowEmpty :invalid="value === null"  />
@@ -40,10 +39,7 @@ const value = ref(null);
 const options = ref(['One-Way', 'Return']);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

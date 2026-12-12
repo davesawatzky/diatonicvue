@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <MultiSelect disabled placeholder="Select Cities" class="w-full md:w-80" />
 `,
-        options: `
+  options: `
 <template>
     <div class="flex justify-center">
         <MultiSelect disabled placeholder="Select Cities" class="w-full md:w-80" />
@@ -17,7 +16,7 @@ export default {
 
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="flex justify-center">
         <MultiSelect disabled placeholder="Select Cities" class="w-full md:w-80" />
@@ -28,10 +27,7 @@ export default {
 
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

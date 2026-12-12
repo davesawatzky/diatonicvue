@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/listbox/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/listbox/BasicDoc.vue'
 import CheckmarkDoc from '@/doc/listbox/CheckmarkDoc.vue'
@@ -14,76 +15,70 @@ import TemplateDoc from '@/doc/listbox/TemplateDoc.vue'
 import ThemingDoc from '@/doc/listbox/theming/index.vue'
 import VirtualScrollDoc from '@/doc/listbox/VirtualScrollDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'checkmark',
-          label: 'Checkmark',
-          component: CheckmarkDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'group',
-          label: 'Group',
-          component: GroupDoc,
-        },
-        {
-          id: 'filter',
-          label: 'Filter',
-          component: FilterDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'virtualscroll',
-          label: 'Virtual Scroll',
-          component: VirtualScrollDoc,
-        },
-        {
-          id: 'invalid',
-          label: 'Invalid',
-          component: InvalidDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'checkmark',
+    label: 'Checkmark',
+    component: CheckmarkDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'group',
+    label: 'Group',
+    component: GroupDoc,
+  },
+  {
+    id: 'filter',
+    label: 'Filter',
+    component: FilterDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'virtualscroll',
+    label: 'Virtual Scroll',
+    component: VirtualScrollDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

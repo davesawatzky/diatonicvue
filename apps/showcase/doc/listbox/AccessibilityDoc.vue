@@ -1,18 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <span id="lb"></span>Options</span>
 <Listbox aria-labelledby="lb" />
 
 <Listbox aria-label="City" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

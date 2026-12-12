@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      ingredient: '',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const ingredient = ref('')
+const code = ref({
+  basic: `
 <div class="flex flex-wrap gap-4">
     <div class="flex items-center gap-2">
         <RadioButton v-model="ingredient" inputId="ingredient1" name="pizza" value="Cheese" />
@@ -24,7 +23,7 @@ export default {
     </div>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-wrap gap-4">
@@ -58,7 +57,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-wrap gap-4">
@@ -88,10 +87,7 @@ import { ref } from 'vue';
 const ingredient = ref('');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
