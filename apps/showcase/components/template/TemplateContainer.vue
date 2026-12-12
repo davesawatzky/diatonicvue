@@ -1,20 +1,22 @@
-<script>
-export default {
-  props: {
-    templateData: {
-      type: Object,
-      required: true,
-    },
+<script setup lang="ts">
+import { computed } from 'vue'
+
+const props = defineProps({
+  templateData: {
+    type: Object,
+    required: true,
   },
-  computed: {
-    components() {
-      return this.templateData?.components?.map(({ name, ...rest }) => ({
-        ...rest,
-        name,
-      }))
-    },
-  },
-}
+})
+
+const components = computed(() => {
+  return props.templateData?.components?.map(({
+    name,
+    ...rest
+  }) => ({
+    ...rest,
+    name,
+  }))
+})
 </script>
 
 <template>

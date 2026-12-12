@@ -1,13 +1,8 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import pkg from '@/package.json'
 
-export default {
-  data() {
-    return {
-      version: pkg.version,
-    }
-  },
-}
+const version = ref(pkg.version)
 </script>
 
 <template>

@@ -1,17 +1,16 @@
-<script>
-export default {
-  data() {
-    return {
-      items: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const items = ref(null)
+const code = ref({
+  basic: `
 <VirtualScroller :items="items" :itemSize="50" orientation="horizontal" class="border border-surface-200 dark:border-surface-700 rounded" style="width: 200px; height: 200px" :pt="{ content: 'flex flex-row' }">
     <template v-slot:item="{ item, options }">
         <div :class="['flex items-center p-2', { 'bg-surface-100 dark:bg-surface-700': options.odd }]" style="width: 50px; writing-mode: vertical-lr;">{{ item }}</div>
     </template>
 </VirtualScroller>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <VirtualScroller :items="items" :itemSize="50" orientation="horizontal" class="border border-surface-200 dark:border-surface-700 rounded" style="width: 200px; height: 200px" :pt="{ content: 'flex flex-row' }">
@@ -35,7 +34,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <VirtualScroller :items="items" :itemSize="50" orientation="horizontal" class="border border-surface-200 dark:border-surface-700 rounded" style="width: 200px; height: 200px" :pt="{ content: 'flex flex-row' }">
@@ -52,13 +51,13 @@ import { ref } from 'vue';
 const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`));
 <\/script>
 `,
-      },
-    }
-  },
-  mounted() {
-    this.items = Array.from({ length: 100000 }).map((_, i) => `Item #${i}`)
-  },
-}
+})
+
+onMounted(() => {
+  items.value = Array.from({
+    length: 100000,
+  }).map((_, i) => `Item #${i}`)
+})
 </script>
 
 <template>

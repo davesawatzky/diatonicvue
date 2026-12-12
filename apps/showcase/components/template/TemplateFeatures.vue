@@ -1,16 +1,14 @@
-<script>
-export default {
-  props: {
-    featuresData: {
-      type: null,
-      default: null,
-    },
-    displayType: {
-      type: null,
-      default: null,
-    },
+<script setup lang="ts">
+defineProps({
+  featuresData: {
+    type: null,
+    default: null,
   },
-}
+  displayType: {
+    type: null,
+    default: null,
+  },
+})
 </script>
 
 <template>

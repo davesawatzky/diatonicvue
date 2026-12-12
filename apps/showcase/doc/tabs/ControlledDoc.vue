@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      value: '0',
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref('0')
+const code = ref({
+  basic: `
 <div class="flex mb-2 gap-2 justify-end">
     <Button @click="value = '0'" rounded label="1" class="w-8 h-8 p-0" :outlined="value !== '0'" />
     <Button @click="value = '1'" rounded label="2" class="w-8 h-8 p-0" :outlined="value !== '1'" />
@@ -39,7 +38,7 @@ export default {
     </TabPanels>
 </Tabs>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex mb-2 gap-2 justify-end">
@@ -88,7 +87,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex mb-2 gap-2 justify-end">
@@ -133,10 +132,7 @@ import { ref } from 'vue';
 const value = ref('0');
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

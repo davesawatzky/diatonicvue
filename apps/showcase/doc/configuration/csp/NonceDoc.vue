@@ -1,19 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 app.use(PrimeVue, {
     csp: {
         nonce: '...'
     }
 });
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

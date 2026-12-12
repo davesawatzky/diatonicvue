@@ -1,39 +1,38 @@
-<script>
-export default {
-  data() {
-    return {
-      value: [
-        {
-          label: 'Apps',
-          color1: '#34d399',
-          color2: '#fbbf24',
-          value: 25,
-          icon: 'pi pi-table',
-        },
-        {
-          label: 'Messages',
-          color1: '#fbbf24',
-          color2: '#60a5fa',
-          value: 15,
-          icon: 'pi pi-inbox',
-        },
-        {
-          label: 'Media',
-          color1: '#60a5fa',
-          color2: '#c084fc',
-          value: 20,
-          icon: 'pi pi-image',
-        },
-        {
-          label: 'System',
-          color1: '#c084fc',
-          color2: '#c084fc',
-          value: 10,
-          icon: 'pi pi-cog',
-        },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref([
+  {
+    label: 'Apps',
+    color1: '#34d399',
+    color2: '#fbbf24',
+    value: 25,
+    icon: 'pi pi-table',
+  },
+  {
+    label: 'Messages',
+    color1: '#fbbf24',
+    color2: '#60a5fa',
+    value: 15,
+    icon: 'pi pi-inbox',
+  },
+  {
+    label: 'Media',
+    color1: '#60a5fa',
+    color2: '#c084fc',
+    value: 20,
+    icon: 'pi pi-image',
+  },
+  {
+    label: 'System',
+    color1: '#c084fc',
+    color2: '#c084fc',
+    value: 10,
+    icon: 'pi pi-cog',
+  },
+])
+const code = ref({
+  basic: `
 <MeterGroup :value="value" labelPosition="start">
     <template #label="{ value }">
         <div class="flex flex-wrap gap-4">
@@ -72,7 +71,7 @@ export default {
     </template>
 </MeterGroup>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <MeterGroup :value="value" labelPosition="start">
@@ -130,7 +129,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <MeterGroup :value="value" labelPosition="start">
@@ -184,10 +183,7 @@ const value = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

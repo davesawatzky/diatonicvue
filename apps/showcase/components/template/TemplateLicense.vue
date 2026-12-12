@@ -1,12 +1,10 @@
-<script>
-export default {
-  props: {
-    license: {
-      type: null,
-      default: null,
-    },
+<script setup lang="ts">
+defineProps({
+  license: {
+    type: null,
+    default: null,
   },
-}
+})
 </script>
 
 <template>

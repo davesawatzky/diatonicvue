@@ -1,15 +1,30 @@
-<script>
-export default {
-  data() {
-    return {
-      items: [
-        { route: '/dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-        { route: '/transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-        { route: '/products', label: 'Products', icon: 'pi pi-list' },
-        { route: '/messages', label: 'Messages', icon: 'pi pi-inbox' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const items = ref([
+  {
+    route: '/dashboard',
+    label: 'Dashboard',
+    icon: 'pi pi-home',
+  },
+  {
+    route: '/transactions',
+    label: 'Transactions',
+    icon: 'pi pi-chart-line',
+  },
+  {
+    route: '/products',
+    label: 'Products',
+    icon: 'pi pi-list',
+  },
+  {
+    route: '/messages',
+    label: 'Messages',
+    icon: 'pi pi-inbox',
+  },
+])
+const code = ref({
+  basic: `
 <Tabs value="/dashboard">
     <TabList>
         <Tab v-for="tab in items" :key="tab.label" :value="tab.route">
@@ -23,7 +38,7 @@ export default {
     </TabList>
 </Tabs>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Tabs value="/dashboard">
@@ -56,7 +71,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Tabs value="/dashboard">
@@ -85,10 +100,7 @@ const items = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

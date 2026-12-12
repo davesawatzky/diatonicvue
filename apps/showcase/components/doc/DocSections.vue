@@ -1,7 +1,5 @@
-<script>
-export default {
-  props: ['docs'],
-}
+<script setup lang="ts">
+defineProps(['docs'])
 </script>
 
 <template>

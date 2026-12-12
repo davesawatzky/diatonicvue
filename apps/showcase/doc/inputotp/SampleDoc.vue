@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <div class="flex flex-col items-center">
     <div class="font-bold text-xl mb-2">Authenticate Your Account</div>
     <p class="text-surface-500 dark:text-surface-400 block mb-8">Please enter the code sent to your phone.</p>
@@ -22,7 +21,7 @@ export default {
     </div>
 </div>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col items-center">
@@ -92,7 +91,7 @@ export default {
 }
 <\/style>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col items-center">
@@ -158,10 +157,7 @@ const value = ref(null);
 }
 <\/style>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

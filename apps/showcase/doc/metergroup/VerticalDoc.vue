@@ -1,18 +1,33 @@
-<script>
-export default {
-  data() {
-    return {
-      value: [
-        { label: 'Apps', color: '#34d399', value: 24 },
-        { label: 'Messages', color: '#fbbf24', value: 16 },
-        { label: 'Media', color: '#60a5fa', value: 24 },
-        { label: 'System', color: '#c084fc', value: 12 },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref([
+  {
+    label: 'Apps',
+    color: '#34d399',
+    value: 24,
+  },
+  {
+    label: 'Messages',
+    color: '#fbbf24',
+    value: 16,
+  },
+  {
+    label: 'Media',
+    color: '#60a5fa',
+    value: 24,
+  },
+  {
+    label: 'System',
+    color: '#c084fc',
+    value: 12,
+  },
+])
+const code = ref({
+  basic: `
 <MeterGroup :value="value" orientation="vertical" labelOrientation="vertical" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center" style="height: 360px">
         <MeterGroup :value="value" orientation="vertical" labelOrientation="vertical" />
@@ -34,7 +49,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center" style="height: 360px">
         <MeterGroup :value="value" orientation="vertical" labelOrientation="vertical" />
@@ -52,10 +67,7 @@ const value = ref([
 ]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code1: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
 app.use(PrimeVue, {
     locale: {
         accept: 'Aceptar',
@@ -12,9 +11,9 @@ app.use(PrimeVue, {
     }
 });
 `,
-      },
-      code2: {
-        basic: `
+})
+const code2 = ref({
+  basic: `
 import { defineComponent, onMounted } from "vue";
 import { usePrimeVue } from "primevue/config";
 
@@ -32,10 +31,7 @@ export default defineComponent({
     }
 });
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

@@ -1,12 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      headers: ['Preset', 'Implementation', 'Types'],
-      presets: ['Aura', 'Lara', 'Nora', 'Material'],
-    }
-  },
-}
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const headers = ref(['Preset', 'Implementation', 'Types'])
+const presets = ref(['Aura', 'Lara', 'Nora', 'Material'])
 </script>
 
 <template>

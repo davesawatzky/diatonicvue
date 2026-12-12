@@ -1,22 +1,20 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      items: null,
-      docs: [
-        {
-          data: getPTOptions('VirtualScroller'),
-          key: 'VirtualScroller',
-        },
-      ],
-    }
+const items = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('VirtualScroller'),
+    key: 'VirtualScroller',
   },
-  mounted() {
-    this.items = Array.from({ length: 100000 }).map((_, i) => `Item #${i}`)
-  },
-}
+])
+
+onMounted(() => {
+  items.value = Array.from({
+    length: 100000,
+  }).map((_, i) => `Item #${i}`)
+})
 </script>
 
 <template>

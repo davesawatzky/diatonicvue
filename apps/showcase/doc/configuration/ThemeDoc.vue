@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 import PrimeVue from 'primevue/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -20,10 +19,7 @@ app.use(PrimeVue, {
     }
  });
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

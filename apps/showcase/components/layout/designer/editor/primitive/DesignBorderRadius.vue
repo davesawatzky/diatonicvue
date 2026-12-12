@@ -1,7 +1,3 @@
-<script>
-export default {}
-</script>
-
 <template>
   <Fieldset legend="Rounded" :toggleable="true">
     <section class="grid grid-cols-4 gap-x-2 gap-y-3">

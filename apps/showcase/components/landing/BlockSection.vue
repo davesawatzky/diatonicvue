@@ -1,14 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      setAnimation: false,
-    }
-  },
-  mounted() {
-    this.setAnimation = true
-  },
-}
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const setAnimation = ref(false)
+
+onMounted(() => {
+  setAnimation.value = true
+})
 </script>
 
 <template>

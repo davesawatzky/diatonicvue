@@ -1,15 +1,18 @@
-<script>
-export default {
-  data() {
-    return {
-      value: [
-        { label: 'Space used', value: 15, color: 'var(--p-primary-color)' },
-      ],
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref([
+  {
+    label: 'Space used',
+    value: 15,
+    color: 'var(--p-primary-color)',
+  },
+])
+const code = ref({
+  basic: `
 <MeterGroup :value="value" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <MeterGroup :value="value" />
@@ -26,7 +29,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <MeterGroup :value="value" />
@@ -39,10 +42,7 @@ import { ref } from "vue";
 const value = ref([{ label: 'Space used', value: 15, color: 'var(--p-primary-color)' }]);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

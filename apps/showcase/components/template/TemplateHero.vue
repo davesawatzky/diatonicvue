@@ -1,13 +1,10 @@
-<script>
-export default {
-  name: 'TemplateHero',
-  props: {
-    templateHeroData: {
-      type: null,
-      default: null,
-    },
+<script setup lang="ts">
+defineProps({
+  templateHeroData: {
+    type: null,
+    default: null,
   },
-}
+})
 </script>
 
 <template>

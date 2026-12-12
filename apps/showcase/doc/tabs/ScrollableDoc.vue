@@ -1,10 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      scrollableTabs: Array.from({ length: 50 }, (_, i) => ({ title: `Tab ${i + 1}`, content: `Tab ${i + 1} Content`, value: `${i}` })),
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const scrollableTabs = ref(Array.from({
+  length: 50,
+}, (_, i) => ({
+  title: `Tab ${i + 1}`,
+  content: `Tab ${i + 1} Content`,
+  value: `${i}`,
+})))
+const code = ref({
+  basic: `
 <Tabs value="0" scrollable>
     <TabList>
         <Tab v-for="tab in scrollableTabs" :key="tab.title" :value="tab.value">
@@ -18,7 +23,7 @@ export default {
     </TabPanels>
 </Tabs>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Tabs value="0" scrollable>
@@ -46,7 +51,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Tabs value="0" scrollable>
@@ -70,10 +75,7 @@ import { ref } from 'vue';
 const scrollableTabs = ref(Array.from({ length: 50 }, (_, i) => ({ title: \`Tab \${i + 1}\`, content: \`Tab \${i + 1} Content\`, value: \`\${i}\` })));
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
