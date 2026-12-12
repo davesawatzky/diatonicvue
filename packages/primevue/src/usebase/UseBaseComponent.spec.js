@@ -1,61 +1,42 @@
-import BaseComponent from '@primevue/core/basecomponent'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, provide, ref } from 'vue'
 
 /**
- * Parity spec: Options API `BaseComponent` backbone vs the
- * `useBaseComponent()` composable. Every test mounts both shapes side by
- * side with the same props and asserts the observable surface matches —
- * this is the contract the converted component families rely on.
+ * Pure-composable contract spec for the `useBaseComponent()` backbone — the
+ * Composition API equivalent of the retired Options API `BaseComponent`.
+ * (Replaces the former side-by-side parity spec; the legacy mounts are gone
+ * with the base, so every test now pins the composable contract directly.)
+ *
+ * Coverage: PT resolution (self object/function pt, global ⊕ self ⊕ datasets,
+ * ptOptions mergeSections/mergeProps), PT lifecycle hooks,
+ * `$params`/`$style`/`$id`/`isUnstyled`, style load/unload, the
+ * provide/inject chain, and the template-ref channel
+ * (`instance.exposed = hostInstance`).
  */
 
-// Legacy shape — extends BaseComponent exactly like the real families do.
-const LegacyComp = {
-  name: 'LegacyComp',
-  extends: BaseComponent,
-  render() {
-    return h('div', { class: this.ptm('root')?.class }, 'legacy')
-  },
-}
-
-// Composable shape — the conversion target for every family.
-function makeComposableComp() {
-  let base
-  const Comp = defineComponent({
-    name: 'ComposableComp',
-    props: { ...baseComponentProps },
-    setup(props) {
-      base = useBaseComponent(props)
-      return () => h('div', { class: base.ptm('root')?.class }, 'composable')
-    },
-  })
-
-  return {
-    Comp,
-    getBase: () => base,
-  }
-}
-
-describe('useBaseComponent() parity with BaseComponent', () => {
-  it('resolves object pt identically', () => {
+describe('useBaseComponent()', () => {
+  it('resolves the component own object pt section', () => {
     const pt = {
       root: { class: 'parity-root' },
     }
 
-    const legacy = mount(LegacyComp, {
-      props: { pt },
+    const Comp = defineComponent({
+      name: 'OwnPtComp',
+      props: { ...baseComponentProps },
+      setup(props) {
+        const base = useBaseComponent(props)
+        return () => h('div', { class: base.ptm('root')?.class }, 'own-pt')
+      },
     })
-    const { Comp } = makeComposableComp()
-    const comp = mount(Comp, {
+    const wrapper = mount(Comp, {
       props: { pt },
     })
 
-    expect(comp.find('div').classes()).toEqual(['parity-root'])
-    expect(legacy.find('div').classes()).toEqual(comp.find('div').classes())
+    expect(wrapper.find('div').classes()).toEqual(['parity-root'])
   })
 
-  it('resolves function pt identically and flows the instance into callbacks', () => {
+  it('resolves function pt and flows the host instance into callbacks', () => {
     const seen = []
     const pt = {
       root: (params) => {
@@ -66,59 +47,167 @@ describe('useBaseComponent() parity with BaseComponent', () => {
       },
     }
 
-    const legacy = mount(LegacyComp, {
-      props: { pt },
+    const Comp = defineComponent({
+      name: 'FnPtComp',
+      props: { ...baseComponentProps },
+      setup(props) {
+        const base = useBaseComponent(props)
+        return () => h('div', { class: base.ptm('root')?.class }, 'fn-pt')
+      },
     })
-    const { Comp } = makeComposableComp()
-    const comp = mount(Comp, {
+    const wrapper = mount(Comp, {
       props: { pt },
     })
 
-    expect(comp.find('div').classes()).toEqual(['fn-ok'])
-    expect(legacy.find('div').classes()).toEqual(comp.find('div').classes())
+    expect(wrapper.find('div').classes()).toEqual(['fn-ok'])
 
-    // Both callback receivers expose the same surface: $props, uid, ptm.
-    expect(seen).toHaveLength(2)
-    for (const instance of seen) {
-      expect(instance.$props).toBeTruthy()
-      expect(instance.uid).toBeTruthy()
-      expect(typeof instance.ptm).toBe('function')
-    }
+    // The callback receiver is the host facade: $props, uid, ptm.
+    expect(seen).toHaveLength(1)
+    const instance = seen[0]
+
+    expect(instance.$props).toBeTruthy()
+    expect(instance.uid).toBeTruthy()
+    expect(typeof instance.ptm).toBe('function')
   })
 
-  it('fires lifecycle hooks in the same order', () => {
-    // NB: hooks must not return a value — `_hook()` resolves them through
-    // `_getOptionValue()` (which invokes the function) and then calls the
-    // *return value* if truthy. Statement bodies return undefined, so the
-    // hook fires exactly once on both sides (legacy quirk, mirrored 1:1).
-    const makePt = calls => ({
+  it('resolves global + self + dataset sections (ptm)', () => {
+    let base
+    const Comp = defineComponent({
+      name: 'GlobalSelfComp',
+      props: { ...baseComponentProps },
+      setup(props) {
+        base = useBaseComponent(props)
+        return () => h('div')
+      },
+    })
+
+    mount(Comp, {
+      props: {
+        pt: {
+          root: { role: 'parity-self' },
+        },
+      },
+      global: {
+        config: {
+          globalProperties: {
+            $primevue: {
+              config: {
+                pt: {
+                  GlobalSelfComp: {
+                    root: { class: 'global-root' },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    })
+
+    const resolved = base.ptm('root')
+
+    // global (config pt) + self (component pt) — shallow spread, per key.
+    // NB: a plain key for the self layer — Vue's mergeProps normalizes
+    // string `style` values into objects on the way through.
+    expect(resolved.class).toBe('global-root')
+    expect(resolved.role).toBe('parity-self')
+    // datasets
+    expect(resolved['data-pc-section']).toBe('root')
+    expect(resolved['data-pc-name']).toBe('globalselfcomp')
+    expect(resolved[base.$attrSelector]).toBe('')
+  })
+
+  it('honors ptOptions mergeProps and the mergeSections fallback', () => {
+    const mountWithPtOptions = (ptOptions) => {
+      let base
+      const Comp = defineComponent({
+        name: 'OptComp',
+        props: { ...baseComponentProps },
+        setup(props) {
+          base = useBaseComponent(props)
+          return () => h('div')
+        },
+      })
+
+      mount(Comp, {
+        props: {
+          pt: {
+            root: { role: 'parity-self' },
+          },
+          ptOptions,
+        },
+        global: {
+          config: {
+            globalProperties: {
+              $primevue: {
+                config: {
+                  pt: {
+                    OptComp: {
+                      root: { class: 'global-root' },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      })
+
+      return base
+    }
+
+    // mergeSections:false does NOT drop the global layer while a self
+    // section exists — the `mergeSections || (!mergeSections && self)`
+    // clause (1:1 with the Options API backbone) only skips global when
+    // self is falsy.
+    const noMerge = mountWithPtOptions({ mergeSections: false })
+    const noMergeResult = noMerge.ptm('root')
+
+    expect(noMergeResult.class).toBe('global-root')
+    expect(noMergeResult.role).toBe('parity-self')
+
+    // mergeProps: the callback receives (global, self, datasets) and its
+    // return value becomes the resolved section.
+    const mergeFn = vi.fn(() => ({ merged: true }))
+    const withMergeProps = mountWithPtOptions({ mergeProps: mergeFn })
+    const merged = withMergeProps.ptm('root')
+
+    expect(merged).toEqual({ merged: true })
+    expect(mergeFn).toHaveBeenCalledTimes(1)
+    expect(mergeFn.mock.calls[0][0]).toEqual({ class: 'global-root' })
+    expect(mergeFn.mock.calls[0][1]).toEqual({ role: 'parity-self' })
+    expect(mergeFn.mock.calls[0][2]['data-pc-section']).toBe('root')
+  })
+
+  it('fires PT lifecycle hooks in order', () => {
+    const calls = []
+    const pt = {
       root: { class: 'hooked' },
       hooks: {
         onBeforeCreate: () => { calls.push('beforeCreate') },
         onCreated: () => { calls.push('created') },
         onMounted: () => { calls.push('mounted') },
       },
-    })
+    }
 
-    const legacyCalls = []
-    mount(LegacyComp, {
-      props: {
-        pt: makePt(legacyCalls),
+    const Comp = defineComponent({
+      name: 'HookComp',
+      props: { ...baseComponentProps },
+      setup(props) {
+        const base = useBaseComponent(props)
+        return () => h('div', { class: base.ptm('root')?.class }, 'hooked')
       },
     })
-    expect(legacyCalls).toEqual(['beforeCreate', 'created', 'mounted'])
-
-    const compCalls = []
-    const { Comp } = makeComposableComp()
     mount(Comp, {
-      props: {
-        pt: makePt(compCalls),
-      },
+      props: { pt },
     })
-    expect(compCalls).toEqual(['beforeCreate', 'created', 'mounted'])
+
+    // beforeCreate runs at the top of setup(), created after the immediate
+    // watchers, mounted after the DOM mount.
+    expect(calls).toEqual(['beforeCreate', 'created', 'mounted'])
   })
 
-  it('exposes $params and the host instance facade (composable contract)', () => {
+  it('exposes $params and the host instance facade', () => {
     let base
     const Comp = defineComponent({
       name: 'SurfaceComp',
@@ -143,6 +232,7 @@ describe('useBaseComponent() parity with BaseComponent', () => {
     expect(base.$params.value.instance).toBe(base.hostInstance)
 
     const host = base.hostInstance
+
     expect(host.$props.label).toBe('L')
     expect(host.doubled).toBe(6) // refs unwrap through the facade
     expect(host.name).toBe('surf')
@@ -150,28 +240,118 @@ describe('useBaseComponent() parity with BaseComponent', () => {
     expect(typeof host.$emit).toBe('function') // falls through to the component proxy
   })
 
-  describe('provide/inject parity', () => {
+  it('exposes $id, isUnstyled and $style (cx reads the style classes)', () => {
+    const mountSurface = (mountProps = {}, mountOptions = {}) => {
+      let base
+      const Comp = defineComponent({
+        name: 'StyleSurfaceComp',
+        props: { ...baseComponentProps },
+        setup(props) {
+          base = useBaseComponent(props, {
+            style: {
+              name: 'SurfaceStyle',
+              classes: { root: 'surface-root' },
+            },
+          })
+          return () => h('div')
+        },
+      })
+
+      mount(Comp, { props: mountProps, ...mountOptions })
+      return base
+    }
+
+    // $id: uid fallback; an attrs id wins (top-level `attrs` — VTU's
+    // `global.attrs` does not reach the component under test)
+    const plain = mountSurface()
+
+    expect(plain.$id.value).toBe(plain.uid)
+    expect(mountSurface({}, {
+      attrs: { id: 'custom-id' },
+    }).$id.value).toBe('custom-id')
+
+    // isUnstyled: prop > config > undefined
+    expect(plain.isUnstyled.value).toBeUndefined()
+    expect(mountSurface({ unstyled: true }).isUnstyled.value).toBe(true)
+    expect(mountSurface({}, {
+      global: {
+        config: {
+          globalProperties: {
+            $primevue: {
+              config: { unstyled: true },
+            },
+          },
+        },
+      },
+    }).isUnstyled.value).toBe(true)
+
+    // $style merges the style option; cx reads its classes (suppressed
+    // when unstyled)
+    expect(plain.$style.value.name).toBe('SurfaceStyle')
+    expect(plain.cx('root')).toBe('surface-root')
+    expect(mountSurface({ unstyled: true }).cx('root')).toBeUndefined()
+  })
+
+  it('loads core and scoped (dt) styles, unloading the scoped element on unmount', () => {
+    const mockRemove = vi.fn()
+    const styleOption = {
+      name: 'ParityLoadStyle',
+      loadCSS: vi.fn(),
+      load: vi.fn(() => ({
+        el: {
+          value: { remove: mockRemove },
+        },
+      })),
+      loadStyle: vi.fn(),
+      getPresetTheme: vi.fn(() => ({ css: '.parity-scoped{}' })),
+    }
+
+    const Comp = defineComponent({
+      name: 'LoadStyleComp',
+      props: { ...baseComponentProps },
+      setup(props) {
+        useBaseComponent(props, { style: styleOption })
+        return () => h('div')
+      },
+    })
+
+    // theme:'none' keeps the theme pipeline out of the way; the core-style
+    // load (immediate isUnstyled watcher) and the dt scoped-theme watcher
+    // still run.
+    const wrapper = mount(Comp, {
+      props: {
+        dt: {
+          preset: { a: 1 },
+        },
+      },
+      global: {
+        config: {
+          globalProperties: {
+            $primevue: {
+              config: { theme: 'none' },
+            },
+          },
+        },
+      },
+    })
+
+    expect(styleOption.loadCSS).toHaveBeenCalled()
+    expect(styleOption.getPresetTheme).toHaveBeenCalled()
+    expect(styleOption.load).toHaveBeenCalled()
+
+    // unmount: _removeThemeListeners + _unloadScopedThemeStyles
+    wrapper.unmount()
+
+    expect(mockRemove).toHaveBeenCalled()
+  })
+
+  describe('provide/inject chain', () => {
     const Child = {
-      name: 'ParityChild',
+      name: 'ChainChild',
       inject: ['$parentInstance'],
       render() {
         const p = this.$parentInstance
         return h('span', { class: `label-${p?.$props?.label ?? 'none'}-count-${p?.count ?? 'none'}` })
-      },
-    }
-
-    const LegacyParent = {
-      name: 'LegacyParent',
-      extends: BaseComponent,
-      props: { label: String },
-      data() {
-        return { count: 9 }
-      },
-      provide() {
-        return { $parentInstance: this }
-      },
-      render() {
-        return h(Child)
       },
     }
 
@@ -189,16 +369,12 @@ describe('useBaseComponent() parity with BaseComponent', () => {
       },
     })
 
-    it('child sees the same surface through $parentInstance', () => {
-      const legacy = mount(LegacyParent, {
-        props: { label: 'X' },
-      })
+    it('child reads the parent surface through the injected $parentInstance', () => {
       const comp = mount(ComposableParent, {
         props: { label: 'X' },
       })
 
       expect(comp.find('span').classes()).toEqual(['label-X-count-9'])
-      expect(legacy.find('span').classes()).toEqual(comp.find('span').classes())
     })
   })
 
@@ -215,13 +391,6 @@ describe('useBaseComponent() parity with BaseComponent', () => {
 
       return inner
     }
-
-    it('legacy Options API refs expose the full instance surface (anchor)', () => {
-      const inner = mountWithRef(LegacyComp)
-
-      expect(typeof inner.value.ptm).toBe('function')
-      expect(typeof inner.value.$emit).toBe('function')
-    })
 
     it('composable refs see props, exposed members, facade members and $ builtins', () => {
       let base
@@ -257,7 +426,7 @@ describe('useBaseComponent() parity with BaseComponent', () => {
       expect(vm.$el).toBeTruthy()
     })
 
-    it('narrows the surface: script-setup bindings and Options API internals stay off', () => {
+    it('narrows the ref surface: script-setup bindings and Options API internals stay off', () => {
       // <script setup> compiles its setup return with __isScriptSetup, which
       // Vue's public-instance traps deliberately exclude from the surface —
       // the facade inherits that rule through its `instance.proxy` fallback
@@ -285,7 +454,7 @@ describe('useBaseComponent() parity with BaseComponent', () => {
       expect(a.secret).toBeUndefined()
       expect('secret' in a).toBe(false)
 
-      // the Options API backbone leaked these through refs; the facade
+      // The Options API backbone leaked these through refs; the facade
       // deliberately narrows to the public subset
       const Comp = defineComponent({
         name: 'PrivateComp',
