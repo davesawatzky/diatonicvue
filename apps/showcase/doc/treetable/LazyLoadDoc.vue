@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      nodes: null,
-      rows: 10,
-      loading: false,
-      totalRecords: 0,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const nodes = ref(null)
+const rows = ref(10)
+const loading = ref(false)
+const totalRecords = ref(0)
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" :lazy="true" :paginator="true" :rows="rows" :loading="loading"
     @nodeExpand="onExpand" @page="onPage" :totalRecords="totalRecords" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander></Column>
@@ -15,7 +14,7 @@ export default {
     <Column field="type" header="Type"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" :lazy="true" :paginator="true" :rows="rows" :loading="loading"
@@ -116,7 +115,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div>
         <TreeTable :value="nodes" :lazy="true" :paginator="true" :rows="rows" :loading="loading"
@@ -212,86 +211,74 @@ const loadNodes = (first, rows) => {
 };
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      this.loading = true
+})
 
-      setTimeout(() => {
-        this.loading = false
-        this.nodes = this.loadNodes(0, this.rows)
-        this.totalRecords = 1000
-      }, 1000)
-    },
-
-    onExpand(node) {
-      if (!node.children) {
-        this.loading = true
-
-        setTimeout(() => {
-          const lazyNode = { ...node }
-
-          lazyNode.children = [
-            {
-              data: {
-                name: `${lazyNode.data.name} - 0`,
-                size: `${Math.floor(Math.random() * 1000) + 1}kb`,
-                type: 'File',
-              },
-            },
-            {
-              data: {
-                name: `${lazyNode.data.name} - 1`,
-                size: `${Math.floor(Math.random() * 1000) + 1}kb`,
-                type: 'File',
-              },
-            },
-          ]
-
-          const nodes = this.nodes.map((n) => {
-            if (n.key === node.key) {
-              n = lazyNode
-            }
-
-            return n
-          })
-
-          this.loading = false
-          this.nodes = nodes
-        }, 250)
+function loadDemoData() {
+  loading.value = true
+  setTimeout(() => {
+    loading.value = false
+    nodes.value = loadNodes(0, rows.value)
+    totalRecords.value = 1000
+  }, 1000)
+}
+function onExpand(node) {
+  if (!node.children) {
+    loading.value = true
+    setTimeout(() => {
+      const lazyNode = {
+        ...node,
       }
-    },
-    onPage(event) {
-      this.loading = true
-
-      // imitate delay of a backend call
-      setTimeout(() => {
-        this.loading = false
-        this.nodes = this.loadNodes(event.first, this.rows)
-      }, 1000)
-    },
-    loadNodes(first, rows) {
-      const nodes = []
-
-      for (let i = 0; i < rows; i++) {
-        const node = {
-          key: first + i,
+      lazyNode.children = [
+        {
           data: {
-            name: `Item ${first + i}`,
+            name: `${lazyNode.data.name} - 0`,
             size: `${Math.floor(Math.random() * 1000) + 1}kb`,
-            type: `Type ${first + i}`,
+            type: 'File',
           },
-          leaf: false,
+        },
+        {
+          data: {
+            name: `${lazyNode.data.name} - 1`,
+            size: `${Math.floor(Math.random() * 1000) + 1}kb`,
+            type: 'File',
+          },
+        },
+      ]
+      const mappedNodes = nodes.value.map((n) => {
+        if (n.key === node.key) {
+          n = lazyNode
         }
+        return n
+      })
+      loading.value = false
+      nodes.value = mappedNodes
+    }, 250)
+  }
+}
+function onPage(event) {
+  loading.value = true
 
-        nodes.push(node)
-      }
-
-      return nodes
-    },
-  },
+  // imitate delay of a backend call
+  setTimeout(() => {
+    loading.value = false
+    nodes.value = loadNodes(event.first, rows.value)
+  }, 1000)
+}
+function loadNodes(first, rows) {
+  const nodes = []
+  for (let i = 0; i < rows; i++) {
+    const node = {
+      key: first + i,
+      data: {
+        name: `Item ${first + i}`,
+        size: `${Math.floor(Math.random() * 1000) + 1}kb`,
+        type: `Type ${first + i}`,
+      },
+      leaf: false,
+    }
+    nodes.push(node)
+  }
+  return nodes
 }
 </script>
 

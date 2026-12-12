@@ -1,15 +1,15 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CarService } from '@/service/CarService'
 
-export default {
-  data() {
-    return {
-      cars: null,
-      virtualCars: Array.from({ length: 100000 }),
-      lazyLoading: false,
-      loadLazyTimeout: null,
-      code: {
-        basic: `
+const cars = ref(null)
+const virtualCars = ref(Array.from({
+  length: 100000,
+}))
+const lazyLoading = ref(false)
+const loadLazyTimeout = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="virtualCars" scrollable scrollHeight="400px" tableStyle="min-width: 50rem"
         :virtualScrollerOptions="{ lazy: true, onLazyLoad: loadCarsLazy, itemSize: 44, delay: 200, showLoader: true, loading: lazyLoading, numToleratedItems: 10 }">
     <Column field="id" header="Id" style="width: 20%; height: 44px">
@@ -49,7 +49,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="virtualCars" scrollable scrollHeight="400px" tableStyle="min-width: 50rem"
@@ -135,7 +135,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="virtualCars" scrollable scrollHeight="400px" tableStyle="min-width: 50rem"
@@ -216,7 +216,7 @@ const loadCarsLazy = (event) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1
     vin: tvACo,
@@ -224,42 +224,38 @@ const loadCarsLazy = (event) => {
     color: Black,
     year: 2002
 }`,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      this.cars = Array.from({ length: 100000 }).map((_, i) => CarService.generateCar(i + 1))
-    },
-    loadCarsLazy(event) {
-      !this.lazyLoading && (this.lazyLoading = true)
+})
 
-      if (this.loadLazyTimeout) {
-        clearTimeout(this.loadLazyTimeout)
-      }
+function loadDemoData() {
+  cars.value = Array.from({
+    length: 100000,
+  }).map((_, i) => CarService.generateCar(i + 1))
+}
+function loadCarsLazy(event) {
+  !lazyLoading.value && (lazyLoading.value = true)
+  if (loadLazyTimeout.value) {
+    clearTimeout(loadLazyTimeout.value)
+  }
 
-      // simulate remote connection with a timeout
-      this.loadLazyTimeout = setTimeout(
-        () => {
-          const _virtualCars = [...this.virtualCars]
-          const { first, last } = event
+  // simulate remote connection with a timeout
+  loadLazyTimeout.value = setTimeout(() => {
+    const _virtualCars = [...virtualCars.value]
+    const {
+      first,
+      last,
+    } = event
 
-          // load data of required page
-          const loadedCars = this.cars.slice(first, last)
+    // load data of required page
+    const loadedCars = cars.value.slice(first, last)
 
-          // populate page of virtual cars
-          Array.prototype.splice.apply(_virtualCars, [
-            ...[first, last - first],
-            ...loadedCars,
-          ])
-
-          this.virtualCars = _virtualCars
-          this.lazyLoading = false
-        },
-        Math.random() * 1000 + 250,
-      )
-    },
-  },
+    // populate page of virtual cars
+    Array.prototype.splice.apply(_virtualCars, [
+      ...[first, last - first],
+      ...loadedCars,
+    ])
+    virtualCars.value = _virtualCars
+    lazyLoading.value = false
+  }, Math.random() * 1000 + 250)
 }
 </script>
 

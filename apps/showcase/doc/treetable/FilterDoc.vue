@@ -1,18 +1,25 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      filters: {},
-      filterMode: { label: 'Lenient', value: 'lenient' },
-      filterOptions: [
-        { label: 'Lenient', value: 'lenient' },
-        { label: 'Strict', value: 'strict' },
-      ],
-      code: {
-        basic: `
+const nodes = ref(null)
+const filters = ref({})
+const filterMode = ref({
+  label: 'Lenient',
+  value: 'lenient',
+})
+const filterOptions = ref([
+  {
+    label: 'Lenient',
+    value: 'lenient',
+  },
+  {
+    label: 'Strict',
+    value: 'strict',
+  },
+])
+const code = ref({
+  basic: `
 <SelectButton v-model="filterMode" optionLabel="label" dataKey="label" :options="filterOptions" />
 <TreeTable :value="nodes" :filters="filters" :filterMode="filterMode.value">
     <template #header>
@@ -41,7 +48,7 @@ export default {
     </Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex justify-center mb-6">
@@ -97,7 +104,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex justify-center mb-6">
@@ -149,7 +156,7 @@ const filterOptions = ref([
 ]);
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -177,14 +184,10 @@ const filterOptions = ref([
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
 </script>
 

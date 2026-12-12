@@ -1,16 +1,15 @@
-<script>
-export default {
-  data() {
-    return {
-      value: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
 <IftaLabel>
     <DatePicker v-model="value" inputId="date" showIcon iconDisplay="input" variant="filled" />
     <label for="date">Date</label>
 </IftaLabel>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -30,7 +29,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <IftaLabel>
@@ -46,10 +45,7 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

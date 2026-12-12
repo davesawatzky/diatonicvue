@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      dates: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const dates = ref(null)
+const code = ref({
+  basic: `
 <DatePicker v-model="dates" selectionMode="range" :manualInput="false" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <DatePicker v-model="dates" selectionMode="range" :manualInput="false" />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <DatePicker v-model="dates" selectionMode="range" :manualInput="false" />
@@ -37,10 +36,7 @@ import { ref } from "vue";
 const dates = ref();
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

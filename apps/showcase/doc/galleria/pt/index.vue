@@ -1,27 +1,22 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import DocApiTable from '@/components/doc/DocApiTable.vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import PTViewer from './PTViewer.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'pt.viewer',
-          label: 'Viewer',
-          component: PTViewer,
-        },
-        {
-          id: 'pt.doc.galleria',
-          label: 'Galleria PT Options',
-          component: DocApiTable,
-          data: getPTOptions('Galleria'),
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'pt.viewer',
+    label: 'Viewer',
+    component: PTViewer,
   },
-}
+  {
+    id: 'pt.doc.galleria',
+    label: 'Galleria PT Options',
+    component: DocApiTable,
+    data: getPTOptions('Galleria'),
+  },
+])
 </script>
 
 <template>

@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      dateTypeModel: null,
-      stringTypeModel: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const dateTypeModel = ref(null)
+const stringTypeModel = ref(null)
+const code = ref({
+  basic: `
 <DatePicker v-model="dateTypeModel" />
 <DatePicker v-model="stringTypeModel" updateModelType="string" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap gap-4">
         <div class="flex-auto">
@@ -34,7 +33,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap gap-4">
         <div class="flex-auto">
@@ -55,10 +54,7 @@ const dateTypeModel = ref();
 const stringTypeModel = ref();
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

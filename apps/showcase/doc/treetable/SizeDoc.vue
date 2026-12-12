@@ -1,25 +1,35 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      size: { label: 'Normal', value: 'normal' },
-      sizeOptions: [
-        { label: 'Small', value: 'small' },
-        { label: 'Normal', value: 'normal' },
-        { label: 'Large', value: 'large' },
-      ],
-      code: {
-        basic: `
+const nodes = ref(null)
+const size = ref({
+  label: 'Normal',
+  value: 'normal',
+})
+const sizeOptions = ref([
+  {
+    label: 'Small',
+    value: 'small',
+  },
+  {
+    label: 'Normal',
+    value: 'normal',
+  },
+  {
+    label: 'Large',
+    value: 'large',
+  },
+])
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" :size="size.value" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander style="width: 34%"></Column>
     <Column field="size" header="Size" style="width: 33%"></Column>
     <Column field="type" header="Type" style="width: 33%"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" :size="size.value" tableStyle="min-width: 50rem">
@@ -51,7 +61,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" :size="size.value" tableStyle="min-width: 50rem">
@@ -79,7 +89,7 @@ const sizeOptions = ref([
 ]);
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -107,14 +117,10 @@ const sizeOptions = ref([
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
 </script>
 

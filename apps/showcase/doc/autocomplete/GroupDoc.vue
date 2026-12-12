@@ -231,11 +231,11 @@ const search = (event) => {
 
 function search(event) {
   const query = event.query
-  const filteredCities = []
+  const newFilteredCities = []
   for (const country of groupedCities.value) {
     const filteredItems = FilterService.filter(country.items, ['label'], query, FilterMatchMode.CONTAINS)
     if (filteredItems && filteredItems.length) {
-      filteredCities.push({
+      newFilteredCities.push({
         ...country,
         ...{
           items: filteredItems,
@@ -243,7 +243,7 @@ function search(event) {
       })
     }
   }
-  filteredCities.value = filteredCities
+  filteredCities.value = newFilteredCities
 }
 </script>
 

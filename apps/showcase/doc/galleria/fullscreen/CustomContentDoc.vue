@@ -1,28 +1,26 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      images: null,
-      activeIndex: 0,
-      responsiveOptions: [
-        {
-          breakpoint: '1024px',
-          numVisible: 5,
-        },
-        {
-          breakpoint: '768px',
-          numVisible: 3,
-        },
-        {
-          breakpoint: '560px',
-          numVisible: 1,
-        },
-      ],
-      displayCustom: false,
-      code: {
-        basic: `
+const images = ref(null)
+const activeIndex = ref(0)
+const responsiveOptions = ref([
+  {
+    breakpoint: '1024px',
+    numVisible: 5,
+  },
+  {
+    breakpoint: '768px',
+    numVisible: 3,
+  },
+  {
+    breakpoint: '560px',
+    numVisible: 1,
+  },
+])
+const displayCustom = ref(false)
+const code = ref({
+  basic: `
 <Galleria v-model:activeIndex="activeIndex" v-model:visible="displayCustom" :value="images" :responsiveOptions="responsiveOptions" :numVisible="7"
     containerStyle="max-width: 850px" :circular="true" :fullScreen="true" :showItemNavigators="true" :showThumbnails="false">
     <template #item="slotProps">
@@ -33,7 +31,7 @@ export default {
     </template>
 </Galleria>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex justify-center">
         <Galleria v-model:activeIndex="activeIndex" v-model:visible="displayCustom" :value="images" :responsiveOptions="responsiveOptions" :numVisible="7"
@@ -91,7 +89,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex justify-center">
         <Galleria v-model:activeIndex="activeIndex" v-model:visible="displayCustom" :value="images" :responsiveOptions="responsiveOptions" :numVisible="7"
@@ -144,7 +142,7 @@ const imageClick = (index) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 /* PhotoService */
 {
     itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
@@ -154,18 +152,14 @@ const imageClick = (index) => {
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      PhotoService.getImages().then(data => (this.images = data))
-    },
-    imageClick(index) {
-      this.activeIndex = index
-      this.displayCustom = true
-    },
-  },
+})
+
+function loadDemoData() {
+  PhotoService.getImages().then(data => images.value = data)
+}
+function imageClick(index) {
+  activeIndex.value = index
+  displayCustom.value = true
 }
 </script>
 

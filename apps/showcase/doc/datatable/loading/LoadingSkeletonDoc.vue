@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <Column field="code" header="Code">
         <template #body>
@@ -28,7 +27,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -69,7 +68,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -108,16 +107,14 @@ const products = ref();
 
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      this.products = Array.from({ length: 10 }).map((_, i) => ({
-        id: i.toString(),
-      }))
-    },
-  },
+})
+
+function loadDemoData() {
+  products.value = Array.from({
+    length: 10,
+  }).map((_, i) => ({
+    id: i.toString(),
+  }))
 }
 </script>
 

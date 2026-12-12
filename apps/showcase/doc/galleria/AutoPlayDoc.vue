@@ -1,22 +1,20 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      images: null,
-      responsiveOptions: [
-        {
-          breakpoint: '1300px',
-          numVisible: 4,
-        },
-        {
-          breakpoint: '575px',
-          numVisible: 1,
-        },
-      ],
-      code: {
-        basic: `
+const images = ref(null)
+const responsiveOptions = ref([
+  {
+    breakpoint: '1300px',
+    numVisible: 4,
+  },
+  {
+    breakpoint: '575px',
+    numVisible: 1,
+  },
+])
+const code = ref({
+  basic: `
 <Galleria :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px"
     :circular="true" :autoPlay="true" :transitionInterval="2000">
     <template #item="slotProps">
@@ -27,7 +25,7 @@ export default {
     </template>
 </Galleria>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Galleria :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px"
@@ -67,7 +65,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Galleria :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px"
@@ -103,7 +101,7 @@ const responsiveOptions = ref([
 ]);
 <\/script>
 `,
-        data: `
+  data: `
 /* PhotoService */
 {
     itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
@@ -113,14 +111,10 @@ const responsiveOptions = ref([
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      PhotoService.getImages().then(data => (this.images = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  PhotoService.getImages().then(data => images.value = data)
 }
 </script>
 

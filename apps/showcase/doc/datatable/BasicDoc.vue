@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <Column field="code" header="Code"></Column>
     <Column field="name" header="Name"></Column>
@@ -14,7 +12,7 @@ export default {
     <Column field="quantity" header="Quantity"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -41,7 +39,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -65,7 +63,7 @@ const products = ref();
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -80,14 +78,10 @@ const products = ref();
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
 }
 </script>
 

@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      code: {
-        basic: `
+const customers = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="customers" scrollable scrollHeight="400px">
     <Column field="id" header="Id" footer="Id" style="min-width: 100px"></Column>
     <Column field="name" header="Name" footer="Name" style="min-width: 200px"></Column>
@@ -23,7 +21,7 @@ export default {
     <Column field="representative.name" header="Representative" footer="Representative" style="min-width: 200px"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="customers" scrollable scrollHeight="400px">
@@ -66,7 +64,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="customers" scrollable scrollHeight="400px">
@@ -104,7 +102,7 @@ const formatCurrency = (value) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -125,19 +123,18 @@ const formatCurrency = (value) => {
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then((data) => {
-        this.customers = data
-      })
-    },
-    formatCurrency(value) {
-      return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-    },
-  },
+})
+
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then((data) => {
+    customers.value = data
+  })
+}
+function formatCurrency(value) {
+  return value.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  })
 }
 </script>
 

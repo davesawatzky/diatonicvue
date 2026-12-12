@@ -1,14 +1,12 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedKey: null,
-      metaKey: true,
-      code: {
-        basic: `
+const nodes = ref(null)
+const selectedKey = ref(null)
+const metaKey = ref(true)
+const code = ref({
+  basic: `
 <ToggleSwitch v-model="metaKey" inputId="input-metakey" />
 
 <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" :metaKeySelection="metaKey" tableStyle="min-width: 50rem">
@@ -17,7 +15,7 @@ export default {
     <Column field="type" header="Type" style="width: 33%"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="flex justify-center items-center mb-6 gap-2">
@@ -49,7 +47,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="flex justify-center items-center mb-6 gap-2">
@@ -77,7 +75,7 @@ const selectedKey = ref();
 const metaKey = ref(true);
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -105,14 +103,10 @@ const metaKey = ref(true);
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
 </script>
 

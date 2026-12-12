@@ -1,13 +1,12 @@
-<script>
-export default {
-  data() {
-    return {
-      date: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const date = ref(null)
+const code = ref({
+  basic: `
 <DatePicker v-model="date" fluid />
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DatePicker v-model="date" fluid />
@@ -24,7 +23,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DatePicker v-model="date" fluid />
@@ -41,10 +40,7 @@ export default {
 };
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

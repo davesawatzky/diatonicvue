@@ -1,23 +1,21 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      images: null,
-      activeIndex: 2,
-      responsiveOptions: [
-        {
-          breakpoint: '1300px',
-          numVisible: 4,
-        },
-        {
-          breakpoint: '575px',
-          numVisible: 1,
-        },
-      ],
-      code: {
-        basic: `
+const images = ref(null)
+const activeIndex = ref(2)
+const responsiveOptions = ref([
+  {
+    breakpoint: '1300px',
+    numVisible: 4,
+  },
+  {
+    breakpoint: '575px',
+    numVisible: 1,
+  },
+])
+const code = ref({
+  basic: `
 <div>
     <Button icon="pi pi-minus" @click="prev" />
     <Button icon="pi pi-plus" @click="next" severity="secondary" class="ml-2" />
@@ -32,7 +30,7 @@ export default {
     </template>
 </Galleria>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <div class="mb-4">
@@ -85,7 +83,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <div class="mb-4">
@@ -133,7 +131,7 @@ const prev = () => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 /* PhotoService */
 {
     itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
@@ -143,24 +141,20 @@ const prev = () => {
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      PhotoService.getImages().then(data => (this.images = data))
-    },
-    next() {
-      this.activeIndex = this.activeIndex === this.images.length - 1
-        ? this.images.length - 1
-        : this.activeIndex + 1
-    },
-    prev() {
-      this.activeIndex = this.activeIndex === 0
-        ? 0
-        : this.activeIndex - 1
-    },
-  },
+})
+
+function loadDemoData() {
+  PhotoService.getImages().then(data => images.value = data)
+}
+function next() {
+  activeIndex.value = activeIndex.value === images.value.length - 1
+    ? images.value.length - 1
+    : activeIndex.value + 1
+}
+function prev() {
+  activeIndex.value = activeIndex.value === 0
+    ? 0
+    : activeIndex.value - 1
 }
 </script>
 

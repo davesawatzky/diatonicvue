@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      nodes: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const nodes = ref(null)
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" :paginator="true" :rows="5" :rowsPerPageOptions="[5, 10, 25]" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander style="width: 34%"></Column>
     <Column field="size" header="Size" style="width: 33%"></Column>
@@ -21,7 +20,7 @@ export default {
     </template>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" :paginator="true" :rows="5" :rowsPerPageOptions="[5, 10, 25]" tableStyle="min-width: 50rem">
@@ -80,7 +79,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" :paginator="true" :rows="5" :rowsPerPageOptions="[5, 10, 25]" tableStyle="min-width: 50rem">
@@ -134,39 +133,32 @@ nodes.value = files;
 
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      const files = []
+})
 
-      for (let i = 0; i < 50; i++) {
-        const node = {
-          key: i,
+function loadDemoData() {
+  const files = []
+  for (let i = 0; i < 50; i++) {
+    const node = {
+      key: i,
+      data: {
+        name: `Item ${i}`,
+        size: `${Math.floor(Math.random() * 1000) + 1}kb`,
+        type: `Type ${i}`,
+      },
+      children: [
+        {
+          key: `${i} - 0`,
           data: {
-            name: `Item ${i}`,
+            name: `Item ${i} - 0`,
             size: `${Math.floor(Math.random() * 1000) + 1}kb`,
             type: `Type ${i}`,
           },
-          children: [
-            {
-              key: `${i} - 0`,
-              data: {
-                name: `Item ${i} - 0`,
-                size: `${Math.floor(Math.random() * 1000) + 1}kb`,
-                type: `Type ${i}`,
-              },
-            },
-          ],
-        }
-
-        files.push(node)
-      }
-
-      this.nodes = files
-    },
-  },
+        },
+      ],
+    }
+    files.push(node)
+  }
+  nodes.value = files
 }
 </script>
 

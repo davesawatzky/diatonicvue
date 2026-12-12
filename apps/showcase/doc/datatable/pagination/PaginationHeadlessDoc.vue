@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      code: {
-        basic: `
+const customers = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" style="width: 25%"></Column>
     <Column field="country.name" header="Country" style="width: 25%"></Column>
@@ -24,7 +22,7 @@ export default {
     </template>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem">
@@ -61,7 +59,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem">
@@ -95,7 +93,7 @@ const customers = ref();
 
 <\/script>
 `,
-        data: `
+  data: `
                 {
     id: 1000,
     name: 'James Butt',
@@ -116,14 +114,10 @@ const customers = ref();
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then(data => (this.customers = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then(data => customers.value = data)
 }
 </script>
 

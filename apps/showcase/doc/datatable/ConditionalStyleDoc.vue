@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" :rowClass="rowClass" :rowStyle="rowStyle" tableStyle="min-width: 50rem">
     <Column field="code" header="Code"></Column>
     <Column field="name" header="Name"></Column>
@@ -18,7 +16,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" :rowClass="rowClass" :rowStyle="rowStyle" tableStyle="min-width: 50rem">
@@ -64,7 +62,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" :rowClass="rowClass" :rowStyle="rowStyle" tableStyle="min-width: 50rem">
@@ -106,7 +104,7 @@ const stockSeverity = (data) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -120,31 +118,32 @@ const stockSeverity = (data) => {
     rating: 5
 },
 ...`,
-      },
+})
+
+function loadDemoData() {
+  ProductService.getProductsSmall().then(data => products.value = data)
+}
+function rowClass(data) {
+  return [
+    {
+      '!bg-primary !text-primary-contrast': data.category === 'Fitness',
+    },
+  ]
+}
+function rowStyle(data) {
+  if (data.quantity === 0) {
+    return {
+      fontWeight: 'bold',
+      fontStyle: 'italic',
     }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsSmall().then(data => (this.products = data))
-    },
-    rowClass(data) {
-      return [
-        { '!bg-primary !text-primary-contrast': data.category === 'Fitness' },
-      ]
-    },
-    rowStyle(data) {
-      if (data.quantity === 0) {
-        return { fontWeight: 'bold', fontStyle: 'italic' }
-      }
-    },
-    stockSeverity(data) {
-      if (data.quantity === 0)
-        return 'danger'
-      else if (data.quantity > 0 && data.quantity < 10)
-        return 'warn'
-      else return 'success'
-    },
-  },
+  }
+}
+function stockSeverity(data) {
+  if (data.quantity === 0)
+    return 'danger'
+  else if (data.quantity > 0 && data.quantity < 10)
+    return 'warn'
+  else return 'success'
 }
 </script>
 

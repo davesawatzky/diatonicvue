@@ -1,10 +1,9 @@
-<script>
-export default {
-  data() {
-    return {
-      nodes: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const nodes = ref(null)
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" style="width: 34%">
         <template #body>
@@ -23,7 +22,7 @@ export default {
     </Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -59,7 +58,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -93,16 +92,14 @@ const nodes = ref();
 
 <\/script>
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      this.nodes = Array.from({ length: 10 }).map((_, i) => ({
-        id: i.toString(),
-      }))
-    },
-  },
+})
+
+function loadDemoData() {
+  nodes.value = Array.from({
+    length: 10,
+  }).map((_, i) => ({
+    id: i.toString(),
+  }))
 }
 </script>
 

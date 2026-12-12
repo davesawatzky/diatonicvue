@@ -1,33 +1,29 @@
-<script>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      images: null,
-      responsiveOptions: [
-        {
-          breakpoint: '1300px',
-          numVisible: 4,
-        },
-        {
-          breakpoint: '575px',
-          numVisible: 1,
-        },
-      ],
-      docs: [
-        {
-          data: getPTOptions('Galleria'),
-          key: 'Galleria',
-        },
-      ],
-    }
+const images = ref(null)
+const responsiveOptions = ref([
+  {
+    breakpoint: '1300px',
+    numVisible: 4,
   },
-  mounted() {
-    PhotoService.getImages().then(data => (this.images = data))
+  {
+    breakpoint: '575px',
+    numVisible: 1,
   },
-}
+])
+const docs = ref([
+  {
+    data: getPTOptions('Galleria'),
+    key: 'Galleria',
+  },
+])
+
+onMounted(() => {
+  PhotoService.getImages().then(data => images.value = data)
+})
 </script>
 
 <template>

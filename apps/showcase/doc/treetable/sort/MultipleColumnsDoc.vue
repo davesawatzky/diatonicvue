@@ -1,19 +1,17 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      code: {
-        basic: `
+const nodes = ref(null)
+const code = ref({
+  basic: `
 <TreeTable :value="nodes" sortMode="multiple" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" sortable expander style="width: 34%"></Column>
     <Column field="size" header="Size" sortable style="width: 33%"></Column>
     <Column field="type" header="Type" sortable style="width: 33%"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" sortMode="multiple" tableStyle="min-width: 50rem">
@@ -39,7 +37,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable :value="nodes" sortMode="multiple" tableStyle="min-width: 50rem">
@@ -61,7 +59,7 @@ onMounted(() => {
 const nodes = ref();
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -89,14 +87,10 @@ const nodes = ref();
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
 </script>
 

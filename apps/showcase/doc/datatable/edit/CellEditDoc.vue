@@ -1,18 +1,28 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      columns: [
-        { field: 'code', header: 'Code' },
-        { field: 'name', header: 'Name' },
-        { field: 'quantity', header: 'Quantity' },
-        { field: 'price', header: 'Price' },
-      ],
-      code: {
-        basic: `
+const products = ref(null)
+const columns = ref([
+  {
+    field: 'code',
+    header: 'Code',
+  },
+  {
+    field: 'name',
+    header: 'Name',
+  },
+  {
+    field: 'quantity',
+    header: 'Quantity',
+  },
+  {
+    field: 'price',
+    header: 'Price',
+  },
+])
+const code = ref({
+  basic: `
 <DataTable :value="products" editMode="cell" @cell-edit-complete="onCellEditComplete"
     :pt="{
         table: { style: 'min-width: 50rem' },
@@ -38,7 +48,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" editMode="cell" @cell-edit-complete="onCellEditComplete"
@@ -124,7 +134,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" editMode="cell" @cell-edit-complete="onCellEditComplete"
@@ -206,7 +216,7 @@ const formatCurrency = (value) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -221,49 +231,46 @@ const formatCurrency = (value) => {
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    onCellEditComplete(event) {
-      const { data, newValue, field } = event
+})
 
-      switch (field) {
-        case 'quantity':
-        case 'price':
-          if (this.isPositiveInteger(newValue))
-            data[field] = newValue
-          else event.preventDefault()
-          break
-
-        default:
-          if (newValue.trim().length > 0)
-            data[field] = newValue
-          else event.preventDefault()
-          break
-      }
-    },
-    isPositiveInteger(val) {
-      let str = String(val)
-
-      str = str.trim()
-
-      if (!str) {
-        return false
-      }
-
-      str = str.replace(/^0+/, '') || '0'
-      const n = Math.floor(Number(str))
-
-      return n !== Infinity && String(n) === str && n >= 0
-    },
-    formatCurrency(value) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
-    },
-  },
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+function onCellEditComplete(event) {
+  const {
+    data,
+    newValue,
+    field,
+  } = event
+  switch (field) {
+    case 'quantity':
+    case 'price':
+      if (isPositiveInteger(newValue))
+        data[field] = newValue
+      else event.preventDefault()
+      break
+    default:
+      if (newValue.trim().length > 0)
+        data[field] = newValue
+      else event.preventDefault()
+      break
+  }
+}
+function isPositiveInteger(val) {
+  let str = String(val)
+  str = str.trim()
+  if (!str) {
+    return false
+  }
+  str = str.replace(/^0+/, '') || '0'
+  const n = Math.floor(Number(str))
+  return n !== Infinity && String(n) === str && n >= 0
+}
+function formatCurrency(value) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  }).format(value)
 }
 </script>
 

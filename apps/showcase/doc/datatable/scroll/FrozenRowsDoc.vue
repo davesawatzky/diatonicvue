@@ -1,30 +1,28 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      lockedCustomers: [
-        {
-          id: 5135,
-          name: 'Geraldine Bisset',
-          country: {
-            name: 'France',
-            code: 'fr',
-          },
-          company: 'Bisset Group',
-          status: 'proposal',
-          date: '2019-05-05',
-          activity: 0,
-          representative: {
-            name: 'Amy Elsner',
-            image: 'amyelsner.png',
-          },
-        },
-      ],
-      code: {
-        basic: `
+const customers = ref(null)
+const lockedCustomers = ref([
+  {
+    id: 5135,
+    name: 'Geraldine Bisset',
+    country: {
+      name: 'France',
+      code: 'fr',
+    },
+    company: 'Bisset Group',
+    status: 'proposal',
+    date: '2019-05-05',
+    activity: 0,
+    representative: {
+      name: 'Amy Elsner',
+      image: 'amyelsner.png',
+    },
+  },
+])
+const code = ref({
+  basic: `
 <DataTable
     :value="customers"
     :frozenValue="lockedCustomers"
@@ -48,7 +46,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable
@@ -126,7 +124,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable
@@ -200,7 +198,7 @@ onMounted(() => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -221,32 +219,27 @@ onMounted(() => {
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then((data) => {
-        this.customers = data
-      })
-    },
-    toggleLock(data, frozen, index) {
-      if (frozen) {
-        this.lockedCustomers = this.lockedCustomers.filter((c, i) => i !== index)
-        this.customers.push(data)
-      }
-      else {
-        this.customers = this.customers.filter((c, i) => i !== index)
-        this.lockedCustomers.push(data)
-      }
+})
 
-      this.customers.sort((val1, val2) => {
-        return val1.id < val2.id
-          ? -1
-          : 1
-      })
-    },
-  },
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then((data) => {
+    customers.value = data
+  })
+}
+function toggleLock(data, frozen, index) {
+  if (frozen) {
+    lockedCustomers.value = lockedCustomers.value.filter((c, i) => i !== index)
+    customers.value.push(data)
+  }
+  else {
+    customers.value = customers.value.filter((c, i) => i !== index)
+    lockedCustomers.value.push(data)
+  }
+  customers.value.sort((val1, val2) => {
+    return val1.id < val2.id
+      ? -1
+      : 1
+  })
 }
 </script>
 

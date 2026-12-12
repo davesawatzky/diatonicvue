@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      code: {
-        basic: `
+const products = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
     <template #header>
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -39,7 +37,7 @@ export default {
     <template #footer> In total there are {{ products ? products.length : 0 }} products. </template>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -111,7 +109,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -178,7 +176,7 @@ const getSeverity = (product) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -193,32 +191,28 @@ const getSeverity = (product) => {
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    formatCurrency(value) {
-      return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-    },
-    getSeverity(product) {
-      switch (product.inventoryStatus) {
-        case 'INSTOCK':
-          return 'success'
+})
 
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
-  },
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+function formatCurrency(value) {
+  return value.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  })
+}
+function getSeverity(product) {
+  switch (product.inventoryStatus) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
 }
 </script>
 

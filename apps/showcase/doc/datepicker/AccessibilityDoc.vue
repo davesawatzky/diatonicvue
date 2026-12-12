@@ -1,9 +1,8 @@
-<script>
-export default {
-  data() {
-    return {
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
 <label for="date1">Date</label>
 <DatePicker inputId="date1" />
 
@@ -12,10 +11,7 @@ export default {
 
 <DatePicker aria-label="Date" />
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

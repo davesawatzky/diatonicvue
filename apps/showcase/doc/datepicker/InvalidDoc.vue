@@ -1,15 +1,14 @@
-<script>
-export default {
-  data() {
-    return {
-      date1: null,
-      date2: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const date1 = ref(null)
+const date2 = ref(null)
+const code = ref({
+  basic: `
 <DatePicker v-model="date1" :invalid="!date1" placeholder="Date" />
 <DatePicker v-model="date2" :invalid="!date2" variant="filled" placeholder="Date" />
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <DatePicker v-model="date1" :invalid="!date1" placeholder="Date" />
@@ -28,7 +27,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <DatePicker v-model="date1" :invalid="!date1" placeholder="Date" />
@@ -43,10 +42,7 @@ const date1 = ref(null);
 const date2 = ref(null);
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>

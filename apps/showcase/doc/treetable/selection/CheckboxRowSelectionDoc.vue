@@ -1,13 +1,11 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      selectedKey: null,
-      introCode: {
-        basic: `
+const nodes = ref(null)
+const selectedKey = ref(null)
+const introCode = ref({
+  basic: `
 {
     '0-0': {
         partialChecked: false,
@@ -15,16 +13,16 @@ export default {
     }
 }
 `,
-      },
-      code: {
-        basic: `
+})
+const code = ref({
+  basic: `
 <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander style="width: 34%"></Column>
     <Column field="size" header="Size" style="width: 33%"></Column>
     <Column field="type" header="Type" style="width: 33%"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" tableStyle="min-width: 50rem">
@@ -51,7 +49,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="checkbox" tableStyle="min-width: 50rem">
@@ -74,7 +72,7 @@ const nodes = ref();
 const selectedKey = ref();
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -102,14 +100,10 @@ const selectedKey = ref();
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
 </script>
 

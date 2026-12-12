@@ -1,14 +1,11 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      selectedProducts: null,
-      metaKey: true,
-      code: {
-        basic: `
+const products = ref(null)
+const selectedProducts = ref(null)
+const code = ref({
+  basic: `
 <DataTable v-model:selection="selectedProducts" :value="products" dataKey="id" tableStyle="min-width: 50rem">
     <Column selectionMode="multiple" headerStyle="width: 3rem"></Column>
     <Column field="code" header="Code"></Column>
@@ -17,7 +14,7 @@ export default {
     <Column field="quantity" header="Quantity"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable v-model:selection="selectedProducts" :value="products" dataKey="id" tableStyle="min-width: 50rem">
@@ -47,7 +44,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable v-model:selection="selectedProducts" :value="products" dataKey="id" tableStyle="min-width: 50rem">
@@ -74,7 +71,7 @@ const metaKey = ref(true);
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -89,14 +86,10 @@ const metaKey = ref(true);
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
 }
 </script>
 

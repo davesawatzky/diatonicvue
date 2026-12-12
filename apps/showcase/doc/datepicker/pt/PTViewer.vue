@@ -1,19 +1,14 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-export default {
-  data() {
-    return {
-      date: null,
-      docs: [
-        {
-          data: getPTOptions('DatePicker'),
-          key: 'DatePicker',
-        },
-      ],
-    }
+const date = ref(null)
+const docs = ref([
+  {
+    data: getPTOptions('DatePicker'),
+    key: 'DatePicker',
   },
-}
+])
 </script>
 
 <template>

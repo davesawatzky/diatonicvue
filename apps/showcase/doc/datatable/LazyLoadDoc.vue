@@ -1,30 +1,34 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      loading: false,
-      totalRecords: 0,
-      customers: null,
-      selectedCustomers: null,
-      selectAll: false,
-      first: 0,
-      filters: {
-        'name': { value: '', matchMode: 'contains' },
-        'country.name': { value: '', matchMode: 'contains' },
-        'company': { value: '', matchMode: 'contains' },
-        'representative.name': { value: '', matchMode: 'contains' },
-      },
-      lazyParams: {},
-      columns: [
-        { field: 'name', header: 'Name' },
-        { field: 'country.name', header: 'Country' },
-        { field: 'company', header: 'Company' },
-        { field: 'representative.name', header: 'Representative' },
-      ],
-      code: {
-        basic: `
+const loading = ref(false)
+const totalRecords = ref(0)
+const customers = ref(null)
+const selectedCustomers = ref(null)
+const selectAll = ref(false)
+const first = ref(0)
+const filters = ref({
+  'name': {
+    value: '',
+    matchMode: 'contains',
+  },
+  'country.name': {
+    value: '',
+    matchMode: 'contains',
+  },
+  'company': {
+    value: '',
+    matchMode: 'contains',
+  },
+  'representative.name': {
+    value: '',
+    matchMode: 'contains',
+  },
+})
+const lazyParams = ref({})
+const code = ref({
+  basic: `
 <DataTable :value="customers" lazy paginator :first="first" :rows="10" v-model:filters="filters" ref="dt" dataKey="id"
         :totalRecords="totalRecords" :loading="loading" @page="onPage($event)" @sort="onSort($event)" @filter="onFilter($event)" filterDisplay="row"
         :globalFilterFields="['name','country.name', 'company', 'representative.name']"
@@ -64,7 +68,7 @@ export default {
     </Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
 	<div class="card">
         <DataTable :value="customers" lazy paginator :first="first" :rows="10" v-model:filters="filters" ref="dt" dataKey="id"
@@ -198,7 +202,7 @@ export default {
 <\/script>
 
 `,
-        composition: `
+  composition: `
 <template>
 	<div class="card">
         <DataTable :value="customers" lazy paginator :first="first" :rows="10" v-model:filters="filters" ref="dt" dataKey="id"
@@ -328,7 +332,7 @@ const onRowUnselect = () => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -348,70 +352,65 @@ const onRowUnselect = () => {
     balance: 70663
 },
 ...`,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      this.loading = true
+})
 
-      this.lazyParams = {
-        first: 0,
-        rows: 10,
-        sortField: null,
-        sortOrder: null,
-        filters: this.filters,
-      }
-
-      this.loadLazyData()
-    },
-    loadLazyData(event) {
-      this.loading = true
-      this.lazyParams = { ...this.lazyParams, first: event?.first || this.first }
-
-      setTimeout(() => {
-        CustomerService.getCustomers({
-          lazyEvent: JSON.stringify(this.lazyParams),
-        }).then((data) => {
-          this.customers = data.customers
-          this.totalRecords = data.totalRecords
-          this.loading = false
-        })
-      }, Math.random() * 1000 + 250)
-    },
-    onPage(event) {
-      this.lazyParams = event
-      this.loadLazyData(event)
-    },
-    onSort(event) {
-      this.lazyParams = event
-      this.loadLazyData(event)
-    },
-    onFilter(event) {
-      this.lazyParams.filters = this.filters
-      this.loadLazyData(event)
-    },
-    onSelectAllChange(event) {
-      const selectAll = event.checked
-
-      if (selectAll) {
-        CustomerService.getCustomers().then((data) => {
-          this.selectAll = true
-          this.selectedCustomers = data.customers
-        })
-      }
-      else {
-        this.selectAll = false
-        this.selectedCustomers = []
-      }
-    },
-    onRowSelect() {
-      this.selectAll = this.selectedCustomers.length === this.totalRecords
-    },
-    onRowUnselect() {
-      this.selectAll = false
-    },
-  },
+function loadDemoData() {
+  loading.value = true
+  lazyParams.value = {
+    first: 0,
+    rows: 10,
+    sortField: null,
+    sortOrder: null,
+    filters: filters.value,
+  }
+  loadLazyData()
+}
+function loadLazyData(event) {
+  loading.value = true
+  lazyParams.value = {
+    ...lazyParams.value,
+    first: event?.first || first.value,
+  }
+  setTimeout(() => {
+    CustomerService.getCustomers({
+      lazyEvent: JSON.stringify(lazyParams.value),
+    }).then((data) => {
+      customers.value = data.customers
+      totalRecords.value = data.totalRecords
+      loading.value = false
+    })
+  }, Math.random() * 1000 + 250)
+}
+function onPage(event) {
+  lazyParams.value = event
+  loadLazyData(event)
+}
+function onSort(event) {
+  lazyParams.value = event
+  loadLazyData(event)
+}
+function onFilter(event) {
+  lazyParams.value.filters = filters.value
+  loadLazyData(event)
+}
+function onSelectAllChange(event) {
+  const checked = event.checked
+  if (checked) {
+    CustomerService.getCustomers().then((data) => {
+      selectAll.value = true
+      selectedCustomers.value = data.customers
+    })
+  }
+  else {
+    selectAll.value = false
+    selectedCustomers.value = []
+  }
+}
+function onRowSelect() {
+  selectAll.value = selectedCustomers.value.length === totalRecords.value
+}
+function onRowUnselect() {
+  selectAll.value = false
 }
 </script>
 

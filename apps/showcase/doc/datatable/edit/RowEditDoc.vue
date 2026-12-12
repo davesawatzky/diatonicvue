@@ -1,18 +1,25 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-export default {
-  data() {
-    return {
-      products: null,
-      editingRows: [],
-      statuses: [
-        { label: 'In Stock', value: 'INSTOCK' },
-        { label: 'Low Stock', value: 'LOWSTOCK' },
-        { label: 'Out of Stock', value: 'OUTOFSTOCK' },
-      ],
-      code: {
-        basic: `
+const products = ref(null)
+const editingRows = ref([])
+const statuses = ref([
+  {
+    label: 'In Stock',
+    value: 'INSTOCK',
+  },
+  {
+    label: 'Low Stock',
+    value: 'LOWSTOCK',
+  },
+  {
+    label: 'Out of Stock',
+    value: 'OUTOFSTOCK',
+  },
+])
+const code = ref({
+  basic: `
 <DataTable v-model:editingRows="editingRows" :value="products" editMode="row" dataKey="id" @row-edit-save="onRowEditSave"
     :pt="{
         table: { style: 'min-width: 50rem' },
@@ -56,7 +63,7 @@ export default {
     <Column :rowEditor="true" style="width: 10%; min-width: 8rem" bodyStyle="text-align:center"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable v-model:editingRows="editingRows" :value="products" editMode="row" dataKey="id" @row-edit-save="onRowEditSave"
@@ -150,7 +157,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable v-model:editingRows="editingRows" :value="products" editMode="row" dataKey="id" @row-edit-save="onRowEditSave"
@@ -240,7 +247,7 @@ const formatCurrency = (value) => {
 
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: '1000',
     code: 'f230fh0g3',
@@ -255,37 +262,35 @@ const formatCurrency = (value) => {
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      ProductService.getProductsMini().then(data => (this.products = data))
-    },
-    onRowEditSave(event) {
-      const { newData, index } = event
+})
 
-      this.products[index] = newData
-    },
-    getStatusLabel(status) {
-      switch (status) {
-        case 'INSTOCK':
-          return 'success'
-
-        case 'LOWSTOCK':
-          return 'warn'
-
-        case 'OUTOFSTOCK':
-          return 'danger'
-
-        default:
-          return null
-      }
-    },
-    formatCurrency(value) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
-    },
-  },
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+function onRowEditSave(event) {
+  const {
+    newData,
+    index,
+  } = event
+  products.value[index] = newData
+}
+function getStatusLabel(status) {
+  switch (status) {
+    case 'INSTOCK':
+      return 'success'
+    case 'LOWSTOCK':
+      return 'warn'
+    case 'OUTOFSTOCK':
+      return 'danger'
+    default:
+      return null
+  }
+}
+function formatCurrency(value) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  }).format(value)
 }
 </script>
 

@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CarService } from '@/service/CarService'
 
-export default {
-  data() {
-    return {
-      cars: null,
-      code: {
-        basic: `
+const cars = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="cars" scrollable scrollHeight="400px" :virtualScrollerOptions="{ itemSize: 44 }" tableStyle="min-width: 50rem">
     <Column field="id" header="Id" style="width: 20%; height: 44px"></Column>
     <Column field="vin" header="Vin" style="width: 20%; height: 44px"></Column>
@@ -15,7 +13,7 @@ export default {
     <Column field="color" header="Color" style="width: 20%; height: 44px"></Column>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="cars" scrollable scrollHeight="400px" :virtualScrollerOptions="{ itemSize: 44 }" tableStyle="min-width: 50rem">
@@ -43,7 +41,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="cars" scrollable scrollHeight="400px" :virtualScrollerOptions="{ itemSize: 44 }" tableStyle="min-width: 50rem">
@@ -67,7 +65,7 @@ onMounted(() => {
 });
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1
     vin: tvACo,
@@ -75,14 +73,12 @@ onMounted(() => {
     color: Black,
     year: 2002
 }`,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      this.cars = Array.from({ length: 100000 }).map((_, i) => CarService.generateCar(i + 1))
-    },
-  },
+})
+
+function loadDemoData() {
+  cars.value = Array.from({
+    length: 100000,
+  }).map((_, i) => CarService.generateCar(i + 1))
 }
 </script>
 

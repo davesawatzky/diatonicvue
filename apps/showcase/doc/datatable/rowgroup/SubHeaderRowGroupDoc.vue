@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-export default {
-  data() {
-    return {
-      customers: null,
-      code: {
-        basic: `
+const customers = ref(null)
+const code = ref({
+  basic: `
 <DataTable :value="customers" rowGroupMode="subheader" groupRowsBy="representative.name" sortMode="single"
         sortField="representative.name" :sortOrder="1" scrollable scrollHeight="400px" tableStyle="min-width: 50rem">
     <Column field="representative.name" header="Representative"></Column>
@@ -37,7 +35,7 @@ export default {
     </template>
 </DataTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <DataTable :value="customers" rowGroupMode="subheader" groupRowsBy="representative.name" sortMode="single"
@@ -120,7 +118,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <DataTable :value="customers" rowGroupMode="subheader" groupRowsBy="representative.name" sortMode="single"
@@ -197,7 +195,7 @@ const getSeverity = (status) => {
 };
 <\/script>
 `,
-        data: `
+  data: `
 {
     id: 1000,
     name: 'James Butt',
@@ -217,45 +215,35 @@ const getSeverity = (status) => {
     balance: 70663
 },
 ...`,
-      },
+})
+
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then(data => customers.value = data)
+}
+function calculateCustomerTotal(name) {
+  let total = 0
+  if (customers.value) {
+    for (const customer of customers.value) {
+      if (customer.representative.name === name) {
+        total++
+      }
     }
-  },
-  methods: {
-    loadDemoData() {
-      CustomerService.getCustomersMedium().then(data => (this.customers = data))
-    },
-    calculateCustomerTotal(name) {
-      let total = 0
-
-      if (this.customers) {
-        for (const customer of this.customers) {
-          if (customer.representative.name === name) {
-            total++
-          }
-        }
-      }
-
-      return total
-    },
-    getSeverity(status) {
-      switch (status) {
-        case 'unqualified':
-          return 'danger'
-
-        case 'qualified':
-          return 'success'
-
-        case 'new':
-          return 'info'
-
-        case 'negotiation':
-          return 'warn'
-
-        case 'renewal':
-          return null
-      }
-    },
-  },
+  }
+  return total
+}
+function getSeverity(status) {
+  switch (status) {
+    case 'unqualified':
+      return 'danger'
+    case 'qualified':
+      return 'success'
+    case 'new':
+      return 'info'
+    case 'negotiation':
+      return 'warn'
+    case 'renewal':
+      return null
+  }
 }
 </script>
 

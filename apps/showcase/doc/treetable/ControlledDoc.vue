@@ -1,13 +1,11 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-export default {
-  data() {
-    return {
-      nodes: null,
-      expandedKeys: {},
-      code: {
-        basic: `
+const nodes = ref(null)
+const expandedKeys = ref({})
+const code = ref({
+  basic: `
 <Button @click="toggleApplications" label="Toggle Applications" />
 <TreeTable v-model:expandedKeys="expandedKeys" :value="nodes" class="mt-6" tableStyle="min-width: 50rem">
     <Column field="name" header="Name" expander style="width: 34%"></Column>
@@ -15,7 +13,7 @@ export default {
     <Column field="type" header="Type" style="width: 33%"></Column>
 </TreeTable>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Button @click="toggleApplications" label="Toggle Applications" />
@@ -53,7 +51,7 @@ export default {
 }
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Button @click="toggleApplications" label="Toggle Applications" />
@@ -85,7 +83,7 @@ const toggleApplications = () => {
 }
 <\/script>
 `,
-        data: `
+  data: `
 {
     key: '0',
     label: 'Documents',
@@ -113,23 +111,19 @@ const toggleApplications = () => {
 },
 ...
 `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      NodeService.getTreeTableNodes().then(data => (this.nodes = data))
-    },
-    toggleApplications() {
-      const _expandedKeys = { ...this.expandedKeys }
+})
 
-      if (_expandedKeys['0'])
-        delete _expandedKeys['0']
-      else _expandedKeys['0'] = true
-
-      this.expandedKeys = _expandedKeys
-    },
-  },
+function loadDemoData() {
+  NodeService.getTreeTableNodes().then(data => nodes.value = data)
+}
+function toggleApplications() {
+  const _expandedKeys = {
+    ...expandedKeys.value,
+  }
+  if (_expandedKeys['0'])
+    delete _expandedKeys['0']
+  else _expandedKeys['0'] = true
+  expandedKeys.value = _expandedKeys
 }
 </script>
 

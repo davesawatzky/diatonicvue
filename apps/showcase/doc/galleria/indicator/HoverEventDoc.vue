@@ -1,12 +1,10 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      images: null,
-      code: {
-        basic: `
+const images = ref(null)
+const code = ref({
+  basic: `
 <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"
     :showThumbnails="false" :showIndicators="true" :changeItemOnIndicatorHover="true">
     <template #item="slotProps">
@@ -14,7 +12,7 @@ export default {
     </template>
 </Galleria>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"
@@ -41,7 +39,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"
@@ -64,7 +62,7 @@ onMounted(() => {
 const images = ref();
 <\/script>
 `,
-        data: `
+  data: `
 /* PhotoService */
 {
     itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
@@ -74,14 +72,10 @@ const images = ref();
 },
 ...
         `,
-      },
-    }
-  },
-  methods: {
-    loadDemoData() {
-      PhotoService.getImages().then(data => (this.images = data))
-    },
-  },
+})
+
+function loadDemoData() {
+  PhotoService.getImages().then(data => images.value = data)
 }
 </script>
 

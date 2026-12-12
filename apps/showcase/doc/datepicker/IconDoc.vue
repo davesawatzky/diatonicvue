@@ -1,12 +1,11 @@
-<script>
-export default {
-  data() {
-    return {
-      buttondisplay: null,
-      icondisplay: null,
-      templatedisplay: null,
-      code: {
-        basic: `
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const buttondisplay = ref(null)
+const icondisplay = ref(null)
+const templatedisplay = ref(null)
+const code = ref({
+  basic: `
 <DatePicker v-model="buttondisplay" showIcon fluid :showOnFocus="false" />
 <DatePicker v-model="icondisplay" showIcon fluid iconDisplay="input" />
 <DatePicker v-model="templatedisplay" showIcon fluid iconDisplay="input" timeOnly>
@@ -15,7 +14,7 @@ export default {
     </template>
 </DatePicker>
 `,
-        options: `
+  options: `
 <template>
     <div class="card flex flex-wrap gap-4">
         <div class="flex-auto">
@@ -49,7 +48,7 @@ export default {
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card flex flex-wrap gap-4">
         <div class="flex-auto">
@@ -79,10 +78,7 @@ const icondisplay = ref();
 const templatedisplay = ref();
 <\/script>
 `,
-      },
-    }
-  },
-}
+})
 </script>
 
 <template>
