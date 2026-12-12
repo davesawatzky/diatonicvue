@@ -1,93 +1,74 @@
-<script>
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
+import { useAppState } from '@/composables/useAppState'
 
-export default {
-  props: {
-    showMenuButton: {
-      type: Boolean,
-      default: true,
-    },
+defineProps({
+  showMenuButton: {
+    type: Boolean,
+    default: true,
   },
-  emits: ['menubutton-click'],
-  outsideClickListener: null,
-  data() {
-    return {
-      versions: [
-        {
-          name: 'v4',
-          url: 'https://v4.primevue.org',
-        },
-        {
-          name: 'v3',
-          url: 'https://v3.primevue.org',
-        },
-      ],
-    }
-  },
-  scrollListener: null,
-  container: null,
-  mounted() {
-    this.bindScrollListener()
-  },
-  beforeUnmount() {
-    if (this.scrollListener) {
-      this.unbindScrollListener()
-    }
-  },
-  methods: {
-    onMenuButtonClick(event) {
-      this.$emit('menubutton-click', event)
-    },
-    toggleDarkMode() {
-      EventBus.emit('dark-mode-toggle', { dark: !this.$appState.darkTheme })
-    },
-    bindScrollListener() {
-      if (!this.scrollListener) {
-        if (this.container) {
-          this.scrollListener = () => {
-            if (window.scrollY > 0)
-              this.container.classList.add('layout-topbar-sticky')
-            else this.container.classList.remove('layout-topbar-sticky')
-          }
-        }
-      }
+})
 
-      window.addEventListener('scroll', this.scrollListener)
-    },
-    unbindScrollListener() {
-      if (this.scrollListener) {
-        window.removeEventListener('scroll', this.scrollListener)
-        this.scrollListener = null
-      }
-    },
-    bindOutsideClickListener() {
-      if (!this.outsideClickListener) {
-        this.outsideClickListener = (event) => {
-          if (this.isOutsideTopbarMenuClicked(event)) {
-            this.unbindOutsideClickListener()
-          }
-        }
+const emit = defineEmits(['menubutton-click'])
 
-        document.addEventListener('click', this.outsideClickListener)
-      }
-    },
-    unbindOutsideClickListener() {
-      if (this.outsideClickListener) {
-        document.removeEventListener('click', this.outsideClickListener)
-        this.outsideClickListener = null
-      }
-    },
-    isOutsideTopbarMenuClicked(event) {
-      return !(this.$refs.topbarMenu.isSameNode(event.target) || this.$refs.topbarMenu.contains(event.target))
-    },
-    containerRef(el) {
-      this.container = el
-    },
-    toggleDesigner() {
-      this.$appState.designer.active = !this.$appState.designer.active
-    },
+const appState = useAppState()
+
+const versions = ref([
+  {
+    name: 'v4',
+    url: 'https://v4.primevue.org',
   },
+  {
+    name: 'v3',
+    url: 'https://v3.primevue.org',
+  },
+])
+
+let scrollListener = null
+let container = null
+
+function onMenuButtonClick(event) {
+  emit('menubutton-click', event)
 }
+function toggleDarkMode() {
+  EventBus.emit('dark-mode-toggle', {
+    dark: !appState.darkTheme,
+  })
+}
+function bindScrollListener() {
+  if (!scrollListener) {
+    if (container) {
+      scrollListener = () => {
+        if (window.scrollY > 0)
+          container.classList.add('layout-topbar-sticky')
+        else container.classList.remove('layout-topbar-sticky')
+      }
+    }
+  }
+  window.addEventListener('scroll', scrollListener)
+}
+function unbindScrollListener() {
+  if (scrollListener) {
+    window.removeEventListener('scroll', scrollListener)
+    scrollListener = null
+  }
+}
+function containerRef(el) {
+  container = el
+}
+function toggleDesigner() {
+  appState.designer.active = !appState.designer.active
+}
+
+onMounted(() => {
+  bindScrollListener()
+})
+onBeforeUnmount(() => {
+  if (scrollListener) {
+    unbindScrollListener()
+  }
+})
 </script>
 
 <template>
