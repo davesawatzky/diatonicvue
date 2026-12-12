@@ -64,6 +64,7 @@
     "./trash": "./src/trash/TrashIcon.vue",
     "./undo": "./src/undo/UndoIcon.vue",
     "./upload": "./src/upload/UploadIcon.vue",
+    "./usebaseicon": "./src/usebaseicon/UseBaseIcon.ts",
     "./windowmaximize": "./src/windowmaximize/WindowMaximizeIcon.vue",
     "./windowminimize": "./src/windowminimize/WindowMinimizeIcon.vue",
     "./*": "./*"

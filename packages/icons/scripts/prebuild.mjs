@@ -13,7 +13,9 @@ updatePackageJson(path.resolve(resolvePath(import.meta.url).__dirname, '../packa
 // update package.json > "exports" for local
 const exports = {}
 const modules = {
-  ignoredFolders: [],
+  // usebaseicon: composable folder (no default export) — gets an exports entry
+  // but stays out of the barrel, mirroring core's usebase* composables.
+  ignoredFolders: ['usebaseicon'],
   esm: [
     `/***************** PrimeVue Icons (Auto-Generated) *****************/
 `,
@@ -26,7 +28,12 @@ fs.readdirSync(path.resolve(__root, INPUT_DIR), { withFileTypes: true })
     const folderPath = path.resolve(__root, INPUT_DIR + folderName)
 
     fs.readdirSync(folderPath).forEach((file) => {
-      const fileName = file.split(/(.vue)$|(.js)$/)[0]
+      // Skip type mirrors: only the real module file (.vue/.js/.ts) owns the
+      // exports entry — otherwise a .d.ts could nondeterministically overwrite it.
+      if (file.endsWith('.d.ts'))
+        return
+
+      const fileName = file.split(/(.vue)$|(.js)$|(.ts)$/)[0]
       const name = fileName.toLowerCase()
 
       if (name === folderName || name === `${folderName}icon`) {

@@ -1,0 +1,5 @@
+{
+  "main": "./UseBaseIcon.ts",
+  "module": "./UseBaseIcon.ts",
+  "types": "./UseBaseIcon.d.ts"
+}
