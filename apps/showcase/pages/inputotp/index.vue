@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/inputotp/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/inputotp/BasicDoc.vue'
 import FilledDoc from '@/doc/inputotp/FilledDoc.vue'
@@ -12,66 +13,60 @@ import SizesDoc from '@/doc/inputotp/SizesDoc.vue'
 import TemplateDoc from '@/doc/inputotp/TemplateDoc.vue'
 import ThemingDoc from '@/doc/inputotp/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'mask',
-          label: 'Mask',
-          component: MaskDoc,
-        },
-        {
-          id: 'integeronly',
-          label: 'Integer Only',
-          component: IntegerOnlyDoc,
-        },
-        {
-          id: 'filled',
-          label: 'Filled',
-          component: FilledDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'sample',
-          label: 'Sample',
-          component: SampleDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'mask',
+    label: 'Mask',
+    component: MaskDoc,
+  },
+  {
+    id: 'integeronly',
+    label: 'Integer Only',
+    component: IntegerOnlyDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'sample',
+    label: 'Sample',
+    component: SampleDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

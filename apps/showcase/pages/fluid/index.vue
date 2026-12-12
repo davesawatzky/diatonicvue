@@ -1,35 +1,30 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/fluid/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/fluid/BasicDoc.vue'
 import ImportDoc from '@/doc/fluid/ImportDoc.vue'
 import PTComponent from '@/doc/fluid/pt/index.vue'
 import ThemingDoc from '@/doc/fluid/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

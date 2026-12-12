@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/splitter/AccessibilityDoc.vue'
 import HorizontalDoc from '@/doc/splitter/HorizontalDoc.vue'
 import ImportDoc from '@/doc/splitter/ImportDoc.vue'
@@ -8,46 +9,40 @@ import SizeDoc from '@/doc/splitter/SizeDoc.vue'
 import ThemingDoc from '@/doc/splitter/theming/index.vue'
 import VerticalDoc from '@/doc/splitter/VerticalDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'horizontal',
-          label: 'Horizontal',
-          component: HorizontalDoc,
-        },
-        {
-          id: 'size',
-          label: 'Size',
-          component: SizeDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical',
-          component: VerticalDoc,
-        },
-        {
-          id: 'nested',
-          label: 'Nested',
-          component: NestedDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'horizontal',
+    label: 'Horizontal',
+    component: HorizontalDoc,
+  },
+  {
+    id: 'size',
+    label: 'Size',
+    component: SizeDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical',
+    component: VerticalDoc,
+  },
+  {
+    id: 'nested',
+    label: 'Nested',
+    component: NestedDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

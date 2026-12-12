@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/metergroup/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/metergroup/BasicDoc.vue'
 import IconDoc from '@/doc/metergroup/IconDoc.vue'
@@ -11,61 +12,55 @@ import TemplateDoc from '@/doc/metergroup/TemplateDoc.vue'
 import ThemingDoc from '@/doc/metergroup/theming/index.vue'
 import VerticalDoc from '@/doc/metergroup/VerticalDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'icon',
-          label: 'Icon',
-          component: IconDoc,
-        },
-        {
-          id: 'label',
-          label: 'Label',
-          component: LabelDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical',
-          component: VerticalDoc,
-        },
-        {
-          id: 'minmax',
-          label: 'Min-Max',
-          component: MinMaxDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'icon',
+    label: 'Icon',
+    component: IconDoc,
+  },
+  {
+    id: 'label',
+    label: 'Label',
+    component: LabelDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical',
+    component: VerticalDoc,
+  },
+  {
+    id: 'minmax',
+    label: 'Min-Max',
+    component: MinMaxDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

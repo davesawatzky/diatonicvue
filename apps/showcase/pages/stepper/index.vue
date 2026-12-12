@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/stepper/AccessibilityDoc.vue'
 import HorizontalDoc from '@/doc/stepper/HorizontalDoc.vue'
 import ImportDoc from '@/doc/stepper/ImportDoc.vue'
@@ -9,51 +10,45 @@ import TemplateDoc from '@/doc/stepper/TemplateDoc.vue'
 import ThemingDoc from '@/doc/stepper/theming/index.vue'
 import VerticalDoc from '@/doc/stepper/VerticalDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'horizontal',
-          label: 'Horizontal',
-          component: HorizontalDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical',
-          component: VerticalDoc,
-        },
-        {
-          id: 'linear',
-          label: 'Linear',
-          component: LinearDoc,
-        },
-        {
-          id: 'stepsonly',
-          label: 'Steps Only',
-          component: StepsOnlyDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'horizontal',
+    label: 'Horizontal',
+    component: HorizontalDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical',
+    component: VerticalDoc,
+  },
+  {
+    id: 'linear',
+    label: 'Linear',
+    component: LinearDoc,
+  },
+  {
+    id: 'stepsonly',
+    label: 'Steps Only',
+    component: StepsOnlyDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

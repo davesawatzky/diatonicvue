@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/inplace/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/inplace/BasicDoc.vue'
 import ImageDoc from '@/doc/inplace/ImageDoc.vue'
@@ -8,46 +9,40 @@ import LazyDoc from '@/doc/inplace/LazyDoc.vue'
 import PTComponent from '@/doc/inplace/pt/index.vue'
 import ThemingDoc from '@/doc/inplace/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'input',
-          label: 'Input',
-          component: InputDoc,
-        },
-        {
-          id: 'image',
-          label: 'Image',
-          component: ImageDoc,
-        },
-        {
-          id: 'lazy',
-          label: 'Lazy',
-          component: LazyDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'input',
+    label: 'Input',
+    component: InputDoc,
+  },
+  {
+    id: 'image',
+    label: 'Image',
+    component: ImageDoc,
+  },
+  {
+    id: 'lazy',
+    label: 'Lazy',
+    component: LazyDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

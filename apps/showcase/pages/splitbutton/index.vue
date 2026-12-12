@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/splitbutton/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/splitbutton/BasicDoc.vue'
 import DisabledDoc from '@/doc/splitbutton/DisabledDoc.vue'
@@ -16,86 +17,80 @@ import TemplateDoc from '@/doc/splitbutton/TemplateDoc.vue'
 import TextDoc from '@/doc/splitbutton/TextDoc.vue'
 import ThemingDoc from '@/doc/splitbutton/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'icons',
-          label: 'Icons',
-          component: IconsDoc,
-        },
-        {
-          id: 'nested',
-          label: 'Nested',
-          component: NestedDoc,
-        },
-        {
-          id: 'severity',
-          label: 'Severity',
-          component: SeverityDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: DisabledDoc,
-        },
-        {
-          id: 'raised',
-          label: 'Raised',
-          component: RaisedDoc,
-        },
-        {
-          id: 'rounded',
-          label: 'Rounded',
-          component: RoundedDoc,
-        },
-        {
-          id: 'text',
-          label: 'Text',
-          component: TextDoc,
-        },
-        {
-          id: 'raisedtext',
-          label: 'Raised Text',
-          component: RaisedTextDoc,
-        },
-        {
-          id: 'outlined',
-          label: 'Outlined',
-          component: OutlinedDoc,
-        },
-        {
-          id: 'sizes',
-          label: 'Sizes',
-          component: SizesDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'icons',
+    label: 'Icons',
+    component: IconsDoc,
+  },
+  {
+    id: 'nested',
+    label: 'Nested',
+    component: NestedDoc,
+  },
+  {
+    id: 'severity',
+    label: 'Severity',
+    component: SeverityDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: DisabledDoc,
+  },
+  {
+    id: 'raised',
+    label: 'Raised',
+    component: RaisedDoc,
+  },
+  {
+    id: 'rounded',
+    label: 'Rounded',
+    component: RoundedDoc,
+  },
+  {
+    id: 'text',
+    label: 'Text',
+    component: TextDoc,
+  },
+  {
+    id: 'raisedtext',
+    label: 'Raised Text',
+    component: RaisedTextDoc,
+  },
+  {
+    id: 'outlined',
+    label: 'Outlined',
+    component: OutlinedDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

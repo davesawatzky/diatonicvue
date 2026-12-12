@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/forms/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/forms/BasicDoc.vue'
 import DownloadDoc from '@/doc/forms/DownloadDoc.vue'
@@ -16,92 +17,86 @@ import SubmitDoc from '@/doc/forms/SubmitDoc.vue'
 import ThemingDoc from '@/doc/forms/theming/index.vue'
 import ValidateOnDoc from '@/doc/forms/ValidateOnDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'download',
-          label: 'Download',
-          component: DownloadDoc,
-        },
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'states',
-          label: 'States',
-          component: StatesDoc,
-        },
-        {
-          id: 'resolvers',
-          label: 'Resolvers',
-          component: ResolversDoc,
-        },
-        {
-          id: 'validateon',
-          label: 'ValidateOn',
-          component: ValidateOnDoc,
-        },
-        {
-          id: 'formfield',
-          label: 'FormField',
-          children: [
-            {
-              id: 'formfield-import',
-              label: 'Import',
-              component: FormFieldDoc,
-            },
-            {
-              id: 'formfield-built-in',
-              label: 'Built-in',
-              component: BuiltInDoc,
-            },
-            {
-              id: 'formfield-non-primevue',
-              label: 'Non PrimeVue',
-              component: NonPrimeVueDoc,
-            },
-            {
-              id: 'formfield-resolver',
-              label: 'Resolver',
-              component: ResolverDoc,
-            },
-            {
-              id: 'formfield-template',
-              label: 'Template',
-              component: TemplateDoc,
-            },
-          ],
-        },
-        {
-          id: 'submit',
-          label: 'Submit',
-          component: SubmitDoc,
-        },
-        {
-          id: 'dynamic',
-          label: 'Dynamic',
-          component: DynamicDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'download',
+    label: 'Download',
+    component: DownloadDoc,
   },
-}
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'states',
+    label: 'States',
+    component: StatesDoc,
+  },
+  {
+    id: 'resolvers',
+    label: 'Resolvers',
+    component: ResolversDoc,
+  },
+  {
+    id: 'validateon',
+    label: 'ValidateOn',
+    component: ValidateOnDoc,
+  },
+  {
+    id: 'formfield',
+    label: 'FormField',
+    children: [
+      {
+        id: 'formfield-import',
+        label: 'Import',
+        component: FormFieldDoc,
+      },
+      {
+        id: 'formfield-built-in',
+        label: 'Built-in',
+        component: BuiltInDoc,
+      },
+      {
+        id: 'formfield-non-primevue',
+        label: 'Non PrimeVue',
+        component: NonPrimeVueDoc,
+      },
+      {
+        id: 'formfield-resolver',
+        label: 'Resolver',
+        component: ResolverDoc,
+      },
+      {
+        id: 'formfield-template',
+        label: 'Template',
+        component: TemplateDoc,
+      },
+    ],
+  },
+  {
+    id: 'submit',
+    label: 'Submit',
+    component: SubmitDoc,
+  },
+  {
+    id: 'dynamic',
+    label: 'Dynamic',
+    component: DynamicDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

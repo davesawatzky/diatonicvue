@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/divider/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/divider/BasicDoc.vue'
 import ContentDoc from '@/doc/divider/ContentDoc.vue'
@@ -9,51 +10,45 @@ import ThemingDoc from '@/doc/divider/theming/index.vue'
 import TypeDoc from '@/doc/divider/TypeDoc.vue'
 import VerticalDoc from '@/doc/divider/VerticalDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'type',
-          label: 'Type',
-          component: TypeDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical',
-          component: VerticalDoc,
-        },
-        {
-          id: 'content',
-          label: 'Content',
-          component: ContentDoc,
-        },
-        {
-          id: 'login',
-          label: 'Login',
-          component: LoginDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'type',
+    label: 'Type',
+    component: TypeDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical',
+    component: VerticalDoc,
+  },
+  {
+    id: 'content',
+    label: 'Content',
+    component: ContentDoc,
+  },
+  {
+    id: 'login',
+    label: 'Login',
+    component: LoginDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/timeline/AccessibilityDoc.vue'
 import AlignmentDoc from '@/doc/timeline/AlignmentDoc.vue'
 import BasicDoc from '@/doc/timeline/BasicDoc.vue'
@@ -9,51 +10,45 @@ import PTComponent from '@/doc/timeline/pt/index.vue'
 import TemplateDoc from '@/doc/timeline/TemplateDoc.vue'
 import ThemingDoc from '@/doc/timeline/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'alignment',
-          label: 'Alignment',
-          component: AlignmentDoc,
-        },
-        {
-          id: 'opposite',
-          label: 'Opposite',
-          component: OppositeDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'horizontal',
-          label: 'Horizontal',
-          component: HorizontalDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'alignment',
+    label: 'Alignment',
+    component: AlignmentDoc,
+  },
+  {
+    id: 'opposite',
+    label: 'Opposite',
+    component: OppositeDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'horizontal',
+    label: 'Horizontal',
+    component: HorizontalDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

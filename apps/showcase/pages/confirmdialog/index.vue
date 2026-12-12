@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/confirmdialog/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/confirmdialog/BasicDoc.vue'
 import ConfirmationServiceDoc from '@/doc/confirmdialog/ConfirmationServiceDoc.vue'
@@ -9,51 +10,45 @@ import PTComponent from '@/doc/confirmdialog/pt/index.vue'
 import TemplateDoc from '@/doc/confirmdialog/TemplateDoc.vue'
 import ThemingDoc from '@/doc/confirmdialog/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'confirmation-service',
-          label: 'Service',
-          component: ConfirmationServiceDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'position',
-          label: 'Position',
-          component: PositionDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'headless',
-          label: 'Headless',
-          component: HeadlessDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'confirmation-service',
+    label: 'Service',
+    component: ConfirmationServiceDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'position',
+    label: 'Position',
+    component: PositionDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'headless',
+    label: 'Headless',
+    component: HeadlessDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

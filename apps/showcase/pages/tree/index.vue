@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/tree/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/tree/BasicDoc.vue'
 import ControlledDoc from '@/doc/tree/ControlledDoc.vue'
@@ -15,94 +16,87 @@ import SingleDoc from '@/doc/tree/selection/SingleDoc.vue'
 import TemplateDoc from '@/doc/tree/TemplateDoc.vue'
 import ThemingDoc from '@/doc/tree/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'controlled',
-          label: 'Controlled',
-          component: ControlledDoc,
-        },
-        {
-          id: 'selection',
-          label: 'Selection',
-          children: [
-            {
-              id: 'single',
-              label: 'Single',
-              component: SingleDoc,
-            },
-            {
-              id: 'multiple',
-              label: 'Multiple',
-              component: MultipleDoc,
-            },
-            {
-              id: 'checkbox',
-              label: 'Checkbox',
-              component: CheckboxDoc,
-            },
-          ],
-        },
-        {
-          id: 'events',
-          label: 'Events',
-          component: EventsDoc,
-        },
-        {
-          id: 'lazy',
-          label: 'Lazy',
-          component: LazyDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'filter',
-          label: 'Filter',
-          component: FilterDoc,
-        },
-        {
-          id: 'dragdrop',
-          label: 'DragDrop',
-          children: [
-            {
-              id: 'dragdrop-single',
-              label: 'Single',
-              component: SingleDragDropDoc,
-            },
-            {
-              id: 'dragdrop-multiple',
-              label: 'Multiple',
-              component: MultipleDragDropDoc,
-            },
-          ],
-        },
-
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'controlled',
+    label: 'Controlled',
+    component: ControlledDoc,
+  },
+  {
+    id: 'selection',
+    label: 'Selection',
+    children: [
+      {
+        id: 'single',
+        label: 'Single',
+        component: SingleDoc,
+      },
+      {
+        id: 'multiple',
+        label: 'Multiple',
+        component: MultipleDoc,
+      },
+      {
+        id: 'checkbox',
+        label: 'Checkbox',
+        component: CheckboxDoc,
+      },
+    ],
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    component: EventsDoc,
+  },
+  {
+    id: 'lazy',
+    label: 'Lazy',
+    component: LazyDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'filter',
+    label: 'Filter',
+    component: FilterDoc,
+  },
+  {
+    id: 'dragdrop',
+    label: 'DragDrop',
+    children: [
+      {
+        id: 'dragdrop-single',
+        label: 'Single',
+        component: SingleDragDropDoc,
+      },
+      {
+        id: 'dragdrop-multiple',
+        label: 'Multiple',
+        component: MultipleDragDropDoc,
+      },
+    ],
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

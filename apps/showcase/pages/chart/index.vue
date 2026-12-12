@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/chart/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/chart/BasicDoc.vue'
 import ChartJSDoc from '@/doc/chart/ChartJSDoc.vue'
@@ -17,91 +18,85 @@ import StackedBarDoc from '@/doc/chart/StackedBarDoc.vue'
 import ThemingDoc from '@/doc/chart/theming/index.vue'
 import VerticalBarDoc from '@/doc/chart/VerticalBarDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'chartjs',
-          label: 'Chart.js',
-          component: ChartJSDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'pie',
-          label: 'Pie',
-          component: PieChartDoc,
-        },
-        {
-          id: 'doughnut',
-          label: 'Doughnut',
-          component: DoughnutDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical Bar',
-          component: VerticalBarDoc,
-        },
-        {
-          id: 'horizontal',
-          label: 'Horizontal Bar',
-          component: HorizontalBarDoc,
-        },
-        {
-          id: 'stacked',
-          label: 'Stacked Bar',
-          component: StackedBarDoc,
-        },
-        {
-          id: 'line',
-          label: 'Line',
-          component: LineDoc,
-        },
-        {
-          id: 'multiaxis',
-          label: 'Multi Axis',
-          component: MultiAxisDoc,
-        },
-        {
-          id: 'linestyles',
-          label: 'Line Styles',
-          component: LineStylesDoc,
-        },
-        {
-          id: 'polararea',
-          label: 'Polar Area',
-          component: PolarAreaDoc,
-        },
-        {
-          id: 'radar',
-          label: 'Radar',
-          component: RadarDoc,
-        },
-        {
-          id: 'combo',
-          label: 'Combo',
-          component: ComboDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'chartjs',
+    label: 'Chart.js',
+    component: ChartJSDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'pie',
+    label: 'Pie',
+    component: PieChartDoc,
+  },
+  {
+    id: 'doughnut',
+    label: 'Doughnut',
+    component: DoughnutDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical Bar',
+    component: VerticalBarDoc,
+  },
+  {
+    id: 'horizontal',
+    label: 'Horizontal Bar',
+    component: HorizontalBarDoc,
+  },
+  {
+    id: 'stacked',
+    label: 'Stacked Bar',
+    component: StackedBarDoc,
+  },
+  {
+    id: 'line',
+    label: 'Line',
+    component: LineDoc,
+  },
+  {
+    id: 'multiaxis',
+    label: 'Multi Axis',
+    component: MultiAxisDoc,
+  },
+  {
+    id: 'linestyles',
+    label: 'Line Styles',
+    component: LineStylesDoc,
+  },
+  {
+    id: 'polararea',
+    label: 'Polar Area',
+    component: PolarAreaDoc,
+  },
+  {
+    id: 'radar',
+    label: 'Radar',
+    component: RadarDoc,
+  },
+  {
+    id: 'combo',
+    label: 'Combo',
+    component: ComboDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

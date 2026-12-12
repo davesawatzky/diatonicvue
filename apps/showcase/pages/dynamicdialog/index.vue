@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/dynamicdialog/AccessibilityDoc.vue'
 import CloseDialogDoc from '@/doc/dynamicdialog/CloseDialogDoc.vue'
 import CustomizationDoc from '@/doc/dynamicdialog/CustomizationDoc.vue'
@@ -11,61 +12,55 @@ import PassingDataDoc from '@/doc/dynamicdialog/PassingDataDoc.vue'
 import PTComponent from '@/doc/dynamicdialog/pt/index.vue'
 import ThemingDoc from '@/doc/dynamicdialog/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'dialogservice',
-          label: 'Dialog Service',
-          component: DialogServiceDoc,
-        },
-        {
-          id: 'open',
-          label: 'Open',
-          component: OpenDialogDoc,
-        },
-        {
-          id: 'customization',
-          label: 'Customization',
-          component: CustomizationDoc,
-        },
-        {
-          id: 'close',
-          label: 'Close',
-          component: CloseDialogDoc,
-        },
-        {
-          id: 'passingdata',
-          label: 'Passing Data',
-          component: PassingDataDoc,
-        },
-        {
-          id: 'events',
-          label: 'Events',
-          component: EventsDoc,
-        },
-        {
-          id: 'example',
-          label: 'Example',
-          component: ExampleDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'dialogservice',
+    label: 'Dialog Service',
+    component: DialogServiceDoc,
+  },
+  {
+    id: 'open',
+    label: 'Open',
+    component: OpenDialogDoc,
+  },
+  {
+    id: 'customization',
+    label: 'Customization',
+    component: CustomizationDoc,
+  },
+  {
+    id: 'close',
+    label: 'Close',
+    component: CloseDialogDoc,
+  },
+  {
+    id: 'passingdata',
+    label: 'Passing Data',
+    component: PassingDataDoc,
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    component: EventsDoc,
+  },
+  {
+    id: 'example',
+    label: 'Example',
+    component: ExampleDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

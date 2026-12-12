@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/carousel/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/carousel/BasicDoc.vue'
 import CircularDoc from '@/doc/carousel/CircularDoc.vue'
@@ -8,46 +9,40 @@ import ResponsiveDoc from '@/doc/carousel/ResponsiveDoc.vue'
 import ThemingDoc from '@/doc/carousel/theming/index.vue'
 import VerticalDoc from '@/doc/carousel/VerticalDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'circular',
-          label: 'Circular',
-          component: CircularDoc,
-        },
-        {
-          id: 'responsive',
-          label: 'Responsive',
-          component: ResponsiveDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical',
-          component: VerticalDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'circular',
+    label: 'Circular',
+    component: CircularDoc,
+  },
+  {
+    id: 'responsive',
+    label: 'Responsive',
+    component: ResponsiveDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical',
+    component: VerticalDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

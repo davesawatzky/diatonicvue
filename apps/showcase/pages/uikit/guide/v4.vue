@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AddingPrimeIconsDoc from '@/doc/uikit/common/AddingPrimeIconsDoc.vue'
 import LicenceDoc from '@/doc/uikit/common/faq/LicenceDoc.vue'
 import RoadmapDoc from '@/doc/uikit/common/faq/RoadmapDoc.vue'
@@ -17,111 +18,105 @@ import LimitationsDoc from '@/doc/uikit/v4/LimitationsDoc.vue'
 import PrimeUIFigmaPluginDoc from '@/doc/uikit/v4/PrimeUIFigmaPluginDoc.vue'
 import ResourcesDoc from '@/doc/uikit/v4/ResourcesDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-        {
-          id: 'important-notice',
-          label: 'Important Notice',
-          component: ImportantNoticeDoc,
-        },
-        {
-          id: 'resources',
-          label: 'Resources',
-          component: ResourcesDoc,
-        },
-        {
-          id: 'installation',
-          label: 'Installation',
-          children: [
-            {
-              id: 'importing',
-              label: 'Importing',
-              component: ImportingDoc,
-            },
-            {
-              id: 'publishing',
-              label: 'Publishing',
-              component: PublishingDoc,
-            },
-            {
-              id: 'enabling',
-              label: 'Enabling',
-              component: EnablingDoc,
-            },
-          ],
-        },
-        {
-          id: 'collections',
-          label: 'Collections',
-          component: CollectionsDoc,
-        },
-        {
-          id: 'primeui-figma-plugin',
-          label: 'PrimeUI Figma Plugin',
-          component: PrimeUIFigmaPluginDoc,
-        },
-        {
-          id: 'update-primeone',
-          label: 'Update PrimeOne',
-          component: UpdatePrimeOneDoc,
-        },
-        {
-          id: 'adding-primeicons',
-          label: 'Adding PrimeIcons',
-          component: AddingPrimeIconsDoc,
-        },
-        {
-          id: 'faq',
-          label: 'FAQ',
-          children: [
-            {
-              id: 'usage',
-              label: 'Usage',
-              component: UsageDoc,
-            },
-            {
-              id: 'components',
-              label: 'Components',
-              component: ComponentsDoc,
-            },
-            {
-              id: 'updates',
-              label: 'Updates',
-              component: UpdatesDoc,
-            },
-            {
-              id: 'roadmap',
-              label: 'Roadmap',
-              component: RoadmapDoc,
-            },
-            {
-              id: 'licence',
-              label: 'Licence',
-              component: LicenceDoc,
-            },
-          ],
-        },
-        {
-          id: 'limitations',
-          label: 'Limitations',
-          component: LimitationsDoc,
-        },
-        {
-          id: 'support',
-          label: 'Support',
-          component: SupportDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-}
+  {
+    id: 'important-notice',
+    label: 'Important Notice',
+    component: ImportantNoticeDoc,
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    component: ResourcesDoc,
+  },
+  {
+    id: 'installation',
+    label: 'Installation',
+    children: [
+      {
+        id: 'importing',
+        label: 'Importing',
+        component: ImportingDoc,
+      },
+      {
+        id: 'publishing',
+        label: 'Publishing',
+        component: PublishingDoc,
+      },
+      {
+        id: 'enabling',
+        label: 'Enabling',
+        component: EnablingDoc,
+      },
+    ],
+  },
+  {
+    id: 'collections',
+    label: 'Collections',
+    component: CollectionsDoc,
+  },
+  {
+    id: 'primeui-figma-plugin',
+    label: 'PrimeUI Figma Plugin',
+    component: PrimeUIFigmaPluginDoc,
+  },
+  {
+    id: 'update-primeone',
+    label: 'Update PrimeOne',
+    component: UpdatePrimeOneDoc,
+  },
+  {
+    id: 'adding-primeicons',
+    label: 'Adding PrimeIcons',
+    component: AddingPrimeIconsDoc,
+  },
+  {
+    id: 'faq',
+    label: 'FAQ',
+    children: [
+      {
+        id: 'usage',
+        label: 'Usage',
+        component: UsageDoc,
+      },
+      {
+        id: 'components',
+        label: 'Components',
+        component: ComponentsDoc,
+      },
+      {
+        id: 'updates',
+        label: 'Updates',
+        component: UpdatesDoc,
+      },
+      {
+        id: 'roadmap',
+        label: 'Roadmap',
+        component: RoadmapDoc,
+      },
+      {
+        id: 'licence',
+        label: 'Licence',
+        component: LicenceDoc,
+      },
+    ],
+  },
+  {
+    id: 'limitations',
+    label: 'Limitations',
+    component: LimitationsDoc,
+  },
+  {
+    id: 'support',
+    label: 'Support',
+    component: SupportDoc,
+  },
+])
 </script>
 
 <template>

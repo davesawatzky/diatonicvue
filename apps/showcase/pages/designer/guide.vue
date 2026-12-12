@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import BaseDoc from '@/doc/designer/createtheme/BaseDoc.vue'
 import FigmaDoc from '@/doc/designer/createtheme/FigmaDoc.vue'
 import DashboardDoc from '@/doc/designer/DashboardDoc.vue'
@@ -11,82 +12,76 @@ import LimitationsDoc from '@/doc/designer/LimitationsDoc.vue'
 import MigrationAssistantDoc from '@/doc/designer/MigrationAssistantDoc.vue'
 import OverviewDoc from '@/doc/designer/OverviewDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'overview',
-          label: 'Overview',
-          component: OverviewDoc,
-        },
-        {
-          id: 'license',
-          label: 'License',
-          component: LicenseDoc,
-        },
-        {
-          id: 'dashboard',
-          label: 'Dashboard',
-          component: DashboardDoc,
-        },
-        {
-          id: 'create',
-          label: 'Create Theme',
-          description: 'A theme can be initiated from one of the built-in themes or from Figma UI Kit.',
-          children: [
-            {
-              id: 'base',
-              label: 'Base',
-              component: BaseDoc,
-            },
-            {
-              id: 'figma',
-              label: 'Figma',
-              component: FigmaDoc,
-            },
-          ],
-        },
-        {
-          id: 'editor',
-          label: 'Editor',
-          children: [
-            {
-              id: 'tokencollections',
-              label: 'Token Collections',
-              component: TokenCollectionsDoc,
-            },
-            {
-              id: 'customtokens',
-              label: 'Custom Tokens',
-              component: CustomTokensDoc,
-            },
-            {
-              id: 'autocomplete',
-              label: 'Intelligent Completion',
-              component: IntelligentCompletionDoc,
-            },
-            {
-              id: 'typography',
-              label: 'Typography',
-              component: TypographyDoc,
-            },
-          ],
-        },
-        {
-          id: 'migration',
-          label: 'Migration Assistant',
-          component: MigrationAssistantDoc,
-        },
-        {
-          id: 'limitations',
-          label: 'Limitations',
-          component: LimitationsDoc,
-        },
-      ],
-    }
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
   },
-}
+  {
+    id: 'license',
+    label: 'License',
+    component: LicenseDoc,
+  },
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    component: DashboardDoc,
+  },
+  {
+    id: 'create',
+    label: 'Create Theme',
+    description: 'A theme can be initiated from one of the built-in themes or from Figma UI Kit.',
+    children: [
+      {
+        id: 'base',
+        label: 'Base',
+        component: BaseDoc,
+      },
+      {
+        id: 'figma',
+        label: 'Figma',
+        component: FigmaDoc,
+      },
+    ],
+  },
+  {
+    id: 'editor',
+    label: 'Editor',
+    children: [
+      {
+        id: 'tokencollections',
+        label: 'Token Collections',
+        component: TokenCollectionsDoc,
+      },
+      {
+        id: 'customtokens',
+        label: 'Custom Tokens',
+        component: CustomTokensDoc,
+      },
+      {
+        id: 'autocomplete',
+        label: 'Intelligent Completion',
+        component: IntelligentCompletionDoc,
+      },
+      {
+        id: 'typography',
+        label: 'Typography',
+        component: TypographyDoc,
+      },
+    ],
+  },
+  {
+    id: 'migration',
+    label: 'Migration Assistant',
+    component: MigrationAssistantDoc,
+  },
+  {
+    id: 'limitations',
+    label: 'Limitations',
+    component: LimitationsDoc,
+  },
+])
 </script>
 
 <template>

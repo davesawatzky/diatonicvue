@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/organizationchart/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/organizationchart/BasicDoc.vue'
 import ColoredDoc from '@/doc/organizationchart/ColoredDoc.vue'
@@ -8,46 +9,40 @@ import SelectionDoc from '@/doc/organizationchart/SelectionDoc.vue'
 import TemplateDoc from '@/doc/organizationchart/TemplateDoc.vue'
 import ThemingDoc from '@/doc/organizationchart/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'selection',
-          label: 'Selection',
-          component: SelectionDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'colored',
-          label: 'Colored',
-          component: ColoredDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'selection',
+    label: 'Selection',
+    component: SelectionDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'colored',
+    label: 'Colored',
+    component: ColoredDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

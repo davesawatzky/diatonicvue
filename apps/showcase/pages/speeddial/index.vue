@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/speeddial/AccessibilityDoc.vue'
 import CircleDoc from '@/doc/speeddial/CircleDoc.vue'
 import ImportDoc from '@/doc/speeddial/ImportDoc.vue'
@@ -11,25 +12,55 @@ import TemplateDoc from '@/doc/speeddial/TemplateDoc.vue'
 import ThemingDoc from '@/doc/speeddial/theming/index.vue'
 import TooltipDoc from '@/doc/speeddial/TooltipDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        { id: 'import', label: 'Import', component: ImportDoc },
-        { id: 'linear', label: 'Linear', component: LinearDoc },
-        { id: 'circle', label: 'Circle', component: CircleDoc },
-        { id: 'semi-circle', label: 'Semi Circle', component: SemiCircleDoc },
-        { id: 'quarter-circle', label: 'Quarter Circle', component: QuarterCircleDoc },
-        { id: 'tooltip', label: 'Tooltip', component: TooltipDoc },
-        { id: 'mask', label: 'Mask', component: MaskDoc },
-        { id: 'template', label: 'Template', component: TemplateDoc },
-        { id: 'accessibility', label: 'Accessibility', component: AccessibilityDoc },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'linear',
+    label: 'Linear',
+    component: LinearDoc,
+  },
+  {
+    id: 'circle',
+    label: 'Circle',
+    component: CircleDoc,
+  },
+  {
+    id: 'semi-circle',
+    label: 'Semi Circle',
+    component: SemiCircleDoc,
+  },
+  {
+    id: 'quarter-circle',
+    label: 'Quarter Circle',
+    component: QuarterCircleDoc,
+  },
+  {
+    id: 'tooltip',
+    label: 'Tooltip',
+    component: TooltipDoc,
+  },
+  {
+    id: 'mask',
+    label: 'Mask',
+    component: MaskDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

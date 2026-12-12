@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/accordion/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/accordion/BasicDoc.vue'
 import ControlledDoc from '@/doc/accordion/ControlledDoc.vue'
@@ -10,56 +11,50 @@ import PTComponent from '@/doc/accordion/pt/index.vue'
 import TemplateDoc from '@/doc/accordion/TemplateDoc.vue'
 import ThemingDoc from '@/doc/accordion/theming/index.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'dynamic',
-          label: 'Dynamic',
-          component: DynamicDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'disabled',
-          label: 'Disabled',
-          component: Disabled,
-        },
-        {
-          id: 'controlled',
-          label: 'Controlled',
-          component: ControlledDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'dynamic',
+    label: 'Dynamic',
+    component: DynamicDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'disabled',
+    label: 'Disabled',
+    component: Disabled,
+  },
+  {
+    id: 'controlled',
+    label: 'Controlled',
+    component: ControlledDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

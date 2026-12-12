@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/toast/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/toast/BasicDoc.vue'
 import HeadlessDoc from '@/doc/toast/HeadlessDoc.vue'
@@ -12,66 +13,60 @@ import TemplateDoc from '@/doc/toast/TemplateDoc.vue'
 import ThemingDoc from '@/doc/toast/theming/index.vue'
 import ToastServiceDoc from '@/doc/toast/ToastServiceDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'toast-service',
-          label: 'Toast Service',
-          component: ToastServiceDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'severity',
-          label: 'Severity',
-          component: SeverityDoc,
-        },
-        {
-          id: 'position',
-          label: 'Position',
-          component: PositionDoc,
-        },
-        {
-          id: 'multiple',
-          label: 'Multiple',
-          component: MultipleDoc,
-        },
-        {
-          id: 'sticky',
-          label: 'Sticky',
-          component: StickyDoc,
-        },
-        {
-          id: 'template',
-          label: 'Template',
-          component: TemplateDoc,
-        },
-        {
-          id: 'headless',
-          label: 'Headless',
-          component: HeadlessDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'toast-service',
+    label: 'Toast Service',
+    component: ToastServiceDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'severity',
+    label: 'Severity',
+    component: SeverityDoc,
+  },
+  {
+    id: 'position',
+    label: 'Position',
+    component: PositionDoc,
+  },
+  {
+    id: 'multiple',
+    label: 'Multiple',
+    component: MultipleDoc,
+  },
+  {
+    id: 'sticky',
+    label: 'Sticky',
+    component: StickyDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'headless',
+    label: 'Headless',
+    component: HeadlessDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>

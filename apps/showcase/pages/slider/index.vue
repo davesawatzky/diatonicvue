@@ -1,4 +1,5 @@
-<script>
+<script setup lang="ts">
+import { ref } from 'vue'
 import AccessibilityDoc from '@/doc/slider/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/slider/BasicDoc.vue'
 import FilterDoc from '@/doc/slider/FilterDoc.vue'
@@ -11,61 +12,55 @@ import StepDoc from '@/doc/slider/StepDoc.vue'
 import ThemingDoc from '@/doc/slider/theming/index.vue'
 import VerticalDoc from '@/doc/slider/VerticalDoc.vue'
 
-export default {
-  data() {
-    return {
-      docs: [
-        {
-          id: 'import',
-          label: 'Import',
-          component: ImportDoc,
-        },
-        {
-          id: 'basic',
-          label: 'Basic',
-          component: BasicDoc,
-        },
-        {
-          id: 'forms',
-          label: 'Forms',
-          component: FormsDoc,
-        },
-        {
-          id: 'input',
-          label: 'Input',
-          component: InputDoc,
-        },
-        {
-          id: 'step',
-          label: 'Step',
-          component: StepDoc,
-        },
-        {
-          id: 'range',
-          label: 'Range',
-          component: RangeDoc,
-        },
-        {
-          id: 'filter',
-          label: 'Filter',
-          component: FilterDoc,
-        },
-        {
-          id: 'vertical',
-          label: 'Vertical',
-          component: VerticalDoc,
-        },
-        {
-          id: 'accessibility',
-          label: 'Accessibility',
-          component: AccessibilityDoc,
-        },
-      ],
-      ptComponent: PTComponent,
-      themingDoc: ThemingDoc,
-    }
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
   },
-}
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'input',
+    label: 'Input',
+    component: InputDoc,
+  },
+  {
+    id: 'step',
+    label: 'Step',
+    component: StepDoc,
+  },
+  {
+    id: 'range',
+    label: 'Range',
+    component: RangeDoc,
+  },
+  {
+    id: 'filter',
+    label: 'Filter',
+    component: FilterDoc,
+  },
+  {
+    id: 'vertical',
+    label: 'Vertical',
+    component: VerticalDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
 </script>
 
 <template>
