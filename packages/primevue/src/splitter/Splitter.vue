@@ -1,467 +1,573 @@
-<script>
+<script setup lang="ts">
 import { cn } from '@primeuix/utils'
 import { getHeight, getOuterHeight, getOuterWidth, getWidth, isRTL } from '@primeuix/utils/dom'
 import { isArray, isNotEmpty } from '@primeuix/utils/object'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
-import BaseSplitter from './BaseSplitter.vue'
+import SplitterStyle from 'primevue/splitter/style'
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, provide, ref, useSlots, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Splitter',
-  extends: BaseSplitter,
   inheritAttrs: false,
-  emits: ['resizestart', 'resizeend', 'resize'],
-  dragging: false,
-  mouseMoveListener: null,
-  mouseUpListener: null,
-  touchMoveListener: null,
-  touchEndListener: null,
-  size: null,
-  gutterElement: null,
-  startPos: null,
-  prevPanelElement: null,
-  nextPanelElement: null,
-  nextPanelSize: null,
-  prevPanelSize: null,
-  panelSizes: null,
-  prevPanelIndex: null,
-  timer: null,
-  data() {
-    return {
-      prevSize: null,
+})
+
+// Props verbatim from BaseSplitter.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  layout: {
+    type: String,
+    default: 'horizontal',
+  },
+  gutterSize: {
+    type: Number,
+    default: 4,
+  },
+  stateKey: {
+    type: String,
+    default: null,
+  },
+  stateStorage: {
+    type: String,
+    default: 'session',
+  },
+  step: {
+    type: Number,
+    default: 5,
+  },
+})
+
+const emit = defineEmits(['resizestart', 'resizeend', 'resize'])
+
+const slots = useSlots()
+
+// The original's root-level custom options — non-reactive instance
+// properties; per-instance closure lets mirror them (BlockUI `mask`
+// precedent). `panelSizes` is mutated in place by onResize (non-reactive in
+// the original too). NB: the original's `dragging: false` option is written
+// (onResizeStart/clear) but NEVER read — dropped (ScrollTop `overlay`
+// dead-assignment precedent).
+let mouseMoveListener: ((event: any) => void) | null = null
+let mouseUpListener: ((event: any) => void) | null = null
+let touchMoveListener: ((event: any) => void) | null = null
+let touchEndListener: ((event: any) => void) | null = null
+let size: number | null = null
+let gutterElement: any = null
+let startPos: number | null = null
+let prevPanelElement: any = null
+let nextPanelElement: any = null
+let nextPanelSize: number | null = null
+let prevPanelSize: number | null = null
+let panelSizes: any[] | null = null
+let prevPanelIndex: number | null = null
+let timer: ReturnType<typeof setInterval> | null = null
+
+// NB: verbatim quirk — the original's touchEndListener calls
+// `this.resizeEnd(event)`, a method that does NOT exist (the method is
+// onResizeEnd) → TypeError at runtime when touchend fires. Mirrored with an
+// unassigned local so the failure mode stays identical (a silent "fix" to
+// onResizeEnd would change behavior).
+const resizeEnd: any = undefined
+
+// Mirrors the original's `data()`.
+const prevSize = ref<any>(null)
+
+// Template ref for the original's `this.$refs.gutter` — a v-for ref, so the
+// runtime collects the gutter elements into an array (indexed by v-for
+// order), exactly as `this.$refs.gutter` was in the Options API.
+const gutter = ref<any[]>([])
+
+// The original's methods read `this.$el` — `getCurrentInstance().proxy.$el`
+// is the exact same channel as Options API `this.$el` (ScrollTop precedent).
+const instance = getCurrentInstance()!
+
+const base = useBaseComponent(props, {
+  style: SplitterStyle,
+})
+
+const panels = computed(() => {
+  const panelsList = []
+
+  slots.default!().forEach((child) => {
+    if (isSplitterPanel(child)) {
+      panelsList.push(child)
     }
-  },
-  computed: {
-    panels() {
-      const panels = []
-
-      this.$slots.default().forEach((child) => {
-        if (this.isSplitterPanel(child)) {
-          panels.push(child)
-        }
-        else if (child.children instanceof Array) {
-          child.children.forEach((nestedChild) => {
-            if (this.isSplitterPanel(nestedChild)) {
-              panels.push(nestedChild)
-            }
-          })
+    else if (child.children instanceof Array) {
+      child.children.forEach((nestedChild) => {
+        if (isSplitterPanel(nestedChild)) {
+          panelsList.push(nestedChild)
         }
       })
+    }
+  })
 
-      return panels
+  return panelsList
+})
+
+const panelSizeConfig = computed(() => {
+  // programmatic changes
+  return panels.value.map(panel => getPanelSize(panel)).join(',')
+})
+
+// NB: declaration order differs from the original (horizontal before
+// gutterStyle) — computed order is unobservable (both lazy); moved to keep
+// no-use-before-define clean.
+const horizontal = computed(() => {
+  return props.layout === 'horizontal'
+})
+
+const gutterStyle = computed(() => {
+  if (horizontal.value)
+    return { width: `${props.gutterSize}px` }
+  else return { height: `${props.gutterSize}px` }
+})
+
+// NB: the original's getPTOptions is a COMPUTED returning the params object
+// (`this.$slots`-derived context), passed to ptmi unwrapped — mirrored as a
+// computed so the template passes the same object.
+const getPTOptions = computed(() => {
+  return {
+    context: {
+      nested: base.hostInstance.$parentInstance?.nestedState,
     },
-    panelSizeConfig() {
-      // programmatic changes
-      return this.panels.map(panel => this.getPanelSize(panel)).join(',')
-    },
-    gutterStyle() {
-      if (this.horizontal)
-        return { width: `${this.gutterSize}px` }
-      else return { height: `${this.gutterSize}px` }
-    },
-    horizontal() {
-      return this.layout === 'horizontal'
-    },
-    getPTOptions() {
-      return {
-        context: {
-          nested: this.$parentInstance?.nestedState,
-        },
-      }
-    },
-    prevPanelMinSize() {
-      const prevPanelMinSize = getVNodeProp(this.panels[this.prevPanelIndex], 'minSize')
+  }
+})
 
-      if (this.panels[this.prevPanelIndex].props && prevPanelMinSize) {
-        return prevPanelMinSize
-      }
+const prevPanelMinSize = computed(() => {
+  const _prevPanelMinSize = getVNodeProp(panels.value[prevPanelIndex!], 'minSize')
 
-      return 0
-    },
-    nextPanelMinSize() {
-      const nextPanelMinSize = getVNodeProp(this.panels[this.prevPanelIndex + 1], 'minSize')
+  if (panels.value[prevPanelIndex!].props && _prevPanelMinSize) {
+    return _prevPanelMinSize
+  }
 
-      if (this.panels[this.prevPanelIndex + 1].props && nextPanelMinSize) {
-        return nextPanelMinSize
-      }
+  return 0
+})
 
-      return 0
-    },
-    dataP() {
-      return cn({
-        [this.layout]: this.layout,
-        nested: this.$parentInstance?.nestedState != null,
-      })
-    },
-  },
-  watch: {
-    panelSizeConfig() {
-      this.initializePanels()
-    },
-  },
-  mounted() {
-    this.initializePanels()
-  },
-  beforeUnmount() {
-    this.clear()
-    this.unbindMouseListeners()
-  },
-  methods: {
-    isSplitterPanel(child) {
-      return child.type.name === 'SplitterPanel'
-    },
-    getPanelSize(panel) {
-      const size = panel.props && isNotEmpty(panel.props.size)
-        ? panel.props.size
-        : null
+const nextPanelMinSize = computed(() => {
+  const _nextPanelMinSize = getVNodeProp(panels.value[prevPanelIndex! + 1], 'minSize')
 
-      return size ?? 100 / this.panels.length
-    },
-    initializePanels() {
-      if (this.panels && this.panels.length) {
-        let initialized = false
+  if (panels.value[prevPanelIndex! + 1].props && _nextPanelMinSize) {
+    return _nextPanelMinSize
+  }
 
-        if (this.isStateful()) {
-          initialized = this.restoreState()
-        }
+  return 0
+})
 
-        if (!initialized) {
-          const children = [...this.$el.children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel')
-          const _panelSizes = []
+const dataP = computed(() => {
+  return cn({
+    [props.layout]: props.layout,
+    nested: base.hostInstance.$parentInstance?.nestedState != null,
+  })
+})
 
-          this.panels.forEach((panel, i) => {
-            const panelSize = this.getPanelSize(panel)
+watch(panelSizeConfig, () => {
+  initializePanels()
+})
 
-            _panelSizes[i] = panelSize
-            children[i].style.flexBasis = `calc(${panelSize}% - ${(this.panels.length - 1) * this.gutterSize}px)`
-          })
-
-          this.panelSizes = _panelSizes
-          this.prevSize = parseFloat(_panelSizes[0]).toFixed(4)
-        }
-      }
-    },
-    onResizeStart(event, index, isKeyDown) {
-      this.gutterElement = event.currentTarget || event.target.parentElement
-      this.size = this.horizontal
-        ? getWidth(this.$el)
-        : getHeight(this.$el)
-
-      if (!isKeyDown) {
-        this.dragging = true
-        this.startPos = this.layout === 'horizontal'
-          ? event.pageX || event.changedTouches[0].pageX
-          : event.pageY || event.changedTouches[0].pageY
-      }
-
-      this.prevPanelElement = this.gutterElement.previousElementSibling
-      this.nextPanelElement = this.gutterElement.nextElementSibling
-
-      if (isKeyDown) {
-        this.prevPanelSize = this.horizontal
-          ? getOuterWidth(this.prevPanelElement, true)
-          : getOuterHeight(this.prevPanelElement, true)
-        this.nextPanelSize = this.horizontal
-          ? getOuterWidth(this.nextPanelElement, true)
-          : getOuterHeight(this.nextPanelElement, true)
-      }
-      else {
-        this.prevPanelSize = (100 * (this.horizontal
-          ? getOuterWidth(this.prevPanelElement, true)
-          : getOuterHeight(this.prevPanelElement, true))) / this.size
-        this.nextPanelSize = (100 * (this.horizontal
-          ? getOuterWidth(this.nextPanelElement, true)
-          : getOuterHeight(this.nextPanelElement, true))) / this.size
-      }
-
-      this.prevPanelIndex = index
-      this.$emit('resizestart', { originalEvent: event, sizes: this.panelSizes })
-      this.$refs.gutter[index].setAttribute('data-p-gutter-resizing', true)
-      this.$el.setAttribute('data-p-resizing', true)
-    },
-    onResize(event, step, isKeyDown) {
-      let newPos, newPrevPanelSize, newNextPanelSize
-
-      if (isKeyDown) {
-        if (this.horizontal) {
-          newPrevPanelSize = (100 * (this.prevPanelSize + step)) / this.size
-          newNextPanelSize = (100 * (this.nextPanelSize - step)) / this.size
-        }
-        else {
-          newPrevPanelSize = (100 * (this.prevPanelSize - step)) / this.size
-          newNextPanelSize = (100 * (this.nextPanelSize + step)) / this.size
-        }
-      }
-      else {
-        if (this.horizontal) {
-          if (isRTL(this.$el)) {
-            newPos = ((this.startPos - event.pageX) * 100) / this.size
-          }
-          else {
-            newPos = ((event.pageX - this.startPos) * 100) / this.size
-          }
-        }
-        else {
-          newPos = ((event.pageY - this.startPos) * 100) / this.size
-        }
-
-        newPrevPanelSize = this.prevPanelSize + newPos
-        newNextPanelSize = this.nextPanelSize - newPos
-      }
-
-      if (!this.validateResize(newPrevPanelSize, newNextPanelSize)) {
-        newPrevPanelSize = Math.min(Math.max(this.prevPanelMinSize, newPrevPanelSize), 100 - this.nextPanelMinSize)
-        newNextPanelSize = Math.min(Math.max(this.nextPanelMinSize, newNextPanelSize), 100 - this.prevPanelMinSize)
-      }
-
-      this.prevPanelElement.style.flexBasis = `calc(${newPrevPanelSize}% - ${(this.panels.length - 1) * this.gutterSize}px)`
-      this.nextPanelElement.style.flexBasis = `calc(${newNextPanelSize}% - ${(this.panels.length - 1) * this.gutterSize}px)`
-      this.panelSizes[this.prevPanelIndex] = newPrevPanelSize
-      this.panelSizes[this.prevPanelIndex + 1] = newNextPanelSize
-      this.prevSize = parseFloat(newPrevPanelSize).toFixed(4)
-
-      this.$emit('resize', { originalEvent: event, sizes: this.panelSizes })
-    },
-    onResizeEnd(event) {
-      if (this.isStateful()) {
-        this.saveState()
-      }
-
-      this.$emit('resizeend', { originalEvent: event, sizes: this.panelSizes })
-      this.$refs.gutter.forEach(gutter => gutter.setAttribute('data-p-gutter-resizing', false))
-      this.$el.setAttribute('data-p-resizing', false)
-      this.clear()
-    },
-    repeat(event, index, step) {
-      this.onResizeStart(event, index, true)
-      this.onResize(event, step, true)
-    },
-    setTimer(event, index, step) {
-      if (!this.timer) {
-        this.timer = setInterval(() => {
-          this.repeat(event, index, step)
-        }, 40)
-      }
-    },
-    clearTimer() {
-      if (this.timer) {
-        clearInterval(this.timer)
-        this.timer = null
-      }
-    },
-    onGutterKeyUp() {
-      this.clearTimer()
-      this.onResizeEnd()
-    },
-    onGutterKeyDown(event, index) {
-      switch (event.code) {
-        case 'ArrowLeft': {
-          if (this.layout === 'horizontal') {
-            this.setTimer(event, index, this.step * -1)
-          }
-
-          event.preventDefault()
-          break
-        }
-
-        case 'ArrowRight': {
-          if (this.layout === 'horizontal') {
-            this.setTimer(event, index, this.step)
-          }
-
-          event.preventDefault()
-          break
-        }
-
-        case 'ArrowDown': {
-          if (this.layout === 'vertical') {
-            this.setTimer(event, index, this.step * -1)
-          }
-
-          event.preventDefault()
-          break
-        }
-
-        case 'ArrowUp': {
-          if (this.layout === 'vertical') {
-            this.setTimer(event, index, this.step)
-          }
-
-          event.preventDefault()
-          break
-        }
-
-        default:
-          // no op
-          break
-      }
-    },
-    onGutterMouseDown(event, index) {
-      this.onResizeStart(event, index)
-      this.bindMouseListeners()
-    },
-    onGutterTouchStart(event, index) {
-      this.onResizeStart(event, index)
-      this.bindTouchListeners()
-      event.preventDefault()
-    },
-    onGutterTouchMove(event) {
-      this.onResize(event)
-      event.preventDefault()
-    },
-    onGutterTouchEnd(event) {
-      this.onResizeEnd(event)
-      this.unbindTouchListeners()
-      event.preventDefault()
-    },
-    bindMouseListeners() {
-      if (!this.mouseMoveListener) {
-        this.mouseMoveListener = event => this.onResize(event)
-        document.addEventListener('mousemove', this.mouseMoveListener)
-      }
-
-      if (!this.mouseUpListener) {
-        this.mouseUpListener = (event) => {
-          this.onResizeEnd(event)
-          this.unbindMouseListeners()
-        }
-
-        document.addEventListener('mouseup', this.mouseUpListener)
-      }
-    },
-    bindTouchListeners() {
-      if (!this.touchMoveListener) {
-        this.touchMoveListener = event => this.onResize(event.changedTouches[0])
-        document.addEventListener('touchmove', this.touchMoveListener)
-      }
-
-      if (!this.touchEndListener) {
-        this.touchEndListener = (event) => {
-          this.resizeEnd(event)
-          this.unbindTouchListeners()
-        }
-
-        document.addEventListener('touchend', this.touchEndListener)
-      }
-    },
-    validateResize(newPrevPanelSize, newNextPanelSize) {
-      if (newPrevPanelSize > 100 || newPrevPanelSize < 0)
-        return false
-      if (newNextPanelSize > 100 || newNextPanelSize < 0)
-        return false
-
-      if (this.prevPanelMinSize > newPrevPanelSize) {
-        return false
-      }
-
-      if (this.nextPanelMinSize > newNextPanelSize) {
-        return false
-      }
-
-      return true
-    },
-    unbindMouseListeners() {
-      if (this.mouseMoveListener) {
-        document.removeEventListener('mousemove', this.mouseMoveListener)
-        this.mouseMoveListener = null
-      }
-
-      if (this.mouseUpListener) {
-        document.removeEventListener('mouseup', this.mouseUpListener)
-        this.mouseUpListener = null
-      }
-    },
-    unbindTouchListeners() {
-      if (this.touchMoveListener) {
-        document.removeEventListener('touchmove', this.touchMoveListener)
-        this.touchMoveListener = null
-      }
-
-      if (this.touchEndListener) {
-        document.removeEventListener('touchend', this.touchEndListener)
-        this.touchEndListener = null
-      }
-    },
-    clear() {
-      this.dragging = false
-      this.size = null
-      this.startPos = null
-      this.prevPanelElement = null
-      this.nextPanelElement = null
-      this.prevPanelSize = null
-      this.nextPanelSize = null
-      this.gutterElement = null
-      this.prevPanelIndex = null
-    },
-    isStateful() {
-      return this.stateKey != null
-    },
-    getStorage() {
-      switch (this.stateStorage) {
-        case 'local':
-          return window.localStorage
-
-        case 'session':
-          return window.sessionStorage
-
-        default:
-          throw new Error(`${this.stateStorage} is not a valid value for the state storage, supported values are "local" and "session".`)
-      }
-    },
-    saveState() {
-      if (isArray(this.panelSizes)) {
-        this.getStorage().setItem(this.stateKey, JSON.stringify(this.panelSizes))
-      }
-    },
-    restoreState() {
-      const storage = this.getStorage()
-      const stateString = storage.getItem(this.stateKey)
-
-      if (stateString) {
-        this.panelSizes = JSON.parse(stateString)
-        const children = [...this.$el.children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel')
-
-        children.forEach((child, i) => {
-          child.style.flexBasis = `calc(${this.panelSizes[i]}% - ${(this.panels.length - 1) * this.gutterSize}px)`
-        })
-
-        return true
-      }
-
-      return false
-    },
-    resetState() {
-      this.initializePanels()
-    },
-  },
+function isSplitterPanel(child: any) {
+  return child.type.name === 'SplitterPanel'
 }
+
+function getPanelSize(panel: any) {
+  const sizeProp = panel.props && isNotEmpty(panel.props.size)
+    ? panel.props.size
+    : null
+
+  return sizeProp ?? 100 / panels.value.length
+}
+
+function initializePanels() {
+  if (panels.value && panels.value.length) {
+    let initialized = false
+
+    if (isStateful()) {
+      initialized = restoreState()
+    }
+
+    if (!initialized) {
+      const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel')
+      const _panelSizes = []
+
+      panels.value.forEach((panel, i) => {
+        const panelSize = getPanelSize(panel)
+
+        _panelSizes[i] = panelSize
+        children[i].style.flexBasis = `calc(${panelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
+      })
+
+      panelSizes = _panelSizes
+      prevSize.value = parseFloat(_panelSizes[0]).toFixed(4)
+    }
+  }
+}
+
+function onResizeStart(event: any, index: number, isKeyDown?: boolean) {
+  gutterElement = event.currentTarget || event.target.parentElement
+  size = horizontal.value
+    ? getWidth(instance.proxy!.$el as HTMLElement)
+    : getHeight(instance.proxy!.$el as HTMLElement)
+
+  if (!isKeyDown) {
+    // NB: verbatim state machine — the original also set `this.dragging =
+    // true` here (a write-only option, dropped; see the declaration comment).
+    startPos = props.layout === 'horizontal'
+      ? event.pageX || event.changedTouches[0].pageX
+      : event.pageY || event.changedTouches[0].pageY
+  }
+
+  prevPanelElement = gutterElement.previousElementSibling
+  nextPanelElement = gutterElement.nextElementSibling
+
+  if (isKeyDown) {
+    prevPanelSize = horizontal.value
+      ? getOuterWidth(prevPanelElement, true)
+      : getOuterHeight(prevPanelElement, true)
+    nextPanelSize = horizontal.value
+      ? getOuterWidth(nextPanelElement, true)
+      : getOuterHeight(nextPanelElement, true)
+  }
+  else {
+    prevPanelSize = (100 * (horizontal.value
+      ? getOuterWidth(prevPanelElement, true)
+      : getOuterHeight(prevPanelElement, true))) / size!
+    nextPanelSize = (100 * (horizontal.value
+      ? getOuterWidth(nextPanelElement, true)
+      : getOuterHeight(nextPanelElement, true))) / size!
+  }
+
+  prevPanelIndex = index
+  emit('resizestart', { originalEvent: event, sizes: panelSizes })
+  gutter.value[index].setAttribute('data-p-gutter-resizing', true)
+  ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', true)
+}
+
+function onResize(event: any, step?: number, isKeyDown?: boolean) {
+  let newPos, newPrevPanelSize, newNextPanelSize
+
+  if (isKeyDown) {
+    if (horizontal.value) {
+      newPrevPanelSize = (100 * (prevPanelSize! + step!)) / size!
+      newNextPanelSize = (100 * (nextPanelSize! - step!)) / size!
+    }
+    else {
+      newPrevPanelSize = (100 * (prevPanelSize! - step!)) / size!
+      newNextPanelSize = (100 * (nextPanelSize! + step!)) / size!
+    }
+  }
+  else {
+    if (horizontal.value) {
+      if (isRTL(instance.proxy!.$el as HTMLElement)) {
+        newPos = ((startPos! - event.pageX) * 100) / size!
+      }
+      else {
+        newPos = ((event.pageX - startPos!) * 100) / size!
+      }
+    }
+    else {
+      newPos = ((event.pageY - startPos!) * 100) / size!
+    }
+
+    newPrevPanelSize = prevPanelSize! + newPos
+    newNextPanelSize = nextPanelSize! - newPos
+  }
+
+  if (!validateResize(newPrevPanelSize, newNextPanelSize)) {
+    newPrevPanelSize = Math.min(Math.max(prevPanelMinSize.value, newPrevPanelSize), 100 - nextPanelMinSize.value)
+    newNextPanelSize = Math.min(Math.max(nextPanelMinSize.value, newNextPanelSize), 100 - prevPanelMinSize.value)
+  }
+
+  prevPanelElement.style.flexBasis = `calc(${newPrevPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
+  nextPanelElement.style.flexBasis = `calc(${newNextPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
+  panelSizes![prevPanelIndex!] = newPrevPanelSize
+  panelSizes![prevPanelIndex! + 1] = newNextPanelSize
+  prevSize.value = parseFloat(newPrevPanelSize).toFixed(4)
+
+  emit('resize', { originalEvent: event, sizes: panelSizes })
+}
+
+function onResizeEnd(event?: any) {
+  if (isStateful()) {
+    saveState()
+  }
+
+  emit('resizeend', { originalEvent: event, sizes: panelSizes })
+  // NB: verbatim — the arrow parameter shadows the `gutter` ref here, as
+  // `gutter` was a plain parameter name in the original (no ref existed).
+  gutter.value.forEach(gutter => gutter.setAttribute('data-p-gutter-resizing', false))
+  ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', false)
+  clear()
+}
+
+function repeat(event: any, index: number, step: number) {
+  onResizeStart(event, index, true)
+  onResize(event, step, true)
+}
+
+function setTimer(event: any, index: number, step: number) {
+  if (!timer) {
+    timer = setInterval(() => {
+      repeat(event, index, step)
+    }, 40)
+  }
+}
+
+function clearTimer() {
+  if (timer) {
+    clearInterval(timer)
+    timer = null
+  }
+}
+
+function onGutterKeyUp() {
+  clearTimer()
+  onResizeEnd()
+}
+
+function onGutterKeyDown(event: any, index: number) {
+  switch (event.code) {
+    case 'ArrowLeft': {
+      if (props.layout === 'horizontal') {
+        setTimer(event, index, props.step * -1)
+      }
+
+      event.preventDefault()
+      break
+    }
+
+    case 'ArrowRight': {
+      if (props.layout === 'horizontal') {
+        setTimer(event, index, props.step)
+      }
+
+      event.preventDefault()
+      break
+    }
+
+    case 'ArrowDown': {
+      if (props.layout === 'vertical') {
+        setTimer(event, index, props.step * -1)
+      }
+
+      event.preventDefault()
+      break
+    }
+
+    case 'ArrowUp': {
+      if (props.layout === 'vertical') {
+        setTimer(event, index, props.step)
+      }
+
+      event.preventDefault()
+      break
+    }
+
+    default:
+      // no op
+      break
+  }
+}
+
+function onGutterMouseDown(event: any, index: number) {
+  onResizeStart(event, index)
+  bindMouseListeners()
+}
+
+function onGutterTouchStart(event: any, index: number) {
+  onResizeStart(event, index)
+  bindTouchListeners()
+  event.preventDefault()
+}
+
+function onGutterTouchMove(event: any) {
+  onResize(event)
+  event.preventDefault()
+}
+
+function onGutterTouchEnd(event: any) {
+  onResizeEnd(event)
+  unbindTouchListeners()
+  event.preventDefault()
+}
+
+function bindMouseListeners() {
+  if (!mouseMoveListener) {
+    mouseMoveListener = (event: any) => onResize(event)
+    document.addEventListener('mousemove', mouseMoveListener)
+  }
+
+  if (!mouseUpListener) {
+    mouseUpListener = (event: any) => {
+      onResizeEnd(event)
+      unbindMouseListeners()
+    }
+
+    document.addEventListener('mouseup', mouseUpListener)
+  }
+}
+
+function bindTouchListeners() {
+  if (!touchMoveListener) {
+    touchMoveListener = (event: any) => onResize(event.changedTouches[0])
+    document.addEventListener('touchmove', touchMoveListener)
+  }
+
+  if (!touchEndListener) {
+    // NB: verbatim — calls the nonexistent `resizeEnd` (original typo; see
+    // the declaration comment above) → TypeError, mirrored 1:1.
+    touchEndListener = (event: any) => {
+      resizeEnd(event)
+      unbindTouchListeners()
+    }
+
+    document.addEventListener('touchend', touchEndListener)
+  }
+}
+
+function validateResize(newPrevPanelSize: number, newNextPanelSize: number) {
+  if (newPrevPanelSize > 100 || newPrevPanelSize < 0)
+    return false
+  if (newNextPanelSize > 100 || newNextPanelSize < 0)
+    return false
+
+  if (prevPanelMinSize.value > newPrevPanelSize) {
+    return false
+  }
+
+  if (nextPanelMinSize.value > newNextPanelSize) {
+    return false
+  }
+
+  return true
+}
+
+function unbindMouseListeners() {
+  if (mouseMoveListener) {
+    document.removeEventListener('mousemove', mouseMoveListener)
+    mouseMoveListener = null
+  }
+
+  if (mouseUpListener) {
+    document.removeEventListener('mouseup', mouseUpListener)
+    mouseUpListener = null
+  }
+}
+
+function unbindTouchListeners() {
+  if (touchMoveListener) {
+    document.removeEventListener('touchmove', touchMoveListener)
+    touchMoveListener = null
+  }
+
+  if (touchEndListener) {
+    document.removeEventListener('touchend', touchEndListener)
+    touchEndListener = null
+  }
+}
+
+function clear() {
+  // NB: the original also cleared `this.dragging` here (write-only option,
+  // dropped; see the declaration comment).
+  size = null
+  startPos = null
+  prevPanelElement = null
+  nextPanelElement = null
+  prevPanelSize = null
+  nextPanelSize = null
+  gutterElement = null
+  prevPanelIndex = null
+}
+
+function isStateful() {
+  return props.stateKey != null
+}
+
+function getStorage() {
+  switch (props.stateStorage) {
+    case 'local':
+      return window.localStorage
+
+    case 'session':
+      return window.sessionStorage
+
+    default:
+      throw new Error(`${props.stateStorage} is not a valid value for the state storage, supported values are "local" and "session".`)
+  }
+}
+
+function saveState() {
+  if (isArray(panelSizes)) {
+    getStorage().setItem(props.stateKey!, JSON.stringify(panelSizes))
+  }
+}
+
+function restoreState() {
+  const storage = getStorage()
+  const stateString = storage.getItem(props.stateKey!)
+
+  if (stateString) {
+    panelSizes = JSON.parse(stateString)
+    const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel')
+
+    children.forEach((child, i) => {
+      child.style.flexBasis = `calc(${panelSizes![i]}% - ${(panels.value.length - 1) * props.gutterSize}px)`
+    })
+
+    return true
+  }
+
+  return false
+}
+
+// Dead method mirrored 1:1 (never called, not in the template, not in the
+// d.ts): kept for vm-surface parity with the Options API original
+// (ScrollPanel refresh/scrollTop precedent).
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
+function resetState() {
+  initializePanels()
+}
+
+onMounted(() => {
+  initializePanels()
+})
+
+onBeforeUnmount(() => {
+  clear()
+  unbindMouseListeners()
+})
+
+// Provide $pcSplitter and $parentInstance (mirroring BaseSplitter's provide
+// topology)
+provide('$pcSplitter', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" :data-p-resizing="false" :data-p="dataP" v-bind="ptmi('root', getPTOptions)">
+  <div :class="base.cx('root')" :data-p-resizing="false" :data-p="dataP" v-bind="base.ptmi('root', getPTOptions)">
     <template v-for="(panel, i) of panels" :key="i">
       <component :is="panel" tabindex="-1" />
       <div
         v-if="i !== panels.length - 1"
         ref="gutter"
-        :class="cx('gutter')"
+        :class="base.cx('gutter')"
         tabindex="-1"
         :data-p-gutter-resizing="false"
         :data-p="dataP"
-        v-bind="ptm('gutter')"
+        v-bind="base.ptm('gutter')"
         @mousedown="onGutterMouseDown($event, i)"
         @touchstart="onGutterTouchStart($event, i)"
         @touchmove="onGutterTouchMove($event, i)"
         @touchend="onGutterTouchEnd($event, i)"
       >
         <div
-          :class="cx('gutterHandle')"
+          :class="base.cx('gutterHandle')"
           role="separator"
           tabindex="0"
           :style="[gutterStyle]"
           :aria-orientation="layout"
           :aria-valuenow="prevSize"
           :data-p="dataP"
-          v-bind="ptm('gutterHandle')"
+          v-bind="base.ptm('gutterHandle')"
           @keyup="onGutterKeyUp"
           @keydown="onGutterKeyDown($event, i)"
         />

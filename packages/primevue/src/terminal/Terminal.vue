@@ -1,62 +1,96 @@
-<script>
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import TerminalStyle from 'primevue/terminal/style'
 import TerminalService from 'primevue/terminalservice'
-import BaseTerminal from './BaseTerminal.vue'
+import { onBeforeUnmount, onMounted, onUpdated, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'Terminal',
-  extends: BaseTerminal,
   inheritAttrs: false,
-  data() {
-    return {
-      commandText: null,
-      commands: [],
-    }
+})
+
+// Props verbatim from BaseTerminal.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  welcomeMessage: {
+    type: String,
+    default: null,
   },
-  mounted() {
-    TerminalService.on('response', this.responseListener)
-    this.$refs.input.focus()
+  prompt: {
+    type: String,
+    default: null,
   },
-  updated() {
-    this.$el.scrollTop = this.$el.scrollHeight
-  },
-  beforeUnmount() {
-    TerminalService.off('response', this.responseListener)
-  },
-  methods: {
-    onClick() {
-      this.$refs.input.focus()
-    },
-    onKeydown(event) {
-      if (event.key === 'Enter' && this.commandText) {
-        this.commands.push({ text: this.commandText })
-        TerminalService.emit('command', this.commandText)
-        this.commandText = ''
-      }
-    },
-    responseListener(response) {
-      this.commands[this.commands.length - 1].response = response
-    },
-  },
+})
+
+// Template ref for the original's `this.$refs.input` (focus management).
+const input = ref<HTMLInputElement | null>(null)
+
+// Template ref for the root element — the original's `updated()` hook reads
+// `this.$el` (the root div) to auto-scroll.
+const rootEl = ref<HTMLElement | null>(null)
+
+// Mirrors the original's `data()` (commandText starts null).
+const commandText = ref<string | null>(null)
+const commands = ref<any[]>([])
+
+function onClick() {
+  input.value!.focus()
 }
+
+function onKeydown(event: any) {
+  if (event.key === 'Enter' && commandText.value) {
+    commands.value.push({ text: commandText.value })
+    TerminalService.emit('command', commandText.value)
+    commandText.value = ''
+  }
+}
+
+function responseListener(response: any) {
+  commands.value[commands.value.length - 1].response = response
+}
+
+onMounted(() => {
+  TerminalService.on('response', responseListener)
+  input.value!.focus()
+})
+
+// Original's `updated()` hook — auto-scroll to bottom on every re-render.
+onUpdated(() => {
+  rootEl.value!.scrollTop = rootEl.value!.scrollHeight
+})
+
+onBeforeUnmount(() => {
+  TerminalService.off('response', responseListener)
+})
+
+const base = useBaseComponent(props, {
+  style: TerminalStyle,
+})
+
+// Provide $pcTerminal and $parentInstance (mirroring BaseTerminal's provide
+// topology)
+provide('$pcTerminal', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')" @click="onClick">
-    <div v-if="welcomeMessage" :class="cx('welcomeMessage')" v-bind="ptm('welcomeMessage')">
+  <div ref="rootEl" :class="base.cx('root')" v-bind="base.ptmi('root')" @click="onClick">
+    <div v-if="welcomeMessage" :class="base.cx('welcomeMessage')" v-bind="base.ptm('welcomeMessage')">
       {{ welcomeMessage }}
     </div>
-    <div :class="cx('commandList')" v-bind="ptm('content')">
-      <div v-for="(command, i) of commands" :key="command.text + i.toString()" :class="cx('command')" v-bind="ptm('commands')">
-        <span :class="cx('promptLabel')" v-bind="ptm('prompt')">{{ prompt }}</span>
-        <span :class="cx('commandValue')" v-bind="ptm('command')">{{ command.text }}</span>
-        <div :class="cx('commandResponse')" aria-live="polite" v-bind="ptm('response')">
+    <div :class="base.cx('commandList')" v-bind="base.ptm('content')">
+      <div v-for="(command, i) of commands" :key="command.text + i.toString()" :class="base.cx('command')" v-bind="base.ptm('commands')">
+        <span :class="base.cx('promptLabel')" v-bind="base.ptm('prompt')">{{ prompt }}</span>
+        <span :class="base.cx('commandValue')" v-bind="base.ptm('command')">{{ command.text }}</span>
+        <div :class="base.cx('commandResponse')" aria-live="polite" v-bind="base.ptm('response')">
           {{ command.response }}
         </div>
       </div>
     </div>
-    <div :class="cx('prompt')" v-bind="ptm('container')">
-      <span :class="cx('promptLabel')" v-bind="ptm('prompt')">{{ prompt }}</span>
-      <input ref="input" v-model="commandText" :class="cx('promptValue')" type="text" autocomplete="off" v-bind="ptm('commandText')" @keydown="onKeydown">
+    <div :class="base.cx('prompt')" v-bind="base.ptm('container')">
+      <span :class="base.cx('promptLabel')" v-bind="base.ptm('prompt')">{{ prompt }}</span>
+      <input ref="input" v-model="commandText" :class="base.cx('promptValue')" type="text" autocomplete="off" v-bind="base.ptm('commandText')" @keydown="onKeydown">
     </div>
   </div>
 </template>

@@ -1,246 +1,333 @@
-<script>
-import { addClass, focus, isAttributeEquals } from '@primeuix/utils/dom'
+<script setup lang="ts">
+import { addClass, focus as focusUtility, isAttributeEquals } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import EyeIcon from '@primevue/icons/eye'
 import RefreshIcon from '@primevue/icons/refresh'
 import SearchMinusIcon from '@primevue/icons/searchminus'
 import SearchPlusIcon from '@primevue/icons/searchplus'
 import TimesIcon from '@primevue/icons/times'
 import UndoIcon from '@primevue/icons/undo'
-import FocusTrap from 'primevue/focustrap'
+import vFocustrap from 'primevue/focustrap'
+import ImageStyle from 'primevue/image/style'
 import Portal from 'primevue/portal'
 import { blockBodyScroll, unblockBodyScroll } from 'primevue/utils'
-import BaseImage from './BaseImage.vue'
+import { computed, onBeforeUnmount, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'Image',
-  components: {
-    Portal,
-    EyeIcon,
-    RefreshIcon,
-    UndoIcon,
-    SearchMinusIcon,
-    SearchPlusIcon,
-    TimesIcon,
-  },
-  directives: {
-    focustrap: FocusTrap,
-  },
-  extends: BaseImage,
   inheritAttrs: false,
-  emits: ['show', 'hide', 'error'],
-  mask: null,
-  data() {
-    return {
-      maskVisible: false,
-      previewVisible: false,
-      rotate: 0,
-      scale: 1,
-    }
+})
+
+// Props verbatim from BaseImage.vue (<script setup> has no props
+// inheritance); the `type: null` shorthands are untyped-prop mirrors
+// (normalizePropsOptions turns them into `{}` — Batch 1 rule).
+const props = defineProps({
+  ...baseComponentProps,
+  preview: {
+    type: Boolean,
+    default: false,
   },
-  computed: {
-    containerClass() {
-      return [
-        this.cx('root'),
-        this.class,
-      ]
-    },
-    rotateClass() {
-      return `p-image-preview-rotate-${this.rotate}`
-    },
-    imagePreviewStyle() {
-      return { transform: `rotate(${this.rotate}deg) scale(${this.scale})` }
-    },
-    isZoomInDisabled() {
-      return this.zoomInDisabled || this.scale >= 1.5
-    },
-    isZoomOutDisabled() {
-      return this.zoomOutDisabled || this.scale <= 0.5
-    },
-    rightAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.rotateRight : undefined
-    },
-    leftAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.rotateLeft : undefined
-    },
-    zoomInAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.zoomIn : undefined
-    },
-    zoomOutAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.zoomOut : undefined
-    },
-    zoomImageAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.zoomImage : undefined
-    },
-    closeAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.close : undefined
-    },
+  class: {
+    type: null,
+    default: null,
   },
-  beforeUnmount() {
-    if (this.mask) {
-      ZIndex.clear(this.container)
-    }
+  style: {
+    type: null,
+    default: null,
   },
-  methods: {
-    maskRef(el) {
-      this.mask = el
-    },
-    toolbarRef(el) {
-      this.toolbarRef = el
-    },
-    onImageClick() {
-      if (this.preview) {
-        blockBodyScroll()
-        this.maskVisible = true
-        setTimeout(() => {
-          this.previewVisible = true
-        }, 25)
-      }
-    },
-    onPreviewImageClick() {
-      this.previewClick = true
-    },
-    onMaskClick(event) {
-      const isBarActionsClicked = isAttributeEquals(event.target, 'data-pc-section-group', 'action') || event.target.closest('[data-pc-section-group="action"]')
-
-      if (!this.previewClick && !isBarActionsClicked) {
-        this.previewVisible = false
-        this.rotate = 0
-        this.scale = 1
-      }
-
-      this.previewClick = false
-    },
-    onMaskKeydown(event) {
-      switch (event.code) {
-        case 'Escape':
-          this.hidePreview()
-          setTimeout(() => {
-            focus(this.$refs.previewButton)
-          }, 200)
-          event.preventDefault()
-
-          break
-
-        default:
-          break
-      }
-    },
-    onError() {
-      this.$emit('error')
-    },
-    rotateRight() {
-      this.rotate += 90
-      this.previewClick = true
-    },
-    rotateLeft() {
-      this.rotate -= 90
-      this.previewClick = true
-    },
-    zoomIn() {
-      this.scale = this.scale + 0.1
-      this.previewClick = true
-    },
-    zoomOut() {
-      this.scale = this.scale - 0.1
-      this.previewClick = true
-    },
-    onBeforeEnter() {
-      ZIndex.set('modal', this.mask, this.$primevue.config.zIndex.modal)
-    },
-    onEnter() {
-      this.focus()
-      this.$emit('show')
-    },
-    onBeforeLeave() {
-      !this.isUnstyled && addClass(this.mask, 'p-overlay-mask-leave-active')
-    },
-    onLeave() {
-      unblockBodyScroll()
-      this.$emit('hide')
-    },
-    onAfterLeave(el) {
-      ZIndex.clear(el)
-      this.maskVisible = false
-    },
-    focus() {
-      const focusTarget = this.mask.querySelector('[autofocus]')
-
-      if (focusTarget) {
-        focusTarget.focus()
-      }
-    },
-    hidePreview() {
-      this.previewVisible = false
-      this.rotate = 0
-      this.scale = 1
-      unblockBodyScroll()
-    },
+  imageStyle: {
+    type: null,
+    default: null,
   },
+  imageClass: {
+    type: null,
+    default: null,
+  },
+  previewButtonProps: {
+    type: null,
+    default: null,
+  },
+  indicatorIcon: {
+    type: String,
+    default: undefined,
+  },
+  previewIcon: {
+    type: String,
+    default: undefined,
+  },
+  zoomInDisabled: {
+    type: Boolean,
+    default: false,
+  },
+  zoomOutDisabled: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const emit = defineEmits(['show', 'hide', 'error'])
+
+// The original's `mask: null` root custom option — a non-reactive instance
+// property; the per-instance `let` mirrors it (BlockUI precedent). Assigned
+// by the `maskRef` function ref.
+let mask: any = null
+
+// The original's beforeUnmount reads `this.container` — a property defined
+// NOWHERE on Image/BaseImage/BaseComponent (vestigial; the mask element is
+// tracked by `maskRef`) → always undefined → `ZIndex.clear(undefined)` is a
+// no-op (clear guards `e &&`). Mirrored as an unassigned closure let so the
+// read stays literal.
+let container: any
+
+// The original reads/writes `this.previewClick` — an UNDECLARED instance
+// property (not in data()); non-reactive, starts undefined. Closure let.
+let previewClick: any
+
+// Mirrors the original's `data()`.
+const maskVisible = ref(false)
+const previewVisible = ref(false)
+const rotate = ref(0)
+const scale = ref(1)
+
+// Template ref for the original's `this.$refs.previewButton` (Escape focus).
+const previewButton = ref<HTMLElement | null>(null)
+
+// Style-read members (ImageStyle reads instance.isZoomOutDisabled /
+// instance.isZoomInDisabled) — declared BEFORE useBaseComponent (TDZ,
+// ProgressBar precedent) and wired through `exposed`.
+const isZoomInDisabled = computed(() => props.zoomInDisabled || scale.value >= 1.5)
+const isZoomOutDisabled = computed(() => props.zoomOutDisabled || scale.value <= 0.5)
+
+// Dead computed mirrored 1:1 (InlineMessage precedent): nothing reads
+// rotateClass — not the template, not ImageStyle, not the empty ImageMethods
+// d.ts surface. Kept for parity.
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
+const rotateClass = computed(() => `p-image-preview-rotate-${rotate.value}`)
+
+const imagePreviewStyle = computed(() => {
+  return { transform: `rotate(${rotate.value}deg) scale(${scale.value})` }
+})
+
+const base = useBaseComponent(props, {
+  style: ImageStyle,
+  exposed: { isZoomInDisabled, isZoomOutDisabled },
+})
+
+const containerClass = computed(() => {
+  return [
+    base.cx('root'),
+    props.class,
+  ]
+})
+
+const rightAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.rotateRight : undefined)
+
+const leftAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.rotateLeft : undefined)
+
+const zoomInAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.zoomIn : undefined)
+
+const zoomOutAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.zoomOut : undefined)
+
+const zoomImageAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.zoomImage : undefined)
+
+const closeAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined)
+
+function maskRef(el: any) {
+  mask = el
 }
+
+// Dead method mirrored 1:1: the original assigns `this.toolbarRef = el` (the
+// method replacing itself) and NO template ref binds to it — never called.
+// Kept for surface parity with the self-assignment quirk intact.
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
+function toolbarRef(el: any) {
+  toolbarRef = el
+}
+
+function onImageClick() {
+  if (props.preview) {
+    blockBodyScroll()
+    maskVisible.value = true
+    setTimeout(() => {
+      previewVisible.value = true
+    }, 25)
+  }
+}
+
+function onPreviewImageClick() {
+  previewClick = true
+}
+
+function onMaskClick(event: any) {
+  const isBarActionsClicked = isAttributeEquals(event.target, 'data-pc-section-group', 'action') || event.target.closest('[data-pc-section-group="action"]')
+
+  if (!previewClick && !isBarActionsClicked) {
+    previewVisible.value = false
+    rotate.value = 0
+    scale.value = 1
+  }
+
+  previewClick = false
+}
+
+function onMaskKeydown(event: any) {
+  switch (event.code) {
+    case 'Escape':
+      hidePreview()
+      setTimeout(() => {
+        focusUtility(previewButton.value)
+      }, 200)
+      event.preventDefault()
+
+      break
+
+    default:
+      break
+  }
+}
+
+function onError() {
+  emit('error')
+}
+
+function rotateRight() {
+  rotate.value += 90
+  previewClick = true
+}
+
+function rotateLeft() {
+  rotate.value -= 90
+  previewClick = true
+}
+
+function zoomIn() {
+  scale.value = scale.value + 0.1
+  previewClick = true
+}
+
+function zoomOut() {
+  scale.value = scale.value - 0.1
+  previewClick = true
+}
+
+function onBeforeEnter() {
+  ZIndex.set('modal', mask, base.hostInstance.$primevue.config.zIndex.modal)
+}
+
+function onEnter() {
+  focus()
+  emit('show')
+}
+
+function onBeforeLeave() {
+  !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+}
+
+function onLeave() {
+  unblockBodyScroll()
+  emit('hide')
+}
+
+function onAfterLeave(el: any) {
+  ZIndex.clear(el)
+  maskVisible.value = false
+}
+
+// NB: the imported DOM `focus` utility is aliased to `focusUtility` — the
+// original's `focus()` METHOD keeps its name (onEnter calls it); the two
+// lived in different namespaces (module vs `this`) in the Options API.
+function focus() {
+  const focusTarget = mask.querySelector('[autofocus]')
+
+  if (focusTarget) {
+    focusTarget.focus()
+  }
+}
+
+function hidePreview() {
+  previewVisible.value = false
+  rotate.value = 0
+  scale.value = 1
+  unblockBodyScroll()
+}
+
+onBeforeUnmount(() => {
+  if (mask) {
+    ZIndex.clear(container)
+  }
+})
+
+// Provide $pcImage and $parentInstance (mirroring BaseImage's provide
+// topology)
+provide('$pcImage', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <span :class="containerClass" :style="style" v-bind="ptmi('root')">
+  <span :class="containerClass" :style="style" v-bind="base.ptmi('root')">
     <slot name="image" :error-callback="onError">
-      <img :style="imageStyle" :class="imageClass" v-bind="{ ...$attrs, ...ptm('image') }" @error="onError">
+      <img :style="imageStyle" :class="imageClass" v-bind="{ ...$attrs, ...base.ptm('image') }" @error="onError">
     </slot>
     <button
-      v-if="preview" ref="previewButton" :aria-label="zoomImageAriaLabel" type="button" :class="cx('previewMask')" v-bind="{ ...previewButtonProps, ...ptm('previewMask') }"
+      v-if="preview" ref="previewButton" :aria-label="zoomImageAriaLabel" type="button" :class="base.cx('previewMask')" v-bind="{ ...previewButtonProps, ...base.ptm('previewMask') }"
       @click="onImageClick"
     >
       <!-- TODO: indicator* deprecated since v4.0 -->
+      <!-- NB: 'EyeIcon' was registered in the original's components and used
+           as a string in :is — passed as the setup binding (Accordion
+           precedent); renders the identical component. -->
       <slot :name="$slots.previewicon ? 'previewicon' : 'indicatoricon'">
-        <component :is="previewIcon || indicatorIcon ? 'i' : 'EyeIcon'" :class="[cx('previewIcon'), previewIcon]" v-bind="ptm('previewIcon')" />
+        <component :is="previewIcon || indicatorIcon ? 'i' : EyeIcon" :class="[base.cx('previewIcon'), previewIcon]" v-bind="base.ptm('previewIcon')" />
       </slot>
     </button>
     <Portal>
-      <div v-if="maskVisible" :ref="maskRef" v-focustrap role="dialog" :class="cx('mask')" :aria-modal="maskVisible" v-bind="ptm('mask')" @click="onMaskClick" @keydown="onMaskKeydown">
-        <div :class="cx('toolbar')" v-bind="ptm('toolbar')">
-          <button :class="cx('rotateRightButton')" type="button" :aria-label="rightAriaLabel" v-bind="ptm('rotateRightButton')" data-pc-group-section="action" @click="rotateRight">
+      <div v-if="maskVisible" :ref="maskRef" v-focustrap role="dialog" :class="base.cx('mask')" :aria-modal="maskVisible" v-bind="base.ptm('mask')" @click="onMaskClick" @keydown="onMaskKeydown">
+        <div :class="base.cx('toolbar')" v-bind="base.ptm('toolbar')">
+          <button :class="base.cx('rotateRightButton')" type="button" :aria-label="rightAriaLabel" v-bind="base.ptm('rotateRightButton')" data-pc-group-section="action" @click="rotateRight">
             <slot name="refresh">
-              <RefreshIcon v-bind="ptm('rotateRightIcon')" />
+              <RefreshIcon v-bind="base.ptm('rotateRightIcon')" />
             </slot>
           </button>
 
-          <button :class="cx('rotateLeftButton')" type="button" :aria-label="leftAriaLabel" v-bind="ptm('rotateLeftButton')" data-pc-group-section="action" @click="rotateLeft">
+          <button :class="base.cx('rotateLeftButton')" type="button" :aria-label="leftAriaLabel" v-bind="base.ptm('rotateLeftButton')" data-pc-group-section="action" @click="rotateLeft">
             <slot name="undo">
-              <UndoIcon v-bind="ptm('rotateLeftIcon')" />
+              <UndoIcon v-bind="base.ptm('rotateLeftIcon')" />
             </slot>
           </button>
 
           <button
-            :class="cx('zoomOutButton')" type="button" :disabled="isZoomOutDisabled" :aria-label="zoomOutAriaLabel" v-bind="ptm('zoomOutButton')" data-pc-group-section="action"
+            :class="base.cx('zoomOutButton')" type="button" :disabled="isZoomOutDisabled" :aria-label="zoomOutAriaLabel" v-bind="base.ptm('zoomOutButton')" data-pc-group-section="action"
             @click="zoomOut"
           >
             <slot name="zoomout">
-              <SearchMinusIcon v-bind="ptm('zoomOutIcon')" />
+              <SearchMinusIcon v-bind="base.ptm('zoomOutIcon')" />
             </slot>
           </button>
 
           <button
-            :class="cx('zoomInButton')" type="button" :disabled="isZoomInDisabled" :aria-label="zoomInAriaLabel" v-bind="ptm('zoomInButton')" data-pc-group-section="action"
+            :class="base.cx('zoomInButton')" type="button" :disabled="isZoomInDisabled" :aria-label="zoomInAriaLabel" v-bind="base.ptm('zoomInButton')" data-pc-group-section="action"
             @click="zoomIn"
           >
             <slot name="zoomin">
-              <SearchPlusIcon v-bind="ptm('zoomInIcon')" />
+              <SearchPlusIcon v-bind="base.ptm('zoomInIcon')" />
             </slot>
           </button>
 
-          <button :class="cx('closeButton')" type="button" :aria-label="closeAriaLabel" autofocus v-bind="ptm('closeButton')" data-pc-group-section="action" @click="hidePreview">
+          <button :class="base.cx('closeButton')" type="button" :aria-label="closeAriaLabel" autofocus v-bind="base.ptm('closeButton')" data-pc-group-section="action" @click="hidePreview">
             <slot name="close">
-              <TimesIcon v-bind="ptm('closeIcon')" />
+              <TimesIcon v-bind="base.ptm('closeIcon')" />
             </slot>
           </button>
         </div>
         <transition
-          name="p-image-original" v-bind="ptm('transition')" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @before-leave="onBeforeLeave"
+          name="p-image-original" v-bind="base.ptm('transition')" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @before-leave="onBeforeLeave"
           @after-leave="onAfterLeave"
         >
-          <div v-if="previewVisible" v-bind="ptm('originalContainer')">
+          <div v-if="previewVisible" v-bind="base.ptm('originalContainer')">
             <!-- TODO: preview deprecated since v4.0 -->
-            <slot :name="$slots.original ? 'original' : 'preview'" :class="cx('original')" :style="imagePreviewStyle" :preview-callback="onPreviewImageClick">
-              <img :src="$attrs.src" :class="cx('original')" :style="imagePreviewStyle" v-bind="ptm('original')" @click="onPreviewImageClick">
+            <slot :name="$slots.original ? 'original' : 'preview'" :class="base.cx('original')" :style="imagePreviewStyle" :preview-callback="onPreviewImageClick">
+              <img :src="$attrs.src" :class="base.cx('original')" :style="imagePreviewStyle" v-bind="base.ptm('original')" @click="onPreviewImageClick">
             </slot>
           </div>
         </transition>

@@ -1,370 +1,441 @@
-<script>
+<script setup lang="ts">
 import { addClass, getHeight, removeClass } from '@primeuix/utils/dom'
-import BaseScrollPanel from './BaseScrollPanel.vue'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import ScrollPanelStyle from 'primevue/scrollpanel/style'
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, onUpdated, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'ScrollPanel',
-  extends: BaseScrollPanel,
   inheritAttrs: false,
-  initialized: false,
-  documentResizeListener: null,
-  documentMouseMoveListener: null,
-  documentMouseUpListener: null,
-  frame: null,
-  scrollXRatio: null,
-  scrollYRatio: null,
-  isXBarClicked: false,
-  isYBarClicked: false,
-  lastPageX: null,
-  lastPageY: null,
-  timer: null,
-  outsideClickListener: null,
-  data() {
-    return {
-      orientation: 'vertical',
-      lastScrollTop: 0,
-      lastScrollLeft: 0,
-    }
-  },
-  computed: {
-    contentId() {
-      return `${this.$id}_content`
-    },
-  },
-  mounted() {
-    if (this.$el.offsetParent) {
-      this.initialize()
-    }
-  },
-  updated() {
-    if (!this.initialized && this.$el.offsetParent) {
-      this.initialize()
-    }
-  },
-  beforeUnmount() {
-    this.unbindDocumentResizeListener()
+})
 
-    if (this.frame) {
-      window.cancelAnimationFrame(this.frame)
-    }
+// Props verbatim from BaseScrollPanel.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  step: {
+    type: Number,
+    default: 5,
   },
-  methods: {
-    initialize() {
-      this.moveBar()
-      this.bindDocumentResizeListener()
-      this.calculateContainerHeight()
-    },
-    calculateContainerHeight() {
-      const containerStyles = getComputedStyle(this.$el)
-      const xBarStyles = getComputedStyle(this.$refs.xBar)
-      const pureContainerHeight = getHeight(this.$el) - parseInt(xBarStyles.height, 10)
+})
 
-      if (containerStyles['max-height'] !== 'none' && pureContainerHeight === 0) {
-        if (this.$refs.content.offsetHeight + parseInt(xBarStyles.height, 10) > parseInt(containerStyles['max-height'], 10)) {
-          this.$el.style.height = containerStyles['max-height']
+// The original's root-level custom options — non-reactive instance
+// properties; per-instance closure lets mirror them (BlockUI `mask`
+// precedent). NB: `initialized` is NEVER assigned true in the original (only
+// read in updated()) — mirrored as a closure let that stays false, so
+// initialize() re-runs on updates while $el.offsetParent is truthy, exactly
+// as before. The original's `outsideClickListener: null` option is dead
+// (declared, never read or written) — dropped (InlineMessage `timeout`
+// precedent).
+const initialized = false
+let documentResizeListener: (() => void) | null = null
+let documentMouseMoveListener: ((e: any) => void) | null = null
+let documentMouseUpListener: ((e: any) => void) | null = null
+let frame: number | null = null
+let scrollXRatio: number | null = null
+let scrollYRatio: number | null = null
+let isXBarClicked = false
+let isYBarClicked = false
+let lastPageX: number | null = null
+let lastPageY: number | null = null
+let timer: ReturnType<typeof setTimeout> | null = null
+
+// Mirrors the original's `data()`.
+const orientation = ref('vertical')
+const lastScrollTop = ref(0)
+const lastScrollLeft = ref(0)
+
+// Template refs for the original's `this.$refs.content` / `.xBar` / `.yBar`.
+const content = ref<HTMLElement | null>(null)
+const xBar = ref<HTMLElement | null>(null)
+const yBar = ref<HTMLElement | null>(null)
+
+// The original's methods read `this.$el` — `getCurrentInstance().proxy.$el`
+// is the exact same channel as Options API `this.$el` (ScrollTop precedent).
+const instance = getCurrentInstance()!
+
+const base = useBaseComponent(props, {
+  style: ScrollPanelStyle,
+})
+
+const contentId = computed(() => `${base.$id.value}_content`)
+
+function initialize() {
+  moveBar()
+  bindDocumentResizeListener()
+  calculateContainerHeight()
+}
+
+function calculateContainerHeight() {
+  const containerStyles = getComputedStyle(instance.proxy!.$el as HTMLElement)
+  const xBarStyles = getComputedStyle(xBar.value!)
+  const pureContainerHeight = getHeight(instance.proxy!.$el as HTMLElement) - parseInt(xBarStyles.height, 10)
+
+  if (containerStyles['max-height'] !== 'none' && pureContainerHeight === 0) {
+    if (content.value!.offsetHeight + parseInt(xBarStyles.height, 10) > parseInt(containerStyles['max-height'], 10)) {
+      ;(instance.proxy!.$el as HTMLElement).style.height = containerStyles['max-height']
+    }
+    else {
+      ;(instance.proxy!.$el as HTMLElement).style.height = `${content.value!.offsetHeight + parseFloat(containerStyles.paddingTop) + parseFloat(containerStyles.paddingBottom) + parseFloat(containerStyles.borderTopWidth) + parseFloat(containerStyles.borderBottomWidth)}px`
+    }
+  }
+}
+
+function moveBar() {
+  if (content.value) {
+    /* horizontal scroll */
+    const totalWidth = content.value.scrollWidth
+    const ownWidth = content.value.clientWidth
+    const bottom = ((instance.proxy!.$el as HTMLElement).clientHeight - xBar.value!.clientHeight) * -1
+
+    scrollXRatio = ownWidth / totalWidth
+
+    /* vertical scroll */
+    const totalHeight = content.value.scrollHeight
+    const ownHeight = content.value.clientHeight
+    const right = ((instance.proxy!.$el as HTMLElement).clientWidth - yBar.value!.clientWidth) * -1
+
+    scrollYRatio = ownHeight / totalHeight
+
+    const scrollBarWidth = Math.max(scrollXRatio * 100, 10)
+    const scrollBarHeight = Math.max(scrollYRatio * 100, 10)
+
+    frame = requestAnimationFrame(() => {
+      if (xBar.value) {
+        if (scrollXRatio! >= 1) {
+          xBar.value.setAttribute('data-p-scrollpanel-hidden', 'true')
+          !base.isUnstyled.value && addClass(xBar.value, 'p-scrollpanel-hidden')
         }
         else {
-          this.$el.style.height
-            = `${this.$refs.content.offsetHeight + parseFloat(containerStyles.paddingTop) + parseFloat(containerStyles.paddingBottom) + parseFloat(containerStyles.borderTopWidth) + parseFloat(containerStyles.borderBottomWidth)}px`
+          xBar.value.setAttribute('data-p-scrollpanel-hidden', 'false')
+          !base.isUnstyled.value && removeClass(xBar.value, 'p-scrollpanel-hidden')
+
+          xBar.value.style.cssText = `width:${scrollBarWidth}%; inset-inline-start:${(Math.abs(content.value!.scrollLeft) / (totalWidth - ownWidth)) * (100 - scrollBarWidth)}%;bottom:${bottom}px;`
         }
       }
-    },
-    moveBar() {
-      if (this.$refs.content) {
-        /* horizontal scroll */
-        const totalWidth = this.$refs.content.scrollWidth
-        const ownWidth = this.$refs.content.clientWidth
-        const bottom = (this.$el.clientHeight - this.$refs.xBar.clientHeight) * -1
 
-        this.scrollXRatio = ownWidth / totalWidth
+      if (yBar.value) {
+        if (scrollYRatio! >= 1) {
+          yBar.value.setAttribute('data-p-scrollpanel-hidden', 'true')
+          !base.isUnstyled.value && addClass(yBar.value, 'p-scrollpanel-hidden')
+        }
+        else {
+          yBar.value.setAttribute('data-p-scrollpanel-hidden', 'false')
+          !base.isUnstyled.value && removeClass(yBar.value, 'p-scrollpanel-hidden')
 
-        /* vertical scroll */
-        const totalHeight = this.$refs.content.scrollHeight
-        const ownHeight = this.$refs.content.clientHeight
-        const right = (this.$el.clientWidth - this.$refs.yBar.clientWidth) * -1
-
-        this.scrollYRatio = ownHeight / totalHeight
-
-        const scrollBarWidth = Math.max(this.scrollXRatio * 100, 10)
-        const scrollBarHeight = Math.max(this.scrollYRatio * 100, 10)
-
-        this.frame = this.requestAnimationFrame(() => {
-          if (this.$refs.xBar) {
-            if (this.scrollXRatio >= 1) {
-              this.$refs.xBar.setAttribute('data-p-scrollpanel-hidden', 'true')
-              !this.isUnstyled && addClass(this.$refs.xBar, 'p-scrollpanel-hidden')
-            }
-            else {
-              this.$refs.xBar.setAttribute('data-p-scrollpanel-hidden', 'false')
-              !this.isUnstyled && removeClass(this.$refs.xBar, 'p-scrollpanel-hidden')
-
-              this.$refs.xBar.style.cssText = `width:${scrollBarWidth}%; inset-inline-start:${(Math.abs(this.$refs.content.scrollLeft) / (totalWidth - ownWidth)) * (100 - scrollBarWidth)}%;bottom:${bottom}px;`
-            }
-          }
-
-          if (this.$refs.yBar) {
-            if (this.scrollYRatio >= 1) {
-              this.$refs.yBar.setAttribute('data-p-scrollpanel-hidden', 'true')
-              !this.isUnstyled && addClass(this.$refs.yBar, 'p-scrollpanel-hidden')
-            }
-            else {
-              this.$refs.yBar.setAttribute('data-p-scrollpanel-hidden', 'false')
-              !this.isUnstyled && removeClass(this.$refs.yBar, 'p-scrollpanel-hidden')
-
-              this.$refs.yBar.style.cssText
-                = `height:${scrollBarHeight}%; top: calc(${(this.$refs.content.scrollTop / (totalHeight - ownHeight)) * (100 - scrollBarHeight)}% - ${this.$refs.xBar.clientHeight}px); inset-inline-end:${right}px;`
-            }
-          }
-        })
-      }
-    },
-    onYBarMouseDown(e) {
-      this.isYBarClicked = true
-      this.$refs.yBar.focus()
-      this.lastPageY = e.pageY
-      this.$refs.yBar.setAttribute('data-p-scrollpanel-grabbed', 'true')
-      !this.isUnstyled && addClass(this.$refs.yBar, 'p-scrollpanel-grabbed')
-      document.body.setAttribute('data-p-scrollpanel-grabbed', 'true')
-      !this.isUnstyled && addClass(document.body, 'p-scrollpanel-grabbed')
-
-      this.bindDocumentMouseListeners()
-      e.preventDefault()
-    },
-    onXBarMouseDown(e) {
-      this.isXBarClicked = true
-      this.$refs.xBar.focus()
-      this.lastPageX = e.pageX
-      this.$refs.yBar.setAttribute('data-p-scrollpanel-grabbed', 'false')
-      !this.isUnstyled && addClass(this.$refs.xBar, 'p-scrollpanel-grabbed')
-      document.body.setAttribute('data-p-scrollpanel-grabbed', 'false')
-      !this.isUnstyled && addClass(document.body, 'p-scrollpanel-grabbed')
-
-      this.bindDocumentMouseListeners()
-      e.preventDefault()
-    },
-    onScroll(event) {
-      if (this.lastScrollLeft !== event.target.scrollLeft) {
-        this.lastScrollLeft = event.target.scrollLeft
-        this.orientation = 'horizontal'
-      }
-      else if (this.lastScrollTop !== event.target.scrollTop) {
-        this.lastScrollTop = event.target.scrollTop
-        this.orientation = 'vertical'
-      }
-
-      this.moveBar()
-    },
-    onKeyDown(event) {
-      if (this.orientation === 'vertical') {
-        switch (event.code) {
-          case 'ArrowDown': {
-            this.setTimer('scrollTop', this.step)
-            event.preventDefault()
-            break
-          }
-
-          case 'ArrowUp': {
-            this.setTimer('scrollTop', this.step * -1)
-            event.preventDefault()
-            break
-          }
-
-          case 'ArrowLeft':
-
-          case 'ArrowRight': {
-            event.preventDefault()
-            break
-          }
-
-          default:
-            // no op
-            break
+          yBar.value.style.cssText = `height:${scrollBarHeight}%; top: calc(${(content.value!.scrollTop / (totalHeight - ownHeight)) * (100 - scrollBarHeight)}% - ${xBar.value!.clientHeight}px); inset-inline-end:${right}px;`
         }
       }
-      else if (this.orientation === 'horizontal') {
-        switch (event.code) {
-          case 'ArrowRight': {
-            this.setTimer('scrollLeft', this.step)
-            event.preventDefault()
-            break
-          }
-
-          case 'ArrowLeft': {
-            this.setTimer('scrollLeft', this.step * -1)
-            event.preventDefault()
-            break
-          }
-
-          case 'ArrowDown':
-
-          case 'ArrowUp': {
-            event.preventDefault()
-            break
-          }
-
-          default:
-            // no op
-            break
-        }
-      }
-    },
-    onKeyUp() {
-      this.clearTimer()
-    },
-    repeat(bar, step) {
-      this.$refs.content[bar] += step
-      this.moveBar()
-    },
-    setTimer(bar, step) {
-      this.clearTimer()
-      this.timer = setTimeout(() => {
-        this.repeat(bar, step)
-      }, 40)
-    },
-    clearTimer() {
-      if (this.timer) {
-        clearTimeout(this.timer)
-      }
-    },
-    onDocumentMouseMove(e) {
-      if (this.isXBarClicked) {
-        this.onMouseMoveForXBar(e)
-      }
-      else if (this.isYBarClicked) {
-        this.onMouseMoveForYBar(e)
-      }
-      else {
-        this.onMouseMoveForXBar(e)
-        this.onMouseMoveForYBar(e)
-      }
-    },
-    onMouseMoveForXBar(e) {
-      const deltaX = e.pageX - this.lastPageX
-
-      this.lastPageX = e.pageX
-
-      this.frame = this.requestAnimationFrame(() => {
-        this.$refs.content.scrollLeft += deltaX / this.scrollXRatio
-      })
-    },
-    onMouseMoveForYBar(e) {
-      const deltaY = e.pageY - this.lastPageY
-
-      this.lastPageY = e.pageY
-
-      this.frame = this.requestAnimationFrame(() => {
-        this.$refs.content.scrollTop += deltaY / this.scrollYRatio
-      })
-    },
-    onFocus(event) {
-      if (this.$refs.xBar.isSameNode(event.target)) {
-        this.orientation = 'horizontal'
-      }
-      else if (this.$refs.yBar.isSameNode(event.target)) {
-        this.orientation = 'vertical'
-      }
-    },
-    onBlur() {
-      if (this.orientation === 'horizontal') {
-        this.orientation = 'vertical'
-      }
-    },
-    onDocumentMouseUp() {
-      this.$refs.yBar.setAttribute('data-p-scrollpanel-grabbed', 'false')
-      !this.isUnstyled && removeClass(this.$refs.yBar, 'p-scrollpanel-grabbed')
-      this.$refs.xBar.setAttribute('data-p-scrollpanel-grabbed', 'false')
-      !this.isUnstyled && removeClass(this.$refs.xBar, 'p-scrollpanel-grabbed')
-      document.body.setAttribute('data-p-scrollpanel-grabbed', 'false')
-      !this.isUnstyled && removeClass(document.body, 'p-scrollpanel-grabbed')
-
-      this.unbindDocumentMouseListeners()
-      this.isXBarClicked = false
-      this.isYBarClicked = false
-    },
-    requestAnimationFrame(f) {
-      const frame = window.requestAnimationFrame || this.timeoutFrame
-
-      return frame(f)
-    },
-    refresh() {
-      this.moveBar()
-    },
-    scrollTop(scrollTop) {
-      const scrollableHeight = this.$refs.content.scrollHeight - this.$refs.content.clientHeight
-
-      scrollTop = scrollTop > scrollableHeight
-        ? scrollableHeight
-        : scrollTop > 0
-          ? scrollTop
-          : 0
-      this.$refs.content.scrollTop = scrollTop
-    },
-    timeoutFrame(fn) {
-      setTimeout(fn, 0)
-    },
-    bindDocumentMouseListeners() {
-      if (!this.documentMouseMoveListener) {
-        this.documentMouseMoveListener = (e) => {
-          this.onDocumentMouseMove(e)
-        }
-
-        document.addEventListener('mousemove', this.documentMouseMoveListener)
-      }
-
-      if (!this.documentMouseUpListener) {
-        this.documentMouseUpListener = (e) => {
-          this.onDocumentMouseUp(e)
-        }
-
-        document.addEventListener('mouseup', this.documentMouseUpListener)
-      }
-    },
-    unbindDocumentMouseListeners() {
-      if (this.documentMouseMoveListener) {
-        document.removeEventListener('mousemove', this.documentMouseMoveListener)
-        this.documentMouseMoveListener = null
-      }
-
-      if (this.documentMouseUpListener) {
-        document.removeEventListener('mouseup', this.documentMouseUpListener)
-        this.documentMouseUpListener = null
-      }
-    },
-    bindDocumentResizeListener() {
-      if (!this.documentResizeListener) {
-        this.documentResizeListener = () => {
-          this.moveBar()
-        }
-
-        window.addEventListener('resize', this.documentResizeListener)
-      }
-    },
-    unbindDocumentResizeListener() {
-      if (this.documentResizeListener) {
-        window.removeEventListener('resize', this.documentResizeListener)
-        this.documentResizeListener = null
-      }
-    },
-  },
+    })
+  }
 }
+
+function onYBarMouseDown(e: any) {
+  isYBarClicked = true
+  yBar.value!.focus()
+  lastPageY = e.pageY
+  yBar.value!.setAttribute('data-p-scrollpanel-grabbed', 'true')
+  !base.isUnstyled.value && addClass(yBar.value!, 'p-scrollpanel-grabbed')
+  document.body.setAttribute('data-p-scrollpanel-grabbed', 'true')
+  !base.isUnstyled.value && addClass(document.body, 'p-scrollpanel-grabbed')
+
+  bindDocumentMouseListeners()
+  e.preventDefault()
+}
+
+function onXBarMouseDown(e: any) {
+  isXBarClicked = true
+  xBar.value!.focus()
+  lastPageX = e.pageX
+  // NB: verbatim — the original sets the Y bar's grabbed state to 'false'
+  // here (not the X bar's); mirrored 1:1.
+  yBar.value!.setAttribute('data-p-scrollpanel-grabbed', 'false')
+  !base.isUnstyled.value && addClass(xBar.value!, 'p-scrollpanel-grabbed')
+  document.body.setAttribute('data-p-scrollpanel-grabbed', 'false')
+  !base.isUnstyled.value && addClass(document.body, 'p-scrollpanel-grabbed')
+
+  bindDocumentMouseListeners()
+  e.preventDefault()
+}
+
+function onScroll(event: any) {
+  if (lastScrollLeft.value !== event.target.scrollLeft) {
+    lastScrollLeft.value = event.target.scrollLeft
+    orientation.value = 'horizontal'
+  }
+  else if (lastScrollTop.value !== event.target.scrollTop) {
+    lastScrollTop.value = event.target.scrollTop
+    orientation.value = 'vertical'
+  }
+
+  moveBar()
+}
+
+function onKeyDown(event: any) {
+  if (orientation.value === 'vertical') {
+    switch (event.code) {
+      case 'ArrowDown': {
+        setTimer('scrollTop', props.step)
+        event.preventDefault()
+        break
+      }
+
+      case 'ArrowUp': {
+        setTimer('scrollTop', props.step * -1)
+        event.preventDefault()
+        break
+      }
+
+      case 'ArrowLeft':
+
+      case 'ArrowRight': {
+        event.preventDefault()
+        break
+      }
+
+      default:
+        // no op
+        break
+    }
+  }
+  else if (orientation.value === 'horizontal') {
+    switch (event.code) {
+      case 'ArrowRight': {
+        setTimer('scrollLeft', props.step)
+        event.preventDefault()
+        break
+      }
+
+      case 'ArrowLeft': {
+        setTimer('scrollLeft', props.step * -1)
+        event.preventDefault()
+        break
+      }
+
+      case 'ArrowDown':
+
+      case 'ArrowUp': {
+        event.preventDefault()
+        break
+      }
+
+      default:
+        // no op
+        break
+    }
+  }
+}
+
+function onKeyUp() {
+  clearTimer()
+}
+
+function repeat(bar: string, step: number) {
+  ;(content.value as any)[bar] += step
+  moveBar()
+}
+
+function setTimer(bar: string, step: number) {
+  clearTimer()
+  timer = setTimeout(() => {
+    repeat(bar, step)
+  }, 40)
+}
+
+function clearTimer() {
+  if (timer) {
+    clearTimeout(timer)
+  }
+}
+
+function onDocumentMouseMove(e: any) {
+  if (isXBarClicked) {
+    onMouseMoveForXBar(e)
+  }
+  else if (isYBarClicked) {
+    onMouseMoveForYBar(e)
+  }
+  else {
+    onMouseMoveForXBar(e)
+    onMouseMoveForYBar(e)
+  }
+}
+
+function onMouseMoveForXBar(e: any) {
+  const deltaX = e.pageX - lastPageX!
+
+  lastPageX = e.pageX
+
+  frame = requestAnimationFrame(() => {
+    content.value!.scrollLeft += deltaX / scrollXRatio!
+  })
+}
+
+function onMouseMoveForYBar(e: any) {
+  const deltaY = e.pageY - lastPageY!
+
+  lastPageY = e.pageY
+
+  frame = requestAnimationFrame(() => {
+    content.value!.scrollTop += deltaY / scrollYRatio!
+  })
+}
+
+function onFocus(event: any) {
+  if (xBar.value!.isSameNode(event.target)) {
+    orientation.value = 'horizontal'
+  }
+  else if (yBar.value!.isSameNode(event.target)) {
+    orientation.value = 'vertical'
+  }
+}
+
+function onBlur() {
+  if (orientation.value === 'horizontal') {
+    orientation.value = 'vertical'
+  }
+}
+
+function onDocumentMouseUp() {
+  yBar.value!.setAttribute('data-p-scrollpanel-grabbed', 'false')
+  !base.isUnstyled.value && removeClass(yBar.value!, 'p-scrollpanel-grabbed')
+  xBar.value!.setAttribute('data-p-scrollpanel-grabbed', 'false')
+  !base.isUnstyled.value && removeClass(xBar.value!, 'p-scrollpanel-grabbed')
+  document.body.setAttribute('data-p-scrollpanel-grabbed', 'false')
+  !base.isUnstyled.value && removeClass(document.body, 'p-scrollpanel-grabbed')
+
+  unbindDocumentMouseListeners()
+  isXBarClicked = false
+  isYBarClicked = false
+}
+
+// NB: local renamed from the original's `frame` to avoid shadowing the
+// closure let of the same name; behavior identical (the fallback path makes
+// the call return undefined at runtime, exactly as the original — the
+// `if (frame)` guard in beforeUnmount then skips cancelAnimationFrame).
+function requestAnimationFrame(f: (t: number) => void): number {
+  const raf = window.requestAnimationFrame || timeoutFrame
+
+  return raf(f) as number
+}
+
+// Dead method mirrored 1:1 (never called, not in the template, not in the
+// d.ts): kept for vm-surface parity with the Options API original
+// (toolbarRef/rotateClass precedent).
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
+function refresh() {
+  moveBar()
+}
+
+// Dead method mirrored 1:1 (never called; the keyboard path goes through
+// repeat()): kept for vm-surface parity (toolbarRef precedent).
+// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
+function scrollTop(scrollTop: number) {
+  const scrollableHeight = content.value!.scrollHeight - content.value!.clientHeight
+
+  scrollTop = scrollTop > scrollableHeight
+    ? scrollableHeight
+    : scrollTop > 0
+      ? scrollTop
+      : 0
+  content.value!.scrollTop = scrollTop
+}
+
+function timeoutFrame(fn: (t: number) => void) {
+  setTimeout(fn, 0)
+}
+
+function bindDocumentMouseListeners() {
+  if (!documentMouseMoveListener) {
+    documentMouseMoveListener = (e: any) => {
+      onDocumentMouseMove(e)
+    }
+
+    document.addEventListener('mousemove', documentMouseMoveListener)
+  }
+
+  if (!documentMouseUpListener) {
+    // NB: the original's wrapper declared `(e)` and forwarded it to
+    // onDocumentMouseUp, which ignores its arguments — behavior identical.
+    documentMouseUpListener = () => {
+      onDocumentMouseUp()
+    }
+
+    document.addEventListener('mouseup', documentMouseUpListener)
+  }
+}
+
+function unbindDocumentMouseListeners() {
+  if (documentMouseMoveListener) {
+    document.removeEventListener('mousemove', documentMouseMoveListener)
+    documentMouseMoveListener = null
+  }
+
+  if (documentMouseUpListener) {
+    document.removeEventListener('mouseup', documentMouseUpListener)
+    documentMouseUpListener = null
+  }
+}
+
+function bindDocumentResizeListener() {
+  if (!documentResizeListener) {
+    documentResizeListener = () => {
+      moveBar()
+    }
+
+    window.addEventListener('resize', documentResizeListener)
+  }
+}
+
+function unbindDocumentResizeListener() {
+  if (documentResizeListener) {
+    window.removeEventListener('resize', documentResizeListener)
+    documentResizeListener = null
+  }
+}
+
+onMounted(() => {
+  if ((instance.proxy!.$el as HTMLElement).offsetParent) {
+    initialize()
+  }
+})
+
+onUpdated(() => {
+  if (!initialized && (instance.proxy!.$el as HTMLElement).offsetParent) {
+    initialize()
+  }
+})
+
+onBeforeUnmount(() => {
+  unbindDocumentResizeListener()
+
+  if (frame) {
+    window.cancelAnimationFrame(frame)
+  }
+})
+
+// Provide $pcScrollPanel and $parentInstance (mirroring BaseScrollPanel's
+// provide topology)
+provide('$pcScrollPanel', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" v-bind="ptmi('root')">
-    <div :class="cx('contentContainer')" v-bind="ptm('contentContainer')">
-      <div :id="contentId" ref="content" :class="cx('content')" v-bind="ptm('content')" @scroll="onScroll" @mouseenter="moveBar">
+  <div :class="base.cx('root')" v-bind="base.ptmi('root')">
+    <div :class="base.cx('contentContainer')" v-bind="base.ptm('contentContainer')">
+      <div :id="contentId" ref="content" :class="base.cx('content')" v-bind="base.ptm('content')" @scroll="onScroll" @mouseenter="moveBar">
         <slot />
       </div>
     </div>
     <div
       ref="xBar"
-      :class="cx('barx')"
+      :class="base.cx('barx')"
       tabindex="0"
       role="scrollbar"
       aria-orientation="horizontal"
       :aria-controls="contentId"
       :aria-valuenow="lastScrollLeft"
-      v-bind="ptm('barx')"
+      v-bind="base.ptm('barx')"
       data-pc-group-section="bar"
       @mousedown="onXBarMouseDown"
       @keydown="onKeyDown($event)"
@@ -374,13 +445,13 @@ export default {
     />
     <div
       ref="yBar"
-      :class="cx('bary')"
+      :class="base.cx('bary')"
       tabindex="0"
       role="scrollbar"
       aria-orientation="vertical"
       :aria-controls="contentId"
       :aria-valuenow="lastScrollTop"
-      v-bind="ptm('bary')"
+      v-bind="base.ptm('bary')"
       data-pc-group-section="bar"
       @mousedown="onYBarMouseDown"
       @keydown="onKeyDown($event)"

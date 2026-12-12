@@ -1,67 +1,91 @@
-<script>
-import BaseComponent from '@primevue/core/basecomponent'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import DeferredContentStyle from 'primevue/deferredcontent/style'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'DeferredContent',
-  extends: BaseComponent,
   inheritAttrs: false,
-  emits: ['load'],
-  style: DeferredContentStyle,
-  data() {
-    return {
-      loaded: false,
-    }
-  },
-  mounted() {
-    if (!this.loaded) {
-      if (this.shouldLoad())
-        this.load()
-      else this.bindScrollListener()
-    }
-  },
-  beforeUnmount() {
-    this.unbindScrollListener()
-  },
-  methods: {
-    bindScrollListener() {
-      this.documentScrollListener = () => {
-        if (this.shouldLoad()) {
-          this.load()
-          this.unbindScrollListener()
-        }
-      }
+})
 
-      window.addEventListener('scroll', this.documentScrollListener)
-    },
-    unbindScrollListener() {
-      if (this.documentScrollListener) {
-        window.removeEventListener('scroll', this.documentScrollListener)
-        this.documentScrollListener = null
-      }
-    },
-    shouldLoad() {
-      if (this.loaded) {
-        return false
-      }
-      else {
-        const rect = this.$refs.container.getBoundingClientRect()
-        const docElement = document.documentElement
-        const winHeight = docElement.clientHeight
+const props = defineProps({
+  ...baseComponentProps,
+})
 
-        return winHeight >= rect.top
-      }
-    },
-    load(event) {
-      this.loaded = true
-      this.$emit('load', event)
-    },
-  },
+const emit = defineEmits(['load'])
+
+// Template ref for the original's `this.$refs.container` (viewport check).
+const container = ref<HTMLElement | null>(null)
+
+// Mirrors the original's `data()`.
+const loaded = ref(false)
+
+// The original assigned `this.documentScrollListener` — an UNDECLARED instance
+// property (a Vue 2-ism; non-reactive, created/destroyed with the listener).
+// A closure-scoped let mirrors that lifecycle exactly (Dock precedent).
+let documentScrollListener: (() => void) | null = null
+
+function bindScrollListener() {
+  documentScrollListener = () => {
+    if (shouldLoad()) {
+      load()
+      unbindScrollListener()
+    }
+  }
+
+  window.addEventListener('scroll', documentScrollListener)
 }
+
+function unbindScrollListener() {
+  if (documentScrollListener) {
+    window.removeEventListener('scroll', documentScrollListener)
+    documentScrollListener = null
+  }
+}
+
+function shouldLoad() {
+  if (loaded.value) {
+    return false
+  }
+  else {
+    const rect = container.value!.getBoundingClientRect()
+    const docElement = document.documentElement
+    const winHeight = docElement.clientHeight
+
+    return winHeight >= rect.top
+  }
+}
+
+// The `event` param is never passed by either internal caller (kept for
+// verbatim parity — the original emits `$emit('load', undefined)`).
+function load(event?: any) {
+  loaded.value = true
+  emit('load', event)
+}
+
+onMounted(() => {
+  if (!loaded.value) {
+    if (shouldLoad())
+      load()
+    else
+      bindScrollListener()
+  }
+})
+
+onBeforeUnmount(() => {
+  unbindScrollListener()
+})
+
+const base = useBaseComponent(props, {
+  style: DeferredContentStyle,
+})
+
+// No provide() — the original extends BaseComponent directly (which provides
+// nothing); mirrored.
 </script>
 
 <template>
-  <div ref="container" v-bind="ptmi('root')">
+  <div ref="container" v-bind="base.ptmi('root')">
     <slot v-if="loaded" />
   </div>
 </template>

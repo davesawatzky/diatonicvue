@@ -1,52 +1,81 @@
-<script>
-import BaseInplace from './BaseInplace.vue'
+<script setup lang="ts">
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
+import InplaceStyle from 'primevue/inplace/style'
+import { provide, ref, watch } from 'vue'
 
-export default {
+defineOptions({
   name: 'Inplace',
-  extends: BaseInplace,
   inheritAttrs: false,
-  emits: ['open', 'close', 'update:active'],
-  data() {
-    return {
-      d_active: this.active,
-    }
+})
+
+const props = defineProps({
+  ...baseComponentProps,
+  active: {
+    type: Boolean,
+    default: false,
   },
-  watch: {
-    active(newValue) {
-      this.d_active = newValue
-    },
+  disabled: {
+    type: Boolean,
+    default: false,
   },
-  methods: {
-    open(event) {
-      if (this.disabled) {
-        return
-      }
-
-      this.d_active = true
-
-      this.$emit('open', event)
-      this.$emit('update:active', true)
-    },
-    close(event) {
-      this.d_active = false
-
-      this.$emit('close', event)
-      this.$emit('update:active', false)
-
-      setTimeout(() => {
-        this.$refs.display.focus()
-      }, 0)
-    },
+  displayProps: {
+    type: null,
+    default: null,
   },
+})
+
+const emit = defineEmits(['open', 'close', 'update:active'])
+
+// Template ref for the original's `this.$refs.display` (close() focus restore).
+const display = ref<HTMLElement | null>(null)
+
+// Mirrors the original's `data() { d_active }`.
+const d_active = ref(props.active)
+
+watch(() => props.active, (newValue) => {
+  d_active.value = newValue
+})
+
+function open(event: any) {
+  if (props.disabled) {
+    return
+  }
+
+  d_active.value = true
+
+  emit('open', event)
+  emit('update:active', true)
 }
+
+function close(event: any) {
+  d_active.value = false
+
+  emit('close', event)
+  emit('update:active', false)
+
+  // Original derefs `$refs.display` WITHOUT a guard inside the timeout —
+  // kept verbatim (`!` is compile-time only; runtime behavior identical).
+  setTimeout(() => {
+    display.value!.focus()
+  }, 0)
+}
+
+const base = useBaseComponent(props, {
+  style: InplaceStyle,
+})
+
+// Provide $pcInplace and $parentInstance (mirroring BaseInplace's provide
+// topology)
+provide('$pcInplace', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <div :class="cx('root')" aria-live="polite" v-bind="ptmi('root')">
-    <div v-if="!d_active" ref="display" :class="cx('display')" :tabindex="$attrs.tabindex || '0'" role="button" :data-p-disabled="disabled" v-bind="{ ...displayProps, ...ptm('display') }" @click="open" @keydown.enter="open">
+  <div :class="base.cx('root')" aria-live="polite" v-bind="base.ptmi('root')">
+    <div v-if="!d_active" ref="display" :class="base.cx('display')" :tabindex="$attrs.tabindex || '0'" role="button" :data-p-disabled="disabled" v-bind="{ ...displayProps, ...base.ptm('display') }" @click="open" @keydown.enter="open">
       <slot name="display" />
     </div>
-    <div v-else :class="cx('content')" v-bind="ptm('content')">
+    <div v-else :class="base.cx('content')" v-bind="base.ptm('content')">
       <slot name="content" :close-callback="close" />
     </div>
   </div>

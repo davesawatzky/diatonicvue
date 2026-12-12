@@ -1,108 +1,167 @@
-<script>
+<script setup lang="ts">
 import { getWindowScrollTop } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
+import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronUpIcon from '@primevue/icons/chevronup'
 import Button from 'primevue/button'
-import BaseScrollTop from './BaseScrollTop.vue'
+import ScrollTopStyle from 'primevue/scrolltop/style'
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, provide, ref } from 'vue'
 
-export default {
+defineOptions({
   name: 'ScrollTop',
-  components: {
-    ChevronUpIcon,
-    Button,
-  },
-  extends: BaseScrollTop,
   inheritAttrs: false,
-  scrollListener: null,
-  container: null,
-  data() {
-    return {
-      visible: false,
-    }
-  },
-  computed: {
-    scrollTopAriaLabel() {
-      return this.$primevue.config.locale.aria ? this.$primevue.config.locale.aria.scrollTop : undefined
-    },
-  },
-  mounted() {
-    if (this.target === 'window')
-      this.bindDocumentScrollListener()
-    else if (this.target === 'parent')
-      this.bindParentScrollListener()
-  },
-  beforeUnmount() {
-    if (this.target === 'window')
-      this.unbindDocumentScrollListener()
-    else if (this.target === 'parent')
-      this.unbindParentScrollListener()
+})
 
-    if (this.container) {
-      ZIndex.clear(this.container)
-      this.overlay = null
-    }
+// Props verbatim from BaseScrollTop.vue (<script setup> has no props
+// inheritance).
+const props = defineProps({
+  ...baseComponentProps,
+  target: {
+    type: String,
+    default: 'window',
   },
-  methods: {
-    onClick() {
-      const scrollElement = this.target === 'window'
-        ? window
-        : this.$el.parentElement
-
-      scrollElement.scroll({
-        top: 0,
-        behavior: this.behavior,
-      })
-    },
-    checkVisibility(scrollY) {
-      if (scrollY > this.threshold)
-        this.visible = true
-      else this.visible = false
-    },
-    bindParentScrollListener() {
-      this.scrollListener = () => {
-        this.checkVisibility(this.$el.parentElement.scrollTop)
-      }
-
-      this.$el.parentElement.addEventListener('scroll', this.scrollListener)
-    },
-    bindDocumentScrollListener() {
-      this.scrollListener = () => {
-        this.checkVisibility(getWindowScrollTop())
-      }
-
-      window.addEventListener('scroll', this.scrollListener)
-    },
-    unbindParentScrollListener() {
-      if (this.scrollListener) {
-        this.$el.parentElement.removeEventListener('scroll', this.scrollListener)
-        this.scrollListener = null
-      }
-    },
-    unbindDocumentScrollListener() {
-      if (this.scrollListener) {
-        window.removeEventListener('scroll', this.scrollListener)
-        this.scrollListener = null
-      }
-    },
-    onEnter(el) {
-      ZIndex.set('overlay', el, this.$primevue.config.zIndex.overlay)
-    },
-    onAfterLeave(el) {
-      ZIndex.clear(el)
-    },
-    containerRef(el) {
-      this.container = el ? el.$el : undefined
+  threshold: {
+    type: Number,
+    default: 400,
+  },
+  icon: {
+    type: String,
+    default: undefined,
+  },
+  behavior: {
+    type: String,
+    default: 'smooth',
+  },
+  buttonProps: {
+    type: Object,
+    default: () => {
+      return { rounded: true }
     },
   },
+})
+
+// Mirrors the original's `data()`.
+const visible = ref(false)
+
+// The original's root-level custom options `scrollListener: null` /
+// `container: null` — non-reactive instance properties; per-instance closure
+// lets mirror them (BlockUI `mask` precedent). `container` is set by the
+// `containerRef` function ref on the Button.
+let scrollListener: (() => void) | null = null
+let container: any = null
+
+// The original's methods read `this.$el` (the component's root DOM — with
+// the <transition> root: the Button element when visible, a comment node
+// when hidden). `getCurrentInstance().proxy.$el` is the exact same channel
+// as Options API `this.$el` (same public-instance proxy, same mode-independent
+// resolution).
+const instance = getCurrentInstance()!
+
+const base = useBaseComponent(props, {
+  style: ScrollTopStyle,
+})
+
+const scrollTopAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.scrollTop : undefined)
+
+function onClick() {
+  const scrollElement = props.target === 'window'
+    ? window
+    : (instance.proxy!.$el as HTMLElement).parentElement
+
+  scrollElement.scroll({
+    top: 0,
+    behavior: props.behavior,
+  })
 }
+
+function checkVisibility(scrollY: number) {
+  if (scrollY > props.threshold)
+    visible.value = true
+  else
+    visible.value = false
+}
+
+function bindParentScrollListener() {
+  scrollListener = () => {
+    checkVisibility((instance.proxy!.$el as HTMLElement).parentElement.scrollTop)
+  }
+
+  (instance.proxy!.$el as HTMLElement).parentElement.addEventListener('scroll', scrollListener)
+}
+
+function bindDocumentScrollListener() {
+  scrollListener = () => {
+    checkVisibility(getWindowScrollTop())
+  }
+
+  window.addEventListener('scroll', scrollListener)
+}
+
+function unbindParentScrollListener() {
+  if (scrollListener) {
+    (instance.proxy!.$el as HTMLElement).parentElement.removeEventListener('scroll', scrollListener)
+    scrollListener = null
+  }
+}
+
+function unbindDocumentScrollListener() {
+  if (scrollListener) {
+    window.removeEventListener('scroll', scrollListener)
+    scrollListener = null
+  }
+}
+
+function onEnter(el: any) {
+  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+}
+
+function onAfterLeave(el: any) {
+  ZIndex.clear(el)
+}
+
+function containerRef(el: any) {
+  // The ref receives the Button's public instance (converted: the facade —
+  // its `$el` getter delegates to the component proxy, so `el.$el` is the
+  // Button's root DOM exactly as the original's Options-API chain gave).
+  container = el ? el.$el : undefined
+}
+
+onMounted(() => {
+  if (props.target === 'window')
+    bindDocumentScrollListener()
+  else if (props.target === 'parent')
+    bindParentScrollListener()
+})
+
+onBeforeUnmount(() => {
+  if (props.target === 'window')
+    unbindDocumentScrollListener()
+  else if (props.target === 'parent')
+    unbindParentScrollListener()
+
+  if (container) {
+    ZIndex.clear(container)
+    // The original's `this.overlay = null` here — a dead assignment to a
+    // property defined nowhere (nothing reads `overlay`) — dropped
+    // (InlineMessage `timeout` precedent).
+  }
+})
+
+// Provide $pcScrollTop and $parentInstance (mirroring BaseScrollTop's
+// provide topology)
+provide('$pcScrollTop', base.hostInstance)
+provide('$parentInstance', base.hostInstance)
 </script>
 
 <template>
-  <transition name="p-scrolltop" appear v-bind="ptm('transition')" @enter="onEnter" @after-leave="onAfterLeave">
-    <Button v-if="visible" :ref="containerRef" :class="cx('root')" :aria-label="scrollTopAriaLabel" :unstyled="unstyled" v-bind="buttonProps" :pt="ptm('root')" @click="onClick">
+  <transition name="p-scrolltop" appear v-bind="base.ptm('transition')" @enter="onEnter" @after-leave="onAfterLeave">
+    <Button v-if="visible" :ref="containerRef" :class="base.cx('root')" :aria-label="scrollTopAriaLabel" :unstyled="unstyled" v-bind="buttonProps" :pt="base.ptm('root')" @click="onClick">
       <template #icon="slotProps">
-        <slot name="icon" :class="cx('icon')">
-          <component :is="icon ? 'span' : 'ChevronUpIcon'" :class="[cx('icon'), icon, slotProps.class]" v-bind="ptm('root').icon" data-pc-section="icon" />
+        <!-- NB: 'ChevronUpIcon' was registered in the original's components
+             and used as a string in :is — passed as the setup binding
+             (Accordion precedent); renders the identical component. -->
+        <slot name="icon" :class="base.cx('icon')">
+          <component :is="icon ? 'span' : ChevronUpIcon" :class="[base.cx('icon'), icon, slotProps.class]" v-bind="base.ptm('root').icon" data-pc-section="icon" />
         </slot>
       </template>
     </Button>
