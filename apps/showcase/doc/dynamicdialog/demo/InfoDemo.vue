@@ -1,20 +1,17 @@
-<script>
-export default {
-  inject: ['dialogRef'],
-  data() {
-    return {
-      totalProducts: 0,
-    }
-  },
-  mounted() {
-    this.totalProducts = this.dialogRef.data.totalProducts
-  },
-  methods: {
-    closeDialog() {
-      this.dialogRef.close()
-    },
-  },
+<script setup lang="ts">
+import { inject, onMounted, ref } from 'vue'
+
+const dialogRef = inject('dialogRef')
+
+const totalProducts = ref(0)
+
+function closeDialog() {
+  dialogRef.value.close()
 }
+
+onMounted(() => {
+  totalProducts.value = dialogRef.value.data.totalProducts
+})
 </script>
 
 <template>

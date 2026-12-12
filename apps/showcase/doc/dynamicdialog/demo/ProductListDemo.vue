@@ -1,35 +1,34 @@
-<script>
+<script setup lang="ts">
+import { useDialog } from 'primevue/usedialog'
+import { inject, onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 import InfoDemo from './InfoDemo.vue'
 
-export default {
-  inject: ['dialogRef'],
-  data() {
-    return {
-      products: null,
-    }
-  },
-  mounted() {
-    ProductService.getProductsSmall().then(data => (this.products = data.slice(0, 5)))
-  },
-  methods: {
-    selectProduct(data) {
-      this.dialogRef.close(data)
-    },
-    showInfo() {
-      this.$dialog.open(InfoDemo, {
-        props: {
-          header: 'Information',
-          modal: true,
-          dismissableMask: true,
-        },
-        data: {
-          totalProducts: this.products ? this.products.length : 0,
-        },
-      })
-    },
-  },
+const dialog = useDialog()
+
+const dialogRef = inject('dialogRef')
+
+const products = ref(null)
+
+function selectProduct(data) {
+  dialogRef.value.close(data)
 }
+function showInfo() {
+  dialog.open(InfoDemo, {
+    props: {
+      header: 'Information',
+      modal: true,
+      dismissableMask: true,
+    },
+    data: {
+      totalProducts: products.value ? products.value.length : 0,
+    },
+  })
+}
+
+onMounted(() => {
+  ProductService.getProductsSmall().then(data => products.value = data.slice(0, 5))
+})
 </script>
 
 <template>

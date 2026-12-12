@@ -1,11 +1,10 @@
-<script>
-export default {
-  inject: ['dialogRef'],
-  methods: {
-    closeDialog(e) {
-      this.dialogRef.close(e)
-    },
-  },
+<script setup lang="ts">
+import { inject } from 'vue'
+
+const dialogRef = inject('dialogRef')
+
+function closeDialog(e) {
+  dialogRef.value.close(e)
 }
 </script>
 
