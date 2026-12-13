@@ -61,7 +61,6 @@
     "globals": "^17.15.0",
     "pnpm": "^12.29.0",
     "rollup": "^4.70.2",
-    "rollup-plugin-postcss": "^4.0.2",
     "rollup-plugin-vue": "^6.0.0",
     "typescript": "6.0.3",
     "vue": "^3.5.47"

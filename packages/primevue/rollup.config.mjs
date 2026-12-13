@@ -6,7 +6,6 @@ import resolve from '@rollup/plugin-node-resolve'
 import terser from '@rollup/plugin-terser'
 
 import fs from 'fs-extra'
-import postcss from 'rollup-plugin-postcss'
 import vue from 'rollup-plugin-vue'
 
 import { tsPlugin } from '../../scripts/rollup-plugin-ts.mjs'
@@ -133,10 +132,6 @@ const ALIAS_PLUGIN_OPTIONS = {
   entries: ALIAS_ENTRIES,
 }
 
-const POSTCSS_PLUGIN_OPTIONS = {
-  sourceMap: false,
-}
-
 const TERSER_PLUGIN_OPTIONS = {
   compress: {
     keep_infinity: true,
@@ -150,7 +145,6 @@ const TERSER_PLUGIN_OPTIONS = {
 
 const PLUGINS = [
   vue(),
-  postcss(POSTCSS_PLUGIN_OPTIONS),
   tsPlugin(),
 ]
 
