@@ -171,7 +171,7 @@ function updateInkBar() {
   const activeTab = findSingle(content.value, '[data-pc-name="tab"][data-p-active="true"]')
 
   if ($pcTabs.isVertical()) {
-    inkbar.value.style.height = `${getOuterHeight(activeTab)}px`
+    inkbar.value.style.height = `${getOuterHeight(activeTab as HTMLElement)}px`
     inkbar.value.style.top = `${getOffset(activeTab).top - getOffset(tabs.value).top}px`
   }
   else {
@@ -194,7 +194,7 @@ function updateButtonState() {
   }
   else {
     isPrevButtonEnabled.value = scrollLeft !== 0
-    isNextButtonEnabled.value = list.value.offsetWidth >= offsetWidth && parseInt(scrollLeft) !== scrollWidth - width
+    isNextButtonEnabled.value = list.value.offsetWidth >= offsetWidth && parseInt(String(scrollLeft)) !== scrollWidth - width
   }
 }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { findSingle, focus, getFirstFocusableElement, isElement } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isNotEmpty, isPrintableCharacter, resolveFieldData } from '@primeuix/utils/object'
@@ -52,7 +53,7 @@ const props = defineProps({
     default: 'contains',
   },
   filterFields: {
-    type: Array,
+    type: Array as PropType<string[]>,
     default: null,
   },
   virtualScrollerOptions: {
@@ -306,7 +307,7 @@ function getAriaPosInset(index: any) {
 function onFirstHiddenFocus() {
   focus(list)
 
-  const firstFocusableEl = getFirstFocusableElement(rootEl.value, ':not([data-p-hidden-focusable="true"])')
+  const firstFocusableEl = getFirstFocusableElement(rootEl.value!, ':not([data-p-hidden-focusable="true"])')
 
   lastHiddenFocusableElement.value.tabIndex = isElement(firstFocusableEl)
     ? undefined
@@ -318,9 +319,9 @@ function onLastHiddenFocus(event: any) {
   const relatedTarget = event.relatedTarget
 
   if (relatedTarget === list) {
-    const firstFocusableEl = getFirstFocusableElement(rootEl.value, ':not([data-p-hidden-focusable="true"])')
+    const firstFocusableEl = getFirstFocusableElement(rootEl.value!, ':not([data-p-hidden-focusable="true"])')
 
-    focus(firstFocusableEl)
+    focus(firstFocusableEl as HTMLElement)
     firstHiddenFocusableElement.value.tabIndex = undefined
   }
   else {
@@ -957,7 +958,7 @@ function virtualScrollerRef(el: any) {
           :disabled="disabled"
           :unstyled="unstyled"
           :aria-owns="`${$id}_list`"
-          :aria-activedescendant="focusedOptionId"
+          :aria-activedescendant="focusedOptionId ?? undefined"
           :tabindex="!disabled && !focused ? tabindex : -1"
           :pt="base.ptm('pcFilter')"
           @input="onFilterChange"

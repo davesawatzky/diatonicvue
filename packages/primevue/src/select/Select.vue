@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isAndroid, isTouchDevice, isVisible, relativePosition } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isNotEmpty, isPrintableCharacter, resolveFieldData } from '@primeuix/utils/object'
@@ -52,7 +54,7 @@ const props = defineProps({
     default: 'contains',
   },
   filterFields: {
-    type: Array,
+    type: Array as PropType<string[]>,
     default: null,
   },
   editable: Boolean,
@@ -106,7 +108,7 @@ const props = defineProps({
     default: null,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   loading: {
@@ -990,12 +992,12 @@ function onOverlayAfterLeave(el: any) {
 
 function alignOverlay() {
   if (props.appendTo === 'self') {
-    relativePosition(overlay, container.value)
+    relativePosition(overlay, container.value!)
   }
   else {
     if (overlay) {
       overlay.style.minWidth = `${getOuterWidth(container.value)}px`
-      absolutePosition(overlay, container.value)
+      absolutePosition(overlay, container.value!)
     }
   }
 }
@@ -1061,7 +1063,7 @@ function bindLabelClickListener() {
   if (!props.editable && !labelClickListener) {
     const label = document.querySelector(`label[for="${props.labelId}"]`)
 
-    if (label && isVisible(label)) {
+    if (label && isVisible(label as HTMLElement)) {
       labelClickListener = () => {
         focus(focusInput.value)
       }
@@ -1376,7 +1378,7 @@ function virtualScrollerRef(el: any) {
                 role="searchbox"
                 autocomplete="off"
                 :aria-owns="`${$id}_list`"
-                :aria-activedescendant="focusedOptionId"
+                :aria-activedescendant="focusedOptionId ?? undefined"
                 :pt="base.ptm('pcFilter')"
                 :form-control="{ novalidate: true }"
                 @vue:mounted="onFilterUpdated"

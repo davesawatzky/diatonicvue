@@ -341,7 +341,7 @@ function onPaste(event: any) {
   emit('paste', event)
 }
 
-function caret(first?: number, last?: number): any {
+function caret(first?: number | null, last?: number | null): any {
   let range: any
   let begin: number | undefined
   let end: number | undefined

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, findSingle, focus, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isEmpty, isNotEmpty, resolveFieldData } from '@primeuix/utils/object'
@@ -74,7 +76,7 @@ const props = defineProps({
     default: 300,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   forceSelection: {
@@ -471,7 +473,7 @@ function show(isFocus?: boolean) {
 function hide(isFocus?: boolean) {
   const _hide = () => {
     emit('before-hide')
-    dirty = isFocus
+    dirty = !!isFocus
     overlayVisible.value = false
     clicked.value = false
     focusedOptionIndex.value = -1
@@ -853,7 +855,7 @@ function onArrowLeftKey(event: any) {
 
   if (props.multiple) {
     if (isEmpty(target.value) && $filled.value) {
-      focus(multiContainer.value)
+      focus(multiContainer.value!)
       focusedMultipleOptionIndex.value = d_value.value.length
     }
     else {
@@ -1357,7 +1359,7 @@ function findNearestSelectedOptionIndex(index: any, firstCheckUp = false) {
       aria-autocomplete="list"
       :aria-expanded="overlayVisible"
       :aria-controls="overlayVisible ? panelId : undefined"
-      :aria-activedescendant="focused ? focusedOptionId : undefined"
+      :aria-activedescendant="focused ? (focusedOptionId ?? undefined) : undefined"
       :unstyled="unstyled"
       :data-p-has-dropdown="dropdown"
       :pt="base.ptm('pcInputText')"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import RadioButton from 'primevue/radiobutton'
-import { mergeProps, useAttrs } from 'vue'
+import { computed, mergeProps, useAttrs } from 'vue'
 
 defineOptions({
   name: 'RowRadioButton',
@@ -25,6 +25,11 @@ const props = defineProps({
 
 const emit = defineEmits(['change'])
 const attrs = useAttrs()
+
+// NB: `$attrs.disabled` (unknown) -> boolean prop; the cast lives in
+// script because vue's expression compiler does not strip template
+// `as` casts. Runtime-identical pass-through.
+const isDisabled = computed(() => attrs.disabled as boolean)
 
 // Facade-read surface for the column PT callbacks' `parent.instance` reads.
 const exposed: Record<string, any> = {}
@@ -72,5 +77,5 @@ Object.assign(exposed, {
 </script>
 
 <template>
-  <RadioButton :model-value="checked" :binary="true" :disabled="$attrs.disabled" :name="name" :unstyled="unstyled" :pt="getColumnPT('pcRowRadiobutton')" @change="onChange" />
+  <RadioButton :model-value="checked" :binary="true" :disabled="isDisabled" :name="name" :unstyled="unstyled" :pt="getColumnPT('pcRowRadiobutton')" @change="onChange" />
 </template>

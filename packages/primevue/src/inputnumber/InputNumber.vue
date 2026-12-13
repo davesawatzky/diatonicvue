@@ -111,7 +111,7 @@ const props = defineProps({
         'halfExpand',
         'halfTrunc',
         'halfEven',
-      ].includes(value)
+      ].includes(value as string)
     },
   },
   min: {
@@ -522,7 +522,7 @@ function spin(event: any, dir: number) {
   if (input.value) {
     const step = props.step * dir
     const currentValue = parseValue(input.value.$el.value) || 0
-    const newValue = validateValue(addWithPrecision(currentValue, step))
+    const newValue = validateValue(addWithPrecision(currentValue as number, step))
 
     updateInput(newValue, null, 'spin')
     updateModel(event, newValue)

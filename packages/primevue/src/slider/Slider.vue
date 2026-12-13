@@ -231,7 +231,7 @@ function onDragStart(event: any, index: any) {
     return
   }
 
-  rootEl.value!.setAttribute('data-p-sliding', true)
+  rootEl.value!.setAttribute('data-p-sliding', 'true')
   dragging = true
   updateDomData()
 
@@ -254,7 +254,7 @@ function onDrag(event: any) {
 function onDragEnd(event: any) {
   if (dragging) {
     dragging = false
-    rootEl.value!.setAttribute('data-p-sliding', false)
+    rootEl.value!.setAttribute('data-p-sliding', 'false')
     emit('slideend', { originalEvent: event, value: value.value })
   }
 }

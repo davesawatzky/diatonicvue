@@ -237,7 +237,7 @@ const chooseDisabled = computed(() => {
   return props.disabled || (props.fileLimit && props.fileLimit <= files.value.length + uploadedFileCount.value)
 })
 const uploadDisabled = computed(() => {
-  return props.disabled || !hasFiles.value || (props.fileLimit && props.fileLimit < files.value.length)
+  return !!(props.disabled || !hasFiles.value || (props.fileLimit && props.fileLimit < files.value.length))
 })
 const cancelDisabled = computed(() => {
   return props.disabled || !hasFiles.value

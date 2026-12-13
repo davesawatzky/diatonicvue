@@ -98,7 +98,7 @@ function onOptionClick(event: any, value: number) {
     isFocusVisibleItem.value = false
     const firstFocusableEl = getFirstFocusableElement(event.currentTarget as HTMLElement)
 
-    firstFocusableEl && focus(firstFocusableEl)
+    firstFocusableEl && focus(firstFocusableEl as HTMLElement)
   }
 }
 

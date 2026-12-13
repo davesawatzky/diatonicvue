@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { addClass, addStyle, focus as focusElement, getOuterHeight, getOuterWidth, getViewport, setAttribute } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -106,7 +108,7 @@ const props = defineProps({
     default: 0,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   closeIcon: {
@@ -525,7 +527,7 @@ function unbindDocumentDragEndListener() {
   <Portal :append-to="appendTo">
     <div v-if="containerVisible" :ref="maskRef" :class="base.cx('mask')" :style="base.sx('mask', true, { position, modal })" :data-p="dataP" v-bind="base.ptm('mask')" @mousedown="onMaskMouseDown" @mouseup="onMaskMouseUp">
       <transition name="p-dialog" appear v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
-        <div v-if="visible" :ref="containerRef" v-focustrap="{ disabled: !modal }" :class="base.cx('root')" :style="base.sx('root')" role="dialog" :aria-labelledby="ariaLabelledById" :aria-modal="modal" :data-p="dataP" v-bind="base.ptmi('root')">
+        <div v-if="visible" :ref="containerRef" v-focustrap="{ disabled: !modal }" :class="base.cx('root')" :style="base.sx('root')" role="dialog" :aria-labelledby="ariaLabelledById ?? undefined" :aria-modal="modal" :data-p="dataP" v-bind="base.ptmi('root')">
           <slot v-if="$slots.container" name="container" :close-callback="close" :maximize-callback="(event: any) => maximize(event)" :init-drag-callback="initDrag" />
           <template v-else>
             <div v-if="showHeader" :ref="headerContainerRef" :class="base.cx('header')" v-bind="base.ptm('header')" @mousedown="initDrag">

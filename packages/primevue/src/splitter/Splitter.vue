@@ -239,7 +239,7 @@ function onResizeStart(event: any, index: number, isKeyDown?: boolean) {
   prevPanelIndex = index
   emit('resizestart', { originalEvent: event, sizes: panelSizes })
   gutter.value[index].setAttribute('data-p-gutter-resizing', true)
-  ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', true)
+  ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', 'true')
 }
 
 function onResize(event: any, step?: number, isKeyDown?: boolean) {
@@ -281,7 +281,7 @@ function onResize(event: any, step?: number, isKeyDown?: boolean) {
   nextPanelElement.style.flexBasis = `calc(${newNextPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
   panelSizes![prevPanelIndex!] = newPrevPanelSize
   panelSizes![prevPanelIndex! + 1] = newNextPanelSize
-  prevSize.value = parseFloat(newPrevPanelSize).toFixed(4)
+  prevSize.value = parseFloat(String(newPrevPanelSize)).toFixed(4)
 
   emit('resize', { originalEvent: event, sizes: panelSizes })
 }
@@ -295,7 +295,7 @@ function onResizeEnd(event?: any) {
   // NB: verbatim — the arrow parameter shadows the `gutter` ref here, as
   // `gutter` was a plain parameter name in the original (no ref existed).
   gutter.value.forEach(gutter => gutter.setAttribute('data-p-gutter-resizing', false))
-  ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', false)
+  ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', 'false')
   clear()
 }
 

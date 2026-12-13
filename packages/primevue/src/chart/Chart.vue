@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChartTypeRegistry } from 'chart.js'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChartStyle from 'primevue/chart/style'
 import { onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
@@ -61,7 +62,7 @@ function initChart() {
     if (ChartModule && ChartModule.default) {
       // eslint-disable-next-line new-cap -- interop: chart.js ESM default export is lowercase 'default' by spec
       chart = new ChartModule.default(canvas.value, {
-        type: props.type,
+        type: props.type as keyof ChartTypeRegistry,
         data: props.data,
         options: props.options,
         plugins: props.plugins,

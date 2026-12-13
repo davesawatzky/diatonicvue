@@ -214,7 +214,7 @@ function getVirtualScrollerProp(option: string, options?: any) {
 function equals(data1: any, data2: any) {
   return props.compareSelectionBy === 'equals'
     ? data1 === data2
-    : equalsUtil(data1, data2, props.dataKey)
+    : equalsUtil(data1, data2, props.dataKey as string)
 }
 
 function findIndex(data: any, collection: any) {
@@ -688,7 +688,7 @@ Object.assign(exposed, {
           :row-data="rowData"
           :column="col"
           :row-index="rowIndex"
-          :index="i"
+          :index="Number(i)"
           :selected="isSelected"
           :frozen-row="frozenRow"
           :rowspan="rowGroupMode === 'rowspan' ? calculateRowGroupSize(col) : null"

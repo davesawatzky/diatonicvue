@@ -70,7 +70,7 @@ function onClick() {
 
   scrollElement.scroll({
     top: 0,
-    behavior: props.behavior,
+    behavior: props.behavior as ScrollBehavior,
   })
 }
 

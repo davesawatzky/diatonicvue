@@ -424,7 +424,7 @@ async function moveToPreviousCell(event: any) {
 
   if (targetCell) {
     await nextTick()
-    invokeElementMethod(targetCell, 'click')
+    invokeElementMethod(targetCell, 'click' as keyof Element)
     event.preventDefault()
   }
 }
@@ -435,7 +435,7 @@ async function moveToNextCell(event: any) {
 
   if (targetCell) {
     await nextTick()
-    invokeElementMethod(targetCell, 'click')
+    invokeElementMethod(targetCell, 'click' as keyof Element)
     event.preventDefault()
   }
 }

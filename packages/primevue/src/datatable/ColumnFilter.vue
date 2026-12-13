@@ -773,7 +773,7 @@ Object.assign(exposed, {
                 v-for="(matchMode, i) of matchModes"
                 :key="matchMode.label"
                 :class="base.cx('filterConstraint', { matchMode })"
-                :tabindex="i === 0 ? '0' : null"
+                :tabindex="i === 0 ? '0' : undefined"
                 v-bind="getColumnPT('filterConstraint', ptmFilterConstraintOptions(matchMode))"
                 @click="onRowMatchModeChange(matchMode.value)"
                 @keydown="onRowMatchModeKeyDown($event)"
@@ -813,7 +813,7 @@ Object.assign(exposed, {
                   :aria-label="filterRuleAriaLabel"
                   :unstyled="unstyled"
                   :pt="getColumnPT('pcFilterConstraintDropdown')"
-                  @update:model-value="onMenuMatchModeChange($event, i)"
+                  @update:model-value="onMenuMatchModeChange($event, Number(i))"
                 />
                 <component :is="filterElement" v-if="display === 'menu'" :field="field" :filter-model="fieldConstraint" :filter-callback="filterCallback" :apply-filter="applyFilter" />
                 <div v-if="showRemoveIcon" v-bind="getColumnPT('filterRemove')">
@@ -824,7 +824,7 @@ Object.assign(exposed, {
                     :unstyled="unstyled"
                     v-bind="filterButtonProps.popover.removeRule"
                     :pt="getColumnPT('pcFilterRemoveRuleButton')"
-                    @click="removeConstraint(i)"
+                    @click="removeConstraint(Number(i))"
                   >
                     <template #icon="iconProps">
                       <component :is="filterRemoveIconTemplate || TrashIcon" :class="iconProps.class" v-bind="getColumnPT('pcFilterRemoveRuleButton').icon" />

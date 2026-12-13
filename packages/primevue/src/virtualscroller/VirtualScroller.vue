@@ -579,7 +579,7 @@ function calculateOptions() {
               ? { rows: 0, cols: currentFirst.cols }
               : 0)
           : currentFirst,
-        last: Math.min(props.step ? props.step : currentLast, props.items?.length || 0),
+        last: Math.min(props.step ? props.step : (currentLast as number), props.items?.length || 0),
       }
 
       emit('lazy-load', lazyLoadState)

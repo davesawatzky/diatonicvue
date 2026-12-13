@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import DividerStyle from 'primevue/divider/style'
@@ -15,7 +16,7 @@ const props = defineProps({
     default: null,
   },
   layout: {
-    type: String,
+    type: String as PropType<'horizontal' | 'vertical'>,
     default: 'horizontal',
   },
   type: {

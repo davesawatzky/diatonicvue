@@ -69,7 +69,7 @@ const dataP = computed(() => {
     active: $pcAccordionPanel.active,
   })
 })
-const attrs = computed(() => mergeProps(asAttrs.value, a11yAttrs.value, base.ptmi('root', ptParams.value)))
+const attrs = computed(() => mergeProps(asAttrs.value ?? {}, a11yAttrs.value, base.ptmi('root', ptParams.value)))
 
 function onFocus() {
   $pcAccordion.selectOnFocus && changeActiveValue()
@@ -186,7 +186,7 @@ function changeActiveValue() {
 }
 
 function changeFocusedPanel(event: any, element: any) {
-  focus(findHeader(element))
+  focus(findHeader(element) as HTMLElement)
 }
 </script>
 

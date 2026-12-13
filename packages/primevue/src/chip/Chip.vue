@@ -65,7 +65,7 @@ function close(event: Event) {
 </script>
 
 <template>
-  <div v-if="visible" :class="base.cx('root')" :aria-label="label" v-bind="base.ptmi('root')" :data-p="dataP">
+  <div v-if="visible" :class="base.cx('root')" :aria-label="label === null ? undefined : String(label)" v-bind="base.ptmi('root')" :data-p="dataP">
     <slot>
       <img v-if="image" :src="image" v-bind="base.ptm('image')" :class="base.cx('image')">
       <component :is="$slots.icon" v-else-if="$slots.icon" :class="base.cx('icon')" v-bind="base.ptm('icon')" />

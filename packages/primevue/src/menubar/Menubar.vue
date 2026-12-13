@@ -798,7 +798,7 @@ function menubarRef(el: any) {
       tabindex="0"
       :aria-activedescendant="focused ? focusedItemId : undefined"
       :menu-id="$id"
-      :focused-item-id="focused ? focusedItemId : undefined"
+      :focused-item-id="focused ? (focusedItemId ?? undefined) : undefined"
       :active-item-path="activeItemPath"
       :level="0"
       :aria-labelledby="ariaLabelledby"

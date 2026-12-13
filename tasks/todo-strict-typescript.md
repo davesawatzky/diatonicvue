@@ -310,8 +310,113 @@ side-effect restore.
       paren-dense paragraph trips catastrophic backtracking in the
       markdown/no-reversed-media-syntax regex (@eslint/markdown 8.0.3
       under eslint 10). Keep the 2.5/2.6 records in this nested form.
-  - [ ] Batch 2.5 — assignability TS2345/TS2322 (147)
-  - [ ] Batch 2.6 — remainder TS2554 + long tail (~172)
+  - [x] **Batch 2.5 — assignability family** (−120, 251 → 131 clean;
+        TS2345 79→0, TS2322 38→0, TS2488 2→0, incidental TS2367 −1
+        SpeedDial 331). 57 files (56 primevue + core Utils.d.ts),
+        four rounds under one gate (1a appendTo mirrors, 1b `??
+        undefined` use-sites, the 119-site main apply, straggler
+        casts).
+    - PropType mirrors converge .vue prop declarations onto the
+      component .d.ts types cross-component imports already resolve
+      to: filterFields → string[] (Listbox/Select/MultiSelect —
+      FilterService.filter's own signature), rowsPerPageOptions →
+      number[] (DataTable/DataView/TreeTable), SplitButton model →
+      MenuItem[], InputChips modelValue → any[], TreeSelect options
+      → TreeNode[] + filterBy → string | fn, TableBody value →
+      any[], Divider layout → 'horizontal' | 'vertical', plus
+      round 1a's 14 overlay senders' appendTo → HintedString
+      ‹'body' | 'self'› | HTMLElement. Published types unchanged
+      (the d.ts was already the published source) except Divider:
+      its d.ts keeps HintedString (editor-hint marker) while the
+      .vue now states the plain union — flagged.
+    - ref‹any› for DataTable/TreeTable d_sortField/d_sortOrder
+      (Accordion/TieredMenu/DockSub precedent) ends the TS2345
+      cascade into sort callbacks and v-bind reads.
+    - Non-null `!` at guarded derefs (overlay containers, focus
+      inputs, picker, editorElement, previewButton, stateString,
+      sortFn(), DatePicker styles/s) and per-site `as HTMLElement`
+      at @primeuix/utils focus/position/visibility call sites (the
+      repo's element-narrowing convention): CascadeSelect ×4 +
+      position pairs, PanelMenu ×2, SpeedDial ×3, TreeTableRow ×2,
+      TreeSelect, TabList, Listbox, OrderList/PickList scrollInView
+      second args, Select isVisible, AccordionHeader focus(
+      findHeader(...) as HTMLElement) (findSingle returns Element |
+      null — `!` alone insufficient).
+    - Signature widenings where the param is genuinely wider:
+      Timeline getKey/getPTOptions + TreeTable setTabindex index →
+      number | string (v-for indices; bodies arithmetic-free),
+      InputMask caret first/last → number | null (null is real and
+      handled — call-site `!` rejected), core
+      ConnectedOverlayScrollHandler listener → (event?: any)
+      => void (TieredMenu passes an event-taking listener; core
+      d.ts change — flagged; single declaration, primevue tsconfig
+      paths map @primevue/core/* → packages/core/src).
+    - Runtime-identical coercions: Number(i) at v-for index
+      receiver sites (BodyRow/TableHeader ×2/TreeTableRow/TreeTable
+      1231 + ColumnFilter ×2 — downstream arithmetic/.splice make
+      widening the receiver unsafe), parseInt(String(...))
+      (Carousel/TabList) + parseFloat(String(...)) (Splitter) where
+      the operand is a numeric union, setAttribute('true'
+      /'false') string literals (Slider ×2, Splitter ×2 — DOM
+      output identical), `!!` at three boolean returns (FileUpload
+      uploadDisabled's `fileLimit &&` can yield 0, AutoComplete
+      dirty read truthy-only, HeaderCell ×2 sorted), mergeProps
+      (asAttrs.value ?? {}) ×3 (Vue's runtime skips falsy args),
+      PickList sourceList/targetList computeds null → undefined
+      (spec only asserts .length).
+    - Template attribute nullability: tabindex `: null` → `:
+      undefined` ×3 + aria-sort `?? undefined` ×2 (Vue omits null
+      and undefined attributes identically) + round 1b's 9
+      aria/focus-id `?? undefined` use-sites.
+    - DataTable (props.selection as any[]) at the 974 `|| []` and
+      the 1025/1335 spreads + (props.expandedRows as any[]) at
+      2022 — the [Array, Object]-prop spreads (the file's own
+      1211/1212 casts are precedent). NB: 1025/1335/2022 were not
+      in the 251 baseline — tsconfig's incremental:true typecheck
+      surfaced one TS2488 per run in source order across rounds
+      (977 → 1025 → 1335 → 2022); the gate number is a clean run
+      with tsbuildinfo removed. Package-wide audit: DataTable is
+      the only file with spreadable [Array, Object] props
+      (TableBody/BodyRow declare them but never spread/iterate; no
+      call-spread or array-destructuring forms anywhere).
+    - RowCheckbox/RowRadioButton: the inventory's TS2322 was
+      misattributed to :model-value — the failing binding is :
+      disabled="$attrs.disabled" (unknown → boolean | undefined;
+      Checkbox.d.ts modelValue is any). Fixed via an isDisabled
+      computed casting in script: vue's expression compiler does
+      NOT strip template `as` casts (verified against
+      @vue/compiler-dom — output keeps `as boolean`), so template
+      casts are unusable repo-wide.
+    - One-offs: Chart type as keyof ChartTypeRegistry (+ type
+      import), ScrollTop behavior as ScrollBehavior (d.ts says
+      string — convergence cast), Chip aria-label `label === null
+      ? undefined : String(label)` (Vue omits null and undefined
+      attributes identically), VirtualScroller (currentLast as
+      number) (evolving union; Math.min coerces identically),
+      InputNumber validator `value as string` + addWithPrecision
+      (currentValue as number, step) (Number() rejected — would
+      turn non-numerics into NaN), DataView sortFn()!, BodyCell
+      invokeElementMethod 'click' as keyof Element ×2 ('click' is
+      not keyof Element), SpeedDial focusedOptionIndex → ref
+      ‹number | string | null› (holds a DOM id string at runtime;
+      incidentally clears 331's TS2367), TableFooter Object
+      .values(props.columns) (the Record case threw at runtime;
+      arrays identical), equals field arg `props.dataKey as
+      string` ×3.
+    - Behavior: type-level everywhere except TableFooter's Record
+      iteration (previously a runtime throw) and the PickList
+      computeds' null → undefined — DOM output identical for the
+      setAttribute/tabindex/aria/Chip changes.
+    - Gates: typecheck 251 → 131 clean (zero increases; zero
+      changes in unmodified files — all 49 per-file diffs are
+      decreases in modified files); eslint 0E on all 57 files with
+      per-file warning counts identical to HEAD (75W all
+      pre-existing); suite 3F/434P of 437 = baseline (same 3 known
+      failures).
+  - [ ] Batch 2.6 — remainder (131 at the 2.5 final clean baseline:
+        TS2554 51, TS2362/TS2363/TS2769 13 each, TS2365 11, TS2551
+        7, TS2367 6, TS2698 5, TS7015 4, TS2464/TS2722/TS2774 2
+        each, TS2571/TS2630 1)
 - [ ] T2.2 icons/forms `.vue` layers (already green at gate; re-verify after
       cross-package changes)
 - [ ] T2.3 volt (186)

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { addStyle, findSingle, focus, getHiddenElementOuterHeight, getHiddenElementOuterWidth, getViewport, isTouchDevice } from '@primeuix/utils/dom'
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -21,7 +23,7 @@ const props = defineProps({
     default: null,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   autoZIndex: {
@@ -820,7 +822,7 @@ function listRef(el: any) {
           aria-orientation="vertical"
           :aria-activedescendant="focused ? focusedItemIdx : undefined"
           :menu-id="$id"
-          :focused-item-id="focused ? focusedItemIdx : undefined"
+          :focused-item-id="focused ? (focusedItemIdx ?? undefined) : undefined"
           :items="processedItems"
           :templates="$slots"
           :active-item-path="activeItemPath"

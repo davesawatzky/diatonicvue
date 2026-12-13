@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { MenuItem } from 'primevue/menuitem'
+import type { PropType } from 'vue'
 import { isEmpty } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
@@ -23,7 +26,7 @@ const props = defineProps({
     default: null,
   },
   model: {
-    type: Array,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   autoZIndex: {
@@ -35,7 +38,7 @@ const props = defineProps({
     default: 0,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   disabled: {

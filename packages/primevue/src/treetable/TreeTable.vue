@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { addStyle, clearSelection, find, getAttribute, getIndex, getOffset, getOuterWidth, isRTL, setAttribute } from '@primeuix/utils/dom'
 import { localeComparator, resolveFieldData, sort } from '@primeuix/utils/object'
@@ -87,7 +88,7 @@ const props = defineProps({
     default: 5,
   },
   rowsPerPageOptions: {
-    type: Array,
+    type: Array as PropType<number[]>,
     default: null,
   },
   currentPageReportTemplate: {
@@ -221,8 +222,8 @@ const emit = defineEmits([
 const d_expandedKeys = ref<any>(props.expandedKeys || {})
 const d_first = ref(props.first)
 const d_rows = ref(props.rows)
-const d_sortField = ref(props.sortField)
-const d_sortOrder = ref(props.sortOrder)
+const d_sortField = ref<any>(props.sortField)
+const d_sortOrder = ref<any>(props.sortOrder)
 const d_multiSortMeta = ref<any>(props.multiSortMeta
   ? [...props.multiSortMeta]
   : [])
@@ -1023,7 +1024,7 @@ function destroyStyleElement() {
   }
 }
 
-function setTabindex(node: any, index: number) {
+function setTabindex(node: any, index: number | string) {
   if (isNodeSelected(node)) {
     hasASelectedNode.value = true
 

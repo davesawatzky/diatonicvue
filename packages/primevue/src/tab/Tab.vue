@@ -87,7 +87,7 @@ const ptParams = computed(() => {
   }
 })
 const attrs = computed(() => {
-  return mergeProps(asAttrs.value, a11yAttrs.value, base.ptmi('root', ptParams.value))
+  return mergeProps(asAttrs.value ?? {}, a11yAttrs.value, base.ptmi('root', ptParams.value))
 })
 const dataP = computed(() => {
   return cn({

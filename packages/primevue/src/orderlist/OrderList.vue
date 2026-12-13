@@ -305,7 +305,7 @@ function updateListScroll() {
   if (listItems && listItems.length) {
     switch (reorderDirection) {
       case 'up':
-        scrollInView(list, listItems[0])
+        scrollInView(list, listItems[0] as HTMLElement)
         break
 
       case 'top':
@@ -313,7 +313,7 @@ function updateListScroll() {
         break
 
       case 'down':
-        scrollInView(list, listItems[listItems.length - 1])
+        scrollInView(list, listItems[listItems.length - 1] as HTMLElement)
         break
 
       case 'bottom':

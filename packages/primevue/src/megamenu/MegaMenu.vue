@@ -850,7 +850,7 @@ function menubarRef(el: any) {
       :aria-orientation="orientation"
       :aria-activedescendant="focused ? focusedItemId : undefined"
       :menu-id="$id"
-      :focused-item-id="focused ? focusedItemId : undefined"
+      :focused-item-id="focused ? (focusedItemId ?? undefined) : undefined"
       :items="processedItems"
       :horizontal="horizontal"
       :templates="$slots"

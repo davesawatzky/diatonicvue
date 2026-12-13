@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import Chip from 'primevue/chip'
 import InputChipsStyle from 'primevue/inputchips/style'
@@ -12,7 +13,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   modelValue: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   max: {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { localeComparator, resolveFieldData, sort } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import DataViewStyle from 'primevue/dataview/style'
@@ -55,7 +56,7 @@ const props = defineProps({
     default: 5,
   },
   rowsPerPageOptions: {
-    type: Array,
+    type: Array as PropType<number[]>,
     default: null,
   },
   currentPageReportTemplate: {
@@ -124,7 +125,7 @@ const items = computed(() => {
     let data = props.value
 
     if (data && data.length && props.sortField) {
-      data = sortFn()
+      data = sortFn()!
     }
 
     if (props.paginator) {

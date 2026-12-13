@@ -86,7 +86,7 @@ const props = defineProps({
     default: 5,
   },
   rowsPerPageOptions: {
-    type: Array,
+    type: Array as PropType<number[]>,
     default: null,
   },
   currentPageReportTemplate: {
@@ -388,8 +388,8 @@ const emit = defineEmits([
 // / `$data` channel for PT callbacks (TabView/Paginator precedent).
 const d_first = ref(props.first)
 const d_rows = ref(props.rows)
-const d_sortField = ref(props.sortField)
-const d_sortOrder = ref(props.sortOrder)
+const d_sortField = ref<any>(props.sortField)
+const d_sortOrder = ref<any>(props.sortOrder)
 const d_nullSortOrder = ref(props.nullSortOrder)
 const d_multiSortMeta = ref(props.multiSortMeta
   ? [...props.multiSortMeta]
@@ -971,7 +971,7 @@ function onRowClick(e: any) {
           }
           else if (isMultipleSelectionMode()) {
             let _selection = metaKey
-              ? props.selection || []
+              ? (props.selection as any[]) || []
               : []
 
             _selection = [..._selection, rowData]
@@ -1022,7 +1022,7 @@ function onRowClick(e: any) {
           }
           else {
             const _selection = props.selection
-              ? [...props.selection, rowData]
+              ? [...(props.selection as any[]), rowData]
               : [rowData]
 
             emit('update:selection', _selection)
@@ -1332,7 +1332,7 @@ function toggleRowWithCheckbox(event: any) {
   }
   else {
     let _selection = props.selection
-      ? [...props.selection]
+      ? [...(props.selection as any[])]
       : []
 
     _selection = [..._selection, rowData]
@@ -1444,7 +1444,7 @@ function updateEditingRowKeys(editingRows: any) {
 function equals(data1: any, data2: any) {
   return props.compareSelectionBy === 'equals'
     ? data1 === data2
-    : equalsUtil(data1, data2, props.dataKey)
+    : equalsUtil(data1, data2, props.dataKey as string)
 }
 
 function selectRange(event: any) {
@@ -2019,7 +2019,7 @@ function toggleRow(event: any) {
   }
   else {
     expandedRows = props.expandedRows
-      ? [...props.expandedRows]
+      ? [...(props.expandedRows as any[])]
       : []
     expanded
       ? expandedRows.push(rowData)
@@ -2150,7 +2150,7 @@ function restoreState() {
 
   let parsedState
   try {
-    parsedState = JSON.parse(stateString, reviver)
+    parsedState = JSON.parse(stateString!, reviver)
   }
   catch (error) {}
   if (!parsedState || typeof parsedState !== 'object') {

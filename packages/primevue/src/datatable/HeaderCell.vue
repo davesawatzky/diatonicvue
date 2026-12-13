@@ -163,7 +163,7 @@ const sortState = computed(() => {
   let sortOrder = null
 
   if (props.sortMode === 'single') {
-    sorted = props.sortField && (props.sortField === columnProp('field') || props.sortField === columnProp('sortField'))
+    sorted = !!props.sortField && (props.sortField === columnProp('field') || props.sortField === columnProp('sortField'))
     sortOrder = sorted ? props.sortOrder : 0
   }
   else if (props.sortMode === 'multiple') {
@@ -364,11 +364,11 @@ Object.assign(exposed, {
   <th
     :style="containerStyle"
     :class="containerClass"
-    :tabindex="columnProp('sortable') ? '0' : null"
+    :tabindex="columnProp('sortable') ? '0' : undefined"
     role="columnheader"
     :colspan="columnProp('colspan')"
     :rowspan="columnProp('rowspan')"
-    :aria-sort="ariaSort"
+    :aria-sort="ariaSort ?? undefined"
     v-bind="{ ...getColumnPT('root'), ...getColumnPT('headerCell') }"
     :data-p-sortable-column="columnProp('sortable')"
     :data-p-resizable-column="resizableColumns"

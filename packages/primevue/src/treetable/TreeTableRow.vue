@@ -137,7 +137,7 @@ const selected = computed(() => {
 
 const isSelectedWithContextMenu = computed(() => {
   if (props.node && props.contextMenuSelection) {
-    return equals(props.node, props.contextMenuSelection, props.dataKey)
+    return equals(props.node, props.contextMenuSelection, props.dataKey as string)
   }
 
   return false
@@ -308,7 +308,7 @@ function onArrowLeftKey(event: any) {
 function onHomeKey(event: any) {
   const findFirstElement = findSingle(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`)
 
-  findFirstElement && focus(findFirstElement)
+  findFirstElement && focus(findFirstElement as HTMLElement)
 
   event.preventDefault()
 }
@@ -317,7 +317,7 @@ function onEndKey(event: any) {
   const nodes = find(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`)
   const findFirstElement = nodes[nodes.length - 1]
 
-  focus(findFirstElement)
+  focus(findFirstElement as HTMLElement)
 
   event.preventDefault()
 }
@@ -568,7 +568,7 @@ Object.assign(exposed, {
         :checked="checked"
         :partial-checked="partialChecked"
         :templates="templates"
-        :index="i"
+        :index="Number(i)"
         :loading-mode="loadingMode"
         :unstyled="unstyled"
         :pt="pt"

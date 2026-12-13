@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { $dt } from '@primeuix/styled'
 import { absolutePosition, addClass, addStyle, focus as focusElement, getOffset, isClient, isTouchDevice, setAttribute } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -23,7 +25,7 @@ const props = defineProps({
     default: true,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   baseZIndex: {

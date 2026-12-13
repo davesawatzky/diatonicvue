@@ -110,7 +110,7 @@ onMounted(() => {
     // interop branches below are verbatim from the original.
     import('quill')
       .then((QuillModule: any) => {
-        if (QuillModule && isExist(editorElement.value)) {
+        if (QuillModule && isExist(editorElement.value!)) {
           if (QuillModule.default) {
             // webpack
             // eslint-disable-next-line new-cap -- interop: webpack/quill ESM default export is lowercase 'default' by spec

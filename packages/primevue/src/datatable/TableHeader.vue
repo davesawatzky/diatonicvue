@@ -267,7 +267,7 @@ Object.assign(exposed, {
           <HeaderCell
             v-if="!columnProp(col, 'hidden') && (rowGroupMode !== 'subheader' || groupRowsBy !== columnProp(col, 'field'))"
             :column="col"
-            :index="i"
+            :index="Number(i)"
             :group-rows-by="groupRowsBy"
             :group-row-sort-field="groupRowSortField"
             :reorderable-columns="reorderableColumns"
@@ -345,7 +345,7 @@ Object.assign(exposed, {
         <FilterHeaderCell
           v-if="!columnProp(col, 'hidden') && (rowGroupMode !== 'subheader' || groupRowsBy !== columnProp(col, 'field'))"
           :column="col"
-          :index="i"
+          :index="Number(i)"
           :all-rows-selected="allRowsSelected"
           :empty="empty"
           display="row"

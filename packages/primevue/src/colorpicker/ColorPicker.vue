@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { absolutePosition, addClass, isTouchDevice, relativePosition, removeClass } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { baseComponentProps } from '@primevue/core/usebase'
@@ -44,7 +46,7 @@ const props = defineProps({
     default: 0,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   inputId: {
@@ -510,9 +512,9 @@ function onOverlayAfterLeave(el: any) {
 
 function alignOverlay() {
   if (props.appendTo === 'self')
-    relativePosition(picker, input.value!)
+    relativePosition(picker!, input.value!)
   else
-    absolutePosition(picker, input.value!)
+    absolutePosition(picker!, input.value!)
 }
 
 // NB: the template wires these four handlers as lazy dispatchers

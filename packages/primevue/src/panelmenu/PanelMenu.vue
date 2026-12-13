@@ -169,7 +169,7 @@ function onHeaderArrowDownKey(event: any) {
     : null
 
   rootList
-    ? focus(rootList)
+    ? focus(rootList as HTMLElement)
     : updateFocusedHeader({ originalEvent: event, focusOnNext: true })
   event.preventDefault()
 }
@@ -181,7 +181,7 @@ function onHeaderArrowUpKey(event: any) {
     : null
 
   rootList
-    ? focus(rootList)
+    ? focus(rootList as HTMLElement)
     : updateFocusedHeader({ originalEvent: event, focusOnNext: false })
   event.preventDefault()
 }

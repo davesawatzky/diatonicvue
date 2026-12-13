@@ -176,7 +176,7 @@ function onMaskKeydown(event: any) {
     case 'Escape':
       hidePreview()
       setTimeout(() => {
-        focusUtility(previewButton.value)
+        focusUtility(previewButton.value!)
       }, 200)
       event.preventDefault()
 

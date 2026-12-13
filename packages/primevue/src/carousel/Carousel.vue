@@ -268,7 +268,7 @@ function calculatePosition() {
     if (d_numScroll.value !== matchedResponsiveOptionsData.numScroll) {
       let page = d_page.value
 
-      page = parseInt((page * d_numScroll.value) / matchedResponsiveOptionsData.numScroll)
+      page = parseInt(String((page * d_numScroll.value) / matchedResponsiveOptionsData.numScroll))
 
       totalShiftedItems.value = matchedResponsiveOptionsData.numScroll * page * -1
 
@@ -792,7 +792,7 @@ provide('$parentInstance', base.hostInstance)
               :aria-hidden="firstIndex() > index || lastIndex() < index ? true : undefined"
               :aria-label="ariaSlideNumber(index)"
               :aria-roledescription="ariaSlideLabel"
-              v-bind="getItemPTOptions('item', index)"
+              v-bind="getItemPTOptions('item', Number(index))"
               :data-p-carousel-item-active="firstIndex() <= index && lastIndex() >= index"
               :data-p-carousel-item-start="firstIndex() === index"
               :data-p-carousel-item-end="lastIndex() === index"

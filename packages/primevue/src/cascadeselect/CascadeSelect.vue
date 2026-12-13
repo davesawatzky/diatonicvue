@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { PropType } from 'vue'
 import { absolutePosition, addStyle, findSingle, focus, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, isString, resolveFieldData } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -87,7 +89,7 @@ const props = defineProps({
     default: null,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   loading: {
@@ -408,7 +410,7 @@ function show(isFocus?: boolean) {
     }
   }
 
-  isFocus && focus(focusInput.value)
+  isFocus && focus(focusInput.value!)
 }
 
 function hide(isFocus?: boolean) {
@@ -419,7 +421,7 @@ function hide(isFocus?: boolean) {
     activeOptionPath.value = []
     focusedOptionInfo.value = { index: -1, level: 0, parentKey: '' }
 
-    isFocus && focus(focusInput.value)
+    isFocus && focus(focusInput.value!)
   }
 
   setTimeout(() => {
@@ -570,7 +572,7 @@ function onOptionClick(event: any) {
     }
   }
 
-  isFocus && focus(focusInput.value)
+  isFocus && focus(focusInput.value!)
 }
 
 function onOptionMouseEnter(event: any) {
@@ -619,7 +621,7 @@ function onContainerClick(event: any) {
     overlayVisible.value
       ? hide()
       : show()
-    focus(focusInput.value)
+    focus(focusInput.value!)
   }
 
   clicked.value = true
@@ -826,11 +828,11 @@ function onOverlayAfterLeave(el: any) {
 
 function alignOverlay() {
   if (props.appendTo === 'self') {
-    relativePosition(overlay, container.value)
+    relativePosition(overlay, container.value!)
   }
   else {
     overlay.style.minWidth = `${getOuterWidth(container.value)}px`
-    absolutePosition(overlay, container.value)
+    absolutePosition(overlay, container.value!)
   }
 }
 
@@ -1188,7 +1190,7 @@ function overlayRef(el: any) {
               role="tree"
               aria-orientation="horizontal"
               :select-id="$id"
-              :focused-option-id="focused ? focusedOptionId : undefined"
+              :focused-option-id="focused ? (focusedOptionId ?? undefined) : undefined"
               :options="processedOptions"
               :active-option-path="activeOptionPath"
               :level="0"

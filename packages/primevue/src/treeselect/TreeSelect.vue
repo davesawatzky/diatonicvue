@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
+import type { TreeNode } from 'primevue/treenode'
+import type { PropType } from 'vue'
 import { absolutePosition, addStyle, find, findSingle, focus as focusUtility, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { isNotEmpty } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -27,7 +30,9 @@ const props = defineProps({
   ...baseEditableHolderProps,
   ...baseInputProps,
   // BaseTreeSelect.vue props (verbatim — <script setup> has no props inheritance)
-  options: Array,
+  options: {
+    type: Array as PropType<TreeNode[]>,
+  },
   scrollHeight: {
     type: String,
     default: '20rem',
@@ -53,7 +58,7 @@ const props = defineProps({
     default: null,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   emptyMessage: {
@@ -93,7 +98,7 @@ const props = defineProps({
     default: false,
   },
   filterBy: {
-    type: [String, Function],
+    type: [String, Function] as PropType<string | ((node: TreeNode) => string)>,
     default: 'label',
   },
   filterMode: {
@@ -457,7 +462,7 @@ function onArrowDownKey(event: any) {
     const treeNodeEl = find(tree.value.$el, '[data-pc-section="treeitem"]')
     const focusedElement = [...treeNodeEl].find(item => item.getAttribute('tabindex') === '0')
 
-    focusUtility(focusedElement)
+    focusUtility(focusedElement as HTMLElement)
   })
 
   event.preventDefault()

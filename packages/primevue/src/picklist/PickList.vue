@@ -205,12 +205,12 @@ const idTarget = computed(() => `${$id.value}_target`)
 const sourceList = computed(() => {
   return props.modelValue && props.modelValue[0]
     ? (props.modelValue[0] as any[])
-    : null
+    : undefined
 })
 const targetList = computed(() => {
   return props.modelValue && props.modelValue[1]
     ? (props.modelValue[1] as any[])
-    : null
+    : undefined
 })
 
 // Dynamic-lookup maps mirroring the original's `this.$refs[listType]`
@@ -589,7 +589,7 @@ function updateListScroll(listElement: any) {
   if (listItems && listItems.length) {
     switch (reorderDirection) {
       case 'up':
-        scrollInView(listElement, listItems[0])
+        scrollInView(listElement, listItems[0] as HTMLElement)
         break
 
       case 'top':
@@ -597,7 +597,7 @@ function updateListScroll(listElement: any) {
         break
 
       case 'down':
-        scrollInView(listElement, listItems[listItems.length - 1])
+        scrollInView(listElement, listItems[listItems.length - 1] as HTMLElement)
         break
 
       case 'bottom':

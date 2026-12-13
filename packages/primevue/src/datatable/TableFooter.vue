@@ -52,7 +52,7 @@ const hasFooter = computed(() => {
     hasFooter = true
   }
   else if (props.columns) {
-    for (const col of props.columns) {
+    for (const col of Object.values(props.columns)) {
       if (columnProp(col, 'footer') || (col.children && col.children.footer)) {
         hasFooter = true
         break

@@ -204,7 +204,7 @@ function getPTOptions(key: string) {
 
 // attrs computed (merged from asAttrs, a11yAttrs, and PT options)
 const mergedAttrs = computed(() => {
-  return mergeProps(asAttrs.value, a11yAttrs.value, getPTOptions('root'))
+  return mergeProps(asAttrs.value ?? {}, a11yAttrs.value, getPTOptions('root'))
 })
 </script>
 

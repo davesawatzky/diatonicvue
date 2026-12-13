@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { HintedString } from '@primevue/core'
 import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, find, findSingle, getAttribute, getFocusableElements, getIndex, getOuterWidth, isTouchDevice, relativePosition, setAttribute } from '@primeuix/utils/dom'
@@ -192,7 +193,7 @@ const props = defineProps({
     default: false,
   },
   appendTo: {
-    type: [String, Object],
+    type: [String, Object] as PropType<HintedString<'body' | 'self'> | HTMLElement>,
     default: 'body',
   },
   readonly: {
@@ -1082,7 +1083,7 @@ function onOverlayEnter(el: any) {
     ? { position: 'absolute', top: '0' }
     : undefined
 
-  addStyle(el, styles)
+  addStyle(el, styles!)
 
   if (props.autoZIndex) {
     ZIndex.set('overlay', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
@@ -1326,7 +1327,7 @@ function isNavIconClicked(event: Event) {
 function alignOverlay() {
   if (overlay) {
     if (props.appendTo === 'self' || props.inline) {
-      relativePosition(overlay, container.value)
+      relativePosition(overlay, container.value!)
     }
     else {
       if (props.view === 'date') {
@@ -1337,7 +1338,7 @@ function alignOverlay() {
         overlay.style.width = `${getOuterWidth(container.value)}px`
       }
 
-      absolutePosition(overlay, container.value)
+      absolutePosition(overlay, container.value!)
     }
   }
 }
@@ -1563,7 +1564,7 @@ function isMultipleSelection() {
 function formatValue(value: any) {
   if (typeof value === 'string') {
     return props.dateFormat
-      ? (isNaN(new Date(value))
+      ? (isNaN(new Date(value).getTime())
           ? value
           : formatDate(new Date(value), props.dateFormat))
       : value
@@ -2291,7 +2292,7 @@ function parseTime(value: string) {
     ? parseInt(tokens[2])
     : null
 
-  if (isNaN(h) || isNaN(m) || h > 23 || m > 59 || (props.hourFormat == '12' && h > 12) || (props.showSeconds && (isNaN(s) || s! > 59))) {
+  if (isNaN(h) || isNaN(m) || h > 23 || m > 59 || (props.hourFormat == '12' && h > 12) || (props.showSeconds && (isNaN(s!) || s! > 59))) {
     throw 'Invalid time'
   }
   else {

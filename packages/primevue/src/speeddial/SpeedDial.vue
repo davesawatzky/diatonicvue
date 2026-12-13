@@ -110,7 +110,7 @@ const Math_PI = 3.14159265358979
 const d_visible = ref(props.visible)
 const isItemClicked = ref(false)
 const focused = ref(false)
-const focusedOptionIndex = ref(-1)
+const focusedOptionIndex = ref<number | string | null>(-1)
 const state = reactive({
   d_visible,
   isItemClicked,
@@ -334,7 +334,7 @@ function onEnterKey(event: any) {
   onItemClick(event, props.model[itemIndex])
   onBlur(event)
 
-  buttonEl && focus(buttonEl)
+  buttonEl && focus(buttonEl as HTMLElement)
 }
 
 function onEscapeKey() {
@@ -342,7 +342,7 @@ function onEscapeKey() {
 
   const buttonEl = findSingle(container, 'button')
 
-  buttonEl && focus(buttonEl)
+  buttonEl && focus(buttonEl as HTMLElement)
 }
 
 function onArrowUp(event: any) {
@@ -431,7 +431,7 @@ function changeFocusedOptionIndex(index: any) {
     focusedOptionIndex.value = filteredItems[index].getAttribute('id')
     const buttonEl = findSingle(filteredItems[index], '[type="button"]')
 
-    buttonEl && focus(buttonEl)
+    buttonEl && focus(buttonEl as HTMLElement)
   }
 }
 
@@ -614,7 +614,7 @@ function listRef(el: any) {
           v-if="isItemVisible(item)"
           :id="`${$id}_${index}`"
           :class="base.cx('item', { id: `${$id}_${index}`, item })"
-          :style="getItemStyle(index)"
+          :style="getItemStyle(Number(index))"
           role="none"
           :aria-disabled="isItemDisabled(item)"
           :data-p-active="isItemActive(`${$id}_${index}`)"

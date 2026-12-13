@@ -30,6 +30,11 @@ const props = defineProps({
 const emit = defineEmits(['change'])
 const attrs = useAttrs()
 
+// NB: `$attrs.disabled` (unknown) -> boolean prop; the cast lives in
+// script because vue's expression compiler does not strip template
+// `as` casts. Runtime-identical pass-through.
+const isDisabled = computed(() => attrs.disabled as boolean)
+
 // Facade-read surface for the column PT callbacks' `parent.instance` reads.
 const exposed: Record<string, any> = {}
 
@@ -83,7 +88,7 @@ Object.assign(exposed, {
 </script>
 
 <template>
-  <Checkbox :model-value="checked" :binary="true" :disabled="$attrs.disabled" :aria-label="checkboxAriaLabel" :unstyled="unstyled" :pt="getColumnPT('pcRowCheckbox')" @change="onChange">
+  <Checkbox :model-value="checked" :binary="true" :disabled="isDisabled" :aria-label="checkboxAriaLabel" :unstyled="unstyled" :pt="getColumnPT('pcRowCheckbox')" @change="onChange">
     <template #icon="slotProps">
       <component :is="rowCheckboxIconTemplate" v-if="rowCheckboxIconTemplate" :checked="slotProps.checked" :class="slotProps.class" />
       <CheckIcon v-else-if="!rowCheckboxIconTemplate && slotProps.checked" :class="slotProps.class" v-bind="getColumnPT('pcRowCheckbox.icon')" />

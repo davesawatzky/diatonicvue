@@ -1,7 +1,7 @@
 export * from '@primeuix/utils'
 
 export declare class ConnectedOverlayScrollHandler {
-  constructor(element: any, listener?: () => void)
+  constructor(element: any, listener?: (event?: any) => void)
   bindScrollListener(): void
   unbindScrollListener(): void
   destroy(): void

@@ -33,7 +33,7 @@ const dataP = computed(() => cn({
   [props.align]: props.align,
 }))
 
-function getKey(item: any, index: number) {
+function getKey(item: any, index: number | string) {
   return props.dataKey
     ? resolveFieldData(item, props.dataKey)
     : index
@@ -43,7 +43,7 @@ const base = useBaseComponent(props, {
   style: TimelineStyle,
 })
 
-function getPTOptions(key: string, index: number) {
+function getPTOptions(key: string, index: number | string) {
   return base.ptm(key, {
     context: {
       index,

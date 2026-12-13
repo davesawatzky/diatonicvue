@@ -107,7 +107,7 @@ const containerStyle = computed(() => {
 const togglerStyle = computed(() => {
   return {
     marginLeft: `${props.level * props.indentation}rem`,
-    visibility: props.leaf ? 'hidden' : 'visible',
+    visibility: (props.leaf ? 'hidden' : 'visible') as 'hidden' | 'visible',
   }
 })
 

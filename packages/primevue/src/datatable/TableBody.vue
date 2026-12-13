@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { getOuterHeight } from '@primeuix/utils/dom'
 import { resolveFieldData } from '@primeuix/utils/object'
@@ -17,7 +18,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   value: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   columns: {
