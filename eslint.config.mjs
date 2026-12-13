@@ -67,6 +67,27 @@ export default antfu(
     },
   },
   {
+    // PrimeVue PassThrough (PT) system attributes — pt:component:part syntax
+    // (e.g. pt:pcListbox:root in the orderlist docs). The inner segments are
+    // PrimeVue internal names whose camelCase is meaningful; hyphenating them
+    // could change PT matching. This also works around an eslint-plugin-vue
+    // bug (10.13.0): attribute-hyphenation FLAGS colon-containing camelCase
+    // attributes, but its kebab-case fixer refuses them — isKebabCase rejects
+    // symbols and ':' is one — so the fix text equals the source and
+    // `eslint --fix` emits ESLintCircularFixesWarning and discards ALL fixes
+    // for the file. Ignoring the whole pt: class: only the camelCase members
+    // (pt:pcListbox:root, pt:pcList:root) were ever reportable anyway.
+    rules: {
+      'vue/attribute-hyphenation': [
+        'warn',
+        'always',
+        {
+          ignore: ['pt:'],
+        },
+      ],
+    },
+  },
+  {
     // Legacy patterns deferred to the Composition API conversion phases —
     // tracked in tasks/todo.md. Downgraded to warnings (instead of fixed)
     // because changing them in library code risks behavior changes that need
