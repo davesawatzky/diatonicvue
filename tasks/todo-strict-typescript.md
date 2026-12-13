@@ -69,11 +69,18 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
       return leaking from its optional param. Made `arr` required + return
       `MetaType[]` (all 14 call sites pass array literals; no in-repo caller
       omits the arg). Build verified, dist `.d.ts` confirms new signature.
-- [ ] T1.2 auto-import-resolver: `strict: true` + fix (gate baseline 18)
+- [x] T1.2 auto-import-resolver: `strict: true` + fix — gate green. The
+      Phase-0 baseline of 18 included 14 metadata TS2322s pulled in via the
+      paths mapping (gone with T1.1). Its own 4 errors: `MetaType.name/from`
+      optional vs unplugin-vue-components' required `ComponentInfo.from`
+      (guard the lookup name on prefix mismatch — same semantics — and narrow
+      `from` before building the fallback; a nameless meta entry can no longer
+      false-match via `undefined === undefined`). No public API type changes.
 - [ ] T1.3 nuxt-module: `strict: true` + fix (gate baseline 32)
 
 ### Checkpoint: Phase 1
 - [x] metadata gate green (T1.1)
+- [x] auto-import-resolver gate green (T1.2)
 - [ ] all three gates green, one commit each
 
 ## Phase 2: fix the mountain (dependency order)

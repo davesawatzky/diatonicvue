@@ -30,14 +30,17 @@ export function PrimeVueResolver(options: PrimeVueResolverOptions = {}): Compone
       resolve: (name: string) => {
         const { prefix } = options.components || {}
         const cName = getName(name, prefix)
-        const cMeta = components.find(c => c.name.toLocaleLowerCase() === cName?.toLocaleLowerCase())
+
+        if (cName === undefined)
+          return
+
+        const cMeta = components.find(c => c.name?.toLocaleLowerCase() === cName.toLocaleLowerCase())
 
         if (cMeta) {
-          return (
-            options?.resolve?.(cMeta, 'component') ?? {
-              from: cMeta.from,
-            }
-          )
+          return options?.resolve?.(cMeta, 'component')
+            ?? (cMeta.from
+              ? { from: cMeta.from }
+              : undefined)
         }
       },
     },
@@ -46,15 +49,17 @@ export function PrimeVueResolver(options: PrimeVueResolverOptions = {}): Compone
       resolve: (name: string) => {
         const { prefix } = options.directives || {}
         const dName = getName(name, prefix)
-        const dMeta = directives.find(d => d.name.toLocaleLowerCase() === dName?.toLocaleLowerCase())
+
+        if (dName === undefined)
+          return
+
+        const dMeta = directives.find(d => d.name?.toLocaleLowerCase() === dName.toLocaleLowerCase())
 
         if (dMeta) {
-          return (
-            options?.resolve?.(dMeta, 'directive') ?? {
-              as: dMeta.as,
-              from: dMeta.from,
-            }
-          )
+          return options?.resolve?.(dMeta, 'directive')
+            ?? (dMeta.from
+              ? { as: dMeta.as, from: dMeta.from }
+              : undefined)
         }
       },
     },
