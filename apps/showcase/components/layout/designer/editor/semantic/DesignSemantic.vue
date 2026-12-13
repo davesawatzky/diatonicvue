@@ -8,7 +8,7 @@ const appState = useAppState()
 const designerService = inject('designerService')
 
 const tokens = computed(() => {
-  return appState.designer.theme.preset.semantic
+  return appState.designer.theme.preset!.semantic
 })
 const commonTokens = computed(() => {
   const result = {}

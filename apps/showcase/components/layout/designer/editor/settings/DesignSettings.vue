@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
-import { inject, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
 
 const runtimeConfig = useRuntimeConfig()
@@ -45,14 +45,16 @@ const fonts = ref([
   'Ubuntu Sans',
 ])
 
+const themeConfig = computed(() => appState.designer.theme.config!)
+
 function changeFont() {
-  designerService.applyFont(appState.designer.theme.config.font_family)
+  designerService.applyFont(appState.designer.theme.config!.font_family)
   if (appState.designer.verified) {
     designerService.saveTheme(appState.designer.theme)
   }
 }
 function changeBaseFontSize() {
-  document.documentElement.style.fontSize = appState.designer.theme.config.font_size
+  document.documentElement.style.fontSize = appState.designer.theme.config!.font_size
   if (appState.designer.verified) {
     designerService.saveTheme(appState.designer.theme)
   }
@@ -65,7 +67,7 @@ async function preview() {
     method: 'PATCH',
     credentials: 'include',
     headers: {
-      'X-CSRF-Token': appState.designer.csrfToken,
+      'X-CSRF-Token': appState.designer.csrfToken!,
     },
   })
   if (error) {
@@ -106,7 +108,7 @@ async function migrate() {
     method: 'PATCH',
     credentials: 'include',
     headers: {
-      'X-CSRF-Token': appState.designer.csrfToken,
+      'X-CSRF-Token': appState.designer.csrfToken!,
     },
   })
   if (error) {
@@ -137,7 +139,7 @@ async function migrate() {
           Base
         </div>
         <select
-          v-model="$appState.designer.theme.config.font_size"
+          v-model="themeConfig.font_size"
           class="appearance-none px-3 py-2 rounded-md border border-surface-300 dark:border-surface-700 w-20"
           :disabled="$appState.designer.theme.origin !== 'web'"
           @change="changeBaseFontSize"
@@ -153,7 +155,7 @@ async function migrate() {
           Family
         </div>
         <select
-          v-model="$appState.designer.theme.config.font_family"
+          v-model="themeConfig.font_family"
           class="appearance-none px-3 py-2 rounded-md border border-surface-300 dark:border-surface-700 w-48"
           :disabled="$appState.designer.theme.origin !== 'web'"
           @change="changeFont"

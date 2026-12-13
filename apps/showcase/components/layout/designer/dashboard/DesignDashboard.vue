@@ -158,7 +158,7 @@ async function loadThemes() {
   } = await $fetch(`${designerApiUrl}/theme/list/`, {
     credentials: 'include',
     headers: {
-      'X-CSRF-Token': appState.designer.csrfToken,
+      'X-CSRF-Token': appState.designer.csrfToken!,
     },
   })
   if (error) {
@@ -181,7 +181,7 @@ async function loadTheme(theme) {
   } = await $fetch(`${designerApiUrl}/theme/load/${theme.t_key}`, {
     credentials: 'include',
     headers: {
-      'X-CSRF-Token': appState.designer.csrfToken,
+      'X-CSRF-Token': appState.designer.csrfToken!,
     },
   })
   if (error) {
@@ -206,7 +206,7 @@ async function renameTheme(theme) {
       method: 'PATCH',
       credentials: 'include',
       headers: {
-        'X-CSRF-Token': appState.designer.csrfToken,
+        'X-CSRF-Token': appState.designer.csrfToken!,
       },
       body: {
         name: theme.t_name,
@@ -236,7 +236,7 @@ async function deleteTheme(theme) {
     method: 'DELETE',
     credentials: 'include',
     headers: {
-      'X-CSRF-Token': appState.designer.csrfToken,
+      'X-CSRF-Token': appState.designer.csrfToken!,
     },
   })
   if (error) {
@@ -258,7 +258,7 @@ async function duplicateTheme(theme) {
     method: 'POST',
     credentials: 'include',
     headers: {
-      'X-CSRF-Token': appState.designer.csrfToken,
+      'X-CSRF-Token': appState.designer.csrfToken!,
     },
   })
   if (error) {

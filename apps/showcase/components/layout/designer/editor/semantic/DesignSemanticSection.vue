@@ -26,7 +26,7 @@ const sectionName = computed(() => {
   return capitalize(camelCaseToSpaces(lastPart))
 })
 const tokens = computed(() => {
-  const source = appState.designer.theme.preset.semantic
+  const source = appState.designer.theme.preset!.semantic
   return getObjectProperty(source, props.path)
 })
 const primitiveTokens = computed(() => {

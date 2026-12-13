@@ -620,6 +620,107 @@ side-effect restore.
       '' init, AppTopBar null-listener guard, paginator $event
       refactor, direct splice. No DOM/behavior-affecting changes.
 - [ ] T2.4 showcase (2678; library-side shrinks as primevue lands)
+    - Batch 1 (library-side + appState): gate run4 baseline 1595
+      errors / 0 library errors → run6 1398 (-197); the `$appState`
+      unknown cluster is fully gone (zero appState errors remain;
+      TS18046 221 → 37, all remaining are designerService/other).
+      Root-cause chain (proven): app-side plugins don't import
+      `defineNuxtPlugin`, so their default export is `any`; its
+      `InjectionType` weaves a `$${string}: unknown` pattern index
+      into `ComponentCustomProperties`, making
+      `globalProperties.$appState` unknown app-wide. Components
+      with `defineProps` lose the pattern index in their ctx shape
+      (TS2339 "$appState does not exist"); components without it
+      get TS18046 unknown. The explicit augmentation survives both
+      ctx shapes (verified: `$dialog: DialogServiceMethods` already
+      appears in the strict ctx).
+    - Library-side (nuxt-module, dev-only): `types/nuxt-virtual.d.ts`
+      stubs `#imports` via `declare module`; `plugin.client.ts`
+      default export annotated `const plugin: unknown` — the
+      annotation is load-bearing: consuming apps weave
+      `InjectionType<typeof import(<this file>)>` into their NuxtApp
+      augmentation, so an inferred type here would be
+      self-referential (TS7022). Stub not published (`files:
+      ["dist"]`); nuxt-module gate EXIT 0, eslint 0E + 1 warning
+      == HEAD.
+    - showcase `nuxt.config.js`: top-level `alias,` — Nuxt emits the
+      workspace `primevue`/`@primevue/core`/`@primevue/icons` paths
+      into the generated tsconfig only from the top-level alias (the
+      vite/nitro aliases affect bundling only); app imports now
+      resolve against the workspace sources. Gate-scope alignment,
+      flagged.
+    - appState: `composables/useAppState.js` → `.ts` (44 explicit
+      extensionless imports + the `.nuxt` auto-import re-export
+      unaffected). Exported `AppState` + nested interfaces mirror
+      the `plugins/app-state.js` initial state: `preset: string`
+      (NOT a literal union — keeps the AppConfigurator:190/414
+      backlog intact), `announcement: Announcement | null`
+      (news.json shape + optional template fields),
+      `designer.activeView` union `'dashboard' | 'create_theme' |
+      'editor'`, `theme.preset: ThemePreset | null` — TP3 shape
+      (named components/semantic/primitive/extend + string/symbol
+      index signatures; a bare `Preset<Record<string, any>>`
+      degrades members to unknown, probe-verified); `ticket`/
+      `csrfToken` optional (the signOut literal writes `ticket`,
+      omits `csrfToken` — zero behavior change vs editing the
+      literal). `declare module 'vue'` augments
+      `ComponentCustomProperties.$appState` (the project's own
+      `.nuxt/types/plugins.d.ts` augments `'vue'` the same way).
+      Composable: explicit `AppState` return type, no body casts
+      (only `getCurrentInstance()!`).
+    - Call-site conventions: `!` at script sites where runtime-safe
+      (10 csrf header sites — ofetch headers need `Record<
+      string, string>`; `announcement!.id` — reachable only when
+      newsActive ⇒ announcement set; `preset!`/`config!` at
+      post-activation use sites); `?.` at read-only template sites
+      (`announcement?.`, `preset?.primitive` — valid JS and the
+      short-circuit propagates narrowing); v-model sites that would
+      need `!`/`?.`/`as` on the LHS moved to script-side computed
+      (the runtime compiler emits expressions verbatim —
+      probe-verified `v-model="a!.b"` → `(_ctx.a!.b) = $event`
+      invalid JS; `v-model="computed.x"` → `$setup.computed.x =
+      $event`, valid via proxyRefs unwrapping, mutates the
+      underlying reactive object). DesignBorderRadius (template-
+      only) gained a `radiusTokens` computed for its 6 v-models;
+      DesignSettings a `themeConfig` computed for 2 font v-models.
+    - route.name indexing: vue-router 5's `RouteRecordNameGeneric =
+      string | symbol | undefined` breaks `Record<string, any>`
+      indexing — `as string` at 2 sites (DesignEditor, Design-
+      Component).
+    - DesignTokenField `items = ref(null)` →
+      `ref<DesignerAcToken[]>([])` — pre-existing bug unmasked by
+      the acTokens typing (baseline already errored on
+      `items.value = []` and `:suggestions="items"`; the now-
+      concrete filter RHS added a third). Runtime-neutral:
+      AutoComplete reads `props.suggestions || []` (AutoComplete.
+      vue:271-272), null ≡ []. Fixes 3 errors.
+    - default.vue: removed the dead `:data-p-theme="$appState.theme"`
+      binding — the field never existed in the plugin state; the
+      binding rendered `undefined` and Vue omits undefined
+      attributes, so removal is zero runtime diff. Flagged (DOM-
+      adjacent).
+    - Gates: showcase typecheck 1595 → 1398; comm-diff vs run4:
+      zero true new error entries — the 34 diff lines are 20
+      DesignTokenField + 13 DesignSettings line shifts (import /
+      computed edits) and the AppConfigurator:190 TS7053 wording
+      change ('any'→'string', same error, flagged). 32 unedited
+      files shed 59 errors purely from the augmentation (reductions
+      only). eslint gate: all modified files 0E, per-file warning
+      counts identical to HEAD (W=5). nuxt-module gate EXIT 0.
+      primevue suite 3F/434P of 437 = baseline (no primevue files
+      touched). Code deltas: TS18046 -184, TS2339 -10, TS2322 -2,
+      TS7006 -1.
+    - Behavior: type-level everywhere except the two flagged
+      runtime-adjacent items (dead-binding removal, items ref
+      init); both proven runtime-neutral above.
+    - Remaining 1398 are pre-existing backlog, unchanged
+      locations/codes: designerService unknown (19), `$fetch`
+      destructure data/error (14+), implicit-any params (~430),
+      never-refs, props-undefined shapes, demo-data shapes,
+      DesignSemantic `SEMANTIC_ORDER` TS2304×4 (real pre-existing
+      bug, out of scope). App-side batches follow (services
+      .js→.ts + TS2307, DocApi infra, designer, doc/datatable
+      samples, landing, template animations, demo components).
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -733,3 +834,41 @@ side-effect restore.
     `default: undefined`, so the runtime accepts omission; the
     published type was stricter than the runtime. Widening,
     non-breaking.
+- Phase 2 T2.4 batch 1 (showcase — no published-type changes; app
+  and dev-only items flagged):
+  - Gate scope: showcase `nuxt.config.js` gained a top-level
+    `alias,` entry. Nuxt only emits workspace `primevue`/`core`/
+    `icons` path mappings into the generated tsconfig from the
+    top-level alias (the existing vite/nitro aliases affect
+    bundling only), so this aligns what vue-tsc resolves with what
+    the bundler resolves. Config-only; no runtime/type change.
+  - nuxt-module `types/nuxt-virtual.d.ts` stubs the `#imports`
+    virtual module for the package's own program. Dev-only — not
+    in `files: ["dist"]`, never published; consuming apps type the
+    file against their real generated context. The `plugin.client.ts`
+    `const plugin: unknown` annotation prevents a self-referential
+    TS7022 (consuming apps weave `InjectionType` of this file into
+    their NuxtApp augmentation).
+  - appState augmentation: `declare module 'vue'` adds
+    `ComponentCustomProperties.$appState: AppState` in the showcase
+    app only. This is the mechanism that replaces the accidental
+    `$${string}: unknown` pattern index the untyped plugin was
+    weaving; it is additive for the app and touches no published
+    type.
+  - Unmasking note: fixing the nuxt-module plugin typing surfaced
+    +129 pre-existing `$appState` errors (the unknown pattern index
+    had been silently propagating). Batch 1's augmentation removes
+    the whole cluster; the remainder of the showcase backlog is
+    unrelated pre-existing errors recorded in the task list.
+  - AppConfigurator:190 TS7053 wording changed 'any'→'string'
+    (same single error; the second error at that line was fixed).
+    Flagged because the message text differs from the baseline.
+  - default.vue: removed `:data-p-theme="$appState.theme"` — the
+    field never existed in the plugin state, so the binding always
+    rendered `undefined` and Vue omits undefined attributes. Zero
+    runtime diff; flagged as DOM-adjacent.
+  - DesignTokenField `items` ref init `null` → `[]` (typed
+    `DesignerAcToken[]`): AutoComplete reads
+    `props.suggestions || []`, so null and `[]` are identical at
+    runtime. Flagged as a runtime-adjacent init change that fixes
+    three pre-existing errors.

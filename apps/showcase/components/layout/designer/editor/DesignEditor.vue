@@ -16,7 +16,7 @@ const route = useRoute()
 const designerService = inject('designerService')
 
 const isComponentRoute = computed(() => {
-  return appState.designer.theme.preset?.components[route.name] != null
+  return appState.designer.theme.preset?.components[route.name as string] != null
 })
 
 watch(() => router.currentRoute.value, () => {

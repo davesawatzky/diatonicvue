@@ -21,19 +21,19 @@ function removeToken(index) {
   tokens.value.splice(index, 1)
 }
 function save() {
-  appState.designer.theme.preset.extend = {}
+  appState.designer.theme.preset!.extend = {}
   tokens.value.forEach((token) => {
     const {
       name,
       value,
     } = token
     const nestedObj = transformTokenName(name, value)
-    mergeObjects(appState.designer.theme.preset.extend, nestedObj)
+    mergeObjects(appState.designer.theme.preset!.extend, nestedObj)
   })
   if (appState.designer.verified) {
     designerService.saveTheme(appState.designer.theme)
   }
-  usePreset(appState.designer.theme.preset)
+  usePreset(appState.designer.theme.preset!)
   designerService.refreshACTokens()
   toast.add({
     severity: 'success',
@@ -87,7 +87,7 @@ function objectToDotNotation(obj, prefix = '', result = []) {
   return result
 }
 
-const extend = appState.designer.theme.preset.extend
+const extend = appState.designer.theme.preset!.extend
 tokens.value = []
 if (extend) {
   tokens.value = objectToDotNotation(extend)

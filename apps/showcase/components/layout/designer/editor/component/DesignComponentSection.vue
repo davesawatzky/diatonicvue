@@ -20,7 +20,7 @@ const sectionName = computed(() => {
   return names.filter(n => n !== 'colorScheme' && n !== 'light' && n !== 'dark').map(n => capitalize(camelCaseToSpaces(n))).join(' ')
 })
 const tokens = computed(() => {
-  const source = appState.designer.theme.preset.components[props.componentKey]
+  const source = appState.designer.theme.preset!.components[props.componentKey]
   return getObjectProperty(source, props.path)
 })
 const nestedTokens = computed(() => {

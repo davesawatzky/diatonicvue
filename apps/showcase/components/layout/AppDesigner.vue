@@ -76,7 +76,7 @@ async function downloadTheme(theme) {
         responseType: 'blob',
         credentials: 'include',
         headers: {
-          'X-CSRF-Token': appState.designer.csrfToken,
+          'X-CSRF-Token': appState.designer.csrfToken!,
         },
         query: {
           library: 'primevue',
@@ -119,7 +119,7 @@ async function saveTheme(theme) {
       method: 'PATCH',
       credentials: 'include',
       headers: {
-        'X-CSRF-Token': appState.designer.csrfToken,
+        'X-CSRF-Token': appState.designer.csrfToken!,
       },
       body: {
         key: theme.key,
@@ -232,9 +232,9 @@ function activateTheme(data) {
       : data.t_config,
     origin: data.t_origin,
   }
-  usePreset(appState.designer.theme.preset)
-  applyFont(appState.designer.theme.config.font_family)
-  document.documentElement.style.fontSize = appState.designer.theme.config.font_size
+  usePreset(appState.designer.theme.preset!)
+  applyFont(appState.designer.theme.config!.font_family)
+  document.documentElement.style.fontSize = appState.designer.theme.config!.font_size
   refreshACTokens()
 }
 function resolveColor(token) {

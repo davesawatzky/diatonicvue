@@ -85,6 +85,7 @@ export default defineNuxtConfig({
       pathPrefix: false,
     },
   ],
+  alias,
   vite: {
     optimizeDeps: {
       noDiscovery: true,

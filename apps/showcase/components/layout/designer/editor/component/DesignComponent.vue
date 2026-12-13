@@ -11,7 +11,7 @@ const componentKey = computed(() => {
   return route.name
 })
 const tokens = computed(() => {
-  return appState.designer.theme.preset.components[componentKey.value]
+  return appState.designer.theme.preset!.components[componentKey.value as string]
 })
 const lightTokens = computed(() => {
   return tokens.value.colorScheme?.light

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DesignerAcToken } from '@/composables/useAppState'
 import { $dt } from '@primeuix/themes'
 import { uuid } from '@primeuix/utils'
 import { computed, inject, ref } from 'vue'
@@ -38,7 +39,7 @@ const appState = useAppState()
 const designerService = inject('designerService')
 
 const id = ref(null)
-const items = ref(null)
+const items = ref<DesignerAcToken[]>([])
 
 const isColorType = computed(() => {
   if (!props.name)
@@ -102,7 +103,7 @@ function getPathFromColorScheme(colorScheme) {
   return colorScheme
 }
 function transfer(event) {
-  const tokens = appState.designer.theme.preset.components[props.componentKey]
+  const tokens = appState.designer.theme.preset!.components[props.componentKey]
   const colorSchemePrefix = 'colorScheme.'
   if (props.path.startsWith(colorSchemePrefix)) {
     const tokenPath = getPathFromColorScheme(props.path.slice(colorSchemePrefix.length))

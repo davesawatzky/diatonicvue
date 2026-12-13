@@ -8,7 +8,7 @@ const appState = useAppState()
 const designerService = inject('designerService')
 
 function onColorChange(event, color) {
-  appState.designer.theme.preset.primitive[color] = palette(event.target.value)
+  appState.designer.theme.preset!.primitive[color] = palette(event.target.value)
 }
 function onBlur() {
   designerService.refreshACTokens()
@@ -17,12 +17,12 @@ function onBlur() {
 
 <template>
   <Fieldset legend="Colors" :toggleable="true">
-    <template v-for="(value, key) of $appState.designer.theme.preset.primitive" :key="key">
+    <template v-for="(value, key) of $appState.designer.theme.preset?.primitive" :key="key">
       <section v-if="key !== 'borderRadius'" class="flex justify-between items-center mb-4 gap-8">
         <div class="flex gap-2 items-center">
           <span class="text-sm capitalize block w-20">{{ key }}</span>
           <input
-            :value="designerService.resolveColor($appState.designer.theme.preset.primitive[key]['500'])"
+            :value="designerService.resolveColor($appState.designer.theme.preset?.primitive[key]['500'])"
             type="color"
             :disabled="$appState.designer.theme.origin !== 'web'"
             :class="{ '!cursor-not-allowed': $appState.designer.theme.origin !== 'web' }"
@@ -30,7 +30,7 @@ function onBlur() {
             @blur="onBlur"
           >
         </div>
-        <DesignColorPalette :value="$appState.designer.theme.preset.primitive[key]" />
+        <DesignColorPalette :value="$appState.designer.theme.preset?.primitive[key]" />
       </section>
     </template>
   </Fieldset>

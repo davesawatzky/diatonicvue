@@ -64,7 +64,7 @@ async function createThemeFromPreset() {
         method: 'POST',
         credentials: 'include',
         headers: {
-          'X-CSRF-Token': appState.designer.csrfToken,
+          'X-CSRF-Token': appState.designer.csrfToken!,
         },
         body: {
           name: themeName.value,
@@ -113,7 +113,7 @@ async function createThemeFromFigma() {
           method: 'POST',
           credentials: 'include',
           headers: {
-            'X-CSRF-Token': appState.designer.csrfToken,
+            'X-CSRF-Token': appState.designer.csrfToken!,
           },
           body: {
             name: themeName.value,
