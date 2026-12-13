@@ -4,8 +4,17 @@ import type { UseBaseEditableHolderOptions, UseBaseEditableHolderReturn } from '
  * Base prop surface for components extending BaseInput.
  * `<script setup>` has no props inheritance, so converted components must
  * spread these into their own `defineProps` (plus `defineOptions({ name })`).
+ *
+ * The declared shape mirrors the runtime object in `UseBaseInput.ts`
+ * (prop `type`/`default` per key). vue-tsc's `defineProps` inference reads
+ * those fields off the spread type; a lossy placeholder would silently drop
+ * every base prop from the inferred props. Keep in sync with the source.
  */
-export declare const baseInputProps: Record<string, any>
+export declare const baseInputProps: {
+  size: { type: StringConstructor; default: null }
+  fluid: { type: BooleanConstructor; default: null }
+  variant: { type: StringConstructor; default: null }
+}
 
 export interface UseBaseInputOptions extends UseBaseEditableHolderOptions {}
 

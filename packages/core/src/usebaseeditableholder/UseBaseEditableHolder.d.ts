@@ -4,8 +4,21 @@ import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@primevue/
  * Base prop surface for components extending BaseEditableHolder.
  * `<script setup>` has no props inheritance, so converted components must
  * spread these into their own `defineProps` (plus `defineOptions({ name })`).
+ *
+ * The declared shape mirrors the runtime object in `UseBaseEditableHolder.ts`
+ * (prop `type`/`default` per key — `type: null` means "any type", per the
+ * Vue runtime-props convention). vue-tsc's `defineProps` inference reads
+ * those fields off the spread type; a lossy placeholder would silently drop
+ * every base prop from the inferred props. Keep in sync with the source.
  */
-export declare const baseEditableHolderProps: Record<string, any>
+export declare const baseEditableHolderProps: {
+  modelValue: { type: null; default: undefined }
+  defaultValue: { type: null; default: undefined }
+  name: { type: StringConstructor; default: undefined }
+  invalid: { type: BooleanConstructor; default: undefined }
+  disabled: { type: BooleanConstructor; default: boolean }
+  formControl: { type: ObjectConstructor; default: undefined }
+}
 
 export interface UseBaseEditableHolderOptions extends UseBaseComponentOptions {}
 

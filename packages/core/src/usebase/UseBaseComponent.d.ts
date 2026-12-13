@@ -5,8 +5,19 @@ import type { ComponentInternalInstance, Ref } from 'vue'
  * `<script setup>` has no props inheritance, so converted components must
  * spread these into their own `defineProps` (plus `defineOptions({ name })` —
  * the SFC compiler only sets `__name`, while PT resolution reads `type.name`).
+ *
+ * The declared shape mirrors the runtime object in `UseBaseComponent.ts`
+ * (prop `type`/`default` per key) — vue-tsc's `defineProps` inference reads
+ * those fields off the spread type, so a lossy placeholder (e.g.
+ * `Record<string, any>`) silently drops every base prop from the inferred
+ * props of all 159 components that spread it. Keep in sync with the source.
  */
-export declare const baseComponentProps: Record<string, any>
+export declare const baseComponentProps: {
+  pt: { type: ObjectConstructor; default: undefined }
+  ptOptions: { type: ObjectConstructor; default: undefined }
+  unstyled: { type: BooleanConstructor; default: undefined }
+  dt: { type: ObjectConstructor; default: undefined }
+}
 
 export interface UseBaseComponentOptions {
   /**

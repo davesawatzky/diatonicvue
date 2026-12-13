@@ -94,7 +94,26 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
       configs are only type-aware inside the fixture's generated (untracked)
       `.nuxt` context, same rationale as the existing playground exclusion.
 - [x] Phase 1 complete: 3/3 loose packages strict + green, one commit each
-      (971373cac metadata, 5f111744f resolver, this commit nuxt-module)
+      (971373cac metadata, 5f111744f resolver, ecb6a25b0 nuxt-module)
+
+### Phase 1 verification sweep (post-commit, 2026-12-12)
+
+Full gate suite: metadata 0 · resolver 0 · core 0 · themes 0 · icons 0 ·
+mcp 0 · nuxt-module 0 · **forms 14 · primevue 1426 · volt 186 · showcase
+2549** (unchanged packages hold; Phase 2 backlog = 4175).
+
+Showcase 2678 → 2549: NOT a source improvement — the Phase-0 full
+build:packages regenerated showcase's `.nuxt` (mtime-confirmed) after
+the 2678 measurement; the gate extends `./.nuxt/tsconfig.json`, so the
+generated context shifted (TS18046 441→257, TS2339 311→362 reshuffle
+entirely in app-side `$appState`/Nuxt-global code; no new error
+classes, none touching the Phase-1 type changes). Fresh-clone safety
+confirmed: both apps carry `postinstall: nuxt prepare`, so `.nuxt`
+exists after `pnpm install`. 2549 is the honest showcase baseline
+going forward; re-measure if `.nuxt` regeneration shifts it again.
+
+Full `build:packages` exit 0 · lint 0E/303W · tree clean after
+side-effect restore.
 
 ### Checkpoint: Phase 1
 - [x] metadata gate green (T1.1)
@@ -103,8 +122,32 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
 
 ## Phase 2: fix the mountain (dependency order)
 
-- [ ] T2.1 primevue (1426; batches by component cluster — DatePicker 285 /
-      DataTable 121 first)
+- [~] T2.1 primevue (1426 → 990 after batch 2.1; batches below)
+  - [x] **Batch 2.1 — core base-props `.d.ts` mirrors** (−436, 1426 → 990):
+        `baseComponentProps` / `baseEditableHolderProps` / `baseInputProps`
+        were declared `Record<string, any>` in the hand-written mirrors under
+        `packages/core/src/use*/`. The nested subpath `package.json` routes
+        TS `types` to those mirrors (external consumers resolve the concrete
+        `.ts` via core's `exports`), so vue-tsc's `defineProps` spread
+        inference saw an index signature and dropped every base prop —
+        `props.disabled` / `props.modelValue` / `props.size` / `props.unstyled`
+        etc. vanished from the inferred props of all 159 components that
+        spread them. Replaced the placeholders with faithful concrete
+        prop-option shapes (verified against the `.ts` inference:
+        `ObjectConstructor`/`BooleanConstructor`/`StringConstructor`,
+        `type: null` stays `null`, `default: false` widens to `boolean`).
+        TS2339 599 → 164; 5 previously-masked errors surfaced (Carousel
+        `allowAutoplay`, ColumnFilter/InputChips/VirtualScroller instance
+        members, SplitButton assignability) — real latent gaps, fixed in
+        their own batches. Core gate still green; mirrors are type-only
+        (bundler resolves `.ts` via `exports`, never reads the mirrors).
+  - [ ] Batch 2.2 — remaining TS2339 (164): 96 `Element` narrowing
+        (`tabIndex`/`focus` on `Element`), 39 `{}`-typed access, rest
+        one-offs incl. the 5 unmasked
+  - [ ] Batch 2.3 — implicit-any family TS7006/7005/7023 (288)
+  - [ ] Batch 2.4 — null/unknown family TS18046/7/8/9 (194)
+  - [ ] Batch 2.5 — assignability TS2345/TS2322 (147)
+  - [ ] Batch 2.6 — remainder TS2554 + long tail (~172)
 - [ ] T2.2 icons/forms `.vue` layers (already green at gate; re-verify after
       cross-package changes)
 - [ ] T2.3 volt (186)
@@ -135,3 +178,10 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
   passed `undefined` at runtime (only legal pre-strict because strictNullChecks
   was off). Non-breaking widening; flag for awareness. Everything else in the
   nuxt-module fix is internal (no published type changes).
+- Phase 2 batch 2.1 (core): `baseComponentProps` /
+  `baseEditableHolderProps` / `baseInputProps` declared types narrowed from
+  `Record<string, any>` to their concrete prop-option shapes in the
+  hand-written `.d.ts` mirrors (shipped, but only reachable via in-repo
+  `paths` mappings — external consumers resolve the concrete `.ts` through
+  core's `exports`). Strictly more precise than the placeholder; can only
+  surface latent gaps (5 did, in primevue), never break a working consumer.
