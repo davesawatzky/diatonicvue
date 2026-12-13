@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import MeterGroupStyle from 'primevue/metergroup/style'
@@ -13,7 +14,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   value: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   min: {

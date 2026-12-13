@@ -137,7 +137,7 @@ function getColumnPT(key: string) {
       // NB: the original reads the parent (TreeTableRow) instance's `selected`
       // computed — the script-setup parent's proxy hides setup bindings, so
       // the facade's exposed channel is the faithful equivalent.
-      selected: getCurrentInstance().parent?.exposed?.selected,
+      selected: getCurrentInstance()!.parent?.exposed?.selected,
       frozen: columnProp('frozen'),
       scrollable: base.hostInstance.$parentInstance.scrollable,
       showGridlines: base.hostInstance.$parentInstance.showGridlines,

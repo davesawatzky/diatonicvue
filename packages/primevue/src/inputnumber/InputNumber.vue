@@ -713,7 +713,7 @@ function onInputKeyDown(event: any) {
           }
           else if (decimalCharIndexWithoutPrefix === 1) {
             newValueStr = `${inputValue.slice(0, selectionStart - 1)}0${inputValue.slice(selectionStart)}`
-            newValueStr = parseValue(newValueStr) > 0
+            newValueStr = parseValue(newValueStr)! > 0
               ? newValueStr
               : ''
           }
@@ -765,7 +765,7 @@ function onInputKeyDown(event: any) {
           }
           else if (decimalCharIndexWithoutPrefix === 1) {
             newValueStr = `${inputValue.slice(0, selectionStart)}0${inputValue.slice(selectionStart + 1)}`
-            newValueStr = parseValue(newValueStr) > 0
+            newValueStr = parseValue(newValueStr)! > 0
               ? newValueStr
               : ''
           }
@@ -957,7 +957,7 @@ function insert(event: any, text: any, sign = { isDecimalSign: false, isMinusSig
     }
   }
   else {
-    const maxFractionDigits = numberFormat.resolvedOptions().maximumFractionDigits
+    const maxFractionDigits = numberFormat.resolvedOptions().maximumFractionDigits as number
     const operation = selectionStart !== selectionEnd
       ? 'range-insert'
       : 'insert'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
@@ -22,7 +23,7 @@ const props = defineProps({
     default: null,
   },
   items: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   level: {

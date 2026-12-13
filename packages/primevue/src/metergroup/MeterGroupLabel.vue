@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { computed, inject } from 'vue'
@@ -11,7 +12,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   value: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   labelPosition: {

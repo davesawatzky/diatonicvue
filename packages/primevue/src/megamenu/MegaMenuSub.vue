@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleDownIcon from '@primevue/icons/angledown'
@@ -34,7 +35,7 @@ const props = defineProps({
     default: false,
   },
   items: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   level: {

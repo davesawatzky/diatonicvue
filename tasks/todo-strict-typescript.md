@@ -122,7 +122,7 @@ side-effect restore.
 
 ## Phase 2: fix the mountain (dependency order)
 
-- [~] T2.1 primevue (1426 → 767 after batches 2.1-2.2; batches below)
+- [~] T2.1 primevue (1426 → 274 after batches 2.1-2.4; batches below)
   - [x] **Batch 2.1 — core base-props `.d.ts` mirrors** (−436, 1426 → 990):
         `baseComponentProps` / `baseEditableHolderProps` / `baseInputProps`
         were declared `Record<string, any>` in the hand-written mirrors under
@@ -234,7 +234,82 @@ side-effect restore.
         per-file warning counts identical to HEAD (82W all
         pre-existing); suite 3F/434P of 437 = baseline (same 3
         known failures).
-  - [ ] Batch 2.4 — null/unknown family TS18046/7/8/9 (194)
+  - [x] **Batch 2.4 — null/unknown family** (−208, 482 → 274, two rounds
+        under one gate; TS18046 86→0, TS18047 15→0, TS18048 57→0,
+        TS18049 15→0, TS2531 6→0, TS2488 14→2, cascades TS2345 −6,
+        TS2571 −7, TS7053 −1 (the deferred DatePicker modelVal),
+        TS2363/TS2493/TS2698 −1 each). 38 files (37 primevue + core
+        d.ts). Root fixes first:
+    - Bare `type: Array` props inferred `unknown[]` and broke every
+      iteration/index site. `PropType<...>` mirrors the component's
+      .d.ts where one exists (DatePicker disabledDates → `Date[]`,
+      PageLinks value → `number[]` — its getPTOptions/
+      onPageLinkClick/ariaPageLabel all take number), else `any[]`
+      per repo convention. Round 1: menu family models + 5 menu-sub
+      items props + PickList/OrderList killed 12 TS2488s; round 2
+      extended the pattern to MeterGroup(+Label), FileContent,
+      ColumnFilter, DataTable/treetable-HeaderCell multiSortMeta,
+      CascadeSelectSub options/activeOptionPath/level. Vue 3.5
+      absorbs `default: null` (type stays non-optional); PropType
+      alone does NOT remove `| undefined` without a default.
+    - Core PrimeVue.d.ts `locale?: ` → required: install() always
+      mergeKeys(defaultOptions, options), so a full locale is
+      guaranteed — kills 25 TS18048s repo-wide (DatePicker 23,
+      MegaMenu/Menubar cascades). Dock.vue `model` is `type: null`
+      — untouched.
+    - Deref-before-null-check sites get non-null `!` (84 `.value!`
+      precedents; runtime identical): outside-click containers
+      (AutoComplete/MultiSelect/Listbox/DatePicker), TabMenu
+      activeItem (original quirk kept — NB comment), Carousel/
+      GalleriaItem/GalleriaThumbnails activeIndicator (6 sites),
+      ScrollTop parentElement (one count-4 anchor fixes its
+      TS18047 + 3 TS2531s in one pass).
+    - TS2531 fold-in (6, pre-existing; same null family the
+      18046-49 filter missed): ScrollTop ×3, InputNumber
+      `parseValue(...)!` ×2 (`null > 0` → false preserved; number
+      stays comparable to the narrowed union, no TS2365), BodyCell
+      `getCurrentInstance()!.` (ScrollTop's own precedent).
+    - Use-site guards where the guard exists upstream but TS
+      can't correlate it: TreeSelect options (sole caller checks
+      length), JumpToPageDropdown `(pageCount ?? 0)` (undefined →
+      0 iterations == `i < undefined` false; required/default
+      rejected — Paginator.d.ts cascade), InputNumber
+      maxFractionDigits `as number` (always resolved for the
+      styles InputNumber uses; `?? 0/3/Infinity` would CHANGE
+      behavior), DatePicker `s!` under the showSeconds gate.
+    - DataTable cloneFilters destructure annotated `[string, any]`
+      (TS6 infers unknown from Object.entries(any)); modelVal
+      `: any` ends the evolving-let inference (2.3 deferral).
+    - Mirror corrections (d.ts → runtime truth): VirtualScroller
+      content-slot itemSize → `any` (always bound at
+      VirtualScroller.vue:1059, prop default 0; same interface
+      already types spacerStyle/contentStyle any; dropping just
+      `| undefined` would trade TS18048 for TS2365 at DataTable's
+      `rows.length * itemSize`); AccordionHeader toggleicon slot
+      gains the `{ active, class }` scope the runtime binds
+      (AccordionHeader.vue:196).
+    - Behavior: type-level everywhere EXCEPT CascadeSelectSub's
+      internal props gaining defaults (options/activeOptionPath
+      null, level 0 — parent always passes all three; component is
+      not in package.json exports). DatePicker disabledDates'
+      `value: null` typo key kept verbatim (upstream quirk; Vue
+      ignores unknown option keys).
+    - Deferred to 2.5 (root cause = prop-shape misdeclaration, not
+      null-deref): TS2488 ×2 — DataTable 977 spreads `selection`
+      (`type: [Array, Object]`), TableFooter 55 iterates `columns`
+      (declared `type: Object`, array at runtime). Plus the
+      PickList/OrderList leftovers (OrderList 308/316 + PickList
+      592/600 TS2345 Element→HTMLElement; PickList 741/806 TS2322).
+    - Gates: typecheck 482 → 274, clean class diff (zero increases;
+      only non-edited files that moved are MegaMenu/Menubar via the
+      core locale cascade); eslint 0E on all 38 files with per-file
+      warning counts identical to HEAD (72W all pre-existing);
+      suite 3F/434P of 437 = baseline (same 3 known failures).
+    - NB: sub-bullets use 4-space nesting on purpose. The 8-space
+      pseudo-bullet style parses as one 4.6k-char paragraph, and a
+      paren-dense paragraph trips catastrophic backtracking in the
+      markdown/no-reversed-media-syntax regex (@eslint/markdown 8.0.3
+      under eslint 10). Keep the 2.5/2.6 records in this nested form.
   - [ ] Batch 2.5 — assignability TS2345/TS2322 (147)
   - [ ] Batch 2.6 — remainder TS2554 + long tail (~172)
 - [ ] T2.2 icons/forms `.vue` layers (already green at gate; re-verify after
@@ -290,3 +365,29 @@ side-effect restore.
     runtime; strictly more accurate. Consumers destructuring only
     styleClass/items/getItemOptions/contentStyle/itemSize (Select,
     Listbox, MultiSelect, AutoComplete) unaffected.
+- Phase 2 batch 2.4 (primevue/core):
+  - Core PrimeVue.d.ts: `locale?: PrimeVueLocaleOptions` → required.
+    install() always runs mergeKeys(defaultOptions, options), so
+    config.locale is never undefined at runtime; every `?.`-guarded
+    access was dead defense. Stricter for external type-checkers
+    (removes `| undefined`), but matches the runtime contract.
+  - VirtualScroller.d.ts: content-slot `itemSize` changed
+    `number | number[] | undefined` → `any` — the main content slot
+    always binds `:item-size` (VirtualScroller.vue:1059, prop default
+    0); only the fallback slot (1090) doesn't bind it. Same interface
+    already types spacerStyle/contentStyle as `any`. Widening,
+    non-breaking.
+  - AccordionHeader.d.ts: `toggleicon` slot `() => VNode[]` →
+    `(scope: { active: boolean; class: string }) => VNode[]` —
+    runtime binds both (AccordionHeader.vue:196); mirror was missing
+    the scope. Additive.
+  - Component .vue prop declarations gained PropType mirrors (menu
+    family, PickList/OrderList, MeterGroup(+Label), FileContent,
+    ColumnFilter, DataTable/treetable-HeaderCell multiSortMeta,
+    DatePicker disabledDates, PageLinks value, CascadeSelectSub).
+    The published .d.ts mirrors already declared these concrete
+    types — the PropType aligns the .vue-side inference with the
+    published contract; no published-type change. Exception:
+    CascadeSelectSub (internal, not in package.json exports) props
+    options/activeOptionPath/level gained defaults (null/null/0);
+    the parent always passes all three, so no runtime delta.

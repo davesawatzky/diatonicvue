@@ -28,7 +28,7 @@ const base = useBaseComponent(props, { hostName: 'Paginator' })
 const pageOptions = computed(() => {
   const opts: any[] = []
 
-  for (let i = 0; i < props.pageCount; i++) {
+  for (let i = 0; i < (props.pageCount ?? 0); i++) {
     opts.push({
       label: String(i + 1),
       value: i,

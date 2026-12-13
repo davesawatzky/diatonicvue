@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import {
   addClass,
@@ -121,7 +122,7 @@ const props = defineProps({
     default: 1,
   },
   multiSortMeta: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   sortMode: {
@@ -480,7 +481,7 @@ provide('$columns', d_columns)
 provide('$columnGroups', d_columnGroups)
 
 const columns = computed(() => {
-  const cols = d_columns.get(base.hostInstance)
+  const cols = d_columns.get(base.hostInstance) ?? []
 
   if (cols && props.reorderableColumns && d_columnOrder.value) {
     const orderedColumns: any[] = []
@@ -2383,7 +2384,7 @@ function cloneFilters(filters: any) {
   const cloned: any = {}
 
   if (filters) {
-    Object.entries(filters).forEach(([prop, value]) => {
+    Object.entries(filters).forEach(([prop, value]: [string, any]) => {
       cloned[prop] = value.operator
         ? {
             operator: value.operator,

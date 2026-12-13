@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, find, findSingle, focus, getOuterWidth, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -23,7 +24,7 @@ const props = defineProps({
     default: false,
   },
   model: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   appendTo: {

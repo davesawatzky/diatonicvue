@@ -252,7 +252,7 @@ function onTabKey() {
   const highlightedIndex = indicators.findIndex(ind => getAttribute(ind, 'data-p-active') === true)
 
   const activeIndicator = findSingle(indicatorContent.value, '[data-pc-section="indicator"] > [tabindex="0"]')
-  const activeIndex = indicators.findIndex(ind => ind === activeIndicator.parentElement)
+  const activeIndex = indicators.findIndex(ind => ind === activeIndicator!.parentElement)
 
   const activeCell = indicators[activeIndex].children[0] as HTMLElement
   const highlightedCell = indicators[highlightedIndex].children[0] as HTMLElement
@@ -266,7 +266,7 @@ function findFocusedIndicatorIndex() {
   ]
   const activeIndicator = findSingle(indicatorContent.value, '[data-pc-section="indicator"] > [tabindex="0"]')
 
-  return indicators.findIndex(ind => ind === activeIndicator.parentElement)
+  return indicators.findIndex(ind => ind === activeIndicator!.parentElement)
 }
 
 function changedFocusedIndicator(prevInd: number, nextInd: number) {

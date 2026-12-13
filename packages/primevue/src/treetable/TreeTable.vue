@@ -276,7 +276,7 @@ provide('$parentInstance', base.hostInstance)
 provide('$columns', d_columns)
 
 const columns = computed(() => {
-  return d_columns.get(base.hostInstance)
+  return d_columns.get(base.hostInstance) ?? []
 })
 
 const processedData = computed(() => {

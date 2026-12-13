@@ -1086,7 +1086,7 @@ function unbindResizeListener() {
 }
 
 function isOutsideClicked(event: any) {
-  return !(container.value.isSameNode(event.target) || container.value.contains(event.target) || (overlay && overlay.contains(event.target)))
+  return !(container.value!.isSameNode(event.target) || container.value!.contains(event.target) || (overlay && overlay.contains(event.target)))
 }
 
 function getLabelByValue(value: any) {

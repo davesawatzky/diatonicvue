@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesIcon from '@primevue/icons/times'
 import Badge from 'primevue/badge'
@@ -12,7 +13,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   files: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: () => [],
   },
   badgeSeverity: {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { find, findSingle, getAttribute, getOffset, getWidth } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import vRipple from 'primevue/ripple'
@@ -13,7 +14,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   model: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   activeIndex: {
@@ -223,7 +224,7 @@ function onTabKey() {
 
   // NB: `activeItem.children[0]` is dereferenced before the null check
   // (original quirk — kept verbatim).
-  if (focusedItem !== activeItem.children[0]) {
+  if (focusedItem !== activeItem!.children[0]) {
     const focusedChild = focusedItem as HTMLElement
 
     activeItem && ((activeItem.children[0] as HTMLElement).tabIndex = 0)

@@ -664,7 +664,7 @@ function updateTreeBranchState(node: any, path: any, keys: any) {
     }
   }
   else {
-    for (const childNode of props.options) {
+    for (const childNode of props.options!) {
       updateTreeBranchState(childNode, [], keys)
     }
   }

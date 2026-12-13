@@ -1111,7 +1111,7 @@ function isOutsideClicked(event: any) {
 
 function isInputClicked(event: any) {
   if (props.multiple)
-    return event.target === multiContainer.value || multiContainer.value.contains(event.target)
+    return event.target === multiContainer.value || multiContainer.value!.contains(event.target)
   else return event.target === focusInput.value.$el
 }
 

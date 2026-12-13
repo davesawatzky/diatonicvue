@@ -183,7 +183,7 @@ const searchFields = computed(() => props.filterFields || [props.optionLabel])
 const optionsListFlat = computed(() => {
   return filterValue.value
     ? FilterService.filter(props.options, searchFields.value, filterValue.value, props.filterMatchMode, props.filterLocale)
-    : props.options
+    : props.options || []
 })
 const optionsListGroup = computed(() => {
   const filteredOptions: any[] = []
@@ -331,7 +331,7 @@ function onLastHiddenFocus(event: any) {
 }
 
 function onFocusout(event: any) {
-  if (!rootEl.value.contains(event.relatedTarget) && lastHiddenFocusableElement.value && firstHiddenFocusableElement.value) {
+  if (!rootEl.value!.contains(event.relatedTarget) && lastHiddenFocusableElement.value && firstHiddenFocusableElement.value) {
     lastHiddenFocusableElement.value.tabIndex = firstHiddenFocusableElement.value.tabIndex = undefined
   }
 }

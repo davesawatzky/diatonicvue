@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { find, findSingle } from '@primeuix/utils/dom'
 import { resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -17,7 +18,7 @@ const props = defineProps({
     default: 'bottom',
   },
   model: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   templates: {

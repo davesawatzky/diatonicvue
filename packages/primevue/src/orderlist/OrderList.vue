@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { find, findSingle, scrollInView, setAttribute } from '@primeuix/utils/dom'
 import { findIndexInList, isNotEmpty } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -21,7 +22,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   modelValue: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   selection: {

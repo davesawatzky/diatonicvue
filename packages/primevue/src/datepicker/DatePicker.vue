@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, find, findSingle, getAttribute, getFocusableElements, getIndex, getOuterWidth, isTouchDevice, relativePosition, setAttribute } from '@primeuix/utils/dom'
 import { isDate, isEmpty, isNotEmpty, localeComparator } from '@primeuix/utils/object'
@@ -107,7 +108,7 @@ const props = defineProps({
     value: null,
   },
   disabledDates: {
-    type: Array,
+    type: Array as PropType<Date[]>,
     value: null,
   },
   disabledDays: {
@@ -1317,7 +1318,7 @@ function unbindMatchMediaOrientationListener() {
 }
 function isOutsideClicked(event: Event) {
   const composedPath = event.composedPath()
-  return !(container.value.isSameNode(event.target as Node) || isNavIconClicked(event) || composedPath.includes(container.value as HTMLElement) || composedPath.includes(overlay))
+  return !(container.value!.isSameNode(event.target as Node) || isNavIconClicked(event) || composedPath.includes(container.value as HTMLElement) || composedPath.includes(overlay))
 }
 function isNavIconClicked(event: Event) {
   return (previousButton && (previousButton.isSameNode(event.target) || previousButton.contains(event.target))) || (nextButton && (nextButton.isSameNode(event.target) || nextButton.contains(event.target)))
@@ -1449,7 +1450,7 @@ function selectDate(dateMeta: any) {
     currentSecond.value = date.getSeconds()
   }
 
-  let modelVal = null
+  let modelVal: any = null
 
   if (isSingleSelection()) {
     modelVal = date
@@ -2290,7 +2291,7 @@ function parseTime(value: string) {
     ? parseInt(tokens[2])
     : null
 
-  if (isNaN(h) || isNaN(m) || h > 23 || m > 59 || (props.hourFormat == '12' && h > 12) || (props.showSeconds && (isNaN(s) || s > 59))) {
+  if (isNaN(h) || isNaN(m) || h > 23 || m > 59 || (props.hourFormat == '12' && h > 12) || (props.showSeconds && (isNaN(s) || s! > 59))) {
     throw 'Invalid time'
   }
   else {

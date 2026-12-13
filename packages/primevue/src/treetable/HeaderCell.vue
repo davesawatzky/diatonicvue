@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { getAttribute, getIndex, getNextElementSibling, getOuterWidth, getPreviousElementSibling } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
@@ -37,7 +38,7 @@ const props = defineProps({
     default: null,
   },
   multiSortMeta: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   sortMode: {

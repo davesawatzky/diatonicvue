@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { nestedPosition } from '@primeuix/utils/dom'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -14,7 +15,7 @@ const props = defineProps({
   ...baseComponentProps,
   // The original's own props (verbatim — <script setup> has no props inheritance)
   items: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   menuId: {

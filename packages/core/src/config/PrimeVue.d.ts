@@ -7,7 +7,7 @@ export interface PrimeVueConfiguration {
    */
   inputStyle?: 'filled' | 'outlined' | undefined
   inputVariant?: 'filled' | 'outlined' | undefined
-  locale?: PrimeVueLocaleOptions
+  locale: PrimeVueLocaleOptions
   filterMatchModeOptions?: any
   zIndex?: PrimeVueZIndexOptions
   theme?: any

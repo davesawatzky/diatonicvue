@@ -21,7 +21,7 @@ const props = defineProps({
 // The Tabs host ($pcTabs) — required inject, exactly like the original's
 // `inject: ['$pcTabs']` (BaseTabView provides the key as `undefined` for
 // backwards compatibility, but TabList is only used inside Tabs).
-const $pcTabs = inject('$pcTabs')
+const $pcTabs = inject<any>('$pcTabs')
 
 // TabListStyle is a pure class map — no instance reads, no styleExposed.
 const base = useBaseComponent(props, { style: TabListStyle })

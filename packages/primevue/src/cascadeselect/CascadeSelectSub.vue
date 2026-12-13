@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { equals, isNotEmpty, resolveFieldData } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleRightIcon from '@primevue/icons/angleright'
@@ -20,7 +21,10 @@ const props = defineProps({
   // TODO(phase-3): upstream should declare [String, Function].
   selectId: String,
   focusedOptionId: String,
-  options: Array,
+  options: {
+    type: Array as PropType<any[]>,
+    default: null,
+  },
   optionLabel: {
     type: null,
   },
@@ -32,8 +36,14 @@ const props = defineProps({
     type: [String, Array],
     default: null,
   },
-  activeOptionPath: Array,
-  level: Number,
+  activeOptionPath: {
+    type: Array as PropType<any[]>,
+    default: null,
+  },
+  level: {
+    type: Number,
+    default: 0,
+  },
   templates: null,
   value: null,
 })

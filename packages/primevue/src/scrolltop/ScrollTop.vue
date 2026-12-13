@@ -66,7 +66,7 @@ const scrollTopAriaLabel = computed(() => base.hostInstance.$primevue.config.loc
 function onClick() {
   const scrollElement = props.target === 'window'
     ? window
-    : (instance.proxy!.$el as HTMLElement).parentElement
+    : (instance.proxy!.$el as HTMLElement).parentElement!
 
   scrollElement.scroll({
     top: 0,
@@ -83,10 +83,10 @@ function checkVisibility(scrollY: number) {
 
 function bindParentScrollListener() {
   scrollListener = () => {
-    checkVisibility((instance.proxy!.$el as HTMLElement).parentElement.scrollTop)
+    checkVisibility((instance.proxy!.$el as HTMLElement).parentElement!.scrollTop)
   }
 
-  (instance.proxy!.$el as HTMLElement).parentElement.addEventListener('scroll', scrollListener)
+  (instance.proxy!.$el as HTMLElement).parentElement!.addEventListener('scroll', scrollListener)
 }
 
 function bindDocumentScrollListener() {
@@ -99,7 +99,7 @@ function bindDocumentScrollListener() {
 
 function unbindParentScrollListener() {
   if (scrollListener) {
-    (instance.proxy!.$el as HTMLElement).parentElement.removeEventListener('scroll', scrollListener)
+    (instance.proxy!.$el as HTMLElement).parentElement!.removeEventListener('scroll', scrollListener)
     scrollListener = null
   }
 }

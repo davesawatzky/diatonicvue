@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { nestedPosition } from '@primeuix/utils/dom'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -24,7 +25,7 @@ const props = defineProps({
     default: null,
   },
   items: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   visible: {

@@ -124,7 +124,16 @@ export interface AccordionHeaderSlots {
   /**
    * Custom toggleicon template.
    */
-  toggleicon: () => VNode[]
+  toggleicon: (scope: {
+    /**
+     * Whether the item is active.
+     */
+    active: boolean
+    /**
+     * Style class of the toggle icon.
+     */
+    class: string
+  }) => VNode[]
 }
 
 export interface AccordionHeaderEmitsOptions {}

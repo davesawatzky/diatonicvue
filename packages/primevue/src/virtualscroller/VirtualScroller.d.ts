@@ -395,7 +395,7 @@ export interface VirtualScrollerSlots {
     /**
      * The height/width of item according to orientation.
      */
-    itemSize: number | number[] | undefined
+    itemSize: any
     /**
      * The rendered rows.
      */

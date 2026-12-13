@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { find, findSingle } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import StepsStyle from 'primevue/steps/style'
@@ -15,7 +16,7 @@ const props = defineProps({
     type: String,
   },
   model: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   readonly: {

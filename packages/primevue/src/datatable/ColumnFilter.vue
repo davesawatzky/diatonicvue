@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { absolutePosition, addStyle, focus, getAttribute, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { FilterOperator } from '@primevue/core/api'
@@ -70,7 +71,7 @@ const props = defineProps({
     default: true,
   },
   matchModeOptions: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: null,
   },
   maxConstraints: {

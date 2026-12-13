@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import vRipple from 'primevue/ripple'
 
@@ -10,7 +11,9 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   // Own props (verbatim — PageLinks extends BaseComponent directly).
-  value: Array,
+  value: {
+    type: Array as PropType<number[]>,
+  },
   page: Number,
 })
 
