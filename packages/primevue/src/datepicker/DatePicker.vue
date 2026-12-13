@@ -548,7 +548,7 @@ const datePattern = computed(() => {
 const monthPickerValues = computed(() => {
   const monthPickerValues = []
 
-  const isSelectableMonth = (baseMonth) => {
+  const isSelectableMonth = (baseMonth: number) => {
     if (props.minDate) {
       const minMonth = props.minDate.getMonth()
       const minYear = props.minDate.getFullYear()
@@ -583,7 +583,7 @@ const yearPickerValues = computed(() => {
   const yearPickerValues = []
   const base = currentYear.value - (currentYear.value % 10)
 
-  const isSelectableYear = (baseYear) => {
+  const isSelectableYear = (baseYear: number) => {
     if (props.minDate) {
       if (props.minDate.getFullYear() > baseYear)
         return false
@@ -850,7 +850,7 @@ onBeforeUnmount(() => {
   overlay = null
 })
 
-function isSelected(dateMeta) {
+function isSelected(dateMeta: any) {
   if (rawValue.value) {
     if (isSingleSelection()) {
       return isDateEquals(parseValueForComparison(rawValue.value), dateMeta)
@@ -884,9 +884,9 @@ function isSelected(dateMeta) {
 
   return false
 }
-function isMonthSelected(month) {
+function isMonthSelected(month: number) {
   if (isMultipleSelection()) {
-    return rawValue.value?.some((currentValue) => {
+    return rawValue.value?.some((currentValue: any) => {
       const parsedDate = parseValueForComparison(currentValue)
 
       return parsedDate.getMonth() === month && parsedDate.getFullYear() === currentYear.value
@@ -914,9 +914,9 @@ function isMonthSelected(month) {
     return rawValue.value?.getMonth() === month && rawValue.value?.getFullYear() === currentYear.value
   }
 }
-function isYearSelected(year) {
+function isYearSelected(year: number) {
   if (isMultipleSelection()) {
-    return rawValue.value?.some((currentValue) => {
+    return rawValue.value?.some((currentValue: any) => {
       const parsedDate = parseValueForComparison(currentValue)
 
       return parsedDate.getFullYear() === year
@@ -943,12 +943,12 @@ function isYearSelected(year) {
     return rawValue.value?.getFullYear() === year
   }
 }
-function isDateEquals(value, dateMeta) {
+function isDateEquals(value: Date, dateMeta: any) {
   if (value)
     return value.getDate() === dateMeta.day && value.getMonth() === dateMeta.month && value.getFullYear() === dateMeta.year
   else return false
 }
-function isDateBetween(start, end, dateMeta) {
+function isDateBetween(start: Date, end: Date, dateMeta: any) {
   const between = false
   const parsedStart = parseValueForComparison(start)
   const parsedEnd = parseValueForComparison(end)
@@ -961,7 +961,7 @@ function isDateBetween(start, end, dateMeta) {
 
   return between
 }
-function getFirstDayOfMonthIndex(month, year) {
+function getFirstDayOfMonthIndex(month: number, year: number) {
   const day = new Date()
 
   day.setDate(1)
@@ -974,15 +974,15 @@ function getFirstDayOfMonthIndex(month, year) {
     ? dayIndex - 7
     : dayIndex
 }
-function getDaysCountInMonth(month, year) {
+function getDaysCountInMonth(month: number, year: number) {
   return 32 - daylightSavingAdjust(new Date(year, month, 32)).getDate()
 }
-function getDaysCountInPrevMonth(month, year) {
+function getDaysCountInPrevMonth(month: number, year: number) {
   const prev = getPreviousMonthAndYear(month, year)
 
   return getDaysCountInMonth(prev.month, prev.year)
 }
-function getPreviousMonthAndYear(month, year) {
+function getPreviousMonthAndYear(month: number, year: number) {
   let m, y
 
   if (month === 0) {
@@ -996,7 +996,7 @@ function getPreviousMonthAndYear(month, year) {
 
   return { month: m, year: y }
 }
-function getNextMonthAndYear(month, year) {
+function getNextMonthAndYear(month: number, year: number) {
   let m, y
 
   if (month === 11) {
@@ -1010,7 +1010,7 @@ function getNextMonthAndYear(month, year) {
 
   return { month: m, year: y }
 }
-function daylightSavingAdjust(date) {
+function daylightSavingAdjust(date: any) {
   if (!date) {
     return null
   }
@@ -1021,10 +1021,10 @@ function daylightSavingAdjust(date) {
 
   return date
 }
-function isToday(today, day, month, year) {
+function isToday(today: Date, day: number, month: number, year: number) {
   return today.getDate() === day && today.getMonth() === month && today.getFullYear() === year
 }
-function isSelectable(day, month, year, otherMonth) {
+function isSelectable(day: number, month: number, year: number, otherMonth: boolean) {
   let validMin = true
   let validMax = true
   let validDate = true
@@ -1076,7 +1076,7 @@ function isSelectable(day, month, year, otherMonth) {
 
   return validMin && validMax && validDate && validDay
 }
-function onOverlayEnter(el) {
+function onOverlayEnter(el: any) {
   const styles = !props.inline
     ? { position: 'absolute', top: '0' }
     : undefined
@@ -1098,7 +1098,7 @@ function onOverlayEnterComplete() {
   bindScrollListener()
   bindResizeListener()
 }
-function onOverlayAfterLeave(el) {
+function onOverlayAfterLeave(el: any) {
   if (props.autoZIndex) {
     ZIndex.clear(el)
   }
@@ -1112,15 +1112,15 @@ function onOverlayLeave() {
 
   overlay = null
 }
-function onPrevButtonClick(event) {
+function onPrevButtonClick(event: MouseEvent) {
   navigationState = { backward: true, button: true }
   navBackward(event)
 }
-function onNextButtonClick(event) {
+function onNextButtonClick(event: MouseEvent) {
   navigationState = { backward: false, button: true }
   navForward(event)
 }
-function navBackward(event) {
+function navBackward(event: MouseEvent | KeyboardEvent) {
   event.preventDefault()
 
   if (!isEnabled()) {
@@ -1151,7 +1151,7 @@ function navBackward(event) {
     }
   }
 }
-function navForward(event) {
+function navForward(event: MouseEvent | KeyboardEvent) {
   event.preventDefault()
 
   if (!isEnabled()) {
@@ -1194,12 +1194,12 @@ function incrementYear() {
 function incrementDecade() {
   currentYear.value = currentYear.value + 10
 }
-function switchToMonthView(event) {
+function switchToMonthView(event: Event) {
   currentView.value = 'month'
   setTimeout(updateFocus, 0)
   event.preventDefault()
 }
-function switchToYearView(event) {
+function switchToYearView(event: Event) {
   currentView.value = 'year'
   setTimeout(updateFocus, 0)
   event.preventDefault()
@@ -1207,7 +1207,7 @@ function switchToYearView(event) {
 function isEnabled() {
   return !props.disabled && !props.readonly
 }
-function updateCurrentTimeMeta(date) {
+function updateCurrentTimeMeta(date: Date) {
   let hour = date.getHours()
 
   if (props.hourFormat === '12') {
@@ -1226,7 +1226,7 @@ function updateCurrentTimeMeta(date) {
 }
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event) => {
+    outsideClickListener = (event: Event) => {
       if (overlayVisible.value && isOutsideClicked(event)) {
         overlayVisible.value = false
       }
@@ -1315,11 +1315,11 @@ function unbindMatchMediaOrientationListener() {
     matchMediaOrientationListener = null
   }
 }
-function isOutsideClicked(event) {
+function isOutsideClicked(event: Event) {
   const composedPath = event.composedPath()
-  return !(container.value.isSameNode(event.target) || isNavIconClicked(event) || composedPath.includes(container.value) || composedPath.includes(overlay))
+  return !(container.value.isSameNode(event.target as Node) || isNavIconClicked(event) || composedPath.includes(container.value as HTMLElement) || composedPath.includes(overlay))
 }
-function isNavIconClicked(event) {
+function isNavIconClicked(event: Event) {
   return (previousButton && (previousButton.isSameNode(event.target) || previousButton.contains(event.target))) || (nextButton && (nextButton.isSameNode(event.target) || nextButton.contains(event.target)))
 }
 function alignOverlay() {
@@ -1351,7 +1351,7 @@ function onButtonClick() {
     }
   }
 }
-function isDateDisabled(day, month, year) {
+function isDateDisabled(day: number, month: number, year: number) {
   if (props.disabledDates) {
     for (const disabledDate of props.disabledDates) {
       if (disabledDate.getFullYear() === year && disabledDate.getMonth() === month && disabledDate.getDate() === day) {
@@ -1362,7 +1362,7 @@ function isDateDisabled(day, month, year) {
 
   return false
 }
-function isDayDisabled(day, month, year) {
+function isDayDisabled(day: number, month: number, year: number) {
   if (props.disabledDays) {
     const weekday = new Date(year, month, day)
     const weekdayNumber = weekday.getDay()
@@ -1374,17 +1374,17 @@ function isDayDisabled(day, month, year) {
 }
 // Dead in the original too — kept for API parity (public methods on the original instance)
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function onMonthDropdownChange(value) {
+function onMonthDropdownChange(value: string) {
   currentMonth.value = parseInt(value)
   emit('month-change', { month: currentMonth.value + 1, year: currentYear.value })
 }
 // Dead in the original too — kept for API parity (public methods on the original instance)
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function onYearDropdownChange(value) {
+function onYearDropdownChange(value: string) {
   currentYear.value = parseInt(value)
   emit('year-change', { month: currentMonth.value, year: currentYear.value })
 }
-function onDateSelect(event, dateMeta) {
+function onDateSelect(event: Event | null, dateMeta: any) {
   if (props.disabled || !dateMeta.selectable) {
     return
   }
@@ -1392,11 +1392,11 @@ function onDateSelect(event, dateMeta) {
   find(overlay, 'table td span:not([data-p-disabled="true"])').forEach(cell => ((cell as HTMLElement).tabIndex = -1))
 
   if (event) {
-    event.currentTarget.focus()
+    (event.currentTarget as HTMLElement).focus()
   }
 
   if (isMultipleSelection() && isSelected(dateMeta)) {
-    const newValue = rawValue.value.filter(date => !isDateEquals(parseValueForComparison(date), dateMeta))
+    const newValue = rawValue.value.filter((date: any) => !isDateEquals(parseValueForComparison(date), dateMeta))
 
     updateModel(newValue)
   }
@@ -1423,7 +1423,7 @@ function onDateSelect(event, dateMeta) {
     }, 150)
   }
 }
-function selectDate(dateMeta) {
+function selectDate(dateMeta: any) {
   let date = new Date(dateMeta.year, dateMeta.month, dateMeta.day)
 
   if (props.showTime) {
@@ -1492,7 +1492,7 @@ function selectDate(dateMeta) {
 
   emit('date-select', date)
 }
-function updateModel(value) {
+function updateModel(value: any) {
   rawValue.value = value
 
   if (props.updateModelType === 'date') {
@@ -1559,7 +1559,7 @@ function isRangeSelection() {
 function isMultipleSelection() {
   return props.selectionMode === 'multiple'
 }
-function formatValue(value) {
+function formatValue(value: any) {
   if (typeof value === 'string') {
     return props.dateFormat
       ? (isNaN(new Date(value))
@@ -1608,7 +1608,7 @@ function formatValue(value) {
 
   return formattedValue
 }
-function formatDateTime(date) {
+function formatDateTime(date: any) {
   let formattedValue = null
 
   if (isDate(date) && isNotEmpty(date)) {
@@ -1629,14 +1629,14 @@ function formatDateTime(date) {
 
   return formattedValue
 }
-function formatDate(date, format) {
+function formatDate(date: Date, format: string) {
   if (!date) {
     return ''
   }
 
-  let iFormat
+  let iFormat: number
 
-  const lookAhead = (match) => {
+  const lookAhead = (match: string) => {
     const matches = iFormat + 1 < format.length && format.charAt(iFormat + 1) === match
 
     if (matches) {
@@ -1645,7 +1645,7 @@ function formatDate(date, format) {
 
     return matches
   }
-  const formatNumber = (match, value, len) => {
+  const formatNumber = (match: string, value: number, len: number) => {
     let num = `${value}`
 
     if (lookAhead(match)) {
@@ -1656,7 +1656,7 @@ function formatDate(date, format) {
 
     return num
   }
-  const formatName = (match, value, shortNames, longNames) => {
+  const formatName = (match: string, value: number, shortNames: string[], longNames: string[]) => {
     return lookAhead(match)
       ? longNames[value]
       : shortNames[value]
@@ -1723,7 +1723,7 @@ function formatDate(date, format) {
 
   return output
 }
-function formatTime(date) {
+function formatTime(date: Date) {
   if (!date) {
     return ''
   }
@@ -1770,7 +1770,7 @@ function formatTime(date) {
 
   return output
 }
-function onTodayButtonClick(event) {
+function onTodayButtonClick(event: Event) {
   const date = new Date()
   const dateMeta = {
     day: date.getDate(),
@@ -1785,7 +1785,7 @@ function onTodayButtonClick(event) {
   emit('today-click', date)
   event.preventDefault()
 }
-function onClearButtonClick(event) {
+function onClearButtonClick(event: Event) {
   updateModel(null)
   overlayVisible.value = false
   emit('clear-click', event)
@@ -1860,7 +1860,7 @@ function repeat(event: Event, interval: number | null, type: number, direction: 
       break
   }
 }
-function convertTo24Hour(hours, pm) {
+function convertTo24Hour(hours: number, pm: boolean) {
   if (props.hourFormat == '12') {
     if (hours === 12) {
       return pm ? 12 : 0
@@ -1874,7 +1874,7 @@ function convertTo24Hour(hours, pm) {
 
   return hours
 }
-function validateTime(hour, minute, second, pm) {
+function validateTime(hour: number, minute: number, second: number, pm: boolean) {
   let value = viewDate.value
   const convertedHour = convertTo24Hour(hour, pm)
 
@@ -2097,7 +2097,7 @@ function updateModelTime() {
   emit('date-select', value)
   setTimeout(() => (timePickerChange = false), 0)
 }
-function toggleAMPM(event) {
+function toggleAMPM(event: Event) {
   const validHour = validateTime(currentHour.value, currentMinute.value, currentSecond.value, !pm.value)
 
   if (!validHour && (props.maxDate || props.minDate))
@@ -2112,7 +2112,7 @@ function clearTimePickerTimer() {
     clearInterval(timePickerTimer)
   }
 }
-function onMonthSelect(event, { month, index }) {
+function onMonthSelect(event: Event, { month, index }: { month: any, index: number }) {
   if (props.view === 'month') {
     onDateSelect(event, {
       year: currentYear.value,
@@ -2129,7 +2129,7 @@ function onMonthSelect(event, { month, index }) {
 
   setTimeout(updateFocus, 0)
 }
-function onYearSelect(event, year) {
+function onYearSelect(event: Event, year: { value: number }) {
   if (props.view === 'year') {
     onDateSelect(event, {
       year: year.value,
@@ -2162,7 +2162,7 @@ function updateCurrentMetaData() {
     updateCurrentTimeMeta(timeDate)
   }
 }
-function isValidSelection(value) {
+function isValidSelection(value: any) {
   if (value == null) {
     return true
   }
@@ -2174,7 +2174,7 @@ function isValidSelection(value) {
       isValid = false
     }
   }
-  else if (value.every(v => isSelectable(v.getDate(), v.getMonth(), v.getFullYear(), false))) {
+  else if (value.every((v: any) => isSelectable(v.getDate(), v.getMonth(), v.getFullYear(), false))) {
     if (isRangeSelection()) {
       isValid = value.length > 1 && value[1] >= value[0]
     }
@@ -2182,7 +2182,7 @@ function isValidSelection(value) {
 
   return isValid
 }
-function parseValue(text) {
+function parseValue(text: string) {
   if (!text || text.trim().length === 0) {
     return null
   }
@@ -2213,7 +2213,7 @@ function parseValue(text) {
 
   return value
 }
-function safeParse(value) {
+function safeParse(value: string) {
   try {
     return parseValue(value)
   }
@@ -2227,7 +2227,7 @@ function safeParse(value) {
       : null
   }
 }
-function parseValueForComparison(value) {
+function parseValueForComparison(value: any) {
   if (typeof value === 'string') {
     const parsedValue = parseValue(value)
 
@@ -2238,12 +2238,12 @@ function parseValueForComparison(value) {
 
   return value
 }
-function parseDateTime(text) {
+function parseDateTime(text: string) {
   let date
   const amLabel = base.hostInstance.$primevue.config.locale.am
   const pmLabel = base.hostInstance.$primevue.config.locale.pm
   const ampmPattern = `${amLabel}|${pmLabel}|am|pm`
-  const parts = text.match(new RegExp(`(?:(.+?) )?(\\d{2}:\\d{2}(?::\\d{2})?)(?:\\s+(${ampmPattern}))?`, 'i'))
+  const parts = text.match(new RegExp(`(?:(.+?) )?(\\d{2}:\\d{2}(?::\\d{2})?)(?:\\s+(${ampmPattern}))?`, 'i')) as RegExpMatchArray
 
   if (props.timeOnly) {
     date = new Date()
@@ -2263,7 +2263,7 @@ function parseDateTime(text) {
 
   return date
 }
-function populateTime(value, timeString, ampm) {
+function populateTime(value: Date, timeString: string, ampm: string) {
   if (props.hourFormat == '12' && !ampm) {
     throw 'Invalid Time'
   }
@@ -2273,9 +2273,9 @@ function populateTime(value, timeString, ampm) {
 
   value.setHours(time.hour)
   value.setMinutes(time.minute)
-  value.setSeconds(time.second)
+  value.setSeconds(time.second ?? 0)
 }
-function parseTime(value) {
+function parseTime(value: string) {
   const tokens = value.split(':')
   const validTokenLength = props.showSeconds ? 3 : 2
   const regex = /^\d\d$/
@@ -2304,7 +2304,7 @@ function parseTime(value) {
     return { hour: h, minute: m, second: s }
   }
 }
-function parseDate(value, format) {
+function parseDate(value: any, format: string) {
   if (format == null || value == null) {
     throw 'Invalid arguments'
   }
@@ -2317,7 +2317,7 @@ function parseDate(value, format) {
     return null
   }
 
-  let iFormat
+  let iFormat: number
   let dim
   let extra
   let iValue = 0
@@ -2330,7 +2330,7 @@ function parseDate(value, format) {
   let doy = -1
   let literal = false
   let date
-  const lookAhead = (match) => {
+  const lookAhead = (match: string) => {
     const matches = iFormat + 1 < format.length && format.charAt(iFormat + 1) === match
 
     if (matches) {
@@ -2339,7 +2339,7 @@ function parseDate(value, format) {
 
     return matches
   }
-  const getNumber = (match) => {
+  const getNumber = (match: string) => {
     const isDoubled = lookAhead(match)
     const size = match === '@'
       ? 14
@@ -2364,12 +2364,12 @@ function parseDate(value, format) {
 
     return parseInt(num[0], 10)
   }
-  const getName = (match, shortNames, longNames) => {
+  const getName = (match: string, shortNames: string[], longNames: string[]) => {
     let index = -1
     const arr = lookAhead(match)
       ? longNames
       : shortNames
-    const names = []
+    const names: [number, string][] = []
 
     for (let i = 0; i < arr.length; i++) {
       names.push([i, arr[i]])
@@ -2510,7 +2510,7 @@ function parseDate(value, format) {
 
   return date
 }
-function getWeekNumber(date) {
+function getWeekNumber(date: Date) {
   const checkDate = new Date(date.getTime())
 
   checkDate.setDate(checkDate.getDate() + 4 - (checkDate.getDay() || 7))
@@ -2521,22 +2521,22 @@ function getWeekNumber(date) {
 
   return Math.floor(Math.round((time - checkDate.getTime()) / 86400000) / 7) + 1
 }
-function onDateCellKeydown(event, date, groupIndex) {
+function onDateCellKeydown(event: KeyboardEvent, date: any, groupIndex: number) {
   event.preventDefault()
-  const cellContent = event.currentTarget
-  const cell = cellContent.parentElement
+  const cellContent = event.currentTarget as HTMLElement
+  const cell = cellContent.parentElement as HTMLElement
 
   const cellIndex = getIndex(cell)
 
   switch (event.code) {
     case 'ArrowDown': {
-      cellContent.tabIndex = '-1'
+      cellContent.tabIndex = -1
 
-      const nextRow = cell.parentElement.nextElementSibling
+      const nextRow = cell.parentElement!.nextElementSibling
 
       if (nextRow) {
-        const tableRowIndex = getIndex(cell.parentElement)
-        const tableRows = Array.from(cell.parentElement.parentElement.children)
+        const tableRowIndex = getIndex(cell.parentElement!)
+        const tableRows = Array.from(cell.parentElement!.parentElement!.children)
         const nextTableRows = tableRows.slice(tableRowIndex + 1)
 
         const hasNextFocusableDate = nextTableRows.find((el) => {
@@ -2546,9 +2546,9 @@ function onDateCellKeydown(event, date, groupIndex) {
         })
 
         if (hasNextFocusableDate) {
-          const focusCell = hasNextFocusableDate.children[cellIndex].children[0]
+          const focusCell = hasNextFocusableDate.children[cellIndex].children[0] as HTMLElement
 
-          focusCell.tabIndex = '0'
+          focusCell.tabIndex = 0
           focusCell.focus()
         }
         else {
@@ -2566,18 +2566,18 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'ArrowUp': {
-      cellContent.tabIndex = '-1'
+      cellContent.tabIndex = -1
 
       if (event.altKey) {
         overlayVisible.value = false
         focused.value = true
       }
       else {
-        const prevRow = cell.parentElement.previousElementSibling
+        const prevRow = cell.parentElement!.previousElementSibling
 
         if (prevRow) {
-          const tableRowIndex = getIndex(cell.parentElement)
-          const tableRows = Array.from(cell.parentElement.parentElement.children)
+          const tableRowIndex = getIndex(cell.parentElement!)
+          const tableRows = Array.from(cell.parentElement!.parentElement!.children)
           const prevTableRows = tableRows.slice(0, tableRowIndex).reverse()
 
           const hasNextFocusableDate = prevTableRows.find((el) => {
@@ -2587,9 +2587,9 @@ function onDateCellKeydown(event, date, groupIndex) {
           })
 
           if (hasNextFocusableDate) {
-            const focusCell = hasNextFocusableDate.children[cellIndex].children[0]
+            const focusCell = hasNextFocusableDate.children[cellIndex].children[0] as HTMLElement
 
-            focusCell.tabIndex = '0'
+            focusCell.tabIndex = 0
             focusCell.focus()
           }
           else {
@@ -2608,11 +2608,11 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'ArrowLeft': {
-      cellContent.tabIndex = '-1'
+      cellContent.tabIndex = -1
       const prevCell = cell.previousElementSibling
 
       if (prevCell) {
-        const cells = Array.from(cell.parentElement.children)
+        const cells = Array.from(cell.parentElement!.children)
         const prevCells = cells.slice(0, cellIndex).reverse()
 
         const hasNextFocusableDate = prevCells.find((el) => {
@@ -2622,9 +2622,9 @@ function onDateCellKeydown(event, date, groupIndex) {
         })
 
         if (hasNextFocusableDate) {
-          const focusCell = hasNextFocusableDate.children[0]
+          const focusCell = hasNextFocusableDate.children[0] as HTMLElement
 
-          focusCell.tabIndex = '0'
+          focusCell.tabIndex = 0
           focusCell.focus()
         }
         else {
@@ -2640,11 +2640,11 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'ArrowRight': {
-      cellContent.tabIndex = '-1'
+      cellContent.tabIndex = -1
       const nextCell = cell.nextElementSibling
 
       if (nextCell) {
-        const cells = Array.from(cell.parentElement.children)
+        const cells = Array.from(cell.parentElement!.children)
         const nextCells = cells.slice(cellIndex + 1)
         const hasNextFocusableDate = nextCells.find((el) => {
           const focusCell = el.children[0]
@@ -2653,9 +2653,9 @@ function onDateCellKeydown(event, date, groupIndex) {
         })
 
         if (hasNextFocusableDate) {
-          const focusCell = hasNextFocusableDate.children[0]
+          const focusCell = hasNextFocusableDate.children[0] as HTMLElement
 
-          focusCell.tabIndex = '0'
+          focusCell.tabIndex = 0
           focusCell.focus()
         }
         else {
@@ -2694,15 +2694,15 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'Home': {
-      cellContent.tabIndex = '-1'
-      const currentRow = cell.parentElement
-      const focusCell = currentRow.children[0].children[0]
+      cellContent.tabIndex = -1
+      const currentRow = cell.parentElement!
+      const focusCell = currentRow.children[0].children[0] as HTMLElement
 
       if (getAttribute(focusCell, 'data-p-disabled')) {
         navigateToMonth(event, true, groupIndex)
       }
       else {
-        focusCell.tabIndex = '0'
+        focusCell.tabIndex = 0
         focusCell.focus()
       }
 
@@ -2711,15 +2711,15 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'End': {
-      cellContent.tabIndex = '-1'
-      const currentRow = cell.parentElement
-      const focusCell = currentRow.children[currentRow.children.length - 1].children[0]
+      cellContent.tabIndex = -1
+      const currentRow = cell.parentElement!
+      const focusCell = currentRow.children[currentRow.children.length - 1].children[0] as HTMLElement
 
       if (getAttribute(focusCell, 'data-p-disabled')) {
         navigateToMonth(event, false, groupIndex)
       }
       else {
-        focusCell.tabIndex = '0'
+        focusCell.tabIndex = 0
         focusCell.focus()
       }
 
@@ -2728,7 +2728,7 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'PageUp': {
-      cellContent.tabIndex = '-1'
+      cellContent.tabIndex = -1
       if (event.shiftKey) {
         navigationState = { backward: true }
         navBackward(event)
@@ -2742,7 +2742,7 @@ function onDateCellKeydown(event, date, groupIndex) {
     }
 
     case 'PageDown': {
-      cellContent.tabIndex = '-1'
+      cellContent.tabIndex = -1
       if (event.shiftKey) {
         navigationState = { backward: false }
         navForward(event)
@@ -2760,7 +2760,7 @@ function onDateCellKeydown(event, date, groupIndex) {
       break
   }
 }
-function navigateToMonth(event, prev, groupIndex) {
+function navigateToMonth(event: KeyboardEvent, prev: boolean, groupIndex: number) {
   if (prev) {
     if (props.numberOfMonths === 1 || groupIndex === 0) {
       navigationState = { backward: true }
@@ -2789,22 +2789,22 @@ function navigateToMonth(event, prev, groupIndex) {
     }
   }
 }
-function onMonthCellKeydown(event, index) {
-  const cell = event.currentTarget
+function onMonthCellKeydown(event: KeyboardEvent, index: { month: any, index: number }) {
+  const cell = event.currentTarget as HTMLElement
 
   switch (event.code) {
     case 'ArrowUp':
 
     case 'ArrowDown': {
-      cell.tabIndex = '-1'
-      const cells = cell.parentElement.children
+      cell.tabIndex = -1
+      const cells = cell.parentElement!.children
       const cellIndex = getIndex(cell)
       const nextCell = cells[event.code === 'ArrowDown'
         ? cellIndex + 3
-        : cellIndex - 3]
+        : cellIndex - 3] as HTMLElement
 
       if (nextCell) {
-        nextCell.tabIndex = '0'
+        nextCell.tabIndex = 0
         nextCell.focus()
       }
 
@@ -2813,11 +2813,11 @@ function onMonthCellKeydown(event, index) {
     }
 
     case 'ArrowLeft': {
-      cell.tabIndex = '-1'
-      const prevCell = cell.previousElementSibling
+      cell.tabIndex = -1
+      const prevCell = cell.previousElementSibling as HTMLElement
 
       if (prevCell) {
-        prevCell.tabIndex = '0'
+        prevCell.tabIndex = 0
         prevCell.focus()
       }
       else {
@@ -2830,11 +2830,11 @@ function onMonthCellKeydown(event, index) {
     }
 
     case 'ArrowRight': {
-      cell.tabIndex = '-1'
-      const nextCell = cell.nextElementSibling
+      cell.tabIndex = -1
+      const nextCell = cell.nextElementSibling as HTMLElement
 
       if (nextCell) {
-        nextCell.tabIndex = '0'
+        nextCell.tabIndex = 0
         nextCell.focus()
       }
       else {
@@ -2889,22 +2889,22 @@ function onMonthCellKeydown(event, index) {
       break
   }
 }
-function onYearCellKeydown(event, index) {
-  const cell = event.currentTarget
+function onYearCellKeydown(event: KeyboardEvent, index: { value: number }) {
+  const cell = event.currentTarget as HTMLElement
 
   switch (event.code) {
     case 'ArrowUp':
 
     case 'ArrowDown': {
-      cell.tabIndex = '-1'
-      const cells = cell.parentElement.children
+      cell.tabIndex = -1
+      const cells = cell.parentElement!.children
       const cellIndex = getIndex(cell)
       const nextCell = cells[event.code === 'ArrowDown'
         ? cellIndex + 2
-        : cellIndex - 2]
+        : cellIndex - 2] as HTMLElement
 
       if (nextCell) {
-        nextCell.tabIndex = '0'
+        nextCell.tabIndex = 0
         nextCell.focus()
       }
 
@@ -2913,11 +2913,11 @@ function onYearCellKeydown(event, index) {
     }
 
     case 'ArrowLeft': {
-      cell.tabIndex = '-1'
-      const prevCell = cell.previousElementSibling
+      cell.tabIndex = -1
+      const prevCell = cell.previousElementSibling as HTMLElement
 
       if (prevCell) {
-        prevCell.tabIndex = '0'
+        prevCell.tabIndex = 0
         prevCell.focus()
       }
       else {
@@ -2930,11 +2930,11 @@ function onYearCellKeydown(event, index) {
     }
 
     case 'ArrowRight': {
-      cell.tabIndex = '-1'
-      const nextCell = cell.nextElementSibling
+      cell.tabIndex = -1
+      const nextCell = cell.nextElementSibling as HTMLElement
 
       if (nextCell) {
-        nextCell.tabIndex = '0'
+        nextCell.tabIndex = 0
         nextCell.focus()
       }
       else {
@@ -3086,7 +3086,7 @@ function initFocusableCell() {
     preventFocus = false
   }
 }
-function trapFocus(event) {
+function trapFocus(event: KeyboardEvent) {
   event.preventDefault()
   const focusableElements = getFocusableElements(overlay) as HTMLElement[]
 
@@ -3132,7 +3132,7 @@ function trapFocus(event) {
     }
   }
 }
-function onContainerButtonKeydown(event) {
+function onContainerButtonKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Tab':
       trapFocus(event)
@@ -3150,7 +3150,7 @@ function onContainerButtonKeydown(event) {
 
   emit('keydown', event)
 }
-function onInput(event) {
+function onInput(event: any) {
   try {
     selectionStart = input.selectionStart
     selectionEnd = input.selectionEnd
@@ -3182,7 +3182,7 @@ function onInputClick() {
     overlayVisible.value = true
   }
 }
-function onFocus(event) {
+function onFocus(event: Event) {
   if (props.showOnFocus && isEnabled()) {
     overlayVisible.value = true
   }
@@ -3190,20 +3190,22 @@ function onFocus(event) {
   focused.value = true
   emit('focus', event)
 }
-function onBlur(event) {
-  emit('blur', { originalEvent: event, value: event.target.value })
+function onBlur(event: Event) {
+  const inputEl = event.target as HTMLInputElement
+
+  emit('blur', { originalEvent: event, value: inputEl.value })
   formField.value.onBlur?.()
 
   focused.value = false
-  event.target.value = formatValue(rawValue.value)
+  inputEl.value = formatValue(rawValue.value)
 
   if (clearIcon.value?.$el?.style) {
-    clearIcon.value.$el.style.display = isEmpty(event.target.value)
+    clearIcon.value.$el.style.display = isEmpty(inputEl.value)
       ? 'none'
       : 'block'
   }
 }
-function onKeyDown(event) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'ArrowDown' && overlay) {
     trapFocus(event)
   }
@@ -3227,9 +3229,9 @@ function onKeyDown(event) {
     }
   }
   else if (event.code === 'Enter') {
-    if (props.manualInput && event.target.value !== null && event.target.value?.trim() !== '') {
+    if (props.manualInput && (event.target as HTMLInputElement).value !== null && (event.target as HTMLInputElement).value?.trim() !== '') {
       try {
-        const value = parseValue(event.target.value)
+        const value = parseValue((event.target as HTMLInputElement).value)
 
         if (isValidSelection(value)) {
           overlayVisible.value = false
@@ -3243,22 +3245,22 @@ function onKeyDown(event) {
     emit('keydown', event)
   }
 }
-function overlayRef(el) {
+function overlayRef(el: any) {
   overlay = el
 }
-function inputRef(el) {
+function inputRef(el: any) {
   input = el ? el.$el : undefined
 }
-function previousButtonRef(el) {
+function previousButtonRef(el: any) {
   previousButton = el ? el.$el : undefined
 }
-function nextButtonRef(el) {
+function nextButtonRef(el: any) {
   nextButton = el ? el.$el : undefined
 }
-function getMonthName(index) {
+function getMonthName(index: number) {
   return base.hostInstance.$primevue.config.locale.monthNames[index]
 }
-function getYear(month) {
+function getYear(month: any) {
   return currentView.value === 'month'
     ? currentYear.value
     : month.year
@@ -3267,7 +3269,7 @@ function onClearClick() {
   updateModel(null)
   overlayVisible.value = false
 }
-function onOverlayClick(event) {
+function onOverlayClick(event: Event) {
   event.stopPropagation()
 
   if (!props.inline) {
@@ -3277,7 +3279,7 @@ function onOverlayClick(event) {
     })
   }
 }
-function onOverlayKeyDown(event) {
+function onOverlayKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Escape':
       if (!props.inline) {
@@ -3292,7 +3294,7 @@ function onOverlayKeyDown(event) {
       break
   }
 }
-function onOverlayMouseUp(event) {
+function onOverlayMouseUp(event: MouseEvent) {
   onOverlayClick(event)
 }
 function createResponsiveStyle() {
@@ -3343,7 +3345,7 @@ function destroyResponsiveStyleElement() {
     responsiveStyleElement = null
   }
 }
-function dayDataP(date) {
+function dayDataP(date: any) {
   return cn({
     'today': date.today,
     'other-month': date.otherMonth,
@@ -3455,7 +3457,7 @@ Object.assign(styleExposed, {
               <div v-for="(month, groupIndex) of months" :key="month.month + month.year" :class="base.cx('calendar')" v-bind="base.ptm('calendar')">
                 <div :class="base.cx('header')" v-bind="base.ptm('header')">
                   <slot name="header" />
-                  <slot name="prevbutton" :action-callback="(event) => onPrevButtonClick(event)" :keydown-callback="(event) => onContainerButtonKeydown(event)">
+                  <slot name="prevbutton" :action-callback="(event: MouseEvent) => onPrevButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                     <Button
                       v-show="groupIndex === 0"
                       :ref="previousButtonRef"
@@ -3537,7 +3539,7 @@ Object.assign(styleExposed, {
                       <slot name="decade" :years="yearPickerValues"> {{ yearPickerValues[0].value }} - {{ yearPickerValues[yearPickerValues.length - 1].value }} </slot>
                     </span>
                   </div>
-                  <slot name="nextbutton" :action-callback="(event) => onNextButtonClick(event)" :keydown-callback="(event) => onContainerButtonKeydown(event)">
+                  <slot name="nextbutton" :action-callback="(event: MouseEvent) => onNextButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                     <Button
                       v-show="numberOfMonths === 1 ? true : groupIndex === numberOfMonths - 1"
                       :ref="nextButtonRef"
@@ -3860,7 +3862,7 @@ Object.assign(styleExposed, {
               <span v-bind="base.ptm('separator')" data-pc-group-section="timepickerlabel">{{ timeSeparator }}</span>
             </div>
             <div v-if="hourFormat == '12'" :class="base.cx('ampmPicker')" v-bind="base.ptm('ampmPicker')">
-              <slot name="ampmincrementbutton" :toggle-callback="(event) => toggleAMPM(event)" :keydown-callback="(event) => onContainerButtonKeydown(event)">
+              <slot name="ampmincrementbutton" :toggle-callback="(event: Event) => toggleAMPM(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :class="base.cx('pcIncrementButton')"
                   :aria-label="$primevue.config.locale.am"
@@ -3880,7 +3882,7 @@ Object.assign(styleExposed, {
                 </Button>
               </slot>
               <span v-bind="base.ptm('ampm')" data-pc-group-section="timepickerlabel">{{ pm ? $primevue.config.locale.pm : $primevue.config.locale.am }}</span>
-              <slot name="ampmdecrementbutton" :toggle-callback="(event) => toggleAMPM(event)" :keydown-callback="(event) => onContainerButtonKeydown(event)">
+              <slot name="ampmdecrementbutton" :toggle-callback="(event: Event) => toggleAMPM(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :class="base.cx('pcDecrementButton')"
                   :aria-label="$primevue.config.locale.pm"
@@ -3901,8 +3903,8 @@ Object.assign(styleExposed, {
             </div>
           </div>
           <div v-if="showButtonBar" :class="base.cx('buttonbar')" v-bind="base.ptm('buttonbar')">
-            <slot name="buttonbar" :today-callback="(event) => onTodayButtonClick(event)" :clear-callback="(event) => onClearButtonClick(event)">
-              <slot name="todaybutton" :action-callback="(event) => onTodayButtonClick(event)" :keydown-callback="(event) => onContainerButtonKeydown(event)">
+            <slot name="buttonbar" :today-callback="(event: Event) => onTodayButtonClick(event)" :clear-callback="(event: Event) => onClearButtonClick(event)">
+              <slot name="todaybutton" :action-callback="(event: Event) => onTodayButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :label="todayLabel"
                   :class="base.cx('pcTodayButton')"
@@ -3914,7 +3916,7 @@ Object.assign(styleExposed, {
                   @keydown="onContainerButtonKeydown"
                 />
               </slot>
-              <slot name="clearbutton" :action-callback="(event) => onClearButtonClick(event)" :keydown-callback="(event) => onContainerButtonKeydown(event)">
+              <slot name="clearbutton" :action-callback="(event: Event) => onClearButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :label="clearLabel"
                   :class="base.cx('pcClearButton')"

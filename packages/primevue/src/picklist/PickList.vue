@@ -296,7 +296,7 @@ function moveUp(event: any, listIndex: number) {
   if (d_selection.value && d_selection.value[listIndex]) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
-    const selectedIndices = selectionList.map(item => findIndexInList(item, valueList)).sort((a, b) => a - b)
+    const selectedIndices = selectionList.map((item: any) => findIndexInList(item, valueList)).sort((a: number, b: number) => a - b)
 
     for (let i = 0; i < selectedIndices.length; i++) {
       const selectedItemIndex = selectedIndices[i]
@@ -353,7 +353,7 @@ function moveDown(event: any, listIndex: number) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
 
-    const selectedIndices = selectionList.map(item => findIndexInList(item, valueList)).sort((a, b) => b - a)
+    const selectedIndices = selectionList.map((item: any) => findIndexInList(item, valueList)).sort((a: number, b: number) => b - a)
 
     for (let i = 0; i < selectedIndices.length; i++) {
       const selectedItemIndex = selectedIndices[i]
@@ -551,7 +551,7 @@ function onItemClick(event: any, item: any, index: number, listIndex: number) {
     const metaKey = event.metaKey || event.ctrlKey
 
     if (selected && metaKey) {
-      _selection = selectionList.filter((val, index) => index !== selectedIndex)
+      _selection = selectionList.filter((val: any, index: number) => index !== selectedIndex)
     }
     else {
       _selection = metaKey
@@ -564,7 +564,7 @@ function onItemClick(event: any, item: any, index: number, listIndex: number) {
   }
   else {
     if (selected) {
-      _selection = selectionList.filter((val, index) => index !== selectedIndex)
+      _selection = selectionList.filter((val: any, index: number) => index !== selectedIndex)
     }
     else {
       _selection = selectionList

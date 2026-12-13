@@ -478,7 +478,7 @@ function filterCallback() {
   emit('filter-apply')
 }
 
-function findNextItem(item: any) {
+function findNextItem(item: any): any {
   const nextItem = item.nextElementSibling
 
   if (nextItem) {
@@ -491,7 +491,7 @@ function findNextItem(item: any) {
   }
 }
 
-function findPrevItem(item: any) {
+function findPrevItem(item: any): any {
   const prevItem = item.previousElementSibling
 
   if (prevItem) {

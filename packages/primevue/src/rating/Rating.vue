@@ -164,10 +164,10 @@ function dataOption(value: number) {
             @focus="onFocus($event, value)" @blur="onBlur" @change="onChange($event, value)"
           >
         </span>
-        <slot v-if="value <= d_value" name="onicon" :value="value" :toggle-callback="(event) => onChange(event, value)" :class="base.cx('onIcon')">
+        <slot v-if="value <= d_value" name="onicon" :value="value" :toggle-callback="(event: any) => onChange(event, value)" :class="base.cx('onIcon')">
           <component :is="onIcon ? 'span' : StarFillIcon" :class="[base.cx('onIcon'), onIcon]" v-bind="base.ptm('onIcon')" />
         </slot>
-        <slot v-else name="officon" :value="value" :class="base.cx('offIcon')" :toggle-callback="(event) => onChange(event, value)">
+        <slot v-else name="officon" :value="value" :class="base.cx('offIcon')" :toggle-callback="(event: any) => onChange(event, value)">
           <component :is="offIcon ? 'span' : StarIcon" :class="[base.cx('offIcon'), offIcon]" v-bind="base.ptm('offIcon')" />
         </slot>
       </div>

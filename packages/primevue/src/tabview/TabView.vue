@@ -296,7 +296,7 @@ function onTabEnterKey(event: any, tab: any, index: number) {
   event.preventDefault()
 }
 
-function findNextHeaderAction(tabElement: any, selfCheck = false) {
+function findNextHeaderAction(tabElement: any, selfCheck = false): any {
   const headerElement = selfCheck ? tabElement : tabElement.nextElementSibling
 
   return headerElement
@@ -306,7 +306,7 @@ function findNextHeaderAction(tabElement: any, selfCheck = false) {
     : null
 }
 
-function findPrevHeaderAction(tabElement: any, selfCheck = false) {
+function findPrevHeaderAction(tabElement: any, selfCheck = false): any {
   const headerElement = selfCheck ? tabElement : tabElement.previousElementSibling
 
   return headerElement

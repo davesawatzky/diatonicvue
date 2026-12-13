@@ -483,7 +483,7 @@ const columns = computed(() => {
   const cols = d_columns.get(base.hostInstance)
 
   if (cols && props.reorderableColumns && d_columnOrder.value) {
-    const orderedColumns = []
+    const orderedColumns: any[] = []
 
     for (const columnKey of d_columnOrder.value) {
       const column = findColumnByKey(cols, columnKey)
@@ -580,7 +580,7 @@ const allRowsSelected = computed(() => {
         ]
       : processedData.value
 
-    return isNotEmpty(val) && props.selection && Array.isArray(props.selection) && val.every(v => props.selection.some(s => equals(s, v)))
+    return isNotEmpty(val) && props.selection && Array.isArray(props.selection) && val.every(v => props.selection.some((s: any) => equals(s, v)))
   }
 })
 
@@ -766,7 +766,7 @@ function sortMultiple(value: any) {
   return data
 }
 
-function multisortField(data1: any, data2: any, index: number) {
+function multisortField(data1: any, data2: any, index: number): number {
   const value1 = resolveFieldData(data1, d_multiSortMeta.value[index].field)
   const value2 = resolveFieldData(data2, d_multiSortMeta.value[index].field)
   const comparer = localeComparator()
@@ -798,7 +798,7 @@ function addMultiSortField(field: any) {
 function getActiveFilters(filters: any) {
   const removeEmptyFilters = ([key, value]: [any, any]) => {
     if (value.constraints) {
-      const filteredConstraints = value.constraints.filter(constraint => constraint.value !== null)
+      const filteredConstraints = value.constraints.filter((constraint: any) => constraint.value !== null)
 
       if (filteredConstraints.length > 0) {
         return [
@@ -814,7 +814,7 @@ function getActiveFilters(filters: any) {
     return undefined
   }
 
-  const filterValidEntries = entry => entry !== undefined
+  const filterValidEntries = (entry: any) => entry !== undefined
   const entries = Object.entries(filters).map(removeEmptyFilters).filter(filterValidEntries)
 
   return Object.fromEntries(entries)
@@ -952,7 +952,7 @@ function onRowClick(e: any) {
           }
           else {
             const selectionIndex = findIndexInSelection(rowData)
-            const _selection = props.selection.filter((val, i) => i != selectionIndex)
+            const _selection = props.selection.filter((val: any, i: number) => i != selectionIndex)
 
             emit('update:selection', _selection)
           }
@@ -1009,7 +1009,7 @@ function onRowClick(e: any) {
         else if (props.selectionMode === 'multiple') {
           if (selected) {
             const selectionIndex = findIndexInSelection(rowData)
-            const _selection = props.selection.filter((val, i) => i != selectionIndex)
+            const _selection = props.selection.filter((val: any, i: number) => i != selectionIndex)
 
             emit('update:selection', _selection)
             emit('row-unselect', {
@@ -1207,8 +1207,8 @@ function onSpaceKey(event: any, rowData: any, rowIndex: number, slotProps: any) 
     let index
 
     if (props.selection.length > 0) {
-      const firstSelectedRowIndex = findIndexInList(props.selection[0], data)
-      const lastSelectedRowIndex = findIndexInList(props.selection[props.selection.length - 1], data)
+      const firstSelectedRowIndex = findIndexInList((props.selection as any[])[0], data)
+      const lastSelectedRowIndex = findIndexInList((props.selection as any[])[props.selection.length - 1], data)
 
       index = rowIndex <= firstSelectedRowIndex
         ? lastSelectedRowIndex
@@ -1319,7 +1319,7 @@ function toggleRowWithCheckbox(event: any) {
 
   if (isSelected(rowData)) {
     const selectionIndex = findIndexInSelection(rowData)
-    const _selection = props.selection.filter((val, i) => i != selectionIndex)
+    const _selection = props.selection.filter((val: any, i: number) => i != selectionIndex)
 
     emit('update:selection', _selection)
     emit('row-unselect', {
@@ -1351,7 +1351,7 @@ function toggleRowsWithCheckbox(event: any) {
   }
   else {
     const { originalEvent, checked } = event
-    let _selection = []
+    let _selection: any[] = []
 
     if (checked) {
       _selection = props.frozenValue
@@ -1516,7 +1516,7 @@ function generateCSV(options: any, data: any) {
 
   // body
   if (data) {
-    data.forEach((record) => {
+    data.forEach((record: any) => {
       csv += '\n'
       let rowInitiated = false
 
@@ -1624,7 +1624,7 @@ function onColumnResizeEnd() {
     else if (props.columnResizeMode === 'expand') {
       const tableWidth = `${table.value.offsetWidth + delta}px`
 
-      const updateTableWidth = (el) => {
+      const updateTableWidth = (el: any) => {
         !!el && (el.style.width = el.style.minWidth = tableWidth)
       }
 
@@ -1661,7 +1661,7 @@ function onColumnResizeEnd() {
 
 function resizeTableCells(newColumnWidth: number, nextColumnWidth: number) {
   const colIndex = getIndex(resizeColumnElement)
-  const widths = []
+  const widths: number[] = []
   const headers = find(table.value, 'thead[data-pc-section="thead"] > tr > th')
 
   headers.forEach(header => widths.push(getOuterWidth(header)))
@@ -1694,7 +1694,7 @@ function resizeTableCells(newColumnWidth: number, nextColumnWidth: number) {
 
 function bindColumnResizeEvents() {
   if (!documentColumnResizeListener) {
-    documentColumnResizeListener = (event) => {
+    documentColumnResizeListener = (event: any) => {
       if (columnResizing) {
         onColumnResize(event)
       }
@@ -1813,13 +1813,13 @@ function onColumnHeaderDrop(e: any) {
     }
 
     if (allowDrop) {
-      const isSameColumn = (col1, col2) =>
+      const isSameColumn = (col1: any, col2: any) =>
         columnProp(col1, 'columnKey') || columnProp(col2, 'columnKey')
           ? columnProp(col1, 'columnKey') === columnProp(col2, 'columnKey')
           : columnProp(col1, 'field') === columnProp(col2, 'field')
       const dragColIndex = columns.value.findIndex(child => isSameColumn(child, draggedColumn))
       let dropColIndex = columns.value.findIndex(child => isSameColumn(child, column))
-      const widths = []
+      const widths: number[] = []
       const headers = find(base.hostInstance.$el, 'thead[data-pc-section="thead"] > tr > th')
 
       headers.forEach(header => widths.push(getOuterWidth(header)))
@@ -2004,7 +2004,7 @@ function onRowDrop(event: any) {
 function toggleRow(event: any) {
   const { expanded, ...rest } = event
   const rowData = event.data
-  let expandedRows
+  let expandedRows: any
 
   if (props.dataKey) {
     const value = resolveFieldData(rowData, props.dataKey)
@@ -2022,7 +2022,7 @@ function toggleRow(event: any) {
       : []
     expanded
       ? expandedRows.push(rowData)
-      : (expandedRows = expandedRows.filter(d => !equals(rowData, d)))
+      : (expandedRows = expandedRows.filter((d: any) => !equals(rowData, d)))
   }
 
   emit('update:expandedRows', expandedRows)
@@ -2139,7 +2139,7 @@ function restoreState() {
   const stateString = storage.getItem(props.stateKey)
   const dateFormat = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z/
 
-  const reviver = function (key, value) {
+  const reviver = function (key: string, value: any) {
     if (typeof value === 'string' && dateFormat.test(value)) {
       return new Date(value)
     }
@@ -2235,7 +2235,7 @@ function restoreState() {
 }
 
 function saveColumnWidths(state: any) {
-  const widths = []
+  const widths: number[] = []
   const headers = find(base.hostInstance.$el, 'thead[data-pc-section="thead"] > tr > th')
 
   headers.forEach(header => widths.push(getOuterWidth(header)))
@@ -2252,7 +2252,7 @@ function addColumnWidthStyles(widths: any) {
   let innerHTML = ''
   const selector = `[data-pc-name="datatable"][${base.$attrSelector}] > [data-pc-section="tablecontainer"] ${virtualScrollerDisabled.value ? '' : '> [data-pc-name="virtualscroller"]'} > table[data-pc-section="table"]`
 
-  widths.forEach((width, index) => {
+  widths.forEach((width: any, index: number) => {
     const style = `width: ${width}px !important; max-width: ${width}px !important`
 
     innerHTML += `
@@ -2333,7 +2333,7 @@ function onEditingMetaChange(event: any) {
     meta.fields.push(field)
   }
   else if (meta) {
-    const fields = meta.fields.filter(f => f !== field)
+    const fields = meta.fields.filter((f: any) => f !== field)
 
     !fields.length
       ? delete editingMeta[index]
@@ -2380,14 +2380,14 @@ function onFilterApply() {
 }
 
 function cloneFilters(filters: any) {
-  const cloned = {}
+  const cloned: any = {}
 
   if (filters) {
     Object.entries(filters).forEach(([prop, value]) => {
       cloned[prop] = value.operator
         ? {
             operator: value.operator,
-            constraints: value.constraints.map((constraint) => {
+            constraints: value.constraints.map((constraint: any) => {
               return { ...constraint }
             }),
           }
@@ -2399,7 +2399,7 @@ function cloneFilters(filters: any) {
 }
 
 function updateReorderableColumns() {
-  const columnOrder = []
+  const columnOrder: any[] = []
 
   columns.value.forEach(col => columnOrder.push(columnProp(col, 'columnKey') || columnProp(col, 'field')))
   d_columnOrder.value = columnOrder

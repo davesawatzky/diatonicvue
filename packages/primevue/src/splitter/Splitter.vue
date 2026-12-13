@@ -87,7 +87,7 @@ const base = useBaseComponent(props, {
 })
 
 const panels = computed(() => {
-  const panelsList = []
+  const panelsList: any[] = []
 
   slots.default!().forEach((child) => {
     if (isSplitterPanel(child)) {
@@ -187,7 +187,7 @@ function initializePanels() {
 
     if (!initialized) {
       const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel') as HTMLElement[]
-      const _panelSizes = []
+      const _panelSizes: any[] = []
 
       panels.value.forEach((panel, i) => {
         const panelSize = getPanelSize(panel)

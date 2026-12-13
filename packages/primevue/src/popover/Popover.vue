@@ -151,7 +151,7 @@ function onEnter(el: any) {
     ZIndex.set('overlay', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
   }
 
-  overlayEventListener = (e) => {
+  overlayEventListener = (e: any) => {
     if (container.contains(e.target)) {
       selfClick = true
     }
@@ -243,7 +243,7 @@ function unbindDocumentKeyDownListener() {
 }
 function bindOutsideClickListener() {
   if (!outsideClickListener && isClient()) {
-    outsideClickListener = (event) => {
+    outsideClickListener = (event: any) => {
       if (visible.value && !selfClick && !isTargetClicked(event)) {
         visible.value = false
       }
@@ -360,7 +360,7 @@ function onOverlayClick(event: any) {
   <Portal :append-to="appendTo">
     <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onEnter" @leave="onLeave" @after-leave="onAfterLeave">
       <div v-if="visible" :ref="containerRef" v-focustrap role="dialog" :aria-modal="visible" :class="base.cx('root')" v-bind="base.ptmi('root')" @click="onOverlayClick">
-        <slot v-if="$slots.container" name="container" :close-callback="hide" :keydown-callback="(event) => onButtonKeydown(event)" />
+        <slot v-if="$slots.container" name="container" :close-callback="hide" :keydown-callback="(event: any) => onButtonKeydown(event)" />
         <template v-else>
           <div :class="base.cx('content')" v-bind="base.ptm('content')" @click="onContentClick" @mousedown="onContentClick" @keydown="onContentKeydown">
             <slot />

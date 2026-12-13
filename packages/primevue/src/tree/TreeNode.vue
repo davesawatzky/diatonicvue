@@ -432,7 +432,7 @@ function removeNodeFromTree(nodes: any[], nodeToRemove: any) {
   }, [])
 }
 
-function insertNodeInSiblings(nodes: any[], targetKey: any, nodeToInsert: any, offset: number) {
+function insertNodeInSiblings(nodes: any[], targetKey: any, nodeToInsert: any, offset: number): any[] {
   const targetIndex = nodes.findIndex(n => n.key === targetKey)
 
   if (targetIndex !== -1) {
@@ -451,7 +451,7 @@ function insertNodeInSiblings(nodes: any[], targetKey: any, nodeToInsert: any, o
   })
 }
 
-function addNodeAsChild(nodes: any[], parentKey: any, nodeToInsert: any) {
+function addNodeAsChild(nodes: any[], parentKey: any, nodeToInsert: any): any[] {
   return nodes.map((node) => {
     if (node.key === parentKey) {
       return {

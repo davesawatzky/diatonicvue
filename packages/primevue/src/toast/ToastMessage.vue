@@ -86,7 +86,7 @@ const iconComponent = computed(() => {
     success: !props.successIcon && CheckIcon,
     warn: !props.warnIcon && ExclamationTriangleIcon,
     error: !props.errorIcon && TimesCircleIcon,
-  }[props.message.severity]
+  }[props.message.severity as 'info' | 'success' | 'warn' | 'error']
 })
 
 const closeAriaLabel = computed(() => {

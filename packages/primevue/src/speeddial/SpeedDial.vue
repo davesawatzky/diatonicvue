@@ -641,7 +641,7 @@ function listRef(el: any) {
               </template>
             </Button>
           </template>
-          <component :is="$slots.item" v-else :item="item" :on-click="(event) => onItemClick(event, item)" :toggle-callback="(event) => onItemClick(event, item)" />
+          <component :is="$slots.item" v-else :item="item" :on-click="(event: any) => onItemClick(event, item)" :toggle-callback="(event: any) => onItemClick(event, item)" />
         </li>
       </template>
     </ul>

@@ -803,7 +803,7 @@ function scrollInView(index = -1) {
 }
 
 function createProcessedItems(items: any[], level = 0, parent = {}, parentKey = '') {
-  const processedItemsList = []
+  const processedItemsList: any[] = []
 
   items
   && items.forEach((item, index) => {

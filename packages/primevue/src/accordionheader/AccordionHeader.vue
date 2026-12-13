@@ -153,7 +153,7 @@ function findHeader(panelElement: any) {
   return findSingle(panelElement, '[data-pc-name="accordionheader"]')
 }
 
-function findNextPanel(panelElement: any, selfCheck = false) {
+function findNextPanel(panelElement: any, selfCheck = false): any {
   const element = selfCheck ? panelElement : panelElement.nextElementSibling
 
   return element
@@ -163,7 +163,7 @@ function findNextPanel(panelElement: any, selfCheck = false) {
     : null
 }
 
-function findPrevPanel(panelElement: any, selfCheck = false) {
+function findPrevPanel(panelElement: any, selfCheck = false): any {
   const element = selfCheck ? panelElement : panelElement.previousElementSibling
 
   return element

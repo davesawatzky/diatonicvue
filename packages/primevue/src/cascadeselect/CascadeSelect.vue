@@ -980,7 +980,7 @@ function findLastFocusedOptionIndex() {
 // Param renamed from the original's `processedOptions` (it would shadow the
 // top-level computed of the same name); the original reassigns the param —
 // same semantics via the local `processed`.
-function findOptionPathByValue(value: any, options: any = undefined, level = 0) {
+function findOptionPathByValue(value: any, options: any = undefined, level = 0): any {
   const processed = options || (level === 0 && processedOptions.value)
 
   if (!processed)

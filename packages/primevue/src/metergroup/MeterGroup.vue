@@ -44,7 +44,7 @@ const totalPercent = computed(() => {
 
 const percentages = computed(() => {
   let sum = 0
-  const sumsArray = []
+  const sumsArray: number[] = []
 
   props.value.forEach((item) => {
     sum += item.value

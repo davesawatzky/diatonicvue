@@ -631,7 +631,7 @@ function fillNodeMap(node: any, nodeMap: Record<string, any>) {
   nodeMap[node.key] = node
 
   if (node.children && node.children.length > 0) {
-    node.children.forEach(children => fillNodeMap(children, nodeMap))
+    node.children.forEach((children: any) => fillNodeMap(children, nodeMap))
   }
 }
 

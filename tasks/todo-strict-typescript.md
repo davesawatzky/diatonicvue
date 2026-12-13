@@ -191,7 +191,49 @@ side-effect restore.
         0E on all modified files; suite 3F/434P of 437 = baseline (same
         3 known failures: OrderList change-order + PickList dblclick/
         move-up proxy identity).
-  - [ ] Batch 2.3 — implicit-any family TS7006/7005/7023 (288)
+  - [x] **Batch 2.3 — implicit-any family** (−285, 767 → 482; family
+        TS7006/7005/7023/7031/7034/7053 + variants TS7022/7024:
+        278 → 1 — the 1 is DatePicker 1487 TS7053 `modelVal` index,
+        deferred to 2.4). 36 files, annotation-only (no runtime
+        change; suite confirms). Conventions applied:
+        - Event/callback params annotated to MATCH the receiving
+          handler's declared type (repo convention: `event: any`
+          everywhere except Panel.vue, whose handlers declare
+          `Event`/`KeyboardEvent` — mirrored faithfully).
+        - Recursive `find*` navigation helpers (any-typed params,
+          mixed element/null returns) → `: any` (ColumnFilter/2.2
+          precedent; zero-cascade by construction — implicit return
+          was already any). TreeNode's two array-returning helpers →
+          `: any[]` (honest).
+        - Evolving arrays get honest types where verifiable:
+          `widths`/`sumsArray` → `number[]` (getOuterWidth/running
+          sum), `panelsList`/`_panelSizes`/`processedItemsList` →
+          `any[]` (VNode/wrapper pushes).
+        - DatePicker (195 → 37; 122 replacements): `daylightSaving-
+          Adjust`/`formatDateTime` stay `any` (Date would cascade
+          return types); `onBlur` restructured via `const inputEl`
+          (ASI hazard: statement starting with `(` after a
+          semicolon-less line); `getName` names array → tuple
+          `[number, string][]` (evolving-array cascade); tabIndex
+          assignments numeric.
+        - DataTable/TreeTable: `type: [Array, Object]` props resolve
+          to any-call at `.filter`/`.some` sites — index sites cast
+          `(x as any[])[i]`, callback params annotated;
+          `_selectionKeys` declared `: any` (CFA narrows it to a
+          bare `{}` at the index site — only the flagged
+          declaration annotated, next-line-anchored);
+          `multisortField(): number` per `sort(): number` contract.
+        - ToastMessage icon-map index: severity (any) cast to the
+          exact key union (per-site cast; behavior-identical).
+        - InputChips paste filter `(val: string)` — split() contract.
+        Gates: typecheck 767 → 482 (class diff: TS7006 −204,
+        TS7023 −22, TS7005 −20, TS7034 −13, TS7053 −10, TS7024 −4,
+        TS7022 −2, TS7031 −2, TS2339 −4, TS18046 −4 — cascades
+        resolved in-batch; zero increases, zero changes in
+        unmodified files); eslint 0E on all 36 files with
+        per-file warning counts identical to HEAD (82W all
+        pre-existing); suite 3F/434P of 437 = baseline (same 3
+        known failures).
   - [ ] Batch 2.4 — null/unknown family TS18046/7/8/9 (194)
   - [ ] Batch 2.5 — assignability TS2345/TS2322 (147)
   - [ ] Batch 2.6 — remainder TS2554 + long tail (~172)

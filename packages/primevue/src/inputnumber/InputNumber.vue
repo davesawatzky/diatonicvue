@@ -340,7 +340,7 @@ function constructParser() {
   _decimal = getDecimalExpression()
   _suffix = getSuffixExpression()
   _prefix = getPrefixExpression()
-  _index = d => index.get(d)
+  _index = (d: string) => index.get(d)
 }
 
 function updateConstructParser(newValue: any, oldValue: any) {

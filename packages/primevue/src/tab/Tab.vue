@@ -188,7 +188,7 @@ function onEnterKey(_event: any) {
   changeActiveValue()
 }
 
-function findNextTab(tabElement: any, selfCheck = false) {
+function findNextTab(tabElement: any, selfCheck = false): any {
   const element = selfCheck ? tabElement : tabElement.nextElementSibling
 
   return element
@@ -198,7 +198,7 @@ function findNextTab(tabElement: any, selfCheck = false) {
     : null
 }
 
-function findPrevTab(tabElement: any, selfCheck = false) {
+function findPrevTab(tabElement: any, selfCheck = false): any {
   const element = selfCheck ? tabElement : tabElement.previousElementSibling
 
   return element

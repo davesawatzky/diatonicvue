@@ -216,7 +216,7 @@ function onPaste(event: any) {
       let value = props.modelValue || []
       let pastedValues = pastedData.split(separator)
 
-      pastedValues = pastedValues.filter(val => props.allowDuplicate || !value.includes(val))
+      pastedValues = pastedValues.filter((val: string) => props.allowDuplicate || !value.includes(val))
       value = [
         ...value,
         ...pastedValues,
@@ -361,11 +361,11 @@ function removeItem(event: any, index: any) {
         v-bind="base.ptm('chipItem')"
         :data-p-focused="focusedIndex === i"
       >
-        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :remove-callback="(event) => removeItem(event, i)">
+        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :remove-callback="(event: any) => removeItem(event, i)">
           <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
           <Chip :class="base.cx('pcChip')" :label="val" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeItem($event, i)">
             <template #removeicon>
-              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :remove-callback="(event) => removeItem(event, i)" />
+              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :remove-callback="(event: any) => removeItem(event, i)" />
             </template>
           </Chip>
         </slot>

@@ -205,7 +205,7 @@ function onHeaderEnterKey(event: any, item: any) {
   event.preventDefault()
 }
 
-function findNextHeader(panelElement: any, selfCheck = false) {
+function findNextHeader(panelElement: any, selfCheck = false): any {
   const nextPanelElement = selfCheck ? panelElement : panelElement.nextElementSibling
   const headerElement = findSingle(nextPanelElement, '[data-pc-section="header"]')
 
@@ -216,7 +216,7 @@ function findNextHeader(panelElement: any, selfCheck = false) {
     : null
 }
 
-function findPrevHeader(panelElement: any, selfCheck = false) {
+function findPrevHeader(panelElement: any, selfCheck = false): any {
   const prevPanelElement = selfCheck ? panelElement : panelElement.previousElementSibling
   const headerElement = findSingle(prevPanelElement, '[data-pc-section="header"]')
 

@@ -402,7 +402,7 @@ function autoUpdateActiveItemPath(expandedKeys: any) {
 // NB: the parameter is named `items` (not `processedItems` as in the original)
 // so it does not shadow the `processedItems` computed this function falls back
 // to at level 0.
-function findProcessedItemByItemKey(key: string, items: any, level = 0) {
+function findProcessedItemByItemKey(key: string, items: any, level = 0): any {
   items = items || (level === 0 && processedItems.value)
 
   if (!items)

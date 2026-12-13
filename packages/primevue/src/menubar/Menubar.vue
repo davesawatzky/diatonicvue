@@ -765,7 +765,7 @@ function menubarRef(el: any) {
     <div v-if="$slots.start" :class="base.cx('start')" v-bind="base.ptm('start')">
       <slot name="start" />
     </div>
-    <slot :id="$id" :name="$slots.button ? 'button' : 'menubutton'" :class="base.cx('button')" :toggle-callback="(event) => menuButtonClick(event)">
+    <slot :id="$id" :name="$slots.button ? 'button' : 'menubutton'" :class="base.cx('button')" :toggle-callback="(event: any) => menuButtonClick(event)">
       <!-- TODO: menubutton deprecated since v4.0 -->
       <a
         v-if="model && model.length > 0"

@@ -1397,7 +1397,7 @@ function findNearestSelectedOptionIndex(index: any, firstCheckUp = false) {
         :aria-posinset="i + 1"
         v-bind="base.ptm('chipItem')"
       >
-        <slot name="chip" :class="base.cx('pcChip')" :value="option" :index="i" :remove-callback="(event) => removeOption(event, i)" v-bind="base.ptm('pcChip')">
+        <slot name="chip" :class="base.cx('pcChip')" :value="option" :index="i" :remove-callback="(event: any) => removeOption(event, i)" v-bind="base.ptm('pcChip')">
           <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
           <Chip
             :class="base.cx('pcChip')"
@@ -1410,7 +1410,7 @@ function findNearestSelectedOptionIndex(index: any, firstCheckUp = false) {
             @remove="removeOption($event, i)"
           >
             <template #removeicon>
-              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :remove-callback="(event) => removeOption(event, i)" />
+              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :remove-callback="(event: any) => removeOption(event, i)" />
             </template>
           </Chip>
         </slot>
@@ -1448,7 +1448,7 @@ function findNearestSelectedOptionIndex(index: any, firstCheckUp = false) {
       <i v-if="loader || loadingIcon" class="pi-spin" :class="[base.cx('loader'), loader, loadingIcon]" aria-hidden="true" :data-p-has-dropdown="dropdown" v-bind="base.ptm('loader')" />
       <SpinnerIcon v-else-if="loading" :class="base.cx('loader')" spin aria-hidden="true" :data-p-has-dropdown="dropdown" v-bind="base.ptm('loader')" />
     </slot>
-    <slot :name="$slots.dropdown ? 'dropdown' : 'dropdownbutton'" :toggle-callback="(event) => onDropdownClick(event)">
+    <slot :name="$slots.dropdown ? 'dropdown' : 'dropdownbutton'" :toggle-callback="(event: any) => onDropdownClick(event)">
       <button
         v-if="dropdown"
         ref="dropdownButton"

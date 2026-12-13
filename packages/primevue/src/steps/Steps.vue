@@ -221,8 +221,8 @@ function getMenuItemProps(item: any, index: number) {
     action: mergeProps(
       {
         class: base.cx('itemLink'),
-        onClick: $event => onItemClick($event, item),
-        onKeyDown: $event => onItemKeydown($event, item),
+        onClick: ($event: any) => onItemClick($event, item),
+        onKeyDown: ($event: any) => onItemKeydown($event, item),
       },
       getPTOptions('itemLink', item, index),
     ),

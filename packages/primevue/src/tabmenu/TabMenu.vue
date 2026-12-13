@@ -171,7 +171,7 @@ function navigateToLastItem(target: any) {
   lastItem && setFocusToMenuitem(target, lastItem)
 }
 
-function findNextItem(item: any) {
+function findNextItem(item: any): any {
   const nextItem = item.parentElement.nextElementSibling
 
   return nextItem
@@ -181,7 +181,7 @@ function findNextItem(item: any) {
     : null
 }
 
-function findPrevItem(item: any) {
+function findPrevItem(item: any): any {
   const prevItem = item.parentElement.previousElementSibling
 
   return prevItem
@@ -269,8 +269,8 @@ function getMenuItemProps(item: any, index: number) {
       {
         class: base.cx('itemLink'),
         tabindex: -1,
-        onClick: $event => onItemClick($event, item, index),
-        onKeyDown: $event => onKeydownItem($event, item, index),
+        onClick: ($event: any) => onItemClick($event, item, index),
+        onKeyDown: ($event: any) => onKeydownItem($event, item, index),
       },
       getPTOptions('itemLink', item, index),
     ),

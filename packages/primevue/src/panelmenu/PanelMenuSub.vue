@@ -96,7 +96,7 @@ function getPTOptions(key: string, processedItem: any, index: number) {
 }
 
 function isItemActive(processedItem: any) {
-  return props.activeItemPath.some(path => path.key === processedItem.key)
+  return props.activeItemPath.some((path: any) => path.key === processedItem.key)
 }
 
 function isItemVisible(processedItem: any) {

@@ -583,14 +583,14 @@ function onEditingMetaChange(event: any) {
 // it touches (`equals`, `d_rowExpanded`, `resolveFieldData`) must be defined.
 watch(() => props.expandedRows, (newValue) => {
   d_rowExpanded.value = props.dataKey
-    ? newValue?.[resolveFieldData(props.rowData, props.dataKey)] !== undefined
-    : newValue?.some(d => equals(props.rowData, d))
+    ? (newValue as any)?.[resolveFieldData(props.rowData, props.dataKey)] !== undefined
+    : newValue?.some((d: any) => equals(props.rowData, d))
 }, { deep: true, immediate: true })
 
 watch(() => props.rowData, (newValue) => {
   d_rowExpanded.value = props.dataKey
-    ? props.expandedRows?.[resolveFieldData(newValue, props.dataKey)] !== undefined
-    : props.expandedRows?.some(d => equals(newValue, d))
+    ? (props.expandedRows as any)?.[resolveFieldData(newValue, props.dataKey)] !== undefined
+    : props.expandedRows?.some((d: any) => equals(newValue, d))
 })
 
 Object.assign(exposed, {

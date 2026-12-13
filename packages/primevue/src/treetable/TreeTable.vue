@@ -472,7 +472,7 @@ function handleSelectionWithoutMetaKey(event: any) {
   // Renamed local — see handleSelectionWithMetaKey (TDZ; DataTable precedent).
   const nodeKeyValue = nodeKey(node)
   const selected = isNodeSelected(node)
-  let _selectionKeys
+  let _selectionKeys: any
 
   if (isSingleSelectionMode()) {
     if (selected) {
@@ -633,7 +633,7 @@ function sortSingle(nodes: any) {
   return sortNodesSingle(nodes)
 }
 
-function sortNodesSingle(nodes: any) {
+function sortNodesSingle(nodes: any): any[] {
   const comparer = localeComparator()
 
   return [...nodes]
@@ -655,7 +655,7 @@ function sortMultiple(nodes: any) {
   return sortNodesMultiple(nodes)
 }
 
-function sortNodesMultiple(nodes: any) {
+function sortNodesMultiple(nodes: any): any[] {
   return [...nodes]
     .sort((node1: any, node2: any) => {
       return multisortField(node1, node2, 0)
@@ -668,7 +668,7 @@ function sortNodesMultiple(nodes: any) {
       : node))
 }
 
-function multisortField(node1: any, node2: any, index: number) {
+function multisortField(node1: any, node2: any, index: number): number {
   const value1 = resolveFieldData(node1.data, d_multiSortMeta.value[index].field)
   const value2 = resolveFieldData(node2.data, d_multiSortMeta.value[index].field)
   const comparer = localeComparator()
@@ -910,7 +910,7 @@ function onColumnResizeEnd() {
 
 function resizeTableCells(newColumnWidth: any, nextColumnWidth?: any) {
   const colIndex = getIndex(resizeColumnElement)
-  const widths = []
+  const widths: number[] = []
   const headers = find(table.value, 'thead[data-pc-section="thead"] > tr > th')
 
   headers.forEach((header: any) => widths.push(getOuterWidth(header)))

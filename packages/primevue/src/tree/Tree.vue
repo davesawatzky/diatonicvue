@@ -354,7 +354,7 @@ function handleSelectionWithMetaKey(event: any) {
 function handleSelectionWithoutMetaKey(event: any) {
   const node = event.node
   const selected = isNodeSelected(node)
-  let _selectionKeys
+  let _selectionKeys: any
 
   if (isSingleSelectionMode()) {
     if (selected) {

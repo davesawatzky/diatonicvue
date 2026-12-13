@@ -125,7 +125,7 @@ function moveToNext(event: any) {
   }
 }
 
-function findNextInput(element: any) {
+function findNextInput(element: any): any {
   const nextElement = element.nextElementSibling
 
   if (!nextElement)
@@ -136,7 +136,7 @@ function findNextInput(element: any) {
     : findNextInput(nextElement)
 }
 
-function findPrevInput(element: any) {
+function findPrevInput(element: any): any {
   const prevElement = element.previousElementSibling
 
   if (!prevElement)
