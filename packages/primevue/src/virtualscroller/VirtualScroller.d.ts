@@ -397,13 +397,13 @@ export interface VirtualScrollerSlots {
      */
     itemSize: number | number[] | undefined
     /**
-     * The number of the rendered rows.
+     * The rendered rows.
      */
-    rows: number | undefined
+    rows: any[]
     /**
-     * The number of the rendered columns.
+     * The rendered columns.
      */
-    columns: number | undefined
+    columns: any[]
     /**
      * The style of spacer element.
      */

@@ -132,7 +132,7 @@ const base = useBaseComponent(props, { exposed, state })
 // the RAW host (not a facade proxy) for the style callbacks' `instance.leaf`
 // reads to work. `$pcTree` is provided by Tree as `base.hostInstance` →
 // re-providing it unchanged keeps the chain identical to the original.
-const $pcTree = inject('$pcTree', undefined)
+const $pcTree = inject<any>('$pcTree', undefined)
 
 const hasChildren = computed(() => {
   return props.node.children && props.node.children.length > 0
@@ -385,7 +385,7 @@ function onArrowRight(event: any) {
 }
 
 function onArrowLeft(event: any) {
-  const togglerElement = findSingle(event.currentTarget, '[data-pc-section="nodetogglebutton"]')
+  const togglerElement = findSingle(event.currentTarget, '[data-pc-section="nodetogglebutton"]') as HTMLElement
 
   if (props.level === 0 && !expanded.value) {
     return false
@@ -651,7 +651,7 @@ function onNodeDragEnd(event: any) {
 }
 
 function setAllNodesTabIndexes() {
-  const nodes = find(currentNode.value.closest('[data-pc-section="rootchildren"]'), '[role="treeitem"]')
+  const nodes = find(currentNode.value.closest('[data-pc-section="rootchildren"]'), '[role="treeitem"]') as HTMLElement[]
 
   // NB: the trailing semicolon is syntactically necessary — without it the
   // next line's `[...nodes]` continues the previous expression (ASI hazard).
@@ -675,7 +675,7 @@ function setAllNodesTabIndexes() {
 function setTabIndexForSelectionMode(event: any, nodeTouched: any) {
   if (props.selectionMode !== null) {
     const elements = [
-      ...find(currentNode.value.parentElement, '[role="treeitem"]'),
+      ...(find(currentNode.value.parentElement, '[role="treeitem"]') as HTMLElement[]),
     ]
 
     event.currentTarget.tabIndex = nodeTouched === false
@@ -699,7 +699,7 @@ function findBeforeClickableNode(node: any) {
   const parentListElement = node.closest('ul').closest('li')
 
   if (parentListElement) {
-    const prevNodeButton = findSingle(parentListElement, 'button')
+    const prevNodeButton = findSingle(parentListElement, 'button') as HTMLElement
 
     if (prevNodeButton && prevNodeButton.style.visibility !== 'hidden') {
       return parentListElement

@@ -35,7 +35,7 @@ const props = defineProps({
 
 // The Tabs host ($pcTabs) and the enclosing TabList ($pcTabList) — required
 // injects, exactly like the original's `inject: ['$pcTabs', '$pcTabList']`.
-const $pcTabs = inject('$pcTabs')
+const $pcTabs = inject<any>('$pcTabs')
 const $pcTabList = inject('$pcTabList')
 
 // TabStyle's root callback reads instance.active through the facade; the

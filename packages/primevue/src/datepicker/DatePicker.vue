@@ -673,56 +673,56 @@ const timePickerDataP = computed(() => {
 })
 const hourIncrementCallbacks = computed(() => {
   return {
-    mousedown: event => onTimePickerElementMouseDown(event, 0, 1),
-    mouseup: event => onTimePickerElementMouseUp(event),
+    mousedown: (event: Event) => onTimePickerElementMouseDown(event, 0, 1),
+    mouseup: (event: Event) => onTimePickerElementMouseUp(event),
     mouseleave: () => onTimePickerElementMouseLeave(),
-    keydown: event => onTimePickerElementKeyDown(event, 0, 1),
-    keyup: event => onTimePickerElementKeyUp(event),
+    keydown: (event: KeyboardEvent) => onTimePickerElementKeyDown(event, 0, 1),
+    keyup: (event: KeyboardEvent) => onTimePickerElementKeyUp(event),
   }
 })
 const hourDecrementCallbacks = computed(() => {
   return {
-    mousedown: event => onTimePickerElementMouseDown(event, 0, -1),
-    mouseup: event => onTimePickerElementMouseUp(event),
+    mousedown: (event: Event) => onTimePickerElementMouseDown(event, 0, -1),
+    mouseup: (event: Event) => onTimePickerElementMouseUp(event),
     mouseleave: () => onTimePickerElementMouseLeave(),
-    keydown: event => onTimePickerElementKeyDown(event, 0, -1),
-    keyup: event => onTimePickerElementKeyUp(event),
+    keydown: (event: KeyboardEvent) => onTimePickerElementKeyDown(event, 0, -1),
+    keyup: (event: KeyboardEvent) => onTimePickerElementKeyUp(event),
   }
 })
 const minuteIncrementCallbacks = computed(() => {
   return {
-    mousedown: event => onTimePickerElementMouseDown(event, 1, 1),
-    mouseup: event => onTimePickerElementMouseUp(event),
+    mousedown: (event: Event) => onTimePickerElementMouseDown(event, 1, 1),
+    mouseup: (event: Event) => onTimePickerElementMouseUp(event),
     mouseleave: () => onTimePickerElementMouseLeave(),
-    keydown: event => onTimePickerElementKeyDown(event, 1, 1),
-    keyup: event => onTimePickerElementKeyUp(event),
+    keydown: (event: KeyboardEvent) => onTimePickerElementKeyDown(event, 1, 1),
+    keyup: (event: KeyboardEvent) => onTimePickerElementKeyUp(event),
   }
 })
 const minuteDecrementCallbacks = computed(() => {
   return {
-    mousedown: event => onTimePickerElementMouseDown(event, 1, -1),
-    mouseup: event => onTimePickerElementMouseUp(event),
+    mousedown: (event: Event) => onTimePickerElementMouseDown(event, 1, -1),
+    mouseup: (event: Event) => onTimePickerElementMouseUp(event),
     mouseleave: () => onTimePickerElementMouseLeave(),
-    keydown: event => onTimePickerElementKeyDown(event, 1, -1),
-    keyup: event => onTimePickerElementKeyUp(event),
+    keydown: (event: KeyboardEvent) => onTimePickerElementKeyDown(event, 1, -1),
+    keyup: (event: KeyboardEvent) => onTimePickerElementKeyUp(event),
   }
 })
 const secondIncrementCallbacks = computed(() => {
   return {
-    mousedown: event => onTimePickerElementMouseDown(event, 2, 1),
-    mouseup: event => onTimePickerElementMouseUp(event),
+    mousedown: (event: Event) => onTimePickerElementMouseDown(event, 2, 1),
+    mouseup: (event: Event) => onTimePickerElementMouseUp(event),
     mouseleave: () => onTimePickerElementMouseLeave(),
-    keydown: event => onTimePickerElementKeyDown(event, 2, 1),
-    keyup: event => onTimePickerElementKeyUp(event),
+    keydown: (event: KeyboardEvent) => onTimePickerElementKeyDown(event, 2, 1),
+    keyup: (event: KeyboardEvent) => onTimePickerElementKeyUp(event),
   }
 })
 const secondDecrementCallbacks = computed(() => {
   return {
-    mousedown: event => onTimePickerElementMouseDown(event, 2, -1),
-    mouseup: event => onTimePickerElementMouseUp(event),
+    mousedown: (event: Event) => onTimePickerElementMouseDown(event, 2, -1),
+    mouseup: (event: Event) => onTimePickerElementMouseUp(event),
     mouseleave: () => onTimePickerElementMouseLeave(),
-    keydown: event => onTimePickerElementKeyDown(event, 2, -1),
-    keyup: event => onTimePickerElementKeyUp(event),
+    keydown: (event: KeyboardEvent) => onTimePickerElementKeyDown(event, 2, -1),
+    keyup: (event: KeyboardEvent) => onTimePickerElementKeyUp(event),
   }
 })
 
@@ -1389,7 +1389,7 @@ function onDateSelect(event, dateMeta) {
     return
   }
 
-  find(overlay, 'table td span:not([data-p-disabled="true"])').forEach(cell => (cell.tabIndex = -1))
+  find(overlay, 'table td span:not([data-p-disabled="true"])').forEach(cell => ((cell as HTMLElement).tabIndex = -1))
 
   if (event) {
     event.currentTarget.focus()
@@ -1791,13 +1791,13 @@ function onClearButtonClick(event) {
   emit('clear-click', event)
   event.preventDefault()
 }
-function onTimePickerElementMouseDown(event, type, direction) {
+function onTimePickerElementMouseDown(event: Event, type: number, direction: number) {
   if (isEnabled()) {
     repeat(event, null, type, direction)
     event.preventDefault()
   }
 }
-function onTimePickerElementMouseUp(event) {
+function onTimePickerElementMouseUp(event: Event) {
   if (isEnabled()) {
     clearTimePickerTimer()
     updateModelTime()
@@ -1807,7 +1807,7 @@ function onTimePickerElementMouseUp(event) {
 function onTimePickerElementMouseLeave() {
   clearTimePickerTimer()
 }
-function onTimePickerElementKeyDown(event, type, direction) {
+function onTimePickerElementKeyDown(event: KeyboardEvent, type: number, direction: number) {
   switch (event.code) {
     case 'Enter':
     case 'NumpadEnter':
@@ -1819,7 +1819,7 @@ function onTimePickerElementKeyDown(event, type, direction) {
       break
   }
 }
-function onTimePickerElementKeyUp(event) {
+function onTimePickerElementKeyUp(event: KeyboardEvent) {
   switch (event.code) {
     case 'Enter':
     case 'NumpadEnter':
@@ -1832,7 +1832,7 @@ function onTimePickerElementKeyUp(event) {
       break
   }
 }
-function repeat(event, interval, type, direction) {
+function repeat(event: Event, interval: number | null, type: number, direction: number) {
   const i = interval || 500
 
   clearTimePickerTimer()
@@ -1932,7 +1932,7 @@ function validateTime(hour, minute, second, pm) {
 
   return true
 }
-function incrementHour(event) {
+function incrementHour(event: Event) {
   const prevHour = currentHour.value
   let newHour = currentHour.value + Number(props.stepHour)
   let newPM = pm.value
@@ -1960,7 +1960,7 @@ function incrementHour(event) {
 
   event.preventDefault()
 }
-function decrementHour(event) {
+function decrementHour(event: Event) {
   let newHour = currentHour.value - props.stepHour
   let newPM = pm.value
 
@@ -1987,7 +1987,7 @@ function decrementHour(event) {
 
   event.preventDefault()
 }
-function incrementMinute(event) {
+function incrementMinute(event: Event) {
   const newMinute = currentMinute.value + Number(props.stepMinute)
 
   if (validateTime(currentHour.value, newMinute, currentSecond.value, pm.value)) {
@@ -1998,7 +1998,7 @@ function incrementMinute(event) {
 
   event.preventDefault()
 }
-function decrementMinute(event) {
+function decrementMinute(event: Event) {
   let newMinute = currentMinute.value - props.stepMinute
 
   newMinute = newMinute < 0
@@ -2011,7 +2011,7 @@ function decrementMinute(event) {
 
   event.preventDefault()
 }
-function incrementSecond(event) {
+function incrementSecond(event: Event) {
   const newSecond = currentSecond.value + Number(props.stepSecond)
 
   if (validateTime(currentHour.value, currentMinute.value, newSecond, pm.value)) {
@@ -2022,7 +2022,7 @@ function incrementSecond(event) {
 
   event.preventDefault()
 }
-function decrementSecond(event) {
+function decrementSecond(event: Event) {
   let newSecond = currentSecond.value - props.stepSecond
 
   newSecond = newSecond < 0
@@ -2768,10 +2768,10 @@ function navigateToMonth(event, prev, groupIndex) {
     }
     else {
       const prevMonthContainer = overlay.children[groupIndex - 1]
-      const cells = find(prevMonthContainer, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
+      const cells = find(prevMonthContainer, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])') as HTMLElement[]
       const focusCell = cells[cells.length - 1]
 
-      focusCell.tabIndex = '0'
+      focusCell.tabIndex = 0
       focusCell.focus()
     }
   }
@@ -2782,9 +2782,9 @@ function navigateToMonth(event, prev, groupIndex) {
     }
     else {
       const nextMonthContainer = overlay.children[groupIndex + 1]
-      const focusCell = findSingle(nextMonthContainer, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
+      const focusCell = findSingle(nextMonthContainer, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])') as HTMLElement
 
-      focusCell.tabIndex = '0'
+      focusCell.tabIndex = 0
       focusCell.focus()
     }
   }
@@ -3034,8 +3034,9 @@ function updateFocus() {
       }
 
       if (cell) {
-        cell.tabIndex = '0'
-        cell.focus()
+        const cellEl = cell as HTMLElement
+        cellEl.tabIndex = 0
+        cellEl.focus()
       }
     }
 
@@ -3049,14 +3050,14 @@ function initFocusableCell() {
   let cell
 
   if (currentView.value === 'month') {
-    const cells = find(overlay, '[data-pc-section="monthview"] [data-pc-section="month"]')
+    const cells = find(overlay, '[data-pc-section="monthview"] [data-pc-section="month"]') as HTMLElement[]
     const selectedCell = findSingle(overlay, '[data-pc-section="monthview"] [data-pc-section="month"][data-p-selected="true"]')
 
     cells.forEach(cell => (cell.tabIndex = -1))
     cell = selectedCell || cells[0]
   }
   else if (currentView.value === 'year') {
-    const cells = find(overlay, '[data-pc-section="yearview"] [data-pc-section="year"]')
+    const cells = find(overlay, '[data-pc-section="yearview"] [data-pc-section="year"]') as HTMLElement[]
     const selectedCell = findSingle(overlay, '[data-pc-section="yearview"] [data-pc-section="year"][data-p-selected="true"]')
 
     cells.forEach(cell => (cell.tabIndex = -1))
@@ -3075,10 +3076,11 @@ function initFocusableCell() {
   }
 
   if (cell) {
-    cell.tabIndex = '0'
+    const cellEl = cell as HTMLElement
+    cellEl.tabIndex = 0
 
     if (!preventFocus && overlay && !overlay.contains(document.activeElement)) {
-      cell.focus()
+      cellEl.focus()
     }
 
     preventFocus = false
@@ -3086,14 +3088,14 @@ function initFocusableCell() {
 }
 function trapFocus(event) {
   event.preventDefault()
-  const focusableElements = getFocusableElements(overlay)
+  const focusableElements = getFocusableElements(overlay) as HTMLElement[]
 
   if (focusableElements && focusableElements.length > 0) {
     if (!document.activeElement) {
       focusableElements[0].focus()
     }
     else {
-      const focusedIndex = focusableElements.indexOf(document.activeElement)
+      const focusedIndex = focusableElements.indexOf(document.activeElement as HTMLElement)
 
       if (event.shiftKey) {
         if (focusedIndex === -1 || focusedIndex === 0)
@@ -3217,7 +3219,7 @@ function onKeyDown(event) {
   }
   else if (event.code === 'Tab') {
     if (overlay) {
-      getFocusableElements(overlay).forEach(el => (el.tabIndex = '-1'))
+      getFocusableElements(overlay).forEach(el => ((el as HTMLElement).tabIndex = -1))
     }
 
     if (overlayVisible.value) {
@@ -3306,7 +3308,7 @@ function createResponsiveStyle() {
 
     if (props.responsiveOptions) {
       const comparer = localeComparator()
-      const responsiveOptions = [...props.responsiveOptions].filter(o => !!(o.breakpoint && o.numMonths)).sort((o1, o2) => -1 * comparer(o1.breakpoint, o2.breakpoint))
+      const responsiveOptions = [...(props.responsiveOptions as { breakpoint: string, numMonths: number }[])].filter(o => !!(o.breakpoint && o.numMonths)).sort((o1, o2) => -1 * comparer(o1.breakpoint, o2.breakpoint))
 
       for (let i = 0; i < responsiveOptions.length; i++) {
         const { breakpoint, numMonths } = responsiveOptions[i]

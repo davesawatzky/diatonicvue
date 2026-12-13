@@ -224,8 +224,8 @@ function onEndKey() {
 }
 
 function onSpaceKey() {
-  const element = findSingle(list.value, `li[id="${`${focusedOptionIndex.value}`}"]`)
-  const anchorElement = element && findSingle(element, '[data-pc-section="itemlink"]')
+  const element = findSingle(list.value, `li[id="${`${focusedOptionIndex.value}`}"]`) as HTMLElement
+  const anchorElement = element && (findSingle(element, '[data-pc-section="itemlink"]') as HTMLElement)
 
   anchorElement
     ? anchorElement.click()

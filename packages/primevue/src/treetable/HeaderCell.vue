@@ -168,20 +168,20 @@ function updateStickyPosition() {
 
     if (align === 'right') {
       let pos = 0
-      const next = getNextElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]')
+      const next = getNextElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]') as HTMLElement
 
       if (next) {
-        pos = getOuterWidth(next) + parseFloat(next.style['inset-inline-end'] || 0)
+        pos = getOuterWidth(next) + parseFloat(next.style.insetInlineEnd || '0')
       }
 
       styleObject.insetInlineEnd = `${pos}px`
     }
     else {
       let pos = 0
-      const prev = getPreviousElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]')
+      const prev = getPreviousElementSibling(base.hostInstance.$el, '[data-p-frozen-column="true"]') as HTMLElement
 
       if (prev) {
-        pos = getOuterWidth(prev) + parseFloat(prev.style['inset-inline-start'] || 0)
+        pos = getOuterWidth(prev) + parseFloat(prev.style.insetInlineStart || '0')
       }
 
       styleObject.insetInlineStart = `${pos}px`

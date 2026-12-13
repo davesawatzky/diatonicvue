@@ -361,7 +361,7 @@ function removeItem(event: any, index: any) {
         v-bind="base.ptm('chipItem')"
         :data-p-focused="focusedIndex === i"
       >
-        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :remove-callback="(event) => removeOption(event, i)">
+        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :remove-callback="(event) => removeItem(event, i)">
           <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
           <Chip :class="base.cx('pcChip')" :label="val" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeItem($event, i)">
             <template #removeicon>

@@ -164,8 +164,8 @@ watch(() => props.visible, (newValue) => {
 
 onMounted(() => {
   if (props.type !== 'linear') {
-    const button = findSingle(container, '[data-pc-name="pcbutton"]')
-    const firstItem = findSingle(list, '[data-pc-section="item"]')
+    const button = findSingle(container, '[data-pc-name="pcbutton"]') as HTMLElement
+    const firstItem = findSingle(list, '[data-pc-section="item"]') as HTMLElement
 
     if (button && firstItem) {
       const wDiff = Math.abs(button.offsetWidth - firstItem.offsetWidth)

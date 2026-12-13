@@ -781,7 +781,7 @@ Object.assign(exposed, {
                 {{ matchMode.label }}
               </li>
               <li :class="base.cx('filterConstraintSeparator')" v-bind="getColumnPT('filterConstraintSeparator')" />
-              <li :class="base.cx('filterConstraint')" v-bind="getColumnPT('filterConstraint')" @click="clearFilter()" @keydown="onRowMatchModeKeyDown($event)" @keydown.enter="onRowClearItemClick()">
+              <li :class="base.cx('filterConstraint')" v-bind="getColumnPT('filterConstraint')" @click="clearFilter()" @keydown="onRowMatchModeKeyDown($event)" @keydown.enter="clearFilter()">
                 {{ noFilterLabel }}
               </li>
             </ul>

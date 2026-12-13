@@ -919,7 +919,7 @@ function executeLocalFilter(field: any, rowData: any, filterMeta: any) {
 function onRowClick(e: any) {
   const event = e.originalEvent
   const body = bodyRef.value?.$el
-  const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]')
+  const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]') as HTMLElement | null
 
   if (isClickable(event.target)) {
     return
@@ -1045,7 +1045,7 @@ function onRowClick(e: any) {
 
     const targetRow = event.currentTarget?.closest('tr[data-p-selectable-row="true"]')
 
-    focusedItem.tabIndex = '-1'
+    focusedItem.tabIndex = -1
     if (targetRow)
       targetRow.tabIndex = '0'
   }
@@ -1228,19 +1228,19 @@ function onSpaceKey(event: any, rowData: any, rowIndex: number, slotProps: any) 
 
 function onTabKey(event: any, rowIndex: number) {
   const body = bodyRef.value?.$el
-  const rows = find(body, 'tr[data-p-selectable-row="true"]')
+  const rows = find(body, 'tr[data-p-selectable-row="true"]') as HTMLElement[]
 
   if (event.code === 'Tab' && rows && rows.length > 0) {
-    const firstSelectedRow = findSingle(body, 'tr[data-p-selected="true"]')
-    const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]')
+    const firstSelectedRow = findSingle(body, 'tr[data-p-selected="true"]') as HTMLElement
+    const focusedItem = findSingle(body, 'tr[data-p-selectable-row="true"][tabindex="0"]') as HTMLElement
 
     if (firstSelectedRow) {
-      firstSelectedRow.tabIndex = '0'
-      focusedItem && focusedItem !== firstSelectedRow && (focusedItem.tabIndex = '-1')
+      firstSelectedRow.tabIndex = 0
+      focusedItem && focusedItem !== firstSelectedRow && (focusedItem.tabIndex = -1)
     }
     else {
-      rows[0].tabIndex = '0'
-      focusedItem !== rows[0] && rows[rowIndex] && (rows[rowIndex].tabIndex = '-1')
+      rows[0].tabIndex = 0
+      focusedItem !== rows[0] && rows[rowIndex] && (rows[rowIndex].tabIndex = -1)
     }
   }
 }
@@ -2080,7 +2080,7 @@ function getStorage() {
 
 function saveState() {
   const storage = getStorage()
-  const state = {}
+  const state: Record<string, any> = {}
 
   if (props.paginator) {
     state.first = d_first.value
@@ -2157,7 +2157,7 @@ function restoreState() {
     return
   }
 
-  const restoredState = {}
+  const restoredState: Record<string, any> = {}
 
   if (props.paginator) {
     if (typeof parsedState.first === 'number') {
@@ -2349,7 +2349,7 @@ function clearEditingMetaData() {
   }
 }
 
-function createLazyLoadEvent(event?: any) {
+function createLazyLoadEvent(event?: any): any {
   return {
     originalEvent: event,
     first: d_first.value,

@@ -227,8 +227,8 @@ function onEndKey(event: any) {
 }
 
 function onEnterKey(event: any) {
-  const element = findSingle(list, `li[id="${`${focusedOptionIndex.value}`}"]`)
-  const anchorElement = element && findSingle(element, 'a[data-pc-section="itemlink"]')
+  const element = findSingle(list, `li[id="${`${focusedOptionIndex.value}`}"]`) as HTMLElement
+  const anchorElement = element && (findSingle(element, 'a[data-pc-section="itemlink"]') as HTMLElement)
 
   props.popup && focus(target)
   anchorElement

@@ -244,7 +244,7 @@ function getMenuItemProps(item: any, index: number) {
 onMounted(() => {
   const firstItem = findFirstItem()
 
-  firstItem && (firstItem.tabIndex = '0')
+  firstItem && ((firstItem as HTMLElement).tabIndex = 0)
 })
 
 // Provide $pcSteps and $parentInstance (mirroring BaseSteps' provide topology)

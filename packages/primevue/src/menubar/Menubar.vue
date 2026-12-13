@@ -490,8 +490,8 @@ function onEndKey(event: any) {
 
 function onEnterKey(event: any) {
   if (focusedItemInfo.value.index !== -1) {
-    const element = findSingle(menubar, `li[id="${`${focusedItemId.value}`}"]`)
-    const anchorElement = element && findSingle(element, 'a[data-pc-section="itemlink"]')
+    const element = findSingle(menubar, `li[id="${`${focusedItemId.value}`}"]`) as HTMLElement
+    const anchorElement = element && (findSingle(element, 'a[data-pc-section="itemlink"]') as HTMLElement)
 
     anchorElement
       ? anchorElement.click()

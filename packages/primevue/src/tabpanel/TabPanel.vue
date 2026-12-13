@@ -41,7 +41,7 @@ const props = defineProps({
 // `inject: ['$pcTabs']`. NB: inside <TabView> the key is provided as
 // `undefined` (backwards compatibility) — the template's `!$pcTabs` branch
 // renders the plain slot there.
-const $pcTabs = inject('$pcTabs')
+const $pcTabs = inject<any>('$pcTabs')
 
 // TabPanelStyle's root callback reads instance.active through the facade;
 // the exposed object is filled after the composable call.

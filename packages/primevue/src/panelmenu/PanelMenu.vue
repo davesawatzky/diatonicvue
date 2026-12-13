@@ -197,7 +197,7 @@ function onHeaderEndKey(event: any) {
 }
 
 function onHeaderEnterKey(event: any, item: any) {
-  const headerAction = findSingle(event.currentTarget, '[data-pc-section="headerlink"]')
+  const headerAction = findSingle(event.currentTarget, '[data-pc-section="headerlink"]') as HTMLElement
 
   headerAction
     ? headerAction.click()

@@ -525,7 +525,7 @@ function calculateNumItems() {
   // NB: the local `numItemsInViewport` intentionally shadows the top-level ref
   // (the original's data field) — the original method also used a bare-name
   // local here and never reads `this.numItemsInViewport` inside this function.
-  const numItemsInViewport = both
+  const numItemsInViewport: any = both
     ? {
         rows: calculateNumItemsInViewport(contentHeight, itemSize[0]),
         cols: calculateNumItemsInViewport(contentWidth, itemSize[1]),
@@ -1030,11 +1030,10 @@ function contentRef(el: any) {
   content = el
 }
 
-// NB: the template's loader-slot call reads `d_numItemsInViewport` — an
+// NB: the original's loader-slot call read `d_numItemsInViewport` — an
 // identifier that exists in NEITHER the original nor the converted component
-// (the data field is `numItemsInViewport`); it resolves to undefined in both
-// versions, so the both-orientation loader path throws identically (latent
-// upstream bug, kept verbatim per faithful-conversion policy).
+// (the data field is `numItemsInViewport`), so the both-orientation loader
+// path threw at runtime in both; fixed to read the real ref.
 
 Object.assign(exposed, {
   scrollTo,
@@ -1077,7 +1076,7 @@ Object.assign(exposed, {
       <div v-if="!loaderDisabled && showLoader && d_loading" :class="loaderClass" v-bind="base.ptm('loader')">
         <template v-if="$slots && $slots.loader">
           <template v-for="(_, index) of loaderArr" :key="index">
-            <slot name="loader" :options="getLoaderOptions(index, isBoth() && { numCols: d_numItemsInViewport.cols })" />
+            <slot name="loader" :options="getLoaderOptions(index, isBoth() && { numCols: numItemsInViewport.cols })" />
           </template>
         </template>
         <slot name="loadingicon">

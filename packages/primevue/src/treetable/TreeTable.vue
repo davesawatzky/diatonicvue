@@ -819,7 +819,7 @@ function isNodeLeaf(node: any) {
     : !(node.children && node.children.length)
 }
 
-function createLazyLoadEvent(event: any) {
+function createLazyLoadEvent(event: any): any {
   let filterMatchModes
 
   if (hasFilters()) {

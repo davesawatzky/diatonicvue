@@ -186,7 +186,7 @@ function initializePanels() {
     }
 
     if (!initialized) {
-      const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel')
+      const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel') as HTMLElement[]
       const _panelSizes = []
 
       panels.value.forEach((panel, i) => {
@@ -507,7 +507,7 @@ function restoreState() {
 
   if (stateString) {
     panelSizes = JSON.parse(stateString)
-    const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel')
+    const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel') as HTMLElement[]
 
     children.forEach((child, i) => {
       child.style.flexBasis = `calc(${panelSizes![i]}% - ${(panels.value.length - 1) * props.gutterSize}px)`

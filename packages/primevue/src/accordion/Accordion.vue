@@ -106,7 +106,7 @@ watch(() => props.value, (newValue) => {
 watch(() => props.activeIndex, (newValue) => {
   if (hasAccordionTab.value) {
     d_value.value = props.multiple
-      ? newValue?.map(String)
+      ? (newValue as unknown[])?.map(String)
       : newValue?.toString()
   }
 }, { immediate: true })

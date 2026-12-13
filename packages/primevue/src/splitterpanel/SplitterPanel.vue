@@ -37,7 +37,7 @@ const container = ref<HTMLElement | null>(null)
 
 const isNested = computed(() => {
   return slots.default!().some((child) => {
-    nestedState.value = child.type.name === 'Splitter'
+    nestedState.value = (child.type as any).name === 'Splitter'
       ? true
       : null
 

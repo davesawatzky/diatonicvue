@@ -122,7 +122,7 @@ side-effect restore.
 
 ## Phase 2: fix the mountain (dependency order)
 
-- [~] T2.1 primevue (1426 → 990 after batch 2.1; batches below)
+- [~] T2.1 primevue (1426 → 767 after batches 2.1-2.2; batches below)
   - [x] **Batch 2.1 — core base-props `.d.ts` mirrors** (−436, 1426 → 990):
         `baseComponentProps` / `baseEditableHolderProps` / `baseInputProps`
         were declared `Record<string, any>` in the hand-written mirrors under
@@ -141,9 +141,56 @@ side-effect restore.
         members, SplitButton assignability) — real latent gaps, fixed in
         their own batches. Core gate still green; mirrors are type-only
         (bundler resolves `.ts` via `exports`, never reads the mirrors).
-  - [ ] Batch 2.2 — remaining TS2339 (164): 96 `Element` narrowing
-        (`tabIndex`/`focus` on `Element`), 39 `{}`-typed access, rest
-        one-offs incl. the 5 unmasked
+  - [x] **Batch 2.2 — TS2339 family** (−223, 990 → 767; TS2339
+        164 → 4 — the 4 DatePicker `{}`-children sites are downstream
+        of the implicit-any `event` cluster, land in batch 2.3):
+        Bulk = Element narrowing via per-site `as HTMLElement` casts on
+        `getNextElementSibling`/`getPreviousElementSibling`/`findSingle`
+        results and event targets (repo precedent: ScrollTop.vue; util
+        return types can't change — external dep). Frozen-column style
+        reads switched to typed CSSStyleDeclaration named props
+        (`insetInlineEnd`/`insetInlineStart`) with `|| '0'` — lib.dom
+        has no string index signature (the TS7015 +14 cascade from the
+        first cast round fixed in-batch, TS2345 back to 85 baseline).
+        Root-cause fixes: TreeNode `inject<any>('$pcTree', undefined)`
+        (bare `inject` inferred `undefined`, poisoned 8 errors),
+        Tab/TabPanel `inject<any>('$pcTabs')`, DataTable/TreeTable
+        `createLazyLoadEvent(): any` (callers extend the payload —
+        public-API widening, flagged), Accordion activeIndex watcher
+        cast (prop is `type: [Number, Array]`), VS `numItemsInViewport`
+        local annotated `any` (both-orientation union; matches the
+        file's `ref<any>` style). Every one-off classified bug vs
+        faithful by fetching upstream 4.5.5 source and diffing.
+        Confirmed upstream bugs FIXED (not preserved — per instruction):
+        (1) VS loader slot read `d_numItemsInViewport.cols` — identifier
+        never existed in either version, both-orientation loader path
+        crashed; now reads the real `numItemsInViewport` ref.
+        (2) ColumnFilter "no results" row bound Enter to
+        `onRowClearItemClick` — never defined upstream, Enter crashed;
+        now `clearFilter()`, matching the row's click handler.
+        (3) InputChips chip slot passed `removeOption` in removeCallback
+        — never defined (typo for `removeItem`, as the sibling Chip and
+        chipicon slots use); invoking it crashed.
+        (4) Carousel prev-button icon bound `slotProps.icon` while the
+        next button binds `slotProps.class` — the icon slot only
+        provides `class`, so the prev icon never received it; aligned.
+        Kept faithful (verified, not bugs): Carousel
+        `props.allowAutoplay` cast — the original read `this.allowAutoplay`
+        inside `data()`, where it is undefined (data applied after
+        `data()` returns), so `circular || undefined` in both; Switching
+        to `allowAutoplay.value` would change autoplay semantics.
+        d.ts mirrors corrected to runtime truth: Tree.d.ts
+        togglericon/nodetogglericon/nodetoggleicon/checkboxicon scopes
+        gain `class: string` (TreeNode passes it at runtime; additive);
+        VirtualScroller.d.ts content-slot `rows`/`columns` are the
+        rendered arrays, not numbers (DataTable reads `.length` off
+        `rows` at 2892; no other consumer touches them).
+        Gates: typecheck 794 → 767 (class diff vs 794 profile: TS2339
+        −21, TS18048 −4, TS2322 −1, TS2769 −1 — zero increases, zero
+        new files; SplitterPanel fully clean, TreeNode 13 → 5); eslint
+        0E on all modified files; suite 3F/434P of 437 = baseline (same
+        3 known failures: OrderList change-order + PickList dblclick/
+        move-up proxy identity).
   - [ ] Batch 2.3 — implicit-any family TS7006/7005/7023 (288)
   - [ ] Batch 2.4 — null/unknown family TS18046/7/8/9 (194)
   - [ ] Batch 2.5 — assignability TS2345/TS2322 (147)
@@ -185,3 +232,19 @@ side-effect restore.
   `paths` mappings — external consumers resolve the concrete `.ts` through
   core's `exports`). Strictly more precise than the placeholder; can only
   surface latent gaps (5 did, in primevue), never break a working consumer.
+- Phase 2 batch 2.2 (primevue):
+  - `createLazyLoadEvent()` in DataTable/TreeTable annotated `: any` —
+    the facade exposes it and callers extend the returned payload with
+    `pageCount`/`page`/`filteredValue`; the declared shape was too narrow.
+    Widening, non-breaking.
+  - Tree.d.ts: `togglericon`/`nodetogglericon`/`nodetoggleicon`/
+    `checkboxicon` slot scopes gain `class: string` — TreeNode passes
+    `:class` to all of them at runtime (verified TreeNode.vue 872/877/
+    894); the mirror was incomplete. Additive.
+  - VirtualScroller.d.ts: content-slot `rows`/`columns` changed
+    `number | undefined` → `any[]` — the runtime passes the rendered
+    arrays (`loadedRows`/`loadedColumns`), and DataTable itself reads
+    `.length` off `rows`. The published mirror was wrong about its own
+    runtime; strictly more accurate. Consumers destructuring only
+    styleClass/items/getItemOptions/contentStyle/itemSize (Select,
+    Listbox, MultiSelect, AutoComplete) unaffected.

@@ -270,8 +270,8 @@ function onArrowUpKey(event: any) {
 }
 
 function onArrowRightKey(event: any) {
-  const ishiddenIcon = findSingle(event.currentTarget, 'button').style.visibility === 'hidden'
-  const togglerElement = findSingle(nodeRef.value, '[data-pc-section="nodetogglebutton"]')
+  const ishiddenIcon = (findSingle(event.currentTarget, 'button') as HTMLElement).style.visibility === 'hidden'
+  const togglerElement = findSingle(nodeRef.value, '[data-pc-section="nodetogglebutton"]') as HTMLElement
 
   if (ishiddenIcon)
     return
@@ -291,8 +291,8 @@ function onArrowLeftKey(event: any) {
   }
 
   const currentTarget = event.currentTarget
-  const ishiddenIcon = findSingle(currentTarget, 'button').style.visibility === 'hidden'
-  const togglerElement = findSingle(currentTarget, '[data-pc-section="nodetogglebutton"]')
+  const ishiddenIcon = (findSingle(currentTarget, 'button') as HTMLElement).style.visibility === 'hidden'
+  const togglerElement = findSingle(currentTarget, '[data-pc-section="nodetogglebutton"]') as HTMLElement
 
   if (expanded.value && !ishiddenIcon) {
     togglerElement.click()
@@ -345,7 +345,7 @@ function onEnterKey(event: any) {
 // is invoked with the event — kept as-is.
 function onTabKey() {
   const rows = [
-    ...find(nodeRef.value.parentElement, 'tr'),
+    ...(find(nodeRef.value.parentElement, 'tr') as HTMLElement[]),
   ]
   const hasSelectedRow = rows.some(row => getAttribute(row, 'data-p-selected') || row.getAttribute('aria-checked') === 'true')
 
@@ -483,7 +483,7 @@ function onCheckboxChange(event: any) {
 function setTabIndexForSelectionMode(event: any, nodeTouched: any) {
   if (props.selectionMode !== null) {
     const elements = [
-      ...find(nodeRef.value.parentElement, 'tr'),
+      ...(find(nodeRef.value.parentElement, 'tr') as HTMLElement[]),
     ]
 
     event.currentTarget.tabIndex = nodeTouched === false

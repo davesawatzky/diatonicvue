@@ -203,12 +203,12 @@ const idSource = computed(() => `${$id.value}_source`)
 const idTarget = computed(() => `${$id.value}_target`)
 const sourceList = computed(() => {
   return props.modelValue && props.modelValue[0]
-    ? props.modelValue[0]
+    ? (props.modelValue[0] as any[])
     : null
 })
 const targetList = computed(() => {
   return props.modelValue && props.modelValue[1]
-    ? props.modelValue[1]
+    ? (props.modelValue[1] as any[])
     : null
 })
 

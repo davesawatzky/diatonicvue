@@ -533,7 +533,7 @@ function focus() {
   const focusableElements = getFocusableElements(overlay)
 
   if (focusableElements && focusableElements.length > 0) {
-    focusableElements[0].focus()
+    (focusableElements[0] as HTMLElement).focus()
   }
 }
 

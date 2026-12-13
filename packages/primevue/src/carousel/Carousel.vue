@@ -101,7 +101,7 @@ const d_oldValue = ref<any>(null)
 const d_page = ref(props.page)
 const totalShiftedItems = ref(props.page * props.numScroll * -1)
 const allowAutoplay = ref(!!props.autoplayInterval)
-const d_circular = ref(props.circular || props.allowAutoplay)
+const d_circular = ref(props.circular || (props as any).allowAutoplay)
 const swipeThreshold = ref(20)
 
 // Template refs for the original's `this.$refs.itemsContainer` /
@@ -461,8 +461,10 @@ function onTabKey() {
   const activeIndicator = findSingle(indicatorContent.value!, '[data-pc-section="indicator"] > button[tabindex="0"]')
   const activeIndex = indicators.findIndex(ind => ind === activeIndicator.parentElement)
 
-  indicators[activeIndex].children[0].tabIndex = '-1'
-  indicators[highlightedIndex].children[0].tabIndex = '0'
+  const activeCell = indicators[activeIndex].children[0] as HTMLElement
+  const highlightedCell = indicators[highlightedIndex].children[0] as HTMLElement
+  activeCell.tabIndex = -1
+  highlightedCell.tabIndex = 0
 }
 
 function findFocusedIndicatorIndex() {
@@ -479,9 +481,12 @@ function changedFocusedIndicator(prevInd: number, nextInd: number) {
     ...find(indicatorContent.value!, '[data-pc-section="indicator"]'),
   ]
 
-  indicators[prevInd].children[0].tabIndex = '-1'
-  indicators[nextInd].children[0].tabIndex = '0'
-  indicators[nextInd].children[0].focus()
+  const prevCell = indicators[prevInd].children[0] as HTMLElement
+  const nextCell = indicators[nextInd].children[0] as HTMLElement
+
+  prevCell.tabIndex = -1
+  nextCell.tabIndex = 0
+  nextCell.focus()
 }
 
 function bindDocumentListeners() {
@@ -756,9 +761,11 @@ provide('$parentInstance', base.hostInstance)
               <!-- NB: 'ChevronUpIcon'/'ChevronLeftIcon' were registered in
                    the original's components and used as strings in :is —
                    passed as setup bindings (Accordion precedent); identical
-                   components. NB2: verbatim — the prev icon binds
-                   slotProps.icon (the next button binds slotProps.class). -->
-              <component :is="isVertical() ? ChevronUpIcon : ChevronLeftIcon" :class="slotProps.icon" v-bind="base.ptm('pcPrevButton').icon" />
+                   components. NB2: the original bound slotProps.icon here
+                   (the next button binds slotProps.class) — a latent bug:
+                   the icon slot only provides `class`, so the prev icon
+                   never received it; fixed to match the next button. -->
+              <component :is="isVertical() ? ChevronUpIcon : ChevronLeftIcon" :class="slotProps.class" v-bind="base.ptm('pcPrevButton').icon" />
             </slot>
           </template>
         </Button>

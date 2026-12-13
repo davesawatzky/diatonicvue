@@ -524,6 +524,10 @@ export interface TreeSlots {
      * Expanded state of the node
      */
     expanded: boolean
+    /**
+     * Style class of the icon.
+     */
+    class: string
   }) => VNode[]
   /**
    * @deprecated since v4.0. Use 'nodetoggleicon' slot instead.
@@ -539,6 +543,10 @@ export interface TreeSlots {
      * Expanded state of the node
      */
     expanded: boolean
+    /**
+     * Style class of the icon.
+     */
+    class: string
   }) => VNode[]
   /**
    * Custom node toggle icon template.
@@ -553,6 +561,10 @@ export interface TreeSlots {
      * Expanded state of the node
      */
     expanded: boolean
+    /**
+     * Style class of the icon.
+     */
+    class: string
   }) => VNode[]
   /**
    * Custom node icon template.
@@ -581,6 +593,10 @@ export interface TreeSlots {
      * Partial check state of the node
      */
     partialChecked: boolean
+    /**
+     * Style class of the icon.
+     */
+    class: string
   }) => VNode[]
   /**
    * Custom header

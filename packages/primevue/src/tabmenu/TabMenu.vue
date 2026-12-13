@@ -224,8 +224,10 @@ function onTabKey() {
   // NB: `activeItem.children[0]` is dereferenced before the null check
   // (original quirk — kept verbatim).
   if (focusedItem !== activeItem.children[0]) {
-    activeItem && (activeItem.children[0].tabIndex = '0')
-    focusedItem.tabIndex = '-1'
+    const focusedChild = focusedItem as HTMLElement
+
+    activeItem && ((activeItem.children[0] as HTMLElement).tabIndex = 0)
+    focusedChild.tabIndex = -1
   }
 }
 
@@ -297,7 +299,7 @@ onMounted(() => {
 
   const activeItem = findActiveItem()
 
-  activeItem && (activeItem.tabIndex = '0')
+  activeItem && ((activeItem as HTMLElement).tabIndex = 0)
 })
 
 onUpdated(() => {

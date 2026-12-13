@@ -238,8 +238,8 @@ function onEndKey(event: any) {
 
 function onEnterKey(event: any) {
   if (isNotEmpty(focusedItem.value)) {
-    const element = findSingle(base.hostInstance.$el, `li[id="${`${focusedItemId.value}`}"]`)
-    const anchorElement = element && (findSingle(element, '[data-pc-section="itemlink"]') || findSingle(element, 'a,button'))
+    const element = findSingle(base.hostInstance.$el, `li[id="${`${focusedItemId.value}`}"]`) as HTMLElement
+    const anchorElement = element && ((findSingle(element, '[data-pc-section="itemlink"]') || findSingle(element, 'a,button')) as HTMLElement)
 
     anchorElement
       ? anchorElement.click()

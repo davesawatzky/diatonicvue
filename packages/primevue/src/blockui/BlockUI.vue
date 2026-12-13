@@ -72,7 +72,8 @@ function block() {
 
     document.body.appendChild(mask)
     blockBodyScroll()
-    document.activeElement?.blur()
+    const activeEl = document.activeElement as HTMLElement
+    activeEl?.blur()
   }
   else {
     mask = createElement('div', {
