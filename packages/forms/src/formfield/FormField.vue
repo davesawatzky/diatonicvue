@@ -64,7 +64,10 @@ const formControl = computed(() => ({
   validateOnSubmit: props.validateOnSubmit,
 }))
 
-const field = computed(() => $pcForm?.fields?.[props.name] || {})
+// NB `as string`: TS 6.0 raises TS2538 for undefined-containing index keys
+// even against `any` targets (probe-verified). Runtime-neutral — the lookup
+// fell through to `|| {}` whenever `name` was unset anyway.
+const field = computed(() => $pcForm?.fields?.[props.name as string] || {})
 
 const fieldAttrs = computed(() => ({
   ...field.value.props,

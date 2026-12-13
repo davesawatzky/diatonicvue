@@ -122,7 +122,7 @@ side-effect restore.
 
 ## Phase 2: fix the mountain (dependency order)
 
-- [~] T2.1 primevue (1426 → 274 after batches 2.1-2.4; batches below)
+- [x] T2.1 primevue (1426 → 0 after batches 2.1-2.6; batches below)
   - [x] **Batch 2.1 — core base-props `.d.ts` mirrors** (−436, 1426 → 990):
         `baseComponentProps` / `baseEditableHolderProps` / `baseInputProps`
         were declared `Record<string, any>` in the hand-written mirrors under
@@ -507,8 +507,61 @@ side-effect restore.
       pre-existing); suite 3F/434P of 437 = baseline (same 3
       known failures: OrderList change-order, PickList
       dblclick/move-up).
-- [ ] T2.2 icons/forms `.vue` layers (already green at gate; re-verify after
-      cross-package changes)
+- [x] T2.2 icons/forms `.vue` layers — re-verified after the
+      primevue/core cross-package changes; forms' residual 14 fixed
+      to 0 (one commit).
+  - icons: gate re-run post-batches — still 0 (exit 0). icons
+    imports only @primevue/core (root/base/usebase); the batch
+    changes (base-props mirrors, FilterService d.ts, PrimeVue
+    locale) don't touch it.
+  - forms: 14 → 0 (Form.vue ×12, FormField.vue ×1, third-party
+    zod d.mts ×1). No commit had touched packages/forms — all 14
+    were pre-existing since Phase 0's count, unchanged by the
+    cross-package work.
+  - Form.vue `useForm(props)` TS2345: PropType mirrors (2.5
+    pattern; `[String, Object] as PropType<...>` precedent) —
+    resolver → `NonNullable<useFormOptions['resolver']>`, the four
+    validateOn* `[Boolean, Array]` → `boolean | string[]` (bare
+    inference was `Function` / `boolean | unknown[]`). Runtime
+    constructors untouched; mirrors converge the .vue onto the
+    published FormProps/useFormOptions types.
+  - useform/index.d.ts `defineField` mirror was wrong about its own
+    runtime: declared `{ state, props }`, runtime returns
+    `[_states[field], props]` (array — Form.vue destructures
+    `[, fieldProps]`, hence TS2488). Mirror fixed to the tuple;
+    flagged (published type change). Zero in-repo consumers of
+    defineField/useForm outside forms itself (repo-wide grep).
+  - Form.vue:77 omit: @primeuix/utils d.ts is `omit(obj: unknown,
+    ...keys: string[]): unknown` — the array-arg call was TS2345
+    and the `unknown` return broke 9 destructured props. Runtime
+    accepts array and varargs identically (node probe: same
+    results), so the call switched to varargs literals + cast
+    `as Omit<useFormReturn, 'handleSubmit' | 'handleReset'>`. The
+    batch's only runtime-affecting edit — probe-proven identical.
+  - FormField.vue:67 TS2538: TS 6.0.3 rejects undefined-containing
+    index keys (`name: { default: undefined }` → `string |
+    undefined`) even against `any` targets — probe-verified (an
+    explicit `declare const an: any` still errors; older TS allowed
+    it). Fixed with `props.name as string`; runtime-neutral (the
+    lookup fell through to `|| {}` when unset).
+  - zod resolver TS2614: @primeuix/forms@0.1.0 (npm latest) zod
+    d.mts imports `ParseParams` from 'zod' — zod-3-era types vs the
+    repo's security-pinned zod ^4.6.6 (GHSA-mrhx-c7xc-m3w5 note in
+    pnpm-workspace.yaml), where the member doesn't exist.
+    Unpatchable third-party d.mts; `src/resolvers/zod` excluded from
+    the gate (tsconfig exclude + in-file comment). No source
+    consumer of any resolver re-export (grep: build-cache chunks
+    only); joi/yup/valibot/superstruct re-exports stay gated and
+    clean. Revisit when @primeuix/forms ships zod-4 types.
+  - Lint: `perfectionist/sort-imports` is active for the forms scope
+    (same-module type-import must precede the value-import) —
+    imports moved to the top; the earlier "no import-sort rule"
+    note was primevue-scope.
+  - Gates: forms typecheck 14 → 0 (exit 0) · icons 0 (exit 0) ·
+    eslint 0E on the 4 modified files with warning counts identical
+    to HEAD (0W) · forms has no test script and primevue never
+    imports forms, so the suite baseline is untouched · tsconfig is
+    consumed only by the typecheck script (grep) — build unaffected.
 - [ ] T2.3 volt (186)
 - [ ] T2.4 showcase (2678; library-side shrinks as primevue lands)
 
@@ -597,3 +650,18 @@ side-effect restore.
   `FilterService.filters[mode](...)` at runtime but the mirror
   only typed the interface, so bracket-indexed calls were errors.
   Additive — no existing consumer type changes.
+- Phase 2 T2.2 (forms): `useform/index.d.ts` `defineField` return
+  `{ state: useFormFieldState, props: useFormFieldProps }` →
+  `[useFormFieldState, useFormFieldProps]` — the runtime always
+  returned the array (`return [_states[field], props]`), so the
+  mirror was wrong about its own runtime (same class as 2.2's
+  VirtualScroller rows fix). Object-destructuring against the
+  published type could never have worked at runtime. No in-repo
+  consumers; accuracy fix, flagged.
+- Phase 2 T2.2 (forms, gate scope — not a type change):
+  `src/resolvers/zod` excluded from the forms tsconfig gate. The
+  re-export chain pulls @primeuix/forms@0.1.0's zod d.mts, which
+  targets zod 3 (`ParseParams`) against the repo's security-pinned
+  zod 4.6.7 — TS2614 inside unpatchable third-party types.
+  Published files unchanged; revisit when @primeuix/forms ships
+  zod-4-compatible resolver types.

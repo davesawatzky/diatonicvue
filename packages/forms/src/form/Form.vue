@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { useFormOptions, useFormReturn } from '@primevue/forms/useform'
+import type { PropType } from 'vue'
 import { omit } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import FormStyle from '@primevue/forms/form/style'
@@ -14,27 +16,31 @@ const props = defineProps({
   ...baseComponentProps,
   // BaseForm.vue props (verbatim — <script setup> has no props inheritance)
   resolver: {
-    type: Function,
+    // PropType mirror of the published FormProps.resolver — bare `Function`
+    // isn't assignable to useFormOptions' resolver signature.
+    type: Function as PropType<NonNullable<useFormOptions['resolver']>>,
     default: null,
   },
   initialValues: {
     type: Object,
     default: null,
   },
+  // PropType mirrors — bare [Boolean, Array] infers `boolean | unknown[]`,
+  // but useFormOptions (and the published FormProps) take `boolean | string[]`.
   validateOnValueUpdate: {
-    type: [Boolean, Array],
+    type: [Boolean, Array] as PropType<NonNullable<useFormOptions['validateOnValueUpdate']>>,
     default: true,
   },
   validateOnBlur: {
-    type: [Boolean, Array],
+    type: [Boolean, Array] as PropType<NonNullable<useFormOptions['validateOnBlur']>>,
     default: false,
   },
   validateOnMount: {
-    type: [Boolean, Array],
+    type: [Boolean, Array] as PropType<NonNullable<useFormOptions['validateOnMount']>>,
     default: false,
   },
   validateOnSubmit: {
-    type: [Boolean, Array],
+    type: [Boolean, Array] as PropType<NonNullable<useFormOptions['validateOnSubmit']>>,
     default: true,
   },
 })
@@ -74,7 +80,11 @@ const onReset = $form.handleReset((e: any) => {
 // return spread. Rides `exposed` so template refs and injected `$pcForm`
 // consumers (FormField, BaseEditableHolder/UseBaseEditableHolder) see the
 // same members; refs are unwrapped on read, matching the original instance.
-const { defineField, setFieldValue, getFieldState, validate, setValues, reset, valid, states, fields } = omit($form, ['handleSubmit', 'handleReset'])
+// omit() takes varargs string keys per @primeuix/utils' d.ts (`...keys:
+// string[]`) and returns `unknown`; the runtime treats an array arg and the
+// varargs form identically (verified), so spell the keys out and cast the
+// result back to the precise surface.
+const { defineField, setFieldValue, getFieldState, validate, setValues, reset, valid, states, fields } = omit($form, 'handleSubmit', 'handleReset') as Omit<useFormReturn, 'handleSubmit' | 'handleReset'>
 
 const base = useBaseComponent(props, {
   style: FormStyle,
