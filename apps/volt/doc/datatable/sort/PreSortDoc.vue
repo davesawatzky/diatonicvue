@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 

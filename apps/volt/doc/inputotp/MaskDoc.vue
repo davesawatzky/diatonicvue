@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import InputOtp from '@/volt/InputOtp.vue'
 
-const value = ref(null)
+const value = ref('')
 
 const code = ref(`
 <template>

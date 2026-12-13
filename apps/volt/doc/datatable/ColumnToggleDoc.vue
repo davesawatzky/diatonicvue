@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
@@ -11,8 +12,8 @@ const columns = ref([
   { field: 'quantity', header: 'Quantity' },
 ])
 const selectedColumns = ref(columns.value)
-const products = ref(null)
-function onToggle(val) {
+const products = ref<Product[] | null>(null)
+function onToggle(val: any) {
   selectedColumns.value = columns.value.filter(col => val.includes(col))
 }
 

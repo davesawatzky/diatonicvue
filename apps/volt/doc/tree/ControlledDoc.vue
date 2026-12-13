@@ -1,18 +1,20 @@
 <script setup lang="ts">
+import type { TreeExpandedKeys } from 'primevue/tree'
+import type { TreeNode } from 'primevue/treenode'
 import { onMounted, ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import Tree from '@/volt/Tree.vue'
 import { NodeService } from '~/service/NodeService'
 
-const nodes = ref(null)
-const expandedKeys = ref({})
+const nodes = ref<TreeNode[] | undefined>(undefined)
+const expandedKeys = ref<TreeExpandedKeys>({})
 
 onMounted(() => {
   NodeService.getTreeNodes().then(data => (nodes.value = data))
 })
 
 function expandAll() {
-  for (const node of nodes.value) {
+  for (const node of nodes.value!) {
     expandNode(node)
   }
 
@@ -23,7 +25,7 @@ function collapseAll() {
   expandedKeys.value = {}
 }
 
-function expandNode(node) {
+function expandNode(node: TreeNode) {
   if (node.children && node.children.length) {
     expandedKeys.value[node.key] = true
 

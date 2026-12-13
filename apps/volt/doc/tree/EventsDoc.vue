@@ -1,18 +1,20 @@
 <script setup lang="ts">
+import type { TreeSelectionKeys } from 'primevue/tree'
+import type { TreeNode } from 'primevue/treenode'
 import { useToast } from 'primevue/usetoast'
 import { onMounted, ref } from 'vue'
 import Tree from '@/volt/Tree.vue'
 import { NodeService } from '~/service/NodeService'
 
-const nodes = ref(null)
-const selectedKey = ref(null)
+const nodes = ref<TreeNode[] | undefined>(undefined)
+const selectedKey = ref<TreeSelectionKeys>()
 const toast = useToast()
 
 onMounted(() => {
   NodeService.getTreeNodes().then(data => (nodes.value = data))
 })
 
-function onNodeSelect(node) {
+function onNodeSelect(node: TreeNode) {
   toast.add({
     severity: 'success',
     summary: 'Node Selected',
@@ -21,7 +23,7 @@ function onNodeSelect(node) {
   })
 }
 
-function onNodeUnselect(node) {
+function onNodeUnselect(node: TreeNode) {
   toast.add({
     severity: 'warn',
     summary: 'Node Unselected',
@@ -30,7 +32,7 @@ function onNodeUnselect(node) {
   })
 }
 
-function onNodeExpand(node) {
+function onNodeExpand(node: TreeNode) {
   toast.add({
     severity: 'info',
     summary: 'Node Expanded',
@@ -39,7 +41,7 @@ function onNodeExpand(node) {
   })
 }
 
-function onNodeCollapse(node) {
+function onNodeCollapse(node: TreeNode) {
   toast.add({
     severity: 'info',
     summary: 'Node Collapsed',

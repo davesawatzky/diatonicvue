@@ -71,7 +71,7 @@ export interface TabProps {
   /**
    * Value of tab.
    */
-  value: string | number
+  value?: string | number | undefined
   /**
    * Whether the tab is disabled.
    * @defaultValue false

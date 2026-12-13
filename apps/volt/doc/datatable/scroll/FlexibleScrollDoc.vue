@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Customer } from '~/service/CustomerService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
@@ -6,7 +7,7 @@ import DataTable from '@/volt/DataTable.vue'
 import Dialog from '@/volt/Dialog.vue'
 import { CustomerService } from '~/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<Customer[] | null>(null)
 const dialogVisible = ref(false)
 
 function onShow() {

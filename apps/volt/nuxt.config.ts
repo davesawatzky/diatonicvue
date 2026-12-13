@@ -68,7 +68,8 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', href: `${baseUrl}favicon.ico` },
-        { rel: 'stylesheet', as: 'font', href: 'https://rsms.me/inter/inter.css' },
+        // `as` is a valid <link> attribute (resource hint) missing from the head schema type.
+        { rel: 'stylesheet', as: 'font', href: 'https://rsms.me/inter/inter.css' } as Record<string, any>,
       ],
       script: [
         {

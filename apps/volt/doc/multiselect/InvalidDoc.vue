@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import MultiSelect from '@/volt/MultiSelect.vue'
 
-const selectedCities = ref(null)
+const selectedCities = ref<any[] | null>(null)
 const cities = ref([
   { name: 'New York', code: 'NY' },
   { name: 'Rome', code: 'RM' },

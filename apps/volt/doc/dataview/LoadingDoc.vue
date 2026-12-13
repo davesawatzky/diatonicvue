@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import { onMounted, ref } from 'vue'
 import DataView from '@/volt/DataView.vue'
 import SelectButton from '@/volt/SelectButton.vue'
@@ -9,7 +10,7 @@ onMounted(() => {
   ProductService.getProductsSmall().then(data => (products.value = data.slice(0, 6)))
 })
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 const layout = ref('grid')
 const options = ref(['list', 'grid'])
 

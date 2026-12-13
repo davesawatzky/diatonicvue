@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import type { Car } from '~/service/CarService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { CarService } from '~/service/CarService'
 
-const cars = ref(null)
+const cars = ref<Car[] | null>(null)
 
 function loadDemoData() {
   cars.value = Array.from({ length: 100000 }).map((_, i) => CarService.generateCar(i + 1))

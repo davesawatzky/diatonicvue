@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { TreeNode } from 'primevue/treenode'
 import { ref } from 'vue'
 import Tree from '@/volt/Tree.vue'
 
-const nodes = ref([
+const nodes = ref<TreeNode[]>([
   {
     key: '0',
     label: 'Node 0',
@@ -20,7 +21,7 @@ const nodes = ref([
   },
 ])
 
-function onNodeExpand(node) {
+function onNodeExpand(node: TreeNode) {
   if (!node.children) {
     node.loading = true
 

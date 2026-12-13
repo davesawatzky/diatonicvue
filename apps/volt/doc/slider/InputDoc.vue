@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import InputText from '@/volt/InputText.vue'
 import Slider from '@/volt/Slider.vue'
 
-const value = ref(50)
+const value = ref<any>(50)
 
 const code = ref(`
 <div class="card flex justify-center">

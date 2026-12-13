@@ -5,15 +5,15 @@ import Row from 'primevue/row'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 
-const sales = ref(null)
+const sales = ref<any[] | null>(null)
 
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
 const lastYearTotal = computed(() => {
   let total = 0
-  for (const sale of sales.value) {
+  for (const sale of sales.value!) {
     total += sale.lastYearProfit
   }
 
@@ -22,7 +22,7 @@ const lastYearTotal = computed(() => {
 
 const thisYearTotal = computed(() => {
   let total = 0
-  for (const sale of sales.value) {
+  for (const sale of sales.value!) {
     total += sale.thisYearProfit
   }
 

@@ -1,3 +1,4 @@
+import type { Directive, DirectiveBinding } from 'vue'
 import { isClient } from '@primeuix/utils/dom'
 
 function highlightElement(codeElement: HTMLElement) {
@@ -22,8 +23,8 @@ function highlightElement(codeElement: HTMLElement) {
   }
 }
 
-const CodeHighlight = {
-  mounted(el: HTMLElement, binding: { modifiers: Record<string, boolean>, value: string }) {
+const CodeHighlight: Directive = {
+  mounted(el: HTMLElement, binding: DirectiveBinding) {
     const modifiers = binding.modifiers
     const value = binding.value
 

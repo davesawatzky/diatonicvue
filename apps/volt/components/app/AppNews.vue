@@ -27,7 +27,7 @@ onMounted(() => {
 function onClose() {
   layoutState.newsActive = false
   const item = {
-    hiddenNews: layoutState.announcement.id,
+    hiddenNews: layoutState.announcement!.id,
   }
 
   localStorage.setItem(layoutState.storageKey, JSON.stringify(item))
@@ -39,8 +39,8 @@ function onClose() {
     <div class="layout-news-container">
       <i />
       <div class="layout-news-content">
-        <span class="layout-news-text">{{ layoutState.announcement.content }}</span>
-        <a v-if="layoutState.announcement.linkHref" class="layout-news-link" :href="layoutState.announcement.linkHref">{{ layoutState.announcement.linkText }}</a>
+        <span class="layout-news-text">{{ layoutState.announcement?.content }}</span>
+        <a v-if="layoutState.announcement?.linkHref" class="layout-news-link" :href="layoutState.announcement?.linkHref">{{ layoutState.announcement?.linkText }}</a>
       </div>
       <a class="layout-news-close" @click="onClose">
         <span class="pi pi-times" />

@@ -1,17 +1,18 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import { ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 
 const items = ref(Array.from({ length: 1000 }, (_, i) => ({ label: `Item #${i}`, value: i })))
 const selectedItem = ref()
 const filteredItems = ref()
-function searchItems(event) {
+function searchItems(event: AutoCompleteCompleteEvent) {
   // in a real application, make a request to a remote url with the query and return filtered results, for demo we filter at client side
   const query = event.query
   const _filteredItems = []
 
   for (let i = 0; i < items.value.length; i++) {
-    const item = items.value[i]
+    const item = items.value[i]!
 
     if (item.label.toLowerCase().indexOf(query.toLowerCase()) === 0) {
       _filteredItems.push(item)

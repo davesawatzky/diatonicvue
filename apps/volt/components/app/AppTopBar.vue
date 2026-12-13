@@ -12,10 +12,10 @@ const emit = defineEmits(['menubutton-click'])
 
 const { layoutState, darkModeToggleListener } = useVoltLayout()
 
-const container = ref(null)
-let scrollListener = null
+const container = ref<HTMLElement | null>(null)
+let scrollListener: (() => void) | null = null
 
-function onMenuButtonClick(event) {
+function onMenuButtonClick(event: Event) {
   emit('menubutton-click', event)
 }
 
@@ -26,15 +26,19 @@ function toggleDarkMode() {
 function bindScrollListener() {
   if (!scrollListener) {
     if (container.value) {
+      const el = container.value
+
       scrollListener = () => {
         if (window.scrollY > 0)
-          container.value.classList.add('layout-topbar-sticky')
-        else container.value.classList.remove('layout-topbar-sticky')
+          el.classList.add('layout-topbar-sticky')
+        else el.classList.remove('layout-topbar-sticky')
       }
     }
   }
 
-  window.addEventListener('scroll', scrollListener)
+  if (scrollListener) {
+    window.addEventListener('scroll', scrollListener)
+  }
 }
 
 function unbindScrollListener() {

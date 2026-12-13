@@ -1,16 +1,18 @@
 <script setup lang="ts">
+import type { VirtualScrollerLazyEvent } from 'primevue/virtualscroller'
+import type { Car } from '~/service/CarService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import Skeleton from '@/volt/Skeleton.vue'
 import { CarService } from '~/service/CarService'
 
-const cars = ref(null)
+const cars = ref<Car[] | null>(null)
 const virtualCars = ref(Array.from({ length: 100000 }))
 const lazyLoading = ref(false)
-const loadLazyTimeout = ref(null)
+const loadLazyTimeout = ref<ReturnType<typeof setTimeout> | null>(null)
 
-function loadCarsLazy(event) {
+function loadCarsLazy(event: VirtualScrollerLazyEvent) {
   !lazyLoading.value && (lazyLoading.value = true)
 
   if (loadLazyTimeout.value) {
@@ -24,13 +26,10 @@ function loadCarsLazy(event) {
       const { first, last } = event
 
       // load data of required page
-      const loadedCars = cars.value.slice(first, last)
+      const loadedCars = cars.value!.slice(first, last)
 
       // populate page of virtual cars
-      Array.prototype.splice.apply(_virtualCars, [
-        ...[first, last - first],
-        ...loadedCars,
-      ])
+      _virtualCars.splice(first, last - first, ...loadedCars)
 
       virtualCars.value = _virtualCars
       lazyLoading.value = false

@@ -1,5 +1,12 @@
 import { reactive } from 'vue'
 
+export interface Announcement {
+  id: number
+  content: string
+  linkHref?: string
+  linkText?: string
+}
+
 const layoutState = reactive({
   primary: 'violet',
   surface: 'zinc',
@@ -7,7 +14,7 @@ const layoutState = reactive({
   codeSandbox: false,
   sourceType: 'options-api',
   newsActive: false,
-  announcement: null,
+  announcement: null as Announcement | null,
   storageKey: 'volt-vue',
 })
 

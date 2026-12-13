@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
@@ -7,13 +8,13 @@ import Rating from '@/volt/Rating.vue'
 import Tag from '@/volt/Tag.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
-function getSeverity(product) {
+function getSeverity(product: Product) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -25,7 +26,7 @@ function getSeverity(product) {
       return 'danger'
 
     default:
-      return null
+      return undefined
   }
 }
 

@@ -562,7 +562,63 @@ side-effect restore.
     to HEAD (0W) · forms has no test script and primevue never
     imports forms, so the suite baseline is untouched · tsconfig is
     consumed only by the typecheck script (grep) — build unaffected.
-- [ ] T2.3 volt (186)
+- [x] T2.3 volt (186) — 82 files: 80 volt (68 docs + 12 app-layer) +
+      2 published primevue d.ts mirrors. Measured baseline 184 errors
+      / 81 files → 0 clean, in gate-checked passes:
+    - Phase A (data + published types): ProductService/
+      CustomerService/CarService export `Product`/`ProductWithOrder`/
+      `Customer`/`Car` interfaces (`generateCar(id: number): Car`);
+      Checkbox.d.ts icon slot gains `dataP: string` (Checkbox.vue:219
+      binds it — flagged); Tab.d.ts `value` → optional (Tab.vue
+      `default: undefined` — flagged).
+    - Phase B (app layer): AppConfigurator palette refs typed
+      (`palette[key]!` — noUncheckedIndexedAccess); use-volt-layout
+      `Announcement` interface + `announcement!.id` + 4 template
+      `?.`; AppTopBar `ref<HTMLElement | null>` + typed
+      scrollListener + `event: Event` + null-guarded addEventListener
+      (a null listener is a DOM-spec no-op); FilesCard; CodeHighlight
+      `Directive`/`DirectiveBinding`; OverlayBadge BadgeProps import;
+      ButtonGroupDoc live import; Menu/Popover defineExpose facades
+      `(event: Event, ...)`; nuxt.config keeps `as: 'font'` +
+      script-side cast.
+    - Passes 1-4 (docs): typed list refs (`ref<Product[] | null>`
+      etc., first-line type imports); handler params (DataTable/
+      MultiSelect/Select/Tree event types, `TreeNode`, `Event`); `!`
+      at script use sites only (sales/customers/products/cars refs,
+      `items.value[i]!`); inputotp `ref('')` x7 (the watch treats
+      ''/null/undefined identically); rating/slider `ref<number>()`;
+      autocomplete family (AutoCompleteCompleteEvent; GroupDoc
+      `ref<any[]>([])` — suggestions prop rejects null, runtime
+      `|| []` neutral); tree nodes → `ref<TreeNode[] | undefined>
+      (undefined)` (value prop has no null, falsy-checks neutral),
+      selection → `ref<TreeSelectionKeys>()`, ControlledDoc
+      expandedKeys → `ref<TreeExpandedKeys>({})` (fixes TS7053);
+      severity `return null` → `return undefined` (Tag severity
+      null/undefined both falsy; live region only — the doc code-
+      string copies are display-only and never edited);
+      LazyVirtualScroll splice.apply → direct splice (identical
+      semantics) + `ReturnType<typeof setTimeout> | null`;
+      multiselect InvalidDoc `ref<any[] | null>` (NOT `ref([])` —
+      would flip the initial `:invalid="selectedCities?.length === 0"`
+      state); paginator CustomDoc `(event) => rowChangeCallback(event.
+      value)` → `rowChangeCallback($event.value)` — template TS
+      survives compilation and breaks the JS build, so the pure-JS
+      form; identical call.
+    - Conventions held: `event: Event` default param type; `as`/`!`
+      forbidden in templates (the expression compiler does not strip
+      them — JS build); type imports first line; iterate-file rule
+      (keep `| null` refs + `!` at the use site, never `ref([])` —
+      null≡[] for display but slot-gating could change behavior).
+    - Gates: volt typecheck 184 → 0 (re-run clean after the lint
+      --fix); eslint 0E on all 82 modified files with per-file
+      warning counts identical to HEAD (12 style errors — import
+      order / member delimiters — auto-fixed); suite 3F/434P of 437
+      = baseline (the two d.ts changes are type-only; volt has no
+      test script).
+    - Behavior: type-level everywhere. Runtime-neutral set:
+      null → undefined attrs (Vue omits both identically), inputotp
+      '' init, AppTopBar null-listener guard, paginator $event
+      refactor, direct splice. No DOM/behavior-affecting changes.
 - [ ] T2.4 showcase (2678; library-side shrinks as primevue lands)
 
 ### Checkpoint: Phase 2
@@ -665,3 +721,15 @@ side-effect restore.
   zod 4.6.7 — TS2614 inside unpatchable third-party types.
   Published files unchanged; revisit when @primeuix/forms ships
   zod-4-compatible resolver types.
+- Phase 2 T2.3 (volt): two published primevue d.ts mirrors changed
+  while typing volt against the library:
+  - Checkbox.d.ts: `CheckboxSlots.icon` scope gains required
+    `dataP: string` — Checkbox.vue:219 binds `:data-p="dataP"` on
+    the icon slot; the mirror was missing it. Additive: slot
+    consumers receive one more scope field; nothing that type-checked
+    before breaks.
+  - Tab.d.ts: `TabProps.value` `string | number` →
+    `string | number | undefined` (optional) — Tab.vue declares
+    `default: undefined`, so the runtime accepts omission; the
+    published type was stricter than the runtime. Widening,
+    non-breaking.

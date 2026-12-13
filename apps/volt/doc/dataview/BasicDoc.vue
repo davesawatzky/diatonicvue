@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import { onMounted, ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import DataView from '@/volt/DataView.vue'
@@ -9,9 +10,9 @@ onMounted(() => {
   ProductService.getProductsSmall().then(data => (products.value = data.slice(0, 5)))
 })
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 
-function getSeverity(product) {
+function getSeverity(product: Product) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -23,7 +24,7 @@ function getSeverity(product) {
       return 'danger'
 
     default:
-      return null
+      return undefined
   }
 }
 

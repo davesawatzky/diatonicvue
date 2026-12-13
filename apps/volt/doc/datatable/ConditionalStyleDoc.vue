@@ -1,18 +1,19 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 
-function rowClass(data) {
+function rowClass(data: Product) {
   return [
     { '!bg-primary !text-primary-contrast': data.category === 'Fitness' },
   ]
 }
 
-function rowStyle(data) {
+function rowStyle(data: Product) {
   if (data.quantity === 0) {
     return { fontWeight: 'bold', fontStyle: 'italic' }
   }

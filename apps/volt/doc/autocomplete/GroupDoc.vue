@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import { FilterMatchMode, FilterService } from '@primevue/core/api'
 import { ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 
 const selectedCity = ref(null)
-const filteredCities = ref(null)
+const filteredCities = ref<any[]>([])
 const groupedCities = ref([
   {
     label: 'Germany',
@@ -38,7 +39,7 @@ const groupedCities = ref([
   },
 ])
 
-function search(event) {
+function search(event: AutoCompleteCompleteEvent) {
   const query = event.query
   const newFilteredCities = []
 

@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import type { DataTableRowSelectEvent, DataTableRowUnselectEvent } from 'primevue/datatable'
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { useToast } from 'primevue/usetoast'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 const selectedProduct = ref(null)
 const toast = useToast()
 
-function onRowSelect(event) {
+function onRowSelect(event: DataTableRowSelectEvent) {
   toast.add({
     severity: 'info',
     summary: 'Product Selected',
@@ -18,7 +20,7 @@ function onRowSelect(event) {
   })
 }
 
-function onRowUnselect(event) {
+function onRowUnselect(event: DataTableRowUnselectEvent) {
   toast.add({
     severity: 'warn',
     summary: 'Product Unselected',

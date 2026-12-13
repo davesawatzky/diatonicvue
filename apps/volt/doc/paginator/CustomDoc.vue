@@ -85,7 +85,7 @@ const rowsPerPage = ref([
           </div>
           <div class="flex gap-2 items-center">
             <span class="select-none w-32 text-end">{{ first }} - {{ first - 1 + rows }} of {{ totalRecords }}</span>
-            <Select :model-value="rows" :options="rowsPerPage" option-label="name" option-value="value" pt:label="pe-2" pt:dropdown="w-8" @change="(event) => rowChangeCallback(event.value)" />
+            <Select :model-value="rows" :options="rowsPerPage" option-label="name" option-value="value" pt:label="pe-2" pt:dropdown="w-8" @change="rowChangeCallback($event.value)" />
           </div>
         </div>
       </template>

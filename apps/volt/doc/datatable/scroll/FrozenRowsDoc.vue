@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import type { Customer } from '~/service/CustomerService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { CustomerService } from '~/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<Customer[] | null>(null)
 const lockedCustomers = ref([
   {
     id: 5135,
@@ -23,17 +24,17 @@ const lockedCustomers = ref([
     },
   },
 ])
-function toggleLock(data, frozen, index) {
+function toggleLock(data: any, frozen: boolean, index: number) {
   if (frozen) {
     lockedCustomers.value = lockedCustomers.value.filter((c, i) => i !== index)
-    customers.value.push(data)
+    customers.value!.push(data)
   }
   else {
-    customers.value = customers.value.filter((c, i) => i !== index)
+    customers.value = customers.value!.filter((c, i) => i !== index)
     lockedCustomers.value.push(data)
   }
 
-  customers.value.sort((val1, val2) => {
+  customers.value!.sort((val1, val2) => {
     return val1.id < val2.id
       ? -1
       : 1
@@ -123,7 +124,7 @@ onMounted(() => {
         <Column field="status" header="Status" />
         <Column style="flex: 0 0 4rem">
           <template #body="{ data, frozenRow, index }">
-            <button type="button" :disabled="frozenRow ? null : lockedCustomers.length >= 2" class="disabled:opacity-50 enabled:cursor-pointer" @click="toggleLock(data, frozenRow, index)">
+            <button type="button" :disabled="frozenRow ? undefined : lockedCustomers.length >= 2" class="disabled:opacity-50 enabled:cursor-pointer" @click="toggleLock(data, frozenRow, index)">
               <i :class="frozenRow ? 'pi pi-lock-open' : 'pi pi-lock'" />
             </button>
           </template>

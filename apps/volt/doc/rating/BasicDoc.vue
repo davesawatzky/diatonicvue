@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import Rating from '@/volt/Rating.vue'
 
-const value = ref(null)
+const value = ref<number>()
 
 const code = ref(`
 <template>

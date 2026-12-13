@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import ToggleSwitch from '@/volt/ToggleSwitch.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 const selectedProduct = ref()
 const metaKey = ref(true)
 

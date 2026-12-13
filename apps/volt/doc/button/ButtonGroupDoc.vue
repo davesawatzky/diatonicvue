@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
-import ButtonGroup from '@/volt/ButtonGroup'
+import ButtonGroup from '@/volt/ButtonGroup.vue'
 
 const code = ref(`
 <template>
@@ -22,7 +22,7 @@ const code = ref(`
 
 <script setup lang="ts">
 import Button from '@/volt/Button.vue';
-import ButtonGroup from '@/volt/ButtonGroup';
+import ButtonGroup from '@/volt/ButtonGroup.vue'
 <\/script>
 `)
 </script>

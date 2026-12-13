@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { TreeSelectionKeys } from 'primevue/tree'
+import type { TreeNode } from 'primevue/treenode'
 import { onMounted, ref } from 'vue'
 import Tree from '@/volt/Tree.vue'
 import { NodeService } from '~/service/NodeService'
 
-const nodes = ref(null)
-const selectedKey = ref(null)
+const nodes = ref<TreeNode[] | undefined>(undefined)
+const selectedKey = ref<TreeSelectionKeys>()
 
 onMounted(() => {
   NodeService.getTreeNodes().then(data => (nodes.value = data))

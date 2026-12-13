@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 
 const { layoutState } = useVoltLayout()
 
-const primaryColors = ref([
+const primaryColors = ref<{ name: string, palette: Record<string, string> }[]>([
   { name: 'noir', palette: {} },
   {
     name: 'emerald',
@@ -263,7 +263,7 @@ const primaryColors = ref([
   },
 ])
 
-const surfaces = ref([
+const surfaces = ref<{ name: string, palette: Record<string, string> }[]>([
   {
     name: 'slate',
     palette: {
@@ -407,7 +407,7 @@ const selectedSurfaceColor = computed(() => layoutState.surface)
 
 function applyTheme(type: string, color: { palette: Record<string, string> }) {
   Object.keys(color.palette).forEach((key) => {
-    document.documentElement.style.setProperty(`--p-${type}-${key}`, color.palette[key])
+    document.documentElement.style.setProperty(`--p-${type}-${key}`, color.palette[key]!)
   })
 }
 

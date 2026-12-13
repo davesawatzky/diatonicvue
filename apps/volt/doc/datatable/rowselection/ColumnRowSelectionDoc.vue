@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Product } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { useToast } from 'primevue/usetoast'
 import { ref } from 'vue'
@@ -6,9 +7,9 @@ import Button from '@/volt/Button.vue'
 import DataTable from '@/volt/DataTable.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
+const products = ref<Product[] | null>(null)
 const toast = useToast()
-function selectRow(data) {
+function selectRow(data: Product) {
   toast.add({
     severity: 'info',
     summary: data.name,

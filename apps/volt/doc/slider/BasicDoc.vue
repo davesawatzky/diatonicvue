@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import Slider from '@/volt/Slider.vue'
 
-const value = ref(null)
+const value = ref<number>()
 
 const code = ref(`
 <template>

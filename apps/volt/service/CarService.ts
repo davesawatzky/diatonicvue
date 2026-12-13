@@ -1,3 +1,11 @@
+export interface Car {
+  id: number
+  vin: string
+  brand?: string
+  color?: string
+  year: number
+}
+
 export const CarService = {
   brands: [
     'Vapid',
@@ -22,7 +30,7 @@ export const CarService = {
     'Yellow',
   ],
 
-  generateCar(id: string) {
+  generateCar(id: number): Car {
     return {
       id,
       vin: this.generateVin(),

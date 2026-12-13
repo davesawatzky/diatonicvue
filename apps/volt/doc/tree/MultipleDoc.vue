@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import type { TreeSelectionKeys } from 'primevue/tree'
+import type { TreeNode } from 'primevue/treenode'
 import { onMounted, ref } from 'vue'
 import ToggleSwitch from '@/volt/ToggleSwitch.vue'
 import Tree from '@/volt/Tree.vue'
 import { NodeService } from '~/service/NodeService'
 
-const nodes = ref(null)
-const selectedKeys = ref(null)
+const nodes = ref<TreeNode[] | undefined>(undefined)
+const selectedKeys = ref<TreeSelectionKeys>()
 const checked = ref(false)
 
 onMounted(() => {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import { onMounted, ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 import { CountryService } from '~/service/CountryService'
@@ -11,13 +12,13 @@ const countries = ref()
 const selectedCountry = ref()
 const filteredCountries = ref()
 
-function search(event) {
+function search(event: AutoCompleteCompleteEvent) {
   setTimeout(() => {
     if (!event.query.trim().length) {
       filteredCountries.value = [...countries.value]
     }
     else {
-      filteredCountries.value = countries.value.filter((country) => {
+      filteredCountries.value = countries.value.filter((country: any) => {
         return country.name.toLowerCase().startsWith(event.query.toLowerCase())
       })
     }

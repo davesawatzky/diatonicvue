@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Customer } from '~/service/CustomerService'
 import { FilterMatchMode } from '@primevue/core/api'
 import Column from 'primevue/column'
 import { ref } from 'vue'
@@ -7,12 +8,12 @@ import InputText from '@/volt/InputText.vue'
 import Tag from '@/volt/Tag.vue'
 import { CustomerService } from '~/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<Customer[] | null>(null)
 const filters = ref({
   global: { value: null, matchMode: FilterMatchMode.CONTAINS },
 })
 
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -27,7 +28,7 @@ function getSeverity(status) {
       return 'warn'
 
     case 'renewal':
-      return null
+      return undefined
   }
 }
 

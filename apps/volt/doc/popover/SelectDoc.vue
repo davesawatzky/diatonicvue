@@ -4,7 +4,7 @@ import Button from '@/volt/Button.vue'
 import Popover from '@/volt/Popover.vue'
 
 const op = ref()
-const selectedMember = ref(null)
+const selectedMember = ref<any>(null)
 const members = ref([
   {
     name: 'Amy Elsner',
@@ -26,11 +26,11 @@ const members = ref([
   },
 ])
 
-function toggle(event) {
+function toggle(event: Event) {
   op.value.toggle(event)
 }
 
-function selectMember(member) {
+function selectMember(member: any) {
   selectedMember.value = member
   op.value.hide()
 }

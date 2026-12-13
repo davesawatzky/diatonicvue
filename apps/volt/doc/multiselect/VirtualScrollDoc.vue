@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MultiSelectAllChangeEvent, MultiSelectChangeEvent } from 'primevue/multiselect'
 import { ref } from 'vue'
 import MultiSelect from '@/volt/MultiSelect.vue'
 
@@ -6,13 +7,13 @@ const selectedItems = ref()
 const selectAll = ref(false)
 const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: `Item #${i}`, value: i })))
 
-function onSelectAllChange(event) {
+function onSelectAllChange(event: MultiSelectAllChangeEvent) {
   selectedItems.value = event.checked
     ? items.value.map(item => item.value)
     : []
   selectAll.value = event.checked
 }
-function onChange(event) {
+function onChange(event: MultiSelectChangeEvent) {
   selectAll.value = event.value.length === items.value.length
 }
 

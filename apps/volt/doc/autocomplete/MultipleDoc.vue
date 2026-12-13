@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import { ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 
 const value1 = ref(null)
 const value2 = ref(null)
-const items = ref([])
+const items = ref<string[]>([])
 
-function search(event) {
+function search(event: AutoCompleteCompleteEvent) {
   items.value = [
     ...Array(10).keys(),
   ].map(item => `${event.query}-${item}`)

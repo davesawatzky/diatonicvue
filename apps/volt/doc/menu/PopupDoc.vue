@@ -20,7 +20,7 @@ const items = ref([
   },
 ])
 
-function toggle(event) {
+function toggle(event: Event) {
   menu.value.toggle(event)
 }
 

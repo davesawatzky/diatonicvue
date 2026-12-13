@@ -1,13 +1,14 @@
 <script setup lang="ts">
+import type { Customer } from '~/service/CustomerService'
 import Column from 'primevue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import ToggleButton from '@/volt/ToggleButton.vue'
 import { CustomerService } from '~/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<Customer[] | null>(null)
 const balanceFrozen = ref(false)
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 

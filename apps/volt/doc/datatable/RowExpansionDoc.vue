@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { DataTableRowCollapseEvent, DataTableRowExpandEvent } from 'primevue/datatable'
+import type { ProductWithOrder } from '~/service/ProductService'
 import Column from 'primevue/column'
 import { useToast } from 'primevue/usetoast'
 import { ref } from 'vue'
@@ -8,11 +10,11 @@ import Rating from '@/volt/Rating.vue'
 import Tag from '@/volt/Tag.vue'
 import { ProductService } from '~/service/ProductService'
 
-const products = ref(null)
-const expandedRows = ref({})
+const products = ref<ProductWithOrder[] | null>(null)
+const expandedRows = ref<any>({})
 const toast = useToast()
 
-function onRowExpand(event) {
+function onRowExpand(event: DataTableRowExpandEvent) {
   toast.add({
     severity: 'info',
     summary: 'Product Expanded',
@@ -21,7 +23,7 @@ function onRowExpand(event) {
   })
 }
 
-function onRowCollapse(event) {
+function onRowCollapse(event: DataTableRowCollapseEvent) {
   toast.add({
     severity: 'success',
     summary: 'Product Collapsed',
@@ -31,18 +33,18 @@ function onRowCollapse(event) {
 }
 
 function expandAll() {
-  expandedRows.value = products.value.reduce((acc, p) => (acc[p.id] = true) && acc, {})
+  expandedRows.value = products.value!.reduce((acc: any, p: ProductWithOrder) => (acc[p.id] = true) && acc, {})
 }
 
 function collapseAll() {
   expandedRows.value = null
 }
 
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
-function getSeverity(product) {
+function getSeverity(product: ProductWithOrder) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -54,10 +56,10 @@ function getSeverity(product) {
       return 'danger'
 
     default:
-      return null
+      return undefined
   }
 }
-function getOrderSeverity(order) {
+function getOrderSeverity(order: ProductWithOrder['orders'][number]) {
   switch (order.status) {
     case 'DELIVERED':
       return 'success'
@@ -72,7 +74,7 @@ function getOrderSeverity(order) {
       return 'info'
 
     default:
-      return null
+      return undefined
   }
 }
 

@@ -250,6 +250,10 @@ export interface CheckboxSlots {
      * Style class of the icon.
      */
     class: string
+    /**
+     * Data attribute of the icon.
+     */
+    dataP: string
   }) => VNode[]
 }
 

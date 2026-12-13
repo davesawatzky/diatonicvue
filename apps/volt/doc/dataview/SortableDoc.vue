@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { SelectChangeEvent } from 'primevue/select'
 import type { Product } from '~/service/ProductService'
 import { onMounted, ref } from 'vue'
 import Button from '@/volt/Button.vue'
@@ -20,7 +21,7 @@ const sortOptions = ref([
   { label: 'Price Low to High', value: 'price' },
 ])
 
-function onSortChange(event) {
+function onSortChange(event: SelectChangeEvent) {
   const value = event.value.value
   const sortValue = event.value
 
