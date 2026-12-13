@@ -64,11 +64,16 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
 
 ## Phase 1: strict coverage for loose packages
 
-- [ ] T1.1 metadata: `strict: true` + fix errors (gate baseline 14)
+- [x] T1.1 metadata: `strict: true` + fix errors — gate green. Strict flip
+      added 0 new errors; the 14 TS2322s were all `toMeta`'s `| undefined`
+      return leaking from its optional param. Made `arr` required + return
+      `MetaType[]` (all 14 call sites pass array literals; no in-repo caller
+      omits the arg). Build verified, dist `.d.ts` confirms new signature.
 - [ ] T1.2 auto-import-resolver: `strict: true` + fix (gate baseline 18)
 - [ ] T1.3 nuxt-module: `strict: true` + fix (gate baseline 32)
 
 ### Checkpoint: Phase 1
+- [x] metadata gate green (T1.1)
 - [ ] all three gates green, one commit each
 
 ## Phase 2: fix the mountain (dependency order)
@@ -93,3 +98,9 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
 - Phase 0: none to types. One manifest-metadata fix: core `exports` gained
   `"."` (published `publishConfig` exports already had it; workspace map was
   the gap). Additive, flagged for awareness.
+- Phase 1 (metadata): `toMeta` signature `(arr?: any[]) => MetaType[] |
+  undefined` → `(arr: any[]) => MetaType[]`. Optional param was never
+  omitted by any caller (14 in-repo call sites all pass array literals;
+  external consumers import the metadata consts, not `toMeta`). External
+  callers passing no arg would now get a compile error instead of `undefined`
+  at runtime.
