@@ -752,7 +752,7 @@ function onScrollPositionChange(event: any) {
         : _first + _numT - 1
   }
 
-  const calculateFirst = (_currentIndex: any, _triggerIndex: any, _first: any, _last: any, _num: any, _numT: any, _isScrollDownOrRight: any, _isCols: any) => {
+  const calculateFirst = (_currentIndex: any, _triggerIndex: any, _first: any, _last: any, _num: any, _numT: any, _isScrollDownOrRight: any, _isCols?: any) => {
     if (_currentIndex <= _numT)
       return 0
     const firstValue = Math.max(0, _isScrollDownOrRight
@@ -768,7 +768,7 @@ function onScrollPositionChange(event: any) {
     else return firstValue
   }
 
-  const calculateLast = (_currentIndex: any, _first: any, _last: any, _num: any, _numT: any, _isCols: any) => {
+  const calculateLast = (_currentIndex: any, _first: any, _last: any, _num: any, _numT: any, _isCols?: any) => {
     let lastValue = _first + _num + 2 * _numT
 
     if (_currentIndex >= _numT) {

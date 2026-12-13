@@ -272,14 +272,14 @@ function createStyle() {
     for (const [index, [key]] of Object.entries(Object.entries(sortedBreakpoints))) {
       let calculatedMinValue
 
-      if (key !== 'default' && typeof Object.keys(sortedBreakpoints)[index - 1] === 'string') {
-        calculatedMinValue = `${Number(Object.keys(sortedBreakpoints)[index - 1].slice(0, -2)) + 1}px`
+      if (key !== 'default' && typeof Object.keys(sortedBreakpoints)[Number(index) - 1] === 'string') {
+        calculatedMinValue = `${Number(Object.keys(sortedBreakpoints)[Number(index) - 1].slice(0, -2)) + 1}px`
       }
       else {
-        calculatedMinValue = Object.keys(sortedBreakpoints)[index - 1]
+        calculatedMinValue = Object.keys(sortedBreakpoints)[Number(index) - 1]
       }
 
-      const minValue = Object.entries(sortedBreakpoints)[index - 1]
+      const minValue = Object.entries(sortedBreakpoints)[Number(index) - 1]
         ? `and (min-width:${calculatedMinValue})`
         : ''
 

@@ -211,7 +211,7 @@ function onKeyDown(event: any) {
 function onPaste(event: any) {
   if (props.separator) {
     const separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t')
-    const pastedData = (event.clipboardData || window.clipboardData).getData('Text')
+    const pastedData = (event.clipboardData || (window as any).clipboardData).getData('Text')
 
     if (pastedData) {
       let value = props.modelValue || []
@@ -239,11 +239,11 @@ function onContainerBlur() {
 function onContainerKeyDown(event: any) {
   switch (event.code) {
     case 'ArrowLeft':
-      onArrowLeftKeyOn(event)
+      onArrowLeftKeyOn()
       break
 
     case 'ArrowRight':
-      onArrowRightKeyOn(event)
+      onArrowRightKeyOn()
       break
 
     case 'Backspace':

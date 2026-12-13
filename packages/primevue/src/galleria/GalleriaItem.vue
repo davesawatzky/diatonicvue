@@ -130,7 +130,7 @@ function prev() {
 // NB: original quirk kept verbatim — `this.stopSlideShow` is a self-reference
 // (always truthy), so the condition reduces to `slideShowActive && true`.
 function stopSlideShow() {
-  if (props.slideShowActive && stopSlideShow) {
+  if (props.slideShowActive && !!stopSlideShow) {
     emit('stop-slideshow')
   }
 }

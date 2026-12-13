@@ -556,8 +556,8 @@ provide('$parentInstance', base.hostInstance)
         v-bind="base.ptm('gutter')"
         @mousedown="onGutterMouseDown($event, i)"
         @touchstart="onGutterTouchStart($event, i)"
-        @touchmove="onGutterTouchMove($event, i)"
-        @touchend="onGutterTouchEnd($event, i)"
+        @touchmove="onGutterTouchMove($event)"
+        @touchend="onGutterTouchEnd($event)"
       >
         <div
           :class="base.cx('gutterHandle')"

@@ -226,7 +226,7 @@ function updateModel(event: any, nextValue: any) {
   emit('change', modelValue)
 }
 
-function onDragStart(event: any, index: any) {
+function onDragStart(event: any, index?: any) {
   if (props.disabled) {
     return
   }
@@ -270,12 +270,12 @@ function onBarClick(event: any) {
   }
 }
 
-function onMouseDown(event: any, index: any) {
+function onMouseDown(event: any, index?: any) {
   bindDragListeners()
   onDragStart(event, index)
 }
 
-function onKeyDown(event: any, index: any) {
+function onKeyDown(event: any, index?: any) {
   handleIndex = index
 
   switch (event.code) {
@@ -482,7 +482,7 @@ function rangeEndHandleStyle() {
       @touchend="onDragEnd($event)"
       @mousedown="onMouseDown($event, 0)"
       @keydown="onKeyDown($event, 0)"
-      @blur="onBlur($event, 0)"
+      @blur="onBlur($event)"
     />
     <span
       v-if="range"
@@ -503,7 +503,7 @@ function rangeEndHandleStyle() {
       @touchend="onDragEnd($event)"
       @mousedown="onMouseDown($event, 1)"
       @keydown="onKeyDown($event, 1)"
-      @blur="onBlur($event, 1)"
+      @blur="onBlur($event)"
     />
   </div>
 </template>

@@ -161,13 +161,13 @@ function navigateToPrevItem(target: any) {
 }
 
 function navigateToFirstItem(target: any) {
-  const firstItem = findFirstItem(target)
+  const firstItem = findFirstItem()
 
   firstItem && setFocusToMenuitem(target, firstItem)
 }
 
 function navigateToLastItem(target: any) {
-  const lastItem = findLastItem(target)
+  const lastItem = findLastItem()
 
   lastItem && setFocusToMenuitem(target, lastItem)
 }
@@ -253,7 +253,7 @@ function updateInkBar() {
 
     if (getAttribute(tab, 'data-p-active')) {
       inkbar.value.style.width = `${getWidth(tab)}px`
-      inkbar.value.style.left = `${getOffset(tab).left - getOffset(nav.value).left}px`
+      inkbar.value.style.left = `${(getOffset(tab).left as number) - (getOffset(nav.value).left as number)}px`
       inkHighlighted = true
     }
   }

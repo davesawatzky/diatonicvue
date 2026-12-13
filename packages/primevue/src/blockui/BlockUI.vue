@@ -119,7 +119,7 @@ function unblock() {
       removeMask()
     }, 300)
 
-    if (hasCSSAnimation(mask) > 0) {
+    if (hasCSSAnimation(mask)) {
       mask.addEventListener('animationend', handleAnimationEnd)
       mask.addEventListener('webkitAnimationEnd', handleAnimationEnd)
     }

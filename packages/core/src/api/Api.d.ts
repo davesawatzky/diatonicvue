@@ -47,6 +47,7 @@ export declare namespace FilterService {
     dateBefore(value: any, filter: string): boolean
     dateAfter(value: any, filter: string): boolean
   }
+  export const filters: { [matchMode: string]: (value: any, filter: string, filterLocale?: string) => boolean }
   export function register(rule: string, fn: (...arg: any[]) => boolean): void
 }
 

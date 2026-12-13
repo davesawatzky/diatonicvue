@@ -46,14 +46,14 @@ const base = useBaseComponent(props, { hostName: 'Paginator' })
 
 const text = computed(() => {
   const text = props.template
-    .replace('{currentPage}', props.currentPage)
-    .replace('{totalPages}', props.pageCount)
-    .replace('{first}', props.pageCount > 0
+    .replace('{currentPage}', String(props.currentPage))
+    .replace('{totalPages}', String(props.pageCount))
+    .replace('{first}', String(props.pageCount > 0
       ? props.first + 1
-      : 0)
-    .replace('{last}', Math.min(props.first + props.rows, props.totalRecords))
-    .replace('{rows}', props.rows)
-    .replace('{totalRecords}', props.totalRecords)
+      : 0))
+    .replace('{last}', String(Math.min(props.first + props.rows, props.totalRecords)))
+    .replace('{rows}', String(props.rows))
+    .replace('{totalRecords}', String(props.totalRecords))
 
   return text
 })

@@ -278,7 +278,7 @@ const ptmFilterMenuParams = computed(() => {
   }
 })
 
-function getColumnPT(key: string, params?: any) {
+function getColumnPT(key: string, params?: any): any {
   const columnMetaData = {
     props: props.column.props,
     parent: {

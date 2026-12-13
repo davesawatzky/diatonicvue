@@ -380,7 +380,7 @@ function getProccessedOptionLabel(processedOption: any = {}) {
   const grouped = isProccessedOptionGroup(processedOption)
 
   return grouped
-    ? getOptionGroupLabel(processedOption.option, processedOption.level)
+    ? getOptionGroupLabel(processedOption.option)
     : getOptionLabel(processedOption.option)
 }
 

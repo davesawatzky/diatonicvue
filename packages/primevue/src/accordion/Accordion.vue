@@ -82,7 +82,7 @@ provide('$parentInstance', base.hostInstance)
 const slots = useSlots()
 
 const tabs = computed(() => {
-  return slots.default().reduce((tabs: any[], child: any) => {
+  return slots.default!().reduce((tabs: any[], child: any) => {
     if (isAccordionTab(child)) {
       tabs.push(child)
     }

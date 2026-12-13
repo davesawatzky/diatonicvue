@@ -71,9 +71,9 @@ function calculateContainerHeight() {
   const xBarStyles = getComputedStyle(xBar.value!)
   const pureContainerHeight = getHeight(instance.proxy!.$el as HTMLElement) - parseInt(xBarStyles.height, 10)
 
-  if (containerStyles['max-height'] !== 'none' && pureContainerHeight === 0) {
-    if (content.value!.offsetHeight + parseInt(xBarStyles.height, 10) > parseInt(containerStyles['max-height'], 10)) {
-      ;(instance.proxy!.$el as HTMLElement).style.height = containerStyles['max-height']
+  if (containerStyles.maxHeight !== 'none' && pureContainerHeight === 0) {
+    if (content.value!.offsetHeight + parseInt(xBarStyles.height, 10) > parseInt(containerStyles.maxHeight, 10)) {
+      ;(instance.proxy!.$el as HTMLElement).style.height = containerStyles.maxHeight
     }
     else {
       ;(instance.proxy!.$el as HTMLElement).style.height = `${content.value!.offsetHeight + parseFloat(containerStyles.paddingTop) + parseFloat(containerStyles.paddingBottom) + parseFloat(containerStyles.borderTopWidth) + parseFloat(containerStyles.borderBottomWidth)}px`

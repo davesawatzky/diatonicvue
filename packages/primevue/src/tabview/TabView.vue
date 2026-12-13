@@ -91,7 +91,7 @@ const nextBtn = ref<any>(null)
 Object.assign(styleExposed, { getTabProp, d_activeIndex })
 
 const tabs = computed(() => {
-  return slots.default().reduce((tabs: any[], child: any) => {
+  return slots.default!().reduce((tabs: any[], child: any) => {
     if (isTabPanel(child)) {
       tabs.push(child)
     }
@@ -361,7 +361,7 @@ function updateInkBar() {
   const tabHeader = nav.value.children[d_activeIndex.value]
 
   inkbar.value.style.width = `${getWidth(tabHeader)}px`
-  inkbar.value.style.left = `${getOffset(tabHeader).left - getOffset(nav.value).left}px`
+  inkbar.value.style.left = `${(getOffset(tabHeader).left as number) - (getOffset(nav.value).left as number)}px`
 }
 
 function updateButtonState() {

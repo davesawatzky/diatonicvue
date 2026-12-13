@@ -194,7 +194,7 @@ function onListKeyDown(event: any) {
     case 'NumpadEnter':
 
     case 'Space': {
-      onSpaceKey(event)
+      onSpaceKey()
       event.preventDefault()
       break
     }

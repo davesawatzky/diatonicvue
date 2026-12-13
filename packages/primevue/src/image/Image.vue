@@ -142,6 +142,7 @@ function maskRef(el: any) {
 // Kept for surface parity with the self-assignment quirk intact.
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
 function toolbarRef(el: any) {
+  // @ts-expect-error self-assignment of the function binding is the original's quirk (dead code, never called; see NB above).
   toolbarRef = el
 }
 

@@ -413,10 +413,100 @@ side-effect restore.
       per-file warning counts identical to HEAD (75W all
       pre-existing); suite 3F/434P of 437 = baseline (same 3 known
       failures).
-  - [ ] Batch 2.6 — remainder (131 at the 2.5 final clean baseline:
-        TS2554 51, TS2362/TS2363/TS2769 13 each, TS2365 11, TS2551
-        7, TS2367 6, TS2698 5, TS7015 4, TS2464/TS2722/TS2774 2
-        each, TS2571/TS2630 1)
+  - [x] **Batch 2.6 — remainder** (−131, 131 → 0 clean; primevue's
+        final batch: TS2554 51→0, TS2769/TS2362/TS2363 13 each→0,
+        TS2365 11→0, TS2551 7→0, TS2367 6→0, TS2698 5→0, TS7015
+        4→0, TS2464/TS2722/TS2774 2 each→0, TS2571/TS2630 1→0).
+        41 files (40 primevue .vue + core's Api.d.ts); one
+        apply round with per-replacement count assertions (97
+        entries / 111 replacements, check-all-then-write-all) +
+        3 lint follow-ups.
+    - TS2554 (51), two shapes: (a) drop the extra argument at
+      call sites whose decl takes fewer params — JS ignores
+      extras, so runtime-identical ×39: 0-param key handlers
+      called with `(event)` (AutoComplete ×3, DockSub,
+      InputChips ×2, Listbox ×2, MultiSelect, SpeedDial,
+      TreeNode, TreeTableRow ×2, TabMenu/Steps
+      findFirst/LastItem ×4, Steps onItemKeydown, TreeTable
+      onColumnHeaderClick, Splitter touchmove/touchend), plus
+      CascadeSelect getOptionGroupLabel level, Slider onBlur
+      index ×2, DatePicker shouldSelectDate, ColorPicker/
+      InputNumber lazy-dispatch arrows ×8, SpeedDial `$dt`
+      ignored fallback arg ×6 (`$dt` runtime + d.ts are 1-param);
+      (b) make an already-omitted call's param optional ×12
+      (Steps onItemClick index, Slider onDragStart/
+      onMouseDown/onKeyDown index, PanelMenuList items,
+      DataTable resizeTableCells nextColumnWidth, InputNumber
+      updateInput valueStr, VirtualScroller calculateFirst/Last
+      _isCols). Steps index typed `any` — `number` would cascade
+      (prop is `type: Number, default: 0`), and `any` matches
+      the `event: any, item: any` convention.
+    - getOffset arithmetic (TS2362/TS2363 ×26): per-site
+      `as number` on `.left`/`.top` — the d.ts returns
+      `number | string`, runtime numbers only (ConfirmPopup,
+      Popover, TabList, TabMenu, TabView, DataTable decls
+      1587/1597/rowY, TreeTable decls 848/858). TS2365 ×11:
+      `Number(...)` around v-for index arithmetic in templates
+      (Carousel ×4, AutoComplete, TreeTable, Paginator ×4 —
+      compile-verified: `String`/`Number` lower to bare
+      whitelisted global refs, safe for the JS build),
+      DataTable rowY cast, BlockUI drops `> 0` off a boolean.
+    - TS2551 ×7: FilterService d.ts gains a value-side
+      `const filters` (flagged below; the runtime object
+      already exists — FilterService.js), ContextMenu/
+      TieredMenu `const newItem: any`, InputChips
+      `(window as any).clipboardData`, HeaderCell
+      multiSortMeta element cast.
+    - TS2367 ×6: paginatorPosition dead-clause simplification
+      in DataTable/DataView/TreeTable —
+      `v !== 'bottom' || v === 'both'` ≡ `v !== 'bottom'` for
+      every runtime input (prop is bare `type: String,
+      default: 'bottom'` → `string`); behavior-neutral
+      simplification, consistent with the BlockUI
+      redundant-comparison precedent.
+    - TS2698 ×5: BodyCell/ColumnFilter `getColumnPT(): any`
+      return (the `.icon` spread is `unknown` off mergeProps'
+      `Record<string, unknown>`). TS7015 ×4: CSSOM camelCase
+      (Dialog userSelect, ScrollPanel maxHeight ×3 — same
+      CSSOM property, runtime-identical). TS2722 ×2:
+      `slots.default!()` (Accordion/TabView — still throws if
+      absent, as today; `?.()` would change behavior).
+      TS2774 ×2: `!!stopSlideShow` (Galleria ×2). TS2630:
+      Image's dead `toolbarRef = el` self-assignment quirk
+      gets `@ts-expect-error` (precedent: nuxt-module
+      plugin.client.ts). TS2571: HeaderCell
+      `multiSortMeta[metaIndex] as any` (prop `type: Array,
+      default: null` → `unknown[]`).
+    - TS2769 ×13: CurrentPageReport wraps every numeric
+      replaceValue in `String(...)` ×6 (replace does ToString
+      anyway — provably identical; the `{first}` ternary keeps
+      its multi-line form for antfu/reasonable-newline),
+      InputNumber `as Intl.NumberFormatOptions` casts ×6,
+      DataTable `Object.fromEntries` gets a type predicate
+      `(entry: any): entry is [any, any]`. TS2464 ×2:
+      MultiSelect `String(checkboxIcon)` computed key —
+      identical ToString coercion incl. the `{undefined:
+      true}` quirk.
+    - Lint follow-ups: orphaned params renamed to the lint-
+      sanctioned `_` prefix with NB comments (TreeTable
+      onColumnKeyDown `_col`, TreeTableRow onKeyDown `_item` —
+      both exposed facades keep their 2-param decls;
+      TreeTableRow's template binding is bare `onKeyDown`, so
+      `item` was always undefined at runtime anyway);
+      `unused-imports/no-unused-vars` checks args even though
+      `no-unused-vars` has `args: 'none'`.
+    - Behavior: type-level everywhere except the flagged
+      paginatorPosition simplification (equivalence proven
+      above); dropped args, optional-ized params, Number/
+      String wraps and CSSOM camelCase are provably
+      runtime-identical. No DOM/behavior-affecting changes.
+    - Gates: typecheck 131 → 0 clean (zero increases, zero
+      changes in unmodified files — trivially, no errors
+      remain anywhere); eslint 0E on all 41 files with
+      per-file warning counts identical to HEAD (98W all
+      pre-existing); suite 3F/434P of 437 = baseline (same 3
+      known failures: OrderList change-order, PickList
+      dblclick/move-up).
 - [ ] T2.2 icons/forms `.vue` layers (already green at gate; re-verify after
       cross-package changes)
 - [ ] T2.3 volt (186)
@@ -496,3 +586,14 @@ side-effect restore.
     CascadeSelectSub (internal, not in package.json exports) props
     options/activeOptionPath/level gained defaults (null/null/0);
     the parent always passes all three, so no runtime delta.
+- Phase 2 batch 2.6 (core): `FilterService` namespace in
+  `packages/core/src/api/Api.d.ts` gains a value-side
+  `export const filters: { [matchMode: string]: (value: any,
+  filter: string, filterLocale?: string) => boolean }` alongside
+  the existing `interface filters` (declaration merging; verified
+  coexistence with a probe). Pure d.ts addition describing the
+  runtime object that already exists (FilterService.js defines
+  `filters` and `register` mutates it); DataTable/TreeTable call
+  `FilterService.filters[mode](...)` at runtime but the mirror
+  only typed the interface, so bracket-indexed calls were errors.
+  Additive — no existing consumer type changes.

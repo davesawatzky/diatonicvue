@@ -172,11 +172,11 @@ function updateInkBar() {
 
   if ($pcTabs.isVertical()) {
     inkbar.value.style.height = `${getOuterHeight(activeTab as HTMLElement)}px`
-    inkbar.value.style.top = `${getOffset(activeTab).top - getOffset(tabs.value).top}px`
+    inkbar.value.style.top = `${(getOffset(activeTab).top as number) - (getOffset(tabs.value).top as number)}px`
   }
   else {
     inkbar.value.style.width = `${getOuterWidth(activeTab)}px`
-    inkbar.value.style.left = `${getOffset(activeTab).left - getOffset(tabs.value).left}px`
+    inkbar.value.style.left = `${(getOffset(activeTab).left as number) - (getOffset(tabs.value).left as number)}px`
   }
 }
 

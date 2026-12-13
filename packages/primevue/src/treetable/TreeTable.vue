@@ -344,11 +344,11 @@ const hasFooter = computed(() => {
 })
 
 const paginatorTop = computed(() => {
-  return props.paginator && (props.paginatorPosition !== 'bottom' || props.paginatorPosition === 'both')
+  return props.paginator && props.paginatorPosition !== 'bottom'
 })
 
 const paginatorBottom = computed(() => {
-  return props.paginator && (props.paginatorPosition !== 'top' || props.paginatorPosition === 'both')
+  return props.paginator && props.paginatorPosition !== 'top'
 })
 
 const singleSelectionMode = computed(() => {
@@ -845,7 +845,7 @@ function createLazyLoadEvent(event: any): any {
 }
 
 function onColumnResizeStart(event: any) {
-  const containerLeft = getOffset(base.hostInstance.$el).left
+  const containerLeft = getOffset(base.hostInstance.$el).left as number
 
   resizeColumnElement = event.target.parentElement
   columnResizing = true
@@ -855,7 +855,7 @@ function onColumnResizeStart(event: any) {
 }
 
 function onColumnResize(event: any) {
-  const containerLeft = getOffset(base.hostInstance.$el).left
+  const containerLeft = getOffset(base.hostInstance.$el).left as number
 
   base.hostInstance.$el.setAttribute('data-p-unselectable-text', 'true')
   !base.isUnstyled.value && addStyle(base.hostInstance.$el, { 'user-select': 'none' })
@@ -979,10 +979,11 @@ function unbindColumnResizeEvents() {
 
 // NB verbatim quirk: wrong-arg keyboard path — `onColumnHeaderClick(e)` reads
 // `e.originalEvent`/`e.column`, but this passes the raw KeyboardEvent. Never
-// wired up in the template; kept for facade fidelity.
-function onColumnKeyDown(event: any, col: any) {
+// wired up in the template; kept for facade fidelity. (`_col` underscore-
+// prefixed: the dropped 2nd call arg orphaned it; lint-sanctioned pattern.)
+function onColumnKeyDown(event: any, _col: any) {
   if ((event.code === 'Enter' || event.code === 'NumpadEnter') && event.currentTarget.nodeName === 'TH' && getAttribute(event.currentTarget, 'data-p-sortable-column')) {
-    onColumnHeaderClick(event, col)
+    onColumnHeaderClick(event)
   }
 }
 
@@ -1259,7 +1260,7 @@ Object.assign(exposed, {
               :selection-mode="selectionMode"
               :selection-keys="selectionKeys"
               :aria-set-size="dataToRender.length"
-              :aria-pos-inset="index + 1"
+              :aria-pos-inset="Number(index) + 1"
               :tabindex="setTabindex(node, index)"
               :loading-mode="loadingMode"
               :context-menu="contextMenu"

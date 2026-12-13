@@ -558,11 +558,11 @@ const empty = computed(() => {
 })
 
 const paginatorTop = computed(() => {
-  return props.paginator && (props.paginatorPosition !== 'bottom' || props.paginatorPosition === 'both')
+  return props.paginator && props.paginatorPosition !== 'bottom'
 })
 
 const paginatorBottom = computed(() => {
-  return props.paginator && (props.paginatorPosition !== 'top' || props.paginatorPosition === 'both')
+  return props.paginator && props.paginatorPosition !== 'top'
 })
 
 const sorted = computed(() => {
@@ -815,7 +815,7 @@ function getActiveFilters(filters: any) {
     return undefined
   }
 
-  const filterValidEntries = (entry: any) => entry !== undefined
+  const filterValidEntries = (entry: any): entry is [any, any] => entry !== undefined
   const entries = Object.entries(filters).map(removeEmptyFilters).filter(filterValidEntries)
 
   return Object.fromEntries(entries)
@@ -1584,7 +1584,7 @@ function resetPage() {
 }
 
 function onColumnResizeStart(event: any) {
-  const containerLeft = getOffset(base.hostInstance.$el).left
+  const containerLeft = getOffset(base.hostInstance.$el).left as number
 
   resizeColumnElement = event.target.parentElement
   columnResizing = true
@@ -1594,7 +1594,7 @@ function onColumnResizeStart(event: any) {
 }
 
 function onColumnResize(event: any) {
-  const containerLeft = getOffset(base.hostInstance.$el).left
+  const containerLeft = getOffset(base.hostInstance.$el).left as number
 
   base.hostInstance.$el.setAttribute('data-p-unselectable-text', 'true')
   !base.isUnstyled.value && addStyle(base.hostInstance.$el, { 'user-select': 'none' })
@@ -1660,7 +1660,7 @@ function onColumnResizeEnd() {
   }
 }
 
-function resizeTableCells(newColumnWidth: number, nextColumnWidth: number) {
+function resizeTableCells(newColumnWidth: number, nextColumnWidth?: number) {
   const colIndex = getIndex(resizeColumnElement)
   const widths: number[] = []
   const headers = find(table.value, 'thead[data-pc-section="thead"] > tr > th')
@@ -1766,11 +1766,11 @@ function onColumnHeaderDragOver(e: any) {
     const dropHeaderOffset = getOffset(dropHeader)
 
     if (draggedColumnElement !== dropHeader) {
-      const targetLeft = dropHeaderOffset.left - containerOffset.left
-      const columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2
+      const targetLeft = (dropHeaderOffset.left as number) - (containerOffset.left as number)
+      const columnCenter = (dropHeaderOffset.left as number) + dropHeader.offsetWidth / 2
 
-      reorderIndicatorUp.value.style.top = `${dropHeaderOffset.top - containerOffset.top - (colReorderIconHeight - 1)}px`
-      reorderIndicatorDown.value.style.top = `${dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight}px`
+      reorderIndicatorUp.value.style.top = `${(dropHeaderOffset.top as number) - (containerOffset.top as number) - (colReorderIconHeight - 1)}px`
+      reorderIndicatorDown.value.style.top = `${(dropHeaderOffset.top as number) - (containerOffset.top as number) + dropHeader.offsetHeight}px`
 
       if (event.pageX > columnCenter) {
         reorderIndicatorUp.value.style.left = `${targetLeft + dropHeader.offsetWidth - Math.ceil(colReorderIconWidth / 2)}px`
@@ -1913,7 +1913,7 @@ function onRowDragOver(e: any) {
 
   if (rowDragging && draggedRowIndex !== index) {
     const rowElement = event.currentTarget
-    const rowY = getOffset(rowElement).top
+    const rowY = getOffset(rowElement).top as number
     const pageY = event.pageY
     const rowMidY = rowY + getOuterHeight(rowElement) / 2
     const prevRowElement = rowElement.previousElementSibling

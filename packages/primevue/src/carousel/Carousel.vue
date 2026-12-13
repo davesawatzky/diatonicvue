@@ -789,11 +789,11 @@ provide('$parentInstance', base.hostInstance)
               :key="index"
               :class="base.cx('item', { index })"
               role="group"
-              :aria-hidden="firstIndex() > index || lastIndex() < index ? true : undefined"
+              :aria-hidden="firstIndex() > Number(index) || lastIndex() < Number(index) ? true : undefined"
               :aria-label="ariaSlideNumber(index)"
               :aria-roledescription="ariaSlideLabel"
               v-bind="getItemPTOptions('item', Number(index))"
-              :data-p-carousel-item-active="firstIndex() <= index && lastIndex() >= index"
+              :data-p-carousel-item-active="firstIndex() <= Number(index) && lastIndex() >= Number(index)"
               :data-p-carousel-item-start="firstIndex() === index"
               :data-p-carousel-item-end="lastIndex() === index"
             >

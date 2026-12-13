@@ -195,7 +195,7 @@ const cancelButtonAriaLabel = computed(() => {
   return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.cancelEdit : undefined
 })
 
-function getColumnPT(key: string) {
+function getColumnPT(key: string): any {
   const columnMetaData = {
     props: props.column.props,
     parent: {

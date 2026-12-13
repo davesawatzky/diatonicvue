@@ -209,7 +209,10 @@ function nodeKey(node: any) {
   return resolveFieldData(node, props.dataKey)
 }
 
-function onKeyDown(event: any, item: any) {
+// NB: `_item` underscore-prefixed — the Enter-path call dropped its 2nd arg
+// (onEnterKey takes 1 param), orphaning it. The template binds bare
+// `onKeyDown`, so `item` was always undefined at runtime anyway.
+function onKeyDown(event: any, _item: any) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDownKey(event)
@@ -239,13 +242,13 @@ function onKeyDown(event: any, item: any) {
     case 'NumpadEnter':
     case 'Space':
       if (!isClickable(event.target)) {
-        onEnterKey(event, item)
+        onEnterKey(event)
       }
 
       break
 
     case 'Tab':
-      onTabKey(event)
+      onTabKey()
       break
 
     default:

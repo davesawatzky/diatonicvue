@@ -396,7 +396,7 @@ function onListKeyDown(event: any) {
 
     case 'ShiftLeft':
     case 'ShiftRight':
-      onShiftKey(event)
+      onShiftKey()
       break
 
     default:
@@ -579,7 +579,7 @@ function onFilterKeyDown(event: any) {
 
     case 'ShiftLeft':
     case 'ShiftRight':
-      onShiftKey(event)
+      onShiftKey()
       break
 
     default:

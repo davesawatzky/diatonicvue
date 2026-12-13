@@ -191,7 +191,7 @@ function alignOverlay() {
   let arrowLeft = 0
 
   if (containerOffset.left < targetOffset.left) {
-    arrowLeft = targetOffset.left - containerOffset.left
+    arrowLeft = (targetOffset.left as number) - (containerOffset.left as number)
   }
 
   container.style.setProperty($dt('popover.arrow.left').name, `${arrowLeft}px`)

@@ -171,7 +171,7 @@ const sortState = computed(() => {
 
     if (metaIndex > -1) {
       sorted = true
-      sortOrder = props.multiSortMeta[metaIndex].order
+      sortOrder = (props.multiSortMeta[metaIndex] as any).order
     }
   }
 

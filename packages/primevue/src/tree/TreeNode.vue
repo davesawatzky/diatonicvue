@@ -294,7 +294,7 @@ function onKeyDown(event: any) {
 
   switch (event.code) {
     case 'Tab':
-      onTabKey(event)
+      onTabKey()
 
       break
 

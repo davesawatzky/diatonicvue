@@ -812,7 +812,7 @@ function createProcessedItems(items: any[], level = 0, parent = {}, parentKey = 
     const key = (parentKey !== ''
       ? `${parentKey}_`
       : '') + index
-    const newItem = {
+    const newItem: any = {
       item,
       index,
       level,

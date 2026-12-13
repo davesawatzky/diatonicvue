@@ -578,7 +578,7 @@ function onKeyDown(event: any) {
 
     case 'ShiftLeft':
     case 'ShiftRight':
-      onShiftKey(event)
+      onShiftKey()
       break
 
     case 'Backspace':
@@ -677,11 +677,11 @@ function onMultipleContainerKeyDown(event: any) {
 
   switch (event.code) {
     case 'ArrowLeft':
-      onArrowLeftKeyOnMultiple(event)
+      onArrowLeftKeyOnMultiple()
       break
 
     case 'ArrowRight':
-      onArrowRightKeyOnMultiple(event)
+      onArrowRightKeyOnMultiple()
       break
 
     case 'Backspace':
@@ -1396,7 +1396,7 @@ function findNearestSelectedOptionIndex(index: any, firstCheckUp = false) {
         :aria-label="getOptionLabel(option)"
         :aria-selected="true"
         :aria-setsize="d_value.length"
-        :aria-posinset="i + 1"
+        :aria-posinset="Number(i) + 1"
         v-bind="base.ptm('chipItem')"
       >
         <slot name="chip" :class="base.cx('pcChip')" :value="option" :index="i" :remove-callback="(event: any) => removeOption(event, i)" v-bind="base.ptm('pcChip')">

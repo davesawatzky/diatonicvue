@@ -1403,7 +1403,7 @@ function onDateSelect(event: Event | null, dateMeta: any) {
     updateModel(newValue)
   }
   else {
-    if (shouldSelectDate(dateMeta)) {
+    if (shouldSelectDate()) {
       if (dateMeta.otherMonth) {
         currentMonth.value = dateMeta.month
         currentYear.value = dateMeta.year

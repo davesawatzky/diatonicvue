@@ -296,7 +296,7 @@ function onKeyDown(event: any) {
       break
 
     case 'Escape':
-      onEscapeKey(event)
+      onEscapeKey()
       break
 
     case 'Home':
@@ -476,15 +476,15 @@ function calculatePointStyle(index: number) {
       const step = (2 * Math_PI) / length
 
       return {
-        left: `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`,
-        top: `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`,
+        left: `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x').variable})`,
+        top: `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y').variable})`,
       }
     }
     else if (type === 'semi-circle') {
       const direction = props.direction
       const step = Math_PI / (length - 1)
-      const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`
-      const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`
+      const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x').variable})`
+      const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y').variable})`
 
       if (direction === 'up') {
         return { left: x, bottom: y }
@@ -502,8 +502,8 @@ function calculatePointStyle(index: number) {
     else if (type === 'quarter-circle') {
       const direction = props.direction
       const step = Math_PI / (2 * (length - 1))
-      const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x', '0px').variable})`
-      const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y', '0px').variable})`
+      const x = `calc(${radius * Math.cos(step * index)}px + ${$dt('item.diff.x').variable})`
+      const y = `calc(${radius * Math.sin(step * index)}px + ${$dt('item.diff.y').variable})`
 
       if (direction === 'up-left') {
         return { right: x, bottom: y }

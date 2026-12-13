@@ -113,11 +113,11 @@ const emptyMessageText = computed(() => {
 })
 
 const paginatorTop = computed(() => {
-  return props.paginator && (props.paginatorPosition !== 'bottom' || props.paginatorPosition === 'both')
+  return props.paginator && props.paginatorPosition !== 'bottom'
 })
 
 const paginatorBottom = computed(() => {
-  return props.paginator && (props.paginatorPosition !== 'top' || props.paginatorPosition === 'both')
+  return props.paginator && props.paginatorPosition !== 'top'
 })
 
 const items = computed(() => {

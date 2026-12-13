@@ -234,20 +234,20 @@ let lastValue: any
 const upButtonListeners = computed(() => {
   return {
     mousedown: (event: any) => onUpButtonMouseDown(event),
-    mouseup: (event: any) => onUpButtonMouseUp(event),
-    mouseleave: (event: any) => onUpButtonMouseLeave(event),
+    mouseup: () => onUpButtonMouseUp(),
+    mouseleave: () => onUpButtonMouseLeave(),
     keydown: (event: any) => onUpButtonKeyDown(event),
-    keyup: (event: any) => onUpButtonKeyUp(event),
+    keyup: () => onUpButtonKeyUp(),
   }
 })
 
 const downButtonListeners = computed(() => {
   return {
     mousedown: (event: any) => onDownButtonMouseDown(event),
-    mouseup: (event: any) => onDownButtonMouseUp(event),
-    mouseleave: (event: any) => onDownButtonMouseLeave(event),
+    mouseup: () => onDownButtonMouseUp(),
+    mouseleave: () => onDownButtonMouseLeave(),
     keydown: (event: any) => onDownButtonKeyDown(event),
-    keyup: (event: any) => onDownButtonKeyUp(event),
+    keyup: () => onDownButtonKeyUp(),
   }
 })
 
@@ -327,7 +327,7 @@ function getOptions() {
 }
 
 function constructParser() {
-  numberFormat = new Intl.NumberFormat(props.locale, getOptions())
+  numberFormat = new Intl.NumberFormat(props.locale, getOptions() as Intl.NumberFormatOptions)
   const numerals = [
     ...new Intl.NumberFormat(props.locale, { useGrouping: false }).format(9876543210),
   ].reverse()
@@ -357,7 +357,7 @@ function getDecimalExpression() {
   const formatter = new Intl.NumberFormat(props.locale, {
     ...getOptions(),
     useGrouping: false,
-  })
+  } as Intl.NumberFormatOptions)
   const formatted = formatter.format(1.1)
 
   if (formatted === formatter.format(1)) {
@@ -390,7 +390,7 @@ function getCurrencyExpression() {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
       roundingMode: props.roundingMode,
-    })
+    } as Intl.NumberFormatOptions)
 
     return new RegExp(`[${formatter.format(1).replace(/\s/g, '').replace(_numeral, '').replace(_group, '')}]`, 'g')
   }
@@ -403,7 +403,7 @@ function getPrefixExpression() {
     prefixChar = props.prefix
   }
   else {
-    const formatter = new Intl.NumberFormat(props.locale, { style: props.mode, currency: props.currency, currencyDisplay: props.currencyDisplay })
+    const formatter = new Intl.NumberFormat(props.locale, { style: props.mode, currency: props.currency, currencyDisplay: props.currencyDisplay } as Intl.NumberFormatOptions)
 
     prefixChar = formatter.format(1).split('1')[0]
   }
@@ -423,7 +423,7 @@ function getSuffixExpression() {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
       roundingMode: props.roundingMode,
-    })
+    } as Intl.NumberFormatOptions)
 
     suffixChar = formatter.format(1).split('1')[1]
   }
@@ -439,7 +439,7 @@ function formatValue(value: any) {
     }
 
     if (props.format) {
-      const formatter = new Intl.NumberFormat(props.locale, getOptions())
+      const formatter = new Intl.NumberFormat(props.locale, getOptions() as Intl.NumberFormatOptions)
       let formattedValue = formatter.format(value)
 
       if (props.prefix) {
@@ -713,7 +713,7 @@ function onInputKeyDown(event: any) {
           }
           else if (decimalCharIndexWithoutPrefix === 1) {
             newValueStr = `${inputValue.slice(0, selectionStart - 1)}0${inputValue.slice(selectionStart)}`
-            newValueStr = parseValue(newValueStr)! > 0
+            newValueStr = Number(parseValue(newValueStr)!) > 0
               ? newValueStr
               : ''
           }
@@ -765,7 +765,7 @@ function onInputKeyDown(event: any) {
           }
           else if (decimalCharIndexWithoutPrefix === 1) {
             newValueStr = `${inputValue.slice(0, selectionStart)}0${inputValue.slice(selectionStart + 1)}`
-            newValueStr = parseValue(newValueStr)! > 0
+            newValueStr = Number(parseValue(newValueStr)!) > 0
               ? newValueStr
               : ''
           }
@@ -1161,7 +1161,7 @@ function validateValue(value: any) {
   return value
 }
 
-function updateInput(value: any, insertedValueStr: any, operation: any, valueStr: any) {
+function updateInput(value: any, insertedValueStr: any, operation: any, valueStr?: any) {
   insertedValueStr = insertedValueStr || ''
 
   const inputValue = input.value.$el.value

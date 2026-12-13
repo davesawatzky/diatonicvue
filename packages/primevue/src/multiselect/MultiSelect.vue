@@ -629,7 +629,7 @@ function onKeyDown(event: any) {
 
     case 'ShiftLeft':
     case 'ShiftRight':
-      onShiftKey(event)
+      onShiftKey()
       break
 
     default:
@@ -1488,7 +1488,7 @@ function virtualScrollerRef(el: any) {
             >
               <template #icon="slotProps">
                 <component :is="$slots.headercheckboxicon" v-if="$slots.headercheckboxicon" :checked="slotProps.checked" :class="slotProps.class" />
-                <component :is="checkboxIcon ? 'span' : CheckIcon" v-else-if="slotProps.checked" :class="[slotProps.class, { [checkboxIcon]: slotProps.checked }]" v-bind="getHeaderCheckboxPTOptions('pcHeaderCheckbox.icon')" />
+                <component :is="checkboxIcon ? 'span' : CheckIcon" v-else-if="slotProps.checked" :class="[slotProps.class, { [String(checkboxIcon)]: slotProps.checked }]" v-bind="getHeaderCheckboxPTOptions('pcHeaderCheckbox.icon')" />
               </template>
             </Checkbox>
             <IconField v-if="filter" :class="base.cx('pcFilterContainer')" :unstyled="unstyled" :pt="base.ptm('pcFilterContainer')">
@@ -1573,7 +1573,7 @@ function virtualScrollerRef(el: any) {
                           <component
                             :is="checkboxIcon ? 'span' : CheckIcon"
                             v-else-if="slotProps.checked"
-                            :class="[slotProps.class, { [checkboxIcon]: slotProps.checked }]"
+                            :class="[slotProps.class, { [String(checkboxIcon)]: slotProps.checked }]"
                             v-bind="getCheckboxPTOptions(option, getItemOptions, i, 'pcOptionCheckbox.icon')"
                           />
                         </template>

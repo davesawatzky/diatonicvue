@@ -507,7 +507,7 @@ function bindDocumentDragEndListener() {
     if (dragging) {
       dragging = false
       document.body.removeAttribute('data-p-unselectable-text')
-      !base.isUnstyled.value && (document.body.style['user-select'] = '')
+      !base.isUnstyled.value && (document.body.style.userSelect = '')
 
       emit('dragend', event)
     }

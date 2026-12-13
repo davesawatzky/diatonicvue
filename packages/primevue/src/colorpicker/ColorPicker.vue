@@ -752,7 +752,7 @@ function onOverlayClick(event: any) {
 
 <template>
   <div ref="container" :class="base.cx('root')" v-bind="base.ptmi('root')">
-    <input v-if="!inline" :id="inputId" ref="input" type="text" :class="base.cx('preview')" readonly :tabindex="tabindex" :disabled="disabled" v-bind="base.ptm('preview')" @click="(...args) => onInputClick(...args)" @keydown="(...args) => onInputKeydown(...args)" @blur="(...args) => onInputBlur(...args)">
+    <input v-if="!inline" :id="inputId" ref="input" type="text" :class="base.cx('preview')" readonly :tabindex="tabindex" :disabled="disabled" v-bind="base.ptm('preview')" @click="() => onInputClick()" @keydown="(...args) => onInputKeydown(...args)" @blur="() => onInputBlur()">
     <Portal :append-to="appendTo" :disabled="inline">
       <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onOverlayEnter" @leave="onOverlayLeave" @after-leave="onOverlayAfterLeave">
         <div v-if="inline ? true : overlayVisible" :ref="pickerRef" :class="[base.cx('panel'), panelClass, overlayClass]" v-bind="{ ...base.ptm('panel'), ...base.ptm('overlay') }" @click="(...args) => onOverlayClick(...args)">

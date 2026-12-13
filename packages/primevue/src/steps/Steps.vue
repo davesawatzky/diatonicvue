@@ -80,7 +80,7 @@ function getPTOptions(key: string, item: any, index: number) {
   })
 }
 
-function onItemClick(event: any, item: any, index: number) {
+function onItemClick(event: any, item: any, index?: any) {
   if (disabled(item) || props.readonly) {
     event.preventDefault()
 
@@ -162,13 +162,13 @@ function navigateToPrevItem(target: any) {
 }
 
 function navigateToFirstItem(target: any) {
-  const firstItem = findFirstItem(target)
+  const firstItem = findFirstItem()
 
   firstItem && setFocusToMenuitem(target, firstItem)
 }
 
 function navigateToLastItem(target: any) {
-  const lastItem = findLastItem(target)
+  const lastItem = findLastItem()
 
   lastItem && setFocusToMenuitem(target, lastItem)
 }
@@ -266,7 +266,7 @@ provide('$parentInstance', base.hostInstance)
           :data-p-active="isActive(index)"
           :data-p-disabled="isItemDisabled(item, index)"
           @click="onItemClick($event, item, index)"
-          @keydown="onItemKeydown($event, item, index)"
+          @keydown="onItemKeydown($event, item)"
         >
           <template v-if="!$slots.item">
             <span :class="base.cx('itemLink')" v-bind="getPTOptions('itemLink', item, index)">
