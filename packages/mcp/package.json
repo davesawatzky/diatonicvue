@@ -49,6 +49,7 @@
   },
   "scripts": {
     "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "build:package": "pnpm run build:prebuild && tsup",
     "build:prebuild": "node ./scripts/prebuild.mjs",
     "dev:link": "pnpm link --global && npm link"

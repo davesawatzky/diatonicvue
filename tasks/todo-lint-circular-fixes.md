@@ -26,7 +26,7 @@ Any colon-containing camelCase attribute on a custom component hits this. In thi
 
 `eslint.config.mjs` — new config block after the Public API constraints block:
 
-```js
+```
 'vue/attribute-hyphenation': ['warn', 'always', { ignore: ['pt:'] }],
 ```
 

@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
     "target": "es2022",
-    "baseUrl": ".",
     "module": "es2022",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "paths": {
       "@primevue/auto-import-resolver/*": ["./*"],
       "@primevue/metadata/*": ["../../packages/metadata/src/*"]
-    }
+    },
+    "skipLibCheck": true
   },
   "exclude": ["node_modules", "dist"]
 }

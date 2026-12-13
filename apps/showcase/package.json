@@ -34,6 +34,7 @@
   },
   "scripts": {
     "build": "pnpm run build:prebuild && pnpm run build:llmdocs && nuxt build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

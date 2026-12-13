@@ -4,9 +4,8 @@
     "target": "es2022",
     "jsx": "preserve",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "baseUrl": ".",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "paths": {
       "@primevue/forms/*": ["./src/*"],
       "@primevue/core/*": ["../../packages/core/src/*"]
@@ -20,6 +19,6 @@
     "isolatedModules": false,
     "skipLibCheck": false
   },
-  "include": ["**/*.ts", "src/*"],
+  "include": ["**/*.ts", "**/*.vue", "src/*"],
   "exclude": ["node_modules", "dist"]
 }

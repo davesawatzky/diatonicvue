@@ -1,0 +1,95 @@
+# Task List: Repo-wide TypeScript strict
+
+Companion to `tasks/plan-strict-typescript.md`. Baselines: lint 0E/303W ·
+primevue unit suite 3F/434P of 437 · `pnpm run build:packages` exit 0.
+
+## Phase 0: make typechecking real — COMPLETE (pending commit)
+
+- [x] T0.1 Modernized 7 tsconfigs (dropped `baseUrl`, `moduleResolution` →
+      `bundler`): themes, icons, forms, primevue, metadata,
+      auto-import-resolver, nuxt-module. Added `**/*.vue` to `include` for
+      primevue/icons/forms.
+- [x] T0.2 Root devDep `vue-tsc@^3.4.1` + lockfile refresh.
+- [x] T0.3 Gates: `typecheck` scripts in 10 packages (vue-tsc for
+      primevue/icons/forms/showcase; tsc for the rest); new
+      `apps/showcase/tsconfig.typecheck.json`; root `typecheck` fail-fast
+      chain (verified: exits 1 at first red package).
+- [x] T0.4 Verified: counts below · full build:packages exit 0 (manifests
+      restored, tree matches pre-build) · lint 0E/303W.
+
+### Phase 0 findings & extra fixes (beyond T0.1-T0.4)
+
+1. **core `package.json` exports was missing `"."`** — root cause of all
+   217 `TS2307: Cannot find module '@primevue/core'` errors (48 icons + 169
+   primevue, from bare-specifier type imports in icons/forms `.d.ts` files).
+   node10 ignored `exports`; bundler resolution honors it and the map only
+   had subpaths. Added a types-first `"."` entry mirroring `publishConfig`
+   (which already had one). Additive: bare specifier went from failing to
+   resolving; no previously-working path changes. icons 48→0, primevue
+   TS2307/2305 → 0.
+2. **`skipLibCheck: true` added to metadata / auto-import-resolver /
+   nuxt-module configs** (repo standard — core/mcp/showcase/volt all true;
+   the 4 legacy strict configs keep `false`, primevue proven zero-noise
+   there). Removed ~176 third-party optional-peer d.ts errors
+   (`@swc/core`, `@farmfe/core`, `@rsbuild/core`, …): nuxt-module 224→32,
+   resolver 25→18, metadata 17→14.
+3. **Pre-existing lint error fixed** (`tasks/todo-lint-circular-fixes.md`,
+   committed in `b739ceb39`): @antfu/eslint-config v10 lints markdown
+   fences; the ```js fence held a non-valid-standalone config fragment →
+   parsing error. Fragment fence made language-less (verbatim content
+   restored). Note: the 303W baseline check of that turn ran before the
+   record file existed — first miss of md-fence linting in this repo.
+
+### Recorded gate counts (Phase 0 final, 2026-12-12)
+
+| Package | Tool | Errors | vs. planning baseline |
+|---|---|---|---|
+| metadata | tsc | 14 | 17 → 14 (skipLibCheck) |
+| auto-import-resolver | tsc | 18 | 179 → 18 (bundler + skipLibCheck) |
+| core | tsc | **0 ✓** | — |
+| themes | tsc | **0 ✓** | 1 → 0 (bundler) |
+| icons | vue-tsc | **0 ✓** | 48 → 0 (core exports `.`) |
+| forms | vue-tsc | 14 | 16 → 14 (core exports `.`) |
+| primevue | vue-tsc | 1426 | 1550 → 1426 (exports `.`; all artifacts gone, 100% real) |
+| mcp | tsc | **0 ✓** | — |
+| nuxt-module | tsc | 32 | 273 → 32 (bundler + skipLibCheck) |
+| showcase | vue-tsc | 2678 | unchanged (already bundler via .nuxt) |
+| volt | vue-tsc | 186 | unchanged |
+
+Backlog total: 4368 errors across 7 red packages; 4 packages green.
+
+### Checkpoint: Phase 0
+- [x] every gate runs; red packages recorded above
+- [x] build:packages exit 0 · lint 0E/303W · tree = intended changeset only
+
+## Phase 1: strict coverage for loose packages
+
+- [ ] T1.1 metadata: `strict: true` + fix errors (gate baseline 14)
+- [ ] T1.2 auto-import-resolver: `strict: true` + fix (gate baseline 18)
+- [ ] T1.3 nuxt-module: `strict: true` + fix (gate baseline 32)
+
+### Checkpoint: Phase 1
+- [ ] all three gates green, one commit each
+
+## Phase 2: fix the mountain (dependency order)
+
+- [ ] T2.1 primevue (1426; batches by component cluster — DatePicker 285 /
+      DataTable 121 first)
+- [ ] T2.2 icons/forms `.vue` layers (already green at gate; re-verify after
+      cross-package changes)
+- [ ] T2.3 volt (186)
+- [ ] T2.4 showcase (2678; library-side shrinks as primevue lands)
+
+### Checkpoint: Phase 2
+- [ ] every package gate green; public-API flag list reviewed with user
+
+## Phase 3: enforce
+
+- [ ] T3.1 wire `typecheck` into `build:check`
+- [ ] T3.2 full verification: build:packages · lint · unit suite · record
+
+## Public-API flag list (decision 2)
+
+- Phase 0: none to types. One manifest-metadata fix: core `exports` gained
+  `"."` (published `publishConfig` exports already had it; workspace map was
+  the gap). Additive, flagged for awareness.
