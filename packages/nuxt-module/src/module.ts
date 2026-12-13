@@ -1,4 +1,5 @@
 import type { MetaType } from '@primevue/metadata'
+import type { NitroConfig } from 'nitropack/types'
 import type { ModuleOptions } from './types'
 import { addPlugin, addPluginTemplate, addTemplate, createResolver, defineNuxtModule } from '@nuxt/kit'
 import { isNotEmpty } from '@primeuix/utils'
@@ -45,6 +46,7 @@ export default defineNuxtModule<ModuleOptions>({
   },
   hooks: {},
   setup(moduleOptions, nuxt) {
+    moduleOptions.components ??= {}
     moduleOptions.components.exclude = moduleOptions.components.exclude || ['Editor', 'Chart']
 
     const resolver = createResolver(import.meta.url)
@@ -174,13 +176,18 @@ export default defineNuxtPlugin(({ vueApp }) => {
     })
 
     nuxt.hook('nitro:config', async (config) => {
-      config.externals = config.externals || {}
-      config.externals.inline = config.externals.inline || []
-      config.externals.inline.push(resolver.resolve('./runtime/plugin.server'))
-      config.virtual = config.virtual || {}
-      config.virtual['#primevue-style'] = styleContent
-      config.plugins = config.plugins || []
-      config.plugins.push(resolver.resolve('./runtime/plugin.server'))
+      // The hook param is typed as @nuxt/schema's registry-independent fallback
+      // (no server-builder augment is in this package's program); at runtime it
+      // is the server builder's full config.
+      const nitroConfig = config as NitroConfig
+
+      nitroConfig.externals = nitroConfig.externals || {}
+      nitroConfig.externals.inline = nitroConfig.externals.inline || []
+      nitroConfig.externals.inline.push(resolver.resolve('./runtime/plugin.server'))
+      nitroConfig.virtual = nitroConfig.virtual || {}
+      nitroConfig.virtual['#primevue-style'] = styleContent
+      nitroConfig.plugins = nitroConfig.plugins || []
+      nitroConfig.plugins.push(resolver.resolve('./runtime/plugin.server'))
     })
   },
 })

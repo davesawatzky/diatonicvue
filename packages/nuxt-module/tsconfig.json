@@ -8,7 +8,10 @@
       "@primevue/metadata/*": ["../../packages/metadata/src/*"],
       "@primevue/auto-import-resolver/*": ["../../packages/auto-import-resolver/src/*"]
     },
+    "strict": true,
     "skipLibCheck": true
   },
-  "exclude": ["dist", "node_modules", "playground"]
+  // test/ holds Nuxt fixtures whose configs are only type-aware inside the
+  // fixture's generated .nuxt context (like playground, not gateable here).
+  "exclude": ["dist", "node_modules", "playground", "test"]
 }

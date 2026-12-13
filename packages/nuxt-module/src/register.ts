@@ -24,7 +24,7 @@ function registerItems(items: any[] = [], options: ConstructsType = {}, params: 
       ? false
       : excluded === '*'
         ? true
-        : isNotEmpty(excluded)
+        : excluded !== undefined && isNotEmpty(excluded)
           ? excluded.some((exc: any) => isMatched(name, exc))
           : false
 
@@ -58,7 +58,9 @@ function registerComponents(resolvePath: any, moduleOptions: ModuleOptions) {
       as: item.name,
       from: item.from,
     }
-    const name = Utils.object.getName(_item, options)
+    // getName only yields undefined if a user-supplied `components.name`
+    // callback does; runtime behavior is unchanged from before strict.
+    const name = Utils.object.getName(_item, options)!
     const from = resolvePath({
       name,
       as: _item.as,
@@ -108,7 +110,9 @@ function registerComposables(resolvePath: any, moduleOptions: ModuleOptions) {
   const items: MetaType[] = registerItems(composables, options, { composables })
 
   return items.map((item: MetaType) => {
-    const name = item.name // Utils.object.getName(item, options);
+    // metadata always populates composable names (toMeta); the optional type
+    // describes user-facing MetaType inputs, not this package's registered data.
+    const name = item.name! // Utils.object.getName(item, options);
     const opt = {
       ...item,
       name,

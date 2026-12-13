@@ -15,7 +15,7 @@ export const Utils = {
         ? fn(options)
         : options.from
     },
-    createStyleAsString(css: string, options = { name: '' }) {
+    createStyleAsString(css?: string, options = { name: '' }) {
       const { name, ...rest } = options
 
       return createStyleAsString(css, { 'data-primevue-style-id': name, ...rest })

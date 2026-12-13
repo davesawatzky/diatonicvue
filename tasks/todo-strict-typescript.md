@@ -76,12 +76,30 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
       (guard the lookup name on prefix mismatch — same semantics — and narrow
       `from` before building the fallback; a nameless meta entry can no longer
       false-match via `undefined === undefined`). No public API type changes.
-- [ ] T1.3 nuxt-module: `strict: true` + fix (gate baseline 32)
+- [x] T1.3 nuxt-module: `strict: true` + fix — gate green (32 → 0).
+      module.ts: `components` defaulted before `.exclude` (optional on the
+      user-facing ModuleOptions); nitro:config hook param cast to nitropack's
+      `NitroConfig` (the hook param is @nuxt/schema's registry-independent
+      fallback — no server-builder augment in this program — while the runtime
+      receives the full config). register.ts: explicit `excluded !== undefined`
+      check (`isNotEmpty` is `(value: any) => boolean`, not a type guard);
+      `getName`/`item.name` asserted at the addComponent/addImports boundary
+      (metadata always populates them; runtime unchanged). utils.ts:
+      `createStyleAsString` wrapper widened `css: string` → `css?: string` to
+      match the underlying @primeuix/utils signature (register.ts already
+      passes undefined). plugin.client.ts: `#imports` is a Nuxt virtual module
+      typed only in the consuming app's context — `@ts-expect-error` with a
+      comment, mirroring plugin.server.ts's `#primevue-style` precedent;
+      unused `vueApp` binding annotated. tsconfig: `test/` excluded — fixture
+      configs are only type-aware inside the fixture's generated (untracked)
+      `.nuxt` context, same rationale as the existing playground exclusion.
+- [x] Phase 1 complete: 3/3 loose packages strict + green, one commit each
+      (971373cac metadata, 5f111744f resolver, this commit nuxt-module)
 
 ### Checkpoint: Phase 1
 - [x] metadata gate green (T1.1)
 - [x] auto-import-resolver gate green (T1.2)
-- [ ] all three gates green, one commit each
+- [x] nuxt-module gate green (T1.3) — all three gates green, one commit each
 
 ## Phase 2: fix the mountain (dependency order)
 
@@ -111,3 +129,9 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
   external consumers import the metadata consts, not `toMeta`). External
   callers passing no arg would now get a compile error instead of `undefined`
   at runtime.
+- Phase 1 (nuxt-module): `Utils.object.createStyleAsString` wrapper param
+  widened `css: string` → `css?: string` — matches the underlying
+  `@primeuix/utils` signature (`css?: string`), and `register.ts` already
+  passed `undefined` at runtime (only legal pre-strict because strictNullChecks
+  was off). Non-breaking widening; flag for awareness. Everything else in the
+  nuxt-module fix is internal (no published type changes).
