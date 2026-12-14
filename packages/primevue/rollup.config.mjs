@@ -7,8 +7,17 @@ import terser from '@rollup/plugin-terser'
 
 import fs from 'fs-extra'
 import vue from 'rollup-plugin-vue'
+import ts from 'typescript'
+import { registerTS } from 'vue/compiler-sfc'
 
 import { tsPlugin } from '../../scripts/rollup-plugin-ts.mjs'
+
+// rollup-plugin-vue calls compileScript() without an `fs` option, so
+// compiler-sfc cannot resolve imported types in type-based SFC macros
+// (e.g. defineProps<BadgeProps>() from a sibling types module). Registering
+// TypeScript lets compiler-sfc fall back to ts.sys — the registration the
+// vite pipeline performs for us.
+registerTS(() => ts)
 
 // @todo - Remove
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -31,6 +40,14 @@ const EXTERNALS = [
   ...INLINE_EXTERNALS,
 ]
 
+// A component folder may hold a pure-TS types module beside the runtime
+// file (e.g. Badge.ts + Badge.vue); pick the runtime file, .vue > .js > .ts.
+function resolveComponentFile(files, name) {
+  return ['.vue', '.js', '.ts']
+    .map(ext => files.find(file => path.extname(file) === ext && path.basename(file, ext).toLowerCase() === name.toLowerCase()))
+    .find(Boolean)
+}
+
 // alias
 const ALIAS_ENTRIES = [
   {
@@ -45,11 +62,7 @@ const ALIAS_ENTRIES = [
         ? `${path.basename(path.dirname(folderPath))}Style`
         : folderName
       const files = fs.readdirSync(folderPath)
-      const targetFile = files.find((file) => {
-        const ext = path.extname(file)
-
-        return ['.vue', '.js', '.ts'].includes(ext) && path.basename(file, ext).toLowerCase() === fName.toLowerCase()
-      })
+      const targetFile = resolveComponentFile(files, fName)
 
       return targetFile
         ? path.join(folderPath, targetFile)
@@ -266,16 +279,15 @@ function addFile() {
   fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR), { withFileTypes: true })
     .filter(dir => dir.isDirectory())
     .forEach(({ name: folderName }) => {
-      fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName)).forEach((file) => {
-        const name = file.split(/(.vue)$|(.js)$|(.ts)$/)[0].toLowerCase()
+      const files = fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName))
+      const targetFile = resolveComponentFile(files, folderName)
 
-        if (name === folderName) {
-          const input = `${process.env.INPUT_DIR + folderName}/${file}`
-          const output = `${process.env.OUTPUT_DIR + folderName}/index`
+      if (targetFile) {
+        const input = `${process.env.INPUT_DIR + folderName}/${targetFile}`
+        const output = `${process.env.OUTPUT_DIR + folderName}/index`
 
-          ENTRY.format.es({ input, output })
-        }
-      })
+        ENTRY.format.es({ input, output })
+      }
     })
 }
 
