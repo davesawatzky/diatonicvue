@@ -1,17 +1,30 @@
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { computed } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const appState = useAppState()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
+
+const SEMANTIC_ORDER = [
+  'primary',
+  'surface',
+  'focusRing',
+  'formField',
+  'list',
+  'navigation',
+  'overlay',
+  'content',
+  'mask',
+]
 
 const tokens = computed(() => {
   return appState.designer.theme.preset!.semantic
 })
 const commonTokens = computed(() => {
-  const result = {}
+  const result: Record<string, any> = {}
   for (const key in tokens.value) {
     if (Object.hasOwn(tokens.value, key) && key !== 'colorScheme') {
       result[key] = tokens.value[key]
@@ -56,13 +69,13 @@ const activeColorScheme = computed(() => {
   return appState.darkTheme ? 'cs-1' : 'cs-0'
 })
 
-function onKeyDown(event) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter') {
     designerService.applyTheme(appState.designer.theme)
     event.preventDefault()
   }
 }
-function onColorSchemeChange(value) {
+function onColorSchemeChange(value: any) {
   if (value === 'cs-0') {
     EventBus.emit('dark-mode-toggle', {
       dark: false,
@@ -74,20 +87,20 @@ function onColorSchemeChange(value) {
     })
   }
 }
-function camelCaseToSpaces(val) {
+function camelCaseToSpaces(val: string) {
   return val.replace(/([a-z])([A-Z])/g, '$1 $2')
 }
-function capitalize(str) {
+function capitalize(str: any) {
   if (typeof str !== 'string' || str.length === 0) {
     return str
   }
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
-function isObject(val) {
+function isObject(val: any) {
   return val !== null && typeof val === 'object'
 }
-function getPrimitives(obj) {
-  const primitives = {}
+function getPrimitives(obj: any) {
+  const primitives: Record<string, any> = {}
   for (const key in obj) {
     if (Object.hasOwn(obj, key) && !isObject(obj[key])) {
       primitives[key] = obj[key]
@@ -95,10 +108,10 @@ function getPrimitives(obj) {
   }
   return primitives
 }
-function getObjects(obj) {
-  const objects = {}
-  const keys = Object.keys(obj).filter(key => isObject(obj[key]))
-  keys.sort((a, b) => {
+function getObjects(obj: any) {
+  const objects: Record<string, any> = {}
+  const keys = Object.keys(obj).filter((key: string) => isObject(obj[key]))
+  keys.sort((a: string, b: string) => {
     const indexA = SEMANTIC_ORDER.indexOf(a)
     const indexB = SEMANTIC_ORDER.indexOf(b)
     const orderA = indexA === -1

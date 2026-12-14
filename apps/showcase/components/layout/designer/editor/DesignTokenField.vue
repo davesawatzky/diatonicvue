@@ -2,8 +2,9 @@
 import type { DesignerAcToken } from '@/composables/useAppState'
 import { $dt } from '@primeuix/themes'
 import { uuid } from '@primeuix/utils'
-import { computed, inject, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const props = defineProps({
   label: {
@@ -36,9 +37,9 @@ const emit = defineEmits(['update:modelValue'])
 
 const appState = useAppState()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
-const id = ref(null)
+const id = ref('')
 const items = ref<DesignerAcToken[]>([])
 
 const isColorType = computed(() => {
@@ -75,14 +76,14 @@ const invalid = computed(() => {
   return props.modelValue == null || props.modelValue.trim().length === 0 || props.modelValue.startsWith(props.componentKey)
 })
 
-function onOptionSelect(event) {
+function onOptionSelect(event: any) {
   emit('update:modelValue', event.value.label)
   event.originalEvent.stopPropagation()
 }
-function onInput(event) {
-  emit('update:modelValue', event.target.value)
+function onInput(event: Event) {
+  emit('update:modelValue', (event.target as HTMLInputElement).value)
 }
-function search(event) {
+function search(event: any) {
   const query = event.query
   if (query.startsWith('{')) {
     items.value = appState.designer.acTokens.filter(t => t.label.startsWith(query))
@@ -91,7 +92,7 @@ function search(event) {
     items.value = []
   }
 }
-function getPathFromColorScheme(colorScheme) {
+function getPathFromColorScheme(colorScheme: string) {
   const lightPrefix = 'light.'
   const darkPrefix = 'dark.'
   if (colorScheme.startsWith(lightPrefix)) {
@@ -102,11 +103,11 @@ function getPathFromColorScheme(colorScheme) {
   }
   return colorScheme
 }
-function transfer(event) {
+function transfer(event: Event) {
   const tokens = appState.designer.theme.preset!.components[props.componentKey]
   const colorSchemePrefix = 'colorScheme.'
-  if (props.path.startsWith(colorSchemePrefix)) {
-    const tokenPath = getPathFromColorScheme(props.path.slice(colorSchemePrefix.length))
+  if (props.path!.startsWith(colorSchemePrefix)) {
+    const tokenPath = getPathFromColorScheme(props.path!.slice(colorSchemePrefix.length))
     set(tokens, tokenPath, props.modelValue)
     unset(tokens, `colorScheme.light.${tokenPath}`)
     unset(tokens, `colorScheme.dark.${tokenPath}`)
@@ -119,7 +120,7 @@ function transfer(event) {
   removeEmptyProps(tokens)
   event.preventDefault()
 }
-function removeEmptyProps(obj) {
+function removeEmptyProps(obj: any) {
   if (typeof obj !== 'object' || obj === null) {
     return obj
   }
@@ -136,13 +137,13 @@ function removeEmptyProps(obj) {
   }
   return obj
 }
-function set(obj, path, value) {
+function set(obj: any, path: any, value: any) {
   if (Object(obj) !== obj)
     return obj
   const pathArray = Array.isArray(path)
     ? path
     : path.toString().match(/[^.[\]]+/g) || []
-  pathArray.reduce((acc, key, i) => {
+  pathArray.reduce((acc: any, key: any, i: number) => {
     if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
       return acc
     }
@@ -157,7 +158,7 @@ function set(obj, path, value) {
   }, obj)
   return obj
 }
-function unset(obj, path) {
+function unset(obj: any, path: any) {
   if (Object(obj) !== obj)
     return false
   const pathArray = Array.isArray(path)

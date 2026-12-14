@@ -970,6 +970,119 @@ side-effect restore.
       - Behavior: type-level everywhere except the two flagged
         runtime-adjacent items (removeEventListener options,
         null→undefined); both proven neutral above.
+    - Batch 6 (showcase designer cluster): 13 files / 150 errors
+      scoped from run13; all 150 resolved (run15 = 933). Two
+      passes: run14 = 941 left 8 family errors, all surfaced by
+      the batch's own annotations (noUncheckedIndexedAccess +
+      envelope-nesting generics), fixed in pass 2.
+      - Cluster root cause (the inject contract): all 10 consumer
+        components did `const designerService = inject(
+        'designerService')` untyped, cascading the 20 TS18046
+        plus much of the TS2339/TS7053. NEW
+        `composables/useDesignerService.ts` exports the
+        `DesignerService` interface (8 methods: refreshACTokens,
+        saveTheme, downloadTheme, activateTheme, applyTheme,
+        applyFont, resolveColor, resolveColorPlain) +
+        `useDesignerService()` wrapping `inject<DesignerService>(
+        'designerService')!`. The string key is unchanged → zero
+        runtime change. Provider side (AppDesigner) annotates
+        the provide literal `satisfies DesignerService`.
+        `DesignerTheme` + `DesignerThemeSummary` are now
+        exported from useAppState.ts (additive; app-internal).
+      - REGRESSION FIX (flagged): DesignSemantic SEMANTIC_ORDER
+        TS2304 ×4 — the constant was deleted by the Vue-3
+        conversion (720cd9d6d) while the sort comparator still
+        referenced it: a runtime ReferenceError on every themed-
+        token sort. Restored verbatim from git history (9
+        entries: primary, surface, focusRing, formField, list,
+        navigation, overlay, content, mask).
+      - $fetch pattern (systemic): the cluster destructures
+        `const { data, error } = await $fetch(...)` from a
+        throwing $fetch. Fixed type-preservingly with envelope
+        generics matching the author's assumed body shape
+        (`{ data: T, error?: { message: string } }`) — zero
+        runtime change. The latent unhandled-rejection behavior
+        of the pattern is recorded as a follow-up, NOT
+        restructured here. EXCEPTION: AppDesigner.downloadTheme
+        → `$fetch<Blob>` + the `if (response.error)` branch
+        deleted: provably dead on a blob response, and its
+        `error.message` read was a ReferenceError landmine
+        (flagged).
+      - DesignDashboard (29): useDesignerService; typed refs
+        (licenseKey/otp `string | null`, currentTheme
+        `DesignerThemeSummary | null`, themeMenu `any`); 7
+        envelope generics; `Intl.DateTimeFormatOptions`
+        annotation fixes the toLocaleString TS2769; scroll
+        listener param typed; `!` at the 3 currentTheme call
+        sites (menu commands run only with the menu open).
+        Template `@click="activate(false)"` → `activate()`
+        (JS-safe; activate() declares no params — the argument
+        was always ignored).
+      - DesignTokenField (20): useDesignerService; `id`
+        `ref(null)` → `ref('')` (TS2322 ×2: string assign +
+        null binding; runtime-identical — the uuid assignment
+        is a synchronous top-level setup statement that always
+        precedes first render); `props.path!` ×2 in transfer
+        (path prop `default: undefined` → `string | undefined`,
+        TS18048 ×2); params annotated (onOptionSelect/search
+        `any` — AutoComplete uses array-form defineEmits, so
+        component-event payloads are untyped; onInput/transfer
+        `event: Event` + `(event.target as HTMLInputElement)
+        .value`; set/unset/removeEmptyProps `any`; reduce
+        callback `(acc: any, key: any, i: number)`;
+        getPathFromColorScheme `(colorScheme: string)`).
+      - DesignCustomTokens (17): useDesignerService; tokens
+        `ref<any[]>`; params + `Record<string, any>`
+        accumulators; objectToDotNotation result typed. Pass-2
+        TS2538 ×4: `parts[i]` → `parts[i]!`
+        (noUncheckedIndexedAccess; loop bounds guarantee
+        defined).
+      - AppDesigner (17): param types across the service
+        methods; saveTheme envelope generic; `usePreset(
+        theme.preset!)` (the type allows null but the save path
+        always carries a preset).
+      - DesignSemantic (15): SEMANTIC_ORDER restored (above);
+        `Record<string, any>` accumulator maps; param
+        annotations.
+      - DesignCreateTheme (14): themeName `ref<string | null>`
+        (null-init pattern, batch-5 DocSectionNav precedent);
+        figmaData `ref<any>`; `presets[basePreset.value as
+        keyof typeof presets]`; 2 envelope generics (pass 2
+        fixed the nesting); FileReader `ProgressEvent<
+        FileReader>` + `e.target!`; param types.
+      - DesignSettings (13): useDesignerService; missingTokens
+        `ref<any[]>` (was evolving `never[]` → TS2339 ×3 on
+        token.value/token.type); status `ref<string | null>`
+        (fixes the 'preview'/'updated' TS2322 ×2); 2 envelope
+        generics — migrate's `data` typed `DesignerThemeSummary`
+        because it feeds activateTheme(data).
+      - DesignComponentSection (9): filter/map callbacks typed
+        `(n: string)`; groups `Record<string, any>`; helper
+        params; template `:name="String(t_name)"` (JS-safe;
+        the v-for source is any-typed tokens so t_name inferred
+        `string | number`).
+      - DesignSemanticSection (7): Records + param annotations;
+        pass-2 `lastPart!` (TS2345 under noUncheckedIndexed-
+        Access; `!` erases to nothing, preserving the
+        pre-existing edge-case behavior).
+      - DesignColors (4): useDesignerService; onColorChange
+        `(event: Event, color: string)` +
+        `(event.target as HTMLInputElement).value`.
+      - DesignEditor (2) / DesignEditorFooter (2) /
+        DesignColorPalette (1): useDesignerService swap +
+        KeyboardEvent param type.
+      - Gates: run15 933 vs run13 1083 (−150 = exactly the
+        fixed set); family regex matches only the 13 intended
+        files; family ALL CLEAR; non-family byte-identical
+        including line/col (no cross-file ripple). eslint: 15
+        files 0E, per-file warning parity with HEAD (AppDesigner
+        2=2, DesignCreateTheme 1=1 pre-existing unused vars;
+        other 13 files 0=0). primevue suite 3F/434P of 437 =
+        baseline (no primevue files touched).
+      - Behavior: type-level everywhere except the flagged
+        runtime items (SEMANTIC_ORDER restoration,
+        downloadTheme dead-branch removal, activate() template
+        arg, String(t_name)) — each described above.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1186,3 +1299,37 @@ side-effect restore.
     `|| undefined`. Both falsy; the consumer prop (DocCopyMarkdown
     `componentName`) is optional `string | undefined`, so
     prop/rendered behavior is identical. Flagged.
+- Phase 2 T2.4 batch 6 (showcase designer cluster — no published-
+  type changes; app-internal items flagged):
+  - DesignSemantic SEMANTIC_ORDER restored (TS2304 ×4): the
+    constant was deleted by the Vue-3 conversion (720cd9d6d)
+    while the sort comparator still referenced it — a runtime
+    ReferenceError on every themed-token sort. Restored verbatim
+    from git history (9 entries). Behavior fix; flagged.
+  - AppDesigner downloadTheme: `$fetch<Blob>` + the dead
+    `if (response.error)` branch removed. On a blob response
+    ofetch throws on non-2xx instead of resolving an error
+    envelope, so the branch was unreachable and its
+    `error.message` read would have been a ReferenceError had
+    it ever run. Dead-code removal; flagged.
+  - DesignDashboard template `@click="activate(false)"` →
+    `activate()`: activate() declares no parameters, so the
+    argument was always ignored. Zero runtime diff; flagged
+    (template edit).
+  - DesignComponentSection template `:name="String(t_name)"`:
+    the v-for source is any-typed, so t_name inferred
+    `string | number`; String() is JS-safe in templates and
+    attribute values stringify identically. Zero runtime diff;
+    flagged (template edit).
+  - DesignTokenField `id` ref init `null` → `''`: the uuid
+    assignment is a synchronous top-level setup statement that
+    always precedes first render, so the rendered id attribute
+    is identical; type-only. Flagged for consistency with the
+    batch-1 items-init precedent.
+  - Follow-up (not changed here): the cluster's
+    `const { data, error } = await $fetch(...)` destructure
+    assumes $fetch resolves to an envelope, but ofetch throws
+    on non-2xx — the `error` branches are latent dead paths and
+    rejections are unhandled. Fixed type-preservingly this
+    batch; restructuring is a behavioral change and stays out
+    of scope.

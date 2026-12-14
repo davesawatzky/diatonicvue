@@ -5,8 +5,9 @@ import Lara from '@primeuix/themes/lara'
 import Material from '@primeuix/themes/material'
 import Nora from '@primeuix/themes/nora'
 import { useToast } from 'primevue/usetoast'
-import { inject, ref } from 'vue'
+import { ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const presets = {
   Aura,
@@ -21,11 +22,11 @@ const designerApiUrl = runtimeConfig.public.designerApiUrl
 const toast = useToast()
 const appState = useAppState()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
-const themeName = ref(null)
+const themeName = ref<string | null>(null)
 const basePreset = ref('Aura')
-const figmaData = ref(null)
+const figmaData = ref<any>(null)
 const presetOptions = ref([
   {
     label: 'Aura',
@@ -55,12 +56,12 @@ async function createThemeFromPreset() {
     })
   }
   else {
-    const newPreset = structuredClone(presets[basePreset.value])
+    const newPreset = structuredClone(presets[basePreset.value as keyof typeof presets])
     if (appState.designer.verified) {
       const {
         data,
         error,
-      } = await $fetch(`${designerApiUrl}/theme/create`, {
+      } = await $fetch<{ data: { t_key: string }, error?: { message: string } }>(`${designerApiUrl}/theme/create`, {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -109,7 +110,7 @@ async function createThemeFromFigma() {
         const {
           data,
           error,
-        } = await $fetch(`${designerApiUrl}/theme/figma`, {
+        } = await $fetch<{ data: { t_key: string, t_preset: any, lostAndFound?: any[] }, error?: { message: string } }>(`${designerApiUrl}/theme/figma`, {
           method: 'POST',
           credentials: 'include',
           headers: {
@@ -164,16 +165,16 @@ async function createThemeFromFigma() {
     }
   }
 }
-function onFileSelect(event) {
+function onFileSelect(event: any) {
   const file = event.files[0]
   if (!file) {
     return
   }
   const reader = new FileReader()
-  reader.onload = (e) => {
-    figmaData.value = e.target.result
+  reader.onload = (e: ProgressEvent<FileReader>) => {
+    figmaData.value = e.target!.result
   }
-  reader.onerror = (e) => {
+  reader.onerror = (e: ProgressEvent<FileReader>) => {
     toast.add({
       severity: 'error',
       summary: 'An error occured',
@@ -183,7 +184,7 @@ function onFileSelect(event) {
   }
   reader.readAsText(file)
 }
-function loadThemeEditor(t_key, preset) {
+function loadThemeEditor(t_key: string, preset: any) {
   appState.designer.theme = {
     name: themeName.value,
     key: t_key,

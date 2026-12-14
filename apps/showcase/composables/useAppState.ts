@@ -14,7 +14,7 @@ interface DesignerThemeConfig {
   font_family: string
 }
 
-interface DesignerTheme {
+export interface DesignerTheme {
   key: string | null
   name: string | null
   preset: ThemePreset | null
@@ -30,7 +30,7 @@ export interface DesignerAcToken {
   isColor: boolean
 }
 
-interface DesignerThemeSummary {
+export interface DesignerThemeSummary {
   t_key: string
   t_name: string
   t_origin: string

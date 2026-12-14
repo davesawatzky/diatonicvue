@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { DesignerTheme, DesignerThemeSummary } from '@/composables/useAppState'
+import type { DesignerService } from '@/composables/useDesignerService'
 import { $dt, usePreset } from '@primeuix/themes'
 import { useToast } from 'primevue/usetoast'
 import { computed, provide, ref } from 'vue'
@@ -20,7 +22,7 @@ provide('designerService', {
   applyFont,
   resolveColor,
   resolveColorPlain,
-})
+} satisfies DesignerService)
 
 const deferredTabs = ref(true)
 
@@ -61,7 +63,7 @@ function onShow() {
 function onHide() {
   deferredTabs.value = true
 }
-async function downloadTheme(theme) {
+async function downloadTheme(theme: { t_key?: string | null, t_name?: string | null }) {
   if (!appState.designer.verified) {
     toast.add({
       severity: 'error',
@@ -72,7 +74,7 @@ async function downloadTheme(theme) {
   }
   else {
     try {
-      const response = await $fetch(`${designerApiUrl}/theme/download/${theme.t_key}`, {
+      const response = await $fetch<Blob>(`${designerApiUrl}/theme/download/${theme.t_key}`, {
         responseType: 'blob',
         credentials: 'include',
         headers: {
@@ -82,24 +84,14 @@ async function downloadTheme(theme) {
           library: 'primevue',
         },
       })
-      if (response.error) {
-        toast.add({
-          severity: 'error',
-          summary: 'An Error Occurred',
-          detail: error.message,
-          life: 3000,
-        })
-      }
-      else {
-        const blobUrl = window.URL.createObjectURL(response)
-        const link = document.createElement('a')
-        link.href = blobUrl
-        link.download = `${theme.t_name}.zip`
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-        window.URL.revokeObjectURL(blobUrl)
-      }
+      const blobUrl = window.URL.createObjectURL(response)
+      const link = document.createElement('a')
+      link.href = blobUrl
+      link.download = `${theme.t_name}.zip`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(blobUrl)
     }
     catch (err) {
       toast.add({
@@ -111,11 +103,11 @@ async function downloadTheme(theme) {
     }
   }
 }
-async function saveTheme(theme) {
+async function saveTheme(theme: DesignerTheme) {
   if (theme.origin === 'web') {
     const {
       error,
-    } = await $fetch(`${designerApiUrl}/theme/update`, {
+    } = await $fetch<{ error?: { message: string } }>(`${designerApiUrl}/theme/update`, {
       method: 'PATCH',
       credentials: 'include',
       headers: {
@@ -137,18 +129,18 @@ async function saveTheme(theme) {
     }
   }
 }
-function applyTheme(theme) {
+function applyTheme(theme: DesignerTheme) {
   if (appState.designer.verified) {
     saveTheme(theme)
     refreshACTokens()
   }
-  usePreset(theme.preset)
+  usePreset(theme.preset!)
   EventBus.emit('theme-palette-change')
 }
-function camelCaseToDotCase(name) {
+function camelCaseToDotCase(name: string) {
   return name.replace(/([a-z])([A-Z])/g, '$1.$2').replace(/([a-z])(\d)/gi, '$1.$2').toLowerCase()
 }
-function generateACTokens(parentPath, obj) {
+function generateACTokens(parentPath: string | null, obj: any) {
   for (const key in obj) {
     if (key === 'dark' || key === 'components' || key === 'directives') {
       continue
@@ -187,7 +179,7 @@ function refreshACTokens() {
 function openDashboard() {
   appState.designer.activeView = 'dashboard'
 }
-function applyFont(fontFamily) {
+function applyFont(fontFamily: string) {
   if (fontFamily !== 'Inter var') {
     loadFont(fontFamily, 400)
     loadFont(fontFamily, 500)
@@ -198,7 +190,7 @@ function applyFont(fontFamily) {
     document.body.style.fontFamily = `"Inter var", sans-serif`
   }
 }
-async function loadFont(fontFamily, weight) {
+async function loadFont(fontFamily: string, weight: number) {
   try {
     const fontFamilyPath = fontFamily.toLowerCase().replace(/\s+/g, '-')
     const fontUrl = `https://fonts.bunny.net/${fontFamilyPath}/files/${fontFamilyPath}-latin-${weight}-normal.woff2`
@@ -220,7 +212,7 @@ function toggleDarkMode() {
     dark: !appState.darkTheme,
   })
 }
-function activateTheme(data) {
+function activateTheme(data: DesignerThemeSummary) {
   appState.designer.theme = {
     key: data.t_key,
     name: data.t_name,
@@ -237,7 +229,7 @@ function activateTheme(data) {
   document.documentElement.style.fontSize = appState.designer.theme.config!.font_size
   refreshACTokens()
 }
-function resolveColor(token) {
+function resolveColor(token: string | undefined): string | undefined {
   if (token && token.startsWith('{') && token.endsWith('}')) {
     const cssVariable = $dt(token).variable.slice(4, -1)
     const color = getComputedStyle(document.documentElement).getPropertyValue(cssVariable)
@@ -247,7 +239,7 @@ function resolveColor(token) {
     return removeAlphaTransparency(token)
   }
 }
-function resolveColorPlain(color) {
+function resolveColorPlain(color: string | undefined): string | undefined {
   if (color && color.startsWith('{') && color.endsWith('}')) {
     return $dt(color).variable
   }
@@ -255,7 +247,7 @@ function resolveColorPlain(color) {
     return color
   }
 }
-function removeAlphaTransparency(color) {
+function removeAlphaTransparency(color: string | undefined): string | undefined {
   if (color && /^#[0-9a-f]{8}$/i.test(color)) {
     return color.slice(0, 7)
   }

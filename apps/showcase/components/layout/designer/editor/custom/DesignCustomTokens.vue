@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { usePreset } from '@primeuix/themes'
 import { useToast } from 'primevue/usetoast'
-import { inject, ref } from 'vue'
+import { ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const appState = useAppState()
 const toast = useToast()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
-const tokens = ref([])
+const tokens = ref<any[]>([])
 
 function addToken() {
   tokens.value = [
@@ -17,7 +18,7 @@ function addToken() {
     ...[{}],
   ]
 }
-function removeToken(index) {
+function removeToken(index: number) {
   tokens.value.splice(index, 1)
 }
 function save() {
@@ -42,18 +43,18 @@ function save() {
     life: 3000,
   })
 }
-function transformTokenName(token, value) {
+function transformTokenName(token: string, value: any) {
   const parts = token.split('.')
-  const result = {}
+  const result: Record<string, any> = {}
   let current = result
   for (let i = 0; i < parts.length - 1; i++) {
-    current[parts[i]] = current[parts[i]] || {}
-    current = current[parts[i]]
+    current[parts[i]!] = current[parts[i]!] || {}
+    current = current[parts[i]!]
   }
-  current[parts[parts.length - 1]] = value
+  current[parts[parts.length - 1]!] = value
   return result
 }
-function mergeObjects(target, source) {
+function mergeObjects(target: Record<string, any>, source: Record<string, any>) {
   for (const key in source) {
     if (Object.hasOwn(source, key)) {
       if (typeof source[key] === 'object' && source[key] !== null && !Array.isArray(source[key])) {
@@ -67,7 +68,7 @@ function mergeObjects(target, source) {
   }
   return target
 }
-function objectToDotNotation(obj, prefix = '', result = []) {
+function objectToDotNotation(obj: any, prefix = '', result: { name: string, value: any }[] = []) {
   for (const key in obj) {
     if (Object.hasOwn(obj, key)) {
       const path = prefix

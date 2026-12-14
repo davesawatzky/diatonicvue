@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useToast } from 'primevue/usetoast'
-import { inject } from 'vue'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const appState = useAppState()
 const toast = useToast()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
 function download() {
   designerService.downloadTheme({

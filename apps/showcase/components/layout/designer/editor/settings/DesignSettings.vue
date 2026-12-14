@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { DesignerThemeSummary } from '@/composables/useAppState'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
-import { computed, inject, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const runtimeConfig = useRuntimeConfig()
 const designerApiUrl = runtimeConfig.public.designerApiUrl
@@ -11,10 +13,10 @@ const appState = useAppState()
 const toast = useToast()
 const confirm = useConfirm()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
-const missingTokens = ref([])
-const status = ref(null)
+const missingTokens = ref<any[]>([])
+const status = ref<string | null>(null)
 const fontSizes = ref(['12px', '13px', '14px', '15px', '16px'])
 const fonts = ref([
   'DM Sans',
@@ -63,7 +65,7 @@ async function preview() {
   const {
     data,
     error,
-  } = await $fetch(`${designerApiUrl}/theme/migrate/preview/${appState.designer.theme.key}`, {
+  } = await $fetch<{ data: any, error?: { message: string } }>(`${designerApiUrl}/theme/migrate/preview/${appState.designer.theme.key}`, {
     method: 'PATCH',
     credentials: 'include',
     headers: {
@@ -104,7 +106,7 @@ async function migrate() {
   const {
     data,
     error,
-  } = await $fetch(`${designerApiUrl}/theme/migrate/execute/${appState.designer.theme.key}`, {
+  } = await $fetch<{ data: DesignerThemeSummary, error?: { message: string } }>(`${designerApiUrl}/theme/migrate/execute/${appState.designer.theme.key}`, {
     method: 'PATCH',
     credentials: 'include',
     headers: {

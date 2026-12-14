@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { DesignerThemeSummary } from '@/composables/useAppState'
 import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 import { useConfirm } from 'primevue/useconfirm'
 import { useToast } from 'primevue/usetoast'
-import { computed, inject, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 const runtimeConfig = useRuntimeConfig()
 const designerApiUrl = runtimeConfig.public.designerApiUrl
@@ -13,12 +15,12 @@ const confirm = useConfirm()
 const appState = useAppState()
 const toast = useToast()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
-const licenseKey = ref(null)
-const otp = ref(null)
+const licenseKey = ref<string | null>(null)
+const otp = ref<string | null>(null)
 const loading = ref(false)
-const currentTheme = ref(null)
+const currentTheme = ref<DesignerThemeSummary | null>(null)
 const themeOptions = ref([
   {
     label: 'Delete',
@@ -36,7 +38,7 @@ const themeOptions = ref([
           severity: 'secondary',
         },
         accept: () => {
-          deleteTheme(currentTheme.value)
+          deleteTheme(currentTheme.value!)
         },
       })
     },
@@ -45,18 +47,18 @@ const themeOptions = ref([
     label: 'Duplicate',
     icon: 'pi pi-copy',
     command: () => {
-      duplicateTheme(currentTheme.value)
+      duplicateTheme(currentTheme.value!)
     },
   },
   {
     label: 'Download',
     icon: 'pi pi-download',
     command: () => {
-      designerService.downloadTheme(currentTheme.value)
+      designerService.downloadTheme(currentTheme.value!)
     },
   },
 ])
-const themeMenu = ref(null)
+const themeMenu = ref<any>(null)
 
 const themeLimitReached = computed(() => {
   return appState.designer.themeLimit
@@ -72,13 +74,13 @@ const coverImage = computed(() => {
   return appState.darkTheme ? 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/editor-intro-dark.png' : 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/editor-intro.png'
 })
 
-let scrollListener = null
+let scrollListener: (() => void) | null = null
 
 async function activate() {
   const {
     data,
     error,
-  } = await $fetch(`${designerApiUrl}/license/signin/${licenseKey.value}`, {
+  } = await $fetch<{ data: { valid: boolean, csrfToken: string, themeLimit: number }, error?: { message: string } }>(`${designerApiUrl}/license/signin/${licenseKey.value}`, {
     credentials: 'include',
     query: {
       passkey: otp.value,
@@ -119,7 +121,7 @@ async function activate() {
 async function signOut() {
   const {
     data,
-  } = await $fetch(`${designerApiUrl}/license/signout/`, {
+  } = await $fetch<{ data: { signout: boolean } }>(`${designerApiUrl}/license/signout/`, {
     credentials: 'include',
   })
   if (data.signout) {
@@ -155,7 +157,7 @@ async function loadThemes() {
   const {
     data,
     error,
-  } = await $fetch(`${designerApiUrl}/theme/list/`, {
+  } = await $fetch<{ data: DesignerThemeSummary[], error?: { message: string } }>(`${designerApiUrl}/theme/list/`, {
     credentials: 'include',
     headers: {
       'X-CSRF-Token': appState.designer.csrfToken!,
@@ -174,11 +176,11 @@ async function loadThemes() {
   }
   loading.value = false
 }
-async function loadTheme(theme) {
+async function loadTheme(theme: DesignerThemeSummary) {
   const {
     data,
     error,
-  } = await $fetch(`${designerApiUrl}/theme/load/${theme.t_key}`, {
+  } = await $fetch<{ data: DesignerThemeSummary, error?: { message: string } }>(`${designerApiUrl}/theme/load/${theme.t_key}`, {
     credentials: 'include',
     headers: {
       'X-CSRF-Token': appState.designer.csrfToken!,
@@ -198,11 +200,11 @@ async function loadTheme(theme) {
     appState.designer.activeView = 'editor'
   }
 }
-async function renameTheme(theme) {
+async function renameTheme(theme: DesignerThemeSummary) {
   if (theme.t_name && theme.t_name.trim().length && theme.t_origin === 'web') {
     const {
       error,
-    } = await $fetch(`${designerApiUrl}/theme/rename/${theme.t_key}`, {
+    } = await $fetch<{ error?: { message: string } }>(`${designerApiUrl}/theme/rename/${theme.t_key}`, {
       method: 'PATCH',
       credentials: 'include',
       headers: {
@@ -222,17 +224,17 @@ async function renameTheme(theme) {
     }
   }
 }
-function onThemeNameEnterKey(event) {
-  event.target.blur()
+function onThemeNameEnterKey(event: Event) {
+  (event.target as HTMLElement).blur()
 }
-function onThemeNameEscape(event) {
-  event.target.blur()
+function onThemeNameEscape(event: Event) {
+  (event.target as HTMLElement).blur()
   event.stopPropagation()
 }
-async function deleteTheme(theme) {
+async function deleteTheme(theme: DesignerThemeSummary) {
   const {
     error,
-  } = await $fetch(`${designerApiUrl}/theme/delete/${theme.t_key}`, {
+  } = await $fetch<{ error?: { message: string } }>(`${designerApiUrl}/theme/delete/${theme.t_key}`, {
     method: 'DELETE',
     credentials: 'include',
     headers: {
@@ -251,10 +253,10 @@ async function deleteTheme(theme) {
     loadThemes()
   }
 }
-async function duplicateTheme(theme) {
+async function duplicateTheme(theme: DesignerThemeSummary) {
   const {
     error,
-  } = await $fetch(`${designerApiUrl}/theme/duplicate/${theme.t_key}`, {
+  } = await $fetch<{ error?: { message: string } }>(`${designerApiUrl}/theme/duplicate/${theme.t_key}`, {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -273,9 +275,9 @@ async function duplicateTheme(theme) {
     loadThemes()
   }
 }
-function formatTimestamp(timestamp) {
+function formatTimestamp(timestamp: string | number) {
   const date = new Date(timestamp)
-  const options = {
+  const options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -285,7 +287,7 @@ function formatTimestamp(timestamp) {
   }
   return date.toLocaleString('en-US', options)
 }
-function toggleMenuOptions(event, theme) {
+function toggleMenuOptions(event: Event, theme: DesignerThemeSummary) {
   currentTheme.value = theme
   themeMenu.value.toggle(event)
 }
@@ -309,7 +311,7 @@ function unbindScrollListener() {
     scrollListener = null
   }
 }
-function abbrThemeName(theme) {
+function abbrThemeName(theme: DesignerThemeSummary) {
   return theme.t_name
     ? theme.t_name.substring(0, 2)
     : 'UT'
@@ -344,7 +346,7 @@ onBeforeUnmount(() => {
   <form v-if="!$appState.designer.verified" class="flex gap-4" @submit.prevent>
     <input v-model="licenseKey" type="password" autocomplete="off" class="px-3 py-2 rounded-md border border-surface-300 dark:border-surface-700 flex-1" placeholder="License Key">
     <input v-model="otp" autocomplete="off" class="px-3 py-2 rounded-md border border-surface-300 dark:border-surface-700" placeholder="Pass Key">
-    <button type="button" class="btn-design" @click="activate(false)">
+    <button type="button" class="btn-design" @click="activate()">
       Activate
     </button>
   </form>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inject } from 'vue'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 defineProps({
   value: {
@@ -8,7 +8,7 @@ defineProps({
   },
 })
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 </script>
 
 <template>

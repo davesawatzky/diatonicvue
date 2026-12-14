@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, inject, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAppState } from '@/composables/useAppState'
+import { useDesignerService } from '@/composables/useDesignerService'
 
 defineProps({
   deferred: {
@@ -13,7 +14,7 @@ const router = useRouter()
 const appState = useAppState()
 const route = useRoute()
 
-const designerService = inject('designerService')
+const designerService = useDesignerService()
 
 const isComponentRoute = computed(() => {
   return appState.designer.theme.preset?.components[route.name as string] != null
@@ -25,7 +26,7 @@ watch(() => router.currentRoute.value, () => {
   }
 })
 
-function onKeyDown(event) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter') {
     designerService.applyTheme(appState.designer.theme)
     event.preventDefault()

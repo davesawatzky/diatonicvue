@@ -17,14 +17,14 @@ const appState = useAppState()
 
 const sectionName = computed(() => {
   const names = props.path.split('.')
-  return names.filter(n => n !== 'colorScheme' && n !== 'light' && n !== 'dark').map(n => capitalize(camelCaseToSpaces(n))).join(' ')
+  return names.filter((n: string) => n !== 'colorScheme' && n !== 'light' && n !== 'dark').map((n: string) => capitalize(camelCaseToSpaces(n))).join(' ')
 })
-const tokens = computed(() => {
+const tokens = computed<Record<string, any>>(() => {
   const source = appState.designer.theme.preset!.components[props.componentKey]
   return getObjectProperty(source, props.path)
 })
 const nestedTokens = computed(() => {
-  const groups = {}
+  const groups: Record<string, any> = {}
   const obj = tokens.value
   for (const key in obj) {
     if (Object.hasOwn(obj, key)) {
@@ -40,13 +40,13 @@ const hasNestedTokens = computed(() => {
   return Object.keys(nestedTokens.value).length > 0
 })
 
-function camelCaseToSpaces(val) {
+function camelCaseToSpaces(val: string) {
   return val.replace(/([a-z])([A-Z])/g, '$1 $2')
 }
-function isObject(val) {
+function isObject(val: any) {
   return val !== null && typeof val === 'object'
 }
-function getObjectProperty(obj, path) {
+function getObjectProperty(obj: any, path: string) {
   const keys = path.split('.')
   let current = obj
   for (const key of keys) {
@@ -59,7 +59,7 @@ function getObjectProperty(obj, path) {
   }
   return current
 }
-function capitalize(str) {
+function capitalize(str: any) {
   if (typeof str !== 'string' || str.length === 0) {
     return str
   }
