@@ -185,9 +185,9 @@ const toggle = (event) => {
 <\/script>
 `,
 })
-const op = ref(null)
+const op = ref<any>(null)
 
-function toggle(event) {
+function toggle(event: any) {
   op.value.toggle(event)
 }
 </script>

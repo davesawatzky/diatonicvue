@@ -28,9 +28,9 @@ const docs = ref([
     key: 'Popover',
   },
 ])
-const op = ref(null)
+const op = ref<any>(null)
 
-function toggle(event) {
+function toggle(event: any) {
   op.value.show(event)
 }
 </script>

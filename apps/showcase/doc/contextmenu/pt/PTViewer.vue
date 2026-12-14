@@ -18,6 +18,11 @@ const docs = ref([
     key: 'ContextMenu',
   },
 ])
+const menu = ref<any>(null)
+
+function onImageRightClick(event: any) {
+  menu.value.show(event)
+}
 </script>
 
 <template>

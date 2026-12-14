@@ -1353,6 +1353,41 @@ side-effect restore.
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: type-level except the preserved setTimeout
         options quirk above (unchanged from the shipped form).
+    - Batch 13 (showcase popover + contextmenu docs): 9
+      files / 44 errors scoped from run21; all resolved
+      (run22 = 273). Uniform root causes: overlay refs
+      initialized as `ref(null)` (TS18047 on every .value
+      .show/.toggle/.hide read) and untyped handler params.
+      - Overlay/data refs → `ref<any>(null)` (op, menu,
+        products, selectedProduct, selectedUser,
+        selectedMember, routemenu).
+      - Handler params annotated (toggle/onRightClick/
+        onImageRightClick/selectMember/displayProduct/
+        getSeverity/getBadge).
+      - getSeverity/getBadge `return null` → `return
+        undefined` (Tag severity prop is the hinted string
+        union | undefined; TagStyle strict equality and cn
+        falsy-skipping make null ≡ undefined — batch-6
+        family shape).
+      - contextmenu/pt/PTViewer: template wired
+        @contextmenu="onImageRightClick" + <ContextMenu
+        ref="menu" append-to="#logo"> but neither the
+        handler nor the menu ref ever existed (git history:
+        never defined — dead wiring since the file was
+        created). Added the BasicDoc-pattern handler + ref
+        so the PT demo actually shows its menu.
+        Behavior-affecting (demo previously did nothing on
+        right-click); flagged. Also resolves the file's
+        pre-existing vue/no-unused-refs warning.
+      - Gates: run22 273 vs run21 317 (−44 = exactly the
+        family; remainder 0; non-family byte-identical —
+        273 lines). eslint 0E with per-file HEAD parity
+        except contextmenu/pt/PTViewer where the fix
+        resolves the pre-existing warning (positive
+        deviation). primevue suite 3F/434P of 437 =
+        baseline.
+      - Behavior: type-level except the contextmenu PTViewer
+        wiring fix above (flagged).
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1697,3 +1732,15 @@ side-effect restore.
     IntersectionObserver constructor would change the visible
     animation trigger timing, so the quirk is preserved and
     documented here in case a behavior fix is ever wanted.
+- Phase 2 T2.4 batch 13 (popover + contextmenu docs — no
+  published-type changes; one behavior fix flagged):
+  - contextmenu/pt/PTViewer: the template wired
+    @contextmenu="onImageRightClick" and a <ContextMenu
+    ref="menu" append-to="#logo">, but neither the handler nor
+    the menu ref was ever defined (git history confirms they
+    never existed), so right-clicking the logo did nothing.
+    Added the BasicDoc-pattern `menu` ref + onImageRightClick
+    so the demo behaves as its markup intends. This also
+    resolves the file's pre-existing vue/no-unused-refs lint
+    warning (the only lint deviation from HEAD parity in the
+    batch).

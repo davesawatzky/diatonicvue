@@ -66,9 +66,9 @@ const onImageRightClick = (event) => {
 <\/script>
 `,
 })
-const menu = ref(null)
+const menu = ref<any>(null)
 
-function onImageRightClick(event) {
+function onImageRightClick(event: any) {
   menu.value.show(event)
 }
 </script>

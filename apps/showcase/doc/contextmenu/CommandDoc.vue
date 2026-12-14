@@ -4,7 +4,7 @@ import { ref } from 'vue'
 
 const toast = useToast()
 
-const selectedUser = ref(null)
+const selectedUser = ref<any>(null)
 const users = ref([
   {
     id: 0,
@@ -260,18 +260,18 @@ const getBadge = (user) => {
 <\/script>
 `,
 })
-const menu = ref(null)
+const menu = ref<any>(null)
 
-function onRightClick(event, user) {
+function onRightClick(event: any, user: any) {
   selectedUser.value = user
   menu.value.show(event)
 }
-function getBadge(user) {
+function getBadge(user: any) {
   if (user.role === 'Member')
     return 'info'
   else if (user.role === 'Guest')
     return 'warn'
-  else return null
+  else return undefined
 }
 </script>
 

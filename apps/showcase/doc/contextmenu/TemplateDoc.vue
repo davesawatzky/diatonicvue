@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const selectedId = ref(null)
 const items = ref([
   {
@@ -248,9 +248,9 @@ const onRightClick = (event, id) => {
 <\/script>
 `,
 })
-const menu = ref(null)
+const menu = ref<any>(null)
 
-function onRightClick(event, id) {
+function onRightClick(event: any, id: any) {
   selectedId.value = id
   menu.value.show(event)
 }

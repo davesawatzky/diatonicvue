@@ -2,8 +2,8 @@
 import { nextTick, onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
-const selectedProduct = ref(null)
+const products = ref<any>(null)
+const selectedProduct = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" :rows="5" paginator tableStyle="min-width: 50rem">
@@ -274,9 +274,9 @@ const getSeverity = (product) => {
 ...
         `,
 })
-const op = ref(null)
+const op = ref<any>(null)
 
-function displayProduct(event, product) {
+function displayProduct(event: any, product: any) {
   op.value.hide()
   if (selectedProduct.value?.id === product.id) {
     selectedProduct.value = null
@@ -291,7 +291,7 @@ function displayProduct(event, product) {
 function hidePopover() {
   op.value.hide()
 }
-function getSeverity(product) {
+function getSeverity(product: any) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -300,7 +300,7 @@ function getSeverity(product) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
 

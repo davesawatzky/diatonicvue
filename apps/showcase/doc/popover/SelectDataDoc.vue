@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const selectedMember = ref(null)
+const selectedMember = ref<any>(null)
 const members = ref([
   {
     name: 'Amy Elsner',
@@ -137,12 +137,12 @@ const selectMember = (member) => {
 <\/script>
 `,
 })
-const op = ref(null)
+const op = ref<any>(null)
 
-function toggle(event) {
+function toggle(event: any) {
   op.value.toggle(event)
 }
-function selectMember(member) {
+function selectMember(member: any) {
   selectedMember.value = member
   op.value.hide()
 }

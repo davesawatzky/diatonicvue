@@ -176,9 +176,9 @@ const onRightClick = (event) => {
 <\/script>
 `,
 })
-const routemenu = ref(null)
+const routemenu = ref<any>(null)
 
-function onRightClick(event) {
+function onRightClick(event: any) {
   routemenu.value.show(event)
 }
 </script>
