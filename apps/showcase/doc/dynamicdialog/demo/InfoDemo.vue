@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject, onMounted, ref } from 'vue'
 
-const dialogRef = inject('dialogRef')
+const dialogRef = inject<any>('dialogRef')
 
 const totalProducts = ref(0)
 

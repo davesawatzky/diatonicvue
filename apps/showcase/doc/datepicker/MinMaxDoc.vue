@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 
 const date = ref(null)
-const minDate = ref(null)
-const maxDate = ref(null)
+const minDate = ref<any>(null)
+const maxDate = ref<any>(null)
 const code = ref({
   basic: `
 <DatePicker v-model="date" :minDate="minDate" :maxDate="maxDate" :manualInput="false" />

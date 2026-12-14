@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-const items = ref(null)
+const items = ref<any>(null)
 const docs = ref([
   {
     data: getPTOptions('VirtualScroller'),

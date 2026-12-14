@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 
-const lazyItems = ref(null)
+const lazyItems = ref<any>(null)
 const lazyLoading = ref(false)
-const loadLazyTimeout = ref(null)
+const loadLazyTimeout = ref<any>(null)
 const code = ref({
   basic: `
 <VirtualScroller :items="lazyItems" :itemSize="50" showLoader :delay="250" :loading="lazyLoading" lazy @lazy-load="onLazyLoad" class="border border-surface-200 dark:border-surface-700 rounded" style="width: 200px; height: 200px">
@@ -103,7 +103,7 @@ const onLazyLoad = (event) => {
 `,
 })
 
-function onLazyLoad(event) {
+function onLazyLoad(event: any) {
   lazyLoading.value = true
   if (loadLazyTimeout.value) {
     clearTimeout(loadLazyTimeout.value)

@@ -1499,6 +1499,31 @@ side-effect restore.
         drift. primevue suite 3F/434P of 437 = baseline.
       - Behavior: type-level; the String(item.label) alt
         edits are behavior-identical for the shipped data.
+    - Batch 18 (showcase datepicker + dynamicdialog +
+      virtualscroller docs): 12 files / 28 errors scoped from
+      run27; all resolved (run28 = 90).
+      - datepicker MinMaxDoc: minDate/maxDate `ref(null)` →
+        `ref<any>(null)` — the single change clears all 8
+        (TS2322 null→Date|undefined, Date→null, and the four
+        possibly-null setMonth/setFullYear reads).
+      - dynamicdialog: the three demo components'
+        `inject('dialogRef')` infers unknown →
+        `inject<any>('dialogRef')` (runtime identical; the
+        dialog service provides a ref). FooterDemo
+        closeDialog(e), ProductListDemo selectProduct(data) +
+        products ref; ExampleDoc `options.data` →
+        `options?.data` (onClose options is contextually
+        typed with undefined).
+      - virtualscroller: items refs (6 files) + LazyDoc
+        lazyItems/loadLazyTimeout → `ref<any>(null)`;
+        onLazyLoad(event) param (lazyItems spread +
+        setTimeout assignment).
+      - Gates: run28 90 vs run27 118 (−28 = exactly the
+        family; remainder 0; non-family byte-identical —
+        90 lines). eslint 0E/16W with per-file HEAD parity;
+        no fix drift (diff = exactly the 18 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

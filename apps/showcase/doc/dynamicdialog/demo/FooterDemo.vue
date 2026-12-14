@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { inject } from 'vue'
 
-const dialogRef = inject('dialogRef')
+const dialogRef = inject<any>('dialogRef')
 
-function closeDialog(e) {
+function closeDialog(e: any) {
   dialogRef.value.close(e)
 }
 </script>

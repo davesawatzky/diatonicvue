@@ -6,11 +6,11 @@ import InfoDemo from './InfoDemo.vue'
 
 const dialog = useDialog()
 
-const dialogRef = inject('dialogRef')
+const dialogRef = inject<any>('dialogRef')
 
-const products = ref(null)
+const products = ref<any>(null)
 
-function selectProduct(data) {
+function selectProduct(data: any) {
   dialogRef.value.close(data)
 }
 function showInfo() {

@@ -369,7 +369,7 @@ function showProducts() {
       footer: markRaw(FooterDemo),
     },
     onClose: (options) => {
-      const data = options.data
+      const data = options?.data
       if (data) {
         const buttonType = data.buttonType
         const summary_and_detail = buttonType
