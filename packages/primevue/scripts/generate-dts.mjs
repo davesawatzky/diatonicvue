@@ -1,0 +1,270 @@
+#!/usr/bin/env node
+/**
+ * Generates the public declaration surface (.d.ts) for primevue components
+ * from their sibling types modules (`src/<dir>/<Component>.ts`).
+ *
+ * The types module is the source of truth for the public API shapes
+ * (<Component>Props / <Component>Slots / <Component>Emits / PT family /
+ * data-shape types). This script emits declarations for it and assembles the
+ * component wrapper (module JSDoc, `DefineComponent` default export,
+ * `GlobalComponents` augmentation), then normalizes formatting with eslint.
+ *
+ * Usage:
+ *   node ./scripts/generate-dts.mjs            # all types modules found
+ *   node ./scripts/generate-dts.mjs badge      # specific component dirs
+ *
+ * The output is checked in; CI drift-checks by regenerating and diffing
+ * (wired in Phase 3 of tasks/plan-dts-retirement.md).
+ */
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import ts from 'typescript'
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+const pkgRoot = path.resolve(scriptDir, '..')
+const repoRoot = path.resolve(pkgRoot, '../..')
+const srcDir = path.join(pkgRoot, 'src')
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+/** Collects the pure-TS types modules (siblings of component SFCs). */
+function findTypesModules() {
+  const found = []
+  for (const dir of fs.readdirSync(srcDir)) {
+    const dirPath = path.join(srcDir, dir)
+    if (!fs.statSync(dirPath).isDirectory())
+      continue
+    for (const file of fs.readdirSync(dirPath)) {
+      if (file.endsWith('.ts') && !file.endsWith('.d.ts')) {
+        found.push({
+          dir,
+          name: file.replace(/\.ts$/, ''),
+          file: path.join(dirPath, file),
+        })
+      }
+    }
+  }
+  return found.sort((a, b) => a.dir.localeCompare(b.dir))
+}
+
+/**
+ * The wrapper references `DefineComponent`; make sure the '@primevue/core'
+ * type import carries it (merged + sorted, matching the hand-written shape).
+ */
+function ensureDefineComponentImport(content) {
+  const re = /import type \{([^}]*)\} from '@primevue\/core'/
+  const match = content.match(re)
+  if (match) {
+    const specs = match[1]
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+    if (!specs.includes('DefineComponent')) {
+      specs.push('DefineComponent')
+      specs.sort((a, b) => a.localeCompare(b))
+      return content.replace(re, `import type { ${specs.join(', ')} } from '@primevue/core'`)
+    }
+    return content
+  }
+  // No core import at all: insert one after the last existing import.
+  const imports = [
+    ...content.matchAll(/^import .*$/gm),
+  ]
+  const anchor = imports.at(-1)
+  if (!anchor) {
+    throw new Error('Cannot place DefineComponent import: no import statements found')
+  }
+  const at = anchor.index + anchor[0].length
+  return `${content.slice(0, at)}\nimport type { DefineComponent } from '@primevue/core'\n${content.slice(at)}`
+}
+
+/**
+ * Parses the preserved header JSDoc of the emitted declarations for the
+ * wrapper's description and live-demo URL.
+ */
+function parseHeaderInfo(name, content) {
+  const headerMatch = content.match(/^\/\*\*\n([\s\S]*?)\n ?\*\/\n/)
+  if (!headerMatch) {
+    throw new Error(`${name}: emitted declarations have no header JSDoc (expected @module block)`)
+  }
+  const header = headerMatch[1]
+  const lines = header
+    .split('\n')
+    .map(l => l.replace(/^\s*\*\s?/, ''))
+  const description = lines.find(
+    l => l.trim() && !l.trim().startsWith('@') && !l.trim().startsWith('['),
+  )?.trim()
+  const urlMatch = header.match(/\[Live Demo\]\((https?:\/\/[^)\s]+)\)/)
+  if (!description || !urlMatch) {
+    throw new Error(
+      `${name}: could not extract description/live-demo URL from header JSDoc`,
+    )
+  }
+  const url = urlMatch[1]
+  return {
+    description,
+    url: url.endsWith('/')
+      ? url
+      : `${url}/`,
+  }
+}
+
+/**
+ * Assembles the component wrapper: module JSDoc, `DefineComponent` default
+ * export, and the `GlobalComponents` augmentation. The optional
+ * `<Component>Methods` generic is appended when the types module exports it.
+ */
+function buildWrapper(name, content) {
+  for (const kind of ['Props', 'Slots', 'Emits']) {
+    const re = new RegExp(`export (?:declare )?(?:interface|type) ${name}${kind}\\b`)
+    if (!re.test(content)) {
+      throw new Error(`${name}: types module does not export ${name}${kind}`)
+    }
+  }
+  const hasMethods = new RegExp(`export (?:declare )?(?:interface|type) ${name}Methods\\b`).test(
+    content,
+  )
+  const { description, url } = parseHeaderInfo(name, content)
+  const typeArgs = [
+    `${name}Props`,
+    `${name}Slots`,
+    `${name}Emits`,
+    ...(hasMethods
+      ? [`${name}Methods`]
+      : []),
+  ].join(', ')
+
+  return `
+/**
+ * **PrimeVue - ${name}**
+ *
+ * _${description}_
+ *
+ * [Live Demo](${url})
+ * --- ---
+ * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
+ *
+ * @group Component
+ *
+ */
+declare const ${name}: DefineComponent<${typeArgs}>
+
+declare module 'vue' {
+  export interface GlobalComponents {
+    ${name}: DefineComponent<${typeArgs}>
+  }
+}
+
+export default ${name}
+`
+}
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
+const args = process.argv.slice(2).filter(a => !a.startsWith('-'))
+const all = findTypesModules()
+const modules = args.length
+  ? all.filter(m => args.includes(m.dir))
+  : all
+
+if (!modules.length) {
+  console.error(
+    `No types modules found${args.length
+      ? ` for: ${args.join(', ')}`
+      : ''}`,
+  )
+  process.exit(1)
+}
+
+// Emit declarations for the types modules (one program, one emit).
+const configPath = path.join(pkgRoot, 'tsconfig.json')
+const configFile = ts.readConfigFile(configPath, ts.sys.readFile)
+if (configFile.error) {
+  console.error(ts.flattenDiagnosticMessageText(configFile.error.messageText, '\n'))
+  process.exit(1)
+}
+const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, pkgRoot)
+
+const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'primevue-dts-'))
+try {
+  const options = {
+    ...parsed.options,
+    noEmit: false,
+    declaration: true,
+    emitDeclarationOnly: true,
+    incremental: false,
+    rootDir: srcDir,
+    outDir: tmpOut,
+  }
+  const program = ts.createProgram({
+    rootNames: modules.map(m => m.file),
+    options,
+  })
+
+  const moduleNames = new Set(modules.map(m => m.file))
+  const ownDiagnostics = ts
+    .getPreEmitDiagnostics(program)
+    .filter(d => d.file && moduleNames.has(d.file.fileName))
+  if (ownDiagnostics.length) {
+    console.error(
+      ts.formatDiagnosticsWithColorAndContext(ownDiagnostics, {
+        getCanonicalFileName: f => f,
+        getCurrentDirectory: () => pkgRoot,
+        getNewLine: () => '\n',
+      }),
+    )
+    console.error('Refusing to generate: type errors in types modules.')
+    process.exit(1)
+  }
+
+  const emitResult = program.emit()
+  if (emitResult.diagnostics.length) {
+    console.error(
+      ts.formatDiagnosticsWithColorAndContext(emitResult.diagnostics, {
+        getCanonicalFileName: f => f,
+        getCurrentDirectory: () => pkgRoot,
+        getNewLine: () => '\n',
+      }),
+    )
+    process.exit(1)
+  }
+
+  // Assemble each component's declaration file.
+  const generated = []
+  for (const m of modules) {
+    const emittedPath = path.join(tmpOut, m.dir, `${m.name}.d.ts`)
+    if (!fs.existsSync(emittedPath)) {
+      console.error(`Expected emit not found: ${emittedPath}`)
+      process.exit(1)
+    }
+    let content = fs.readFileSync(emittedPath, 'utf8')
+    content = ensureDefineComponentImport(content)
+    content = `${content.trimEnd()}\n${buildWrapper(m.name, content)}`
+    const target = path.join(srcDir, m.dir, `${m.name}.d.ts`)
+    fs.writeFileSync(target, content)
+    generated.push(target)
+    console.log(`generated ${path.relative(repoRoot, target)}`)
+  }
+
+  // Normalize to house style (deterministic; part of the generator contract).
+  execFileSync(
+    process.execPath,
+    [
+      path.join(repoRoot, 'node_modules', 'eslint', 'bin', 'eslint.js'),
+      '--fix',
+      ...generated,
+    ],
+    { cwd: repoRoot, stdio: 'inherit' },
+  )
+  console.log(`\n${generated.length} declaration file(s) generated.`)
+}
+finally {
+  fs.rmSync(tmpOut, { recursive: true, force: true })
+}

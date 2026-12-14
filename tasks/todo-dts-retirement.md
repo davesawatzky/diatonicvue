@@ -14,33 +14,97 @@ below; counts are re-measured, never quoted from memory.
 
 ## Phase 0: generator spike — Badge end-to-end
 
-- [ ] T0.1 apidoc baseline: `pnpm build:apidoc` on master — record exit +
-      `apps/showcase/doc/common/apidoc/index.json` state (tracked; parity
-      harness for all later batches).
-- [ ] T0.2 generator probe: a types module + type-based macros importing it.
-      Record: `./Badge` resolution order when `<Component>.ts` sits beside
-      `<Component>.vue` (or adopt collision-free `types.ts` — primevue has
-      zero `.ts` in src today, no precedent); vue 3.5.47 imported-type macro
-      support; `tsc --emitDeclarationOnly` output for the types module
-      (filename/shape, JSDoc preservation, `EmitFn`/`PassThrough`/
-      `HintedString`/`DesignToken` handling); an **exported data-shape
-      interface** (MenuItem-style) end-to-end → generator architecture
-      decision: (a) tsc emit + AST-assembled wrapper, or (b) vue-tsc SFC
-      emit + template merge. Also decide the style-module pattern
-      (`.js`→`.ts` vs generated pair).
-- [ ] T0.3 types into the types module: Props/Slots/EmitsOptions + PT family
-      out of `Badge.d.ts` into the sibling module (naming per T0.2);
-      `Badge.vue` macros import them; runtime surface diff reviewed
-      (behavior unchanged).
-- [ ] T0.4 `scripts/generate-dts.mjs`: reproduce current `Badge.d.ts` shape
-      from source (header/@module, PT template, GlobalComponents block,
-      `DefineComponent` wrapper); replace hand-written file; diff reviewed.
-      Lockstep: prebuild.mjs scanner if file shapes change.
-- [ ] T0.5 verify: primevue + showcase typecheck · Badge unit specs ·
-      apidoc `index.json` diff empty/intended-only · `build:lib` →
-      `dist/badge/index.d.ts` parity.
+- [x] T0.1 apidoc baseline: `pnpm build:apidoc` on master — EXIT 0.
+      **Finding**: the committed `index.json` is stale legacy data (285
+      modules, `forms/src/...` path-style names, forms + style modules) and
+      is NOT reproducible from current source: the typedoc-0.28 pipeline
+      regenerates 133 modules (primevue components incl. badge/dataview;
+      **no forms, no style modules** despite `@module form`/`@module
+      formfield` tags in the forms d.ts and `entryPoints` including
+      `packages/forms` — pre-existing pipeline gap on master, not
+      introduced here). Consequences: (a) parity harness baseline =
+      regenerated pristine-master output (saved
+      `/tmp/opencode/apidoc-master-baseline.json`, sha256 `9643d499c5a5a16e…`;
+      pristine re-run reproduced the identical sha256 — **pipeline is
+      deterministic**, run 1 confirmed unaffected by Badge.ts timing);
+      (b) Phase 2 forms/style validation cannot
+      rely on apidoc parity alone (typecheck gates + spot checks);
+      (c) whether to commit regenerated apidoc data (docs content change,
+      −10k lines) is a user decision at checkpoint — deferred. Tree
+      restored to committed state after each run.
+- [x] T0.2 generator probe. Findings: `./Badge` type imports resolve to the
+      sibling `.ts` (TS ignores `.vue` unaided) → `<X>.ts` naming confirmed,
+      no `types.ts` precedent needed. vue 3.5.47 imported-type macros work,
+      but `compileScript` needs fs: the vite path gets it via
+      `vue/compiler-sfc`'s side-effect `register-ts.js` (plugin-vue resolves
+      `vue/compiler-sfc`; raw `@vue/compiler-sfc` has no registration —
+      bit us in the rollup build, see T0.5). `tsc --emitDeclarationOnly`:
+      clean single-file emit, `@module` header + per-member JSDoc preserved,
+      normalizes `export declare type`→`export type`, 4-space + semicolons
+      (eslint --fix renormalizes to house style). **Type-based
+      `defineEmits<EmitFn<…>>` NOT viable** — compiler-sfc throws
+      `Unresolvable type: TSConditionalType`; Phase 1 keeps runtime
+      array-form `defineEmits` (98 SFCs already use it — zero runtime risk),
+      d.ts `Emits` types stay generator-assembled from the types module.
+      Wrapper generic arity varies (Button 3, Select 4 via optional
+      `<X>Methods`) — generator detects the export. MenuItem-style data
+      shapes + style-module pattern deferred to Phase 1 (menuitem/treenode
+      batch first, per plan).
+- [x] T0.3 types into module: `Badge.ts` = `Badge.d.ts` content lifted
+      (+ `| null` on `value` — runtime default is null; published type was
+      lying → flag list). `Badge.vue` → `withDefaults(defineProps<BadgeProps>(),
+      { value: null, severity: null, size: null })` + `defineSlots<BadgeSlots>()`;
+      `baseComponentProps` spread removed (types carry the 4 base props);
+      TS2464 computed-key (`[props.severity]`) → spread guards,
+      output-identical via `cn`'s falsy-skip (batch-pattern candidate for
+      Phase 1). Runtime parity: spec 3/3 + apidoc diff (T0.5).
+- [x] T0.4 `scripts/generate-dts.mjs` (+ `generate:dts` package script):
+      TS API program (extends package tsconfig, `include: []` override so
+      base `include` cannot leak, `emitDeclarationOnly`) → per-module emit →
+      merge `DefineComponent` into the `@primevue/core` import → assemble
+      wrapper (module JSDoc parsed from the emitted `@module` header:
+      description + Live Demo URL; optional 4th generic when `<X>Methods`
+      exported; `GlobalComponents` augmentation) → `eslint --fix` house
+      style. Refuses to generate on type errors in types modules.
+      Deterministic (byte-identical re-runs). Regenerated `Badge.d.ts` diff
+      vs hand-written: only `declare type`→`type`, tsc's dense blank-line
+      style (cosmetic), wrapper byte-identical; one transcription fix
+      (JSDoc "elements", restored). prebuild.mjs scanner: unaffected
+      (entry shapes unchanged).
+- [x] T0.5 verify — gates: primevue typecheck EXIT 0 · showcase typecheck
+      EXIT 0 · Badge spec 3/3 · full suite 3F/435P of 438 (exact baseline
+      match) · eslint clean (Badge trio + generator + rollup config) ·
+      apidoc: structural diff vs pristine baseline = **exactly 1 path** —
+      `badge…BadgeProps.props.0.type: "string | number" → "string | number |
+      null"` (the intended truth-fix; all 132 other modules identical) ·
+      showcase build EXIT 0 (33s).
+      **Two library-build blockers found + fixed** (`pnpm --filter primevue
+      build` was broken by the migration — and would have been worse if
+      silent):
+      (1) rollup-plugin-vue@6 calls `compileScript()` without fs →
+      type-based macros with imported types cannot resolve. Fixed:
+      `registerTS(() => ts)` in `rollup.config.mjs` (canonical pattern,
+      mirrors `vue/compiler-sfc/register-ts.js`).
+      (2) `Badge.ts` types module collided as a runtime file: `addFile`'s
+      split-regex emitted it as a rollup entry (empty module writing
+      `dist/badge/index.mjs`, overwritten by Badge.vue only via directory
+      order — luck), and the alias `customResolver` iterated files
+      alphabetically → `primevue/badge` resolved to `Badge.ts`, so the
+      barrel's `export * from 'primevue/badge'` (src/index.js:73) would
+      have **silently dropped Badge from dist/index.mjs + UMD**. Fixed:
+      shared `resolveComponentFile()` with `.vue > .js > .ts` priority used
+      by both customResolver and addFile. Same latent pattern in core +
+      forms rollup configs (no collision today — verified: no `.ts`
+      siblings of forms' 2 `.vue`, no matching core pairs) → follow-up when
+      those packages get types modules.
+      dist parity: build EXIT 0 · `dist/badge/index.d.ts` byte-identical to
+      generated src d.ts (postbuild copy + rename) · `dist/badge/index.mjs`
+      2,319 B with props inlined (`severity` ×6) · barrel + UMD export
+      Badge · no empty-module regressions (only pre-existing tiny usestyle
+      util).
 - [ ] **Checkpoint**: user reviews Badge d.ts diff + apidoc parity +
       any-tightening calls before batching the remaining components.
+      **READY** — all gates green; awaiting review.
 
 ## Phase 1: primevue components + styles
 
@@ -75,10 +139,14 @@ below; counts are re-measured, never quoted from memory.
 
 | Component | Change | Reason | Status |
 |---|---|---|---|
-| — | — | — | — |
+| Badge | `value: string \| number` → `string \| number \| null` | runtime default is `null`; published type was lying | apidoc-verified (sole diff path); user review pending |
 
 ## Follow-ups recorded (not this plan)
 
+- core + forms rollup configs need the same two Phase-0 fixes when they get
+  types modules: `registerTS` for rollup-plugin-vue's fs gap, and
+  `resolveComponentFile`-style `.vue > .js > .ts` priority (both latent
+  bugs there today — verified no collision).
 - Internal `any` eradication campaign (2,652 + 160) — plan decision 4.
 - `scripts/components/*.js` web-types/vetur metadata generation (third
   hand-written copy).

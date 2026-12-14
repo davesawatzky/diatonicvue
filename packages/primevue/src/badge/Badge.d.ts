@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type BadgePassThroughOptionType<T = any> = BadgePassThroughAttributes | ((options: BadgePassThroughMethodOptions<T>) => BadgePassThroughAttributes | string) | string | null | undefined
-
+export type BadgePassThroughOptionType<T = any> = BadgePassThroughAttributes | ((options: BadgePassThroughMethodOptions<T>) => BadgePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -35,14 +34,12 @@ export interface BadgePassThroughMethodOptions<T> {
    */
   parent: T
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface BadgePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link BadgeProps.pt}
@@ -58,7 +55,6 @@ export interface BadgePassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Defines valid properties in Badge component.
  */
@@ -66,7 +62,7 @@ export interface BadgeProps {
   /**
    * Value to display inside the badge.
    */
-  value?: string | number
+  value?: string | number | null
   /**
    * Severity type of the badge.
    */
@@ -95,7 +91,6 @@ export interface BadgeProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Badge component.
  */
@@ -105,13 +100,12 @@ export interface BadgeSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in Badge component.
  */
-export interface BadgeEmitsOptions {}
-
-export declare type BadgeEmits = EmitFn<BadgeEmitsOptions>
+export interface BadgeEmitsOptions {
+}
+export type BadgeEmits = EmitFn<BadgeEmitsOptions>
 
 /**
  * **PrimeVue - Badge**
