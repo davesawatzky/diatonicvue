@@ -102,15 +102,60 @@ below; counts are re-measured, never quoted from memory.
       2,319 B with props inlined (`severity` ×6) · barrel + UMD export
       Badge · no empty-module regressions (only pre-existing tiny usestyle
       util).
-- [ ] **Checkpoint**: user reviews Badge d.ts diff + apidoc parity +
+- [x] **Checkpoint**: user reviews Badge d.ts diff + apidoc parity +
       any-tightening calls before batching the remaining components.
-      **READY** — all gates green; awaiting review.
+      **APPROVED 2026-12-14** ("continue to phase 1" — Badge `value | null`,
+      dense-emit cosmetics, array-form emits all accepted). Commits:
+      `25d77020c` (rollup build fixes) + `2d1853c92` (Badge spike).
 
 ## Phase 1: primevue components + styles
 
-- [ ] Batch plan recorded (clusters — **menuitem + treenode first**:
+- [x] Batch plan recorded (clusters — **menuitem + treenode first**:
       heaviest cross-component data-shape types, validate the shared-type
-      path before volume; then DataTable family).
+      path before volume; then DataTable family). Recorded batches:
+      **1.1** menuitem + treenode (pure data-shape modules — no SFC, no
+      runtime; generator pure-types mode) → **1.2** DataTable family
+      (largest surface) → **1.3+** consumer clusters in dependency order
+      (menu/tieredmenu/megamenu/contextmenu/panelmenu, tree/treetable,
+      then standalone components) → styles (123) → InputNumber validator →
+      ≈21 JS-module d.ts. Phase 0 checkpoint **approved 2026-12-14**
+      ("continue to phase 1": Badge `value | null`, dense-emit cosmetics,
+      array-form emits all accepted).
+- [x] Batch 1.1 — menuitem + treenode: types into source → public-`any`
+      tightening → regenerate → gates → apidoc parity → flag list.
+      Findings:
+      - **Generator pure-types mode**: modules without the
+        `<X>Props/Slots/Emits` triple get standalone emit (no
+        `DefineComponent` wrapper, no `GlobalComponents`). `isComponentModule`
+        sniffs the emitted content. Deterministic; eslint-clean.
+      - **d.ts diff**: blank lines only (dense-emit cosmetics, accepted at
+        checkpoint). apidoc structural diff vs pristine baseline: **zero new
+        paths** (sole diff remains the approved Badge `value | null`).
+      - **Entry-scanner guard** (`rollup.config.mjs` `addFile`): a `.ts`-only
+        match is a pure types module — skipped, so `dist/menuitem|treenode`
+        keep shipping d.ts-only (no empty `index.mjs`, no spurious `main`).
+        `customResolver` untouched: its `.ts` tier serves future style
+        modules, and type-only dirs are never runtime-imported (all 5
+        `primevue/menuitem|treenode` imports in src are `import type`,
+        erased pre-resolution; barrel/UMD never mention them).
+      - **prebuild.mjs**: top-level scan (`.vue|.js`) already skips the types
+        modules (exports map + barrel unchanged). Style scan (line ~120) is
+        `.js`-only — must gain `.ts` when styles migrate (rollup `addStyle`
+        already accepts both) → recorded follow-up.
+      - **Public-`any` audit — kept, flagged for the eradication campaign**:
+        open bags are intentional extension points (`[key: string]: any` on
+        MenuItem/MenuItemCommandEvent/TreeNode, `data?: any` user payload,
+        `style/class?: any`); `(...args: any)` callbacks verified against
+        runtime — `label()/visible()/disabled()` are invoked with zero args
+        (Menu.vue, Menuitem.vue), so the type is permissive, not lying
+        (contrast Badge `value`). No public change; no flag-list row.
+      - Gates: primevue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
+        showcase build EXIT 0 · library build EXIT 0 (`dist/menuitem`,
+        `dist/treenode` = `index.d.ts` byte-identical to generated src;
+        barrel intact) · unit suite 3F/435P of 438 (baseline) · eslint 0E
+        (2 warnings: pre-existing tab inside MenuItem JSDoc — kept verbatim,
+        it is in the committed d.ts and apidoc parity requires identical
+        text).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -139,7 +184,7 @@ below; counts are re-measured, never quoted from memory.
 
 | Component | Change | Reason | Status |
 |---|---|---|---|
-| Badge | `value: string \| number` → `string \| number \| null` | runtime default is `null`; published type was lying | apidoc-verified (sole diff path); user review pending |
+| Badge | `value: string \| number` → `string \| number \| null` | runtime default is `null`; published type was lying | apidoc-verified (sole diff path); **approved 2026-12-14** |
 
 ## Follow-ups recorded (not this plan)
 
@@ -147,6 +192,20 @@ below; counts are re-measured, never quoted from memory.
   types modules: `registerTS` for rollup-plugin-vue's fs gap, and
   `resolveComponentFile`-style `.vue > .js > .ts` priority (both latent
   bugs there today — verified no collision).
+- **Styles batch (Phase 1)**: `prebuild.mjs` style scan matches `.js` only
+  — add `.ts` when `<X>Style.js` → `.ts` (rollup `addStyle` already
+  accepts both; prebuild's exports map + barrel would silently drop the
+  style entries otherwise).
+- **Apidoc artifacts policy**: `build:apidoc` regenerates tracked artifacts
+  (`apps/showcase/doc/common/apidoc/index.json`, ~90
+  `server/assets/llms/**` files, `packages/mcp/data/components.json`) that
+  are stale legacy at HEAD (committed index.json: 285 modules vs 133 from
+  the current typedoc-0.28.20 pipeline — pre-existing gap, predates this
+  campaign). They have been dirty since the Phase-0 baseline run and are
+  deliberately NOT committed per batch (parity gates compare regenerated
+  outputs, not the committed file). Decide at Phase 3: one
+  "docs: regenerate apidoc artifacts" commit superseding the legacy, or
+  leave the legacy. Do not `git add -A` over them.
 - Internal `any` eradication campaign (2,652 + 160) — plan decision 4.
 - `scripts/components/*.js` web-types/vetur metadata generation (third
   hand-written copy).

@@ -5,7 +5,6 @@
  * @module treenode
  *
  */
-
 /**
  * Custom TreeNode metadata.
  */

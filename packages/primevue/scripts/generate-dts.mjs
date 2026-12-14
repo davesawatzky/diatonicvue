@@ -5,9 +5,16 @@
  *
  * The types module is the source of truth for the public API shapes
  * (<Component>Props / <Component>Slots / <Component>Emits / PT family /
- * data-shape types). This script emits declarations for it and assembles the
- * component wrapper (module JSDoc, `DefineComponent` default export,
- * `GlobalComponents` augmentation), then normalizes formatting with eslint.
+ * data-shape types). Types modules come in two shapes:
+ *
+ * - **component** — exports the full macro triple (`<Component>Props` /
+ *   `<Component>Slots` / `<Component>Emits`); the script emits its
+ *   declarations and assembles the component wrapper (module JSDoc,
+ *   `DefineComponent` default export, `GlobalComponents` augmentation).
+ * - **pure data-shape** — shared interfaces with no props home (`MenuItem`,
+ *   `TreeNode`, …); the emitted declarations stand alone.
+ *
+ * Formatting is normalized with eslint in both modes.
  *
  * Usage:
  *   node ./scripts/generate-dts.mjs            # all types modules found
@@ -82,6 +89,16 @@ function ensureDefineComponentImport(content) {
   }
   const at = anchor.index + anchor[0].length
   return `${content.slice(0, at)}\nimport type { DefineComponent } from '@primevue/core'\n${content.slice(at)}`
+}
+
+/**
+ * Component types modules export the full macro triple; pure data-shape
+ * modules (MenuItem, TreeNode, …) do not and skip the wrapper.
+ */
+function isComponentModule(name, content) {
+  return ['Props', 'Slots', 'Emits'].every(kind =>
+    new RegExp(`export (?:declare )?(?:interface|type) ${name}${kind}\\b`).test(content),
+  )
 }
 
 /**
@@ -236,7 +253,8 @@ try {
     process.exit(1)
   }
 
-  // Assemble each component's declaration file.
+  // Assemble each declaration file (component wrapper for component
+  // modules only; pure data-shape modules stand alone).
   const generated = []
   for (const m of modules) {
     const emittedPath = path.join(tmpOut, m.dir, `${m.name}.d.ts`)
@@ -245,8 +263,10 @@ try {
       process.exit(1)
     }
     let content = fs.readFileSync(emittedPath, 'utf8')
-    content = ensureDefineComponentImport(content)
-    content = `${content.trimEnd()}\n${buildWrapper(m.name, content)}`
+    if (isComponentModule(m.name, content)) {
+      content = ensureDefineComponentImport(content)
+      content = `${content.trimEnd()}\n${buildWrapper(m.name, content)}`
+    }
     const target = path.join(srcDir, m.dir, `${m.name}.d.ts`)
     fs.writeFileSync(target, content)
     generated.push(target)

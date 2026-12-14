@@ -42,6 +42,9 @@ const EXTERNALS = [
 
 // A component folder may hold a pure-TS types module beside the runtime
 // file (e.g. Badge.ts + Badge.vue); pick the runtime file, .vue > .js > .ts.
+// The .ts fallback serves style modules (runtime enums, .js → .ts in the
+// styles migration); a component folder whose only match is .ts is a pure
+// data-shape types module (menuitem, treenode) with no runtime at all.
 function resolveComponentFile(files, name) {
   return ['.vue', '.js', '.ts']
     .map(ext => files.find(file => path.extname(file) === ext && path.basename(file, ext).toLowerCase() === name.toLowerCase()))
@@ -281,8 +284,11 @@ function addFile() {
     .forEach(({ name: folderName }) => {
       const files = fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName))
       const targetFile = resolveComponentFile(files, folderName)
-
-      if (targetFile) {
+      // A .ts-only match is a pure types module (menuitem, treenode): no
+      // runtime to bundle — only its generated d.ts ships (copyDependencies
+      // + renameDTSFile). Emitting it as an entry would write an empty
+      // dist/<dir>/index.mjs and a main-less package.json gains a main.
+      if (targetFile && !targetFile.endsWith('.ts')) {
         const input = `${process.env.INPUT_DIR + folderName}/${targetFile}`
         const output = `${process.env.OUTPUT_DIR + folderName}/index`
 

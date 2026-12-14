@@ -5,7 +5,6 @@
  * @module menuitem
  *
  */
-
 /**
  * Custom command event.
  *  @todo next release should be able to change see menuItem.command
@@ -24,7 +23,6 @@ export interface MenuItemCommandEvent {
    */
   [key: string]: any
 }
-
 /**
  * Defines model of MenuItem API.
  */
