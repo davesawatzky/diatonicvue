@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
-const expandedKeys = ref({})
+const nodes = ref<any>(null)
+const expandedKeys = ref<any>({})
 const code = ref({
   basic: `
 <Button @click="toggleApplications" label="Toggle Applications" />

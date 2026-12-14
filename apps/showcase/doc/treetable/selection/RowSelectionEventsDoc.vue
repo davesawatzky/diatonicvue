@@ -5,8 +5,8 @@ import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
-const nodes = ref(null)
-const selectedKey = ref(null)
+const nodes = ref<any>(null)
+const selectedKey = ref<any>(null)
 const code = ref({
   basic: `
 <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect" :metaKeySelection="false" tableStyle="min-width: 50rem">
@@ -116,7 +116,7 @@ const onNodeUnselect = (node) => {
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
-function onNodeSelect(node) {
+function onNodeSelect(node: any) {
   toast.add({
     severity: 'success',
     summary: 'Node Selected',
@@ -124,7 +124,7 @@ function onNodeSelect(node) {
     life: 3000,
   })
 }
-function onNodeUnselect(node) {
+function onNodeUnselect(node: any) {
   toast.add({
     severity: 'warn',
     summary: 'Node Unselected',

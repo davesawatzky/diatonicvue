@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
-const filters = ref({})
+const nodes = ref<any>(null)
+const filters = ref<any>({})
 const filterMode = ref({
   label: 'Lenient',
   value: 'lenient',

@@ -3,8 +3,8 @@ import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
-const selectedKey = ref(null)
+const nodes = ref<any>(null)
+const selectedKey = ref<any>(null)
 const docs = ref([
   {
     data: getPTOptions('Tree'),

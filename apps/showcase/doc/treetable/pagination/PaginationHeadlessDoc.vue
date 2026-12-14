@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const code = ref({
   basic: `
 <TreeTable :value="nodes" :paginator="true" :rows="5" :rowsPerPageOptions="[5, 10, 25]" tableStyle="min-width: 50rem">
@@ -179,7 +179,7 @@ function loadDemoData() {
               <span class="hidden sm:block">Showing {{ first }} to {{ last }} of {{ totalRecords }}</span>
               <span class="block sm:hidden">Page {{ page + 1 }} of {{ pageCount }}</span>
             </div>
-            <Button icon="pi pi-chevron-right" rounded text :disabled="page === pageCount - 1" @click="nextPageCallback" />
+            <Button icon="pi pi-chevron-right" rounded text :disabled="page === (pageCount ?? 0) - 1" @click="nextPageCallback" />
           </div>
         </template>
       </TreeTable>

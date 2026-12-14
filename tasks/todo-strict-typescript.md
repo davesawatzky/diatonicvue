@@ -1175,6 +1175,41 @@ side-effect restore.
         runtime-adjacent items (getSeverity undefined returns,
         String(field), pageCount ?? 0) — each verified
         behaviorally identical above.
+    - Batch 9 (showcase tree/treetable/treeselect cluster): 39
+      files / 134 errors scoped from run17; all 134 resolved
+      (run18 = 477). Same ref(null) root cause as batch 8,
+      plus untyped event-handler params.
+      - Ref-init typing (anchored `^const` sed; doc-string
+        code copies never match — semicolons/indentation — and
+        the diff was verified clean): nodes/selectedKey/
+        selectedKeys → `ref<any>(null)`; expandedKeys →
+        `ref<any>({})`; columns/filters/cm → `ref<any>(null)`
+        / `ref<any>({})` / `ref<any>(null)`. Tree/Treeselect/
+        TreeTable value/selection/expandedKeys props accept
+        null; `any` keeps zero runtime change.
+      - TS7006 annotations: component-event handlers
+        (onNodeSelect/onNodeUnselect/onNodeExpand/
+        onNodeCollapse — `node: any`), helper params
+        (expandNode, onToggle, onRowContextMenu, viewNode,
+        deleteNode, filterNodes, onExpand, onPage,
+        loadNodes(first, rows)), and script-side lambda params
+        (nodes.value.map((node: any) => node.loading = false)
+        ×2, treetable LazyLoad map((n: any)), ColumnToggleDoc
+        filter((col: any)), ContextMenuDoc map/filter
+        callbacks).
+      - Template edit (JS-safe only): treetable
+        PaginationHeadlessDoc `page === pageCount - 1` →
+        `page === (pageCount ?? 0) - 1` — the batch-8
+        datatable precedent (undefined pageCount compared
+        against NaN before, -1 now; both always false). The
+        batch's only runtime-adjacent line; flagged.
+      - Gates: run18 477 vs run17 611 (−134 = exactly the
+        family; family remainder 0; non-family byte-identical
+        including line/col — 477 lines). eslint --fix: 0E/0W
+        on all 39 files with per-file HEAD parity (PARITY-OK).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: type-level except the flagged template line,
+        verified behaviorally identical above.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1462,3 +1497,12 @@ side-effect restore.
     TS2345 (batch-4 entry) plus this batch's 3 TS7031 PT-
     callback destructures (CellEditDoc/RowEditDoc 'state',
     FrozenRowsDoc 'props') stay in the showcase backlog.
+- Phase 2 T2.4 batch 9 (showcase tree/treetable/treeselect
+  cluster — no published-type changes; app-internal item
+  flagged):
+  - treetable/PaginationHeadlessDoc: `page === pageCount - 1`
+    → `page === (pageCount ?? 0) - 1` (template edit). With
+    undefined pageCount the old expression compared page
+    against NaN (always false); the new one compares against
+    -1 (also always false, page ≥ 0). Behaviorally identical;
+    flagged (same shape as the batch-8 datatable entry).

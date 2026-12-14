@@ -2,8 +2,8 @@
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
-const selectedKey = ref(null)
+const nodes = ref<any>(null)
+const selectedKey = ref<any>(null)
 const code = ref({
   basic: `
 <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" class="w-full md:w-[30rem]"></Tree>

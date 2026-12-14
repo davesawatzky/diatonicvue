@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const size = ref({
   label: 'Normal',
   value: 'normal',

@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const code = ref({
   basic: `
 <Tree :value="nodes" class="w-full md:w-[30rem]"></Tree>

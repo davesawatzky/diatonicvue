@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const rows = ref(10)
 const loading = ref(false)
 const totalRecords = ref(0)
@@ -221,7 +221,7 @@ function loadDemoData() {
     totalRecords.value = 1000
   }, 1000)
 }
-function onExpand(node) {
+function onExpand(node: any) {
   if (!node.children) {
     loading.value = true
     setTimeout(() => {
@@ -244,7 +244,7 @@ function onExpand(node) {
           },
         },
       ]
-      const mappedNodes = nodes.value.map((n) => {
+      const mappedNodes = nodes.value.map((n: any) => {
         if (n.key === node.key) {
           n = lazyNode
         }
@@ -255,7 +255,7 @@ function onExpand(node) {
     }, 250)
   }
 }
-function onPage(event) {
+function onPage(event: any) {
   loading.value = true
 
   // imitate delay of a backend call
@@ -264,7 +264,7 @@ function onPage(event) {
     nodes.value = loadNodes(event.first, rows.value)
   }, 1000)
 }
-function loadNodes(first, rows) {
+function loadNodes(first: any, rows: any) {
   const nodes = []
   for (let i = 0; i < rows; i++) {
     const node = {

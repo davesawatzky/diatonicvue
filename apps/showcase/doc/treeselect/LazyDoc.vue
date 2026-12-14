@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const selectedValue = ref(null)
 const code = ref({
   basic: `
@@ -144,7 +144,7 @@ const initiateNodes = () => {
 `,
 })
 
-function onNodeExpand(node) {
+function onNodeExpand(node: any) {
   if (!node.children) {
     node.loading = true
     setTimeout(() => {
@@ -191,7 +191,7 @@ function initiateNodes() {
 onMounted(() => {
   nodes.value = initiateNodes()
   setTimeout(() => {
-    nodes.value.map(node => node.loading = false)
+    nodes.value.map((node: any) => node.loading = false)
   }, 2000)
 })
 </script>

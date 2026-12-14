@@ -5,8 +5,8 @@ import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
-const nodes = ref(null)
-const selectedKey = ref(null)
+const nodes = ref<any>(null)
+const selectedKey = ref<any>(null)
 const code = ref({
   basic: `
 <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" :metaKeySelection="false"
@@ -118,7 +118,7 @@ const onNodeCollapse = (node) => {
 ...`,
 })
 
-function onNodeSelect(node) {
+function onNodeSelect(node: any) {
   toast.add({
     severity: 'success',
     summary: 'Node Selected',
@@ -126,7 +126,7 @@ function onNodeSelect(node) {
     life: 3000,
   })
 }
-function onNodeUnselect(node) {
+function onNodeUnselect(node: any) {
   toast.add({
     severity: 'warn',
     summary: 'Node Unselected',
@@ -134,7 +134,7 @@ function onNodeUnselect(node) {
     life: 3000,
   })
 }
-function onNodeExpand(node) {
+function onNodeExpand(node: any) {
   toast.add({
     severity: 'info',
     summary: 'Node Expanded',
@@ -142,7 +142,7 @@ function onNodeExpand(node) {
     life: 3000,
   })
 }
-function onNodeCollapse(node) {
+function onNodeCollapse(node: any) {
   toast.add({
     severity: 'info',
     summary: 'Node Collapsed',

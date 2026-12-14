@@ -2,9 +2,9 @@
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const selectedColumns = ref(null)
-const columns = ref(null)
+const columns = ref<any>(null)
 const code = ref({
   basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -129,8 +129,8 @@ const onToggle = (val) => {
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
-function onToggle(value) {
-  selectedColumns.value = columns.value.filter(col => value.includes(col))
+function onToggle(value: any) {
+  selectedColumns.value = columns.value.filter((col: any) => value.includes(col))
 }
 
 columns.value = [

@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
-const columns = ref(null)
+const nodes = ref<any>(null)
+const columns = ref<any>(null)
 const code = ref({
   basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">

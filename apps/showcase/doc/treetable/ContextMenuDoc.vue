@@ -5,7 +5,7 @@ import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
-const nodes = ref(null)
+const nodes = ref<any>(null)
 const selectedNode = ref(null)
 const menuModel = ref([
   {
@@ -186,15 +186,15 @@ const filterNodes = (nodeList, keyToRemove) => {
 ...
 `,
 })
-const cm = ref(null)
+const cm = ref<any>(null)
 
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
-function onRowContextMenu(event) {
+function onRowContextMenu(event: any) {
   cm.value.show(event.originalEvent)
 }
-function viewNode(node) {
+function viewNode(node: any) {
   toast.add({
     severity: 'info',
     summary: 'Node Selected',
@@ -202,7 +202,7 @@ function viewNode(node) {
     life: 3000,
   })
 }
-function deleteNode(node) {
+function deleteNode(node: any) {
   nodes.value = filterNodes(nodes.value, node.key)
   toast.add({
     severity: 'error',
@@ -212,8 +212,8 @@ function deleteNode(node) {
   })
   selectedNode.value = null
 }
-function filterNodes(nodes, keyToRemove) {
-  return nodes.map((node) => {
+function filterNodes(nodes: any, keyToRemove: any) {
+  return nodes.map((node: any) => {
     if (node.key === keyToRemove) {
       return null
     }
@@ -225,7 +225,7 @@ function filterNodes(nodes, keyToRemove) {
       }
     }
     return node
-  }).filter(node => node !== null)
+  }).filter((node: any) => node !== null)
 }
 </script>
 

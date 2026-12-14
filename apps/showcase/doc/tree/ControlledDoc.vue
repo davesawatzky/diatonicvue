@@ -2,8 +2,8 @@
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
-const expandedKeys = ref({})
+const nodes = ref<any>(null)
+const expandedKeys = ref<any>({})
 const code = ref({
   basic: `
 <div class="flex flex-wrap gap-2 mb-6">
@@ -145,7 +145,7 @@ function expandAll() {
 function collapseAll() {
   expandedKeys.value = {}
 }
-function expandNode(node) {
+function expandNode(node: any) {
   if (node.children && node.children.length) {
     expandedKeys.value[node.key] = true
     for (const child of node.children) {
