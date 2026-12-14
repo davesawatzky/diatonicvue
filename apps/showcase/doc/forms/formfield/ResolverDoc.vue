@@ -21,7 +21,7 @@ const resolver = ref(zodResolver(z.object({
 const zodUserNameResolver = ref(zodResolver(z.string().min(1, {
   message: 'Username is required via Zod.',
 })))
-const yupFirstNameResolver = ref(yupResolver(yup.string().required('First name is required via Yup.')))
+const yupFirstNameResolver = ref(yupResolver(yup.string().required('First name is required via Yup.') as any))
 const valibotLastNameResolver = ref(valibotResolver(v.pipe(v.string(), v.minLength(1, 'Last name is required via Valibot.'))))
 const code = ref({
   basic: `

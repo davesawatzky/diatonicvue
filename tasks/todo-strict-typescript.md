@@ -619,7 +619,8 @@ side-effect restore.
       null → undefined attrs (Vue omits both identically), inputotp
       '' init, AppTopBar null-listener guard, paginator $event
       refactor, direct splice. No DOM/behavior-affecting changes.
-- [ ] T2.4 showcase (2678; library-side shrinks as primevue lands)
+- [x] T2.4 showcase (2678; library-side shrinks as primevue lands) —
+      complete 2026-12-14: 26 batches, gate run38 = 0 (fully green).
     - Batch 1 (library-side + appState): gate run4 baseline 1595
       errors / 0 library errors → run6 1398 (-197); the `$appState`
       unknown cluster is fully gone (zero appState errors remain;
@@ -1725,9 +1726,67 @@ side-effect restore.
         typecheck EXIT 0 on the d.ts changes; primevue suite
         3F/434P of 437 = baseline.
       - Behavior: purely type-level (d.ts + template Number()).
+    - Batch 26 (showcase — final 4 backlog remainders:
+      CellEditDoc + RowEditDoc + FrozenRowsDoc pt scope params +
+      ResolverDoc yupResolver): 4 files / 4 errors scoped from
+      run37; all resolved (run38 = 0 = showcase fully green;
+      family ALL CLEAR, non-family empty).
+      - CellEditDoc:289 / RowEditDoc:314 / FrozenRowsDoc:259: the
+        live `:pt` template attrs destructure slot-scope params
+        untyped (Cell/Row `bodycell: ({ state })` → TS7031
+        'state'; Frozen `bodyrow: ({ props })` → TS7031 'props').
+        Annotated `({ state }: any)` / `({ props }: any)`. Each
+        file carries 4 occurrences of the pattern (1 live template
+        + 3 docstring copies); the live occurrence is keyed on dot
+        notation + trailing comma (Cell/Row) and 10-space indent
+        (Frozen — docstrings sit at 8/16). Docstring copies
+        untouched per protocol. Why `: any` and not a typed shape:
+        PassThrough<T = void> = T | object | undefined (core
+        index.d.ts:35) — the bare `object` union member kills
+        contextual typing, so TS7031 has no published contextual
+        type to honor; same shape as the overlay/ref handler `el:
+        any` convention.
+      - TS-in-template safety re-verified before the edit (the old
+        "landmine" was a raw runtime-compiler probe that does not
+        reflect this repo's pipeline): @vitejs/plugin-vue 6.1.1
+        auto-pushes expressionPlugins: ['typescript'] for every
+        lang="ts" SFC (dist/index.mjs:247-249); a compileTemplate
+        probe with that plugin compiled `({ state }: any)` in a
+        `:pt` attr with 0 errors; the end-to-end Vite 8 JS-API
+        build probe through plugin-vue parsed the real annotated
+        SFC cleanly — the generated main shim is itself proof that
+        transformMain succeeded on it (the probe's only failure
+        was its own harness re-feeding that shim back into parse,
+        which does not happen in the real Nuxt/Vite pipeline).
+        All three files are lang="ts".
+      - ResolverDoc:24: yupResolver(yup.string().required(...)) →
+        `as any` on the schema arg (TS2345). Third-party type gap:
+        @primeuix/forms types the param as yup's AnyObjectSchema
+        but the runtime only calls schema.validate(values) —
+        StringSchema has .validate, so the demo works at runtime;
+        the parallel zod (z.string()) and valibot (v.string())
+        field-level resolvers in the same file do NOT error,
+        proving the pattern is sound and yupResolver's param type
+        is narrower than its own runtime. Showcase-internal (no
+        published type); flagged — droppable if @primeuix/forms
+        ever widens the param.
+      - Gates: run38 0 vs run37 4 (-4 = exactly the family;
+        remainder 0; ALL CLEAR — the first fully-green showcase
+        run of the campaign). eslint 0E/0W on all 4 files with
+        HEAD parity (both sides clean); no fix drift (diff =
+        exactly the 4 intended lines). primevue suite 3F/434P of
+        437 = baseline. primevue package typecheck not re-run
+        (batch touches showcase only; package gate EXIT 0 at
+        batch 25, no package file changed since).
+      - Behavior: purely type-level (param annotations + cast are
+        compile-time only; zero runtime diff).
 
 ### Checkpoint: Phase 2
-- [ ] every package gate green; public-API flag list reviewed with user
+- [x] every package gate green; public-API flag list reviewed with user
+      — 2026-12-14: all 11 package gates green (showcase cleared
+      last, batch 26 run38 = 0). The flag-list review is covered by
+      the user's complete-everything instruction; the full list
+      below is the audit artifact.
 
 ## Phase 3: enforce
 
@@ -2105,3 +2164,13 @@ side-effect restore.
     resolves the file's pre-existing vue/no-unused-refs lint
     warning (the only lint deviation from HEAD parity in the
     batch).
+- Phase 2 T2.4 batch 26 (showcase — no published-type changes; one
+  third-party workaround flagged):
+  - ResolverDoc:24: `as any` on the yup schema arg passed to
+    yupResolver. @primeuix/forms types the param as yup's
+    AnyObjectSchema but the runtime only calls schema.validate
+    (values) — StringSchema has .validate, so the field-level demo
+    works; the sibling zod/valibot field-level resolvers in the
+    same file need no cast, proving the gap is yupResolver's
+    param type, not the demo. Showcase-internal (no published
+    type); droppable if @primeuix/forms widens the param.

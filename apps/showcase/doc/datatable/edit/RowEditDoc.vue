@@ -311,7 +311,7 @@ function formatCurrency(value: number) {
         :pt="{
           table: { style: 'min-width: 50rem' },
           column: {
-            bodycell: ({ state }) => ({
+            bodycell: ({ state }: any) => ({
               style: state.d_editing && 'padding-top: 0.75rem; padding-bottom: 0.75rem',
             }),
           },

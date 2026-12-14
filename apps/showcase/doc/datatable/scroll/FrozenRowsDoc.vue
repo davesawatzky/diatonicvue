@@ -256,7 +256,7 @@ function toggleLock(data: any, frozen: any, index: any) {
         scroll-height="400px"
         :pt="{
           table: { style: 'min-width: 50rem' },
-          bodyrow: ({ props }) => ({
+          bodyrow: ({ props }: any) => ({
             class: [{ 'font-bold': props.frozenRow }],
           }),
         }"

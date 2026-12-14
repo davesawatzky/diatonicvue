@@ -286,7 +286,7 @@ function formatCurrency(value: number) {
         :pt="{
           table: { style: 'min-width: 50rem' },
           column: {
-            bodycell: ({ state }) => ({
+            bodycell: ({ state }: any) => ({
               class: [{ '!py-0': state.d_editing }],
             }),
           },
