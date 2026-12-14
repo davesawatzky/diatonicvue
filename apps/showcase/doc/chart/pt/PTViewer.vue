@@ -3,8 +3,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { getPTOptions } from '@/components/doc/helpers'
 
-const chartData = ref(null)
-const chartOptions = ref(null)
+const chartData = ref<any>(null)
+const chartOptions = ref<any>(null)
 const docs = ref([
   {
     data: getPTOptions('Chart'),
@@ -12,7 +12,7 @@ const docs = ref([
   },
 ])
 
-let redrawListener = null
+let redrawListener: (() => void) | null = null
 
 function setChartData() {
   return {
@@ -74,8 +74,8 @@ function setChartOptions() {
 }
 
 onBeforeUnmount(() => {
-  EventBus.off('dark-mode-toggle-complete', redrawListener)
-  EventBus.off('theme-palette-change', redrawListener)
+  EventBus.off('dark-mode-toggle-complete', redrawListener!)
+  EventBus.off('theme-palette-change', redrawListener!)
 })
 onMounted(() => {
   chartData.value = setChartData()

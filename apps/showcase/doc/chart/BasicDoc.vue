@@ -2,8 +2,8 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 
-const chartData = ref(null)
-const chartOptions = ref(null)
+const chartData = ref<any>(null)
+const chartOptions = ref<any>(null)
 const code = ref({
   basic: `
 <Chart type="bar" :data="chartData" :options="chartOptions" />
@@ -152,7 +152,7 @@ const setChartOptions = () => {
 `,
 })
 
-let redrawListener = null
+let redrawListener: (() => void) | null = null
 
 function setChartData() {
   return {
@@ -214,8 +214,8 @@ function setChartOptions() {
 }
 
 onBeforeUnmount(() => {
-  EventBus.off('dark-mode-toggle-complete', redrawListener)
-  EventBus.off('theme-palette-change', redrawListener)
+  EventBus.off('dark-mode-toggle-complete', redrawListener!)
+  EventBus.off('theme-palette-change', redrawListener!)
 })
 onMounted(() => {
   chartData.value = setChartData()

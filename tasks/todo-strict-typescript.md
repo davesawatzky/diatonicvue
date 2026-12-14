@@ -1083,6 +1083,29 @@ side-effect restore.
         runtime items (SEMANTIC_ORDER restoration,
         downloadTheme dead-branch removal, activate() template
         arg, String(t_name)) — each described above.
+    - Batch 7 (showcase doc/chart cluster): 13 files / 104
+      errors scoped from run15; all 104 resolved (run16 = 829).
+      Single pass. The 13 chart docs are copy-paste siblings
+      carrying an identical 8-error pattern; fixed with one
+      anchored-sed transformation (the doc-string code copies
+      never match — they carry semicolons/indentation — and
+      were verified untouched via git diff).
+      - Per file: `chartData`/`chartOptions` `ref(null)` →
+        `ref<any>(null)` — Chart's data/options props are
+        `object | undefined` (Chart.d.ts), so the null init and
+        the `:data`/`:options` bindings both need an assignable
+        type; `any` keeps zero runtime change. `let
+        redrawListener = null` → `(() => void) | null = null`
+        (TS7034 + TS7005 ×2) with `!` at the two EventBus.off
+        sites — onMounted always assigns the listener before
+        onBeforeUnmount runs, and EventBus's Handler is
+        `(evt: unknown) => void` so `() => void` is assignable.
+      - Gates: run16 829 vs run15 933 (−104 = exactly the fixed
+        set); family ALL CLEAR; non-family byte-identical
+        including line/col. eslint: 13 files 0E/0W with HEAD
+        parity 0=0. primevue suite 3F/434P of 437 = baseline.
+      - Behavior: fully type-level; no runtime delta (null init
+        kept; `!` erases at compile time).
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1333,3 +1356,12 @@ side-effect restore.
     rejections are unhandled. Fixed type-preservingly this
     batch; restructuring is a behavioral change and stays out
     of scope.
+- Phase 2 T2.4 batch 7 (showcase doc/chart cluster — no
+  published-type changes; app-internal items flagged):
+  - Chart docs' `redrawListener` gets a `(() => void) | null`
+    type with `!` at the two EventBus.off call sites. The
+    assertion is runtime-safe (onMounted assigns the listener
+    before any unmount can read it) and erases at compile
+    time; the `ref<any>(null)` chart-data/options inits keep
+    the null first-render value Chart already handled.
+    Runtime-neutral; flagged for the `!` sites.
