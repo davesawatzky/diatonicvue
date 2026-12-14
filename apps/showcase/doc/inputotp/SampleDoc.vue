@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref(null)
+const value = ref<any>(null)
 const code = ref({
   basic: `
 <div class="flex flex-col items-center">

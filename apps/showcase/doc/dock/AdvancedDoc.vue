@@ -10,8 +10,8 @@ const toast = useToast()
 const displayFinder = ref(false)
 const displayTerminal = ref(false)
 const displayPhotos = ref(false)
-const images = ref(null)
-const nodes = ref(null)
+const images = ref<any>(null)
+const nodes = ref<any>(null)
 const items = ref([
   {
     label: 'Finder',
@@ -826,13 +826,13 @@ const commandHandler = (text) => {
 `,
 })
 
-function onDockItemClick(event, item) {
+function onDockItemClick(event: any, item: any) {
   if (item.command) {
     item.command()
   }
   event.preventDefault()
 }
-function commandHandler(text) {
+function commandHandler(text: any) {
   let response
   const argsIndex = text.indexOf(' ')
   const command = argsIndex !== -1
@@ -888,7 +888,7 @@ onBeforeUnmount(() => {
       <Dock :model="items">
         <template #item="{ item }">
           <a v-tooltip.top="item.label" href="#" class="p-dock-item-link" @click="onDockItemClick($event, item)">
-            <img :alt="item.label" :src="item.icon" style="width: 100%">
+            <img :alt="String(item.label)" :src="item.icon" style="width: 100%">
           </a>
         </template>
       </Dock>

@@ -57,7 +57,7 @@ const onAdvancedUpload = () => {
 `,
 })
 
-function onAdvancedUpload() {
+function onAdvancedUpload(_event?: any) {
   toast.add({
     severity: 'info',
     summary: 'Success',

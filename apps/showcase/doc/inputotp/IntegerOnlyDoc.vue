@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref(null)
+const value = ref<any>(null)
 const code = ref({
   basic: `
 <InputOtp v-model="value" integerOnly />

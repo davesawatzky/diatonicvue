@@ -6,7 +6,7 @@ import { ref } from 'vue'
 const toast = useToast()
 const $primevue = usePrimeVue()
 
-const files = ref([])
+const files = ref<any[]>([])
 const totalSize = ref(0)
 const totalSizePercent = ref(0)
 const code = ref({
@@ -302,22 +302,22 @@ const formatSize = (bytes) => {
 `,
 })
 
-function onRemoveTemplatingFile(file, removeFileCallback, index) {
+function onRemoveTemplatingFile(file: any, removeFileCallback: any, index: any) {
   removeFileCallback(index)
   totalSize.value -= parseInt(formatSize(file.size))
   totalSizePercent.value = totalSize.value / 10
 }
-function onSelectedFiles(event) {
+function onSelectedFiles(event: any) {
   files.value = event.files
   files.value.forEach((file) => {
     totalSize.value += parseInt(formatSize(file.size))
   })
   totalSizePercent.value = totalSize.value / 10
 }
-function uploadEvent(callback) {
+function uploadEvent(callback: any) {
   callback()
 }
-function onTemplatedUpload() {
+function onTemplatedUpload(_event?: any) {
   toast.add({
     severity: 'info',
     summary: 'Success',
@@ -325,7 +325,7 @@ function onTemplatedUpload() {
     life: 3000,
   })
 }
-function formatSize(bytes) {
+function formatSize(bytes: any) {
   const k = 1024
   const dm = 3
   const sizes = $primevue.config.locale.fileSizeTypes

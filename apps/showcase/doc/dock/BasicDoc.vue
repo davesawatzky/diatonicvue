@@ -222,7 +222,7 @@ const positions = ref([
     <div class="dock-window" style="backgroundimage: 'url(https://primefaces.org/cdn/primevue/images/dock/window.jpg)'">
       <Dock :model="items" :position="position">
         <template #itemicon="{ item }">
-          <img v-tooltip.top="item.label" :alt="item.label" :src="item.icon" style="width: 100%">
+          <img v-tooltip.top="item.label" :alt="String(item.label)" :src="item.icon" style="width: 100%">
         </template>
       </Dock>
     </div>

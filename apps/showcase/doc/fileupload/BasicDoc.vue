@@ -56,7 +56,7 @@ const onUpload = () => {
 <\/script>
 `,
 })
-const fileupload = ref(null)
+const fileupload = ref<any>(null)
 
 function upload() {
   fileupload.value.upload()

@@ -33,7 +33,7 @@ const docs = ref([
     <div class="relative w-full">
       <Dock :model="items">
         <template #itemicon="{ item }">
-          <img v-tooltip.top="item.label" :alt="item.label" :src="item.icon" style="width: 100%">
+          <img v-tooltip.top="item.label" :alt="String(item.label)" :src="item.icon" style="width: 100%">
         </template>
       </Dock>
     </div>

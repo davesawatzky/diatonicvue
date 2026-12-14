@@ -1463,6 +1463,42 @@ side-effect restore.
         no fix drift (diff = exactly the 33 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 17 (showcase dock + fileupload + inputotp docs):
+      15 files / 33 errors scoped from run25; all resolved
+      (run27 = 118; first gate run26 = 121 left the 3 dock
+      :alt sites — see below).
+      - inputotp (8 files): v-model against `ref(null)` failed
+        against InputOtp's `boolean | string | undefined`
+        modelValue. → `ref<any>(null)` (null preserved).
+      - dock: onDockItemClick/commandHandler params;
+        images/nodes refs → `ref<any>(null)` (Tree/Galleria
+        :value bindings follow); the three `:alt="item.label"`
+        sites (TS2322) — MenuItem.label is the published
+        `string | ((...args:any)=>string) | undefined` union
+        (label may be a getter), alt wants `string |
+        undefined`.
+      - fileupload: onAdvancedUpload/onTemplatedUpload take
+        `_event?: any` (template passes $event, handlers took
+        0 args — TS2554); fileupload ref + CustomUploadDoc
+        event/e.target/src refs; TemplateDoc files ref →
+        `ref<any[]>([])` (never[] forEach), onRemove
+        TemplatingFile/onSelectedFiles/uploadEvent/formatSize
+        params.
+      - LESSON (dock :alt): `item.label || ''` does NOT fix
+        the union — `||` only strips undefined; the function
+        member is always truthy and survives (run26 proved
+        it). Only String()/typeof guards narrow it. Final
+        form `:alt="String(item.label)"` — identical for the
+        real data (labels are always non-empty strings), so
+        zero behavior change; unreachable undefined edge
+        would render "undefined" instead of "".
+      - Gates: run27 118 vs run25 151 (−33 = exactly the
+        family; remainder 0; non-family byte-identical —
+        118 lines). eslint 0E/2W with per-file HEAD parity
+        (2 pre-existing template-shadow warnings); no fix
+        drift. primevue suite 3F/434P of 437 = baseline.
+      - Behavior: type-level; the String(item.label) alt
+        edits are behavior-identical for the shipped data.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

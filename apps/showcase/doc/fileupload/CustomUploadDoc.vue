@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const src = ref(null)
+const src = ref<any>(null)
 const code = ref({
   basic: `
 <FileUpload mode="basic" @select="onFileSelect" customUpload auto severity="secondary" class="p-button-outlined" />
@@ -64,10 +64,10 @@ function onFileSelect(event) {
 `,
 })
 
-function onFileSelect(event) {
+function onFileSelect(event: any) {
   const file = event.files[0]
   const reader = new FileReader()
-  reader.onload = async (e) => {
+  reader.onload = async (e: any) => {
     src.value = e.target.result
   }
   reader.readAsDataURL(file)
