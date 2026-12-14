@@ -770,6 +770,48 @@ side-effect restore.
         files touched).
       - Behavior: type-level except the 16 ref inits null → []
         (proven neutral above). Flagged.
+    - Batch 3 (services .js→.ts): 8 services converted via `git mv`
+      (history preserved); gate 1340 → 1344 (run9) → 1340
+      (run10), net zero — 52 backlog errors reworded, 0 new after
+      the two unmasking fixes.
+      - Method: mirror volt's T2.3 typed pattern, data preserved
+        exactly (volt↔showcase diffs are branding only, e.g.
+        `primevue.png` vs `primeng.png`; volt files NOT copied).
+        Three exported interfaces extracted verbatim from volt
+        (Product/ProductWithOrder, Customer, Car) and prepended;
+        annotations: `getProductsData(): Product[]`,
+        `getProductsWithOrdersData(): ProductWithOrder[]`,
+        `generateCar(id: number): Car`, `getIcon(id: string)`.
+        CountryService/EventService/NodeService/PhotoService are
+        pure renames (0 content diff — matching volt's passing
+        versions, 0 diff lines). No explicit `.js` service imports
+        anywhere (grep-verified); the tsconfig `allowJs` without
+        `checkJs` resolved them by extension.
+      - Strict-check unmasking (the converted files are now
+        checked; run9 +4, all fixed): LazyLoadDoc.vue(399,21)
+        TS2554 — `CustomerService.getCustomers()` with 0 args;
+        probe-verified the `.js` era tolerated under-arity calls
+        (strict + allowJs + !checkJs, exit 0) while `.ts`
+        enforces arity. Fix: `params?: Record<string, any>` —
+        the body already guards falsy params (`params ? … : ''`);
+        the only 0-arg call site is LazyLoadDoc:399 (184/316 are
+        display-only doc strings). IconService TS7034/TS7005 ×3 —
+        `const icons = []` evolves inside a method closure
+        (getIcon pushes later); fix `const icons: any[] = []`
+        (volt's IconService lacks this code, so volt never hit
+        it).
+      - 52 backlog errors reworded, same file:line:code, message
+        text only: `Product[]` (46) / `Product[][]` (3) / `Car[]`
+        (2) / `ProductWithOrder[]` (1) replace inline literal
+        shapes in pre-existing `Ref<null>`-assignment messages.
+        Flagged per the batch-1 AppConfigurator:190 precedent.
+      - Gates: run9→run10 comm-diff = 0 new, exactly the 4 fixes;
+        vs run8 net 0 (the 52 rewordings). eslint gate: 8 renamed
+        files 0E/W=0 (HEAD baselines empty for the new paths —
+        the `.js` originals were 0E/0W). primevue suite 3F/434P
+        of 437 = baseline (no primevue files touched).
+      - Behavior: type-level everywhere; the optional param and
+        the `any[]` annotation are both type-only.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -930,3 +972,20 @@ side-effect restore.
     so null ≡ []; DataTable's `value` prop explicitly accepts null
     and [] renders the same empty state. Runtime-adjacent; clears
     16 assignment + 21 template-binding errors.
+- Phase 2 T2.4 batch 3 (showcase — no published-type changes;
+  app-internal items flagged):
+  - 8 services renamed `.js` → `.ts` (git mv): the showcase
+    tsconfig is `allowJs` WITHOUT `checkJs`, so the rename
+    subjects the service code to strict checking for the first
+    time. App-internal (showcase is not published); no consumer
+    impact.
+  - `CustomerService.getCustomers(params)` →
+    `params?: Record<string, any>`: `.ts` enforces call arity and
+    LazyLoadDoc.vue:399 calls it with 0 args; the function body
+    already guards falsy params, so runtime is unchanged.
+    Widening; flag for awareness.
+  - 52 pre-existing backlog errors reworded (same file:line:code):
+    the new named interfaces (`Product[]`, `Car[]`,
+    `ProductWithOrder[]`) replace inline literal shapes in the
+    error messages. Flagged because the message text differs from
+    the recorded baseline.
