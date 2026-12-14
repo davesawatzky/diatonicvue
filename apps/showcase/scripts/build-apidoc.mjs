@@ -42,11 +42,15 @@ async function getTypeDoc(typeDocOptions) {
     // The dts-retirement campaign adds sibling PascalCase `.ts` types modules
     // (Badge.ts, DataTable.ts, ...) that are the generator's source of truth; the
     // published surface remains the generated `.d.ts`. Documenting both files into
-    // the same module duplicate-declares every type and perturbs the checker's
-    // union reflection order in unrelated modules (verified: 22 semantically
-    // neutral reorder diffs in Button/InputText/Password/Textarea/TreeTable).
-    // Exclude the `.ts` sources from docs — `[!d]` keeps `.d.ts` matched out of the
-    // pattern (a bare `[A-Z]*.ts` would also match `X.d.ts`).
+    // the same module duplicate-declares every type, so exclude the `.ts` sources
+    // from docs — `[!d]` keeps `.d.ts` matched out of the pattern (a bare
+    // `[A-Z]*.ts` would also match `X.d.ts`).
+    // Separately: the 22 union-member reorder diffs observed in batch 1.x
+    // (Button/InputText/Password/Textarea/TreeTable props) are environmental
+    // reflection-order noise, NOT caused by these types modules — a pristine
+    // worktree at the same commit does not reproduce them (batch 1.3
+    // investigation). The parity harness (scripts/diff-apidoc.mjs --semantic)
+    // normalizes union order at `.type` paths so the gate stays robust.
     exclude: ['**/[A-Z]*[!d].ts'],
     ...typeDocOptions,
   })
