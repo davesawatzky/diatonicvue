@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { TreeNode } from 'primevue/treenode'
 import { onMounted, ref } from 'vue'
-import { NodeService } from '/service/NodeService'
+import { NodeService } from '@/service/NodeService'
 
-const nodes = ref(null)
+const nodes = ref<TreeNode[]>([])
 const selectedValue1 = ref({})
 const selectedValue2 = ref({})
 const code = ref({

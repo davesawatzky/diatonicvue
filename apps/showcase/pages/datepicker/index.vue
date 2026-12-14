@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import AccessibilityDoc from '@/doc/datepicker/AccessibilityDoc'
+import AccessibilityDoc from '@/doc/datepicker/AccessibilityDoc.vue'
 import BasicDoc from '@/doc/datepicker/BasicDoc.vue'
 import ButtonBarDoc from '@/doc/datepicker/ButtonBarDoc.vue'
 import ClearIconDoc from '@/doc/datepicker/ClearIconDoc.vue'

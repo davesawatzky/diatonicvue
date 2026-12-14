@@ -721,6 +721,55 @@ side-effect restore.
       bug, out of scope). App-side batches follow (services
       .js→.ts + TS2307, DocApi infra, designer, doc/datatable
       samples, landing, template animations, demo components).
+    - Batch 2 (TS2307 module-resolution family): 21 TS2307 → 0;
+      gate 1398 → 1377 (run7) → 1340 (run8).
+      - Causes: 16 real imports used a leading slash
+        `/service/*` (resolves against the filesystem root, not
+        the app root — the app convention is `@/service/*`);
+        5 imports of `.vue` components omitted the extension
+        (3 pages: avatar/breadcrumb/datepicker AccessibilityDoc,
+        TemplateDoc; 2 dynamicdialog demos: FooterDemo,
+        ProductListDemo). Line-addressed sed for the leading
+        slashes — FormsDoc's display-only code strings keep
+        their `/service/` copies (:48/:93), never edited.
+      - Same-line unmasking trade: while the imports failed, the
+        service was `any`, so `.then(data => ...)` had implicit-
+        any `data` (TS7006 ×16) and the assignment to `Ref<null>`
+        silently passed. Once resolved, `data` is typed → TS7006
+        gone ×16, latent TS2322 (`Ref<null>` ← array) surfaces
+        ×16 on the same lines.
+      - Root fix (DesignTokenField precedent): 15 treeselect-
+        family files `const nodes = ref(null)` →
+        `ref<TreeNode[]>([])` + `import type { TreeNode } from
+        'primevue/treenode'` (the canonical source — TreeSelect.
+        d.ts imports from the same path; TreeNode requires only
+        `key`, the service data shape is assignable). DataTableDoc
+        `ref<any[]>([])` — DataTable's `value?: readonly T[] |
+        undefined | null` with T=any matches the prop contract
+        until the services .js→.ts batch exports Product.
+        Runtime-neutral: TreeSelect falsy-checks options
+        (`props.options?.forEach`, `!props.options || length ===
+        0`, null ≡ []); DataTable's prop explicitly allows null
+        and [] renders the same empty state.
+      - Bonus: the typed refs also clear 21 backlog template-
+        binding errors (`:options="nodes"` null → `TreeNode[] |
+        undefined`).
+      - Gates: run7 comm-diff = −21 TS2307, −16 TS7006, +16
+        TS2322 (the unmasking trade, same lines). run8 comm-diff
+        = −37 TS2322 (16 assignments + 21 template bindings);
+        the 3 "new" FormsDoc lines are pure +1 shifts from the
+        type-import insertion — their run7 twins at 115/139/140
+        are in the fixed set; zero true new entries. 16 of the
+        20 batch files are now error-free; FormsDoc keeps its
+        3-error forms-docs-family backlog ($form slot access +
+        implicit-any onFormSubmit — same pattern in 33 files,
+        ~97 errors, future batch); ExampleDoc keeps its
+        pre-existing TS18048 (in-place edit, no shift). eslint
+        gate: 0E, per-file warnings identical to HEAD (W=16).
+        primevue suite 3F/434P of 437 = baseline (no primevue
+        files touched).
+      - Behavior: type-level except the 16 ref inits null → []
+        (proven neutral above). Flagged.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -872,3 +921,12 @@ side-effect restore.
     `props.suggestions || []`, so null and `[]` are identical at
     runtime. Flagged as a runtime-adjacent init change that fixes
     three pre-existing errors.
+- Phase 2 T2.4 batch 2 (showcase — no published-type changes;
+  runtime-adjacent item flagged):
+  - 16 service-data ref inits `null` → typed `[]`: 15 treeselect-
+    family `nodes` → `ref<TreeNode[]>([])`, DataTableDoc `products`
+    → `ref<any[]>([])`. TreeSelect falsy-checks its options
+    (`props.options?.forEach`, `!props.options || length === 0`)
+    so null ≡ []; DataTable's `value` prop explicitly accepts null
+    and [] renders the same empty state. Runtime-adjacent; clears
+    16 assignment + 21 template-binding errors.

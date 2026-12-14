@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { TreeNode } from 'primevue/treenode'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { useToast } from 'primevue/usetoast'
 import { onMounted, ref } from 'vue'
 import { z } from 'zod'
-import { NodeService } from '/service/NodeService'
+import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
@@ -18,7 +19,7 @@ const resolver = ref(zodResolver(z.object({
     message: 'Selection is required.',
   }),
 })))
-const nodes = ref(null)
+const nodes = ref<TreeNode[]>([])
 const code = ref({
   basic: `
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full md:w-80">

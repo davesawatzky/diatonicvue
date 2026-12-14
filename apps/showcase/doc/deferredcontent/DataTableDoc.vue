@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useToast } from 'primevue/usetoast'
 import { ref } from 'vue'
-import { ProductService } from '/service/ProductService'
+import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
@@ -81,7 +81,7 @@ const onDataLoad = () => {
 <\/script>
 `,
 })
-const products = ref(null)
+const products = ref<any[]>([])
 
 function onDataLoad() {
   ProductService.getProductsSmall().then(data => products.value = data)

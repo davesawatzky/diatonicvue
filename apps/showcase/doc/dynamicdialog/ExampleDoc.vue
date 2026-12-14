@@ -2,8 +2,8 @@
 import { useDialog } from 'primevue/usedialog'
 import { useToast } from 'primevue/usetoast'
 import { markRaw, ref } from 'vue'
-import FooterDemo from './demo/FooterDemo'
-import ProductListDemo from './demo/ProductListDemo'
+import FooterDemo from './demo/FooterDemo.vue'
+import ProductListDemo from './demo/ProductListDemo.vue'
 
 const dialog = useDialog()
 const toast = useToast()

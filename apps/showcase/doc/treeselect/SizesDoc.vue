@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { TreeNode } from 'primevue/treenode'
 import { onMounted, ref } from 'vue'
-import { NodeService } from '/service/NodeService'
+import { NodeService } from '@/service/NodeService'
 
 const value1 = ref(null)
 const value2 = ref(null)
 const value3 = ref(null)
-const nodes = ref(null)
+const nodes = ref<TreeNode[]>([])
 const code = ref({
   basic: `
 <TreeSelect v-model="value1" :options="nodes" size="small" placeholder="Small" class="md:w-80 w-full" />
