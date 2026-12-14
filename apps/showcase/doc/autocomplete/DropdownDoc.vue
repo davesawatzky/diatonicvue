@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 const value = ref('')
-const items = ref([])
+const items = ref<any[]>([])
 const code = ref({
   basic: `
 <AutoComplete v-model="value" dropdown :suggestions="items" @complete="search" />
@@ -54,7 +54,7 @@ const search = (event) => {
 `,
 })
 
-function search(event) {
+function search(event: any) {
   const _items = [
     ...Array(10).keys(),
   ]

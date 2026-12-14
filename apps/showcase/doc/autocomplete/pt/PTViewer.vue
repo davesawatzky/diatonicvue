@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
 const value = ref('')
-const items = ref([])
+const items = ref<any[]>([])
 const docs = ref([
   {
     data: getPTOptions('AutoComplete'),
@@ -11,7 +11,7 @@ const docs = ref([
   },
 ])
 
-function search(event) {
+function search(event: any) {
   const _items = [
     ...Array(10).keys(),
   ]

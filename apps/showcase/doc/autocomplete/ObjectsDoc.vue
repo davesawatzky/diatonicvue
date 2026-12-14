@@ -2,9 +2,9 @@
 import { onMounted, ref } from 'vue'
 import { CountryService } from '@/service/CountryService'
 
-const countries = ref(null)
+const countries = ref<any>(null)
 const selectedCountry = ref(null)
-const filteredCountries = ref(null)
+const filteredCountries = ref<any>(null)
 const code = ref({
   basic: `
 <AutoComplete v-model="selectedCountry" optionLabel="name" :suggestions="filteredCountries" @complete="search" />
@@ -81,13 +81,13 @@ const search = (event) => {
 `,
 })
 
-function search(event) {
+function search(event: any) {
   setTimeout(() => {
     if (!event.query.trim().length) {
       filteredCountries.value = [...countries.value]
     }
     else {
-      filteredCountries.value = countries.value.filter((country) => {
+      filteredCountries.value = countries.value.filter((country: any) => {
         return country.name.toLowerCase().startsWith(event.query.toLowerCase())
       })
     }

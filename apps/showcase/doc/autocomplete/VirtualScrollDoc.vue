@@ -8,7 +8,7 @@ const items = ref(Array.from({
   value: i,
 })))
 const selectedItem = ref(null)
-const filteredItems = ref(null)
+const filteredItems = ref<any>(null)
 const code = ref({
   basic: `
 <AutoComplete v-model="selectedItem" :suggestions="filteredItems" @complete="searchItems"
@@ -82,12 +82,12 @@ const searchItems = (event) => {
 `,
 })
 
-function searchItems(event) {
+function searchItems(event: any) {
   // in a real application, make a request to a remote url with the query and return filtered results, for demo we filter at client side
   const query = event.query
   const _filteredItems = []
   for (let i = 0; i < items.value.length; i++) {
-    const item = items.value[i]
+    const item = items.value[i]!
     if (item.label.toLowerCase().indexOf(query.toLowerCase()) === 0) {
       _filteredItems.push(item)
     }

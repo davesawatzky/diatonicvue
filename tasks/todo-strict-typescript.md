@@ -1408,6 +1408,37 @@ side-effect restore.
         intended lines). primevue suite 3F/434P of 437 =
         baseline.
       - Behavior: purely type-level.
+    - Batch 15 (showcase autocomplete docs): 15 files / 48
+      errors scoped from run23; all resolved (run24 = 186).
+      Four shapes:
+      - 10 simple docs (BasicDoc/ClearIconDoc/DropdownDoc/
+        FilledDoc/FloatLabelDoc/FluidDoc/IftaLabelDoc/
+        InvalidDoc/MultipleDoc/pt PTViewer): `const items =
+        ref([])` inferred never[] so the search assignment
+        failed (TS2322 string[] → never[]), plus untyped
+        search event param. → `ref<any[]>([])` (initial []
+        preserved) + `event: any`.
+      - ObjectsDoc/ForceSelectionDoc/TemplateDoc: countries/
+        filteredCountries `ref(null)` cascaded into spread/
+        filter/assignment/template-binding errors (TS2488/
+        TS2322/TS18047) + event/country params. → both refs
+        `ref<any>(null)` (null initial value preserved —
+        zero runtime change) + `event: any` + `country: any`.
+        Docstring copies of the filter line are 12-space
+        indented vs the script's 6-space, so the line-start
+        (\n-prefixed) anchor is unique (count-asserted).
+      - GroupDoc: filteredCities ref(null) + event param.
+      - VirtualScrollDoc: filteredItems ref(null) +
+        searchItems event param + `items.value[i]` under
+        noUncheckedIndexedAccess (TS18048) → script-side `!`
+        (i < length bound makes it runtime-safe).
+      - Gates: run24 186 vs run23 234 (−48 = exactly the
+        family; remainder 0; non-family byte-identical —
+        186 lines). eslint 0E/2W with per-file HEAD parity
+        (2 pre-existing prefer-separate-static-class); no
+        fix drift (diff = exactly the 37 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

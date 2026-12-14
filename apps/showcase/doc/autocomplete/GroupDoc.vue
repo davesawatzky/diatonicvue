@@ -3,7 +3,7 @@ import { FilterMatchMode, FilterService } from '@primevue/core/api'
 import { ref } from 'vue'
 
 const selectedCity = ref(null)
-const filteredCities = ref(null)
+const filteredCities = ref<any>(null)
 const groupedCities = ref([
   {
     label: 'Germany',
@@ -229,7 +229,7 @@ const search = (event) => {
 `,
 })
 
-function search(event) {
+function search(event: any) {
   const query = event.query
   const newFilteredCities = []
   for (const country of groupedCities.value) {

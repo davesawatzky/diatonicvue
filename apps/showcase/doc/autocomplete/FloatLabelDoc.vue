@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const value1 = ref('')
 const value2 = ref('')
 const value3 = ref('')
-const items = ref([])
+const items = ref<any[]>([])
 const code = ref({
   basic: `
 <FloatLabel>
@@ -95,7 +95,7 @@ const search = (event) => {
 `,
 })
 
-function search(event) {
+function search(event: any) {
   items.value = [
     ...Array(10).keys(),
   ].map(item => `${event.query}-${item}`)
