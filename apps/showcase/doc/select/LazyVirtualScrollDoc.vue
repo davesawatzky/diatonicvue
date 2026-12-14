@@ -93,9 +93,9 @@ const onLazyLoad = (event) => {
 `,
 })
 
-let loadLazyTimeout = null
+let loadLazyTimeout: any = null
 
-function onLazyLoad(event) {
+function onLazyLoad(event: any) {
   loading.value = true
   if (loadLazyTimeout) {
     clearTimeout(loadLazyTimeout)

@@ -182,9 +182,9 @@ const save = () => {
 <\/script>
 `,
 })
-const menu = ref(null)
+const menu = ref<any>(null)
 
-function toggle(event) {
+function toggle(event: any) {
   menu.value.toggle(event)
 }
 </script>

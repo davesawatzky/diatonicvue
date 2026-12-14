@@ -6,7 +6,7 @@ const toast = useToast()
 
 const visible = ref(false)
 const progress = ref(0)
-const interval = ref(null)
+const interval = ref<any>(null)
 const code = ref({
   basic: `
 <Toast position="top-center" group="headless" @close="visible = false">

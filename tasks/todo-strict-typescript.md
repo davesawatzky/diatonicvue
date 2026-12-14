@@ -1573,6 +1573,29 @@ side-effect restore.
         no fix drift (diff = exactly the 10 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 21 (showcase menu-toggle + timer families): 7
+      files / 15 errors scoped from run30; all resolved
+      (run31 = 35).
+      - menu-toggle (inputgroup ButtonDoc, menu PopupDoc,
+        panel TemplateDoc, tieredmenu PopupDoc): the overlay
+        `const menu = ref(null)` + `function toggle(event)`
+        pair → `ref<any>(null)` clears the menu.value
+        possibly-null TS18047 and `(event: any)` clears
+        TS7006. Docstring copies use `ref();` / const-arrow
+        so the anchors are unique.
+      - timers: progressbar DynamicDoc + toast HeadlessDoc
+        hold a setInterval handle in `ref(null)`; assigning
+        the Timeout and passing it to clearInterval both fail
+        → `ref<any>(null)` clears each pair. select
+        LazyVirtualScrollDoc's evolving `let
+        loadLazyTimeout = null` → `let ... : any = null`
+        (TS7034/TS7005) + onLazyLoad event param.
+      - Gates: run31 35 vs run30 50 (−15 = exactly the
+        family; remainder 0; non-family byte-identical —
+        35 lines). eslint 0E/0W with per-file HEAD parity;
+        no fix drift (diff = exactly the 12 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

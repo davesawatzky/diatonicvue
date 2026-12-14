@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const toast = useToast()
 
 const value = ref(0)
-const interval = ref(null)
+const interval = ref<any>(null)
 const code = ref({
   basic: `
 <ProgressBar :value="value"></ProgressBar>
