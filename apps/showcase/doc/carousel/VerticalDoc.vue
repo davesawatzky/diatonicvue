@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <Carousel :value="products" :numVisible="1" :numScroll="1" orientation="vertical" verticalViewPortHeight="330px" containerClass="flex items-center">
@@ -155,7 +155,7 @@ const getSeverity = (status) => {
 ...`,
 })
 
-function getSeverity(status) {
+function getSeverity(status: any) {
   switch (status) {
     case 'INSTOCK':
       return 'success'
@@ -164,7 +164,7 @@ function getSeverity(status) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
 

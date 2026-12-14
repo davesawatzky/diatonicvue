@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const layout = ref('grid')
 const options = ref(['list', 'grid'])
 const code = ref({

@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const responsiveOptions = ref([
   {
     breakpoint: '1400px',
@@ -221,7 +221,7 @@ const getSeverity = (status) => {
 ...`,
 })
 
-function getSeverity(status) {
+function getSeverity(status: any) {
   switch (status) {
     case 'INSTOCK':
       return 'success'
@@ -230,7 +230,7 @@ function getSeverity(status) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
 

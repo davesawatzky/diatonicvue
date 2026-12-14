@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const layout = ref('grid')
 const options = ref(['list', 'grid'])
 const code = ref({
@@ -357,7 +357,7 @@ const getSeverity = (product) => {
         `,
 })
 
-function getSeverity(product) {
+function getSeverity(product: any) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -366,7 +366,7 @@ function getSeverity(product) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
 

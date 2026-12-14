@@ -2,9 +2,9 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const sortKey = ref(null)
-const sortOrder = ref(null)
+const sortOrder = ref<any>(null)
 const sortField = ref(null)
 const sortOptions = ref([
   {
@@ -270,7 +270,7 @@ const getSeverity = (product) => {
         `,
 })
 
-function getSeverity(product) {
+function getSeverity(product: any) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -279,10 +279,10 @@ function getSeverity(product) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
-function onSortChange(event) {
+function onSortChange(event: any) {
   const value = event.value.value
   const sortValue = event.value
   if (value.indexOf('!') === 0) {

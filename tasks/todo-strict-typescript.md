@@ -1439,6 +1439,30 @@ side-effect restore.
         fix drift (diff = exactly the 37 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 16 (showcase carousel + dataview docs): 11 files /
+      35 errors scoped from run24; all resolved (run25 = 151).
+      Uniform product-list family: `const products = ref(null)`
+      + ProductService assignment (TS2322 Product[] → null) +
+      getSeverity helper (untyped param + `return null` into
+      the Tag severity hinted union).
+      - Carousel (5 files): products → `ref<any>(null)`,
+        getSeverity(status) param, `return null` → `return
+        undefined` (batch-6 family shape).
+      - Dataview: BasicDoc/PaginationDoc/pt PTViewer standard
+        (product param); LayoutDoc same edits but clears its
+        two severity call sites (401/448) with the single
+        return-undefined fix; LoadingDoc products ref only;
+        SortingDoc additionally `sortOrder = ref(null)` →
+        `ref<any>(null)` (literal -1/1 assignments TS2322) +
+        onSortChange(event) param. sortField needs no fix —
+        it only ever receives `any` values from the untyped
+        event.
+      - Gates: run25 151 vs run24 186 (−35 = exactly the
+        family; remainder 0; non-family byte-identical —
+        151 lines). eslint 0E/0W with per-file HEAD parity;
+        no fix drift (diff = exactly the 33 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
