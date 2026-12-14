@@ -702,7 +702,7 @@ Object.assign(exposed, {
       </InputIcon>
     </IconField>
     <div :class="base.cx('wrapper')" :style="{ maxHeight: scrollHeight }" :data-p="wrapperDataP" v-bind="base.ptm('wrapper')">
-      <slot name="header" :value="value" :expanded-keys="expandedKeys" :selection-keys="selectionKeys" />
+      <slot name="header" :value="value" :expandedKeys="expandedKeys" :selectionKeys="selectionKeys" />
       <ul v-if="!empty" :class="base.cx('rootChildren')" role="tree" :aria-labelledby="ariaLabelledby" :aria-label="ariaLabel" v-bind="base.ptm('rootChildren')">
         <TreeNode
           v-for="(node, index) of valueToRender"
@@ -736,7 +736,7 @@ Object.assign(exposed, {
           {{ emptyMessageText }}
         </slot>
       </div>
-      <slot name="footer" :value="value" :expanded-keys="expandedKeys" :selection-keys="selectionKeys" />
+      <slot name="footer" :value="value" :expandedKeys="expandedKeys" :selectionKeys="selectionKeys" />
     </div>
   </div>
 </template>

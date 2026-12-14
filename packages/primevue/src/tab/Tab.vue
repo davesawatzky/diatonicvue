@@ -234,5 +234,5 @@ function scrollInView(element: any) {
   <component :is="as" v-if="!asChild" v-ripple :class="base.cx('root')" :data-p="dataP" v-bind="attrs" @click="onClick">
     <slot />
   </component>
-  <slot v-else :data-p="dataP" :class="base.cx('root')" :active="active" :a11y-attrs="a11yAttrs" :on-click="onClick" />
+  <slot v-else :dataP="dataP" :class="base.cx('root')" :active="active" :a11yAttrs="a11yAttrs" :onClick="onClick" />
 </template>

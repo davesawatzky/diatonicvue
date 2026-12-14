@@ -95,6 +95,6 @@ Object.assign(styleExposed, { active })
       </component>
     </template>
 
-    <slot v-else :class="base.cx('root')" :active="active" :a11y-attrs="a11yAttrs" />
+    <slot v-else :class="base.cx('root')" :active="active" :a11yAttrs="a11yAttrs" />
   </template>
 </template>

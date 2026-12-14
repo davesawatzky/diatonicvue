@@ -743,7 +743,7 @@ function scrollValueInView() {
         </slot>
       </div>
     </div>
-    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick">
+    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clearCallback="onClearClick">
       <!-- eslint-disable-next-line vue/no-unused-refs -- $refs topology kept verbatim from the Options API original (dead but public plumbing) -->
       <component :is="clearIcon ? 'i' : TimesIcon" ref="clearIcon" :class="[base.cx('clearIcon'), clearIcon]" v-bind="base.ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
     </slot>
@@ -809,7 +809,7 @@ function scrollValueInView() {
                 <slot name="itemtogglericon" :node="iconSlotProps.node" :expanded="iconSlotProps.expanded" :class="iconSlotProps.class" />
               </template>
               <template v-if="$slots.itemcheckboxicon" #checkboxicon="iconSlotProps">
-                <slot name="itemcheckboxicon" :checked="iconSlotProps.checked" :partial-checked="iconSlotProps.partialChecked" :class="iconSlotProps.class" />
+                <slot name="itemcheckboxicon" :checked="iconSlotProps.checked" :partialChecked="iconSlotProps.partialChecked" :class="iconSlotProps.class" />
               </template>
             </TSTree>
             <div v-if="emptyOptions && !loading" :class="base.cx('emptyMessage')" v-bind="base.ptm('emptyMessage')">

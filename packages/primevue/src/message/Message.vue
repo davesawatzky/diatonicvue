@@ -98,7 +98,7 @@ onMounted(() => {
   <transition name="p-message" appear v-bind="base.ptmi('transition')">
     <div v-if="visible" :class="base.cx('root')" role="alert" aria-live="assertive" aria-atomic="true" :data-p="dataP" v-bind="base.ptm('root')">
       <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper')">
-        <slot v-if="$slots.container" name="container" :close-callback="close" />
+        <slot v-if="$slots.container" name="container" :closeCallback="close" />
         <div v-else :class="base.cx('content')" :data-p="dataP" v-bind="base.ptm('content')">
           <slot name="icon" :class="base.cx('icon')">
             <component :is="icon ? 'span' : null" :class="[base.cx('icon'), icon]" :data-p="dataP" v-bind="base.ptm('icon')" />

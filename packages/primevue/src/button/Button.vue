@@ -222,5 +222,5 @@ const mergedAttrs = computed(() => {
       <Badge v-if="props.badge" :value="props.badge" :class="props.badgeClass" :severity="props.badgeSeverity" :unstyled="props.unstyled" :pt="base.ptm('pcBadge')" />
     </slot>
   </component>
-  <slot v-else :class="base.cx('root')" :a11y-attrs="a11yAttrs" />
+  <slot v-else :class="base.cx('root')" :a11yAttrs="a11yAttrs" />
 </template>

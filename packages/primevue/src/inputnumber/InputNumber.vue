@@ -1368,7 +1368,7 @@ function minBoundry() {
       @focus="onInputFocus"
       @blur="onInputBlur"
     />
-    <slot v-if="showClear && buttonLayout !== 'vertical'" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick">
+    <slot v-if="showClear && buttonLayout !== 'vertical'" name="clearicon" :class="base.cx('clearIcon')" :clearCallback="onClearClick">
       <TimesIcon ref="clearIcon" :class="[base.cx('clearIcon')]" v-bind="base.ptm('clearIcon')" @click="onClearClick" />
     </slot>
     <span v-if="showButtons && buttonLayout === 'stacked'" :class="base.cx('buttonGroup')" v-bind="base.ptm('buttonGroup')" :data-p="dataP">

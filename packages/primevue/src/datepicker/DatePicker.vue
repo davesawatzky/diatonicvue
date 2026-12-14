@@ -3410,10 +3410,10 @@ Object.assign(styleExposed, {
       @blur="onBlur"
       @keydown="onKeyDown"
     />
-    <slot v-if="showClear && !inline" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick">
+    <slot v-if="showClear && !inline" name="clearicon" :class="base.cx('clearIcon')" :clearCallback="onClearClick">
       <TimesIcon ref="clearIcon" :class="[base.cx('clearIcon')]" v-bind="base.ptm('clearIcon')" @click="onClearClick" />
     </slot>
-    <slot v-if="showIcon && iconDisplay === 'button' && !inline" name="dropdownbutton" :toggle-callback="onButtonClick">
+    <slot v-if="showIcon && iconDisplay === 'button' && !inline" name="dropdownbutton" :toggleCallback="onButtonClick">
       <button
         :class="base.cx('dropdown')"
         :disabled="disabled"
@@ -3432,7 +3432,7 @@ Object.assign(styleExposed, {
     </slot>
     <template v-else-if="showIcon && iconDisplay === 'input' && !inline">
       <span v-if="$slots.inputicon || showIcon" :class="base.cx('inputIconContainer')" :data-p="inputIconDataP" v-bind="base.ptm('inputIconContainer')">
-        <slot name="inputicon" :class="base.cx('inputIcon')" :click-callback="onButtonClick">
+        <slot name="inputicon" :class="base.cx('inputIcon')" :clickCallback="onButtonClick">
           <component :is="icon ? 'i' : CalendarIcon" :class="[icon, base.cx('inputIcon')]" v-bind="base.ptm('inputicon')" @click="onButtonClick" />
         </slot>
       </span>
@@ -3459,7 +3459,7 @@ Object.assign(styleExposed, {
               <div v-for="(month, groupIndex) of months" :key="month.month + month.year" :class="base.cx('calendar')" v-bind="base.ptm('calendar')">
                 <div :class="base.cx('header')" v-bind="base.ptm('header')">
                   <slot name="header" />
-                  <slot name="prevbutton" :action-callback="(event: MouseEvent) => onPrevButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
+                  <slot name="prevbutton" :actionCallback="(event: MouseEvent) => onPrevButtonClick(event)" :keydownCallback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                     <Button
                       v-show="groupIndex === 0"
                       :ref="previousButtonRef"
@@ -3541,7 +3541,7 @@ Object.assign(styleExposed, {
                       <slot name="decade" :years="yearPickerValues"> {{ yearPickerValues[0].value }} - {{ yearPickerValues[yearPickerValues.length - 1].value }} </slot>
                     </span>
                   </div>
-                  <slot name="nextbutton" :action-callback="(event: MouseEvent) => onNextButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
+                  <slot name="nextbutton" :actionCallback="(event: MouseEvent) => onNextButtonClick(event)" :keydownCallback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                     <Button
                       v-show="numberOfMonths === 1 ? true : groupIndex === numberOfMonths - 1"
                       :ref="nextButtonRef"
@@ -3582,7 +3582,7 @@ Object.assign(styleExposed, {
                     <tr v-for="(week, i) of month.dates" :key="`${week[0].day}${week[0].month}`" v-bind="base.ptm('tableBodyRow')">
                       <td v-if="showWeek" :class="base.cx('weekNumber')" v-bind="base.ptm('weekNumber')" data-pc-group-section="tablebodycell">
                         <span :class="base.cx('weekLabelContainer')" v-bind="base.ptm('weekLabelContainer', { context: { disabled: showWeek } })" :data-p-disabled="showWeek" data-pc-group-section="tablebodycelllabel">
-                          <slot name="weeklabel" :week-number="month.weekNumbers[i]">
+                          <slot name="weeklabel" :weekNumber="month.weekNumbers[i]">
                             <span v-if="month.weekNumbers[i] < 10" style="visibility: hidden" v-bind="base.ptm('weekLabel')">0</span>
                             {{ month.weekNumbers[i] }}
                           </slot>
@@ -3864,7 +3864,7 @@ Object.assign(styleExposed, {
               <span v-bind="base.ptm('separator')" data-pc-group-section="timepickerlabel">{{ timeSeparator }}</span>
             </div>
             <div v-if="hourFormat == '12'" :class="base.cx('ampmPicker')" v-bind="base.ptm('ampmPicker')">
-              <slot name="ampmincrementbutton" :toggle-callback="(event: Event) => toggleAMPM(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
+              <slot name="ampmincrementbutton" :toggleCallback="(event: Event) => toggleAMPM(event)" :keydownCallback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :class="base.cx('pcIncrementButton')"
                   :aria-label="$primevue.config.locale.am"
@@ -3884,7 +3884,7 @@ Object.assign(styleExposed, {
                 </Button>
               </slot>
               <span v-bind="base.ptm('ampm')" data-pc-group-section="timepickerlabel">{{ pm ? $primevue.config.locale.pm : $primevue.config.locale.am }}</span>
-              <slot name="ampmdecrementbutton" :toggle-callback="(event: Event) => toggleAMPM(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
+              <slot name="ampmdecrementbutton" :toggleCallback="(event: Event) => toggleAMPM(event)" :keydownCallback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :class="base.cx('pcDecrementButton')"
                   :aria-label="$primevue.config.locale.pm"
@@ -3905,8 +3905,8 @@ Object.assign(styleExposed, {
             </div>
           </div>
           <div v-if="showButtonBar" :class="base.cx('buttonbar')" v-bind="base.ptm('buttonbar')">
-            <slot name="buttonbar" :today-callback="(event: Event) => onTodayButtonClick(event)" :clear-callback="(event: Event) => onClearButtonClick(event)">
-              <slot name="todaybutton" :action-callback="(event: Event) => onTodayButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
+            <slot name="buttonbar" :todayCallback="(event: Event) => onTodayButtonClick(event)" :clearCallback="(event: Event) => onClearButtonClick(event)">
+              <slot name="todaybutton" :actionCallback="(event: Event) => onTodayButtonClick(event)" :keydownCallback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :label="todayLabel"
                   :class="base.cx('pcTodayButton')"
@@ -3918,7 +3918,7 @@ Object.assign(styleExposed, {
                   @keydown="onContainerButtonKeydown"
                 />
               </slot>
-              <slot name="clearbutton" :action-callback="(event: Event) => onClearButtonClick(event)" :keydown-callback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
+              <slot name="clearbutton" :actionCallback="(event: Event) => onClearButtonClick(event)" :keydownCallback="(event: KeyboardEvent) => onContainerButtonKeydown(event)">
                 <Button
                   :label="clearLabel"
                   :class="base.cx('pcClearButton')"

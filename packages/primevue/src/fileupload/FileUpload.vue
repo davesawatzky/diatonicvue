@@ -604,7 +604,7 @@ Object.assign(exposed, {
   <div v-if="isAdvanced" :class="base.cx('root')" v-bind="base.ptmi('root')">
     <input ref="fileInput" type="file" :multiple="multiple" :accept="accept" :disabled="chooseDisabled" v-bind="base.ptm('input')" @change="onFileSelect">
     <div :class="base.cx('header')" v-bind="base.ptm('header')">
-      <slot name="header" :files="files" :uploaded-files="uploadedFiles" :choose-callback="choose" :upload-callback="uploader" :clear-callback="clear">
+      <slot name="header" :files="files" :uploadedFiles="uploadedFiles" :chooseCallback="choose" :uploadCallback="uploader" :clearCallback="clear">
         <Button
           :label="chooseButtonLabel"
           :class="chooseButtonClass"
@@ -641,7 +641,7 @@ Object.assign(exposed, {
       </slot>
     </div>
     <div ref="content" :class="base.cx('content')" v-bind="base.ptm('content')" :data-p-highlight="false" @dragenter="onDragEnter" @dragover="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
-      <slot name="content" :files="files" :uploaded-files="uploadedFiles" :remove-uploaded-file-callback="removeUploadedFile" :remove-file-callback="remove" :progress="progress" :messages="messages">
+      <slot name="content" :files="files" :uploadedFiles="uploadedFiles" :removeUploadedFileCallback="removeUploadedFile" :removeFileCallback="remove" :progress="progress" :messages="messages">
         <ProgressBar v-if="hasFiles" :value="progress" :show-value="false" :unstyled="unstyled" :pt="base.ptm('pcProgressbar')" />
         <Message v-for="msg of messages" :key="msg" severity="error" :unstyled="unstyled" :pt="base.ptm('pcMessage')" @close="onMessageClose">
           {{ msg }}

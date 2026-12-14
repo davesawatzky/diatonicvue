@@ -732,7 +732,7 @@ Object.assign(exposed, {
 <template>
   <div :class="base.cx('filter')" v-bind="getColumnPT('filter')">
     <div v-if="display === 'row'" :class="base.cx('filterElementContainer')" v-bind="{ ...filterInputProps, ...getColumnPT('filterElementContainer') }">
-      <component :is="filterElement" :field="field" :filter-model="filters[field]" :filter-callback="filterCallback" />
+      <component :is="filterElement" :field="field" :filterModel="filters[field]" :filterCallback="filterCallback" />
     </div>
     <Button
       v-if="showMenuButton"
@@ -766,7 +766,7 @@ Object.assign(exposed, {
           @click="onContentClick"
           @mousedown="onContentMouseDown"
         >
-          <component :is="filterHeaderTemplate" :field="field" :filter-model="filters[field]" :filter-callback="filterCallback" />
+          <component :is="filterHeaderTemplate" :field="field" :filterModel="filters[field]" :filterCallback="filterCallback" />
           <template v-if="display === 'row'">
             <ul :class="base.cx('filterConstraintList')" v-bind="getColumnPT('filterConstraintList')">
               <li
@@ -815,7 +815,7 @@ Object.assign(exposed, {
                   :pt="getColumnPT('pcFilterConstraintDropdown')"
                   @update:model-value="onMenuMatchModeChange($event, Number(i))"
                 />
-                <component :is="filterElement" v-if="display === 'menu'" :field="field" :filter-model="fieldConstraint" :filter-callback="filterCallback" :apply-filter="applyFilter" />
+                <component :is="filterElement" v-if="display === 'menu'" :field="field" :filterModel="fieldConstraint" :filterCallback="filterCallback" :applyFilter="applyFilter" />
                 <div v-if="showRemoveIcon" v-bind="getColumnPT('filterRemove')">
                   <Button
                     type="button"
@@ -860,7 +860,7 @@ Object.assign(exposed, {
                 :pt="getColumnPT('pcFilterClearButton')"
                 @click="clearFilter()"
               />
-              <component :is="filterClearTemplate" v-else :field="field" :filter-model="filters[field]" :filter-callback="clearFilter" />
+              <component :is="filterClearTemplate" v-else :field="field" :filterModel="filters[field]" :filterCallback="clearFilter" />
               <template v-if="showApplyButton">
                 <Button
                   v-if="!filterApplyTemplate"
@@ -872,11 +872,11 @@ Object.assign(exposed, {
                   :pt="getColumnPT('pcFilterApplyButton')"
                   @click="applyFilter()"
                 />
-                <component :is="filterApplyTemplate" v-else :field="field" :filter-model="filters[field]" :filter-callback="applyFilter" />
+                <component :is="filterApplyTemplate" v-else :field="field" :filterModel="filters[field]" :filterCallback="applyFilter" />
               </template>
             </div>
           </template>
-          <component :is="filterFooterTemplate" :field="field" :filter-model="filters[field]" :filter-callback="filterCallback" />
+          <component :is="filterFooterTemplate" :field="field" :filterModel="filters[field]" :filterCallback="filterCallback" />
         </div>
       </transition>
     </Portal>

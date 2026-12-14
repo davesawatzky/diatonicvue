@@ -196,7 +196,7 @@ function onHide() {
     @update:visible="onHide"
   >
     <template v-if="$slots.container" #container="slotProps">
-      <slot name="container" :message="confirmation" :close-callback="slotProps.closeCallback" :accept-callback="accept" :reject-callback="reject" :init-drag-callback="slotProps.initDragCallback" />
+      <slot name="container" :message="confirmation" :closeCallback="slotProps.closeCallback" :acceptCallback="accept" :rejectCallback="reject" :initDragCallback="slotProps.initDragCallback" />
     </template>
     <template v-if="!$slots.container">
       <template v-if="!$slots.message">

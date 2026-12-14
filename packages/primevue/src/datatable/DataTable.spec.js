@@ -534,6 +534,51 @@ describe('dataTable.vue', () => {
     expect(wrapper.emitted()['value-change'][0][0].length).not.toEqual(3)
   })
 
+  // Regression: the eslint attribute-hyphenation fixer renamed the camelCase
+  // bindings on <component :is> invocations to kebab-case (:filter-model).
+  // Those invocations render slot functions as functional components WITHOUT
+  // declared props, so Vue hands them the raw vnode prop keys verbatim — the
+  // documented #filter slot contract (`{ filterModel, filterCallback }`)
+  // destructured undefined and the filter row failed to render.
+  it('should render row filter inputs with camelCase #filter slot props', async () => {
+    wrapper = mount(DataTable, {
+      global: {
+        plugins: [PrimeVue],
+        components: { Column, InputText },
+      },
+      props: {
+        value: smallData,
+        filters: {
+          global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+          name: { value: null, matchMode: FilterMatchMode.STARTS_WITH },
+        },
+        filterDisplay: 'row',
+        dataKey: 'id',
+      },
+      slots: {
+        default: `
+          <Column field="name" header="Name">
+            <template #filter="slotProps">
+              <div data-test="slot-keys">{{ Object.keys(slotProps).sort().join(',') }}</div>
+              <InputText v-model="slotProps.filterModel.value" @input="slotProps.filterCallback()" data-test="name-filter" />
+            </template>
+          </Column>
+        `,
+      },
+    })
+
+    // the filter input must render at all (pre-fix the slot threw and nothing rendered)
+    expect(wrapper.find('[data-test="name-filter"]').exists()).toBe(true)
+
+    // slot props arrive with the documented camelCase keys
+    expect(wrapper.find('[data-test="slot-keys"]').text()).toBe('field,filterCallback,filterModel')
+
+    // the callback chain works end to end: typing updates the filter model and applies it
+    await wrapper.find('[data-test="name-filter"]').setValue('b')
+
+    expect(wrapper.emitted('update:filters')[0][0].name.value).toBe('b')
+  })
+
   // selection
   it('should single select', async () => {
     await wrapper.setProps({ selection: null, selectionMode: 'single' })

@@ -76,7 +76,7 @@ provide('$parentInstance', base.hostInstance)
       <slot name="display" />
     </div>
     <div v-else :class="base.cx('content')" v-bind="base.ptm('content')">
-      <slot name="content" :close-callback="close" />
+      <slot name="content" :closeCallback="close" />
     </div>
   </div>
 </template>

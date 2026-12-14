@@ -770,28 +770,28 @@ Object.assign(exposed, {
       <slot name="movecontrolsstart" />
       <Button :aria-label="moveToTargetAriaLabel" :disabled="moveDisabled(0)" v-bind="{ ...buttonProps, ...moveToTargetProps }" :pt="base.ptm('pcMoveToTargetButton')" :unstyled="unstyled" @click="moveToTarget">
         <template #icon>
-          <slot name="movetotargeticon" :view-changed="viewChanged">
+          <slot name="movetotargeticon" :viewChanged="viewChanged">
             <component :is="viewChanged ? AngleDownIcon : AngleRightIcon" v-bind="base.ptm('pcMoveToTargetButton').icon" data-pc-section="movetotargeticon" />
           </slot>
         </template>
       </Button>
       <Button :aria-label="moveAllToTargetAriaLabel" :disabled="moveAllDisabled('sourceList')" v-bind="{ ...buttonProps, ...moveAllToTargetProps }" :pt="base.ptm('pcMoveAllToTargetButton')" :unstyled="unstyled" @click="moveAllToTarget">
         <template #icon>
-          <slot name="movealltotargeticon" :view-changed="viewChanged">
+          <slot name="movealltotargeticon" :viewChanged="viewChanged">
             <component :is="viewChanged ? AngleDoubleDownIcon : AngleDoubleRightIcon" v-bind="base.ptm('pcMoveAllToTargetButton').icon" data-pc-section="movealltotargeticon" />
           </slot>
         </template>
       </Button>
       <Button :aria-label="moveToSourceAriaLabel" :disabled="moveDisabled(1)" v-bind="{ ...buttonProps, ...moveToSourceProps }" :pt="base.ptm('pcMoveToSourceButton')" :unstyled="unstyled" @click="moveToSource">
         <template #icon>
-          <slot name="movetosourceicon" :view-changed="viewChanged">
+          <slot name="movetosourceicon" :viewChanged="viewChanged">
             <component :is="viewChanged ? AngleUpIcon : AngleLeftIcon" v-bind="base.ptm('pcMoveToSourceButton').icon" data-pc-section="movetosourceicon" />
           </slot>
         </template>
       </Button>
       <Button :aria-label="moveAllToSourceAriaLabel" :disabled="moveAllDisabled('targetList')" v-bind="{ ...buttonProps, ...moveAllToSourceProps }" :pt="base.ptm('pcMoveAllToSourceButton')" :unstyled="unstyled" @click="moveAllToSource">
         <template #icon>
-          <slot name="movealltosourceicon" :view-changed="viewChanged">
+          <slot name="movealltosourceicon" :viewChanged="viewChanged">
             <component :is="viewChanged ? AngleDoubleUpIcon : AngleDoubleLeftIcon" v-bind="base.ptm('pcMoveAllToSourceButton').icon" data-pc-section="movealltosourceicon" />
           </slot>
         </template>

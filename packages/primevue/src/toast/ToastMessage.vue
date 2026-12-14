@@ -170,7 +170,7 @@ function handleMouseLeave(event: any) {
 
 <template>
   <div :class="[base.cx('message'), message.styleClass]" role="alert" aria-live="assertive" aria-atomic="true" :data-p="dataP" v-bind="base.ptm('message')" @click="onMessageClick" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
-    <component :is="templates.container" v-if="templates.container" :message="message" :close-callback="onCloseClick" />
+    <component :is="templates.container" v-if="templates.container" :message="message" :closeCallback="onCloseClick" />
     <div v-else :class="[base.cx('messageContent'), message.contentStyleClass]" v-bind="base.ptm('messageContent')">
       <template v-if="!templates.message">
         <component :is="templates.messageicon ? templates.messageicon : templates.icon ? templates.icon : iconComponent && iconComponent.name ? iconComponent : 'span'" :class="base.cx('messageIcon')" v-bind="base.ptm('messageIcon')" />

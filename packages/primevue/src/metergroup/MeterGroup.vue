@@ -113,19 +113,19 @@ provide('$parentInstance', base.hostInstance)
 
 <template>
   <div :class="base.cx('root')" role="meter" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="totalPercent" :data-p="dataP" v-bind="base.ptmi('root')">
-    <slot v-if="labelPosition === 'start'" name="label" :value="value" :total-percent="totalPercent" :percentages="percentages">
+    <slot v-if="labelPosition === 'start'" name="label" :value="value" :totalPercent="totalPercent" :percentages="percentages">
       <MeterGroupLabel :value="value" :label-position="labelPosition" :label-orientation="labelOrientation" :unstyled="unstyled" :pt="pt" />
     </slot>
-    <slot name="start" :value="value" :total-percent="totalPercent" :percentages="percentages" />
+    <slot name="start" :value="value" :totalPercent="totalPercent" :percentages="percentages" />
     <div :class="base.cx('meters')" :data-p="dataP" v-bind="base.ptm('meters')">
       <template v-for="(val, index) in value" :key="index">
-        <slot name="meter" :value="val" :index="index" :class="base.cx('meter')" :orientation="orientation" :size="percentValue(val.value)" :total-percent="totalPercent">
+        <slot name="meter" :value="val" :index="index" :class="base.cx('meter')" :orientation="orientation" :size="percentValue(val.value)" :totalPercent="totalPercent">
           <span v-if="roundedPercent(val.value)" :class="base.cx('meter')" :style="meterCalculatedStyles(val)" :data-p="dataP" v-bind="getPTOptions('meter', val, index)" />
         </slot>
       </template>
     </div>
-    <slot name="end" :value="value" :total-percent="totalPercent" :percentages="percentages" />
-    <slot v-if="labelPosition === 'end'" name="label" :value="value" :total-percent="totalPercent" :percentages="percentages">
+    <slot name="end" :value="value" :totalPercent="totalPercent" :percentages="percentages" />
+    <slot v-if="labelPosition === 'end'" name="label" :value="value" :totalPercent="totalPercent" :percentages="percentages">
       <MeterGroupLabel :value="value" :label-position="labelPosition" :label-orientation="labelOrientation" :unstyled="unstyled" :pt="pt" />
     </slot>
   </div>

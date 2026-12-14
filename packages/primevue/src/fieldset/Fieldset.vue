@@ -79,7 +79,7 @@ provide('$parentInstance', base.hostInstance)
 <template>
   <fieldset :class="base.cx('root')" :data-p="dataP" v-bind="base.ptmi('root')">
     <legend :class="base.cx('legend')" :data-p="dataP" v-bind="base.ptm('legend')">
-      <slot name="legend" :toggle-callback="toggle">
+      <slot name="legend" :toggleCallback="toggle">
         <span v-if="!toggleable" :id="`${base.$id.value}_header`" :class="base.cx('legendLabel')" v-bind="base.ptm('legendLabel')">{{ legend }}</span>
         <button
           v-if="toggleable"

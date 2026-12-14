@@ -231,7 +231,7 @@ function getMenuItemProps(processedItem: any, index: number) {
               </template>
             </a>
           </template>
-          <component :is="templates.item" v-else :item="processedItem.item" :has-submenu="isItemGroup(processedItem)" :label="getItemLabel(processedItem)" :props="getMenuItemProps(processedItem, index)" />
+          <component :is="templates.item" v-else :item="processedItem.item" :hasSubmenu="isItemGroup(processedItem)" :label="getItemLabel(processedItem)" :props="getMenuItemProps(processedItem, index)" />
         </div>
         <div v-if="isItemVisible(processedItem) && isItemGroup(processedItem)" :class="base.cx('overlay')" v-bind="base.ptm('overlay')">
           <div :class="base.cx('grid')" v-bind="base.ptm('grid')">

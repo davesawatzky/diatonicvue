@@ -528,14 +528,14 @@ function unbindDocumentDragEndListener() {
     <div v-if="containerVisible" :ref="maskRef" :class="base.cx('mask')" :style="base.sx('mask', true, { position, modal })" :data-p="dataP" v-bind="base.ptm('mask')" @mousedown="onMaskMouseDown" @mouseup="onMaskMouseUp">
       <transition name="p-dialog" appear v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
         <div v-if="visible" :ref="containerRef" v-focustrap="{ disabled: !modal }" :class="base.cx('root')" :style="base.sx('root')" role="dialog" :aria-labelledby="ariaLabelledById ?? undefined" :aria-modal="modal" :data-p="dataP" v-bind="base.ptmi('root')">
-          <slot v-if="$slots.container" name="container" :close-callback="close" :maximize-callback="(event: any) => maximize(event)" :init-drag-callback="initDrag" />
+          <slot v-if="$slots.container" name="container" :closeCallback="close" :maximizeCallback="(event: any) => maximize(event)" :initDragCallback="initDrag" />
           <template v-else>
             <div v-if="showHeader" :ref="headerContainerRef" :class="base.cx('header')" v-bind="base.ptm('header')" @mousedown="initDrag">
               <slot name="header" :class="base.cx('title')">
                 <span v-if="header" :id="ariaLabelledById" :class="base.cx('title')" v-bind="base.ptm('title')">{{ header }}</span>
               </slot>
               <div :class="base.cx('headerActions')" v-bind="base.ptm('headerActions')">
-                <slot v-if="maximizable" name="maximizebutton" :maximized="maximized" :maximize-callback="(event: any) => maximize(event)">
+                <slot v-if="maximizable" name="maximizebutton" :maximized="maximized" :maximizeCallback="(event: any) => maximize(event)">
                   <Button
                     :ref="maximizableRef"
                     :autofocus="focusableMax"
@@ -554,7 +554,7 @@ function unbindDocumentDragEndListener() {
                     </template>
                   </Button>
                 </slot>
-                <slot v-if="closable" name="closebutton" :close-callback="close">
+                <slot v-if="closable" name="closebutton" :closeCallback="close">
                   <Button
                     :ref="closeButtonRef"
                     :autofocus="focusableClose"

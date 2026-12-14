@@ -65,5 +65,5 @@ const attrs = computed(() => mergeProps(a11yAttrs.value, base.ptmi('root', ptPar
       </component>
     </transition>
   </template>
-  <slot v-else :class="base.cx('root')" :active="$pcAccordionPanel.active" :a11y-attrs="a11yAttrs" />
+  <slot v-else :class="base.cx('root')" :active="$pcAccordionPanel.active" :a11yAttrs="a11yAttrs" />
 </template>

@@ -162,20 +162,20 @@ provide('$parentInstance', base.hostInstance)
           <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper', ptParams)">
             <StepperSeparator v-if="isSeparatorVisible" :data-p="dataP" />
             <div :class="base.cx('content')" :data-p="dataP" v-bind="getPTOptions('content')">
-              <slot :active="active" :activate-callback="(val: any) => updateValue(val)" />
+              <slot :active="active" :activateCallback="(val: any) => updateValue(val)" />
             </div>
           </div>
         </component>
       </transition>
     </template>
-    <slot v-else :active="active" :a11y-attrs="a11yAttrs" :activate-callback="(val: any) => updateValue(val)" />
+    <slot v-else :active="active" :a11yAttrs="a11yAttrs" :activateCallback="(val: any) => updateValue(val)" />
   </template>
   <template v-else>
     <template v-if="!asChild">
       <component :is="as" v-show="active" :id="id" ref="rootEl" :class="base.cx('root')" role="tabpanel" :aria-controls="ariaControls" v-bind="getPTOptions('root')">
-        <slot :active="active" :activate-callback="(val: any) => updateValue(val)" />
+        <slot :active="active" :activateCallback="(val: any) => updateValue(val)" />
       </component>
     </template>
-    <slot v-else-if="asChild && active" :active="active" :a11y-attrs="a11yAttrs" :activate-callback="(val: any) => updateValue(val)" />
+    <slot v-else-if="asChild && active" :active="active" :a11yAttrs="a11yAttrs" :activateCallback="(val: any) => updateValue(val)" />
   </template>
 </template>

@@ -88,6 +88,24 @@ export default antfu(
     },
   },
   {
+    // Library templates: camelCase attribute bindings on <component :is> and
+    // <slot> tags ARE the PrimeVue public slot-props API. The values bound
+    // there are slot/template FUNCTIONS (filterElement, filterHeaderTemplate,
+    // paginator callbacks, ...); when invoked via <component :is> they are
+    // functional components WITHOUT declared props, so Vue hands them the raw
+    // vnode prop keys verbatim (initProps: `instance.props = attrs`). The
+    // attribute-hyphenation fixer silently renames :filterModel ->
+    // :filter-model, which made every documented slot contract destructure
+    // undefined (#filter="slotProps => slotProps.filterModel",
+    // #clearicon="clearCallback", :pageCount, :a11yAttrs, ...) — this was the
+    // DataTable filter-row regression (filterModel undefined in #filter
+    // slots). Upstream PrimeVue keeps these camelCase; keep them here too.
+    files: ['packages/primevue/src/**/*.vue'],
+    rules: {
+      'vue/attribute-hyphenation': 'off',
+    },
+  },
+  {
     // Legacy patterns deferred to the Composition API conversion phases —
     // tracked in tasks/todo.md. Downgraded to warnings (instead of fixed)
     // because changing them in library code risks behavior changes that need

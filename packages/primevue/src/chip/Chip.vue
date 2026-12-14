@@ -74,7 +74,7 @@ function close(event: Event) {
         {{ label }}
       </div>
     </slot>
-    <slot v-if="removable" name="removeicon" :remove-callback="close" :keydown-callback="onKeydown">
+    <slot v-if="removable" name="removeicon" :removeCallback="close" :keydownCallback="onKeydown">
       <component :is="removeIcon ? 'span' : TimesCircleIcon" :class="[base.cx('removeIcon'), removeIcon]" v-bind="base.ptm('removeIcon')" @click="close" @keydown="onKeydown" />
     </slot>
   </div>

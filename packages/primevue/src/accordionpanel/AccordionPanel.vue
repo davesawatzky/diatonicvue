@@ -72,5 +72,5 @@ const attrs = computed(() => mergeProps(a11yAttrs.value, base.ptmi('root', ptPar
   <component :is="as" v-if="!asChild" :class="base.cx('root')" v-bind="attrs">
     <slot />
   </component>
-  <slot v-else :class="base.cx('root')" :active="active" :a11y-attrs="a11yAttrs" />
+  <slot v-else :class="base.cx('root')" :active="active" :a11yAttrs="a11yAttrs" />
 </template>

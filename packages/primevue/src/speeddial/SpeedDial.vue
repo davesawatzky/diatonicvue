@@ -585,7 +585,7 @@ function listRef(el: any) {
 
 <template>
   <div :ref="containerRef" :class="containerClass" :style="[style, base.sx('root')]" v-bind="base.ptmi('root')">
-    <slot name="button" :visible="d_visible" :toggle-callback="onClick">
+    <slot name="button" :visible="d_visible" :toggleCallback="onClick">
       <Button
         :class="[base.cx('pcButton'), buttonClass]"
         :disabled="disabled"
@@ -641,7 +641,7 @@ function listRef(el: any) {
               </template>
             </Button>
           </template>
-          <component :is="$slots.item" v-else :item="item" :on-click="(event: any) => onItemClick(event, item)" :toggle-callback="(event: any) => onItemClick(event, item)" />
+          <component :is="$slots.item" v-else :item="item" :onClick="(event: any) => onItemClick(event, item)" :toggleCallback="(event: any) => onItemClick(event, item)" />
         </li>
       </template>
     </ul>

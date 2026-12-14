@@ -210,5 +210,5 @@ function changeFocusedPanel(event: any, element: any) {
       />
     </slot>
   </component>
-  <slot v-else :class="base.cx('root')" :active="$pcAccordionPanel.active" :a11y-attrs="a11yAttrs" :on-click="onClick" />
+  <slot v-else :class="base.cx('root')" :active="$pcAccordionPanel.active" :a11yAttrs="a11yAttrs" :onClick="onClick" />
 </template>

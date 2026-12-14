@@ -212,7 +212,7 @@ function onTabClick(event: any, index: number) {
     <template v-if="hasAccordionTab">
       <AccordionPanel v-for="(tab, i) of tabs" :key="getKey(tab, i)" :value="`${i}`" :pt="{ root: getTabPT(tab, 'root', i) }" :disabled="getTabProp(tab, 'disabled')">
         <AccordionHeader :class="getTabProp(tab, 'headerClass')" :pt="getHeaderPT(tab, i)">
-          <component :is="tab.children.headericon" v-if="tab.children && tab.children.headericon" :is-tab-active="isItemActive(`${i}`)" :active="isItemActive(`${i}`)" :index="i" />
+          <component :is="tab.children.headericon" v-if="tab.children && tab.children.headericon" :isTabActive="isItemActive(`${i}`)" :active="isItemActive(`${i}`)" :index="i" />
           <span v-if="tab.props && tab.props.header" v-bind="getTabPT(tab, 'headertitle', i)">{{ tab.props.header }}</span>
           <template #toggleicon="slotProps">
             <!-- NB: 'ChevronDownIcon' is NOT registered in the original's components

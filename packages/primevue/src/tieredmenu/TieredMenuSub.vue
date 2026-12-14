@@ -228,7 +228,7 @@ function containerRef(el: any) {
                 </template>
               </a>
             </template>
-            <component :is="templates.item" v-else :item="processedItem.item" :has-submenu="!!getItemProp(processedItem, 'items')" :label="getItemLabel(processedItem)" :props="getMenuItemProps(processedItem, index)" />
+            <component :is="templates.item" v-else :item="processedItem.item" :hasSubmenu="!!getItemProp(processedItem, 'items')" :label="getItemLabel(processedItem)" :props="getMenuItemProps(processedItem, index)" />
           </div>
           <TieredMenuSub
             v-if="isItemVisible(processedItem) && isItemGroup(processedItem)"

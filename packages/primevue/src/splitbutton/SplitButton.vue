@@ -247,7 +247,7 @@ provide('$parentInstance', base.hostInstance)
         <slot name="menuitemicon" :item="slotProps.item" :class="slotProps.class" />
       </template>
       <template v-if="$slots.item" #item="slotProps">
-        <slot name="item" :item="slotProps.item" :has-submenu="slotProps.hasSubmenu" :label="slotProps.label" :props="slotProps.props" />
+        <slot name="item" :item="slotProps.item" :hasSubmenu="slotProps.hasSubmenu" :label="slotProps.label" :props="slotProps.props" />
       </template>
     </PVSMenu>
   </div>

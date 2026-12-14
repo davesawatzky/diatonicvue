@@ -818,7 +818,7 @@ function menubarRef(el: any) {
       <slot name="start" />
     </div>
     <!-- TODO: menubutton deprecated since v4.0. Use button -->
-    <slot :id="$id" :name="$slots.button ? 'button' : 'menubutton'" :class="base.cx('button')" :toggle-callback="(event: any) => menuButtonClick(event)">
+    <slot :id="$id" :name="$slots.button ? 'button' : 'menubutton'" :class="base.cx('button')" :toggleCallback="(event: any) => menuButtonClick(event)">
       <a
         v-if="model && model.length > 0"
         ref="menubutton"

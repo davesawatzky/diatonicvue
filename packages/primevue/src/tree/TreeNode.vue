@@ -891,7 +891,7 @@ Object.assign(exposed, {
         :data-p-partialchecked="partialChecked"
       >
         <template #icon="slotProps">
-          <component :is="templates.checkboxicon" v-if="templates.checkboxicon" :checked="slotProps.checked" :partial-checked="partialChecked" :class="slotProps.class" />
+          <component :is="templates.checkboxicon" v-if="templates.checkboxicon" :checked="slotProps.checked" :partialChecked="partialChecked" :class="slotProps.class" />
         </template>
       </Checkbox>
       <component :is="templates.nodeicon" v-if="templates.nodeicon" :node="node" :class="[base.cx('nodeIcon')]" v-bind="getPTOptions('nodeIcon')" />

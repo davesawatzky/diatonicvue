@@ -207,7 +207,7 @@ function getMenuItemProps(processedItem: any, index: number) {
             :item="processedItem.item"
             :root="false"
             :active="isItemActive(processedItem)"
-            :has-submenu="isItemGroup(processedItem)"
+            :hasSubmenu="isItemGroup(processedItem)"
             :label="getItemLabel(processedItem)"
             :props="getMenuItemProps(processedItem, index)"
           />

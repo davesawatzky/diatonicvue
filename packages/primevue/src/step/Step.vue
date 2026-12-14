@@ -176,5 +176,5 @@ provide('$parentInstance', base.hostInstance)
     </button>
     <StepperSeparator v-if="isSeparatorVisible" :data-p="dataP" />
   </component>
-  <slot v-else :class="base.cx('root')" :active="active" :value="value" :a11y-attrs="a11yAttrs" :activate-callback="onStepClick" />
+  <slot v-else :class="base.cx('root')" :active="active" :value="value" :a11yAttrs="a11yAttrs" :activateCallback="onStepClick" />
 </template>

@@ -336,7 +336,7 @@ Object.assign(exposed, {
         @keydown="onIndicatorKeyDown($event, index)"
       >
         <button v-if="!templates.indicator" type="button" :tabindex="activeIndex === index ? '0' : '-1'" :class="base.cx('indicatorButton')" v-bind="base.ptm('indicatorButton', getIndicatorPTOptions(index))" />
-        <component :is="templates.indicator" v-if="templates.indicator" :index="index" :active-index="activeIndex" :tabindex="activeIndex === index ? '0' : '-1'" />
+        <component :is="templates.indicator" v-if="templates.indicator" :index="index" :activeIndex="activeIndex" :tabindex="activeIndex === index ? '0' : '-1'" />
       </li>
     </ul>
   </div>

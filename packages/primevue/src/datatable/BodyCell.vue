@@ -632,7 +632,7 @@ Object.assign(exposed, {
 
 <template>
   <td v-if="loading" :style="containerStyle" :class="containerClass" role="cell" v-bind="{ ...getColumnPT('root'), ...getColumnPT('bodyCell') }">
-    <component :is="column.children.loading" :data="rowData" :column="column" :field="field" :index="rowIndex" :frozen-row="frozenRow" :loading-options="loadingOptions" />
+    <component :is="column.children.loading" :data="rowData" :column="column" :field="field" :index="rowIndex" :frozenRow="frozenRow" :loadingOptions="loadingOptions" />
   </td>
   <td
     v-else
@@ -656,9 +656,9 @@ Object.assign(exposed, {
       :column="column"
       :field="field"
       :index="rowIndex"
-      :frozen-row="frozenRow"
-      :editor-init-callback="editorInitCallback"
-      :row-toggler-callback="toggleRow"
+      :frozenRow="frozenRow"
+      :editorInitCallback="editorInitCallback"
+      :rowTogglerCallback="toggleRow"
     />
     <component
       :is="column.children.editor"
@@ -667,11 +667,11 @@ Object.assign(exposed, {
       :column="column"
       :field="field"
       :index="rowIndex"
-      :frozen-row="frozenRow"
-      :editor-save-callback="editorSaveCallback"
-      :editor-cancel-callback="editorCancelCallback"
+      :frozenRow="frozenRow"
+      :editorSaveCallback="editorSaveCallback"
+      :editorCancelCallback="editorCancelCallback"
     />
-    <component :is="column.children.body" v-else-if="column.children && column.children.body && !column.children.editor && d_editing" :data="editingRowData" :column="column" :field="field" :index="rowIndex" :frozen-row="frozenRow" />
+    <component :is="column.children.body" v-else-if="column.children && column.children.body && !column.children.editor && d_editing" :data="editingRowData" :column="column" :field="field" :index="rowIndex" :frozenRow="frozenRow" />
     <template v-else-if="columnProp('selectionMode')">
       <DTRadioButton v-if="columnProp('selectionMode') === 'single'" :value="rowData" :name="name" :checked="selected" :column="column" :index="index" :unstyled="unstyled" :pt="pt" @change="toggleRowWithRadio($event, rowIndex)" />
       <DTCheckbox
@@ -705,9 +705,9 @@ Object.assign(exposed, {
         data-pc-group-section="rowactionbutton"
         @click.stop="toggleRow"
       >
-        <component :is="column.children.rowtoggleicon" v-if="column.children && column.children.rowtoggleicon" :class="base.cx('rowToggleIcon')" :row-expanded="isRowExpanded" />
+        <component :is="column.children.rowtoggleicon" v-if="column.children && column.children.rowtoggleicon" :class="base.cx('rowToggleIcon')" :rowExpanded="isRowExpanded" />
         <!-- TODO: Deprecated since v4.0 -->
-        <component :is="column.children.rowtogglericon" v-else-if="column.children && column.children.rowtogglericon" :class="base.cx('rowToggleIcon')" :row-expanded="isRowExpanded" />
+        <component :is="column.children.rowtogglericon" v-else-if="column.children && column.children.rowtogglericon" :class="base.cx('rowToggleIcon')" :rowExpanded="isRowExpanded" />
         <template v-else>
           <span v-if="isRowExpanded && expandedRowIcon" :class="[base.cx('rowToggleIcon'), expandedRowIcon]" />
           <ChevronDownIcon v-else-if="isRowExpanded && !expandedRowIcon" :class="base.cx('rowToggleIcon')" v-bind="getColumnPT('rowToggleIcon')" />

@@ -389,7 +389,7 @@ Object.assign(exposed, {
       <component :is="column.children.header" v-if="column.children && column.children.header" :column="column" />
       <span v-if="columnProp('header')" :class="base.cx('columnTitle')" v-bind="getColumnPT('columnTitle')">{{ columnProp('header') }}</span>
       <span v-if="columnProp('sortable')" v-bind="getColumnPT('sort')">
-        <component :is="(column.children && column.children.sorticon) || sortableColumnIcon" :sorted="sortState.sorted" :sort-order="sortState.sortOrder" :class="base.cx('sortIcon')" v-bind="getColumnPT('sorticon')" />
+        <component :is="(column.children && column.children.sorticon) || sortableColumnIcon" :sorted="sortState.sorted" :sortOrder="sortState.sortOrder" :class="base.cx('sortIcon')" v-bind="getColumnPT('sorticon')" />
       </span>
       <Badge v-if="isMultiSorted()" :class="base.cx('pcSortBadge')" :pt="getColumnPT('pcSortBadge')" :value="getBadgeValue()" size="small" />
       <DTHeaderCheckbox

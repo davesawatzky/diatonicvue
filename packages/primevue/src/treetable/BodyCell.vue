@@ -273,7 +273,7 @@ Object.assign(exposed, {
         @change="toggleCheckbox"
       >
         <template #icon="slotProps">
-          <component :is="templates.checkboxicon" v-if="templates.checkboxicon" :checked="slotProps.checked" :partial-checked="partialChecked" :class="slotProps.class" />
+          <component :is="templates.checkboxicon" v-if="templates.checkboxicon" :checked="slotProps.checked" :partialChecked="partialChecked" :class="slotProps.class" />
         </template>
       </Checkbox>
       <component :is="column.children.body" v-if="column.children && column.children.body" :node="node" :column="column" />

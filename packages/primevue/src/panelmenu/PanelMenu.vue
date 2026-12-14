@@ -346,7 +346,7 @@ function getMenuItemProps(item: any, index: number) {
                 <span :class="base.cx('headerLabel')" v-bind="getPTOptions('headerLabel', item, index)">{{ getItemLabel(item) }}</span>
               </a>
             </template>
-            <component :is="$slots.item" v-else :item="item" :root="true" :active="isItemActive(item)" :has-submenu="isItemGroup(item)" :label="getItemLabel(item)" :props="getMenuItemProps(item, index)" />
+            <component :is="$slots.item" v-else :item="item" :root="true" :active="isItemActive(item)" :hasSubmenu="isItemGroup(item)" :label="getItemLabel(item)" :props="getMenuItemProps(item, index)" />
           </div>
         </div>
         <transition name="p-collapsible" v-bind="base.ptm('transition')">

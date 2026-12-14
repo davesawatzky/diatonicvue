@@ -306,7 +306,7 @@ function isOutsideClicked(event: any) {
           v-if="visible" :ref="containerRef" v-focustrap :class="base.cx('root')" :style="base.sx('root')" :role="modal ? 'dialog' : 'complementary'" :aria-modal="modal ? true : undefined"
           :data-p="dataP" v-bind="base.ptmi('root')"
         >
-          <slot v-if="$slots.container" name="container" :close-callback="hide" />
+          <slot v-if="$slots.container" name="container" :closeCallback="hide" />
           <template v-else>
             <div :ref="headerContainerRef" :class="base.cx('header')" v-bind="base.ptm('header')">
               <slot name="header" :class="base.cx('title')">
@@ -314,7 +314,7 @@ function isOutsideClicked(event: any) {
                   {{ header }}
                 </div>
               </slot>
-              <slot v-if="showCloseIcon" name="closebutton" :close-callback="hide">
+              <slot v-if="showCloseIcon" name="closebutton" :closeCallback="hide">
                 <Button
                   :ref="closeButtonRef" type="button" :class="base.cx('pcCloseButton')" :aria-label="closeAriaLabel" :unstyled="unstyled" v-bind="closeButtonProps" :pt="base.ptm('pcCloseButton')"
                   data-pc-group-section="iconcontainer" @click="hide"

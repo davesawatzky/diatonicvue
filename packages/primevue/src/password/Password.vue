@@ -494,13 +494,13 @@ function onOverlayClick(event: any) {
       @invalid="onInvalid"
     />
     <!-- TODO: hideicon and showicon slots are deprecated since v4.0 -->
-    <slot v-if="toggleMask && unmasked" :name="$slots.maskicon ? 'maskicon' : 'hideicon'" :toggle-callback="onMaskToggle" :class="[base.cx('maskIcon'), maskIcon]" v-bind="base.ptm('maskIcon')">
+    <slot v-if="toggleMask && unmasked" :name="$slots.maskicon ? 'maskicon' : 'hideicon'" :toggleCallback="onMaskToggle" :class="[base.cx('maskIcon'), maskIcon]" v-bind="base.ptm('maskIcon')">
       <component :is="maskIcon ? 'i' : EyeSlashIcon" :class="[base.cx('maskIcon'), maskIcon]" v-bind="base.ptm('maskIcon')" @click="onMaskToggle" />
     </slot>
-    <slot v-if="toggleMask && !unmasked" :name="$slots.unmaskicon ? 'unmaskicon' : 'showicon'" :toggle-callback="onMaskToggle" :class="[base.cx('unmaskIcon')]" v-bind="base.ptm('unmaskIcon')">
+    <slot v-if="toggleMask && !unmasked" :name="$slots.unmaskicon ? 'unmaskicon' : 'showicon'" :toggleCallback="onMaskToggle" :class="[base.cx('unmaskIcon')]" v-bind="base.ptm('unmaskIcon')">
       <component :is="unmaskIcon ? 'i' : EyeIcon" :class="[base.cx('unmaskIcon'), unmaskIcon]" v-bind="base.ptm('unmaskIcon')" @click="onMaskToggle" />
     </slot>
-    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick" v-bind="base.ptm('clearIcon')">
+    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clearCallback="onClearClick" v-bind="base.ptm('clearIcon')">
       <TimesIcon :class="[base.cx('clearIcon')]" v-bind="base.ptm('clearIcon')" @click="onClearClick" />
     </slot>
     <span class="p-hidden-accessible" aria-live="polite" v-bind="base.ptm('hiddenAccesible')" :data-p-hidden-accessible="true">

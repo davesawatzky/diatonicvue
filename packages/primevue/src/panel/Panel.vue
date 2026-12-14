@@ -95,7 +95,7 @@ function onKeyDown(event: KeyboardEvent) {
       </slot>
       <div :class="base.cx('headerActions')" v-bind="base.ptm('headerActions')">
         <slot name="icons" />
-        <slot v-if="props.toggleable" name="togglebutton" :collapsed="d_collapsed" :toggle-callback="(event: Event) => toggle(event)" :keydown-callback="(event: KeyboardEvent) => onKeyDown(event)">
+        <slot v-if="props.toggleable" name="togglebutton" :collapsed="d_collapsed" :toggleCallback="(event: Event) => toggle(event)" :keydownCallback="(event: KeyboardEvent) => onKeyDown(event)">
           <Button
             :id="`${base.$id.value}_header`" :class="base.cx('pcToggleButton')" :aria-label="buttonAriaLabel" :aria-controls="`${base.$id.value}_content`" :aria-expanded="!d_collapsed" :unstyled="props.unstyled"
             v-bind="props.toggleButtonProps" :pt="base.ptm('pcToggleButton')" @click="toggle($event)" @keydown="onKeyDown($event)"

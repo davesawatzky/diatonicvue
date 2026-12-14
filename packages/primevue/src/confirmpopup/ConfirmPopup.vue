@@ -334,7 +334,7 @@ function onOverlayKeydown(event: any) {
   <Portal>
     <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @leave="onLeave" @after-leave="onAfterLeave">
       <div v-if="visible" :ref="containerRef" v-focustrap role="alertdialog" :class="base.cx('root')" :aria-modal="visible" v-bind="base.ptmi('root')" @click="onOverlayClick" @keydown="onOverlayKeydown">
-        <slot v-if="$slots.container" name="container" :message="confirmation" :accept-callback="accept" :reject-callback="reject" />
+        <slot v-if="$slots.container" name="container" :message="confirmation" :acceptCallback="accept" :rejectCallback="reject" />
         <template v-else>
           <template v-if="!$slots.message">
             <div :class="base.cx('content')" v-bind="base.ptm('content')">

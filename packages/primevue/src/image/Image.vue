@@ -267,7 +267,7 @@ provide('$parentInstance', base.hostInstance)
 
 <template>
   <span :class="containerClass" :style="style" v-bind="base.ptmi('root')">
-    <slot name="image" :error-callback="onError">
+    <slot name="image" :errorCallback="onError">
       <img :style="imageStyle" :class="imageClass" v-bind="{ ...$attrs, ...base.ptm('image') }" @error="onError">
     </slot>
     <button
@@ -327,7 +327,7 @@ provide('$parentInstance', base.hostInstance)
         >
           <div v-if="previewVisible" v-bind="base.ptm('originalContainer')">
             <!-- TODO: preview deprecated since v4.0 -->
-            <slot :name="$slots.original ? 'original' : 'preview'" :class="base.cx('original')" :style="imagePreviewStyle" :preview-callback="onPreviewImageClick">
+            <slot :name="$slots.original ? 'original' : 'preview'" :class="base.cx('original')" :style="imagePreviewStyle" :previewCallback="onPreviewImageClick">
               <img :src="$attrs.src" :class="base.cx('original')" :style="imagePreviewStyle" v-bind="base.ptm('original')" @click="onPreviewImageClick">
             </slot>
           </div>

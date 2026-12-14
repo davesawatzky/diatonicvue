@@ -1428,11 +1428,11 @@ function virtualScrollerRef(el: any) {
             </template>
             <template v-else>
               <span v-for="(item, idx) of d_value" :key="`chip-${getLabelByValue(item)}_${idx}`" :class="base.cx('chipItem')" v-bind="base.ptm('chipItem')">
-                <slot name="chip" :value="item" :remove-callback="(event: any) => removeOption(event, item)">
+                <slot name="chip" :value="item" :removeCallback="(event: any) => removeOption(event, item)">
                   <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
                   <Chip :class="base.cx('pcChip')" :label="getLabelByValue(item)" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeOption($event, item)">
                     <template #removeicon>
-                      <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :item="item" :remove-callback="(event: any) => removeOption(event, item)" />
+                      <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :item="item" :removeCallback="(event: any) => removeOption(event, item)" />
                     </template>
                   </Chip>
                 </slot>
@@ -1445,7 +1445,7 @@ function virtualScrollerRef(el: any) {
         </slot>
       </div>
     </div>
-    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clear-callback="onClearClick">
+    <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clearCallback="onClearClick">
       <!-- eslint-disable-next-line vue/no-unused-refs -- $refs topology kept verbatim from the Options API original (dead but public plumbing) -->
       <component :is="clearIcon ? 'i' : TimesIcon" ref="clearIcon" :class="[base.cx('clearIcon'), clearIcon]" v-bind="base.ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
     </slot>
