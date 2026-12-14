@@ -14,7 +14,7 @@ const docs = ref([
   },
 ])
 
-function confirm1(event) {
+function confirm1(event: any) {
   confirm.require({
     target: event.currentTarget,
     message: 'Are you sure you want to proceed?',

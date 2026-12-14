@@ -103,7 +103,7 @@ const requireConfirmation = (event) => {
 `,
 })
 
-function requireConfirmation(event) {
+function requireConfirmation(event: any) {
   confirm.require({
     target: event.currentTarget,
     group: 'headless',

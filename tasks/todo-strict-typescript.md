@@ -1524,6 +1524,36 @@ side-effect restore.
         no fix drift (diff = exactly the 18 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 19 (showcase icons + confirmpopup + message +
+      stepper docs): 7 files / 24 errors scoped from run28;
+      all resolved (run29 = 66).
+      - icons ListDoc: icons/filter → `ref<any>(null)`; the
+        filter/sort/some callback params get explicit `: any`
+        — verified via a standalone tsc probe that callbacks
+        passed to methods on `any`-typed callees still trip
+        TS7006 under noImplicitAny.
+      - confirmpopup (4 files): the live `function X(event)`
+        handlers → `(event: any)` (the event is forwarded to
+        confirm.require's target; any avoids a currentTarget
+        null cascade). Docstring copies are method-shorthand/
+        const-arrow so the function-decl anchors are unique.
+      - message DynamicDoc: messages → `ref<any[]>([])` —
+        one edit clears the three never-assignment TS2322s and
+        the three msg.id/severity/content TS2339s.
+      - stepper TemplateDoc: the three live as-child class
+        bindings compare the slot-scope value (published
+        `string | number`) against the numeric activeStep;
+        wrap value in `Number(...)` (batch-11 String()
+        precedent, JS-safe, identical at runtime since :value
+        is always 1/2/3). The trailing comma distinguishes the
+        live lines from the docstring copies.
+      - Gates: run29 66 vs run28 90 (−24 = exactly the
+        family; remainder 0; non-family byte-identical —
+        66 lines). eslint 0E/1W with per-file HEAD parity
+        (pre-existing unused-btn warning); no fix drift
+        (diff = exactly the 15 intended lines). primevue
+        suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

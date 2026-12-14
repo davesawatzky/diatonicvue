@@ -114,7 +114,7 @@ const showTemplate = (event) => {
 `,
 })
 
-function showTemplate(event) {
+function showTemplate(event: any) {
   confirm.require({
     target: event.currentTarget,
     group: 'templating',

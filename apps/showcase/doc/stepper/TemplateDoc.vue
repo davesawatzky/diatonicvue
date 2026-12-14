@@ -388,7 +388,7 @@ const option10 = ref(false);
             <button class="bg-transparent border-0 inline-flex flex-col gap-2" v-bind="a11yAttrs.header" @click="activateCallback">
               <span
                 class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center" :class="[
-                  { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep },
+                  { 'bg-primary text-primary-contrast border-primary': Number(value) <= activeStep, 'border-surface-200 dark:border-surface-700': Number(value) > activeStep },
                 ]"
               >
                 <i class="pi pi-user" />
@@ -402,7 +402,7 @@ const option10 = ref(false);
             <button class="bg-transparent border-0 inline-flex flex-col gap-2" v-bind="a11yAttrs.header" @click="activateCallback">
               <span
                 class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center" :class="[
-                  { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep },
+                  { 'bg-primary text-primary-contrast border-primary': Number(value) <= activeStep, 'border-surface-200 dark:border-surface-700': Number(value) > activeStep },
                 ]"
               >
                 <i class="pi pi-star" />
@@ -416,7 +416,7 @@ const option10 = ref(false);
             <button class="bg-transparent border-0 inline-flex flex-col gap-2" v-bind="a11yAttrs.header" @click="activateCallback">
               <span
                 class="rounded-full border-2 w-12 h-12 inline-flex items-center justify-center" :class="[
-                  { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep },
+                  { 'bg-primary text-primary-contrast border-primary': Number(value) <= activeStep, 'border-surface-200 dark:border-surface-700': Number(value) > activeStep },
                 ]"
               >
                 <i class="pi pi-id-card" />
