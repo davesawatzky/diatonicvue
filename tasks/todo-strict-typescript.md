@@ -1323,6 +1323,36 @@ side-effect restore.
         parity. primevue suite 3F/434P of 437 = baseline.
       - Behavior: type-level except the two flagged AppMenuItem/
         AppTopBar items above.
+    - Batch 12 (showcase template-features animation pair): 2
+      files / 45 errors scoped from run20; all resolved
+      (run21 = 317). Same IntersectionObserver/getCurrentInstance
+      root cause as batch 11's DeferredDemo.
+      - observer/timeout explicit-any lets; `getCurrentInstance()`
+        → `as any` (nullable instance + .proxy reads in
+        mounted/unmount); `([entry]: any)` observer callback
+        param; handler params annotated (enterCardArea/
+        leaveCardArea/orderNumber/handleClick/handleHover/
+        handleBtnClick).
+      - Timer refs: intervalIds → `ref<any[]>([])` (TS2322
+        Timeout into never[]); intervalId → `ref<any>(null)`
+        (TS2322 Timeout into null + TS2769 clearInterval(null)
+        x2).
+      - The `setTimeout(fn, { threshold: 0.2 })` shape (TS2769
+        x2) is preserved verbatim at type level with an `as any`
+        on the options object: git history shows it has been the
+        shipped form since the original Options-API implementation
+        (`this.timeout = setTimeout(..., { threshold: 0.2 })`).
+        At runtime the object coerces to NaN -> 0 delay and the
+        IntersectionObserver keeps its default threshold, so the
+        behavior is the long-standing one; relocating the options
+        would change the animation trigger and is out of scope
+        for a type-only pass. Flagged.
+      - Gates: run21 317 vs run20 362 (−45 = exactly the family;
+        remainder 0; non-family byte-identical — 317 lines).
+        eslint 0E/4W on both files with per-file HEAD parity.
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: type-level except the preserved setTimeout
+        options quirk above (unchanged from the shipped form).
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1655,3 +1685,15 @@ side-effect restore.
     (Vue duplicate-key warning at runtime). The new key is
     the obvious intent and unique. Behavior-affecting
     (key values change); flagged.
+- Phase 2 T2.4 batch 12 (template-features animation pair —
+  no published-type changes; one observation flagged):
+  - TemplateFeaturesAnimation(.Inline): `setTimeout(fn, {
+    threshold: 0.2 })` kept verbatim (options object cast `as
+    any` to satisfy the overload). Git history confirms this
+    is the original shipped form (`this.timeout = setTimeout(
+    ..., { threshold: 0.2 })` from the first implementation);
+    at runtime the delay coerces NaN -> 0 and the observer
+    uses its default threshold. Relocating the options to the
+    IntersectionObserver constructor would change the visible
+    animation trigger timing, so the quirk is preserved and
+    documented here in case a behavior fix is ever wanted.

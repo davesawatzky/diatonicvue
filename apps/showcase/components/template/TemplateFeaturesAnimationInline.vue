@@ -24,19 +24,19 @@ const props = defineProps({
   },
 })
 
-const instance = getCurrentInstance()
+const instance = getCurrentInstance() as any
 
 const selectedID = ref(1)
 const hoveredID = ref(null)
-const intervalId = ref(null)
+const intervalId = ref<any>(null)
 
-let observer = null
-let timeout = null
+let observer: any = null
+let timeout: any = null
 
-function handleClick(id) {
+function handleClick(id: any) {
   selectedID.value = id
 }
-function handleBtnClick(id) {
+function handleBtnClick(id: any) {
   handleClick(id)
   props.parentHandleClick(props.parentID)
   clearInterval(intervalId.value)
@@ -48,7 +48,7 @@ function startInterval() {
       : selectedID.value + 1
   }, props.inlineSeconds)
 }
-function enterCardArea(id) {
+function enterCardArea(id: any) {
   hoveredID.value = id
   props.parentHandleHover(props.parentID, 'onMouseEnter')
 }
@@ -58,7 +58,7 @@ function leaveCardArea() {
 }
 
 onMounted(() => {
-  observer = new IntersectionObserver(([entry]) => {
+  observer = new IntersectionObserver(([entry]: any) => {
     clearTimeout(timeout)
     if (entry.isIntersecting) {
       timeout = setTimeout(() => {
@@ -66,7 +66,7 @@ onMounted(() => {
         observer.unobserve(instance.proxy.$el)
       }, {
         threshold: 0.2,
-      })
+      } as any)
     }
   })
   observer.observe(instance.proxy.$el)
