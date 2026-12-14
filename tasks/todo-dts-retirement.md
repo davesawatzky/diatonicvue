@@ -206,7 +206,10 @@ below; counts are re-measured, never quoted from memory.
         published d.ts surface only; `[!d]` keeps `.d.ts` from matching
         (a bare `[A-Z]*.ts` would also exclude `X.d.ts`). Result: full-state
         diff = **31 paths, intended-only**, byte-identical to the no-`.ts`
-        state, deterministic, no glob warnings.
+        state, deterministic, no glob warnings. *(Batch 1.3 supersedes the
+        reorder attribution: the 22 reorder diffs are environmental — a
+        pristine worktree at the same commit does not reproduce them; the
+        exclude itself stands, duplicate declarations being real.)*
       - Gates: primevue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
         library build EXIT 0 (`dist/datatable/index.d.ts` byte-identical to
         generated src; `index.mjs` 339 KB with the component intact —
@@ -219,6 +222,62 @@ below; counts are re-measured, never quoted from memory.
         default-value re-indents (cosmetic — filterButtonProps/
         editButtonProps `@defaultValue` JSDoc indent from the lift; values
         identical).
+- [x] Batch 1.3 — menu cluster (menu, tieredmenu, megamenu, contextmenu,
+      panelmenu): types into source → regenerate → gates → apidoc parity →
+      flag list. Scope: 5 shadows → 5 sibling types modules; SFC
+      type-based-macro conversion **skipped** (1.2 precedent: the cluster
+      shares the BaseMenu architecture, so the same precise-types-vs-runtime
+      mismatch is expected; runtime props + array-form emits unchanged —
+      zero runtime risk). Findings:
+      - **Derivation**: scripted lift (`derive-menu-cluster.mjs`) → Menu.ts
+        371 / TieredMenu.ts 403 / MegaMenu.ts 397 / ContextMenu.ts 396 /
+        PanelMenu.ts 393 lines, with asserted-unique fixes: **14 `| null`
+        truth-fixes** (model ×5, ariaLabel ×4, ariaLabelledby ×4, PanelMenu
+        expandedKeys ×1 — runtime `default: null` missing from the published
+        types), **PanelMenu `update:expandedKeys` payload `(value: any)` →
+        `(value: PanelMenuExpandedKeys)`** (the batch's only `any`-tightening;
+        all other `any` sites kept as extension points per 1.1/1.2 precedent),
+        `export declare type`→`export type`, DefineComponent dropped from
+        core imports.
+      - **Audit**: emits parity complete for all 5 (array-form names = d.ts
+        keys); `overlay-click` emissions are `OverlayEventBus.emit` (global
+        bus — red herring, not component emits); MegaMenu/PanelMenu
+        legitimately use 3-generic `DefineComponent` wrappers (kept).
+      - **TieredMenu header URL truth-fix**: hand-written JSDoc carried a
+        copy-paste bug `[Live Demo](…/menu/)` → `/tieredmenu/` in
+        `TieredMenu.ts` (+1 apidoc path `.tieredmenu.description`).
+      - **Generator `parseHeaderInfo` fix** (`generate-dts.mjs`): previously
+        took only the first description line; now collects all content lines
+        until a blank/tag line, joined `'\n * '`. Backward-compatible
+        (single-line headers byte-identical; only multi-line headers —
+        TieredMenu — change).
+      - **Apidoc union-reorder investigation — resolved (supersedes 1.2's
+        co-existence attribution)**: the 22 member-reorder diffs are
+        **environmental reflection-order noise**, not content-driven.
+        Evidence: (1) reorder present in raw typedoc JSON (checker level,
+        not the index.json conversion); (2) parking all 4 existing types
+        modules out of the program → same 53-path diff; (3) **decisive**:
+        pristine git worktree at the same commit (node_modules remapped to
+        the store, `.nuxt` copied) → **31 paths, intended-only**, while the
+        content-identical main tree → 53; the 22 track environment, not git
+        state. The 1.2 exclude fix stands (duplicate declarations are real);
+        its reorder attribution corrected in `build-apidoc.mjs`'s comment.
+      - **Parity harness committed**: `apps/showcase/scripts/diff-apidoc.mjs`
+        (`--semantic` normalizes union-member order at `.type` paths and
+        whitespace-only `.default` diffs; verified on 7 known cases — hides
+        reorder, preserves `| null` additions; lint-clean; baseline
+        regeneration procedure in the file header).
+      - **d.ts diff** (generated vs hand-written): exactly the 14 nulls +
+        the emit payload + the URL + cosmetics (`export type`, blank-line
+        density) — no other surface change.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide (370
+        warnings, all pre-existing; the batch's files lint clean) · unit
+        suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
+        library build EXIT 0 (5 menu `dist/<dir>/index.d.ts` carry the 1.3
+        surface; byte-identical across rebuilds) · showcase build EXIT 0 ·
+        apidoc parity (semantic): **45 paths, intended-only** = 14 menu
+        nulls + Badge 1 + DataTable 27 + `update:totalRecords` + PanelMenu
+        emit payload + TieredMenu URL.
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -250,6 +309,9 @@ below; counts are re-measured, never quoted from memory.
 | Badge | `value: string \| number` → `string \| number \| null` | runtime default is `null`; published type was lying | apidoc-verified (sole diff path); **approved 2026-12-14** |
 | DataTable | 27 props gain `\| null`: dataKey, rowsPerPageOptions, sortField, sortOrder, multiSortMeta, filters, filterDisplay, globalFilterFields, selection, selectionMode, contextMenuSelection, exportFunction, rowGroupMode, groupRowsBy, expandedRowGroups, stateKey, editMode, editingRows, rowClass, rowStyle, scrollHeight, virtualScrollerOptions, size, tableStyle, tableClass, tableProps, filterInputProps | runtime `default: null` on each; published type was lying (Badge precedent, plan-approved truth-fix category) | apidoc-verified (27 diff paths); pending checkpoint |
 | DataTable | emit `update:totalRecords` added to `DataTableEmits` (38→39) | runtime emits it (`watch(totalRecordsLength, …)`); published types were missing it | apidoc-verified (1 diff path); pending checkpoint |
+| Menu cluster (menu/tieredmenu/megamenu/contextmenu/panelmenu) | 14 props gain `\| null`: model ×5, ariaLabel ×4, ariaLabelledby ×4, PanelMenu expandedKeys ×1 | runtime `default: null` on each; published type was lying (Badge/DataTable precedent, plan-approved truth-fix category) | apidoc-verified (14 diff paths); pending checkpoint |
+| PanelMenu | emit `update:expandedKeys` payload `(value: any)` → `(value: PanelMenuExpandedKeys)` | plan decision-4 `any` ratchet — payload type was permissive/lying | apidoc-verified (1 diff path); pending checkpoint |
+| TieredMenu | header doc `[Live Demo]` URL `/menu/` → `/tieredmenu/` | hand-written JSDoc copy-paste bug; docs truth-fix | apidoc-verified (1 diff path `.tieredmenu.description`); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

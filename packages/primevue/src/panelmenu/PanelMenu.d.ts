@@ -13,10 +13,8 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type PanelMenuPassThroughOptionType = PanelMenuPassThroughAttributes | ((options: PanelMenuPassThroughMethodOptions) => PanelMenuPassThroughAttributes | string) | string | null | undefined
-
-export declare type PanelMenuPassThroughTransitionType = TransitionProps | ((options: PanelMenuPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type PanelMenuPassThroughOptionType = PanelMenuPassThroughAttributes | ((options: PanelMenuPassThroughMethodOptions) => PanelMenuPassThroughAttributes | string) | string | null | undefined
+export type PanelMenuPassThroughTransitionType = TransitionProps | ((options: PanelMenuPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -50,7 +48,6 @@ export interface PanelMenuPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link PanelMenuProps.pt}
@@ -138,14 +135,12 @@ export interface PanelMenuPassThroughOptions {
    */
   transition?: PanelMenuPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface PanelMenuPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in PanelMenu component.
  */
@@ -160,7 +155,6 @@ export interface PanelMenuState {
    */
   activeItem: MenuItem[]
 }
-
 /**
  * Defines current options in PanelMenu component.
  */
@@ -189,7 +183,6 @@ export interface PanelMenuContext {
    */
   disabled: boolean
 }
-
 /**
  * Custom expanded keys metadata.
  * @see {@link PanelMenuProps.expandedKeys}
@@ -197,7 +190,6 @@ export interface PanelMenuContext {
 export interface PanelMenuExpandedKeys {
   [key: string]: any
 }
-
 /**
  * Custom panel open event.
  * @see {@link PanelMenuEmitsOptions['panel-open']}
@@ -213,14 +205,13 @@ export interface PanelMenuPanelOpenEvent {
    */
   item: any
 }
-
 /**
  * Custom panel close event.
  * @see {@link PanelMenuEmitsOptions['panel-close']}
  * @extends {PanelMenuPanelOpenEvent}
  */
-export interface PanelMenuPanelCloseEvent extends PanelMenuPanelOpenEvent {}
-
+export interface PanelMenuPanelCloseEvent extends PanelMenuPanelOpenEvent {
+}
 /**
  * Defines valid router binding props in PanelMenu component.
  */
@@ -250,7 +241,6 @@ export interface PanelMenuRouterBindProps {
    */
   headerLabel: object
 }
-
 /**
  * Defines valid properties in PanelMenu component.
  */
@@ -258,12 +248,12 @@ export interface PanelMenuProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * A map of keys to represent the expansion state in controlled mode.
    * @type {PanelMenuExpandedKeys}
    */
-  expandedKeys?: PanelMenuExpandedKeys
+  expandedKeys?: PanelMenuExpandedKeys | null
   /**
    * When enabled, multiple root menuitems can be activated at the same time.
    * @defaultValue false
@@ -293,7 +283,6 @@ export interface PanelMenuProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in PanelMenu component.
  */
@@ -367,16 +356,15 @@ export interface PanelMenuSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in PanelMenu component.
  */
 export interface PanelMenuEmitsOptions {
   /**
    * Emitted when the expandedKeys changes.
-   * @param {*} value - New value.
+   * @param {PanelMenuExpandedKeys} value - New value.
    */
-  'update:expandedKeys': (value: any) => void
+  'update:expandedKeys': (value: PanelMenuExpandedKeys) => void
   /**
    * Callback to invoke when a panel gets expanded.
    * @param {PanelMenuPanelOpenEvent} event - Custom panel open event.
@@ -388,8 +376,7 @@ export interface PanelMenuEmitsOptions {
    */
   'panel-close': (event: PanelMenuPanelCloseEvent) => void
 }
-
-export declare type PanelMenuEmits = EmitFn<PanelMenuEmitsOptions>
+export type PanelMenuEmits = EmitFn<PanelMenuEmitsOptions>
 
 /**
  * **PrimeVue - PanelMenu**

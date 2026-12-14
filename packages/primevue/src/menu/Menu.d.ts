@@ -13,10 +13,8 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type MenuPassThroughOptionType = MenuPassThroughAttributes | ((options: MenuPassThroughMethodOptions) => MenuPassThroughAttributes | string) | string | null | undefined
-
-export declare type MenuPassThroughTransitionType = TransitionProps | ((options: MenuPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type MenuPassThroughOptionType = MenuPassThroughAttributes | ((options: MenuPassThroughMethodOptions) => MenuPassThroughAttributes | string) | string | null | undefined
+export type MenuPassThroughTransitionType = TransitionProps | ((options: MenuPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -50,7 +48,6 @@ export interface MenuPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link MenuProps.pt}
@@ -110,14 +107,12 @@ export interface MenuPassThroughOptions {
    */
   transition?: MenuPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface MenuPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Menu component.
  */
@@ -145,7 +140,6 @@ export interface MenuState {
    */
   selectedOptionIndex: number
 }
-
 /**
  * Defines current options in Menu component.
  */
@@ -169,7 +163,6 @@ export interface MenuContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid router binding props in Menu component.
  */
@@ -187,7 +180,6 @@ export interface MenuRouterBindProps {
    */
   label: object
 }
-
 /**
  * Defines valid properties in Menu component.
  */
@@ -195,7 +187,7 @@ export interface MenuProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Defines if menu would displayed as a popup.
    * @defaultValue false
@@ -223,11 +215,11 @@ export interface MenuProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -248,7 +240,6 @@ export interface MenuProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Menu component.
  */
@@ -315,7 +306,6 @@ export interface MenuSlots {
     item: MenuItem
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Menu component.
  */
@@ -341,9 +331,7 @@ export interface MenuEmitsOptions {
    */
   hide: () => void
 }
-
-export declare type MenuEmits = EmitFn<MenuEmitsOptions>
-
+export type MenuEmits = EmitFn<MenuEmitsOptions>
 export interface MenuMethods {
   /**
    * Toggles the visibility of the overlay.

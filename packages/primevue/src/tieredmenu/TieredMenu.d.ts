@@ -2,7 +2,7 @@
  *
  * TieredMenu displays submenus in nested overlays.
  *
- * [Live Demo](https://www.primevue.org/menu/)
+ * [Live Demo](https://www.primevue.org/tieredmenu/)
  *
  * @module tieredmenu
  *
@@ -13,10 +13,8 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type TieredMenuPassThroughOptionType<T = any> = TieredMenuPassThroughAttributes | ((options: TieredMenuPassThroughMethodOptions<T>) => TieredMenuPassThroughAttributes | string) | string | null | undefined
-
-export declare type TieredMenuPassThroughTransitionType<T = any> = TransitionProps | ((options: TieredMenuPassThroughMethodOptions<T>) => TransitionProps) | undefined
-
+export type TieredMenuPassThroughOptionType<T = any> = TieredMenuPassThroughAttributes | ((options: TieredMenuPassThroughMethodOptions<T>) => TieredMenuPassThroughAttributes | string) | string | null | undefined
+export type TieredMenuPassThroughTransitionType<T = any> = TransitionProps | ((options: TieredMenuPassThroughMethodOptions<T>) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -50,7 +48,6 @@ export interface TieredMenuPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TieredMenuProps.pt}
@@ -106,14 +103,12 @@ export interface TieredMenuPassThroughOptions<T = any> {
    */
   transition?: TieredMenuPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TieredMenuPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines focused item info
  */
@@ -131,7 +126,6 @@ export interface TieredMenuFocusedItemInfo {
    */
   parentKey: string
 }
-
 /**
  * Defines current inline state in TieredMenu component.
  */
@@ -161,7 +155,6 @@ export interface TieredMenuState {
    */
   visible: boolean
 }
-
 /**
  * Defines current options in TieredMenu component.
  */
@@ -190,7 +183,6 @@ export interface TieredMenuContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid router binding props in TieredMenu component.
  */
@@ -212,7 +204,6 @@ export interface TieredMenuRouterBindProps {
    */
   submenuicon: object
 }
-
 /**
  * Defines valid properties in TieredMenuMenu component.
  */
@@ -220,7 +211,7 @@ export interface TieredMenuProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Defines if menu would displayed as a popup.
    * @defaultValue false
@@ -258,11 +249,11 @@ export interface TieredMenuProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying menu element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -283,7 +274,6 @@ export interface TieredMenuProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in TieredMenuMenu component.
  */
@@ -343,7 +333,6 @@ export interface TieredMenuSlots {
    */
   end: () => VNode[]
 }
-
 /**
  * Defines valid emits in TieredMenuMenu component.
  */
@@ -375,9 +364,7 @@ export interface TieredMenuEmitsOptions {
    */
   'hide': () => void
 }
-
-export declare type TieredMenuEmits = EmitFn<TieredMenuEmitsOptions>
-
+export type TieredMenuEmits = EmitFn<TieredMenuEmitsOptions>
 export interface TieredMenuMethods {
   /**
    * Toggles the visibility of the overlay.

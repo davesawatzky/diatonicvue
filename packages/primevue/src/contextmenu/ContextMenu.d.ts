@@ -14,10 +14,8 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type ContextMenuPassThroughOptionType = ContextMenuPassThroughAttributes | ((options: ContextMenuPassThroughMethodOptions) => ContextMenuPassThroughAttributes | string) | string | null | undefined
-
-export declare type ContextMenuPassThroughTransitionType = TransitionProps | ((options: ContextMenuPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type ContextMenuPassThroughOptionType = ContextMenuPassThroughAttributes | ((options: ContextMenuPassThroughMethodOptions) => ContextMenuPassThroughAttributes | string) | string | null | undefined
+export type ContextMenuPassThroughTransitionType = TransitionProps | ((options: ContextMenuPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -51,7 +49,6 @@ export interface ContextMenuPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ContextMenuProps.pt}
@@ -107,14 +104,12 @@ export interface ContextMenuPassThroughOptions {
    */
   transition?: ContextMenuPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ContextMenuPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines focused item info
  */
@@ -132,7 +127,6 @@ export interface ContextMenuFocusedItemInfo {
    */
   parentKey: string
 }
-
 /**
  * Defines current inline state in ContextMenu component.
  */
@@ -167,7 +161,6 @@ export interface ContextMenuState {
    */
   submenuVisible: boolean
 }
-
 /**
  * Defines current options in ContextMenu component.
  */
@@ -196,7 +189,6 @@ export interface ContextMenuContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid router binding props in ContextMenu component.
  */
@@ -218,7 +210,6 @@ export interface ContextMenuRouterBindProps {
    */
   submenuicon: object
 }
-
 /**
  * Defines valid properties in ContextMenu component.
  */
@@ -226,7 +217,7 @@ export interface ContextMenuProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * The breakpoint to define the maximum width boundary.
    * @defaultValue 960px
@@ -259,11 +250,11 @@ export interface ContextMenuProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying menu element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -284,7 +275,6 @@ export interface ContextMenuProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ContextMenu component.
  */
@@ -336,7 +326,6 @@ export interface ContextMenuSlots {
     active: boolean
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in ContextMenu component.
  */
@@ -368,9 +357,7 @@ export interface ContextMenuEmitsOptions {
    */
   'hide': () => void
 }
-
-export declare type ContextMenuEmits = EmitFn<ContextMenuEmitsOptions>
-
+export type ContextMenuEmits = EmitFn<ContextMenuEmitsOptions>
 export interface ContextMenuMethods {
   /**
    * Toggles the visibility of the menu.

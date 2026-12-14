@@ -114,9 +114,23 @@ function parseHeaderInfo(name, content) {
   const lines = header
     .split('\n')
     .map(l => l.replace(/^\s*\*\s?/, ''))
-  const description = lines.find(
-    l => l.trim() && !l.trim().startsWith('@') && !l.trim().startsWith('['),
-  )?.trim()
+  // Description = content lines from the first non-blank line until the first
+  // blank line or tag line (@/[...). Multi-line descriptions are joined with
+  // the JSDoc continuation prefix so the wrapper reproduces the hand-written
+  // shape (e.g. ContextMenu's two-sentence description spans two ` * ` lines).
+  const descriptionLines = []
+  for (const line of lines) {
+    const trimmed = line.trim()
+    if (!trimmed) {
+      if (descriptionLines.length)
+        break
+      continue
+    }
+    if (trimmed.startsWith('@') || trimmed.startsWith('['))
+      break
+    descriptionLines.push(trimmed)
+  }
+  const description = descriptionLines.join('\n * ')
   const urlMatch = header.match(/\[Live Demo\]\((https?:\/\/[^)\s]+)\)/)
   if (!description || !urlMatch) {
     throw new Error(

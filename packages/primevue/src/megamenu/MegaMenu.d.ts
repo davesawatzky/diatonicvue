@@ -13,8 +13,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type MegaMenuPassThroughOptionType = MegaMenuPassThroughAttributes | ((options: MegaMenuPassThroughMethodOptions) => MegaMenuPassThroughAttributes | string) | string | null | undefined
-
+export type MegaMenuPassThroughOptionType = MegaMenuPassThroughAttributes | ((options: MegaMenuPassThroughMethodOptions) => MegaMenuPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -48,7 +47,6 @@ export interface MegaMenuPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link MegaMenuProps.pt}
@@ -132,14 +130,12 @@ export interface MegaMenuPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface MegaMenuPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines focused item info
  */
@@ -157,7 +153,6 @@ export interface MegaMenuFocusedItemInfo {
    */
   parentKey: string
 }
-
 /**
  * Defines current inline state in MegaMenu component.
  */
@@ -182,7 +177,6 @@ export interface MegaMenuState {
    */
   activeItem: MenuItem
 }
-
 /**
  * Defines current options in MegaMenu component.
  */
@@ -211,7 +205,6 @@ export interface MegaMenuContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid router binding props in MegaMenu component.
  */
@@ -233,7 +226,6 @@ export interface MegaMenuRouterBindProps {
    */
   submenuicon: object
 }
-
 /**
  * Defines valid properties in MegaMenu component.
  */
@@ -241,7 +233,7 @@ export interface MegaMenuProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Defines the orientation.
    * @defaultValue horizontal
@@ -269,11 +261,11 @@ export interface MegaMenuProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying menu element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -294,7 +286,6 @@ export interface MegaMenuProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in MegaMenu component.
  */
@@ -376,7 +367,6 @@ export interface MegaMenuSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in MegaMenu component.
  */
@@ -392,8 +382,7 @@ export interface MegaMenuEmitsOptions {
    */
   blur: (event: Event) => void
 }
-
-export declare type MegaMenuEmits = EmitFn<MegaMenuEmitsOptions>
+export type MegaMenuEmits = EmitFn<MegaMenuEmitsOptions>
 
 /**
  * **PrimeVue - MegaMenu**
