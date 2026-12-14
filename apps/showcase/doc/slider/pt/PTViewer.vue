@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-const value = ref(null)
+const value = ref<any>(null)
 const docs = ref([
   {
     data: getPTOptions('Slider'),

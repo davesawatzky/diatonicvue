@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref(50)
+const value = ref<any>(50)
 const code = ref({
   basic: `
 <InputText v-model.number="value" />

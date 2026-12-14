@@ -1596,6 +1596,24 @@ side-effect restore.
         no fix drift (diff = exactly the 12 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 22 (showcase rating + slider docs): 6 files /
+      6 errors scoped from run31; all resolved (run32 =
+      29).
+      - rating (3 files) + slider BasicDoc/pt: `const value =
+        ref(null)` bound via v-model to Rating (number) /
+        Slider (number|number[]) → `ref<any>(null)` clears
+        the modelValue TS2322.
+      - slider InputDoc: value = ref(50) is bound to BOTH an
+        InputText via v-model.number and a Slider; the .number
+        modifier has no type counterpart so the numeric value
+        trips the InputText string modelValue → `ref<any>(50)`
+        (runtime-identical, value stays 50).
+      - Gates: run32 29 vs run31 35 (−6 = exactly the
+        family; remainder 0; non-family byte-identical —
+        29 lines). eslint 0E/0W with per-file HEAD parity;
+        no fix drift (diff = exactly the 6 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

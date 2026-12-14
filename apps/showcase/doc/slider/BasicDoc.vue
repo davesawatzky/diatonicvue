@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref(null)
+const value = ref<any>(null)
 const code = ref({
   basic: `
 <Slider v-model="value" class="w-56" />
