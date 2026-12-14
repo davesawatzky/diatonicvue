@@ -278,9 +278,9 @@ const opportunities = ref([
 const customerSatisfaction = ref(56)
 const churnRisk = ref(24)
 
-let redrawListener = null
+let redrawListener: any = null
 
-function setSelectedSampleAppsSidebarNav(title) {
+function setSelectedSampleAppsSidebarNav(title: any) {
   selectedSampleAppsSidebarNav.value = title
 }
 function isDark() {
@@ -349,7 +349,7 @@ function setChartOptions() {
   const textColor = documentStyle.getPropertyValue('--p-text-color')
   const borderColor = documentStyle.getPropertyValue('--p-content-border-color')
   const textMutedColor = documentStyle.getPropertyValue('--p-text-muted-color')
-  const getOrCreateTooltip = (chart) => {
+  const getOrCreateTooltip = (chart: any) => {
     let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip')
     if (!tooltipEl) {
       tooltipEl = document.createElement('div')
@@ -382,7 +382,7 @@ function setChartOptions() {
         enabled: false,
         padding: 5,
         position: 'nearest',
-        external(context) {
+        external(context: any) {
           // Tooltip Element
           const {
             chart,
@@ -396,7 +396,7 @@ function setChartOptions() {
             return
           }
           if (tooltip.body) {
-            const bodyLines = tooltip.body.map((b) => {
+            const bodyLines = tooltip.body.map((b: any) => {
               const strArr = b.lines[0].split(':')
               const data = {
                 text: strArr[0].trim(),
@@ -407,7 +407,7 @@ function setChartOptions() {
 
             // Clear old content
             tooltipEl.innerHTML = ''
-            bodyLines.forEach((body, i) => {
+            bodyLines.forEach((body: any, i: any) => {
               const text = document.createElement('div')
               text.appendChild(document.createTextNode(`$${body.value}K`))
               text.style.fontWeight = '500'
@@ -486,7 +486,7 @@ function setLineChartData() {
         pointBorderColor: darkMode ? '#09090B' : '#FFF',
         pointBorderWidth: 3,
         hideInLegendAndTooltip: false,
-        pointStyle(context) {
+        pointStyle(context: any) {
           const index = context.dataIndex
           if (index == 6) {
             return 'circle'
@@ -495,7 +495,7 @@ function setLineChartData() {
             return 'line'
           }
         },
-        pointRadius(context) {
+        pointRadius(context: any) {
           const index = context.dataIndex
           if (index == 6) {
             return 6
@@ -504,7 +504,7 @@ function setLineChartData() {
             return 0.1
           }
         },
-        backgroundColor: (context) => {
+        backgroundColor: (context: any) => {
           const bgColor = ['rgba(22,163,74,0.16)', 'rgba(22,163,74,0)']
           if (!context.chart.chartArea) {
             return
@@ -547,7 +547,7 @@ function setLineChartOptions() {
   const textColor = documentStyle.getPropertyValue('--p-text-color')
   const borderColor = documentStyle.getPropertyValue('--p-content-border-color')
   const textMutedColor = documentStyle.getPropertyValue('--p-text-muted-color')
-  const getOrCreateTooltip = (chart) => {
+  const getOrCreateTooltip = (chart: any) => {
     let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip')
     if (!tooltipEl) {
       tooltipEl = document.createElement('div')
@@ -580,7 +580,7 @@ function setLineChartOptions() {
         enabled: false,
         padding: 8,
         position: 'nearest',
-        external(context) {
+        external(context: any) {
           // Tooltip Element
           const {
             chart,
@@ -594,7 +594,7 @@ function setLineChartOptions() {
             return
           }
           if (tooltip.body) {
-            const bodyLines = tooltip.body.map((b) => {
+            const bodyLines = tooltip.body.map((b: any) => {
               const strArr = b.lines[0].split(':')
               const data = {
                 text: strArr[0].trim(),
@@ -605,7 +605,7 @@ function setLineChartOptions() {
 
             // Clear old content
             tooltipEl.innerHTML = ''
-            bodyLines.forEach((body, i) => {
+            bodyLines.forEach((body: any, i: any) => {
               const text = document.createElement('div')
               text.appendChild(document.createTextNode(`${body.value}.000`))
               text.style.fontWeight = '500'

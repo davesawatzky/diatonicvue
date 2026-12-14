@@ -7,8 +7,8 @@ defineOptions({ name: 'Overview' })
 
 const appState = useAppState()
 
-const chartData = ref({})
-const chartOptions = ref({})
+const chartData = ref<any>({})
+const chartOptions = ref<any>({})
 const dates = ref([])
 const selectedTime = ref('Monthly')
 const timeOptions = ref(['Weekly', 'Monthly', 'Yearly'])
@@ -212,15 +212,15 @@ const metersData = ref([
     text: '200 g',
   },
 ])
-const menu = ref(null)
+const menu = ref<any>(null)
 
-let redrawListener = null
+let redrawListener: any = null
 
-function changeSelect(e) {
+function changeSelect(e: any) {
   redrawListener()
 }
-function createDatasets(val) {
-  let data, labels
+function createDatasets(val: any) {
+  let data: any, labels: any
   if (val === 'Weekly') {
     labels = [
       '6 May',
@@ -400,10 +400,10 @@ function createDatasets(val) {
     labels,
   }
 }
-function toggle(event) {
+function toggle(event: any) {
   menu.value.toggle(event)
 }
-function setChartData(timeUnit) {
+function setChartData(timeUnit: any) {
   const datasets = createDatasets(timeUnit)
   const documentStyle = getComputedStyle(document.documentElement)
   const primary200 = documentStyle.getPropertyValue('--p-primary-200')
@@ -460,7 +460,7 @@ function setChartOptions() {
       tooltip: {
         enabled: false,
         position: 'nearest',
-        external(context) {
+        external(context: any) {
           const {
             chart,
             tooltip,
@@ -475,14 +475,14 @@ function setChartOptions() {
             tooltipEl.style.opacity = 0
             return
           }
-          const datasetPointsX = tooltip.dataPoints.map(dp => dp.element.x)
-          const avgX = datasetPointsX.reduce((a, b) => a + b, 0) / datasetPointsX.length
+          const datasetPointsX = tooltip.dataPoints.map((dp: any) => dp.element.x)
+          const avgX = datasetPointsX.reduce((a: any, b: any) => a + b, 0) / datasetPointsX.length
           const avgY = tooltip.dataPoints[2].element.y
           if (tooltip.body) {
             tooltipEl.innerHTML = ''
             const tooltipBody = document.createElement('div')
             tooltipBody.classList.add('flex', 'flex-col', 'gap-4', 'px-3', 'py-3', 'min-w-[18rem]')
-            tooltip.dataPoints.reverse().forEach((body, i) => {
+            tooltip.dataPoints.reverse().forEach((body: any, i: any) => {
               const row = document.createElement('div')
               row.classList.add('flex', 'items-center', 'gap-2', 'w-full')
               const point = document.createElement('div')

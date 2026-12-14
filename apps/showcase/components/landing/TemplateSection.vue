@@ -6,7 +6,7 @@ const appState = useAppState()
 
 const setAnimation = ref(false)
 
-function imageBg(template) {
+function imageBg(template: any) {
   const isDark = appState.darkTheme
   const url = template === 'templates-text'
     ? 'png'

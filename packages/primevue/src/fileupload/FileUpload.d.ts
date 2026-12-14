@@ -476,6 +476,16 @@ export interface FileUploadProps {
 }
 
 /**
+ * File object with the object URL that FileUpload generates for image files.
+ */
+export interface FileUploadFile extends File {
+  /**
+   * Object URL of the image file.
+   */
+  objectURL?: string
+}
+
+/**
  * Defines valid slots in FileUpload slots.
  */
 export interface FileUploadSlots {
@@ -487,11 +497,11 @@ export interface FileUploadSlots {
     /**
      * Files to upload.
      */
-    files: File[]
+    files: FileUploadFile[]
     /**
      * Uploaded files.
      */
-    uploadedFiles: File[]
+    uploadedFiles: FileUploadFile[]
     /**
      * Choose function
      */
@@ -513,11 +523,11 @@ export interface FileUploadSlots {
     /**
      * Files to upload.
      */
-    files: File[]
+    files: FileUploadFile[]
     /**
      * Uploaded files.
      */
-    uploadedFiles: File[]
+    uploadedFiles: FileUploadFile[]
     /**
      * Function to remove an uploaded file.
      * @param {number} index - Index of the uploaded file
@@ -561,7 +571,7 @@ export interface FileUploadSlots {
     /**
      * File to upload.
      */
-    file: File
+    file: FileUploadFile
     /**
      * The index of file
      */
@@ -575,7 +585,7 @@ export interface FileUploadSlots {
     /**
      * File to upload.
      */
-    files: File[]
+    files: FileUploadFile[]
   }) => VNode[]
 }
 

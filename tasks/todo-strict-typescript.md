@@ -1210,6 +1210,76 @@ side-effect restore.
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: type-level except the flagged template line,
         verified behaviorally identical above.
+    - Batch 10 (showcase landing cluster + FileUpload slot
+      types): 9 files / 64 errors scoped from run18, plus one
+      package d.ts fix. run19 = 411 = 477 − 64 (landing, all
+      cleared) − 2 (the d.ts fix also cleared the 2
+      fileupload/TemplateDoc objectURL errors scoped for the
+      later fileupload batch).
+      - EventBus listeners (HeroSection, OverviewApp):
+        `let redrawListener = null` → `let redrawListener:
+        any = null` — explicit any silences the evolving-any
+        TS7034/TS7005 pair; EventBus.off/on accept it; zero
+        runtime change (null init kept).
+      - Chart refs (OverviewApp): chartData/chartOptions →
+        `ref<any>({})` (batch-7 chart precedent; fixes the
+        TS2339 `chartData?.datasets` template read).
+        HeroSection's same-shaped refs carry no errors and
+        were left alone.
+      - createDatasets (OverviewApp): `let data, labels` →
+        `let data: any, labels: any` — the if/else-if chain
+        has no final else, so the inferred return included
+        undefined and `datasets.data[0]` raised 3× TS18048;
+        annotation-only, zero runtime change.
+      - Overlay refs: menu (OverviewApp, ChatApp) and op
+        (CustomersApp) → `ref<any>(null)` (TS18047 on
+        .value.toggle/.show/.hide). companyLogos
+        (CustomersApp) → `ref<Record<string, string>>`
+        (TS7053: template indexes with any). selectedRows
+        (InboxApp) → `ref<any[]>` (TS2322 assignment of
+        tableData); CustomersApp's identical ref typed the
+        same way preventively (v-model:selection, no current
+        error). CardsApp files → `ref<any[]>` (TS2339
+        `.size` on never). ThemeSection customers /
+        UsersSection users → `ref<any>(null)` (TS2322).
+      - TS7006 annotations (~35 sites): chart.js option
+        callbacks (external/pointStyle/pointRadius/
+        backgroundColor/point tooltips, getOrCreateTooltip,
+        body map/forEach, dataPoints map/reduce), component
+        event handlers (toggle/displayPopover/onSelectedFiles/
+        onSelectionChange/changeSelect), helpers
+        (formatDate/formatCurrency/imgSrc/imageBg/
+        setSelectedSampleAppsSidebarNav/setChartData/
+        formatSize/uploadEvent/onRemoveTemplatingFile).
+      - getSeverity family (ThemeSection): `status: string` +
+        `return null` → `return undefined` (Tag severity
+        binding; batch-8 shape — strict equality + cn falsy
+        skip make the two rendering-identical).
+      - onTemplatedUpload (CardsApp) gains `_event?: any`
+        (TS2554: the template passes $event, the body never
+        used it; batch-8 exportCSV precedent; the argument
+        was already passed at runtime and ignored).
+      - FileUpload.d.ts (package): new exported
+        `FileUploadFile extends File { objectURL?: string }`;
+        header/content slot scopes (files/uploadedFiles),
+        fileremoveicon.file and filelabel.files typed with
+        it. Root cause: FileUpload.vue assigns
+        `file.objectURL = URL.createObjectURL(file)` for
+        images at runtime; the d.ts omitted it (TS2339 in
+        CardsApp now, and in fileupload/TemplateDoc for the
+        later batch). Emits payload types left as File — no
+        in-repo consumer reads objectURL off an event
+        payload. Additive widening (FileUploadFile extends
+        File); package typecheck green; flagged.
+      - Gates: run19 411 vs run18 477 (−64 landing + −2
+        d.ts; landing family remainder 0; non-family set
+        identical except those 2 explained removals, zero new
+        entries); package typecheck green (tsbuildinfo
+        cleared); eslint 0E/18W on the 10 files with per-file
+        HEAD parity; primevue suite 3F/434P of 437 = baseline.
+      - Behavior: type-level everywhere except the getSeverity
+        undefined return (verified rendering-identical) — the
+        d.ts change erases at compile time.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1506,3 +1576,23 @@ side-effect restore.
     against NaN (always false); the new one compares against
     -1 (also always false, page ≥ 0). Behaviorally identical;
     flagged (same shape as the batch-8 datatable entry).
+- Phase 2 T2.4 batch 10 (landing cluster + package d.ts —
+  one published-type change):
+  - packages/primevue/src/fileupload/FileUpload.d.ts: new
+    exported `FileUploadFile extends File { objectURL?:
+    string }`; header/content slot scopes (files/uploadedFiles),
+    fileremoveicon.file and filelabel.files now use it. The
+    runtime assigns `file.objectURL = URL.createObjectURL(file)`
+    for image files (FileUpload.vue); the d.ts omitted it, so
+    strict consumers hit TS2339 (CardsApp now; fileupload/
+    TemplateDoc's 2 errors cleared as a side effect). Additive
+    widening — FileUploadFile extends File, so existing
+    consumers are unaffected; emits payload types left as File
+    (no in-repo consumer reads objectURL off an event payload).
+    Package typecheck green; flagged (public API type change).
+  - ThemeSection getSeverity: `return null` → `return
+    undefined` (Tag severity binding). Batch-8 family shape —
+    Tag severity classes use strict equality and cn skips
+    falsy entries, so null and undefined render identically
+    (verified in TagStyle.js + @primeuix/utils).
+    Runtime-adjacent; flagged.

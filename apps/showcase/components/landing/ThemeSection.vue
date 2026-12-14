@@ -3,7 +3,7 @@ import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
 import { onMounted, ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const selectedCustomers = ref(null)
 const filters = ref({
   'global': {
@@ -70,20 +70,20 @@ const filters = ref({
 })
 const loading = ref(true)
 
-function formatDate(value) {
+function formatDate(value: any) {
   return value.toLocaleDateString('en-US', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   })
 }
-function formatCurrency(value) {
+function formatCurrency(value: any) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
   })
 }
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -94,14 +94,14 @@ function getSeverity(status) {
     case 'negotiation':
       return 'warn'
     case 'renewal':
-      return null
+      return undefined
   }
 }
 
 onMounted(() => {
   CustomerService.getCustomersLarge().then((data) => {
     customers.value = data
-    customers.value.forEach(customer => customer.date = new Date(customer.date))
+    customers.value.forEach((customer: any) => customer.date = new Date(customer.date))
     loading.value = false
   })
 })

@@ -239,9 +239,9 @@ const tableData = ref([
     message: 'Dear user, we\'ve updated our Terms of Service. Please review the changes to ensure compliance. Your continued use of our services implies acceptance. Thank you.',
   },
 ])
-const selectedRows = ref([])
+const selectedRows = ref<any[]>([])
 
-function onSelectionChange(checked) {
+function onSelectionChange(checked: any) {
   if (checked) {
     selectedRows.value = tableData.value
   }

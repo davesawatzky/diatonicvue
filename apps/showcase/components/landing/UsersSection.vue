@@ -18,13 +18,13 @@ const usersData = ref([
   'verizon',
   'amex',
 ])
-const users = ref(null)
+const users = ref<any>(null)
 
 const colorScheme = computed(() => {
   return appState.darkTheme ? 'light' : 'dark'
 })
 
-function imgSrc(brand) {
+function imgSrc(brand: any) {
   return `https://primefaces.org/cdn/primevue/images/landing/whouses/${brand}-${colorScheme.value}.svg`
 }
 
