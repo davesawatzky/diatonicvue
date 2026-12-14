@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref(null)
+const images = ref<any>(null)
 const position = ref('bottom')
 const positionOptions = ref([
   {

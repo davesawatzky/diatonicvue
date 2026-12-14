@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref(null)
+const images = ref<any>(null)
 const code = ref({
   basic: `
 <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px" :showThumbnails="false"

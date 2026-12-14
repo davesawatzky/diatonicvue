@@ -1388,6 +1388,26 @@ side-effect restore.
         baseline.
       - Behavior: type-level except the contextmenu PTViewer
         wiring fix above (flagged).
+    - Batch 14 (showcase galleria docs): 18 files / 39
+      errors scoped from run22; all resolved (run23 = 234).
+      Highly uniform family: every file declares
+      `const images = ref(null)` and then (a) assigns the
+      PhotoService result to it (TS2322 array → null),
+      (b) binds `:value="images"` in the template (TS2322
+      null → any[] | undefined), and ControlledDoc additionally
+      reads `images.value.length` (TS18047 x2).
+      - All 18 → `ref<any>(null)` (preserves the null initial
+        value — zero runtime change; no docstring copies of
+        the declaration exist, verified count=1 per file).
+      - fullscreen/CustomContentDoc `imageClick(index)` param
+        annotated (TS7006).
+      - Gates: run23 234 vs run22 273 (−39 = exactly the
+        family; remainder 0; non-family byte-identical —
+        234 lines). eslint 0E/0W on all 18 files with per-file
+        HEAD parity; no fix drift (diff = exactly the 19
+        intended lines). primevue suite 3F/434P of 437 =
+        baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

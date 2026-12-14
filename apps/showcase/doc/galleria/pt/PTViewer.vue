@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref(null)
+const images = ref<any>(null)
 const responsiveOptions = ref([
   {
     breakpoint: '1300px',

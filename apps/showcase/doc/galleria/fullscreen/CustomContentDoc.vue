@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref(null)
+const images = ref<any>(null)
 const activeIndex = ref(0)
 const responsiveOptions = ref([
   {
@@ -157,7 +157,7 @@ const imageClick = (index) => {
 function loadDemoData() {
   PhotoService.getImages().then(data => images.value = data)
 }
-function imageClick(index) {
+function imageClick(index: any) {
   activeIndex.value = index
   displayCustom.value = true
 }
