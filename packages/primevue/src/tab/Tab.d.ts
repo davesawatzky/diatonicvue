@@ -118,9 +118,32 @@ export interface TabContext {
  */
 export interface TabSlots {
   /**
-   * Custom content template.
+   * Custom content template. When asChild is set, the slot provides the
+   * root element's props to compose it.
+   * @param {object} scope - as-child slot's params.
    */
-  default: () => VNode[]
+  default: (scope: {
+    /**
+     * Data attributes of the root element.
+     */
+    dataP: any
+    /**
+     * Style class of the root element.
+     */
+    class: any
+    /**
+     * Whether the tab is active.
+     */
+    active: boolean
+    /**
+     * Accessibility attributes of the root element.
+     */
+    a11yAttrs: any
+    /**
+     * Click handler of the root element.
+     */
+    onClick: () => void
+  }) => VNode[]
 }
 
 export interface TabEmitsOptions {}

@@ -1679,6 +1679,52 @@ side-effect restore.
       - Behavior: two flagged demo-side bug fixes (image
         preview callback, splitbutton toast); everything else
         purely type-level.
+    - Batch 25 (tabs + speeddial published types +
+      TemplateContainer): 3 files / 8 errors scoped from
+      run34; all resolved (run37 = 4 = the documented
+      remainder).
+      - Tab.d.ts: TabSlots.default `() => VNode[]` -> scoped
+        `(scope: { dataP; class; active; a11yAttrs; onClick })
+        => VNode[]` — Tab.vue's as-child slot binds the five
+        root props (Tab.vue:237); the mirror was missing the
+        scope, so every as-child consumer failed (tabs
+        TemplateDoc: TS2493 tuple + 3x TS18048). The scope
+        keys are CAMELCASE: the compiler camelizes slot-outlet
+        bindings (`:a11y-attrs` -> `a11yAttrs`, verified via
+        @vue/compiler-dom in both compile modes; build mode
+        emits exactly dataP/class/active/a11yAttrs/onClick).
+        First attempt used literal kebab keys — run35 surfaced
+        2x TS2551 ("Did you mean 'on-click'?") proving the
+        runtime/demo consume camelCase; fixed before commit.
+        Matches the AccordionHeader toggleicon precedent
+        (batch 2.4) + the Checkbox.d.ts dataP convention.
+        Public-API change, flagged.
+      - SpeedDial.d.ts: SpeedDialTooltipOptions event/position
+        required `| undefined` -> optional. The prop itself is
+        optional, the docs say "Valid keys are 'event' and
+        'position'", and the interface carries
+        `[key: string]: any` — the generated required pair
+        contradicted all three (the official Tooltip demo
+        passes only position; both bindings errored TS2741).
+        Widening, zero runtime diff. Public-API change,
+        flagged.
+      - TemplateContainer: map destructure param `: any`
+        (clears the former backlog TS7031 'name') +
+        `Number(index)` for the v-for index (string|number
+        under the any-typed computed; batch-19 precedent,
+        runtime-identical — index is always a number for the
+        array).
+      - Gates: run37 4 vs run34 12 (-8 = exactly the family;
+        remainder = the 4 documented backlog entries;
+        non-family byte-identical). True sequence: run35 = 6
+        (the first kebab-key scope surfaced 2x TS2551 in the
+        demo — proving camelCase consumption — fixed same
+        batch), run36 = 4, run37 = 4 identical after the
+        'data-p' -> dataP consistency rename. eslint 0E with
+        HEAD parity on TemplateContainer; primevue package
+        typecheck EXIT 0 on the d.ts changes; primevue suite
+        3F/434P of 437 = baseline.
+      - Behavior: purely type-level (d.ts + template Number()).
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1765,6 +1811,30 @@ side-effect restore.
   `FilterService.filters[mode](...)` at runtime but the mirror
   only typed the interface, so bracket-indexed calls were errors.
   Additive — no existing consumer type changes.
+- Phase 2 batch 25 (primevue):
+  - Tab.d.ts: `TabSlots.default` `() => VNode[]` ->
+    `(scope: { dataP: any; class: any; active: boolean;
+    a11yAttrs: any; onClick: () => void }) => VNode[]`.
+    Tab.vue's as-child slot binds exactly these five root props
+    (Tab.vue:237); the mirror declared no scope, so every
+    as-child consumer (e.g. the tabs Template demo) failed
+    typecheck on the scope members. The scope keys are
+    camelCase because the compiler camelizes slot-outlet
+    bindings (`:a11y-attrs` -> `a11yAttrs`; verified via
+    @vue/compiler-dom, build mode emits dataP/class/active/
+    a11yAttrs/onClick) — matching the Checkbox.d.ts `dataP`
+    convention. Additive scope matching the runtime; same shape
+    as the batch-2.4 AccordionHeader toggleicon fix.
+    Non-as-child usage (`<Tab>content</Tab>`) unaffected.
+  - SpeedDial.d.ts: `SpeedDialTooltipOptions` `event`/`position`
+    changed from required `HintedString<...> | undefined` to
+    optional. The `tooltipOptions` prop itself is optional
+    (default null), its docs say "Valid keys are 'event' and
+    'position'" (i.e. optional keys), and the interface carries
+    `[key: string]: any` — the generated required pair was
+    inconsistent with all three and broke the official Tooltip
+    demo's `{ position: 'left' }` literal. Widening; zero
+    runtime diff.
 - Phase 2 T2.2 (forms): `useform/index.d.ts` `defineField` return
   `{ state: useFormFieldState, props: useFormFieldProps }` →
   `[useFormFieldState, useFormFieldProps]` — the runtime always

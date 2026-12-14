@@ -12,7 +12,7 @@ const components = computed(() => {
   return props.templateData?.components?.map(({
     name,
     ...rest
-  }) => ({
+  }: any) => ({
     ...rest,
     name,
   }))
@@ -27,7 +27,7 @@ const components = computed(() => {
           <div v-html="slotContent" />
         </template>
       </component>
-      <slot v-if="index < components.length - 1" :key="`separator-${index}`" name="separator" />
+      <slot v-if="Number(index) < components.length - 1" :key="`separator-${index}`" name="separator" />
     </template>
   </div>
 </template>

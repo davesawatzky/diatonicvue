@@ -167,12 +167,12 @@ export interface SpeedDialTooltipOptions {
   /**
    * Event to show the tooltip, valid values are hover and focus.
    */
-  event: HintedString<'hover' | 'focus'> | undefined
+  event?: HintedString<'hover' | 'focus'> | undefined
   /**
    * Position of element.
    * @defaultValue bottom
    */
-  position: HintedString<'bottom' | 'top' | 'left' | 'right'> | undefined
+  position?: HintedString<'bottom' | 'top' | 'left' | 'right'> | undefined
   /**
    * Optional options.
    */
