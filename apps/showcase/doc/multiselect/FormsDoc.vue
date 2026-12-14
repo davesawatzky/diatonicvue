@@ -153,7 +153,7 @@ const onFormSubmit = ({ valid }) => {
 
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

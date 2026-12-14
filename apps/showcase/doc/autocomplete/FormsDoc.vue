@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { useToast } from 'primevue/usetoast'
 import { onMounted, ref } from 'vue'
@@ -12,8 +13,8 @@ const initialValues = ref({
     name: '',
   },
 })
-const countries = ref(null)
-const filteredCountries = ref(null)
+const countries = ref<{ name: string, code: string }[]>([])
+const filteredCountries = ref<{ name: string, code: string }[]>([])
 const resolver = ref(zodResolver(z.object({
   country: z.union([
     z.object({
@@ -162,7 +163,7 @@ const onFormSubmit = ({ valid }) => {
         `,
 })
 
-function search(event) {
+function search(event: AutoCompleteCompleteEvent) {
   setTimeout(() => {
     if (!event.query.trim().length) {
       filteredCountries.value = [...countries.value]
@@ -176,7 +177,7 @@ function search(event) {
 }
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

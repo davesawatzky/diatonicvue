@@ -812,6 +812,74 @@ side-effect restore.
         of 437 = baseline (no primevue files touched).
       - Behavior: type-level everywhere; the optional param and
         the `any[]` annotation are both type-only.
+    - Batch 4 (forms-docs family): 34 files / 128 errors scoped
+      from run10; 127 resolved (run11 = 1213), 1 deferred.
+      - Root cause (probe-verified, /tmp/opencode/probe-formslot):
+        volar's slot inference DROPS the `v-bind="states"` spread
+        on `<slot>` — a minimal mimic AND the real Form.vue both
+        reproduce the showcase's `{ register; valid; reset }` slot
+        type, so every `$form.<field>` access was TS2339 (69
+        errors). Runtime truth: `states` is `groupKeys(_states)` —
+        a NESTED tree built from dotted field names
+        (useform/index.js 37-50) — so the docs'
+        `$form.country?.name?.invalid` matches runtime, not the
+        inferred type.
+      - Library (2 changes, flagged): Form.vue gains `defineSlots`
+        declaring `{ register, valid, reset } & [key: string]:
+        any` (type-only macro, zero runtime delta; probe-verified
+        the nested accesses pass AND the real `<slot>` bindings
+        still satisfy the declaration — forms' own `vue-tsc -p`
+        exits 0). Form.d.ts mirror index signature
+        `[key: string]: FormFieldState` → `any`: the flat mirror
+        contradicted groupKeys' nesting; widening, non-breaking.
+      - Docs: 32 files got `onFormSubmit({ valid }: { valid:
+        boolean })` (bulk; one occurrence each — DynamicDoc and
+        SubmitDoc have different handler shapes). Per-file:
+        autocomplete typed refs `ref<{ name, code }[]>([])` +
+        `search(event: AutoCompleteCompleteEvent)` (type import
+        resolves via the dir package.json `types` — the same
+        mechanism as the existing TreeNode imports); datepicker
+        `z.preprocess` param `(val: any)` (zod v4 contextually
+        types it `{} | undefined` — probe-reproduced); BasicDoc/
+        ValidateOnDoc resolver `values: Record<string, any>` +
+        `errors: Record<string, any[]>`; StatesDoc `values`
+        annotation + `username: [] as { type, message }[]`
+        (never[] pushes); ResolversDoc resolver ref widened to
+        `(e: any) => any` (five resolver libs can't share one
+        inferred type) + `changeResolver(schema: string)` +
+        Custom-branch errors typed; SubmitDoc `e` annotated with
+        the full FormSubmitEvent shape (the doc's own subject);
+        formfield/ResolverDoc `customPasswordResolver`
+        `value: any`.
+      - DynamicDoc errorType (6× TS2353) — behavior fix (flagged):
+        zod 4.6.7 DROPS top-level custom `.refine()` keys (probe:
+        issue = `{ code, path, message }`), so the demo's per-type
+        password messages never matched at runtime — a zod-v3-era
+        leftover. Fix moves `errorType` into the v4-sanctioned
+        `params` carrier (probe: preserved on `issue.params`) and
+        updates the LIVE matcher in doc/forms/dynamic/
+        DynamicFormMessage.vue (`error.errorType` →
+        `error.params?.errorType`) — a 35th file, app-internal.
+        minimum/maximum matching unaffected (v4 too_small issues
+        keep `minimum` — probe-verified). The display-only code
+        strings (StackBlitz samples) keep the v3-era shape per the
+        never-edit-code-strings policy — now intentionally diverged
+        from the live components.
+      - Deferred: formfield/ResolverDoc.vue:24 TS2345 —
+        @primeuix/forms types `yupResolver(schema: AnyObjectSchema)`
+        but field-level resolvers legitimately receive
+        `yup.string()` (useform/index.js:230 passes the field
+        value). Third-party published type, not patchable in-repo;
+        T2.2 precedent → defer + flag.
+      - Gates: run11 1213 vs run10 1340 (−127 = exactly the fixed
+        set; per-file NEW=0; non-family error sets byte-identical
+        including line numbers). eslint: 37 files 0E, per-file
+        warning parity with HEAD (4=4, all pre-existing unused-`val`
+        warnings). primevue suite 3F/434P of 437 = baseline (known
+        OrderList/PickList). forms package typecheck exit 0.
+      - Behavior: the DynamicFormMessage matcher line is the only
+        runtime-affecting change (restores the intended demo
+        output); everything else is type-level. Flagged.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -989,3 +1057,29 @@ side-effect restore.
     `ProductWithOrder[]`) replace inline literal shapes in the
     error messages. Flagged because the message text differs from
     the recorded baseline.
+- Phase 2 T2.4 batch 4 (forms-docs family — library + app changes):
+  - Form.vue `defineSlots`: the default-slot payload becomes an
+    explicit public type (`{ register, valid, reset } & [key:
+    string]: any`) instead of volar's incomplete inference (which
+    dropped the `v-bind="states"` spread). Consumers' `$form` slot
+    types change from the broken `{ register; valid; reset }` to
+    the declared surface — additive for working code (the runtime
+    payload always carried these + the nested field states),
+    type-only macro, no runtime delta. Flagged as a public-API type
+    change.
+  - Form.d.ts `FormSlots` index signature `[key: string]:
+    FormFieldState` → `any`: the published mirror claimed a flat
+    field-state map, but groupKeys() builds nested trees for dotted
+    names — the mirror contradicted the runtime (and the official
+    docs' own nested-access examples). Widening; non-breaking.
+    Flagged as a published-type change.
+  - DynamicFormMessage.vue (showcase app-internal) matcher
+    `error.errorType` → `error.params?.errorType` + DynamicDoc
+    schemas move `errorType` into zod v4 `params`: restores the
+    demo's per-type password error messages, which zod 4.6.7 had
+    silently broken (top-level custom refine keys are dropped from
+    issues — probe-verified). Behavior fix; flagged.
+  - Deferred backlog entry: formfield/ResolverDoc.vue:24 TS2345
+    (field-level yup resolver vs @primeuix/forms' AnyObjectSchema-
+    only type) — third-party type, unpatchable in-repo; stays in
+    the showcase backlog.

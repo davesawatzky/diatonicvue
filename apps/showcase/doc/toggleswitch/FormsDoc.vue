@@ -99,7 +99,7 @@ const resolver = ref(zodResolver(
 
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

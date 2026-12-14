@@ -16,7 +16,7 @@ const initialValues = ref({
   username: '',
 })
 const selectedSchema = ref('Zod')
-const resolver = ref(zodResolver(z.object({
+const resolver = ref<(e: any) => any>(zodResolver(z.object({
   username: z.string().min(1, {
     message: 'Username is required via Zod.',
   }),
@@ -264,7 +264,7 @@ const onFormSubmit = ({ valid }) => {
 `,
 })
 
-function changeResolver(schema) {
+function changeResolver(schema: string) {
   if (schema === 'Zod') {
     resolver.value = zodResolver(z.object({
       username: z.string().min(1, {
@@ -291,7 +291,7 @@ function changeResolver(schema) {
     resolver.value = ({
       values,
     }) => {
-      const errors = {}
+      const errors: Record<string, any[]> = {}
       if (!values.username) {
         errors.username = [
           {
@@ -308,7 +308,7 @@ function changeResolver(schema) {
 }
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

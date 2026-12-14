@@ -47,6 +47,22 @@ const props = defineProps({
 
 const emit = defineEmits(['submit', 'reset'])
 
+// The runtime default-slot payload is `<slot :register :valid :reset
+// v-bind="states" />` — register/valid/reset plus the nested field-state
+// tree that groupKeys() builds from the registered field names. Volar's
+// inferred slot type drops the v-bind spread (probe-verified), so declare
+// the surface explicitly; the dynamic part is any because field names
+// (and their nesting depth) are runtime strings. defineSlots is a
+// type-only macro — no runtime delta.
+defineSlots<{
+  default: (props: {
+    register: (field: string, options: any) => any
+    valid: boolean
+    reset: () => void
+    [key: string]: any
+  }) => any
+}>()
+
 // The original was a hybrid (Options shell extending BaseForm + a full
 // setup()): useForm() ran inside setup(), i.e. BEFORE BaseComponent's
 // beforeCreate hook, immediate watchers and provides (applyOptions) — the

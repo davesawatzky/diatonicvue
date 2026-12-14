@@ -156,8 +156,8 @@ const onFormSubmit = ({ valid }) => {
 
 function resolver({
   values,
-}) {
-  const errors = {}
+}: { values: Record<string, any> }) {
+  const errors: Record<string, any[]> = {}
   if (!values.username) {
     errors.username = [
       {
@@ -185,7 +185,7 @@ function resolver({
 }
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

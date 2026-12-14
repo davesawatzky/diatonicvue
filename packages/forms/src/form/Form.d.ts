@@ -243,9 +243,12 @@ export interface FormSlots {
       valid: boolean
     } & {
       /**
-       * Stores the state of each form field, with the field name as the key and its state as the value.
+       * Stores the state of each form field, keyed by field name. Dotted
+       * field names produce nested trees (groupKeys), so values are field
+       * states or nested state objects; any because field names are
+       * runtime strings.
        */
-      [key: string]: FormFieldState
+      [key: string]: any
     },
   ) => VNode[]
 }

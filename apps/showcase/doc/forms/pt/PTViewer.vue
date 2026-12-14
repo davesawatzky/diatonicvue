@@ -24,7 +24,7 @@ const resolver = ref(zodResolver(z.object({
 
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

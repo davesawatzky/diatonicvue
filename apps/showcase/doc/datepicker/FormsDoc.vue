@@ -10,7 +10,7 @@ const initialValues = ref({
   date: '',
 })
 const resolver = ref(zodResolver(z.object({
-  date: z.preprocess((val) => {
+  date: z.preprocess((val: any) => {
     if (val === '' || val === null) {
       return null
     }
@@ -125,7 +125,7 @@ const onFormSubmit = ({ valid }) => {
 
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

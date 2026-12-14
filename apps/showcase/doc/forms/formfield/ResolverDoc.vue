@@ -203,7 +203,7 @@ const onFormSubmit = ({ valid }) => {
 
 function customPasswordResolver({
   value,
-}) {
+}: { value: any }) {
   const errors = []
   if (!value) {
     errors.push({
@@ -216,7 +216,7 @@ function customPasswordResolver({
 }
 function onFormSubmit({
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',

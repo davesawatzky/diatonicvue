@@ -186,7 +186,14 @@ const onFormSubmit = (e) => {
 `,
 })
 
-function onFormSubmit(e) {
+function onFormSubmit(e: {
+  originalEvent: Event
+  valid: boolean
+  states: Record<string, any>
+  errors: Record<string, any[]>
+  values: Record<string, any>
+  reset: () => void
+}) {
   // e.originalEvent: Represents the native form submit event.
   // e.valid: A boolean that indicates whether the form is valid or not.
   // e.states: Contains the current state of each form field, including validity status.

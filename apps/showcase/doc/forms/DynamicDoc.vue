@@ -19,13 +19,13 @@ const passwordSchema = ref(z.string().min(3, {
 }).max(8, {
   message: 'Password must not exceed 8 characters.',
 }).refine(value => /[a-z]/.test(value), {
-  errorType: 'lowercase',
+  params: { errorType: 'lowercase' },
   message: 'Password must contain at least one lowercase letter.',
 }).refine(value => /[A-Z]/.test(value), {
-  errorType: 'uppercase',
+  params: { errorType: 'uppercase' },
   message: 'Password must contain at least one uppercase letter.',
 }).refine(value => /\d/.test(value), {
-  errorType: 'number',
+  params: { errorType: 'number' },
   message: 'Password must contain at least one number.',
 }))
 const fields = ref({
@@ -70,13 +70,13 @@ const fields = ref({
     }).max(8, {
       message: 'Password must not exceed 8 characters.',
     }).refine(value => /[a-z]/.test(value), {
-      errorType: 'lowercase',
+      params: { errorType: 'lowercase' },
       message: 'Password must contain at least one lowercase letter.',
     }).refine(value => /[A-Z]/.test(value), {
-      errorType: 'uppercase',
+      params: { errorType: 'uppercase' },
       message: 'Password must contain at least one uppercase letter.',
     }).refine(value => /\d/.test(value), {
-      errorType: 'number',
+      params: { errorType: 'number' },
       message: 'Password must contain at least one number.',
     }),
   },
@@ -700,9 +700,9 @@ const props = defineProps({
   },
 })
 
-function onFormSubmit(text, {
+function onFormSubmit(text: string, {
   valid,
-}) {
+}: { valid: boolean }) {
   if (valid) {
     toast.add({
       severity: 'success',
