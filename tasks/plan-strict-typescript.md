@@ -1,6 +1,7 @@
 # Implementation Plan: Repo-wide TypeScript strict
 
-Date: 2026-12-12 · Branch: `master` · Status: Phase 1 COMPLETE (Phases 0–1 committed: 40900e0f2, 971373cac, 5f111744f, ecb6a25b0)
+Date: 2026-12-12 · Branch: `master` · Status: COMPLETE — all phases done;
+full record + commit hashes in `tasks/todo-strict-typescript.md`
 
 Approach approved by user 2026-12-12: "I approve your recommendation. Write
 up the plan and start with phase 0." Task tracking:

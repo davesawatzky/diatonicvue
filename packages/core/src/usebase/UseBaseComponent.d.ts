@@ -13,10 +13,10 @@ import type { ComponentInternalInstance, Ref } from 'vue'
  * props of all 159 components that spread it. Keep in sync with the source.
  */
 export declare const baseComponentProps: {
-  pt: { type: ObjectConstructor; default: undefined }
-  ptOptions: { type: ObjectConstructor; default: undefined }
-  unstyled: { type: BooleanConstructor; default: undefined }
-  dt: { type: ObjectConstructor; default: undefined }
+  pt: { type: ObjectConstructor, default: undefined }
+  ptOptions: { type: ObjectConstructor, default: undefined }
+  unstyled: { type: BooleanConstructor, default: undefined }
+  dt: { type: ObjectConstructor, default: undefined }
 }
 
 export interface UseBaseComponentOptions {

@@ -12,12 +12,12 @@ import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@primevue/
  * every base prop from the inferred props. Keep in sync with the source.
  */
 export declare const baseEditableHolderProps: {
-  modelValue: { type: null; default: undefined }
-  defaultValue: { type: null; default: undefined }
-  name: { type: StringConstructor; default: undefined }
-  invalid: { type: BooleanConstructor; default: undefined }
-  disabled: { type: BooleanConstructor; default: boolean }
-  formControl: { type: ObjectConstructor; default: undefined }
+  modelValue: { type: null, default: undefined }
+  defaultValue: { type: null, default: undefined }
+  name: { type: StringConstructor, default: undefined }
+  invalid: { type: BooleanConstructor, default: undefined }
+  disabled: { type: BooleanConstructor, default: boolean }
+  formControl: { type: ObjectConstructor, default: undefined }
 }
 
 export interface UseBaseEditableHolderOptions extends UseBaseComponentOptions {}

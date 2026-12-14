@@ -11,9 +11,9 @@ import type { UseBaseEditableHolderOptions, UseBaseEditableHolderReturn } from '
  * every base prop from the inferred props. Keep in sync with the source.
  */
 export declare const baseInputProps: {
-  size: { type: StringConstructor; default: null }
-  fluid: { type: BooleanConstructor; default: null }
-  variant: { type: StringConstructor; default: null }
+  size: { type: StringConstructor, default: null }
+  fluid: { type: BooleanConstructor, default: null }
+  variant: { type: StringConstructor, default: null }
 }
 
 export interface UseBaseInputOptions extends UseBaseEditableHolderOptions {}

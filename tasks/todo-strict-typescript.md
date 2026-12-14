@@ -1790,8 +1790,37 @@ side-effect restore.
 
 ## Phase 3: enforce
 
-- [ ] T3.1 wire `typecheck` into `build:check`
-- [ ] T3.2 full verification: build:packages · lint · unit suite · record
+- [x] T3.1 wire `typecheck` into `build:check` — package.json:
+      `build:check` = `lint && typecheck && security:check`. Order:
+      the two fast local static checks first, the network audit last
+      (fail before hitting the network). `pnpm typecheck` stays a
+      standalone script; decision 3's precondition (repo green) met
+      at batch 26 (run38 = 0, 2026-12-14).
+- [x] T3.2 full verification (2026-12-14):
+      - build:packages EXIT 0 (full chain incl. both app builds);
+        manifests restored from /tmp/opencode/manifest-save3/ and
+        side effects reverted (showcase package.json, mcp
+        components.json, showcase llms assets) — tree matches
+        pre-build.
+      - lint: the repo-wide run caught 13 ERRORS the per-batch gates
+        had missed — all in the 3 core use* .d.ts mirrors batch 2.1
+        wrote (style/member-delimiter-style: single-line type
+        literals used `;` where the config wants `,`). Proven
+        pre-existing at the batch-2.1 commit, not a regression: file
+        bytes identical to HEAD, eslint.config.mjs unchanged since
+        b739ceb39 (pre-2.1), and stdin-linting the 2.1-era bytes
+        reproduces every error — a batch-2.1 gate-scope miss. Fixed
+        with eslint --fix: 13 delimiter-only line changes, zero type
+        impact (type-member delimiters are equivalent in TS).
+        Post-fix repo-wide: 0E / 302W (= 303 baseline − the 1
+        warning the batch-13 contextmenu fix resolved).
+      - typecheck chain: 11/11 packages 0 errors, EXIT 0 (root chain
+        output verified: every package's script ran in dependency
+        order — tsc × 6, vue-tsc × 5).
+      - suite: 3F/434P of 437 = baseline (same 3 known failures:
+        OrderList change-order, PickList dblclick/move-up).
+      - security:check: exit 0 (1 low / 3 moderate — under the
+        `--audit-level high` gate).
 
 ## Public-API flag list (decision 2)
 
