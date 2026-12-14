@@ -18,10 +18,8 @@ import type { RowPassThroughOptionType } from 'primevue/row'
 import type { VirtualScrollerPassThroughOptionType, VirtualScrollerProps } from 'primevue/virtualscroller'
 import type { InputHTMLAttributes, TableHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type DataTablePassThroughOptionType = DataTablePassThroughAttributes | ((options: DataTablePassThroughMethodOptions) => DataTablePassThroughAttributes | string) | string | null | undefined
-
-export declare type DataTablePassThroughTransitionType = TransitionProps | ((options: DataTablePassThroughMethodOptions) => TransitionProps) | undefined
-
+export type DataTablePassThroughOptionType = DataTablePassThroughAttributes | ((options: DataTablePassThroughMethodOptions) => DataTablePassThroughAttributes | string) | string | null | undefined
+export type DataTablePassThroughTransitionType = TransitionProps | ((options: DataTablePassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -55,7 +53,6 @@ export interface DataTablePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -69,7 +66,6 @@ export interface DataTableSharedPassThroughMethodOptions {
    */
   state: DataTableState
 }
-
 /**
  * Custom datatable export metadata.
  */
@@ -83,7 +79,6 @@ export interface DataTableExportFunctionOptions<T = any> {
    */
   field: string
 }
-
 /**
  * Custom datatable filter metadata.
  */
@@ -97,7 +92,6 @@ export interface DataTableFilterMetaData {
    */
   matchMode: HintedString<'startsWith' | 'contains' | 'notContains' | 'endsWith' | 'equals' | 'notEquals' | 'in' | 'lt' | 'lte' | 'gt' | 'gte' | 'between' | 'dateIs' | 'dateIsNot' | 'dateBefore' | 'dateAfter'> | undefined
 }
-
 /**
  * Custom datatable operator filter metadata.
  */
@@ -111,7 +105,6 @@ export interface DataTableOperatorFilterMetaData {
    */
   constraints: DataTableFilterMetaData[]
 }
-
 /**
  * Custom datatable filter metadata.
  */
@@ -121,7 +114,6 @@ export interface DataTableFilterMeta {
    */
   [key: string]: string | DataTableFilterMetaData | DataTableOperatorFilterMetaData
 }
-
 /**
  * Custom datatable sort meta.
  */
@@ -135,21 +127,18 @@ export interface DataTableSortMeta {
    */
   order: 1 | 0 | -1 | undefined | null
 }
-
 /**
  * Custom datatable expanded rows.
  */
 export interface DataTableExpandedRows {
   [key: string]: boolean
 }
-
 /**
  * Custom datatable editing rows.
  */
 export interface DataTableEditingRows {
   [key: string]: boolean
 }
-
 /**
  * Custom datatable export csv metadata.
  */
@@ -159,7 +148,6 @@ export interface DataTableExportCSVOptions {
    */
   selectionOnly: boolean
 }
-
 /**
  * Custom datatable filter inline button props options.
  */
@@ -169,7 +157,6 @@ export interface DataTableFilterButtonInlinePropsOptions {
    */
   clear: ButtonProps | undefined
 }
-
 /**
  * Custom datatable filter popover button props options.
  */
@@ -191,7 +178,6 @@ export interface DataTableFilterButtonPopoverPropsOptions {
    */
   clear: ButtonProps | undefined
 }
-
 /**
  * Custom datatable filter buttons' props options.
  */
@@ -209,7 +195,6 @@ export interface DataTableFilterButtonPropsOptions {
    */
   popover: DataTableFilterButtonPopoverPropsOptions | undefined
 }
-
 /**
  * Custom datatable edit buttons' props options.
  */
@@ -227,7 +212,6 @@ export interface DataTableEditButtonPropsOptions {
    */
   cancel: ButtonProps | undefined
 }
-
 /**
  * Custom sort event.
  * @see {@link DataTableEmitsOptions.sort}
@@ -267,7 +251,6 @@ export interface DataTableSortEvent {
    */
   filterMatchModes: HintedString<'startsWith' | 'contains' | 'notContains' | 'endsWith' | 'equals' | 'notEquals' | 'in' | 'lt' | 'lte' | 'gt' | 'gte' | 'between' | 'dateIs' | 'dateIsNot' | 'dateBefore' | 'dateAfter'> | undefined
 }
-
 /**
  * Custom pagination event.
  * @see {@link DataTableEmitsOptions.page}
@@ -283,7 +266,6 @@ export interface DataTablePageEvent extends DataTableSortEvent {
    */
   pageCount: number
 }
-
 /**
  * Custom filter event.
  * @see {@link DataTableEmitsOptions.filter}
@@ -295,7 +277,6 @@ export interface DataTableFilterEvent extends DataTableSortEvent {
    */
   filteredValue: any
 }
-
 /**
  * Custom row click event.
  * @see {@link DataTableEmitsOptions['row-click']}
@@ -314,21 +295,20 @@ export interface DataTableRowClickEvent<T = any> {
    */
   index: number
 }
-
 /**
  * Custom row double click event.
  * @see {@link DataTableEmitsOptions['row-dblclick']}
  * @extends DataTableRowClickEvent
  */
-export interface DataTableRowDoubleClickEvent extends DataTableRowClickEvent {}
-
+export interface DataTableRowDoubleClickEvent extends DataTableRowClickEvent {
+}
 /**
  * Custom row context menu event.
  * @see {@link DataTableEmitsOptions['row-contextmenu']}
  * @extends DataTableRowClickEvent
  */
-export interface DataTableRowContextMenuEvent extends DataTableRowClickEvent {}
-
+export interface DataTableRowContextMenuEvent extends DataTableRowClickEvent {
+}
 /**
  * Custom row select event.
  * @see {@link DataTableEmitsOptions['row-select']}
@@ -351,14 +331,13 @@ export interface DataTableRowSelectEvent<T = any> {
    */
   type: string
 }
-
 /**
  * Custom row unselect event.
  * @see {@link DataTableEmitsOptions['row-unselect']}
  * @extends DataTableRowSelectEvent
  */
-export interface DataTableRowUnselectEvent extends DataTableRowSelectEvent {}
-
+export interface DataTableRowUnselectEvent extends DataTableRowSelectEvent {
+}
 /**
  * Custom row select all event.
  * @see {@link DataTableEmitsOptions['row-select-all']}
@@ -373,7 +352,6 @@ export interface DataTableRowSelectAllEvent<T = any> {
    */
   data: T
 }
-
 /**
  * Custom row unselect all event.
  * @see {@link DataTableEmitsOptions['row-unselect-all']}
@@ -384,7 +362,6 @@ export interface DataTableRowUnselectAllEvent {
    */
   originalEvent: Event
 }
-
 /**
  * Custom row select all change event.
  * @see {@link DataTableEmitsOptions['select-all-change']}
@@ -399,7 +376,6 @@ export interface DataTableSelectAllChangeEvent {
    */
   checked: boolean
 }
-
 /**
  * Custom column resize end event.
  * @see {@link DataTableEmitsOptions['column-resize-end']}
@@ -414,7 +390,6 @@ export interface DataTableColumnResizeEndEvent {
    */
   delta: any
 }
-
 /**
  * Custom row column reorder event.
  * @see {@link DataTableEmitsOptions['column-reorder']}
@@ -433,7 +408,6 @@ export interface DataTableColumnReorderEvent {
    */
   dropIndex: number
 }
-
 /**
  * Custom row reorder event.
  * @see {@link DataTableEmitsOptions['row-reorder']}
@@ -456,7 +430,6 @@ export interface DataTableRowReorderEvent {
    */
   value: any[]
 }
-
 /**
  * Custom row expand event.
  * @see {@link DataTableEmitsOptions['row-expand']}
@@ -471,14 +444,13 @@ export interface DataTableRowExpandEvent<T = any> {
    */
   data: T
 }
-
 /**
  * Custom row collapse event.
  * @see {@link DataTableEmitsOptions['row-expand']}
  * @extends DataTableRowExpandEvent
  */
-export interface DataTableRowCollapseEvent extends DataTableRowExpandEvent {}
-
+export interface DataTableRowCollapseEvent extends DataTableRowExpandEvent {
+}
 /**
  * Custom cell edit init event.
  * @see {@link DataTableEmitsOptions['cell-edit-init']}
@@ -501,14 +473,13 @@ export interface DataTableCellEditInitEvent<T = any> {
    */
   index: number
 }
-
 /**
  * Custom cell edit cancel event.
  * @see {@link DataTableEmitsOptions['cell-edit-cancel']}
  * @extends DataTableCellEditInitEvent
  */
-export interface DataTableCellEditCancelEvent extends DataTableCellEditInitEvent {}
-
+export interface DataTableCellEditCancelEvent extends DataTableCellEditInitEvent {
+}
 /**
  * Custom cell edit complete event.
  * @see {@link DataTableEmitsOptions['cell-edit-complete']}
@@ -547,7 +518,6 @@ export interface DataTableCellEditCompleteEvent<T = any> {
    */
   type: string
 }
-
 /**
  * Custom row edit init event.
  * @see {@link DataTableEmitsOptions['row-edit-init']}
@@ -574,21 +544,20 @@ export interface DataTableRowEditInitEvent<T = any> {
    */
   index: number
 }
-
 /**
  * Custom row edit save event.
  * @see {@link DataTableEmitsOptions['row-edit-save']}
  * @extends DataTableRowEditInitEvent
  */
-export interface DataTableRowEditSaveEvent<T = any> extends DataTableRowEditInitEvent<T> {}
-
+export interface DataTableRowEditSaveEvent<T = any> extends DataTableRowEditInitEvent<T> {
+}
 /**
  *  Custom row edit cancel event.
  * @see {@link DataTableEmitsOptions['row-edit-cancel']}
  * @extends DataTableRowEditCancelEvent
  */
-export interface DataTableRowEditCancelEvent<T = any> extends DataTableRowEditInitEvent<T> {}
-
+export interface DataTableRowEditCancelEvent<T = any> extends DataTableRowEditInitEvent<T> {
+}
 /**
  * Custom state event.
  * @see {@link DataTableEmitsOptions['state-save']}
@@ -647,7 +616,6 @@ export interface DataTableStateEvent<T = any> {
    */
   selectionKeys: any[] | null
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DataTableProps.pt}
@@ -785,14 +753,12 @@ export interface DataTablePassThroughOptions {
    */
   transition?: DataTablePassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DataTablePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in DataTable component.
  */
@@ -851,7 +817,6 @@ export interface DataTableState {
    */
   d_editing: boolean
 }
-
 /**
  * Defines current options in DataTable component.
  */
@@ -876,7 +841,6 @@ export interface DataTableContext {
    */
   stripedRows: boolean
 }
-
 /**
  * Defines valid properties in DataTable component.
  */
@@ -888,7 +852,7 @@ export interface DataTableProps<T = any> {
   /**
    * Name of the field that uniquely identifies the a record in the data.
    */
-  dataKey?: keyof T | ((item: NoInfer<T>) => string) | undefined
+  dataKey?: keyof T | ((item: NoInfer<T>) => string) | undefined | null
   /**
    * Number of rows to display per page.
    * @defaultValue 0
@@ -942,7 +906,7 @@ export interface DataTableProps<T = any> {
   /**
    * Array of integer values to display inside rows per page dropdown.
    */
-  rowsPerPageOptions?: number[] | undefined
+  rowsPerPageOptions?: number[] | undefined | null
   /**
    * Template of the current page report element. It displays information about the pagination state. Available placeholders are the following;
    *
@@ -972,11 +936,11 @@ export interface DataTableProps<T = any> {
   /**
    * Property name or a getter function of a row data used for sorting by default
    */
-  sortField?: keyof T | ((item: NoInfer<T>) => string) | undefined
+  sortField?: keyof T | ((item: NoInfer<T>) => string) | undefined | null
   /**
    * Order to sort the data by default.
    */
-  sortOrder?: number | undefined
+  sortOrder?: number | undefined | null
   /**
    * Determines how null values are sorted.
    * @defaultValue 1
@@ -990,7 +954,7 @@ export interface DataTableProps<T = any> {
   /**
    * An array of SortMeta objects to sort the data.
    */
-  multiSortMeta?: DataTableSortMeta[] | undefined
+  multiSortMeta?: DataTableSortMeta[] | undefined | null
   /**
    * Defines whether sorting works on single column or on multiple columns.
    * @defaultValue single
@@ -1005,15 +969,15 @@ export interface DataTableProps<T = any> {
    * Filters object with key-value pairs to define the filters.
    * @see DataTableFilterMeta
    */
-  filters?: DataTableFilterMeta
+  filters?: DataTableFilterMeta | null
   /**
    * Layout of the filter elements.
    */
-  filterDisplay?: HintedString<'menu' | 'row'> | undefined
+  filterDisplay?: HintedString<'menu' | 'row'> | undefined | null
   /**
    * 	An array of fields as string or function to use in global filtering.
    */
-  globalFilterFields?: (keyof T | ((data: NoInfer<T>) => string))[] | undefined
+  globalFilterFields?: (keyof T | ((data: NoInfer<T>) => string))[] | undefined | null
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
    */
@@ -1021,11 +985,11 @@ export interface DataTableProps<T = any> {
   /**
    * Selected row in single mode or an array of values in multiple mode.
    */
-  selection?: NoInfer<T>[] | NoInfer<T> | undefined
+  selection?: NoInfer<T>[] | NoInfer<T> | undefined | null
   /**
    * Specifies the selection mode.
    */
-  selectionMode?: HintedString<'single' | 'multiple'> | undefined
+  selectionMode?: HintedString<'single' | 'multiple'> | undefined | null
   /**
    * Algorithm to define if a row is selected.
    * @defaultValue deepEquals
@@ -1045,7 +1009,7 @@ export interface DataTableProps<T = any> {
   /**
    * Selected row instance with the ContextMenu.
    */
-  contextMenuSelection?: NoInfer<T> | NoInfer<T>[] | undefined
+  contextMenuSelection?: NoInfer<T> | NoInfer<T>[] | undefined | null
   /**
    * Whether all data is selected.
    */
@@ -1068,7 +1032,7 @@ export interface DataTableProps<T = any> {
   /**
    * Custom function to export data.
    */
-  exportFunction?: (options: DataTableExportFunctionOptions) => any
+  exportFunction?: ((options: DataTableExportFunctionOptions) => any) | null
   /**
    * When enabled, columns can be resized using drag and drop.
    * @defaultValue false
@@ -1099,11 +1063,11 @@ export interface DataTableProps<T = any> {
   /**
    * Defines the row group mode.
    */
-  rowGroupMode?: HintedString<'subheader' | 'rowspan'> | undefined
+  rowGroupMode?: HintedString<'subheader' | 'rowspan'> | undefined | null
   /**
    * One or more field names to use in row grouping.
    */
-  groupRowsBy?: ((field: NoInfer<T>) => object) | (keyof T)[] | keyof T | undefined
+  groupRowsBy?: ((field: NoInfer<T>) => object) | (keyof T)[] | keyof T | undefined | null
   /**
    * Whether the row groups can be expandable.
    * @defaultValue false
@@ -1112,7 +1076,7 @@ export interface DataTableProps<T = any> {
   /**
    * An array of group field values whose groups would be rendered as expanded.
    */
-  expandedRowGroups?: NoInfer<T>[] | DataTableExpandedRows
+  expandedRowGroups?: NoInfer<T>[] | DataTableExpandedRows | null
   /**
    * Defines where a stateful table keeps its state.
    * @defaultValue session
@@ -1121,26 +1085,26 @@ export interface DataTableProps<T = any> {
   /**
    * Unique identifier of a stateful table to use in state storage.
    */
-  stateKey?: string | undefined
+  stateKey?: string | undefined | null
   /**
    * Defines the incell editing mode.
    */
-  editMode?: HintedString<'cell' | 'row'> | undefined
+  editMode?: HintedString<'cell' | 'row'> | undefined | null
   /**
    * A collection of rows to represent the current editing data in row edit mode.
    */
-  editingRows?: NoInfer<T>[] | DataTableEditingRows
+  editingRows?: NoInfer<T>[] | DataTableEditingRows | null
   /**
    * A function that takes the row data as a parameter and returns a string to apply a particular class for the row.
    * The return value is added to the row's :classes array (see Vue.js class bindings).
    */
-  rowClass?: (data: NoInfer<T>) => string | object | undefined
+  rowClass?: ((data: NoInfer<T>) => string | object | undefined) | null
   /**
    * A function that takes the row data as a parameter and returns the inline style object for the corresponding row.
    * The function may also return an array of style objects which will be merged.
    * The return value of this function is directly applied as a Vue.js style-binding on the table row.
    */
-  rowStyle?: (data: NoInfer<T>) => object | object[] | undefined
+  rowStyle?: ((data: NoInfer<T>) => object | object[] | undefined) | null
   /**
    * When specified, enables horizontal and/or vertical scrolling.
    * @defaultValue false
@@ -1149,12 +1113,12 @@ export interface DataTableProps<T = any> {
   /**
    * Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size.
    */
-  scrollHeight?: HintedString<'flex'> | undefined
+  scrollHeight?: HintedString<'flex'> | undefined | null
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * Note: Currently only vertical orientation mode is supported.
    */
-  virtualScrollerOptions?: VirtualScrollerProps
+  virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Items of the frozen part in scrollable DataTable.
    */
@@ -1187,46 +1151,46 @@ export interface DataTableProps<T = any> {
   /**
    * Defines the size of the table.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Inline style of the table element.
    */
-  tableStyle?: string | object | undefined
+  tableStyle?: string | object | undefined | null
   /**
    * Style class of the table element.
    */
-  tableClass?: string | object | undefined
+  tableClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the TableHTMLAttributes to table element inside the component.
    */
-  tableProps?: TableHTMLAttributes | undefined
+  tableProps?: TableHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable filter input element inside the component.
    */
-  filterInputProps?: InputHTMLAttributes | undefined
+  filterInputProps?: InputHTMLAttributes | undefined | null
   /**
    * Used to pass all filter button property object
    * @defaultValue {
-            filter: { severity: 'secondary', text: true, rounded: true },
-            inline: {
-                clear: { severity: 'secondary', text: true, rounded: true }
-            },
-            popover: {
-                addRule: { severity: 'info', text: true, size: 'small' },
-                removeRule: { severity: 'danger', text: true, size: 'small' },
-                apply: { size: 'small' },
-                clear: { outlined: true, size: 'small' }
-            }
-        }
+              filter: { severity: 'secondary', text: true, rounded: true },
+              inline: {
+                  clear: { severity: 'secondary', text: true, rounded: true }
+              },
+              popover: {
+                  addRule: { severity: 'info', text: true, size: 'small' },
+                  removeRule: { severity: 'danger', text: true, size: 'small' },
+                  apply: { size: 'small' },
+                  clear: { outlined: true, size: 'small' }
+              }
+          }
    */
   filterButtonProps?: Partial<DataTableFilterButtonPropsOptions> | undefined
   /**
    * Used to pass all edit button property object
    * @defaultValue {
-            init: { severity: 'secondary', text: true, rounded: true },
-            save: { severity: 'secondary', text: true, rounded: true },
-            cancel: { severity: 'secondary', text: true, rounded: true }
-        }
+              init: { severity: 'secondary', text: true, rounded: true },
+              save: { severity: 'secondary', text: true, rounded: true },
+              cancel: { severity: 'secondary', text: true, rounded: true }
+          }
    */
   editButtonProps?: DataTableEditButtonPropsOptions | undefined
   /**
@@ -1249,7 +1213,6 @@ export interface DataTableProps<T = any> {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in DataTable component.
  */
@@ -1670,10 +1633,13 @@ export interface DataTableEmitsOptions<T = any> {
    * @param {DataTableStateEvent} event - Custom state event.
    */
   'state-save': (event: DataTableStateEvent<T>) => void
+  /**
+   * Emitted when the totalRecords changes.
+   * @param {number} value - New value.
+   */
+  'update:totalRecords': (value: number) => void
 }
-
-export declare type DataTableEmits = EmitFn<DataTableEmitsOptions>
-
+export type DataTableEmits = EmitFn<DataTableEmitsOptions>
 export interface DataTableMethods {
   /**
    * Exports the data to CSV format.
@@ -1686,7 +1652,7 @@ export interface DataTableMethods {
 /**
  * **PrimeVue - DataTable**
  *
- *  _DataTable displays data in tabular format._
+ * _DataTable displays data in tabular format._
  *
  * [Live Demo](https://www.primevue.org/datatable/)
  * --- ---

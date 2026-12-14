@@ -156,6 +156,69 @@ below; counts are re-measured, never quoted from memory.
         (2 warnings: pre-existing tab inside MenuItem JSDoc — kept verbatim,
         it is in the committed d.ts and apidoc parity requires identical
         text).
+- [x] Batch 1.2 — DataTable: types into source → regenerate → gates →
+      apidoc parity → flag list. Scope: `DataTable.d.ts` alone (1,706-line
+      shadow; DataTable is a leaf in the d.ts graph — nothing imports its
+      types; its PT imports button/column/row/paginator/virtualscroller keep
+      resolving to hand-written d.ts until their batches; internal SFCs
+      BodyRow/FooterCell/etc. have no shadows). Findings:
+      - **`DataTable.ts`** (1,689 lines): verbatim lift of the hand-written
+        d.ts; `export declare type`→`export type` (3); **27 `| null`
+        truth-fixes** (props whose runtime `default: null` was missing from
+        the published type — whole-line-anchored edits, JSDoc-context
+        anchors for multiSortMeta/filters; `value`/`selectAll`/`frozenValue`
+        already carried null) + **`update:totalRecords` emit added**
+        (runtime `watch(totalRecordsLength, …)` emits it; published types
+        had 38 of 39 keys). Generator auto-discovered the module; wrapper +
+        GlobalComponents byte-identical to the hand-written shape.
+      - **d.ts diff** (generated vs hand-written, `diff -B -w`): exactly the
+        27 nulls + the emit + cosmetics (`export type`, tsc `{\n}` empty-
+        interface style, blank-line density). One tab warning — pre-existing
+        JSDoc literal tab kept verbatim (MenuItem precedent).
+      - **SFC type-based conversion attempted + reverted** (user-approved
+        fallback): `withDefaults(defineProps<DataTableProps>(), {…all 65
+        defaults…})` + `defineSlots<DataTableSlots>()`, `baseComponentProps`
+        spread dropped (Badge precedent). vue-tsc surfaced **40 errors** —
+        precise published types vs DataTable's internal architecture: ~12
+        null-handling (logic written against loose runtime-inferred types,
+        no null guards), ~17 template bindings passing precise props to
+        internal child SFCs (TableBody/TableHeader/BodyRow) whose runtime
+        prop types are looser (`string | Function`, `string | undefined`),
+        plus `readonly T[]`, `keyof T` unions, computed-key TS2464,
+        defineSlots `.default`. The conversion needs internal refactors that
+        themselves risk "runtime behavior unchanged" → reverted to runtime
+        props; deferred to follow-up (below). Emits stay runtime array-form
+        (39 names, unchanged).
+      - **Apidoc union-reorder discovery + harness fix** (matters for every
+        batch from here): with `<X>.ts` + generated `<X>.d.ts` co-existing,
+        typedoc's directory expansion merges both files into one module
+        (`datatable`) → duplicate declarations → perturbs the TS checker's
+        union reflection → **22 semantically neutral member-reorder diffs**
+        in unrelated modules (button/inputtext/password/textarea native-attr
+        unions; datatable/treetable `HintedString` filter-match unions;
+        `compareSelectionBy`). Bisect matrix: HEAD = 1 path · hand-written
+        d.ts + `.ts` = 1 · generated d.ts without `.ts` = 31 · both = 53 →
+        trigger is the co-existence, not any source change (affected
+        components' sources byte-identical; neither baseline nor current
+        order matches source declaration order → pure reflection artifact).
+        Fix: typedoc `exclude: ['**/[A-Z]*[!d].ts']` in
+        `apps/showcase/scripts/build-apidoc.mjs` — apidoc documents the
+        published d.ts surface only; `[!d]` keeps `.d.ts` from matching
+        (a bare `[A-Z]*.ts` would also exclude `X.d.ts`). Result: full-state
+        diff = **31 paths, intended-only**, byte-identical to the no-`.ts`
+        state, deterministic, no glob warnings.
+      - Gates: primevue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
+        library build EXIT 0 (`dist/datatable/index.d.ts` byte-identical to
+        generated src; `index.mjs` 339 KB with the component intact —
+        `.vue` still wins `resolveComponentFile` priority over the types
+        module; barrel + UMD export DataTable) · showcase build EXIT 0 ·
+        unit suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
+        eslint 0E (36 warnings: 25 verbatim JSDoc carry-overs in
+        DataTable.ts + 11 pre-existing in DataTable.vue) · apidoc parity:
+        31 paths = 27 nulls + Badge (phase 0) + `update:totalRecords` + 2
+        default-value re-indents (cosmetic — filterButtonProps/
+        editButtonProps `@defaultValue` JSDoc indent from the lift; values
+        identical).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -185,6 +248,8 @@ below; counts are re-measured, never quoted from memory.
 | Component | Change | Reason | Status |
 |---|---|---|---|
 | Badge | `value: string \| number` → `string \| number \| null` | runtime default is `null`; published type was lying | apidoc-verified (sole diff path); **approved 2026-12-14** |
+| DataTable | 27 props gain `\| null`: dataKey, rowsPerPageOptions, sortField, sortOrder, multiSortMeta, filters, filterDisplay, globalFilterFields, selection, selectionMode, contextMenuSelection, exportFunction, rowGroupMode, groupRowsBy, expandedRowGroups, stateKey, editMode, editingRows, rowClass, rowStyle, scrollHeight, virtualScrollerOptions, size, tableStyle, tableClass, tableProps, filterInputProps | runtime `default: null` on each; published type was lying (Badge precedent, plan-approved truth-fix category) | apidoc-verified (27 diff paths); pending checkpoint |
+| DataTable | emit `update:totalRecords` added to `DataTableEmits` (38→39) | runtime emits it (`watch(totalRecordsLength, …)`); published types were missing it | apidoc-verified (1 diff path); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 
@@ -207,6 +272,20 @@ below; counts are re-measured, never quoted from memory.
   "docs: regenerate apidoc artifacts" commit superseding the legacy, or
   leave the legacy. Do not `git add -A` over them.
 - Internal `any` eradication campaign (2,652 + 160) — plan decision 4.
+- **DataTable SFC type-based macros deferred** (batch 1.2):
+  `withDefaults(defineProps<DataTableProps>())` conversion blocked by 40
+  typecheck errors — precise published types vs internal architecture
+  (unguarded null logic; child-SFC bindings TableBody/TableHeader/BodyRow
+  with looser runtime prop types; `readonly T[]`/`keyof T` unions). Needs a
+  dedicated internal refactor pass (align child-SFC prop types + null
+  guards) before the macro conversion; runtime props + array-form emits
+  remain in the meantime (zero runtime risk). The same mismatch pattern will
+  likely recur for other large components — fold child-SFC alignment work
+  into their batches when they arrive.
+- Apidoc harness `exclude: ['**/[A-Z]*[!d].ts']` is campaign-wide: it auto-
+  covers every future `<X>.ts` types module (published surface = the
+  generated d.ts). If types-module naming ever deviates from PascalCase
+  `<X>.ts`, update the pattern.
 - `scripts/components/*.js` web-types/vetur metadata generation (third
   hand-written copy).
 - forms `types.d.ts` duplicates primevue/passthrough's
