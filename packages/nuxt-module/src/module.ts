@@ -54,8 +54,12 @@ export default defineNuxtModule<ModuleOptions>({
     const { autoImport, importPT, importTheme, options, loadStyles } = moduleOptions
     const hasTheme = options?.theme !== 'none' && (importTheme || options?.theme) && !options?.unstyled
 
+    // `resolvePath` is a build-time-only hook (it may be a function) consumed
+    // by `register()` above; the runtime plugins never read it, and functions
+    // cannot be serialized into the public runtime config payload.
+    const { resolvePath, ...serializableOptions } = moduleOptions
     nuxt.options.runtimeConfig.public.primevue = {
-      ...moduleOptions,
+      ...serializableOptions,
       ...registered,
     }
 

@@ -11,6 +11,33 @@ const alias = {
   '@primevue/icons': path.resolve(__dirname, '../../packages/icons/src'),
 }
 
+// Nuxt validates auto-import sources with exsolve, which — like Node ESM —
+// refuses to resolve directories (ERR_UNSUPPORTED_DIR_IMPORT). The `primevue`
+// alias above points at package src dirs whose entry is declared in each
+// dir's package.json, so directory-level sources like `primevue/usestyle`
+// fail that validation (NUXT_B6005) even though Vite/nitro/TS resolve them
+// fine. Expanding composable sources to the concrete entry file — read from
+// the dir's package.json, no naming-convention guessing — keeps every
+// resolver happy: Vite/nitro hit the file via the alias, Nuxt's validator
+// is satisfied, and types/imports.d.ts gets a direct declaration path.
+function primeVueEntryPath(from) {
+  if (!from.startsWith('primevue/'))
+    return from
+  const sub = from.slice('primevue/'.length)
+  if (!sub || sub.includes('/'))
+    return from
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(alias.primevue, sub, 'package.json'), 'utf8'))
+    const entry = pkg.module || pkg.main
+    return entry
+      ? `${from}/${entry.replace(/^\.\//, '')}`
+      : from
+  }
+  catch {
+    return from
+  }
+}
+
 let PROCESS_ENV = {}
 
 try {
@@ -123,6 +150,13 @@ export default defineNuxtConfig({
     usePrimeVue: process.env.DEV_ENV !== 'hot',
     autoImport: true, // When enabled, the module automatically imports PrimeVue components and directives used throughout the application.
     importTheme: { from: '@/themes/app-theme.js' },
+    // Composable auto-import sources are directory-level specifiers
+    // (`primevue/usestyle`); point them at their concrete entry file so
+    // Nuxt's exsolve-based source validation can resolve them (see
+    // primeVueEntryPath above).
+    resolvePath: ({ from, type }) => (type === 'composable'
+      ? primeVueEntryPath(from)
+      : from),
   },
   app: {
     baseURL: baseUrl,
