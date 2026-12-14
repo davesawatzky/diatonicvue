@@ -19,7 +19,7 @@ Screen Reader Value to describe the component can either be provided via label t
 <span id="pwd2">Password</span>
 <Password aria-labelledby="pwd2" />
 
-<Password aria-label="Password" />
+<Password aria-label="Password"/>
 ```
 
 ## Basic
@@ -54,7 +54,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Disabled
@@ -78,7 +77,6 @@ When disabled is present, the element cannot be edited and focused.
 <script setup>
 <\/script>
 ```
-
 </details>
 
 ## Filled
@@ -105,7 +103,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Float Label
@@ -160,7 +157,6 @@ const value2 = ref(null);
 const value3 = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Fluid
@@ -187,7 +183,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Forms
@@ -259,7 +254,6 @@ const onFormSubmit = ({ valid }) => {
 };
 <\/script>
 ```
-
 </details>
 
 ## Ifta Label
@@ -292,7 +286,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Invalid
@@ -322,7 +315,6 @@ const value1 = ref(null);
 const value2 = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Locale
@@ -349,7 +341,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Meter
@@ -376,7 +367,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Sizes
@@ -411,7 +401,6 @@ const value2 = ref(null);
 const value3 = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Template
@@ -464,7 +453,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## ToggleMask
@@ -491,7 +479,6 @@ import { ref } from 'vue';
 const value = ref(null);
 <\/script>
 ```
-
 </details>
 
 ## Password
@@ -499,7 +486,7 @@ const value = ref(null);
 ### Props
 
 | Name | Type | Default | Description |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------- |
+|------|------|---------|-------------|
 | aria-activedescendant | string | - | Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. |
 | aria-atomic | Booleanish | - | Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute. |
 | aria-autocomplete | "none" \| "inline" \| "list" \| "both" | - | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
@@ -548,183 +535,185 @@ const value = ref(null);
 | aria-valuemin | Numberish | - | Defines the minimum allowed value for a range widget. |
 | aria-valuenow | Numberish | - | Defines the current value for a range widget. |
 | aria-valuetext | string | - | Defines the human readable text alternative of aria-valuenow for a range widget. |
-| innerHTML | string | - | |
-| class | ClassValue | - | |
-| style | StyleValue | - | |
-| accesskey | string | - | |
-| contenteditable | Booleanish \| "inherit" \| "plaintext-only" | - | |
-| contextmenu | string | - | |
-| dir | string | - | |
-| draggable | Booleanish | - | |
-| enterkeyhint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - | |
-| enterKeyHint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - | |
-| hidden | "" \| Booleanish \| "hidden" \| "until-found" | - | |
-| id | string | - | |
-| inert | Booleanish | - | |
-| lang | string | - | |
-| spellcheck | Booleanish | - | |
-| tabindex | Numberish | - | |
-| title | string | - | |
-| translate | "yes" \| "no" | - | |
-| radiogroup | string | - | |
-| role | string | - | |
-| about | string | - | |
-| datatype | string | - | |
-| inlist | any | - | |
-| prefix | string | - | |
-| property | string | - | |
-| resource | string | - | |
-| typeof | string | - | |
-| vocab | string | - | |
-| autocapitalize | string | - | |
-| autocorrect | string | - | |
-| autosave | string | - | |
-| color | string | - | |
-| itemprop | string | - | |
-| itemscope | Booleanish | - | |
-| itemtype | string | - | |
-| itemid | string | - | |
-| itemref | string | - | |
-| results | Numberish | - | |
-| security | string | - | |
-| unselectable | "on" \| "off" | - | |
+| innerHTML | string | - |  |
+| innerText | string | - |  |
+| textContent | string | - |  |
+| class | ClassValue | - |  |
+| style | StyleValue | - |  |
+| accesskey | string | - |  |
+| contenteditable | Booleanish \| "inherit" \| "plaintext-only" | - |  |
+| contextmenu | string | - |  |
+| dir | string | - |  |
+| draggable | Booleanish | - |  |
+| enterkeyhint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - |  |
+| enterKeyHint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - |  |
+| hidden | "" \| Booleanish \| "hidden" \| "until-found" | - |  |
+| id | string | - |  |
+| inert | Booleanish | - |  |
+| lang | string | - |  |
+| spellcheck | Booleanish | - |  |
+| tabindex | Numberish | - |  |
+| title | string | - |  |
+| translate | "yes" \| "no" | - |  |
+| radiogroup | string | - |  |
+| role | string | - |  |
+| about | string | - |  |
+| datatype | string | - |  |
+| inlist | any | - |  |
+| prefix | string | - |  |
+| property | string | - |  |
+| resource | string | - |  |
+| typeof | string | - |  |
+| vocab | string | - |  |
+| autocapitalize | string | - |  |
+| autocorrect | string | - |  |
+| autosave | string | - |  |
+| color | string | - |  |
+| itemprop | string | - |  |
+| itemscope | Booleanish | - |  |
+| itemtype | string | - |  |
+| itemid | string | - |  |
+| itemref | string | - |  |
+| results | Numberish | - |  |
+| security | string | - |  |
+| unselectable | "on" \| "off" | - |  |
 | inputmode | "text" \| "search" \| "none" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" | - | Hints at the type of data that might be entered by the user while editing the element or its contents |
 | is | string | - | Specify that a standard HTML element should behave like a defined custom built-in element |
-| exportparts | string | - | |
-| part | string | - | |
-| accept | string | - | |
-| alt | string | - | |
-| autocomplete | InputAutoCompleteAttribute | - | |
-| capture | boolean \| "user" \| "environment" | - | |
-| checked | any[] \| Set<any> \| Booleanish | - | |
-| crossorigin | string | - | |
-| form | string | - | |
-| formaction | string | - | |
-| formenctype | string | - | |
-| formmethod | string | - | |
-| formnovalidate | Booleanish | - | |
-| formtarget | string | - | |
-| height | Numberish | - | |
-| indeterminate | boolean | - | |
-| list | string | - | |
-| max | Numberish | - | |
-| maxlength | Numberish | - | |
-| min | Numberish | - | |
-| minlength | Numberish | - | |
-| multiple | Booleanish | - | |
-| pattern | string | - | |
-| readonly | Booleanish | - | |
-| src | string | - | |
-| step | Numberish | - | |
-| type | InputTypeHTMLAttribute | - | |
-| value | any | - | |
-| width | Numberish | - | |
-| onCancel | Function | - | |
-| onCopy | Function | - | |
-| onCut | Function | - | |
-| onPaste | Function | - | |
-| onCompositionend | Function | - | |
-| onCompositionstart | Function | - | |
-| onCompositionupdate | Function | - | |
-| onDrag | Function | - | |
-| onDragend | Function | - | |
-| onDragenter | Function | - | |
-| onDragexit | Function | - | |
-| onDragleave | Function | - | |
-| onDragover | Function | - | |
-| onDragstart | Function | - | |
-| onDrop | Function | - | |
-| onFocus | Function | - | |
-| onFocusin | Function | - | |
-| onFocusout | Function | - | |
-| onBlur | Function | - | |
-| onChange | Function | - | |
-| onBeforeinput | Function | - | |
-| onFormdata | Function | - | |
-| onInput | Function | - | |
-| onReset | Function | - | |
-| onSubmit | Function | - | |
-| onInvalid | Function | - | |
-| onFullscreenchange | Function | - | |
-| onFullscreenerror | Function | - | |
-| onLoad | Function | - | |
-| onError | Function | - | |
-| onKeydown | Function | - | |
-| onKeypress | Function | - | |
-| onKeyup | Function | - | |
-| onDblclick | Function | - | |
-| onMousedown | Function | - | |
-| onMouseenter | Function | - | |
-| onMouseleave | Function | - | |
-| onMousemove | Function | - | |
-| onMouseout | Function | - | |
-| onMouseover | Function | - | |
-| onMouseup | Function | - | |
-| onAbort | Function | - | |
-| onCanplay | Function | - | |
-| onCanplaythrough | Function | - | |
-| onDurationchange | Function | - | |
-| onEmptied | Function | - | |
-| onEncrypted | Function | - | |
-| onEnded | Function | - | |
-| onLoadeddata | Function | - | |
-| onLoadedmetadata | Function | - | |
-| onLoadstart | Function | - | |
-| onPause | Function | - | |
-| onPlay | Function | - | |
-| onPlaying | Function | - | |
-| onProgress | Function | - | |
-| onRatechange | Function | - | |
-| onSeeked | Function | - | |
-| onSeeking | Function | - | |
-| onStalled | Function | - | |
-| onSuspend | Function | - | |
-| onTimeupdate | Function | - | |
-| onVolumechange | Function | - | |
-| onWaiting | Function | - | |
-| onSelect | Function | - | |
-| onScroll | Function | - | |
-| onScrollend | Function | - | |
-| onTouchcancel | Function | - | |
-| onTouchend | Function | - | |
-| onTouchmove | Function | - | |
-| onTouchstart | Function | - | |
-| onAuxclick | Function | - | |
-| onClick | Function | - | |
-| onContextmenu | Function | - | |
-| onGotpointercapture | Function | - | |
-| onLostpointercapture | Function | - | |
-| onPointerdown | Function | - | |
-| onPointermove | Function | - | |
-| onPointerup | Function | - | |
-| onPointercancel | Function | - | |
-| onPointerenter | Function | - | |
-| onPointerleave | Function | - | |
-| onPointerover | Function | - | |
-| onPointerout | Function | - | |
-| onBeforetoggle | Function | - | |
-| onToggle | Function | - | |
-| onWheel | Function | - | |
-| onAnimationcancel | Function | - | |
-| onAnimationstart | Function | - | |
-| onAnimationend | Function | - | |
-| onAnimationiteration | Function | - | |
-| onSecuritypolicyviolation | Function | - | |
-| onTransitioncancel | Function | - | |
-| onTransitionend | Function | - | |
-| onTransitionrun | Function | - | |
-| onTransitionstart | Function | - | |
+| exportparts | string | - |  |
+| part | string | - |  |
+| accept | string | - |  |
+| alt | string | - |  |
+| autocomplete | InputAutoCompleteAttribute | - |  |
+| capture | boolean \| "user" \| "environment" | - |  |
+| checked | any[] \| Set<any> \| Booleanish | - |  |
+| crossorigin | string | - |  |
+| form | string | - |  |
+| formaction | string | - |  |
+| formenctype | string | - |  |
+| formmethod | string | - |  |
+| formnovalidate | Booleanish | - |  |
+| formtarget | string | - |  |
+| height | Numberish | - |  |
+| indeterminate | boolean | - |  |
+| list | string | - |  |
+| max | Numberish | - |  |
+| maxlength | Numberish | - |  |
+| min | Numberish | - |  |
+| minlength | Numberish | - |  |
+| multiple | Booleanish | - |  |
+| pattern | string | - |  |
+| readonly | Booleanish | - |  |
+| src | string | - |  |
+| step | Numberish | - |  |
+| type | InputTypeHTMLAttribute | - |  |
+| value | any | - |  |
+| width | Numberish | - |  |
+| onCancel | (payload: Event) => void | - |  |
+| onCopy | (payload: ClipboardEvent) => void | - |  |
+| onCut | (payload: ClipboardEvent) => void | - |  |
+| onPaste | (payload: ClipboardEvent) => void | - |  |
+| onCompositionend | (payload: CompositionEvent) => void | - |  |
+| onCompositionstart | (payload: CompositionEvent) => void | - |  |
+| onCompositionupdate | (payload: CompositionEvent) => void | - |  |
+| onDrag | (payload: DragEvent) => void | - |  |
+| onDragend | (payload: DragEvent) => void | - |  |
+| onDragenter | (payload: DragEvent) => void | - |  |
+| onDragexit | (payload: DragEvent) => void | - |  |
+| onDragleave | (payload: DragEvent) => void | - |  |
+| onDragover | (payload: DragEvent) => void | - |  |
+| onDragstart | (payload: DragEvent) => void | - |  |
+| onDrop | (payload: DragEvent) => void | - |  |
+| onFocus | (payload: FocusEvent) => void | - |  |
+| onFocusin | (payload: FocusEvent) => void | - |  |
+| onFocusout | (payload: FocusEvent) => void | - |  |
+| onBlur | (payload: FocusEvent) => void | - |  |
+| onChange | (payload: Event) => void | - |  |
+| onBeforeinput | (payload: InputEvent) => void | - |  |
+| onFormdata | (payload: FormDataEvent) => void | - |  |
+| onInput | (payload: InputEvent) => void | - |  |
+| onReset | (payload: Event) => void | - |  |
+| onSubmit | (payload: SubmitEvent) => void | - |  |
+| onInvalid | (payload: Event) => void | - |  |
+| onFullscreenchange | (payload: Event) => void | - |  |
+| onFullscreenerror | (payload: Event) => void | - |  |
+| onLoad | (payload: Event) => void | - |  |
+| onError | (payload: Event) => void | - |  |
+| onKeydown | (payload: KeyboardEvent) => void | - |  |
+| onKeypress | (payload: KeyboardEvent) => void | - |  |
+| onKeyup | (payload: KeyboardEvent) => void | - |  |
+| onDblclick | (payload: MouseEvent) => void | - |  |
+| onMousedown | (payload: MouseEvent) => void | - |  |
+| onMouseenter | (payload: MouseEvent) => void | - |  |
+| onMouseleave | (payload: MouseEvent) => void | - |  |
+| onMousemove | (payload: MouseEvent) => void | - |  |
+| onMouseout | (payload: MouseEvent) => void | - |  |
+| onMouseover | (payload: MouseEvent) => void | - |  |
+| onMouseup | (payload: MouseEvent) => void | - |  |
+| onAbort | (payload: UIEvent) => void | - |  |
+| onCanplay | (payload: Event) => void | - |  |
+| onCanplaythrough | (payload: Event) => void | - |  |
+| onDurationchange | (payload: Event) => void | - |  |
+| onEmptied | (payload: Event) => void | - |  |
+| onEncrypted | (payload: MediaEncryptedEvent) => void | - |  |
+| onEnded | (payload: Event) => void | - |  |
+| onLoadeddata | (payload: Event) => void | - |  |
+| onLoadedmetadata | (payload: Event) => void | - |  |
+| onLoadstart | (payload: Event) => void | - |  |
+| onPause | (payload: Event) => void | - |  |
+| onPlay | (payload: Event) => void | - |  |
+| onPlaying | (payload: Event) => void | - |  |
+| onProgress | (payload: ProgressEvent<EventTarget>) => void | - |  |
+| onRatechange | (payload: Event) => void | - |  |
+| onSeeked | (payload: Event) => void | - |  |
+| onSeeking | (payload: Event) => void | - |  |
+| onStalled | (payload: Event) => void | - |  |
+| onSuspend | (payload: Event) => void | - |  |
+| onTimeupdate | (payload: Event) => void | - |  |
+| onVolumechange | (payload: Event) => void | - |  |
+| onWaiting | (payload: Event) => void | - |  |
+| onSelect | (payload: Event) => void | - |  |
+| onScroll | (payload: Event) => void | - |  |
+| onScrollend | (payload: Event) => void | - |  |
+| onTouchcancel | (payload: TouchEvent) => void | - |  |
+| onTouchend | (payload: TouchEvent) => void | - |  |
+| onTouchmove | (payload: TouchEvent) => void | - |  |
+| onTouchstart | (payload: TouchEvent) => void | - |  |
+| onAuxclick | (payload: PointerEvent) => void | - |  |
+| onClick | (payload: PointerEvent) => void | - |  |
+| onContextmenu | (payload: PointerEvent) => void | - |  |
+| onGotpointercapture | (payload: PointerEvent) => void | - |  |
+| onLostpointercapture | (payload: PointerEvent) => void | - |  |
+| onPointerdown | (payload: PointerEvent) => void | - |  |
+| onPointermove | (payload: PointerEvent) => void | - |  |
+| onPointerup | (payload: PointerEvent) => void | - |  |
+| onPointercancel | (payload: PointerEvent) => void | - |  |
+| onPointerenter | (payload: PointerEvent) => void | - |  |
+| onPointerleave | (payload: PointerEvent) => void | - |  |
+| onPointerover | (payload: PointerEvent) => void | - |  |
+| onPointerout | (payload: PointerEvent) => void | - |  |
+| onBeforetoggle | (payload: ToggleEvent) => void | - |  |
+| onToggle | (payload: ToggleEvent) => void | - |  |
+| onWheel | (payload: WheelEvent) => void | - |  |
+| onAnimationcancel | (payload: AnimationEvent) => void | - |  |
+| onAnimationstart | (payload: AnimationEvent) => void | - |  |
+| onAnimationend | (payload: AnimationEvent) => void | - |  |
+| onAnimationiteration | (payload: AnimationEvent) => void | - |  |
+| onSecuritypolicyviolation | (payload: SecurityPolicyViolationEvent) => void | - |  |
+| onTransitioncancel | (payload: TransitionEvent) => void | - |  |
+| onTransitionend | (payload: TransitionEvent) => void | - |  |
+| onTransitionrun | (payload: TransitionEvent) => void | - |  |
+| onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | modelValue | Nullable<string> | - | Value of the component. |
-| defaultValue | Nullable<string> | - | The default value for the input when not controlled by `modelValue` . |
+| defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | promptLabel | string | - | Text to prompt password entry. Defaults to PrimeVue Locale configuration. |
-| mediumRegex | string \| RegExp | ^(((?=._[a-z])(?=._[A-Z])) | ((?=._[a-z])(?=._[0-9])) | ((?=._[A-Z])(?=._[0-9])))(?=.{6,}) | Regex for a medium level password. |
-| strongRegex | string \| RegExp | ^(?=._[a-z])(?=._[A-Z])(?=.\*[0-9])(?=.{8,}) | Regex for a strong level password. |
+| mediumRegex | string \| RegExp | ^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}) | Regex for a medium level password. |
+| strongRegex | string \| RegExp | ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,}) | Regex for a strong level password. |
 | weakLabel | string | - | Text for a weak password. Defaults to PrimeVue Locale configuration. |
 | mediumLabel | string | - | Text for a medium password. Defaults to PrimeVue Locale configuration. |
 | strongLabel | string | - | Text for a strong password. Defaults to PrimeVue Locale configuration. |
 | feedback | boolean | true | Whether to show the strength indicator or not. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | toggleMask | boolean | false | Whether to show an icon to display the password as plain text. |
 | maskIcon | string | - | Icon to hide displaying the password as plain text. |
 | unmaskIcon | string | - | Icon to show displaying the password as plain text. |
@@ -732,7 +721,7 @@ const value = ref(null);
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | placeholder | string | - | Placeholder text for the input. |
 | required | boolean | false | When present, it specifies that an input field must be filled out before submitting the form. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
@@ -759,53 +748,54 @@ const value = ref(null);
 
 ## Pass Through Options
 
-| Name            | Type                              | Description                                                   |
-| --------------- | --------------------------------- | ------------------------------------------------------------- |
-| root            | PasswordPassThroughOptionType     | Used to pass attributes to the root's DOM element.            |
-| pcInputText     | any                               | Used to pass attributes to the InputText component.           |
-| maskIcon        | PasswordPassThroughOptionType     | Used to pass attributes to the mask icon's DOM element.       |
-| unmaskIcon      | PasswordPassThroughOptionType     | Used to pass attributes to the unmask icon's DOM element.     |
-| clearIcon       | PasswordPassThroughOptionType     | Used to pass attributes to the clear icon's DOM element.      |
-| overlay         | PasswordPassThroughOptionType     | Used to pass attributes to the overlay's DOM element.         |
-| content         | PasswordPassThroughOptionType     | Used to pass attributes to the overlay's content DOM element. |
-| meter           | PasswordPassThroughOptionType     | Used to pass attributes to the meter's DOM element.           |
-| meterLabel      | PasswordPassThroughOptionType     | Used to pass attributes to the meter label's DOM element.     |
-| meterText       | PasswordPassThroughOptionType     | Used to pass attributes to the meter text's DOM element.      |
-| hiddenAccesible | PasswordPassThroughOptionType     | Used to pass attributes to the hidden accessible DOM element. |
-| hooks           | any                               | Used to manage all lifecycle hooks.                           |
-| transition      | PasswordPassThroughTransitionType | Used to control Vue Transition API.                           |
+| Name | Type | Description |
+|------|------|-------------|
+| root | PasswordPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| pcInputText | any | Used to pass attributes to the InputText component. |
+| maskIcon | PasswordPassThroughOptionType | Used to pass attributes to the mask icon's DOM element. |
+| unmaskIcon | PasswordPassThroughOptionType | Used to pass attributes to the unmask icon's DOM element. |
+| clearIcon | PasswordPassThroughOptionType | Used to pass attributes to the clear icon's DOM element. |
+| overlay | PasswordPassThroughOptionType | Used to pass attributes to the overlay's DOM element. |
+| content | PasswordPassThroughOptionType | Used to pass attributes to the overlay's content DOM element. |
+| meter | PasswordPassThroughOptionType | Used to pass attributes to the meter's DOM element. |
+| meterLabel | PasswordPassThroughOptionType | Used to pass attributes to the meter label's DOM element. |
+| meterText | PasswordPassThroughOptionType | Used to pass attributes to the meter text's DOM element. |
+| hiddenAccesible | PasswordPassThroughOptionType | Used to pass attributes to the hidden accessible DOM element. |
+| hooks | any | Used to manage all lifecycle hooks. |
+| transition | PasswordPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class                  | Description                           |
-| ---------------------- | ------------------------------------- |
-| p-password             | Class name of the root element        |
-| p-password-input       | Class name of the pt input element    |
-| p-password-mask-icon   | Class name of the mask icon element   |
+| Class | Description |
+|-------|-------------|
+| p-password | Class name of the root element |
+| p-password-input | Class name of the pt input element |
+| p-password-mask-icon | Class name of the mask icon element |
 | p-password-unmask-icon | Class name of the unmask icon element |
-| p-password-clear-icon  | Class name of the clear icon element  |
-| p-password-overlay     | Class name of the overlay element     |
-| p-password-meter       | Class name of the meter element       |
+| p-password-clear-icon | Class name of the clear icon element |
+| p-password-overlay | Class name of the overlay element |
+| p-password-meter | Class name of the meter element |
 | p-password-meter-label | Class name of the meter label element |
-| p-password-meter-text  | Class name of the meter text element  |
+| p-password-meter-text | Class name of the meter text element |
 
 ### Design Tokens
 
-| Token                               | CSS Variable                            | Description                   |
-| ----------------------------------- | --------------------------------------- | ----------------------------- |
-| password.meter.background           | --p-password-meter-background           | Background of meter           |
-| password.meter.border.radius        | --p-password-meter-border-radius        | Border radius of meter        |
-| password.meter.height               | --p-password-meter-height               | Height of meter               |
-| password.icon.color                 | --p-password-icon-color                 | Color of icon                 |
-| password.overlay.background         | --p-password-overlay-background         | Background of overlay         |
-| password.overlay.border.color       | --p-password-overlay-border-color       | Border color of overlay       |
-| password.overlay.border.radius      | --p-password-overlay-border-radius      | Border radius of overlay      |
-| password.overlay.color              | --p-password-overlay-color              | Color of overlay              |
-| password.overlay.padding            | --p-password-overlay-padding            | Padding of overlay            |
-| password.overlay.shadow             | --p-password-overlay-shadow             | Shadow of overlay             |
-| password.content.gap                | --p-password-content-gap                | Gap of content                |
-| password.strength.weak.background   | --p-password-strength-weak-background   | Weak background of strength   |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| password.meter.background | --p-password-meter-background | Background of meter |
+| password.meter.border.radius | --p-password-meter-border-radius | Border radius of meter |
+| password.meter.height | --p-password-meter-height | Height of meter |
+| password.icon.color | --p-password-icon-color | Color of icon |
+| password.overlay.background | --p-password-overlay-background | Background of overlay |
+| password.overlay.border.color | --p-password-overlay-border-color | Border color of overlay |
+| password.overlay.border.radius | --p-password-overlay-border-radius | Border radius of overlay |
+| password.overlay.color | --p-password-overlay-color | Color of overlay |
+| password.overlay.padding | --p-password-overlay-padding | Padding of overlay |
+| password.overlay.shadow | --p-password-overlay-shadow | Shadow of overlay |
+| password.content.gap | --p-password-content-gap | Gap of content |
+| password.strength.weak.background | --p-password-strength-weak-background | Weak background of strength |
 | password.strength.medium.background | --p-password-strength-medium-background | Medium background of strength |
 | password.strength.strong.background | --p-password-strength-strong-background | Strong background of strength |
+

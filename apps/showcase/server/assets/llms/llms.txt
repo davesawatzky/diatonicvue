@@ -18,7 +18,6 @@
 - [Terms and Conditions](https://primevue.org/designer): Theme Designer is the ultimate tool to customize and design your own themes featuring a visual editor, Figma to theme code, cloud storage, and migration assistant.
 - [Tailwind CSS](https://primevue.org/tailwind): Integration between PrimeVue and Tailwind CSS both in styled and unstyled modes.
 - [UI Kit](https://primevue.org/uikit): Design files for PrimeVue Components.
-- [Contribution Guide](https://primevue.org/contribution): Welcome to the PrimeVue Contribution Guide and thank you for considering contributing.
 - [Setup](https://primevue.org/setup): Installation guides for popular development environments.
 - [LLMs.txt](https://primevue.org/llms): LLM-optimized documentation endpoints for PrimeVue components.
 - [MCP Server](https://primevue.org/mcp): Model Context Protocol (MCP) server for PrimeVue component library. Provides AI assistants with comprehensive access to PrimeVue component documentation.

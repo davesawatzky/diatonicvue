@@ -1,6 +1,6 @@
 # PrimeVue Documentation
 
-Generated: 2026-04-08
+Generated: 2026-12-14
 
 ---
 
@@ -1314,10 +1314,6 @@ Component does not apply any styling.
 
 On-demand PrimeVue components with auto imports and tree-shaking.
 
-## Example
-
-A complete example using PrimeVue with auto imports is available at the playground .
-
 ## Overview
 
 PrimeVue components need to be imported and configured individually. In the next section, we'll cleanup the code using auto imports.
@@ -1478,7 +1474,7 @@ We've created various samples for the popular options in the Vue ecosystem. Visi
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes Getting support
+Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
 
 ## Plugin
 
@@ -1558,7 +1554,7 @@ In nuxt.config file, add the @primevue/nuxt-module to the modules section and de
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Customization of styles Pass through attributes Getting support
+Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Customization of styles Pass through attributes
 
 ## Styled Mode
 
@@ -1686,7 +1682,7 @@ We've created various samples for the popular options in the Vue ecosystem. Visi
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes Getting support
+Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
 
 ## Plugin
 
@@ -2172,40 +2168,6 @@ Will there be a completely new Figma file with each update, or will the current 
 ## Usage
 
 What should we do after purchasing? I can't publish the Preview file? The Preview file is view-only , so it can't be published. To use the library, download the .fig file from PrimeStore and import it into your Figma workspace. Once imported, you'll be able to open the file and publish it as a library for use in your projects. How to change theme? To enable theme switching in PrimeOne, you need to set up the Variable modes. Select the layers you want to switch between Light or Dark. Then, under Appearance, use the Apply variable modes icon to assign both the Semantic and Component modes to the target theme.
-
----
-
-# Contribution Guide
-
-Welcome to the PrimeVue Contribution Guide and thank you for considering contributing.
-
-## Benefits
-
-Contributing to PrimeVue comes with several benefits. Being part of an open-source project will enhance your career and open up exciting opportunities. Contributors and Committers will be listed on our team page . You'll gain significant visibility in the developer community while improving yourself as a professional. You'll be invited to a private communication channel at Discord to get in touch with PrimeTek. In addition, contributors have access to all PrimeVue add-ons like Premium Templates, Blocks, and UI Kit free of charge.
-
-## CLA
-
-When a community member is offered the Contributor role, they are expected to sign a Contributor License Agreement (CLA) for legal purposes. This helps protect both the contributor and PrimeTek.
-
-## Communication
-
-Join the Contributors channel on the PrimeLand Discord server to connect with PrimeVue staff and fellow contributors. In this channel, you can discuss the areas you want to contribute to and receive feedback. This channel is open to everyone who'd like to contribute.
-
-## Help Needed
-
-PrimeVue is a community-driven project backed by the expertise and sponsorship of PrimeTek, and we appreciate any help you can provide. Here are some areas where you can contribute: Issue Triage Help us manage issues by; Reproducing reported bugs Clarifying issue descriptions Tagging issues with appropriate labels Sending Pull Requests We encourage you to send pull requests, especially for issues tagged with the help-needed label. Community Support Assist other users by participating in the issue tracker, GitHub discussions , and the PrimeLand Discord server. Your expertise can help others solve problems and improve their experience with PrimeVue.
-
-## Introduction
-
-PrimeVue is a popular Vue UI library maintained by PrimeTek, a company renowned for its comprehensive set of UI components for various frameworks. PrimeTek is dedicated to providing high-quality, versatile, and accessible UI components that help developers build better applications faster. Development Setup To begin with, clone the PrimeVue repository from GitHub: Then run the showcase in your local environment at http://localhost:3000/ . Project Structure PrimeVue utilizes a monorepo architecture, the libraries are located at packages folder and the website is at apps/showcase .
-
-## Key Points
-
-PrimeVue has several add-ons such as UI Kit, Premium Templates, and Blocks that rely on design tokens and styling. Any core structural changes, such as adding new props, events, or updating design tokens, should be communicated with the core team to ensure consistency and compatibility.
-
-## Pathway
-
-PrimeTek offers an organization structure involving contributors and the core team: Contributor Role After a certain period of frequent contributions, a community member is offered the Contributor role. On average, it may take about three months, but the exact duration can vary depending on the individual commitment. Committer Role If a contributor actively participates in the codebase and PRs, their role may be upgraded to a Committer level, providing direct commit access to the PrimeVue codebase. Employment PrimeTek prefers to hire team members from open source committers, so you may be offered a full-time position when a position becomes available.
 
 ---
 
@@ -3122,9 +3084,9 @@ Custom content for a header is defined with the default slot. The optional as pr
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | null \| string \| number \| string[] \| number[] | null | Value of the active panel or an array of values in multiple mode. |
+| value | string \| number \| string[] \| number[] \| null | null | Value of the active panel or an array of values in multiple mode. |
 | multiple | boolean | false | When enabled, multiple tabs can be activated at the same time. |
-| activeIndex | null \| number \| number[] | null | Index of the active tab or an array of indexes in multiple mode. |
+| activeIndex | number \| number[] \| null | null | Index of the active tab or an array of indexes in multiple mode. |
 | lazy | boolean | false | When enabled, hidden tabs are not rendered at all. Defaults to false that hides tabs with css. |
 | expandIcon | string | - | Icon of a collapsed tab. |
 | collapseIcon | string | - | Icon of an expanded tab. |
@@ -3283,7 +3245,7 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div
-        v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 spin-in-[-45deg] slide-in-from-t-16 animate-duration-1000' }"
+        v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 [--p-enter-rotate:-45deg] slide-in-from-t-16 animate-duration-1000' }"
         class="flex flex-col bg-primary text-primary-contrast border-primary shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <span class="bg-white/20 text-xl font-medium rounded-xl px-4 py-2">140K</span>
@@ -4150,10 +4112,10 @@ const searchItems = (event) => {
 | defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | suggestions | any[] | - | An array of suggestions to display. |
-| optionLabel | string \| Function | - | Property name or getter function to use as the label of an option. |
-| optionDisabled | string \| Function | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| Function | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| Function | - | Property name or getter function that refers to the children options of option group. |
+| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
+| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| ((data: any) => any[]) | - | Property name or getter function that refers to the children options of option group. |
 | typeahead | boolean | true | whether typeahead is active or not. |
 | scrollHeight | string | 14rem | Maximum height of the suggestions overlay. |
 | dropdown | boolean | false | Displays a button next to the input field when enabled. |
@@ -4165,11 +4127,11 @@ const searchItems = (event) => {
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | dataKey | string | - | A property to uniquely identify an option. |
 | minLength | number | 1 | Minimum number of characters to initiate a search. |
 | delay | number | 300 | Delay between keystrokes to wait before sending a query. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | forceSelection | boolean | false | When present, autocomplete clears the manual input if it does not match of the suggestions to force only accepting values from the suggestions. |
 | completeOnFocus | boolean | false | Whether to run a query when input receives focus. |
 | inputId | string | - | Identifier of the underlying input element. |
@@ -4790,8 +4752,8 @@ Use the size property to customize the dimensions of a Badge.
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | value | string \| number | - | Value to display inside the badge. |
-| severity | null \| HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> | - | Severity type of the badge. |
-| size | null \| HintedString<"small" \| "large" \| "xlarge"> | - | Size of the badge, valid options are 'small', 'large', and 'xlarge'. |
+| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> \| null | - | Severity type of the badge. |
+| size | HintedString<"small" \| "large" \| "xlarge"> \| null | - | Size of the badge, valid options are 'small', 'large', and 'xlarge'. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<BadgePassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -5854,6 +5816,8 @@ Text buttons are displayed as textual elements.
 | aria-valuenow | Numberish | - | Defines the current value for a range widget. |
 | aria-valuetext | string | - | Defines the human readable text alternative of aria-valuenow for a range widget. |
 | innerHTML | string | - |  |
+| innerText | string | - |  |
+| textContent | string | - |  |
 | accesskey | string | - |  |
 | contenteditable | Booleanish \| "inherit" \| "plaintext-only" | - |  |
 | contextmenu | string | - |  |
@@ -5907,100 +5871,100 @@ Text buttons are displayed as textual elements.
 | name | string | - |  |
 | type | "submit" \| "reset" \| "button" | - |  |
 | value | string \| number \| readonly string[] | - |  |
-| onCopy | Function | - |  |
-| onCut | Function | - |  |
-| onPaste | Function | - |  |
-| onCompositionend | Function | - |  |
-| onCompositionstart | Function | - |  |
-| onCompositionupdate | Function | - |  |
-| onDrag | Function | - |  |
-| onDragend | Function | - |  |
-| onDragenter | Function | - |  |
-| onDragexit | Function | - |  |
-| onDragleave | Function | - |  |
-| onDragover | Function | - |  |
-| onDragstart | Function | - |  |
-| onDrop | Function | - |  |
-| onFocus | Function | - |  |
-| onFocusin | Function | - |  |
-| onFocusout | Function | - |  |
-| onBlur | Function | - |  |
-| onChange | Function | - |  |
-| onBeforeinput | Function | - |  |
-| onFormdata | Function | - |  |
-| onInput | Function | - |  |
-| onReset | Function | - |  |
-| onSubmit | Function | - |  |
-| onInvalid | Function | - |  |
-| onFullscreenchange | Function | - |  |
-| onFullscreenerror | Function | - |  |
-| onLoad | Function | - |  |
-| onError | Function | - |  |
-| onKeydown | Function | - |  |
-| onKeypress | Function | - |  |
-| onKeyup | Function | - |  |
-| onDblclick | Function | - |  |
-| onMousedown | Function | - |  |
-| onMouseenter | Function | - |  |
-| onMouseleave | Function | - |  |
-| onMousemove | Function | - |  |
-| onMouseout | Function | - |  |
-| onMouseover | Function | - |  |
-| onMouseup | Function | - |  |
-| onAbort | Function | - |  |
-| onCanplay | Function | - |  |
-| onCanplaythrough | Function | - |  |
-| onDurationchange | Function | - |  |
-| onEmptied | Function | - |  |
-| onEncrypted | Function | - |  |
-| onEnded | Function | - |  |
-| onLoadeddata | Function | - |  |
-| onLoadedmetadata | Function | - |  |
-| onLoadstart | Function | - |  |
-| onPause | Function | - |  |
-| onPlay | Function | - |  |
-| onPlaying | Function | - |  |
-| onProgress | Function | - |  |
-| onRatechange | Function | - |  |
-| onSeeked | Function | - |  |
-| onSeeking | Function | - |  |
-| onStalled | Function | - |  |
-| onSuspend | Function | - |  |
-| onTimeupdate | Function | - |  |
-| onVolumechange | Function | - |  |
-| onWaiting | Function | - |  |
-| onSelect | Function | - |  |
-| onScroll | Function | - |  |
-| onScrollend | Function | - |  |
-| onTouchcancel | Function | - |  |
-| onTouchend | Function | - |  |
-| onTouchmove | Function | - |  |
-| onTouchstart | Function | - |  |
-| onAuxclick | Function | - |  |
-| onClick | Function | - |  |
-| onContextmenu | Function | - |  |
-| onGotpointercapture | Function | - |  |
-| onLostpointercapture | Function | - |  |
-| onPointerdown | Function | - |  |
-| onPointermove | Function | - |  |
-| onPointerup | Function | - |  |
-| onPointercancel | Function | - |  |
-| onPointerenter | Function | - |  |
-| onPointerleave | Function | - |  |
-| onPointerover | Function | - |  |
-| onPointerout | Function | - |  |
-| onBeforetoggle | Function | - |  |
-| onToggle | Function | - |  |
-| onWheel | Function | - |  |
-| onAnimationcancel | Function | - |  |
-| onAnimationstart | Function | - |  |
-| onAnimationend | Function | - |  |
-| onAnimationiteration | Function | - |  |
-| onSecuritypolicyviolation | Function | - |  |
-| onTransitioncancel | Function | - |  |
-| onTransitionend | Function | - |  |
-| onTransitionrun | Function | - |  |
-| onTransitionstart | Function | - |  |
+| onCopy | (payload: ClipboardEvent) => void | - |  |
+| onCut | (payload: ClipboardEvent) => void | - |  |
+| onPaste | (payload: ClipboardEvent) => void | - |  |
+| onCompositionend | (payload: CompositionEvent) => void | - |  |
+| onCompositionstart | (payload: CompositionEvent) => void | - |  |
+| onCompositionupdate | (payload: CompositionEvent) => void | - |  |
+| onDrag | (payload: DragEvent) => void | - |  |
+| onDragend | (payload: DragEvent) => void | - |  |
+| onDragenter | (payload: DragEvent) => void | - |  |
+| onDragexit | (payload: DragEvent) => void | - |  |
+| onDragleave | (payload: DragEvent) => void | - |  |
+| onDragover | (payload: DragEvent) => void | - |  |
+| onDragstart | (payload: DragEvent) => void | - |  |
+| onDrop | (payload: DragEvent) => void | - |  |
+| onFocus | (payload: FocusEvent) => void | - |  |
+| onFocusin | (payload: FocusEvent) => void | - |  |
+| onFocusout | (payload: FocusEvent) => void | - |  |
+| onBlur | (payload: FocusEvent) => void | - |  |
+| onChange | (payload: Event) => void | - |  |
+| onBeforeinput | (payload: InputEvent) => void | - |  |
+| onFormdata | (payload: FormDataEvent) => void | - |  |
+| onInput | (payload: InputEvent) => void | - |  |
+| onReset | (payload: Event) => void | - |  |
+| onSubmit | (payload: SubmitEvent) => void | - |  |
+| onInvalid | (payload: Event) => void | - |  |
+| onFullscreenchange | (payload: Event) => void | - |  |
+| onFullscreenerror | (payload: Event) => void | - |  |
+| onLoad | (payload: Event) => void | - |  |
+| onError | (payload: Event) => void | - |  |
+| onKeydown | (payload: KeyboardEvent) => void | - |  |
+| onKeypress | (payload: KeyboardEvent) => void | - |  |
+| onKeyup | (payload: KeyboardEvent) => void | - |  |
+| onDblclick | (payload: MouseEvent) => void | - |  |
+| onMousedown | (payload: MouseEvent) => void | - |  |
+| onMouseenter | (payload: MouseEvent) => void | - |  |
+| onMouseleave | (payload: MouseEvent) => void | - |  |
+| onMousemove | (payload: MouseEvent) => void | - |  |
+| onMouseout | (payload: MouseEvent) => void | - |  |
+| onMouseover | (payload: MouseEvent) => void | - |  |
+| onMouseup | (payload: MouseEvent) => void | - |  |
+| onAbort | (payload: UIEvent) => void | - |  |
+| onCanplay | (payload: Event) => void | - |  |
+| onCanplaythrough | (payload: Event) => void | - |  |
+| onDurationchange | (payload: Event) => void | - |  |
+| onEmptied | (payload: Event) => void | - |  |
+| onEncrypted | (payload: MediaEncryptedEvent) => void | - |  |
+| onEnded | (payload: Event) => void | - |  |
+| onLoadeddata | (payload: Event) => void | - |  |
+| onLoadedmetadata | (payload: Event) => void | - |  |
+| onLoadstart | (payload: Event) => void | - |  |
+| onPause | (payload: Event) => void | - |  |
+| onPlay | (payload: Event) => void | - |  |
+| onPlaying | (payload: Event) => void | - |  |
+| onProgress | (payload: ProgressEvent<EventTarget>) => void | - |  |
+| onRatechange | (payload: Event) => void | - |  |
+| onSeeked | (payload: Event) => void | - |  |
+| onSeeking | (payload: Event) => void | - |  |
+| onStalled | (payload: Event) => void | - |  |
+| onSuspend | (payload: Event) => void | - |  |
+| onTimeupdate | (payload: Event) => void | - |  |
+| onVolumechange | (payload: Event) => void | - |  |
+| onWaiting | (payload: Event) => void | - |  |
+| onSelect | (payload: Event) => void | - |  |
+| onScroll | (payload: Event) => void | - |  |
+| onScrollend | (payload: Event) => void | - |  |
+| onTouchcancel | (payload: TouchEvent) => void | - |  |
+| onTouchend | (payload: TouchEvent) => void | - |  |
+| onTouchmove | (payload: TouchEvent) => void | - |  |
+| onTouchstart | (payload: TouchEvent) => void | - |  |
+| onAuxclick | (payload: PointerEvent) => void | - |  |
+| onClick | (payload: PointerEvent) => void | - |  |
+| onContextmenu | (payload: PointerEvent) => void | - |  |
+| onGotpointercapture | (payload: PointerEvent) => void | - |  |
+| onLostpointercapture | (payload: PointerEvent) => void | - |  |
+| onPointerdown | (payload: PointerEvent) => void | - |  |
+| onPointermove | (payload: PointerEvent) => void | - |  |
+| onPointerup | (payload: PointerEvent) => void | - |  |
+| onPointercancel | (payload: PointerEvent) => void | - |  |
+| onPointerenter | (payload: PointerEvent) => void | - |  |
+| onPointerleave | (payload: PointerEvent) => void | - |  |
+| onPointerover | (payload: PointerEvent) => void | - |  |
+| onPointerout | (payload: PointerEvent) => void | - |  |
+| onBeforetoggle | (payload: ToggleEvent) => void | - |  |
+| onToggle | (payload: ToggleEvent) => void | - |  |
+| onWheel | (payload: WheelEvent) => void | - |  |
+| onAnimationcancel | (payload: AnimationEvent) => void | - |  |
+| onAnimationstart | (payload: AnimationEvent) => void | - |  |
+| onAnimationend | (payload: AnimationEvent) => void | - |  |
+| onAnimationiteration | (payload: AnimationEvent) => void | - |  |
+| onSecuritypolicyviolation | (payload: SecurityPolicyViolationEvent) => void | - |  |
+| onTransitioncancel | (payload: TransitionEvent) => void | - |  |
+| onTransitionend | (payload: TransitionEvent) => void | - |  |
+| onTransitionrun | (payload: TransitionEvent) => void | - |  |
+| onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | style | any | - | Inline style of the button. |
 | class | any | - | Style class of the button. |
 | label | string | - | Text of the button. |
@@ -6009,7 +5973,7 @@ Text buttons are displayed as textual elements.
 | iconClass | string \| object | - | Style class of the icon. |
 | badge | string | - | Value of the badge. |
 | badgeClass | string \| object | - | Style class of the badge. |
-| badgeSeverity | null \| HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> | - | Severity type of the badge. |
+| badgeSeverity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> \| null | - | Severity type of the badge. |
 | loading | boolean | false | Whether the button is in loading state. |
 | loadingIcon | string | - | Icon to display in loading state. |
 | as | string \| Component | BUTTON | Use to change the HTML tag of root element. |
@@ -6841,8 +6805,8 @@ const getSeverity = (status) => {
 | autoplayInterval | number | 0 | Time in milliseconds to scroll items automatically. |
 | showNavigators | boolean | true | Whether to display navigation buttons in container. |
 | showIndicators | boolean | true | Whether to display indicator container. |
-| prevButtonProps | object | - | Used to pass attributes to the previous Button component. |
-| nextButtonProps | object | - | Used to pass attributes to the next Button component. |
+| prevButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass attributes to the previous Button component. |
+| nextButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass attributes to the next Button component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<CarouselPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -8067,17 +8031,17 @@ const countries = ref([
 | defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | options | any[] | - | An array of selectitems to display as the available options. |
-| optionLabel | string \| Function | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| Function | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| Function | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| Function | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| string[] \| Function | - | Property name or getter function to retrieve the items of a group. |
+| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| string[] \| ((data: any) => any[]) | - | Property name or getter function to retrieve the items of a group. |
 | placeholder | string | - | Default text to display when no option is selected. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary. |
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | dataKey | string | - | A property to uniquely identify an option. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
 | clearIcon | string | - | Icon to display in clear button. |
@@ -8091,7 +8055,7 @@ const countries = ref([
 | overlayStyle | object | - | Inline style of the overlay overlay. |
 | overlayClass | string \| object | - | Style class of the overlay overlay. |
 | overlayProps | HTMLAttributes | - | Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | loading | boolean | false | Whether the dropdown is in loading state. |
 | dropdownIcon | string | - | Icon to display in the dropdown. |
 | loadingIcon | string | - | Icon to display in loading state. |
@@ -9718,7 +9682,7 @@ const size = ref();
 | size | "small" \| "large" | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | - | When present, it specifies that the element should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | readonly | boolean | - | When present, it specifies that an input field is read-only. |
 | required | boolean | - | When present, it specifies that the element is required. |
 | tabindex | number | - | Index of the element in tabbing order. |
@@ -10208,7 +10172,7 @@ const color = ref();
 | inputId | string | - | Identifier of the focus input to match a label defined for the dropdown. |
 | panelClass | any | - | Style class of the overlay panel. |
 | overlayClass | any | - | Style class of the overlay panel. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ColorPickerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
@@ -12904,8 +12868,8 @@ const getSeverity = (product) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | null \| readonly T[] | - | An array of objects to display. |
-| dataKey | keyof T \| Function | - | Name of the field that uniquely identifies the a record in the data. |
+| value | readonly T[] \| null | - | An array of objects to display. |
+| dataKey | keyof T \| ((item: NoInfer<T>) => string) | - | Name of the field that uniquely identifies the a record in the data. |
 | rows | number | 0 | Number of rows to display per page. |
 | first | number | 0 | Index of the first row to be displayed. |
 | totalRecords | number | 0 | Number of total records, defaults to length of value when not defined. |
@@ -12919,7 +12883,7 @@ const getSeverity = (product) => {
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
 | loading | boolean | false | Displays a loader to indicate data load is in progress. |
 | loadingIcon | string | - | The icon to show while indicating data load is in progress. |
-| sortField | keyof T \| Function | - | Property name or a getter function of a row data used for sorting by default |
+| sortField | keyof T \| ((item: NoInfer<T>) => string) | - | Property name or a getter function of a row data used for sorting by default |
 | sortOrder | number | - | Order to sort the data by default. |
 | nullSortOrder | number | 1 | Determines how null values are sorted. |
 | defaultSortOrder | number | 1 | Default sort order of an unsorted column. |
@@ -12928,7 +12892,7 @@ const getSeverity = (product) => {
 | removableSort | boolean | false | When enabled, columns can have an un-sorted state. |
 | filters | DataTableFilterMeta | - | Filters object with key-value pairs to define the filters. |
 | filterDisplay | HintedString<"menu" \| "row"> | - | Layout of the filter elements. |
-| globalFilterFields | (keyof T \| Function)[] | - | An array of fields as string or function to use in global filtering. |
+| globalFilterFields | (keyof T \| ((data: NoInfer<T>) => string))[] | - | An array of fields as string or function to use in global filtering. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
 | selection | NoInfer<T> \| NoInfer<T>[] | - | Selected row in single mode or an array of values in multiple mode. |
 | selectionMode | HintedString<"single" \| "multiple"> | - | Specifies the selection mode. |
@@ -12940,27 +12904,27 @@ const getSeverity = (product) => {
 | rowHover | boolean | false | When enabled, background of the rows change on hover. |
 | csvSeparator | string | , | Character to use as the csv separator. |
 | exportFilename | string | download | Name of the exported file. |
-| exportFunction | Function | - |  |
+| exportFunction | (options: DataTableExportFunctionOptions) => any | - | Custom function to export data. |
 | resizableColumns | boolean | false | When enabled, columns can be resized using drag and drop. |
 | columnResizeMode | HintedString<"fit" \| "expand"> | fit | Defines whether the overall table width. |
 | reorderableColumns | boolean | false | When enabled, columns can be reordered using drag and drop. |
-| expandedRows | null \| DataTableExpandedRows \| NoInfer<T>[] | - | A collection of row data display as expanded. |
+| expandedRows | DataTableExpandedRows \| NoInfer<T>[] \| null | - | A collection of row data display as expanded. |
 | expandedRowIcon | string | - | Icon of the row toggler to display the row as expanded. |
 | collapsedRowIcon | string | - | Icon of the row toggler to display the row as collapsed. |
 | rowGroupMode | HintedString<"subheader" \| "rowspan"> | - | Defines the row group mode. |
-| groupRowsBy | keyof T \| Function \| (keyof T)[] | - | One or more field names to use in row grouping. |
+| groupRowsBy | keyof T \| ((field: NoInfer<T>) => object) \| (keyof T)[] | - | One or more field names to use in row grouping. |
 | expandableRowGroups | boolean | false | Whether the row groups can be expandable. |
 | expandedRowGroups | DataTableExpandedRows \| NoInfer<T>[] | - | An array of group field values whose groups would be rendered as expanded. |
 | stateStorage | HintedString<"session" \| "local"> | session | Defines where a stateful table keeps its state. |
 | stateKey | string | - | Unique identifier of a stateful table to use in state storage. |
 | editMode | HintedString<"row" \| "cell"> | - | Defines the incell editing mode. |
 | editingRows | DataTableEditingRows \| NoInfer<T>[] | - | A collection of rows to represent the current editing data in row edit mode. |
-| rowClass | Function | - |  |
-| rowStyle | Function | - |  |
+| rowClass | (data: NoInfer<T>) => string \| object \| undefined | - | A function that takes the row data as a parameter and returns a string to apply a particular class for the row. The return value is added to the row's :classes array (see Vue.js class bindings). |
+| rowStyle | (data: NoInfer<T>) => object \| object[] \| undefined | - | A function that takes the row data as a parameter and returns the inline style object for the corresponding row. The function may also return an array of style objects which will be merged. The return value of this function is directly applied as a Vue.js style-binding on the table row. |
 | scrollable | boolean | false | When specified, enables horizontal and/or vertical scrolling. |
 | scrollHeight | HintedString<"flex"> | - | Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size. |
 | virtualScrollerOptions | any | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. Note: Currently only vertical orientation mode is supported. |
-| frozenValue | null \| NoInfer<T>[] | - | Items of the frozen part in scrollable DataTable. |
+| frozenValue | NoInfer<T>[] \| null | - | Items of the frozen part in scrollable DataTable. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary when using stack responsive layout. |
 | showHeaders | boolean | true | Whether to display table headers |
 | showGridlines | boolean | false | Whether to show grid lines between cells. |
@@ -12971,8 +12935,23 @@ const getSeverity = (product) => {
 | tableClass | string \| object | - | Style class of the table element. |
 | tableProps | TableHTMLAttributes | - | Used to pass all properties of the TableHTMLAttributes to table element inside the component. |
 | filterInputProps | InputHTMLAttributes | - | Used to pass all properties of the HTMLInputElement to the focusable filter input element inside the component. |
-| filterButtonProps | Partial<DataTableFilterButtonPropsOptions> | - | Used to pass all filter button property object |
-| editButtonProps | DataTableEditButtonPropsOptions | - | Used to pass all edit button property object |
+| filterButtonProps | Partial<DataTableFilterButtonPropsOptions> | {
+            filter: { severity: 'secondary', text: true, rounded: true },
+            inline: {
+                clear: { severity: 'secondary', text: true, rounded: true }
+            },
+            popover: {
+                addRule: { severity: 'info', text: true, size: 'small' },
+                removeRule: { severity: 'danger', text: true, size: 'small' },
+                apply: { size: 'small' },
+                clear: { outlined: true, size: 'small' }
+            }
+        } | Used to pass all filter button property object |
+| editButtonProps | DataTableEditButtonPropsOptions | {
+            init: { severity: 'secondary', text: true, rounded: true },
+            save: { severity: 'secondary', text: true, rounded: true },
+            cancel: { severity: 'secondary', text: true, rounded: true }
+        } | Used to pass all edit button property object |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DataTablePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -14001,7 +13980,7 @@ const getSeverity = (product) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | null \| T[] | - | An array of objects to display. |
+| value | T[] \| null | - | An array of objects to display. |
 | layout | HintedString<"list" \| "grid"> | list | Layout of the items, valid values are 'list' and 'grid'. |
 | rows | number | 0 | Number of rows to display per page. |
 | first | number | 0 | Index of the first record to render. |
@@ -14013,8 +13992,8 @@ const getSeverity = (product) => {
 | pageLinkSize | number | 5 | Number of page links to display. |
 | rowsPerPageOptions | number[] | - | Array of integer values to display inside rows per page dropdown. |
 | currentPageReportTemplate | string | '({currentPage} of {totalPages})' | Template of the current page report element. It displays information about the pagination state.  - {currentPage} - {totalPages} - {rows} - {first} - {last} - {totalRecords} |
-| sortField | null \| string \| Function | - | Property name or a getter function of data to use in sorting by default. |
-| sortOrder | null \| number | - | Order to sort the data by default. |
+| sortField | string \| ((item: any) => string) \| null | - | Property name or a getter function of data to use in sorting by default. |
+| sortOrder | number \| null | - | Order to sort the data by default. |
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
 | dataKey | string | - | Name of the data that uniquely identifies the a record in the data. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
@@ -14927,8 +14906,8 @@ const date = ref();
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | null \| Date \| Date[] \| (null \| Date)[] | null | Value of the component. |
-| defaultValue | null \| Date \| Date[] \| (null \| Date)[] | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | Date \| Date[] \| (Date \| null)[] \| null | null | Value of the component. |
+| defaultValue | Date \| Date[] \| (Date \| null)[] \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | selectionMode | HintedString<"single" \| "multiple" \| "range"> | single | Defines the quantity of the selection. |
 | dateFormat | string | - | Format of the date. Defaults to PrimeVue Locale configuration. |
@@ -14973,20 +14952,20 @@ const date = ref();
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | readonly | boolean | false | When present, it specifies that an input field is read-only. |
 | placeholder | string | - | Placeholder text for the input. |
 | required | boolean | - |  |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | inputId | string | - | Identifier of the underlying input element. |
 | inputStyle | object | - | Inline style of the input field. |
 | inputClass | string \| object | - | Style class of the input field. |
 | panelStyle | object | - | Inline style of the overlay panel. |
 | panelClass | string \| object | - | Style class of the overlay panel. |
-| todayButtonProps | object | - | Used to pass all properties of the ButtonProps to the today button component. |
-| clearButtonProps | object | - | Used to pass all properties of the ButtonProps to the clear button component. |
-| navigatorButtonProps | object | - | Used to pass all properties of the ButtonProps to the navigator button component. |
-| timepickerButtonProps | object | - | Used to pass all properties of the ButtonProps to the timepicker button component. |
+| todayButtonProps | object | { severity: 'secondary', text: true, size: 'small' } | Used to pass all properties of the ButtonProps to the today button component. |
+| clearButtonProps | object | { severity: 'secondary', text: true, size: 'small' } | Used to pass all properties of the ButtonProps to the clear button component. |
+| navigatorButtonProps | object | { severity: 'secondary', text: true } | Used to pass all properties of the ButtonProps to the navigator button component. |
+| timepickerButtonProps | object | { severity: 'secondary', text: true } | Used to pass all properties of the ButtonProps to the timepicker button component. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
 | ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
 | ariaLabel | string | - | Establishes a string value that labels the component. |
@@ -15861,13 +15840,13 @@ const visible = ref(false);
 | keepInViewport | boolean | true | Keeps dialog in the viewport when dragging. |
 | minX | number | 0. | Minimum value for the left coordinate of dialog in dragging. |
 | minY | number | 0 | Minimum value for the top coordinate of dialog in dragging. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the dialog gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the dialog gets attached. |
 | style | any | - | Style of the dynamic dialog. |
 | closeIcon | string | - | Icon to display in the dialog close button. |
 | maximizeIcon | string | - | Icon to display in the dialog maximize button when dialog is not maximized. |
 | minimizeIcon | string | - | Icon to display in the dialog maximize button when dialog is minimized. |
-| closeButtonProps | object | - | Used to pass all properties of the ButtonProps to the Button component. |
-| maximizeButtonProps | object | - | Used to pass all properties of the ButtonProps to the Button component. |
+| closeButtonProps | object | { severity: 'secondary', rounded: true, text: true } | Used to pass all properties of the ButtonProps to the Button component. |
+| maximizeButtonProps | object | { severity: 'secondary', rounded: true, text: true } | Used to pass all properties of the ButtonProps to the Button component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DialogPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -17315,7 +17294,7 @@ const visible = ref(false);
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | dismissable | boolean | true | Whether clicking outside closes the panel. |
 | showCloseIcon | boolean | true | Whether to display a close icon inside the panel. |
-| closeButtonProps | object | - | Used to pass the custom value to read for the button inside the component. |
+| closeButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass the custom value to read for the button inside the component. |
 | closeIcon | string | - | Icon to display in the drawer close button. |
 | modal | boolean | true | Whether to a modal layer behind the drawer. |
 | blockScroll | boolean | false | Whether background scroll should be blocked when drawer is visible. |
@@ -17728,12 +17707,6 @@ const value = ref('<div>Hello World!</div><div>PrimeVue <b>Editor</b> Rocks</div
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
-### Slots
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| toolbar | Function |  |
-
 ## Pass Through Options
 
 | Name | Type | Description |
@@ -17923,12 +17896,6 @@ Content of the fieldset can be expanded and collapsed when toggleable option is 
 | pt | PassThrough<FieldsetPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
-
-### Slots
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| default | Function |  |
 
 ## Pass Through Options
 
@@ -18330,7 +18297,7 @@ const formatSize = (bytes) => {
 | disabled | boolean | false | Disables the upload functionality. |
 | auto | boolean | false | When enabled, upload begins automatically after selection is completed. |
 | maxFileSize | number | - | Maximum file size allowed in bytes. |
-| invalidFileSizeMessage | string | : Invalid file size, file size should be smaller than {1.} | Message of the invalid fize size. |
+| invalidFileSizeMessage | string | {0}: Invalid file size, file size should be smaller than {1.} | Message of the invalid fize size. |
 | invalidFileLimitMessage | string | Maximum number of files to be uploaded is {0.} | Message to display when number of files to be uploaded exceeeds the limit. |
 | invalidFileTypeMessage | string | '{0}: Invalid file type.' | Message of the invalid fize type. |
 | fileLimit | number | - | Maximum number of files that can be uploaded. |
@@ -18348,8 +18315,8 @@ const formatSize = (bytes) => {
 | style | any | - | Inline style of the component. |
 | class | any | - | Style class of the component. |
 | chooseButtonProps | object | null | Used to pass all properties of the ButtonProps to the choose button inside the component. |
-| uploadButtonProps | object | - | Used to pass all properties of the ButtonProps to the upload button inside the component. |
-| cancelButtonProps | object | - | Used to pass all properties of the ButtonProps to the cancel button inside the component. |
+| uploadButtonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the upload button inside the component. |
+| cancelButtonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the cancel button inside the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<FileUploadPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -18574,12 +18541,6 @@ const value2 = ref(null);
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 | variant | HintedString<"on" \| "in" \| "over"> | over | Defines the positioning of the label relative to the input. |
 
-### Slots
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| default | Function |  |
-
 ## Pass Through Options
 
 | Name | Type | Description |
@@ -18673,12 +18634,6 @@ import Fluid from 'primevue/fluid';
 | pt | PassThrough<FluidPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
-
-### Slots
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| default | Function |  |
 
 ## Pass Through Options
 
@@ -19959,12 +19914,6 @@ const value = ref('');
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
-### Slots
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| default | Function |  |
-
 ## Pass Through Options
 
 | Name | Type | Description |
@@ -20930,7 +20879,7 @@ Multiple add-ons can be placed inside the same group.
 
 | Name | Parameters | Description |
 |------|------------|-------------|
-| [key: string] | Function |  |
+| [key: string] | (node: any) => VNode<RendererNode, RendererElement, { [key: string]: any }>[] | Dynamic content template. |
 
 ## Inputgroupaddon
 
@@ -21415,8 +21364,8 @@ const value = ref('');
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | null \| string | - | Value of the component. |
-| defaultValue | null \| string | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | string \| null | - | Value of the component. |
+| defaultValue | string \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | slotChar | string | _ | Placeholder character in mask, default is underscore. |
 | mask | string | - | Mask pattern. |
 | id | string | - | Identifier of the element. |
@@ -21428,21 +21377,13 @@ const value = ref('');
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | name | string | - | Name of the input element. |
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<InputMaskPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
-
-### Emits
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| keypress | Function |  |
-| paste | Function |  |
-| complete | Function |  |
 
 ## Pass Through Options
 
@@ -22148,7 +22089,7 @@ const value = ref(50);
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | readonly | boolean | false | When present, it specifies that an input field is read-only. |
 | placeholder | string | - | Placeholder text for the input. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
@@ -22573,7 +22514,7 @@ const value = ref(null);
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | readonly | boolean | false | When present, it specifies that an input field is read-only. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | tabindex | number | - | Index of the element in tabbing order. |
 | length | number | 4 | Number of characters to initiate. |
 | mask | boolean | false | Mask pattern. |
@@ -23048,6 +22989,8 @@ const value3 = ref(null);
 | aria-valuenow | Numberish | - | Defines the current value for a range widget. |
 | aria-valuetext | string | - | Defines the human readable text alternative of aria-valuenow for a range widget. |
 | innerHTML | string | - |  |
+| innerText | string | - |  |
+| textContent | string | - |  |
 | class | ClassValue | - |  |
 | style | StyleValue | - |  |
 | accesskey | string | - |  |
@@ -23122,108 +23065,108 @@ const value3 = ref(null);
 | type | InputTypeHTMLAttribute | - |  |
 | value | any | - |  |
 | width | Numberish | - |  |
-| onCancel | Function | - |  |
-| onCopy | Function | - |  |
-| onCut | Function | - |  |
-| onPaste | Function | - |  |
-| onCompositionend | Function | - |  |
-| onCompositionstart | Function | - |  |
-| onCompositionupdate | Function | - |  |
-| onDrag | Function | - |  |
-| onDragend | Function | - |  |
-| onDragenter | Function | - |  |
-| onDragexit | Function | - |  |
-| onDragleave | Function | - |  |
-| onDragover | Function | - |  |
-| onDragstart | Function | - |  |
-| onDrop | Function | - |  |
-| onFocus | Function | - |  |
-| onFocusin | Function | - |  |
-| onFocusout | Function | - |  |
-| onBlur | Function | - |  |
-| onChange | Function | - |  |
-| onBeforeinput | Function | - |  |
-| onFormdata | Function | - |  |
-| onInput | Function | - |  |
-| onReset | Function | - |  |
-| onSubmit | Function | - |  |
-| onInvalid | Function | - |  |
-| onFullscreenchange | Function | - |  |
-| onFullscreenerror | Function | - |  |
-| onLoad | Function | - |  |
-| onError | Function | - |  |
-| onKeydown | Function | - |  |
-| onKeypress | Function | - |  |
-| onKeyup | Function | - |  |
-| onDblclick | Function | - |  |
-| onMousedown | Function | - |  |
-| onMouseenter | Function | - |  |
-| onMouseleave | Function | - |  |
-| onMousemove | Function | - |  |
-| onMouseout | Function | - |  |
-| onMouseover | Function | - |  |
-| onMouseup | Function | - |  |
-| onAbort | Function | - |  |
-| onCanplay | Function | - |  |
-| onCanplaythrough | Function | - |  |
-| onDurationchange | Function | - |  |
-| onEmptied | Function | - |  |
-| onEncrypted | Function | - |  |
-| onEnded | Function | - |  |
-| onLoadeddata | Function | - |  |
-| onLoadedmetadata | Function | - |  |
-| onLoadstart | Function | - |  |
-| onPause | Function | - |  |
-| onPlay | Function | - |  |
-| onPlaying | Function | - |  |
-| onProgress | Function | - |  |
-| onRatechange | Function | - |  |
-| onSeeked | Function | - |  |
-| onSeeking | Function | - |  |
-| onStalled | Function | - |  |
-| onSuspend | Function | - |  |
-| onTimeupdate | Function | - |  |
-| onVolumechange | Function | - |  |
-| onWaiting | Function | - |  |
-| onSelect | Function | - |  |
-| onScroll | Function | - |  |
-| onScrollend | Function | - |  |
-| onTouchcancel | Function | - |  |
-| onTouchend | Function | - |  |
-| onTouchmove | Function | - |  |
-| onTouchstart | Function | - |  |
-| onAuxclick | Function | - |  |
-| onClick | Function | - |  |
-| onContextmenu | Function | - |  |
-| onGotpointercapture | Function | - |  |
-| onLostpointercapture | Function | - |  |
-| onPointerdown | Function | - |  |
-| onPointermove | Function | - |  |
-| onPointerup | Function | - |  |
-| onPointercancel | Function | - |  |
-| onPointerenter | Function | - |  |
-| onPointerleave | Function | - |  |
-| onPointerover | Function | - |  |
-| onPointerout | Function | - |  |
-| onBeforetoggle | Function | - |  |
-| onToggle | Function | - |  |
-| onWheel | Function | - |  |
-| onAnimationcancel | Function | - |  |
-| onAnimationstart | Function | - |  |
-| onAnimationend | Function | - |  |
-| onAnimationiteration | Function | - |  |
-| onSecuritypolicyviolation | Function | - |  |
-| onTransitioncancel | Function | - |  |
-| onTransitionend | Function | - |  |
-| onTransitionrun | Function | - |  |
-| onTransitionstart | Function | - |  |
+| onCancel | (payload: Event) => void | - |  |
+| onCopy | (payload: ClipboardEvent) => void | - |  |
+| onCut | (payload: ClipboardEvent) => void | - |  |
+| onPaste | (payload: ClipboardEvent) => void | - |  |
+| onCompositionend | (payload: CompositionEvent) => void | - |  |
+| onCompositionstart | (payload: CompositionEvent) => void | - |  |
+| onCompositionupdate | (payload: CompositionEvent) => void | - |  |
+| onDrag | (payload: DragEvent) => void | - |  |
+| onDragend | (payload: DragEvent) => void | - |  |
+| onDragenter | (payload: DragEvent) => void | - |  |
+| onDragexit | (payload: DragEvent) => void | - |  |
+| onDragleave | (payload: DragEvent) => void | - |  |
+| onDragover | (payload: DragEvent) => void | - |  |
+| onDragstart | (payload: DragEvent) => void | - |  |
+| onDrop | (payload: DragEvent) => void | - |  |
+| onFocus | (payload: FocusEvent) => void | - |  |
+| onFocusin | (payload: FocusEvent) => void | - |  |
+| onFocusout | (payload: FocusEvent) => void | - |  |
+| onBlur | (payload: FocusEvent) => void | - |  |
+| onChange | (payload: Event) => void | - |  |
+| onBeforeinput | (payload: InputEvent) => void | - |  |
+| onFormdata | (payload: FormDataEvent) => void | - |  |
+| onInput | (payload: InputEvent) => void | - |  |
+| onReset | (payload: Event) => void | - |  |
+| onSubmit | (payload: SubmitEvent) => void | - |  |
+| onInvalid | (payload: Event) => void | - |  |
+| onFullscreenchange | (payload: Event) => void | - |  |
+| onFullscreenerror | (payload: Event) => void | - |  |
+| onLoad | (payload: Event) => void | - |  |
+| onError | (payload: Event) => void | - |  |
+| onKeydown | (payload: KeyboardEvent) => void | - |  |
+| onKeypress | (payload: KeyboardEvent) => void | - |  |
+| onKeyup | (payload: KeyboardEvent) => void | - |  |
+| onDblclick | (payload: MouseEvent) => void | - |  |
+| onMousedown | (payload: MouseEvent) => void | - |  |
+| onMouseenter | (payload: MouseEvent) => void | - |  |
+| onMouseleave | (payload: MouseEvent) => void | - |  |
+| onMousemove | (payload: MouseEvent) => void | - |  |
+| onMouseout | (payload: MouseEvent) => void | - |  |
+| onMouseover | (payload: MouseEvent) => void | - |  |
+| onMouseup | (payload: MouseEvent) => void | - |  |
+| onAbort | (payload: UIEvent) => void | - |  |
+| onCanplay | (payload: Event) => void | - |  |
+| onCanplaythrough | (payload: Event) => void | - |  |
+| onDurationchange | (payload: Event) => void | - |  |
+| onEmptied | (payload: Event) => void | - |  |
+| onEncrypted | (payload: MediaEncryptedEvent) => void | - |  |
+| onEnded | (payload: Event) => void | - |  |
+| onLoadeddata | (payload: Event) => void | - |  |
+| onLoadedmetadata | (payload: Event) => void | - |  |
+| onLoadstart | (payload: Event) => void | - |  |
+| onPause | (payload: Event) => void | - |  |
+| onPlay | (payload: Event) => void | - |  |
+| onPlaying | (payload: Event) => void | - |  |
+| onProgress | (payload: ProgressEvent<EventTarget>) => void | - |  |
+| onRatechange | (payload: Event) => void | - |  |
+| onSeeked | (payload: Event) => void | - |  |
+| onSeeking | (payload: Event) => void | - |  |
+| onStalled | (payload: Event) => void | - |  |
+| onSuspend | (payload: Event) => void | - |  |
+| onTimeupdate | (payload: Event) => void | - |  |
+| onVolumechange | (payload: Event) => void | - |  |
+| onWaiting | (payload: Event) => void | - |  |
+| onSelect | (payload: Event) => void | - |  |
+| onScroll | (payload: Event) => void | - |  |
+| onScrollend | (payload: Event) => void | - |  |
+| onTouchcancel | (payload: TouchEvent) => void | - |  |
+| onTouchend | (payload: TouchEvent) => void | - |  |
+| onTouchmove | (payload: TouchEvent) => void | - |  |
+| onTouchstart | (payload: TouchEvent) => void | - |  |
+| onAuxclick | (payload: PointerEvent) => void | - |  |
+| onClick | (payload: PointerEvent) => void | - |  |
+| onContextmenu | (payload: PointerEvent) => void | - |  |
+| onGotpointercapture | (payload: PointerEvent) => void | - |  |
+| onLostpointercapture | (payload: PointerEvent) => void | - |  |
+| onPointerdown | (payload: PointerEvent) => void | - |  |
+| onPointermove | (payload: PointerEvent) => void | - |  |
+| onPointerup | (payload: PointerEvent) => void | - |  |
+| onPointercancel | (payload: PointerEvent) => void | - |  |
+| onPointerenter | (payload: PointerEvent) => void | - |  |
+| onPointerleave | (payload: PointerEvent) => void | - |  |
+| onPointerover | (payload: PointerEvent) => void | - |  |
+| onPointerout | (payload: PointerEvent) => void | - |  |
+| onBeforetoggle | (payload: ToggleEvent) => void | - |  |
+| onToggle | (payload: ToggleEvent) => void | - |  |
+| onWheel | (payload: WheelEvent) => void | - |  |
+| onAnimationcancel | (payload: AnimationEvent) => void | - |  |
+| onAnimationstart | (payload: AnimationEvent) => void | - |  |
+| onAnimationend | (payload: AnimationEvent) => void | - |  |
+| onAnimationiteration | (payload: AnimationEvent) => void | - |  |
+| onSecuritypolicyviolation | (payload: SecurityPolicyViolationEvent) => void | - |  |
+| onTransitioncancel | (payload: TransitionEvent) => void | - |  |
+| onTransitionend | (payload: TransitionEvent) => void | - |  |
+| onTransitionrun | (payload: TransitionEvent) => void | - |  |
+| onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | modelValue | Nullable<string> | - | Value of the component. |
 | defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| size | null \| HintedString<"small" \| "large"> | - | Defines the size of the component. |
-| invalid | null \| boolean | false | When present, it specifies that the component should have invalid state style. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
-| fluid | null \| boolean | null | Spans 100% width of the container when enabled. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| invalid | boolean \| null | false | When present, it specifies that the component should have invalid state style. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<InputTextPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
@@ -23811,7 +23754,7 @@ const value = ref(60);
 | textColor | string | $dt('knob.text.color') | Color of the value text. |
 | strokeWidth | number | 14 | Width of the knob stroke. |
 | showValue | boolean | true | Whether the show the value inside the knob. |
-| valueTemplate | string \| Function | '{value}' | Template string of the value. |
+| valueTemplate | string \| ((val: number) => string) | '{value}' | Template string of the value. |
 | tabindex | number | 0 | Index of the element in tabbing order. |
 | ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
 | ariaLabel | string | - | Used to define a string that labels the element. |
@@ -24300,11 +24243,11 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | options | any[] | - | An array of selectitems to display as the available options. |
-| optionLabel | string \| Function | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| Function | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| Function | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| Function | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| Function | - | Property name or getter function that refers to the children options of option group. |
+| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| ((data: any) => any[]) | - | Property name or getter function that refers to the children options of option group. |
 | listStyle | string | - | Inline style of inner list element. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
@@ -25727,6 +25670,43 @@ Multiple messages can be displayed using the standard v-for directive.
 </transition-group>
 ```
 
+<details>
+<summary>Composition API Example</summary>
+
+```vue
+<template>
+    <div class="card flex flex-col items-center justify-center gap-4">
+        <div class="flex gap-2">
+            <Button label="Show" @click="addMessages()" />
+            <Button label="Clear" severity="secondary" @click="clearMessages()" />
+        </div>
+        <transition-group name="p-message" tag="div" class="flex flex-col">
+            <Message v-for="msg of messages" :key="msg.id" :severity="msg.severity" class="mt-4">{{ msg.content }}</Message>
+        </transition-group>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const messages = ref([]);
+let count = ref(0);
+
+const addMessages = () => {
+    messages.value = [
+        { severity: 'info', content: 'Dynamic Info Message', id: count.value++ },
+        { severity: 'success', content: 'Dynamic Success Message', id: count.value++ },
+        { severity: 'warn', content: 'Dynamic Warn Message', id: count.value++ }
+    ];
+};
+
+const clearMessages = () => {
+    messages.value = [];
+};
+<\/script>
+```
+</details>
+
 ## Forms
 
 Validation errors in a form are displayed with the error severity.
@@ -25997,7 +25977,7 @@ Message provides small and large sizes as alternatives to the base.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| severity | HintedString<"error" \| "secondary" \| "info" \| "success" \| "warn" \| "contrast"> | info | Severity level of the message. |
+| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "contrast" \| "error"> | info | Severity level of the message. |
 | closable | boolean | false | Whether the message can be closed manually using the close icon. |
 | sticky | boolean | true |  |
 | life | number | null | Delay in milliseconds to close the message automatically. |
@@ -27185,17 +27165,17 @@ const onChange = (event) => {
 | defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | options | any[] | - | An array of select items to display as the available options. |
-| optionLabel | string \| Function | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| Function | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| Function | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| Function | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| Function | - | Property name or getter function that refers to the children options of option group. |
+| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| ((data: any) => any[]) | - | Property name or getter function that refers to the children options of option group. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | placeholder | string | - | Label to display when there are no selections. |
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
 | inputId | string | - | Identifier of the underlying input element. |
 | panelStyle | any | - |  |
@@ -27211,7 +27191,7 @@ const onChange = (event) => {
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
 | filterMatchMode | HintedString<"startsWith" \| "contains" \| "endsWith"> | contains | Defines the filtering algorithm to use when searching the options. |
 | filterFields | string[] | - | Fields used when filtering the options, defaults to optionLabel. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | display | HintedString<"comma" \| "chip"> | comma | Defines how the selected items are displayed. |
 | selectedItemsLabel | string | null | Label to display after exceeding max selected labels. |
 | maxSelectedLabels | number | - | Decides how many selected item labels to show at most. |
@@ -27521,7 +27501,7 @@ onMounted(() => {
 | striped | boolean | false | Whether to displays rows with alternating colors. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
-| buttonProps | object | - | Used to pass all properties of the ButtonProps to the button inside the component. |
+| buttonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the button inside the component. |
 | moveUpButtonProps | object | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
 | moveTopButtonProps | object | - | Used to pass all properties of the ButtonProps to the move top button inside the component. |
 | moveDownButtonProps | object | - | Used to pass all properties of the ButtonProps to the move down button inside the component. |
@@ -27917,7 +27897,7 @@ const data = ref({
 
 | Name | Parameters | Description |
 |------|------------|-------------|
-| [key: string] | Function |  |
+| [key: string] | (node: any) => VNode<RendererNode, RendererElement, { [key: string]: any }>[] | Dynamic content template. |
 
 ## Pass Through Options
 
@@ -28495,7 +28475,7 @@ Content of the panel can be expanded and collapsed using toggleable option.
 | header | string | - | Header text of the panel. |
 | toggleable | boolean | false | Defines if content of panel can be expanded and collapsed. |
 | collapsed | boolean | false | Defines the initial state of panel content. |
-| toggleButtonProps | object | - | Used to pass the custom value to read for the button inside the component. |
+| toggleButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass the custom value to read for the button inside the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<PanelPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -29675,6 +29655,8 @@ const value = ref(null);
 | aria-valuenow | Numberish | - | Defines the current value for a range widget. |
 | aria-valuetext | string | - | Defines the human readable text alternative of aria-valuenow for a range widget. |
 | innerHTML | string | - |  |
+| innerText | string | - |  |
+| textContent | string | - |  |
 | class | ClassValue | - |  |
 | style | StyleValue | - |  |
 | accesskey | string | - |  |
@@ -29745,101 +29727,101 @@ const value = ref(null);
 | type | InputTypeHTMLAttribute | - |  |
 | value | any | - |  |
 | width | Numberish | - |  |
-| onCancel | Function | - |  |
-| onCopy | Function | - |  |
-| onCut | Function | - |  |
-| onPaste | Function | - |  |
-| onCompositionend | Function | - |  |
-| onCompositionstart | Function | - |  |
-| onCompositionupdate | Function | - |  |
-| onDrag | Function | - |  |
-| onDragend | Function | - |  |
-| onDragenter | Function | - |  |
-| onDragexit | Function | - |  |
-| onDragleave | Function | - |  |
-| onDragover | Function | - |  |
-| onDragstart | Function | - |  |
-| onDrop | Function | - |  |
-| onFocus | Function | - |  |
-| onFocusin | Function | - |  |
-| onFocusout | Function | - |  |
-| onBlur | Function | - |  |
-| onChange | Function | - |  |
-| onBeforeinput | Function | - |  |
-| onFormdata | Function | - |  |
-| onInput | Function | - |  |
-| onReset | Function | - |  |
-| onSubmit | Function | - |  |
-| onInvalid | Function | - |  |
-| onFullscreenchange | Function | - |  |
-| onFullscreenerror | Function | - |  |
-| onLoad | Function | - |  |
-| onError | Function | - |  |
-| onKeydown | Function | - |  |
-| onKeypress | Function | - |  |
-| onKeyup | Function | - |  |
-| onDblclick | Function | - |  |
-| onMousedown | Function | - |  |
-| onMouseenter | Function | - |  |
-| onMouseleave | Function | - |  |
-| onMousemove | Function | - |  |
-| onMouseout | Function | - |  |
-| onMouseover | Function | - |  |
-| onMouseup | Function | - |  |
-| onAbort | Function | - |  |
-| onCanplay | Function | - |  |
-| onCanplaythrough | Function | - |  |
-| onDurationchange | Function | - |  |
-| onEmptied | Function | - |  |
-| onEncrypted | Function | - |  |
-| onEnded | Function | - |  |
-| onLoadeddata | Function | - |  |
-| onLoadedmetadata | Function | - |  |
-| onLoadstart | Function | - |  |
-| onPause | Function | - |  |
-| onPlay | Function | - |  |
-| onPlaying | Function | - |  |
-| onProgress | Function | - |  |
-| onRatechange | Function | - |  |
-| onSeeked | Function | - |  |
-| onSeeking | Function | - |  |
-| onStalled | Function | - |  |
-| onSuspend | Function | - |  |
-| onTimeupdate | Function | - |  |
-| onVolumechange | Function | - |  |
-| onWaiting | Function | - |  |
-| onSelect | Function | - |  |
-| onScroll | Function | - |  |
-| onScrollend | Function | - |  |
-| onTouchcancel | Function | - |  |
-| onTouchend | Function | - |  |
-| onTouchmove | Function | - |  |
-| onTouchstart | Function | - |  |
-| onAuxclick | Function | - |  |
-| onClick | Function | - |  |
-| onContextmenu | Function | - |  |
-| onGotpointercapture | Function | - |  |
-| onLostpointercapture | Function | - |  |
-| onPointerdown | Function | - |  |
-| onPointermove | Function | - |  |
-| onPointerup | Function | - |  |
-| onPointercancel | Function | - |  |
-| onPointerenter | Function | - |  |
-| onPointerleave | Function | - |  |
-| onPointerover | Function | - |  |
-| onPointerout | Function | - |  |
-| onBeforetoggle | Function | - |  |
-| onToggle | Function | - |  |
-| onWheel | Function | - |  |
-| onAnimationcancel | Function | - |  |
-| onAnimationstart | Function | - |  |
-| onAnimationend | Function | - |  |
-| onAnimationiteration | Function | - |  |
-| onSecuritypolicyviolation | Function | - |  |
-| onTransitioncancel | Function | - |  |
-| onTransitionend | Function | - |  |
-| onTransitionrun | Function | - |  |
-| onTransitionstart | Function | - |  |
+| onCancel | (payload: Event) => void | - |  |
+| onCopy | (payload: ClipboardEvent) => void | - |  |
+| onCut | (payload: ClipboardEvent) => void | - |  |
+| onPaste | (payload: ClipboardEvent) => void | - |  |
+| onCompositionend | (payload: CompositionEvent) => void | - |  |
+| onCompositionstart | (payload: CompositionEvent) => void | - |  |
+| onCompositionupdate | (payload: CompositionEvent) => void | - |  |
+| onDrag | (payload: DragEvent) => void | - |  |
+| onDragend | (payload: DragEvent) => void | - |  |
+| onDragenter | (payload: DragEvent) => void | - |  |
+| onDragexit | (payload: DragEvent) => void | - |  |
+| onDragleave | (payload: DragEvent) => void | - |  |
+| onDragover | (payload: DragEvent) => void | - |  |
+| onDragstart | (payload: DragEvent) => void | - |  |
+| onDrop | (payload: DragEvent) => void | - |  |
+| onFocus | (payload: FocusEvent) => void | - |  |
+| onFocusin | (payload: FocusEvent) => void | - |  |
+| onFocusout | (payload: FocusEvent) => void | - |  |
+| onBlur | (payload: FocusEvent) => void | - |  |
+| onChange | (payload: Event) => void | - |  |
+| onBeforeinput | (payload: InputEvent) => void | - |  |
+| onFormdata | (payload: FormDataEvent) => void | - |  |
+| onInput | (payload: InputEvent) => void | - |  |
+| onReset | (payload: Event) => void | - |  |
+| onSubmit | (payload: SubmitEvent) => void | - |  |
+| onInvalid | (payload: Event) => void | - |  |
+| onFullscreenchange | (payload: Event) => void | - |  |
+| onFullscreenerror | (payload: Event) => void | - |  |
+| onLoad | (payload: Event) => void | - |  |
+| onError | (payload: Event) => void | - |  |
+| onKeydown | (payload: KeyboardEvent) => void | - |  |
+| onKeypress | (payload: KeyboardEvent) => void | - |  |
+| onKeyup | (payload: KeyboardEvent) => void | - |  |
+| onDblclick | (payload: MouseEvent) => void | - |  |
+| onMousedown | (payload: MouseEvent) => void | - |  |
+| onMouseenter | (payload: MouseEvent) => void | - |  |
+| onMouseleave | (payload: MouseEvent) => void | - |  |
+| onMousemove | (payload: MouseEvent) => void | - |  |
+| onMouseout | (payload: MouseEvent) => void | - |  |
+| onMouseover | (payload: MouseEvent) => void | - |  |
+| onMouseup | (payload: MouseEvent) => void | - |  |
+| onAbort | (payload: UIEvent) => void | - |  |
+| onCanplay | (payload: Event) => void | - |  |
+| onCanplaythrough | (payload: Event) => void | - |  |
+| onDurationchange | (payload: Event) => void | - |  |
+| onEmptied | (payload: Event) => void | - |  |
+| onEncrypted | (payload: MediaEncryptedEvent) => void | - |  |
+| onEnded | (payload: Event) => void | - |  |
+| onLoadeddata | (payload: Event) => void | - |  |
+| onLoadedmetadata | (payload: Event) => void | - |  |
+| onLoadstart | (payload: Event) => void | - |  |
+| onPause | (payload: Event) => void | - |  |
+| onPlay | (payload: Event) => void | - |  |
+| onPlaying | (payload: Event) => void | - |  |
+| onProgress | (payload: ProgressEvent<EventTarget>) => void | - |  |
+| onRatechange | (payload: Event) => void | - |  |
+| onSeeked | (payload: Event) => void | - |  |
+| onSeeking | (payload: Event) => void | - |  |
+| onStalled | (payload: Event) => void | - |  |
+| onSuspend | (payload: Event) => void | - |  |
+| onTimeupdate | (payload: Event) => void | - |  |
+| onVolumechange | (payload: Event) => void | - |  |
+| onWaiting | (payload: Event) => void | - |  |
+| onSelect | (payload: Event) => void | - |  |
+| onScroll | (payload: Event) => void | - |  |
+| onScrollend | (payload: Event) => void | - |  |
+| onTouchcancel | (payload: TouchEvent) => void | - |  |
+| onTouchend | (payload: TouchEvent) => void | - |  |
+| onTouchmove | (payload: TouchEvent) => void | - |  |
+| onTouchstart | (payload: TouchEvent) => void | - |  |
+| onAuxclick | (payload: PointerEvent) => void | - |  |
+| onClick | (payload: PointerEvent) => void | - |  |
+| onContextmenu | (payload: PointerEvent) => void | - |  |
+| onGotpointercapture | (payload: PointerEvent) => void | - |  |
+| onLostpointercapture | (payload: PointerEvent) => void | - |  |
+| onPointerdown | (payload: PointerEvent) => void | - |  |
+| onPointermove | (payload: PointerEvent) => void | - |  |
+| onPointerup | (payload: PointerEvent) => void | - |  |
+| onPointercancel | (payload: PointerEvent) => void | - |  |
+| onPointerenter | (payload: PointerEvent) => void | - |  |
+| onPointerleave | (payload: PointerEvent) => void | - |  |
+| onPointerover | (payload: PointerEvent) => void | - |  |
+| onPointerout | (payload: PointerEvent) => void | - |  |
+| onBeforetoggle | (payload: ToggleEvent) => void | - |  |
+| onToggle | (payload: ToggleEvent) => void | - |  |
+| onWheel | (payload: WheelEvent) => void | - |  |
+| onAnimationcancel | (payload: AnimationEvent) => void | - |  |
+| onAnimationstart | (payload: AnimationEvent) => void | - |  |
+| onAnimationend | (payload: AnimationEvent) => void | - |  |
+| onAnimationiteration | (payload: AnimationEvent) => void | - |  |
+| onSecuritypolicyviolation | (payload: SecurityPolicyViolationEvent) => void | - |  |
+| onTransitioncancel | (payload: TransitionEvent) => void | - |  |
+| onTransitionend | (payload: TransitionEvent) => void | - |  |
+| onTransitionrun | (payload: TransitionEvent) => void | - |  |
+| onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | modelValue | Nullable<string> | - | Value of the component. |
 | defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
@@ -29850,7 +29832,7 @@ const value = ref(null);
 | mediumLabel | string | - | Text for a medium password. Defaults to PrimeVue Locale configuration. |
 | strongLabel | string | - | Text for a strong password. Defaults to PrimeVue Locale configuration. |
 | feedback | boolean | true | Whether to show the strength indicator or not. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | toggleMask | boolean | false | Whether to show an icon to display the password as plain text. |
 | maskIcon | string | - | Icon to hide displaying the password as plain text. |
 | unmaskIcon | string | - | Icon to show displaying the password as plain text. |
@@ -29858,7 +29840,7 @@ const value = ref(null);
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | placeholder | string | - | Placeholder text for the input. |
 | required | boolean | false | When present, it specifies that an input field must be filled out before submitting the form. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
@@ -30089,7 +30071,7 @@ onMounted(() => {
 | striped | boolean | false | Whether to displays rows with alternating colors. |
 | showSourceControls | boolean | true | Whether to show buttons of source list. |
 | showTargetControls | boolean | true | Whether to show buttons of target list. |
-| buttonProps | object | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
+| buttonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the move up button inside the component. |
 | moveUpButtonProps | object | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
 | moveTopButtonProps | object | - | Used to pass all properties of the ButtonProps to the move top button inside the component. |
 | moveDownButtonProps | object | - | Used to pass all properties of the ButtonProps to the move down button inside the component. |
@@ -30480,7 +30462,7 @@ const selectMember = (member) => {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | dismissable | boolean | true | Enables to hide the overlay when outside is clicked. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | breakpoints | PopoverBreakpoints | - | Object literal to define widths per screen size. |
@@ -31194,7 +31176,7 @@ const size = ref(null);
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | readonly | boolean | - | When present, it specifies that an input field is read-only. |
 | tabindex | number | - | Index of the element in tabbing order. |
 | inputId | string | - | Identifier of the underlying input element. |
@@ -31761,12 +31743,6 @@ import ScrollPanel from 'primevue/scrollpanel';
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
-### Slots
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| default | Function |  |
-
 ## Pass Through Options
 
 | Name | Type | Description |
@@ -31882,7 +31858,7 @@ import ScrollTop from 'primevue/scrolltop';
 | threshold | number | 400 | Defines the threshold value of the vertical scroll position of the target to toggle the visibility. |
 | icon | string | - | Icon to display. |
 | behavior | string | smooth | Defines the scrolling behaviour, 'smooth' adds an animation and 'auto' scrolls with a jump. |
-| buttonProps | object | - | Used to pass all properties of the ButtonProps to the Button component. |
+| buttonProps | object | { rounded: true } | Used to pass all properties of the ButtonProps to the Button component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ScrollTopPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
@@ -32752,11 +32728,11 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | options | any[] | - | An array of select items to display as the available options. |
-| optionLabel | string \| Function | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| Function | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| Function | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| Function | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| Function | - | Property name or getter function that refers to the children options of option group. |
+| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| ((data: any) => any[]) | - | Property name or getter function that refers to the children options of option group. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | filter | boolean | false | When specified, displays a filter input at header. |
 | filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
@@ -32768,7 +32744,7 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | dataKey | string | - | A property to uniquely identify an option. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
@@ -32782,7 +32758,7 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | panelClass | string \| object | - |  |
 | overlayStyle | object | - | Inline style of the overlay. |
 | overlayClass | string \| object | - | Style class of the overlay. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | loading | boolean | false | Whether the select is in loading state. |
 | clearIcon | string | - | Icon to display in clear button. |
 | dropdownIcon | string | - | Icon to display in the select. |
@@ -32845,7 +32821,7 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | hiddenSelectedMessage | SelectPassThroughOptionType<T> | Used to pass attributes to the hidden selected message's DOM element. |
 | hiddenLastFocusableEl | SelectPassThroughOptionType<T> | Used to pass attributes to the hidden last focusable element's DOM element. |
 | hooks | any | Used to manage all lifecycle hooks. |
-| transition | SelectPassThroughTransitionType<any> | Used to control Vue Transition API. |
+| transition | SelectPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming
 
@@ -33242,9 +33218,9 @@ const options = ref([
 | defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | options | any[] | - | An array of selectitems to display as the available options. |
-| optionLabel | string \| Function | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| Function | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| Function | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
 | multiple | boolean | false | When specified, allows selecting multiple values. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
@@ -34576,8 +34552,8 @@ const items = ref([
 | class | any | - | Style class of the element. |
 | style | any | - | Inline style of the element. |
 | tooltipOptions | SpeedDialTooltipOptions | - | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
-| buttonProps | object | - | Used to pass all properties of the ButtonProps to the button component. |
-| actionButtonProps | object | - | Used to pass all properties of the ButtonProps to the item component. |
+| buttonProps | object | { rounded: true  } | Used to pass all properties of the ButtonProps to the button component. |
+| actionButtonProps | object | { severity: 'secondary', rounded: true, size: 'small' } | Used to pass all properties of the ButtonProps to the item component. |
 | ariaLabel | string | - | Defines a string value that labels an interactive list element. |
 | ariaLabelledby | string | - | Identifier of the underlying list element. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
@@ -35419,7 +35395,7 @@ const save = () => {
 | model | MenuItem[] | - | MenuModel instance to define the overlay items. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
 | class | any | - | Style class of the component. |
@@ -37862,6 +37838,8 @@ const value3 = ref(null);
 | aria-valuenow | Numberish | - | Defines the current value for a range widget. |
 | aria-valuetext | string | - | Defines the human readable text alternative of aria-valuenow for a range widget. |
 | innerHTML | string | - |  |
+| innerText | string | - |  |
+| textContent | string | - |  |
 | class | ClassValue | - |  |
 | style | StyleValue | - |  |
 | accesskey | string | - |  |
@@ -37917,121 +37895,115 @@ const value3 = ref(null);
 | readonly | Booleanish | - |  |
 | required | Booleanish | - |  |
 | rows | Numberish | - |  |
-| value | null \| string \| number \| readonly string[] | - |  |
+| value | string \| number \| readonly string[] \| null | - |  |
 | wrap | string | - |  |
-| onCopy | Function | - |  |
-| onCut | Function | - |  |
-| onPaste | Function | - |  |
-| onCompositionend | Function | - |  |
-| onCompositionstart | Function | - |  |
-| onCompositionupdate | Function | - |  |
-| onDrag | Function | - |  |
-| onDragend | Function | - |  |
-| onDragenter | Function | - |  |
-| onDragexit | Function | - |  |
-| onDragleave | Function | - |  |
-| onDragover | Function | - |  |
-| onDragstart | Function | - |  |
-| onDrop | Function | - |  |
-| onFocus | Function | - |  |
-| onFocusin | Function | - |  |
-| onFocusout | Function | - |  |
-| onBlur | Function | - |  |
-| onChange | Function | - |  |
-| onBeforeinput | Function | - |  |
-| onFormdata | Function | - |  |
-| onInput | Function | - |  |
-| onReset | Function | - |  |
-| onSubmit | Function | - |  |
-| onInvalid | Function | - |  |
-| onFullscreenchange | Function | - |  |
-| onFullscreenerror | Function | - |  |
-| onLoad | Function | - |  |
-| onError | Function | - |  |
-| onKeydown | Function | - |  |
-| onKeypress | Function | - |  |
-| onKeyup | Function | - |  |
-| onDblclick | Function | - |  |
-| onMousedown | Function | - |  |
-| onMouseenter | Function | - |  |
-| onMouseleave | Function | - |  |
-| onMousemove | Function | - |  |
-| onMouseout | Function | - |  |
-| onMouseover | Function | - |  |
-| onMouseup | Function | - |  |
-| onAbort | Function | - |  |
-| onCanplay | Function | - |  |
-| onCanplaythrough | Function | - |  |
-| onDurationchange | Function | - |  |
-| onEmptied | Function | - |  |
-| onEncrypted | Function | - |  |
-| onEnded | Function | - |  |
-| onLoadeddata | Function | - |  |
-| onLoadedmetadata | Function | - |  |
-| onLoadstart | Function | - |  |
-| onPause | Function | - |  |
-| onPlay | Function | - |  |
-| onPlaying | Function | - |  |
-| onProgress | Function | - |  |
-| onRatechange | Function | - |  |
-| onSeeked | Function | - |  |
-| onSeeking | Function | - |  |
-| onStalled | Function | - |  |
-| onSuspend | Function | - |  |
-| onTimeupdate | Function | - |  |
-| onVolumechange | Function | - |  |
-| onWaiting | Function | - |  |
-| onSelect | Function | - |  |
-| onScroll | Function | - |  |
-| onScrollend | Function | - |  |
-| onTouchcancel | Function | - |  |
-| onTouchend | Function | - |  |
-| onTouchmove | Function | - |  |
-| onTouchstart | Function | - |  |
-| onAuxclick | Function | - |  |
-| onClick | Function | - |  |
-| onContextmenu | Function | - |  |
-| onGotpointercapture | Function | - |  |
-| onLostpointercapture | Function | - |  |
-| onPointerdown | Function | - |  |
-| onPointermove | Function | - |  |
-| onPointerup | Function | - |  |
-| onPointercancel | Function | - |  |
-| onPointerenter | Function | - |  |
-| onPointerleave | Function | - |  |
-| onPointerover | Function | - |  |
-| onPointerout | Function | - |  |
-| onBeforetoggle | Function | - |  |
-| onToggle | Function | - |  |
-| onWheel | Function | - |  |
-| onAnimationcancel | Function | - |  |
-| onAnimationstart | Function | - |  |
-| onAnimationend | Function | - |  |
-| onAnimationiteration | Function | - |  |
-| onSecuritypolicyviolation | Function | - |  |
-| onTransitioncancel | Function | - |  |
-| onTransitionend | Function | - |  |
-| onTransitionrun | Function | - |  |
-| onTransitionstart | Function | - |  |
+| onCopy | (payload: ClipboardEvent) => void | - |  |
+| onCut | (payload: ClipboardEvent) => void | - |  |
+| onPaste | (payload: ClipboardEvent) => void | - |  |
+| onCompositionend | (payload: CompositionEvent) => void | - |  |
+| onCompositionstart | (payload: CompositionEvent) => void | - |  |
+| onCompositionupdate | (payload: CompositionEvent) => void | - |  |
+| onDrag | (payload: DragEvent) => void | - |  |
+| onDragend | (payload: DragEvent) => void | - |  |
+| onDragenter | (payload: DragEvent) => void | - |  |
+| onDragexit | (payload: DragEvent) => void | - |  |
+| onDragleave | (payload: DragEvent) => void | - |  |
+| onDragover | (payload: DragEvent) => void | - |  |
+| onDragstart | (payload: DragEvent) => void | - |  |
+| onDrop | (payload: DragEvent) => void | - |  |
+| onFocus | (payload: FocusEvent) => void | - |  |
+| onFocusin | (payload: FocusEvent) => void | - |  |
+| onFocusout | (payload: FocusEvent) => void | - |  |
+| onBlur | (payload: FocusEvent) => void | - |  |
+| onChange | (payload: Event) => void | - |  |
+| onBeforeinput | (payload: InputEvent) => void | - |  |
+| onFormdata | (payload: FormDataEvent) => void | - |  |
+| onInput | (payload: InputEvent) => void | - |  |
+| onReset | (payload: Event) => void | - |  |
+| onSubmit | (payload: SubmitEvent) => void | - |  |
+| onInvalid | (payload: Event) => void | - |  |
+| onFullscreenchange | (payload: Event) => void | - |  |
+| onFullscreenerror | (payload: Event) => void | - |  |
+| onLoad | (payload: Event) => void | - |  |
+| onError | (payload: Event) => void | - |  |
+| onKeydown | (payload: KeyboardEvent) => void | - |  |
+| onKeypress | (payload: KeyboardEvent) => void | - |  |
+| onKeyup | (payload: KeyboardEvent) => void | - |  |
+| onDblclick | (payload: MouseEvent) => void | - |  |
+| onMousedown | (payload: MouseEvent) => void | - |  |
+| onMouseenter | (payload: MouseEvent) => void | - |  |
+| onMouseleave | (payload: MouseEvent) => void | - |  |
+| onMousemove | (payload: MouseEvent) => void | - |  |
+| onMouseout | (payload: MouseEvent) => void | - |  |
+| onMouseover | (payload: MouseEvent) => void | - |  |
+| onMouseup | (payload: MouseEvent) => void | - |  |
+| onAbort | (payload: UIEvent) => void | - |  |
+| onCanplay | (payload: Event) => void | - |  |
+| onCanplaythrough | (payload: Event) => void | - |  |
+| onDurationchange | (payload: Event) => void | - |  |
+| onEmptied | (payload: Event) => void | - |  |
+| onEncrypted | (payload: MediaEncryptedEvent) => void | - |  |
+| onEnded | (payload: Event) => void | - |  |
+| onLoadeddata | (payload: Event) => void | - |  |
+| onLoadedmetadata | (payload: Event) => void | - |  |
+| onLoadstart | (payload: Event) => void | - |  |
+| onPause | (payload: Event) => void | - |  |
+| onPlay | (payload: Event) => void | - |  |
+| onPlaying | (payload: Event) => void | - |  |
+| onProgress | (payload: ProgressEvent<EventTarget>) => void | - |  |
+| onRatechange | (payload: Event) => void | - |  |
+| onSeeked | (payload: Event) => void | - |  |
+| onSeeking | (payload: Event) => void | - |  |
+| onStalled | (payload: Event) => void | - |  |
+| onSuspend | (payload: Event) => void | - |  |
+| onTimeupdate | (payload: Event) => void | - |  |
+| onVolumechange | (payload: Event) => void | - |  |
+| onWaiting | (payload: Event) => void | - |  |
+| onSelect | (payload: Event) => void | - |  |
+| onScroll | (payload: Event) => void | - |  |
+| onScrollend | (payload: Event) => void | - |  |
+| onTouchcancel | (payload: TouchEvent) => void | - |  |
+| onTouchend | (payload: TouchEvent) => void | - |  |
+| onTouchmove | (payload: TouchEvent) => void | - |  |
+| onTouchstart | (payload: TouchEvent) => void | - |  |
+| onAuxclick | (payload: PointerEvent) => void | - |  |
+| onClick | (payload: PointerEvent) => void | - |  |
+| onContextmenu | (payload: PointerEvent) => void | - |  |
+| onGotpointercapture | (payload: PointerEvent) => void | - |  |
+| onLostpointercapture | (payload: PointerEvent) => void | - |  |
+| onPointerdown | (payload: PointerEvent) => void | - |  |
+| onPointermove | (payload: PointerEvent) => void | - |  |
+| onPointerup | (payload: PointerEvent) => void | - |  |
+| onPointercancel | (payload: PointerEvent) => void | - |  |
+| onPointerenter | (payload: PointerEvent) => void | - |  |
+| onPointerleave | (payload: PointerEvent) => void | - |  |
+| onPointerover | (payload: PointerEvent) => void | - |  |
+| onPointerout | (payload: PointerEvent) => void | - |  |
+| onBeforetoggle | (payload: ToggleEvent) => void | - |  |
+| onToggle | (payload: ToggleEvent) => void | - |  |
+| onWheel | (payload: WheelEvent) => void | - |  |
+| onAnimationcancel | (payload: AnimationEvent) => void | - |  |
+| onAnimationstart | (payload: AnimationEvent) => void | - |  |
+| onAnimationend | (payload: AnimationEvent) => void | - |  |
+| onAnimationiteration | (payload: AnimationEvent) => void | - |  |
+| onSecuritypolicyviolation | (payload: SecurityPolicyViolationEvent) => void | - |  |
+| onTransitioncancel | (payload: TransitionEvent) => void | - |  |
+| onTransitionend | (payload: TransitionEvent) => void | - |  |
+| onTransitionrun | (payload: TransitionEvent) => void | - |  |
+| onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | modelValue | Nullable<string> | - | Value of the component. |
 | defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | autoResize | boolean | false | When present, height of textarea changes as being typed. |
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<TextareaPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
 | ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
-
-### Emits
-
-| Name | Parameters | Description |
-|------|------------|-------------|
-| update:modelValue | Function |  |
 
 ## Pass Through Options
 
@@ -40894,7 +40866,7 @@ const nodes = ref([
 | loadingIcon | string | - | Icon to display when tree is loading. |
 | loadingMode | HintedString<"mask" \| "icon"> | mask | Loading mode display. |
 | filter | boolean | false | When specified, displays an input field to filter the items. |
-| filterBy | string \| Function | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
+| filterBy | string \| ((node: TreeNode) => string) | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
 | filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
@@ -40916,7 +40888,7 @@ const nodes = ref([
 
 | Name | Parameters | Description |
 |------|------------|-------------|
-| [key: string] | Function |  |
+| [key: string] | (node: any) => VNode<RendererNode, RendererElement, { [key: string]: any }>[] | Optional slots. |
 
 ## Treenode
 
@@ -41602,7 +41574,7 @@ const initialValues = ref({
 });
 const resolver = ref(zodResolver(
     z.object({
-        node: z.union([z.record(z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
+        node: z.union([z.record(z.string(), z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
     })
 ));
 
@@ -42086,7 +42058,7 @@ onMounted(() => {
 | scrollHeight | string | 20rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | selectionMode | HintedString<"single" \| "multiple" \| "checkbox"> | - | Defines the selection mode. |
 | fluid | boolean | null | Spans 100% width of the container when enabled. |
-| appendTo | HTMLElement \| HintedString<"body" \| "self"> | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | display | HintedString<"comma" \| "chip"> | comma | Defines how the selected items are displayed. |
 | selectedItemsLabel | string | null | Label to display after exceeding max selected labels. |
 | maxSelectedLabels | number | - | Decides how many selected item labels to show at most. |
@@ -42095,7 +42067,7 @@ onMounted(() => {
 | loadingIcon | string | - | Icon to display when tree is loading. |
 | loadingMode | HintedString<"mask" \| "icon"> | mask | Loading mode display. |
 | filter | boolean | false | When specified, displays an input field to filter the items. |
-| filterBy | string \| Function | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
+| filterBy | string \| ((node: TreeNode) => string) | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
 | filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
@@ -42104,7 +42076,7 @@ onMounted(() => {
 | size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | tabindex | string | - | Index of the element in tabbing order. |
 | inputId | string | - | Identifier of the underlying input element. |
 | inputClass | string \| object | - | Style class of the input field. |
@@ -43129,7 +43101,7 @@ const nodes = ref();
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | value | TreeNode[] | - | An array of treenodes. |
-| dataKey | string \| Function | "key" | Name of the field that uniquely identifies the a record in the data. |
+| dataKey | string \| ((item: any) => string) | "key" | Name of the field that uniquely identifies the a record in the data. |
 | expandedKeys | TreeTableExpandedKeys | - | A map of keys to represent the state of the tree expansion state in controlled mode. |
 | selectionKeys | TreeTableSelectionKeys | - | A map of keys to control the selection state. |
 | selectionMode | HintedString<"single" \| "multiple" \| "checkbox"> | - | Defines the selection mode. |
@@ -43152,10 +43124,10 @@ const nodes = ref();
 | loadingMode | HintedString<"mask" \| "icon"> | mask | Loading mode display. |
 | rowHover | boolean | false | When enabled, background of the rows change on hover. |
 | autoLayout | boolean | false | Whether the cell widths scale according to their content or not. |
-| sortField | string \| Function | - | Property name or a getter function of a row data used for sorting by default. |
+| sortField | string \| ((item: any) => string) | - | Property name or a getter function of a row data used for sorting by default. |
 | sortOrder | number | - | Order to sort the data by default. |
 | defaultSortOrder | number | 1 | Default sort order of an unsorted column. |
-| multiSortMeta | null \| TreeTableSortMeta[] | - | An array of SortMeta objects to sort the data by default in multiple sort mode. |
+| multiSortMeta | TreeTableSortMeta[] \| null | - | An array of SortMeta objects to sort the data by default in multiple sort mode. |
 | sortMode | HintedString<"single" \| "multiple"> | single | Defines whether sorting works on single column or on multiple columns. |
 | removableSort | boolean | false | When enabled, columns can have an un-sorted state. |
 | filters | TreeTableFilterMeta | - | Filters object with key-value pairs to define the filters. |
@@ -43614,7 +43586,7 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 | id | string | - | Unique identifier of the element. |
 | style | any | - | Inline style of the component. |
 | class | any | - | Style class of the component. |
-| items | null \| any[] \| any[][] | - | An array of objects to display. |
+| items | any[] \| any[][] \| null | - | An array of objects to display. |
 | itemSize | number \| number[] | - | The height/width of item according to orientation. |
 | scrollHeight | string | - | Height of the scroll viewport. |
 | scrollWidth | string | - | Width of the scroll viewport. |
@@ -43628,6 +43600,7 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 | showLoader | boolean | false | Whether to show loader. |
 | showSpacer | boolean | true | Used to implement a custom spacer instead of using the spacer feature in the VirtualScroller. |
 | loading | boolean | false | Whether to load items. |
+| onLazyLoad | (event: VirtualScrollerLazyEvent) => void | - | Callback to invoke in lazy mode to load new data. |
 | tabindex | string \| number | 0 | Index of the element in tabbing order. |
 | inline | boolean | false | When enabled, positions the content as inline. |
 | step | number | 0 | Used to specify how many items to load in each load method in lazy mode. |
