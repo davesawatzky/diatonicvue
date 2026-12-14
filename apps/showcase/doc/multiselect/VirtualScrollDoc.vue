@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const selectedItems = ref(null)
+const selectedItems = ref<any>(null)
 const selectAll = ref(false)
 const items = ref(Array.from({
   length: 100000,
@@ -71,13 +71,13 @@ const onChange = (event) => {
 `,
 })
 
-function onSelectAllChange(event) {
+function onSelectAllChange(event: any) {
   selectedItems.value = event.checked
     ? items.value.map(item => item.value)
     : []
   selectAll.value = event.checked
 }
-function onChange(event) {
+function onChange(event: any) {
   selectAll.value = event.value.length === items.value.length
 }
 </script>

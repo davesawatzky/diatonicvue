@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <PickList v-model="products" dataKey="id" breakpoint="1400px">

@@ -1554,6 +1554,25 @@ side-effect restore.
         (diff = exactly the 15 intended lines). primevue
         suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 20 (showcase orderlist + picklist + inplace +
+      multiselect docs): 8 files / 16 errors scoped from
+      run29; all resolved (run30 = 50).
+      - orderlist/picklist (6 files) + inplace LazyDoc: the
+        products/selection ref is `ref(null)` then assigned
+        ProductService data (Product[] / Product[][]) and
+        bound via v-model → `ref<any>(null)` clears both the
+        assignment TS2322 and the modelValue TS2322 in one
+        edit. Docstring copies carry a semicolon so the
+        no-semicolon anchor is unique.
+      - multiselect VirtualScrollDoc: selectedItems →
+        `ref<any>(null)`; onSelectAllChange/onChange event
+        params.
+      - Gates: run30 50 vs run29 66 (−16 = exactly the
+        family; remainder 0; non-family byte-identical —
+        50 lines). eslint 0E/0W with per-file HEAD parity;
+        no fix drift (diff = exactly the 10 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

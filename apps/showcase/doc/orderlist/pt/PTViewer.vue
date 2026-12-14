@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const docs = ref([
   {
     data: getPTOptions('OrderList'),
