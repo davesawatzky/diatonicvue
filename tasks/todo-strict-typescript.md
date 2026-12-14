@@ -1631,6 +1631,54 @@ side-effect restore.
         no fix drift (diff = exactly the 6 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 24 (showcase image + splitbutton +
+      organizationchart + paginator + megamenu + editor +
+      panelmenu docs): 10 files / 11 errors scoped from
+      run33; all resolved (run34 = 12).
+      - image TemplateDoc: genuine port bug — Image.vue's
+        preview slot binds :preview-callback (Image.vue:330;
+        the compiler camelCases slot props, verified via
+        @vue/compiler-dom), so slotProps.onClick was undefined
+        at runtime and the preview never opened ->
+        slotProps.previewCallback. Behavior-affecting, flagged.
+      - splitbutton NestedDoc: genuine bug — the live save()
+        called toast.add with toast never defined
+        (ReferenceError on click; the Options-API docstring
+        copy uses this.$toast). Added the useToast import +
+        const toast = useToast(), matching the progressbar
+        DynamicDoc pattern (the service is app-wide: the
+        default layout calls useToast() itself).
+        Behavior-affecting, flagged.
+      - organizationchart (3 files): OrganizationChartNode.key
+        is required (documented) but the demo trees omit it
+        (ColoredDoc's nested TS2322 chain bottoms out at the
+        same missing key) -> ref<any> on the data ref. The
+        BasicDoc/ColoredDoc docstring copies sit at the SAME
+        column-0 position but their bodies are 4-space vs the
+        live 2-space indent — anchored on declaration + first
+        data line.
+      - paginator HeadlessDoc: slot-scope pageCount is
+        number|undefined; Number() narrows (batch-19
+        precedent; the live line carries :disabled BEFORE
+        @click, the three docstring copies after).
+      - paginator TemplateDoc: :alt="first" number into a
+        string prop -> String(first) (Vue coerces to the same
+        string at runtime; docstring copies use escaped
+        backticks + />, live uses plain backticks + >).
+      - megamenu TemplateDoc: MenuItem.label union ->
+        String(item.label) (batch-17 dock precedent; live line
+        is 10-space indented, docstring copies 12+, anchor is
+        \n-prefixed).
+      - editor/pt + panelmenu ControlledDoc: value ref /
+        expandedKeys ref<any> + expandNode(node: any) param.
+      - Gates: run34 12 vs run33 23 (-11 = exactly the
+        family; remainder 0; non-family byte-identical —
+        12 lines). eslint 0E/0W with per-file HEAD parity;
+        no fix drift (diff = exactly the 13 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: two flagged demo-side bug fixes (image
+        preview callback, splitbutton toast); everything else
+        purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

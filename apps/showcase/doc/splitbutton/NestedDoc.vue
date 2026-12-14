@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { useToast } from 'primevue/usetoast'
 import { ref } from 'vue'
+
+const toast = useToast()
 
 const items = ref([
   {

@@ -87,7 +87,7 @@ const code = ref({
             <span class="hidden sm:block">Showing {{ first }} to {{ last }} of {{ totalRecords }}</span>
             <span class="block sm:hidden">Page {{ page + 1 }} of {{ pageCount }}</span>
           </div>
-          <Button icon="pi pi-chevron-right" rounded variant="text" :disabled="page === pageCount - 1" @click="nextPageCallback" />
+          <Button icon="pi pi-chevron-right" rounded variant="text" :disabled="page === Number(pageCount) - 1" @click="nextPageCallback" />
         </div>
       </template>
     </Paginator>

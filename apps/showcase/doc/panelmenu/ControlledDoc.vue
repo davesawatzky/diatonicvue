@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const expandedKeys = ref({})
+const expandedKeys = ref<any>({})
 const items = ref([
   {
     key: '0',
@@ -306,7 +306,7 @@ function expandAll() {
 function collapseAll() {
   expandedKeys.value = {}
 }
-function expandNode(node) {
+function expandNode(node: any) {
   if (node.items && node.items.length) {
     expandedKeys.value[node.key] = true
     for (const child of node.items) {

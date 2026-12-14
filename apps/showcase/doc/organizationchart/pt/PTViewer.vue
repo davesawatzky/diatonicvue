@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-const data = ref({
+const data = ref<any>({
   label: 'Argentina',
   children: [
     {

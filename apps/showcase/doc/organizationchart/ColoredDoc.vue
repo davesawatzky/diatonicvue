@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const data = ref({
+const data = ref<any>({
   key: '0',
   type: 'person',
   styleClass: '!bg-indigo-100 !text-indigo-900 rounded-xl',

@@ -68,7 +68,7 @@ const code = ref({
         <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250">
       </template>
       <template #preview="slotProps">
-        <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="preview" :style="slotProps.style" @click="slotProps.onClick">
+        <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="preview" :style="slotProps.style" @click="slotProps.previewCallback">
       </template>
     </Image>
   </div>
