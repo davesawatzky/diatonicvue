@@ -10,7 +10,7 @@ const docs = ref([
   },
 ])
 
-function commandHandler(text) {
+function commandHandler(text: any) {
   let response
   const argsIndex = text.indexOf(' ')
   const command = argsIndex !== -1

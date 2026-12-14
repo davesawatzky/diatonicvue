@@ -139,7 +139,7 @@ const openPosition = (pos) => {
 `,
 })
 
-function openPosition(newPosition) {
+function openPosition(newPosition: any) {
   position.value = newPosition
   visible.value = true
 }

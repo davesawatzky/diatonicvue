@@ -1614,6 +1614,23 @@ side-effect restore.
         no fix drift (diff = exactly the 6 intended lines).
         primevue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
+    - Batch 23 (showcase app.vue + confirmdialog + dialog +
+      terminal docs): 5 files / 6 errors scoped from run32;
+      all resolved (run33 = 23).
+      - app.vue: darkModeToggleListener/toggleDarkMode take
+        the custom EventBus payload (event.dark) ->
+        `(event: any)`.
+      - confirmdialog PositionDoc confirmPosition(position) /
+        dialog PositionDoc openPosition(newPosition): param
+        annotations.
+      - terminal BasicDoc + pt: commandHandler(text) — same
+        shape as the batch-17 dock handler.
+      - Gates: run33 23 vs run32 29 (-6 = exactly the
+        family; remainder 0; non-family byte-identical —
+        23 lines). eslint 0E/0W with per-file HEAD parity;
+        no fix drift (diff = exactly the 6 intended lines).
+        primevue suite 3F/434P of 437 = baseline.
+      - Behavior: purely type-level.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user

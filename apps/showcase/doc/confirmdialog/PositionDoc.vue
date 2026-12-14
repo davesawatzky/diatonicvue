@@ -135,7 +135,7 @@ const confirmPosition = (position) => {
 `,
 })
 
-function confirmPosition(position) {
+function confirmPosition(position: any) {
   confirm.require({
     group: 'positioned',
     message: 'Are you sure you want to proceed?',
