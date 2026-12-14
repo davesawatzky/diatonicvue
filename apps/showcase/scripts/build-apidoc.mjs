@@ -39,6 +39,15 @@ async function getTypeDoc(typeDocOptions) {
     // TS5107 errors, which block convert() through getPreEmitDiagnostics; silence them
     // via typedoc's compilerOptions override instead of editing the shared app tsconfig.
     compilerOptions: { ignoreDeprecations: '6.0' },
+    // The dts-retirement campaign adds sibling PascalCase `.ts` types modules
+    // (Badge.ts, DataTable.ts, ...) that are the generator's source of truth; the
+    // published surface remains the generated `.d.ts`. Documenting both files into
+    // the same module duplicate-declares every type and perturbs the checker's
+    // union reflection order in unrelated modules (verified: 22 semantically
+    // neutral reorder diffs in Button/InputText/Password/Textarea/TreeTable).
+    // Exclude the `.ts` sources from docs — `[!d]` keeps `.d.ts` matched out of the
+    // pattern (a bare `[A-Z]*.ts` would also match `X.d.ts`).
+    exclude: ['**/[A-Z]*[!d].ts'],
     ...typeDocOptions,
   })
 
