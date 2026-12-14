@@ -31,4 +31,4 @@ pkgJson.engines = {
   ...packageJson.engines,
 }
 
-fs.writeFileSync(pkgPath, `${JSON.stringify(pkgJson, null, 4)}\n`, { encoding: 'utf8' })
+fs.writeFileSync(pkgPath, `${JSON.stringify(pkgJson, null, 2)}\n`, { encoding: 'utf8' })

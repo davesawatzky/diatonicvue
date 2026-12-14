@@ -35,4 +35,4 @@ const pkgJson = JSON.parse(fs.readFileSync(pkg, { encoding: 'utf8', flag: 'r' })
 
 pkgJson.publishConfig.exports = exports
 
-fs.writeFileSync(pkg, JSON.stringify(pkgJson, null, 4))
+fs.writeFileSync(pkg, `${JSON.stringify(pkgJson, null, 2)}\n`)

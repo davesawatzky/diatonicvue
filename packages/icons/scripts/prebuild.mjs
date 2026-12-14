@@ -80,7 +80,7 @@ const pkgJson = JSON.parse(fs.readFileSync(pkg, { encoding: 'utf8', flag: 'r' })
 
 pkgJson.exports = exports
 
-fs.writeFileSync(pkg, JSON.stringify(pkgJson, null, 4))
+fs.writeFileSync(pkg, `${JSON.stringify(pkgJson, null, 2)}\n`)
 
 // ESM
 fs.writeFileSync(`${INPUT_DIR}index.js`, modules.esm.join(''))

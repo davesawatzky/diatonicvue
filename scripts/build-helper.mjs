@@ -48,7 +48,7 @@ export function updatePackageJson(localPackageJson) {
     ...packageJson.engines,
   }
 
-  fs.writeFileSync(localPackageJson, `${JSON.stringify(pkg, null, 4)}\n`, { encoding: 'utf8' })
+  fs.writeFileSync(localPackageJson, `${JSON.stringify(pkg, null, 2)}\n`, { encoding: 'utf8' })
 }
 
 export function clearPackageJson(localPackageJson) {
@@ -59,7 +59,7 @@ export function clearPackageJson(localPackageJson) {
   delete pkg?.publishConfig?.directory
   delete pkg?.publishConfig?.linkDirectory
 
-  fs.writeFileSync(localPackageJson, `${JSON.stringify(pkg, null, 4)}\n`, { encoding: 'utf8' })
+  fs.writeFileSync(localPackageJson, `${JSON.stringify(pkg, null, 2)}\n`, { encoding: 'utf8' })
 }
 
 export function copyDependencies(inFolder, outFolder, subFolder) {
