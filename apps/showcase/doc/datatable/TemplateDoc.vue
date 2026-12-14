@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -196,13 +196,13 @@ const getSeverity = (product) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
   })
 }
-function getSeverity(product) {
+function getSeverity(product: any) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -211,7 +211,7 @@ function getSeverity(product) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
 </script>

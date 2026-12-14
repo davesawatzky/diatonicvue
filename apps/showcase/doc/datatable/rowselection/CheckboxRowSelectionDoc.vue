@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const selectedProducts = ref(null)
 const code = ref({
   basic: `

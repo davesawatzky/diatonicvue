@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
-const columns = ref(null)
+const products = ref<any>(null)
+const columns = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">

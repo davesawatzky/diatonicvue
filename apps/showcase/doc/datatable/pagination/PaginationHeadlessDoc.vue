@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="customers" paginator :rows="5" :rowsPerPageOptions="[5, 10, 20, 50]" tableStyle="min-width: 50rem">
@@ -139,7 +139,7 @@ function loadDemoData() {
               <span class="hidden sm:block">Showing {{ first }} to {{ last }} of {{ totalRecords }}</span>
               <span class="block sm:hidden">Page {{ page + 1 }} of {{ pageCount }}</span>
             </div>
-            <Button icon="pi pi-chevron-right" rounded text :disabled="page === pageCount - 1" @click="nextPageCallback" />
+            <Button icon="pi pi-chevron-right" rounded text :disabled="page === (pageCount ?? 0) - 1" @click="nextPageCallback" />
           </div>
         </template>
       </DataTable>

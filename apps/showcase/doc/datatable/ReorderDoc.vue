@@ -5,8 +5,8 @@ import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const columns = ref(null)
-const products = ref(null)
+const columns = ref<any>(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" :reorderableColumns="true" @columnReorder="onColReorder" @rowReorder="onRowReorder" tableStyle="min-width: 50rem">
@@ -124,7 +124,7 @@ function onColReorder() {
     life: 3000,
   })
 }
-function onRowReorder(event) {
+function onRowReorder(event: any) {
   products.value = event.value
   toast.add({
     severity: 'success',

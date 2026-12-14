@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const lockedCustomers = ref([
   {
     id: 5135,
@@ -226,16 +226,16 @@ function loadDemoData() {
     customers.value = data
   })
 }
-function toggleLock(data, frozen, index) {
+function toggleLock(data: any, frozen: any, index: any) {
   if (frozen) {
     lockedCustomers.value = lockedCustomers.value.filter((c, i) => i !== index)
     customers.value.push(data)
   }
   else {
-    customers.value = customers.value.filter((c, i) => i !== index)
+    customers.value = customers.value.filter((c: any, i: any) => i !== index)
     lockedCustomers.value.push(data)
   }
-  customers.value.sort((val1, val2) => {
+  customers.value.sort((val1: any, val2: any) => {
     return val1.id < val2.id
       ? -1
       : 1

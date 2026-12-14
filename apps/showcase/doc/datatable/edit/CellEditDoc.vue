@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const columns = ref([
   {
     field: 'code',
@@ -236,7 +236,7 @@ const formatCurrency = (value) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onCellEditComplete(event) {
+function onCellEditComplete(event: any) {
   const {
     data,
     newValue,
@@ -256,7 +256,7 @@ function onCellEditComplete(event) {
       break
   }
 }
-function isPositiveInteger(val) {
+function isPositiveInteger(val: any) {
   let str = String(val)
   str = str.trim()
   if (!str) {
@@ -266,7 +266,7 @@ function isPositiveInteger(val) {
   const n = Math.floor(Number(str))
   return n !== Infinity && String(n) === str && n >= 0
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -295,7 +295,7 @@ function formatCurrency(value) {
       >
         <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header" style="width: 25%">
           <template #body="{ data, field }">
-            {{ field === 'price' ? formatCurrency(data[field]) : data[field] }}
+            {{ field === 'price' ? formatCurrency(data[String(field)]) : data[String(field)] }}
           </template>
           <template #editor="{ data, field }">
             <template v-if="field !== 'price'">

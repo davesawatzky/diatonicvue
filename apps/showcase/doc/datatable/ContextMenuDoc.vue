@@ -5,7 +5,7 @@ import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref(null)
+const products = ref<any>(null)
 const selectedProduct = ref(null)
 const menuModel = ref([
   {
@@ -159,15 +159,15 @@ const formatCurrency = (value) => {
 },
 ...`,
 })
-const cm = ref(null)
+const cm = ref<any>(null)
 
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onRowContextMenu(event) {
+function onRowContextMenu(event: any) {
   cm.value.show(event.originalEvent)
 }
-function viewProduct(product) {
+function viewProduct(product: any) {
   toast.add({
     severity: 'info',
     summary: 'Product Selected',
@@ -175,8 +175,8 @@ function viewProduct(product) {
     life: 3000,
   })
 }
-function deleteProduct(product) {
-  products.value = products.value.filter(p => p.id !== product.id)
+function deleteProduct(product: any) {
+  products.value = products.value.filter((p: any) => p.id !== product.id)
   toast.add({
     severity: 'error',
     summary: 'Product Deleted',
@@ -185,7 +185,7 @@ function deleteProduct(product) {
   })
   selectedProduct.value = null
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',

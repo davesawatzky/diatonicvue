@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const dialogVisible = ref(false)
 const code = ref({
   basic: `

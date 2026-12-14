@@ -5,8 +5,8 @@ import { CustomerService } from '@/service/CustomerService'
 
 const toast = useToast()
 
-const customers = ref(null)
-const expandedRowGroups = ref(null)
+const customers = ref<any>(null)
+const expandedRowGroups = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable v-model:expandedRowGroups="expandedRowGroups" :value="customers" tableStyle="min-width: 50rem"
@@ -239,7 +239,7 @@ const getSeverity = (status) => {
 function loadDemoData() {
   CustomerService.getCustomersMedium().then(data => customers.value = data)
 }
-function onRowGroupExpand(event) {
+function onRowGroupExpand(event: any) {
   toast.add({
     severity: 'info',
     summary: 'Row Group Expanded',
@@ -247,7 +247,7 @@ function onRowGroupExpand(event) {
     life: 3000,
   })
 }
-function onRowGroupCollapse(event) {
+function onRowGroupCollapse(event: any) {
   toast.add({
     severity: 'success',
     summary: 'Row Group Collapsed',
@@ -255,7 +255,7 @@ function onRowGroupCollapse(event) {
     life: 3000,
   })
 }
-function calculateCustomerTotal(name) {
+function calculateCustomerTotal(name: any) {
   let total = 0
   if (customers.value) {
     for (const customer of customers.value) {
@@ -266,7 +266,7 @@ function calculateCustomerTotal(name) {
   }
   return total
 }
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -277,7 +277,7 @@ function getSeverity(status) {
     case 'negotiation':
       return 'warn'
     case 'renewal':
-      return null
+      return undefined
   }
 }
 </script>

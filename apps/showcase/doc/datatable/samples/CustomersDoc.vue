@@ -3,9 +3,9 @@ import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
-const selectedCustomers = ref(null)
-const filters = ref(null)
+const customers = ref<any>(null)
+const selectedCustomers = ref<any>(null)
+const filters = ref<any>(null)
 const representatives = ref([
   {
     name: 'Amy Elsner',
@@ -566,14 +566,14 @@ function loadDemoData() {
     customers.value = getCustomers(data)
   })
 }
-function formatDate(value) {
+function formatDate(value: Date) {
   return value.toLocaleDateString('en-US', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   })
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -647,7 +647,7 @@ function initFilters() {
     },
   }
 }
-function getCustomers(data) {
+function getCustomers(data: any) {
   return [
     ...(data || []),
   ].map((d) => {
@@ -655,7 +655,7 @@ function getCustomers(data) {
     return d
   })
 }
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -666,7 +666,7 @@ function getSeverity(status) {
     case 'negotiation':
       return 'warn'
     case 'renewal':
-      return null
+      return undefined
   }
 }
 

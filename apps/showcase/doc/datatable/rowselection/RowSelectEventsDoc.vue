@@ -5,7 +5,7 @@ import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref(null)
+const products = ref<any>(null)
 const selectedProduct = ref(null)
 const code = ref({
   basic: `
@@ -111,7 +111,7 @@ const onRowUnselect = (event) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onRowSelect(event) {
+function onRowSelect(event: any) {
   toast.add({
     severity: 'info',
     summary: 'Product Selected',
@@ -119,7 +119,7 @@ function onRowSelect(event) {
     life: 3000,
   })
 }
-function onRowUnselect(event) {
+function onRowUnselect(event: any) {
   toast.add({
     severity: 'warn',
     summary: 'Product Unselected',

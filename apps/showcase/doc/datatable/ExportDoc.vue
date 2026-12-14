@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
@@ -103,12 +103,12 @@ const exportCSV = () => {
 },
 ...`,
 })
-const dt = ref(null)
+const dt = ref<any>(null)
 
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function exportCSV() {
+function exportCSV(_event?: Event) {
   dt.value.exportCSV()
 }
 </script>

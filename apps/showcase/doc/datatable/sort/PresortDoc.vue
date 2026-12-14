@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" sortField="price" :sortOrder="-1" tableStyle="min-width: 50rem">
@@ -106,7 +106,7 @@ const formatCurrency = (value) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',

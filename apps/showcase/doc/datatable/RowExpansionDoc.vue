@@ -5,8 +5,8 @@ import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref(null)
-const expandedRows = ref({})
+const products = ref<any>(null)
+const expandedRows = ref<any>({})
 const code = ref({
   basic: `
 <DataTable v-model:expandedRows="expandedRows" :value="products" dataKey="id"
@@ -357,7 +357,7 @@ const getOrderSeverity = (order) => {
 function loadDemoData() {
   ProductService.getProductsWithOrdersSmall().then(data => products.value = data)
 }
-function onRowExpand(event) {
+function onRowExpand(event: any) {
   toast.add({
     severity: 'info',
     summary: 'Product Expanded',
@@ -365,7 +365,7 @@ function onRowExpand(event) {
     life: 3000,
   })
 }
-function onRowCollapse(event) {
+function onRowCollapse(event: any) {
   toast.add({
     severity: 'success',
     summary: 'Product Collapsed',
@@ -374,18 +374,18 @@ function onRowCollapse(event) {
   })
 }
 function expandAll() {
-  expandedRows.value = products.value.reduce((acc, p) => (acc[p.id] = true) && acc, {})
+  expandedRows.value = products.value.reduce((acc: any, p: any) => (acc[p.id] = true) && acc, {})
 }
 function collapseAll() {
   expandedRows.value = null
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
   })
 }
-function getSeverity(product) {
+function getSeverity(product: any) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -394,10 +394,10 @@ function getSeverity(product) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
-function getOrderSeverity(order) {
+function getOrderSeverity(order: any) {
   switch (order.status) {
     case 'DELIVERED':
       return 'success'
@@ -408,7 +408,7 @@ function getOrderSeverity(order) {
     case 'RETURNED':
       return 'info'
     default:
-      return null
+      return undefined
   }
 }
 </script>

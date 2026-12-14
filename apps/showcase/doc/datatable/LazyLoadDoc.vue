@@ -4,8 +4,8 @@ import { CustomerService } from '@/service/CustomerService'
 
 const loading = ref(false)
 const totalRecords = ref(0)
-const customers = ref(null)
-const selectedCustomers = ref(null)
+const customers = ref<any>(null)
+const selectedCustomers = ref<any>(null)
 const selectAll = ref(false)
 const first = ref(0)
 const filters = ref({
@@ -26,7 +26,7 @@ const filters = ref({
     matchMode: 'contains',
   },
 })
-const lazyParams = ref({})
+const lazyParams = ref<any>({})
 const code = ref({
   basic: `
 <DataTable :value="customers" lazy paginator :first="first" :rows="10" v-model:filters="filters" ref="dt" dataKey="id"
@@ -365,7 +365,7 @@ function loadDemoData() {
   }
   loadLazyData()
 }
-function loadLazyData(event) {
+function loadLazyData(event?: any) {
   loading.value = true
   lazyParams.value = {
     ...lazyParams.value,
@@ -381,19 +381,19 @@ function loadLazyData(event) {
     })
   }, Math.random() * 1000 + 250)
 }
-function onPage(event) {
+function onPage(event: any) {
   lazyParams.value = event
   loadLazyData(event)
 }
-function onSort(event) {
+function onSort(event: any) {
   lazyParams.value = event
   loadLazyData(event)
 }
-function onFilter(event) {
+function onFilter(event: any) {
   lazyParams.value.filters = filters.value
   loadLazyData(event)
 }
-function onSelectAllChange(event) {
+function onSelectAllChange(event: any) {
   const checked = event.checked
   if (checked) {
     CustomerService.getCustomers().then((data) => {

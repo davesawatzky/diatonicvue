@@ -2,12 +2,12 @@
 import { ref } from 'vue'
 import { CarService } from '@/service/CarService'
 
-const cars = ref(null)
+const cars = ref<any>(null)
 const virtualCars = ref(Array.from({
   length: 100000,
 }))
 const lazyLoading = ref(false)
-const loadLazyTimeout = ref(null)
+const loadLazyTimeout = ref<ReturnType<typeof setTimeout> | null>(null)
 const code = ref({
   basic: `
 <DataTable :value="virtualCars" scrollable scrollHeight="400px" tableStyle="min-width: 50rem"
@@ -231,7 +231,7 @@ function loadDemoData() {
     length: 100000,
   }).map((_, i) => CarService.generateCar(i + 1))
 }
-function loadCarsLazy(event) {
+function loadCarsLazy(event: any) {
   !lazyLoading.value && (lazyLoading.value = true)
   if (loadLazyTimeout.value) {
     clearTimeout(loadLazyTimeout.value)
@@ -252,7 +252,7 @@ function loadCarsLazy(event) {
     Array.prototype.splice.apply(_virtualCars, [
       ...[first, last - first],
       ...loadedCars,
-    ])
+    ] as [number, number, ...any[]])
     virtualCars.value = _virtualCars
     lazyLoading.value = false
   }, Math.random() * 1000 + 250)

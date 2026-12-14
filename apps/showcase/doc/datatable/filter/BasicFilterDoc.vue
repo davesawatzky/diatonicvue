@@ -3,7 +3,7 @@ import { FilterMatchMode } from '@primevue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const filters = ref({
   'global': {
     value: null,
@@ -472,7 +472,7 @@ function loadDemoData() {
     loading.value = false
   })
 }
-function getCustomers(data) {
+function getCustomers(data: any) {
   return [
     ...(data || []),
   ].map((d) => {
@@ -480,7 +480,7 @@ function getCustomers(data) {
     return d
   })
 }
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -491,7 +491,7 @@ function getSeverity(status) {
     case 'negotiation':
       return 'warn'
     case 'renewal':
-      return null
+      return undefined
   }
 }
 </script>

@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CarService } from '@/service/CarService'
 
-const cars = ref(null)
+const cars = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="cars" scrollable scrollHeight="400px" :virtualScrollerOptions="{ itemSize: 44 }" tableStyle="min-width: 50rem">

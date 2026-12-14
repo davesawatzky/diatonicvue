@@ -1106,6 +1106,75 @@ side-effect restore.
         parity 0=0. primevue suite 3F/434P of 437 = baseline.
       - Behavior: fully type-level; no runtime delta (null init
         kept; `!` erases at compile time).
+    - Batch 8 (showcase doc/datatable cluster): 49 files / 221
+      errors scoped from run16; 218 resolved (run17 = 611), 3
+      TS7031 backlog items excluded (below). Dominant root
+      cause: `ref(null)`/`ref({})` inits inferred as
+      `Ref<null>`/`Ref<{}>`, cascading into TS2322 prop
+      bindings, TS18047/TS2339 `.value` reads, TS7006 callback
+      params and TS2488 for-of over guard-narrowed `never`.
+      - Uniform ref-init typing (anchored `^const` sed; the
+        doc-string code copies never match — they carry
+        semicolons/indentation — and were verified untouched
+        via git diff): products/customers/cars/columns/sales/
+        filters/selectedProducts/selectedCustomers/cm/dt/
+        expandedRowGroups/lazyParams/product/expandedRows →
+        `ref<any>(...)` (batch-7 chart precedent; DataTable's
+        value/selection/expandedRows props accept null, `any`
+        keeps zero runtime change). loadLazyTimeout →
+        `ref<ReturnType<typeof setTimeout> | null>(null)`
+        (batch-5 timer precedent).
+      - TS7006 annotations: component-event handlers
+        `(event: any)`; helper params (`status: string`,
+        `product: any`, `data: any`, `value: number`,
+        `value: Date`, `prod: any`, `val: any`, `id: any`,
+        `name: any`, `col: any`, `frozen/index`); script-side
+        lambda params on any-typed refs (`.filter/.sort/
+        .reduce` callbacks — probe-confirmed TS7006 still
+        fires on any-typed callees). exportCSV gains an
+        optional `_event?: Event` (the `$event` call sites
+        already passed one; the body never used it; `_`-prefix
+        satisfies the unused-imports args rule).
+      - getSeverity/getStatusLabel family: annotated params +
+        `return null` → `return undefined` at 11 helper sites
+        (Tag bindings; the error unions contain 'danger', not
+        Message's 'error'). Runtime-adjacent: TagStyle uses
+        strict equality and `cn` skips falsy entries, so
+        null ≡ undefined (both verified in source).
+      - Template edits (JS-safe only): CellEditDoc/RowEditDoc
+        body-slot `data[field]` → `data[String(field)]`
+        (slot-scope field is `string | ((item: any) => string)
+        | undefined`; property access stringifies keys
+        identically for every runtime shape). PaginationHead-
+        lessDoc `page === pageCount - 1` → `page ===
+        (pageCount ?? 0) - 1` (undefined pageCount compared
+        against NaN before, -1 now — both always false).
+      - LazyVirtualScrollDoc splice.apply args cast `as
+        [number, number, ...any[]]` (script-side, zero runtime
+        delta). LazyLoadDoc `loadLazyData(event?: any)` (body
+        already used `event?.first`; the reset path calls it
+        with no args).
+      - Five substring matches leaked into doc-string samples
+        via replaceAll edits (the edit tool matches substrings,
+        ignoring line anchors); all five reverted line-anchored
+        and the final diff verified (151 changed lines, all
+        script/template).
+      - Excluded backlog (stays): CellEditDoc(289)/RowEditDoc
+        (314) TS7031 'state' and FrozenRowsDoc(259) TS7031
+        'props' — PT-object callback destructures, left for the
+        TS7031 sweep.
+      - Gates: run17 611 vs run16 829 (−218 = exactly the
+        fixed set); family remainder = exactly the 3 excluded
+        TS7031 lines; non-family byte-identical including
+        line/col (608 lines). eslint: 49 files 0E/19W with
+        per-file parity vs HEAD (tabs/template-shadow/unused-
+        ref classes pre-existing: LazyLoadDoc 5, ReorderDoc 4,
+        RowExpansionDoc 2, ProductsDoc 8). primevue suite
+        3F/434P of 437 = baseline.
+      - Behavior: type-level everywhere except the flagged
+        runtime-adjacent items (getSeverity undefined returns,
+        String(field), pageCount ?? 0) — each verified
+        behaviorally identical above.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1365,3 +1434,31 @@ side-effect restore.
     time; the `ref<any>(null)` chart-data/options inits keep
     the null first-render value Chart already handled.
     Runtime-neutral; flagged for the `!` sites.
+- Phase 2 T2.4 batch 8 (showcase doc/datatable cluster — no
+  published-type changes; app-internal items flagged):
+  - getSeverity/getStatusLabel helpers: `return null` →
+    `return undefined` (11 Tag-binding sites). Tag's severity
+    style classes use strict equality and `cn` skips falsy
+    entries, so null and undefined render identically
+    (verified in TagStyle.js + @primeuix/utils).
+    Runtime-adjacent; flagged.
+  - CellEditDoc/RowEditDoc body slots: `data[field]` →
+    `data[String(field)]`. The Column body-slot scope types
+    field as `string | ((item: any) => string) | undefined`;
+    property access stringifies the key either way, so the
+    read is identical for every runtime shape. JS-safe
+    template edit; flagged.
+  - PaginationHeadlessDoc: `page === pageCount - 1` →
+    `page === (pageCount ?? 0) - 1`. With undefined pageCount
+    the old expression compared page against NaN (always
+    false); the new one compares against -1 (also always
+    false, page ≥ 0). Behaviorally identical; flagged
+    (template edit).
+  - LazyVirtualScrollDoc: splice.apply args tuple cast
+    `as [number, number, ...any[]]` — script-side assertion,
+    erases at compile time; zero runtime delta. Flagged for
+    the cast.
+  - Deferred backlog (unchanged): formfield/ResolverDoc.vue:24
+    TS2345 (batch-4 entry) plus this batch's 3 TS7031 PT-
+    callback destructures (CellEditDoc/RowEditDoc 'state',
+    FrozenRowsDoc 'props') stay in the showcase backlog.

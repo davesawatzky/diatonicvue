@@ -3,9 +3,9 @@ import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const selectedCustomer = ref(null)
-const filters = ref(null)
+const filters = ref<any>(null)
 const representatives = ref([
   {
     name: 'Amy Elsner',
@@ -431,7 +431,7 @@ function initFilters() {
     },
   }
 }
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -442,7 +442,7 @@ function getSeverity(status) {
     case 'negotiation':
       return 'warn'
     case 'renewal':
-      return null
+      return undefined
   }
 }
 

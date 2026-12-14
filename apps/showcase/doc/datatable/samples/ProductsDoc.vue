@@ -6,13 +6,13 @@ import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref(null)
+const products = ref<any>(null)
 const productDialog = ref(false)
 const deleteProductDialog = ref(false)
 const deleteProductsDialog = ref(false)
-const product = ref({})
-const selectedProducts = ref(null)
-const filters = ref({})
+const product = ref<any>({})
+const selectedProducts = ref<any>(null)
+const filters = ref<any>({})
 const submitted = ref(false)
 const statuses = ref([
   {
@@ -690,12 +690,12 @@ const getStatusLabel = (status) => {
 },
 ...`,
 })
-const dt = ref(null)
+const dt = ref<any>(null)
 
 function loadDemoData() {
   ProductService.getProducts().then(data => products.value = data)
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   if (value) {
     return value.toLocaleString('en-US', {
       style: 'currency',
@@ -742,18 +742,18 @@ function saveProduct() {
     product.value = {}
   }
 }
-function editProduct(prod) {
+function editProduct(prod: any) {
   product.value = {
     ...prod,
   }
   productDialog.value = true
 }
-function confirmDeleteProduct(prod) {
+function confirmDeleteProduct(prod: any) {
   product.value = prod
   deleteProductDialog.value = true
 }
 function deleteProduct() {
-  products.value = products.value.filter(val => val.id !== product.value.id)
+  products.value = products.value.filter((val: any) => val.id !== product.value.id)
   deleteProductDialog.value = false
   product.value = {}
   toast.add({
@@ -763,7 +763,7 @@ function deleteProduct() {
     life: 3000,
   })
 }
-function findIndexById(id) {
+function findIndexById(id: any) {
   let index = -1
   for (let i = 0; i < products.value.length; i++) {
     if (products.value[i].id === id) {
@@ -781,14 +781,14 @@ function createId() {
   }
   return id
 }
-function exportCSV() {
+function exportCSV(_event?: Event) {
   dt.value.exportCSV()
 }
 function confirmDeleteSelected() {
   deleteProductsDialog.value = true
 }
 function deleteSelectedProducts() {
-  products.value = products.value.filter(val => !selectedProducts.value.includes(val))
+  products.value = products.value.filter((val: any) => !selectedProducts.value.includes(val))
   deleteProductsDialog.value = false
   selectedProducts.value = null
   toast.add({
@@ -806,7 +806,7 @@ function initFilters() {
     },
   }
 }
-function getStatusLabel(status) {
+function getStatusLabel(status: string) {
   switch (status) {
     case 'INSTOCK':
       return 'success'
@@ -815,7 +815,7 @@ function getStatusLabel(status) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
 

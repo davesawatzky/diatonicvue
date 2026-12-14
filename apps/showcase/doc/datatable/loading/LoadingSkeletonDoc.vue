@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">

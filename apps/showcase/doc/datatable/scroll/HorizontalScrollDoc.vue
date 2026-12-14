@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="customers" scrollable scrollHeight="400px">
@@ -130,7 +130,7 @@ function loadDemoData() {
     customers.value = data
   })
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',

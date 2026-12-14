@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref(null)
+const customers = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="customers" rowGroupMode="subheader" groupRowsBy="representative.name" sortMode="single"
@@ -220,7 +220,7 @@ const getSeverity = (status) => {
 function loadDemoData() {
   CustomerService.getCustomersMedium().then(data => customers.value = data)
 }
-function calculateCustomerTotal(name) {
+function calculateCustomerTotal(name: any) {
   let total = 0
   if (customers.value) {
     for (const customer of customers.value) {
@@ -231,7 +231,7 @@ function calculateCustomerTotal(name) {
   }
   return total
 }
-function getSeverity(status) {
+function getSeverity(status: string) {
   switch (status) {
     case 'unqualified':
       return 'danger'
@@ -242,7 +242,7 @@ function getSeverity(status) {
     case 'negotiation':
       return 'warn'
     case 'renewal':
-      return null
+      return undefined
   }
 }
 </script>

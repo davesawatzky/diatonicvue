@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const sales = ref(null)
+const sales = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="sales" tableStyle="min-width: 50rem">
@@ -326,7 +326,7 @@ function loadDemoData() {
     },
   ]
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',

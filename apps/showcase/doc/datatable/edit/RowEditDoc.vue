@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref(null)
+const products = ref<any>(null)
 const editingRows = ref([])
 const statuses = ref([
   {
@@ -267,14 +267,14 @@ const formatCurrency = (value) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onRowEditSave(event) {
+function onRowEditSave(event: any) {
   const {
     newData,
     index,
   } = event
   products.value[index] = newData
 }
-function getStatusLabel(status) {
+function getStatusLabel(status: string) {
   switch (status) {
     case 'INSTOCK':
       return 'success'
@@ -283,10 +283,10 @@ function getStatusLabel(status) {
     case 'OUTOFSTOCK':
       return 'danger'
     default:
-      return null
+      return undefined
   }
 }
-function formatCurrency(value) {
+function formatCurrency(value: number) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -342,7 +342,7 @@ function formatCurrency(value) {
         </Column>
         <Column field="price" header="Price" style="width: 20%">
           <template #body="{ data, field }">
-            {{ formatCurrency(data[field]) }}
+            {{ formatCurrency(data[String(field)]) }}
           </template>
           <template #editor="{ data, field }">
             <InputNumber v-model="data[field]" mode="currency" currency="USD" locale="en-US" fluid />

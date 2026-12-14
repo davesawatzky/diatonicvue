@@ -5,7 +5,7 @@ import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref(null)
+const products = ref<any>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -112,7 +112,7 @@ const selectRow = (data) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function selectRow(data) {
+function selectRow(data: any) {
   toast.add({
     severity: 'info',
     summary: data.name,
