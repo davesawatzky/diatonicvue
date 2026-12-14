@@ -9,7 +9,7 @@ import { computed, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
 
-const presets = {
+const presets: Record<string, any> = {
   Aura,
   Material,
   Lara,
@@ -206,7 +206,7 @@ const primaryColors = computed(() => {
     'pink',
     'rose',
   ]
-  const palettes = [
+  const palettes: { name: string, palette: any }[] = [
     {
       name: 'noir',
       palette: {},
@@ -222,7 +222,7 @@ const primaryColors = computed(() => {
 })
 
 function getPresetExt() {
-  const color = primaryColors.value.find(c => c.name === selectedPrimaryColor.value)
+  const color: any = primaryColors.value.find(c => c.name === selectedPrimaryColor.value)
   if (color.name === 'noir') {
     document.documentElement.style.setProperty('--logo-color', 'var(--text-secondary-color)')
     return {
@@ -388,7 +388,7 @@ function getPresetExt() {
     }
   }
 }
-function updateColors(type, color) {
+function updateColors(type: any, color: any) {
   if (type === 'primary') {
     appState.primary = color.name
   }
@@ -397,7 +397,7 @@ function updateColors(type, color) {
   }
   applyTheme(type, color)
 }
-function applyTheme(type, color) {
+function applyTheme(type: any, color: any) {
   if (type === 'primary') {
     updatePreset(getPresetExt())
   }
@@ -406,10 +406,10 @@ function applyTheme(type, color) {
   }
   EventBus.emit('theme-palette-change')
 }
-function onRippleChange(value) {
+function onRippleChange(value: any) {
   $primevue.config.ripple = value
 }
-function onPresetChange(value) {
+function onPresetChange(value: any) {
   appState.preset = value
   const preset = presets[value]
   const surfacePalette = surfaces.value.find(s => s.name === selectedSurfaceColor.value)?.palette
@@ -417,14 +417,14 @@ function onPresetChange(value) {
     useDefaultOptions: true,
   })
 }
-function onRTLChange(value) {
+function onRTLChange(value: any) {
   if (!document.startViewTransition) {
     toggleRTL(value)
     return
   }
   document.startViewTransition(() => toggleRTL(value))
 }
-function toggleRTL(value) {
+function toggleRTL(value: any) {
   const htmlElement = document.documentElement
   if (value) {
     htmlElement.setAttribute('dir', 'rtl')

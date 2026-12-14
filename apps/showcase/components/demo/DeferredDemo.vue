@@ -10,15 +10,15 @@ const props = defineProps({
 
 const emit = defineEmits(['load'])
 
-const instance = getCurrentInstance()
+const instance = getCurrentInstance() as any
 
 const visible = ref(false)
 
-let observer = null
-let timeout = null
+let observer: any = null
+let timeout: any = null
 
 onMounted(() => {
-  observer = new IntersectionObserver(([entry]) => {
+  observer = new IntersectionObserver(([entry]: any) => {
     clearTimeout(timeout)
     if (entry.isIntersecting) {
       timeout = setTimeout(() => {

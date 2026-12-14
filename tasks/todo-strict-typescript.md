@@ -1280,6 +1280,49 @@ side-effect restore.
       - Behavior: type-level everywhere except the getSeverity
         undefined return (verified rendering-identical) — the
         d.ts change erases at compile time.
+    - Batch 11 (showcase layout + demo cluster): 4 files / 49
+      errors scoped from run19; all resolved (run20 = 362).
+      - DeferredDemo: `observer`/`timeout` evolving-any lets →
+        explicit `any` (batch-10 redrawListener precedent);
+        `getCurrentInstance()` → `as any` (8× TS18047: both
+        instance and .proxy are nullable in the type; the
+        setup context makes them runtime-safe); `([entry]:
+        any)` callback param. Annotation-only.
+      - AppConfigurator: `presets` → `Record<string, any>`
+        (3× TS7053: string/any-indexed preset lookup + the
+        `.primitive` read); `palettes` → `{ name: string;
+        palette: any }[]` (template `palette['500']` indexed
+        the `{}`-inferred noir entry); `const color: any` for
+        the find() result (4× TS18048 at the .name/.palette
+        reads — same shape as batch-10's `let data: any`);
+        6 handler-param annotations (updateColors/applyTheme/
+        onRippleChange/onPresetChange/onRTLChange/toggleRTL).
+      - AppMenuItem: menuitem/item/it `: any`; route-name
+        reads wrapped in String() — `name` is `string |
+        symbol` (TS2339 replaceAll) and the second template
+        literal raised TS2731 (symbol→string conversion).
+        String() is identity for strings and yields
+        "undefined" for undefined (what the template literal
+        already interpolated); a symbol route name currently
+        throws at runtime and would render "Symbol(x)" — no
+        symbol-named routes exist, so every real input is
+        unchanged. Runtime-adjacent; flagged.
+      - AppTopBar: scrollListener/container explicit-any lets;
+        event/el handler params (containerRef joins the
+        `el: any` convention); template `versions[0].name` →
+        `versions[0]?.name` (noUncheckedIndexedAccess; the
+        versions ref is a hardcoded 2-entry array, so the
+        chain never changes rendering); `:key="version.version"`
+        → `:key="version.name"` — genuine bug: the version
+        items only carry name/url, so both keys were undefined
+        (Vue duplicate-key warning). Behavior-affecting;
+        flagged.
+      - Gates: run20 362 vs run19 411 (−49 = exactly the
+        family; remainder 0; non-family byte-identical — 362
+        lines). eslint 0E/0W on all 4 files with per-file HEAD
+        parity. primevue suite 3F/434P of 437 = baseline.
+      - Behavior: type-level except the two flagged AppMenuItem/
+        AppTopBar items above.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1596,3 +1639,19 @@ side-effect restore.
     falsy entries, so null and undefined render identically
     (verified in TagStyle.js + @primeuix/utils).
     Runtime-adjacent; flagged.
+- Phase 2 T2.4 batch 11 (layout + demo cluster — no
+  published-type changes; two app-internal items flagged):
+  - AppMenuItem isActiveRootmenuItem: route-name reads wrapped
+    in String() (TS2339 replaceAll on `string | symbol` +
+    TS2731 symbol→string template conversion). Identity for
+    strings; undefined interpolates "undefined" exactly as the
+    template literal did before; a symbol name currently
+    throws at runtime and would render "Symbol(x)". No
+    symbol-named routes exist in the app, so all real inputs
+    are unchanged. Runtime-adjacent; flagged.
+  - AppTopBar versions panel: `:key="version.version"` →
+    `:key="version.name"`. The version items only carry
+    name/url, so the old key was undefined for both entries
+    (Vue duplicate-key warning at runtime). The new key is
+    the obvious intent and unique. Behavior-affecting
+    (key values change); flagged.

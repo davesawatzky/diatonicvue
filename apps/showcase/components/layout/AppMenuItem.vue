@@ -14,8 +14,8 @@ defineProps({
 
 const router = useRouter()
 
-function isActiveRootmenuItem(menuitem) {
-  return menuitem.children && !menuitem.children.some(item => item.to === `/${router.currentRoute.value?.name?.replaceAll('-', '/')}` || (item.children && item.children.some(it => it.to === `/${router.currentRoute.value.name}`)))
+function isActiveRootmenuItem(menuitem: any) {
+  return menuitem.children && !menuitem.children.some((item: any) => item.to === `/${String(router.currentRoute.value?.name).replaceAll('-', '/')}` || (item.children && item.children.some((it: any) => it.to === `/${String(router.currentRoute.value.name)}`)))
 }
 </script>
 

@@ -25,10 +25,10 @@ const versions = ref([
   },
 ])
 
-let scrollListener = null
-let container = null
+let scrollListener: any = null
+let container: any = null
 
-function onMenuButtonClick(event) {
+function onMenuButtonClick(event: any) {
   emit('menubutton-click', event)
 }
 function toggleDarkMode() {
@@ -54,7 +54,7 @@ function unbindScrollListener() {
     scrollListener = null
   }
 }
-function containerRef(el) {
+function containerRef(el: any) {
   container = el
 }
 function toggleDesigner() {
@@ -181,13 +181,13 @@ onBeforeUnmount(() => {
             style="max-width: 8rem"
             class="topbar-item version-item"
           >
-            <span class="version-text">{{ versions[0].name }}</span>
+            <span class="version-text">{{ versions[0]?.name }}</span>
             <span class="version-icon pi pi-angle-down" />
           </button>
 
           <div class="versions-panel hidden">
             <ul>
-              <li v-for="version in versions" :key="version.version" role="none">
+              <li v-for="version in versions" :key="version.name" role="none">
                 <a :href="version.url">
                   <span>PrimeVue {{ version.name }}</span>
                 </a>
