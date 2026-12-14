@@ -880,6 +880,96 @@ side-effect restore.
       - Behavior: the DynamicFormMessage matcher line is the only
         runtime-affecting change (restores the intended demo
         output); everything else is type-level. Flagged.
+    - Batch 5 (showcase `components/doc` infra cluster): 8 files /
+      130 errors scoped from run11; all 130 resolved (run13 =
+      1083). Two passes: run12 = 1096 left 13 family errors
+      (DocApiTable ×10 volar `Object.entries` inference,
+      DocApiSection ×2, DocSectionText ×1), all fixed in pass 2.
+      - DocApiSection (47): JSON import renamed `APIDocsJSON` +
+        `const APIDocs = APIDocsJSON as Record<string, any>` —
+        the 285-module literal type gave TS7053 ×8 on string
+        indexing; the cast keeps every literal-index site
+        unchanged. `doc` prop → `PropType<string[]>`; builder
+        sites `children`/`data: [] as any[]`; setServicesData
+        accumulator `data: any[]` (evolving-array closure-
+        push); all helper params annotated (forEach/find
+        callbacks included — `any` params get no contextual
+        type); `options[0]!` ×2; `docs` widened to
+        `ref<any[] | undefined>([])` — createDocs' invalid-
+        directive guard returns early, so its return type is
+        `any[] | undefined`; the guard stays untouched (only
+        script consumer is the :308 assignment; templates pass
+        it to array-form props); services description
+        `Object.values(services as Record<string, any>)[0]`
+        (TS2571 unknown).
+      - DocApiTable (41): `data` prop → `PropType<any[]>`
+        (~20 unknown/never cascades); router `name` is
+        `string | symbol | undefined` → `as string` ×2 in
+        script (DesignEditor.vue:19 precedent) + template
+        `String($router.currentRoute.value.name)` (JS-safe —
+        no `as` in template expressions); `setLinkPath(value:
+        string, type?: string)` (TS2554 ×2);
+        `props.id!.split('.')[1]!` (id always passed;
+        noUncheckedIndexedAccess); preemptive `parts[0]!` /
+        `parts[1]!` in findRelatedProps (new TS18048 once
+        `value: string` landed); `value: string` on the five
+        type helpers; template `Object.entries(prop)` →
+        script-side `entries()` helper typed to return
+        `[string, any][]` — volar's destructuring inference
+        over `Object.entries` yielded `never`/`unknown` (the
+        10 pass-2 errors; probe-verified).
+      - DocSectionNav (23): typed refs `activeId`
+        `<string | null>`, `scrollEndTimer`
+        `<ReturnType<typeof setTimeout> | null>`, `nav`
+        `<HTMLElement | null>` (+ `!` at the timer/nav/link/
+        parentElement sites); `isVisible(el as HTMLElement)`,
+        `getHeight(topbar as HTMLElement)`, getOffset TS2362 →
+        `(top as number)` (runtime returns a number for a
+        truthy element); `scrollToLabelById(id: string,
+        behavior: ScrollBehavior = 'smooth')`; `ad` typed from
+        the `ads` element union via a forward reference
+        (declared before `ads` — probe-verified);
+        `ads.value[...]!`; template needs NO `ads` annotation
+        (volar preserves the v-if narrowing incl. nested
+        component slots — probe-verified). Behavior-adjacent
+        (flagged): removeEventListener TS2769 fixed by
+        dropping `{ passive: true }` — EventListenerOptions
+        honors only `capture`, so the removal matched
+        identically; addEventListener keeps it.
+      - DocPTViewer (11): `hoveredElements` typed
+        `ref<Element[]>` (addClass/removeClass take Element),
+        `container` typed `ref<HTMLElement | null>`; `!` at
+        the two `find` argument sites (find takes a non-null
+        Element); helper params annotated;
+        `Object.keys(defaultOptions.locale.aria!)` — `aria`
+        is optional in PrimeVueLocaleOptions (core
+        config/PrimeVue.d.ts:154) while `locale` is required
+        (:10); `!` erases to nothing.
+      - DocSectionText (4): `onClick(event: Event)` +
+        `(event.currentTarget as HTMLElement).parentElement!`;
+        `$attrs.badge`/`$attrs.id` (unknown) → script-side
+        `badge`/`anchorId` computeds used in the template (no
+        `!`/`as` in template expressions).
+      - DocCopyMarkdown (2): `(error as Error).message` at the
+        two catch sites that read `.message`.
+      - DocComponent (1): `|| null` → `|| undefined` so
+        getComponentName() matches DocCopyMarkdown's optional
+        `componentName` prop (both falsy — flagged). Array-form
+        defineProps keeps `apiDocs` `any`, so no PropType
+        change was needed for DocApiSection's `doc` prop.
+      - DocSectionCode (1): `toggleCodeMode(content: string)`.
+      - Gates: run13 1083 vs run11 1213 (−130 = exactly the
+        fixed set); family regex matches only the 8 intended
+        files; family ALL CLEAR; non-family byte-identical
+        including line/col (the prop-type changes ripple only
+        through family-internal call sites). eslint: 8 files
+        0E, per-file warning parity with HEAD (DocCopyMarkdown
+        5=5 pre-existing no-alert/unused; rest 0=0). primevue
+        suite 3F/434P of 437 = baseline (no primevue files
+        touched).
+      - Behavior: type-level everywhere except the two flagged
+        runtime-adjacent items (removeEventListener options,
+        null→undefined); both proven neutral above.
 
 ### Checkpoint: Phase 2
 - [ ] every package gate green; public-API flag list reviewed with user
@@ -1083,3 +1173,16 @@ side-effect restore.
     (field-level yup resolver vs @primeuix/forms' AnyObjectSchema-
     only type) — third-party type, unpatchable in-repo; stays in
     the showcase backlog.
+- Phase 2 T2.4 batch 5 (showcase `components/doc` cluster — no
+  published-type changes; app-internal items flagged):
+  - DocSectionNav.vue removeEventListener: dropped the
+    `{ passive: true }` third argument (TS2769 —
+    EventListenerOptions has no `passive` member). The DOM spec
+    keys removal matching on (type, callback, capture) only, so
+    the listener was matched and removed identically; the
+    addEventListener side keeps `{ passive: true }`.
+    Runtime-neutral; flagged (DOM-adjacent).
+  - DocComponent.vue getComponentName(): tail `|| null` →
+    `|| undefined`. Both falsy; the consumer prop (DocCopyMarkdown
+    `componentName`) is optional `string | undefined`, so
+    prop/rendered behavior is identical. Flagged.

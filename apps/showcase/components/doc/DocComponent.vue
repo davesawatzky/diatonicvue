@@ -22,7 +22,7 @@ function getComponentName() {
   // Extract component name from route
   const path = route.path
   const segments = path.split('/').filter(Boolean)
-  return segments[segments.length - 1] || null
+  return segments[segments.length - 1] || undefined
 }
 
 onMounted(() => {

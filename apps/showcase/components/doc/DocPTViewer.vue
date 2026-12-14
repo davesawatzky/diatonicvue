@@ -5,10 +5,10 @@ import { ref } from 'vue'
 
 const props = defineProps(['docs'])
 
-const hoveredElements = ref([])
-const container = ref(null)
+const hoveredElements = ref<Element[]>([])
+const container = ref<HTMLElement | null>(null)
 
-function findComponentName(label, doc) {
+function findComponentName(label: string, doc: any) {
   let text = ''
   if (props.docs.length > 1) {
     text += `| ${doc.key}`
@@ -35,7 +35,7 @@ function findComponentName(label, doc) {
     const whiteList = [
       ...reservedNames,
       ...Object.keys(defaultOptions.locale),
-      ...Object.keys(defaultOptions.locale.aria),
+      ...Object.keys(defaultOptions.locale.aria!),
     ]
     let elemName = label.replace('pc', '')
     if (elemName.includes('FilterContainer'))
@@ -58,7 +58,7 @@ function findComponentName(label, doc) {
   }
   return text
 }
-function enterSection(item, componentName) {
+function enterSection(item: any, componentName: string) {
   let selector
   let cmpName = componentName
   if (componentName === 'ConfirmDialog')
@@ -75,9 +75,9 @@ function enterSection(item, componentName) {
     selector = `[data-pc-name="inputtext"][data-pc-section="root"]`
   else
     selector = `[data-pc-section="${item.label.toLowerCase()}"]`
-  hoveredElements.value = find(container.value, selector)
+  hoveredElements.value = find(container.value!, selector)
   if (hoveredElements.value.length === 0)
-    hoveredElements.value = find(document.querySelector('body'), selector) // TODO:
+    hoveredElements.value = find(document.querySelector('body')!, selector) // TODO:
 
   hoveredElements.value?.forEach((el) => {
     addClass(el, '!ring !ring-blue-500 !z-10')
@@ -89,8 +89,8 @@ function leaveSection() {
   })
   hoveredElements.value = []
 }
-function handleData(doc) {
-  return doc.filter(item => item.label !== 'hooks' && item.label !== 'transition' && !item.label.includes('hidden'))
+function handleData(doc: any) {
+  return doc.filter((item: any) => item.label !== 'hooks' && item.label !== 'transition' && !item.label.includes('hidden'))
 }
 </script>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { computed, onMounted, ref } from 'vue'
-import APIDocs from '@/doc/common/apidoc/index.json'
+import APIDocsJSON from '@/doc/common/apidoc/index.json'
 import DocApiTable from './DocApiTable.vue'
 
 const props = defineProps({
@@ -9,12 +10,14 @@ const props = defineProps({
     default: '',
   },
   doc: {
-    type: Array,
+    type: Array as PropType<string[]>,
     default: () => [],
   },
 })
 
-const docs = ref([])
+const APIDocs = APIDocsJSON as Record<string, any>
+
+const docs = ref<any[] | undefined>([])
 
 const description = computed(() => {
   return props.doc && props.doc.length > 0
@@ -31,7 +34,7 @@ function createDocs() {
       id: `api.${moduleName}`,
       label: docName,
       description: APIDocs[moduleName]?.description.replace(regex, '') || null,
-      children: [],
+      children: [] as any[],
       docName,
     }
     const values = APIDocs[moduleName]?.interfaces?.values
@@ -123,10 +126,10 @@ function createDocs() {
     }
     if (options) {
       newDoc.children.push({
-        id: `api.options.${options[0].key}`,
+        id: `api.options.${options[0]!.key}`,
         label: 'Options',
         component: DocApiTable,
-        data: setPropsData(options[0].values.props),
+        data: setPropsData(options[0]!.values.props),
       })
     }
     if (services) {
@@ -135,14 +138,14 @@ function createDocs() {
         label: 'Services',
         component: DocApiTable,
         data: setServicesData(moduleName, services),
-        description: Object.values(services)[0].description || null,
+        description: Object.values(services as Record<string, any>)[0].description || null,
       })
     }
     newDocs.push(newDoc)
   }
   return newDocs
 }
-function setEmitData(emits) {
+function setEmitData(emits: any) {
   const data = []
   for (const emit of emits) {
     data.push({
@@ -158,7 +161,7 @@ function setEmitData(emits) {
   }
   return data
 }
-function setPropsData(props) {
+function setPropsData(props: any) {
   const data = []
   for (const prop of props) {
     data.push({
@@ -171,7 +174,7 @@ function setPropsData(props) {
   }
   return data
 }
-function setEventsData(moduleName, events) {
+function setEventsData(moduleName: string, events: any) {
   const data = []
   for (const event of events) {
     const eventData = {
@@ -180,12 +183,12 @@ function setEventsData(moduleName, events) {
       component: DocApiTable,
       description: event.values.description,
       relatedProp: event.values.relatedProp,
-      data: [],
+      data: [] as any[],
     }
     if (event.values.relatedProp) {
       eventData.relatedProp = event.values.relatedProp
     }
-    event.values.props.forEach((prop) => {
+    event.values.props.forEach((prop: any) => {
       eventData.data.push({
         name: prop.name,
         type: prop.type,
@@ -196,7 +199,7 @@ function setEventsData(moduleName, events) {
   }
   return data
 }
-function setInterfacesData(moduleName, interfaces) {
+function setInterfacesData(moduleName: string, interfaces: any) {
   const data = []
   for (const interfaceData of interfaces) {
     const interfaceDatas = {
@@ -204,12 +207,12 @@ function setInterfacesData(moduleName, interfaces) {
       label: interfaceData.key,
       component: DocApiTable,
       description: interfaceData.values.description,
-      data: [],
+      data: [] as any[],
     }
 
     // Ignore *Methods Interface
     if (!interfaceData.key.includes('Methods')) {
-      interfaceData.values.props.forEach((prop) => {
+      interfaceData.values.props.forEach((prop: any) => {
         interfaceDatas.data.push({
           name: prop.name,
           type: prop.type,
@@ -222,7 +225,7 @@ function setInterfacesData(moduleName, interfaces) {
   }
   return data
 }
-function setTypesData(moduleName, types) {
+function setTypesData(moduleName: string, types: any) {
   const data = []
   for (const key of Object.keys(types)) {
     const value = types[key]
@@ -230,7 +233,7 @@ function setTypesData(moduleName, types) {
       id: `api.${moduleName}.types.${key}`,
       label: key,
       component: DocApiTable,
-      data: [],
+      data: [] as any[],
     }
     typeData.data.push({
       values: value.values,
@@ -239,11 +242,11 @@ function setTypesData(moduleName, types) {
   }
   return data
 }
-function setServicesData(moduleName, services) {
-  const data = []
+function setServicesData(moduleName: string, services: any) {
+  const data: any[] = []
   for (const key of Object.keys(services)) {
     const value = services[key]
-    value?.methods.values.forEach((method) => {
+    value?.methods.values.forEach((method: any) => {
       data.push({
         name: method.name,
         parameters: {
@@ -257,7 +260,7 @@ function setServicesData(moduleName, services) {
   }
   return data
 }
-function findEvents(values) {
+function findEvents(values: any) {
   const events = []
   for (const key of Object.keys(values)) {
     if (key.includes('Event')) {
@@ -269,7 +272,7 @@ function findEvents(values) {
   }
   return events
 }
-function findOtherInterfaces(values, docName) {
+function findOtherInterfaces(values: any, docName: string) {
   const interfaces = []
   for (const key of Object.keys(values)) {
     if (!key.includes('Event') && !key.includes('Props') && !key.includes('Emits') && !key.includes('Slots') && key !== docName) {
@@ -281,7 +284,7 @@ function findOtherInterfaces(values, docName) {
   }
   return interfaces
 }
-function findOptions(values, docName) {
+function findOptions(values: any, docName: string) {
   const validOptionsDocNames = ['MenuItem', 'ConfirmationOptions', 'TreeNode']
   if (!validOptionsDocNames.includes(docName))
     return
@@ -296,8 +299,8 @@ function findOptions(values, docName) {
   }
   return options
 }
-function checkDirectiveInterfaces(interfaces) {
-  const findMainInterface = interfaces.find(interfaceData => interfaceData.key.includes('DirectiveBinding'))
+function checkDirectiveInterfaces(interfaces: any) {
+  const findMainInterface = interfaces.find((interfaceData: any) => interfaceData.key.includes('DirectiveBinding'))
   return !findMainInterface || findMainInterface.values.props.length > 0
 }
 

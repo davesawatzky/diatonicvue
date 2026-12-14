@@ -123,7 +123,7 @@ async function copyMarkdown() {
   }
   catch (error) {
     console.error('Failed to copy markdown:', error)
-    alert(`Failed to copy: ${error.message}`)
+    alert(`Failed to copy: ${(error as Error).message}`)
   }
 }
 async function copyMarkdownLink() {
@@ -143,7 +143,7 @@ async function copyMarkdownLink() {
   }
   catch (error) {
     console.error('Failed to copy link:', error)
-    alert(`Failed to copy link: ${error.message}`)
+    alert(`Failed to copy link: ${(error as Error).message}`)
   }
 }
 function openGithub() {

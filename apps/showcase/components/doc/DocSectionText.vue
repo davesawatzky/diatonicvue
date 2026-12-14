@@ -24,9 +24,11 @@ const headerTag = computed(() => {
   }
   return 'h2'
 })
+const badge = computed(() => attrs.badge as { value?: any, severity?: string } | undefined)
+const anchorId = computed(() => attrs.id as string | undefined)
 
-function onClick(event) {
-  const parentElement = event.currentTarget.parentElement
+function onClick(event: Event) {
+  const parentElement = (event.currentTarget as HTMLElement).parentElement!
   const hash = window.location.hash.substring(1)
   hash === attrs.id && event.preventDefault()
   setTimeout(() => {
@@ -40,8 +42,8 @@ function onClick(event) {
 <template>
   <component :is="headerTag" class="doc-section-label">
     {{ $attrs.label }}
-    <Tag v-if="$attrs.badge" :value="$attrs.badge?.value ?? $attrs.badge" class="doc-section-label-badge" :severity="$attrs.badge?.severity || 'info'" />
-    <NuxtLink :id="$attrs.id" :to="`${checkRouteName}/#${$attrs.id}`" target="_self" @click="onClick"> # </NuxtLink>
+    <Tag v-if="badge" :value="badge?.value ?? badge" class="doc-section-label-badge" :severity="badge?.severity || 'info'" />
+    <NuxtLink :id="anchorId" :to="`${checkRouteName}/#${$attrs.id}`" target="_self" @click="onClick"> # </NuxtLink>
   </component>
   <div v-if="$attrs" class="doc-section-description">
     <slot />

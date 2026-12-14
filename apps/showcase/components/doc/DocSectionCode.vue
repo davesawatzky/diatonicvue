@@ -58,7 +58,7 @@ const props = defineProps({
 const codeMode = ref('basic')
 const codeLang = ref(props.code.options ? 'composition' : 'basic')
 
-function toggleCodeMode(content) {
+function toggleCodeMode(content: string) {
   codeMode.value = codeMode.value === 'basic'
     ? content
     : 'basic'

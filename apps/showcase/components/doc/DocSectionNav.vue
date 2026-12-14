@@ -8,11 +8,11 @@ const props = defineProps(['docs'])
 const route = useRoute()
 const router = useRouter()
 
-const activeId = ref(null)
+const activeId = ref<string | null>(null)
 const isScrollBlocked = ref(false)
-const scrollEndTimer = ref(null)
+const scrollEndTimer = ref<ReturnType<typeof setTimeout> | null>(null)
 const topbarHeight = ref(0)
-const ad = ref(null)
+const ad = ref<(typeof ads.value)[number] | null>(null)
 const ads = ref([
   {
     lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/primeblocks-menu-light.jpg',
@@ -50,7 +50,7 @@ const ads = ref([
     href: 'https://volt.primevue.org',
   },
 ])
-const nav = ref(null)
+const nav = ref<HTMLElement | null>(null)
 
 const checkRouteName = computed(() => {
   const path = router.currentRoute.value.path
@@ -68,37 +68,37 @@ function onScroll() {
   if (!isScrollBlocked.value) {
     const labels = [
       ...document.querySelectorAll(':is(h1,h2,h3).doc-section-label'),
-    ].filter(el => isVisible(el))
+    ].filter(el => isVisible(el as HTMLElement))
     const windowScrollTop = getWindowScrollTop()
     labels.forEach((label) => {
       const {
         top,
       } = getOffset(label)
       const threshold = getThreshold(label)
-      if (top - threshold <= windowScrollTop) {
+      if ((top as number) - threshold <= windowScrollTop) {
         const link = findSingle(label, 'a')
-        activeId.value = link.id
+        activeId.value = link!.id
       }
     })
   }
-  clearTimeout(scrollEndTimer.value)
+  clearTimeout(scrollEndTimer.value!)
   scrollEndTimer.value = setTimeout(() => {
     isScrollBlocked.value = false
-    const activeItem = findSingle(nav.value, '.active-navbar-item')
+    const activeItem = findSingle(nav.value!, '.active-navbar-item')
     activeItem && activeItem.scrollIntoView({
       block: 'nearest',
       inline: 'start',
     })
   }, 50)
 }
-function scrollToLabelById(id, behavior = 'smooth') {
+function scrollToLabelById(id: string, behavior: ScrollBehavior = 'smooth') {
   const label = document.getElementById(id)
-  label && label.parentElement.scrollIntoView({
+  label && label.parentElement!.scrollIntoView({
     block: 'start',
     behavior,
   })
 }
-function onButtonClick(doc) {
+function onButtonClick(doc: any) {
   router.push(`${checkRouteName.value}/#${doc.id}`)
   setTimeout(() => {
     activeId.value = doc.id
@@ -106,14 +106,14 @@ function onButtonClick(doc) {
     isScrollBlocked.value = true
   }, 1)
 }
-function getThreshold(label) {
+function getThreshold(label: Element) {
   if (!topbarHeight.value) {
     const topbar = findSingle(document.body, '.layout-topbar')
     topbarHeight.value = topbar
-      ? getHeight(topbar)
+      ? getHeight(topbar as HTMLElement)
       : 0
   }
-  return topbarHeight.value + getHeight(label) * 1.5
+  return topbarHeight.value + getHeight(label as HTMLElement) * 1.5
 }
 function scrollCurrentUrl() {
   const hash = window.location.hash.substring(1)
@@ -132,7 +132,7 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, {
     passive: true,
   })
-  ad.value = ads.value[Math.floor(Math.random() * 5)]
+  ad.value = ads.value[Math.floor(Math.random() * 5)]!
   /* this.ad = {
           lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/store.images/discount/apr26/primestore-spring-2026-sm.jpg',
           darkImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/store.images/discount/apr26/primestore-spring-2026-sm.jpg',
@@ -142,9 +142,7 @@ onMounted(() => {
       }; */
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll, {
-    passive: true,
-  })
+  window.removeEventListener('scroll', onScroll)
 })
 </script>
 

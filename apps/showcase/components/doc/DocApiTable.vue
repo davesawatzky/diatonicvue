@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -10,7 +11,7 @@ const props = defineProps({
     type: String,
   },
   data: {
-    type: Array,
+    type: Array as PropType<any[]>,
     default: () => [],
   },
   description: {
@@ -38,7 +39,11 @@ const componentLevel = computed(() => {
   return props.data[0].data ? 1 : 2
 })
 
-function getType(value) {
+function entries(obj: any): [string, any][] {
+  return Object.entries(obj)
+}
+
+function getType(value: string) {
   if (props.label === 'Slots') {
     return value?.split('|')
   }
@@ -46,15 +51,15 @@ function getType(value) {
     return item.replace(/(\|\|<).*$/gm, '').trim()
   })
 }
-function isLinkType(value) {
+function isLinkType(value: string) {
   if (props.label === 'Slots' || value.includes('SharedPassThroughOption') || value.includes('PassThrough<'))
     return false
   const validValues = ['confirmationoptions', 'toastmessageoptions']
-  return value.toLowerCase().includes(props.id.split('.')[1]) || validValues.includes(value.toLowerCase())
+  return value.toLowerCase().includes(props.id!.split('.')[1]!) || validValues.includes(value.toLowerCase())
 }
-function setLinkPath(value, type) {
-  const currentRoute = router.currentRoute.value.name
-  let componentName = props.id.split('.')[1]
+function setLinkPath(value: string, type?: string) {
+  const currentRoute = router.currentRoute.value.name as string
+  let componentName = props.id!.split('.')[1]!
   const validValues = ['menuitem', 'confirmationoptions']
   const definationType = type || (value.includes('Type')
     ? 'types'
@@ -70,25 +75,25 @@ function setLinkPath(value, type) {
     ? `/${currentRoute}/#api.${definationType}.${value}`
     : `/${currentRoute}/#api.${componentName}.${definationType}.${value}`
 }
-function relatedPropValue(value) {
+function relatedPropValue(value: string) {
   return findRelatedProps(value).secondPart
 }
-function setRelatedPropPath(value) {
+function setRelatedPropPath(value: string) {
   let {
     firstPart,
     secondPart,
   } = findRelatedProps(value)
-  const docName = route.name
+  const docName = route.name as string
   firstPart = firstPart.toLowerCase().replace(docName, '')
   return setLinkPath(secondPart, firstPart)
 }
-function findRelatedProps(value) {
+function findRelatedProps(value: string) {
   let firstPart = ''
   let secondPart = ''
   if (value.includes('.')) {
     const parts = value.split('.')
-    firstPart = parts[0].trim()
-    secondPart = parts[1].trim()
+    firstPart = parts[0]!.trim()
+    secondPart = parts[1]!.trim()
   }
   else if (value.includes('[')) {
     const start = value.indexOf('[\'') + 2
@@ -124,10 +129,10 @@ function findRelatedProps(value) {
       </thead>
       <tbody>
         <tr v-for="prop in data" :key="prop">
-          <td v-for="[k, v] in Object.entries(prop)" :key="k" :style="{ 'max-width': k === 'default' || k === 'returnType' ? '200px' : undefined }">
+          <td v-for="[k, v] in entries(prop)" :key="k" :style="{ 'max-width': k === 'default' || k === 'returnType' ? '200px' : undefined }">
             <template v-if="k !== 'readonly' && k !== 'optional' && k !== 'deprecated'">
               <span v-if="k === 'name'" :id="`${id}.${v}`" class="doc-option-name" :class="{ 'line-through cursor-pointer': !!prop.deprecated }" :title="prop.deprecated">
-                {{ v }}<NuxtLink :to="`/${$router.currentRoute.value.name}/#${id}.${v}`" class="doc-option-link"> <i class="pi pi-link" /> </NuxtLink>
+                {{ v }}<NuxtLink :to="`/${String($router.currentRoute.value.name)}/#${id}.${v}`" class="doc-option-link"> <i class="pi pi-link" /> </NuxtLink>
               </span>
 
               <template v-else-if="k === 'type'">
