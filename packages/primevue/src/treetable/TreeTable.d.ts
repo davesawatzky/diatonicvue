@@ -13,10 +13,9 @@ import type { ColumnPassThroughOptionType } from 'primevue/column'
 import type { PaginatorPassThroughOptionType } from 'primevue/paginator'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TreeNode } from 'primevue/treenode'
-import type { VNode } from 'vue'
+import type { TableHTMLAttributes, VNode } from 'vue'
 
-export declare type TreeTablePassThroughOptionType = TreeTablePassThroughAttributes | ((options: TreeTablePassThroughMethodOptions) => TreeTablePassThroughAttributes | string) | string | null | undefined
-
+export type TreeTablePassThroughOptionType = TreeTablePassThroughAttributes | ((options: TreeTablePassThroughMethodOptions) => TreeTablePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -50,7 +49,6 @@ export interface TreeTablePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -64,7 +62,6 @@ export interface TreeTableSharedPassThroughMethodOptions {
    */
   state: TreeTableState
 }
-
 /**
  * Custom treetable filter metadata.
  */
@@ -78,7 +75,6 @@ export interface TreeTableFilterMetaData {
    */
   matchMode: HintedString<'startsWith' | 'contains' | 'notContains' | 'endsWith' | 'equals' | 'notEquals' | 'in' | 'lt' | 'lte' | 'gt' | 'gte' | 'between' | 'dateIs' | 'dateIsNot' | 'dateBefore' | 'dateAfter'> | undefined
 }
-
 /**
  * Custom operator filter metadata.
  */
@@ -93,7 +89,6 @@ export interface TreeTableOperatorFilterMetaData {
    */
   constraints: TreeTableFilterMetaData[]
 }
-
 /**
  * Custom filter metadata.
  */
@@ -104,7 +99,6 @@ export interface TreeTableFilterMeta {
    */
   [key: string]: string | TreeTableFilterMetaData | TreeTableOperatorFilterMetaData
 }
-
 /**
  * Custom sort event.
  * @see {@link TreeTableEmitsOptions.sort}
@@ -144,7 +138,6 @@ export interface TreeTableSortEvent {
    */
   filterMatchModes: HintedString<'startsWith' | 'contains' | 'notContains' | 'endsWith' | 'equals' | 'notEquals' | 'in' | 'lt' | 'lte' | 'gt' | 'gte' | 'between' | 'dateIs' | 'dateIsNot' | 'dateBefore' | 'dateAfter'> | undefined
 }
-
 /**
  * Custom page event.
  * @see {@link TreeTableEmitsOptions.sort}
@@ -160,7 +153,6 @@ export interface TreeTablePageEvent extends TreeTableSortEvent {
    */
   pageCount: number
 }
-
 /**
  * Custom filter event.
  * @see {@link TreeTableEmitsOptions.sort}
@@ -172,7 +164,6 @@ export interface TreeTableFilterEvent extends TreeTableSortEvent {
    */
   filteredValue: any
 }
-
 /**
  * Custom row context menu event.
  * @see {@link TreeTableEmitsOptions['row-contextmenu']}
@@ -187,7 +178,6 @@ export interface TreeTableRowContextMenuEvent {
    */
   node: TreeNode
 }
-
 /**
  * Custom sort metadata.
  */
@@ -201,7 +191,6 @@ export interface TreeTableSortMeta {
    */
   order: 1 | 0 | -1 | undefined | null
 }
-
 /**
  * Custom expanded keys metadata.
  */
@@ -211,7 +200,6 @@ export interface TreeTableExpandedKeys {
    */
   [key: string]: any
 }
-
 /**
  * Custom selection keys metadata.
  */
@@ -221,7 +209,6 @@ export interface TreeTableSelectionKeys {
    */
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TreeTableProps.pt}
@@ -310,14 +297,12 @@ export interface TreeTablePassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TreeTablePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in TreeTable component.
  */
@@ -376,7 +361,6 @@ export interface TreeTableState {
    */
   d_editing: boolean
 }
-
 /**
  * Defines current options in TreeTable component.
  */
@@ -430,7 +414,6 @@ export interface TreeTableContext {
    */
   partialChecked: boolean
 }
-
 /**
  * Defines valid properties in TreeTable component.
  */
@@ -438,7 +421,7 @@ export interface TreeTableProps {
   /**
    * An array of treenodes.
    */
-  value?: TreeNode[] | undefined
+  value?: TreeNode[] | undefined | null
   /**
    * Name of the field that uniquely identifies the a record in the data.
    * @defaultValue "key"
@@ -448,16 +431,16 @@ export interface TreeTableProps {
    * A map of keys to represent the state of the tree expansion state in controlled mode.
    * @see TreeTableExpandedKeys
    */
-  expandedKeys?: TreeTableExpandedKeys
+  expandedKeys?: TreeTableExpandedKeys | null
   /**
    * A map of keys to control the selection state.
    * @see TreeTableSelectionKeys
    */
-  selectionKeys?: TreeTableSelectionKeys
+  selectionKeys?: TreeTableSelectionKeys | null
   /**
    * Defines the selection mode.
    */
-  selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined
+  selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined | null
   /**
    * Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually.
    * On touch enabled devices, metaKeySelection is turned off automatically.
@@ -472,7 +455,7 @@ export interface TreeTableProps {
   /**
    * Selected row instance with the ContextMenu.
    */
-  contextMenuSelection?: any | any[] | undefined
+  contextMenuSelection?: TreeNode | TreeNode[] | undefined | null
   /**
    * Number of rows to display per page.
    */
@@ -525,7 +508,7 @@ export interface TreeTableProps {
   /**
    * Array of integer values to display inside rows per page dropdown.
    */
-  rowsPerPageOptions?: number[] | undefined
+  rowsPerPageOptions?: number[] | undefined | null
   /**
    * Template of the current page report element. It displays information about the pagination state.
    *
@@ -571,11 +554,11 @@ export interface TreeTableProps {
   /**
    * Property name or a getter function of a row data used for sorting by default.
    */
-  sortField?: string | ((item: any) => string) | undefined | undefined
+  sortField?: string | ((item: any) => string) | undefined | null
   /**
    * Order to sort the data by default.
    */
-  sortOrder?: number | undefined
+  sortOrder?: number | undefined | null
   /**
    * Default sort order of an unsorted column.
    * @defaultValue 1
@@ -599,7 +582,7 @@ export interface TreeTableProps {
    * Filters object with key-value pairs to define the filters.
    * @see TreeTableFilterMeta
    */
-  filters?: TreeTableFilterMeta
+  filters?: TreeTableFilterMeta | null
   /**
    * Mode for filtering.
    * @defaultValue lenient
@@ -637,23 +620,23 @@ export interface TreeTableProps {
   /**
    * Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size.
    */
-  scrollHeight?: HintedString<'flex'> | undefined
+  scrollHeight?: HintedString<'flex'> | undefined | null
   /**
    * Defines the size of the table.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Inline style of the table element.
    */
-  tableStyle?: string | object | undefined
+  tableStyle?: string | object | undefined | null
   /**
    * Style class of the table element.
    */
-  tableClass?: string | object | undefined
+  tableClass?: string | object | undefined | null
   /**
    * Props to pass to the table element.
    */
-  tableProps?: any | undefined
+  tableProps?: TableHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -674,7 +657,6 @@ export interface TreeTableProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in TreeTable component.
  */
@@ -826,7 +808,6 @@ export interface TreeTableSlots {
     class: string
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in TreeTable component.
  */
@@ -917,8 +898,7 @@ export interface TreeTableEmitsOptions {
    */
   'row-contextmenu': (event: TreeTableRowContextMenuEvent) => void
 }
-
-export declare type TreeTableEmits = EmitFn<TreeTableEmitsOptions>
+export type TreeTableEmits = EmitFn<TreeTableEmitsOptions>
 
 /**
  * **PrimeVue - TreeTable**

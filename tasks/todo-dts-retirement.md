@@ -278,6 +278,57 @@ below; counts are re-measured, never quoted from memory.
         apidoc parity (semantic): **45 paths, intended-only** = 14 menu
         nulls + Badge 1 + DataTable 27 + `update:totalRecords` + PanelMenu
         emit payload + TieredMenu URL.
+- [x] Batch 1.4 — tree/treetable cluster: types into source → regenerate →
+      gates → apidoc parity → flag list. Scope: 2 shadows → 2 sibling
+      types modules; SFC type-based-macro conversion **skipped** (1.2/1.3
+      precedent; runtime props + array-form emits unchanged — zero runtime
+      risk). Findings:
+      - **Derivation**: scripted lift (`derive-tree-cluster.mjs`) → Tree.ts
+        720 / TreeTable.ts 922 lines, with asserted-unique fixes: **26
+        `| null` truth-fixes** (Tree ×12: value, expandedKeys,
+        selectionKeys, selectionMode, filterPlaceholder, scrollHeight,
+        draggableNodes, droppableNodes, draggableScope, droppableScope,
+        ariaLabelledby, ariaLabel; TreeTable ×14: value, expandedKeys,
+        selectionKeys, selectionMode, contextMenuSelection,
+        rowsPerPageOptions, sortField, sortOrder, filters, scrollHeight,
+        size, tableStyle, tableClass, tableProps — runtime `default: null`
+        missing from the published types), **2 `any`-tightenings**
+        (TreeTable contextMenuSelection `any | any[] | undefined` →
+        `TreeNode | TreeNode[] | undefined | null` — runtime emits
+        `event.node` (TreeTable.vue onRowRightClick), prop is row-scoped
+        per DataTable precedent; TreeTable tableProps `any | undefined` →
+        `TableHTMLAttributes | undefined | null` — v-bound to `<table>`,
+        DataTable precedent; vue import widened); both tightened props also
+        gain `| null` in the same edit. All other `any` sites kept as
+        extension points per 1.1/1.2/1.3 precedent (PT instance/attrs/
+        parent, FilterMetaData.value, sortField callbacks,
+        FilterEvent.filteredValue — DataTable identical, TreeTableState
+        d_* mirrors — DataTable identical, slot index signatures,
+        DesignToken<any>).
+      - **TreeTable sortField prop**: hand-written artifact duplicated
+        `| undefined` collapsed to the DataTable.ts form
+        (`… | undefined | null`) in the same edit — semantically identical,
+        zero apidoc impact (typedoc already collapsed the duplicate).
+      - **Audit**: emits parity complete for both (mechanical check: Tree
+        13 = 13, TreeTable 17 = 17 array-form names, no missing/extra);
+        TreeTable `update:contextMenuSelection` payload kept as-is
+        (`any[] | any | undefined` — DataTable.ts byte-identical, 1.2 kept
+        it deliberately); Tree's internal `level` prop (runtime default 0)
+        stays excluded from the public type (pre-existing exclusion).
+      - **d.ts diff** (generated vs hand-written): exactly the 26 nulls +
+        the 2 tightenings + cosmetics (`export type`, blank-line density)
+        — no other surface change; wrappers untouched.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide
+        (396 warnings = 370 baseline + 26 verbatim JSDoc carry-overs in the
+        new types modules — Tree.ts 23 + TreeTable.ts 3, all
+        jsdoc/check-param-names on slot-scope signatures, the category the
+        `.d.ts` override documents; 1.2 precedent kept) · unit suite
+        3F/435P of 438 (baseline; same 3 orderlist/picklist) · library
+        build EXIT 0 (dist tree/treetable `index.d.ts` carry the 1.4
+        surface, byte-identical to generated src; `index.mjs` entries
+        intact) · showcase build EXIT 0 · apidoc parity (semantic):
+        **71 paths, intended-only** = 26 new (Tree 12 + TreeTable 14) +
+        cumulative 45 (Badge 1 + DataTable 28 + menu cluster 16).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -312,6 +363,10 @@ below; counts are re-measured, never quoted from memory.
 | Menu cluster (menu/tieredmenu/megamenu/contextmenu/panelmenu) | 14 props gain `\| null`: model ×5, ariaLabel ×4, ariaLabelledby ×4, PanelMenu expandedKeys ×1 | runtime `default: null` on each; published type was lying (Badge/DataTable precedent, plan-approved truth-fix category) | apidoc-verified (14 diff paths); pending checkpoint |
 | PanelMenu | emit `update:expandedKeys` payload `(value: any)` → `(value: PanelMenuExpandedKeys)` | plan decision-4 `any` ratchet — payload type was permissive/lying | apidoc-verified (1 diff path); pending checkpoint |
 | TieredMenu | header doc `[Live Demo]` URL `/menu/` → `/tieredmenu/` | hand-written JSDoc copy-paste bug; docs truth-fix | apidoc-verified (1 diff path `.tieredmenu.description`); pending checkpoint |
+| Tree | 12 props gain `\| null`: value, expandedKeys, selectionKeys, selectionMode, filterPlaceholder, scrollHeight, draggableNodes, droppableNodes, draggableScope, droppableScope, ariaLabelledby, ariaLabel | runtime `default: null` on each; published type was lying (Badge/DataTable/menu-cluster precedent, plan-approved truth-fix category) | apidoc-verified (12 diff paths); pending checkpoint |
+| TreeTable | 12 props gain `\| null`: value, expandedKeys, selectionKeys, selectionMode, rowsPerPageOptions, sortField, sortOrder, filters, scrollHeight, size, tableStyle, tableClass | runtime `default: null` on each; published type was lying (same precedent); sortField's duplicated `\| undefined` collapsed in the same edit (zero apidoc impact) | apidoc-verified (12 diff paths); pending checkpoint |
+| TreeTable | prop `contextMenuSelection` `any \| any[] \| undefined` → `TreeNode \| TreeNode[] \| undefined \| null` | plan decision-4 `any` ratchet — holds row instances (runtime emits `event.node`); DataTable precedent types the prop with row types; runtime `default: null` → `\| null` | apidoc-verified (1 diff path); pending checkpoint |
+| TreeTable | prop `tableProps` `any \| undefined` → `TableHTMLAttributes \| undefined \| null` | plan decision-4 `any` ratchet — v-bound to `<table>`; DataTable precedent; runtime `default: null` → `\| null` | apidoc-verified (1 diff path); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

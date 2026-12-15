@@ -16,8 +16,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TreeNode } from 'primevue/treenode'
 import type { VNode } from 'vue'
 
-export declare type TreePassThroughOptionType<T = any> = TreePassThroughAttributes | ((options: TreePassThroughMethodOptions<T>) => TreePassThroughAttributes | string) | string | null | undefined
-
+export type TreePassThroughOptionType<T = any> = TreePassThroughAttributes | ((options: TreePassThroughMethodOptions<T>) => TreePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +46,6 @@ export interface TreePassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -61,7 +59,6 @@ export interface TreeSharedPassThroughMethodOptions {
    */
   state: TreeState
 }
-
 /**
  * Custom expanded keys metadata.
  */
@@ -71,7 +68,6 @@ export interface TreeExpandedKeys {
    */
   [key: string]: any
 }
-
 /**
  * Custom selection keys metadata.
  */
@@ -81,7 +77,6 @@ export interface TreeSelectionKeys {
    */
   [key: string]: any
 }
-
 /**
  * Custom filter event.
  * @see {@link TreeEmitsOptions.filter}
@@ -100,7 +95,6 @@ export interface TreeFilterEvent {
    */
   filteredNodes: TreeNode[]
 }
-
 /**
  * Custom node drop event.
  * @see {@link TreeEmitsOptions.node-drop}
@@ -134,7 +128,6 @@ export interface TreeNodeDropEvent {
    */
   index: number
 }
-
 /**
  * Custom tree drag enter event.
  * @see {@link TreeEmitsOptions.drag-enter}
@@ -157,7 +150,6 @@ export interface TreeDragEnterEvent {
    */
   dragNodeScope: string
 }
-
 /**
  * Custom tree drag leave event.
  * @see {@link TreeEmitsOptions.drag-leave}
@@ -180,7 +172,6 @@ export interface TreeDragLeaveEvent {
    */
   dragNodeScope: string
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TreeProps.pt}
@@ -271,14 +262,12 @@ export interface TreePassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TreePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Tree component.
  */
@@ -292,7 +281,6 @@ export interface TreeState {
    */
   filterValue: string
 }
-
 /**
  * Defines current options in Tree component.
  */
@@ -331,7 +319,6 @@ export interface TreeContext {
    */
   leaf: boolean
 }
-
 /**
  * Defines valid properties in Tree component.
  */
@@ -339,19 +326,19 @@ export interface TreeProps {
   /**
    * An array of treenodes.
    */
-  value?: TreeNode[] | undefined
+  value?: TreeNode[] | undefined | null
   /**
    * A map of keys to represent the expansion state in controlled mode.
    */
-  expandedKeys?: TreeExpandedKeys
+  expandedKeys?: TreeExpandedKeys | null
   /**
    * A map of keys to control the selection state.
    */
-  selectionKeys?: TreeSelectionKeys
+  selectionKeys?: TreeSelectionKeys | null
   /**
    * Defines the selection mode.
    */
-  selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined
+  selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined | null
   /**
    * Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually.
    * On touch enabled devices, metaKeySelection is turned off automatically.
@@ -390,7 +377,7 @@ export interface TreeProps {
   /**
    * Placeholder text to show when filter input is empty.
    */
-  filterPlaceholder?: string | undefined
+  filterPlaceholder?: string | undefined | null
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
    */
@@ -403,27 +390,27 @@ export interface TreeProps {
   /**
    * Height of the scroll viewport in fixed units or the 'flex' keyword for a dynamic size.
    */
-  scrollHeight?: HintedString<'flex'> | undefined
+  scrollHeight?: HintedString<'flex'> | undefined | null
   /**
    * Whether the nodes are draggable.
    * @defaultValue null
    */
-  draggableNodes?: boolean | undefined
+  draggableNodes?: boolean | undefined | null
   /**
    * Whether the nodes are droppable.
    * @defaultValue null
    */
-  droppableNodes?: boolean | undefined
+  droppableNodes?: boolean | undefined | null
   /**
    * Scope of the draggable nodes to match a droppableScope.
    * @defaultValue null
    */
-  draggableScope?: string | string[] | undefined
+  draggableScope?: string | string[] | undefined | null
   /**
    * Scope of the droppable nodes to match a draggableScope.
    * @defaultValue null
    */
-  droppableScope?: string | string[] | undefined
+  droppableScope?: string | string[] | undefined | null
   /**
    * When enabled, drop can be accepted or rejected based on condition defined at node-drop.
    * @defaultValue false
@@ -432,11 +419,11 @@ export interface TreeProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying menu element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -457,7 +444,6 @@ export interface TreeProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Tree component.
  */
@@ -644,7 +630,6 @@ export interface TreeSlots {
    */
   [key: string]: (node: any) => VNode[]
 }
-
 /**
  * Defines valid emits in Tree component.
  */
@@ -715,8 +700,7 @@ export interface TreeEmitsOptions {
    */
   'drag-leave': (event: TreeDragLeaveEvent) => void
 }
-
-export declare type TreeEmits = EmitFn<TreeEmitsOptions>
+export type TreeEmits = EmitFn<TreeEmitsOptions>
 
 /**
  * **PrimeVue - Tree**
