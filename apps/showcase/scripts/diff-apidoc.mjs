@@ -22,10 +22,11 @@ import process from 'node:process'
 //                  commit does not reproduce them; the dirty tree does).
 //               2. whitespace-ONLY differences at `.default` paths — default object
 //                  literals are re-serialized with varying indentation.
-//               3. `.props` array INDEX SHIFTS — props entries are aligned by name,
-//                  so adding/removing a prop no longer cascades false positional
-//                  diffs onto every later entry (batch 1.6). Additions/removals
-//                  are reported as `.props[<name>]: ADDED/REMOVED`.
+//               3. `.props` / `.methods` array INDEX SHIFTS — props entries and
+//                  emits-interface methods are aligned by name, so adding/removing
+//                  an entry no longer cascades false positional diffs onto every
+//                  later one (first hits: batches 1.6 props, 1.8 methods).
+//                  Additions/removals are reported as `.props[<name>]: ADDED/REMOVED`.
 //               Reports ONLY true membership/structural changes; `.default` content
 //               changes, descriptions, names and structure are compared exactly.
 const args = process.argv.slice(2)
@@ -188,17 +189,20 @@ function walk(x, y, p) {
     return
   }
   if (tx === 'array') {
-    // Semantic mode: align arrays of named objects (typedoc props entries) by
-    // name instead of position. Inserting/removing a prop shifts every later
-    // index and produces a cascade of false positional diffs (first hit:
-    // ToggleButton ariaLabel addition, batch 1.6). Prop declaration order is
-    // not semantically meaningful; names, types, defaults, descriptions and
-    // additions/removals are still compared exactly. Falls back to positional
-    // comparison for anything that is not a named-object array (or has
-    // duplicate names).
+    // Semantic mode: align arrays of named objects (typedoc props entries and
+    // emits-interface methods) by name instead of position. Inserting/removing
+    // an entry shifts every later index and produces a cascade of false
+    // positional diffs (first hits: ToggleButton ariaLabel addition, batch
+    // 1.6 — props; TabMenu update:activeIndex addition, batch 1.8 — methods).
+    // Declaration order is not semantically meaningful; names, types,
+    // defaults, descriptions and additions/removals are still compared
+    // exactly. Parameter arrays stay positional (order is meaningful there).
+    // Falls back to positional comparison for anything that is not a
+    // named-object array (or has duplicate names).
     const isNamedObjArray = arr => arr.every(e => e !== null && typeof e === 'object' && !Array.isArray(e) && typeof e.name === 'string')
     const uniqueNames = arr => new Set(arr.map(e => e.name)).size === arr.length
-    if (semantic && p.endsWith('.props') && isNamedObjArray(x) && isNamedObjArray(y) && uniqueNames(x) && uniqueNames(y)) {
+    const alignedByPath = p.endsWith('.props') || p.endsWith('.methods')
+    if (semantic && alignedByPath && isNamedObjArray(x) && isNamedObjArray(y) && uniqueNames(x) && uniqueNames(y)) {
       const yByName = new Map(y.map(e => [e.name, e]))
       const xNames = new Set()
       for (const e of x) {

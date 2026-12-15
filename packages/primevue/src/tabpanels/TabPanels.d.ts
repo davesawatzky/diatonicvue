@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type TabPanelsPassThroughOptionType = TabPanelsPassThroughAttributes | ((options: TabPanelsPassThroughMethodOptions) => TabPanelsPassThroughAttributes | string) | string | null | undefined
-
+export type TabPanelsPassThroughOptionType = TabPanelsPassThroughAttributes | ((options: TabPanelsPassThroughMethodOptions) => TabPanelsPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface TabPanelsPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TabPanelsProps.pt}
@@ -59,11 +57,9 @@ export interface TabPanelsPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 export interface TabPanelsPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in TabPanels component.
  */
@@ -83,14 +79,12 @@ export interface TabPanelsProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines current options in TabPanels component.
  */
 export interface TabPanelsContext {
   [key: string]: any
 }
-
 /**
  * Defines valid slots in TabPanels slots.
  */
@@ -100,17 +94,16 @@ export interface TabPanelsSlots {
    */
   default: () => VNode[]
 }
-
-export interface TabPanelsEmitsOptions {}
-
-export declare type TabPanelsEmits = EmitFn<TabPanelsEmitsOptions>
+export interface TabPanelsEmitsOptions {
+}
+export type TabPanelsEmits = EmitFn<TabPanelsEmitsOptions>
 
 /**
  * **PrimeVue - TabPanels**
  *
  * _TabPanels is a helper component for Tabs component._
  *
- * [Live Demo](https://www.primevue.org/tabs/)
+ * [Live Demo](https://www.primevue.org/tabview/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

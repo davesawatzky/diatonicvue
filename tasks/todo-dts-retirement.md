@@ -510,6 +510,78 @@ below; counts are re-measured, never quoted from memory.
         13 new (11 nulls + 2 description normalizations) + cumulative 93 ·
         repo-wide lint 0E/442W (411 + 31: the 28 carry-overs + 3 Toast.ts
         Function warnings).
+- [x] Batch 1.8 — tabs family (tabs, tablist, tabpanel, tabpanels, tab,
+      tabmenu, tabview): types into source → regenerate → gates → apidoc
+      parity → flag list. Scope: 7 shadows → 7 sibling types modules; SFC
+      macro conversion skipped (1.2–1.7 precedent). Stepper family (7
+      shadows: stepper, step, stepitem, steplist, steppanel, steppanels,
+      steps — 1,111 lines) is batch 1.9. Findings:
+      - **Inventory re-measurement** (supersedes earlier ≈-figures):
+        remaining after 1.7 = **93 VUE shadows + 18 JS-module d.ts + 2 pure
+        type modules** (ConfirmationOptions, DynamicDialogOptions — no
+        runtime sibling) **+ 123 style d.ts**. The plan's "≈21 JS-module"
+        and the session's "99/104 component shadows" figures are off.
+      - **Derivation**: scripted lift (`derive-tabs.mjs`) with
+        asserted-unique fixes → Tabs.ts 168 / TabList.ts 127 / TabPanel.ts
+        228 / TabPanels.ts 107 / Tab.ts 152 / TabMenu.ts 262 / TabView.ts
+        264 lines. **2 `| null` truth-fixes**: TabView prevButtonProps +
+        nextButtonProps (runtime `default: null`). TabView keeps its
+        leading `@deprecated` header tag (generator support proven 1.5;
+        wrapper reproduces it, byte-identical).
+      - **First emit addition** (new category, flagged): TabMenu runtime
+        `defineEmits(['update:activeIndex', 'tab-change'])` with a real
+        `emit('update:activeIndex', …)` on tab selection — a v-model pair
+        with the published `activeIndex` prop (runtime `type: Number,
+        default: 0`; published `number | undefined`) — but the published
+        EmitsOptions declared only tab-change. Added
+        `'update:activeIndex': (index: number) => void` with TabView's
+        canonical JSDoc, inserted first (TabView order precedent).
+      - **Audit parser blind spot** (verified by hand): TabPanel's
+        shorthand props (`header: null,` etc. — Vue normalizes to
+        `{ type: null }`: any type, no default) are invisible to the
+        audit's `name: {` regex and showed up as false "published props
+        missing from runtime". Published types are consistent (default
+        undefined → `| undefined`); no fixes needed.
+      - **TabPanels wrapper self-inconsistency** (doc-only, flagged):
+        hand-written wrapper URL `tabs/` vs header `tabview/`; the header
+        is the baseline apidoc source (kept — rewriting it would churn the
+        module description), generator aligns wrapper to header.
+        Description texts identical → zero apidoc impact.
+      - **Emit parity**: Tabs 1 = 1, TabList/TabPanels/Tab/TabPanel 0 = 0
+        (empty EmitsOptions, no defineEmits), TabView 3 = 3, TabMenu 2
+        runtime vs 1 d.ts → fixed by the addition above.
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        `DesignToken<any>` + slot-scope `any` (incl. TabMenuContext.item
+        context mirror); TabPanel headerStyle/headerClass/contentStyle/
+        contentClass `any` (AccordionTab precedent); TabMenu label
+        template `(...args: any)`; TabPanel `disabled` published
+        `boolean | undefined` vs runtime any-type shorthand (upstream
+        narrowing, not a truth-fix category). All non-core imports
+        verified used in real type positions (no JSDoc-only imports —
+        Dialog lesson checked).
+      - **Parity harness extension** (noise class 3 widened): `--semantic`
+        now aligns `.methods` arrays (emits-interface members) by name as
+        well as `.props` — the TabMenu index-0 insertion had cascaded 6
+        false positional diffs. Now reported as
+        `.methods[update:activeIndex]: ADDED`; parameter arrays stay
+        positional (order is meaningful). Two cumulative paths relabeled
+        more precisely (DataTable `length 38 -> 39` →
+        `methods[update:totalRecords]: ADDED`, a prior-batch emit
+        truth-fix; PanelMenu → `methods[update:expandedKeys]…`), counts
+        unchanged.
+      - **d.ts diff** (generated vs hand-written): exactly the 2 TabView
+        nulls + the TabMenu emit addition + the TabPanels URL normalization
+        + cosmetics (`export type`, multi-line empty interfaces incl.
+        `TabViewClickEvent extends TabViewChangeEvent`); the other 6
+        wrappers byte-identical.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 12
+        warnings = 12 verbatim JSDoc carry-overs — Tab.ts 5, TabMenu.ts 7;
+        .d.ts files clean) · unit suite 3F/435P of 438 (baseline; same 3
+        orderlist/picklist) · library build EXIT 0 (7 tabs-family dist
+        index.d.ts byte-identical to src) · showcase build EXIT 0 · apidoc
+        parity (semantic): **109 paths, intended-only** = 3 new (TabView 2
+        + TabMenu 1 ADDED) + cumulative 106 · repo-wide lint 0E/454W (442
+        + 12 carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -559,6 +631,9 @@ below; counts are re-measured, never quoted from memory.
 | ConfirmDialog | prop `breakpoints` gains `\| null` | runtime `default: null` (same precedent) | apidoc-verified (1 diff path); pending checkpoint |
 | Toast | 3 props gain `\| null`: group, breakpoints, closeButtonProps | runtime `default: null` on each (same precedent) | apidoc-verified (3 diff paths); pending checkpoint |
 | Drawer, Popover | wrapper JSDoc normalized to module header: descriptions become the header's full text, Live Demo URL loses `www.` | **doc-only** — hand-written wrappers were self-inconsistent with their own headers; generator takes header as single source of truth; new description is a text superset; module-level apidoc description (from header) unchanged | apidoc-verified (2 description paths); pending checkpoint |
+| TabView | 2 props gain `\| null`: prevButtonProps, nextButtonProps | runtime `default: null` on each (Button/overlay precedent, plan-approved truth-fix category) | apidoc-verified (2 diff paths); pending checkpoint |
+| TabMenu | new emit `'update:activeIndex': (index: number) => void` added to published EmitsOptions | **first emit addition** — runtime `defineEmits(['update:activeIndex', 'tab-change'])` + real `emit('update:activeIndex', …)` (v-model pair with published `activeIndex` prop) missing from the published type; TabView canonical signature/JSDoc | apidoc-verified (1 ADDED path); pending checkpoint |
+| TabPanels | wrapper Live Demo URL normalized `tabs/` → `tabview/` (header value) | **doc-only** — hand-written wrapper self-inconsistent with its header; header is the baseline apidoc source (kept); description texts identical → zero apidoc impact | generator-normalized; pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

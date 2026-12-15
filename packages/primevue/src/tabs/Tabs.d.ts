@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type TabsPassThroughOptionType = TabsPassThroughAttributes | ((options: TabsPassThroughMethodOptions) => TabsPassThroughAttributes | string) | string | null | undefined
-
+export type TabsPassThroughOptionType = TabsPassThroughAttributes | ((options: TabsPassThroughMethodOptions) => TabsPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface TabsPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TabsProps.pt}
@@ -59,14 +57,12 @@ export interface TabsPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TabsPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Tabs component.
  */
@@ -80,7 +76,6 @@ export interface TabsState {
    */
   id: string
 }
-
 /**
  * Defines valid properties in Tabs component.
  */
@@ -134,7 +129,6 @@ export interface TabsProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Tabs slots.
  */
@@ -152,7 +146,6 @@ export interface TabsSlots {
    */
   nexticon: () => VNode[]
 }
-
 /**
  * Defines valid emits in Tabs component.
  */
@@ -163,8 +156,7 @@ export interface TabsEmitsOptions {
    */
   'update:value': (value: string | number) => void
 }
-
-export declare type TabsEmits = EmitFn<TabsEmitsOptions>
+export type TabsEmits = EmitFn<TabsEmitsOptions>
 
 /**
  * **PrimeVue - Tabs**

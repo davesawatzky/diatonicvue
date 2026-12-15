@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type TabListPassThroughOptionType = TabListPassThroughAttributes | ((options: TabListPassThroughMethodOptions) => TabListPassThroughAttributes | string) | string | null | undefined
-
+export type TabListPassThroughOptionType = TabListPassThroughAttributes | ((options: TabListPassThroughMethodOptions) => TabListPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface TabListPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TabListProps.pt}
@@ -79,11 +77,9 @@ export interface TabListPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 export interface TabListPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in TabList component.
  */
@@ -103,14 +99,12 @@ export interface TabListProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines current options in TabList component.
  */
 export interface TabListContext {
   [key: string]: any
 }
-
 /**
  * Defines valid slots in TabList slots.
  */
@@ -120,10 +114,9 @@ export interface TabListSlots {
    */
   default: () => VNode[]
 }
-
-export interface TabListEmitsOptions {}
-
-export declare type TabListEmits = EmitFn<TabListEmitsOptions>
+export interface TabListEmitsOptions {
+}
+export type TabListEmits = EmitFn<TabListEmitsOptions>
 
 /**
  * **PrimeVue - TabList**

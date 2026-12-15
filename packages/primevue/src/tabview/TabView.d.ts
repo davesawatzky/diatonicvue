@@ -14,8 +14,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TabPanelPassThroughOptionType } from 'primevue/tabpanel'
 import type { ButtonHTMLAttributes, VNode } from 'vue'
 
-export declare type TabViewPassThroughOptionType = TabViewPassThroughAttributes | ((options: TabViewPassThroughMethodOptions) => TabViewPassThroughAttributes | string) | string | null | undefined
-
+export type TabViewPassThroughOptionType = TabViewPassThroughAttributes | ((options: TabViewPassThroughMethodOptions) => TabViewPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +44,6 @@ export interface TabViewPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom tab change event.
  * @see {@link TabViewEmitsOptions['tab-change']}
@@ -60,14 +58,13 @@ export interface TabViewChangeEvent {
    */
   index: number
 }
-
 /**
  * Custom tab change event.
  * @see {@link TabViewEmitsOptions['tab-click']}
  * @extends TabViewChangeEvent
  */
-export interface TabViewClickEvent extends TabViewChangeEvent {}
-
+export interface TabViewClickEvent extends TabViewChangeEvent {
+}
 /**
  * Custom passthrough(pt) options.
  * @see {@link TabViewProps.pt}
@@ -123,14 +120,12 @@ export interface TabViewPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TabViewPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in TabView component.
  */
@@ -154,7 +149,6 @@ export interface TabViewState {
    */
   isNextButtonDisabled: boolean
 }
-
 /**
  * Defines valid properties in TabView component.
  */
@@ -187,11 +181,11 @@ export interface TabViewProps {
   /**
    * Used to pass all properties of the HTMLButtonElement to the previous button.
    */
-  prevButtonProps?: ButtonHTMLAttributes | undefined
+  prevButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the next button.
    */
-  nextButtonProps?: ButtonHTMLAttributes | undefined
+  nextButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Previous icon of the scrollable tabview.
    */
@@ -220,7 +214,6 @@ export interface TabViewProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in TabView slots.
  */
@@ -238,7 +231,6 @@ export interface TabViewSlots {
    */
   nexticon: () => VNode[]
 }
-
 /**
  * Defines valid emits in TabView component.
  */
@@ -259,8 +251,7 @@ export interface TabViewEmitsOptions {
    */
   'tab-click': (event: TabViewClickEvent) => void
 }
-
-export declare type TabViewEmits = EmitFn<TabViewEmitsOptions>
+export type TabViewEmits = EmitFn<TabViewEmitsOptions>
 
 /**
  * @deprecated since v4. Use Tabs component instead.

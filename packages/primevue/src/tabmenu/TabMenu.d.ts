@@ -13,8 +13,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type TabMenuPassThroughOptionType = TabMenuPassThroughAttributes | ((options: TabMenuPassThroughMethodOptions) => TabMenuPassThroughAttributes | string) | string | null | undefined
-
+export type TabMenuPassThroughOptionType = TabMenuPassThroughAttributes | ((options: TabMenuPassThroughMethodOptions) => TabMenuPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -48,7 +47,6 @@ export interface TabMenuPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TabMenuProps.pt}
@@ -88,14 +86,12 @@ export interface TabMenuPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TabMenuPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in TabMenu component.
  */
@@ -106,7 +102,6 @@ export interface TabMenuState {
    */
   d_activeIndex: number
 }
-
 /**
  * Defines current options in TabMenu component.
  */
@@ -120,7 +115,6 @@ export interface TabMenuContext {
    */
   index: number
 }
-
 /**
  * Custom change event.
  * @see {@link TabMenuEmitsOptions['tab-change']}
@@ -135,7 +129,6 @@ export interface TabMenuChangeEvent {
    */
   index: number
 }
-
 /**
  * Defines valid router binding props in TabMenu component.
  */
@@ -153,7 +146,6 @@ export interface TabMenuRouterBindProps {
    */
   label: object
 }
-
 /**
  * Defines valid properties in TabMenu component.
  */
@@ -195,7 +187,6 @@ export interface TabMenuProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in TabMenu component.
  */
@@ -241,19 +232,22 @@ export interface TabMenuSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in TabMenu component.
  */
 export interface TabMenuEmitsOptions {
+  /**
+   * Emitted when the activeIndex changes.
+   * @param {number} index - Current activeIndex.
+   */
+  'update:activeIndex': (index: number) => void
   /**
    * Callback to invoke when an active tab is changed.
    * @param {TabMenuChangeEvent} event - Custom tab change event.
    */
   'tab-change': (event: TabMenuChangeEvent) => void
 }
-
-export declare type TabMenuEmits = EmitFn<TabMenuEmitsOptions>
+export type TabMenuEmits = EmitFn<TabMenuEmitsOptions>
 
 /**
  * **PrimeVue - TabMenu**
