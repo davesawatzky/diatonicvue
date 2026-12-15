@@ -7,11 +7,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum FormFieldClasses {
+export declare enum FormFieldClasses {
   /**
    * The class of root element
    */
   root = 'p-formfield',
 }
-
-export interface FormFieldStyle extends BaseStyle {}
+export interface FormFieldStyle extends BaseStyle {
+}

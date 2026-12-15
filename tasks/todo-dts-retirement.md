@@ -2693,3 +2693,58 @@ below; counts are re-measured, never quoted from memory.
 - icons typecheck ✓ · primevue typecheck ✓ · root lint 0E/836W ✓
 - icons build ✓ — dist sweep: exactly 2 `index.d.ts` changed (baseicon,
   baseicon/style), 0 runtime `.mjs`; prebuild outputs byte-identical
+
+---
+
+## Batch 2.4 — forms package (2026-12-15)
+
+- **Scope**: retire all forms hand-written d.ts except the prebuild-style
+  barrel question below — Form/FormField (SFC-derivation), 2 styles (plain
+  copy), 4 resolver stubs (joi/superstruct/valibot/yup; zod stays
+  hand-written — tsconfig excludes it, generator program must not include),
+  types.ts, useform index.ts (runtime index.js exists).
+
+### Changes
+
+- `src/form/Form.ts` + `src/formfield/FormField.ts` — SFC derivation: d.ts
+  minus wrapper block, minus `DefineComponent` from the core import,
+  `export declare type` → `export type`. Header JSDoc (`@module form` /
+  `@module formfield` + Live Demo URL) is the single source of truth;
+  generator re-emits and re-appends the wrapper via parseHeaderInfo.
+- `src/form/style/FormStyle.ts` + `src/formfield/style/FormFieldStyle.ts` —
+  verbatim plain copies (style-phase convention; `export declare enum` in
+  generated d.ts is the accepted tsc cosmetic).
+- `src/resolvers/{joi,superstruct,valibot,yup}/index.ts` — one-line
+  `export * from '@primeuix/forms/resolvers/<x>'` stubs; regenerated d.ts
+  byte-identical (not in the diff).
+- `src/types.ts` + `src/index.ts` (barrel) + `src/useform/index.ts` —
+  verbatim copies (declare-strip on types.ts).
+- Generator: `findTypesModules` rewritten as a recursive walk with `dir`
+  as the src-relative path — reaches root-level (`src/*.ts`) and nested
+  (`src/resolvers/<name>/`) modules. Safe for all packages: primevue's
+  tree is exactly component dirs + style subdirs (verified: zero non-style
+  depth-2 dirs).
+- Generator-change regression proof: full primevue regen (`generate-dts.mjs`,
+  no-args) → 256 d.ts, **zero diff**.
+
+### Deliberate keeps / notes
+
+- `src/index.d.ts` barrel: generated (was hand-written line-for-line mirror
+  of index.js) — tsc drops the `//` section comments; accepted cosmetic.
+- forms zero apidoc keys (typedoc indexes no forms entry) — parity gate is
+  0-NEW-keys only, confirmed (133 keys, no forms keys).
+- 479 differing paths unchanged = recorded campaign parity budget; semantic
+  drift check on all 7 regenerated d.ts: zero real drift (only tsc reflow
+  cosmetics: re-wrapped slot scope signature, comma-vs-newline member
+  separators).
+
+### Gates
+
+- forms typecheck ✓ · primevue + core typecheck ✓
+- forms build ✓ — dist sweep: exactly 7 d.ts changed, 0 runtime `.mjs`;
+  postbuild `types.d.ts` copy flow intact (dist/types.d.ts in sync)
+- root lint 0E/845W ✓ (+9 `jsdoc/check-param-names` carry-over warnings on
+  Form.ts slot-scope signature — documented pattern, d.ts rule off but .ts
+  on; fixing would flow into regenerated d.ts → apidoc drift)
+- apidoc: 0 new keys ✓ (forms + primevue)
+- showcase build ✓

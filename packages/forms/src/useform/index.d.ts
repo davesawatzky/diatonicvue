@@ -8,20 +8,22 @@ export interface useFormFieldState {
   error: any
   errors: any[]
 }
-
 export interface useFormFieldOptions {
   initialValue?: any
   props?: Record<string, any> | ((state: useFormFieldState) => Record<string, any>)
   validateOnBlur?: boolean
   validateOnValueUpdate?: boolean
-  resolver?: (options: { values: any, value: any, name: string }) => Promise<Record<string, any>> | Record<string, any> | undefined
+  resolver?: (options: {
+    values: any
+    value: any
+    name: string
+  }) => Promise<Record<string, any>> | Record<string, any> | undefined
   onBlur?: (event: Event) => void
   onInput?: (event: Event | any) => void
   onChange?: (event: Event | any) => void
   onInvalid?: (errors: any[]) => void
   [key: string]: any
 }
-
 export interface useFormFieldProps {
   name: string
   onBlur: (event: Event) => void
@@ -30,7 +32,6 @@ export interface useFormFieldProps {
   onInvalid: (errors: any[]) => void
   [key: string]: any
 }
-
 export interface useFormFieldInstance {
   props: useFormFieldProps
   states: useFormFieldState
@@ -41,7 +42,6 @@ export interface useFormFieldInstance {
     resume: () => void
   }
 }
-
 export interface useFormReturn {
   defineField: (field: string, options?: useFormFieldOptions) => [useFormFieldState, useFormFieldProps]
   setFieldValue: (field: string, value: any) => void
@@ -55,12 +55,10 @@ export interface useFormReturn {
   states: Record<string, useFormFieldState>
   fields: Record<string, useFormFieldInstance>
 }
-
 export interface useFormResolverOptions {
   values: Record<string, any>
   names: string[] | undefined
 }
-
 export interface useFormOptions {
   resolver?: (e: useFormResolverOptions) => Promise<Record<string, any>> | Record<string, any> | undefined
   initialValues?: Record<string, any> | undefined
@@ -69,5 +67,4 @@ export interface useFormOptions {
   validateOnMount?: boolean | string[]
   validateOnSubmit?: boolean | string[]
 }
-
 export declare function useForm(options: useFormOptions): useFormReturn

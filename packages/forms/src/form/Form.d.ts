@@ -13,8 +13,7 @@ import type { VNode } from 'vue'
 import type { PassThroughOptions } from '../types'
 import type { useFormFieldState } from '../useform'
 
-export declare type FormPassThroughOptionType = FormPassThroughAttributes | ((options: FormPassThroughMethodOptions) => FormPassThroughAttributes | string) | string | null | undefined
-
+export type FormPassThroughOptionType = FormPassThroughAttributes | ((options: FormPassThroughMethodOptions) => FormPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -40,7 +39,6 @@ export interface FormPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FormProps.pt}
@@ -56,14 +54,12 @@ export interface FormPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FormPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Resolver options for Form component.
  */
@@ -77,7 +73,6 @@ export interface FormResolverOptions {
    */
   names: string[] | undefined
 }
-
 /**
  * Submit events
  */
@@ -107,7 +102,6 @@ export interface FormSubmitEvent<T extends Record<string, any> = Record<string, 
    */
   reset: () => void
 }
-
 /**
  * Reset events
  */
@@ -117,7 +111,6 @@ export interface FormResetEvent {
    */
   originalEvent: Event
 }
-
 /**
  * The state of a form field.
  */
@@ -161,7 +154,6 @@ export interface FormFieldState {
    */
   errors: any[]
 }
-
 /**
  * Defines valid properties in Form component.
  */
@@ -215,7 +207,6 @@ export interface FormProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Form component.
  */
@@ -224,35 +215,32 @@ export interface FormSlots {
    * Default content slot.
    * @param {object} scope - default slot's params.
    */
-  default: (
-    scope: {
-      /**
-       * Registers a form field for validation and tracking.
-       * @param field - The name of the form field to register.
-       * @param options - Configuration options for the field, such as validation rules.
-       * @returns - Returns an object or value representing the registered field.
-       */
-      register: (field: string, options: any) => any
-      /**
-       * Resets the entire form state, clearing values and validation statuses.
-       */
-      reset: () => void
-      /**
-       * Indicates whether the form is valid, returning `true` if all fields pass validation.
-       */
-      valid: boolean
-    } & {
-      /**
-       * Stores the state of each form field, keyed by field name. Dotted
-       * field names produce nested trees (groupKeys), so values are field
-       * states or nested state objects; any because field names are
-       * runtime strings.
-       */
-      [key: string]: any
-    },
-  ) => VNode[]
+  default: (scope: {
+    /**
+     * Registers a form field for validation and tracking.
+     * @param field - The name of the form field to register.
+     * @param options - Configuration options for the field, such as validation rules.
+     * @returns - Returns an object or value representing the registered field.
+     */
+    register: (field: string, options: any) => any
+    /**
+     * Resets the entire form state, clearing values and validation statuses.
+     */
+    reset: () => void
+    /**
+     * Indicates whether the form is valid, returning `true` if all fields pass validation.
+     */
+    valid: boolean
+  } & {
+    /**
+     * Stores the state of each form field, keyed by field name. Dotted
+     * field names produce nested trees (groupKeys), so values are field
+     * states or nested state objects; any because field names are
+     * runtime strings.
+     */
+    [key: string]: any
+  }) => VNode[]
 }
-
 /**
  * Defines valid emits in Form component.
  */
@@ -268,11 +256,9 @@ export interface FormEmitsOptions {
    */
   reset: (event: FormResetEvent) => void
 }
-
-export declare type FormEmits = EmitFn<FormEmitsOptions>
-
-export interface FormFieldState extends useFormFieldState {}
-
+export type FormEmits = EmitFn<FormEmitsOptions>
+export interface FormFieldState extends useFormFieldState {
+}
 export interface FormInstance {
   /**
    * Set the value of a form field.

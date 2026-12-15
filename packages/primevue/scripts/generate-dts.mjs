@@ -75,40 +75,33 @@ const srcDir = path.join(pkgRoot, 'src')
 // ---------------------------------------------------------------------------
 
 /**
- * Collects the pure-TS types modules: siblings of the component SFCs, plus the
- * style modules under `src/<dir>/style/` (type-only companions of the runtime
- * `.js` — see the styles-phase note in the header docstring). Style modules
- * carry `dir: '<component>/style'` so the CLI filter and the emit/target paths
- * (rootDir-relative) resolve to the style directory.
+ * Collects the pure-TS types modules by walking `src/` recursively: component
+ * siblings (`src/<dir>/<Component>.ts`), style modules (`src/<dir>/style/`),
+ * root-level modules (`src/*.ts` — forms' types.ts/index.ts) and nested
+ * modules (`src/resolvers/<name>/index.ts`). `dir` is the src-relative
+ * directory ('' for root modules) so the CLI filter and the emit/target paths
+ * (rootDir-relative) resolve consistently.
  */
 function findTypesModules() {
   const found = []
-  for (const dir of fs.readdirSync(srcDir)) {
-    const dirPath = path.join(srcDir, dir)
-    if (!fs.statSync(dirPath).isDirectory())
-      continue
-    for (const file of fs.readdirSync(dirPath)) {
-      if (file.endsWith('.ts') && !file.endsWith('.d.ts')) {
+  const walk = (dirRel) => {
+    const dirPath = path.join(srcDir, dirRel)
+    for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        walk(dirRel
+          ? `${dirRel}/${entry.name}`
+          : entry.name)
+      }
+      else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts')) {
         found.push({
-          dir,
-          name: file.replace(/\.ts$/, ''),
-          file: path.join(dirPath, file),
+          dir: dirRel,
+          name: entry.name.replace(/\.ts$/, ''),
+          file: path.join(dirPath, entry.name),
         })
       }
     }
-    const stylePath = path.join(dirPath, 'style')
-    if (fs.existsSync(stylePath) && fs.statSync(stylePath).isDirectory()) {
-      for (const file of fs.readdirSync(stylePath)) {
-        if (file.endsWith('.ts') && !file.endsWith('.d.ts')) {
-          found.push({
-            dir: `${dir}/style`,
-            name: file.replace(/\.ts$/, ''),
-            file: path.join(stylePath, file),
-          })
-        }
-      }
-    }
   }
+  walk('')
   return found.sort((a, b) => a.dir.localeCompare(b.dir))
 }
 

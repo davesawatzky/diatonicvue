@@ -11,8 +11,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { Component, VNode } from 'vue'
 import type { PassThroughOptions } from '../types'
 
-export declare type FormFieldPassThroughOptionType = FormFieldPassThroughAttributes | ((options: FormFieldPassThroughMethodOptions) => FormFieldPassThroughAttributes | string) | string | null | undefined
-
+export type FormFieldPassThroughOptionType = FormFieldPassThroughAttributes | ((options: FormFieldPassThroughMethodOptions) => FormFieldPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -38,7 +37,6 @@ export interface FormFieldPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FormFieldProps.pt}
@@ -54,14 +52,12 @@ export interface FormFieldPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FormFieldPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Resolver options for FormField component.
  */
@@ -75,7 +71,6 @@ export interface FormFieldResolverOptions {
    */
   name: string | undefined
 }
-
 /**
  * Defines valid properties in FormField component.
  */
@@ -139,7 +134,6 @@ export interface FormFieldProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in FormField component.
  */
@@ -193,13 +187,12 @@ export interface FormFieldSlots {
     errors: any[]
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in FormField component.
  */
-export interface FormFieldEmitsOptions {}
-
-export declare type FormFieldEmits = EmitFn<FormFieldEmitsOptions>
+export interface FormFieldEmitsOptions {
+}
+export type FormFieldEmits = EmitFn<FormFieldEmitsOptions>
 
 /**
  * **PrimeVue - FormField**
