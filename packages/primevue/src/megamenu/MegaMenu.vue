@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { findSingle, focus, isTouchDevice } from '@primeuix/utils/dom'
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -7,6 +9,29 @@ import BarsIcon from '@primevue/icons/bars'
 import MegaMenuStyle from 'primevue/megamenu/style'
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import MegaMenuSub from './MegaMenuSub.vue'
+
+// Processed item shape built by createProcessedItems below. Local per file
+// on purpose: generate-dts.mjs walks src/ recursively and emits a .d.ts for
+// every .ts file, so a shared aux module would add a new public surface path
+// (apidoc ADDED risk). NB: `items` is POLYMORPHIC — level-0 items with
+// children are COLUMNS (arrays of arrays); deeper levels are flat arrays.
+interface MegaMenuProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | MegaMenuProcessedItem
+  parentKey: string
+  columnIndex: number
+  items: MegaMenuProcessedItem[] | MegaMenuProcessedItem[][]
+}
+
+// Payload emitted by MegaMenuSub (item-click/item-mouseenter).
+interface MegaMenuItemEvent {
+  originalEvent: Event
+  processedItem: MegaMenuProcessedItem
+  isFocus?: boolean
+}
 
 defineOptions({
   name: 'MegaMenu',
@@ -17,7 +42,7 @@ const props = defineProps({
   ...baseComponentProps,
   // BaseMegaMenu.vue props (verbatim — <script setup> has no props inheritance)
   model: {
-    type: Array,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   orientation: {
@@ -56,7 +81,7 @@ const emit = defineEmits(['focus', 'blur'])
 // horizontal / vertical through the facade (the styleExposed object is filled
 // AFTER the computeds below are defined); MegaMenuSub's own callbacks read
 // the isItem* functions on its own facade.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: MegaMenuStyle, exposed: styleExposed })
 
@@ -66,30 +91,36 @@ provide('$parentInstance', base.hostInstance)
 
 const { $id } = base
 
-// Mirrors the original's `data()` state.
+// Mirrors the original's `data()` state. NB: `focusedItemInfo` is reassigned
+// in THREE shapes (original quirks, preserved verbatim): `show()` adds a
+// `level` key although the data shape uses `key`; `onEscapeKey` omits
+// `parentKey`; the arrow handlers omit both. Everything but `index` is
+// therefore optional.
 const mobileActive = ref(false)
 const focused = ref(false)
-const focusedItemInfo = ref<any>({ index: -1, key: '', parentKey: '' })
-const activeItem = ref<any>(null)
+const focusedItemInfo = ref<{ index: number, level?: number, key?: string, parentKey?: string }>({ index: -1, key: '', parentKey: '' })
+const activeItem = ref<MegaMenuProcessedItem | null>(null)
 const dirty = ref(false)
-const query = ref<any>(null)
+const query = ref<MediaQueryList | null>(null)
 const queryMatches = ref(false)
 // String template ref (the original read `this.$refs.menubutton` in hide()
 // and scrollInView()).
-const menubutton = ref<any>(null)
+const menubutton = ref<HTMLElement | null>(null)
 
 // Non-reactive instance fields from the original's custom options. NB:
 // `target` was never assigned in the original (dead read in the outside-click
 // listener — the guard behaves identically for null and undefined); the
 // search fields mirror the original's declared component-level options.
-let outsideClickListener: any = null
-let resizeListener: any = null
-let matchMediaListener: any = null
-let container: any = null
-let menubar: any = null
-let searchValue: any = null
-let searchTimeout: any = null
-const target: any = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let resizeListener: ((event: Event) => void) | null = null
+let matchMediaListener: (() => void) | null = null
+let container: HTMLElement | null = null
+let menubar: HTMLElement | null | undefined = null
+let searchValue: string | null = null
+let searchTimeout: ReturnType<typeof setTimeout> | null = null
+// Dead read. Assertion-init avoids TS narrowing the const to `never`
+// (TS2339 on the `target.contains` read); reads stay verbatim.
+const target = null as HTMLElement | null
 
 const processedItems = computed(() => {
   return createProcessedItems(props.model || [])
@@ -100,9 +131,9 @@ const visibleItems = computed(() => {
     : null
 
   return processedItem && processedItem.key === focusedItemInfo.value.parentKey
-    ? processedItem.items.reduce((items: any[], col: any[]) => {
-        col.forEach((submenu: any) => {
-          submenu.items.forEach((a: any) => {
+    ? (processedItem.items as MegaMenuProcessedItem[][]).reduce((items: MegaMenuProcessedItem[], col: MegaMenuProcessedItem[]) => {
+        col.forEach((submenu) => {
+          (submenu.items as MegaMenuProcessedItem[]).forEach((a) => {
             items.push(a)
           })
         })
@@ -152,47 +183,47 @@ onBeforeUnmount(() => {
   unbindMatchMediaListener()
 })
 
-function getItemProp(item: any, name: string) {
+function getItemProp(item: MenuItem, name: string) {
   return item
     ? resolve(item[name])
     : undefined
 }
 
-function getItemLabel(item: any) {
+function getItemLabel(item: MenuItem) {
   return getItemProp(item, 'label')
 }
 
-function isItemDisabled(item: any) {
+function isItemDisabled(item: MenuItem) {
   return getItemProp(item, 'disabled')
 }
 
-function isItemVisible(item: any) {
+function isItemVisible(item: MenuItem) {
   return getItemProp(item, 'visible') !== false
 }
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- isItemGroup (kept for API parity)
-function isItemGroup(item: any) {
+function isItemGroup(item: MenuItem) {
   return isNotEmpty(getItemProp(item, 'items'))
 }
 
-function isItemSeparator(item: any) {
+function isItemSeparator(item: MenuItem) {
   return getItemProp(item, 'separator')
 }
 
-function getProccessedItemLabel(processedItem: any) {
+function getProccessedItemLabel(processedItem: MegaMenuProcessedItem) {
   return processedItem
     ? getItemLabel(processedItem.item)
     : undefined
 }
 
-function isProccessedItemGroup(processedItem: any) {
+function isProccessedItemGroup(processedItem: MegaMenuProcessedItem) {
   return processedItem && isNotEmpty(processedItem.items)
 }
 
-function toggle(event: any) {
+function toggle(event: Event) {
   if (mobileActive.value) {
     mobileActive.value = false
-    ZIndex.clear(menubar)
+    ZIndex.clear(menubar!)
     hide()
   }
   else {
@@ -200,7 +231,7 @@ function toggle(event: any) {
     // `$primevue` channel: the facade bridges the test-env mocks
     // (globalProperties in prod, VTU global.mocks via the instance.proxy
     // fallback in tests) — same as the original's `this.$primevue`.
-    ZIndex.set('menu', menubar, base.hostInstance.$primevue.config.zIndex.menu)
+    ZIndex.set('menu', menubar!, base.hostInstance.$primevue.config.zIndex.menu)
     setTimeout(() => {
       show()
     }, 1)
@@ -219,38 +250,38 @@ function show() {
     parentKey: '',
   }
 
-  focus(menubar)
+  focus(menubar!)
 }
 
-function hide(event?: any, isFocus?: boolean) {
+function hide(event?: Event, isFocus?: boolean) {
   if (mobileActive.value) {
     mobileActive.value = false
     setTimeout(() => {
-      focus(menubutton.value, { preventScroll: true })
+      focus(menubutton.value!, { preventScroll: true })
     }, 1)
   }
 
   activeItem.value = null
   focusedItemInfo.value = { index: -1, key: '', parentKey: '' }
 
-  isFocus && focus(menubar)
+  isFocus && focus(menubar!)
   dirty.value = false
 }
 
-function onFocus(event: any) {
+function onFocus(event: Event) {
   focused.value = true
 
   if (focusedItemInfo.value.index === -1) {
     const index = findFirstFocusedItemIndex()
     const processedItem = findVisibleItem(index)
 
-    focusedItemInfo.value = { index, key: processedItem.key, parentKey: processedItem.parentKey }
+    focusedItemInfo.value = { index, key: processedItem!.key, parentKey: processedItem!.parentKey }
   }
 
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: Event) {
   focused.value = false
   focusedItemInfo.value = { index: -1, key: '', parentKey: '' }
   searchValue = ''
@@ -258,7 +289,7 @@ function onBlur(event: any) {
   emit('blur', event)
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (props.disabled) {
     event.preventDefault()
 
@@ -326,7 +357,7 @@ function onKeyDown(event: any) {
   }
 }
 
-function onItemChange(event: any) {
+function onItemChange(event: MegaMenuItemEvent) {
   const { processedItem, isFocus } = event
 
   if (isEmpty(processedItem)) {
@@ -340,10 +371,10 @@ function onItemChange(event: any) {
   focusedItemInfo.value = { index, key, parentKey }
 
   grouped && (dirty.value = true)
-  isFocus && focus(menubar)
+  isFocus && focus(menubar!)
 }
 
-function onItemClick(event: any) {
+function onItemClick(event: MegaMenuItemEvent) {
   const { originalEvent, processedItem } = event
   const grouped = isProccessedItemGroup(processedItem)
   const root = isEmpty(processedItem.parent)
@@ -358,7 +389,7 @@ function onItemClick(event: any) {
     dirty.value = !root
 
     if (!mobileActive.value) {
-      focus(menubar, { preventScroll: true })
+      focus(menubar!, { preventScroll: true })
     }
   }
   else {
@@ -371,32 +402,32 @@ function onItemClick(event: any) {
   }
 }
 
-function onItemMouseEnter(event: any) {
+function onItemMouseEnter(event: MegaMenuItemEvent) {
   if (!mobileActive.value && dirty.value) {
     onItemChange(event)
   }
 }
 
-function menuButtonClick(event: any) {
+function menuButtonClick(event: Event) {
   toggle(event)
 }
 
-function menuButtonKeydown(event: any) {
+function menuButtonKeydown(event: KeyboardEvent) {
   (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') && menuButtonClick(event)
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   if (horizontal.value) {
-    if (isNotEmpty(activeItem.value) && activeItem.value.key === focusedItemInfo.value.key) {
-      focusedItemInfo.value = { index: -1, key: '', parentKey: activeItem.value.key }
+    if (isNotEmpty(activeItem.value) && activeItem.value!.key === focusedItemInfo.value.key) {
+      focusedItemInfo.value = { index: -1, key: '', parentKey: activeItem.value!.key }
     }
     else {
       const processedItem = findVisibleItem(focusedItemInfo.value.index)
-      const grouped = isProccessedItemGroup(processedItem)
+      const grouped = isProccessedItemGroup(processedItem!)
 
       if (grouped) {
-        onItemChange({ originalEvent: event, processedItem })
-        focusedItemInfo.value = { index: -1, key: processedItem.key, parentKey: processedItem.parentKey }
+        onItemChange({ originalEvent: event, processedItem: processedItem! })
+        focusedItemInfo.value = { index: -1, key: processedItem!.key, parentKey: processedItem!.parentKey }
         searchValue = ''
       }
     }
@@ -410,15 +441,15 @@ function onArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any) {
+function onArrowUpKey(event: KeyboardEvent) {
   if (event.altKey && horizontal.value) {
     if (focusedItemInfo.value.index !== -1) {
       const processedItem = findVisibleItem(focusedItemInfo.value.index)
-      const grouped = isProccessedItemGroup(processedItem)
+      const grouped = isProccessedItemGroup(processedItem!)
 
       if (!grouped && isNotEmpty(activeItem.value)) {
         if (focusedItemInfo.value.index === 0) {
-          focusedItemInfo.value = { index: activeItem.value.index, key: activeItem.value.key, parentKey: activeItem.value.parentKey }
+          focusedItemInfo.value = { index: activeItem.value!.index, key: activeItem.value!.key, parentKey: activeItem.value!.parentKey }
           activeItem.value = null
         }
         else {
@@ -439,9 +470,9 @@ function onArrowUpKey(event: any) {
   }
 }
 
-function onArrowLeftKey(event: any) {
+function onArrowLeftKey(event: KeyboardEvent) {
   const processedItem = findVisibleItem(focusedItemInfo.value.index)
-  const grouped = isProccessedItemGroup(processedItem)
+  const grouped = isProccessedItemGroup(processedItem!)
 
   if (grouped) {
     if (horizontal.value) {
@@ -454,14 +485,14 @@ function onArrowLeftKey(event: any) {
   }
   else {
     if (vertical.value && isNotEmpty(activeItem.value)) {
-      if (processedItem.columnIndex === 0) {
-        focusedItemInfo.value = { index: activeItem.value.index, key: activeItem.value.key, parentKey: activeItem.value.parentKey }
+      if (processedItem!.columnIndex === 0) {
+        focusedItemInfo.value = { index: activeItem.value!.index, key: activeItem.value!.key, parentKey: activeItem.value!.parentKey }
         activeItem.value = null
       }
     }
 
-    const columnIndex = processedItem.columnIndex - 1
-    const itemIndex = visibleItems.value.findIndex((item: any) => item.columnIndex === columnIndex)
+    const columnIndex = processedItem!.columnIndex - 1
+    const itemIndex = visibleItems.value.findIndex(item => item.columnIndex === columnIndex)
 
     itemIndex !== -1 && changeFocusedItemInfo(event, itemIndex)
   }
@@ -469,24 +500,24 @@ function onArrowLeftKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowRightKey(event: any) {
+function onArrowRightKey(event: KeyboardEvent) {
   const processedItem = findVisibleItem(focusedItemInfo.value.index)
-  const grouped = isProccessedItemGroup(processedItem)
+  const grouped = isProccessedItemGroup(processedItem!)
 
   if (grouped) {
     if (vertical.value) {
-      if (isNotEmpty(activeItem.value) && activeItem.value.key === processedItem.key) {
-        focusedItemInfo.value = { index: -1, key: '', parentKey: activeItem.value.key }
+      if (isNotEmpty(activeItem.value) && activeItem.value!.key === processedItem!.key) {
+        focusedItemInfo.value = { index: -1, key: '', parentKey: activeItem.value!.key }
       }
       else {
         // NB: the original re-declares (shadows) `processedItem` here —
         // preserved verbatim.
         const processedItem = findVisibleItem(focusedItemInfo.value.index)
-        const grouped = isProccessedItemGroup(processedItem)
+        const grouped = isProccessedItemGroup(processedItem!)
 
         if (grouped) {
-          onItemChange({ originalEvent: event, processedItem })
-          focusedItemInfo.value = { index: -1, key: processedItem.key, parentKey: processedItem.parentKey }
+          onItemChange({ originalEvent: event, processedItem: processedItem! })
+          focusedItemInfo.value = { index: -1, key: processedItem!.key, parentKey: processedItem!.parentKey }
           searchValue = ''
         }
       }
@@ -499,8 +530,8 @@ function onArrowRightKey(event: any) {
     changeFocusedItemInfo(event, itemIndex)
   }
   else {
-    const columnIndex = processedItem.columnIndex + 1
-    const itemIndex = visibleItems.value.findIndex((item: any) => item.columnIndex === columnIndex)
+    const columnIndex = processedItem!.columnIndex + 1
+    const itemIndex = visibleItems.value.findIndex(item => item.columnIndex === columnIndex)
 
     itemIndex !== -1 && changeFocusedItemInfo(event, itemIndex)
   }
@@ -508,19 +539,19 @@ function onArrowRightKey(event: any) {
   event.preventDefault()
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   changeFocusedItemInfo(event, findFirstItemIndex())
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   changeFocusedItemInfo(event, findLastItemIndex())
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   if (focusedItemInfo.value.index !== -1) {
-    const element = findSingle(menubar, `li[id="${`${focusedItemId.value}`}"]`) as HTMLElement
+    const element = findSingle(menubar!, `li[id="${`${focusedItemId.value}`}"]`) as HTMLElement
     const anchorElement = element && (findSingle(element, 'a[data-pc-section="itemlink"]') as HTMLElement)
 
     anchorElement
@@ -536,26 +567,26 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onSpaceKey(event: any) {
+function onSpaceKey(event: KeyboardEvent) {
   onEnterKey(event)
 }
 
-function onEscapeKey(event: any) {
+function onEscapeKey(event: KeyboardEvent) {
   if (isNotEmpty(activeItem.value)) {
     // NB: the original omits `parentKey` here — preserved verbatim.
-    focusedItemInfo.value = { index: activeItem.value.index, key: activeItem.value.key }
+    focusedItemInfo.value = { index: activeItem.value!.index, key: activeItem.value!.key }
     activeItem.value = null
   }
 
   event.preventDefault()
 }
 
-function onTabKey(event: any) {
+function onTabKey(event: KeyboardEvent) {
   if (focusedItemInfo.value.index !== -1) {
     const processedItem = findVisibleItem(focusedItemInfo.value.index)
-    const grouped = isProccessedItemGroup(processedItem)
+    const grouped = isProccessedItemGroup(processedItem!)
 
-    !grouped && onItemChange({ originalEvent: event, processedItem })
+    !grouped && onItemChange({ originalEvent: event, processedItem: processedItem! })
   }
 
   hide()
@@ -563,9 +594,11 @@ function onTabKey(event: any) {
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
-      const isOutsideContainer = container && !container.contains(event.target)
-      const isOutsideTarget = !(target && (target === event.target || target.contains(event.target)))
+    outsideClickListener = (event: Event) => {
+      // click targets are always nodes at runtime
+      const clicked = event.target as Node | null
+      const isOutsideContainer = container && !container.contains(clicked)
+      const isOutsideTarget = !(target && (target === clicked || target.contains(clicked)))
 
       if (isOutsideContainer && isOutsideTarget) {
         hide()
@@ -585,7 +618,7 @@ function unbindOutsideClickListener() {
 
 function bindResizeListener() {
   if (!resizeListener) {
-    resizeListener = (event: any) => {
+    resizeListener = (event: Event) => {
       if (!isTouchDevice()) {
         hide(event, true)
       }
@@ -624,40 +657,40 @@ function bindMatchMediaListener() {
 
 function unbindMatchMediaListener() {
   if (matchMediaListener) {
-    query.value.removeEventListener('change', matchMediaListener)
+    query.value!.removeEventListener('change', matchMediaListener)
     matchMediaListener = null
   }
 }
 
-function isItemMatched(processedItem: any) {
-  return isValidItem(processedItem) && getProccessedItemLabel(processedItem)?.toLocaleLowerCase().startsWith(searchValue.toLocaleLowerCase())
+function isItemMatched(processedItem: MegaMenuProcessedItem) {
+  return isValidItem(processedItem) && getProccessedItemLabel(processedItem)?.toLocaleLowerCase().startsWith(searchValue!.toLocaleLowerCase())
 }
 
-function isValidItem(processedItem: any) {
+function isValidItem(processedItem: MegaMenuProcessedItem) {
   return !!processedItem && !isItemDisabled(processedItem.item) && !isItemSeparator(processedItem.item) && isItemVisible(processedItem.item)
 }
 
-function isValidSelectedItem(processedItem: any) {
+function isValidSelectedItem(processedItem: MegaMenuProcessedItem) {
   return isValidItem(processedItem) && isSelected(processedItem)
 }
 
-function isSelected(processedItem: any) {
+function isSelected(processedItem: MegaMenuProcessedItem) {
   return isNotEmpty(activeItem.value)
-    ? activeItem.value.key === processedItem.key
+    ? activeItem.value!.key === processedItem.key
     : false
 }
 
 function findFirstItemIndex() {
-  return visibleItems.value.findIndex((processedItem: any) => isValidItem(processedItem))
+  return visibleItems.value.findIndex(processedItem => isValidItem(processedItem))
 }
 
 function findLastItemIndex() {
-  return findLastIndex(visibleItems.value, (processedItem: any) => isValidItem(processedItem))
+  return findLastIndex(visibleItems.value, processedItem => isValidItem(processedItem))
 }
 
 function findNextItemIndex(index: number) {
   const matchedItemIndex = index < visibleItems.value.length - 1
-    ? visibleItems.value.slice(index + 1).findIndex((processedItem: any) => isValidItem(processedItem))
+    ? visibleItems.value.slice(index + 1).findIndex(processedItem => isValidItem(processedItem))
     : -1
 
   return matchedItemIndex > -1
@@ -667,7 +700,7 @@ function findNextItemIndex(index: number) {
 
 function findPrevItemIndex(index: number) {
   const matchedItemIndex = index > 0
-    ? findLastIndex(visibleItems.value.slice(0, index), (processedItem: any) => isValidItem(processedItem))
+    ? findLastIndex(visibleItems.value.slice(0, index), processedItem => isValidItem(processedItem))
     : -1
 
   return matchedItemIndex > -1
@@ -676,7 +709,7 @@ function findPrevItemIndex(index: number) {
 }
 
 function findSelectedItemIndex() {
-  return visibleItems.value.findIndex((processedItem: any) => isValidSelectedItem(processedItem))
+  return visibleItems.value.findIndex(processedItem => isValidSelectedItem(processedItem))
 }
 
 function findFirstFocusedItemIndex() {
@@ -701,20 +734,20 @@ function findVisibleItem(index: number) {
     : null
 }
 
-function searchItems(event: any, char: string) {
+function searchItems(event: KeyboardEvent, char: string) {
   searchValue = (searchValue || '') + char
 
   let itemIndex = -1
   let matched = false
 
   if (focusedItemInfo.value.index !== -1) {
-    itemIndex = visibleItems.value.slice(focusedItemInfo.value.index).findIndex((processedItem: any) => isItemMatched(processedItem))
+    itemIndex = visibleItems.value.slice(focusedItemInfo.value.index).findIndex(processedItem => isItemMatched(processedItem))
     itemIndex = itemIndex === -1
-      ? visibleItems.value.slice(0, focusedItemInfo.value.index).findIndex((processedItem: any) => isItemMatched(processedItem))
+      ? visibleItems.value.slice(0, focusedItemInfo.value.index).findIndex(processedItem => isItemMatched(processedItem))
       : itemIndex + focusedItemInfo.value.index
   }
   else {
-    itemIndex = visibleItems.value.findIndex((processedItem: any) => isItemMatched(processedItem))
+    itemIndex = visibleItems.value.findIndex(processedItem => isItemMatched(processedItem))
   }
 
   if (itemIndex !== -1) {
@@ -741,12 +774,12 @@ function searchItems(event: any, char: string) {
   return matched
 }
 
-function changeFocusedItemInfo(event: any, index: number) {
+function changeFocusedItemInfo(event: KeyboardEvent, index: number) {
   const processedItem = findVisibleItem(index)
 
   focusedItemInfo.value.index = index
   focusedItemInfo.value.key = isNotEmpty(processedItem)
-    ? processedItem.key
+    ? processedItem!.key
     : ''
   scrollInView()
 }
@@ -755,13 +788,13 @@ function scrollInView(index = -1) {
   const id = index !== -1
     ? `${$id.value}_${index}`
     : focusedItemId.value
-  let element
+  let element: Element | null
 
   if (id === null && queryMatches.value) {
     element = menubutton.value
   }
   else {
-    element = findSingle(menubar, `li[id="${id}"]`)
+    element = findSingle(menubar!, `li[id="${id}"]`)
   }
 
   if (element) {
@@ -769,17 +802,17 @@ function scrollInView(index = -1) {
   }
 }
 
-function createProcessedItems(items: any, level = 0, parent: any = {}, parentKey = '', columnIndex?: number) {
-  const processedItems: any[] = []
+function createProcessedItems(items: MenuItem[] | undefined, level = 0, parent: Record<string, never> | MegaMenuProcessedItem = {}, parentKey = '', columnIndex?: number) {
+  const processedItems: MegaMenuProcessedItem[] = []
 
   items
-  && items.forEach((item: any, index: number) => {
+  && items.forEach((item, index) => {
     const key = (parentKey !== ''
       ? `${parentKey}_`
       : '') + (columnIndex !== undefined
       ? `${columnIndex}_`
       : '') + index
-    const newItem: any = {
+    const newItem = {
       item,
       index,
       level,
@@ -791,11 +824,15 @@ function createProcessedItems(items: any, level = 0, parent: any = {}, parentKey
         : parent.columnIndex !== undefined
           ? parent.columnIndex
           : index,
-    }
+    } as MegaMenuProcessedItem
 
+    // NB: level-0 items with children are COLUMNS — the shared MenuItem
+    // interface types `items` as MenuItem[], but at this level the runtime
+    // value is an array of arrays; the assertion bridges the interface lie
+    // (one per column, probe-verified).
     newItem.items
       = level === 0 && item.items && item.items.length > 0
-        ? item.items.map((_items: any, _index: number) => createProcessedItems(_items, level + 1, newItem, key, _index))
+        ? item.items.map((_items, _index) => createProcessedItems(_items as MenuItem[], level + 1, newItem, key, _index))
         : createProcessedItems(item.items, level + 1, newItem, key)
     processedItems.push(newItem)
   })
@@ -803,12 +840,15 @@ function createProcessedItems(items: any, level = 0, parent: any = {}, parentKey
   return processedItems
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 
-function menubarRef(el: any) {
-  menubar = el ? el.$el : undefined
+function menubarRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on <MegaMenuSub> — a component instance at runtime; $el is its
+  // root <ul> (the original's `this.$refs.menubar.$el`).
+  menubar = el ? (el as ComponentPublicInstance).$el : undefined
 }
 </script>
 
@@ -818,7 +858,7 @@ function menubarRef(el: any) {
       <slot name="start" />
     </div>
     <!-- TODO: menubutton deprecated since v4.0. Use button -->
-    <slot :id="$id" :name="$slots.button ? 'button' : 'menubutton'" :class="base.cx('button')" :toggleCallback="(event: any) => menuButtonClick(event)">
+    <slot :id="$id" :name="$slots.button ? 'button' : 'menubutton'" :class="base.cx('button')" :toggleCallback="(event: Event) => menuButtonClick(event)">
       <a
         v-if="model && model.length > 0"
         ref="menubutton"

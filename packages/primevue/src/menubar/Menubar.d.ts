@@ -37,7 +37,7 @@ export interface MenubarPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -173,7 +173,7 @@ export interface MenubarContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Current index of the menuitem.
    */

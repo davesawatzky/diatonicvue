@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
 import type { PropType } from 'vue'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -6,6 +7,20 @@ import AngleDownIcon from '@primevue/icons/angledown'
 import AngleRightIcon from '@primevue/icons/angleright'
 import vRipple from 'primevue/ripple'
 import { computed, mergeProps } from 'vue'
+
+// Processed item shape built by Menubar.vue's createProcessedItems. Local per
+// file on purpose: generate-dts.mjs walks src/ recursively and emits a .d.ts
+// for every .ts file, so a shared aux module would add a new public surface
+// path (apidoc ADDED risk).
+interface MenubarProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | MenubarProcessedItem
+  parentKey: string
+  items: MenubarProcessedItem[]
+}
 
 defineOptions({
   name: 'MenubarSub',
@@ -15,7 +30,7 @@ const props = defineProps({
   ...baseComponentProps,
   // The original's own props (verbatim — <script setup> has no props inheritance)
   items: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MenubarProcessedItem[]>,
     default: null,
   },
   root: {
@@ -59,7 +74,7 @@ const emit = defineEmits(['item-mouseenter', 'item-click', 'item-mousemove'])
 // and instance.isItemActive in inlineStyles.submenu; the exposed object is
 // filled after the composable call (the functions below are hoisted
 // declarations).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // hostName: the original declares `hostName: 'Menubar'` on itself — the
 // composable's $getHostInstance walker resolves the Menubar host's $style
@@ -81,35 +96,35 @@ Object.assign(styleExposed, {
 // `calculateAriaSetSize` returns the ARRAY of visible separator items (used
 // by getAriaPosInset's inset math), not a size.
 const calculateAriaSetSize = computed(() => {
-  return props.items.filter((processedItem: any) => isItemVisible(processedItem) && getItemProp(processedItem, 'separator'))
+  return props.items.filter(processedItem => isItemVisible(processedItem) && getItemProp(processedItem, 'separator'))
 })
 const getAriaSetSize = computed(() => {
-  return props.items.filter((processedItem: any) => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
+  return props.items.filter(processedItem => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
 })
 
-function getItemId(processedItem: any) {
+function getItemId(processedItem: MenubarProcessedItem) {
   return `${props.menuId}_${processedItem.key}`
 }
 
-function getItemKey(processedItem: any) {
+function getItemKey(processedItem: MenubarProcessedItem) {
   return getItemId(processedItem)
 }
 
-function getItemProp(processedItem: any, name: string, params?: any) {
+function getItemProp(processedItem: MenubarProcessedItem, name: string, params?: Record<string, unknown>) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name], params)
     : undefined
 }
 
-function getItemLabel(processedItem: any) {
+function getItemLabel(processedItem: MenubarProcessedItem) {
   return getItemProp(processedItem, 'label')
 }
 
-function getItemLabelId(processedItem: any) {
+function getItemLabelId(processedItem: MenubarProcessedItem) {
   return `${props.menuId}_${processedItem.key}_label`
 }
 
-function getPTOptions(processedItem: any, index: number, key: string) {
+function getPTOptions(processedItem: MenubarProcessedItem, index: number, key: string) {
   return base.ptm(key, {
     context: {
       item: processedItem.item,
@@ -122,36 +137,36 @@ function getPTOptions(processedItem: any, index: number, key: string) {
   })
 }
 
-function isItemActive(processedItem: any) {
-  return props.activeItemPath.some((path: any) => path.key === processedItem.key)
+function isItemActive(processedItem: MenubarProcessedItem) {
+  return props.activeItemPath.some((path: MenubarProcessedItem) => path.key === processedItem.key)
 }
 
-function isItemVisible(processedItem: any) {
+function isItemVisible(processedItem: MenubarProcessedItem) {
   return getItemProp(processedItem, 'visible') !== false
 }
 
-function isItemDisabled(processedItem: any) {
+function isItemDisabled(processedItem: MenubarProcessedItem) {
   return getItemProp(processedItem, 'disabled')
 }
 
-function isItemFocused(processedItem: any) {
+function isItemFocused(processedItem: MenubarProcessedItem) {
   return props.focusedItemId === getItemId(processedItem)
 }
 
-function isItemGroup(processedItem: any) {
+function isItemGroup(processedItem: MenubarProcessedItem) {
   return isNotEmpty(processedItem.items)
 }
 
-function onItemClick(event: any, processedItem: any) {
+function onItemClick(event: MouseEvent, processedItem: MenubarProcessedItem) {
   getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item })
   emit('item-click', { originalEvent: event, processedItem, isFocus: true })
 }
 
-function onItemMouseEnter(event: any, processedItem: any) {
+function onItemMouseEnter(event: MouseEvent, processedItem: MenubarProcessedItem) {
   emit('item-mouseenter', { originalEvent: event, processedItem })
 }
 
-function onItemMouseMove(event: any, processedItem: any) {
+function onItemMouseMove(event: MouseEvent, processedItem: MenubarProcessedItem) {
   emit('item-mousemove', { originalEvent: event, processedItem })
 }
 
@@ -159,7 +174,7 @@ function getAriaPosInset(index: number) {
   return index - calculateAriaSetSize.value.slice(0, index).length + 1
 }
 
-function getMenuItemProps(processedItem: any, index: number) {
+function getMenuItemProps(processedItem: MenubarProcessedItem, index: number) {
   return {
     action: mergeProps(
       {

@@ -365,4 +365,71 @@ _(appended per batch — findings, counts, commit hashes)_
       `FocusEvent`/`MouseEvent`) — when the public contract says `Event` but
       the original reads `relatedTarget`, cast `(event as MouseEvent)` at the
       read site.
-- Commit: _(filled below after commit)_
+- Commit: `b60e92882` `types(any-eradication): batch 1.1b — contextmenu +
+      tieredmenu (+ Sub clones)`
+
+### Batch 1.1c — menubar + megamenu (phase 1)
+
+- Targets: `menubar/Menubar.vue` (76 tokens), `menubar/MenubarSub.vue` (24),
+  `megamenu/MegaMenu.vue` (72), `megamenu/MegaMenuSub.vue` (22),
+  `menubar/Menubar.ts` (8), `megamenu/MegaMenu.ts` (8). Total 210 tokens.
+- Settled strategy (recon + probe-verified):
+  1. Processed-item types stay LOCAL per file (1.1b convention).
+     `MenubarProcessedItem` mirrors 1.1b shape; `MegaMenuProcessedItem` adds
+     `columnIndex: number` and polymorphic
+     `items: MegaMenuProcessedItem[] | MegaMenuProcessedItem[][]`
+     (level-0 items with children are COLUMNS of arrays).
+  2. MegaMenu `createProcessedItems(items, level = 0, parent: Record<string,
+     never> | MPI = {}, parentKey = '', columnIndex?: number)`; column
+     recursion casts `_items as MenuItem[]` (the shared `MenuItem.items`
+     interface lies: runtime level-0 children are `MenuItem[][]` — probeC
+     verified one assertion compiles).
+  3. `visibleItems` column-flatten reduce: script-side cast
+     `(processedItem.items as MPI[][]).reduce(...)` (union-of-arrays reduce
+     fails otherwise); nested reads cast `(submenu.items as MPI[])`.
+  4. Template `:key` IS type-checked (probeA): `v-for` casts work in
+     templates (`v-for="col of (pi.items as MI[][])"` compiles), but a
+     `getItemKey(col)` call with `col: MI[]` errors — wrap `getItemKey(col
+     as MI)`.
+  5. Dead `const target: any = null` → `const target = null as HTMLElement |
+     null` (assertion-init; TS 6 narrows `const x: T = null` to `never` and
+     `target.contains` fails — TS2339). Reads stay verbatim.
+  6. `activeItem: ref<MPI | null>(null)`; MegaMenuSub `submenu` prop needs
+     explicit `Object as PropType<MPI | null>` — passing `MPI | null` to a
+     bare `type: Object` prop FAILS (TS2322; bare-Object infers
+     `Record<string, any>` which excludes null). `activeItemPath` binds
+     `MPI[]` (non-null array) — bare Object OK.
+  7. `focusedItemInfo` must accommodate all three reassignment shapes:
+     MegaMenu initial `{ index: -1, key: '', parentKey: '' }`; `show()` adds
+     `level`; `onEscapeKey` reassigns WITHOUT `parentKey` → type
+     `{ index: number, level?: number, key?: string, parentKey?: string }`
+     (1.1c quirk-preservation decision: verbatim code + permissive type).
+  8. Menubar: mirrors TieredMenu.vue 1.1b exactly (finding 22 mapping).
+     `MenubarItemEvent` local payload type; `query: ref<MediaQueryList |
+     null>`; `menubutton: ref<HTMLElement | null>`; `focus(menubutton.value!)`
+     in `hide()`; template `:toggleCallback="(event: any) => …"` → `(event:
+     Event)`.
+  9. Track 2 in both `.ts` files: `attrs: any` → `Record<string, any>`,
+     `<X>Context.item: any` → `MenuItem`. Flag (per generalized 1.1a entry):
+     `instance: any`, `parent: any` (phase-3 PT), `[key: string]: any`
+     PassThroughAttributes, `DesignToken<any>`,
+     `label: string | ((...args: any) => string)` (matches MenuItem.d.ts:33),
+     itemicon slot `class: any`.
+- Commit: TBD (fill in after commit)
+- Probe findings (round 2, vue-tsc verified — refine items 3/4/7 above):
+  10. `isNotEmpty(value: any): boolean` is NOT a type guard → every
+      field read inside an `isNotEmpty(x) && x.field` guard needs `x!`
+      (e.g. `activeItem.value!.key`). `!` preserves the original's
+      crash-or-proceed semantics verbatim.
+  11. Template assertion casts between NON-UNION array types FAIL
+      (TS2352: `MI[] as MI[][]`, `MI[] as MI` — neither overlaps).
+      `processedItem.items as MI[][]` works only because `items` is a
+      UNION (`MI[] | MI[][]` → member is legal). For the column `:key`,
+      `getItemKey(col as MI)` fails (col: MI[]) → use double assertion
+      `getItemKey(col as unknown as MI)` (probeD clean). The original
+      passed the column ARRAY to getItemKey (`col.key` → undefined at
+      runtime) — the double assertion preserves that verbatim.
+  12. vue-tsc types `Array as PropType<X[]>` + `default: null` props as
+      `X[]` (null absorbed) in templates — `v-for of items` and
+      `props.items.filter` compile without null checks (ContextMenuSub
+      precedent holds for MegaMenuSub).
