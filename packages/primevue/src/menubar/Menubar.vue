@@ -10,20 +10,6 @@ import MenubarStyle from 'primevue/menubar/style'
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import MenubarSub from './MenubarSub.vue'
 
-// Processed item shape built by createProcessedItems below. Local per file
-// on purpose: generate-dts.mjs walks src/ recursively and emits a .d.ts for
-// every .ts file, so a shared aux module would add a new public surface path
-// (apidoc ADDED risk).
-interface MenubarProcessedItem {
-  item: MenuItem
-  index: number
-  level: number
-  key: string
-  parent: Record<string, never> | MenubarProcessedItem
-  parentKey: string
-  items: MenubarProcessedItem[]
-}
-
 // Payload emitted by MenubarSub (item-click/item-mouseenter/item-mousemove).
 interface MenubarItemEvent {
   originalEvent: Event
@@ -791,6 +777,29 @@ function menubarRef(el: Element | ComponentPublicInstance | null) {
   // :ref on <MenubarSub> — a component instance at runtime; $el is its
   // root <ul> (the original's `this.$refs.menubar.$el`).
   menubar = el ? (el as ComponentPublicInstance).$el : undefined
+}
+</script>
+
+<script lang="ts">
+// MenubarProcessedItem — the processed-item shape built by
+// createProcessedItems in <script setup> above. Exported from this plain
+// <script> block (module scope — Toast/Editor precedent) so MenubarSub.vue
+// can type-import it; deliberately NOT in Menubar.ts, because the .ts files
+// are the public types surface (generate-dts emits a .d.ts per .ts and
+// typedoc documents every export — apidoc parity gate). MenuItem is NOT
+// re-imported here: both blocks share module scope (a duplicate import across
+// them is TS2300), and import/first flags imports in this block — its
+// --fix "reorder to top" rewrites corrupt the SFC (truncate <script setup>),
+// so the import lives in <script setup> only (probe-verified).
+
+export interface MenubarProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | MenubarProcessedItem
+  parentKey: string
+  items: MenubarProcessedItem[]
 }
 </script>
 

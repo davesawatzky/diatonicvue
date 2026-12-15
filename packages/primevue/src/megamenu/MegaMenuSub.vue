@@ -1,29 +1,12 @@
 <script setup lang="ts">
-import type { MenuItem } from 'primevue/menuitem'
 import type { PropType } from 'vue'
+import type { MegaMenuProcessedItem } from './MegaMenu.vue'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleDownIcon from '@primevue/icons/angledown'
 import AngleRightIcon from '@primevue/icons/angleright'
 import vRipple from 'primevue/ripple'
 import { mergeProps } from 'vue'
-
-// Processed item shape built by MegaMenu.vue's createProcessedItems. Local
-// per file on purpose: generate-dts.mjs walks src/ recursively and emits a
-// .d.ts for every .ts file, so a shared aux module would add a new public
-// surface path (apidoc ADDED risk). NB: `items` is POLYMORPHIC — level-0
-// items with children are COLUMNS (arrays of arrays); deeper levels are
-// flat arrays.
-interface MegaMenuProcessedItem {
-  item: MenuItem
-  index: number
-  level: number
-  key: string
-  parent: Record<string, never> | MegaMenuProcessedItem
-  parentKey: string
-  columnIndex: number
-  items: MegaMenuProcessedItem[] | MegaMenuProcessedItem[][]
-}
 
 defineOptions({
   name: 'MegaMenuSub',

@@ -144,7 +144,7 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.1a menu foundation — `menu/` (Menu.vue, Menuitem.vue, Menu.ts) +
         `menuitem/` (MenuItem.ts shared surface) — 2026-12-15
   - [x] 1.1b contextmenu + tieredmenu (+ their Sub clones) — 2026-12-15
-  - [ ] 1.1c menubar + megamenu (+ their Sub clones)
+  - [x] 1.1c menubar + megamenu (+ their Sub clones) — 2026-12-15
   - [ ] 1.1d panelmenu (+ List/Sub), tabmenu
 - [ ] 1.2 selection family — multiselect, autocomplete, select, listbox,
       cascadeselect, virtualscroller, picklist, orderlist, selectbutton,
@@ -415,7 +415,11 @@ _(appended per batch — findings, counts, commit hashes)_
      PassThroughAttributes, `DesignToken<any>`,
      `label: string | ((...args: any) => string)` (matches MenuItem.d.ts:33),
      itemicon slot `class: any`.
-- Commit: TBD (fill in after commit)
+- Commit: `e53a19dc6` `types(any-eradication): batch 1.1c — menubar + megamenu`
+- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+  same 3 known OrderList/PickList) · apidoc parity 0 ADDED / 0 REMOVED /
+  0 LOST (4 new intended type-string paths) · lint 0E/866W · ratchet
+  4644 → 4446 (−198) · dts:drift + ratchet green post-commit.
 - Probe findings (round 2, vue-tsc verified — refine items 3/4/7 above):
   10. `isNotEmpty(value: any): boolean` is NOT a type guard → every
       field read inside an `isNotEmpty(x) && x.field` guard needs `x!`
@@ -433,3 +437,53 @@ _(appended per batch — findings, counts, commit hashes)_
       `X[]` (null absorbed) in templates — `v-for of items` and
       `props.items.filter` compile without null checks (ContextMenuSub
       precedent holds for MegaMenuSub).
+
+### Batch 1.1c follow-up — ProcessedItem type deduplication (2026-12-15)
+
+User ask: the four `<X>ProcessedItem` interfaces are byte-identical
+duplicates across the parent/Sub `.vue` pairs (megamenu, menubar,
+contextmenu, tieredmenu) — consolidate instead of keeping them local.
+
+- Decision (user-picked): export each interface from the PARENT `.vue`'s
+  regular `<script lang="ts">` block (module scope — Toast/Editor precedent);
+  each Sub type-imports it: `import type { <X>ProcessedItem } from
+  './<X>Parent.vue'` (external types sort before the sibling import —
+  perfectionist). Rejected: export from the component `.ts` (each new export
+  adds apidoc paths under `<ns>.interfaces.values` — 4 interfaces would break
+  the 0-ADDED expectation, and these internal shapes would become documented
+  public API); a shared internal `.ts` module (generate-dts treats every
+  `.ts` under src/ as a public types module — needs a skip convention +
+  unverified typedoc behavior). This SUPERSEDES the 1.1c "stay LOCAL per
+  file" convention (strategy item 1 above).
+- Mechanism (probe-verified with vue-tsc): both script blocks share module
+  scope — a duplicate import across them is TS2300 (probeF); a `<script
+  setup>` import IS visible inside the regular block (probeO); a Sub
+  type-importing the parent's regular-block export, with the runtime cycle
+  (parent runtime-imports the child), compiles clean (probe pair O).
+- HAZARD (cost a full red cycle to root-cause): **NEVER put an import in a
+  regular `<script>` block.** `import/first` (antfu config, ERROR severity)
+  flags it on EVERY lint run ("Import in body of module; reorder to top"),
+  and `eslint --fix`'s reorder — applied through vue-eslint-parser's
+  virtual→real range mapping — rewrites the SFC catastrophically: it moves
+  the [`</script>`, blank, `<script lang="ts">`, leading comment, import]
+  segment up to right after the setup imports, truncating `<script setup>`
+  to imports-only and dumping the ~825-line body into the regular block.
+  Result: the template loses prop typing → 36 × TS2339 ("Property 'model'
+  does not exist on ComponentPublicInstance<{}, …>"). Detection path:
+  typecheck red → md5/structure bisect (single-file --fix repro) → ESLint
+  API `lintText(fix: false)` surfaced the one `import/first` message behind
+  the silent fix (lintText(fix: true) reports 0 messages post-fix-loop, so
+  the dry-run JSON looked clean). Fix: keep the `MenuItem` import in
+  `<script setup>` ONLY — the regular block references it via the shared
+  scope, no import statement, rule never fires. Each parent's comment
+  records this.
+- Ratchet note: the counter is `/\bany\b/g` over comments/strings too — a
+  comment reading "flags any import" added +4 to the primevue count.
+  Wording in counted sources must avoid the literal token.
+- apidoc/dts: N/A by design — `.vue`-only change; typedoc and generate-dts
+  both ignore `.vue` files (zero surface impact). Regenerated `.d.ts` came
+  out byte-identical to HEAD.
+- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline) ·
+  lint 0E/866W · ratchet 4446 unchanged · apidoc skipped (.vue-only) ·
+  dts:drift green post-commit.
+- Commit: TBD (fill in after commit)

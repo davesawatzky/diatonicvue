@@ -1,26 +1,12 @@
 <script setup lang="ts">
-import type { MenuItem } from 'primevue/menuitem'
 import type { ComponentPublicInstance, PropType } from 'vue'
+import type { ContextMenuProcessedItem } from './ContextMenu.vue'
 import { nestedPosition } from '@primeuix/utils/dom'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleRightIcon from '@primevue/icons/angleright'
 import vRipple from 'primevue/ripple'
 import { mergeProps } from 'vue'
-
-// Processed item shape built by ContextMenu.vue's createProcessedItems.
-// Local per file on purpose: generate-dts.mjs walks src/ recursively and
-// emits a .d.ts for every .ts file, so a shared aux module would add a new
-// public surface path (apidoc ADDED risk).
-interface ContextMenuProcessedItem {
-  item: MenuItem
-  index: number
-  level: number
-  key: string
-  parent: Record<string, never> | ContextMenuProcessedItem
-  parentKey: string
-  items: ContextMenuProcessedItem[]
-}
 
 defineOptions({
   name: 'ContextMenuSub',

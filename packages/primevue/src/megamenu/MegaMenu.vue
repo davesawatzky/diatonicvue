@@ -10,22 +10,6 @@ import MegaMenuStyle from 'primevue/megamenu/style'
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import MegaMenuSub from './MegaMenuSub.vue'
 
-// Processed item shape built by createProcessedItems below. Local per file
-// on purpose: generate-dts.mjs walks src/ recursively and emits a .d.ts for
-// every .ts file, so a shared aux module would add a new public surface path
-// (apidoc ADDED risk). NB: `items` is POLYMORPHIC — level-0 items with
-// children are COLUMNS (arrays of arrays); deeper levels are flat arrays.
-interface MegaMenuProcessedItem {
-  item: MenuItem
-  index: number
-  level: number
-  key: string
-  parent: Record<string, never> | MegaMenuProcessedItem
-  parentKey: string
-  columnIndex: number
-  items: MegaMenuProcessedItem[] | MegaMenuProcessedItem[][]
-}
-
 // Payload emitted by MegaMenuSub (item-click/item-mouseenter).
 interface MegaMenuItemEvent {
   originalEvent: Event
@@ -849,6 +833,32 @@ function menubarRef(el: Element | ComponentPublicInstance | null) {
   // :ref on <MegaMenuSub> — a component instance at runtime; $el is its
   // root <ul> (the original's `this.$refs.menubar.$el`).
   menubar = el ? (el as ComponentPublicInstance).$el : undefined
+}
+</script>
+
+<script lang="ts">
+// MegaMenuProcessedItem — the processed-item shape built by
+// createProcessedItems in <script setup> above. Exported from this plain
+// <script> block (module scope — Toast/Editor precedent) so MegaMenuSub.vue
+// can type-import it; deliberately NOT in MegaMenu.ts, because the .ts files
+// are the public types surface (generate-dts emits a .d.ts per .ts and
+// typedoc documents every export — apidoc parity gate). MenuItem is NOT
+// re-imported here: both blocks share module scope (a duplicate import across
+// them is TS2300), and import/first flags imports in this block — its
+// --fix "reorder to top" rewrites corrupt the SFC (truncate <script setup>),
+// so the import lives in <script setup> only (probe-verified).
+// NB: `items` is POLYMORPHIC — level-0 items with children are COLUMNS
+// (arrays of arrays); deeper levels are flat arrays.
+
+export interface MegaMenuProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | MegaMenuProcessedItem
+  parentKey: string
+  columnIndex: number
+  items: MegaMenuProcessedItem[] | MegaMenuProcessedItem[][]
 }
 </script>
 
