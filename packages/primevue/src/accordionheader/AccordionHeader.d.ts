@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { Component, VNode } from 'vue'
 
-export declare type AccordionHeaderPassThroughOptionType = AccordionHeaderPassThroughAttributes | ((options: AccordionHeaderPassThroughMethodOptions) => AccordionHeaderPassThroughAttributes | string) | string | null | undefined
-
+export type AccordionHeaderPassThroughOptionType = AccordionHeaderPassThroughAttributes | ((options: AccordionHeaderPassThroughMethodOptions) => AccordionHeaderPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface AccordionHeaderPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link AccordionHeaderProps.pt}
@@ -63,11 +61,9 @@ export interface AccordionHeaderPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 export interface AccordionHeaderPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in AccordionHeader component.
  */
@@ -97,7 +93,6 @@ export interface AccordionHeaderProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines current options in AccordionHeader component.
  */
@@ -107,7 +102,6 @@ export interface AccordionHeaderContext {
    */
   active: boolean
 }
-
 /**
  * Defines valid slots in AccordionHeader slots.
  */
@@ -135,10 +129,9 @@ export interface AccordionHeaderSlots {
     class: string
   }) => VNode[]
 }
-
-export interface AccordionHeaderEmitsOptions {}
-
-export declare type AccordionHeaderEmits = EmitFn<AccordionHeaderEmitsOptions>
+export interface AccordionHeaderEmitsOptions {
+}
+export type AccordionHeaderEmits = EmitFn<AccordionHeaderEmitsOptions>
 
 /**
  * **PrimeVue - AccordionHeader**

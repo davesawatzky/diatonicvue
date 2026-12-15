@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type AccordionPassThroughOptionType = AccordionPassThroughAttributes | ((options: AccordionPassThroughMethodOptions) => AccordionPassThroughAttributes | string) | string | null | undefined
-
+export type AccordionPassThroughOptionType = AccordionPassThroughAttributes | ((options: AccordionPassThroughMethodOptions) => AccordionPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -58,21 +57,20 @@ export interface AccordionTabOpenEvent {
    */
   index: number
 }
-
 /**
  * Custom tab close event.
  * @see {@link AccordionEmitsOptions.tab-close}
  * @extends {AccordionTabOpenEvent}
  */
-export interface AccordionTabCloseEvent extends AccordionTabOpenEvent {}
-
+export interface AccordionTabCloseEvent extends AccordionTabOpenEvent {
+}
 /**
  * Custom tab open event.
  * @see {@link AccordionEmitsOptions.tab-open}
  * @extends AccordionTabOpenEvent
  */
-export interface AccordionClickEvent extends AccordionTabOpenEvent {}
-
+export interface AccordionClickEvent extends AccordionTabOpenEvent {
+}
 /**
  * Custom passthrough(pt) options.
  * @see {@link AccordionProps.pt}
@@ -88,14 +86,12 @@ export interface AccordionPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface AccordionPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Accordion component.
  */
@@ -109,7 +105,6 @@ export interface AccordionState {
    */
   d_value: string | string[]
 }
-
 /**
  * Defines valid properties in Accordion component.
  */
@@ -173,7 +168,6 @@ export interface AccordionProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Accordion slots.
  */
@@ -191,7 +185,6 @@ export interface AccordionSlots {
    */
   expandicon: () => VNode[]
 }
-
 /**
  * Defines valid emits in Accordion component.
  */
@@ -226,8 +219,7 @@ export interface AccordionEmitsOptions {
    */
   'tab-click': (event: AccordionClickEvent) => void
 }
-
-export declare type AccordionEmits = EmitFn<AccordionEmitsOptions>
+export type AccordionEmits = EmitFn<AccordionEmitsOptions>
 
 /**
  * **PrimeVue - Accordion**

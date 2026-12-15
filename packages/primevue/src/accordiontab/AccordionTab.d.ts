@@ -12,10 +12,8 @@ import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevu
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { AnchorHTMLAttributes, HTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type AccordionTabPassThroughOptionType = AccordionTabPassThroughAttributes | ((options: AccordionTabPassThroughMethodOptions) => AccordionTabPassThroughAttributes | string) | string | null | undefined
-
-export declare type AccordionTabPassThroughTransitionType = TransitionProps | ((options: AccordionTabPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type AccordionTabPassThroughOptionType = AccordionTabPassThroughAttributes | ((options: AccordionTabPassThroughMethodOptions) => AccordionTabPassThroughAttributes | string) | string | null | undefined
+export type AccordionTabPassThroughTransitionType = TransitionProps | ((options: AccordionTabPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +43,6 @@ export interface AccordionTabPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link AccordionTabProps.pt}
@@ -84,14 +81,12 @@ export interface AccordionTabPassThroughOptions {
    */
   transition?: AccordionTabPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface AccordionTabPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in AccordionTab component.
  */
@@ -148,7 +143,6 @@ export interface AccordionTabProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines current options in AccordionTab component.
  */
@@ -174,7 +168,6 @@ export interface AccordionTabContext {
    */
   active: boolean
 }
-
 /**
  * Defines valid slots in AcordionTab slots.
  */
@@ -203,20 +196,19 @@ export interface AccordionTabSlots {
     active: (index: number) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in AcordionTab component.
  */
-export interface AccordionTabEmitsOptions {}
-
-export declare type AccordionTabEmits = EmitFn<AccordionTabEmitsOptions>
+export interface AccordionTabEmitsOptions {
+}
+export type AccordionTabEmits = EmitFn<AccordionTabEmitsOptions>
 
 /**
  * @deprecated since v4. Use the new structure of Accordion instead.
  *
  * **PrimeVue - AccordionTab**
  *
- * _AccordionTab is a helper component for Accordion.._
+ * _AccordionTab is a helper component for Accordion._
  *
  * [Live Demo](https://www.primevue.org/accordion/)
  * --- ---

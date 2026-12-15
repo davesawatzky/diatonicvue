@@ -329,6 +329,53 @@ below; counts are re-measured, never quoted from memory.
         intact) · showcase build EXIT 0 · apidoc parity (semantic):
         **71 paths, intended-only** = 26 new (Tree 12 + TreeTable 14) +
         cumulative 45 (Badge 1 + DataTable 28 + menu cluster 16).
+- [x] Batch 1.5 — accordion cluster (accordion, accordioncontent,
+      accordionheader, accordionpanel, accordiontab): types into source →
+      regenerate → gates → apidoc parity → flag list. Scope: 5 shadows →
+      5 sibling types modules; SFC type-based-macro conversion skipped
+      (1.2/1.3/1.4 precedent). **Pure migration — zero surface fixes**
+      (cleanest cluster yet):
+      - **Audit**: zero runtime-null props missing `| null` (Accordion
+        activeIndex — the one `default: null` — already carries it; the
+        rest default to undefined/false/etc.); emit parity complete
+        (Accordion 5 = 5; the four children have no defineEmits and empty
+        `{}` EmitsOptions — 0 = 0); prop parity complete (runtime props ⊆
+        published; the baseComponentProps spread and AccordionTab's
+        `disabled: Boolean` shorthand verified by hand after the audit
+        regex missed both forms — AccordionPanel `value`
+        (`value: string | number | undefined`, required form) is
+        published; first audit pass misread it via the optional-only
+        regex).
+      - **AccordionTab style/class `any` kept**: headerStyle/headerClass/
+        contentStyle/contentClass — runtime `type: null` is
+        permissive-by-design; the same interface types its sibling *Props
+        with vue attribute types (HTMLAttributes/AnchorHTMLAttributes)
+        deliberately; Column/TabPanel publish the same `any` convention.
+        Tightening here would override upstream's surface choice; left
+        for the eradication campaign.
+      - **Generator `@deprecated` support** (`generate-dts.mjs`):
+        parseHeaderInfo now collects leading tag lines (`@deprecated`
+        ahead of the description — AccordionTab, TabView) and
+        buildWrapper re-emits them on top of the wrapper JSDoc (the
+        hand-written shape). Regression: 11 previously-migrated
+        declarations regenerate byte-identical. Remaining deprecated-
+        header scope for future batches: Config + 2 style d.ts (styles
+        batch).
+      - **d.ts diff** (generated vs hand-written): cosmetics only —
+        `export declare type`→`export type`, blank-line density, tsc's
+        multi-line empty interfaces (`EmitsOptions {}`, extends-only
+        event interfaces), and AccordionTab's hand-written wrapper
+        double-period artifact normalized (`Accordion.._` → `Accordion._`,
+        generator as-is convention). Zero surface change; wrappers
+        otherwise byte-identical (@deprecated preserved).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide
+        (398 warnings = 396 + 2 verbatim JSDoc carry-overs in
+        AccordionTab.ts — slot-scope signatures, same category as 1.4) ·
+        unit suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
+        library build EXIT 0 (5 accordion dist d.ts byte-identical to src;
+        @deprecated carried in dist accordiontab) · showcase build EXIT 0
+        · apidoc parity (semantic): **71 paths — zero new** (identical to
+        post-1.4; pure migration confirmed; no flag-list additions).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.

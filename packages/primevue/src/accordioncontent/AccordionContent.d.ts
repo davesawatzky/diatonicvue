@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { Component, VNode } from 'vue'
 
-export declare type AccordionContentPassThroughOptionType = AccordionContentPassThroughAttributes | ((options: AccordionContentPassThroughMethodOptions) => AccordionContentPassThroughAttributes | string) | string | null | undefined
-
+export type AccordionContentPassThroughOptionType = AccordionContentPassThroughAttributes | ((options: AccordionContentPassThroughMethodOptions) => AccordionContentPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface AccordionContentPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link AccordionContentProps.pt}
@@ -71,11 +69,9 @@ export interface AccordionContentPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 export interface AccordionContentPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in AccordionContent component.
  */
@@ -105,7 +101,6 @@ export interface AccordionContentProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines current options in AccordionContent component.
  */
@@ -115,7 +110,6 @@ export interface AccordionContentContext {
    */
   active: boolean
 }
-
 /**
  * Defines valid slots in AccordionContent slots.
  */
@@ -125,10 +119,9 @@ export interface AccordionContentSlots {
    */
   default: () => VNode[]
 }
-
-export interface AccordionContentEmitsOptions {}
-
-export declare type AccordionContentEmits = EmitFn<AccordionContentEmitsOptions>
+export interface AccordionContentEmitsOptions {
+}
+export type AccordionContentEmits = EmitFn<AccordionContentEmitsOptions>
 
 /**
  * **PrimeVue - AccordionContent**

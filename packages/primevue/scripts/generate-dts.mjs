@@ -118,7 +118,11 @@ function parseHeaderInfo(name, content) {
   // blank line or tag line (@/[...). Multi-line descriptions are joined with
   // the JSDoc continuation prefix so the wrapper reproduces the hand-written
   // shape (e.g. ContextMenu's two-sentence description spans two ` * ` lines).
+  // Deprecated components (AccordionTab, TabView) carry `@deprecated` lines
+  // ahead of the description; they are collected and re-emitted on top of the
+  // wrapper JSDoc (hand-written shape).
   const descriptionLines = []
+  const leadingTags = []
   for (const line of lines) {
     const trimmed = line.trim()
     if (!trimmed) {
@@ -126,7 +130,13 @@ function parseHeaderInfo(name, content) {
         break
       continue
     }
-    if (trimmed.startsWith('@') || trimmed.startsWith('['))
+    if (trimmed.startsWith('@')) {
+      if (descriptionLines.length)
+        break
+      leadingTags.push(trimmed)
+      continue
+    }
+    if (trimmed.startsWith('['))
       break
     descriptionLines.push(trimmed)
   }
@@ -143,6 +153,7 @@ function parseHeaderInfo(name, content) {
     url: url.endsWith('/')
       ? url
       : `${url}/`,
+    leadingTags,
   }
 }
 
@@ -161,7 +172,7 @@ function buildWrapper(name, content) {
   const hasMethods = new RegExp(`export (?:declare )?(?:interface|type) ${name}Methods\\b`).test(
     content,
   )
-  const { description, url } = parseHeaderInfo(name, content)
+  const { description, url, leadingTags } = parseHeaderInfo(name, content)
   const typeArgs = [
     `${name}Props`,
     `${name}Slots`,
@@ -171,8 +182,15 @@ function buildWrapper(name, content) {
       : []),
   ].join(', ')
 
+  // Deprecated components keep the `@deprecated` line(s) on top of the
+  // wrapper JSDoc — hand-written shape: tag line(s), blank comment line,
+  // then the title (AccordionTab, TabView).
+  const tagBlock = leadingTags.length
+    ? `\n * ${leadingTags.join('\n * ')}\n *`
+    : ''
+
   return `
-/**
+/**${tagBlock}
  * **PrimeVue - ${name}**
  *
  * _${description}_
