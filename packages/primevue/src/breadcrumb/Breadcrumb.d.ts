@@ -13,8 +13,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type BreadcrumbPassThroughOptionType = BreadcrumbPassThroughAttributes | ((options: BreadcrumbPassThroughMethodOptions) => BreadcrumbPassThroughAttributes | string) | string | null | undefined
-
+export type BreadcrumbPassThroughOptionType = BreadcrumbPassThroughAttributes | ((options: BreadcrumbPassThroughMethodOptions) => BreadcrumbPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -44,7 +43,6 @@ export interface BreadcrumbPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link BreadcrumbProps.pt}
@@ -88,14 +86,12 @@ export interface BreadcrumbPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface BreadcrumbPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in Breadcrumb component.
  */
@@ -109,7 +105,6 @@ export interface BreadcrumbContext {
    */
   index: number
 }
-
 /**
  * Defines valid router binding props in Breadcrumb component.
  */
@@ -127,7 +122,6 @@ export interface BreadcrumbRouterBindProps {
    */
   label: object
 }
-
 /**
  * Defines valid properties in Breadcrumb component.
  */
@@ -135,11 +129,11 @@ export interface BreadcrumbProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Configuration for the home icon.
    */
-  home?: MenuItem | undefined
+  home?: MenuItem | undefined | null
   /**
    * Defines a string value that labels an interactive element.
    */
@@ -168,7 +162,6 @@ export interface BreadcrumbProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Breadcrumb component.
  */
@@ -210,13 +203,12 @@ export interface BreadcrumbSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Breadcrumb component.
  */
-export interface BreadcrumbEmitsOptions {}
-
-export declare type BreadcrumbEmits = EmitFn<BreadcrumbEmitsOptions>
+export interface BreadcrumbEmitsOptions {
+}
+export type BreadcrumbEmits = EmitFn<BreadcrumbEmitsOptions>
 
 /**
  * **PrimeVue - Breadcrumb**

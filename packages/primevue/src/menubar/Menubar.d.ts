@@ -13,8 +13,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { ButtonHTMLAttributes, VNode } from 'vue'
 
-export declare type MenubarPassThroughOptionType = MenubarPassThroughAttributes | ((options: MenubarPassThroughMethodOptions) => MenubarPassThroughAttributes | string) | string | null | undefined
-
+export type MenubarPassThroughOptionType = MenubarPassThroughAttributes | ((options: MenubarPassThroughMethodOptions) => MenubarPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -48,7 +47,6 @@ export interface MenubarPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link MenubarProps.pt}
@@ -116,14 +114,12 @@ export interface MenubarPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface MenubarPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines focused item info
  */
@@ -141,7 +137,6 @@ export interface MenubarFocusedItemInfo {
    */
   parentKey: string
 }
-
 /**
  * Defines current inline state in Menubar component.
  */
@@ -171,7 +166,6 @@ export interface MenubarState {
    */
   activeItemPath: MenubarFocusedItemInfo[]
 }
-
 /**
  * Defines current options in Menubar component.
  */
@@ -204,7 +198,6 @@ export interface MenubarContext {
    */
   level: number
 }
-
 /**
  * Defines valid router binding props in Menubar component.
  */
@@ -226,7 +219,6 @@ export interface MenubarRouterBindProps {
    */
   submenuicon: object
 }
-
 /**
  * Defines valid properties in Menubar component.
  */
@@ -234,7 +226,7 @@ export interface MenubarProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * The breakpoint to define the maximum width boundary.
    * @defaultValue 960px
@@ -243,15 +235,15 @@ export interface MenubarProps {
   /**
    * Used to pass all properties of the HTMLButtonElement to the menu button.
    */
-  buttonProps?: ButtonHTMLAttributes | undefined
+  buttonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -272,7 +264,6 @@ export interface MenubarProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Menubar component.
  */
@@ -354,10 +345,6 @@ export interface MenubarSlots {
    */
   menubuttonicon: () => VNode[]
   /**
-   * Custom submenu icon template.
-   * @param {object} scope - submenuicon slot's params.
-   */
-  /**
    * Custom menu button icon template on responsive mode.
    */
   buttonicon: () => VNode[]
@@ -390,13 +377,22 @@ export interface MenubarSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Menubar component.
  */
-export interface MenubarEmitsOptions {}
-
-export declare type MenubarEmits = EmitFn<MenubarEmitsOptions>
+export interface MenubarEmitsOptions {
+  /**
+   * Callback to invoke when the component receives focus.
+   * @param {Event} event - Browser event.
+   */
+  focus: (event: Event) => void
+  /**
+   * Callback to invoke when the component loses focus.
+   * @param {Event} event - Browser event.
+   */
+  blur: (event: Event) => void
+}
+export type MenubarEmits = EmitFn<MenubarEmitsOptions>
 
 /**
  * **PrimeVue - Menubar**

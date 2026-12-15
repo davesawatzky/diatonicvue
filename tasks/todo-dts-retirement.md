@@ -1440,6 +1440,76 @@ below; counts are re-measured, never quoted from memory.
         src) · showcase build EXIT 0 · apidoc parity (semantic): **400 paths,
         byte-identical to 1.18** (0 new, 0 lost) · repo-wide lint 0E/717W
         (712 + 5 carry-overs; after the record append; no-tabs stays 35).
+- [x] Batch 1.20 — menu cluster: breadcrumb + menubar. Scope: 2 shadows →
+      2 sibling types modules (Breadcrumb.ts 219-line component module;
+      Menubar.ts 406-line component module). Internal children
+      BreadcrumbItem/MenubarSub have no d.ts shadows and are not exported
+      from the package index — out of scope, consistent with the inventory.
+      SFC macro conversion skipped (1.2–1.19 precedent). Findings:
+      - **Derivation**: both lifted near-verbatim from the hand-written
+        d.ts (cp + targeted edits): `export declare type` → `export type`
+        (×2 each, ConfirmDialog.ts precedent); dropped `DefineComponent`
+        from the `@primevue/core` import (the generator re-adds it);
+        wrapper block stripped (the regenerated wrappers are byte-identical
+        to the hand-written ones).
+      - **6 truth-fixes**: Breadcrumb model + home, Menubar model +
+        buttonProps + ariaLabel + ariaLabelledby gain `| null` (runtime
+        `default: null` on each; menu-cluster/DataTable precedent).
+        Menubar breakpoint default '960px' → correctly not re-flagged.
+        Breadcrumb runtime `model: PropType<any[]>` / `home: type: null`
+        are looser than the published `MenuItem[]` / `MenuItem` — published
+        types kept (never widen to the looser runtime type).
+      - **Menubar emits 0 → 2 (addition)**: runtime `defineEmits(['focus',
+        'blur'])` with real emit sites (onFocus/onBlur — native focus/blur
+        on the menu list); published EmitsOptions was empty. Added
+        `focus: (event: Event) => void` + `blur: (event: Event) => void`
+        (Password.ts JSDoc precedent). Breadcrumb 0=0 (no defineEmits).
+      - **quote-props consistent-as-needed (recorded)**: MenubarEmitsOptions
+        has only valid-identifier keys → eslint `style/quote-props`
+        (consistent-as-needed, severity 2) requires UNQUOTED keys — the
+        .ts source carries `focus:`/`blur:` unquoted (Avatar.ts/Chip.ts
+        precedent) and the emitted .d.ts matches. Password/CascadeSelect
+        keep quoted keys only because siblings ('update:modelValue' etc.)
+        require quoting (consistent-as-needed quotes the whole interface
+        then). 2 ERRORs caught at cluster lint, fixed at source before
+        regenerate (md5-verified determinism).
+      - **Menubar buttonicon stale JSDoc dropped**: the hand-written d.ts
+        carried a duplicated comment block on `buttonicon` (copy-paste of
+        the submenuicon text + a misleading `@param scope` tag on a no-arg
+        slot); the typedoc baseline already resolved the canonical comment
+        (apidoc description == "Custom menu button icon template on
+        responsive mode."); the stale block was dropped at lift — zero
+        apidoc impact (parity-verified). tsc emits BOTH consecutive JSDoc
+        comments verbatim (verified), so the drop is deliberate, not an
+        emit artifact. Flag row.
+      - **Deprecated slots kept**: Menubar `menubutton`/`menubuttonicon`
+        (`@deprecated since v4.0`) remain — the runtime dynamic dispatch
+        (`$slots.button ? 'button' : 'menubutton'`, same for the icon)
+        still serves them (never-narrow rule).
+      - **Slot audit**: all 9 published Menubar slots live (start/end/
+        button/menubutton/buttonicon/menubuttonicon direct in Menubar.vue;
+        item/itemicon/submenuicon passed via `:templates="$slots"` →
+        MenubarSub.vue renders them); all 3 Breadcrumb slots live
+        (separator in Breadcrumb.vue; item/itemicon via templates →
+        BreadcrumbItem.vue). MenubarRouterBindProps action/icon/label/
+        submenuicon == MenubarSub getMenuItemProps; BreadcrumbRouterBindProps
+        action/icon/label == BreadcrumbItem getMenuItemProps.
+      - **Kept as-is**: submenuicon slot scope {root, active} — runtime also
+        passes `:class` (MenubarSub.vue) but the published scope is kept
+        (no slot-scope-addition category; menu-family precedent —
+        TieredMenu keeps its narrow published scope). Public `any`s kept
+        (PT instance/attrs/parent + [key: string]: any + `DesignToken<any>`
+        + itemicon class: any, ConfirmDialog.ts precedent).
+      - **20 new lint carry-overs** (Breadcrumb.ts 5 + Menubar.ts 15
+        jsdoc/check-param-names — verbatim slot-scope JSDoc; established
+        class, 1.18/1.19 precedent).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 20W =
+        carry-overs; both .d.ts clean) · unit suite 3F/435P of 438 (baseline)
+        · library build EXIT 0 (2 dist index.d.ts byte-identical to src) ·
+        showcase build EXIT 0 · apidoc parity (semantic): **408 paths =
+        400 + 8 intended** (6 null types + 2 ADDED emits; 0 unintended) ·
+        repo-wide lint 0E/737W (717 + 20 carry-overs; after the record
+        append; no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1546,6 +1616,9 @@ below; counts are re-measured, never quoted from memory.
 | Message | dead published prop `sticky` KEPT (no runtime site) | **no-narrow rule** — published `sticky?: boolean \| undefined` with `@deprecated since 4.0.` JSDoc but no runtime defineProps/template usage (dead drift, OrgChart 'node-collapsed' 1.16 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
 | ScrollTop | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 precedent; the hand-written d.ts imported it but referenced it only in the `@type {ButtonProps}` JSDoc tag (actual prop type `object`); the generator already elides it from the emitted .d.ts (byte-identical); keeps the source lint-clean | zero apidoc impact; recorded |
 | ConfirmationOptions | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `rejectProps?: object` / `acceptProps?: object`); tsc emit elides it from the regenerated .d.ts (cosmetic .d.ts diff — the import line disappears); keeps the source lint-clean | zero apidoc impact (1.19 parity-verified, 400 paths unchanged); recorded |
+| Breadcrumb, Menubar | 6 props gain `\| null` (Breadcrumb: model, home; Menubar: model, buttonProps, ariaLabel, ariaLabelledby) | runtime `default: null` on each (menu-cluster/DataTable precedent, plan-approved truth-fix category); Breadcrumb runtime `model: PropType<any[]>` / `home: type: null` looser than published `MenuItem[]`/`MenuItem` — published types kept (never widen); Menubar breakpoint default '960px' correctly not re-flagged | apidoc-verified (6 diff paths); pending checkpoint |
+| Menubar | emits `focus` + `blur` (`(event: Event) => void`) added to `MenubarEmitsOptions` (0→2) | runtime defineEmits(['focus','blur']) with real emit sites (onFocus/onBlur — native focus/blur on the menu list); published types were missing them; Password.ts JSDoc precedent; unquoted keys per `style/quote-props` consistent-as-needed (Avatar/Chip precedent) | apidoc-verified (2 ADDED paths); pending checkpoint |
+| Menubar | stale duplicated JSDoc dropped from the `buttonicon` slot | **doc-only** — the hand-written d.ts carried a copy-paste of the submenuicon comment (+ misleading `@param scope` tag on a no-arg slot); typedoc already resolved the canonical comment (baseline description == canonical text); tsc emits both consecutive comments verbatim, so the drop is deliberate; zero apidoc impact | parity-verified (408 paths = 400 + 8 intended; no buttonicon path); recorded |
 
 ## Follow-ups recorded (not this plan)
 
