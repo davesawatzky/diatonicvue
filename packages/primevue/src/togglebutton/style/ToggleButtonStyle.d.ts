@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ToggleButtonClasses {
+export declare enum ToggleButtonClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum ToggleButtonClasses {
    */
   label = 'p-togglebutton-label',
 }
-
-export interface ToggleButtonStyle extends BaseStyle {}
+export interface ToggleButtonStyle extends BaseStyle {
+}

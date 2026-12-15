@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum StepItemClasses {
+export declare enum StepItemClasses {
   /**
    * Class name of the root element
    */
   root = 'p-stepitem',
 }
-
-export interface StepItemStyle extends BaseStyle {}
+export interface StepItemStyle extends BaseStyle {
+}

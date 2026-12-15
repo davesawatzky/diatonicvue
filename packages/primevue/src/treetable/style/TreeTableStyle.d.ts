@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TreeTableClasses {
+export declare enum TreeTableClasses {
   /**
    * Class name of the root element
    */
@@ -95,5 +95,5 @@ export enum TreeTableClasses {
    */
   columnResizeIndicator = 'p-treetable-column-resize-indicator',
 }
-
-export interface TreeTableStyle extends BaseStyle {}
+export interface TreeTableStyle extends BaseStyle {
+}

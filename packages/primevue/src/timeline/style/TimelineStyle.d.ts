@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TimelineClasses {
+export declare enum TimelineClasses {
   /**
    * Class name of the root element
    */
@@ -39,5 +39,5 @@ export enum TimelineClasses {
    */
   eventContent = 'p-timeline-event-content',
 }
-
-export interface TimelineStyle extends BaseStyle {}
+export interface TimelineStyle extends BaseStyle {
+}

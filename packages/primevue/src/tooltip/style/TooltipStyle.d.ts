@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TooltipClasses {
+export declare enum TooltipClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum TooltipClasses {
    */
   text = 'p-tooltip-text',
 }
-
-export interface TooltipStyle extends BaseStyle {}
+export interface TooltipStyle extends BaseStyle {
+}

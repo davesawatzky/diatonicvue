@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ToolbarClasses {
+export declare enum ToolbarClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum ToolbarClasses {
    */
   end = 'p-toolbar-end',
 }
-
-export interface ToolbarStyle extends BaseStyle {}
+export interface ToolbarStyle extends BaseStyle {
+}

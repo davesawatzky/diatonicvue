@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ToastClasses {
+export declare enum ToastClasses {
   /**
    * Class name of the root element
    */
@@ -47,5 +47,5 @@ export enum ToastClasses {
    */
   closeIcon = 'p-toast-close-icon',
 }
-
-export interface ToastStyle extends BaseStyle {}
+export interface ToastStyle extends BaseStyle {
+}

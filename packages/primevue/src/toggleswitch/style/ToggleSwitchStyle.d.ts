@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ToggleSwitchClasses {
+export declare enum ToggleSwitchClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum ToggleSwitchClasses {
    */
   handle = 'p-toggleswitch-handle',
 }
-
-export interface ToggleSwitchStyle extends BaseStyle {}
+export interface ToggleSwitchStyle extends BaseStyle {
+}

@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TabPanelsClasses {
+export declare enum TabPanelsClasses {
   /**
    * Class name of the root element
    */
   root = 'p-tabpanels',
 }
-
-export interface TabPanelsStyle extends BaseStyle {}
+export interface TabPanelsStyle extends BaseStyle {
+}

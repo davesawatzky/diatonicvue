@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TerminalClasses {
+export declare enum TerminalClasses {
   /**
    * Class name of the root element
    */
@@ -47,5 +47,5 @@ export enum TerminalClasses {
    */
   promptValue = 'p-terminal-prompt-value',
 }
-
-export interface TerminalStyle extends BaseStyle {}
+export interface TerminalStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TreeSelectClasses {
+export declare enum TreeSelectClasses {
   /**
    * Class name of the root element
    */
@@ -55,5 +55,5 @@ export enum TreeSelectClasses {
    */
   emptyMessage = 'p-treeselect-empty-message',
 }
-
-export interface TreeSelectStyle extends BaseStyle {}
+export interface TreeSelectStyle extends BaseStyle {
+}

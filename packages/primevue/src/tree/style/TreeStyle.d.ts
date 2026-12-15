@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TreeClasses {
+export declare enum TreeClasses {
   /**
    * Class name of the root element
    */
@@ -67,5 +67,5 @@ export enum TreeClasses {
    */
   nodeChildren = 'p-tree-node-children',
 }
-
-export interface TreeStyle extends BaseStyle {}
+export interface TreeStyle extends BaseStyle {
+}

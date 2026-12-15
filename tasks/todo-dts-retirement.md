@@ -2295,6 +2295,19 @@ below; counts are re-measured, never quoted from memory.
           0 runtime files.
         - Gates: typecheck 0 · build 0 · parity 479 = 479 (0 new) ·
           unit 3F/435P · showcase 0 · lint 0E/836W.
+- [x] Batch 1.35 — Styles cluster 4/4: 31 modules (splitter →
+        virtualscroller). **primevue styles COMPLETE: 123/123** (1.31
+        Button probe + 1.32–1.35 = 1 + 30 + 30 + 31 + 31).
+        - Derivation verbatim; drift = same 3 tsc cosmetics (94+/93-, 31
+          files); 0 enum-member-line changes. styleclass = the LAST empty
+        enum — all 11 campaign-wide empty enums migrated.
+        - dist: md5 sweep — exactly 31 style `index.d.ts` changed (62),
+          0 runtime files.
+        - Gates: typecheck 0 · build 0 · parity 479 = 479 (0 new) ·
+          unit 3F/435P · showcase 0 · lint 0E/836W.
+        - Remaining Phase 1: `passthrough/index.d.ts` (last JS-module
+          d.ts; the 4 trivial composable dirs + Portal component stay
+          excluded per 1.x decisions). Then Phase 2 (icons/forms/core).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.

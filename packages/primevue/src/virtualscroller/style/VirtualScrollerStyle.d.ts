@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum VirtualScrollerClasses {
+export declare enum VirtualScrollerClasses {
   /**
    * Class name of the root element
    */
@@ -31,5 +31,5 @@ export enum VirtualScrollerClasses {
    */
   loadingIcon = 'p-virtualscroller-loading-icon',
 }
-
-export interface VirtualScrollerStyle extends BaseStyle {}
+export interface VirtualScrollerStyle extends BaseStyle {
+}

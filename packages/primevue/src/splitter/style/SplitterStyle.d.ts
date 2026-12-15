@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SplitterClasses {
+export declare enum SplitterClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum SplitterClasses {
    */
   gutterHandle = 'p-splitter-gutter-handle',
 }
-
-export interface SplitterStyle extends BaseStyle {}
+export interface SplitterStyle extends BaseStyle {
+}

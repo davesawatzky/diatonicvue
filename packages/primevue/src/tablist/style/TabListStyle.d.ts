@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TabListClasses {
+export declare enum TabListClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum TabListClasses {
    */
   nextButton = 'p-tablist-next-button',
 }
-
-export interface TabListStyle extends BaseStyle {}
+export interface TabListStyle extends BaseStyle {
+}

@@ -10,7 +10,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TabViewClasses {
+export declare enum TabViewClasses {
   /**
    * Class name of the root element
    */
@@ -60,5 +60,5 @@ export enum TabViewClasses {
    */
   panelContainer = 'p-tabview-panels',
 }
-
-export interface TabViewStyle extends BaseStyle {}
+export interface TabViewStyle extends BaseStyle {
+}

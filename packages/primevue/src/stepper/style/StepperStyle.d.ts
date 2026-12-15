@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum StepperClasses {
+export declare enum StepperClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum StepperClasses {
    */
   separator = 'p-stepper-separator',
 }
-
-export interface StepperStyle extends BaseStyle {}
+export interface StepperStyle extends BaseStyle {
+}

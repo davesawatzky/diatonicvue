@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TagClasses {
+export declare enum TagClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum TagClasses {
    */
   label = 'p-tag-label',
 }
-
-export interface TagStyle extends BaseStyle {}
+export interface TagStyle extends BaseStyle {
+}

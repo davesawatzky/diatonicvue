@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TabMenuClasses {
+export declare enum TabMenuClasses {
   /**
    * Class name of the root element
    */
@@ -39,5 +39,5 @@ export enum TabMenuClasses {
    */
   inkbar = 'p-tabmenu-ink-bar',
 }
-
-export interface TabMenuStyle extends BaseStyle {}
+export interface TabMenuStyle extends BaseStyle {
+}

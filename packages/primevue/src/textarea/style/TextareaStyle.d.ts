@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TextareaClasses {
+export declare enum TextareaClasses {
   /**
    * Class name of the root element
    */
   root = 'p-textarea',
 }
-
-export interface TextareaStyle extends BaseStyle {}
+export interface TextareaStyle extends BaseStyle {
+}

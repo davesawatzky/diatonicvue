@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum TieredMenuClasses {
+export declare enum TieredMenuClasses {
   /**
    * Class name of the root element
    */
@@ -59,5 +59,5 @@ export enum TieredMenuClasses {
    */
   end = 'p-tieredmenu-end',
 }
-
-export interface TieredMenuStyle extends BaseStyle {}
+export interface TieredMenuStyle extends BaseStyle {
+}

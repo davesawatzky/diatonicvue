@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum StepsClasses {
+export declare enum StepsClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum StepsClasses {
    */
   itemLabel = 'p-steps-item-label',
 }
-
-export interface StepsStyle extends BaseStyle {}
+export interface StepsStyle extends BaseStyle {
+}
