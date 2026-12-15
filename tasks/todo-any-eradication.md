@@ -28,7 +28,8 @@ from memory.
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
 | 13 files, 15 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc. | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); runtime always invokes with zero args | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 10 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
-| Menu | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
+| Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
+| TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -142,7 +143,7 @@ structure proof in comment) · `expandPath(path: string[])`.
       clones, so patterns transfer after the first):
   - [x] 1.1a menu foundation — `menu/` (Menu.vue, Menuitem.vue, Menu.ts) +
         `menuitem/` (MenuItem.ts shared surface) — 2026-12-15
-  - [ ] 1.1b contextmenu + tieredmenu (+ their Sub clones)
+  - [x] 1.1b contextmenu + tieredmenu (+ their Sub clones) — 2026-12-15
   - [ ] 1.1c menubar + megamenu (+ their Sub clones)
   - [ ] 1.1d panelmenu (+ List/Sub), tabmenu
 - [ ] 1.2 selection family — multiselect, autocomplete, select, listbox,
@@ -256,5 +257,112 @@ _(appended per batch — findings, counts, commit hashes)_
      the compiler is the gate, don't "fix" what it accepts.)
   10. `MenuItemCommandEvent` doubles as the internal item-click/mousemove
       payload type — its index signature covers the extra `id` field.
-- Commit: `bb5c61375` `types(any-eradication): batch 1.1a — menu foundation
+- Commit: `b79d98313` `types(any-eradication): batch 1.1a — menu foundation
       (menu, menuitem)`
+
+### Batch 1.1b — contextmenu + tieredmenu (+ Sub clones) (phase 1)
+
+- Files: `ContextMenu.vue` (Track 1, 74 `any` tokens → 0),
+  `ContextMenuSub.vue` (26 → 0), `TieredMenu.vue` (71 → 0),
+  `TieredMenuSub.vue` (26 → 0), `ContextMenu.ts` + `TieredMenu.ts` (Track 2:
+  PT `attrs` → `Record<string, any>`, `ContextMenuContext.item`/
+  `TieredMenuContext.item` → `MenuItem`; remaining sites flagged), regenerated
+  `ContextMenu.d.ts` + `TieredMenu.d.ts` (exactly the 2 intended sites each,
+  zero churn elsewhere), `scripts/any-ratchet.json` (4845 → 4644).
+- Ratchet breakdown: −201 = .vue −197 (74+26+71+26) · .ts −2 (context `item`
+  ×2; `attrs` retype token-neutral) · .d.ts −2 (same).
+- Judgment table:
+  - **Processed-item interface LOCAL per file** (4 copies): `generate-dts.mjs`
+    walks `src/` recursively and emits a `.d.ts` for every `.ts` file — a
+    shared aux module would add a new public surface path (apidoc ADDED
+    risk). Shape `{ item: MenuItem, index, level, key, parent:
+    Record<string, never> | Self, parentKey, items: Self[] }`.
+  - **Local payload interface** `ContextMenuMenuItemEvent`/
+    `TieredMenuItemEvent` `{ originalEvent: Event, processedItem, isFocus? }`
+    — `MenuItemCommandEvent` requires `item: MenuItem`, which the Sub emit
+    payload does not carry.
+  - `model` → `Array as PropType<MenuItem[]>` (type-only; runtime `Array`
+    validator unchanged). Bare `type: Object` props (`templates`,
+    `activeItemPath`) stay untyped — concrete callback-param annotations
+    compile against the inferred `Record<string, any>` without touching
+    runtime props.
+  - `focusedItemInfo` → `ref<{ index: number, level?: number, parentKey:
+    string }>` — `level` OPTIONAL: onArrowLeftKey reassigns without it
+    (verbatim quirk; downstream `level !== 0` checks then read undefined;
+    comment-marked at both files' declaration + assignment site).
+  - Closure lets: `target`/`container`/`list`/`menubar` → `HTMLElement |
+    null(| undefined)` · `pageX`/`pageY` → `number | null` (+ `pageX!`/
+    `pageY!` in position() — only reachable after show/onEnter assign them) ·
+    `query` → `MediaQueryList | null` (+ `query.value!` in unbind — bind sets
+    it first, in onMounted) · `popup` → `undefined` (never declared in the
+    original — TieredMenu copy-paste leftover; reads undefined verbatim) ·
+    `searchValue` → `string` (ContextMenu) / kept `string | null`
+    (TieredMenu, already typed) · `searchTimeout` →
+    `ReturnType<typeof setTimeout> | null` (repo has no better convention —
+    Toast/CascadeSelect still carry `any`; not this batch's scope) · listener
+    handles → typed function null-unions.
+  - Internal `show`/`toggle`: ContextMenu takes `MouseEvent` (show reads
+    `pageX`/`pageY` — absent on `Event`); TieredMenu takes `Event` (reads
+    `currentTarget`/`relatedTarget`; popup branch `event!` — only caller is
+    toggle, original reads unguarded) + `(event as MouseEvent).relatedTarget`
+    cast (finding 14). Public d.ts unaffected — generated from the `.ts`
+    (`(event: Event) => void`).
+  - TieredMenu `hide(event?: Event, isFocus?)`: `event` UNUSED in the body
+    (verbatim); `changeFocusedItemIndex(event: Event |
+    TieredMenuItemEvent, index)` — unused param, call sites pass
+    KeyboardEvent/originalEvent/mousemove-payload.
+  - Transition hooks `onEnter`/`onAfterLeave` → `Element` + internal `as
+    HTMLElement` casts (calibration #4, Menu.vue precedent).
+  - Refs (calibration #7): `containerRef`/`listRef`/`menubarRef` params
+    `Element | ComponentPublicInstance | null` + internal casts; `menubarRef`
+    reads `.$el` (component ref — the Sub's root `<ul>`).
+  - `createProcessedItems(items: MenuItem[] | undefined, level = 0, parent:
+    Record<string, never> | Self = {}, parentKey = '')` + `newItem` built via
+    `as Self` cast — the literal lacks `items` (assigned on the next line);
+    zero runtime change, same key insertion order.
+  - Callback annotations dropped where generics give contextual typing
+    (`find`/`findIndex`/`some`/`filter` over typed refs; `findLastIndex<T =
+    any>` confirmed generic). Sub `getItemProp` `params?: Record<string,
+    unknown>` (`resolve` is variadic `<T, P extends unknown[], R>` — no
+    `any` token needed).
+  - Non-null assertions per the established pattern: `focus(list!)` ×4 /
+    `focus(menubar!)` ×5 / `findSingle(list!|menubar!)` ×4 / position()'s
+    `container!` ×8 + alignOverlay's `container!`/`target!` (target may be
+    null in non-popup mode — verbatim passthrough) / `focus(target!)`
+    (onEscapeKey popup branch) / `pageX!`/`pageY!` / outside-click
+    `event.target as Node | null`.
+  - `styleExposed`/`exposed` → `Record<string, unknown>` (Dialog/SplitButton
+    precedent; assignable to core's `exposed?: Record<string, any>` — core
+    typing is phase 3).
+  - Evidence checks: `OverlayEventBus.emit(type, evt?: unknown)` — any
+    payload typechecks (`onOverlayClick(event: Event)`);
+    `ConnectedOverlayScrollHandler` registers its listener as a NATIVE scroll
+    listener — the event param is always an `Event`.
+- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+  same 3 known OrderList/PickList) · apidoc parity 21 paths (4 new
+  `.contextmenu.*`/`.tieredmenu.*` + 4 from 1.1a `.menu.*` + 13 spike
+  `.treeselect.*` — all intended type-string changes), 0 ADDED / 0 REMOVED /
+  0 LOST · lint 0E/866W · ratchet −201.
+- Calibration findings (apply to 1.1c–d and beyond):
+  11. **`vue/define-macros-order` requires macros to be CONSECUTIVE
+      statements** — a local `interface` between `defineOptions` and
+      `defineProps` errors ("should be placed at the top"): the rule's
+      top-scan skips type declarations, but its adjacency check
+      (`program.body[firstStatementIndex + index]`) does not. Put local type
+      definitions ABOVE `defineOptions`. (No repo precedent existed — 1.1b
+      introduced the first local interfaces in `.vue` files.)
+  12. **`style/arrow-parens` (as-needed + requireForBlockBody)**: dropping an
+      `: any` annotation from a single-arg callback turns `(p) => …` into an
+      ERROR — drop the parens too (`p => …`; Menu.vue:252 precedent).
+      `eslint --fix` repairs both error classes mechanically; re-run vue-tsc
+      after `--fix` (it is syntax-only, but verify).
+  13. **`Record<string, any>` ACCEPTS arrays** (probe-verified: `const r:
+      Record<string, any> = arr` compiles; `Record<string, unknown>` does
+      NOT — missing index signature). Sub's bare-Object `activeItemPath` prop
+      therefore binds a local `ProcessedItem[]` cleanly with no runtime-prop
+      change.
+  14. **`Event.relatedTarget` is not on the base `Event`** (it lives on
+      `FocusEvent`/`MouseEvent`) — when the public contract says `Event` but
+      the original reads `relatedTarget`, cast `(event as MouseEvent)` at the
+      read site.
+- Commit: _(filled below after commit)_

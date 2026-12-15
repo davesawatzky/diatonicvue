@@ -34,7 +34,7 @@ export interface TieredMenuPassThroughMethodOptions<T> {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent instance.
    */
@@ -162,7 +162,7 @@ export interface TieredMenuContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Index of the menuitem.
    */

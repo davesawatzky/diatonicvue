@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { MenuItem } from 'primevue/menuitem'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { addStyle, findSingle, focus, getHiddenElementOuterHeight, getHiddenElementOuterWidth, getViewport, isTouchDevice } from '@primeuix/utils/dom'
 import { findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -9,6 +10,27 @@ import ContextMenuStyle from 'primevue/contextmenu/style'
 import Portal from 'primevue/portal'
 import { computed, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import ContextMenuSub from './ContextMenuSub.vue'
+
+// Processed item shape built by createProcessedItems below. Local per file
+// on purpose: generate-dts.mjs walks src/ recursively and emits a .d.ts for
+// every .ts file, so a shared aux module would add a new public surface path
+// (apidoc ADDED risk).
+interface ContextMenuProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | ContextMenuProcessedItem
+  parentKey: string
+  items: ContextMenuProcessedItem[]
+}
+
+// Payload emitted by ContextMenuSub (item-click/item-mouseenter/item-mousemove).
+interface ContextMenuItemEvent {
+  originalEvent: Event
+  processedItem: ContextMenuProcessedItem
+  isFocus?: boolean
+}
 
 defineOptions({
   name: 'ContextMenu',
@@ -19,7 +41,7 @@ const props = defineProps({
   ...baseComponentProps,
   // BaseContextMenu.vue props (verbatim — <script setup> has no props inheritance)
   model: {
-    type: Array,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   appendTo: {
@@ -75,8 +97,10 @@ const emit = defineEmits([
 // a top-level ref because ContextMenuStyle's root class map reads
 // `instance.queryMatches` through the facade.
 const focused = ref(false)
-const focusedItemInfo = ref<any>({ index: -1, level: 0, parentKey: '' })
-const activeItemPath = ref<any[]>([])
+// `level` is optional: onArrowLeftKey/onArrowRightKey intentionally omit it
+// (verbatim — see the assignment-site comments below).
+const focusedItemInfo = ref<{ index: number, level?: number, parentKey: string }>({ index: -1, level: 0, parentKey: '' })
+const activeItemPath = ref<ContextMenuProcessedItem[]>([])
 const visible = ref(false)
 const submenuVisible = ref(false)
 const queryMatches = ref(false)
@@ -91,35 +115,35 @@ const state = reactive({
 // The original's mutable instance fields (root-level custom options) →
 // closure lets. `container`/`list` are set through the containerRef/
 // listRef template refs; `target`/`pageX`/`pageY` through show().
-let target: any = null
-let outsideClickListener: any = null
-let resizeListener: any = null
-let documentContextMenuListener: any = null
-let matchMediaListener: any = null
-let pageX: any = null
-let pageY: any = null
-let container: any = null
-let list: any = null
+let target: HTMLElement | null = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let resizeListener: (() => void) | null = null
+let documentContextMenuListener: ((event: MouseEvent) => void) | null = null
+let matchMediaListener: (() => void) | null = null
+let pageX: number | null = null
+let pageY: number | null = null
+let container: HTMLElement | null = null
+let list: HTMLElement | null | undefined = null
 // Fields assigned but never declared in the original (implicit non-reactive
 // instance fields) → closure lets. `searchValue` starts undefined (the
 // original reads `this.searchValue || ''`), `searchTimeout` is a timer id.
-let searchValue: any
-let searchTimeout: any = null
+let searchValue: string
+let searchTimeout: ReturnType<typeof setTimeout> | null = null
 // MediaQueryList handle (reactive data in the original; only read from JS
 // in unbindMatchMediaListener) → closure let.
-let query: any = null
+let query: MediaQueryList | null = null
 // `this.popup` in onArrowUpKey/onEscapeKey — undeclared in the original
 // (no such prop/data/custom option on ContextMenu/BaseContextMenu/
 // BaseComponent; a TieredMenu copy-paste leftover) → reads undefined.
 // Mirrored as a closure let for byte fidelity of the reads.
-let popup: any
+let popup: undefined
 
 // ContextMenuStyle's root class map reads `instance.queryMatches` through
 // the caller's facade → styleExposed (Dialog `maximized` precedent). The
 // spied public methods (show/hide — ContextMenu.spec spies them through
 // wrapper.vm) stay top-level setup bindings and are deliberately NOT in
 // `exposed` (VTU reads `exposed` before setupState).
-const styleExposed: Record<string, any> = { queryMatches }
+const styleExposed: Record<string, unknown> = { queryMatches }
 
 const base = useBaseComponent(props, {
   style: ContextMenuStyle,
@@ -137,7 +161,7 @@ const { $id } = base
 const processedItems = computed(() => createProcessedItems(props.model || []))
 
 const visibleItems = computed(() => {
-  const processedItem = activeItemPath.value.find((p: any) => p.key === focusedItemInfo.value.parentKey)
+  const processedItem = activeItemPath.value.find(p => p.key === focusedItemInfo.value.parentKey)
 
   return processedItem ? processedItem.items : processedItems.value
 })
@@ -150,7 +174,7 @@ const focusedItemIdx = computed(() => {
     : null
 })
 
-watch(activeItemPath, (newPath: any[]) => {
+watch(activeItemPath, (newPath) => {
   if (isNotEmpty(newPath)) {
     bindOutsideClickListener()
     bindResizeListener()
@@ -183,55 +207,55 @@ onBeforeUnmount(() => {
   container = null
 })
 
-function getItemProp(item: any, name: string) {
+function getItemProp(item: MenuItem, name: string) {
   return item
     ? resolve(item[name])
     : undefined
 }
 
-function getItemLabel(item: any) {
+function getItemLabel(item: MenuItem) {
   return getItemProp(item, 'label')
 }
 
-function isItemDisabled(item: any) {
+function isItemDisabled(item: MenuItem) {
   return getItemProp(item, 'disabled')
 }
 
-function isItemVisible(item: any) {
+function isItemVisible(item: MenuItem) {
   return getItemProp(item, 'visible') !== false
 }
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- isItemGroup kept for API parity (public method on the original; not read internally)
-function isItemGroup(item: any) {
+function isItemGroup(item: MenuItem) {
   return isNotEmpty(getItemProp(item, 'items'))
 }
 
-function isItemSeparator(item: any) {
+function isItemSeparator(item: MenuItem) {
   return getItemProp(item, 'separator')
 }
 
-function getProccessedItemLabel(processedItem: any) {
+function getProccessedItemLabel(processedItem: ContextMenuProcessedItem) {
   return processedItem
     ? getItemLabel(processedItem.item)
     : undefined
 }
 
-function isProccessedItemGroup(processedItem: any) {
+function isProccessedItemGroup(processedItem: ContextMenuProcessedItem) {
   return processedItem && isNotEmpty(processedItem.items)
 }
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- toggle kept for API parity (public method on the original; not referenced from the template)
-function toggle(event: any) {
+function toggle(event: MouseEvent) {
   visible.value
     ? hide()
     : show(event)
 }
 
-function show(event: any) {
+function show(event: MouseEvent) {
   emit('before-show')
   activeItemPath.value = []
   focusedItemInfo.value = { index: -1, level: 0, parentKey: '' }
-  focus(list)
+  focus(list!)
 
   pageX = event.pageX
   pageY = event.pageY
@@ -250,7 +274,7 @@ function hide() {
   focusedItemInfo.value = { index: -1, level: 0, parentKey: '' }
 }
 
-function onFocus(event: any) {
+function onFocus(event: Event) {
   focused.value = true
   focusedItemInfo.value = focusedItemInfo.value.index !== -1
     ? focusedItemInfo.value
@@ -258,14 +282,14 @@ function onFocus(event: any) {
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: Event) {
   focused.value = false
   focusedItemInfo.value = { index: -1, level: 0, parentKey: '' }
   searchValue = ''
   emit('blur', event)
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   const metaKey = event.metaKey || event.ctrlKey
 
   switch (event.code) {
@@ -327,7 +351,7 @@ function onKeyDown(event: any) {
   }
 }
 
-function onItemChange(event: any, type?: string) {
+function onItemChange(event: ContextMenuItemEvent, type?: string) {
   const { processedItem, isFocus } = event
 
   if (isEmpty(processedItem))
@@ -338,7 +362,7 @@ function onItemChange(event: any, type?: string) {
   // Local renamed from the original's `activeItemPath` — in `<script setup>`
   // a same-named local TDZ-shadows the outer ref on the right-hand side
   // (6c rule).
-  const newItemPath = activeItemPath.value.filter((p: any) => p.parentKey !== parentKey && p.parentKey !== key)
+  const newItemPath = activeItemPath.value.filter(p => p.parentKey !== parentKey && p.parentKey !== key)
 
   if (grouped) {
     newItemPath.push(processedItem)
@@ -347,7 +371,7 @@ function onItemChange(event: any, type?: string) {
 
   focusedItemInfo.value = { index, level, parentKey }
 
-  isFocus && focus(list)
+  isFocus && focus(list!)
 
   if (type === 'hover' && queryMatches.value) {
     return
@@ -356,7 +380,7 @@ function onItemChange(event: any, type?: string) {
   activeItemPath.value = newItemPath
 }
 
-function onItemClick(event: any) {
+function onItemClick(event: ContextMenuItemEvent) {
   const { processedItem } = event
   const grouped = isProccessedItemGroup(processedItem)
   const selected = isSelected(processedItem)
@@ -364,10 +388,10 @@ function onItemClick(event: any) {
   if (selected) {
     const { index, key, level, parentKey } = processedItem
 
-    activeItemPath.value = activeItemPath.value.filter((p: any) => key !== p.key && key.startsWith(p.key))
+    activeItemPath.value = activeItemPath.value.filter(p => key !== p.key && key.startsWith(p.key))
     focusedItemInfo.value = { index, level, parentKey }
 
-    focus(list)
+    focus(list!)
   }
   else {
     grouped
@@ -376,17 +400,17 @@ function onItemClick(event: any) {
   }
 }
 
-function onItemMouseEnter(event: any) {
+function onItemMouseEnter(event: ContextMenuItemEvent) {
   onItemChange(event, 'hover')
 }
 
-function onItemMouseMove(event: any) {
+function onItemMouseMove(event: ContextMenuItemEvent) {
   if (focused.value) {
     changeFocusedItemIndex(event, event.processedItem.index)
   }
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   const itemIndex = focusedItemInfo.value.index !== -1
     ? findNextItemIndex(focusedItemInfo.value.index)
     : findFirstFocusedItemIndex()
@@ -395,7 +419,7 @@ function onArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any) {
+function onArrowUpKey(event: KeyboardEvent) {
   if (event.altKey) {
     if (focusedItemInfo.value.index !== -1) {
       const processedItem = visibleItems.value[focusedItemInfo.value.index]
@@ -417,9 +441,9 @@ function onArrowUpKey(event: any) {
   }
 }
 
-function onArrowLeftKey(event: any) {
+function onArrowLeftKey(event: KeyboardEvent) {
   const processedItem = visibleItems.value[focusedItemInfo.value.index]
-  const parentItem = activeItemPath.value.find((p: any) => p.key === processedItem.parentKey)
+  const parentItem = activeItemPath.value.find(p => p.key === processedItem.parentKey)
   const root = isEmpty(processedItem.parent)
 
   if (!root) {
@@ -431,12 +455,12 @@ function onArrowLeftKey(event: any) {
     onArrowDownKey(event)
   }
 
-  activeItemPath.value = activeItemPath.value.filter((p: any) => p.parentKey !== focusedItemInfo.value.parentKey)
+  activeItemPath.value = activeItemPath.value.filter(p => p.parentKey !== focusedItemInfo.value.parentKey)
 
   event.preventDefault()
 }
 
-function onArrowRightKey(event: any) {
+function onArrowRightKey(event: KeyboardEvent) {
   const processedItem = visibleItems.value[focusedItemInfo.value.index]
   const grouped = isProccessedItemGroup(processedItem)
 
@@ -452,19 +476,19 @@ function onArrowRightKey(event: any) {
   event.preventDefault()
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   changeFocusedItemIndex(event, findFirstItemIndex())
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   changeFocusedItemIndex(event, findLastItemIndex())
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   if (focusedItemInfo.value.index !== -1) {
-    const element = findSingle(list, `li[id="${`${focusedItemIdx.value}`}"]`) as HTMLElement
+    const element = findSingle(list!, `li[id="${`${focusedItemIdx.value}`}"]`) as HTMLElement
     const anchorElement = element && (findSingle(element, '[data-pc-section="itemlink"]') as HTMLElement)
 
     anchorElement
@@ -479,18 +503,18 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onSpaceKey(event: any) {
+function onSpaceKey(event: KeyboardEvent) {
   onEnterKey(event)
 }
 
-function onEscapeKey(event: any) {
+function onEscapeKey(event: KeyboardEvent) {
   hide()
   !popup && (focusedItemInfo.value.index = findFirstFocusedItemIndex())
 
   event.preventDefault()
 }
 
-function onTabKey(event: any) {
+function onTabKey(event: KeyboardEvent) {
   if (focusedItemInfo.value.index !== -1) {
     const processedItem = visibleItems.value[focusedItemInfo.value.index]
     const grouped = isProccessedItemGroup(processedItem)
@@ -501,12 +525,12 @@ function onTabKey(event: any) {
   hide()
 }
 
-function onEnter(el: any) {
-  addStyle(el, { position: 'absolute' })
+function onEnter(el: Element) {
+  addStyle(el as HTMLElement, { position: 'absolute' })
   position()
 
   if (props.autoZIndex) {
-    ZIndex.set('menu', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.menu)
+    ZIndex.set('menu', el as HTMLElement, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.menu)
   }
 }
 
@@ -515,7 +539,7 @@ function onAfterEnter() {
   bindResizeListener()
 
   emit('show')
-  focus(list)
+  focus(list!)
 }
 
 function onLeave() {
@@ -523,9 +547,9 @@ function onLeave() {
   container = null
 }
 
-function onAfterLeave(el: any) {
+function onAfterLeave(el: Element) {
   if (props.autoZIndex) {
-    ZIndex.clear(el)
+    ZIndex.clear(el as HTMLElement)
   }
 
   unbindOutsideClickListener()
@@ -533,14 +557,16 @@ function onAfterLeave(el: any) {
 }
 
 function position() {
-  let left = pageX + 1
-  let top = pageY + 1
-  const width = container.offsetParent
-    ? container.offsetWidth
-    : getHiddenElementOuterWidth(container)
-  const height = container.offsetParent
-    ? container.offsetHeight
-    : getHiddenElementOuterHeight(container)
+  // Called from show()/onEnter() — the pageX/pageY coords and the container
+  // ref are set by then.
+  let left = pageX! + 1
+  let top = pageY! + 1
+  const width = container!.offsetParent
+    ? container!.offsetWidth
+    : getHiddenElementOuterWidth(container!)
+  const height = container!.offsetParent
+    ? container!.offsetHeight
+    : getHiddenElementOuterHeight(container!)
   const viewport = getViewport()
   const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
   const scrollLeft = window.scrollX || document.documentElement.scrollLeft || document.body.scrollLeft || 0
@@ -565,16 +591,18 @@ function position() {
     top = scrollTop
   }
 
-  container.style.left = `${left}px`
-  container.style.top = `${top}px`
+  container!.style.left = `${left}px`
+  container!.style.top = `${top}px`
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
-      const isOutsideContainer = container && !container.contains(event.target)
+    outsideClickListener = (event: Event) => {
+      // click targets are always nodes at runtime
+      const clicked = event.target as Node | null
+      const isOutsideContainer = container && !container.contains(clicked)
       const isOutsideTarget = visible.value
-        ? !(target && (target === event.target || target.contains(event.target)))
+        ? !(target && (target === clicked || target.contains(clicked)))
         : true
 
       if (isOutsideContainer && isOutsideTarget) {
@@ -614,7 +642,7 @@ function unbindResizeListener() {
 
 function bindDocumentContextMenuListener() {
   if (!documentContextMenuListener) {
-    documentContextMenuListener = (event: any) => {
+    documentContextMenuListener = (event: MouseEvent) => {
       event.button === 2 && show(event)
     }
 
@@ -648,38 +676,39 @@ function bindMatchMediaListener() {
 
 function unbindMatchMediaListener() {
   if (matchMediaListener) {
-    query.removeEventListener('change', matchMediaListener)
+    // bindMatchMediaListener runs in onMounted — query is set before unbind can run
+    query!.removeEventListener('change', matchMediaListener)
     matchMediaListener = null
   }
 }
 
-function isItemMatched(processedItem: any) {
+function isItemMatched(processedItem: ContextMenuProcessedItem) {
   return isValidItem(processedItem) && getProccessedItemLabel(processedItem)?.toLocaleLowerCase().startsWith(searchValue.toLocaleLowerCase())
 }
 
-function isValidItem(processedItem: any) {
+function isValidItem(processedItem: ContextMenuProcessedItem) {
   return !!processedItem && !isItemDisabled(processedItem.item) && !isItemSeparator(processedItem.item) && isItemVisible(processedItem.item)
 }
 
-function isValidSelectedItem(processedItem: any) {
+function isValidSelectedItem(processedItem: ContextMenuProcessedItem) {
   return isValidItem(processedItem) && isSelected(processedItem)
 }
 
-function isSelected(processedItem: any) {
-  return activeItemPath.value.some((p: any) => p.key === processedItem.key)
+function isSelected(processedItem: ContextMenuProcessedItem) {
+  return activeItemPath.value.some(p => p.key === processedItem.key)
 }
 
 function findFirstItemIndex() {
-  return visibleItems.value.findIndex((processedItem: any) => isValidItem(processedItem))
+  return visibleItems.value.findIndex(processedItem => isValidItem(processedItem))
 }
 
 function findLastItemIndex() {
-  return findLastIndex(visibleItems.value, (processedItem: any) => isValidItem(processedItem))
+  return findLastIndex(visibleItems.value, processedItem => isValidItem(processedItem))
 }
 
 function findNextItemIndex(index: number) {
   const matchedItemIndex = index < visibleItems.value.length - 1
-    ? visibleItems.value.slice(index + 1).findIndex((processedItem: any) => isValidItem(processedItem))
+    ? visibleItems.value.slice(index + 1).findIndex(processedItem => isValidItem(processedItem))
     : -1
 
   return matchedItemIndex > -1
@@ -689,7 +718,7 @@ function findNextItemIndex(index: number) {
 
 function findPrevItemIndex(index: number) {
   const matchedItemIndex = index > 0
-    ? findLastIndex(visibleItems.value.slice(0, index), (processedItem: any) => isValidItem(processedItem))
+    ? findLastIndex(visibleItems.value.slice(0, index), processedItem => isValidItem(processedItem))
     : -1
 
   return matchedItemIndex > -1
@@ -698,7 +727,7 @@ function findPrevItemIndex(index: number) {
 }
 
 function findSelectedItemIndex() {
-  return visibleItems.value.findIndex((processedItem: any) => isValidSelectedItem(processedItem))
+  return visibleItems.value.findIndex(processedItem => isValidSelectedItem(processedItem))
 }
 
 function findFirstFocusedItemIndex() {
@@ -717,20 +746,20 @@ function findLastFocusedItemIndex() {
     : selectedIndex
 }
 
-function searchItems(event: any, char: string) {
+function searchItems(event: KeyboardEvent, char: string) {
   searchValue = (searchValue || '') + char
 
   let itemIndex = -1
   let matched = false
 
   if (focusedItemInfo.value.index !== -1) {
-    itemIndex = visibleItems.value.slice(focusedItemInfo.value.index).findIndex((processedItem: any) => isItemMatched(processedItem))
+    itemIndex = visibleItems.value.slice(focusedItemInfo.value.index).findIndex(processedItem => isItemMatched(processedItem))
     itemIndex = itemIndex === -1
-      ? visibleItems.value.slice(0, focusedItemInfo.value.index).findIndex((processedItem: any) => isItemMatched(processedItem))
+      ? visibleItems.value.slice(0, focusedItemInfo.value.index).findIndex(processedItem => isItemMatched(processedItem))
       : itemIndex + focusedItemInfo.value.index
   }
   else {
-    itemIndex = visibleItems.value.findIndex((processedItem: any) => isItemMatched(processedItem))
+    itemIndex = visibleItems.value.findIndex(processedItem => isItemMatched(processedItem))
   }
 
   if (itemIndex !== -1) {
@@ -757,7 +786,7 @@ function searchItems(event: any, char: string) {
   return matched
 }
 
-function changeFocusedItemIndex(event: any, index: number) {
+function changeFocusedItemIndex(event: KeyboardEvent | ContextMenuItemEvent, index: number) {
   if (focusedItemInfo.value.index !== index) {
     focusedItemInfo.value.index = index
     scrollInView()
@@ -768,29 +797,29 @@ function scrollInView(index = -1) {
   const id = index !== -1
     ? `${$id.value}_${index}`
     : focusedItemIdx.value
-  const element = findSingle(list, `li[id="${id}"]`)
+  const element = findSingle(list!, `li[id="${id}"]`)
 
   if (element) {
     element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'start' })
   }
 }
 
-function createProcessedItems(items: any[], level = 0, parent: any = {}, parentKey = '') {
-  const processedItems: any[] = []
+function createProcessedItems(items: MenuItem[] | undefined, level = 0, parent: Record<string, never> | ContextMenuProcessedItem = {}, parentKey = '') {
+  const processedItems: ContextMenuProcessedItem[] = []
 
   items
   && items.forEach((item, index) => {
     const key = (parentKey !== ''
       ? `${parentKey}_`
       : '') + index
-    const newItem: any = {
+    const newItem = {
       item,
       index,
       level,
       key,
       parent,
       parentKey,
-    }
+    } as ContextMenuProcessedItem
 
     newItem.items = createProcessedItems(item.items, level + 1, newItem, key)
     processedItems.push(newItem)
@@ -799,12 +828,15 @@ function createProcessedItems(items: any[], level = 0, parent: any = {}, parentK
   return processedItems
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 
-function listRef(el: any) {
-  list = el ? el.$el : undefined
+function listRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on <ContextMenuSub> — a component instance at runtime; $el is its
+  // root <ul> (the original's `this.$refs.list.$el`).
+  list = el ? (el as ComponentPublicInstance).$el : undefined
 }
 </script>
 

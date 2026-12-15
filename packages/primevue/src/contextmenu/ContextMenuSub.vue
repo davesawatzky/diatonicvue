@@ -1,11 +1,26 @@
 <script setup lang="ts">
-import type { PropType } from 'vue'
+import type { MenuItem } from 'primevue/menuitem'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { nestedPosition } from '@primeuix/utils/dom'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleRightIcon from '@primevue/icons/angleright'
 import vRipple from 'primevue/ripple'
 import { mergeProps } from 'vue'
+
+// Processed item shape built by ContextMenu.vue's createProcessedItems.
+// Local per file on purpose: generate-dts.mjs walks src/ recursively and
+// emits a .d.ts for every .ts file, so a shared aux module would add a new
+// public surface path (apidoc ADDED risk).
+interface ContextMenuProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | ContextMenuProcessedItem
+  parentKey: string
+  items: ContextMenuProcessedItem[]
+}
 
 defineOptions({
   name: 'ContextMenuSub',
@@ -15,7 +30,7 @@ const props = defineProps({
   ...baseComponentProps,
   // The original's own props (verbatim — <script setup> has no props inheritance)
   items: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<ContextMenuProcessedItem[]>,
     default: null,
   },
   menuId: {
@@ -58,7 +73,7 @@ const emit = defineEmits(['item-click', 'item-mouseenter', 'item-mousemove'])
 // isItemDisabled through the caller's facade → styleExposed (MegaMenuSub
 // precedent; the exposed object is filled after the composable call — the
 // functions below are hoisted declarations).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // hostName: the original declares `hostName: 'ContextMenu'` on itself — the
 // composable's $getHostInstance walker resolves the ContextMenu host's $style
@@ -77,35 +92,35 @@ Object.assign(styleExposed, {
 
 // The original's `ref="container"` string ref read by onEnter via
 // `this.$refs.container` → function ref (Menu containerRef precedent).
-let container: any = null
+let container: HTMLElement | null = null
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  container = el as HTMLElement | null
 }
 
-function getItemId(processedItem: any) {
+function getItemId(processedItem: ContextMenuProcessedItem) {
   return `${props.menuId}_${processedItem.key}`
 }
 
-function getItemKey(processedItem: any) {
+function getItemKey(processedItem: ContextMenuProcessedItem) {
   return getItemId(processedItem)
 }
 
-function getItemProp(processedItem: any, name: string, params?: any) {
+function getItemProp(processedItem: ContextMenuProcessedItem, name: string, params?: Record<string, unknown>) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name], params)
     : undefined
 }
 
-function getItemLabel(processedItem: any) {
+function getItemLabel(processedItem: ContextMenuProcessedItem) {
   return getItemProp(processedItem, 'label')
 }
 
-function getItemLabelId(processedItem: any) {
+function getItemLabelId(processedItem: ContextMenuProcessedItem) {
   return `${props.menuId}_${processedItem.key}_label`
 }
 
-function getPTOptions(key: string, processedItem: any, index: number) {
+function getPTOptions(key: string, processedItem: ContextMenuProcessedItem, index: number) {
   return base.ptm(key, {
     context: {
       item: processedItem.item,
@@ -117,52 +132,52 @@ function getPTOptions(key: string, processedItem: any, index: number) {
   })
 }
 
-function isItemActive(processedItem: any) {
-  return props.activeItemPath.some((path: any) => path.key === processedItem.key)
+function isItemActive(processedItem: ContextMenuProcessedItem) {
+  return props.activeItemPath.some((path: ContextMenuProcessedItem) => path.key === processedItem.key)
 }
 
-function isItemVisible(processedItem: any) {
+function isItemVisible(processedItem: ContextMenuProcessedItem) {
   return getItemProp(processedItem, 'visible') !== false
 }
 
-function isItemDisabled(processedItem: any) {
+function isItemDisabled(processedItem: ContextMenuProcessedItem) {
   return getItemProp(processedItem, 'disabled')
 }
 
-function isItemFocused(processedItem: any) {
+function isItemFocused(processedItem: ContextMenuProcessedItem) {
   return props.focusedItemId === getItemId(processedItem)
 }
 
-function isItemGroup(processedItem: any) {
+function isItemGroup(processedItem: ContextMenuProcessedItem) {
   return isNotEmpty(processedItem.items)
 }
 
-function onItemClick(event: any, processedItem: any) {
+function onItemClick(event: MouseEvent, processedItem: ContextMenuProcessedItem) {
   getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item })
   emit('item-click', { originalEvent: event, processedItem, isFocus: true })
 }
 
-function onItemMouseEnter(event: any, processedItem: any) {
+function onItemMouseEnter(event: MouseEvent, processedItem: ContextMenuProcessedItem) {
   emit('item-mouseenter', { originalEvent: event, processedItem })
 }
 
-function onItemMouseMove(event: any, processedItem: any) {
+function onItemMouseMove(event: MouseEvent, processedItem: ContextMenuProcessedItem) {
   emit('item-mousemove', { originalEvent: event, processedItem, isFocus: true })
 }
 
 function getAriaSetSize() {
-  return props.items.filter((processedItem: any) => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
+  return props.items.filter(processedItem => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
 }
 
 function getAriaPosInset(index: number) {
-  return index - props.items.slice(0, index).filter((processedItem: any) => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1
+  return index - props.items.slice(0, index).filter(processedItem => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1
 }
 
 function onEnter() {
-  nestedPosition(container, props.level)
+  nestedPosition(container!, props.level)
 }
 
-function getMenuItemProps(processedItem: any, index: number) {
+function getMenuItemProps(processedItem: ContextMenuProcessedItem, index: number) {
   return {
     action: mergeProps(
       {

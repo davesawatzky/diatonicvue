@@ -1,11 +1,26 @@
 <script setup lang="ts">
-import type { PropType } from 'vue'
+import type { MenuItem } from 'primevue/menuitem'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { nestedPosition } from '@primeuix/utils/dom'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleRightIcon from '@primevue/icons/angleright'
 import vRipple from 'primevue/ripple'
 import { mergeProps } from 'vue'
+
+// Processed item shape built by TieredMenu.vue's createProcessedItems.
+// Local per file on purpose: generate-dts.mjs walks src/ recursively and
+// emits a .d.ts for every .ts file, so a shared aux module would add a new
+// public surface path (apidoc ADDED risk).
+interface TieredMenuProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | TieredMenuProcessedItem
+  parentKey: string
+  items: TieredMenuProcessedItem[]
+}
 
 defineOptions({
   name: 'TieredMenuSub',
@@ -25,7 +40,7 @@ const props = defineProps({
     default: null,
   },
   items: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<TieredMenuProcessedItem[]>,
     default: null,
   },
   visible: {
@@ -54,7 +69,7 @@ const emit = defineEmits(['item-click', 'item-mouseenter', 'item-mousemove'])
 
 // The original's root-level custom option — non-reactive instance property;
 // per-instance closure let mirrors it (BlockUI `mask` precedent).
-let container: any = null
+let container: HTMLElement | null = null
 
 // TieredMenuStyle reads through THIS facade: the `submenu` inlineStyle calls
 // `instance.isItemActive` and the `item` classes call `isItemActive`/
@@ -62,19 +77,19 @@ let container: any = null
 // precedent). Declared before the `useBaseComponent` call (function
 // declarations hoist; order kept explicit for readability — DockSub
 // precedent).
-function isItemActive(processedItem: any) {
-  return props.activeItemPath.some((path: any) => path.key === processedItem.key)
+function isItemActive(processedItem: TieredMenuProcessedItem) {
+  return props.activeItemPath.some((path: TieredMenuProcessedItem) => path.key === processedItem.key)
 }
 
-function isItemFocused(processedItem: any) {
+function isItemFocused(processedItem: TieredMenuProcessedItem) {
   return props.focusedItemId === getItemId(processedItem)
 }
 
-function isItemDisabled(processedItem: any) {
+function isItemDisabled(processedItem: TieredMenuProcessedItem) {
   return getItemProp(processedItem, 'disabled')
 }
 
-const exposed: Record<string, any> = { isItemActive, isItemFocused, isItemDisabled }
+const exposed: Record<string, unknown> = { isItemActive, isItemFocused, isItemDisabled }
 
 const base = useBaseComponent(props, {
   // `hostName` host-walk — the original declares `hostName: 'TieredMenu'`
@@ -83,29 +98,29 @@ const base = useBaseComponent(props, {
   exposed,
 })
 
-function getItemId(processedItem: any) {
+function getItemId(processedItem: TieredMenuProcessedItem) {
   return `${props.menuId}_${processedItem.key}`
 }
 
-function getItemKey(processedItem: any) {
+function getItemKey(processedItem: TieredMenuProcessedItem) {
   return getItemId(processedItem)
 }
 
-function getItemProp(processedItem: any, name: string, params?: any) {
+function getItemProp(processedItem: TieredMenuProcessedItem, name: string, params?: Record<string, unknown>) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name], params)
     : undefined
 }
 
-function getItemLabel(processedItem: any) {
+function getItemLabel(processedItem: TieredMenuProcessedItem) {
   return getItemProp(processedItem, 'label')
 }
 
-function getItemLabelId(processedItem: any) {
+function getItemLabelId(processedItem: TieredMenuProcessedItem) {
   return `${props.menuId}_${processedItem.key}_label`
 }
 
-function getPTOptions(processedItem: any, index: number, key: string) {
+function getPTOptions(processedItem: TieredMenuProcessedItem, index: number, key: string) {
   return base.ptm(key, {
     context: {
       item: processedItem.item,
@@ -117,40 +132,40 @@ function getPTOptions(processedItem: any, index: number, key: string) {
   })
 }
 
-function isItemVisible(processedItem: any) {
+function isItemVisible(processedItem: TieredMenuProcessedItem) {
   return getItemProp(processedItem, 'visible') !== false
 }
 
-function isItemGroup(processedItem: any) {
+function isItemGroup(processedItem: TieredMenuProcessedItem) {
   return isNotEmpty(processedItem.items)
 }
 
 function onEnter() {
-  nestedPosition(container, props.level)
+  nestedPosition(container!, props.level)
 }
 
-function onItemClick(event: any, processedItem: any) {
+function onItemClick(event: MouseEvent, processedItem: TieredMenuProcessedItem) {
   getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item })
   emit('item-click', { originalEvent: event, processedItem, isFocus: true })
 }
 
-function onItemMouseEnter(event: any, processedItem: any) {
+function onItemMouseEnter(event: MouseEvent, processedItem: TieredMenuProcessedItem) {
   emit('item-mouseenter', { originalEvent: event, processedItem })
 }
 
-function onItemMouseMove(event: any, processedItem: any) {
+function onItemMouseMove(event: MouseEvent, processedItem: TieredMenuProcessedItem) {
   emit('item-mousemove', { originalEvent: event, processedItem })
 }
 
 function getAriaSetSize() {
-  return props.items.filter((processedItem: any) => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
+  return props.items.filter(processedItem => isItemVisible(processedItem) && !getItemProp(processedItem, 'separator')).length
 }
 
 function getAriaPosInset(index: number) {
-  return index - props.items.slice(0, index).filter((processedItem: any) => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1
+  return index - props.items.slice(0, index).filter(processedItem => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1
 }
 
-function getMenuItemProps(processedItem: any, index: number) {
+function getMenuItemProps(processedItem: TieredMenuProcessedItem, index: number) {
   return {
     action: mergeProps(
       {
@@ -183,8 +198,8 @@ function getMenuItemProps(processedItem: any, index: number) {
   }
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  container = el as HTMLElement | null
 }
 </script>
 
