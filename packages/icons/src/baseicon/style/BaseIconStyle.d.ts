@@ -7,8 +7,8 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum BaseIconClasses {
+export declare enum BaseIconClasses {
   root = 'p-icon',
 }
-
-export interface BaseIconStyle extends BaseStyle {}
+export interface BaseIconStyle extends BaseStyle {
+}

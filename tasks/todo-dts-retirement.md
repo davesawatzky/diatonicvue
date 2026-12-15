@@ -2664,3 +2664,32 @@ below; counts are re-measured, never quoted from memory.
 - 2.3: icons `BaseIconStyle.d.ts` (style pattern, plain copy; only style
   dir in icons) + `BaseIcon.d.ts` open question (header invention vs
   hand-written forever) — decide before executing.
+
+---
+
+## Batch 2.3 — icons baseicon (2026-12-15)
+
+- **Scope**: `BaseIcon.d.ts` + `BaseIconStyle.d.ts` — completes the icons
+  package (remaining hand-written: `UseBaseIcon.d.ts` runtime mirror,
+  prebuild-generated `index.d.ts` barrel — both deliberate exclusions).
+
+### Changes
+
+- `src/baseicon/style/BaseIconStyle.ts` — verbatim plain copy (style-phase
+  convention: `.ts` keeps `export enum`, regenerated d.ts gets
+  `export declare enum` — BadgeStyle-identical deltas).
+- `src/baseicon/BaseIcon.ts` — plain copy with the standard declare-strip
+  (`export declare type IconEmits` → `export type IconEmits`, primevue
+  precedent); `export declare const Icon: DefineComponent<…>` kept (no
+  wrapper shape — icons are not globally registered as `Icon`; the
+  generator's isComponentModule check correctly does not fire: the triple
+  is named Icon*, not BaseIcon*).
+- Open question from 2.1 RESOLVED: BaseIcon derives like the XIcons (no
+  header invented); the missing `@module` header is simply absent in the
+  generated d.ts too (typedoc/apidoc do not index icons).
+
+### Gates
+
+- icons typecheck ✓ · primevue typecheck ✓ · root lint 0E/836W ✓
+- icons build ✓ — dist sweep: exactly 2 `index.d.ts` changed (baseicon,
+  baseicon/style), 0 runtime `.mjs`; prebuild outputs byte-identical
