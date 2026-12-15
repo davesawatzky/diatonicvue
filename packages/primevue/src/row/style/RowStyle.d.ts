@@ -9,6 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum RowClasses {}
-
-export interface RowStyle extends BaseStyle {}
+export declare enum RowClasses {
+}
+export interface RowStyle extends BaseStyle {
+}

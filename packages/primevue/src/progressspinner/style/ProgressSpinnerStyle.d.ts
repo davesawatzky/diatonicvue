@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ProgressSpinnerClasses {
+export declare enum ProgressSpinnerClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum ProgressSpinnerClasses {
    */
   circle = 'p-progressspinner-circle',
 }
-
-export interface ProgressSpinnerStyle extends BaseStyle {}
+export interface ProgressSpinnerStyle extends BaseStyle {
+}

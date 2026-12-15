@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SkeletonClasses {
+export declare enum SkeletonClasses {
   /**
    * Class name of the root element
    */
   root = 'p-skeleton',
 }
-
-export interface SkeletonStyle extends BaseStyle {}
+export interface SkeletonStyle extends BaseStyle {
+}

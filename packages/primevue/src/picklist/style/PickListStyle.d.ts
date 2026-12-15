@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum PickListClasses {
+export declare enum PickListClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum PickListClasses {
    */
   targetControls = 'p-picklist-target-controls',
 }
-
-export interface PickListStyle extends BaseStyle {}
+export interface PickListStyle extends BaseStyle {
+}

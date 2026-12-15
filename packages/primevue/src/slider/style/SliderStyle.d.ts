@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SliderClasses {
+export declare enum SliderClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum SliderClasses {
    */
   handle = 'p-slider-handle',
 }
-
-export interface SliderStyle extends BaseStyle {}
+export interface SliderStyle extends BaseStyle {
+}

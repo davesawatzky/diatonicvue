@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum PaginatorClasses {
+export declare enum PaginatorClasses {
   /**
    * Class name of the paginator element
    */
@@ -79,5 +79,5 @@ export enum PaginatorClasses {
    */
   pcJumpToPageInputText = 'p-paginator-jtp-input',
 }
-
-export interface PaginatorStyle extends BaseStyle {}
+export interface PaginatorStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ScrollTopClasses {
+export declare enum ScrollTopClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum ScrollTopClasses {
    */
   icon = 'p-scrolltop-icon',
 }
-
-export interface ScrollTopStyle extends BaseStyle {}
+export interface ScrollTopStyle extends BaseStyle {
+}

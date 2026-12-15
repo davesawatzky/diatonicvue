@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum MenuClasses {
+export declare enum MenuClasses {
   /**
    * Class name of the root element
    */
@@ -55,5 +55,5 @@ export enum MenuClasses {
    */
   itemLabel = 'p-menu-item-label',
 }
-
-export interface MenuStyle extends BaseStyle {}
+export interface MenuStyle extends BaseStyle {
+}

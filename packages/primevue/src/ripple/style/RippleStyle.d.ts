@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum RippleClasses {
+export declare enum RippleClasses {
   /**
    * Class name of the root element
    */
   root = 'p-ink',
 }
-
-export interface RippleStyle extends BaseStyle {}
+export interface RippleStyle extends BaseStyle {
+}

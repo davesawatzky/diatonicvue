@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SelectButtonClasses {
+export declare enum SelectButtonClasses {
   /**
    * Class name of the root element
    */
   root = 'p-selectbutton',
 }
-
-export interface SelectButtonStyle extends BaseStyle {}
+export interface SelectButtonStyle extends BaseStyle {
+}

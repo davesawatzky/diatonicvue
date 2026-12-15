@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum RadioButtonClasses {
+export declare enum RadioButtonClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum RadioButtonClasses {
    */
   icon = 'p-radiobutton-icon',
 }
-
-export interface RadioButtonStyle extends BaseStyle {}
+export interface RadioButtonStyle extends BaseStyle {
+}

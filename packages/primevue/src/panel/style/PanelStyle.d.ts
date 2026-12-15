@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum PanelClasses {
+export declare enum PanelClasses {
   /**
    * Class name of the root element
    */
@@ -43,5 +43,5 @@ export enum PanelClasses {
    */
   footer = 'p-panel-footer',
 }
-
-export interface PanelStyle extends BaseStyle {}
+export interface PanelStyle extends BaseStyle {
+}

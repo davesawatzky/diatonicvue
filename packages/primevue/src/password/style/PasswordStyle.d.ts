@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum PasswordClasses {
+export declare enum PasswordClasses {
   /**
    * Class name of the root element
    */
@@ -47,5 +47,5 @@ export enum PasswordClasses {
    */
   meterText = 'p-password-meter-text',
 }
-
-export interface PasswordStyle extends BaseStyle {}
+export interface PasswordStyle extends BaseStyle {
+}

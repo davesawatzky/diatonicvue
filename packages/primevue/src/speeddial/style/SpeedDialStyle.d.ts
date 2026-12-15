@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SpeedDialClasses {
+export declare enum SpeedDialClasses {
   /**
    * Class name of the root element
    */
@@ -39,5 +39,5 @@ export enum SpeedDialClasses {
    */
   mask = 'p-speeddial-mask',
 }
-
-export interface SpeedDialStyle extends BaseStyle {}
+export interface SpeedDialStyle extends BaseStyle {
+}

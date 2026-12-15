@@ -2283,6 +2283,18 @@ below; counts are re-measured, never quoted from memory.
           runtime files.
         - Gates: typecheck 0 · build 0 · parity 479 = 479 (0 new) ·
           unit 3F/435P · showcase 0 · lint 0E/836W.
+- [x] Batch 1.34 — Styles cluster 3/4: 31 modules (megamenu → splitbutton).
+        - Derivation verbatim; drift = same 3 tsc cosmetics (95+/93-, 31
+          files); 0 enum-member-line changes. Empty enums: portal, row —
+          PortalStyle migrates cleanly despite the Portal COMPONENT
+          exclusion (the exclusion was the component d.ts's missing
+          @module header / apidoc non-indexing; PortalStyle.d.ts has the
+          full header + Live Demo, audit-verified). 9 of 11 empty enums
+          migrated; styleclass remains.
+        - dist: md5 sweep — exactly 31 style `index.d.ts` changed (62),
+          0 runtime files.
+        - Gates: typecheck 0 · build 0 · parity 479 = 479 (0 new) ·
+          unit 3F/435P · showcase 0 · lint 0E/836W.
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.

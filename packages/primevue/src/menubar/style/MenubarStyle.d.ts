@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum MenubarClasses {
+export declare enum MenubarClasses {
   /**
    * Class name of the root element
    */
@@ -63,5 +63,5 @@ export enum MenubarClasses {
    */
   end = 'p-menubar-end',
 }
-
-export interface MenubarStyle extends BaseStyle {}
+export interface MenubarStyle extends BaseStyle {
+}

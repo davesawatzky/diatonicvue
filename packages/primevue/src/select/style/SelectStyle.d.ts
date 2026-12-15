@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SelectClasses {
+export declare enum SelectClasses {
   /**
    * Class name of the root element
    */
@@ -83,5 +83,5 @@ export enum SelectClasses {
    */
   emptyMessage = 'p-select-empty-message',
 }
-
-export interface SelectStyle extends BaseStyle {}
+export interface SelectStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum OrganizationChartClasses {
+export declare enum OrganizationChartClasses {
   /**
    * Class name of the root element
    */
@@ -51,5 +51,5 @@ export enum OrganizationChartClasses {
    */
   nodeChildren = 'p-organizationchart-node-children',
 }
-
-export interface OrganizationChartStyle extends BaseStyle {}
+export interface OrganizationChartStyle extends BaseStyle {
+}

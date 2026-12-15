@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum MeterGroupClasses {
+export declare enum MeterGroupClasses {
   /**
    * Class name of the root element
    */
@@ -43,5 +43,5 @@ export enum MeterGroupClasses {
    */
   labelText = 'p-metergroup-label-text',
 }
-
-export interface MeterGroupStyle extends BaseStyle {}
+export interface MeterGroupStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum OrderListClasses {
+export declare enum OrderListClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum OrderListClasses {
    */
   controls = 'p-orderlist-controls',
 }
-
-export interface OrderListStyle extends BaseStyle {}
+export interface OrderListStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum RatingClasses {
+export declare enum RatingClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum RatingClasses {
    */
   offIcon = 'p-rating-off-icon',
 }
-
-export interface RatingStyle extends BaseStyle {}
+export interface RatingStyle extends BaseStyle {
+}

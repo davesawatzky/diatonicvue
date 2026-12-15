@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum SplitButtonClasses {
+export declare enum SplitButtonClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum SplitButtonClasses {
    */
   pcDropdown = 'p-splitbutton-dropdown',
 }
-
-export interface SplitButtonStyle extends BaseStyle {}
+export interface SplitButtonStyle extends BaseStyle {
+}

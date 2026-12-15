@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum OverlayBadgeClasses {
+export declare enum OverlayBadgeClasses {
   /**
    * Class name of the root element
    */
   root = 'p-overlaybadge',
 }
-
-export interface OverlayBadgeStyle extends BaseStyle {}
+export interface OverlayBadgeStyle extends BaseStyle {
+}

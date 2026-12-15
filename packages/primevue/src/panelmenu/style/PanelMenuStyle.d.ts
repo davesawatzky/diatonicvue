@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum PanelMenuClasses {
+export declare enum PanelMenuClasses {
   /**
    * Class name of the root element
    */
@@ -80,5 +80,5 @@ export enum PanelMenuClasses {
   submenu = 'p-panelmenu-submenu',
   separator = 'p-menuitem-separator',
 }
-
-export interface PanelMenuStyle extends BaseStyle {}
+export interface PanelMenuStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum PopoverClasses {
+export declare enum PopoverClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum PopoverClasses {
    */
   content = 'p-popover-content',
 }
-
-export interface PopoverStyle extends BaseStyle {}
+export interface PopoverStyle extends BaseStyle {
+}

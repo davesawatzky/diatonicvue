@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ScrollPanelClasses {
+export declare enum ScrollPanelClasses {
   /**
    * Class name of the root element
    */
@@ -31,5 +31,5 @@ export enum ScrollPanelClasses {
    */
   barY = 'p-scrollpanel-bar-y',
 }
-
-export interface ScrollPanelStyle extends BaseStyle {}
+export interface ScrollPanelStyle extends BaseStyle {
+}

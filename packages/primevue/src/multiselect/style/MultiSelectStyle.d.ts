@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum MultiSelectClasses {
+export declare enum MultiSelectClasses {
   /**
    * Class name of the root element
    */
@@ -87,5 +87,5 @@ export enum MultiSelectClasses {
    */
   emptyMessage = 'p-multiselect-empty-message',
 }
-
-export interface MultiSelectStyle extends BaseStyle {}
+export interface MultiSelectStyle extends BaseStyle {
+}

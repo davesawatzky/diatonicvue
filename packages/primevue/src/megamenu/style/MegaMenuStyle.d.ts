@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum MegaMenuClasses {
+export declare enum MegaMenuClasses {
   /**
    * Class name of the root element
    */
@@ -79,5 +79,5 @@ export enum MegaMenuClasses {
    */
   end = 'p-megamenu-end',
 }
-
-export interface MegaMenuStyle extends BaseStyle {}
+export interface MegaMenuStyle extends BaseStyle {
+}

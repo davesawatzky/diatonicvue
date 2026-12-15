@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum MessageClasses {
+export declare enum MessageClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum MessageClasses {
    */
   closeIcon = 'p-message-close-icon',
 }
-
-export interface MessageStyle extends BaseStyle {}
+export interface MessageStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ProgressBarClasses {
+export declare enum ProgressBarClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum ProgressBarClasses {
    */
   label = 'p-progressbar-label',
 }
-
-export interface ProgressBarStyle extends BaseStyle {}
+export interface ProgressBarStyle extends BaseStyle {
+}
