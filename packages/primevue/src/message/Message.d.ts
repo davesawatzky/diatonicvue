@@ -1,6 +1,6 @@
 /**
  *
- * Message groups a collection of contents in tabs.
+ * Messages is used to display inline messages with various severities.
  *
  * [Live Demo](https://www.primevue.org/message/)
  *
@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { ButtonHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type MessagePassThroughOptionType<T = any> = MessagePassThroughAttributes | ((options: MessagePassThroughMethodOptions<T>) => MessagePassThroughAttributes | string) | string | null | undefined
-
-export declare type MessagePassThroughTransitionType<T = any> = TransitionProps | ((options: MessagePassThroughMethodOptions<T>) => TransitionProps) | undefined
-
+export type MessagePassThroughOptionType<T = any> = MessagePassThroughAttributes | ((options: MessagePassThroughMethodOptions<T>) => MessagePassThroughAttributes | string) | string | null | undefined
+export type MessagePassThroughTransitionType<T = any> = TransitionProps | ((options: MessagePassThroughMethodOptions<T>) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -41,7 +39,6 @@ export interface MessagePassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link MessageProps.pt}
@@ -85,14 +82,12 @@ export interface MessagePassThroughOptions<T = any> {
    */
   transition?: MessagePassThroughTransitionType<T>
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface MessagePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Message component.
  */
@@ -103,7 +98,6 @@ export interface MessageState {
    */
   visible: boolean
 }
-
 /**
  * Defines valid properties in Message component.
  */
@@ -128,7 +122,7 @@ export interface MessageProps {
    * Delay in milliseconds to close the message automatically.
    * @defaultValue null
    */
-  life?: number | undefined
+  life?: number | undefined | null
   /**
    * Display a custom icon for the message.
    */
@@ -140,7 +134,7 @@ export interface MessageProps {
   /**
    * Used to pass all properties of the HTMLButtonElement to the close button.
    */
-  closeButtonProps?: ButtonHTMLAttributes | undefined
+  closeButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -163,14 +157,13 @@ export interface MessageProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Specifies the variant of the component.
    * @defaultValue undefined
    */
-  variant?: HintedString<'outlined' | 'simple'> | undefined
+  variant?: HintedString<'outlined' | 'simple'> | undefined | null
 }
-
 /**
  * Defines valid slots in Message slots.
  */
@@ -210,7 +203,6 @@ export interface MessageSlots {
     closeCallback: () => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Message component.
  */
@@ -225,8 +217,7 @@ export interface MessageEmitsOptions {
    */
   'life-end': () => void
 }
-
-export declare type MessageEmits = EmitFn<MessageEmitsOptions>
+export type MessageEmits = EmitFn<MessageEmitsOptions>
 
 /**
  * **PrimeVue - Message**

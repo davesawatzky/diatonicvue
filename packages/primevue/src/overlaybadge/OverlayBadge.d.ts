@@ -13,8 +13,7 @@ import type { BadgePassThroughOptions } from 'primevue/badge'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type OverlayBadgePassThroughOptionType<T = any> = OverlayBadgePassThroughAttributes | ((options: OverlayBadgePassThroughMethodOptions<T>) => OverlayBadgePassThroughAttributes | string) | string | null | undefined
-
+export type OverlayBadgePassThroughOptionType<T = any> = OverlayBadgePassThroughAttributes | ((options: OverlayBadgePassThroughMethodOptions<T>) => OverlayBadgePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -36,7 +35,6 @@ export interface OverlayBadgePassThroughMethodOptions<T> {
    */
   parent: T
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -46,14 +44,12 @@ export interface OverlayBadgeSharedPassThroughMethodOptions {
    */
   props: OverlayBadgeProps
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface OverlayBadgePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link OverlayBadgeProps.pt}
@@ -74,7 +70,6 @@ export interface OverlayBadgePassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Defines valid properties in OverlayBadge component.
  */
@@ -82,7 +77,7 @@ export interface OverlayBadgeProps {
   /**
    * Value to display inside the badge.
    */
-  value?: string | number
+  value?: string | number | null
   /**
    * Severity type of the badge.
    */
@@ -111,7 +106,6 @@ export interface OverlayBadgeProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in OverlayBadge component.
  */
@@ -121,13 +115,12 @@ export interface OverlayBadgeSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in OverlayBadge component.
  */
-export interface OverlayBadgeEmitsOptions {}
-
-export declare type OverlayBadgeEmits = EmitFn<OverlayBadgeEmitsOptions>
+export interface OverlayBadgeEmitsOptions {
+}
+export type OverlayBadgeEmits = EmitFn<OverlayBadgeEmitsOptions>
 
 /**
  * **PrimeVue - OverlayBadge**

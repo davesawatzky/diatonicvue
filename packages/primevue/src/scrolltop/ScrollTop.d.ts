@@ -9,14 +9,12 @@
  */
 import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
-import type { ButtonPassThroughOptions, ButtonProps } from 'primevue/button'
+import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type ScrollTopPassThroughOptionType = ScrollTopPassThroughAttributes | ((options: ScrollTopPassThroughMethodOptions) => ScrollTopPassThroughAttributes | string) | string | null | undefined
-
-export declare type ScrollTopPassThroughTransitionType = TransitionProps | ((options: ScrollTopPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type ScrollTopPassThroughOptionType = ScrollTopPassThroughAttributes | ((options: ScrollTopPassThroughMethodOptions) => ScrollTopPassThroughAttributes | string) | string | null | undefined
+export type ScrollTopPassThroughTransitionType = TransitionProps | ((options: ScrollTopPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +44,6 @@ export interface ScrollTopPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -60,7 +57,6 @@ export interface ScrollTopSharedPassThroughMethodOptions {
    */
   state: ScrollTopState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ScrollTopProps.pt}
@@ -81,14 +77,12 @@ export interface ScrollTopPassThroughOptions {
    */
   transition?: ScrollTopPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ScrollTopPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in ScrollTop component.
  */
@@ -99,7 +93,6 @@ export interface ScrollTopState {
    */
   visible: boolean
 }
-
 /**
  * Defines valid properties in ScrollTop component.
  */
@@ -149,7 +142,6 @@ export interface ScrollTopProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ScrollTop component.
  */
@@ -159,13 +151,12 @@ export interface ScrollTopSlots {
    */
   icon: () => VNode[]
 }
-
 /**
  * Defines valid emits in ScrollTop component.
  */
-export interface ScrollTopEmitsOptions {}
-
-export declare type ScrollTopEmits = EmitFn<ScrollTopEmitsOptions>
+export interface ScrollTopEmitsOptions {
+}
+export type ScrollTopEmits = EmitFn<ScrollTopEmitsOptions>
 
 /**
  * **PrimeVue - ScrollTop**

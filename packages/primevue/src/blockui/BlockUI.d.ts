@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type BlockUIPassThroughOptionType = BlockUIPassThroughAttributes | ((options: BlockUIPassThroughMethodOptions) => BlockUIPassThroughAttributes | string) | string | null | undefined
-
+export type BlockUIPassThroughOptionType = BlockUIPassThroughAttributes | ((options: BlockUIPassThroughMethodOptions) => BlockUIPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface BlockUIPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link BlockUIProps.pt}
@@ -63,14 +61,12 @@ export interface BlockUIPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface BlockUIPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in BlockUI component.
  */
@@ -81,7 +77,6 @@ export interface BlockUIState {
    */
   isBlocked: boolean
 }
-
 /**
  * Defines valid properties in BlockUI component
  */
@@ -126,7 +121,6 @@ export interface BlockUIProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in BlockUI component
  */
@@ -136,7 +130,6 @@ export interface BlockUISlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in BlockUI component
  */
@@ -150,8 +143,7 @@ export interface BlockUIEmitsOptions {
    */
   unblock: () => void
 }
-
-export declare type BlockUIEmits = EmitFn<BlockUIEmitsOptions>
+export type BlockUIEmits = EmitFn<BlockUIEmitsOptions>
 
 /**
  * **PrimeVue - BlockUI**

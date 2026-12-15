@@ -1,4 +1,5 @@
 /**
+ * @deprecated since v4. Use Message component instead.
  *
  * InlineMessage component is useful in cases where a single message needs to be displayed related to an element such as forms. It has one property, severity of the message.
  *
@@ -12,8 +13,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type InlineMessagePassThroughOptionType = InlineMessagePassThroughAttributes | ((options: InlineMessagePassThroughMethodOptions) => InlineMessagePassThroughAttributes | string) | string | null | undefined
-
+export type InlineMessagePassThroughOptionType = InlineMessagePassThroughAttributes | ((options: InlineMessagePassThroughMethodOptions) => InlineMessagePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +43,6 @@ export interface InlineMessagePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InlineMessageProps.pt}
@@ -67,14 +66,12 @@ export interface InlineMessagePassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InlineMessagePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in InlineMessage component.
  */
@@ -85,7 +82,6 @@ export interface InlineMessageState {
    */
   visible: boolean
 }
-
 /**
  * Defines valid properties in InlineMessage component.
  */
@@ -132,10 +128,9 @@ export interface InlineMessageSlots {
    */
   icon: () => VNode[]
 }
-
-export interface InlineMessageEmitsOptions {}
-
-export declare type InlineMessageEmits = EmitFn<InlineMessageEmitsOptions>
+export interface InlineMessageEmitsOptions {
+}
+export type InlineMessageEmits = EmitFn<InlineMessageEmitsOptions>
 
 /**
  * @deprecated since v4. Use Message component instead.

@@ -1279,6 +1279,91 @@ below; counts are re-measured, never quoted from memory.
         new (4 nulls + 1 ScrollPanel description path) + cumulative 388 ·
         repo-wide lint 0E/709W (696 + 13 carry-overs; after the `<img>`
         carry-over fix; no-tabs stays 35).
+- [x] Batch 1.18 — message/feedback + floating-overlay SFC family
+      (message, inlinemessage, blockui, overlaybadge, scrolltop): types
+      into source → regenerate → gates → apidoc parity → flag list.
+      Scope: 5 shadows → 5 sibling types modules (229/139/154/130/168
+      lines); SFC macro conversion skipped (1.2–1.17 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formG.mjs`) with
+        asserted-unique fixes + the 1.15 TAIL_EXPORTS inventory assertion
+        (all five post-wrapper named-export inventories EMPTY). **5 `|
+        null` truth-fixes**: Message x4 (life — published `number`,
+        runtime `{type: Number, default: null}`; closeButtonProps —
+        published `ButtonHTMLAttributes`, runtime `{type: null, default:
+        null}`; size + variant — published `HintedString<...>`, runtime
+        `{type: String, default: null}`), OverlayBadge x1 (value —
+        published `string | number`, runtime `{type: [String, Number],
+        default: null}`). InlineMessage/BlockUI/ScrollTop x0. OverlayBadge
+        severity/size ALREADY published `| null` (runtime default null) —
+        correctly not flagged by the audit. No skips (no `any`-published
+        null-default props in the batch). No spread-inherited fixes (all
+        five spread baseComponentProps only — all four published;
+        Message's `...closeButtonProps` is a template v-bind object
+        spread, `...base` is `base.cx/ptmi/ptm(...)`).
+      - **Zero prop/emit additions**. Emit parity: Message 2=2 (close,
+        life-end), BlockUI 2=2 (block, unblock); InlineMessage/OverlayBadge/
+        ScrollTop 0=0 (no defineEmits; empty published EmitsOptions).
+      - **Message header description fix** (copy-paste-error class,
+        flagged): the header carried the TabView/Tabs text "Message groups
+        a collection of contents in tabs." while the wrapper held the
+        correct canonical "Messages is used to display inline messages
+        with various severities." Fixed the header to the wrapper's exact
+        text (Checkbox/ColorPicker/Knob/InputChips Tabs-copy-paste
+        precedent). Header-side fix keeps the regenerated wrapper
+        description unchanged; the apidoc MODULE description path
+        (.message.description) diffs.
+      - **InlineMessage `@deprecated` preserved** (new subcategory,
+        flagged): the hand-written wrapper carried `@deprecated since v4.
+        Use Message component instead.` as a leading tag but the header
+        did NOT — the one deprecated component whose notice was
+        wrapper-only. The generator derives the wrapper from the header
+        (leadingTags mechanism, AccordionTab/TabView precedent), so the
+        lift alone would drop the tag. Fixed by adding `@deprecated` as
+        the first header line (AccordionTab/TabView hand-written shape).
+        Result: the wrapper reproduces the hand-written shape exactly
+        (component.description stays ""); module.description becomes ""
+        (typedoc text-before-first-tag extraction) — consistent with the
+        AccordionTab/TabView baselines (both module.desc=""). The v4
+        deprecation itself is an upstream notice — recorded, not acted on.
+      - **Message `sticky` dead published prop KEPT + flagged**: published
+        `sticky?: boolean | undefined` (with `@deprecated since 4.0.`
+        prop JSDoc) but NO runtime defineProps site and no template/
+        `$attrs` usage anywhere in Message.vue (dead published drift,
+        like OrgChart's dead 'node-collapsed' emit 1.16). Never narrow
+        without approval — kept + flagged; removal is a follow-up.
+      - **Dead `ButtonProps` import dropped from ScrollTop.ts** (OrderList
+        1.14 precedent): the hand-written d.ts imported ButtonProps but
+        referenced it only in the `@type {ButtonProps}` JSDoc tag (actual
+        prop type `object`); the generator already elides it from the
+        emitted .d.ts (byte-identical, md5-verified), so the drop is
+        .ts-only, removes the no-unused-vars warning, zero apidoc/dist
+        impact. (An initial carry-over decision cited a ConfirmationOptions
+        pattern that does not exist — corrected to the OrderList precedent.)
+      - **Faithful lifts** (recorded not corrected): BlockUI "BlockUI
+        represents people using icons, labels and images." + OverlayBadge
+        "OverlayBadge represents people using icon, label, image and
+        badge." headers == wrapper (Badge/Avatar copy-paste-looking but
+        no divergent in-repo canonical source); ScrollTop "used to
+        navigates to the top" grammar typo present in BOTH header and
+        wrapper (Image "tranformation" precedent). OverlayBadge header
+        Live Demo URL points at `badge/` (helper-component pattern,
+        Column→datatable/ 1.15) → wrapper `.../badge/` (== current). No
+        wrapper URL normalization this batch (all five header == wrapper).
+      - Post-wrapper named exports: NONE in any of the five (asserted).
+        No tab characters (no-tabs stays 35).
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; ScrollTop buttonProps
+        factory default (published type unchanged); Message `sticky`
+        (dead drift — kept, flagged).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 3W =
+        3 new carry-overs — Message.ts verbatim JSDoc; .d.ts files clean)
+        · unit suite 3F/435P of 438 (baseline; same 3 orderlist/picklist)
+        · library build EXIT 0 (5 dist index.d.ts byte-identical to src) ·
+        showcase build EXIT 0 · apidoc parity (semantic): **400 paths,
+        intended-only** = 7 new (5 nulls + 1 Message module description
+        fix + 1 InlineMessage module description) + cumulative 393 ·
+        repo-wide lint 0E/712W (709 + 3 carry-overs; after the record
+        append; no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1379,6 +1464,11 @@ below; counts are re-measured, never quoted from memory.
 | Fieldset, Splitter, SplitterPanel | 4 props gain `\| null` (Fieldset toggleButtonProps — `AnchorHTMLAttributes`; Splitter stateKey — `string`; SplitterPanel size + minSize — `number`) | runtime default null (established precedent, plan-approved truth-fix category); no `any`-published null-default props to skip in this batch | apidoc-verified (4 diff paths); pending checkpoint |
 | ScrollPanel | wrapper description typo fixed: "...native browser scrollbar.." (double period) → "...scrollbar." (single, header-aligned) | **doc-only** — generator contract (wrapper aligns to header); the header text is official-docs-aligned; module description unchanged | apidoc-verified (1 description path); pending checkpoint |
 | SplitterPanel | wrapper Live Demo URL normalized from `https://www.primevue.org/splitterpanel/` to the header URL `https://www.primevue.org/splitter/` | **doc-only** — generator contract (wrapper URL = header URL verbatim + trailing slash); SplitterPanel is a helper component for Splitter with no standalone docs page (Column/ColumnGroup → datatable/ 1.15, RadioButtonGroup → radiobutton/ 1.12 pattern); header source of truth, kept faithful | not apidoc-indexed; recorded |
+| Message, OverlayBadge | 5 props gain `\| null` (Message: life, closeButtonProps, size, variant; OverlayBadge: value) | runtime default null (established precedent, plan-approved truth-fix category); OverlayBadge severity/size already published `\| null` (runtime default null — correctly not re-flagged) | apidoc-verified (5 diff paths); pending checkpoint |
+| Message | header description fixed: "Message groups a collection of contents in tabs." → "Messages is used to display inline messages with various severities." | **metadata correction** — Tabs copy-paste error in the header; the wrapper text was correct (canonical); module apidoc description now correct | apidoc-verified (1 description path); pending checkpoint |
+| InlineMessage | `@deprecated since v4` notice moved from wrapper-only into the header (AccordionTab/TabView pattern); module apidoc description text → "" | **generator contract** — the wrapper is derived from the header, so preserving the deprecation notice requires it in the header; component.description stays ""; module.description="" matches the AccordionTab/TabView deprecated-component baselines; the v4 deprecation itself is an upstream notice (recorded, not acted on) | apidoc-verified (1 module description path); pending checkpoint |
+| Message | dead published prop `sticky` KEPT (no runtime site) | **no-narrow rule** — published `sticky?: boolean \| undefined` with `@deprecated since 4.0.` JSDoc but no runtime defineProps/template usage (dead drift, OrgChart 'node-collapsed' 1.16 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
+| ScrollTop | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 precedent; the hand-written d.ts imported it but referenced it only in the `@type {ButtonProps}` JSDoc tag (actual prop type `object`); the generator already elides it from the emitted .d.ts (byte-identical); keeps the source lint-clean | zero apidoc impact; recorded |
 
 ## Follow-ups recorded (not this plan)
 
