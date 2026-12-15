@@ -2056,6 +2056,76 @@ below; counts are re-measured, never quoted from memory.
         impact) · showcase build EXIT 0 · repo-wide lint 0E/818W —
         ZERO delta vs 1.27 (type-only edits to existing .ts, no new
         JSDoc → no new carry-overs).
+- [x] Batch 1.29 — Editor + Chart: types into source → regenerate →
+      gates → apidoc parity → flag list.
+      - Scope: 2 dirs audited -> 2 types modules (Editor.ts, Chart.ts),
+        pure derivations (.d.ts minus wrapper minus DefineComponent,
+        `export declare type` → `export type`); SFCs untouched. Chart
+        is a hasMethods case (ChartMethods defined BEFORE the wrapper,
+        survives derivation; generator detected it -> 4th type arg
+        `DefineComponent<ChartProps, ChartSlots, ChartEmits, ChartMethods>`
+        re-emitted; VirtualScroller pending precedent).
+      - **1 truth-fix** (Chart canvasProps — the ONLY explicit runtime
+        `default: null` across both dirs: `{type: null, default: null}`,
+        spread into the canvas v-bind; published `CanvasHTMLAttributes |
+        undefined` missing null -> append ` | null`). Editor has NO
+        truth-fixes: editorStyle/modules are `type: null` shorthands
+        (not null defaults); baseEditableHolderProps all `default:
+        undefined`; baseComponentProps all `default: undefined`.
+      - **1 prop addition** (Editor `disabled?: boolean | undefined`) —
+        baseEditableHolderProps spread includes `disabled: {type:
+        Boolean, default: false}` but published EditorProps omitted it
+        while ALL other migrated baseEditableHolder siblings publish it
+        (AutoComplete/InputNumber/Checkbox/... 20+); PickList/OrderList
+        precedent (runtime Boolean default-false + published gap -> add
+        with sibling JSDoc verbatim + `@defaultValue false`); inserted
+        after `invalid` mirroring AutoComplete's adjacency (base order
+        invalid -> disabled). Editor props parity now 15 = 15 (4 base +
+        6 editableHolder + 5 own).
+      - Audits: Editor emits 5 = 5 (update:modelValue/value-change/
+        text-change/selection-change/load; payloads match the runtime
+        emit objects field-for-field); Chart emits 2 = 2 (select/loaded)
+        + props 11 = 11 (4 base + 7 own; Chart does NOT spread
+        baseEditableHolderProps so no disabled/formControl there).
+      - `any` census — ALL KEPT (1.26/1.27 pure-derivation mode;
+        eradication deferred to the follow-up campaign): Editor PT
+        instance/attrs/parent + `[key: string]: any` + DesignToken<any>;
+        defaultValue/formats/editorStyle/modules shorthands (extension
+        points; formats `type: Array` has no element-type evidence);
+        formControl `Record<string, any>` (shared base — identical form
+        across 9 siblings, verified); Quill emit payloads textValue x2 /
+        delta / range / oldRange / instance x3 (quill ships NO .d.ts —
+        untypeable without inventing a shim; textValue is `string` at
+        runtime, `quill.getText().trim()` — recorded as the clearest
+        eradication candidate). Chart PT boilerplate + ChartSelectEvent
+        element (`HTMLElement | any`, tsc does NOT normalize — preserved
+        verbatim) / dataset + plugins + loaded + getChart +
+        generateLegend (chart.js HAS .d.ts — element/dataset are
+        ActiveElement[s], plugins Plugin[], loaded/getChart Chart — but
+        tightening to external-library types is an architectural
+        decision deferred to eradication; recorded).
+      - d.ts diff (generated vs hand-written): Chart = canvasProps null
+        + declare-type x2 + `ChartSlots {}` -> multi-line (cosmetic) +
+        blank-lines; Editor = disabled addition + declare-type x2 +
+        blank-lines. No other surface change; wrappers unchanged.
+      - **Retroactive `disabled` prop-addition audit** (side-finding
+        while fixing Editor): baseEditableHolderProps users whose
+        published Props omit `disabled` — CheckboxGroup, InputText,
+        RadioButtonGroup CONFIRMED real gaps (all verified to spread the
+        base); TextArea VERIFIED false-positive (references
+        baseEditableHolderProps but does NOT spread it). Out of 1.29
+        scope (separate components, already migrated) -> Follow-ups.
+      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (BOTH
+        dist index.d.ts byte-identical to src; re-run after the
+        disabled addition) · apidoc build EXIT 0 · apidoc parity
+        (semantic): **477 paths = 475 + exactly the 2 intended paths
+        (net +2**: Chart canvasProps `| null` + Editor
+        `props[disabled]: ADDED`; 0 REMOVED — the ChartSlots/declare-type
+        cosmetics produced no apidoc paths) · unit suite 3F/435P of 438
+        (baseline; type-only changes, no runtime impact) · showcase
+        build EXIT 0 · repo-wide lint 0E/818W — ZERO delta vs 1.28 (all
+        @param tags match their signatures; Editor's toolbar slot has no
+        slot-scope params -> no carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -2183,6 +2253,9 @@ below; counts are re-measured, never quoted from memory.
 | Dock | published `focus`/`blur` emits KEPT despite no forwarding runtime emit site (DockSub.vue emits them; Dock.vue declares no emits and binds no listeners, so they never surface on Dock) | **no-narrow rule** — campaign only adds truth, never narrows (SelectButton precedent); the runtime quirk (events die in the Dock/DockSub split) is recorded, not fixed | no apidoc change (baseline parity); recorded decision |
 | SpeedDial | dead `ButtonProps` import dropped from the types module (and from the regenerated .d.ts import line) | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `object \| undefined`); tsc emit elides unused imports, keeping the source lint-clean; nothing imports ButtonProps from primevue/speeddial (verified) | zero apidoc impact (typedoc does not render import lines); recorded |
 | inplace, tabmenu, terminal, toolbar | 7 props gain `\| null` — **retroactive truth-fixes** in already-migrated components (batch 1.28): Inplace displayProps; TabMenu model/ariaLabel/ariaLabelledby; Terminal welcomeMessage/prompt; Toolbar ariaLabelledby | runtime explicit `default: null` (established precedent, plan-approved truth-fix category); these were the gaps the 1.27 repo-wide audit found in ALREADY-migrated components — TabMenu was a batch-1.8 miss, Terminal/Toolbar/Inplace were batch-1.26 pure-derivation audits that skipped the truth-fix category; found + fixed retroactively, NOT during their original batches | apidoc-verified (7 diff paths, 475 = 468 + 7); pending checkpoint |
+| chart | new prop gains `\| null`: `canvasProps?: CanvasHTMLAttributes \| undefined \| null` | runtime explicit `{type: null, default: null}` (the only explicit `default: null` in the 1.29 scope; spread into the canvas v-bind); published type was missing null (Badge precedent, plan-approved truth-fix category) | apidoc-verified (1 diff path, 477 = 475 + 2); pending checkpoint |
+| editor | new prop added to published types: `disabled?: boolean \| undefined` | **prop addition** (PickList/OrderList 1.x precedent) — baseEditableHolderProps spread includes `disabled: {type: Boolean, default: false}` but published EditorProps omitted it while all migrated siblings publish it; AutoComplete sibling JSDoc verbatim + `@defaultValue false`; inserted after `invalid` mirroring AutoComplete adjacency | apidoc-verified (1 ADDED path); pending checkpoint |
+| editor, chart | ~17 + ~11 `any` sites ALL KEPT (pure-derivation mode, 1.26/1.27 precedent; eradication deferred) | Editor: PT boilerplate + defaultValue/formats/editorStyle/modules shorthands (extension points) + formControl `Record<string, any>` (shared base, 9-sibling identical) + Quill emit payloads (quill ships NO .d.ts — untypeable; textValue `string` at runtime recorded as clearest eradication candidate). Chart: PT boilerplate + chart.js-related element/dataset/plugins/loaded/getChart/generateLegend (chart.js HAS .d.ts — ActiveElement/Plugin/Chart knowable — but external-library typing deferred to eradication as an architectural decision) | no apidoc change (any-sites unchanged); recorded decision |
 
 ## Follow-ups recorded (not this plan)
 
@@ -2236,3 +2309,14 @@ below; counts are re-measured, never quoted from memory.
 - themes `types/**` + nuxt-module virtual stubs (declaration-first, out of
   scope).
 - `instance: any` wave in PT method options.
+- **Retroactive `disabled` prop-addition gaps** (found by the 1.29 audit):
+  CheckboxGroup, InputText, RadioButtonGroup spread `baseEditableHolderProps`
+  (which defines `disabled: {type: Boolean, default: false}`) but their
+  published `<X>Props` omit `disabled` — the same shape as the Editor gap
+  fixed in 1.29 (PickList/OrderList precedent applies). TextArea was
+  verified a FALSE positive (references baseEditableHolderProps but does NOT
+  spread it). Fix each in a follow-up: add `disabled?: boolean | undefined`
+  + sibling JSDoc verbatim, regenerate, parity-gate. A full scripted
+  prop-addition audit (runtime defineProps props missing from published
+  interfaces, all default values — not just `default: null`) is the natural
+  companion to the 1.27 truth-fix audit.

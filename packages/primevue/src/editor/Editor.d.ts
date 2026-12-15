@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type EditorPassThroughOptionType = EditorPassThroughAttributes | ((options: EditorPassThroughMethodOptions) => EditorPassThroughAttributes | string) | string | null | undefined
-
+export type EditorPassThroughOptionType = EditorPassThroughAttributes | ((options: EditorPassThroughMethodOptions) => EditorPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface EditorPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom text change event.
  * @see {@link EditorEmitsOptions['text-change']}
@@ -106,7 +104,6 @@ export interface EditorLoadEvent {
    */
   instance: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link EditorProps.pt}
@@ -186,14 +183,12 @@ export interface EditorPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface EditorPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Editor component.
  */
@@ -224,6 +219,11 @@ export interface EditorProps {
    * @defaultValue false
    */
   invalid?: boolean | undefined
+  /**
+   * When present, it specifies that the component should be disabled.
+   * @defaultValue false
+   */
+  disabled?: boolean | undefined
   /**
    * Whitelist of formats to display, see [here](https://quilljs.com/docs/formats/) for available options.
    */
@@ -260,7 +260,6 @@ export interface EditorProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Editor slots.
  */
@@ -270,7 +269,6 @@ export interface EditorSlots {
    */
   toolbar: () => VNode[]
 }
-
 /**
  * Defines valid emits in Editor component.
  */
@@ -301,8 +299,7 @@ export interface EditorEmitsOptions {
    */
   'load': (event: EditorLoadEvent) => void
 }
-
-export declare type EditorEmits = EmitFn<EditorEmitsOptions>
+export type EditorEmits = EmitFn<EditorEmitsOptions>
 
 /**
  * **PrimeVue - Editor**

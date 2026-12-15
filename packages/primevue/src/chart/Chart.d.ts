@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { CanvasHTMLAttributes } from 'vue'
 
-export declare type ChartPassThroughOptionType = ChartPassThroughAttributes | ((options: ChartPassThroughMethodOptions) => ChartPassThroughAttributes | string) | string | null | undefined
-
+export type ChartPassThroughOptionType = ChartPassThroughAttributes | ((options: ChartPassThroughMethodOptions) => ChartPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface ChartPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ChartProps.pt}
@@ -59,14 +57,12 @@ export interface ChartPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ChartPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom select event.
  * @see {@link ChartEmitsOptions.select}
@@ -85,7 +81,6 @@ export interface ChartSelectEvent {
    */
   dataset: any
 }
-
 /**
  * Defines valid properties in Chart component.
  */
@@ -119,7 +114,7 @@ export interface ChartProps {
   /**
    * Used to pass all properties of the CanvasHTMLAttributes to canvas element inside the component.
    */
-  canvasProps?: CanvasHTMLAttributes | undefined
+  canvasProps?: CanvasHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -140,9 +135,8 @@ export interface ChartProps {
    */
   unstyled?: boolean
 }
-
-export interface ChartSlots {}
-
+export interface ChartSlots {
+}
 /**
  * Defines valid emits in Chart component.
  */
@@ -158,9 +152,7 @@ export interface ChartEmitsOptions {
    */
   loaded: (chart: any) => void
 }
-
-export declare type ChartEmits = EmitFn<ChartEmitsOptions>
-
+export type ChartEmits = EmitFn<ChartEmitsOptions>
 export interface ChartMethods {
   /**
    * Redraws the graph.
