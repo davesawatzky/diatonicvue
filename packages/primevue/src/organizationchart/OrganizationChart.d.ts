@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type OrganizationChartPassThroughOptionType = OrganizationChartPassThroughAttributes | ((options: OrganizationChartPassThroughMethodOptions) => OrganizationChartPassThroughAttributes | string) | string | null | undefined
-
+export type OrganizationChartPassThroughOptionType = OrganizationChartPassThroughAttributes | ((options: OrganizationChartPassThroughMethodOptions) => OrganizationChartPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +46,6 @@ export interface OrganizationChartPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Defines valid properties in OrganizationChartNode.
  */
@@ -87,21 +85,18 @@ export interface OrganizationChartNode {
    */
   [key: string]: any
 }
-
 export interface OrganizationChartSelectionKeys {
   /**
    * Optional keys
    */
   [key: string]: any
 }
-
 export interface OrganizationChartCollapsedKeys {
   /**
    * Optional keys
    */
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link OrganizationChartProps.pt}
@@ -173,14 +168,12 @@ export interface OrganizationChartPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface OrganizationChartPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in OrganizationChart component.
  */
@@ -191,7 +184,6 @@ export interface OrganizationChartState {
    */
   d_collapsedKeys: OrganizationChartCollapsedKeys
 }
-
 /**
  * Defines current options in OrganizationChart component.
  */
@@ -227,7 +219,6 @@ export interface OrganizationChartContext {
    */
   lineTop: boolean
 }
-
 /**
  * Defines valid properties in OrganizationChart component.
  */
@@ -235,19 +226,19 @@ export interface OrganizationChartProps {
   /**
    * Value of the component.
    */
-  value?: OrganizationChartNode
+  value?: OrganizationChartNode | null
   /**
    * A map instance of key-value pairs to represented the selected nodes.
    */
-  selectionKeys?: OrganizationChartSelectionKeys
+  selectionKeys?: OrganizationChartSelectionKeys | null
   /**
    * Type of the selection.
    */
-  selectionMode?: HintedString<'single' | 'multiple'> | undefined
+  selectionMode?: HintedString<'single' | 'multiple'> | undefined | null
   /**
    * A map instance of key-value pairs to represented the collapsed nodes.
    */
-  collapsedKeys?: OrganizationChartCollapsedKeys
+  collapsedKeys?: OrganizationChartCollapsedKeys | null
   /**
    * Whether the nodes can be expanded or toggled.
    * @defaultValue false
@@ -273,7 +264,6 @@ export interface OrganizationChartProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in OrganizationChart component.
  */
@@ -314,7 +304,6 @@ export interface OrganizationChartSlots {
     expanded: boolean
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in OrganizationChart component.
  */
@@ -348,17 +337,21 @@ export interface OrganizationChartEmitsOptions {
    * Callback to invoke when a node is collapsed.
    * @param {OrganizationChartNode} node - Node instance.
    */
+  'node-collapse': (node: OrganizationChartNode) => void
+  /**
+   * Callback to invoke when a node is collapsed.
+   * @param {OrganizationChartNode} node - Node instance.
+   */
   'node-collapsed': (node: OrganizationChartNode) => void
 }
-
-export declare type OrganizationChartEmits = EmitFn<OrganizationChartEmitsOptions>
+export type OrganizationChartEmits = EmitFn<OrganizationChartEmitsOptions>
 
 /**
  * **PrimeVue - OrganizationChart**
  *
  * _OrganizationChart visualizes hierarchical organization data._
  *
- * [Live Demo](https://www.primevue.org/organizationchart/)
+ * [Live Demo](https://primevue.org/organizationchart/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type ImagePassThroughOptionType = ImagePassThroughAttributes | ((options: ImagePassThroughMethodOptions) => ImagePassThroughAttributes | string) | string | null | undefined
-
-export declare type ImagePassThroughTransitionType = TransitionProps | ((options: ImagePassThroughMethodOptions) => TransitionProps) | undefined
-
+export type ImagePassThroughOptionType = ImagePassThroughAttributes | ((options: ImagePassThroughMethodOptions) => ImagePassThroughAttributes | string) | string | null | undefined
+export type ImagePassThroughTransitionType = TransitionProps | ((options: ImagePassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +44,6 @@ export interface ImagePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ImageProps.pt}
@@ -134,14 +131,12 @@ export interface ImagePassThroughOptions {
    */
   transition?: ImagePassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ImagePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Image component.
  */
@@ -167,7 +162,6 @@ export interface ImageState {
    */
   scale: number
 }
-
 /**
  * Defines valid properties in Image component.
  */
@@ -182,6 +176,16 @@ export interface ImageProps {
    */
   preview?: boolean | undefined
   /**
+   * Style class of the root element.
+   * @defaultValue null
+   */
+  class?: any
+  /**
+   * Inline style of the root element.
+   * @defaultValue null
+   */
+  style?: any
+  /**
    * Inline style of the image element.
    */
   imageStyle?: any
@@ -189,6 +193,11 @@ export interface ImageProps {
    * Style class of the image element.
    */
   imageClass?: any
+  /**
+   * Used to pass all properties of the HTMLButtonElement to the preview button.
+   * @defaultValue null
+   */
+  previewButtonProps?: any
   /**
    * Custom indicator icon.
    * @deprecated since v4.0. Use 'previewIcon' prop instead.
@@ -228,7 +237,6 @@ export interface ImageProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Image slots.
  */
@@ -318,7 +326,6 @@ export interface ImageSlots {
     previewCallback: () => void
   }) => VNode[]
 }
-
 export interface ImageEmitsOptions {
   /**
    * Triggered when the preview overlay is shown.
@@ -333,10 +340,9 @@ export interface ImageEmitsOptions {
    */
   error: () => void
 }
-
-export declare type ImageEmits = EmitFn<ImageEmitsOptions>
-
-export interface ImageMethods {}
+export type ImageEmits = EmitFn<ImageEmitsOptions>
+export interface ImageMethods {
+}
 
 /**
  * **PrimeVue - Image**

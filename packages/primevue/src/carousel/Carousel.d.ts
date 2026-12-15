@@ -13,8 +13,7 @@ import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type CarouselPassThroughOptionType = CarouselPassThroughAttributes | ((options: CarouselPassThroughMethodOptions) => CarouselPassThroughAttributes | string) | string | null | undefined
-
+export type CarouselPassThroughOptionType = CarouselPassThroughAttributes | ((options: CarouselPassThroughMethodOptions) => CarouselPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -48,7 +47,6 @@ export interface CarouselPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -62,7 +60,6 @@ export interface CarouselSharedPassThroughMethodOptions {
    */
   state: CarouselState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link CarouselProps.pt}
@@ -132,14 +129,12 @@ export interface CarouselPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface CarouselPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Carousel component.
  */
@@ -199,7 +194,6 @@ export interface CarouselState {
    */
   swipeThreshold: number
 }
-
 /**
  * Defines current inline options in Carousel component.
  */
@@ -229,7 +223,6 @@ export interface CarouselContext {
    */
   end: boolean
 }
-
 export interface CarouselResponsiveOptions {
   /**
    * Breakpoint for responsive mode. Exp; @media screen and (max-width: ${breakpoint}) {...}
@@ -244,7 +237,6 @@ export interface CarouselResponsiveOptions {
    */
   numScroll: number
 }
-
 /**
  * Defines valid properties in Carousel component.
  */
@@ -345,7 +337,6 @@ export interface CarouselProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Carousel slots.
  */
@@ -385,7 +376,6 @@ export interface CarouselSlots {
    */
   empty: () => VNode[]
 }
-
 /**
  * Defines valid emits in Carousel component.
  */
@@ -396,8 +386,7 @@ export interface CarouselEmitsOptions {
    */
   'update:page': (value: number) => void
 }
-
-export declare type CarouselEmits = EmitFn<CarouselEmitsOptions>
+export type CarouselEmits = EmitFn<CarouselEmitsOptions>
 
 /**
  * **PrimeVue - Carousel**

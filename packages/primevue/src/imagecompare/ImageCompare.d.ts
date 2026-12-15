@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ImageComparePassThroughOptionType = ImageComparePassThroughAttributes | ((options: ImageComparePassThroughMethodOptions) => ImageComparePassThroughAttributes | string) | string | null | undefined
-
+export type ImageComparePassThroughOptionType = ImageComparePassThroughAttributes | ((options: ImageComparePassThroughMethodOptions) => ImageComparePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface ImageComparePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ImageCompareProps.pt}
@@ -59,14 +57,12 @@ export interface ImageComparePassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ImageComparePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in ImageCompare component.
  */
@@ -79,11 +75,11 @@ export interface ImageCompareProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -104,7 +100,6 @@ export interface ImageCompareProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ImageCompare component.
  */
@@ -118,13 +113,12 @@ export interface ImageCompareSlots {
    */
   right: () => VNode[]
 }
-
 /**
  * Defines valid emits in ImageCompare component.
  */
-export interface ImageCompareEmitsOptions {}
-
-export declare type ImageCompareEmits = EmitFn<ImageCompareEmitsOptions>
+export interface ImageCompareEmitsOptions {
+}
+export type ImageCompareEmits = EmitFn<ImageCompareEmitsOptions>
 
 /**
  * **PrimeVue - ImageCompare**

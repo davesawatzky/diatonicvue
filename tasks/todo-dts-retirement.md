@@ -1110,6 +1110,107 @@ below; counts are re-measured, never quoted from memory.
         intended-only** = 21 new (17 nulls + 1 prop ADDED + 3 description
         paths) + cumulative 348 · repo-wide lint 0E/677W (587 + 90
         carry-overs; no-tabs stays 35 — none of the five have tabs).
+- [x] Batch 1.16 — data/display B (media) (galleria, carousel, image,
+      imagecompare, organizationchart): types into source → regenerate →
+      gates → apidoc parity → flag list. Scope: 5 shadows → 5 sibling
+      types modules (528/401/355/128/360 lines); SFC macro conversion
+      skipped (1.2–1.15 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formE.mjs`) with
+        asserted-unique fixes + the 1.15 TAIL_EXPORTS inventory assertion
+        (all five post-wrapper named-export inventories EMPTY — the
+        mechanism stays armed). **15 `| null` truth-fixes**: Galleria x9
+        (id, value, responsiveOptions, maskClass, containerProps,
+        prevButtonProps, nextButtonProps, ariaLabel,
+        ariaRoledescription), ImageCompare x2 (ariaLabelledby,
+        ariaLabel), OrganizationChart x4 (value, selectionKeys,
+        selectionMode, collapsedKeys). Carousel x0 — verified by hand: no
+        `default: null` anywhere (prevButtonProps/nextButtonProps are
+        factory-object defaults). Image x0 null fixes (imageStyle/
+        imageClass published `any` — skipped; the three `type: null`
+        gap props are ADDITIONS below). SKIPPED (`any | null` no-op per
+        convention): Galleria containerStyle/containerClass (published
+        `any | undefined`), Image imageStyle/imageClass (published
+        `any`). No spread-inherited fixes (all five spread
+        baseComponentProps only — all four published; Carousel's
+        `...find(...)` hits are in-code array spreads, Image's
+        `...$attrs`/`...previewButtonProps` template/in-code object
+        spreads, OrgChart's `...props.selectionKeys`/`...d_collapsedKeys`
+        in-code object spreads).
+      - **Prop additions** (1.6–1.15 precedents), 3: Image `class`,
+        `style`, `previewButtonProps` — all runtime `{type: null,
+        default: null}` (TRUE null defaults), all with real usage (class
+        → containerClass computed → root span :class; style → root span
+        :style; previewButtonProps → v-bind on the preview button),
+        none published. **Upstream npm 4.5.5 ALSO omits all three**
+        (verified against the published primevue-4.5.5.tgz) — an
+        upstream gap, not fork drift; the campaign fixes root causes in
+        this repo's sources. Published type `any` (faithful to
+        `type: null`; mirrors the published imageStyle/imageClass
+        siblings) + `@defaultValue null` (1.13 panelProps precedent).
+        JSDoc grounded in repo precedent: "Style class of the root
+        element." / "Inline style of the root element." (sibling
+        imageClass/imageStyle pattern + style-d.ts root-element
+        phrasing) / "Used to pass all properties of the HTMLButtonElement
+        to the preview button." (Toast close-button + Galleria
+        prev/next-button pattern). Insertion preserves runtime adjacency
+        at the published positions: class+style between preview and
+        imageStyle (runtime preview → class → style → imageStyle),
+        previewButtonProps between imageClass and indicatorIcon (runtime
+        imageClass → previewButtonProps → indicatorIcon).
+      - **Image `src` KEPT** despite no runtime defineProps entry: the
+        template binds `v-bind="{ ...$attrs, ... }"` on the <img>, so
+        src/alt/... are attrs fallthrough; the published `src?: string |
+        undefined` documents a real runtime path — removal would narrow
+        the surface (additions only add truth, never narrow).
+      - **Emit addition** (SEVENTH; 1.8/1.9/1.11–1.15 precedents), 1:
+        OrganizationChart runtime defineEmits declares 6 (multi-line
+        array: node-unselect, node-select, update:selectionKeys,
+        node-expand, node-collapse, update:collapsedKeys — all with real
+        emit sites); published had 6 but with a DEAD 'node-collapsed'
+        entry (no emit site, not a DOM event — cannot fire via attrs
+        fallthrough, unlike the SelectButton focus/blur 1.12 precedent
+        which are real DOM events) and MISSING 'node-collapse'. Added
+        'node-collapse' after 'node-expand' (runtime adjacency) with the
+        canonical collapse JSDoc (mirrors the dead entry's text); the
+        dead 'node-collapsed' entry is KEPT (never narrow without
+        approval — flagged; removal is a follow-up). Emit parity
+        elsewhere: Galleria 2=2, Carousel 1=1, Image 3=3, ImageCompare
+        0=0 (no defineEmits; empty EmitsOptions).
+      - **Descriptions**: all five header == wrapper — verified
+        component-specific; ZERO description fixes. Image's
+        "tranformation" typo is upstream text present in BOTH header and
+        wrapper (and the official page) — no divergent canonical source,
+        left faithful (not the copy-paste-error class).
+      - **Wrapper Live Demo URL normalization** (generator contract, 1.11
+        IftaLabel correction: wrapper URL = header URL verbatim +
+        trailing slash, NO www handling): OrganizationChart's header
+        carries an upstream non-www URL (`https://primevue.org/
+        organizationchart` — same inconsistency as PickList/OrderList
+        1.14 / Paginator+Timeline 1.15; faithful lift, NOT corrected) so
+        the regenerated wrapper drops www. ImageCompare's header is www
+        WITHOUT trailing slash → wrapper UNCHANGED (www + slash, exactly
+        what the contract produces). Galleria/Carousel/Image unchanged.
+        Not apidoc-indexed — zero apidoc impact.
+      - **Audit parser blind spots** (verified by hand): Carousel
+        shorthand props (value: null, responsiveOptions: Array,
+        contentClass/containerClass/indicatorsContentClass: String — type
+        shorthand means default undefined, NOT null defaults); Image's
+        three `type: null` gap props; OrgChart's multi-line defineEmits
+        (the parser matched it anyway: runtime 6 vs published 6).
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; OrgChart's dead
+        'node-collapsed' emit entry (kept — never narrow; flagged).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 21W
+        = 19 new carry-overs — Image.ts 9, Galleria.ts 6, Carousel.ts 2,
+        OrganizationChart.ts 2 verbatim JSDoc — + 2 pre-existing
+        galleria/GalleriaContent.vue warnings, file untouched; .d.ts
+        files clean) · unit suite 3F/435P of 438 (baseline; same 3
+        orderlist/picklist) · library build EXIT 0 (5 dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **388 paths, intended-only** = 19 new (15 nulls + 3
+        prop ADDED + 1 emit ADDED; zero description paths — all headers
+        already aligned) + cumulative 369 · repo-wide lint 0E/696W (677
+        + 19 carry-overs; no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1203,6 +1304,10 @@ below; counts are re-measured, never quoted from memory.
 | Column, ColumnGroup, Paginator | wrapper descriptions aligned to the (already-correct) header texts | **doc-only** — generator contract (wrapper aligns to header); headers verified component-specific and correct, kept faithful; module-level descriptions unchanged (they come from the headers) | apidoc-verified (3 description paths); pending checkpoint |
 | Paginator, Timeline | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://primevue.org/paginator/`, `https://primevue.org/timeline/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
 | Column | post-wrapper `ColumnNode` named export preserved via the new TAIL_EXPORTS mechanism | **mechanism** — the hand-written d.ts places it after the wrapper `declare const` (appended-later drift) with 7 in-file references; the lift would drop it (full named-export surface is a hard contract); the derive script now asserts the post-wrapper named-export inventory of every batch component | zero apidoc impact (shape identical); recorded |
+| Galleria, ImageCompare, OrganizationChart | 15 props gain `\| null` (Galleria x9 id/value/responsiveOptions/maskClass/containerProps/prev+nextButtonProps/ariaLabel/ariaRoledescription; ImageCompare x2 ariaLabelledby/ariaLabel; OrganizationChart x4 value/selectionKeys/selectionMode/collapsedKeys; Carousel x0 — no null defaults) | runtime default null (established precedent, plan-approved truth-fix category); Galleria containerStyle/containerClass + Image imageStyle/imageClass skipped (`any \| null` no-op) | apidoc-verified (15 diff paths); pending checkpoint |
+| Image | new props added to published types: `class?: any`, `style?: any`, `previewButtonProps?: any` (all `@defaultValue null`) | **prop addition** (1.6–1.15 precedent) — runtime `{type: null, default: null}` true null defaults with real usage (class → root containerClass; style → root :style; previewButtonProps → v-bind on the preview button); upstream npm 4.5.5 ALSO omits them (upstream gap, not fork drift); type `any` mirrors the published imageStyle/imageClass siblings; JSDoc grounded in repo precedent (style-d.ts root-element phrasing + Toast/Galleria buttonProps pattern); inserted at runtime-adjacent positions | apidoc-verified (3 ADDED paths); pending checkpoint |
+| OrganizationChart | new emit `'node-collapse'` added to published EmitsOptions; the dead `'node-collapsed'` entry KEPT | **seventh emit addition** — runtime defineEmits declares node-collapse with a real emit site; the published 'node-collapsed' is dead (no emit site; not a DOM event — cannot fire via attrs fallthrough, unlike the SelectButton focus/blur 1.12 precedent); kept per the never-narrow rule — removal is a follow-up pending approval | apidoc-verified (1 ADDED path); pending checkpoint |
+| OrganizationChart | wrapper Live Demo URL normalized to the header URL verbatim + trailing slash (www dropped: `https://primevue.org/organizationchart/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the header's non-www URL is an upstream inconsistency (faithful lift, not corrected); ImageCompare's header (www, no slash) leaves its wrapper unchanged | not apidoc-indexed; recorded |
 
 ## Follow-ups recorded (not this plan)
 

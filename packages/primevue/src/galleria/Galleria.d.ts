@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { ButtonHTMLAttributes, HTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type GalleriaPassThroughOptionType = GalleriaPassThroughAttributes | ((options: GalleriaPassThroughMethodOptions) => GalleriaPassThroughAttributes | string) | string | null | undefined
-
-export declare type GalleriaPassThroughTransitionType = TransitionProps | ((options: GalleriaPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type GalleriaPassThroughOptionType = GalleriaPassThroughAttributes | ((options: GalleriaPassThroughMethodOptions) => GalleriaPassThroughAttributes | string) | string | null | undefined
+export type GalleriaPassThroughTransitionType = TransitionProps | ((options: GalleriaPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -49,7 +47,6 @@ export interface GalleriaPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 export interface GalleriaResponsiveOptions {
   /**
    * Breakpoint for responsive mode. Exp; @media screen and (max-width: ${breakpoint}) {...}
@@ -60,7 +57,6 @@ export interface GalleriaResponsiveOptions {
    */
   numVisible: number
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link GalleriaProps.pt}
@@ -188,14 +184,12 @@ export interface GalleriaPassThroughOptions {
    */
   transition?: GalleriaPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface GalleriaPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Galleria component.
  */
@@ -255,7 +249,6 @@ export interface GalleriaState {
    */
   totalShiftedItems: number
 }
-
 /**
  * Defines current inline options in Galleria component.
  */
@@ -266,7 +259,6 @@ export interface GalleriaContext {
    */
   highlighted: boolean
 }
-
 /**
  * Defines valid properties in Galleria component.
  */
@@ -274,11 +266,11 @@ export interface GalleriaProps {
   /**
    * Unique identifier of the element.
    */
-  id?: string | undefined
+  id?: string | undefined | null
   /**
    * An array of objects to display.
    */
-  value?: any[]
+  value?: any[] | null
   /**
    * Index of the first item.
    * @defaultValue 0
@@ -303,7 +295,7 @@ export interface GalleriaProps {
    * An array of options for responsive design.
    * @see GalleriaResponsiveOptions
    */
-  responsiveOptions?: GalleriaResponsiveOptions[]
+  responsiveOptions?: GalleriaResponsiveOptions[] | null
   /**
    * Whether to display navigation buttons in item section.
    * @defaultValue false
@@ -377,7 +369,7 @@ export interface GalleriaProps {
   /**
    * Style class of the mask on fullscreen mode.
    */
-  maskClass?: string | undefined
+  maskClass?: string | undefined | null
   /**
    * Inline style of the component on fullscreen mode. Otherwise, the 'style' property can be used.
    */
@@ -389,23 +381,23 @@ export interface GalleriaProps {
   /**
    * Used to pass all properties of the HTMLDivElement to the container element on fullscreen mode.
    */
-  containerProps?: HTMLAttributes | undefined
+  containerProps?: HTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the previous navigation button.
    */
-  prevButtonProps?: ButtonHTMLAttributes | undefined
+  prevButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the next navigation button.
    */
-  nextButtonProps?: ButtonHTMLAttributes | undefined
+  nextButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Defines a string value that description for the role of the component.
    */
-  ariaRoledescription?: string | undefined
+  ariaRoledescription?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -507,7 +499,6 @@ export interface GalleriaSlots {
    */
   nextthumbnailicon: () => VNode[]
 }
-
 /**
  * Defines valid emits in Galleria component.
  */
@@ -523,8 +514,7 @@ export interface GalleriaEmitsOptions {
    */
   'update:visible': (value: boolean) => void
 }
-
-export declare type GalleriaEmits = EmitFn<GalleriaEmitsOptions>
+export type GalleriaEmits = EmitFn<GalleriaEmitsOptions>
 
 /**
  * **PrimeVue - Galleria**
