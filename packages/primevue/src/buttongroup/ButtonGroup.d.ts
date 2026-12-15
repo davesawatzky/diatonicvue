@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ButtonGroupPassThroughOptionType = ButtonGroupPassThroughAttributes | ((options: ButtonGroupPassThroughMethodOptions) => ButtonGroupPassThroughAttributes | string) | string | null | undefined
-
+export type ButtonGroupPassThroughOptionType = ButtonGroupPassThroughAttributes | ((options: ButtonGroupPassThroughMethodOptions) => ButtonGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -31,7 +30,6 @@ export interface ButtonGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ButtonGroupProps.pt}
@@ -47,14 +45,12 @@ export interface ButtonGroupPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ButtonGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in ButtonGroup component.
  */
@@ -79,7 +75,6 @@ export interface ButtonGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ButtonGroup component.
  */
@@ -89,13 +84,12 @@ export interface ButtonGroupSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in ButtonGroup component.
  */
-export interface ButtonGroupEmitsOptions {}
-
-export declare type ButtonGroupEmits = EmitFn<ButtonGroupEmitsOptions>
+export interface ButtonGroupEmitsOptions {
+}
+export type ButtonGroupEmits = EmitFn<ButtonGroupEmitsOptions>
 
 /**
  * **PrimeVue - ButtonGroup**

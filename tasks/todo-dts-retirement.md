@@ -376,6 +376,70 @@ below; counts are re-measured, never quoted from memory.
         @deprecated carried in dist accordiontab) · showcase build EXIT 0
         · apidoc parity (semantic): **71 paths — zero new** (identical to
         post-1.4; pure migration confirmed; no flag-list additions).
+- [x] Batch 1.6 — button cluster (button, buttongroup, splitbutton,
+      togglebutton): types into source → regenerate → gates → apidoc parity
+      → flag list. Scope: 4 shadows → 4 sibling types modules; SFC
+      type-based-macro conversion skipped (1.2–1.5 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-button.mjs`) with
+        asserted-unique fixes → Button.ts 269 / ButtonGroup.ts 99 /
+        SplitButton.ts 326 / ToggleButton.ts 250 lines. **21 `| null`
+        truth-fixes** (runtime `default: null` missing from published
+        types): Button ×9 (label, icon, iconClass, badge, badgeClass,
+        severity, size, variant, fluid), SplitButton ×8 (label, icon,
+        model, fluid, buttonProps, menuButtonProps, severity, size —
+        class/style `any | undefined` skipped: `any | null` collapses to
+        `any`, no-op), ToggleButton ×4 (tabindex, ariaLabelledby, size,
+        fluid). ButtonGroup is a pure lift (zero fixes — props are only
+        the baseComponentProps spread).
+      - **First type-correction** (new category, flagged): ToggleButton
+        tabindex published `string | undefined` vs runtime `type: Number,
+        default: null` → `number | string | undefined | null`. Evidence:
+        repo convention `number | string | undefined` ×19 (the `string`
+        form appears in only 3 files — ToggleButton, ColorPicker,
+        TreeSelect; the latter two are un-migrated clusters, recorded as
+        follow-ups), native tabindex semantics, safe widening (accepts
+        everything `string` did).
+      - **First prop addition** (flagged): ToggleButton ariaLabel —
+        runtime prop (`type: String, default: null`, bound in the
+        template `:aria-label="ariaLabel"`) missing from the published
+        type entirely; added as `string | undefined | null` (JSDoc per
+        Tree.ts canonical), inserted after ariaLabelledby (runtime order).
+      - **Kept as-is**: Button style/class `any` (explicit
+        ButtonHTMLAttributes override — upstream surface choice,
+        AccordionTab precedent); SplitButton class/style `any`;
+        ToggleButton formControl `Record<string, any>` + focus/blur emit
+        declarations — verified never emitted at runtime (composable
+        emits only update:modelValue/value-change; consumers' @focus/@blur
+        fall through as native listeners on the root button), kept to
+        avoid shrinking the public surface in a migration batch;
+        slot-scope `any` (PT/slot extension points).
+      - **Audit tooling**: two false-positive regex classes fixed during
+        the audit (`export interface X extends Y {` headers — Button;
+        unquoted emit keys — SplitButton's `click:`), both surfaces then
+        verified by hand. Emit parity: Button 0 = 0, ButtonGroup 0 = 0,
+        SplitButton 1 = 1, ToggleButton 3 runtime vs 5 d.ts (focus/blur
+        extra — kept, above).
+      - **Parity harness extension** (noise class 3): `--semantic` mode
+        now aligns `.props` arrays by name instead of position — the
+        ariaLabel insertion at index 13 had cascaded 19 false positional
+        diffs onto every later ToggleButton prop. Now reported as
+        `.props[ariaLabel]: ADDED`; cumulative 71 paths unchanged (labels
+        become name-based); positional mode retained as fallback for
+        non-named-object arrays and duplicate names.
+      - **d.ts diff** (generated vs hand-written): exactly the 21 nulls +
+        the tabindex correction + the ariaLabel addition + cosmetics
+        (`export type`, blank-line density, tsc multi-line empty
+        interfaces) — wrappers byte-identical.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide
+        (411 warnings = 398 baseline + 13 verbatim JSDoc carry-overs —
+        Button.ts 2, SplitButton.ts 9, ToggleButton.ts 2, all
+        jsdoc/check-param-names on slot-scope signatures, the category the
+        `.d.ts` override documents; 1.2 precedent kept) · unit suite
+        3F/435P of 438 (baseline; same 3 orderlist/picklist) · library
+        build EXIT 0 (4 button-cluster dist d.ts byte-identical to src) ·
+        showcase build EXIT 0 · apidoc parity (semantic): **93 paths,
+        intended-only** = 22 new (Button 9 + SplitButton 8 + ToggleButton
+        4 types + 1 ADDED) + cumulative 71.
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -414,6 +478,11 @@ below; counts are re-measured, never quoted from memory.
 | TreeTable | 12 props gain `\| null`: value, expandedKeys, selectionKeys, selectionMode, rowsPerPageOptions, sortField, sortOrder, filters, scrollHeight, size, tableStyle, tableClass | runtime `default: null` on each; published type was lying (same precedent); sortField's duplicated `\| undefined` collapsed in the same edit (zero apidoc impact) | apidoc-verified (12 diff paths); pending checkpoint |
 | TreeTable | prop `contextMenuSelection` `any \| any[] \| undefined` → `TreeNode \| TreeNode[] \| undefined \| null` | plan decision-4 `any` ratchet — holds row instances (runtime emits `event.node`); DataTable precedent types the prop with row types; runtime `default: null` → `\| null` | apidoc-verified (1 diff path); pending checkpoint |
 | TreeTable | prop `tableProps` `any \| undefined` → `TableHTMLAttributes \| undefined \| null` | plan decision-4 `any` ratchet — v-bound to `<table>`; DataTable precedent; runtime `default: null` → `\| null` | apidoc-verified (1 diff path); pending checkpoint |
+| Button | 9 props gain `\| null`: label, icon, iconClass, badge, badgeClass, severity, size, variant, fluid | runtime `default: null` on each; published type was lying (Badge/DataTable/menu-cluster/tree precedent, plan-approved truth-fix category) | apidoc-verified (9 diff paths); pending checkpoint |
+| SplitButton | 8 props gain `\| null`: label, icon, model, fluid, buttonProps, menuButtonProps, severity, size | runtime `default: null` on each (same precedent); class/style `any` skipped — `any \| null` collapses to `any` (no-op) | apidoc-verified (8 diff paths); pending checkpoint |
+| ToggleButton | 3 props gain `\| null`: ariaLabelledby, size, fluid | runtime `default: null` on each (same precedent) | apidoc-verified (3 diff paths); pending checkpoint |
+| ToggleButton | prop `tabindex` `string \| undefined` → `number \| string \| undefined \| null` | **first type-correction** — runtime `type: Number, default: null`; repo convention `number \| string \| undefined` ×19 (only 3 files publish bare `string`: ToggleButton, ColorPicker, TreeSelect); native tabindex semantics; safe widening | apidoc-verified (1 diff path); pending checkpoint |
+| ToggleButton | new prop `ariaLabel?: string \| undefined \| null` added to published type | **first prop addition** — runtime prop (`type: String, default: null`, bound `:aria-label="ariaLabel"`) missing from the published type | apidoc-verified (1 ADDED path); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

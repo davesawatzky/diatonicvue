@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ToggleButtonPassThroughOptionType<T = any> = ToggleButtonPassThroughAttributes | ((options: ToggleButtonPassThroughMethodOptions<T>) => ToggleButtonPassThroughAttributes | string) | string | null | undefined
-
+export type ToggleButtonPassThroughOptionType<T = any> = ToggleButtonPassThroughAttributes | ((options: ToggleButtonPassThroughMethodOptions<T>) => ToggleButtonPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface ToggleButtonPassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ToggleButtonProps.pt}
@@ -71,14 +69,12 @@ export interface ToggleButtonPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ToggleButtonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in ToggleButton component.
  */
@@ -94,7 +90,6 @@ export interface ToggleButtonContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in ToggleButton component.
  */
@@ -144,7 +139,7 @@ export interface ToggleButtonProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * When present, it specifies that an input field is read-only.
    * @default false
@@ -153,15 +148,19 @@ export interface ToggleButtonProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: string | undefined
+  tabindex?: number | string | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
+  /**
+   * Defines a string value that labels an interactive element.
+   */
+  ariaLabel?: string | undefined | null
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -186,7 +185,6 @@ export interface ToggleButtonProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ToggleButton component.
  */
@@ -210,7 +208,6 @@ export interface ToggleButtonSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in ToggleButton component.
  */
@@ -241,8 +238,7 @@ export interface ToggleButtonEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type ToggleButtonEmits = EmitFn<ToggleButtonEmitsOptions>
+export type ToggleButtonEmits = EmitFn<ToggleButtonEmitsOptions>
 
 /**
  * **PrimeVue - ToggleButton**

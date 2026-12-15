@@ -14,7 +14,7 @@ import process from 'node:process'
 //   cd <worktree>/apps/showcase && node ./scripts/build-apidoc.mjs
 //   cp doc/common/apidoc/index.json /tmp/apidoc-baseline.json
 //
-//   --semantic  normalize two classes of semantically-neutral noise before comparing:
+//   --semantic  normalize three classes of semantically-neutral noise before comparing:
 //               1. union-member ORDER at `.type` paths — TypeScript unions are
 //                  unordered ("a" | "b" === "b" | "a"); typedoc's reflection order is
 //                  program-state-sensitive (environmental), producing reorder diffs in
@@ -22,6 +22,10 @@ import process from 'node:process'
 //                  commit does not reproduce them; the dirty tree does).
 //               2. whitespace-ONLY differences at `.default` paths — default object
 //                  literals are re-serialized with varying indentation.
+//               3. `.props` array INDEX SHIFTS — props entries are aligned by name,
+//                  so adding/removing a prop no longer cascades false positional
+//                  diffs onto every later entry (batch 1.6). Additions/removals
+//                  are reported as `.props[<name>]: ADDED/REMOVED`.
 //               Reports ONLY true membership/structural changes; `.default` content
 //               changes, descriptions, names and structure are compared exactly.
 const args = process.argv.slice(2)
@@ -184,6 +188,34 @@ function walk(x, y, p) {
     return
   }
   if (tx === 'array') {
+    // Semantic mode: align arrays of named objects (typedoc props entries) by
+    // name instead of position. Inserting/removing a prop shifts every later
+    // index and produces a cascade of false positional diffs (first hit:
+    // ToggleButton ariaLabel addition, batch 1.6). Prop declaration order is
+    // not semantically meaningful; names, types, defaults, descriptions and
+    // additions/removals are still compared exactly. Falls back to positional
+    // comparison for anything that is not a named-object array (or has
+    // duplicate names).
+    const isNamedObjArray = arr => arr.every(e => e !== null && typeof e === 'object' && !Array.isArray(e) && typeof e.name === 'string')
+    const uniqueNames = arr => new Set(arr.map(e => e.name)).size === arr.length
+    if (semantic && p.endsWith('.props') && isNamedObjArray(x) && isNamedObjArray(y) && uniqueNames(x) && uniqueNames(y)) {
+      const yByName = new Map(y.map(e => [e.name, e]))
+      const xNames = new Set()
+      for (const e of x) {
+        xNames.add(e.name)
+        const ye = yByName.get(e.name)
+        if (ye === undefined)
+          diffs.push(`${p}[${e.name}]: REMOVED`)
+        else
+          walk(e, ye, `${p}[${e.name}]`)
+      }
+      for (const e of y) {
+        if (!xNames.has(e.name)) {
+          diffs.push(`${p}[${e.name}]: ADDED`)
+        }
+      }
+      return
+    }
     if (x.length !== y.length)
       diffs.push(`${p}: length ${x.length} -> ${y.length}`)
     for (let i = 0; i < Math.min(x.length, y.length); i++)

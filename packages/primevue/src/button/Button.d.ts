@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { ButtonHTMLAttributes, Component, VNode } from 'vue'
 
-export declare type ButtonPassThroughOptionType<T = any> = ButtonPassThroughAttributes | ((options: ButtonPassThroughMethodOptions<T>) => ButtonPassThroughAttributes | string) | string | null | undefined
-
+export type ButtonPassThroughOptionType<T = any> = ButtonPassThroughAttributes | ((options: ButtonPassThroughMethodOptions<T>) => ButtonPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface ButtonPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ButtonProps.pt}
@@ -71,14 +69,12 @@ export interface ButtonPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ButtonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Button component.
  */
@@ -94,11 +90,11 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   /**
    * Text of the button.
    */
-  label?: string | undefined
+  label?: string | undefined | null
   /**
    * Name of the icon.
    */
-  icon?: string | undefined
+  icon?: string | undefined | null
   /**
    * Position of the icon.
    * @defaultValue left
@@ -107,15 +103,15 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   /**
    * Style class of the icon.
    */
-  iconClass?: string | object | undefined
+  iconClass?: string | object | undefined | null
   /**
    * Value of the badge.
    */
-  badge?: string | undefined
+  badge?: string | undefined | null
   /**
    * Style class of the badge.
    */
-  badgeClass?: string | object | undefined
+  badgeClass?: string | object | undefined | null
   /**
    * Severity type of the badge.
    */
@@ -147,7 +143,7 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   /**
    * Defines the style of the button.
    */
-  severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined
+  severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined | null
   /**
    * Add a shadow to indicate elevation.
    * @defaultValue false
@@ -171,12 +167,12 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   /**
    * Defines the size of the button.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Specifies the variant of the component.
    * @defaultValue undefined
    */
-  variant?: HintedString<'outlined' | 'text' | 'link'> | undefined
+  variant?: HintedString<'outlined' | 'text' | 'link'> | undefined | null
   /**
    * Add a plain textual class to the button without a background initially.
    * @defaultValue false
@@ -187,7 +183,7 @@ export interface ButtonProps extends ButtonHTMLAttributes {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -208,7 +204,6 @@ export interface ButtonProps extends ButtonHTMLAttributes {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines current options in Button component.
  */
@@ -219,7 +214,6 @@ export interface ButtonContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid slots in Button component.
  */
@@ -259,13 +253,12 @@ export interface ButtonSlots {
     class: string
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Button component.
  */
-export interface ButtonEmitsOptions {}
-
-export declare type ButtonEmits = EmitFn<ButtonEmitsOptions>
+export interface ButtonEmitsOptions {
+}
+export type ButtonEmits = EmitFn<ButtonEmitsOptions>
 
 /**
  * **PrimeVue - Button**

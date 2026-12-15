@@ -15,8 +15,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TieredMenuPassThroughOptions, TieredMenuRouterBindProps } from 'primevue/tieredmenu'
 import type { ButtonHTMLAttributes, VNode } from 'vue'
 
-export declare type SplitButtonPassThroughOptionType = SplitButtonPassThroughAttributes | ((options: SplitButtonPassThroughMethodOptions) => SplitButtonPassThroughAttributes | string) | string | null | undefined
-
+export type SplitButtonPassThroughOptionType = SplitButtonPassThroughAttributes | ((options: SplitButtonPassThroughMethodOptions) => SplitButtonPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +45,6 @@ export interface SplitButtonPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -60,7 +58,6 @@ export interface SplitButtonSharedPassThroughMethodOptions {
    */
   state: SplitButtonState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SplitButtonProps.pt}
@@ -91,14 +88,12 @@ export interface SplitButtonPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SplitButtonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in SplitButton component.
  */
@@ -109,7 +104,6 @@ export interface SplitButtonState {
    */
   isExpanded: boolean
 }
-
 /**
  * Defines valid properties in SplitButton component.
  */
@@ -117,15 +111,15 @@ export interface SplitButtonProps {
   /**
    * Text of the button.
    */
-  label?: string | undefined
+  label?: string | undefined | null
   /**
    * Name of the icon.
    */
-  icon?: string | undefined
+  icon?: string | undefined | null
   /**
    * MenuModel instance to define the overlay items.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Whether to automatically manage layering.
    * @defaultValue true
@@ -151,7 +145,7 @@ export interface SplitButtonProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * Style class of the component.
    */
@@ -163,11 +157,11 @@ export interface SplitButtonProps {
   /**
    * Used to pass all properties of the HTMLButtonElement to the default button.
    */
-  buttonProps?: ButtonHTMLAttributes | undefined
+  buttonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the menu button.
    */
-  menuButtonProps?: ButtonHTMLAttributes | undefined
+  menuButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Name of the menu button icon.
    */
@@ -179,7 +173,7 @@ export interface SplitButtonProps {
   /**
    * Defines the style of the button.
    */
-  severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined
+  severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined | null
   /**
    * Add a shadow to indicate elevation.
    * @defaultValue false
@@ -203,7 +197,7 @@ export interface SplitButtonProps {
   /**
    * Defines the size of the button.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Add a plain textual class to the button without a background initially.
    * @defaultValue false
@@ -229,7 +223,6 @@ export interface SplitButtonProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in SplitButton component.
  */
@@ -310,7 +303,6 @@ export interface SplitButtonSlots {
     hasSubmenu: boolean
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in SplitButton component.
  */
@@ -321,8 +313,7 @@ export interface SplitButtonEmitsOptions {
    */
   click: (event: Event) => void
 }
-
-export declare type SplitButtonEmits = EmitFn<SplitButtonEmitsOptions>
+export type SplitButtonEmits = EmitFn<SplitButtonEmitsOptions>
 
 /**
  * **PrimeVue - SplitButton**
