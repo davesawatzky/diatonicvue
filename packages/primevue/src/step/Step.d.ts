@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { Component, VNode } from 'vue'
 
-export declare type StepPassThroughOptionType = StepPassThroughAttributes | ((options: StepPassThroughMethodOptions) => StepPassThroughAttributes | string) | string | null | undefined
-
+export type StepPassThroughOptionType = StepPassThroughAttributes | ((options: StepPassThroughMethodOptions) => StepPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface StepPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link StepProps.pt}
@@ -71,11 +69,9 @@ export interface StepPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 export interface StepPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Step component.
  */
@@ -114,7 +110,6 @@ export interface StepProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines current options in Step component.
  */
@@ -128,7 +123,6 @@ export interface StepContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid slots in Step slots.
  */
@@ -159,10 +153,9 @@ export interface StepSlots {
     activateCallback: () => void
   }) => VNode[]
 }
-
-export interface StepEmitsOptions {}
-
-export declare type StepEmits = EmitFn<StepEmitsOptions>
+export interface StepEmitsOptions {
+}
+export type StepEmits = EmitFn<StepEmitsOptions>
 
 /**
  * **PrimeVue - Step**

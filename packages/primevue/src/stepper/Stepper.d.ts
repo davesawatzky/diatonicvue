@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type StepperPassThroughOptionType = StepperPassThroughAttributes | ((options: StepperPassThroughMethodOptions) => StepperPassThroughAttributes | string) | string | null | undefined
-
+export type StepperPassThroughOptionType = StepperPassThroughAttributes | ((options: StepperPassThroughMethodOptions) => StepperPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface StepperPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link StepperProps.pt}
@@ -63,14 +61,12 @@ export interface StepperPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface StepperPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Stepper component.
  */
@@ -84,14 +80,12 @@ export interface StepperState {
    */
   id: string
 }
-
 /**
  * Defines valid properties in Stepper component.
  */
 export interface StepperProps {
   /**
    * Active value of stepper.
-   * @defaultValue null
    */
   value?: string | number | undefined
   /**
@@ -119,7 +113,6 @@ export interface StepperProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Stepper component.
  */
@@ -137,7 +130,6 @@ export interface StepperSlots {
    */
   end: () => VNode[]
 }
-
 /**
  * Defines valid emits in Stepper component.
  */
@@ -148,8 +140,7 @@ export interface StepperEmitsOptions {
    */
   'update:value': (value: any) => void
 }
-
-export declare type StepperEmits = EmitFn<StepperEmitsOptions>
+export type StepperEmits = EmitFn<StepperEmitsOptions>
 
 /**
  * **PrimeVue - Stepper**

@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type StepPanelsPassThroughOptionType = StepPanelsPassThroughAttributes | ((options: StepPanelsPassThroughMethodOptions) => StepPanelsPassThroughAttributes | string) | string | null | undefined
-
+export type StepPanelsPassThroughOptionType = StepPanelsPassThroughAttributes | ((options: StepPanelsPassThroughMethodOptions) => StepPanelsPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface StepPanelsPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link StepPanelsProps.pt}
@@ -55,11 +53,9 @@ export interface StepPanelsPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 export interface StepPanelsPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in StepPanels component.
  */
@@ -79,7 +75,6 @@ export interface StepPanelsProps {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Defines valid slots in StepPanels slots.
  */
@@ -89,10 +84,9 @@ export interface StepPanelsSlots {
    */
   default: () => VNode[]
 }
-
-export interface StepPanelsEmitsOptions {}
-
-export declare type StepPanelsEmits = EmitFn<StepPanelsEmitsOptions>
+export interface StepPanelsEmitsOptions {
+}
+export type StepPanelsEmits = EmitFn<StepPanelsEmitsOptions>
 
 /**
  * **PrimeVue - StepPanels**

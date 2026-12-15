@@ -582,6 +582,54 @@ below; counts are re-measured, never quoted from memory.
         parity (semantic): **109 paths, intended-only** = 3 new (TabView 2
         + TabMenu 1 ADDED) + cumulative 106 · repo-wide lint 0E/454W (442
         + 12 carry-overs).
+- [x] Batch 1.9 — stepper family (stepper, step, stepitem, steplist,
+      steppanel, steppanels, steps): types into source → regenerate →
+      gates → apidoc parity → flag list. Scope: 7 shadows → 7 sibling
+      types modules (152/166/100/96/139/96/239 lines); SFC macro
+      conversion skipped (1.2–1.8 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-steps.mjs`) with
+        asserted-unique fixes. **1 `| null` truth-fix**: Steps model
+        (runtime `default: null`, published `MenuItem[] | undefined`).
+      - **Second emit addition** (first requiring a new event type,
+        flagged): Steps runtime `defineEmits(['update:activeStep',
+        'step-change'])` with real emit calls — published
+        StepsEmitsOptions was empty `{}` and no StepsChangeEvent existed
+        anywhere in the repo. Added the canonical **StepsChangeEvent**
+        (TabMenuChangeEvent pattern: `originalEvent: Event` + `index:
+        number`, payload verified identical at the runtime emit site) +
+        both emits in runtime order with TabView/TabMenu canonical
+        JSDoc/signatures. apidoc: the new type appears under both
+        `interfaces.values` and `tokens.values` (the per-module named-type
+        registry) — 2 ADDED paths for it, both intended.
+      - **Metadata correction** (new subcategory, flagged): Stepper
+        `value` JSDoc `@defaultValue null` contradicts the runtime
+        (`type: [String, Number], default: undefined`; the published type
+        `string | number | undefined` was already correct). The wrong tag
+        propagates to apidoc (baseline default field = "null"); removed →
+        default field now "". Only occurrence among the 7 (checked).
+      - **Emit parity**: Stepper 1 = 1; Step/StepItem/StepList/StepPanel/
+        StepPanels 0 = 0 (empty EmitsOptions, no defineEmits); Steps 2
+        runtime vs 0 d.ts → fixed by the addition above.
+      - **Kept as-is** (faithful runtime mirrors): Stepper `update:value`
+        emit param `(value: any)` (runtime `updateValue(newValue: any)`
+        emits it verbatim) + `d_value: any` state mirror; Steps context
+        `item: any` (TabMenuContext.item precedent) + label template
+        `(...args: any)`; Step/StepPanel slot-scope `a11yAttrs: any`; PT
+        instance/attrs/parent + index signatures + `DesignToken<any>`
+        everywhere. All non-core imports used in real type positions
+        (Component x2, MenuItem x2).
+      - **Clean batch otherwise**: all 7 wrappers match their headers
+        (zero normalization churn — the only comment diffs are the
+        intended JSDoc changes); no extends headers; no shorthand props
+        in the 7 SFCs (TabPanel blind spot absent here).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 5
+        warnings = 5 verbatim JSDoc carry-overs, Steps.ts; .d.ts files
+        clean) · unit suite 3F/435P of 438 (baseline; same 3
+        orderlist/picklist) · library build EXIT 0 (7 stepper-family dist
+        index.d.ts byte-identical to src) · showcase build EXIT 0 · apidoc
+        parity (semantic): **115 paths, intended-only** = 6 new (Stepper
+        default + Steps model + 2 emits ADDED + StepsChangeEvent ×2) +
+        cumulative 109 · repo-wide lint 0E/459W (454 + 5 carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -634,6 +682,10 @@ below; counts are re-measured, never quoted from memory.
 | TabView | 2 props gain `\| null`: prevButtonProps, nextButtonProps | runtime `default: null` on each (Button/overlay precedent, plan-approved truth-fix category) | apidoc-verified (2 diff paths); pending checkpoint |
 | TabMenu | new emit `'update:activeIndex': (index: number) => void` added to published EmitsOptions | **first emit addition** — runtime `defineEmits(['update:activeIndex', 'tab-change'])` + real `emit('update:activeIndex', …)` (v-model pair with published `activeIndex` prop) missing from the published type; TabView canonical signature/JSDoc | apidoc-verified (1 ADDED path); pending checkpoint |
 | TabPanels | wrapper Live Demo URL normalized `tabs/` → `tabview/` (header value) | **doc-only** — hand-written wrapper self-inconsistent with its header; header is the baseline apidoc source (kept); description texts identical → zero apidoc impact | generator-normalized; pending checkpoint |
+| Steps | prop `model` gains `\| null` | runtime `default: null` (Button/overlay/tabs precedent, plan-approved truth-fix category) | apidoc-verified (1 diff path); pending checkpoint |
+| Steps | new emits `'update:activeStep': (step: number) => void` + `'step-change': (event: StepsChangeEvent) => void` added to published EmitsOptions | **second emit addition** — runtime `defineEmits(['update:activeStep', 'step-change'])` with real emit calls; published EmitsOptions was empty `{}`; runtime order preserved | apidoc-verified (2 ADDED paths); pending checkpoint |
+| Steps | new interface `StepsChangeEvent { originalEvent: Event; index: number }` | **first new event type** — required to declare `step-change` per repo convention; payload verified identical to the runtime emit object; TabMenuChangeEvent pattern + JSDoc | apidoc-verified (2 ADDED paths: interfaces + tokens); pending checkpoint |
+| Stepper | prop `value` JSDoc `@defaultValue null` removed | **metadata correction** — runtime `default: undefined` contradicted the tag; published type `string \| number \| undefined` already correct; apidoc default field "null" → "" | apidoc-verified (1 diff path); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

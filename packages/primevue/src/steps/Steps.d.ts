@@ -13,8 +13,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type StepsPassThroughOptionType = StepsPassThroughAttributes | ((options: StepsPassThroughMethodOptions) => StepsPassThroughAttributes | string) | string | null | undefined
-
+export type StepsPassThroughOptionType = StepsPassThroughAttributes | ((options: StepsPassThroughMethodOptions) => StepsPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -44,7 +43,6 @@ export interface StepsPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link StepsProps.pt}
@@ -80,14 +78,12 @@ export interface StepsPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface StepsPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in Steps component.
  */
@@ -111,7 +107,6 @@ export interface StepsContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid router binding props in Steps component.
  */
@@ -129,7 +124,6 @@ export interface StepsRouterBindProps {
    */
   label: object
 }
-
 /**
  * Defines valid properties in Steps component.
  */
@@ -141,7 +135,7 @@ export interface StepsProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Whether the items are clickable or not.
    * @defaultValue true
@@ -172,7 +166,6 @@ export interface StepsProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Steps component.
  */
@@ -204,13 +197,36 @@ export interface StepsSlots {
     props: StepsRouterBindProps
   }) => VNode[]
 }
-
+/**
+ * Custom change event.
+ * @see {@link StepsEmitsOptions['step-change']}
+ */
+export interface StepsChangeEvent {
+  /**
+   * Browser event
+   */
+  originalEvent: Event
+  /**
+   * Index of the selected step
+   */
+  index: number
+}
 /**
  * Defines valid emits in Steps component.
  */
-export interface StepsEmitsOptions {}
-
-export declare type StepsEmits = EmitFn<StepsEmitsOptions>
+export interface StepsEmitsOptions {
+  /**
+   * Emitted when the activeStep changes.
+   * @param {number} step - Current activeStep.
+   */
+  'update:activeStep': (step: number) => void
+  /**
+   * Callback to invoke when an active step is changed.
+   * @param {StepsChangeEvent} event - Custom step change event.
+   */
+  'step-change': (event: StepsChangeEvent) => void
+}
+export type StepsEmits = EmitFn<StepsEmitsOptions>
 
 /**
  * **PrimeVue - Steps**
