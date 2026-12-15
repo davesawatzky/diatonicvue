@@ -11,8 +11,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type AvatarPassThroughOptionType = AvatarPassThroughAttributes | ((options: AvatarPassThroughMethodOptions) => AvatarPassThroughAttributes | string) | string | null | undefined
-
+export type AvatarPassThroughOptionType = AvatarPassThroughAttributes | ((options: AvatarPassThroughMethodOptions) => AvatarPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -38,14 +37,12 @@ export interface AvatarPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface AvatarPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link AvatarProps.pt}
@@ -73,7 +70,6 @@ export interface AvatarPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Defines valid properties in Avatar component.
  */
@@ -81,15 +77,15 @@ export interface AvatarProps {
   /**
    * Defines the text to display.
    */
-  label?: string | undefined
+  label?: string | undefined | null
   /**
    * Defines the icon to display.
    */
-  icon?: string | undefined
+  icon?: string | undefined | null
   /**
    * Defines the image to display.
    */
-  image?: string | undefined
+  image?: string | undefined | null
   /**
    * Size of the element.
    * @defaultValue normal
@@ -103,11 +99,11 @@ export interface AvatarProps {
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -128,7 +124,6 @@ export interface AvatarProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Avatar component.
  */
@@ -142,7 +137,6 @@ export interface AvatarSlots {
    */
   icon: () => VNode[]
 }
-
 /**
  * Defines valid emits in Avatar component.
  */
@@ -152,15 +146,14 @@ export interface AvatarEmitsOptions {
    */
   error: (event: Event) => void
 }
-
-export declare type AvatarEmits = EmitFn<AvatarEmitsOptions>
+export type AvatarEmits = EmitFn<AvatarEmitsOptions>
 
 /**
  * **PrimeVue - Avatar**
  *
  * _Avatar represents people using icons, labels and images._
  *
- * [Live Demo](https://www.primevue.org/avatar/)
+ * [Live Demo](https://primevue.org/avatar/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

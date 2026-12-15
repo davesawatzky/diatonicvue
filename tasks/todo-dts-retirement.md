@@ -630,6 +630,62 @@ below; counts are re-measured, never quoted from memory.
         parity (semantic): **115 paths, intended-only** = 6 new (Stepper
         default + Steps model + 2 emits ADDED + StepsChangeEvent ×2) +
         cumulative 109 · repo-wide lint 0E/459W (454 + 5 carry-overs).
+- [x] Batch 1.10 — display primitives A (avatar, avatargroup, card, chip,
+      tag, skeleton, divider, progressbar, progressspinner, rating, knob,
+      metergroup): types into source → regenerate → gates → apidoc parity
+      → flag list. Scope: 12 shadows → 12 sibling types modules
+      (157/107/147/185/136/129/122/125/123/284/260/291 lines); SFC macro
+      conversion skipped (1.2–1.9 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-dispA.mjs`) with
+        asserted-unique fixes. **15 `| null` truth-fixes**: Avatar ×5
+        (label, icon, image, ariaLabelledby, ariaLabel), Chip ×3 (label,
+        icon, image), Skeleton ×2 (size, borderRadius), Knob ×2
+        (ariaLabelledby, ariaLabel), Divider align, ProgressBar value,
+        MeterGroup value — all runtime `default: null`.
+      - **Emit parity**: Avatar 1 = 1, Chip 1 = 1, Rating 5 = 5, Knob
+        3 = 3; AvatarGroup/Card/Tag/Skeleton/Divider/ProgressBar/
+        ProgressSpinner/MeterGroup 0 = 0 (empty EmitsOptions, no
+        defineEmits). Zero emit additions this batch.
+      - **Audit parser blind spots** (verified by hand): Rating/Knob
+        spread `...baseEditableHolderProps` (modelValue/defaultValue/
+        name/invalid/disabled/formControl — shared composable props,
+        published & consistent); Tag shorthand props (`value: null,
+        severity: null, rounded: Boolean, icon: String` — explicit
+        BaseTag mirror comment in the SFC; published severity HintedString
+        is upstream narrowing, kept).
+      - **Generator URL template learned** (matters for future batches):
+        the wrapper Live Demo URL = header URL with `www.` stripped and a
+        trailing slash appended. 3 wrappers changed this way (Avatar
+        www-strip, Divider trailing slash, MeterGroup www-strip); Chip/
+        Tag/ProgressBar/ProgressSpinner/Knob wrappers were already in
+        template shape (zero diff). Doc-only, zero apidoc impact.
+      - **Knob wrapper description normalization** (doc-only, flagged):
+        hand-written wrapper carried a Tabs copy-paste error ("Knob
+        groups a collection of contents in tabs."); header text ("Knob is
+        a form component to define number inputs with a dial.") wins →
+        1 apidoc description path.
+      - **ProgressBar apidoc field repair** (doc-only, flagged): the
+        hand-written wrapper's description line was missing its opening
+        `_` emphasis marker, which broke typedoc's markdown parsing — the
+        baseline `.components.default.description` field contained the
+        Live Demo link + logo image instead of the description. The
+        regenerated wrapper fixes the field to "ProgressBar is a process
+        status indicator." → 1 apidoc description path.
+      - **Kept as-is** (faithful mirrors/extension points): PT
+        instance/attrs/parent + index signatures + `DesignToken<any>` +
+        generic PT `<T = any>` (Chip/ProgressBar); Tag `value?: any`
+        (runtime any-type shorthand mirror); Rating/Knob `formControl`
+        `Record<string, any>` + Knob `defaultValue` any (baseEditableHolder
+        mirrors). All non-core imports standard (PassThroughOptions/VNode).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 17W =
+        8 new carry-overs — Chip.ts 2, Rating.ts 6 verbatim JSDoc — + 9
+        pre-existing in-dir: spec files + Knob.vue no-fallthrough) · unit
+        suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
+        library build EXIT 0 (12 dist index.d.ts byte-identical to src) ·
+        showcase build EXIT 0 · apidoc parity (semantic): **132 paths,
+        intended-only** = 17 new (15 nulls + Knob description +
+        ProgressBar description repair) + cumulative 115 · repo-wide lint
+        0E/467W (459 + 8 carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -686,6 +742,10 @@ below; counts are re-measured, never quoted from memory.
 | Steps | new emits `'update:activeStep': (step: number) => void` + `'step-change': (event: StepsChangeEvent) => void` added to published EmitsOptions | **second emit addition** — runtime `defineEmits(['update:activeStep', 'step-change'])` with real emit calls; published EmitsOptions was empty `{}`; runtime order preserved | apidoc-verified (2 ADDED paths); pending checkpoint |
 | Steps | new interface `StepsChangeEvent { originalEvent: Event; index: number }` | **first new event type** — required to declare `step-change` per repo convention; payload verified identical to the runtime emit object; TabMenuChangeEvent pattern + JSDoc | apidoc-verified (2 ADDED paths: interfaces + tokens); pending checkpoint |
 | Stepper | prop `value` JSDoc `@defaultValue null` removed | **metadata correction** — runtime `default: undefined` contradicted the tag; published type `string \| number \| undefined` already correct; apidoc default field "null" → "" | apidoc-verified (1 diff path); pending checkpoint |
+| Avatar, Chip, Skeleton, Knob, Divider, ProgressBar, MeterGroup | 15 props gain `\| null` (Avatar: label, icon, image, ariaLabelledby, ariaLabel; Chip: label, icon, image; Skeleton: size, borderRadius; Knob: ariaLabelledby, ariaLabel; Divider: align; ProgressBar: value; MeterGroup: value) | runtime `default: null` on each (Button/overlay/tabs/steps precedent, plan-approved truth-fix category) | apidoc-verified (15 diff paths); pending checkpoint |
+| Knob | wrapper description normalized to header text | **doc-only** — hand-written wrapper carried a Tabs copy-paste error; header is the baseline apidoc source (kept) | apidoc-verified (1 description path); pending checkpoint |
+| ProgressBar | wrapper description markdown repaired (missing opening `_` emphasis marker) | **doc-only repair** — broken markdown had poisoned the baseline `.components.default.description` apidoc field (Live Demo link + logo image instead of the description); now the correct text | apidoc-verified (1 description path); pending checkpoint |
+| Avatar, Divider, MeterGroup | wrapper Live Demo URLs normalized to header value (generator template: no-www + trailing slash) | **doc-only** — zero apidoc impact (URLs not surfaced); Chip/Tag/ProgressBar/ProgressSpinner/Knob wrappers already template-shaped | generator-normalized; pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

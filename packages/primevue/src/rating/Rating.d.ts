@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type RatingPassThroughOptionType = RatingPassThroughAttributes | ((options: RatingPassThroughMethodOptions) => RatingPassThroughAttributes | string) | string | null | undefined
-
+export type RatingPassThroughOptionType = RatingPassThroughAttributes | ((options: RatingPassThroughMethodOptions) => RatingPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +46,6 @@ export interface RatingPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link RatingProps.pt}
@@ -83,14 +81,12 @@ export interface RatingPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface RatingPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Rating component.
  */
@@ -104,7 +100,6 @@ export interface RatingState {
    */
   focusedOptionIndex: number
 }
-
 /**
  * Defines current options in Rating component.
  */
@@ -120,7 +115,6 @@ export interface RatingContext {
    */
   focused: boolean
 }
-
 /**
  * Custom change event.
  * @see {@link RatingEmitsOptions.change}
@@ -135,7 +129,6 @@ export interface RatingChangeEvent {
    */
   value: number
 }
-
 /**
  * Defines valid properties in Rating component.
  */
@@ -204,7 +197,6 @@ export interface RatingProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Rating component.
  */
@@ -248,7 +240,6 @@ export interface RatingSlots {
     toggleCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Rating component.
  */
@@ -279,8 +270,7 @@ export interface RatingEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type RatingEmits = EmitFn<RatingEmitsOptions>
+export type RatingEmits = EmitFn<RatingEmitsOptions>
 
 /**
  * **PrimeVue - Rating**

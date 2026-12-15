@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type TagPassThroughOptionType = TagPassThroughAttributes | ((options: TagPassThroughMethodOptions) => TagPassThroughAttributes | string) | string | null | undefined
-
+export type TagPassThroughOptionType = TagPassThroughAttributes | ((options: TagPassThroughMethodOptions) => TagPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface TagPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TagProps.pt}
@@ -63,14 +61,12 @@ export interface TagPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TagPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Tag component.
  */
@@ -112,7 +108,6 @@ export interface TagProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Tag component.
  */
@@ -126,13 +121,12 @@ export interface TagSlots {
    */
   icon: () => VNode[]
 }
-
 /**
  * Defines valid emits in Tag component.
  */
-export interface TagEmitsOptions {}
-
-export declare type TagEmits = EmitFn<TagEmitsOptions>
+export interface TagEmitsOptions {
+}
+export type TagEmits = EmitFn<TagEmitsOptions>
 
 /**
  * **PrimeVue - Tag**

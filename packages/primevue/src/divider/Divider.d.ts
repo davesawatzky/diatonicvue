@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type DividerPassThroughOptionType = DividerPassThroughAttributes | ((options: DividerPassThroughMethodOptions) => DividerPassThroughAttributes | string) | string | null | undefined
-
+export type DividerPassThroughOptionType = DividerPassThroughAttributes | ((options: DividerPassThroughMethodOptions) => DividerPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface DividerPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DividerProps.pt}
@@ -59,14 +57,12 @@ export interface DividerPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DividerPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Divider component.
  */
@@ -74,7 +70,7 @@ export interface DividerProps {
   /**
    * Alignment of the content.
    */
-  align?: HintedString<'left' | 'center' | 'right' | 'top' | 'center' | 'bottom'> | undefined
+  align?: HintedString<'left' | 'center' | 'right' | 'top' | 'center' | 'bottom'> | undefined | null
   /**
    * Specifies the orientation, valid values are 'horizontal' and 'vertical'.
    * @defaultValue horizontal
@@ -105,7 +101,6 @@ export interface DividerProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Divider slots.
  */
@@ -115,17 +110,16 @@ export interface DividerSlots {
    */
   default: () => VNode[]
 }
-
-export interface DividerEmitsOptions {}
-
-export declare type DividerEmits = EmitFn<DividerEmitsOptions>
+export interface DividerEmitsOptions {
+}
+export type DividerEmits = EmitFn<DividerEmitsOptions>
 
 /**
  * **PrimeVue - Divider**
  *
  * _Divider is used to separate contents._
  *
- * [Live Demo](https://primevue.org/divider)
+ * [Live Demo](https://primevue.org/divider/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

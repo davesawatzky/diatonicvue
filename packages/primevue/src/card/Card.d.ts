@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type CardPassThroughOptionType = CardPassThroughAttributes | ((options: CardPassThroughMethodOptions) => CardPassThroughAttributes | string) | string | null | undefined
-
+export type CardPassThroughOptionType = CardPassThroughAttributes | ((options: CardPassThroughMethodOptions) => CardPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -35,7 +34,6 @@ export interface CardPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link CardProps.pt}
@@ -79,14 +77,12 @@ export interface CardPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface CardPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Card component.
  */
@@ -111,7 +107,6 @@ export interface CardProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Card component.
  */
@@ -137,13 +132,12 @@ export interface CardSlots {
    */
   footer: () => VNode[]
 }
-
 /**
  * Defines valid emits in Card component.
  */
-export interface CardEmitsOptions {}
-
-export declare type CardEmits = EmitFn<CardEmitsOptions>
+export interface CardEmitsOptions {
+}
+export type CardEmits = EmitFn<CardEmitsOptions>
 
 /**
  * **PrimeVue - Card**

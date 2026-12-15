@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ChipPassThroughOptionType<T = any> = ChipPassThroughAttributes | ((options: ChipPassThroughMethodOptions<T>) => ChipPassThroughAttributes | string) | string | null | undefined
-
+export type ChipPassThroughOptionType<T = any> = ChipPassThroughAttributes | ((options: ChipPassThroughMethodOptions<T>) => ChipPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface ChipPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ChipProps.pt}
@@ -75,14 +73,12 @@ export interface ChipPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ChipPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Chip component.
  */
@@ -93,7 +89,6 @@ export interface ChipState {
    */
   visible: boolean
 }
-
 /**
  * Defines valid properties in Chip component.
  */
@@ -101,15 +96,15 @@ export interface ChipProps {
   /**
    * Defines the text to display.
    */
-  label?: string | number
+  label?: string | number | null
   /**
    * Defines the icon to display.
    */
-  icon?: string
+  icon?: string | null
   /**
    * Defines the image to display.
    */
-  image?: string
+  image?: string | null
   /**
    * Whether to display a remove icon.
    * @defaultValue false
@@ -139,7 +134,6 @@ export interface ChipProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Chip component.
  */
@@ -169,7 +163,6 @@ export interface ChipSlots {
     keydownCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid properties in Chip component.
  */
@@ -180,8 +173,7 @@ export interface ChipEmitsOptions {
    */
   remove: (event: Event) => void
 }
-
-export declare type ChipEmits = EmitFn<ChipEmitsOptions>
+export type ChipEmits = EmitFn<ChipEmitsOptions>
 
 /**
  * **PrimeVue - Chip**

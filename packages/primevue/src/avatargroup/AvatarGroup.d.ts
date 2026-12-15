@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type AvatarGroupPassThroughOptionType = AvatarGroupPassThroughAttributes | ((options: AvatarGroupPassThroughMethodOptions) => AvatarGroupPassThroughAttributes | string) | string | null | undefined
-
+export type AvatarGroupPassThroughOptionType = AvatarGroupPassThroughAttributes | ((options: AvatarGroupPassThroughMethodOptions) => AvatarGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,14 +38,12 @@ export interface AvatarGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface AvatarGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link AvatarGroupProps.pt}
@@ -62,7 +59,6 @@ export interface AvatarGroupPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Defines valid properties in AvatarGroup component.
  */
@@ -87,7 +83,6 @@ export interface AvatarGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in AvatarGroup component.
  */
@@ -97,13 +92,12 @@ export interface AvatarGroupSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in AvatarGroup component.
  */
-export interface AvatarGroupEmitsOptions {}
-
-export declare type AvatarGroupEmits = EmitFn<AvatarGroupEmitsOptions>
+export interface AvatarGroupEmitsOptions {
+}
+export type AvatarGroupEmits = EmitFn<AvatarGroupEmitsOptions>
 
 /**
  * **PrimeVue - AvatarGroup**

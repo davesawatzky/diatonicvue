@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevu
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type ProgressSpinnerPassThroughOptionType = ProgressSpinnerPassThroughAttributes | ((options: ProgressSpinnerPassThroughMethodOptions) => ProgressSpinnerPassThroughAttributes | string) | string | null | undefined
-
+export type ProgressSpinnerPassThroughOptionType = ProgressSpinnerPassThroughAttributes | ((options: ProgressSpinnerPassThroughMethodOptions) => ProgressSpinnerPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -38,7 +37,6 @@ export interface ProgressSpinnerPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ProgressSpinnerProps.pt}
@@ -62,14 +60,12 @@ export interface ProgressSpinnerPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ProgressSpinnerPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in ProgressSpinner component.
  */
@@ -108,18 +104,17 @@ export interface ProgressSpinnerProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ProgressSpinner component.
  */
-export interface ProgressSpinnerSlots {}
-
+export interface ProgressSpinnerSlots {
+}
 /**
  * Defines valid emits in ProgressSpinner component.
  */
-export interface ProgressSpinnerEmitsOptions {}
-
-export declare type ProgressSpinnerEmits = EmitFn<ProgressSpinnerEmitsOptions>
+export interface ProgressSpinnerEmitsOptions {
+}
+export type ProgressSpinnerEmits = EmitFn<ProgressSpinnerEmitsOptions>
 
 /**
  * **PrimeVue - ProgressSpinner**

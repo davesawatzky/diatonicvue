@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } 
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type SkeletonPassThroughOptionType = SkeletonPassThroughAttributes | ((options: SkeletonPassThroughMethodOptions) => SkeletonPassThroughAttributes | string) | string | null | undefined
-
+export type SkeletonPassThroughOptionType = SkeletonPassThroughAttributes | ((options: SkeletonPassThroughMethodOptions) => SkeletonPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -38,7 +37,6 @@ export interface SkeletonPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SkeletonProps.pt}
@@ -54,14 +52,12 @@ export interface SkeletonPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SkeletonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Skeleton component.
  */
@@ -74,7 +70,7 @@ export interface SkeletonProps {
   /**
    * Size of the Circle or Square.
    */
-  size?: string | undefined
+  size?: string | undefined | null
   /**
    * Width of the element.
    * @defaultValue 100%
@@ -88,7 +84,7 @@ export interface SkeletonProps {
   /**
    * Border radius of the element, defaults to value from theme.
    */
-  borderRadius?: string | undefined
+  borderRadius?: string | undefined | null
   /**
    * Type of the animation.
    * @defaultValue wave
@@ -114,18 +110,17 @@ export interface SkeletonProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Skeleton component.
  */
-export interface SkeletonSlots {}
-
+export interface SkeletonSlots {
+}
 /**
  * Defines valid emits in Skeleton component.
  */
-export interface SkeletonEmitsOptions {}
-
-export declare type SkeletonEmits = EmitFn<SkeletonEmitsOptions>
+export interface SkeletonEmitsOptions {
+}
+export type SkeletonEmits = EmitFn<SkeletonEmitsOptions>
 
 /**
  * **PrimeVue - Skeleton**

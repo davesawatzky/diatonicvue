@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ProgressBarPassThroughOptionType<T = any> = ProgressBarPassThroughAttributes | ((options: ProgressBarPassThroughMethodOptions<T>) => ProgressBarPassThroughAttributes | string) | string | null | undefined
-
+export type ProgressBarPassThroughOptionType<T = any> = ProgressBarPassThroughAttributes | ((options: ProgressBarPassThroughMethodOptions<T>) => ProgressBarPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -35,7 +34,6 @@ export interface ProgressBarPassThroughMethodOptions<T> {
    */
   parent: T
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ProgressBarProps.pt}
@@ -59,14 +57,12 @@ export interface ProgressBarPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ProgressBarPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in ProgressBar component.
  */
@@ -74,7 +70,7 @@ export interface ProgressBarProps {
   /**
    * Current value of the progress.
    */
-  value?: number | undefined
+  value?: number | undefined | null
   /**
    * Defines the mode of the progress
    * @defaultValue determinate
@@ -105,7 +101,6 @@ export interface ProgressBarProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ProgressBar component.
  */
@@ -115,18 +110,17 @@ export interface ProgressBarSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in ProgressBar component.
  */
-export interface ProgressBarEmitsOptions {}
-
-export declare type ProgressBarEmits = EmitFn<ProgressBarEmitsOptions>
+export interface ProgressBarEmitsOptions {
+}
+export type ProgressBarEmits = EmitFn<ProgressBarEmitsOptions>
 
 /**
  * **PrimeVue - ProgressBar**
  *
- * ProgressBar is a process status indicator._
+ * _ProgressBar is a process status indicator._
  *
  * [Live Demo](https://www.primevue.org/progressbar/)
  * --- ---

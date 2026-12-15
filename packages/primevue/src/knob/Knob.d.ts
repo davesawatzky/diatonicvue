@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevu
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type KnobPassThroughOptionType = KnobPassThroughAttributes | ((options: KnobPassThroughMethodOptions) => KnobPassThroughAttributes | string) | string | null | undefined
-
+export type KnobPassThroughOptionType = KnobPassThroughAttributes | ((options: KnobPassThroughMethodOptions) => KnobPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +41,6 @@ export interface KnobPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link KnobProps.pt}
@@ -74,14 +72,12 @@ export interface KnobPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface KnobPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Knob component.
  */
@@ -110,7 +106,6 @@ export interface KnobState {
    */
   maxRadians: number
 }
-
 /**
  * Defines valid properties in Knob component.
  */
@@ -200,11 +195,11 @@ export interface KnobProps {
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Used to define a string that labels the element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -229,12 +224,11 @@ export interface KnobProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Knob component.
  */
-export interface KnobSlots {}
-
+export interface KnobSlots {
+}
 /**
  * Defines valid emits in Knob component.
  */
@@ -255,13 +249,12 @@ export interface KnobEmitsOptions {
    */
   'change': (value: number) => void
 }
-
-export declare type KnobEmits = EmitFn<KnobEmitsOptions>
+export type KnobEmits = EmitFn<KnobEmitsOptions>
 
 /**
  * **PrimeVue - Knob**
  *
- * _Knob groups a collection of contents in tabs._
+ * _Knob is a form component to define number inputs with a dial._
  *
  * [Live Demo](https://www.primevue.org/knob/)
  * --- ---

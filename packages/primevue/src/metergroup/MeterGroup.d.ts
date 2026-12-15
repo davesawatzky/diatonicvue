@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevu
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type MeterGroupPassThroughOptionType = MeterGroupPassThroughAttributes | ((options: MeterGroupPassThroughMethodOptions) => MeterGroupPassThroughAttributes | string) | string | null | undefined
-
+export type MeterGroupPassThroughOptionType = MeterGroupPassThroughAttributes | ((options: MeterGroupPassThroughMethodOptions) => MeterGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +41,6 @@ export interface MeterGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link MeterGroupProps.pt}
@@ -81,14 +79,12 @@ export interface MeterGroupPassThroughOptions {
    */
   labelText?: MeterGroupPassThroughOptionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface MeterGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in MeterGroup component.
  */
@@ -102,7 +98,6 @@ export interface MeterGroupContext {
    */
   index: number
 }
-
 /**
  * Defines valid properties of a meter item.
  */
@@ -128,7 +123,6 @@ export interface MeterItem {
    */
   [key: string]: any
 }
-
 /**
  * Defines valid properties in MeterGroup component.
  */
@@ -136,7 +130,7 @@ export interface MeterGroupProps {
   /**
    * Current value of the metergroup.
    */
-  value?: MeterItem[] | undefined
+  value?: MeterItem[] | undefined | null
   /**
    * Mininum boundary value.
    * @defaultValue 0
@@ -182,7 +176,6 @@ export interface MeterGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in MeterGroup component.
  */
@@ -281,20 +274,19 @@ export interface MeterGroupSlots {
     percentages: number[]
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in MeterGroup component.
  */
-export interface MeterGroupEmitsOptions {}
-
-export declare type MeterGroupEmits = EmitFn<MeterGroupEmitsOptions>
+export interface MeterGroupEmitsOptions {
+}
+export type MeterGroupEmits = EmitFn<MeterGroupEmitsOptions>
 
 /**
  * **PrimeVue - MeterGroup**
  *
  * _MeterGroup is a group of process status indicators._
  *
- * [Live Demo](https://www.primevue.org/metergroup/)
+ * [Live Demo](https://primevue.org/metergroup/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
