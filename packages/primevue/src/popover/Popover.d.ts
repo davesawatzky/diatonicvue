@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type PopoverPassThroughOptionType = PopoverPassThroughAttributes | ((options: PopoverPassThroughMethodOptions) => PopoverPassThroughAttributes | string) | string | null | undefined
-
-export declare type PopoverPassThroughTransitionType = TransitionProps | ((options: PopoverPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type PopoverPassThroughOptionType = PopoverPassThroughAttributes | ((options: PopoverPassThroughMethodOptions) => PopoverPassThroughAttributes | string) | string | null | undefined
+export type PopoverPassThroughTransitionType = TransitionProps | ((options: PopoverPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +43,6 @@ export interface PopoverPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link PopoverProps.pt}
@@ -69,14 +66,12 @@ export interface PopoverPassThroughOptions {
    */
   transition?: PopoverPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface PopoverPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Popover component.
  */
@@ -87,7 +82,6 @@ export interface PopoverState {
    */
   visible: boolean
 }
-
 /**
  * Popover breakpoint metadata.
  */
@@ -109,7 +103,6 @@ export interface PopoverBreakpoints {
    */
   [key: string]: string
 }
-
 /**
  * Defines valid properties in Popover component.
  */
@@ -137,7 +130,7 @@ export interface PopoverProps {
   /**
    * Object literal to define widths per screen size.
    */
-  breakpoints?: PopoverBreakpoints
+  breakpoints?: PopoverBreakpoints | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -163,7 +156,6 @@ export interface PopoverProps {
    */
   closeOnEscape?: boolean | undefined
 }
-
 /**
  * Defines valid slots in Popover component.
  */
@@ -188,7 +180,6 @@ export interface PopoverSlots {
     keydownCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Popover component.
  */
@@ -202,9 +193,7 @@ export interface PopoverEmitsOptions {
    */
   hide: () => void
 }
-
-export declare type PopoverEmits = EmitFn<PopoverEmitsOptions>
-
+export type PopoverEmits = EmitFn<PopoverEmitsOptions>
 export interface PopoverMethods {
   /**
    * Aligns overlay panel based on the current position of the container.
@@ -237,9 +226,9 @@ export interface PopoverMethods {
 /**
  * **PrimeVue - Popover**
  *
- * _Popover is a container component that can overlay other components on page._
+ * _Popover is a container component positioned as connected to its target._
  *
- * [Live Demo](https://www.primevue.org/popover/)
+ * [Live Demo](https://primevue.org/popover/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

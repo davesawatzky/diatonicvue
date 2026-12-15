@@ -9,14 +9,12 @@
  */
 import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
-import type { ButtonPassThroughOptions, ButtonProps } from 'primevue/button'
+import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { HTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type DialogPassThroughOptionType<T = any> = DialogPassThroughAttributes | ((options: DialogPassThroughMethodOptions<T>) => DialogPassThroughAttributes | string) | string | null | undefined
-
-export declare type DialogPassThroughTransitionType<T = any> = TransitionProps | ((options: DialogPassThroughMethodOptions<T>) => TransitionProps) | undefined
-
+export type DialogPassThroughOptionType<T = any> = DialogPassThroughAttributes | ((options: DialogPassThroughMethodOptions<T>) => DialogPassThroughAttributes | string) | string | null | undefined
+export type DialogPassThroughTransitionType<T = any> = TransitionProps | ((options: DialogPassThroughMethodOptions<T>) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +40,6 @@ export interface DialogPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -56,7 +53,6 @@ export interface DialogSharedPassThroughMethodOptions {
    */
   state: DialogState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DialogProps.pt}
@@ -110,14 +106,12 @@ export interface DialogPassThroughOptions<T = any> {
    */
   transition?: DialogPassThroughTransitionType<T>
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DialogPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Dialog component.
  */
@@ -133,7 +127,6 @@ export interface DialogState {
    */
   maximized: boolean
 }
-
 /**
  * Custom breakpoint metadata.
  */
@@ -155,7 +148,6 @@ export interface DialogBreakpoints {
    */
   [key: string]: string
 }
-
 /**
  * Defines valid properties in Dialog component.
  */
@@ -163,11 +155,11 @@ export interface DialogProps {
   /**
    * Title content of the dialog.
    */
-  header?: string | undefined
+  header?: string | undefined | null
   /**
    * Footer content of the dialog.
    */
-  footer?: string | undefined
+  footer?: string | undefined | null
   /**
    * Specifies the visibility of the dialog.
    * @defaultValue false
@@ -177,7 +169,7 @@ export interface DialogProps {
    * Defines if background should be blocked when dialog is displayed.
    * @defaultValue false
    */
-  modal?: boolean | undefined
+  modal?: boolean | undefined | null
   /**
    * Style of the content section.
    */
@@ -189,7 +181,7 @@ export interface DialogProps {
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay Dialog inside the component.
    */
-  contentProps?: HTMLAttributes | undefined
+  contentProps?: HTMLAttributes | undefined | null
   /**
    * Adds a close icon to the header to hide the dialog.
    * @defaultValue true
@@ -238,7 +230,7 @@ export interface DialogProps {
   /**
    * Object literal to define widths per screen size.
    */
-  breakpoints?: DialogBreakpoints
+  breakpoints?: DialogBreakpoints | null
   /**
    * Enables dragging to change the position using header.
    * @defaultValue true
@@ -312,7 +304,6 @@ export interface DialogProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Dialog component.
  */
@@ -399,7 +390,6 @@ export interface DialogSlots {
     initDragCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Dialog component.
  */
@@ -442,8 +432,7 @@ export interface DialogEmitsOptions {
    */
   'dragend': (event: Event) => void
 }
-
-export declare type DialogEmits = EmitFn<DialogEmitsOptions>
+export type DialogEmits = EmitFn<DialogEmitsOptions>
 
 /**
  * **PrimeVue - Dialog**

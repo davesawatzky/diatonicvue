@@ -14,8 +14,7 @@ import type { ConfirmationOptions } from 'primevue/confirmationoptions'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ConfirmDialogPassThroughOptionType = ConfirmDialogPassThroughAttributes | ((options: ConfirmDialogPassThroughMethodOptions) => ConfirmDialogPassThroughAttributes | string) | string | null | undefined
-
+export type ConfirmDialogPassThroughOptionType = ConfirmDialogPassThroughAttributes | ((options: ConfirmDialogPassThroughMethodOptions) => ConfirmDialogPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +44,6 @@ export interface ConfirmDialogPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -59,7 +57,6 @@ export interface ConfirmDialogSharedPassThroughMethodOptions {
    */
   state: ConfirmDialogState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ConfirmDialogProps.pt}
@@ -125,14 +122,12 @@ export interface ConfirmDialogPassThroughOptions {
    */
   transition?: ConfirmDialogPassThroughOptionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ConfirmDialogPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in ConfirmDialog component.
  */
@@ -147,7 +142,6 @@ export interface ConfirmDialogState {
    */
   confirmation: any
 }
-
 /**
  * Breakpoint metadata.
  */
@@ -169,7 +163,6 @@ export interface ConfirmDialogBreakpoints {
    */
   [key: string]: string
 }
-
 /**
  * Defines valid properties in ConfirmDialog component.
  */
@@ -182,7 +175,7 @@ export interface ConfirmDialogProps {
    * Object literal to define widths per screen size.
    * @see ConfirmDialogBreakpoints
    */
-  breakpoints?: ConfirmDialogBreakpoints
+  breakpoints?: ConfirmDialogBreakpoints | null
   /**
    * Enables dragging to change the position using header.
    * @defaultValue true
@@ -208,7 +201,6 @@ export interface ConfirmDialogProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ConfirmDialog component.
  */
@@ -269,13 +261,12 @@ export interface ConfirmDialogSlots {
     initDragCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in ConfirmDialog component.
  */
-export interface ConfirmDialogEmitsOptions {}
-
-export declare type ConfirmDialogEmits = EmitFn<ConfirmDialogEmitsOptions>
+export interface ConfirmDialogEmitsOptions {
+}
+export type ConfirmDialogEmits = EmitFn<ConfirmDialogEmitsOptions>
 
 /**
  * **PrimeVue - ConfirmDialog**

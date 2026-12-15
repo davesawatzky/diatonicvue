@@ -440,6 +440,76 @@ below; counts are re-measured, never quoted from memory.
         showcase build EXIT 0 · apidoc parity (semantic): **93 paths,
         intended-only** = 22 new (Button 9 + SplitButton 8 + ToggleButton
         4 types + 1 ADDED) + cumulative 71.
+- [x] Batch 1.7 — overlay cluster (dialog, drawer, popover, confirmdialog,
+      toast): types into source → regenerate → gates → apidoc parity → flag
+      list. Scope: 5 shadows → 5 sibling types modules; SFC macro conversion
+      skipped (1.2–1.6 precedent). **Tooltip deferred**: its d.ts is
+      directive-shaped (`ObjectDirective` export, no SFC, no
+      GlobalComponents) and needs its own generator mode — separate pass.
+      `ToastMessage.vue` is internal-only (no shadow, not in the barrel).
+      Findings:
+      - **Derivation**: scripted lift (`derive-overlay.mjs`) with
+        asserted-unique fixes → Dialog.ts 447 / Drawer.ts 297 / Popover.ts
+        236 / ConfirmDialog.ts 279 / Toast.ts 357 lines. **11 `| null`
+        truth-fixes** (runtime `default: null` missing from published
+        types): Dialog ×5 (header, footer, modal, contentProps,
+        breakpoints), Drawer ×1 (header), Popover ×1 (breakpoints),
+        ConfirmDialog ×1 (breakpoints), Toast ×3 (group, breakpoints,
+        closeButtonProps — group anchored on its ToastProps JSDoc because
+        ToastMessageOptions publishes the same member). Dialog
+        contentStyle/contentClass `any` skipped (`any | null` no-op).
+      - **Zero `any` tightenings** — every site inspected and kept: PT
+        instance/attrs/parent + index signature + `DesignToken<any>` +
+        slot-scope `any` (extension points); Dialog style/class `any`
+        (AccordionTab precedent); Popover toggle/show `target?: any`
+        (runtime mirror is `any`, JSDoc `{*}` deliberate);
+        ConfirmDialogState.confirmation + ToastState.messages `any`
+        (state mirrors — TreeTableState precedent); ToastMessageOptions
+        detail (user payload) + styleClass/contentStyleClass (permissive
+        classes). Dialog closeButtonProps/maximizeButtonProps published
+        `object` with JSDoc `@type {ButtonProps}` — not an `any` site;
+        kept (tightening = follow-up).
+      - **JSDoc-only import lesson**: Dialog's `ButtonProps` import existed
+        only in JSDoc `@type` tags; tsc declaration emit drops it (and
+        eslint flags it in the .ts) — removed from source for
+        source/output consistency. Typedoc resolves `@type {ButtonProps}`
+        targets independently (no apidoc impact, verified).
+      - **Toast `message` dead surface**: published as a prop but absent
+        from the runtime `defineProps` — messages flow via the service
+        API (`add(message)`). Kept (no surface shrink in a migration
+        batch); recorded.
+      - **Drawer/Popover wrapper normalization** (doc-only, flagged): the
+        hand-written wrappers were self-inconsistent with their own module
+        headers — shortened descriptions ("displayed as an overlay." vs
+        the header's full text) and `www.` URLs vs the headers' no-www
+        (drawer/popover belong to the 38-file no-www minority; 271 files
+        use www — normalizing headers instead would just move the churn
+        to module descriptions, left as-is follow-up). The generator
+        takes the header as single source of truth, so wrappers now
+        mirror headers: 2 new apidoc paths (`.drawer/.popover.
+        components.default.description` — text supersets of canonical
+        header text); the URL line is invisible to apidoc (module
+        description comes from the header, unchanged).
+      - **Audit false positives verified by hand**: ConfirmDialog
+        `group: String` shorthand (published), Toast `message` (dead
+        surface above). Emit parity: Dialog 8 = 8, Drawer 6 = 6, Popover
+        2 = 2, Toast 2 = 2, ConfirmDialog 0 = 0 (no defineEmits, empty
+        EmitsOptions).
+      - **d.ts diff** (generated vs hand-written): exactly the 11 nulls +
+        the ButtonProps import removal + the Drawer/Popover wrapper
+        normalization + cosmetics; Dialog/ConfirmDialog/Toast wrappers
+        byte-identical.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 34
+        warnings = 28 verbatim JSDoc carry-overs — Dialog 9, ConfirmDialog
+        7, Drawer 4, Toast 6, Popover 2 — + 6 ts/no-unsafe-function-type
+        on Toast's `Function` props, 3 pre-existing in the hand-written
+        d.ts + 3 carried into the .ts) · unit suite 3F/435P of 438
+        (baseline; same 3 orderlist/picklist) · library build EXIT 0 (5
+        overlay dist index.d.ts byte-identical to src) · showcase build
+        EXIT 0 · apidoc parity (semantic): **106 paths, intended-only** =
+        13 new (11 nulls + 2 description normalizations) + cumulative 93 ·
+        repo-wide lint 0E/442W (411 + 31: the 28 carry-overs + 3 Toast.ts
+        Function warnings).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -483,6 +553,12 @@ below; counts are re-measured, never quoted from memory.
 | ToggleButton | 3 props gain `\| null`: ariaLabelledby, size, fluid | runtime `default: null` on each (same precedent) | apidoc-verified (3 diff paths); pending checkpoint |
 | ToggleButton | prop `tabindex` `string \| undefined` → `number \| string \| undefined \| null` | **first type-correction** — runtime `type: Number, default: null`; repo convention `number \| string \| undefined` ×19 (only 3 files publish bare `string`: ToggleButton, ColorPicker, TreeSelect); native tabindex semantics; safe widening | apidoc-verified (1 diff path); pending checkpoint |
 | ToggleButton | new prop `ariaLabel?: string \| undefined \| null` added to published type | **first prop addition** — runtime prop (`type: String, default: null`, bound `:aria-label="ariaLabel"`) missing from the published type | apidoc-verified (1 ADDED path); pending checkpoint |
+| Dialog | 5 props gain `\| null`: header, footer, modal, contentProps, breakpoints | runtime `default: null` on each (Badge/DataTable/menu/tree/button precedent, plan-approved truth-fix category) | apidoc-verified (5 diff paths); pending checkpoint |
+| Drawer | prop `header` gains `\| null` | runtime `default: null` (same precedent) | apidoc-verified (1 diff path); pending checkpoint |
+| Popover | prop `breakpoints` gains `\| null` | runtime `default: null` (same precedent) | apidoc-verified (1 diff path); pending checkpoint |
+| ConfirmDialog | prop `breakpoints` gains `\| null` | runtime `default: null` (same precedent) | apidoc-verified (1 diff path); pending checkpoint |
+| Toast | 3 props gain `\| null`: group, breakpoints, closeButtonProps | runtime `default: null` on each (same precedent) | apidoc-verified (3 diff paths); pending checkpoint |
+| Drawer, Popover | wrapper JSDoc normalized to module header: descriptions become the header's full text, Live Demo URL loses `www.` | **doc-only** — hand-written wrappers were self-inconsistent with their own headers; generator takes header as single source of truth; new description is a text superset; module-level apidoc description (from header) unchanged | apidoc-verified (2 description paths); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

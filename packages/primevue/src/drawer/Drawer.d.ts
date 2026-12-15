@@ -13,10 +13,8 @@ import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type DrawerPassThroughOptionType = DrawerPassThroughAttributes | ((options: DrawerPassThroughMethodOptions) => DrawerPassThroughAttributes | string) | string | null | undefined
-
-export declare type DrawerPassThroughTransitionType = TransitionProps | ((options: DrawerPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type DrawerPassThroughOptionType = DrawerPassThroughAttributes | ((options: DrawerPassThroughMethodOptions) => DrawerPassThroughAttributes | string) | string | null | undefined
+export type DrawerPassThroughTransitionType = TransitionProps | ((options: DrawerPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +44,6 @@ export interface DrawerPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -60,7 +57,6 @@ export interface DrawerSharedPassThroughMethodOptions {
    */
   state: DrawerState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DrawerProps.pt}
@@ -105,14 +101,12 @@ export interface DrawerPassThroughOptions {
    */
   transition?: DrawerPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DrawerPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Drawer component.
  */
@@ -123,7 +117,6 @@ export interface DrawerState {
    */
   containerVisible: boolean
 }
-
 /**
  * Defines valid properties in Drawer component.
  */
@@ -141,7 +134,7 @@ export interface DrawerProps {
   /**
    * Title content of the dialog.
    */
-  header?: string | undefined
+  header?: string | undefined | null
   /**
    * Base zIndex value to use in layering.
    * @defaultValue 0
@@ -206,7 +199,6 @@ export interface DrawerProps {
    */
   closeOnEscape?: boolean | undefined
 }
-
 /**
  * Defines valid slots in Drawer component.
  */
@@ -260,7 +252,6 @@ export interface DrawerSlots {
    */
   footer: () => VNode[]
 }
-
 /**
  * Defines valid emits in Drawer component.
  */
@@ -286,21 +277,19 @@ export interface DrawerEmitsOptions {
    * Callback to invoke after drawer is hidden.
    */
   'after-hide': () => void
-
   /**
    * Callback to invoke after drawer is shown.
    */
   'after-show': () => void
 }
-
-export declare type DrawerEmits = EmitFn<DrawerEmitsOptions>
+export type DrawerEmits = EmitFn<DrawerEmitsOptions>
 
 /**
  * **PrimeVue - Drawer**
  *
- * _Drawer is a panel component displayed as an overlay._
+ * _Drawer is a panel component displayed as an overlay at the edges of the screen._
  *
- * [Live Demo](https://www.primevue.org/drawer/)
+ * [Live Demo](https://primevue.org/drawer/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

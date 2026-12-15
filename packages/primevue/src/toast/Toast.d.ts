@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { ButtonHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type ToastPassThroughOptionType = ToastPassThroughAttributes | ((options: ToastPassThroughMethodOptions) => ToastPassThroughAttributes | string) | string | null | undefined
-
-export declare type ToastPassThroughTransitionType = TransitionProps | ((options: ToastPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type ToastPassThroughOptionType = ToastPassThroughAttributes | ((options: ToastPassThroughMethodOptions) => ToastPassThroughAttributes | string) | string | null | undefined
+export type ToastPassThroughTransitionType = TransitionProps | ((options: ToastPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +43,6 @@ export interface ToastPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ToastProps.pt}
@@ -101,14 +98,12 @@ export interface ToastPassThroughOptions {
    */
   transition?: ToastPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ToastPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines message options in Toast component.
  */
@@ -148,7 +143,6 @@ export interface ToastMessageOptions {
    */
   contentStyleClass?: any
 }
-
 /**
  * Defines breakpoints type in Toast component.
  */
@@ -163,7 +157,6 @@ export interface ToastBreakpointsType {
    */
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Toast component.
  */
@@ -173,7 +166,6 @@ export interface ToastState {
    */
   messages: any[]
 }
-
 /**
  * Defines valid properties in Toast component.
  */
@@ -181,7 +173,7 @@ export interface ToastProps {
   /**
    * Unique identifier of a message group.
    */
-  group?: string | undefined
+  group?: string | undefined | null
   /**
    * Position of the toast in viewport.
    * @defaultValue top-right
@@ -201,7 +193,7 @@ export interface ToastProps {
    * Object literal to define styles per screen size.
    * @see ToastBreakpointsType
    */
-  breakpoints?: ToastBreakpointsType
+  breakpoints?: ToastBreakpointsType | null
   /**
    * Icon to display in the toast close button.
    */
@@ -225,7 +217,7 @@ export interface ToastProps {
   /**
    * Used to pass all properties of the HTMLButtonElement to the close button.
    */
-  closeButtonProps?: ButtonHTMLAttributes | undefined
+  closeButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Used to access message options.
    * @type {ToastMessageOptions}
@@ -263,7 +255,6 @@ export interface ToastProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slot in Toast component.
  */
@@ -324,7 +315,6 @@ export interface ToastSlots {
     closeCallback: () => void
   }) => VNode[]
 }
-
 /**
  * Custom toast event.
  * @see {@link ToastEmitsOptions['close']}
@@ -336,7 +326,6 @@ export interface ToastEvent {
    */
   message: ToastMessageOptions
 }
-
 /**
  * Defines valid emits in Toast component.
  */
@@ -352,8 +341,7 @@ export interface ToastEmitsOptions {
    */
   'life-end': (event: ToastEvent) => void
 }
-
-export declare type ToastEmits = EmitFn<ToastEmitsOptions>
+export type ToastEmits = EmitFn<ToastEmitsOptions>
 
 /**
  * **PrimeVue - Toast**
