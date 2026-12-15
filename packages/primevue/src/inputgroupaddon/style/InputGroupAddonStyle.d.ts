@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InputGroupAddonClasses {
+export declare enum InputGroupAddonClasses {
   /**
    * Class name of the root element
    */
   root = 'p-inputgroupaddon',
 }
-
-export interface InputGroupAddonStyle extends BaseStyle {}
+export interface InputGroupAddonStyle extends BaseStyle {
+}

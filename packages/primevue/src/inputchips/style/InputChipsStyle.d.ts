@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InputChipsClasses {
+export declare enum InputChipsClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum InputChipsClasses {
    */
   inputItem = 'p-inputchips-input-item',
 }
-
-export interface InputChipsStyle extends BaseStyle {}
+export interface InputChipsStyle extends BaseStyle {
+}

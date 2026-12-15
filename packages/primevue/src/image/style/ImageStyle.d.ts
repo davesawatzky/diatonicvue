@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ImageClasses {
+export declare enum ImageClasses {
   /**
    * Class name of the root element
    */
@@ -55,5 +55,5 @@ export enum ImageClasses {
    */
   original = 'p-image-original',
 }
-
-export interface ImageStyle extends BaseStyle {}
+export interface ImageStyle extends BaseStyle {
+}

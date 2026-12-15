@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum FieldsetClasses {
+export declare enum FieldsetClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum FieldsetClasses {
    */
   content = 'p-fieldset-content',
 }
-
-export interface FieldsetStyle extends BaseStyle {}
+export interface FieldsetStyle extends BaseStyle {
+}

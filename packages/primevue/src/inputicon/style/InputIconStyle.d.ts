@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InputIconClasses {
+export declare enum InputIconClasses {
   /**
    * Class name of the root element
    */
   root = 'p-inputicon',
 }
-
-export interface InputIconStyle extends BaseStyle {}
+export interface InputIconStyle extends BaseStyle {
+}

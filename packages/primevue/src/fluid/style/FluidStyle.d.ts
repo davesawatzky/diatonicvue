@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum FluidClasses {
+export declare enum FluidClasses {
   /**
    * Class name of the root element
    */
   root = 'p-fluid',
 }
-
-export interface FluidStyle extends BaseStyle {}
+export interface FluidStyle extends BaseStyle {
+}

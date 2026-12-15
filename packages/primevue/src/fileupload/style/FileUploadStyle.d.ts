@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum FileUploadClasses {
+export declare enum FileUploadClasses {
   /**
    * Class name of the root element
    */
@@ -75,5 +75,5 @@ export enum FileUploadClasses {
    */
   basicContent = 'p-fileupload-basic-content',
 }
-
-export interface FileUploadStyle extends BaseStyle {}
+export interface FileUploadStyle extends BaseStyle {
+}

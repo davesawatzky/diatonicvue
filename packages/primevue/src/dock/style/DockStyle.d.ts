@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DockClasses {
+export declare enum DockClasses {
   /**
    * Class name of the root element
    */
@@ -39,5 +39,5 @@ export enum DockClasses {
    */
   itemIcon = 'p-dock-item-icon',
 }
-
-export interface DockStyle extends BaseStyle {}
+export interface DockStyle extends BaseStyle {
+}

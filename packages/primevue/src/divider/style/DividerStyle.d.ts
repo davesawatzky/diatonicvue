@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DividerClasses {
+export declare enum DividerClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum DividerClasses {
    */
   content = 'p-divider-content',
 }
-
-export interface DividerStyle extends BaseStyle {}
+export interface DividerStyle extends BaseStyle {
+}

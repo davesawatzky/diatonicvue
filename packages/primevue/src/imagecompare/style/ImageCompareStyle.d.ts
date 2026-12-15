@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ImageCompareClasses {
+export declare enum ImageCompareClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum ImageCompareClasses {
    */
   slider = 'p-imagecompare-slider',
 }
-
-export interface ImageCompareStyle extends BaseStyle {}
+export interface ImageCompareStyle extends BaseStyle {
+}

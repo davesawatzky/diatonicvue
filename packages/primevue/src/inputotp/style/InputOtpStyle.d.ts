@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InputOtpClasses {
+export declare enum InputOtpClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum InputOtpClasses {
    */
   pcInput = 'p-inputotp-input',
 }
-
-export interface InputOtpStyle extends BaseStyle {}
+export interface InputOtpStyle extends BaseStyle {
+}

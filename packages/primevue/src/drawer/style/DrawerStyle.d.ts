@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DrawerClasses {
+export declare enum DrawerClasses {
   /**
    * Class name of the mask element
    */
@@ -35,5 +35,5 @@ export enum DrawerClasses {
    */
   content = 'p-drawer-content',
 }
-
-export interface DrawerStyle extends BaseStyle {}
+export interface DrawerStyle extends BaseStyle {
+}

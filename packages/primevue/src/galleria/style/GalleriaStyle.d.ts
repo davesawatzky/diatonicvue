@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum GalleriaClasses {
+export declare enum GalleriaClasses {
   /**
    * Class name of the mask element
    */
@@ -123,5 +123,5 @@ export enum GalleriaClasses {
    */
   nextThumbnailIcon = 'p-galleria-thumbnail-next-icon',
 }
-
-export interface GalleriaStyle extends BaseStyle {}
+export interface GalleriaStyle extends BaseStyle {
+}

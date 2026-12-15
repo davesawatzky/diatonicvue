@@ -9,6 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DynamicDialogClasses {}
-
-export interface DynamicDialogStyle extends BaseStyle {}
+export declare enum DynamicDialogClasses {
+}
+export interface DynamicDialogStyle extends BaseStyle {
+}

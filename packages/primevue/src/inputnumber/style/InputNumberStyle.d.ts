@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InputNumberClasses {
+export declare enum InputNumberClasses {
   /**
    * Class name of the root element
    */
@@ -31,5 +31,5 @@ export enum InputNumberClasses {
    */
   decrementButton = 'p-inputnumber-decrement-button',
 }
-
-export interface InputNumberStyle extends BaseStyle {}
+export interface InputNumberStyle extends BaseStyle {
+}

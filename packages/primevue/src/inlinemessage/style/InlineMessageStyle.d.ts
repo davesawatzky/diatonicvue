@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InlineMessageClasses {
+export declare enum InlineMessageClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum InlineMessageClasses {
    */
   text = 'p-inlinemessage-text',
 }
-
-export interface InlineMessageStyle extends BaseStyle {}
+export interface InlineMessageStyle extends BaseStyle {
+}

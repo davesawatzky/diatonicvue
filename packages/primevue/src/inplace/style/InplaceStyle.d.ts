@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum InplaceClasses {
+export declare enum InplaceClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum InplaceClasses {
    */
   content = 'p-inplace-content',
 }
-
-export interface InplaceStyle extends BaseStyle {}
+export interface InplaceStyle extends BaseStyle {
+}

@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum FloatLabelClasses {
+export declare enum FloatLabelClasses {
   /**
    * Class name of the root element
    */
   root = 'p-floatlabel',
 }
-
-export interface FloatLabelStyle extends BaseStyle {}
+export interface FloatLabelStyle extends BaseStyle {
+}

@@ -9,6 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum FocusTrapClasses {}
-
-export interface FocusTrapStyle extends BaseStyle {}
+export declare enum FocusTrapClasses {
+}
+export interface FocusTrapStyle extends BaseStyle {
+}

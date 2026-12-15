@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ListboxClasses {
+export declare enum ListboxClasses {
   /**
    * Class name of the root element
    */
@@ -51,5 +51,5 @@ export enum ListboxClasses {
    */
   emptyMessage = 'p-listbox-empty-message',
 }
-
-export interface ListboxStyle extends BaseStyle {}
+export interface ListboxStyle extends BaseStyle {
+}

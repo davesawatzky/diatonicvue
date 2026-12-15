@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum IftaLabelClasses {
+export declare enum IftaLabelClasses {
   /**
    * Class name of the root element
    */
   root = 'p-iftalabel',
 }
-
-export interface IftaLabelStyle extends BaseStyle {}
+export interface IftaLabelStyle extends BaseStyle {
+}

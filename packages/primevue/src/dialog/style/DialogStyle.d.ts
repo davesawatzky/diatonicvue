@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DialogClasses {
+export declare enum DialogClasses {
   /**
    * Class name of the mask element
    */
@@ -47,5 +47,5 @@ export enum DialogClasses {
    */
   footer = 'p-dialog-footer',
 }
-
-export interface DialogStyle extends BaseStyle {}
+export interface DialogStyle extends BaseStyle {
+}

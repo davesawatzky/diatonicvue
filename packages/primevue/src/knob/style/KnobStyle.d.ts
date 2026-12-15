@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum KnobClasses {
+export declare enum KnobClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum KnobClasses {
    */
   text = 'p-knob-text',
 }
-
-export interface KnobStyle extends BaseStyle {}
+export interface KnobStyle extends BaseStyle {
+}

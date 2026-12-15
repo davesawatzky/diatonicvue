@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum IconFieldClasses {
+export declare enum IconFieldClasses {
   /**
    * Class name of the root element
    */
   root = 'p-iconfield',
 }
-
-export interface IconFieldStyle extends BaseStyle {}
+export interface IconFieldStyle extends BaseStyle {
+}

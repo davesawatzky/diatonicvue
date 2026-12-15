@@ -9,6 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum KeyFilterClasses {}
-
-export interface KeyFilterStyle extends BaseStyle {}
+export declare enum KeyFilterClasses {
+}
+export interface KeyFilterStyle extends BaseStyle {
+}

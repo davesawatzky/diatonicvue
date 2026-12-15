@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum EditorClasses {
+export declare enum EditorClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum EditorClasses {
    */
   content = 'p-editor-content',
 }
-
-export interface EditorStyle extends BaseStyle {}
+export interface EditorStyle extends BaseStyle {
+}

@@ -9,6 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DeferredContentClasses {}
-
-export interface DeferredContentStyle extends BaseStyle {}
+export declare enum DeferredContentClasses {
+}
+export interface DeferredContentStyle extends BaseStyle {
+}
