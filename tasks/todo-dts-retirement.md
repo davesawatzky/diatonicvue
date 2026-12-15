@@ -2335,32 +2335,62 @@ below; counts are re-measured, never quoted from memory.
         - Excluded per decision (unchanged): 4 trivial composable dirs
           (Nuxt .nuxt/imports.d.ts eviction) + Portal component d.ts
           (no @module header, not apidoc-indexed).
-- [ ] Per batch (≈137 component shadows + 123 styles): types into source →
+- [x] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
-      list. Findings appended per batch.
+      list. Findings appended per batch. **COMPLETE — batches 1.1–1.36**
+      (137 component shadows + 123 style d.ts + passthrough); public-`any`
+      ratcheted only (zero tightening since 1.26 — pure derivation +
+      truth-fixes; eradication deferred to a follow-up campaign); full flag
+      list below, closed at Phase 3.
 - [x] InputNumber validator special case resolved + flagged (runtime-only
       `validator()` on the roundingMode prop is not part of published
       types and stays runtime-only; resolved by the 1.2 SFC macro-skip
       precedent — check-off missed in the 1.11 commit, landed with 1.12).
-- [ ] ≈21 JS-module d.ts (composables/services/passthrough) treated.
+- [x] ≈21 JS-module d.ts (composables/services/passthrough) treated —
+      **resolved**: services/utils cluster = 7 sibling types modules (batch
+      1.25); passthrough = batch 1.36 (the last Phase 1 JS-module d.ts); the
+      4 trivial use*-composable dirs EXCLUDED (1.25 root cause — a `.ts`
+      shadow evicts the `.d.ts` from the typedoc program via the `.nuxt/
+      imports.d.ts` `.js`-specifier substitution, and they carry zero type
+      surface to retire); Portal EXCLUDED (no `@module` header, not
+      apidoc-indexed).
 
 ## Phase 2: icons · forms · core
 
-- [ ] icons (48 + baseicon): same pattern.
-- [ ] forms (11 incl. 5 resolvers; zod stays gate-excluded): components,
-      styles, pure-type modules → `.ts`.
-- [ ] core: 10 `.js`→`.ts` (d.ts as spec) · 3 type-only → `.ts` ·
-      `index.d.ts` → `index.ts` · delete 3 dead `.ts` shadow d.ts ·
-      dist declarations from `tsc` emit.
+- [x] icons (48 + baseicon): same pattern — **batches 2.2/2.3** (49 safe
+      dirs enumerated in `generate:dts`; usebaseicon keeps its hand-written
+      d.ts mirror — RUNTIME_TS_PACKAGES guard; a no-args regen would rewrite
+      a load-bearing runtime shape).
+- [x] forms (11 incl. 5 resolvers; zod stays gate-excluded): components,
+      styles, pure-type modules → `.ts` — **batch 2.4** (zod resolver stays
+      hand-written, tsconfig-excluded).
+- [x] core: 10 `.js`→`.ts` (d.ts as spec) · 3 type-only → `.ts` ·
+      `index.d.ts` → `index.ts` · ~~delete 3 dead `.ts` shadow d.ts~~ (2.1
+      decision: NOT deleted — load-bearing shapes / RUNTIME_TS_PACKAGES
+      guard) · dist declarations from `tsc` emit — **batch 2.5** (14 of 17
+      d.ts retired; the 3 usebase* mirrors kept hand-written).
 
 ## Phase 3: enforce + record
 
-- [ ] T3.1 drift check (`generate && git diff --exit-code`) wired into
-      `build:check` (placement per plan decision 5).
-- [ ] T3.2 `any` ratchet script (per-package baselines; fails on increase).
-- [ ] T3.3 full verification: build:check · build:packages + dist parity ·
-      apidoc diff intended-only · suite 3F/435P · lint 0E/302W.
-- [ ] T3.4 final record; flag list closed or handed to follow-up campaign.
+- [x] T3.1 drift check (`generate && git diff --exit-code`) wired into
+      `build:check` (placement per plan decision 5) — `scripts/check-dts-
+      drift.mjs` (4 packages: core/forms/icons/primevue, 14 declarations,
+      zero diff), placed between `typecheck` and `security:check`.
+- [x] T3.2 `any` ratchet script (per-package baselines; fails on increase) —
+      `scripts/check-any-ratchet.mjs` + `scripts/any-ratchet.json` (primevue
+      4955 · core 439 · icons 5 · forms 142); fails on any increase, never
+      on a decrease (ratchet-down allowed).
+- [x] T3.3 full verification: `build:check` **GREEN** (lint 0E/866W ·
+      typecheck all 11 packages · dts:drift 0 · any:ratchet at baseline ·
+      audit exit 0) · `build:packages` exit 0 + dist md5 parity (core 64 /
+      primevue 1214 byte-exact; forms = the intended `dist/package.json`
+      exports fix only; icons src untouched, stale-snapshot artifact) ·
+      apidoc diff **479 paths / 133 keys / 0 REMOVED / 0 LOST** (436 `| null`
+      widenings + 43 truth-additions) · suite 3F/435P (baseline) · lint
+      0E/866W.
+- [x] T3.4 final record; flag list closed + handed to the follow-up campaign
+      (any-eradication, dead usebase* shadows, virtualscroller `columns`
+      gap, mcp styles restoration) — see the Phase 3 record + Follow-ups.
 
 ## Public-API flag list (decision 2/3)
 
@@ -2469,6 +2499,8 @@ below; counts are re-measured, never quoted from memory.
 | virtualscroller | `columns` runtime prop (`{type: Array, default: null}`) NOT published — gap KEPT, no addition | official upstream API docs omit columns from the props table (primevue.dev LLM markdown verified); runtime has it since the monorepo conversion (original BaseVirtualScroller, git-verified); published = official surface discipline — contrast PickList/OrderList/Editor `disabled` (upstream-documented copy gaps); no verbatim JSDoc source + type ambiguous (`any[]` vs `number[]` — used as `.slice()`d array whose `.length` = column count) -> would be invented | no apidoc change; recorded decision + Follow-up |
 | virtualscroller | 21 `any` sites ALL KEPT (pure-derivation mode, 1.26-1.29 precedent; eradication deferred) | PT boilerplate x5 + State internals x3 + Props extension points x4 (style/class/items/dt) + slot-scope x9 | no apidoc change (any-sites unchanged); recorded decision |
 
+**Flag list closed at Phase 3 (2026-12-15).** Every entry above is apidoc-verified against the pristine-master baseline (479 differing paths / 133 keys / 0 REMOVED / 0 LOST — the hard "0 lost paths" gate holds). Entries are either (a) landed truth-fixes / prop-additions / doc-normalizations inside the approved envelope, or (b) recorded keep / no-narrow decisions. Items needing code changes beyond that envelope are handed to the follow-up campaign (any-eradication, dead usebase* shadows, virtualscroller `columns` gap, mcp styles restoration) — see Follow-ups + the Phase 3 record.
+
 ## Follow-ups recorded (not this plan)
 
 - core + forms rollup configs need the same two Phase-0 fixes when they get
@@ -2489,15 +2521,21 @@ below; counts are re-measured, never quoted from memory.
   outputs, not the committed file). Decide at Phase 3: one
   "docs: regenerate apidoc artifacts" commit superseding the legacy, or
   leave the legacy. Do not `git add -A` over them.
-- **mcp/data/components.json `styles` data-loss (observed 1.25)**: the
-  working-tree regeneration (generatedAt 2026-12-15) updates types to match
-  the campaign (`ptOptions`→`PassThroughOptions`, `hooks`→`ComponentHooks`,
-  `suggestions`→`any[] | null`) but nulls the per-component `styles` arrays
-  (`[{class, description}]` → `null`) — a real data loss vs the committed
-  version. No in-repo writer found (only the import in
-  `packages/mcp/src/index.ts`); the generator is external or from a prior
-  session. Investigate the mcp data generator before any Phase-3 "regenerate
-  apidoc artifacts" commit — do NOT commit the styles-null version as-is.
+- **mcp/data/components.json `styles` data-loss — ROOT CAUSE CONFIRMED,
+  follow-up (Phase 3)**: the working-tree regeneration nulls the per-component
+  `styles` arrays (`[{class, description}]` → `null`) for **all 93 components**
+  — real data loss vs the committed version. Root cause (verified):
+  `getStyleOptionsFromApi` in `apps/showcase/scripts/build-llm-docs.mjs`
+  reads `apiDocs[\`${componentName.toLowerCase()}style\`]`, but the apidoc
+  (typedoc) pipeline indexes **ZERO** style keys (the 133-key baseline has no
+  `<x>style` entries), so the lookup always misses and `api.styles`
+  regenerates as `null`. No writer-in-repo mystery — the generator IS
+  `build-llm-docs.mjs`; it just depends on style keys the apidoc pipeline
+  never produced. **Decision**: keep the regenerated `components.json`
+  UNCOMMITTED/dirty (do NOT commit the styles-null version). Follow-up =
+  restore style indexing in the apidoc pipeline (emit `<x>style` keys), then
+  regenerate + commit. Same policy for the other deliberately-uncommitted
+  apidoc artifacts (`doc/common/apidoc/index.json`, `server/assets/llms/**`).
 - Internal `any` eradication campaign (2,652 + 160) — plan decision 4.
 - **DataTable SFC type-based macros deferred** (batch 1.2):
   `withDefaults(defineProps<DataTableProps>())` conversion blocked by 40
@@ -2809,3 +2847,120 @@ below; counts are re-measured, never quoted from memory.
   forms/primevue rebuilds: contamination removals only, 0 other changes
 - apidoc: 133 keys, 0 added/removed, 479 paths = campaign budget ✓
 - showcase build ✓ · usebase* mirrors byte-identical ✓
+
+## Phase 3 — enforce + record (2026-12-15)
+
+- **Scope**: turn the campaign's invariants into repo gates, fix the one
+  typecheck regression the migration exposed, and run the full
+  end-to-end verification. No new types were derived; no runtime behavior
+  changed. Three new gate scripts + root `build:check` wiring + one
+  package-level resolution fix.
+
+### Changes — gates (T3.1 / T3.2)
+
+- `scripts/check-dts-drift.mjs` (new): runs each package's `generate:dts`
+  and fails on ANY working-tree diff (`git diff --exit-code` semantics) —
+  the "generated checked-in d.ts are reproducible" invariant. Covers 4
+  packages (core / forms / icons / primevue), 14 declaration files. Wired
+  as `dts:drift`.
+- `scripts/check-any-ratchet.mjs` + `scripts/any-ratchet.json` (new):
+  per-package public-surface `any` counts with committed baselines —
+  primevue 4955 · core 439 · icons 5 · forms 142. Fails on any INCREASE
+  (ratchet); a decrease is allowed and prompts a baseline update. This is
+  the enforcement half of plan decision 4 (internal `any` ratcheted now,
+  eradication a follow-up campaign). Wired as `any:ratchet`.
+- root `package.json`: `build:check` = `lint && typecheck && dts:drift &&
+  any:ratchet && security:check` — the two new gates placed between
+  `typecheck` and `security:check` (plan decision 5). Added the
+  `dts:drift` + `any:ratchet` script entries.
+- `packages/icons/package.json` `generate:dts`: enumerates the 49 safe dirs
+  (excludes `usebaseicon`, whose RUNTIME_TS_PACKAGES guard makes a no-args
+  regen rewrite a load-bearing runtime shape) — verified zero drift.
+
+### TS2613 regression — root cause + fix (batch 2.4 fallout)
+
+- **Symptom**: after batch 2.4, `pnpm --filter showcase typecheck` failed
+  with TS2613 ("Module … has no default export") on the two forms style
+  subpaths. Missed per-batch because root typecheck (all 11 packages) was
+  not yet a gate.
+- **Mechanism (proven via TS 6.0.3 source + a `resolveModuleName` probe)**:
+  TS2613 fires when a resolved module has no default export, no synthetic
+  default, and is not default-only. `canHaveSyntheticDefault` returns
+  **true** for `.d.ts` declaration files (synthetic default allowed) but
+  for non-JS `.ts` **source** files it requires an `export =` assignment —
+  a named-only module fails. Pre-campaign, `@primevue/forms/form/style`
+  resolved via the exports map (`FormStyle.js` → extension substitution) to
+  `FormStyle.d.ts` → synthetic default → clean. Batch 2.4's derived
+  `FormStyle.ts` / `FormFieldStyle.ts` siblings now win resolution (TS
+  prefers `.ts` over `.d.ts`); both are named-only (`export enum
+  FormClasses` + `export interface FormStyle`) → TS2613. The runtime
+  `FormStyle.js` HAS a default export (`BaseStyle.extend(...)`), consumed by
+  `Form.vue` L6 — a pre-existing type/runtime mismatch the `.ts` shadow
+  merely exposed.
+- **Why primevue/core/icons were unaffected**: `apps/showcase/nuxt.config.js`
+  aliases (`primevue`, `@primevue/core`, `@primevue/icons`) route those
+  specifiers through the directory → its `package.json` `types` → a `.d.ts`
+  (synthetic default OK). `@primevue/forms` is NOT aliased, and Volt does
+  not import forms at all — blast radius limited to showcase.
+- **Fix options**: (A) alias `@primevue/forms` in nuxt.config — REJECTED:
+  it would also redirect `@primevue/forms/form` off `Form.vue` (the exports
+  map points at the `.vue`), silently dropping Form.vue from the typecheck
+  program (coverage loss) + exsolve/NUXT_B6005 directory-validation risk.
+  (B) a `"types"` condition on the two forms style exports entries —
+  CHOSEN: restores the exact pre-campaign resolution (same `.d.ts`), keeps
+  Form.vue checked, fixes every consumer, and is runtime-neutral (the
+  `default` condition is untouched). The package's own `publishConfig.exports`
+  already uses this `types`/`import`/`default` pattern, so it is the
+  established shape in this very file.
+- **Fix applied** (`packages/forms/package.json`): `./form/style` and
+  `./formfield/style` became conditional —
+  `{ "types": "./src/form/style/FormStyle.d.ts", "default":
+  "./src/form/style/FormStyle.js" }` (and the formfield sibling).
+- **Verification**: `pnpm --filter showcase typecheck` exit 0; root
+  `pnpm run typecheck` exit 0 (all 11 packages). Diagnosis probe/bisect
+  artifacts (`__probe-ts2613.ts`, `__probe-ts2613.vue`,
+  `tsconfig.probe.json`, `tsconfig.bisect.json`) removed from the tree.
+
+### Full verification (T3.3)
+
+- `build:check` **GREEN (exit 0)**: lint 0E/866W (845 + 21 documented core
+  Api.ts/index.d.ts duplication) · typecheck all 11 packages · dts:drift
+  "passed (4 packages, zero diff)" · any:ratchet at baseline (primevue
+  4955 / core 439 / icons 5 / forms 142) · `security:check`
+  (`pnpm audit --prod --audit-level high`) exit 0 (4 vulns: 1 low + 3
+  moderate, below the `high` threshold).
+- `build:packages` exit 0; dist md5 parity vs post-fix snapshots: **core
+  64 files byte-exact · primevue 1214 byte-exact**; **forms** — only
+  `dist/package.json` differs (the intended exports fix propagating through
+  postbuild; dist is gitignored; all 48 real artifacts identical);
+  **icons** — src untouched, the 100-file snapshot was a stale partial
+  build vs the 254-file full rebuild (ordering + missing-map artifact, not
+  a regression).
+- apidoc rebuild + semantic diff vs pristine-master baseline: **133 keys ·
+  0 REMOVED · 0 LOST** (hard gate holds) · 479 differing paths = 436 `| null`
+  widenings + 43 truth-additions — exactly the campaign budget.
+- unit suite re-run: 3F/435P of 438 (OrderList ×1, PickList ×2 known
+  failures — exactly baseline; non-zero exit expected).
+- Deliberately UNCOMMITTED (per the apidoc-artifacts policy + mcp styles
+  follow-up): `apps/showcase/doc/common/apidoc/index.json`,
+  `apps/showcase/server/assets/llms/**`, `packages/mcp/data/components.json`.
+
+### Hand-off (follow-up campaign)
+
+- Internal `any` eradication (primevue 2,652 + core 160 ratcheted sites) —
+  plan decision 4; the ratchet now prevents regression while this is pending.
+- Dead `usebase*` shadow d.ts NOT deleted (2.1 decision — load-bearing
+  shapes / RUNTIME_TS_PACKAGES guard).
+- VirtualScroller `columns` prop unpublished (official surface parity) —
+  gap kept, flagged.
+- mcp `components.json` styles restoration (root cause confirmed above) +
+  the apidoc-artifacts regeneration commit.
+
+### Gates
+
+- build:check GREEN (lint 0E/866W · typecheck 11/11 · dts:drift 0 ·
+  any:ratchet at baseline · audit exit 0) ✓
+- build:packages exit 0 · dist parity core/primevue exact, forms = intended
+  package.json fix only, icons src untouched ✓
+- apidoc 133 keys / 0 REMOVED / 0 LOST / 479 paths = budget ✓
+- unit 3F/435P (baseline) ✓ · showcase typecheck 0 · root typecheck 0 ✓

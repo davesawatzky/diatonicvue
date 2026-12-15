@@ -98,7 +98,7 @@
   "scripts": {
     "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
-    "generate:dts": "node ../primevue/scripts/generate-dts.mjs --package icons",
+    "generate:dts": "node ../primevue/scripts/generate-dts.mjs --package icons angledoubledown angledoubleleft angledoubleright angledoubleup angledown angleleft angleright angleup arrowdown arrowup ban bars baseicon baseicon/style blank calendar check chevrondown chevronleft chevronright chevronup exclamationtriangle eye eyeslash filter filterfill filterslash infocircle minus pencil plus refresh search searchminus searchplus sortalt sortamountdown sortamountupalt spinner star starfill thlarge times timescircle trash undo upload windowmaximize windowminimize",
     "build:package": "pnpm run build:prebuild && rollup -c && pnpm run build:postbuild",
     "build:prebuild": "node ./scripts/prebuild.mjs",
     "build:postbuild": "node ./scripts/postbuild.mjs",
