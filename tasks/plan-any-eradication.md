@@ -54,9 +54,19 @@ Two distinct risk tracks (samples verified 2026-12-15):
 Gates today (all green at HEAD): `build:check` = lint (0E/866W) && typecheck
 (11/11) && dts:drift (0) && any:ratchet (at baseline) && security:check ·
 unit 3F/435P of 438 (OrderList ×1, PickList ×2 known) · apidoc parity
-baseline: regenerated pristine-master output, 133 keys / 479 paths / 0
-REMOVED / 0 LOST (`/tmp/opencode/apidoc-master-baseline.json`, sha256
-`9643d499c5a5a16e…`).
+baseline: regenerated pristine-master output, 133 keys ·
+**CORRECTED 2026-12-15 (spike T0.5)**: the previously recorded baseline
+(`apidoc-master-baseline.json`, sha256 `9643d499c5a5a16e…`, claimed
+"pristine-master @ `1e723c514`") was STALE — it predates campaign batch 1.4
+(`f26afd952`): its treetable `sortField` lacks the `| null` truth-fix that
+`1e723c514` carries, so it could only have been generated pre-`f26afd952`
+(apidoc documents the generated `.d.ts`, and `TreeTable.d.ts` has carried
+`| undefined | null` since `f26afd952`). Rebuilt during the spike from a
+pristine tree at `758a52f3c` (spike files stashed → `build:apidoc` → saved
+→ stash pop): **`/tmp/opencode/apidoc-master-baseline-758a52f3c.json`,
+sha256 `e08daaf1a1a45259748ba5f6…`, 133 keys, self-diff 0** — this is the
+parity baseline for all spike/batch gates. The stale file is kept for
+provenance only; do NOT diff against it.
 
 ## Decisions (approved 2026-12-15)
 

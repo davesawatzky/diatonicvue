@@ -11,7 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } 
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { ChipPassThroughOptions } from 'primevue/chip'
 import type { PassThroughOptions } from 'primevue/passthrough'
-import type { TreeExpandedKeys, TreeFilterEvent, TreePassThroughOptions } from 'primevue/tree'
+import type { TreeExpandedKeys, TreeFilterEvent, TreePassThroughOptions, TreeSelectionKeys } from 'primevue/tree'
 import type { TreeNode } from 'primevue/treenode'
 import type { HTMLAttributes, InputHTMLAttributes, TransitionProps, VNode } from 'vue'
 
@@ -36,7 +36,7 @@ export interface TreeSelectPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -169,11 +169,11 @@ export interface TreeSelectProps {
   /**
    * Value of the component.
    */
-  modelValue?: TreeNode | any
+  modelValue?: TreeSelectionKeys | null
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: TreeNode | any
+  defaultValue?: TreeSelectionKeys | null
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -322,7 +322,7 @@ export interface TreeSelectProps {
   /**
    * Style class of the overlay panel.
    */
-  panelClass?: any
+  panelClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay panel inside the component.
    * @defaultValue null
@@ -372,7 +372,7 @@ export interface TreeSelectSlots {
     /**
      * Selected value
      */
-    value: TreeNode | any
+    value: TreeNode[]
     /**
      * Placeholder
      */
@@ -386,7 +386,7 @@ export interface TreeSelectSlots {
     /**
      * Current node
      */
-    node: TreeNode | any
+    node: TreeNode
     /**
      * Selection state
      */
@@ -404,7 +404,7 @@ export interface TreeSelectSlots {
     /**
      * Selected value
      */
-    value: TreeNode | any
+    value: TreeSelectionKeys
     /**
      * An array of treenodes.
      */
@@ -418,7 +418,7 @@ export interface TreeSelectSlots {
     /**
      * Selected value
      */
-    value: TreeNode | any
+    value: TreeSelectionKeys
     /**
      * An array of treenodes.
      */
@@ -458,11 +458,11 @@ export interface TreeSelectSlots {
     /**
      * Node instance
      */
-    node: TreeNode | any
+    node: TreeNode
     /**
      * Expanded state of the node
      */
-    expanded: TreeNode[]
+    expanded: boolean
   }) => VNode[]
   /**
    * Custom item toggle icon template.
@@ -472,11 +472,11 @@ export interface TreeSelectSlots {
     /**
      * Node instance
      */
-    node: TreeNode | any
+    node: TreeNode
     /**
      * Expanded state of the node
      */
-    expanded: TreeNode[]
+    expanded: boolean
   }) => VNode[]
   /**
    * Custom item checkbox icon template.
@@ -512,12 +512,12 @@ export interface TreeSelectEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: TreeSelectionKeys | null) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: TreeSelectionKeys | null) => void
   /**
    * Callback to invoke when the component receives focus.
    * @param {Event} event - Browser event.
@@ -537,7 +537,7 @@ export interface TreeSelectEmitsOptions {
    * Callback to invoke on value change.
    * @param {*} value - Selected node keys
    */
-  'change': (value: string[]) => void
+  'change': (value: TreeSelectionKeys | null) => void
   /**
    * Callback to invoke before the overlay is shown.
    */

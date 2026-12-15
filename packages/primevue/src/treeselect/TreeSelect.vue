@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
+import type { TreeExpandedKeys, TreeSelectionKeys } from 'primevue/tree'
 import type { TreeNode } from 'primevue/treenode'
 import type { PropType } from 'vue'
 import { absolutePosition, addStyle, find, findSingle, focus as focusUtility, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
@@ -174,14 +175,14 @@ const emit = defineEmits([
 // Mirrors the original's `data()` state.
 const focused = ref(false)
 const overlayVisible = ref(false)
-const d_expandedKeys = ref<any>(props.expandedKeys || {})
+const d_expandedKeys = ref<TreeExpandedKeys>(props.expandedKeys || {})
 
 // The original's instance-level (non-reactive) custom options — per-instance
 // closure state (Options API `ctx` storage, initialized on first write).
-let outsideClickListener: any = null
-let resizeListener: any = null
-let scrollHandler: any = null
-let overlay: any = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let resizeListener: (() => void) | null = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let overlay: HTMLElement | null = null
 let selfChange = false
 let selfClick = false
 
@@ -189,17 +190,22 @@ let selfClick = false
 // ref (never read by the original script) and the expression `clearIcon`
 // resolves to the PROP (Select.vue precedent) — it falls back to `instance.refs`
 // like before.
-const focusInput = ref<any>(null)
-const tree = ref<any>(null)
+const focusInput = ref<HTMLInputElement | null>(null)
+// NB: the published `primevue/tree` type is the core `DefineComponent` shim
+// (no `$el` member — verified via typecheck probe), so the ref is typed by
+// its actual use surface: the Tree root DOM element (`tree.value!.$el` in
+// onArrowDownKey). The runtime value is the TSTree component instance, whose
+// `$el` is the root element.
+const tree = ref<{ $el: HTMLElement } | null>(null)
 const container = ref<HTMLElement | null>(null)
-const firstHiddenFocusableElementOnOverlay = ref<any>(null)
-const lastHiddenFocusableElementOnOverlay = ref<any>(null)
+const firstHiddenFocusableElementOnOverlay = ref<HTMLElement | null>(null)
+const lastHiddenFocusableElementOnOverlay = ref<HTMLElement | null>(null)
 
 // Style callbacks read $invalid/$variant/$filled/$fluid/hasFluid/label/emptyValue
 // AND focused/overlayVisible through the facade (TreeSelectStyle reads
 // `instance.focused`, not `$params.state.focused`); the exposed object is
 // filled AFTER the definitions (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: TreeSelectStyle,
@@ -214,7 +220,7 @@ provide('$parentInstance', base.hostInstance)
 const { d_value, $filled, writeValue, $id } = base
 
 const nodeMap = computed(() => {
-  const nodeMap: Record<string, any> = {}
+  const nodeMap: Record<string, TreeNode> = {}
 
   props.options?.forEach(node => fillNodeMap(node, nodeMap))
 
@@ -222,7 +228,7 @@ const nodeMap = computed(() => {
 })
 
 const selectedNodes = computed(() => {
-  const selectedNodes: any[] = []
+  const selectedNodes: TreeNode[] = []
 
   if (d_value.value && props.options && props.options.length > 0) {
     Object.keys(d_value.value).forEach((key) => {
@@ -239,7 +245,7 @@ const selectedNodes = computed(() => {
 
 const label = computed(() => {
   const value = selectedNodes.value
-  let label: any
+  let label: string | null
 
   if (value.length) {
     if (isNotEmpty(props.maxSelectedLabels) && value.length > props.maxSelectedLabels) {
@@ -336,39 +342,44 @@ function show() {
 function hide() {
   emit('before-hide')
   overlayVisible.value = false
-  focusInput.value.focus()
+  focusInput.value!.focus()
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   focused.value = true
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   focused.value = false
   emit('blur', event)
   base.formField.value.onBlur?.()
 }
 
-function onClick(event: any) {
+function onClick(event: MouseEvent) {
   if (props.disabled) {
     return
   }
 
+  // NB: click target is always an element here (the original dereferenced
+  // `event.target.tagName`/`.closest` unguarded — its untyped parameter
+  // hid the same assumption).
+  const target = event.target as HTMLElement
+
   if (
-    event.target.tagName === 'INPUT'
-    || event.target.getAttribute('data-pc-section') === 'clearicon'
-    || event.target.closest('[data-pc-section="clearicon"]')
+    target.tagName === 'INPUT'
+    || target.getAttribute('data-pc-section') === 'clearicon'
+    || target.closest('[data-pc-section="clearicon"]')
   ) {
     return
   }
 
-  if (!overlay || !overlay.contains(event.target)) {
+  if (!overlay || !overlay.contains(target)) {
     if (overlayVisible.value)
       hide()
     else show()
 
-    focusUtility(focusInput.value)
+    focusUtility(focusInput.value!)
   }
 }
 
@@ -376,13 +387,13 @@ function onClearClick() {
   onSelectionChange(null)
 }
 
-function onSelectionChange(keys: any) {
+function onSelectionChange(keys: TreeSelectionKeys | null) {
   selfChange = true
   writeValue(keys)
   emit('change', keys)
 }
 
-function onNodeSelect(node: any) {
+function onNodeSelect(node: TreeNode) {
   emit('node-select', node)
 
   if (props.selectionMode === 'single') {
@@ -390,11 +401,11 @@ function onNodeSelect(node: any) {
   }
 }
 
-function onNodeUnselect(node: any) {
+function onNodeUnselect(node: TreeNode) {
   emit('node-unselect', node)
 }
 
-function onNodeToggle(keys: any) {
+function onNodeToggle(keys: TreeExpandedKeys) {
   d_expandedKeys.value = keys
 
   emit('update:expandedKeys', d_expandedKeys.value)
@@ -411,23 +422,23 @@ function getSelectedItemsLabel() {
   return selectedItemsLabel
 }
 
-function onFirstHiddenFocus(event: any) {
+function onFirstHiddenFocus(event: FocusEvent) {
   const focusableEl = event.relatedTarget === focusInput.value
-    ? getFirstFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    ? getFirstFocusableElement(overlay!, ':not([data-p-hidden-focusable="true"])')
     : focusInput.value
 
-  focusUtility(focusableEl)
+  focusUtility(focusableEl as HTMLElement)
 }
 
-function onLastHiddenFocus(event: any) {
+function onLastHiddenFocus(event: FocusEvent) {
   const focusableEl = event.relatedTarget === focusInput.value
-    ? getLastFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    ? getLastFocusableElement(overlay!, ':not([data-p-hidden-focusable="true"])')
     : focusInput.value
 
-  focusUtility(focusableEl)
+  focusUtility(focusableEl as HTMLElement)
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDownKey(event)
@@ -452,14 +463,14 @@ function onKeyDown(event: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   if (overlayVisible.value)
     return
 
   show()
 
   nextTick(() => {
-    const treeNodeEl = find(tree.value.$el, '[data-pc-section="treeitem"]')
+    const treeNodeEl = find(tree.value!.$el, '[data-pc-section="treeitem"]')
     const focusedElement = [...treeNodeEl].find(item => item.getAttribute('tabindex') === '0')
 
     focusUtility(focusedElement as HTMLElement)
@@ -468,7 +479,7 @@ function onArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   if (overlayVisible.value) {
     hide()
   }
@@ -479,17 +490,17 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onEscapeKey(event: any) {
+function onEscapeKey(event: KeyboardEvent) {
   if (overlayVisible.value) {
     hide()
     event.preventDefault()
   }
 }
 
-function onTabKey(event: any, pressedInInputText = false) {
+function onTabKey(event: KeyboardEvent, pressedInInputText = false) {
   if (!pressedInInputText) {
     if (overlayVisible.value && hasFocusableElements()) {
-      focusUtility(firstHiddenFocusableElementOnOverlay.value)
+      focusUtility(firstHiddenFocusableElementOnOverlay.value!)
 
       event.preventDefault()
     }
@@ -497,13 +508,15 @@ function onTabKey(event: any, pressedInInputText = false) {
 }
 
 function hasFocusableElements() {
-  return getFocusableElements(overlay, ':not([data-p-hidden-focusable="true"])').length > 0
+  return getFocusableElements(overlay!, ':not([data-p-hidden-focusable="true"])').length > 0
 }
 
-function onOverlayEnter(el: any) {
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+function onOverlayEnter(el: Element) {
+  const element = el as HTMLElement
 
-  addStyle(el, { position: 'absolute', top: '0' })
+  ZIndex.set('overlay', element, base.hostInstance.$primevue.config.zIndex.overlay)
+
+  addStyle(element, { position: 'absolute', top: '0' })
   alignOverlay()
   focus()
 
@@ -527,15 +540,15 @@ function onOverlayLeave() {
   overlay = null
 }
 
-function onOverlayAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onOverlayAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
 // NB: the imported DOM `focus` utility is aliased to `focusUtility` — the
 // original's `focus()` METHOD keeps its name (onOverlayEnter calls it); the
 // two lived in different namespaces (module vs `this`) in the Options API.
 function focus() {
-  const focusableElements = getFocusableElements(overlay)
+  const focusableElements = getFocusableElements(overlay!)
 
   if (focusableElements && focusableElements.length > 0) {
     (focusableElements[0] as HTMLElement).focus()
@@ -544,17 +557,17 @@ function focus() {
 
 function alignOverlay() {
   if (props.appendTo === 'self') {
-    relativePosition(overlay, base.hostInstance.$el)
+    relativePosition(overlay!, base.hostInstance.$el)
   }
   else {
-    overlay.style.minWidth = `${getOuterWidth(base.hostInstance.$el)}px`
-    absolutePosition(overlay, base.hostInstance.$el)
+    overlay!.style.minWidth = `${getOuterWidth(base.hostInstance.$el)}px`
+    absolutePosition(overlay!, base.hostInstance.$el)
   }
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
+    outsideClickListener = (event: Event) => {
       if (overlayVisible.value && !selfClick && isOutsideClicked(event)) {
         hide()
       }
@@ -610,15 +623,17 @@ function unbindResizeListener() {
   }
 }
 
-function isOutsideClicked(event: any) {
-  return !(base.hostInstance.$el.isSameNode(event.target) || base.hostInstance.$el.contains(event.target) || (overlay && overlay.contains(event.target)))
+function isOutsideClicked(event: Event) {
+  const target = event.target as HTMLElement
+
+  return !(base.hostInstance.$el.isSameNode(target) || base.hostInstance.$el.contains(target) || (overlay && overlay.contains(target)))
 }
 
-function overlayRef(el: any) {
+function overlayRef(el: HTMLElement | null) {
   overlay = el
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target: base.hostInstance.$el,
@@ -627,20 +642,20 @@ function onOverlayClick(event: any) {
   selfClick = true
 }
 
-function onOverlayKeydown(event: any) {
+function onOverlayKeydown(event: KeyboardEvent) {
   if (event.code === 'Escape')
     hide()
 }
 
-function fillNodeMap(node: any, nodeMap: Record<string, any>) {
+function fillNodeMap(node: TreeNode, nodeMap: Record<string, TreeNode>) {
   nodeMap[node.key] = node
 
   if (node.children && node.children.length > 0) {
-    node.children.forEach((children: any) => fillNodeMap(children, nodeMap))
+    node.children.forEach((children: TreeNode) => fillNodeMap(children, nodeMap))
   }
 }
 
-function isSelected(node: any, keys: any) {
+function isSelected(node: TreeNode, keys: TreeSelectionKeys) {
   return props.selectionMode === 'checkbox'
     ? keys[node?.key] && keys[node?.key].checked
     : keys[node?.key]
@@ -654,16 +669,20 @@ function updateTreeState() {
   }
 }
 
-function updateTreeBranchState(node: any, path: any, keys: any) {
+// NB: `path` is `null` only on the root call (which takes the else branch);
+// every recursive call passes a fresh or propagated array, so inside the
+// `node` branch it is always non-null — the original dereferenced it
+// unguarded the same way.
+function updateTreeBranchState(node: TreeNode | null, path: string[] | null, keys: TreeSelectionKeys) {
   if (node) {
     if (isSelected(node, keys)) {
-      expandPath(path)
+      expandPath(path!)
       delete keys[node.key]
     }
 
     if (Object.keys(keys).length && node.children) {
       for (const childNode of node.children) {
-        path.push(node.key)
+        path!.push(node.key)
         updateTreeBranchState(childNode, path, keys)
       }
     }
@@ -675,7 +694,7 @@ function updateTreeBranchState(node: any, path: any, keys: any) {
   }
 }
 
-function expandPath(path: any) {
+function expandPath(path: string[]) {
   if (path.length > 0) {
     for (const key of path) {
       d_expandedKeys.value[key] = true
