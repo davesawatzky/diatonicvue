@@ -57,13 +57,17 @@ const repoRoot = path.resolve(scriptDir, '../../..')
 // default = the package owning this script (primevue).
 const argv = process.argv.slice(2)
 const packageFlagIndex = argv.indexOf('--package')
-const packageName = packageFlagIndex !== -1 ? argv[packageFlagIndex + 1] : null
+const packageName = packageFlagIndex !== -1
+  ? argv[packageFlagIndex + 1]
+  : null
 
 if (packageFlagIndex !== -1) {
   argv.splice(packageFlagIndex, 2)
 }
 
-const pkgRoot = packageName ? path.resolve(repoRoot, 'packages', packageName) : path.resolve(scriptDir, '..')
+const pkgRoot = packageName
+  ? path.resolve(repoRoot, 'packages', packageName)
+  : path.resolve(scriptDir, '..')
 const srcDir = path.join(pkgRoot, 'src')
 
 // ---------------------------------------------------------------------------
@@ -346,6 +350,21 @@ export default ${name}
 // Main
 // ---------------------------------------------------------------------------
 const args = argv.filter(a => !a.startsWith('-'))
+
+// Safety: icons/core keep RUNTIME `.ts` modules in src (usebaseicon, usebase*)
+// whose hand-written d.ts mirrors are load-bearing and deliberately not
+// generated (surface parity — see tasks/plan-dts-retirement.md phase 2). A
+// no-args run would pick them up and rewrite their d.ts with inferred types,
+// silently narrowing the public surface. Those packages require explicit dirs.
+const RUNTIME_TS_PACKAGES = ['icons', 'core']
+if (RUNTIME_TS_PACKAGES.includes(packageName) && !args.length) {
+  console.error(
+    `@primevue/${packageName} has runtime .ts modules (usebase*) whose d.ts mirrors are hand-maintained.\n`
+    + `Pass explicit dirs, e.g.: node ./scripts/generate-dts.mjs --package ${packageName} bars angleup ...`,
+  )
+  process.exit(1)
+}
+
 const all = findTypesModules()
 const modules = args.length
   ? all.filter(m => args.includes(m.dir))

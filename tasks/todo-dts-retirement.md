@@ -2621,3 +2621,46 @@ below; counts are re-measured, never quoted from memory.
 - 2.2: icons component d.ts retirement — 47 `XIcon.d.ts` identical-shape
   files (no header JSDoc → generator's `parseHeaderInfo` throws; need the
   header-first derivation decision) + BaseIcon + BaseIconStyle.
+
+---
+
+## Batch 2.2 — icons component d.ts retirement (2026-12-15)
+
+- **Scope**: the 47 identical-shape `XIcon.d.ts` files (no header JSDoc;
+  `declare class XIcon extends Icon {}` + GlobalComponents augmentation +
+  default export). `BaseIcon.d.ts` (DefineComponent triple, no wrapper
+  shape) and `UseBaseIcon.d.ts` (runtime mirror) stay hand-written per the
+  2.1 decisions.
+
+### Changes
+
+- 47 `src/<dir>/XIcon.ts` modules = verbatim copies of the hand-written
+  d.ts (style-phase plain-copy mode; no headers invented — they would
+  become typedoc/apidoc truth).
+- `generate-dts.mjs`: RUNTIME_TS_PACKAGES guard — icons/core refuse a
+  no-args run (would rewrite the load-bearing usebase* d.ts mirrors from
+  the runtime `.ts` with inferred types); explicit dirs required. Also
+  fixed 2 `antfu/reasonable-newline` errors introduced by batch 2.1
+  (2.1 gates skipped root lint; caught here, back to 0E/836W).
+- Regenerated all 47 d.ts via `generate:dts --package icons <47 dirs>`.
+  Deltas = the 3 accepted tsc cosmetics only (verified programmatically,
+  0 non-cosmetic drift): empty class body multi-lined, redundant `export`
+  dropped on the augmented `interface GlobalComponents` (tsc normalizer;
+  ambient-module members are exported regardless), blank lines collapsed.
+  Generated d.ts is the new truth (styles-phase precedent).
+
+### Gates
+
+- icons typecheck ✓ · primevue typecheck ✓ (icons is its biggest consumer)
+- icons build ✓ — dist sweep: exactly 47 `index.d.ts` changed, 0 runtime
+  `.mjs` changed, path sets identical
+- prebuild-regenerated `src/package.json`/`src/index.js`/`src/index.d.ts`
+  byte-identical (same-stem skip works)
+- root lint 0E/836W ✓ · showcase build ✓
+- apidoc: icons not indexed — no parity gate (per plan)
+
+### Next
+
+- 2.3: icons `BaseIconStyle.d.ts` (style pattern, plain copy; only style
+  dir in icons) + `BaseIcon.d.ts` open question (header invention vs
+  hand-written forever) — decide before executing.
