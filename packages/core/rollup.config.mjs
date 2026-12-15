@@ -26,6 +26,16 @@ const EXTERNALS = [
   ...INLINE_EXTERNALS,
 ]
 
+// dts-retirement: types modules land beside the runtime files (e.g. Api.ts +
+// Api.js); pick the runtime file, .vue > .js > .ts. The `.ts` fallback serves
+// runtime composables that are the only candidate (usebase*); type-only
+// companions never win because the .js of the same stem takes priority.
+function resolveComponentFile(files, name) {
+  return ['.vue', '.js', '.ts']
+    .map(ext => files.find(file => path.extname(file) === ext && path.basename(file, ext).toLowerCase() === name.toLowerCase()))
+    .find(Boolean)
+}
+
 // alias
 const ALIAS_ENTRIES = [
   {
@@ -40,11 +50,7 @@ const ALIAS_ENTRIES = [
         ? `${path.basename(path.dirname(folderPath))}Style`
         : folderName
       const files = fs.readdirSync(folderPath)
-      const targetFile = files.find((file) => {
-        const ext = path.extname(file)
-
-        return ['.vue', '.js', '.ts'].includes(ext) && path.basename(file, ext).toLowerCase() === fName.toLowerCase()
-      })
+      const targetFile = resolveComponentFile(files, fName)
 
       return targetFile
         ? path.join(folderPath, targetFile)
@@ -200,16 +206,19 @@ function addFile() {
   fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR), { withFileTypes: true })
     .filter(dir => dir.isDirectory())
     .forEach(({ name: folderName }) => {
-      fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName)).forEach((file) => {
-        const name = file.split(/(.vue)$|(.js)$|(.ts)$/)[0].toLowerCase()
+      const files = fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName))
+      const targetFile = resolveComponentFile(files, folderName)
+      // dts-retirement: priority pick (.vue > .js > .ts) so the type-only
+      // `.ts` companion (Api.ts + Api.js) never becomes an entry — it would
+      // write an empty dist/<dir>/index.mjs over the runtime. A `.ts` that
+      // survives the priority pick is the folder's ONLY runtime candidate
+      // (usebase*/UseBaseEditableHolder.ts, UseBaseInput.ts): still bundled.
+      if (targetFile) {
+        const input = `${process.env.INPUT_DIR + folderName}/${targetFile}`
+        const output = `${process.env.OUTPUT_DIR + folderName}/index`
 
-        if (name === folderName) {
-          const input = `${process.env.INPUT_DIR + folderName}/${file}`
-          const output = `${process.env.OUTPUT_DIR + folderName}/index`
-
-          ENTRY.format.es({ input, output })
-        }
-      })
+        ENTRY.format.es({ input, output })
+      }
     })
 }
 
@@ -218,7 +227,17 @@ function addStyle() {
     .filter(dir => dir.isDirectory())
     .forEach(({ name: folderName }) => {
       try {
-        fs.readdirSync(path.resolve(__dirname, `${process.env.INPUT_DIR + folderName}/style`)).forEach((file) => {
+        const files = fs.readdirSync(path.resolve(__dirname, `${process.env.INPUT_DIR + folderName}/style`))
+
+        files.forEach((file) => {
+          // dts-retirement: a `.ts` style module is the type-only companion of
+          // the runtime `.js` (the generated d.ts is derived from it) — bundle
+          // one runtime per stem, the `.js` wins.
+          if (file.endsWith('.ts') && !file.endsWith('.d.ts')) {
+            const jsName = file.replace(/\.ts$/, '.js')
+            if (files.includes(jsName))
+              return
+          }
           if (!file.endsWith('.d.ts') && /\.(?:js|ts)$/.test(file)) {
             const input = `${process.env.INPUT_DIR + folderName}/style/${file}`
             const output = `${process.env.OUTPUT_DIR + folderName}/style/index`

@@ -237,20 +237,41 @@ Build-pipeline coupling (lockstep edits required):
 
 ### Phase 2: icons (48) · forms (11) · core (16)
 
-- icons: same pattern at small scale; prebuild already skips `.d.ts` in its
-  exports scan.
-- forms: Form/FormField + styles + 5 resolver declarations (joi/superstruct/
-  valibot/yup/zod — zod stays gate-excluded, the zod-4 conflict is upstream);
-  pure-type modules (`types.d.ts`, `useform/index.d.ts`, index barrel) →
-  `.ts` directly (no runtime to shadow).
-- core: convert the 10 `.js`-shadow modules to `.ts` **using the existing
-  d.ts as the spec** (the d.ts states the intended public API exactly);
-  3 type-only modules → `.ts` (pure interfaces; `exports` already points at
-  `.ts` for `usebase*` — same shape); hand-written `index.d.ts`
-  (`EmitFn`/`PublicProps`/`UnionToIntersection` — the foundation every
-  component d.ts imports) → `index.ts`; **delete the 3 dead `.ts` shadow
-  d.ts** and let dist take declarations from `tsc` emit. Per-module unit
-  coverage is green today → behavior-preserving conversions are checkable.
+Status: infrastructure landed in batch 2.1 (generator `--package` flag,
+per-package `generate:dts` scripts, priority resolver + same-stem skip in
+all three packages' rollup/prebuild). Corrections found while verifying the
+plan (2026-12-15, recorded in the todo):
+
+- icons: 47 `XIcon.d.ts` are identical-shape (`declare class XIcon extends
+  Icon {}` + GlobalComponents augmentation + default export) with NO header
+  JSDoc — the generator's header-first wrapper derivation throws on them.
+  Decision for 2.2: derive the `.ts` module verbatim (style-phase plain-copy
+  mode) and let the d.ts stay byte-identical via `tsc` re-emit; headers are
+  NOT invented (they'd become apidoc/typedoc truth). `BaseIcon.d.ts` is a
+  `declare const Icon: DefineComponent<…>` triple (no `@module` header) —
+  NOT a wrapper; stays hand-written. `BaseIconStyle.d.ts` = style pattern.
+  Prebuild's auto-generated `index.d.ts` barrel = out of scope.
+- forms: Form/FormField are wrapper-shaped (primevue derivation applies);
+  5 resolver stubs (`export * from '@primeuix/forms/resolvers/<x>'`, zod
+  stays gate-excluded); `types.d.ts` → `.ts` directly. **Correction**:
+  `useform/` HAS a runtime `index.js` (the `useForm` implementation) — it
+  follows the `.js`-shadow companion pattern (`useFormOptions.ts` +
+  generated d.ts), not "no runtime to shadow". Baseline apidoc has ZERO
+  forms keys → parity gate = 0 new keys; forms changes gated by typecheck +
+  build.
+- core: convert the 8 `.js`-shadow modules to `.ts` using the d.ts as the
+  spec; 3 type-only modules → `.ts`; hand-written `index.d.ts`
+  (`EmitFn`/`PublicProps`/`UnionToIntersection`) → `index.ts`. **Correction**:
+  the 3 dead `.ts` shadows in core (`UseBaseComponent`/`UseBaseEditableHolder`/
+  `UseBaseInput` pairs; icons has its own `UseBaseIcon` pair) are NOT deleted — the plan's
+  "let dist take declarations from tsc emit" premise is false
+  (`scripts/rollup-plugin-ts.mjs` is transpile-only; dist types = the copied
+  hand-written d.ts) and the mirrors are load-bearing hand-maintained shapes
+  (looser `Record<string, any>` vs the `.ts` inferred types; "Keep in sync
+  with the source" contract). Generating from `.ts` would change the public
+  surface. KEPT as hand-written; deletion deferred to the follow-up
+  campaign. Core has no apidoc coverage → gate = typecheck + build + the
+  dist md5 sweep discipline.
 
 ### Phase 3: enforce + record
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generates the public declaration surface (.d.ts) for primevue components
- * from their sibling types modules (`src/<dir>/<Component>.ts`).
+ * Generates the public declaration surface (.d.ts) for component packages
+ * (primevue by default; icons/forms/core via `--package`) from their sibling
+ * types modules (`src/<dir>/<Component>.ts`).
  *
  * The types module is the source of truth for the public API shapes
  * (<Component>Props / <Component>Slots / <Component>Emits / PT family /
@@ -29,6 +30,13 @@
  *   node ./scripts/generate-dts.mjs                 # all types modules found
  *   node ./scripts/generate-dts.mjs badge           # specific component dirs
  *   node ./scripts/generate-dts.mjs button/style    # specific style modules
+ *   node ./scripts/generate-dts.mjs --package forms form   # another package
+ *
+ * `--package <name>` regenerates a monorepo package other than the one owning
+ * this script (icons/forms/core — phase 2 of tasks/plan-dts-retirement.md).
+ * Pass explicit dirs for those packages: their src trees also contain RUNTIME
+ * `.ts` modules (icons `usebaseicon`, core `usebase*`) whose hand-written d.ts
+ * mirrors are deliberately not generated (surface parity; see the todo record).
  *
  * The output is checked in; CI drift-checks by regenerating and diffing
  * (wired in Phase 3 of tasks/plan-dts-retirement.md).
@@ -42,8 +50,20 @@ import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
-const pkgRoot = path.resolve(scriptDir, '..')
-const repoRoot = path.resolve(pkgRoot, '../..')
+const repoRoot = path.resolve(scriptDir, '../../..')
+
+// --package <name> selects the monorepo package to regenerate (phase 2:
+// icons/forms/core run the same generator against their own src/tsconfig);
+// default = the package owning this script (primevue).
+const argv = process.argv.slice(2)
+const packageFlagIndex = argv.indexOf('--package')
+const packageName = packageFlagIndex !== -1 ? argv[packageFlagIndex + 1] : null
+
+if (packageFlagIndex !== -1) {
+  argv.splice(packageFlagIndex, 2)
+}
+
+const pkgRoot = packageName ? path.resolve(repoRoot, 'packages', packageName) : path.resolve(scriptDir, '..')
 const srcDir = path.join(pkgRoot, 'src')
 
 // ---------------------------------------------------------------------------
@@ -325,7 +345,7 @@ export default ${name}
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
-const args = process.argv.slice(2).filter(a => !a.startsWith('-'))
+const args = argv.filter(a => !a.startsWith('-'))
 const all = findTypesModules()
 const modules = args.length
   ? all.filter(m => args.includes(m.dir))
@@ -349,7 +369,7 @@ if (configFile.error) {
 }
 const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, pkgRoot)
 
-const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'primevue-dts-'))
+const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), `${packageName ?? 'primevue'}-dts-`))
 try {
   const options = {
     ...parsed.options,

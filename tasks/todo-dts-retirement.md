@@ -2549,3 +2549,75 @@ below; counts are re-measured, never quoted from memory.
   for style/component `.ts` slot JSDoc, these need a bulk `scope.*` @param
   pass (content-affecting; separate apidoc budget). Lint baseline is now
   0E/836W.
+---
+
+## Batch 2.1 — Phase 2 infrastructure (2026-12-15)
+
+- **Scope**: phase-2 readiness — generator generalization, per-package
+  scripts, rollup/prebuild collision handling for same-stem type modules.
+  No `.ts` type modules created yet; no `.d.ts` content touched.
+
+### Changes
+
+- **`packages/primevue/scripts/generate-dts.mjs`** — `--package <name>` flag:
+  regenerates another monorepo package (icons/forms/core) against its own
+  `src` + `tsconfig`; default remains the script's package. Usage requires
+  explicit dirs for packages whose src contains RUNTIME `.ts` modules
+  (icons `usebaseicon`, core `usebase*`) — their hand-written d.ts mirrors
+  are deliberately NOT generated (see decisions below).
+- **package.json** — `generate:dts` script added to icons/forms/core
+  (`node ../primevue/scripts/generate-dts.mjs --package <name>`).
+- **icons/forms/core `rollup.config.mjs`** — primevue's proven priority
+  resolver (`resolveComponentFile`, `.vue > .js > .ts`) ported into all three
+  customResolvers (replacing nondeterministic bare `files.find()` — readdir
+  order) and all directory scans:
+  - `addIcons` (icons): one runtime per folder via priority pick; `.ts`-only
+    folder (usebaseicon) still bundled — it IS the runtime.
+  - `addFile`/`addStyle` (forms): same-stem type module never bundles;
+    pure-types `.ts` (addFile) skips entry; resolvers scan `.js > .ts`.
+  - `addFile` (core): priority pick; sole-candidate `.ts` (usebase* runtime
+    composables) still bundled via the folder entry; `addCore` hardcoded
+    usebase entries untouched.
+  - `addStyle` (icons/forms/core): type-only `.ts` companions of a runtime
+    `.js` never bundle (the primevue addStyle fix).
+- **`packages/icons/scripts/prebuild.mjs`** — exports scan skips a `.ts`
+  module when the folder holds a same-stem `.vue`/`.js` (runtime owns the
+  exports entry + barrel; prebuild runs in src so it sees the companions).
+
+### Decisions (plan corrections — verified empirically, see plan)
+
+- **Dead shadows NOT deleted** (plan said "delete the 3 dead .ts shadow
+  d.ts, let dist take declarations from tsc emit"): the plan's premise is
+  false — `scripts/rollup-plugin-ts.mjs` is transpile-only (no declaration
+  emit); dist types are the copied hand-written d.ts. The mirrors are
+  load-bearing hand-maintained shapes (UseBaseComponent.d.ts "Keep in sync
+  with the source" `baseComponentProps`; UseBaseIcon/UseBaseEditableHolder/
+  UseBaseInput `.ts` emit INFERRED types while their d.ts declares the
+  looser `Record<string, any>`). Generating would change the public surface.
+  KEPT; deletion deferred to the follow-up campaign.
+- **icons `BaseIcon.d.ts` is NOT a wrapper** — it's a `declare const Icon:
+  DefineComponent<…>` triple with no `@module` header; no derivation
+  procedure applies. Stays hand-written (or gets a header in a later batch —
+  recorded as open question).
+- **forms parity**: baseline apidoc has ZERO forms keys (entryPoints include
+  forms but typedoc indexes none today) → parity gate = 0 NEW keys only;
+  forms `.d.ts` changes are gated by typecheck + build instead.
+- **icons index.d.ts barrel** is prebuild-generated — out of scope (same as
+  primevue's).
+- **useform HAS runtime index.js** (useForm implementation) — contrary to
+  the earlier d.ts-only investigation; it follows the `.js`-shadow
+  companion pattern (useFormOptions.ts + generated d.ts), NOT "no runtime".
+
+### Gates
+
+- icons typecheck ✓ · forms typecheck ✓ · core typecheck ✓ (all clean —
+  infra changes only, no type modules yet)
+- icons build ✓ (dist/usebaseicon/index.mjs + 391 index.mjs intact, 48 dirs)
+- forms build ✓ · core build ✓
+- Full gate re-run happens with the first content batch (2.2).
+
+### Next
+
+- 2.2: icons component d.ts retirement — 47 `XIcon.d.ts` identical-shape
+  files (no header JSDoc → generator's `parseHeaderInfo` throws; need the
+  header-first derivation decision) + BaseIcon + BaseIconStyle.
