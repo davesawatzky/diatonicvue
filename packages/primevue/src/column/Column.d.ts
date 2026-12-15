@@ -20,8 +20,7 @@ import type { SelectPassThroughOptionType } from 'primevue/select'
 import type { VirtualScrollerLoaderOptions } from 'primevue/virtualscroller'
 import type { VNode } from 'vue'
 
-export declare type ColumnPassThroughOptionType = ColumnPassThroughAttributes | ((options: ColumnPassThroughMethodOptions) => ColumnPassThroughAttributes | string) | string | null | undefined
-
+export type ColumnPassThroughOptionType = ColumnPassThroughAttributes | ((options: ColumnPassThroughMethodOptions) => ColumnPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -51,7 +50,6 @@ export interface ColumnPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -65,7 +63,6 @@ export interface ColumnSharedPassThroughMethodOptions {
    */
   parent: DataTablePassThroughOptions
 }
-
 /**
  * Filter model metadata.
  */
@@ -79,14 +76,12 @@ export interface ColumnFilterModelType {
    */
   matchMode: string
 }
-
 /**
  * Filter match modes for specific columns.
  */
 export interface ColumnFilterMatchModeOptions {
   [key: string]: string
 }
-
 /**
  * Custom column loading metadata.
  */
@@ -120,7 +115,6 @@ export interface ColumnLoadingOptions extends VirtualScrollerLoaderOptions {
    */
   field: string
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ColumnProps.pt}
@@ -322,14 +316,12 @@ export interface ColumnPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ColumnPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Column component.
  */
@@ -361,7 +353,6 @@ export interface ColumnState {
    */
   rowGroupHeaderStyleObject: object
 }
-
 /**
  * Defines valid properties in Column component.
  */
@@ -369,19 +360,19 @@ export interface ColumnProps {
   /**
    * Identifier of a column if field property is not defined.
    */
-  columnKey?: string | undefined
+  columnKey?: string | undefined | null
   /**
    * Property represented by the column.
    */
-  field?: string | ((item: any) => string) | undefined
+  field?: string | ((item: any) => string) | undefined | null
   /**
    * Property name to use in sorting, defaults to field.
    */
-  sortField?: string | ((item: any) => string) | undefined
+  sortField?: string | ((item: any) => string) | undefined | null
   /**
    * Property name to use in filtering, defaults to field.
    */
-  filterField?: string | ((item: any) => string) | undefined
+  filterField?: string | ((item: any) => string) | undefined | null
   /**
    * Type of data. It's value is related to PrimeVue.filterMatchModeOptions config.
    */
@@ -394,11 +385,11 @@ export interface ColumnProps {
   /**
    * Header content of the column.
    */
-  header?: string | undefined
+  header?: string | undefined | null
   /**
    * Footer content of the column.
    */
-  footer?: string | undefined
+  footer?: string | undefined | null
   /**
    * Inline style of header, body and footer cells.
    */
@@ -464,7 +455,7 @@ export interface ColumnProps {
   /**
    * An array of label-value pairs to override the global match mode options.
    */
-  filterMatchModeOptions?: ColumnFilterMatchModeOptions[]
+  filterMatchModeOptions?: ColumnFilterMatchModeOptions[] | null
   /**
    * Maximum number of constraints for a column filter.
    * @defaultValue 2
@@ -494,7 +485,7 @@ export interface ColumnProps {
   /**
    * Defines column based selection mode.
    */
-  selectionMode?: HintedString<'single' | 'multiple'> | undefined
+  selectionMode?: HintedString<'single' | 'multiple'> | undefined | null
   /**
    * Displays an icon to toggle row expansion.
    * @defaultValue false
@@ -503,11 +494,11 @@ export interface ColumnProps {
   /**
    * Number of columns to span for grouping.
    */
-  colspan?: number | undefined
+  colspan?: number | undefined | null
   /**
    * Number of rows to span for grouping.
    */
-  rowspan?: number | undefined
+  rowspan?: number | undefined | null
   /**
    * Whether this column displays an icon to reorder the rows.
    * @defaultValue false
@@ -545,15 +536,15 @@ export interface ColumnProps {
   /**
    * Custom export header of the column to be exported as CSV.
    */
-  exportHeader?: string | undefined
+  exportHeader?: string | undefined | null
   /**
    * Custom export footer of the column to be exported as CSV.
    */
-  exportFooter?: string | undefined
+  exportFooter?: string | undefined | null
   /**
    * Defines the filtering algorithm to use when searching the options.
    */
-  filterMatchMode?: string | undefined
+  filterMatchMode?: string | undefined | null
   /**
    * Whether the column is rendered.
    * @defaultValue false
@@ -579,7 +570,6 @@ export interface ColumnProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines current options in Column component.
  */
@@ -648,7 +638,6 @@ export interface ColumnContext {
    */
   active: boolean
 }
-
 /**
  * Defines valid slots in Column component.
  */
@@ -1028,15 +1017,18 @@ export interface ColumnSlots {
    */
   nodetoggleicon: () => VNode[]
 }
-
-export interface ColumnEmitsOptions {}
-
-export declare type ColumnEmits = EmitFn<ColumnEmitsOptions>
+export interface ColumnEmitsOptions {
+}
+export type ColumnEmits = EmitFn<ColumnEmitsOptions>
+export interface ColumnNode {
+  props: ColumnProps
+}
 
 /**
  * **PrimeVue - Column**
  *
- * _Column is a helper component for DataTable and TreeTable._
+ * _Column component defines various options to specify corresponding features.
+ * It is a helper component for DataTable and TreeTable._
  *
  * [Live Demo](https://www.primevue.org/datatable/)
  * --- ---
@@ -1046,8 +1038,6 @@ export declare type ColumnEmits = EmitFn<ColumnEmitsOptions>
  *
  */
 declare const Column: DefineComponent<ColumnProps, ColumnSlots, ColumnEmits>
-
-export interface ColumnNode { props: ColumnProps }
 
 declare module 'vue' {
   export interface GlobalComponents {

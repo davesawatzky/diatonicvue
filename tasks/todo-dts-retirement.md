@@ -1015,6 +1015,101 @@ below; counts are re-measured, never quoted from memory.
         (semantic): **348 paths, intended-only** = 39 new (30 nulls + 2
         prop ADDED + 4 emit ADDED + 3 description paths) + cumulative
         309 · repo-wide lint 0E/587W (556 + 31 carry-overs).
+- [x] Batch 1.15 — data/display A (column, columngroup, dataview,
+      paginator, timeline): types into source → regenerate → gates →
+      apidoc parity → flag list. Scope: 5 shadows → 5 sibling types
+      modules (1037/124/396/510/218 lines); SFC macro conversion skipped
+      (1.2–1.14 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formD.mjs`) with
+        asserted-unique fixes + a NEW TAIL_EXPORTS mechanism (post-wrapper
+        named-export inventory assertion — see below). **17 `| null`
+        truth-fixes**: Column x13 (columnKey, field, sortField,
+        filterField, header, footer, filterMatchModeOptions — published
+        `ColumnFilterMatchModeOptions[]` with no `| undefined`,
+        selectionMode, colspan, rowspan, exportHeader, exportFooter,
+        filterMatchMode), ColumnGroup x1 (type), DataView x2
+        (rowsPerPageOptions, dataKey), Paginator x1 (rowsPerPageOptions),
+        Timeline x0. SKIPPED (`any | null` no-op per convention): Column's
+        12 style/class props published `any` with runtime `default: null`
+        (style, class, headerStyle, headerClass, bodyStyle, bodyClass,
+        footerStyle, footerClass, filterHeaderClass, filterHeaderStyle,
+        filterMenuClass, filterMenuStyle). No spread-inherited fixes
+        (all five spread baseComponentProps only — all undefined
+        defaults; DataView's `...props` hit is an in-code array spread
+        `[...props.value]`, not a prop spread). DataView `value` runtime
+        `default: null` but published `T[] | null | undefined` — null
+        ALREADY present (generic DataViewProps<T>), no fix. Timeline
+        `value`/`dataKey` are shorthand `X: null` (type null, default
+        undefined — NOT null defaults); published types faithful.
+      - **Prop addition** (1.6/1.11/1.12/1.13/1.14 precedents), 1:
+        Paginator `unstyled` (baseComponentProps spread — runtime prop;
+        published gap: Paginator publishes dt/pt/ptOptions but NOT
+        unstyled, while sibling DataView publishes `unstyled?: boolean`).
+        DataView sibling JSDoc verbatim ("When enabled, it removes
+        component related styles in the core." + `@defaultValue false`),
+        inserted at the interface tail after ptOptions — mirroring
+        DataView's published tail order (ptOptions → unstyled).
+      - **Emit parity**: DataView 3=3, Paginator 3=3 (inline array-form
+        defineEmits `['update:first', 'update:rows', 'page']`);
+        Column/ColumnGroup/Timeline declare no emits. Zero emit additions.
+      - **Wrapper description normalizations** (generator contract:
+        wrapper aligns to header; headers verified component-specific and
+        correct — NOT the copy-paste-error class, kept faithful):
+        Column wrapper "Column is a helper component for DataTable and
+        TreeTable." → header "Column component defines various options
+        to specify corresponding features."; ColumnGroup wrapper "It is
+        a helper component for DataTable." → header "Columns can be
+        grouped at header and footer sections by defining a ColumnGroup
+        component."; Paginator wrapper "...generic widget..." → header
+        "...generic component..." (header matches the PrimeVue 4 docs
+        wording; the CURRENT official page text "displays data in paged
+        format and provides navigation between pages" is a post-v4 docs
+        rewrite — out of scope; the wrapper "widget" variant is the
+        outlier). DataView/Timeline: header == wrapper, no fixes. Module-
+        level descriptions UNCHANGED (baseline module descriptions come
+        from the headers, which were already correct) — only the 3
+        components.default description paths changed.
+      - **Wrapper Live Demo URL normalization** (generator contract, 1.11
+        IftaLabel correction: wrapper URL = header URL verbatim +
+        trailing slash, NO www handling): Paginator + Timeline headers
+        carry upstream non-www URLs (`https://primevue.org/paginator`,
+        `.../timeline` — same upstream inconsistency as PickList/OrderList
+        1.14; faithful lift, NOT corrected) so the regenerated wrappers
+        drop www. Not apidoc-indexed — zero apidoc impact.
+        Column/ColumnGroup header+wrapper both point at datatable/ (no
+        standalone pages — same as RadioButtonGroup → radiobutton/
+        CheckboxGroup → checkbox/ 1.12; header source of truth, kept).
+      - **Post-wrapper named export (Column only)**: the hand-written
+        Column.d.ts places `export interface ColumnNode { props:
+        ColumnProps }` AFTER the wrapper `declare const` (appended-later
+        drift), so the lift would drop it — but 7 in-file references need
+        it (full named-export surface is a hard contract). Restored at
+        the end of the types module via the new TAIL_EXPORTS mechanism;
+        the generator re-appends the wrapper + GlobalComponents + default
+        export after it. The derive script now ASSERTS the post-wrapper
+        named-export inventory of every batch component (Column:
+        [ColumnNode]; the other four: []) — any future drift fails
+        loudly. Zero apidoc impact (interface shape identical; multi-line
+        formatting is generator shape).
+      - **Audit parser blind spots** (verified by hand): all five spread
+        baseComponentProps; Timeline value/dataKey shorthands; Column's
+        12 `any`-published null-default props (audit-visible but skipped
+        as no-ops); DataView `...props` array spread.
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; DataView generic
+        DataViewProps<T = any> + value `T[] | null | undefined`;
+        empty-extends/interface cosmetics (generator shape).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 92W
+        = 90 new carry-overs — Column.ts 56, Paginator.ts 25, Timeline.ts
+        6, DataView.ts 3 verbatim JSDoc — + 2 pre-existing SFC warnings:
+        paginator/Paginator.vue + paginator/JumpToPageInput.vue 1
+        no-unused-refs each, files untouched; .d.ts files clean) · unit
+        suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
+        library build EXIT 0 (5 dist index.d.ts byte-identical to src) ·
+        showcase build EXIT 0 · apidoc parity (semantic): **369 paths,
+        intended-only** = 21 new (17 nulls + 1 prop ADDED + 3 description
+        paths) + cumulative 348 · repo-wide lint 0E/677W (587 + 90
+        carry-overs; no-tabs stays 35 — none of the five have tabs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1103,6 +1198,11 @@ below; counts are re-measured, never quoted from memory.
 | OrderList | header description fixed: "OrderList is used to managed the order of a collection." → "OrderList is used to sort a collection." | **metadata correction** — header diverges from wrapper + showcase + official docs (all carry "sort a collection"); the wrapper text stays identical after the fix | apidoc-verified (1 module description path); pending checkpoint |
 | PickList, OrderList | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://primevue.org/picklist/`, `https://primevue.org/orderlist/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
 | OrderList | dead `ButtonProps` import dropped from the types module | **cosmetic** — the hand-written d.ts imported it but never used it as a type (JSDoc text only); the generator drops unused imports so the published .d.ts is identical either way; keeps the source lint-clean | zero apidoc impact; recorded |
+| Column, ColumnGroup, DataView, Paginator | 17 props gain `\| null` (Column x13 incl. `filterMatchModeOptions` published `ColumnFilterMatchModeOptions[]`; ColumnGroup x1 `type`; DataView x2 rowsPerPageOptions + dataKey; Paginator x1 rowsPerPageOptions; Timeline x0) | runtime default null (established precedent, plan-approved truth-fix category); Column's 12 style/class props published `any` skipped (`any \| null` no-op); DataView `value` already carries null (generic) | apidoc-verified (17 diff paths); pending checkpoint |
+| Paginator | new prop added to published types: `unstyled?: boolean` | **prop addition** (1.6/1.11/1.12/1.13/1.14 precedent) — baseComponentProps spread; published gap (Paginator publishes dt/pt/ptOptions but not unstyled; sibling DataView publishes it); DataView sibling JSDoc verbatim + `@defaultValue false`; inserted at the interface tail mirroring DataView's order | apidoc-verified (1 ADDED path); pending checkpoint |
+| Column, ColumnGroup, Paginator | wrapper descriptions aligned to the (already-correct) header texts | **doc-only** — generator contract (wrapper aligns to header); headers verified component-specific and correct, kept faithful; module-level descriptions unchanged (they come from the headers) | apidoc-verified (3 description paths); pending checkpoint |
+| Paginator, Timeline | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://primevue.org/paginator/`, `https://primevue.org/timeline/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
+| Column | post-wrapper `ColumnNode` named export preserved via the new TAIL_EXPORTS mechanism | **mechanism** — the hand-written d.ts places it after the wrapper `declare const` (appended-later drift) with 7 in-file references; the lift would drop it (full named-export surface is a hard contract); the derive script now asserts the post-wrapper named-export inventory of every batch component | zero apidoc impact (shape identical); recorded |
 
 ## Follow-ups recorded (not this plan)
 

@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type TimelinePassThroughOptionType = TimelinePassThroughAttributes | ((options: TimelinePassThroughMethodOptions) => TimelinePassThroughAttributes | string) | string | null | undefined
-
+export type TimelinePassThroughOptionType = TimelinePassThroughAttributes | ((options: TimelinePassThroughMethodOptions) => TimelinePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface TimelinePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TimelineProps.pt}
@@ -83,14 +81,12 @@ export interface TimelinePassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TimelinePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in Timeline component.
  */
@@ -104,7 +100,6 @@ export interface TimelineContext {
    */
   count: number
 }
-
 /**
  * Defines valid properties in Timeline component.
  */
@@ -147,7 +142,6 @@ export interface TimelineProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Timeline component.
  */
@@ -208,20 +202,19 @@ export interface TimelineSlots {
     index: number
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Timeline component.
  */
-export interface TimelineEmitsOptions {}
-
-export declare type TimelineEmits = EmitFn<TimelineEmitsOptions>
+export interface TimelineEmitsOptions {
+}
+export type TimelineEmits = EmitFn<TimelineEmitsOptions>
 
 /**
  * **PrimeVue - Timeline**
  *
  * _Timeline visualizes a series of chained events._
  *
- * [Live Demo](https://www.primevue.org/timeline/)
+ * [Live Demo](https://primevue.org/timeline/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

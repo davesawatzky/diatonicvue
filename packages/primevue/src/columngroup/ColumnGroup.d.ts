@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } 
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type ColumnGroupPassThroughOptionType = ColumnGroupPassThroughAttributes | ((options: ColumnGroupPassThroughMethodOptions) => ColumnGroupPassThroughAttributes | string) | string | null | undefined
-
+export type ColumnGroupPassThroughOptionType = ColumnGroupPassThroughAttributes | ((options: ColumnGroupPassThroughMethodOptions) => ColumnGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +41,6 @@ export interface ColumnGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ColumnGroupProps.pt}
@@ -58,14 +56,12 @@ export interface ColumnGroupPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ColumnGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in ColumnGroup component.
  */
@@ -73,7 +69,7 @@ export interface ColumnGroupProps {
   /**
    * Type of column group
    */
-  type?: HintedString<'header' | 'footer'> | undefined
+  type?: HintedString<'header' | 'footer'> | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -94,7 +90,6 @@ export interface ColumnGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines current options in ColumnGroup component.
  */
@@ -109,23 +104,23 @@ export interface ColumnGroupContext {
    */
   scrollable: boolean
 }
-
 /**
  * Defines valid slots in ColumnGroup component.
  */
-export interface ColumnGroupSlots {}
-
+export interface ColumnGroupSlots {
+}
 /**
  * Defines valid emits in ColumnGroup component.
  */
-export interface ColumnGroupEmitsOptions {}
-
-export declare type ColumnGroupEmits = EmitFn<ColumnGroupEmitsOptions>
+export interface ColumnGroupEmitsOptions {
+}
+export type ColumnGroupEmits = EmitFn<ColumnGroupEmitsOptions>
 
 /**
  * **PrimeVue - ColumnGroup**
  *
- * _It is a helper component for DataTable._
+ * _Columns can be grouped at header and footer sections by defining a ColumnGroup component.
+ * It is a helper component for DataTable._
  *
  * [Live Demo](https://www.primevue.org/datatable/)
  * --- ---

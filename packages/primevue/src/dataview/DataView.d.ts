@@ -13,8 +13,7 @@ import type { PaginatorPassThroughOptionType } from 'primevue/paginator'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type DataViewPassThroughOptionType = DataViewPassThroughAttributes | ((options: DataViewPassThroughMethodOptions) => DataViewPassThroughAttributes | string) | string | null | undefined
-
+export type DataViewPassThroughOptionType = DataViewPassThroughAttributes | ((options: DataViewPassThroughMethodOptions) => DataViewPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -44,7 +43,6 @@ export interface DataViewPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -58,7 +56,6 @@ export interface DataViewSharedPassThroughMethodOptions {
    */
   state: DataViewState
 }
-
 /**
  * Custom page event.
  * @see {@link DataViewEmitsOptions.page}
@@ -81,7 +78,6 @@ export interface DataViewPageEvent {
    */
   pageCount: number
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DataViewProps.pt}
@@ -118,14 +114,12 @@ export interface DataViewPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DataViewPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in DataView component.
  */
@@ -139,7 +133,6 @@ export interface DataViewState {
    */
   d_rows: number
 }
-
 /**
  * Defines valid properties in DataView component. In addition to these, all properties of HTMLDivElement can be used in this component.
  */
@@ -206,7 +199,7 @@ export interface DataViewProps<T = unknown> {
   /**
    * Array of integer values to display inside rows per page dropdown.
    */
-  rowsPerPageOptions?: number[] | undefined
+  rowsPerPageOptions?: number[] | undefined | null
   /**
    * Template of the current page report element. It displays information about the pagination state.
    *
@@ -236,7 +229,7 @@ export interface DataViewProps<T = unknown> {
   /**
    * Name of the data that uniquely identifies the a record in the data.
    */
-  dataKey?: string | undefined
+  dataKey?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -257,7 +250,6 @@ export interface DataViewProps<T = unknown> {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in DataView component.
  */
@@ -370,7 +362,6 @@ export interface DataViewSlots {
     items: any
   }) => VNode[]
 }
-
 /**
  * Defines valid slots in DataView component.
  */
@@ -391,8 +382,7 @@ export interface DataViewEmitsOptions {
    */
   'page': (event: DataViewPageEvent) => void
 }
-
-export declare type DataViewEmits = EmitFn<DataViewEmitsOptions>
+export type DataViewEmits = EmitFn<DataViewEmitsOptions>
 
 /**
  * **PrimeVue - DataView**

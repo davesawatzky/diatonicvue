@@ -14,8 +14,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { SelectPassThroughOptions } from 'primevue/select'
 import type { VNode } from 'vue'
 
-export declare type PaginatorPassThroughOptionType<T = any> = PaginatorPassThroughAttributes | ((options: PaginatorPassThroughMethodOptions<T>) => PaginatorPassThroughAttributes | string) | string | null | undefined
-
+export type PaginatorPassThroughOptionType<T = any> = PaginatorPassThroughAttributes | ((options: PaginatorPassThroughMethodOptions<T>) => PaginatorPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +44,6 @@ export interface PaginatorPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -59,7 +57,6 @@ export interface PaginatorSharedPassThroughMethodOptions {
    */
   state: PaginatorState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link PaginatorProps.pt}
@@ -150,14 +147,12 @@ export interface PaginatorPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface PaginatorPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Paginator component.
  */
@@ -171,7 +166,6 @@ export interface PaginatorState {
    */
   d_rows: number
 }
-
 /**
  * Defines current options in Paginator component.
  */
@@ -187,7 +181,6 @@ export interface PaginatorContext {
    */
   disabled: boolean
 }
-
 /**
  * Paginator page state metadata.
  */
@@ -209,7 +202,6 @@ export interface PageState {
    */
   pageCount?: number
 }
-
 /**
  * Defines valid properties in Paginator component.
  */
@@ -237,7 +229,7 @@ export interface PaginatorProps {
   /**
    * Array of integer values to display inside rows per page dropdown.
    */
-  rowsPerPageOptions?: number[] | undefined
+  rowsPerPageOptions?: number[] | undefined | null
   /**
    * Template of the paginator, can either be a string or an object with key-value pairs to define templates per breakpoint. Available templates are the following;
    *
@@ -284,8 +276,12 @@ export interface PaginatorProps {
    * @type {PassThroughOptions}
    */
   ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Paginator component.
  */
@@ -479,7 +475,6 @@ export interface PaginatorSlots {
     changePageCallback: (value: number) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Paginator component.
  */
@@ -500,15 +495,14 @@ export interface PaginatorEmitsOptions {
    */
   'page': (event: PageState) => void
 }
-
-export declare type PaginatorEmits = EmitFn<PaginatorEmitsOptions>
+export type PaginatorEmits = EmitFn<PaginatorEmitsOptions>
 
 /**
  * **PrimeVue - Paginator**
  *
- * _Paginator is a generic widget to display content in paged format._
+ * _Paginator is a generic component to display content in paged format._
  *
- * [Live Demo](https://www.primevue.org/paginator/)
+ * [Live Demo](https://primevue.org/paginator/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
