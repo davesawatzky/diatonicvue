@@ -14,10 +14,8 @@ import type { ConfirmationOptions } from 'primevue/confirmationoptions'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type ConfirmPopupPassThroughOptionType = ConfirmPopupPassThroughAttributes | ((options: ConfirmPopupPassThroughMethodOptions) => ConfirmPopupPassThroughAttributes | string) | string | null | undefined
-
-export declare type ConfirmPopupPassThroughTransitionType = TransitionProps | ((options: ConfirmPopupPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type ConfirmPopupPassThroughOptionType = ConfirmPopupPassThroughAttributes | ((options: ConfirmPopupPassThroughMethodOptions) => ConfirmPopupPassThroughAttributes | string) | string | null | undefined
+export type ConfirmPopupPassThroughTransitionType = TransitionProps | ((options: ConfirmPopupPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +45,6 @@ export interface ConfirmPopupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -61,7 +58,6 @@ export interface ConfirmPopupSharedPassThroughMethodOptions {
    */
   state: ConfirmPopupState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ConfirmPopupProps.pt}
@@ -107,14 +103,12 @@ export interface ConfirmPopupPassThroughOptions {
    */
   transition?: ConfirmPopupPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ConfirmPopupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in ConfirmPopup component.
  */
@@ -129,7 +123,6 @@ export interface ConfirmPopupState {
    */
   confirmation: ConfirmationOptions
 }
-
 /**
  * Defines valid properties in ConfirmPopup component.
  */
@@ -158,7 +151,6 @@ export interface ConfirmPopupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in ConfirmPopup component.
  */
@@ -210,13 +202,12 @@ export interface ConfirmPopupSlots {
     rejectCallback: () => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in ConfirmPopup component.
  */
-export interface ConfirmPopupEmitsOptions {}
-
-export declare type ConfirmPopupEmits = EmitFn<ConfirmPopupEmitsOptions>
+export interface ConfirmPopupEmitsOptions {
+}
+export type ConfirmPopupEmits = EmitFn<ConfirmPopupEmitsOptions>
 
 /**
  * **PrimeVue - ConfirmPopup**

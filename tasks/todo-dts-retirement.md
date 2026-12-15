@@ -1364,6 +1364,82 @@ below; counts are re-measured, never quoted from memory.
         fix + 1 InlineMessage module description) + cumulative 393 ·
         repo-wide lint 0E/712W (709 + 3 carry-overs; after the record
         append; no-tabs stays 35).
+- [x] Batch 1.19 — confirmation family (type-only surface): confirmpopup +
+      confirmationoptions. Scope: 2 shadows → 2 sibling types modules
+      (ConfirmPopup.ts 219-line component module; ConfirmationOptions.ts
+      110-line pure-type module — generator standalone path, no
+      DefineComponent wrapper, the MenuItem/TreeNode shape). SFC macro
+      conversion skipped (1.2–1.18 precedent). Findings:
+      - **Family-split decision** (recorded): the confirmation feature spans
+        4 modules, but `confirmationservice`/`useconfirm` are JS-module
+        shadows (`.js` impl + `.d.ts`). Converting them to `.ts` needs
+        **prebuild barrel lockstep** — `prebuild.mjs`'s scanner matches only
+        `(.vue)$|(.js)$` (a `.ts` impl would drop out of the generated
+        exports), and useconfirm/confirmationservice are wired through the
+        hardcoded umd/esm blocks (`export * from '../useconfirm/
+        UseConfirm.js'`) + `ignoredFolders`. Deferred to the dedicated
+        services/utils batch (plan Phase 1 "≈21 JS-module d.ts"); this batch
+        is the type-only surface.
+      - **Derivation**: ConfirmationOptions.ts = pure-type lift (the single
+        `ConfirmationOptions` service-options interface; standalone path).
+        ConfirmPopup.ts = component-module lift (`ConfirmPopupProps`/
+        `Slots`/`Emits` + PT family + `ConfirmPopupState`; the generator
+        emits the DefineComponent wrapper). Both lifted near-verbatim from
+        the hand-written d.ts (cp + targeted edits): `export declare type` →
+        `export type` (×3, ConfirmDialog.ts precedent); dropped
+        `DefineComponent` from ConfirmPopup's `@primevue/core` import (the
+        generator's `ensureDefineComponentImport` re-adds it; the .ts never
+        references it); stripped the ConfirmPopup.ts wrapper block (the
+        generator re-adds it — the regenerated wrapper is byte-identical to
+        the hand-written one).
+      - **Dead `ButtonProps` import dropped from ConfirmationOptions**
+        (OrderList 1.14 / ScrollTop 1.18 precedent): the hand-written d.ts
+        imported ButtonProps but referenced it only in `@type {ButtonProps}`
+        JSDoc tags (actual types `rejectProps?: object` / `acceptProps?:
+        object`). tsc emit elides the unused import, so the regenerated .d.ts
+        loses it (cosmetic .d.ts diff); the source stays lint-clean. Zero
+        apidoc impact (parity confirms).
+      - **Zero prop/emit/slot additions, zero truth-fixes**: ConfirmPopup
+        runtime `defineProps({...baseComponentProps, group: String})` == the
+        published `group` + base4 (dt/pt/ptOptions/unstyled); no null
+        defaults (group: String → default undefined → published `string`
+        correct); no `defineEmits` → `ConfirmPopupEmitsOptions {}` → 0=0;
+        all 5 slots (message/icon/accepticon/rejecticon/container) used in
+        the template. ConfirmationOptions = pure interface (no runtime to
+        audit). apidoc parity confirms: **400 paths, byte-identical to 1.18**
+        — zero surface change from both modules.
+      - **5 new lint carry-overs** (ConfirmPopup.ts `jsdoc/check-param-names`
+        — verbatim slot-scope JSDoc): the eslint config disables the rule for
+        `**/*.d.ts` (~532 suppressed, per the config comment) but not `.ts`,
+        so the 5 warnings (missing `@param scope.X` sub-params on the
+        message/icon/container slots) surface now the JSDoc lives in a .ts.
+        Pre-existing doc gaps (verbatim lift), newly surfaced — 1.18
+        Message.ts precedent (3W); 414 across 47 migrated type modules. Kept
+        as carry-overs. ConfirmationOptions.ts lint-clean.
+      - **Cosmetic generator normalization** (recorded not corrected): tsc
+        emit removes blank lines between top-level declarations + expands
+        `ConfirmPopupEmitsOptions {}` → `{\n}` + drops the blank line after a
+        single import before a JSDoc comment (ConfirmationOptions) — all
+        deterministic tsc emit, matching the committed ConfirmDialog.d.ts
+        style. Zero semantic/apidoc impact.
+      - **Faithful lifts** (recorded not corrected): ConfirmPopup header
+        "ConfirmPopup displays a confirmation overlay displayed relatively to
+        its target." + Live Demo `confirmpopup` (header == wrapper; no
+        divergent canonical source). ConfirmationOptions header Live Demo →
+        `confirmdialog/` (no standalone page; kept faithful).
+      - **Kept as-is** (no `any` tightening this batch — none removable
+        without cross-cutting instance typing): ConfirmPopup PT
+        instance/attrs/parent + `[key: string]: any` + `DesignToken<any>` +
+        icon-slot `class: any` + container-slot `message: any` (the
+        container-slot `message` is NOT tightened to ConfirmationOptions —
+        matches ConfirmDialog.ts, which keeps it `any` too).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 5W = 5
+        new carry-overs ConfirmPopup.ts; ConfirmationOptions.ts clean; .d.ts
+        clean) · unit suite 3F/435P of 438 (baseline; same 3 orderlist/
+        picklist) · library build EXIT 0 (2 dist index.d.ts byte-identical to
+        src) · showcase build EXIT 0 · apidoc parity (semantic): **400 paths,
+        byte-identical to 1.18** (0 new, 0 lost) · repo-wide lint 0E/717W
+        (712 + 5 carry-overs; after the record append; no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1469,6 +1545,7 @@ below; counts are re-measured, never quoted from memory.
 | InlineMessage | `@deprecated since v4` notice moved from wrapper-only into the header (AccordionTab/TabView pattern); module apidoc description text → "" | **generator contract** — the wrapper is derived from the header, so preserving the deprecation notice requires it in the header; component.description stays ""; module.description="" matches the AccordionTab/TabView deprecated-component baselines; the v4 deprecation itself is an upstream notice (recorded, not acted on) | apidoc-verified (1 module description path); pending checkpoint |
 | Message | dead published prop `sticky` KEPT (no runtime site) | **no-narrow rule** — published `sticky?: boolean \| undefined` with `@deprecated since 4.0.` JSDoc but no runtime defineProps/template usage (dead drift, OrgChart 'node-collapsed' 1.16 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
 | ScrollTop | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 precedent; the hand-written d.ts imported it but referenced it only in the `@type {ButtonProps}` JSDoc tag (actual prop type `object`); the generator already elides it from the emitted .d.ts (byte-identical); keeps the source lint-clean | zero apidoc impact; recorded |
+| ConfirmationOptions | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `rejectProps?: object` / `acceptProps?: object`); tsc emit elides it from the regenerated .d.ts (cosmetic .d.ts diff — the import line disappears); keeps the source lint-clean | zero apidoc impact (1.19 parity-verified, 400 paths unchanged); recorded |
 
 ## Follow-ups recorded (not this plan)
 
