@@ -9,15 +9,13 @@
  */
 import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
-import type { ButtonPassThroughOptions, ButtonProps } from 'primevue/button'
+import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type DatePickerPassThroughOptionType = DatePickerPassThroughAttributes | ((options: DatePickerPassThroughMethodOptions) => DatePickerPassThroughAttributes | string) | string | null | undefined
-
-export declare type DatePickerPassThroughTransitionType = TransitionProps | ((options: DatePickerPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type DatePickerPassThroughOptionType = DatePickerPassThroughAttributes | ((options: DatePickerPassThroughMethodOptions) => DatePickerPassThroughAttributes | string) | string | null | undefined
+export type DatePickerPassThroughTransitionType = TransitionProps | ((options: DatePickerPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -51,7 +49,6 @@ export interface DatePickerPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -65,7 +62,6 @@ export interface DatePickerSharedPassThroughMethodOptions {
    */
   state: DatePickerState
 }
-
 /**
  * Custom DatePicker responsive options metadata.
  */
@@ -79,7 +75,6 @@ export interface DatePickerResponsiveOptions {
    */
   numMonths: number
 }
-
 /**
  * Custom DatePicker month change event.
  * @see {@link DatePickerEmitsOptions['month-change']}
@@ -94,7 +89,6 @@ export interface DatePickerMonthChangeEvent {
    */
   year: number
 }
-
 /**
  * Custom DatePicker year change event.
  * @see {@link DatePickerEmitsOptions['year-change']}
@@ -109,7 +103,6 @@ export interface DatePickerYearChangeEvent {
    */
   year: number
 }
-
 /**
  * Custom DatePicker blur event.
  * @see {@link DatePickerEmitsOptions.blur}
@@ -124,7 +117,6 @@ export interface DatePickerBlurEvent {
    */
   value: string
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DatePickerProps.pt}
@@ -363,14 +355,12 @@ export interface DatePickerPassThroughOptions {
    */
   transition?: DatePickerPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DatePickerPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in DatePicker component.
  */
@@ -416,7 +406,6 @@ export interface DatePickerState {
    */
   currentView: string
 }
-
 /**
  * Defines current date options in DatePicker component.
  */
@@ -442,7 +431,6 @@ export interface DatePickerDateContext {
    */
   selectable: boolean
 }
-
 /**
  * Defines current options in DatePicker component.
  */
@@ -483,7 +471,6 @@ export interface DatePickerContext {
    */
   year: DatePickerYearOptions
 }
-
 /**
  * Defines current month options.
  */
@@ -497,7 +484,6 @@ export interface DatePickerMonthOptions {
    */
   selectable: boolean
 }
-
 /**
  * Defines current year options.
  */
@@ -511,7 +497,6 @@ export interface DatePickerYearOptions {
    */
   selectable: boolean
 }
-
 /**
  * Defines valid properties in DatePicker component.
  */
@@ -537,7 +522,7 @@ export interface DatePickerProps {
   /**
    * Format of the date. Defaults to PrimeVue Locale configuration.
    */
-  dateFormat?: string | undefined
+  dateFormat?: string | undefined | null
   /**
    * Type of the value to write back to modelValue.
    * @defaultValue date
@@ -720,7 +705,7 @@ export interface DatePickerProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -744,11 +729,8 @@ export interface DatePickerProps {
   /**
    * Placeholder text for the input.
    */
-  placeholder?: string | undefined
-  /*
-     * When present, it specifies that the component is a required field.
-     */
-  required?: boolean | undefined
+  placeholder?: string | undefined | null
+  required?: boolean | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached.
    * @defaultValue body
@@ -757,23 +739,23 @@ export interface DatePickerProps {
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Inline style of the overlay panel.
    */
-  panelStyle?: object | undefined
+  panelStyle?: object | undefined | null
   /**
    * Style class of the overlay panel.
    */
-  panelClass?: string | object | undefined
+  panelClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the today button component.
    * @type {ButtonProps}
@@ -802,15 +784,15 @@ export interface DatePickerProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -835,7 +817,6 @@ export interface DatePickerProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid options of the date slot in DatePicker component.
  */
@@ -861,7 +842,6 @@ export interface DatePickerDateSlotOptions {
    */
   selectable: boolean
 }
-
 /**
  * Defines valid slots in DatePicker component.
  */
@@ -1164,7 +1144,6 @@ export interface DatePickerSlots {
     clearCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in DatePicker component.
  */
@@ -1232,15 +1211,14 @@ export interface DatePickerEmitsOptions {
    */
   'keydown': (event: Event) => void
 }
-
-export declare type DatePickerEmits = EmitFn<DatePickerEmitsOptions>
+export type DatePickerEmits = EmitFn<DatePickerEmitsOptions>
 
 /**
  * **PrimeVue - DatePicker**
  *
- * _DatePicker  is a form component to work with dates._
+ * _DatePicker is a form component to work with dates._
  *
- * [Live Demo](https://www.primevue.org/calendar/)
+ * [Live Demo](https://www.primevue.org/datepicker/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

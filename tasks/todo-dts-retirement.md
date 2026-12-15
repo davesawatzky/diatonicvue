@@ -1510,6 +1510,71 @@ below; counts are re-measured, never quoted from memory.
         400 + 8 intended** (6 null types + 2 ADDED emits; 0 unintended) ·
         repo-wide lint 0E/737W (717 + 20 carry-overs; after the record
         append; no-tabs stays 35).
+- [x] Batch 1.21 — datepicker (largest remaining shadow): types into
+      source → regenerate → gates → apidoc parity → flag list. Scope: 1
+      shadow → 1 sibling types module (DatePicker.ts 1,236-line component
+      module; retires the 1,258-line hand-written d.ts). SFC macro
+      conversion skipped (1.2–1.20 precedent). Findings:
+      - **Derivation**: lifted near-verbatim from the hand-written d.ts
+        (cp + targeted edits): `export declare type` → `export type` (×3);
+        dropped `DefineComponent` from the `@primevue/core` import (the
+        generator re-adds it); dropped the dead `ButtonProps` import
+        (ConfirmationOptions 1.19 / ScrollTop 1.18 / OrderList 1.14
+        precedent — referenced only in `@type {ButtonProps}` JSDoc tags,
+        actual prop types `object`); wrapper block stripped (the generator
+        re-derives it from the header).
+      - **12 truth-fixes**: dateFormat, placeholder, required, inputId,
+        inputClass, inputStyle, panelClass, panelStyle, ariaLabelledby,
+        ariaLabel (explicit runtime `default: null`) + size, fluid
+        (spread-inherited baseInputProps `default: null`) gain `| null`
+        (Badge/DataTable/input-family precedent, plan-approved truth-fix
+        category). variant already carries `| null` (runtime default null
+        — correctly not re-flagged). Correctly NOT re-flagged: breakpoint
+        default '769px'; minDate/maxDate/disabledDates/disabledDays/
+        maxDateCount (the original's `value: null` typo quirk — an invalid
+        prop option Vue ignores, no real default); today/clear/navigator/
+        timepicker buttonProps (factory-object defaults, not null).
+      - **`required` malformed comment**: the hand-written d.ts carried a
+        `/* */` (non-JSDoc) comment on `required`; lifted verbatim, tsc
+        emit drops it (the pristine-master apidoc never indexed it —
+        `required` description is ""). Zero apidoc impact; the prop still
+        gains `| null` above.
+      - **Emits 13 = 13** (no additions): runtime defineEmits and the
+        published EmitsOptions declare the same 13 (set-verified:
+        update:modelValue, value-change, show, hide, input, month-change,
+        year-change, date-select, today-click, clear-click, focus, blur,
+        keydown). quote-props: the interface has keys requiring quotes
+        (update:modelValue etc.) so `consistent-as-needed` keeps ALL keys
+        quoted (unlike Menubar 1.20's all-identifier interface) — no
+        quoting fix needed.
+      - **Slots 27 = 27** (all live, name-set-verified): 25 via
+        `<slot name=…>` in DatePicker.vue + clearicon/dropdownbutton
+        (v-if-guarded overlay-icon slots). No dead published slots.
+      - **Wrapper normalization** (doc-only, flagged): the hand-written
+        wrapper was self-inconsistent with its module header — a
+        double-space description ("DatePicker  is…" vs the header's
+        single-space) and a wrong Live Demo URL (`/calendar/` vs the
+        header's `/datepicker/`). The generator takes the header as single
+        source of truth (Drawer/Popover 1.7, ScrollPanel 1.18,
+        SplitterPanel 1.18 precedent), so the wrapper now mirrors the
+        header: 1 new apidoc path
+        (`.datepicker.components.default.description` — whitespace-only,
+        rendered markdown identical); the URL line is not apidoc-indexed.
+      - **Kept as-is**: public `any`s (PT instance/attrs/parent +
+        `[key: string]: any` + `DesignToken<any>` + 6 slot-scope
+        `class: any`, ConfirmDialog.ts precedent). No runtime
+        `validator()` to ratchet (clean).
+      - **29 new lint carry-overs** (DatePicker.ts jsdoc/check-param-names
+        — verbatim slot-scope JSDoc; established class, 1.18–1.20
+        precedent).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 29W =
+        carry-overs; .d.ts clean) · unit suite 3F/435P of 438 (baseline;
+        same 3 orderlist/picklist) · library build EXIT 0 (dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **421 paths = 408 + 13 intended** (12 null types + 1
+        wrapper description; 0 unintended, 0 lost) · repo-wide lint
+        0E/766W (737 + 29 carry-overs; after the record append; no-tabs
+        stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1619,6 +1684,8 @@ below; counts are re-measured, never quoted from memory.
 | Breadcrumb, Menubar | 6 props gain `\| null` (Breadcrumb: model, home; Menubar: model, buttonProps, ariaLabel, ariaLabelledby) | runtime `default: null` on each (menu-cluster/DataTable precedent, plan-approved truth-fix category); Breadcrumb runtime `model: PropType<any[]>` / `home: type: null` looser than published `MenuItem[]`/`MenuItem` — published types kept (never widen); Menubar breakpoint default '960px' correctly not re-flagged | apidoc-verified (6 diff paths); pending checkpoint |
 | Menubar | emits `focus` + `blur` (`(event: Event) => void`) added to `MenubarEmitsOptions` (0→2) | runtime defineEmits(['focus','blur']) with real emit sites (onFocus/onBlur — native focus/blur on the menu list); published types were missing them; Password.ts JSDoc precedent; unquoted keys per `style/quote-props` consistent-as-needed (Avatar/Chip precedent) | apidoc-verified (2 ADDED paths); pending checkpoint |
 | Menubar | stale duplicated JSDoc dropped from the `buttonicon` slot | **doc-only** — the hand-written d.ts carried a copy-paste of the submenuicon comment (+ misleading `@param scope` tag on a no-arg slot); typedoc already resolved the canonical comment (baseline description == canonical text); tsc emits both consecutive comments verbatim, so the drop is deliberate; zero apidoc impact | parity-verified (408 paths = 400 + 8 intended; no buttonicon path); recorded |
+| datepicker | 12 props gain `\| null` (dateFormat, placeholder, required, inputId, inputClass, inputStyle, panelClass, panelStyle, ariaLabelledby, ariaLabel, size, fluid) + wrapper description normalization (double→single space; Live Demo URL `/calendar/`→`/datepicker/` not apidoc-indexed) | runtime `default: null` on each (10 explicit + size/fluid via spread-inherited baseInputProps); published types were lying (Badge/DataTable precedent). Wrapper mirrored to its module header (Drawer/Popover 1.7 precedent) — whitespace-only, rendered markdown identical | apidoc-verified (13 diff paths = 12 null types + 1 wrapper description; 0 lost); pending checkpoint |
+| datepicker | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual prop type `object`); tsc emit elides it from the regenerated .d.ts (cosmetic import-line diff); keeps the source lint-clean | zero apidoc impact; recorded |
 
 ## Follow-ups recorded (not this plan)
 
