@@ -2022,6 +2022,40 @@ below; counts are re-measured, never quoted from memory.
         carry-overs: Dock.ts 6 + SpeedDial.ts 8 jsdoc/check-param-names
         slot-scope verbatim JSDoc — established class, 1.18–1.20/1.25/
         1.26 precedent).
+- [x] Batch 1.28 — retroactive truth-fixes (no new derivation): the
+      7 gaps the 1.27 repo-wide audit found in ALREADY-migrated
+      components, runtime explicit `default: null` vs published missing
+      null → append ` | null` (Slider/TieredMenu form), JSDoc verbatim,
+      no @defaultValue added; SFCs untouched.
+      - Inplace displayProps (`HTMLAttributes`); TabMenu model
+        (`MenuItem[]`) + ariaLabel/ariaLabelledby (`string`) — the
+        batch-1.8 misses; Terminal welcomeMessage/prompt (`string`) +
+        Toolbar ariaLabelledby (`string`) — the batch-1.26 pure-
+        derivation audits skipped the truth-fix category.
+      - All 7 runtime facts manually re-verified (explicit `default:
+        null` in the SFC defineProps object form — not `type: null`
+        shorthands, not factory defaults).
+      - Audit completeness re-confirmed: every SFC-less `.ts` dir
+        (6 directive dirs + type-only modules) legitimately has no
+        runtime defineProps to compare; every migrated component dir
+        has its `<Name>Props` interface — the 7-gap list is
+        exhaustive for the truth-fix category.
+      - Emit-parity spot-check of the 1.26 components (whose audits
+        skipped categories): complete — Row/Fluid/Toolbar/Terminal/
+        DynamicDialog none=empty; DeferredContent load=load; Inplace
+        3=3 (open/close/update:active).
+      - d.ts diff (generated vs hand-written): EXACTLY the 7 truth-fix
+        nulls, nothing else (verified line-category census).
+      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (ALL 4
+        dist index.d.ts byte-identical to src) · apidoc build EXIT 0 ·
+        apidoc parity (semantic): **475 paths = 468 + exactly the 7
+        intended truth-fix paths (net +7**; 0 REMOVED; the
+        TabMenuEmitsOptions.methods[update:activeIndex] ADDED line is
+        the pre-existing 1.8 path, present in the 1.27 run) · unit
+        suite 3F/435P of 438 (baseline; type-only changes, no runtime
+        impact) · showcase build EXIT 0 · repo-wide lint 0E/818W —
+        ZERO delta vs 1.27 (type-only edits to existing .ts, no new
+        JSDoc → no new carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -2148,6 +2182,7 @@ below; counts are re-measured, never quoted from memory.
 | SpeedDial, Dock | 5 props gain `\| null` (SpeedDial ariaLabel/ariaLabelledby; Dock menuId/ariaLabel/ariaLabelledby) | runtime explicit `default: null` (established precedent, plan-approved truth-fix category); found by the 1.27 audit + the retroactive repo-wide sweep | apidoc-verified (5 diff paths); pending checkpoint |
 | Dock | published `focus`/`blur` emits KEPT despite no forwarding runtime emit site (DockSub.vue emits them; Dock.vue declares no emits and binds no listeners, so they never surface on Dock) | **no-narrow rule** — campaign only adds truth, never narrows (SelectButton precedent); the runtime quirk (events die in the Dock/DockSub split) is recorded, not fixed | no apidoc change (baseline parity); recorded decision |
 | SpeedDial | dead `ButtonProps` import dropped from the types module (and from the regenerated .d.ts import line) | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `object \| undefined`); tsc emit elides unused imports, keeping the source lint-clean; nothing imports ButtonProps from primevue/speeddial (verified) | zero apidoc impact (typedoc does not render import lines); recorded |
+| inplace, tabmenu, terminal, toolbar | 7 props gain `\| null` — **retroactive truth-fixes** in already-migrated components (batch 1.28): Inplace displayProps; TabMenu model/ariaLabel/ariaLabelledby; Terminal welcomeMessage/prompt; Toolbar ariaLabelledby | runtime explicit `default: null` (established precedent, plan-approved truth-fix category); these were the gaps the 1.27 repo-wide audit found in ALREADY-migrated components — TabMenu was a batch-1.8 miss, Terminal/Toolbar/Inplace were batch-1.26 pure-derivation audits that skipped the truth-fix category; found + fixed retroactively, NOT during their original batches | apidoc-verified (7 diff paths, 475 = 468 + 7); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

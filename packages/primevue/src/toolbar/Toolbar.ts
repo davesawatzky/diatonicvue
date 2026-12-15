@@ -82,7 +82,7 @@ export interface ToolbarProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */

@@ -117,7 +117,7 @@ export interface InplaceProps {
   /**
    * Used to pass all properties of the HTMLDivElement to display container.
    */
-  displayProps?: HTMLAttributes | undefined
+  displayProps?: HTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */

@@ -161,7 +161,7 @@ export interface TabMenuProps {
   /**
    * An array of menuitems.
    */
-  model?: MenuItem[] | undefined
+  model?: MenuItem[] | undefined | null
   /**
    * Active index of menuitem.
    * @defaultValue 0
@@ -170,11 +170,11 @@ export interface TabMenuProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */

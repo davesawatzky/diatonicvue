@@ -119,11 +119,11 @@ export interface TerminalProps {
   /**
    * Initial text to display on terminal.
    */
-  welcomeMessage?: string | undefined
+  welcomeMessage?: string | undefined | null
   /**
    * Prompt text for each command.
    */
-  prompt?: string | undefined
+  prompt?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
