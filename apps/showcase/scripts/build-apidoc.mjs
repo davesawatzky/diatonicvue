@@ -44,14 +44,17 @@ async function getTypeDoc(typeDocOptions) {
     // published surface remains the generated `.d.ts`. Documenting both files into
     // the same module duplicate-declares every type, so exclude the `.ts` sources
     // from docs — `[!d]` keeps `.d.ts` matched out of the pattern (a bare
-    // `[A-Z]*.ts` would also match `X.d.ts`).
+    // `[A-Z]*.ts` would also match `X.d.ts`). `passthrough/index.ts` is the
+    // same kind of types source but lowercase, so the PascalCase pattern
+    // misses it — excluded explicitly (batch 1.36), else typedoc would
+    // document it alongside its generated d.ts.
     // Separately: the 22 union-member reorder diffs observed in batch 1.x
     // (Button/InputText/Password/Textarea/TreeTable props) are environmental
     // reflection-order noise, NOT caused by these types modules — a pristine
     // worktree at the same commit does not reproduce them (batch 1.3
     // investigation). The parity harness (scripts/diff-apidoc.mjs --semantic)
     // normalizes union order at `.type` paths so the gate stays robust.
-    exclude: ['**/[A-Z]*[!d].ts'],
+    exclude: ['**/[A-Z]*[!d].ts', '**/passthrough/index.ts'],
     ...typeDocOptions,
   })
 

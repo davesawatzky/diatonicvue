@@ -2308,6 +2308,33 @@ below; counts are re-measured, never quoted from memory.
         - Remaining Phase 1: `passthrough/index.d.ts` (last JS-module
           d.ts; the 4 trivial composable dirs + Portal component stay
           excluded per 1.x decisions). Then Phase 2 (icons/forms/core).
+- [x] Batch 1.36 — passthrough/index.d.ts: the LAST Phase 1 JS-module
+        d.ts. **Phase 1 COMPLETE** (137 component shadows + 123 styles +
+        passthrough).
+        - Derivation: `export declare type` -> `export type` (campaign
+          convention); `export declare function usePassThrough` kept as-is
+          (ambient form — the only valid one in a `.ts`); interface
+          verbatim. Generated d.ts diff: declare-type removal + blank-line
+          normalization — zero surface change.
+        - Runtime untouched: index.js has no in-src runtime importer of
+          usePassThrough; rollup addPassThrough hardcodes index.js; the
+          alias resolver finds no 'passthrough' basename -> package.json
+          main. Component types import via `primevue/passthrough` ->
+          style-dir mechanics (package.json `types` -> d.ts).
+        - apidoc: index.ts is LOWERCASE -> not covered by
+          `**/[A-Z]*[!d].ts` -> targeted exclusion `**/passthrough/index.ts`
+          added to build-apidoc.mjs (first lowercase `.ts` in the typedoc
+          tree). passthrough key intact (usePassThrough + PassThroughOptions
+          + PassThroughMergePropsType); declare-type removal apidoc-invisible
+          (VirtualScroller precedent) — parity 479 = 479.
+        - Lint: style/eol-last error on the derived `.ts` (missing trailing
+          newline) -> eslint --fix; 0E/836W.
+        - Gates: typecheck 0 · build 0 (dist diff EXACTLY 1:
+          passthrough/index.d.ts; 0 runtime) · parity 479 = 479 · unit
+          3F/435P · showcase 0 · lint 0E/836W.
+        - Excluded per decision (unchanged): 4 trivial composable dirs
+          (Nuxt .nuxt/imports.d.ts eviction) + Portal component d.ts
+          (no @module header, not apidoc-indexed).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
