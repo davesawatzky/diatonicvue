@@ -16,10 +16,8 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VirtualScrollerItemOptions, VirtualScrollerPassThroughOptionType, VirtualScrollerProps } from 'primevue/virtualscroller'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type SelectPassThroughOptionType<T = any> = SelectPassThroughAttributes | ((options: SelectPassThroughMethodOptions<T>) => SelectPassThroughAttributes | string) | string | null | undefined
-
-export declare type SelectPassThroughTransitionType<T = any> = TransitionProps | ((options: SelectPassThroughMethodOptions<T>) => TransitionProps) | undefined
-
+export type SelectPassThroughOptionType<T = any> = SelectPassThroughAttributes | ((options: SelectPassThroughMethodOptions<T>) => SelectPassThroughAttributes | string) | string | null | undefined
+export type SelectPassThroughTransitionType<T = any> = TransitionProps | ((options: SelectPassThroughMethodOptions<T>) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -49,7 +47,6 @@ export interface SelectPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -63,7 +60,6 @@ export interface SelectSharedPassThroughMethodOptions {
    */
   state: SelectState
 }
-
 /**
  * Custom change event.
  * @see {@link SelectEmitsOptions.change}
@@ -78,7 +74,6 @@ export interface SelectChangeEvent {
    */
   value: any
 }
-
 /**
  * Custom filter event.
  * @see {@link SelectEmitsOptions.filter}
@@ -93,7 +88,6 @@ export interface SelectFilterEvent {
    */
   value: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SelectProps.pt}
@@ -221,14 +215,12 @@ export interface SelectPassThroughOptions<T = any> {
    */
   transition?: SelectPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SelectPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Select component.
  */
@@ -257,7 +249,6 @@ export interface SelectState {
    */
   overlayVisible: boolean
 }
-
 /**
  * Defines current options in Select component.
  */
@@ -286,7 +277,6 @@ export interface SelectContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in Select component.
  */
@@ -353,7 +343,7 @@ export interface SelectProps {
   /**
    * Fields used when filtering the options, defaults to optionLabel.
    */
-  filterFields?: string[] | undefined
+  filterFields?: string[] | undefined | null
   /**
    * When present, custom value instead of predefined options can be entered using the editable input field.
    * @defaultValue false
@@ -362,11 +352,11 @@ export interface SelectProps {
   /**
    * Default text to display when no option is selected.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -395,52 +385,52 @@ export interface SelectProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * @deprecated since v4.0. Use 'labelId' instead.
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * @deprecated since v4.0. Use 'labelStyle' instead.
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'labelClass' instead.
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Identifier of the underlying label element.
    */
-  labelId?: string | undefined
+  labelId?: string | undefined | null
   /**
    * Inline style of the label field.
    */
-  labelStyle?: object | undefined
+  labelStyle?: object | undefined | null
   /**
    * Style class of the label field.
    */
-  labelClass?: string | object | undefined
+  labelClass?: string | object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayStyle' instead.
    * Inline style of the overlay panel.
    */
-  panelStyle?: object | undefined
+  panelStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayClass' instead.
    * Style class of the overlay panel.
    */
-  panelClass?: string | object | undefined
+  panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
    */
-  overlayStyle?: object | undefined
+  overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay.
    */
-  overlayClass?: string | object | undefined
+  overlayClass?: string | object | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached.
    * @defaultValue body
@@ -480,7 +470,7 @@ export interface SelectProps {
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    */
-  virtualScrollerOptions?: VirtualScrollerProps
+  virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Whether to focus on the first visible or selected element when the overlay panel is shown.
    * @defaultValue false
@@ -515,27 +505,27 @@ export interface SelectProps {
    * Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} results are available'
    */
-  filterMessage?: string | undefined
+  filterMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} items selected'
    */
-  selectionMessage?: string | undefined
+  selectionMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No selected item
    */
-  emptySelectionMessage?: string | undefined
+  emptySelectionMessage?: string | undefined | null
   /**
    * Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No results found
    */
-  emptyFilterMessage?: string | undefined
+  emptyFilterMessage?: string | undefined | null
   /**
    * Text to display when there are no options available. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No available options
    */
-  emptyMessage?: string | undefined
+  emptyMessage?: string | undefined | null
   /**
    * Index of the element in tabbing order.
    */
@@ -543,11 +533,11 @@ export interface SelectProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -572,7 +562,6 @@ export interface SelectProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Select component.
  */
@@ -736,7 +725,6 @@ export interface SelectSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Select component.
  */
@@ -788,9 +776,7 @@ export interface SelectEmitsOptions {
    */
   'filter': (event: SelectFilterEvent) => void
 }
-
-export declare type SelectEmits = EmitFn<SelectEmitsOptions>
-
+export type SelectEmits = EmitFn<SelectEmitsOptions>
 export interface SelectMethods {
   /**
    * Shows the overlay.

@@ -13,12 +13,10 @@ import type { ChipPassThroughOptions } from 'primevue/chip'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TreeExpandedKeys, TreeFilterEvent, TreePassThroughOptions } from 'primevue/tree'
 import type { TreeNode } from 'primevue/treenode'
-import type { InputHTMLAttributes, TransitionProps, VNode } from 'vue'
+import type { HTMLAttributes, InputHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type TreeSelectPassThroughOptionType = TreeSelectPassThroughAttributes | ((options: TreeSelectPassThroughMethodOptions) => TreeSelectPassThroughAttributes | string) | string | null | undefined
-
-export declare type TreeSelectPassThroughTransitionType = TransitionProps | ((options: TreeSelectPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type TreeSelectPassThroughOptionType = TreeSelectPassThroughAttributes | ((options: TreeSelectPassThroughMethodOptions) => TreeSelectPassThroughAttributes | string) | string | null | undefined
+export type TreeSelectPassThroughTransitionType = TransitionProps | ((options: TreeSelectPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -48,7 +46,6 @@ export interface TreeSelectPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -62,7 +59,6 @@ export interface TreeSelectSharedPassThroughMethodOptions {
    */
   state: TreeSelectState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TreeSelectProps.pt}
@@ -136,14 +132,12 @@ export interface TreeSelectPassThroughOptions {
    */
   transition?: TreeSelectPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TreeSelectPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in TreeSelect component.
  */
@@ -168,7 +162,6 @@ export interface TreeSelectState {
    */
   expandedKeys: TreeExpandedKeys
 }
-
 /**
  * Defines valid properties in TreeSelect component.
  */
@@ -192,7 +185,7 @@ export interface TreeSelectProps {
   /**
    * A map of keys to represent the expansion state in controlled mode.
    */
-  expandedKeys?: TreeExpandedKeys
+  expandedKeys?: TreeExpandedKeys | null
   /**
    * When enabled, a clear icon is displayed to clear the value.
    * @defaultValue false
@@ -215,7 +208,7 @@ export interface TreeSelectProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached.
    * @defaultValue body
@@ -230,11 +223,11 @@ export interface TreeSelectProps {
    * Label to display after exceeding max selected labels.
    * @defaultValue null
    */
-  selectedItemsLabel?: string | undefined
+  selectedItemsLabel?: string | undefined | null
   /**
    * Decides how many selected item labels to show at most.
    */
-  maxSelectedLabels?: number | undefined
+  maxSelectedLabels?: number | undefined | null
   /**
    * Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually.
    * On touch enabled devices, metaKeySelection is turned off automatically.
@@ -273,7 +266,7 @@ export interface TreeSelectProps {
   /**
    * Placeholder text to show when filter input is empty.
    */
-  filterPlaceholder?: string | undefined
+  filterPlaceholder?: string | undefined | null
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
    */
@@ -282,15 +275,15 @@ export interface TreeSelectProps {
    * Text to display when there are no options available. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No available options
    */
-  emptyMessage?: string | undefined
+  emptyMessage?: string | undefined | null
   /**
    * Label to display when there are no selections.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -309,35 +302,40 @@ export interface TreeSelectProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: string | undefined
+  tabindex?: string | undefined | null
   /**
-   * 	Identifier of the underlying input element.
+   * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
    */
-  inputProps?: InputHTMLAttributes | undefined
+  inputProps?: InputHTMLAttributes | undefined | null
   /**
    * Style class of the overlay panel.
    */
   panelClass?: any
   /**
+   * Used to pass all properties of the HTMLDivElement to the overlay panel inside the component.
+   * @defaultValue null
+   */
+  panelProps?: HTMLAttributes | undefined | null
+  /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -362,7 +360,6 @@ export interface TreeSelectProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in TreeSelect component.
  */
@@ -507,7 +504,6 @@ export interface TreeSelectSlots {
     clearCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in TreeSelect component.
  */
@@ -522,6 +518,16 @@ export interface TreeSelectEmitsOptions {
    * @param {*} value - New value.
    */
   'value-change': (value: any) => void
+  /**
+   * Callback to invoke when the component receives focus.
+   * @param {Event} event - Browser event.
+   */
+  'focus': (event: Event) => void
+  /**
+   * Callback to invoke when the component loses focus.
+   * @param {Event} event - Browser event.
+   */
+  'blur': (event: Event) => void
   /**
    * Emitted when the expanded keys change.
    * @param {TreeNode} value - New expanded keys.
@@ -574,9 +580,7 @@ export interface TreeSelectEmitsOptions {
    */
   'filter': (event: TreeFilterEvent) => void
 }
-
-export declare type TreeSelectEmits = EmitFn<TreeSelectEmitsOptions>
-
+export type TreeSelectEmits = EmitFn<TreeSelectEmitsOptions>
 export interface TreeSelectMethods {
   /**
    * Shows the overlay.

@@ -851,6 +851,78 @@ below; counts are re-measured, never quoted from memory.
         extendedTypes) + cumulative 177 · repo-wide lint 0E/484W (473 +
         12 carry-overs − 1 no-tabs removed). Also ticked the InputNumber
         validator item (missed in the 1.11 commit).
+- [x] Batch 1.13 — dropdown cluster A (select, multiselect,
+      cascadeselect, treeselect): types into source → regenerate →
+      gates → apidoc parity → flag list. Scope: 4 shadows → 4 sibling
+      types modules (812/928/640/609 lines — the largest batch yet);
+      SFC macro conversion skipped (1.2–1.12 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formB.mjs`) with
+        asserted-unique fixes. **72 `| null` truth-fixes**: 64 explicit
+        runtime `default: null` (Select x20, MultiSelect x14,
+        CascadeSelect x17, TreeSelect x13) + 8 spread-inherited
+        baseInputProps size/fluid `default: null` (all four spread
+        baseInputProps; variant already published with null). SKIPPED
+        (`any | null` no-op per convention): MultiSelect
+        panelClass/panelStyle/overlayClass/overlayStyle (published
+        `any`), TreeSelect panelClass (published `any`). TreeSelect
+        tabindex published `string | undefined` (upstream quirk —
+        kept faithful, gains null only); expandedKeys null fix is
+        Props-block-scoped (TreeSelectState has its own required
+        expandedKeys — untouched).
+      - **Prop addition** (1.6/1.11/1.12 precedents): TreeSelect
+        `panelProps` (runtime `{type: null, default: null}`, bound to
+        the panel div; published gap; mirrors the sibling pattern —
+        CascadeSelect `HTMLAttributes | undefined` deprecated variant,
+        Password `HTMLAttributes | undefined | null` live variant — so
+        `HTMLAttributes | undefined | null` + Password's sibling JSDoc
+        + true `@defaultValue null` runtime metadata per the 1.11
+        new-prop convention; TreeSelect's is live, not deprecated).
+        Required adding HTMLAttributes to the TreeSelect vue import
+        (generator typecheck validated). Inserted in runtime order
+        (panelClass → panelProps → ariaLabelledby).
+      - **Emit addition** (FIFTH; 1.8/1.9/1.11/1.12 precedents):
+        TreeSelect runtime defineEmits declares 15 emits, published
+        EmitsOptions had 13. Added focus + blur (real emit sites;
+        Checkbox canonical JSDoc `(event: Event) => void`), inserted
+        before 'update:expandedKeys' per runtime array order. Emit
+        parity elsewhere: Select 10=10, MultiSelect 11=11,
+        CascadeSelect 11=11.
+      - **Upstream tab character**: TreeSelect.d.ts inputId JSDoc had a
+        literal tab (same typo class as 1.11/1.12) — removed in the
+        lift (baseline apidoc already stripped it: zero apidoc impact;
+        removes 1 pre-existing style/no-tabs warning).
+      - **Wrapper URLs + descriptions**: all 4 already match their
+        header URLs verbatim and descriptions align — zero fixes.
+      - **Audit parser blind spots** (verified by hand): all four
+        spread baseComponentProps + baseEditableHolderProps +
+        baseInputProps; shorthand `X: null` type-shorthands (Select
+        dataKey; MultiSelect/CascadeSelect optionLabel/optionValue/
+        optionDisabled/optionGroupLabel/optionGroupChildren/dataKey)
+        normalize to `type: null` with default undefined — NOT null
+        defaults, published types faithful. CascadeSelect's other
+        spreads (`...base`/`...inputProps`/`...overlayProps`/
+        `...panelProps`) and TreeSelect's (`...base`/`...d_expandedKeys`
+        /`...d_value`/`...treeNodeEl`) are in-code object spreads, not
+        prop spreads.
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; TreeSelect
+        modelValue/defaultValue `TreeNode | any` (upstream quirk);
+        MultiSelect panel*/overlay* `any` (faithful; narrowing is the
+        follow-up campaign); Select/MultiSelect virtualScrollerOptions
+        `VirtualScrollerProps` (gains `| null` only);
+        CascadeSelectGroupChangeEvent empty-extends cosmetic.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 77W
+        = 73 new carry-overs — MultiSelect.ts 32, Select.ts 20,
+        TreeSelect.ts 18, CascadeSelect.ts 3 verbatim JSDoc — + 4
+        pre-existing SFC warnings: CascadeSelect.vue eqeqeq +
+        no-unused-refs, MultiSelect/Select.vue no-template-shadow;
+        .d.ts files clean) · unit suite 3F/435P of 438 (baseline; same
+        3 orderlist/picklist) · library build EXIT 0 (4 dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **309 paths, intended-only** = 75 new (72 nulls +
+        1 prop ADDED + 2 emit ADDED, zero description paths) +
+        cumulative 234 · repo-wide lint 0E/556W (484 + 73 carry-overs
+        − 1 no-tabs removed).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -927,6 +999,10 @@ below; counts are re-measured, never quoted from memory.
 | Password | Props extends clause widened: `Omit<InputHTMLAttributes, 'size'>` → `Omit<InputHTMLAttributes, 'size' \| 'autofocus' \| 'placeholder' \| 'ariaLabelledby' \| 'ariaLabel'>` | **semantically neutral** — all four re-declared by PasswordProps itself; widening lets the null truth-fixes compile (TS2430 otherwise); effective surface unchanged | apidoc-verified (1 extendedTypes metadata path); pending checkpoint |
 | Checkbox | wrapper description normalized to header text (was Accordion copy-paste "groups a collection of contents in tabs.") | **doc-only** — header correct, wrapper wrong; generator aligns to header | apidoc-verified (1 description path); pending checkpoint |
 | ToggleSwitch | upstream tab character removed from inputId JSDoc | **doc-only** — typedoc already stripped it (baseline apidoc has no tab); also removes 1 pre-existing style/no-tabs warning | zero apidoc impact; recorded |
+| Select, MultiSelect, CascadeSelect, TreeSelect | 72 props gain `\| null` (64 explicit runtime `default: null` + 8 spread-inherited baseInputProps size/fluid `default: null`) | runtime default null (established precedent, plan-approved truth-fix category); MultiSelect panel*/overlay* + TreeSelect panelClass skipped (`any \| null` no-op) | apidoc-verified (72 diff paths); pending checkpoint |
+| TreeSelect | new prop added to published types: `panelProps?: HTMLAttributes \| undefined \| null` | **prop addition** (1.6/1.11/1.12 precedent) — runtime `{type: null, default: null}` bound to the panel div; mirrors the Password sibling pattern + true `@defaultValue null` metadata; requires HTMLAttributes import | apidoc-verified (1 ADDED path); pending checkpoint |
+| TreeSelect | new emits `'focus'`/`'blur'` (`(event: Event) => void`) added to published EmitsOptions | **fifth emit addition** — runtime defineEmits declares 15, published had 13; real emit sites; Checkbox canonical JSDoc | apidoc-verified (2 ADDED paths); pending checkpoint |
+| TreeSelect | upstream tab character removed from inputId JSDoc | **doc-only** — typedoc already stripped it (baseline apidoc has no tab); also removes 1 pre-existing style/no-tabs warning | zero apidoc impact; recorded |
 
 ## Follow-ups recorded (not this plan)
 

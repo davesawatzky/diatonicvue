@@ -17,10 +17,8 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VirtualScrollerItemOptions, VirtualScrollerPassThroughOptionType, VirtualScrollerProps } from 'primevue/virtualscroller'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type MultiSelectPassThroughOptionType = MultiSelectPassThroughAttributes | ((options: MultiSelectPassThroughMethodOptions) => MultiSelectPassThroughAttributes | string) | string | null | undefined
-
-export declare type MultiSelectPassThroughTransitionType = TransitionProps | ((options: MultiSelectPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type MultiSelectPassThroughOptionType = MultiSelectPassThroughAttributes | ((options: MultiSelectPassThroughMethodOptions) => MultiSelectPassThroughAttributes | string) | string | null | undefined
+export type MultiSelectPassThroughTransitionType = TransitionProps | ((options: MultiSelectPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -54,7 +52,6 @@ export interface MultiSelectPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -68,7 +65,6 @@ export interface MultiSelectSharedPassThroughMethodOptions {
    */
   state: MultiSelectState
 }
-
 /**
  * Custom change event.
  * @see {@link MultiSelectEmitsOptions.change}
@@ -83,7 +79,6 @@ export interface MultiSelectChangeEvent {
    */
   value: any
 }
-
 /**
  * Custom all change event.
  * @see {@link MultiSelectEmitsOptions['selectall-change']}
@@ -98,7 +93,6 @@ export interface MultiSelectAllChangeEvent {
    */
   checked: boolean
 }
-
 /**
  * Custom filter event
  * @see {@link MultiSelectEmitsOptions.filter}
@@ -113,7 +107,6 @@ export interface MultiSelectFilterEvent {
    */
   value: string
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link MultiSelectProps.pt}
@@ -254,14 +247,12 @@ export interface MultiSelectPassThroughOptions {
    */
   transition?: MultiSelectPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface MultiSelectPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in MultiSelect component.
  */
@@ -290,7 +281,6 @@ export interface MultiSelectState {
    */
   overlayVisible: boolean
 }
-
 /**
  * Defines current options in MultiSelect component.
  */
@@ -311,7 +301,6 @@ export interface MultiSelectContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in MultiSelect component.
  */
@@ -364,7 +353,7 @@ export interface MultiSelectProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -384,11 +373,11 @@ export interface MultiSelectProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayStyle' instead.
    * Inline style of the overlay.
@@ -446,7 +435,7 @@ export interface MultiSelectProps {
   /**
    * Fields used when filtering the options, defaults to optionLabel.
    */
-  filterFields?: string[] | undefined
+  filterFields?: string[] | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself.
    * @defaultValue body
@@ -461,15 +450,15 @@ export interface MultiSelectProps {
    * Label to display after exceeding max selected labels.
    * @defaultValue null
    */
-  selectedItemsLabel?: string | undefined
+  selectedItemsLabel?: string | undefined | null
   /**
    * Decides how many selected item labels to show at most.
    */
-  maxSelectedLabels?: number | undefined
+  maxSelectedLabels?: number | undefined | null
   /**
    * Maximum number of selectable items.
    */
-  selectionLimit?: number | undefined
+  selectionLimit?: number | undefined | null
   /**
    * Whether to show the header checkbox to toggle the selection of all items at once.
    * @defaultValue true
@@ -508,7 +497,7 @@ export interface MultiSelectProps {
    * Whether all data is selected.
    * @defaultValue false
    */
-  selectAll?: boolean | undefined
+  selectAll?: boolean | undefined | null
   /**
    * Clears the filter value when hiding the dropdown.
    * @defaultValue false
@@ -518,7 +507,7 @@ export interface MultiSelectProps {
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * @type {VirtualScrollerProps}
    */
-  virtualScrollerOptions?: VirtualScrollerProps
+  virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Whether to focus on the first visible or selected element when the overlay panel is shown.
    * @defaultValue false
@@ -543,27 +532,27 @@ export interface MultiSelectProps {
    * Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} results are available'
    */
-  filterMessage?: string | undefined
+  filterMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue null
    */
-  selectionMessage?: string | undefined
+  selectionMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No selected item
    */
-  emptySelectionMessage?: string | undefined
+  emptySelectionMessage?: string | undefined | null
   /**
    * Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No results found
    */
-  emptyFilterMessage?: string | undefined
+  emptyFilterMessage?: string | undefined | null
   /**
    * Text to display when there are no options available. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No available options'
    */
-  emptyMessage?: string | undefined
+  emptyMessage?: string | undefined | null
   /**
    * Index of the element in tabbing order.
    */
@@ -571,11 +560,11 @@ export interface MultiSelectProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -600,7 +589,6 @@ export interface MultiSelectProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in MultiSelect component.
  */
@@ -849,7 +837,6 @@ export interface MultiSelectSlots {
     class: string
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in MultiSelect component.
  */
@@ -906,9 +893,7 @@ export interface MultiSelectEmitsOptions {
    */
   'selectall-change': (event: MultiSelectAllChangeEvent) => void
 }
-
-export declare type MultiSelectEmits = EmitFn<MultiSelectEmitsOptions>
-
+export type MultiSelectEmits = EmitFn<MultiSelectEmitsOptions>
 export interface MultiSelectMethods {
   /**
    * Shows the overlay.

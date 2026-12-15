@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { HTMLAttributes, InputHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type CascadeSelectPassThroughOptionType = CascadeSelectPassThroughAttributes | ((options: CascadeSelectPassThroughMethodOptions) => CascadeSelectPassThroughAttributes | string) | string | null | undefined
-
-export declare type CascadeSelectPassThroughTransitionType = TransitionProps | ((options: CascadeSelectPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type CascadeSelectPassThroughOptionType = CascadeSelectPassThroughAttributes | ((options: CascadeSelectPassThroughMethodOptions) => CascadeSelectPassThroughAttributes | string) | string | null | undefined
+export type CascadeSelectPassThroughTransitionType = TransitionProps | ((options: CascadeSelectPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -49,7 +47,6 @@ export interface CascadeSelectPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom change event
  * @see {@link CascadeSelectEmitsOptions.change}
@@ -64,13 +61,12 @@ export interface CascadeSelectChangeEvent {
    */
   value: any
 }
-
 /**
  * @see {@link CascadeSelectEmitsOptions.change}
  * @extends CascadeSelectChangeEvent
  */
-export interface CascadeSelectGroupChangeEvent extends CascadeSelectChangeEvent {}
-
+export interface CascadeSelectGroupChangeEvent extends CascadeSelectChangeEvent {
+}
 /**
  * Custom passthrough(pt) options.
  * @see {@link CascadeSelectProps.pt}
@@ -166,14 +162,12 @@ export interface CascadeSelectPassThroughOptions {
    */
   transition?: CascadeSelectPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface CascadeSelectPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines focused item info
  */
@@ -191,7 +185,6 @@ export interface CascadeSelectFocusedOptionInfo {
    */
   parentKey: string
 }
-
 /**
  * Defines current inline state in CascadeSelect component.
  */
@@ -221,7 +214,6 @@ export interface CascadeSelectState {
    */
   overlayVisible: boolean
 }
-
 /**
  * Defines current options in CascadeSelect component.
  */
@@ -258,7 +250,6 @@ export interface CascadeSelectContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in CascadeSelect component.
  */
@@ -311,7 +302,7 @@ export interface CascadeSelectProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -343,46 +334,46 @@ export interface CascadeSelectProps {
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
    */
-  inputProps?: InputHTMLAttributes | undefined
+  inputProps?: InputHTMLAttributes | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayStyle' prop.
    * Inline style of the overlay overlay.
    */
-  panelStyle?: object | undefined
+  panelStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayClass' prop.
    * Style class of the overlay overlay.
    */
-  panelClass?: string | object | undefined
+  panelClass?: string | object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayProps' prop.
    * Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component.
    */
-  panelProps?: HTMLAttributes | undefined
+  panelProps?: HTMLAttributes | undefined | null
   /**
    * Inline style of the overlay overlay.
    */
-  overlayStyle?: object | undefined
+  overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay overlay.
    */
-  overlayClass?: string | object | undefined
+  overlayClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component.
    */
-  overlayProps?: HTMLAttributes | undefined
+  overlayProps?: HTMLAttributes | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself.
    * @defaultValue body
@@ -428,27 +419,27 @@ export interface CascadeSelectProps {
    * Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} results are available'
    */
-  searchMessage?: string | undefined
+  searchMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} items selected'
    */
-  selectionMessage?: string | undefined
+  selectionMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No selected item
    */
-  emptySelectionMessage?: string | undefined
+  emptySelectionMessage?: string | undefined | null
   /**
    * Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No results found
    */
-  emptySearchMessage?: string | undefined
+  emptySearchMessage?: string | undefined | null
   /**
    * Text to be displayed when there are no options available. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No available options
    */
-  emptyMessage?: string | undefined
+  emptyMessage?: string | undefined | null
   /**
    * Index of the element in tabbing order.
    */
@@ -457,15 +448,15 @@ export interface CascadeSelectProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -490,7 +481,6 @@ export interface CascadeSelectProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in CascadeSelect component.
  */
@@ -578,7 +568,6 @@ export interface CascadeSelectSlots {
     clearCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in CascadeSelect component.
  */
@@ -635,8 +624,7 @@ export interface CascadeSelectEmitsOptions {
    */
   'hide': () => void
 }
-
-export declare type CascadeSelectEmits = EmitFn<CascadeSelectEmitsOptions>
+export type CascadeSelectEmits = EmitFn<CascadeSelectEmitsOptions>
 
 /**
  * **PrimeVue - CascadeSelect**
@@ -645,7 +633,7 @@ export declare type CascadeSelectEmits = EmitFn<CascadeSelectEmitsOptions>
  *
  * [Live Demo](https://www.primevue.org/cascadeselect/)
  * --- ---
- * ![PrimeVue(https://primefaces.org/cdn/primevue/images/logo-100.png)
+ * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *
