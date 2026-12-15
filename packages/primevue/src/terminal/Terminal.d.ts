@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevu
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type TerminalPassThroughOptionType = TerminalPassThroughAttributes | ((options: TerminalPassThroughMethodOptions) => TerminalPassThroughAttributes | string) | string | null | undefined
-
+export type TerminalPassThroughOptionType = TerminalPassThroughAttributes | ((options: TerminalPassThroughMethodOptions) => TerminalPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +41,6 @@ export interface TerminalPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TerminalProps.pt}
@@ -90,14 +88,12 @@ export interface TerminalPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TerminalPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Terminal component.
  */
@@ -111,7 +107,6 @@ export interface TerminalState {
    */
   commands: string[]
 }
-
 /**
  * Defines valid properties in Terminal component.
  */
@@ -144,18 +139,17 @@ export interface TerminalProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Terminal component.
  */
-export interface TerminalSlots {}
-
+export interface TerminalSlots {
+}
 /**
  * Defines valid emits in Terminal component.
  */
-export interface TerminalEmitsOptions {}
-
-export declare type TerminalEmits = EmitFn<TerminalEmitsOptions>
+export interface TerminalEmitsOptions {
+}
+export type TerminalEmits = EmitFn<TerminalEmitsOptions>
 
 /**
  * **PrimeVue - Terminal**
@@ -164,7 +158,7 @@ export declare type TerminalEmits = EmitFn<TerminalEmitsOptions>
  *
  * [Live Demo](https://www.primevue.org/terminal/)
  * --- ---
- * ![Primevue](https://primefaces.org/cdn/primevue/images/logo-100.png)
+ * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { HTMLAttributes, VNode } from 'vue'
 
-export declare type InplacePassThroughOptionType = InplacePassThroughAttributes | ((options: InplacePassThroughMethodOptions) => InplacePassThroughAttributes | string) | string | null | undefined
-
+export type InplacePassThroughOptionType = InplacePassThroughAttributes | ((options: InplacePassThroughMethodOptions) => InplacePassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface InplacePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -57,7 +55,6 @@ export interface InplaceSharedPassThroughMethodOptions {
    */
   state: InplaceState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InplaceProps.pt}
@@ -81,14 +78,12 @@ export interface InplacePassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InplacePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Inplace component.
  */
@@ -99,7 +94,6 @@ export interface InplaceState {
    */
   d_active: boolean
 }
-
 /**
  * Defines valid properties in Inplace component.
  */
@@ -138,7 +132,6 @@ export interface InplaceProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Inplace component.
  */
@@ -158,7 +151,6 @@ export interface InplaceSlots {
     closeCallback: () => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Inplace component.
  */
@@ -179,8 +171,7 @@ export interface InplaceEmitsOptions {
    */
   'close': (event: Event) => void
 }
-
-export declare type InplaceEmits = EmitFn<InplaceEmitsOptions>
+export type InplaceEmits = EmitFn<InplaceEmitsOptions>
 
 /**
  * **PrimeVue - Inplace**

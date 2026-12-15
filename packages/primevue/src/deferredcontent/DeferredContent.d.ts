@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type DeferredContentPassThroughOptionType = DeferredContentPassThroughAttributes | ((options: DeferredContentPassThroughMethodOptions) => DeferredContentPassThroughAttributes | string) | string | null | undefined
-
+export type DeferredContentPassThroughOptionType = DeferredContentPassThroughAttributes | ((options: DeferredContentPassThroughMethodOptions) => DeferredContentPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface DeferredContentPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DeferredContentProps.pt}
@@ -59,14 +57,12 @@ export interface DeferredContentPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DeferredContentPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in DeferredContent component.
  */
@@ -77,7 +73,6 @@ export interface DeferredContentState {
    */
   loaded?: boolean
 }
-
 /**
  * Defines valid props in DeferredContent component.
  */
@@ -102,7 +97,6 @@ export interface DeferredContentProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in DeferredContent component.
  */
@@ -112,7 +106,6 @@ export interface DeferredContentSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in DeferredContent component.
  */
@@ -122,8 +115,7 @@ export interface DeferredContentEmitsOptions {
    */
   load: () => void
 }
-
-export declare type DeferredContentEmits = EmitFn<DeferredContentEmitsOptions>
+export type DeferredContentEmits = EmitFn<DeferredContentEmitsOptions>
 
 /**
  * **PrimeVue - DeferredContent**

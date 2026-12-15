@@ -8,7 +8,6 @@
  *
  */
 import type { DefineComponent, EmitFn } from '@primevue/core'
-
 /**
  * Defines valid properties in DynamicDialog component.
  */
@@ -19,25 +18,24 @@ export interface DynamicDialogProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in DynamicDialog component.
  */
-export interface DynamicDialogSlots {}
-
+export interface DynamicDialogSlots {
+}
 /**
  * Defines valid emits in DynamicDialog component.
  */
-export interface DynamicDialogEmitsOptions {}
-
-export declare type DynamicDialogEmits = EmitFn<DynamicDialogEmitsOptions>
+export interface DynamicDialogEmitsOptions {
+}
+export type DynamicDialogEmits = EmitFn<DynamicDialogEmitsOptions>
 
 /**
  * **PrimeVue - DynamicDialog**
  *
  * _DynamicDialogs can be created dynamically with any component as the content using a DialogService._
  *
- * [Live Demo](https://www.primevue.org/dynamicdialog/)
+ * [Live Demo](https://primevue.org/dynamicdialog/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

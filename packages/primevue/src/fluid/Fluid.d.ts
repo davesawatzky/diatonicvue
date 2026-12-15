@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type FluidPassThroughOptionType = FluidPassThroughAttributes | ((options: FluidPassThroughMethodOptions) => FluidPassThroughAttributes | string) | string | null | undefined
-
-export declare type FluidPassThroughTransitionType = TransitionProps | ((options: FluidPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type FluidPassThroughOptionType = FluidPassThroughAttributes | ((options: FluidPassThroughMethodOptions) => FluidPassThroughAttributes | string) | string | null | undefined
+export type FluidPassThroughTransitionType = TransitionProps | ((options: FluidPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -41,7 +39,6 @@ export interface FluidPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FluidProps.pt}
@@ -57,14 +54,12 @@ export interface FluidPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FluidPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Fluid component.
  */
@@ -89,7 +84,6 @@ export interface FluidProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Fluid component.
  */
@@ -99,13 +93,12 @@ export interface FluidSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in Fluid component.
  */
-export interface FluidEmitsOptions {}
-
-export declare type FluidEmits = EmitFn<FluidEmitsOptions>
+export interface FluidEmitsOptions {
+}
+export type FluidEmits = EmitFn<FluidEmitsOptions>
 
 /**
  * **PrimeVue - Fluid**

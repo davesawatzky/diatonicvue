@@ -10,8 +10,7 @@
 import type { DefineComponent, EmitFn, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 
-export declare type RowPassThroughOptionType<T = any> = RowPassThroughAttributes | ((options: RowPassThroughMethodOptions<T>) => RowPassThroughAttributes | string) | string | null | undefined
-
+export type RowPassThroughOptionType<T = any> = RowPassThroughAttributes | ((options: RowPassThroughMethodOptions<T>) => RowPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -41,7 +40,6 @@ export interface RowPassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link RowProps.pt}
@@ -57,14 +55,12 @@ export interface RowPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface RowPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Row component.
  */
@@ -80,7 +76,6 @@ export interface RowProps {
    */
   pt?: PassThrough<RowPassThroughOptions<any>>
 }
-
 /**
  * Defines current options in Row component.
  */
@@ -90,18 +85,17 @@ export interface RowContext {
    */
   index: number
 }
-
 /**
  * Defines valid slots in Row component.
  */
-export interface RowSlots {}
-
+export interface RowSlots {
+}
 /**
  * Defines valid emits in Row component.
  */
-export interface RowEmitsOptions {}
-
-export declare type RowEmits = EmitFn<RowEmitsOptions>
+export interface RowEmitsOptions {
+}
+export type RowEmits = EmitFn<RowEmitsOptions>
 
 /**
  * **PrimeVue - Row**

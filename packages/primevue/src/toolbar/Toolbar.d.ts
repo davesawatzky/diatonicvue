@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ToolbarPassThroughOptionType = ToolbarPassThroughAttributes | ((options: ToolbarPassThroughMethodOptions) => ToolbarPassThroughAttributes | string) | string | null | undefined
-
+export type ToolbarPassThroughOptionType = ToolbarPassThroughAttributes | ((options: ToolbarPassThroughMethodOptions) => ToolbarPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface ToolbarPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ToolbarProps.pt}
@@ -67,14 +65,12 @@ export interface ToolbarPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ToolbarPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Toolbar component.
  */
@@ -103,7 +99,6 @@ export interface ToolbarProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Toolbar slots.
  */
@@ -112,12 +107,10 @@ export interface ToolbarSlots {
    * Custom start template.
    */
   start: () => VNode[]
-
   /**
    * Custom center template.
    */
   center: () => VNode[]
-
   /**
    * Custom end template.
    */
@@ -126,9 +119,9 @@ export interface ToolbarSlots {
 /**
  * Defines valid emits in Toolbar component.
  */
-export interface ToolbarEmitsOptions {}
-
-export declare type ToolbarEmits = EmitFn<ToolbarEmitsOptions>
+export interface ToolbarEmitsOptions {
+}
+export type ToolbarEmits = EmitFn<ToolbarEmitsOptions>
 
 /**
  * **PrimeVue - Toolbar**

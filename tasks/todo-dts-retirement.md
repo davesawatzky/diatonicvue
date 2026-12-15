@@ -1916,6 +1916,49 @@ below; counts are re-measured, never quoted from memory.
         normalization invisible to typedoc; 0 REMOVED, 0 unintended) · unit
         suite 3F/435P of 438 (baseline; type-only changes, no runtime impact)
         · showcase build EXIT 0 · repo-wide lint after the record append.
+- [x] Batch 1.26 — layout/utility pure-derivation cluster (Row, Fluid,
+      DeferredContent, Toolbar, Inplace, Terminal, DynamicDialog): audit →
+      derive → regenerate → gates.
+      - Audit: all 7 dirs carry hand-written `.d.ts` shadows with pure
+        PT-boilerplate `any`s only (instance/attrs/parent + generic PT
+        `<T = any>` + index signatures) — census: Row 7, Fluid 5,
+        DeferredContent 5, Toolbar 5, Inplace 5, Terminal 5, DynamicDialog
+        0 real (its 2 "any" grep hits are the word in a description) — no
+        component-specific `any` to tighten; SFCs untouched.
+      - Derivation: `.ts` = `.d.ts` minus the wrapper block, minus
+        `DefineComponent` from the `@primevue/core` import, `export
+        declare type` → `export type` (0 migrated `.ts` modules use
+        `declare`; the generator re-adds `DefineComponent` + wrapper via
+        tsc emit).
+      - Regeneration: 7 `.d.ts` regenerated — `export declare type` →
+        `export type`, blank-line normalization, empty-interface brace
+        splits (`{}` → `{\n}`); DynamicDialog wrapper normalizations
+        (www→no-www Live Demo URL per its no-www header + logo alt
+        "Primevue"→"PrimeVue" typo fix) — flag row below.
+      - Portal EXCLUDED from the campaign (recorded, flag row): its
+        `.d.ts` has NO `@module` header (line 1 is the import) so
+        `parseHeaderInfo` throws — generation would require inventing a
+        header; Portal is not apidoc-indexed (no `portal` key in the
+        133-key baseline); keeps its hand-written `.d.ts` (use*-
+        composables exclusion precedent, 1.25). Also carries a
+        non-exported `declare interface PortalEmitsOptions {}` quirk.
+      - All 7 modules baseline-indexed (parity-visible): row, fluid,
+        deferredcontent, toolbar, inplace, terminal, dynamicdialog.
+        NONE of the 7 appear in the 463 diff paths — the regenerations
+        are apidoc-invisible (apidoc renders the header JSDoc, preserved
+        byte-for-byte; wrapper text is not in index.json).
+      - **1 new lint carry-over** (Inplace.ts `jsdoc/check-param-names`
+        line 152 `scope.closeCallback` — verbatim slot-scope JSDoc;
+        established class, 1.18–1.20 / 1.25 precedent: the eslint config
+        disables the rule for `**/*.d.ts` but not `.ts`, so the warning
+        surfaces now the JSDoc lives in a .ts).
+      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (ALL 7
+        dist index.d.ts byte-identical to src) · apidoc build EXIT 0 ·
+        apidoc parity (semantic): **463 paths = 1.24/1.25 count unchanged
+        (net +0**; 0 REMOVED, 0 unintended) · unit suite 3F/435P of 438
+        (baseline; type-only changes, no runtime impact) · showcase build
+        EXIT 0 · repo-wide lint 0E/804W (803 baseline + the 1 carry-over
+        above; no other new warnings — verified by log diff vs 1.25).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -2037,6 +2080,8 @@ below; counts are re-measured, never quoted from memory.
 | badgedirective, keyfilter, styleclass, ripple, animateonscroll, focustrap | wrapper normalizations: all 6 www→no-www Live Demo URLs; badgedirective title "Badge"→"BadgeDirective" + description tooltip-copy-paste → header canonical; focustrap description tooltip-copy-paste → header canonical; styleclass "css"→"CSS" | **doc-only** — the generator takes the module header as single source of truth (1.23 tooltip precedent); the two copy-paste wrappers diverged from their own headers (fixed to canonical per the copy-paste-error decision); directive wrappers are not apidoc-indexed | apidoc-invisible (only the 8 focustrap/animateonscroll paths above); pending checkpoint |
 | useconfirm, usedialog, usetoast | runtime `PrimeVueConfirmSymbol`/`PrimeVueDialogSymbol`/`PrimeVueToastSymbol` exports (imported by the confirmationservice/dialogservice/toastservice `.js` files) omitted from the published d.ts — KEPT as published + flagged | **observed gap, dirs OUT of campaign** — the 4 use* composables are excluded from retirement (their `.ts` shadow breaks typedoc via the `.nuxt/imports.d.ts` `.js`-specifier → `.ts` substitution that evicts the `.d.ts` from the program; see batch 1.25), so their d.ts is NOT regenerated and the symbol-export gap stays; recorded for a possible future d.ts fix | no apidoc change (dirs keep hand-written d.ts); recorded decision |
 | terminalservice | `TerminalServiceOptions` publishes an EventBus subset (`on`/`off`/`emit`) while the runtime object also carries `clear` (from `@primeuix/utils` eventbus) — KEPT as published + flagged | **never-widen rule** — the published type is a deliberate subset with no `clear` site; the d.ts is regenerated verbatim from the `.ts` (blank-line normalization only), surface unchanged | no apidoc change (terminalservice not apidoc-indexed); recorded decision |
+| DynamicDialog | wrapper Live Demo URL normalized (`https://www.primevue.org/dynamicdialog/` → `https://primevue.org/dynamicdialog/`) + logo alt typo "Primevue"→"PrimeVue" | **doc-only** — the hand-written wrapper diverged from its own module header (wrapper www vs the header's no-www); the generator takes the header as single source of truth (tooltip 1.24, Drawer/Popover 1.7 precedents); the header has no trailing slash, the generator appends one; the apidoc `description` renders the header JSDoc, not the wrapper | apidoc-invisible (none of the 7 batch components appear in the 463 paths); recorded |
+| portal | EXCLUDED from the retirement campaign — keeps hand-written `.d.ts` | `Portal.d.ts` has NO `@module` header (line 1 is the import) so the generator's `parseHeaderInfo` throws — generation would require inventing a header; Portal is not apidoc-indexed (no `portal` key in the 133-key baseline); use*-composables exclusion precedent (1.25); also carries a non-exported `declare interface PortalEmitsOptions {}` quirk | no change (hand-written `.d.ts` kept); recorded decision |
 
 ## Follow-ups recorded (not this plan)
 
