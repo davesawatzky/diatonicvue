@@ -302,7 +302,16 @@ function addStyle() {
     .filter(dir => dir.isDirectory())
     .forEach(({ name: folderName }) => {
       try {
-        fs.readdirSync(path.resolve(__dirname, `${process.env.INPUT_DIR + folderName}/style`)).forEach((file) => {
+        const files = fs.readdirSync(path.resolve(__dirname, `${process.env.INPUT_DIR + folderName}/style`))
+        files.forEach((file) => {
+          // dts-retirement: a `.ts` style module is the type-only companion of
+          // the runtime `.js` (the generated d.ts is derived from it) — bundle
+          // one runtime per stem, the `.js` wins.
+          if (file.endsWith('.ts') && !file.endsWith('.d.ts')) {
+            const jsName = file.replace(/\.ts$/, '.js')
+            if (files.includes(jsName))
+              return
+          }
           if (!file.endsWith('.d.ts') && /\.(?:js|ts)$/.test(file)) {
             const input = `${process.env.INPUT_DIR + folderName}/style/${file}`
             const output = `${process.env.OUTPUT_DIR + folderName}/style/index`

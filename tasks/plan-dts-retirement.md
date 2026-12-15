@@ -210,11 +210,22 @@ Build-pipeline coupling (lockstep edits required):
   batch pattern. Per batch: types into the types module → public-`any`
   tightening → regenerate → gates (primevue + showcase typecheck, unit
   suite) → apidoc parity → flag list update.
-- Styles (123): `<X>Style.js` holds the runtime `enum <X>Classes`; convert
-  `.js` → `.ts` (enum + `interface <X>Style extends BaseStyle` in one file;
-  d.ts via `tsc --emitDeclarationOnly` — plain TS, no vue-tsc needed) **or**
-  keep the pair and generate; decide in Phase 0 with the emit probe.
-  prebuild style scanner (`(.js)$`) updates in lockstep.
+- Styles (123): **RESOLVED at the Phase 0 emit probe (batch 1.31) — Option B
+  (keep the pair, generate)**. The plan's premise failed the probe: ZERO
+  runtime `.js` style files contain enums — `enum <X>Classes` exists only in
+  the d.ts (phantom type-only export; 0 consumers import `*Classes`). Option
+  A (`.js` → `.ts`, enum in the bundle) would change the runtime output;
+  Option B adds a type-only `.ts` companion (`src/<dir>/style/<X>Style.ts`,
+  verbatim derivation of the d.ts) as the generator source, generates the
+  d.ts from it, and leaves the runtime `.js` untouched. Verified end-to-end
+  on Button: rollup `addStyle` skips a `.ts` whose stem has a `.js` (dist
+  byte-identical); prebuild `(.js)$` scanner needs no lockstep change;
+  resolution unchanged (style-dir `package.json` `types` → d.ts; the `.ts`
+  is a program member only); apidoc never indexed style modules (parity 0
+  new paths); tsc emit cosmetics (`export declare enum`, multi-line empty
+  interface) accepted — the generated d.ts is the new truth; eslint
+  `no-unused-vars` exemption extended to style `.ts` (enum members = public
+  style API). Evidence: todo batch 1.31.
 - InputNumber (the 1 validator): type-based macros can't express validators —
   keep runtime `defineProps` with `PropType<...>` literal annotations
   (documented deviation) or attach the validator post-conversion; resolve in

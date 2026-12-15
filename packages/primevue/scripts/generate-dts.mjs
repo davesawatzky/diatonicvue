@@ -18,12 +18,17 @@
  *   registered).
  * - **pure data-shape** — shared interfaces with no props home (`MenuItem`,
  *   `TreeNode`, …); the emitted declarations stand alone.
+ * - **style** — `<Name>Style` modules under `src/<dir>/style/`: type-only
+ *   companions of the runtime `.js` (classes enum + style interface); the
+ *   emitted declarations stand alone and the d.ts stays the checked-in public
+ *   type surface. CLI dir is `<component>/style` (e.g. `button/style`).
  *
  * Formatting is normalized with eslint in both modes.
  *
  * Usage:
- *   node ./scripts/generate-dts.mjs            # all types modules found
- *   node ./scripts/generate-dts.mjs badge      # specific component dirs
+ *   node ./scripts/generate-dts.mjs                 # all types modules found
+ *   node ./scripts/generate-dts.mjs badge           # specific component dirs
+ *   node ./scripts/generate-dts.mjs button/style    # specific style modules
  *
  * The output is checked in; CI drift-checks by regenerating and diffing
  * (wired in Phase 3 of tasks/plan-dts-retirement.md).
@@ -45,7 +50,13 @@ const srcDir = path.join(pkgRoot, 'src')
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Collects the pure-TS types modules (siblings of component SFCs). */
+/**
+ * Collects the pure-TS types modules: siblings of the component SFCs, plus the
+ * style modules under `src/<dir>/style/` (type-only companions of the runtime
+ * `.js` — see the styles-phase note in the header docstring). Style modules
+ * carry `dir: '<component>/style'` so the CLI filter and the emit/target paths
+ * (rootDir-relative) resolve to the style directory.
+ */
 function findTypesModules() {
   const found = []
   for (const dir of fs.readdirSync(srcDir)) {
@@ -59,6 +70,18 @@ function findTypesModules() {
           name: file.replace(/\.ts$/, ''),
           file: path.join(dirPath, file),
         })
+      }
+    }
+    const stylePath = path.join(dirPath, 'style')
+    if (fs.existsSync(stylePath) && fs.statSync(stylePath).isDirectory()) {
+      for (const file of fs.readdirSync(stylePath)) {
+        if (file.endsWith('.ts') && !file.endsWith('.d.ts')) {
+          found.push({
+            dir: `${dir}/style`,
+            name: file.replace(/\.ts$/, ''),
+            file: path.join(stylePath, file),
+          })
+        }
       }
     }
   }

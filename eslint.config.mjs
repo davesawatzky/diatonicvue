@@ -172,6 +172,18 @@ export default antfu(
     },
   },
   {
+    // Style types modules (dts-retirement styles phase): type-only `.ts`
+    // companions of the runtime style `.js`, holding the same classes enums as
+    // the generated `.d.ts` — the same no-unused-vars exemption as the block
+    // above, same rationale (enum members are the public style API the base
+    // rule can't see). Only that rule: style JSDoc is plain member docs, so
+    // jsdoc/check-param-names has nothing to misfire on and stays active.
+    files: ['packages/*/src/**/style/*.ts'],
+    rules: {
+      'no-unused-vars': 'off',
+    },
+  },
+  {
     // Test files: legacy vitest patterns (prototype spying, console fixtures,
     // duplicate titles across describe blocks) — rewritten in the testing phase.
     files: ['**/*.spec.js', '**/*.spec.ts'],

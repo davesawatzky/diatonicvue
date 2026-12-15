@@ -2203,6 +2203,47 @@ below; counts are re-measured, never quoted from memory.
         Verbatim JSDoc KEPT per the 1.18-1.27 carry-over precedent:
         adding the `scope.*` @param tags would flow into the regenerated
         d.ts -> unintended apidoc paths. **New lint baseline: 0E/836W.**
+- [x] Batch 1.31 — Styles phase kickoff: Option B decision + Button probe +
+        generator/rollup/eslint infra.
+        - **Decision (Option B — keep the pair, generate)**: the plan's
+          styles premise disproven — ZERO runtime `.js` files contain enums
+          (phantom type-only `enum <X>Classes` in the d.ts only; 0 consumers
+          import `*Classes`). Option A (`.js` → `.ts` with runtime enum)
+          would emit enums into the bundle = runtime change. Option B:
+          type-only `.ts` companion beside the runtime `.js`; d.ts generated
+          from it; `.js` untouched. Plan section updated.
+        - Infra: `findTypesModules()` scans `src/<dir>/style/*.ts` (dir =
+          `<component>/style`; CLI `node generate-dts.mjs button/style`);
+          style modules = pure-types mode (no wrapper). rollup `addStyle`
+          skips a `.ts` whose stem has a `.js` — one runtime per stem
+          (alphabetical emit would otherwise let the type-only `.ts`
+          overwrite `dist/<dir>/style/index.mjs`). prebuild `(.js)$`
+          scanner: NO change (verified). eslint: `no-unused-vars` off for
+          `packages/*/src/**/style/*.ts` (same rationale as the d.ts block —
+          enum members are the public style API the base rule can't see);
+          ButtonStyle.ts 4 warnings before, 0 after.
+        - Button probe: ButtonStyle.ts = verbatim d.ts derivation (no
+          transform — `export enum` valid in both). Generated d.ts diff vs
+          hand-written: `export enum` → `export declare enum` (tsc std
+          emit; matches upstream's published shape) + empty interface `{}`
+          → multi-line (tsc cosmetic). Semantics identical.
+        - Resolution mechanics re-verified: `primevue/button/style` → TS
+          resolves the style-dir package.json `types` → d.ts (the `.ts`
+          companion is program-member only; same-stem coexistence proven in
+          the component batches); rollup alias customResolver prefers `.js`;
+          dist runtime byte-identical (index.mjs/map/package.json vs
+          pre-change snapshot); dist style index.d.ts = generated d.ts
+          (copyDependencies copies `d.ts` only — `.ts` never reaches dist).
+        - apidoc: style `.ts` excluded via `**/[A-Z]*[!d].ts`; style d.ts
+          were never indexed (baseline has no style keys) — parity **479 =
+          479, 0 new paths** (the `*Style` prop-path matches in the diff are
+          pre-existing truth-fixes: inputStyle/panelStyle/etc.).
+        - Gates: primevue typecheck EXIT 0 · build EXIT 0 (dist byte-
+          identical) · parity 479 = 479 (0 new) · unit 3F/435P · showcase
+          build EXIT 0 · lint **0E/836W** (baseline held; ButtonStyle.ts
+          clean after the eslint block).
+        - Next: remaining 122 style modules in clusters (derive = plain
+          copy → generate → diff review → gates → commit).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.

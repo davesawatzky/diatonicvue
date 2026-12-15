@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ButtonClasses {
+export declare enum ButtonClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum ButtonClasses {
    */
   label = 'p-button-label',
 }
-
-export interface ButtonStyle extends BaseStyle {}
+export interface ButtonStyle extends BaseStyle {
+}
