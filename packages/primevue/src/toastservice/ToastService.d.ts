@@ -10,7 +10,6 @@ import type { Plugin } from 'vue'
 
 declare const plugin: Plugin
 export default plugin
-
 /**
  * Toast Service methods.
  *
@@ -38,7 +37,6 @@ export interface ToastServiceMethods {
    */
   removeAllGroups: () => void
 }
-
 declare module 'vue' {
   interface ComponentCustomProperties {
     $toast: ToastServiceMethods

@@ -6,7 +6,6 @@
  *
  */
 import type { DialogProps } from 'primevue/dialog'
-
 /**
  * Custom dialog templates.
  *
@@ -22,7 +21,6 @@ export interface DynamicDialogTemplates {
    */
   footer?: any
 }
-
 /**
  * Dynamic Dialog close method options.
  *
@@ -38,7 +36,6 @@ export interface DynamicDialogCloseOptions<T = any> {
    */
   type: 'config-close' | 'dialog-close' | undefined
 }
-
 /**
  * Custom Dynamic Dialog options.
  *
@@ -66,7 +63,6 @@ export interface DynamicDialogOptions {
    */
   [key: string]: any
 }
-
 /**
  * Custom Dynamic Dialog options.
  *

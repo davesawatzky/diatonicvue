@@ -10,7 +10,6 @@ import type { Plugin } from 'vue'
 
 declare const plugin: Plugin
 export default plugin
-
 /**
  * Confirmation Service methods.
  * @group Model
@@ -26,7 +25,6 @@ export interface ConfirmationServiceMethods {
    */
   close: () => void
 }
-
 declare module 'vue' {
   interface ComponentCustomProperties {
     $confirm: ConfirmationServiceMethods

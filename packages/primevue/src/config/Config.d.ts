@@ -15,7 +15,6 @@ import type { BlockUIPassThroughOptions } from 'primevue/blockui'
 import type { BreadcrumbPassThroughOptions } from 'primevue/breadcrumb'
 import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { ButtonGroupPassThroughOptions } from 'primevue/buttongroup'
-
 import type { CardPassThroughOptions } from 'primevue/card'
 import type { CarouselPassThroughOptions } from 'primevue/carousel'
 import type { CascadeSelectPassThroughOptions } from 'primevue/cascadeselect'
@@ -23,7 +22,6 @@ import type { ChartPassThroughOptions } from 'primevue/chart'
 import type { CheckboxPassThroughOptions } from 'primevue/checkbox'
 import type { CheckboxGroupPassThroughOptions } from 'primevue/checkboxgroup'
 import type { ChipPassThroughOptions } from 'primevue/chip'
-
 import type { ColorPickerPassThroughOptions } from 'primevue/colorpicker'
 import type { ColumnPassThroughOptions } from 'primevue/column'
 import type { ColumnGroupPassThroughOptions } from 'primevue/columngroup'
@@ -38,7 +36,6 @@ import type { DialogPassThroughOptions } from 'primevue/dialog'
 import type { DividerPassThroughOptions } from 'primevue/divider'
 import type { DockPassThroughOptions } from 'primevue/dock'
 import type { DrawerPassThroughOptions } from 'primevue/drawer'
-
 import type { EditorPassThroughOptions } from 'primevue/editor'
 import type { FieldsetPassThroughOptions } from 'primevue/fieldset'
 import type { FileUploadPassThroughOptions } from 'primevue/fileupload'
@@ -59,7 +56,6 @@ import type { InputIconPassThroughOptions } from 'primevue/inputicon'
 import type { InputMaskPassThroughOptions } from 'primevue/inputmask'
 import type { InputNumberPassThroughOptions } from 'primevue/inputnumber'
 import type { InputOtpPassThroughOptions } from 'primevue/inputotp'
-
 import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { KeyFilterDirectivePassThroughOptions } from 'primevue/keyfilter'
 import type { KnobPassThroughOptions } from 'primevue/knob'
@@ -73,7 +69,6 @@ import type { MultiSelectPassThroughOptions } from 'primevue/multiselect'
 import type { OrderListPassThroughOptions } from 'primevue/orderlist'
 import type { OrganizationChartPassThroughOptions } from 'primevue/organizationchart'
 import type { OverlayBadgePassThroughOptions } from 'primevue/overlaybadge'
-
 import type { PaginatorPassThroughOptions } from 'primevue/paginator'
 import type { PanelPassThroughOptions } from 'primevue/panel'
 import type { PanelMenuPassThroughOptions } from 'primevue/panelmenu'
@@ -92,7 +87,6 @@ import type { ScrollPanelPassThroughOptions } from 'primevue/scrollpanel'
 import type { ScrollTopPassThroughOptions } from 'primevue/scrolltop'
 import type { SelectPassThroughOptions } from 'primevue/select'
 import type { SelectButtonPassThroughOptions } from 'primevue/selectbutton'
-
 import type { SkeletonPassThroughOptions } from 'primevue/skeleton'
 import type { SliderPassThroughOptions } from 'primevue/slider'
 import type { SpeedDialPassThroughOptions } from 'primevue/speeddial'
@@ -131,7 +125,6 @@ import type { VirtualScrollerPassThroughOptions } from 'primevue/virtualscroller
 
 export * from '@primevue/core/config'
 export { default } from '@primevue/core/config'
-
 export interface PrimeVueConfiguration {
   ripple?: boolean
   /**
@@ -148,7 +141,6 @@ export interface PrimeVueConfiguration {
   ptOptions?: PassThroughOptions
   csp?: PrimeVueCSPOptions
 }
-
 export interface PrimeVuePTOptions {
   accordion?: DefaultPassThrough<AccordionPassThroughOptions>
   accordionpanel?: DefaultPassThrough<AccordionPanelPassThroughOptions>

@@ -1818,6 +1818,104 @@ below; counts are re-measured, never quoted from memory.
         FocusTrapOptions props + 2 default-field changes; 0 unintended, 0
         lost) · repo-wide lint 0E/803W (unchanged; after the record append;
         no-tabs stays 35).
+- [x] Batch 1.25 — services/utils cluster (config + confirmation/dialog/
+      terminal/toast services + dynamicdialogoptions + utils): audit →
+      derive types modules → regenerate → gates → apidoc parity → flag list.
+      Scope: 11 dirs audited → **7 sibling types modules** (Config.ts,
+      ConfirmationService.ts, DialogService.ts, DynamicDialogOptions.ts,
+      TerminalService.ts, ToastService.ts, Utils.ts — all verbatim
+      `cp <Name>.d.ts <Name>.ts`, pure mode, no wrapper) retiring the
+      hand-written d.ts of config + 5 service dirs + dynamicdialogoptions +
+      utils. The 4 use* composables (UseConfirm/UseDialog/UseToast/UseStyle)
+      were derived then **EXCLUDED** after root-causing an apidoc-loss
+      mechanism (first finding). Findings:
+      - **use* composable apidoc loss — root cause + resolution (major)**:
+        the 4 composables were the ONLY dirs whose `.ts` shadow broke the
+        apidoc build (4 modules vanished: useconfirm/usedialog/usetoast/
+        usestyle). Mechanism, proven end-to-end (probe7 blind-host program
+        diff = exactly +4 `.ts` / −4 `.d.ts`): `apps/showcase/.nuxt/
+        imports.d.ts` (Nuxt-generated, gitignored) re-exports them with
+        EXPLICIT `.js` specifiers (`export { useConfirm } from
+        'primevue/useconfirm/UseConfirm.js'` etc., lines 40–43 — driven by
+        nuxt.config.js `primeVueEntryPath`, which intentionally expands
+        composable auto-import sources to concrete `.js` files; the exsolve
+        validator NUXT_B6005 rejects directory imports). When a same-stem
+        `.ts` exists, TS substitutes `.js`→`.ts`, pulling `UseConfirm.ts`
+        into the program and **evicting** `UseConfirm.d.ts`; typedoc's
+        `getEntryPointsForPaths` unconditionally requires
+        `program.getSourceFile(check)`, so the `.d.ts` entry fails the
+        membership check (`entry_point_0_not_in_program`) and the module
+        dies. **Config SURVIVES** only because a directory-specifier importer
+        (`plugins/app-state.js → 'primevue/config'`) pulls `Config.d.ts` in
+        independently (config is the only cluster dir with 2 files in
+        program); the 4 composables have NO directory-specifier importer (the
+        only hits are `.output/` build artifacts). **Pinning the `.ts` as
+        explicit entryPoints is a DEAD END**: typedoc does not reflect ambient
+        `export declare function` from a non-declaration `.ts` source —
+        UseConfirm/UseDialog/UseToast reflect as EMPTY modules (probe12: zero
+        function reflections in the entire tree); UseStyle, a pure `export *`
+        re-export, reflects fully. The 4 use* `.ts` are byte-identical
+        verbatim copies of trivial files (a function declaration / a one-line
+        re-export) with **zero type surface to retire**, and they actively
+        break typedoc with no clean fix → the 4 trivial composable dirs are
+        **OUT of the retirement campaign** (they keep their hand-written d.ts;
+        the 4 `.ts` removed from the tree, stashed to
+        /tmp/opencode/use-ts-stash/). This confirms the exclude pattern
+        `**/[A-Z]*[!d].ts` (build-apidoc.mjs:54): the generated `.d.ts` is
+        the documented surface; the `.ts` generator source must never become
+        a typedoc entry point.
+      - **Derivation (7 modules)**: services/utils are verbatim
+        `cp <Name>.d.ts <Name>.ts` (pure mode — no SFC wrapper, no directive
+        binding). Config.ts keeps the original hand-written formatting (9
+        blank lines); the regenerated Config.d.ts strips them (tsc emit → 1).
+        Utils.ts == Utils.d.ts **byte-identical** (the hand-written Utils.d.ts
+        was already tsc-emit-clean). Prebuild lockstep confirmed a NON-issue:
+        the style scanner matches only `.vue`/`.js`; rollup
+        `resolveComponentFile` prefers `.vue` > `.js` > `.ts` (`.ts`-only dirs
+        emit no entry — menuitem/treenode precedent); `copyDependencies`
+        copies only `*d.ts`.
+      - **tsc declaration-emit normalization contract**: regenerating the 6
+        `.d.ts` yields PURE blank-line deletions (Config 8,
+        DynamicDialogOptions 4, ConfirmationService/DialogService/
+        TerminalService/ToastService 2 each = 20 deletions, 0 insertions, 0
+        content changes) — tsc strips blank lines between top-level statements
+        and within import blocks, merges same-module imports, drops unused
+        type-only imports. **ACCEPTED** as the generator contract; invisible
+        to typedoc (parity unaffected). dist index.d.ts byte-identical to src
+        for all 6.
+      - **nested-union "flips" resolved — NO harness change**: the parity
+        output differed from the 1.24 snapshot by 2 lines
+        (`.button…ButtonProps.props[variant].type`,
+        `.inputchips…InputChipsProps.props[variant].type`) — raw member-order
+        flips inside `HintedString<…>` generics. Investigation: the
+        `--semantic` normalizer (`normSegment`, committed `bab261e6b`)
+        ALREADY sorts union members at every nesting level including inside
+        `<...>`; proven order-invariant by direct test (both flips normalize
+        equal; the real `| null` additions still diff). Two consecutive apidoc
+        runs are byte-identical (deterministic). The 2 lines are REAL
+        intended `| null` diffs (baseline `HintedString<…>` → current
+        `HintedString<…> | null`); only the raw DISPLAY member-order varies
+        with typedoc's nondeterministic union rendering. No normalizer gap;
+        the earlier "nested unions NOT normalized" note was **stale**.
+      - **mcp/data/components.json**: regenerated today (`generatedAt`
+        2026-12-14 → 2026-12-15) reflecting the campaign type changes
+        (`ptOptions any→PassThroughOptions`, `hooks any→ComponentHooks`,
+        `suggestions any[]→any[] | null`) BUT with `styles: [...] → null`
+        data loss; no in-repo writer (only the import in
+        `packages/mcp/src/index.ts`). Never committed by any batch; the
+        apidoc-artifacts follow-up defers it to Phase 3 → **left dirty, NOT
+        committed**, styles-loss recorded as a follow-up observation.
+      - Baseline-indexed cluster modules (parity-visible): config (6
+        interfaces), toastservice-usetoast, dynamicdialogoptions (4), usestyle
+        (2), useconfirm/usedialog/usetoast. NOT indexed (parity silent):
+        confirmationservice/dialogservice/terminalservice/utils.
+      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (ALL 6 dist
+        index.d.ts byte-identical to src) · apidoc build EXIT 0 · apidoc
+        parity (semantic): **463 paths = 1.24 count unchanged (net +0** — the
+        7 `.ts` are type-only and the 6 `.d.ts` regenerations are blank-line
+        normalization invisible to typedoc; 0 REMOVED, 0 unintended) · unit
+        suite 3F/435P of 438 (baseline; type-only changes, no runtime impact)
+        · showcase build EXIT 0 · repo-wide lint after the record append.
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1937,6 +2035,8 @@ below; counts are re-measured, never quoted from memory.
 | animateonscroll | `once` modifier default fix (`@defaultValue true` → `false`) + `threshold` type quirk KEPT + flagged | `once`: runtime absence = keep observing (effective false) vs published true — Stepper 1.9 precedent; apidoc default field "true"→"false". `threshold`: published `ReadonlyArray<number>` but the runtime destructuring default is `0.5` (a number; IntersectionObserver accepts number \| number[]) — union widening has no precedent → keep + flag | apidoc-verified (1 diff path); threshold kept as published; pending checkpoint |
 | badgedirective | object-form value gap KEPT + flagged: runtime `typeof binding.value === 'object'` reads `binding.value.value`, but BadgeDirectiveOptions = dt/pt/ptOptions/unstyled only (no `value` field) | **no-narrow + deprecated context** — the `{ value: … }` binding form is a type error today; the directive is runtime-deprecated (console.warn since v4, upstream notice out of scope) and the spec exercises only the string form; adding to a deprecated directive's value union has no precedent → record, removal/addition is a follow-up pending approval. Modifiers: published info/success/warn/danger subset kept although the runtime iterates arbitrary modifiers (`p-badge-${modifier}`) — never narrow | no apidoc change (interfaces parity); recorded decision |
 | badgedirective, keyfilter, styleclass, ripple, animateonscroll, focustrap | wrapper normalizations: all 6 www→no-www Live Demo URLs; badgedirective title "Badge"→"BadgeDirective" + description tooltip-copy-paste → header canonical; focustrap description tooltip-copy-paste → header canonical; styleclass "css"→"CSS" | **doc-only** — the generator takes the module header as single source of truth (1.23 tooltip precedent); the two copy-paste wrappers diverged from their own headers (fixed to canonical per the copy-paste-error decision); directive wrappers are not apidoc-indexed | apidoc-invisible (only the 8 focustrap/animateonscroll paths above); pending checkpoint |
+| useconfirm, usedialog, usetoast | runtime `PrimeVueConfirmSymbol`/`PrimeVueDialogSymbol`/`PrimeVueToastSymbol` exports (imported by the confirmationservice/dialogservice/toastservice `.js` files) omitted from the published d.ts — KEPT as published + flagged | **observed gap, dirs OUT of campaign** — the 4 use* composables are excluded from retirement (their `.ts` shadow breaks typedoc via the `.nuxt/imports.d.ts` `.js`-specifier → `.ts` substitution that evicts the `.d.ts` from the program; see batch 1.25), so their d.ts is NOT regenerated and the symbol-export gap stays; recorded for a possible future d.ts fix | no apidoc change (dirs keep hand-written d.ts); recorded decision |
+| terminalservice | `TerminalServiceOptions` publishes an EventBus subset (`on`/`off`/`emit`) while the runtime object also carries `clear` (from `@primeuix/utils` eventbus) — KEPT as published + flagged | **never-widen rule** — the published type is a deliberate subset with no `clear` site; the d.ts is regenerated verbatim from the `.ts` (blank-line normalization only), surface unchanged | no apidoc change (terminalservice not apidoc-indexed); recorded decision |
 
 ## Follow-ups recorded (not this plan)
 
@@ -1958,6 +2058,15 @@ below; counts are re-measured, never quoted from memory.
   outputs, not the committed file). Decide at Phase 3: one
   "docs: regenerate apidoc artifacts" commit superseding the legacy, or
   leave the legacy. Do not `git add -A` over them.
+- **mcp/data/components.json `styles` data-loss (observed 1.25)**: the
+  working-tree regeneration (generatedAt 2026-12-15) updates types to match
+  the campaign (`ptOptions`→`PassThroughOptions`, `hooks`→`ComponentHooks`,
+  `suggestions`→`any[] | null`) but nulls the per-component `styles` arrays
+  (`[{class, description}]` → `null`) — a real data loss vs the committed
+  version. No in-repo writer found (only the import in
+  `packages/mcp/src/index.ts`); the generator is external or from a prior
+  session. Investigate the mcp data generator before any Phase-3 "regenerate
+  apidoc artifacts" commit — do NOT commit the styles-null version as-is.
 - Internal `any` eradication campaign (2,652 + 160) — plan decision 4.
 - **DataTable SFC type-based macros deferred** (batch 1.2):
   `withDefaults(defineProps<DataTableProps>())` conversion blocked by 40

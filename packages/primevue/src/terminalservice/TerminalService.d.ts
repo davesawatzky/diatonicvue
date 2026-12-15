@@ -24,7 +24,5 @@ export interface TerminalServiceOptions {
    */
   off: (action: 'command' | 'response' | undefined, fn: any) => void
 }
-
 declare const TerminalService: TerminalServiceOptions
-
 export default TerminalService

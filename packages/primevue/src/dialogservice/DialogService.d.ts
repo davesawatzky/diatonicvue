@@ -9,7 +9,6 @@ import type { Plugin } from 'vue'
 
 declare const plugin: Plugin
 export default plugin
-
 /**
  * Dynamic Dialog components methods.
  *
@@ -25,7 +24,6 @@ export interface DialogServiceMethods {
    */
   open: (content: any, options?: DynamicDialogOptions) => DynamicDialogInstance
 }
-
 declare module 'vue' {
   interface ComponentCustomProperties {
     $dialog: DialogServiceMethods
