@@ -21,15 +21,12 @@ export interface DirectiveInstance<T = any, V = any> {
   isUnstyled: boolean
   [key: string]: any
 }
-
-/* All parameters passed by the directive of Vue.js */
 export interface DirectiveOptions<T = any, Prev = VNode<any, T> | null, V = any> {
   el: T
   binding: DirectiveBinding<V>
   vnode: VNode<any, T>
   prevVNode: Prev
 }
-
 export interface DirectiveHooks<T = any, V = any> {
   onCreated?: (instance: DirectiveInstance<T, V> | undefined, options: DirectiveOptions<T, null, V>) => void
   onBeforeMount?: (instance: DirectiveInstance<T, V> | undefined, options: DirectiveOptions<T, null, V>) => void
@@ -39,7 +36,6 @@ export interface DirectiveHooks<T = any, V = any> {
   onBeforeUnmount?: (instance: DirectiveInstance<T, V> | undefined, options: DirectiveOptions<T, null, V>) => void
   onUnmounted?: (instance: DirectiveInstance<T, V> | undefined, options: DirectiveOptions<T, null, V>) => void
 }
-
 export interface BaseDirectivePassThroughOptions {
   hooks?: DirectiveHooks
 }

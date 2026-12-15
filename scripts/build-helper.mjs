@@ -72,7 +72,7 @@ export function copyDependencies(inFolder, outFolder, subFolder) {
       copyDependencies(sourcePath, destPath, subFolder)
     }
     else {
-      if (fileName.endsWith('d.ts') || fileName.endsWith('.vue')) {
+      if (fileName.endsWith('.d.ts') || fileName.endsWith('.vue')) {
         if (subFolder && sourcePath.includes(subFolder)) {
           const subDestPath = path.join(outFolder, fileName.replace(subFolder, ''))
 

@@ -33,7 +33,6 @@ export interface BaseEditableHolderProps {
    */
   formControl?: Record<string, any> | undefined
 }
-
 export interface BaseEditableHolderEmitsOptions {
   /**
    * Emitted when the value changes in controlled mode.

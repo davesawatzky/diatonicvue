@@ -1,4 +1,3 @@
-// Filter
 export interface FilterMatchModeOptions {
   readonly STARTS_WITH: string
   readonly CONTAINS: string
@@ -17,19 +16,15 @@ export interface FilterMatchModeOptions {
   readonly DATE_BEFORE: string
   readonly DATE_AFTER: string
 }
-
 export declare const FilterMatchMode: FilterMatchModeOptions
-
 export interface FilterOperatorOptions {
   readonly AND: string
   readonly OR: string
 }
-
 export declare const FilterOperator: FilterOperatorOptions
-
 export declare namespace FilterService {
-  export function filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]
-  export interface filters {
+  function filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]
+  interface filters {
     startsWith(value: any, filter: string, filterLocale?: string): boolean
     contains(value: any, filter: string, filterLocale?: string): boolean
     notContains(value: any, filter: string, filterLocale?: string): boolean
@@ -47,11 +42,11 @@ export declare namespace FilterService {
     dateBefore(value: any, filter: string): boolean
     dateAfter(value: any, filter: string): boolean
   }
-  export const filters: { [matchMode: string]: (value: any, filter: string, filterLocale?: string) => boolean }
-  export function register(rule: string, fn: (...arg: any[]) => boolean): void
+  const filters: {
+    [matchMode: string]: (value: any, filter: string, filterLocale?: string) => boolean
+  }
+  function register(rule: string, fn: (...arg: any[]) => boolean): void
 }
-
-// Icons
 export interface PrimeIconsOptions {
   readonly ADDRESS_BOOK: string
   readonly ALIGN_CENTER: string
@@ -360,15 +355,11 @@ export interface PrimeIconsOptions {
   readonly WRENCH: string
   readonly YOUTUBE: string
 }
-
 export declare const PrimeIcons: PrimeIconsOptions
-
-// Severity
 export interface ToastSeverityOptions {
   readonly SUCCESS: string
   readonly INFO: string
   readonly WARN: string
   readonly ERROR: string
 }
-
 export declare const ToastSeverity: ToastSeverityOptions

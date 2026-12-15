@@ -66,7 +66,7 @@
   "scripts": {
     "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "generate:dts": "node ../primevue/scripts/generate-dts.mjs --package core",
+    "generate:dts": "node ../primevue/scripts/generate-dts.mjs --package core '' api base/style basecomponent basecomponent/style basedirective baseeditableholder baseinput config service useattrselector useid usestyle utils",
     "build:package": "pnpm run build:prebuild && rollup -c && pnpm run build:postbuild",
     "build:prebuild": "node ./scripts/prebuild.mjs",
     "build:postbuild": "node ./scripts/postbuild.mjs",

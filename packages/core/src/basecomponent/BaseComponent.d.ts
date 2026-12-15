@@ -15,11 +15,9 @@ export interface ComponentHooks {
   onBeforeUnmount?: () => void
   onUnmounted?: () => void
 }
-
 export interface BaseComponentPassThroughOptions {
   hooks?: ComponentHooks
 }
-
 /**
  * @todo Update all d.ts with it.
  */

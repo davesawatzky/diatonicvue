@@ -2748,3 +2748,64 @@ below; counts are re-measured, never quoted from memory.
   on; fixing would flow into regenerated d.ts → apidoc drift)
 - apidoc: 0 new keys ✓ (forms + primevue)
 - showcase build ✓
+
+---
+
+## Batch 2.5 — core package (2026-12-15)
+
+- **Scope**: 14 of 17 core d.ts retired into `.ts` types modules — 8
+  `.js`-shadow dirs (api/basedirective/config/service/useattrselector/
+  useid/usestyle/utils), 2 style dirs (base/style, basecomponent/style),
+  3 type-only (basecomponent/baseeditableholder/baseinput), root barrel
+  (index). **Kept hand-written**: the 3 usebase* d.ts mirrors (2.1
+  decision — load-bearing shapes, RUNTIME_TS_PACKAGES guard).
+
+### Changes
+
+- Derivation: declare-strip (`export declare type/interface` →
+  `export type/interface` — only index.d.ts ×9 + BaseStyle.d.ts ×1 had
+  them); everything else verbatim (`declare const/function/class/
+  namespace`, default exports, `declare module 'vue'` augmentations stay).
+  No wrapper triggers (precise scan: zero Props+Slots+Emits triples, zero
+  `*Binding`).
+- Generated: 14 d.ts; 12 changed, 2 byte-identical (useattrselector,
+  useid). **Zero semantic drift** (char-level check): accepted tsc
+  cosmetics only — namespace-internal `export` dropped (ambient d.ts),
+  `//` section comments dropped (Api: Filter/Icons/Severity), comma-vs-
+  newline member reflow, EmitFn reflow, blank-line collapse, empty-body
+  multi-lining.
+- `generate:dts` script now enumerates the safe dirs (`'' api base/style
+  basecomponent basecomponent/style basedirective baseeditableholder
+  baseinput config service useattrselector useid usestyle utils`) —
+  runnable + phase-3 drift-checkable; usebase* excluded by omission.
+
+### Root-cause fixes (shared/build infra)
+
+- **`scripts/build-helper.mjs` copyDependencies**: `endsWith('d.ts')` →
+  `endsWith('.d.ts')` — the missing dot matched ANY `.ts` ending in `d`,
+  copying type-only modules into dist: `UseId.ts`, `FormField.ts` (2.4!),
+  `Card.ts`, `FileUpload.ts`, `Fluid.ts`, `IconField.ts`, `Password.ts`
+  (phase-1 primevue). All three packages rebuilt: contamination removed
+  from dist, 0 runtime changes.
+- **core rollup addFile**: a `.ts` priority-pick becomes an entry only
+  when the folder's package.json declares it runtime (main/module → .ts,
+  the usebase* shape). Without this, the new type-only companions
+  (basecomponent et al.) would have become entries writing empty dist
+  mjs over types-only folders.
+
+### Notes
+
+- Api.ts: `ts/no-namespace` error on the FilterService namespace (public
+  runtime shape mirrored 1:1) — inline eslint-disable; verified the
+  comment does NOT flow into the generated d.ts (tsc strips `//`).
+- Lint carry-overs: 866W = 845 + 21 (Api.ts 16× method-signature-style +
+  index.ts 5× no-empty-object-type — the same findings the generated d.ts
+  already carries; source+d.ts duplication, documented pattern).
+
+### Gates
+
+- core typecheck ✓ · primevue typecheck ✓ · root lint 0E/866W ✓
+- core build ✓ — dist: 12 d.ts changed, 0 runtime, path set stable;
+  forms/primevue rebuilds: contamination removals only, 0 other changes
+- apidoc: 133 keys, 0 added/removed, 479 paths = campaign budget ✓
+- showcase build ✓ · usebase* mirrors byte-identical ✓

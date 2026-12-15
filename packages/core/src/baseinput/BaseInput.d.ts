@@ -22,5 +22,5 @@ export interface BaseInputProps extends BaseEditableHolderProps {
    */
   variant?: 'outlined' | 'filled' | undefined
 }
-
-export interface BaseInputEmitsOptions extends BaseEditableHolderEmitsOptions {}
+export interface BaseInputEmitsOptions extends BaseEditableHolderEmitsOptions {
+}

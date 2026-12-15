@@ -7,9 +7,9 @@
  */
 import type { Style, StyleOptions } from '@primevue/core/usestyle'
 
-export enum BaseClasses {}
-
-export declare interface BaseStyle {
+export declare enum BaseClasses {
+}
+export interface BaseStyle {
   name?: string | undefined
   css?: string | undefined
   classes?: object | undefined
@@ -17,7 +17,6 @@ export declare interface BaseStyle {
   load?: ((style: string | ((params?: any) => string | undefined), options?: StyleOptions) => Style | object | undefined) | undefined
   getStyleSheet?: ((extendedCSS?: string, props?: any) => string | undefined) | undefined
 }
-
 /**
  * Runtime module shape of the default export — the concrete `base` style
  * object, and (via `extend()`) the template every component style module
@@ -38,7 +37,5 @@ export interface BaseStyleModule extends BaseStyle {
   getThemeStyleSheet: (params?: any, props?: any) => any
   extend: (inStyle?: any) => any
 }
-
 declare const baseStyle: BaseStyleModule
-
 export default baseStyle

@@ -16,20 +16,16 @@ export interface PrimeVueConfiguration {
   ptOptions?: any
   csp?: PrimeVueCSPOptions
 }
-
 export declare const defaultOptions: PrimeVueConfiguration
-
 export interface PrimeVueZIndexOptions {
   modal?: number
   overlay?: number
   menu?: number
   tooltip?: number
 }
-
 export interface PrimeVueCSPOptions {
   nonce?: string
 }
-
 export interface PrimeVueLocaleAriaOptions {
   trueLabel?: string
   falseLabel?: string
@@ -81,7 +77,6 @@ export interface PrimeVueLocaleAriaOptions {
   rotateLeft?: string
   listLabel?: string
 }
-
 export interface PrimeVueLocaleOptions {
   startsWith?: string
   contains?: string
@@ -153,14 +148,11 @@ export interface PrimeVueLocaleOptions {
   noFileChosenMessage?: string
   aria?: PrimeVueLocaleAriaOptions
 }
-
 export declare function usePrimeVue(): {
   config: PrimeVueConfiguration
 }
-
 declare const plugin: Plugin
 export default plugin
-
 declare module 'vue' {
   interface ComponentCustomProperties {
     $primevue: {

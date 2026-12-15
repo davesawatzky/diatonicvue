@@ -211,8 +211,21 @@ function addFile() {
       // dts-retirement: priority pick (.vue > .js > .ts) so the type-only
       // `.ts` companion (Api.ts + Api.js) never becomes an entry — it would
       // write an empty dist/<dir>/index.mjs over the runtime. A `.ts` that
-      // survives the priority pick is the folder's ONLY runtime candidate
-      // (usebase*/UseBaseEditableHolder.ts, UseBaseInput.ts): still bundled.
+      // survives the priority pick is bundled only when the folder declares
+      // it as runtime (package.json main/module -> .ts, the usebase* shape);
+      // type-only folders (types-only package.json, e.g. basecomponent) get
+      // a generated `.ts` companion whose d.ts is the public surface — never
+      // an entry.
+      if (targetFile && path.extname(targetFile) === '.ts') {
+        const folderPkgPath = path.resolve(__dirname, `${process.env.INPUT_DIR + folderName}/package.json`)
+        const folderPkg = fs.existsSync(folderPkgPath)
+          ? JSON.parse(fs.readFileSync(folderPkgPath, 'utf8'))
+          : {}
+        const isRuntime = [folderPkg.main, folderPkg.module].some(f => typeof f === 'string' && f.endsWith('.ts'))
+
+        if (!isRuntime)
+          return
+      }
       if (targetFile) {
         const input = `${process.env.INPUT_DIR + folderName}/${targetFile}`
         const output = `${process.env.OUTPUT_DIR + folderName}/index`

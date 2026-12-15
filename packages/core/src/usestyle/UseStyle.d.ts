@@ -8,7 +8,6 @@ export interface StyleOptions {
   nonce?: string
   props?: any
 }
-
 export interface Style {
   id: string
   name: string
@@ -17,5 +16,4 @@ export interface Style {
   load: (css?: string, props?: any) => void
   isLoaded: boolean
 }
-
 export declare function useStyle(css: string, options?: StyleOptions): Style
