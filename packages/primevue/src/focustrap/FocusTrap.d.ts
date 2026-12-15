@@ -12,8 +12,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 
-export declare type FocusTrapDirectivePassThroughOptionType = FocusTrapDirectivePassThroughAttributes | null | undefined
-
+export type FocusTrapDirectivePassThroughOptionType = FocusTrapDirectivePassThroughAttributes | null | undefined
 /**
  * Defines options of FocusTrap.
  */
@@ -25,9 +24,37 @@ export interface FocusTrapOptions {
   disabled?: boolean | undefined
   /**
    * When disabled, focustrap will not focus by default.
-   * @defaultValue true
+   * @defaultValue false
    */
   autoFocus?: boolean | undefined
+  /**
+   * Used to specify a custom selector for the element to focus on mount.
+   * @defaultValue ''
+   */
+  autoFocusSelector?: string | undefined
+  /**
+   * Used to specify the selector for the first focusable element.
+   * @defaultValue ''
+   */
+  firstFocusableSelector?: string | undefined
+  /**
+   * Used to specify the selector for the last focusable element.
+   * @defaultValue ''
+   */
+  lastFocusableSelector?: string | undefined
+  /**
+   * Tab index of the hidden focusable elements.
+   * @defaultValue 0
+   */
+  tabIndex?: number | undefined
+  /**
+   * Callback invoked when focus enters the trapped element.
+   */
+  onFocusIn?: ((event: FocusEvent) => void) | undefined
+  /**
+   * Callback invoked when focus leaves the trapped element.
+   */
+  onFocusOut?: ((event: FocusEvent) => void) | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -43,7 +70,6 @@ export interface FocusTrapOptions {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FocusTrapOptions.pt}
@@ -67,14 +93,12 @@ export interface FocusTrapDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FocusTrapDirectivePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Binding of FocusTrap directive.
  */
@@ -88,9 +112,9 @@ export interface FocusTrapDirectiveBinding extends Omit<DirectiveBinding, 'modif
 /**
  * **PrimeVue - FocusTrap**
  *
- * _FocusTrap directive provides advisory information for a component._
+ * _Focus Trap keeps focus within a certain DOM element while tabbing._
  *
- * [Live Demo](https://www.primevue.org/focustrap/)
+ * [Live Demo](https://primevue.org/focustrap/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

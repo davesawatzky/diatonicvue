@@ -1722,6 +1722,102 @@ below; counts are re-measured, never quoted from memory.
         apidoc parity (semantic): **455 paths = 421 + 34 unchanged** (0 new,
         0 lost — directive wrapper not apidoc-indexed) · repo-wide lint
         0E/803W (unchanged; after the record append; no-tabs stays 35).
+- [x] Batch 1.24 — remaining directive shadows (badge + keyfilter +
+      styleclass + ripple + animateonscroll + focustrap): generator →
+      types into source → regenerate → gates → apidoc parity → flag list.
+      Scope: generator detection fix + 6 shadows → 6 sibling types modules
+      (BadgeDirective.ts 156, KeyFilter.ts 139, StyleClass.ts 105, Ripple.ts
+      73, AnimateOnScroll.ts 73, FocusTrap.ts 114 — retires the 170/153/
+      119/87/87/100-line hand-written d.ts). Directive wrapper infra from
+      1.23. Findings:
+      - **Generator fix**: `isDirectiveModule` looked for
+        `${name}DirectiveBinding`, but BadgeDirective is the one directive
+        whose name already ends in "Directive" — its binding interface is
+        `BadgeDirectiveBinding` (`BadgeDirectiveDirectiveBinding` never
+        exists). First generation emitted the badge declarations WITHOUT
+        the wrapper (caught by diff review — 2+/23−); detection pattern
+        relaxed to `${name}(?:Directive)?Binding`. The other 5 were
+        unaffected (md5-verified); determinism re-confirmed.
+      - **Derivation**: scripted lift with assertions — head to the last
+        `/**` (wrapper start), `export declare type` → `export type`
+        (badge/keyfilter/ripple/focustrap ×1; styleclass/animateonscroll
+        have none), 'vue' import trimmed to `DirectiveBinding`
+        (ensureObjectDirectiveImport re-adds ObjectDirective — round-trip
+        reproduces the hand-written import line), trailing blank lines
+        stripped (the wrapper cut left `}\n\n` → 6 × no-multiple-empty-lines
+        errors, fixed before lint gate).
+      - **StyleClass — clean**: Options 12 runtime-read fields = 12
+        published (selector, enter/leave From/Active/To, hiddenClass,
+        hideOnOutsideClick, toggleClass, hideOnResize, resizeSelector +
+        dt/pt/ptOptions base); binding value-only (runtime reads no
+        modifiers ✓); PT = hooks-only. Wrapper `css`→`CSS` case
+        normalization (header = source of truth).
+      - **Ripple — clean**: Options = base contract only (dt/pt/ptOptions/
+        unstyled); runtime reads no option fields directly (config.ripple
+        watch + isUnstyled/cx base pipeline). Wrapper www-normalization
+        only.
+      - **KeyFilter — clean**: Options 6 = 6 (pattern, validateOnly +
+        base); binding `value?: string | KeyFilterOptions` matches the
+        runtime `options.value?.pattern || options.value` dual form;
+        KeyFilterModifiers 9 = 9 — ALL DEFAULT_PATTERNS keys published
+        (pint/int/pnum/money/num/hex/email/alpha/alphanum; showcase uses
+        int/num/money/hex/alpha/alphanum). Recorded quirk (no flag): the
+        published modifier value type `RegExp` is unsatisfiable by template
+        usage (`v-keyfilter.int` passes `true`) and the runtime ignores
+        values entirely (looks the KEY up in DEFAULT_PATTERNS) — kept as
+        published; no precedent for rewriting an existing published type.
+      - **BadgeDirective — runtime-deprecated** (`console.warn` since v4,
+        out of scope per plan; header carries no @deprecated tag): Options
+        = base contract only; the object-form value gap FLAGGED (runtime
+        `typeof binding.value === 'object'` reads `binding.value.value`,
+        but BadgeDirectiveOptions = dt/pt/ptOptions/unstyled only — the
+        `{ value: … }` form is a type error today; deprecated + value-union
+        quirk + spec exercises only the string form → keep + flag).
+        Modifiers info/success/warn/danger published; runtime iterates
+        ARBITRARY modifiers (`p-badge-${modifier}` class) — published
+        subset kept (never narrow). Wrapper was a tooltip copy-paste
+        (title "Badge" + advisory-information description) — generator
+        normalizes to the canonical header (title = name BadgeDirective,
+        "Badge directive is a small status indicator for another element.").
+      - **AnimateOnScroll — clean + 2 items**: Options 5 = 5 (enterClass,
+        leaveClass, root, rootMargin, threshold); `once` modifier published
+        + live (`$modifiers.once` from binding.modifiers). **Metadata fix**
+        (Stepper 1.9 precedent): `once` JSDoc `@defaultValue true`
+        contradicts the runtime (absence = keep observing → effective
+        false) → `@defaultValue false`; apidoc default field "true"→"false".
+        **threshold quirk FLAGGED**: published `ReadonlyArray<number>` but
+        the runtime destructuring default is `0.5` (a number;
+        IntersectionObserver accepts number | number[]) — union widening
+        has no precedent → keep + flag. No dt/pt in Options (no
+        @primevue/core import — clean, no dead imports).
+      - **FocusTrap — 6 prop additions + 1 metadata fix**: runtime reads
+        `autoFocusSelector`/`firstFocusableSelector`/`lastFocusableSelector`
+        (destructured default `''`), `tabIndex` (default `0`), and
+        `onFocusIn`/`onFocusOut` callbacks (`onFocusIn && onFocusIn(event)`
+        — FocusEvent) from binding.value; none published → ADDED after
+        autoFocus with honest JSDoc + `@defaultValue` (InputNumber
+        `required` 1.11 precedent; callbacks `(event: FocusEvent) => void`,
+        InputChips focus/blur signature precedent — both 1.11). **Metadata fix**:
+        `autoFocus` JSDoc `@defaultValue true` contradicts the runtime
+        (`autoFocus = false` destructuring default; the imperative
+        `autoFocus()` method forces true, but the declarative default is
+        false) → `@defaultValue false`; apidoc default field "true"→
+        "false". Wrapper was a tooltip copy-paste → header canonical
+        ("Focus Trap keeps focus within a certain DOM element while
+        tabbing.").
+      - **Wrapper normalizations (all 6, doc-only)**: www→no-www Live Demo
+        URLs (header = source of truth; 1.23 tooltip precedent); plus the
+        two copy-paste fixes + styleclass case (above). Directive wrappers
+        remain apidoc-invisible (no `components` key).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors 0 warnings
+        (cluster; no carry-overs — directive JSDoc has no slot-scope
+        signatures) · unit suite 3F/435P of 438 (baseline; same 3
+        orderlist/picklist) · library build EXIT 0 (ALL 6 dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **463 paths = 455 + 8 intended** (6 ADDED
+        FocusTrapOptions props + 2 default-field changes; 0 unintended, 0
+        lost) · repo-wide lint 0E/803W (unchanged; after the record append;
+        no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1837,6 +1933,10 @@ below; counts are re-measured, never quoted from memory.
 | autocomplete | dead published slot `content` KEPT (no runtime site) | **no-narrow rule** — published `content` slot (items/class scope, legacy shape) with no `<slot name="content">` in AutoComplete.vue (Message 'sticky' 1.19 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
 | fileupload | emit naming-form mismatch `remove-uploaded-file` (runtime kebab) vs `removeUploadedFile` (published camel) KEPT as published | **never-widen rule** — published camelCase is the upstream-documented form indexed in the baseline; Vue's camelize emit matching makes both listener forms work; adding a duplicate kebab key would change the apidoc surface without adding user-facing truth; first kebab/camel case in the campaign | no apidoc change (10 = 10 emit parity); recorded decision |
 | tooltip | wrapper Live Demo URL normalization (`www.primevue.org/tooltip/` → `primevue.org/tooltip/`) | **doc-only** — the hand-written wrapper diverged from its own module header (www vs the header's no-www); the generator takes the header as single source of truth (Drawer/Popover 1.7, DatePicker 1.21 precedent); the header has no trailing slash, the generator appends one; directive wrappers are not apidoc-indexed (directive nodes have no `components` key) | apidoc-invisible (455 paths unchanged); pending checkpoint |
+| focustrap | 6 FocusTrapOptions props ADDED (autoFocusSelector, firstFocusableSelector, lastFocusableSelector, tabIndex, onFocusIn, onFocusOut) + `autoFocus` default fix (`@defaultValue true` → `false`) | runtime reads all 6 from binding.value (destructured defaults `''`/`''`/`''`/`0`; callbacks invoked as `onFocusIn(event)` — FocusEvent) but none were published — a real TS gap on documented capability; addition category (InputNumber `required` 1.11 precedent, honest `@defaultValue` per InputNumber/Checkbox). autoFocus: runtime destructuring default is `false` (the imperative `autoFocus()` method forces true, but the declarative default is false) — Stepper 1.9 metadata-fix precedent | apidoc-verified (8 diff paths = 6 ADDED + 2 default fields; 0 lost); pending checkpoint |
+| animateonscroll | `once` modifier default fix (`@defaultValue true` → `false`) + `threshold` type quirk KEPT + flagged | `once`: runtime absence = keep observing (effective false) vs published true — Stepper 1.9 precedent; apidoc default field "true"→"false". `threshold`: published `ReadonlyArray<number>` but the runtime destructuring default is `0.5` (a number; IntersectionObserver accepts number \| number[]) — union widening has no precedent → keep + flag | apidoc-verified (1 diff path); threshold kept as published; pending checkpoint |
+| badgedirective | object-form value gap KEPT + flagged: runtime `typeof binding.value === 'object'` reads `binding.value.value`, but BadgeDirectiveOptions = dt/pt/ptOptions/unstyled only (no `value` field) | **no-narrow + deprecated context** — the `{ value: … }` binding form is a type error today; the directive is runtime-deprecated (console.warn since v4, upstream notice out of scope) and the spec exercises only the string form; adding to a deprecated directive's value union has no precedent → record, removal/addition is a follow-up pending approval. Modifiers: published info/success/warn/danger subset kept although the runtime iterates arbitrary modifiers (`p-badge-${modifier}`) — never narrow | no apidoc change (interfaces parity); recorded decision |
+| badgedirective, keyfilter, styleclass, ripple, animateonscroll, focustrap | wrapper normalizations: all 6 www→no-www Live Demo URLs; badgedirective title "Badge"→"BadgeDirective" + description tooltip-copy-paste → header canonical; focustrap description tooltip-copy-paste → header canonical; styleclass "css"→"CSS" | **doc-only** — the generator takes the module header as single source of truth (1.23 tooltip precedent); the two copy-paste wrappers diverged from their own headers (fixed to canonical per the copy-paste-error decision); directive wrappers are not apidoc-indexed | apidoc-invisible (only the 8 focustrap/animateonscroll paths above); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

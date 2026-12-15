@@ -11,7 +11,6 @@ import type { DesignToken, HintedString, PassThrough } from '@primevue/core'
 import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
-
 /**
  * Defines options of StyleClass.
  */
@@ -82,7 +81,6 @@ export interface StyleClassOptions {
    */
   ptOptions?: PassThroughOptions
 }
-
 /**
  * Custom passthrough(pt) directive options.
  */
@@ -93,7 +91,6 @@ export interface StyleClassDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Binding of StyleClass directive.
  */
@@ -107,9 +104,9 @@ export interface StyleClassDirectiveBinding extends Omit<DirectiveBinding, 'modi
 /**
  * **PrimeVue - StyleClass**
  *
- * _StyleClass manages css classes declaratively to during enter/leave animations or just to toggle classes on an element._
+ * _StyleClass manages CSS classes declaratively to during enter/leave animations or just to toggle classes on an element._
  *
- * [Live Demo](https://www.primevue.org/styleclass/)
+ * [Live Demo](https://primevue.org/styleclass/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

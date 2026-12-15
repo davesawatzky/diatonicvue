@@ -12,8 +12,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 
-export declare type RippleDirectivePassThroughOptionType = RippleDirectivePassThroughAttributes | null | undefined
-
+export type RippleDirectivePassThroughOptionType = RippleDirectivePassThroughAttributes | null | undefined
 /**
  * Defines options of Ripple.
  */
@@ -38,7 +37,6 @@ export interface RippleOptions {
    */
   unstyled?: boolean
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link RippleOptions.pt}
@@ -54,14 +52,12 @@ export interface RippleDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface RippleDirectivePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Binding of Ripple directive.
  */
@@ -77,7 +73,7 @@ export interface RippleDirectiveBinding extends Omit<DirectiveBinding, 'modifier
  *
  * _Ripple directive adds ripple effect to the host element._
  *
- * [Live Demo](https://www.primevue.org/ripple/)
+ * [Live Demo](https://primevue.org/ripple/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

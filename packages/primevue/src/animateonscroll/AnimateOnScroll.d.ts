@@ -8,7 +8,6 @@
  */
 import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
-
 /**
  * Defines options of AnimateOnScroll.
  */
@@ -34,7 +33,6 @@ export interface AnimateOnScrollOptions {
    */
   threshold?: ReadonlyArray<number>
 }
-
 /**
  * Custom passthrough(pt) directive options.
  */
@@ -45,18 +43,16 @@ export interface AnimateOnScrollDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Defines modifiers of AnimateOnScroll.
  */
 export interface AnimateOnScrollDirectiveModifiers {
   /**
    * Whether the scroll event listener should be removed after initial run.
-   *  @defaultValue true
+   *  @defaultValue false
    */
   once?: boolean | undefined
 }
-
 /**
  * Binding of AnimateOnScroll directive.
  */
@@ -77,7 +73,7 @@ export interface AnimateOnScrollDirectiveBinding extends Omit<DirectiveBinding, 
  *
  * _AnimateOnScroll manages CSS classes declaratively to during enter/leave animations on scroll or on page load._
  *
- * [Live Demo](https://www.primevue.org/animateonscroll/)
+ * [Live Demo](https://primevue.org/animateonscroll/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

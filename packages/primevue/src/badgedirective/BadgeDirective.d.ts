@@ -11,8 +11,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 
-export declare type BadgeDirectivePassThroughOptionType = BadgeDirectivePassThroughAttributes | ((options: BadgeDirectivePassThroughMethodOptions) => BadgeDirectivePassThroughAttributes) | null | undefined
-
+export type BadgeDirectivePassThroughOptionType = BadgeDirectivePassThroughAttributes | ((options: BadgeDirectivePassThroughMethodOptions) => BadgeDirectivePassThroughAttributes) | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -31,7 +30,6 @@ export interface BadgeDirectivePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Defines options of Badge.
  */
@@ -56,7 +54,6 @@ export interface BadgeDirectiveOptions {
    */
   unstyled?: boolean
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link BadgeDirectiveOptions.pt}
@@ -72,14 +69,12 @@ export interface BadgeDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface BadgeDirectivePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in Badge directive.
  */
@@ -113,7 +108,6 @@ export interface BadgeContext {
    */
   dot: boolean
 }
-
 /**
  * Defines modifiers of Badge directive.
  */
@@ -139,7 +133,6 @@ export interface BadgeDirectiveModifiers {
    */
   danger?: boolean | undefined
 }
-
 /**
  * Binding of Badge directive.
  */
@@ -156,11 +149,11 @@ export interface BadgeDirectiveBinding extends Omit<DirectiveBinding, 'modifiers
 }
 
 /**
- * **PrimeVue - Badge**
+ * **PrimeVue - BadgeDirective**
  *
- * _Badge directive provides advisory information for a component._
+ * _Badge directive is a small status indicator for another element._
  *
- * [Live Demo](https://www.primevue.org/badge/)
+ * [Live Demo](https://primevue.org/badge/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

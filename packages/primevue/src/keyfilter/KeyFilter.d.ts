@@ -12,8 +12,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 
-export declare type KeyFilterDirectivePassThroughOptionType = KeyFilterDirectivePassThroughAttributes | null | undefined
-
+export type KeyFilterDirectivePassThroughOptionType = KeyFilterDirectivePassThroughAttributes | null | undefined
 /**
  * Defines options of KeyFilter.
  */
@@ -48,7 +47,6 @@ export interface KeyFilterOptions {
    */
   unstyled?: boolean
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link KeyFilterOptions.pt}
@@ -64,14 +62,12 @@ export interface KeyFilterDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface KeyFilterDirectivePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines modifiers of KeyFilter directive.
  */
@@ -122,7 +118,6 @@ export interface KeyFilterModifiers {
    */
   alphanum?: RegExp | undefined
 }
-
 /**
  * Binding of KeyFilter directive.
  */
@@ -143,7 +138,7 @@ export interface KeyFilterDirectiveBinding extends Omit<DirectiveBinding, 'modif
  *
  * _A keyfilter is a directive used to block individual keystrokes based on a pattern._
  *
- * [Live Demo](https://www.primevue.org/keyfilter/)
+ * [Live Demo](https://primevue.org/keyfilter/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

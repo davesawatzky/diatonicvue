@@ -144,9 +144,13 @@ function isComponentModule(name, content) {
  * directive wrapper (bare `ObjectDirective` default export, no
  * `GlobalComponents` augmentation — directives are never globally
  * registered) instead of the component wrapper.
+ *
+ * BadgeDirective is the one directive whose name already ends in
+ * "Directive" — its binding interface is `BadgeDirectiveBinding`, so the
+ * `Directive` infix is optional in the detection pattern.
  */
 function isDirectiveModule(name, content) {
-  return new RegExp(`export (?:declare )?(?:interface|type) ${name}DirectiveBinding\\b`).test(content)
+  return new RegExp(`export (?:declare )?(?:interface|type) ${name}(?:Directive)?Binding\\b`).test(content)
 }
 
 /**
