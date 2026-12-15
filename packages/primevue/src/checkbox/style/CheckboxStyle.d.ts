@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum CheckboxClasses {
+export declare enum CheckboxClasses {
   /**
    * Class name of the root element
    */
@@ -27,5 +27,5 @@ export enum CheckboxClasses {
    */
   icon = 'p-checkbox-icon',
 }
-
-export interface CheckboxStyle extends BaseStyle {}
+export interface CheckboxStyle extends BaseStyle {
+}

@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AccordionHeaderClasses {
+export declare enum AccordionHeaderClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum AccordionHeaderClasses {
    */
   toggleicon = 'p-accordionheader-toggle-icon',
 }
-
-export interface AccordionHeaderStyle extends BaseStyle {}
+export interface AccordionHeaderStyle extends BaseStyle {
+}

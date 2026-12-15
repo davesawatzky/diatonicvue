@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum CheckboxGroupClasses {
+export declare enum CheckboxGroupClasses {
   /**
    * Class name of the root element
    */
   root = 'p-checkbox-group',
 }
-
-export interface CheckboxGroupStyle extends BaseStyle {}
+export interface CheckboxGroupStyle extends BaseStyle {
+}

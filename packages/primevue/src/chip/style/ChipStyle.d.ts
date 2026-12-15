@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ChipClasses {
+export declare enum ChipClasses {
   /**
    * Class name of the root element
    */
@@ -31,5 +31,5 @@ export enum ChipClasses {
    */
   removeIcon = 'p-chip-remove-icon',
 }
-
-export interface ChipStyle extends BaseStyle {}
+export interface ChipStyle extends BaseStyle {
+}

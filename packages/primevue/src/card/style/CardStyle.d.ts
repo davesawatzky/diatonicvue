@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum CardClasses {
+export declare enum CardClasses {
   /**
    * Class name of the root element
    */
@@ -43,5 +43,5 @@ export enum CardClasses {
    */
   footer = 'p-card-footer',
 }
-
-export interface CardStyle extends BaseStyle {}
+export interface CardStyle extends BaseStyle {
+}

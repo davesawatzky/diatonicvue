@@ -9,8 +9,8 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AvatarGroupClasses {
+export declare enum AvatarGroupClasses {
   root = 'p-avatar-group',
 }
-
-export interface AvatarGroupStyle extends BaseStyle {}
+export interface AvatarGroupStyle extends BaseStyle {
+}

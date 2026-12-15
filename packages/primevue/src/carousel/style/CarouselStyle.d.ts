@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum CarouselClasses {
+export declare enum CarouselClasses {
   /**
    * Class name of the root element
    */
@@ -67,5 +67,5 @@ export enum CarouselClasses {
    */
   footer = 'p-carousel-footer',
 }
-
-export interface CarouselStyle extends BaseStyle {}
+export interface CarouselStyle extends BaseStyle {
+}

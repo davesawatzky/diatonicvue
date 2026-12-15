@@ -10,6 +10,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AccordionTabClasses {}
-
-export interface AccordionTabStyle extends BaseStyle {}
+export declare enum AccordionTabClasses {
+}
+export interface AccordionTabStyle extends BaseStyle {
+}

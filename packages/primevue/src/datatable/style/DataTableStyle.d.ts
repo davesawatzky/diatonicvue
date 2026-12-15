@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DataTableClasses {
+export declare enum DataTableClasses {
   /**
    * Class name of the root element
    */
@@ -203,5 +203,5 @@ export enum DataTableClasses {
    */
   rowReorderIndicatorDown = 'p-datatable-row-reorder-indicator-down',
 }
-
-export interface DataTableStyle extends BaseStyle {}
+export interface DataTableStyle extends BaseStyle {
+}

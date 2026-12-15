@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DataViewClasses {
+export declare enum DataViewClasses {
   /**
    * Class name of the root element
    */
@@ -35,5 +35,5 @@ export enum DataViewClasses {
    */
   footer = 'p-dataview-footer',
 }
-
-export interface DataViewStyle extends BaseStyle {}
+export interface DataViewStyle extends BaseStyle {
+}

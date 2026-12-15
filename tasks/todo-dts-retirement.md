@@ -2244,6 +2244,34 @@ below; counts are re-measured, never quoted from memory.
           clean after the eslint block).
         - Next: remaining 122 style modules in clusters (derive = plain
           copy → generate → diff review → gates → commit).
+- [x] Batch 1.32 — Styles cluster 1/4: 30 modules (accordion → datepicker).
+        - Pre-batch audit (all 122 remaining): shape fully uniform — 699
+          string-literal enum members, 11 EMPTY enums (accordiontab,
+          animateonscroll, column, columngroup, deferredcontent,
+          dynamicdialog, focustrap, keyfilter, portal, row, styleclass),
+          zero default exports, uniform `import type { BaseStyle }` +
+          `@module` header + `[Live Demo]`. Enum/interface names
+          self-consistent with filenames (`<X>Style.d.ts` → `<X>Classes`
+          + `<X>Style`).
+        - Cluster 1.32 = accordion, accordioncontent, accordionheader,
+          accordionpanel, accordiontab, animateonscroll, autocomplete,
+          avatar, avatargroup, badge, badgedirective, blockui, breadcrumb,
+          buttongroup, card, carousel, cascadeselect, chart, checkbox,
+          checkboxgroup, chip, colorpicker, column, columngroup,
+          confirmdialog, confirmpopup, contextmenu, datatable, dataview,
+          datepicker — includes 4 empty-enum probes (AccordionTab,
+          AnimateOnScroll, Column, ColumnGroup).
+        - Derivation = verbatim copy; generated d.ts drift = 3 cosmetics
+          only: `export enum` → `export declare enum`; empty enum `{}` →
+          multi-line (`export declare enum X {\n}` — valid, consistent
+          with Button 1.31); interface `{}` → multi-line + blank-line
+          removal (tsc emit normalization). 94+/90- across 30 files;
+          zero semantic/member/JSDoc change.
+        - dist: md5 sweep of all 1219 dist files pre/post rebuild —
+          EXACTLY 30 style `index.d.ts` changed, 0 runtime files.
+        - Gates: typecheck 0 · build 0 · parity 479 = 479 (0 new paths) ·
+          unit 3F/435P · showcase 0 · lint 0E/836W (0 style `.ts`
+          findings — 1.31 eslint block holds).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.

@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AccordionPanelClasses {
+export declare enum AccordionPanelClasses {
   /**
    * Class name of the root element
    */
   root = 'p-accordionpanel',
 }
-
-export interface AccordionPanelStyle extends BaseStyle {}
+export interface AccordionPanelStyle extends BaseStyle {
+}

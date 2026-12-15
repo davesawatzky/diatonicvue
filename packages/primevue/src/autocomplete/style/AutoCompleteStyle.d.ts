@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AutoCompleteClasses {
+export declare enum AutoCompleteClasses {
   /**
    * Class name of the root element
    */
@@ -75,5 +75,5 @@ export enum AutoCompleteClasses {
    */
   emptyMessage = 'p-autocomplete-empty-message',
 }
-
-export interface AutoCompleteStyle extends BaseStyle {}
+export interface AutoCompleteStyle extends BaseStyle {
+}

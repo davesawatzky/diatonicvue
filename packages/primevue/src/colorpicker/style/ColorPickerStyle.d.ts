@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ColorPickerClasses {
+export declare enum ColorPickerClasses {
   /**
    * Class name of the root element
    */
@@ -43,5 +43,5 @@ export enum ColorPickerClasses {
    */
   hueHandle = 'p-colorpicker-hue-handle',
 }
-
-export interface ColorPickerStyle extends BaseStyle {}
+export interface ColorPickerStyle extends BaseStyle {
+}

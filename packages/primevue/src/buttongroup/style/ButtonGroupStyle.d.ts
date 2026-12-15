@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ButtonGroupClasses {
+export declare enum ButtonGroupClasses {
   /**
    * Class name of the root element
    */
   root = 'p-buttongroup',
 }
-
-export interface ButtonGroupStyle extends BaseStyle {}
+export interface ButtonGroupStyle extends BaseStyle {
+}

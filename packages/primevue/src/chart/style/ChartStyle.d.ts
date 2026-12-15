@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ChartClasses {
+export declare enum ChartClasses {
   /**
    * Class name of the root element
    */
   root = 'p-chart',
 }
-
-export interface ChartStyle extends BaseStyle {}
+export interface ChartStyle extends BaseStyle {
+}

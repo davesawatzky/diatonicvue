@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum DatePickerClasses {
+export declare enum DatePickerClasses {
   /**
    * Class name of the root element
    */
@@ -167,5 +167,5 @@ export enum DatePickerClasses {
    */
   pcClearButton = 'p-datepicker-clear-button',
 }
-
-export interface DatePickerStyle extends BaseStyle {}
+export interface DatePickerStyle extends BaseStyle {
+}

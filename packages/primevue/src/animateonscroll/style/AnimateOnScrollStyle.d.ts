@@ -9,6 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AnimateOnScrollClasses {}
-
-export interface AnimateOnScrollStyle extends BaseStyle {}
+export declare enum AnimateOnScrollClasses {
+}
+export interface AnimateOnScrollStyle extends BaseStyle {
+}

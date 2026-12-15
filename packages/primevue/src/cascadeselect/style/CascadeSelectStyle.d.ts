@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum CascadeSelectClasses {
+export declare enum CascadeSelectClasses {
   /**
    * Class name of the root element
    */
@@ -67,5 +67,5 @@ export enum CascadeSelectClasses {
    */
   itemList = 'p-cascadeselect-item-list',
 }
-
-export interface CascadeSelectStyle extends BaseStyle {}
+export interface CascadeSelectStyle extends BaseStyle {
+}

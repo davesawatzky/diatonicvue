@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AccordionContentClasses {
+export declare enum AccordionContentClasses {
   /**
    * Class name of the root element
    */
@@ -19,5 +19,5 @@ export enum AccordionContentClasses {
    */
   content = 'p-accordioncontent-content',
 }
-
-export interface AccordionContentStyle extends BaseStyle {}
+export interface AccordionContentStyle extends BaseStyle {
+}

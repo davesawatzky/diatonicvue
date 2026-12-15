@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum AvatarClasses {
+export declare enum AvatarClasses {
   /**
    * Class name of the root element
    */
@@ -23,5 +23,5 @@ export enum AvatarClasses {
    */
   icon = 'p-avatar-icon',
 }
-
-export interface AvatarStyle extends BaseStyle {}
+export interface AvatarStyle extends BaseStyle {
+}

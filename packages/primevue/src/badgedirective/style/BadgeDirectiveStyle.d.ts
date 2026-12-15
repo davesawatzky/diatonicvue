@@ -9,8 +9,8 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum BadgeDirectiveClasses {
+export declare enum BadgeDirectiveClasses {
   root = 'p-badge',
 }
-
-export interface BadgeDirectiveStyle extends BaseStyle {}
+export interface BadgeDirectiveStyle extends BaseStyle {
+}

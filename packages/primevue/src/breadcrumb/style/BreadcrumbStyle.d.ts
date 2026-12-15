@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum BreadcrumbClasses {
+export declare enum BreadcrumbClasses {
   /**
    * Class name of the root element
    */
@@ -47,5 +47,5 @@ export enum BreadcrumbClasses {
    */
   itemLabel = 'p-breadcrumb-item-label',
 }
-
-export interface BreadcrumbStyle extends BaseStyle {}
+export interface BreadcrumbStyle extends BaseStyle {
+}

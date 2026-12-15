@@ -10,7 +10,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ContextMenuClasses {
+export declare enum ContextMenuClasses {
   /**
    * Class name of the root element
    */
@@ -52,5 +52,5 @@ export enum ContextMenuClasses {
    */
   separator = 'p-contextmenu-separator',
 }
-
-export interface ContextMenuStyle extends BaseStyle {}
+export interface ContextMenuStyle extends BaseStyle {
+}

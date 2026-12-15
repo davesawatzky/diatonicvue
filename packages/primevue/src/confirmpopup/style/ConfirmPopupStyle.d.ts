@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum ConfirmPopupClasses {
+export declare enum ConfirmPopupClasses {
   /**
    * Class name of the root element
    */
@@ -39,5 +39,5 @@ export enum ConfirmPopupClasses {
    */
   pcAcceptButton = 'p-confirmpopup-accept-button',
 }
-
-export interface ConfirmPopupStyle extends BaseStyle {}
+export interface ConfirmPopupStyle extends BaseStyle {
+}

@@ -9,11 +9,11 @@
  */
 import type { BaseStyle } from '@primevue/core/base/style'
 
-export enum BlockUIClasses {
+export declare enum BlockUIClasses {
   /**
    * Class name of the root element
    */
   root = 'p-blockui',
 }
-
-export interface BlockUIStyle extends BaseStyle {}
+export interface BlockUIStyle extends BaseStyle {
+}
