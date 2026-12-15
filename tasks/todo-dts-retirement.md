@@ -1959,6 +1959,69 @@ below; counts are re-measured, never quoted from memory.
         (baseline; type-only changes, no runtime impact) · showcase build
         EXIT 0 · repo-wide lint 0E/804W (803 baseline + the 1 carry-over
         above; no other new warnings — verified by log diff vs 1.25).
+- [x] Batch 1.27 — SpeedDial + Dock: types into source → regenerate →
+      gates → apidoc parity → flag list.
+      - Scope: 2 dirs audited -> 2 types modules (SpeedDial.ts, Dock.ts),
+        pure derivations (.d.ts minus wrapper minus DefineComponent,
+        `export declare type` → `export type`); SFCs untouched.
+      - **5 truth-fixes** (runtime explicit `default: null` vs published
+        missing null, append ` | null` — Slider/TieredMenu form):
+        SpeedDial ariaLabel/ariaLabelledby; Dock menuId/ariaLabel/
+        ariaLabelledby.
+      - SpeedDial audit: props parity complete (22 runtime own + 4 base
+        = 26 published); emits 5 = 5 (click/show/hide/focus/blur);
+        buttonClass/maskStyle `any` KEPT — runtime untyped `type: null`
+        shorthands bound to :class/:style, class/style extension-point
+        precedent (1.1; Image 1.x adds them as `any` mirrors); itemicon
+        slot-scope `class: any` KEPT per the slot-scope `any` convention
+        (TieredMenu/Toast/TabMenu icon-slot precedents — Button's own
+        icon slot publishes `class: string` but this is a slot-scope
+        mirror, not a prop/emit payload); PT instance/attrs/parent +
+        index signatures + DesignToken<any> kept.
+      - Dock audit: props parity complete (10 runtime own + 4 base = 14
+        published); class/style/tooltipOptions shorthands + model kept
+        (`class` any is the Button/Column/Dock/FileUpload precedent);
+        DockContext.item `any` KEPT per TabMenuContext.item context
+        mirror precedent (1.8); slot `label: string | ((...args: any)
+        => string) | undefined` mirrors MenuItem.label (1.1 verified
+        zero-arg invocation); tabindex published `number | string`
+        looser than runtime Number-only — never-narrow, kept.
+      - Dock published focus/blur emits KEPT despite no forwarding
+        runtime emit site (DockSub.vue emits; Dock.vue has no
+        defineEmits and binds no listeners) — no-narrow rule (Select
+        Button precedent) → flag row.
+      - Dead import: SpeedDial.ts drops `ButtonProps` from the
+        primevue/button import (referenced only in `@type {ButtonProps}`
+        JSDoc tags; tsc emit elides it regardless) — OrderList/ScrollTop/
+        ConfirmationOptions precedent; the `@type` tags stay verbatim;
+        nothing imports ButtonProps from primevue/speeddial (verified).
+      - d.ts diff (generated vs hand-written): the 5 truth-fix nulls +
+        `export declare type` → `export type` + blank-line
+        normalization + the SpeedDial ButtonProps import elision;
+        wrappers unchanged (headers already www-canonical).
+      - **Retroactive truth-fix audit** (new script-audited sweep): all
+        migrated components' runtime defineProps explicit `default:
+        null` vs their published `<Name>Props` interfaces — **7 genuine
+        gaps OUTSIDE this batch**: inplace displayProps; tabmenu model/
+        ariaLabel/ariaLabelledby (batch 1.8 misses); terminal
+        welcomeMessage/prompt + toolbar ariaLabelledby (batch 1.26
+        pure-derivation audits skipped the truth-fix category) → batch
+        1.28 fixes them. 0 prop-addition candidates; 42 any-type no-op
+        skips (`any | null` collapses; incl. a `Nullable<boolean>`
+        false-positive class the scanner's `\| null` check misses —
+        already-null, fine). First two audit-script iterations had
+        false positives (PT-options-interface matches; wrong-SFC picks
+        in multi-.vue dirs like fileupload/treetable/datatable) — fixed
+        via exact `<Name>.vue` matching + string-aware block scanning.
+      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (BOTH
+        dist index.d.ts byte-identical to src) · apidoc build EXIT 0 ·
+        apidoc parity (semantic): **468 paths = 463 + exactly the 5
+        intended truth-fix paths (net +5**; 0 REMOVED) · unit suite
+        3F/435P of 438 (baseline; type-only changes, no runtime impact)
+        · showcase build EXIT 0 · repo-wide lint 0E/818W (804 + 14
+        carry-overs: Dock.ts 6 + SpeedDial.ts 8 jsdoc/check-param-names
+        slot-scope verbatim JSDoc — established class, 1.18–1.20/1.25/
+        1.26 precedent).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -2082,6 +2145,9 @@ below; counts are re-measured, never quoted from memory.
 | terminalservice | `TerminalServiceOptions` publishes an EventBus subset (`on`/`off`/`emit`) while the runtime object also carries `clear` (from `@primeuix/utils` eventbus) — KEPT as published + flagged | **never-widen rule** — the published type is a deliberate subset with no `clear` site; the d.ts is regenerated verbatim from the `.ts` (blank-line normalization only), surface unchanged | no apidoc change (terminalservice not apidoc-indexed); recorded decision |
 | DynamicDialog | wrapper Live Demo URL normalized (`https://www.primevue.org/dynamicdialog/` → `https://primevue.org/dynamicdialog/`) + logo alt typo "Primevue"→"PrimeVue" | **doc-only** — the hand-written wrapper diverged from its own module header (wrapper www vs the header's no-www); the generator takes the header as single source of truth (tooltip 1.24, Drawer/Popover 1.7 precedents); the header has no trailing slash, the generator appends one; the apidoc `description` renders the header JSDoc, not the wrapper | apidoc-invisible (none of the 7 batch components appear in the 463 paths); recorded |
 | portal | EXCLUDED from the retirement campaign — keeps hand-written `.d.ts` | `Portal.d.ts` has NO `@module` header (line 1 is the import) so the generator's `parseHeaderInfo` throws — generation would require inventing a header; Portal is not apidoc-indexed (no `portal` key in the 133-key baseline); use*-composables exclusion precedent (1.25); also carries a non-exported `declare interface PortalEmitsOptions {}` quirk | no change (hand-written `.d.ts` kept); recorded decision |
+| SpeedDial, Dock | 5 props gain `\| null` (SpeedDial ariaLabel/ariaLabelledby; Dock menuId/ariaLabel/ariaLabelledby) | runtime explicit `default: null` (established precedent, plan-approved truth-fix category); found by the 1.27 audit + the retroactive repo-wide sweep | apidoc-verified (5 diff paths); pending checkpoint |
+| Dock | published `focus`/`blur` emits KEPT despite no forwarding runtime emit site (DockSub.vue emits them; Dock.vue declares no emits and binds no listeners, so they never surface on Dock) | **no-narrow rule** — campaign only adds truth, never narrows (SelectButton precedent); the runtime quirk (events die in the Dock/DockSub split) is recorded, not fixed | no apidoc change (baseline parity); recorded decision |
+| SpeedDial | dead `ButtonProps` import dropped from the types module (and from the regenerated .d.ts import line) | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `object \| undefined`); tsc emit elides unused imports, keeping the source lint-clean; nothing imports ButtonProps from primevue/speeddial (verified) | zero apidoc impact (typedoc does not render import lines); recorded |
 
 ## Follow-ups recorded (not this plan)
 

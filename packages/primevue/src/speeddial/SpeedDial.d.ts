@@ -9,13 +9,12 @@
  */
 import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
-import type { ButtonPassThroughOptions, ButtonProps } from 'primevue/button'
+import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type SpeedDialPassThroughOptionType = SpeedDialPassThroughAttributes | ((options: SpeedDialPassThroughMethodOptions) => SpeedDialPassThroughAttributes | string) | string | null | undefined
-
+export type SpeedDialPassThroughOptionType = SpeedDialPassThroughAttributes | ((options: SpeedDialPassThroughMethodOptions) => SpeedDialPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -49,7 +48,6 @@ export interface SpeedDialPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -63,7 +61,6 @@ export interface SpeedDialSharedPassThroughMethodOptions {
    */
   state: SpeedDialState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SpeedDialProps.pt}
@@ -105,14 +102,12 @@ export interface SpeedDialPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SpeedDialPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in SpeedDial component.
  */
@@ -142,7 +137,6 @@ export interface SpeedDialState {
    */
   focusedOptionIndex: number
 }
-
 /**
  * Defines current options in SpeedDial component.
  */
@@ -158,7 +152,6 @@ export interface SpeedDialContext {
    */
   hidden: boolean
 }
-
 /**
  * Defines tooltip options.
  * @see {@link SpeedDialProps.tooltipOptions}
@@ -178,7 +171,6 @@ export interface SpeedDialTooltipOptions {
    */
   [key: string]: any
 }
-
 /**
  * Defines valid properties in SpeedDial component.
  */
@@ -280,11 +272,11 @@ export interface SpeedDialProps {
   /**
    * Defines a string value that labels an interactive list element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying list element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -305,7 +297,6 @@ export interface SpeedDialProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in SpeedDial component.
  */
@@ -372,7 +363,6 @@ export interface SpeedDialSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in SpeedDial component.
  */
@@ -401,8 +391,7 @@ export interface SpeedDialEmitsOptions {
    */
   blur: (event: Event) => void
 }
-
-export declare type SpeedDialEmits = EmitFn<SpeedDialEmitsOptions>
+export type SpeedDialEmits = EmitFn<SpeedDialEmitsOptions>
 
 /**
  * **PrimeVue - SpeedDial**

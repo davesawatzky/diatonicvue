@@ -13,8 +13,7 @@ import type { MenuItem } from 'primevue/menuitem'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type DockPassThroughOptionType = DockPassThroughAttributes | ((options: DockPassThroughMethodOptions) => DockPassThroughAttributes | string) | string | null | undefined
-
+export type DockPassThroughOptionType = DockPassThroughAttributes | ((options: DockPassThroughMethodOptions) => DockPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -48,7 +47,6 @@ export interface DockPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link DockProps.pt}
@@ -88,14 +86,12 @@ export interface DockPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface DockPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Dock component.
  */
@@ -120,7 +116,6 @@ export interface DockState {
    */
   focusedOptionIndex: number
 }
-
 /**
  * Defines current options in Dock component.
  */
@@ -139,7 +134,6 @@ export interface DockContext {
    */
   active: boolean
 }
-
 /**
  * Defines tooltip options
  */
@@ -158,7 +152,6 @@ export interface DockTooltipOptions {
    */
   [key: string]: any
 }
-
 /**
  * Defines valid router binding props in Dock component.
  */
@@ -172,7 +165,6 @@ export interface DockRouterBindProps {
    */
   icon: object
 }
-
 /**
  * Defines valid properties in Dock component.
  */
@@ -207,7 +199,7 @@ export interface DockProps {
   /**
    * Unique identifier of the menu.
    */
-  menuId?: string | undefined
+  menuId?: string | undefined | null
   /**
    * Index of the element in tabbing order.
    */
@@ -215,11 +207,11 @@ export interface DockProps {
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -240,7 +232,6 @@ export interface DockProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Dock component.
  */
@@ -289,7 +280,6 @@ export interface DockSlots {
     item: MenuItem
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Dock component.
  */
@@ -305,8 +295,7 @@ export interface DockEmitsOptions {
    */
   blur: (event: Event) => void
 }
-
-export declare type DockEmits = EmitFn<DockEmitsOptions>
+export type DockEmits = EmitFn<DockEmitsOptions>
 
 /**
  * **PrimeVue - Dock**
