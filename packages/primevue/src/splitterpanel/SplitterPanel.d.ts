@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type SplitterPanelPassThroughOptionType = SplitterPanelPassThroughAttributes | ((options: SplitterPanelPassThroughMethodOptions) => SplitterPanelPassThroughAttributes | string) | string | null | undefined
-
+export type SplitterPanelPassThroughOptionType = SplitterPanelPassThroughAttributes | ((options: SplitterPanelPassThroughMethodOptions) => SplitterPanelPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface SplitterPanelPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SplitterPanelProps.pt}
@@ -59,14 +57,12 @@ export interface SplitterPanelPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SplitterPanelPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines options in SplitterPanel component.
  */
@@ -76,7 +72,6 @@ export interface SplitterPanelContext {
    */
   nested?: boolean
 }
-
 /**
  * Defines valid properties in SplitterPanel component.
  */
@@ -84,11 +79,11 @@ export interface SplitterPanelProps {
   /**
    * Size of the element relative to 100%.
    */
-  size?: number | undefined
+  size?: number | undefined | null
   /**
    * Minimum size of the element relative to 100%.
    */
-  minSize?: number | undefined
+  minSize?: number | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -109,7 +104,6 @@ export interface SplitterPanelProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in SplitterPanel slots.
  */
@@ -119,17 +113,16 @@ export interface SplitterPanelSlots {
    */
   default: () => VNode[]
 }
-
-export interface SplitterPanelEmitsOptions {}
-
-export declare type SplitterPanelEmits = EmitFn<SplitterPanelEmitsOptions>
+export interface SplitterPanelEmitsOptions {
+}
+export type SplitterPanelEmits = EmitFn<SplitterPanelEmitsOptions>
 
 /**
  * **PrimeVue - SplitterPanel**
  *
  * _SplitterPanel is a helper component for Splitter component._
  *
- * [Live Demo](https://www.primevue.org/splitterpanel/)
+ * [Live Demo](https://www.primevue.org/splitter/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

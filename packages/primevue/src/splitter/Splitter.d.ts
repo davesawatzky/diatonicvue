@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type SplitterPassThroughOptionType = SplitterPassThroughAttributes | ((options: SplitterPassThroughMethodOptions) => SplitterPassThroughAttributes | string) | string | null | undefined
-
+export type SplitterPassThroughOptionType = SplitterPassThroughAttributes | ((options: SplitterPassThroughMethodOptions) => SplitterPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +46,6 @@ export interface SplitterPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom resize start event.
  * @see {@link SplitterEmitsOptions.resizestart}
@@ -62,7 +60,6 @@ export interface SplitterResizeStartEvent {
    */
   sizes: number[]
 }
-
 /**
  * Custom resize event.
  * @see {@link SplitterEmitsOptions.resize}
@@ -77,7 +74,6 @@ export interface SplitterResizeEvent {
    */
   sizes: number[]
 }
-
 /**
  * Custom resize end event.
  * @see {@link SplitterEmitsOptions.resizeend}
@@ -92,7 +88,6 @@ export interface SplitterResizeEndEvent {
    */
   sizes: number[]
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SplitterProps.pt}
@@ -116,14 +111,12 @@ export interface SplitterPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SplitterPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Panel component.
  */
@@ -133,7 +126,6 @@ export interface SplitterState {
    */
   prevSize: number
 }
-
 /**
  * Defines options in Splitter component.
  */
@@ -143,7 +135,6 @@ export interface SplitterContext {
    */
   nested?: boolean
 }
-
 /**
  * Defines valid properties in Splitter component.
  */
@@ -161,7 +152,7 @@ export interface SplitterProps {
   /**
    * Storage identifier of a stateful Splitter.
    */
-  stateKey?: string | undefined
+  stateKey?: string | undefined | null
   /**
    * Defines where a stateful splitter keeps its state, valid values are 'session' for sessionStorage and 'local' for localStorage.
    * @defaultValue session
@@ -192,7 +183,6 @@ export interface SplitterProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Splitter slots.
  */
@@ -202,7 +192,6 @@ export interface SplitterSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in Splitter component.
  */
@@ -223,9 +212,7 @@ export interface SplitterEmitsOptions {
    */
   resizeend: (event: SplitterResizeEndEvent) => void
 }
-
-export declare type SplitterEmits = EmitFn<SplitterEmitsOptions>
-
+export type SplitterEmits = EmitFn<SplitterEmitsOptions>
 export interface SplitterMethods {
   /**
    * This method resizes all panels by either using the stored state in the case of a stateful Splitter, the size property of each SplitterPanel, or by resetting them to their default values.

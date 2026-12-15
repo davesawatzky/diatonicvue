@@ -1158,7 +1158,7 @@ below; counts are re-measured, never quoted from memory.
         previewButtonProps between imageClass and indicatorIcon (runtime
         imageClass → previewButtonProps → indicatorIcon).
       - **Image `src` KEPT** despite no runtime defineProps entry: the
-        template binds `v-bind="{ ...$attrs, ... }"` on the <img>, so
+        template binds `v-bind="{ ...$attrs, ... }"` on the `<img>`, so
         src/alt/... are attrs fallthrough; the published `src?: string |
         undefined` documents a real runtime path — removal would narrow
         the surface (additions only add truth, never narrow).
@@ -1211,6 +1211,74 @@ below; counts are re-measured, never quoted from memory.
         prop ADDED + 1 emit ADDED; zero description paths — all headers
         already aligned) + cumulative 369 · repo-wide lint 0E/696W (677
         + 19 carry-overs; no-tabs stays 35).
+- [x] Batch 1.17 — panel/container family (panel, fieldset, splitter,
+      splitterpanel, scrollpanel): types into source → regenerate → gates
+      → apidoc parity → flag list. Scope: 5 shadows → 5 sibling types
+      modules (288/240/235/126/154 lines); SFC macro conversion skipped
+      (1.2–1.16 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formF.mjs`) with
+        asserted-unique fixes + the 1.15 TAIL_EXPORTS inventory assertion
+        (all five post-wrapper named-export inventories EMPTY). **4 `|
+        null` truth-fixes**: Fieldset x1 (toggleButtonProps — published
+        `AnchorHTMLAttributes | undefined`, runtime `{type: null, default:
+        null}` TRUE null default), Splitter x1 (stateKey — published
+        `string | undefined`, runtime `{type: String, default: null}`),
+        SplitterPanel x2 (size + minSize — published `number | undefined`,
+        runtime `{type: Number, default: null}`). Panel x0, ScrollPanel
+        x0. No skips (no `any`-published null-default props in the batch).
+        No spread-inherited fixes (all five spread baseComponentProps
+        only — all four published; Fieldset's `...toggleButtonProps` hit
+        is a template v-bind object spread, `...base` is `base.ptm(...)`).
+      - **Zero prop/emit additions**. Emit parity: Panel 2=2, Fieldset
+        2=2, Splitter 3=3; SplitterPanel/ScrollPanel have no defineEmits
+        and empty published EmitsOptions (0=0).
+      - **Audit parser blind spots** (verified by hand): Panel
+        header/toggleable/collapsed + Fieldset legend/toggleable/collapsed
+        are type shorthands (`String`/`Boolean` — default undefined, NOT
+        null defaults); published types faithful. Panel's
+        toggleButtonProps is a factory-object default (NOT null) —
+        published type stays, no fix.
+      - **Generator-contract normalizations** (NOT asserted fixes — the
+        lift carries the header side; the generator produces the wrapper
+        side): ScrollPanel wrapper description typo — the hand-written
+        wrapper ends "...native browser scrollbar.." (DOUBLE period) vs
+        the header "...scrollbar." (single, official-docs-aligned); the
+        regenerated wrapper aligns to the header → 1 apidoc description
+        path (.scrollpanel.components.default.description); module
+        description unchanged. SplitterPanel wrapper Live Demo URL — the
+        hand-written wrapper points at `https://www.primevue.org/
+        splitterpanel/` but the header points at `.../splitter/`
+        (SplitterPanel is a helper component for Splitter with no
+        standalone docs page — same pattern as Column/ColumnGroup →
+        datatable/ 1.15 and RadioButtonGroup → radiobutton/ 1.12; header
+        source of truth, kept faithful) → regenerated wrapper URL becomes
+        the header URL verbatim + trailing slash (www kept — header is
+        www); not apidoc-indexed — zero apidoc impact.
+      - **Descriptions**: all five header == wrapper (the ScrollPanel
+        difference is the wrapper-side typo above) — zero header fixes.
+      - **Carry-over fix (process gap)**: the 1.16 record text contained
+        a bare `<img>` HTML tag that `markdown/require-alt-text` flagged
+        as an image without alt. Repo-wide lint runs BEFORE the batch
+        record is appended, so it was not caught at 1.16 and only
+        surfaced in the 1.17 lint run. Fixed by wrapping `<img>` in
+        backticks (inline code) — doc-only, zero apidoc impact. Process
+        note adopted: run repo-wide lint AFTER appending the record (and
+        avoid bare HTML tags in record text).
+      - Post-wrapper named exports: NONE in any of the five (asserted).
+        No tab characters (no-tabs stays 35).
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; Panel toggleButtonProps
+        factory default (published type unchanged).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 15W
+        = 13 new carry-overs — Panel.ts 8, Fieldset.ts 5 verbatim JSDoc —
+        + 2 pre-existing scrollpanel/ScrollPanel.vue no-fallthrough
+        warnings, file untouched; .d.ts files clean) · unit suite 3F/435P
+        of 438 (baseline; same 3 orderlist/picklist) · library build EXIT
+        0 (5 dist index.d.ts byte-identical to src) · showcase build EXIT
+        0 · apidoc parity (semantic): **393 paths, intended-only** = 5
+        new (4 nulls + 1 ScrollPanel description path) + cumulative 388 ·
+        repo-wide lint 0E/709W (696 + 13 carry-overs; after the `<img>`
+        carry-over fix; no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1308,6 +1376,9 @@ below; counts are re-measured, never quoted from memory.
 | Image | new props added to published types: `class?: any`, `style?: any`, `previewButtonProps?: any` (all `@defaultValue null`) | **prop addition** (1.6–1.15 precedent) — runtime `{type: null, default: null}` true null defaults with real usage (class → root containerClass; style → root :style; previewButtonProps → v-bind on the preview button); upstream npm 4.5.5 ALSO omits them (upstream gap, not fork drift); type `any` mirrors the published imageStyle/imageClass siblings; JSDoc grounded in repo precedent (style-d.ts root-element phrasing + Toast/Galleria buttonProps pattern); inserted at runtime-adjacent positions | apidoc-verified (3 ADDED paths); pending checkpoint |
 | OrganizationChart | new emit `'node-collapse'` added to published EmitsOptions; the dead `'node-collapsed'` entry KEPT | **seventh emit addition** — runtime defineEmits declares node-collapse with a real emit site; the published 'node-collapsed' is dead (no emit site; not a DOM event — cannot fire via attrs fallthrough, unlike the SelectButton focus/blur 1.12 precedent); kept per the never-narrow rule — removal is a follow-up pending approval | apidoc-verified (1 ADDED path); pending checkpoint |
 | OrganizationChart | wrapper Live Demo URL normalized to the header URL verbatim + trailing slash (www dropped: `https://primevue.org/organizationchart/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the header's non-www URL is an upstream inconsistency (faithful lift, not corrected); ImageCompare's header (www, no slash) leaves its wrapper unchanged | not apidoc-indexed; recorded |
+| Fieldset, Splitter, SplitterPanel | 4 props gain `\| null` (Fieldset toggleButtonProps — `AnchorHTMLAttributes`; Splitter stateKey — `string`; SplitterPanel size + minSize — `number`) | runtime default null (established precedent, plan-approved truth-fix category); no `any`-published null-default props to skip in this batch | apidoc-verified (4 diff paths); pending checkpoint |
+| ScrollPanel | wrapper description typo fixed: "...native browser scrollbar.." (double period) → "...scrollbar." (single, header-aligned) | **doc-only** — generator contract (wrapper aligns to header); the header text is official-docs-aligned; module description unchanged | apidoc-verified (1 description path); pending checkpoint |
+| SplitterPanel | wrapper Live Demo URL normalized from `https://www.primevue.org/splitterpanel/` to the header URL `https://www.primevue.org/splitter/` | **doc-only** — generator contract (wrapper URL = header URL verbatim + trailing slash); SplitterPanel is a helper component for Splitter with no standalone docs page (Column/ColumnGroup → datatable/ 1.15, RadioButtonGroup → radiobutton/ 1.12 pattern); header source of truth, kept faithful | not apidoc-indexed; recorded |
 
 ## Follow-ups recorded (not this plan)
 

@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { AnchorHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type FieldsetPassThroughOptionType = FieldsetPassThroughAttributes | ((options: FieldsetPassThroughMethodOptions) => FieldsetPassThroughAttributes | string) | string | null | undefined
-
-export declare type FieldsetPassThroughTransitionType = TransitionProps | ((options: FieldsetPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type FieldsetPassThroughOptionType = FieldsetPassThroughAttributes | ((options: FieldsetPassThroughMethodOptions) => FieldsetPassThroughAttributes | string) | string | null | undefined
+export type FieldsetPassThroughTransitionType = TransitionProps | ((options: FieldsetPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +43,6 @@ export interface FieldsetPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom toggle event.
  * @see {@link FieldsetEmitsOptions.toggle}
@@ -60,7 +57,6 @@ export interface FieldsetToggleEvent {
    */
   value: boolean
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FieldsetProps.pt}
@@ -108,14 +104,12 @@ export interface FieldsetPassThroughOptions {
    */
   transition?: FieldsetPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FieldsetPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Fieldset component.
  */
@@ -126,7 +120,6 @@ export interface FieldsetState {
    */
   d_collapsed: boolean
 }
-
 /**
  * Defines valid properties in Fieldset component.
  */
@@ -148,7 +141,7 @@ export interface FieldsetProps {
   /**
    * Used to pass the custom value to read for the AnchorHTMLAttributes inside the component.
    */
-  toggleButtonProps?: AnchorHTMLAttributes | undefined
+  toggleButtonProps?: AnchorHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -169,7 +162,6 @@ export interface FieldsetProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Fieldset slots.
  */
@@ -219,7 +211,6 @@ export interface FieldsetSlots {
     class: string
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Fildset component.
  */
@@ -235,8 +226,7 @@ export interface FieldsetEmitsOptions {
    */
   'toggle': (event: FieldsetToggleEvent) => void
 }
-
-export declare type FieldsetEmits = EmitFn<FieldsetEmitsOptions>
+export type FieldsetEmits = EmitFn<FieldsetEmitsOptions>
 
 /**
  * **PrimeVue - Fieldset**

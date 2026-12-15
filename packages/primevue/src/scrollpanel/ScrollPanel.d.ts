@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ScrollPanelPassThroughOptionType = ScrollPanelPassThroughAttributes | ((options: ScrollPanelPassThroughMethodOptions) => ScrollPanelPassThroughAttributes | string) | string | null | undefined
-
+export type ScrollPanelPassThroughOptionType = ScrollPanelPassThroughAttributes | ((options: ScrollPanelPassThroughMethodOptions) => ScrollPanelPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface ScrollPanelPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ScrollPanelProps.pt}
@@ -75,14 +73,12 @@ export interface ScrollPanelPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ScrollPanelPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Panel component.
  */
@@ -107,7 +103,6 @@ export interface ScrollPanelState {
    */
   lastScrollLeft: number
 }
-
 /**
  * Defines valid properties in ScrollPanel component.
  */
@@ -137,7 +132,6 @@ export interface ScrollPanelProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Accordion slots.
  */
@@ -147,15 +141,14 @@ export interface ScrollPanelSlots {
    */
   default: () => VNode[]
 }
-
-export interface ScrollPanelEmitsOptions {}
-
-export declare type ScrollPanelEmits = EmitFn<ScrollPanelEmitsOptions>
+export interface ScrollPanelEmitsOptions {
+}
+export type ScrollPanelEmits = EmitFn<ScrollPanelEmitsOptions>
 
 /**
  * **PrimeVue - ScrollPanel**
  *
- * _ScrollPanel is a cross browser, lightweight and themable alternative to native browser scrollbar.._
+ * _ScrollPanel is a cross browser, lightweight and themable alternative to native browser scrollbar._
  *
  * [Live Demo](https://www.primevue.org/scrollpanel/)
  * --- ---

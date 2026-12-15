@@ -13,10 +13,8 @@ import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type PanelPassThroughOptionType = PanelPassThroughAttributes | ((options: PanelPassThroughMethodOptions) => PanelPassThroughAttributes | string) | string | null | undefined
-
-export declare type PanelPassThroughTransitionType = TransitionProps | ((options: PanelPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type PanelPassThroughOptionType = PanelPassThroughAttributes | ((options: PanelPassThroughMethodOptions) => PanelPassThroughAttributes | string) | string | null | undefined
+export type PanelPassThroughTransitionType = TransitionProps | ((options: PanelPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +44,6 @@ export interface PanelPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -60,7 +57,6 @@ export interface PanelSharedPassThroughMethodOptions {
    */
   state: PanelState
 }
-
 /**
  * Custom toggle event.
  * @see {@link PanelEmitsOptions.toggle}
@@ -75,7 +71,6 @@ export interface PanelToggleEvent {
    */
   value: boolean
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link PanelProps.pt}
@@ -128,14 +123,12 @@ export interface PanelPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface PanelPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Panel component.
  */
@@ -146,7 +139,6 @@ export interface PanelState {
    */
   d_collapsed: boolean
 }
-
 /**
  * Defines valid properties in Panel component.
  */
@@ -190,7 +182,6 @@ export interface PanelProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Panel slots.
  */
@@ -267,7 +258,6 @@ export interface PanelSlots {
    */
   footer: () => VNode[]
 }
-
 /**
  * Defines valid emits in Panel component.
  */
@@ -283,8 +273,7 @@ export interface PanelEmitsOptions {
    */
   'toggle': (event: PanelToggleEvent) => void
 }
-
-export declare type PanelEmits = EmitFn<PanelEmitsOptions>
+export type PanelEmits = EmitFn<PanelEmitsOptions>
 
 /**
  * **PrimeVue - Panel**
