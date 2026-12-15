@@ -1575,6 +1575,88 @@ below; counts are re-measured, never quoted from memory.
         wrapper description; 0 unintended, 0 lost) · repo-wide lint
         0E/766W (737 + 29 carry-overs; after the record append; no-tabs
         stays 35).
+- [x] Batch 1.22 — large inputs (autocomplete + fileupload): types into
+      source → regenerate → gates → apidoc parity → flag list. Scope: 2
+      shadows → 2 sibling types modules (AutoComplete.ts 883-line +
+      FileUpload.ts 653-line component modules; retires the 905-line +
+      675-line hand-written d.ts). SFC macro conversion skipped (1.2–1.21
+      precedent). Findings:
+      - **Derivation**: lifted near-verbatim (cp + targeted edits):
+        `export declare type` → `export type` (AutoComplete ×3, FileUpload
+        ×2); dropped `DefineComponent` from the `@primevue/core` import in
+        both (the generator's ensureDefineComponentImport re-adds it —
+        DatePicker 1.21 precedent); wrapper blocks stripped (the generator
+        re-derives them from the headers). FileUpload's wrapper keeps its
+        4-arg `DefineComponent<Props, Slots, Emits, Methods>` shape — the
+        generator auto-detects the exported FileUploadMethods and appends
+        it (hasMethods logic).
+      - **34 truth-fixes**: AutoComplete 25 — 23 explicit runtime
+        `default: null` (suggestions, placeholder, dataKey, inputId,
+        inputStyle, inputClass, panelStyle, panelClass, overlayStyle,
+        overlayClass, dropdownIcon, dropdownClass, loader, loadingIcon,
+        removeTokenIcon, chipIcon, virtualScrollerOptions, searchMessage,
+        selectionMessage, emptySelectionMessage, emptySearchMessage,
+        ariaLabel, ariaLabelledby) + size/fluid (spread-inherited
+        baseInputProps `default: null`) gain `| null` (Badge/DataTable/
+        DatePicker precedent, plan-approved truth-fix category). variant
+        already carries `| null` (correctly not re-flagged). FileUpload 9
+        — name, url, accept, maxFileSize, fileLimit, chooseLabel,
+        uploadLabel, cancelLabel (explicit) + chooseButtonProps (valid
+        `{ type: null, default: null }` — a REAL null default, unlike the
+        `value: null` typo quirk). Correctly NOT re-flagged: AutoComplete
+        optionLabel/optionDisabled/optionGroupLabel/optionGroupChildren
+        (`type: null` props, no default); scrollHeight '14rem'/appendTo
+        'body'/tabindex 0/searchLocale undefined; FileUpload style/class
+        (`type: null` quirk, no default, published `any` — `any | null`
+        collapses anyway); chooseIcon/uploadIcon/cancelIcon (default
+        undefined); uploadButtonProps/cancelButtonProps (factory
+        `{ severity: 'secondary' }` defaults, not null).
+      - **Props parity, no additions**: AutoComplete 58 = 58 (45 explicit
+        + 13 spread base props), FileUpload 32 = 32 (28 explicit + 4
+        baseComponentProps) — name-sets verified. AutoComplete tabindex
+        published `number | string | undefined` looser than runtime Number
+        — kept as published (never widen).
+      - **Emits**: AutoComplete 16 = 16 (set-verified). FileUpload 10 = 10
+        with a naming-form mismatch: runtime defineEmits has
+        `remove-uploaded-file` (kebab), published EmitsOptions declares
+        `removeUploadedFile` (camel, the upstream-documented form indexed
+        in the baseline). Kept as published — Vue's camelize emit matching
+        makes both listener forms work; adding a duplicate kebab key would
+        change the apidoc surface without adding user-facing truth.
+        Recorded (first kebab/camel case; no todo precedent).
+      - **Slots**: AutoComplete 15 published / 14 live — `content` is dead
+        drift (no runtime occurrence; legacy slot with items/class scope);
+        KEPT + flagged (Message 'sticky' 1.19 no-narrow precedent). The
+        dynamic `$slots.chipicon ? 'chipicon' : 'removetokenicon'`,
+        `$slots.loader ? 'loader' : 'loadingicon'` and
+        `$slots.dropdown ? 'dropdown' : 'dropdownbutton'` fallback pairs
+        keep all six names live. FileUpload 8/8 live — `fileremoveicon`
+        renders via FileContent.vue's `<component :is="templates.fileremoveicon">`
+        (`:templates="$slots"` passthrough from FileUpload.vue).
+      - **Imports**: no dead imports in either module (all PT-option
+        imports real: ChipPassThroughOptions, VirtualScrollerItemOptions,
+        VirtualScrollerPassThroughOptionType, ProgressBarPassThroughOptions
+        etc.; `Nullable` has a real use — `multipleInputValue:
+        Nullable<string>`; ButtonPassThroughOptions ×10 real).
+      - **Wrappers**: both already mirrored their headers (unlike DatePicker
+        1.21) — zero wrapper-description parity paths.
+      - **Kept as-is**: public `any`s (PT instance/attrs/parent +
+        `[key: string]: any` + `DesignToken<any>` + slot-scope `class: any`
+        etc., ConfirmDialog.ts precedent). No runtime `validator()` in
+        either .vue (clean). quote-props: both emit interfaces have keys
+        requiring quotes (AC `update:modelValue`; FU `before-upload` etc.)
+        so `consistent-as-needed` keeps ALL keys quoted — no fix needed.
+      - **37 new lint carry-overs** (AutoComplete.ts + FileUpload.ts
+        jsdoc/check-param-names — verbatim slot-scope JSDoc; established
+        class, 1.18–1.21 precedent).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 37W =
+        carry-overs; both .d.ts clean) · unit suite 3F/435P of 438
+        (baseline; same 3 orderlist/picklist) · library build EXIT 0 (both
+        dist index.d.ts byte-identical to src) · showcase build EXIT 0 ·
+        apidoc parity (semantic): **455 paths = 421 + 34 intended** (25 AC
+        + 9 FU null types; 0 unintended, 0 lost) · repo-wide lint
+        0E/803W (766 + 37 carry-overs; after the record append; no-tabs
+        stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1686,6 +1768,9 @@ below; counts are re-measured, never quoted from memory.
 | Menubar | stale duplicated JSDoc dropped from the `buttonicon` slot | **doc-only** — the hand-written d.ts carried a copy-paste of the submenuicon comment (+ misleading `@param scope` tag on a no-arg slot); typedoc already resolved the canonical comment (baseline description == canonical text); tsc emits both consecutive comments verbatim, so the drop is deliberate; zero apidoc impact | parity-verified (408 paths = 400 + 8 intended; no buttonicon path); recorded |
 | datepicker | 12 props gain `\| null` (dateFormat, placeholder, required, inputId, inputClass, inputStyle, panelClass, panelStyle, ariaLabelledby, ariaLabel, size, fluid) + wrapper description normalization (double→single space; Live Demo URL `/calendar/`→`/datepicker/` not apidoc-indexed) | runtime `default: null` on each (10 explicit + size/fluid via spread-inherited baseInputProps); published types were lying (Badge/DataTable precedent). Wrapper mirrored to its module header (Drawer/Popover 1.7 precedent) — whitespace-only, rendered markdown identical | apidoc-verified (13 diff paths = 12 null types + 1 wrapper description; 0 lost); pending checkpoint |
 | datepicker | dead `ButtonProps` import dropped from the types module | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual prop type `object`); tsc emit elides it from the regenerated .d.ts (cosmetic import-line diff); keeps the source lint-clean | zero apidoc impact; recorded |
+| autocomplete, fileupload | 34 props gain `\| null` (AC 25: suggestions, placeholder, dataKey, inputId, inputStyle, inputClass, panelStyle, panelClass, overlayStyle, overlayClass, dropdownIcon, dropdownClass, loader, loadingIcon, removeTokenIcon, chipIcon, virtualScrollerOptions, searchMessage, selectionMessage, emptySelectionMessage, emptySearchMessage, ariaLabel, ariaLabelledby, size, fluid; FU 9: name, url, accept, maxFileSize, fileLimit, chooseLabel, uploadLabel, cancelLabel, chooseButtonProps) | runtime `default: null` on each (AC: 23 explicit + size/fluid via spread-inherited baseInputProps; FU: 8 explicit + chooseButtonProps valid `{ type: null, default: null }`); published types were lying (Badge/DataTable/DatePicker precedent). FU chooseIcon/uploadIcon/cancelIcon (default undefined), style/class (`type: null` quirk + `any` collapse), uploadButtonProps/cancelButtonProps (factory defaults) correctly not re-flagged | apidoc-verified (34 diff paths = 25 AC + 9 FU null types; 0 lost); pending checkpoint |
+| autocomplete | dead published slot `content` KEPT (no runtime site) | **no-narrow rule** — published `content` slot (items/class scope, legacy shape) with no `<slot name="content">` in AutoComplete.vue (Message 'sticky' 1.19 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
+| fileupload | emit naming-form mismatch `remove-uploaded-file` (runtime kebab) vs `removeUploadedFile` (published camel) KEPT as published | **never-widen rule** — published camelCase is the upstream-documented form indexed in the baseline; Vue's camelize emit matching makes both listener forms work; adding a duplicate kebab key would change the apidoc surface without adding user-facing truth; first kebab/camel case in the campaign | no apidoc change (10 = 10 emit parity); recorded decision |
 
 ## Follow-ups recorded (not this plan)
 

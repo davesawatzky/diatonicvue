@@ -16,8 +16,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { ProgressBarPassThroughOptions } from 'primevue/progressbar'
 import type { VNode } from 'vue'
 
-export declare type FileUploadPassThroughOptionType = FileUploadPassThroughAttributes | ((options: FileUploadPassThroughMethodOptions) => FileUploadPassThroughAttributes | string) | string | null | undefined
-
+export type FileUploadPassThroughOptionType = FileUploadPassThroughAttributes | ((options: FileUploadPassThroughMethodOptions) => FileUploadPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +46,6 @@ export interface FileUploadPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -61,7 +59,6 @@ export interface FileUploadPassThroughMethodOptions {
    */
   state: FileUploadState
 }
-
 /**
  * Custom select event.
  * @see {@link FileUploadEmitsOptions.select}
@@ -76,7 +73,6 @@ export interface FileUploadSelectEvent {
    */
   files: any
 }
-
 /**
  * Custom before upload event.
  * @see {@link FileUploadEmitsOptions['before-upload']}
@@ -91,7 +87,6 @@ export interface FileUploadBeforeUploadEvent {
    */
   formData: FormData
 }
-
 /**
  * Custom progress event.
  * @see {@link FileUploadEmitsOptions.progress }
@@ -106,7 +101,6 @@ export interface FileUploadProgressEvent {
    */
   progress: number
 }
-
 /**
  * Custom upload event.
  * @see {@link FileUploadEmitsOptions.upload}
@@ -121,7 +115,6 @@ export interface FileUploadUploadEvent {
    */
   files: File | File[]
 }
-
 /**
  * Custom uploader event.
  * @see {@link FileUploadEmitsOptions.uploader}
@@ -160,7 +153,6 @@ export interface FileUploadBeforeSendEvent {
    */
   formData: FormData
 }
-
 /**
  * Custom remove event.
  * @see {@link FileUploadEmitsOptions.remove}
@@ -189,7 +181,6 @@ export interface FileUploadRemoveUploadedFile {
    */
   files: File[]
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FileUploadProps.pt}
@@ -285,14 +276,12 @@ export interface FileUploadPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FileUploadPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in FileUpload component.
  */
@@ -319,7 +308,6 @@ export interface FileUploadState {
    */
   uploadedFiles: any[]
 }
-
 /**
  * Defines valid properties in FileUpload component.
  */
@@ -327,11 +315,11 @@ export interface FileUploadProps {
   /**
    * Name of the request parameter to identify the files at backend.
    */
-  name?: string | undefined
+  name?: string | undefined | null
   /**
    * Remote url to upload the files.
    */
-  url?: string | undefined
+  url?: string | undefined | null
   /**
    * Defines the UI of the component, possible values are 'advanced' and 'basic'.
    * @defaultValue advanced
@@ -345,7 +333,7 @@ export interface FileUploadProps {
   /**
    * Pattern to restrict the allowed file types such as 'image/*'.
    */
-  accept?: string | undefined
+  accept?: string | undefined | null
   /**
    * Disables the upload functionality.
    * @defaultValue false
@@ -359,7 +347,7 @@ export interface FileUploadProps {
   /**
    * Maximum file size allowed in bytes.
    */
-  maxFileSize?: number | undefined
+  maxFileSize?: number | undefined | null
   /**
    * Message of the invalid fize size.
    * @defaultValue {0}: Invalid file size, file size should be smaller than {1.}
@@ -378,7 +366,7 @@ export interface FileUploadProps {
   /**
    * Maximum number of files that can be uploaded.
    */
-  fileLimit?: number | undefined
+  fileLimit?: number | undefined | null
   /**
    * Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates.
    * @defaultValue false
@@ -392,16 +380,16 @@ export interface FileUploadProps {
   /**
    * Label of the choose button. Defaults to PrimeVue Locale configuration.
    */
-  chooseLabel?: string | undefined
+  chooseLabel?: string | undefined | null
   /**
    * Label of the upload button. Defaults to PrimeVue Locale configuration.
    */
-  uploadLabel?: string | undefined
+  uploadLabel?: string | undefined | null
   /**
    * Label of the cancel button. Defaults to PrimeVue Locale configuration.
    * @defaultValue Cancel
    */
-  cancelLabel?: string | undefined
+  cancelLabel?: string | undefined | null
   /**
    * Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to PrimeVue Locale configuration.
    */
@@ -441,7 +429,7 @@ export interface FileUploadProps {
    * @type {ButtonProps}
    * @defaultValue null
    */
-  chooseButtonProps?: object | undefined
+  chooseButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the upload button inside the component.
    * @type {ButtonProps}
@@ -474,7 +462,6 @@ export interface FileUploadProps {
    */
   unstyled?: boolean
 }
-
 /**
  * File object with the object URL that FileUpload generates for image files.
  */
@@ -484,7 +471,6 @@ export interface FileUploadFile extends File {
    */
   objectURL?: string
 }
-
 /**
  * Defines valid slots in FileUpload slots.
  */
@@ -588,7 +574,6 @@ export interface FileUploadSlots {
     files: FileUploadFile[]
   }) => VNode[]
 }
-
 export interface FileUploadEmitsOptions {
   /**
    * Callback to invoke when files are selected.
@@ -640,9 +625,7 @@ export interface FileUploadEmitsOptions {
    */
   'removeUploadedFile': (event: FileUploadRemoveUploadedFile) => void
 }
-
-export declare type FileUploadEmits = EmitFn<FileUploadEmitsOptions>
-
+export type FileUploadEmits = EmitFn<FileUploadEmitsOptions>
 export interface FileUploadMethods {
   /**
    * Upload file.

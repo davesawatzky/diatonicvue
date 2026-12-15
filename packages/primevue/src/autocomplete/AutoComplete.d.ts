@@ -15,10 +15,8 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VirtualScrollerItemOptions, VirtualScrollerPassThroughOptionType, VirtualScrollerProps } from 'primevue/virtualscroller'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type AutoCompletePassThroughOptionType = AutoCompletePassThroughAttributes | ((options: AutoCompletePassThroughMethodOptions) => AutoCompletePassThroughAttributes | string) | string | null | undefined
-
-export declare type AutoCompletePassThroughTransitionType = TransitionProps | ((options: AutoCompletePassThroughMethodOptions) => TransitionProps) | undefined
-
+export type AutoCompletePassThroughOptionType = AutoCompletePassThroughAttributes | ((options: AutoCompletePassThroughMethodOptions) => AutoCompletePassThroughAttributes | string) | string | null | undefined
+export type AutoCompletePassThroughTransitionType = TransitionProps | ((options: AutoCompletePassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -52,7 +50,6 @@ export interface AutoCompletePassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -66,7 +63,6 @@ export interface AutoCompleteSharedPassThroughMethodOptions {
    */
   state: AutoCompleteState
 }
-
 /**
  * Custom change event.
  * @see {@link AutoCompleteEmitsOptions.change}
@@ -81,7 +77,6 @@ export interface AutoCompleteChangeEvent {
    */
   value: any
 }
-
 /**
  * Custom item select event.
  * @see {@link AutoCompleteEmitsOptions['item-select']}
@@ -96,14 +91,13 @@ export interface AutoCompleteOptionSelectEvent {
    */
   value: any
 }
-
 /**
  * Custom item unselect event.
  * @see {@link AutoCompleteEmitsOptions['item-unselect']}
  * @extends AutoCompleteOptionSelectEvent
  */
-export interface AutoCompleteOptionUnselectEvent extends AutoCompleteOptionSelectEvent {}
-
+export interface AutoCompleteOptionUnselectEvent extends AutoCompleteOptionSelectEvent {
+}
 /**
  * Custom dropdown click event.
  * @see {@link AutoCompleteEmitsOptions['dropdown-click']}
@@ -118,7 +112,6 @@ export interface AutoCompleteDropdownClickEvent {
    */
   query: string
 }
-
 /**
  * Custom complete event.
  * @see {@link AutoCompleteEmitsOptions.complete}
@@ -133,7 +126,6 @@ export interface AutoCompleteCompleteEvent {
    */
   query: string
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link AutoCompleteProps.pt}
@@ -236,14 +228,12 @@ export interface AutoCompletePassThroughOptions {
    */
   transition?: AutoCompletePassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface AutoCompletePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in AutoComplete component.
  */
@@ -283,7 +273,6 @@ export interface AutoCompleteState {
    */
   multipleInputValue: Nullable<string>
 }
-
 /**
  * Defines current options in AutoComplete component.
  */
@@ -312,7 +301,6 @@ export interface AutoCompleteContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in AutoComplete component.
  */
@@ -332,7 +320,7 @@ export interface AutoCompleteProps {
   /**
    * An array of suggestions to display.
    */
-  suggestions?: any[]
+  suggestions?: any[] | null
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -382,7 +370,7 @@ export interface AutoCompleteProps {
   /**
    * Default text to display when no option is selected.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * Whether the autocomplete is in loading state.
    * @defaultValue false
@@ -391,7 +379,7 @@ export interface AutoCompleteProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -410,7 +398,7 @@ export interface AutoCompleteProps {
   /**
    * A property to uniquely identify an option.
    */
-  dataKey?: string | undefined
+  dataKey?: string | undefined | null
   /**
    * Minimum number of characters to initiate a search.
    * @defaultValue 1
@@ -440,61 +428,61 @@ export interface AutoCompleteProps {
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
    */
-  panelStyle?: object | undefined
+  panelStyle?: object | undefined | null
   /**
    * Style class of the overlay.
    */
-  panelClass?: string | object | undefined
+  panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay overlay.
    */
-  overlayStyle?: object | undefined
+  overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay overlay.
    */
-  overlayClass?: string | object | undefined
+  overlayClass?: string | object | undefined | null
   /**
    * Icon to display in the dropdown.
    */
-  dropdownIcon?: string | undefined
+  dropdownIcon?: string | undefined | null
   /**
    * Style class of the dropdown button.
    */
-  dropdownClass?: string | object | undefined
+  dropdownClass?: string | object | undefined | null
   /**
    * Icon to display in loading state.
    * @deprecated since v4.0. Use 'loader' slot.
    */
-  loadingIcon?: string | undefined
+  loadingIcon?: string | undefined | null
   /**
    * Icon to display in loading state.
    */
-  loader?: string | undefined
+  loader?: string | undefined | null
   /**
    * Icon to display in chip remove action.
    */
-  removeTokenIcon?: string | undefined
+  removeTokenIcon?: string | undefined | null
   /**
    * Icon to display in chip remove action.
    */
-  chipIcon?: string | undefined
+  chipIcon?: string | undefined | null
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * @type {VirtualScrollerProps}
    */
-  virtualScrollerOptions?: VirtualScrollerProps
+  virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Whether to focus on the first visible or selected element when the overlay is shown.
    * @defaultValue false
@@ -518,22 +506,22 @@ export interface AutoCompleteProps {
    * Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} results are available'
    */
-  searchMessage?: string | undefined
+  searchMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} items selected'
    */
-  selectionMessage?: string | undefined
+  selectionMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No selected item
    */
-  emptySelectionMessage?: string | undefined
+  emptySelectionMessage?: string | undefined | null
   /**
    * Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No results found
    */
-  emptySearchMessage?: string | undefined
+  emptySearchMessage?: string | undefined | null
   /**
    * When enabled, empty search message will be visible.
    * @defaultValue true
@@ -547,15 +535,15 @@ export interface AutoCompleteProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -580,7 +568,6 @@ export interface AutoCompleteProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in AutoComplete component.
  * @todo Next release we should complete types for all slots
@@ -796,7 +783,6 @@ export interface AutoCompleteSlots {
     clearCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in AutoComplete component.
  */
@@ -879,8 +865,7 @@ export interface AutoCompleteEmitsOptions {
    */
   'hide': () => void
 }
-
-export declare type AutoCompleteEmits = EmitFn<AutoCompleteEmitsOptions>
+export type AutoCompleteEmits = EmitFn<AutoCompleteEmitsOptions>
 
 /**
  * **PrimeVue - AutoComplete**
