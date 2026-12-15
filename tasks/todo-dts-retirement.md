@@ -2518,9 +2518,11 @@ below; counts are re-measured, never quoted from memory.
   the current typedoc-0.28.20 pipeline — pre-existing gap, predates this
   campaign). They have been dirty since the Phase-0 baseline run and are
   deliberately NOT committed per batch (parity gates compare regenerated
-  outputs, not the committed file). Decide at Phase 3: one
-  "docs: regenerate apidoc artifacts" commit superseding the legacy, or
-  leave the legacy. Do not `git add -A` over them.
+  outputs, not the committed file). **Phase 3 decision (2026-12-15):
+  leave the legacy** — the regenerated artifacts stay uncommitted/dirty
+  (user-confirmed); the mcp components.json styles-null blocker below gates
+  any future "docs: regenerate apidoc artifacts" commit. Do not
+  `git add -A` over them.
 - **mcp/data/components.json `styles` data-loss — ROOT CAUSE CONFIRMED,
   follow-up (Phase 3)**: the working-tree regeneration nulls the per-component
   `styles` arrays (`[{class, description}]` → `null`) for **all 93 components**
