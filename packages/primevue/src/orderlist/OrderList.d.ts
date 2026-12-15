@@ -1,6 +1,6 @@
 /**
  *
- * OrderList is used to managed the order of a collection.
+ * OrderList is used to sort a collection.
  *
  * [Live Demo](https://primevue.org/orderlist)
  *
@@ -9,15 +9,13 @@
  */
 import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
-import type { ButtonPassThroughOptions, ButtonProps } from 'primevue/button'
+import type { ButtonPassThroughOptions } from 'primevue/button'
 import type { ListboxPassThroughOptions } from 'primevue/listbox'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type OrderListPassThroughOptionType = OrderListPassThroughAttributes | ((options: OrderListPassThroughMethodOptions) => OrderListPassThroughAttributes | string) | string | null | undefined
-
-export declare type OrderListPassThroughTransitionType = TransitionProps | ((options: OrderListPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type OrderListPassThroughOptionType = OrderListPassThroughAttributes | ((options: OrderListPassThroughMethodOptions) => OrderListPassThroughAttributes | string) | string | null | undefined
+export type OrderListPassThroughTransitionType = TransitionProps | ((options: OrderListPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +45,6 @@ export interface OrderListPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -61,7 +58,6 @@ export interface OrderListSharedPassThroughMethodOptions {
    */
   state: OrderListState
 }
-
 /**
  * Custom reorder event
  * @see {@link OrderListEmitsOptions.reorder}
@@ -80,7 +76,6 @@ export interface OrderListReorderEvent {
    */
   direction: string
 }
-
 /**
  * Custom selection change event
  * @see {@link OrderListEmitsOptions['selection-change']}
@@ -95,7 +90,6 @@ export interface OrderListSelectionChangeEvent {
    */
   value: any[]
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link OrderListProps.pt}
@@ -144,14 +138,12 @@ export interface OrderListPassThroughOptions {
    */
   transition?: OrderListPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface OrderListPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in OrderList component.
  */
@@ -165,7 +157,6 @@ export interface OrderListState {
    */
   d_selection: any[]
 }
-
 /**
  * Defines valid properties in OrderList component.
  */
@@ -173,15 +164,15 @@ export interface OrderListProps {
   /**
    * Value of the component.
    */
-  modelValue?: any[]
+  modelValue?: any[] | null
   /**
    * Name of the field that uniquely identifies the a record in the data.
    */
-  dataKey?: string | undefined
+  dataKey?: string | undefined | null
   /**
    * Selected items in the list.
    */
-  selection?: any[]
+  selection?: any[] | null
   /**
    * Defines whether metaKey is required or not for the selection.
    * When true metaKey needs to be pressed to select or unselect an item and
@@ -223,6 +214,11 @@ export interface OrderListProps {
    */
   tabindex?: number | string | undefined
   /**
+   * When specified, disables the component.
+   * @defaultValue false
+   */
+  disabled?: boolean | undefined
+  /**
    * Height of the viewport, a scrollbar is defined if height of list exceeds this value.
    * @defaultValue 14rem
    */
@@ -236,27 +232,27 @@ export interface OrderListProps {
   /**
    * Used to pass all properties of the ButtonProps to the move up button inside the component.
    */
-  moveUpButtonProps?: object | undefined
+  moveUpButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move top button inside the component.
    */
-  moveTopButtonProps?: object | undefined
+  moveTopButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move down button inside the component.
    */
-  moveDownButtonProps?: object | undefined
+  moveDownButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move bottom button inside the component.
    */
-  moveBottomButtonProps?: object | undefined
+  moveBottomButtonProps?: object | undefined | null
   /**
    * Defines a string value that labels an interactive list element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying list element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -277,7 +273,6 @@ export interface OrderListProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in OrderList component.
  */
@@ -348,7 +343,6 @@ export interface OrderListSlots {
    */
   movebottomicon: () => VNode[]
 }
-
 /**
  * Defines valid slots in OrderList component.
  */
@@ -373,16 +367,25 @@ export interface OrderListEmitsOptions {
    * @param {OrderListSelectionChangeEvent} event - Custom selection change event.
    */
   'selection-change': (event: OrderListSelectionChangeEvent) => void
+  /**
+   * Callback to invoke when the component receives focus.
+   * @param {Event} event - Browser event.
+   */
+  'focus': (event: Event) => void
+  /**
+   * Callback to invoke when the component loses focus.
+   * @param {Event} event - Browser event.
+   */
+  'blur': (event: Event) => void
 }
-
-export declare type OrderListEmits = EmitFn<OrderListEmitsOptions>
+export type OrderListEmits = EmitFn<OrderListEmitsOptions>
 
 /**
  * **PrimeVue - OrderList**
  *
  * _OrderList is used to sort a collection._
  *
- * [Live Demo](https://www.primevue.org/orderlist/)
+ * [Live Demo](https://primevue.org/orderlist/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

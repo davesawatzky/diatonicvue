@@ -923,6 +923,98 @@ below; counts are re-measured, never quoted from memory.
         1 prop ADDED + 2 emit ADDED, zero description paths) +
         cumulative 234 · repo-wide lint 0E/556W (484 + 73 carry-overs
         − 1 no-tabs removed).
+- [x] Batch 1.14 — dropdown cluster B + colorpicker (listbox, picklist,
+      orderlist, colorpicker): types into source → regenerate → gates →
+      apidoc parity → flag list. Scope: 4 shadows → 4 sibling types
+      modules (626/619/394/264 lines); SFC macro conversion skipped
+      (1.2–1.13 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formC.mjs`) with
+        asserted-unique fixes. **30 `| null` truth-fixes**: Listbox x10
+        (incl. `fluid` — an explicit own prop; Listbox does NOT spread
+        baseInputProps and has no size prop), PickList x9 (dataKey + 8
+        buttonProps), OrderList x9 (modelValue + selection — published
+        `any[]` gains null — + dataKey + 4 buttonProps +
+        ariaLabelledby/ariaLabel), ColorPicker x2 (tabindex — published
+        `string | undefined`, upstream quirk same as TreeSelect 1.13,
+        kept faithful; inputId). `default: null` census 10/10/10/2
+        matches the audit lists exactly. SKIPPED (`any | null` no-op):
+        PickList listStyle (`any | undefined`), OrderList listStyle
+        (`any`), ColorPicker panelClass/overlayClass (shorthand `null` →
+        type null, default undefined — NOT null defaults; published
+        `any`). PickList/OrderList tabindex runtime default is `0`
+        (Number) — no fixes. No spread-inherited fixes anywhere in the
+        batch (Listbox/ColorPicker spread baseEditableHolderProps only —
+        all undefined defaults; PickList/OrderList spread
+        baseComponentProps only).
+      - **Prop additions** (1.6/1.11/1.12/1.13 precedents), 2: PickList
+        + OrderList `disabled` (runtime `{type: Boolean, default:
+        false}`; neither publishes it because neither spreads
+        baseEditableHolderProps — Listbox gets it via spread and
+        publishes `disabled?: boolean | undefined`). Type + JSDoc mirror
+        the Listbox sibling verbatim ("When specified, disables the
+        component." + `@defaultValue false`). Inserted after tabindex in
+        BOTH (runtime adjacency tabindex → disabled; in PickList that is
+        also the published position — tabindex is the last real prop
+        before dt/pt/ptOptions/unstyled; OrderList's published order
+        already diverges from runtime — tabindex → scrollHeight — the
+        insertion preserves the runtime adjacency).
+      - **Emit additions** (SIXTH; 1.8/1.9/1.11/1.12/1.13 precedents),
+        4: PickList runtime defineEmits declares 10, published had 8 —
+        focus + blur with the runtime two-arg signature
+        `(event: Event, listType: string) => void` (emit sites pass
+        listType 'sourceList'/'targetList' from the template; runtime
+        declares `string` — faithful, no narrowing), appended after
+        'move-all-to-source' per runtime array order. OrderList runtime
+        declares 6, published had 4 — focus + blur (one-arg, Checkbox
+        canonical JSDoc), appended after 'selection-change'. Emit parity
+        elsewhere: Listbox 8=8, ColorPicker 5=5.
+      - **Header description fixes** (factually-wrong copy-paste class,
+        InputChips 1.11 precedent — header is source of truth, generator
+        aligns the wrapper; canonical text verified against the official
+        docs pages AND the showcase DocComponent descriptions):
+        ColorPicker "groups a collection of contents in tabs." (Tabs
+        copy-paste error in BOTH header and wrapper) → "ColorPicker is
+        an input component to select a color." (2 description paths);
+        OrderList header "is used to managed the order of a collection."
+        (ungrammatical; diverges from wrapper + showcase + official docs)
+        → "OrderList is used to sort a collection." (official docs
+        verbatim — the wrapper ALREADY carries this text, so
+        components.default stays identical; module description path
+        only). Listbox/PickList descriptions verified component-specific
+        and correct — no fixes.
+      - **Wrapper Live Demo URL normalization** (generator contract, 1.11
+        IftaLabel correction: wrapper URL = header URL verbatim +
+        trailing slash, NO www handling): PickList/OrderList headers
+        carry upstream non-www URLs (`https://primevue.org/picklist`,
+        `.../orderlist` — an upstream inconsistency shared by ~20
+        un-migrated headers; faithful lift, NOT corrected), so the
+        regenerated wrappers drop www. Not apidoc-indexed (components.
+        default carries description only) — zero apidoc impact.
+      - **Dead import removal**: OrderList's hand-written d.ts imported
+        `ButtonProps` from 'primevue/button' but never used it as a type
+        (JSDoc text only); the generator typecheck drops unused imports
+        (published .d.ts identical either way) — the .ts drops it too to
+        keep the source lint-clean (no-unused-vars).
+      - **Audit parser blind spots** (verified by hand): Listbox
+        shorthands (options: Array, dataKey: null, filter: Boolean,
+        filterPlaceholder/filterLocale: String); PickList/OrderList
+        spreads (...baseComponentProps, ...buttonProps) + in-code object
+        spreads; ColorPicker panelClass/overlayClass shorthands.
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; OrderList modelValue/
+        selection published `any[]` (gains `| null` only — narrowing is
+        the follow-up campaign); empty-extends cosmetics
+        (PickListMove*Event, ColorPickerSlots — generator shape).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 35W
+        = 31 new carry-overs — Listbox.ts 15, PickList.ts 10, OrderList.
+        ts 6 verbatim JSDoc — + 4 pre-existing SFC warnings: Listbox.vue
+        1 no-template-shadow, PickList.vue 3 eqeqeq; .d.ts files clean)
+        · unit suite 3F/435P of 438 (baseline; same 3 orderlist/
+        picklist) · library build EXIT 0 (4 dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **348 paths, intended-only** = 39 new (30 nulls + 2
+        prop ADDED + 4 emit ADDED + 3 description paths) + cumulative
+        309 · repo-wide lint 0E/587W (556 + 31 carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1003,6 +1095,14 @@ below; counts are re-measured, never quoted from memory.
 | TreeSelect | new prop added to published types: `panelProps?: HTMLAttributes \| undefined \| null` | **prop addition** (1.6/1.11/1.12 precedent) — runtime `{type: null, default: null}` bound to the panel div; mirrors the Password sibling pattern + true `@defaultValue null` metadata; requires HTMLAttributes import | apidoc-verified (1 ADDED path); pending checkpoint |
 | TreeSelect | new emits `'focus'`/`'blur'` (`(event: Event) => void`) added to published EmitsOptions | **fifth emit addition** — runtime defineEmits declares 15, published had 13; real emit sites; Checkbox canonical JSDoc | apidoc-verified (2 ADDED paths); pending checkpoint |
 | TreeSelect | upstream tab character removed from inputId JSDoc | **doc-only** — typedoc already stripped it (baseline apidoc has no tab); also removes 1 pre-existing style/no-tabs warning | zero apidoc impact; recorded |
+| Listbox, PickList, OrderList, ColorPicker | 30 props gain `\| null` (Listbox x10 incl. explicit own `fluid`; PickList x9 dataKey + 8 buttonProps; OrderList x9 incl. modelValue/selection published `any[]`; ColorPicker x2 tabindex + inputId) | runtime default null (established precedent, plan-approved truth-fix category); listStyle x2 + ColorPicker panelClass/overlayClass skipped (`any \| null` no-op / shorthand not-null-default) | apidoc-verified (30 diff paths); pending checkpoint |
+| PickList, OrderList | new prop added to published types: `disabled?: boolean \| undefined` | **prop addition** (1.6/1.11/1.12/1.13 precedent) — runtime `{type: Boolean, default: false}`; not published because neither component spreads baseEditableHolderProps (Listbox gets it via spread); Listbox sibling JSDoc verbatim + `@defaultValue false`; inserted after tabindex (runtime adjacency) in both | apidoc-verified (2 ADDED paths); pending checkpoint |
+| PickList | new emits `'focus'`/`'blur'` (`(event: Event, listType: string) => void`) added to published EmitsOptions | **sixth emit addition** — runtime defineEmits declares 10, published had 8; two-arg signature faithful to the emit sites (listType 'sourceList'/'targetList' from the template; runtime declares `string` — no narrowing) | apidoc-verified (2 ADDED paths); pending checkpoint |
+| OrderList | new emits `'focus'`/`'blur'` (`(event: Event) => void`) added to published EmitsOptions | **sixth emit addition** — runtime defineEmits declares 6, published had 4; Checkbox canonical JSDoc | apidoc-verified (2 ADDED paths); pending checkpoint |
+| ColorPicker | header description fixed: "ColorPicker groups a collection of contents in tabs." → "ColorPicker is an input component to select a color." | **metadata correction** — Tabs copy-paste error in the header AND wrapper; official docs page + showcase DocComponent description agree verbatim with the fix | apidoc-verified (2 description paths); pending checkpoint |
+| OrderList | header description fixed: "OrderList is used to managed the order of a collection." → "OrderList is used to sort a collection." | **metadata correction** — header diverges from wrapper + showcase + official docs (all carry "sort a collection"); the wrapper text stays identical after the fix | apidoc-verified (1 module description path); pending checkpoint |
+| PickList, OrderList | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://primevue.org/picklist/`, `https://primevue.org/orderlist/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
+| OrderList | dead `ButtonProps` import dropped from the types module | **cosmetic** — the hand-written d.ts imported it but never used it as a type (JSDoc text only); the generator drops unused imports so the published .d.ts is identical either way; keeps the source lint-clean | zero apidoc impact; recorded |
 
 ## Follow-ups recorded (not this plan)
 

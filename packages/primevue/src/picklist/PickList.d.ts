@@ -14,10 +14,8 @@ import type { ListboxPassThroughOptions } from 'primevue/listbox'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type PickListPassThroughOptionType = PickListPassThroughAttributes | ((options: PickListPassThroughMethodOptions) => PickListPassThroughAttributes | string) | string | null | undefined
-
-export declare type PickListPassThroughTransitionType = TransitionProps | ((options: PickListPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type PickListPassThroughOptionType = PickListPassThroughAttributes | ((options: PickListPassThroughMethodOptions) => PickListPassThroughAttributes | string) | string | null | undefined
+export type PickListPassThroughTransitionType = TransitionProps | ((options: PickListPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -51,7 +49,6 @@ export interface PickListPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -65,7 +62,6 @@ export interface PickListSharedPassThroughMethodOptions {
    */
   state: PickListState
 }
-
 /**
  * Custom reorder event.
  * @see {@link PickListEmitsOptions.reorder}
@@ -88,7 +84,6 @@ export interface PickListReorderEvent {
    */
   listIndex: number
 }
-
 /**
  * Custom selection change event.
  * @see {@link PickListEmitsOptions['selection-change']}
@@ -103,7 +98,6 @@ export interface PickListSelectionChangeEvent {
    */
   value: any[]
 }
-
 /**
  * Custom move-to-target event.
  * @see {@link PickListEmitsOptions['move-to-target']}
@@ -118,28 +112,27 @@ export interface PickListMoveToTargetEvent {
    */
   items: any[]
 }
-
 /**
  * Custom move-all-to-target event.
  * @see {@link PickListEmitsOptions['move-all-to-target']}
  * @extends PickListMoveToTargetEvent
  */
-export interface PickListMoveAllToTargetEvent extends PickListMoveToTargetEvent {}
-
+export interface PickListMoveAllToTargetEvent extends PickListMoveToTargetEvent {
+}
 /**
  * Custom move-to-source event.
  * @see {@link PickListEmitsOptions['move-all-to-target']}
  * @extends PickListMoveToTargetEvent
  */
-export interface PickListMoveToSourceEvent extends PickListMoveToTargetEvent {}
-
+export interface PickListMoveToSourceEvent extends PickListMoveToTargetEvent {
+}
 /**
  * Custom move-all-to-source event.
  * @see {@link PickListEmitsOptions['move-all-to-target']}
  * @extends PickListMoveToTargetEvent
  */
-export interface PickListMoveAllToSourceEvent extends PickListMoveToTargetEvent {}
-
+export interface PickListMoveAllToSourceEvent extends PickListMoveToTargetEvent {
+}
 /**
  * Custom passthrough(pt) options.
  * @see {@link PickListProps.pt}
@@ -231,14 +224,12 @@ export interface PickListPassThroughOptions {
    */
   transition?: PickListPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface PickListPassThroughAttributes {
   [key: string]: any
 }
-
 export interface PickListFocusedState {
   /**
    * Current source list's focused state as a boolean.
@@ -251,7 +242,6 @@ export interface PickListFocusedState {
    */
   targetList: boolean
 }
-
 /**
  * Defines current inline state in PickList component.
  */
@@ -270,7 +260,6 @@ export interface PickListState {
    */
   viewChanged: boolean
 }
-
 /**
  * Defines current options in PickList component.
  */
@@ -286,7 +275,6 @@ export interface PickListContext {
    */
   focused: boolean
 }
-
 /**
  * Defines valid properties in PickList component.
  */
@@ -302,7 +290,7 @@ export interface PickListProps {
   /**
    * Name of the field that uniquely identifies the a record in the data.
    */
-  dataKey?: string | undefined
+  dataKey?: string | undefined | null
   /**
    * Defines whether metaKey is requred or not for the selection.
    * When true metaKey needs to be pressed to select or unselect an item and
@@ -363,39 +351,44 @@ export interface PickListProps {
   /**
    * Used to pass all properties of the ButtonProps to the move up button inside the component.
    */
-  moveUpButtonProps?: object | undefined
+  moveUpButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move top button inside the component.
    */
-  moveTopButtonProps?: object | undefined
+  moveTopButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move down button inside the component.
    */
-  moveDownButtonProps?: object | undefined
+  moveDownButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move bottom button inside the component.
    */
-  moveBottomButtonProps?: object | undefined
+  moveBottomButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move to target button inside the component.
    */
-  moveToTargetProps?: object | undefined
+  moveToTargetProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move all to target button inside the component.
    */
-  moveAllToTargetProps?: object | undefined
+  moveAllToTargetProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move to source button inside the component.
    */
-  moveToSourceProps?: object | undefined
+  moveToSourceProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move all to source button inside the component.
    */
-  moveAllToSourceProps?: object | undefined
+  moveAllToSourceProps?: object | undefined | null
   /**
    * Index of the list element in tabbing order.
    */
   tabindex?: number | string | undefined
+  /**
+   * When specified, disables the component.
+   * @defaultValue false
+   */
+  disabled?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -416,7 +409,6 @@ export interface PickListProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in PickList component.
  */
@@ -551,7 +543,6 @@ export interface PickListSlots {
     viewChanged: boolean
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in PickList component.
  */
@@ -596,16 +587,27 @@ export interface PickListEmitsOptions {
    * @param {PickListMoveAllToSourceEvent} event - Custom move all to source event.
    */
   'move-all-to-source': (event: PickListMoveAllToSourceEvent) => void
+  /**
+   * Callback to invoke when the component receives focus.
+   * @param {Event} event - Browser event.
+   * @param {string} listType - Type of the list.
+   */
+  'focus': (event: Event, listType: string) => void
+  /**
+   * Callback to invoke when the component loses focus.
+   * @param {Event} event - Browser event.
+   * @param {string} listType - Type of the list.
+   */
+  'blur': (event: Event, listType: string) => void
 }
-
-export declare type PickListEmits = EmitFn<PickListEmitsOptions>
+export type PickListEmits = EmitFn<PickListEmitsOptions>
 
 /**
  * **PrimeVue - PickList**
  *
  * _PickList is used to reorder items between different lists._
  *
- * [Live Demo](https://www.primevue.org/picklist/)
+ * [Live Demo](https://primevue.org/picklist/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

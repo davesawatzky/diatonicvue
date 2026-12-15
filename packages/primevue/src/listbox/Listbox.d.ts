@@ -16,8 +16,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VirtualScrollerItemOptions, VirtualScrollerPassThroughOptionType, VirtualScrollerProps } from 'primevue/virtualscroller'
 import type { VNode } from 'vue'
 
-export declare type ListboxPassThroughOptionType<T = any> = ListboxPassThroughAttributes | ((options: ListboxPassThroughMethodOptions<T>) => ListboxPassThroughAttributes | string) | string | null | undefined
-
+export type ListboxPassThroughOptionType<T = any> = ListboxPassThroughAttributes | ((options: ListboxPassThroughMethodOptions<T>) => ListboxPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -51,7 +50,6 @@ export interface ListboxPassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -65,7 +63,6 @@ export interface ListboxSharedPassThroughMethodOptions {
    */
   state: ListboxState
 }
-
 /**
  * Custom change event.
  * @see {@link ListboxEmitsOptions.change}
@@ -80,7 +77,6 @@ export interface ListboxChangeEvent {
    */
   value: any
 }
-
 /**
  * Custom double click event.
  * @see {@link ListboxEmitsOptions.['item-dblclick']}
@@ -95,7 +91,6 @@ export interface ListboxOptionDblClickEvent {
    */
   value: any
 }
-
 /**
  * Custom filter event.
  * @see {@link ListboxEmitsOptions.filter}
@@ -114,7 +109,6 @@ export interface ListboxFilterEvent {
    */
   filterValue: any[]
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ListboxProps.pt}
@@ -202,14 +196,12 @@ export interface ListboxPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ListboxPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Listbox component.
  */
@@ -233,7 +225,6 @@ export interface ListboxState {
    */
   focusedOptionIndex: number
 }
-
 /**
  * Defines current options in Listbox component.
  */
@@ -254,7 +245,6 @@ export interface ListboxContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in Listbox component.
  */
@@ -318,7 +308,7 @@ export interface ListboxProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * A property to uniquely identify an option.
    */
@@ -355,12 +345,12 @@ export interface ListboxProps {
   /**
    * Fields used when filtering the options, defaults to optionLabel.
    */
-  filterFields?: string[] | undefined
+  filterFields?: string[] | undefined | null
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * @type {VirtualScrollerProps}
    */
-  virtualScrollerOptions?: VirtualScrollerProps
+  virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Whether to focus on the first visible or selected element.
    * @defaultValue false
@@ -390,27 +380,27 @@ export interface ListboxProps {
    * Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} results are available'
    */
-  filterMessage?: string | undefined
+  filterMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue '{0} items selected'
    */
-  selectionMessage?: string | undefined
+  selectionMessage?: string | undefined | null
   /**
    * Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No selected item
    */
-  emptySelectionMessage?: string | undefined
+  emptySelectionMessage?: string | undefined | null
   /**
    * Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No results found
    */
-  emptyFilterMessage?: string | undefined
+  emptyFilterMessage?: string | undefined | null
   /**
    * Text to display when there are no options available. Defaults to value from PrimeVue locale configuration.
    * @defaultValue No available options
    */
-  emptyMessage?: string | undefined
+  emptyMessage?: string | undefined | null
   /**
    * Whether to displays rows with alternating colors.
    * @defaultValue false
@@ -427,11 +417,11 @@ export interface ListboxProps {
   /**
    * Defines a string value that labels an interactive element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -456,7 +446,6 @@ export interface ListboxProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Listbox component.
  */
@@ -575,7 +564,6 @@ export interface ListboxSlots {
     class: any
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Listbox component.
  */
@@ -621,8 +609,7 @@ export interface ListboxEmitsOptions {
    */
   'option-dblclick': (event: ListboxOptionDblClickEvent) => void
 }
-
-export declare type ListboxEmits = EmitFn<ListboxEmitsOptions>
+export type ListboxEmits = EmitFn<ListboxEmitsOptions>
 
 /**
  * **PrimeVue - Listbox**

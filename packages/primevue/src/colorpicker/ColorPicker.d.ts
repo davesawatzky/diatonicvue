@@ -1,6 +1,6 @@
 /**
  *
- * ColorPicker groups a collection of contents in tabs.
+ * ColorPicker is an input component to select a color.
  *
  * [Live Demo](https://www.primevue.org/colorpicker/)
  *
@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps } from 'vue'
 
-export declare type ColorPickerPassThroughOptionType = ColorPickerPassThroughAttributes | ((options: ColorPickerPassThroughMethodOptions) => ColorPickerPassThroughAttributes | string) | string | null | undefined
-
-export declare type ColorPickerPassThroughTransitionType = TransitionProps | ((options: ColorPickerPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type ColorPickerPassThroughOptionType = ColorPickerPassThroughAttributes | ((options: ColorPickerPassThroughMethodOptions) => ColorPickerPassThroughAttributes | string) | string | null | undefined
+export type ColorPickerPassThroughTransitionType = TransitionProps | ((options: ColorPickerPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -45,7 +43,6 @@ export interface ColorPickerPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom change event.
  * @see {@link ColorPickerEmitsOptions.change}
@@ -60,7 +57,6 @@ export interface ColorPickerChangeEvent {
    */
   value: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ColorPickerProps.pt}
@@ -112,14 +108,12 @@ export interface ColorPickerPassThroughOptions {
    */
   transition?: ColorPickerPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ColorPickerPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in ColorPicker component.
  */
@@ -130,7 +124,6 @@ export interface ColorPickerState {
    */
   overlayVisible: boolean
 }
-
 /**
  * Defines valid properties in ColorPicker component.
  */
@@ -175,7 +168,7 @@ export interface ColorPickerProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: string | undefined
+  tabindex?: string | undefined | null
   /**
    * Whether to automatically manage layering.
    * @defaultValue true
@@ -189,7 +182,7 @@ export interface ColorPickerProps {
   /**
    * Identifier of the focus input to match a label defined for the dropdown.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Style class of the overlay panel.
    * @deprecated since v4.0. Use 'overlayClass' prop instead.
@@ -228,9 +221,8 @@ export interface ColorPickerProps {
    */
   unstyled?: boolean
 }
-
-export interface ColorPickerSlots {}
-
+export interface ColorPickerSlots {
+}
 /**
  * Defines valid emits in ColorPicker component.
  */
@@ -259,13 +251,12 @@ export interface ColorPickerEmitsOptions {
    */
   'hide': () => void
 }
-
-export declare type ColorPickerEmits = EmitFn<ColorPickerEmitsOptions>
+export type ColorPickerEmits = EmitFn<ColorPickerEmitsOptions>
 
 /**
  * **PrimeVue - ColorPicker**
  *
- * _ColorPicker groups a collection of contents in tabs._
+ * _ColorPicker is an input component to select a color._
  *
  * [Live Demo](https://www.primevue.org/colorpicker/)
  * --- ---
