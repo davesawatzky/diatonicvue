@@ -7,14 +7,12 @@
  * @module selectbutton
  *
  */
-// import { ToggleButtonPassThroughOptions } from 'primevue/togglebutton';
 import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type SelectButtonPassThroughOptionType = SelectButtonPassThroughAttributes | ((options: SelectButtonPassThroughMethodOptions) => SelectButtonPassThroughAttributes | string) | string | null | undefined
-
+export type SelectButtonPassThroughOptionType = SelectButtonPassThroughAttributes | ((options: SelectButtonPassThroughMethodOptions) => SelectButtonPassThroughAttributes | string) | string | null | undefined
 /**
  * Defines current options in SelectButton component.
  */
@@ -30,7 +28,6 @@ export interface SelectButtonContext {
    */
   disabled: boolean
 }
-
 /**
  * Custom passthrough(pt) option method.
  */
@@ -64,7 +61,6 @@ export interface SelectButtonPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SelectButtonProps.pt}
@@ -84,14 +80,12 @@ export interface SelectButtonPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SelectButtonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom change event.
  * @see {@link SelectButtonEmitsOptions.change}
@@ -106,7 +100,6 @@ export interface SelectButtonChangeEvent {
    */
   value: any
 }
-
 /**
  * Defines current inline state in SelectButton component.
  */
@@ -116,7 +109,6 @@ export interface SelectButtonState {
    */
   focusedIndex: number
 }
-
 /**
  * Defines valid properties in SelectButton component.
  */
@@ -168,7 +160,7 @@ export interface SelectButtonProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * A property to uniquely identify an option.
    */
@@ -181,11 +173,11 @@ export interface SelectButtonProps {
   /**
    * Identifier of the underlying element.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -210,7 +202,6 @@ export interface SelectButtonProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in SelectButton component.
  */
@@ -230,7 +221,6 @@ export interface SelectButtonSlots {
     index: number
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in SelectButton component.
  */
@@ -260,8 +250,7 @@ export interface SelectButtonEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type SelectButtonEmits = EmitFn<SelectButtonEmitsOptions>
+export type SelectButtonEmits = EmitFn<SelectButtonEmitsOptions>
 
 /**
  * **PrimeVue - SelectButton**

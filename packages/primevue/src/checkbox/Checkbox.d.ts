@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type CheckboxPassThroughOptionType = CheckboxPassThroughAttributes | ((options: CheckboxPassThroughMethodOptions) => CheckboxPassThroughAttributes | string) | string | null | undefined
-
+export type CheckboxPassThroughOptionType = CheckboxPassThroughAttributes | ((options: CheckboxPassThroughMethodOptions) => CheckboxPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -47,7 +46,6 @@ export interface CheckboxPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link CheckboxProps.pt}
@@ -75,21 +73,18 @@ export interface CheckboxPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface CheckboxPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Checkbox component.
  */
 export interface CheckboxState {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in Checkbox component.
  */
@@ -123,7 +118,12 @@ export interface CheckboxProps {
   /**
    * Defines the size of the component.
    */
-  size?: 'small' | 'large' | undefined
+  size?: 'small' | 'large' | undefined | null
+  /**
+   * Spans 100% width of the container when enabled.
+   * @defaultValue null
+   */
+  fluid?: boolean | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -152,7 +152,7 @@ export interface CheckboxProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: number | undefined
+  tabindex?: number | undefined | null
   /**
    * Value in checked state.
    * @default true
@@ -166,23 +166,23 @@ export interface CheckboxProps {
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: object | undefined
+  inputClass?: object | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: string | object | undefined
+  inputStyle?: string | object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -207,7 +207,6 @@ export interface CheckboxProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines current options in Checkbox component.
  */
@@ -228,7 +227,6 @@ export interface CheckboxContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid slots in Checkbox component.
  */
@@ -256,7 +254,6 @@ export interface CheckboxSlots {
     dataP: string
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Checkbox component.
  */
@@ -292,13 +289,12 @@ export interface CheckboxEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type CheckboxEmits = EmitFn<CheckboxEmitsOptions>
+export type CheckboxEmits = EmitFn<CheckboxEmitsOptions>
 
 /**
  * **PrimeVue - Checkbox**
  *
- * _Accordion groups a collection of contents in tabs._
+ * _Checkbox is an extension to standard checkbox element with theming._
  *
  * [Live Demo](https://www.primevue.org/checkbox/)
  * --- ---

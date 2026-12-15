@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type CheckboxGroupPassThroughOptionType = CheckboxGroupPassThroughAttributes | ((options: CheckboxGroupPassThroughMethodOptions) => CheckboxGroupPassThroughAttributes | string) | string | null | undefined
-
+export type CheckboxGroupPassThroughOptionType = CheckboxGroupPassThroughAttributes | ((options: CheckboxGroupPassThroughMethodOptions) => CheckboxGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface CheckboxGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FloatLabelProps.pt}
@@ -55,14 +53,12 @@ export interface CheckboxGroupPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface CheckboxGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in CheckboxGroup component.
  */
@@ -108,7 +104,6 @@ export interface CheckboxGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in CheckboxGroup component.
  */
@@ -118,7 +113,6 @@ export interface CheckboxGroupSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in CheckboxGroup component.
  */
@@ -134,8 +128,7 @@ export interface CheckboxGroupEmitsOptions {
    */
   'value-change': (value: any) => void
 }
-
-export declare type CheckboxGroupEmits = EmitFn<CheckboxGroupEmitsOptions>
+export type CheckboxGroupEmits = EmitFn<CheckboxGroupEmitsOptions>
 
 /**
  * **PrimeVue - CheckboxGroup**

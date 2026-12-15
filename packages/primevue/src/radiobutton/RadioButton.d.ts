@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } 
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type RadioButtonPassThroughOptionType = RadioButtonPassThroughAttributes | ((options: RadioButtonPassThroughMethodOptions) => RadioButtonPassThroughAttributes | string) | string | null | undefined
-
+export type RadioButtonPassThroughOptionType = RadioButtonPassThroughAttributes | ((options: RadioButtonPassThroughMethodOptions) => RadioButtonPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +45,6 @@ export interface RadioButtonPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link RadioButtonProps.pt}
@@ -74,21 +72,18 @@ export interface RadioButtonPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface RadioButtonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in RadioButton component.
  */
 export interface RadioButtonState {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in RadioButton component.
  */
@@ -117,7 +112,12 @@ export interface RadioButtonProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
+  /**
+   * Spans 100% width of the container when enabled.
+   * @defaultValue null
+   */
+  fluid?: boolean | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -141,27 +141,27 @@ export interface RadioButtonProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: number | undefined
+  tabindex?: number | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -186,7 +186,6 @@ export interface RadioButtonProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines current options in RadioButton component.
  */
@@ -202,9 +201,8 @@ export interface RadioButtonContext {
    */
   disabled: boolean
 }
-
-export interface RadioButtonSlots {}
-
+export interface RadioButtonSlots {
+}
 /**
  * Defines valid emits in RadioButton component.
  */
@@ -235,8 +233,7 @@ export interface RadioButtonEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type RadioButtonEmits = EmitFn<RadioButtonEmitsOptions>
+export type RadioButtonEmits = EmitFn<RadioButtonEmitsOptions>
 
 /**
  * **PrimeVue - RadioButton**

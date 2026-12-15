@@ -11,8 +11,7 @@ import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } 
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type SliderPassThroughOptionType = SliderPassThroughAttributes | ((options: SliderPassThroughMethodOptions) => SliderPassThroughAttributes | string) | string | null | undefined
-
+export type SliderPassThroughOptionType = SliderPassThroughAttributes | ((options: SliderPassThroughMethodOptions) => SliderPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -38,7 +37,6 @@ export interface SliderPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link SliderProps.pt}
@@ -70,14 +68,12 @@ export interface SliderPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface SliderPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Custom slide end event.
  * @see {@link SliderEmitsOptions.slideend}
@@ -92,7 +88,6 @@ export interface SliderSlideEndEvent {
    */
   value: number | number[]
 }
-
 /**
  * Defines valid properties in Slider component.
  */
@@ -128,7 +123,7 @@ export interface SliderProps {
    * Step factor to increment/decrement the value.
    * @defaultValue 1
    */
-  step?: number | undefined
+  step?: number | undefined | null
   /**
    * When speficed, allows two boundary values to be picked.
    * @defaultValue false
@@ -151,11 +146,11 @@ export interface SliderProps {
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Used to define a string that labels the element.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -180,12 +175,11 @@ export interface SliderProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Slider component.
  */
-export interface SliderSlots {}
-
+export interface SliderSlots {
+}
 /**
  * Defines valid emits in Slider component.
  */
@@ -211,8 +205,7 @@ export interface SliderEmitsOptions {
    */
   'slideend': (event: SliderSlideEndEvent) => void
 }
-
-export declare type SliderEmits = EmitFn<SliderEmitsOptions>
+export type SliderEmits = EmitFn<SliderEmitsOptions>
 
 /**
  * **PrimeVue - Slider**

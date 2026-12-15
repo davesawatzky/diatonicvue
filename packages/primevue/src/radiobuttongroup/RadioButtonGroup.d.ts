@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type RadioButtonGroupPassThroughOptionType = RadioButtonGroupPassThroughAttributes | ((options: RadioButtonGroupPassThroughMethodOptions) => RadioButtonGroupPassThroughAttributes | string) | string | null | undefined
-
+export type RadioButtonGroupPassThroughOptionType = RadioButtonGroupPassThroughAttributes | ((options: RadioButtonGroupPassThroughMethodOptions) => RadioButtonGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface RadioButtonGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link RadioButtonGroupProps.pt}
@@ -55,14 +53,12 @@ export interface RadioButtonGroupPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface RadioButtonGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in RadioButtonGroup component.
  */
@@ -108,7 +104,6 @@ export interface RadioButtonGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in RadioButtonGroup component.
  */
@@ -118,7 +113,6 @@ export interface RadioButtonGroupSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in RadioButtonGroup component.
  */
@@ -134,8 +128,7 @@ export interface RadioButtonGroupEmitsOptions {
    */
   'value-change': (value: any) => void
 }
-
-export declare type RadioButtonGroupEmits = EmitFn<RadioButtonGroupEmitsOptions>
+export type RadioButtonGroupEmits = EmitFn<RadioButtonGroupEmitsOptions>
 
 /**
  * **PrimeVue - RadioButtonGroup**

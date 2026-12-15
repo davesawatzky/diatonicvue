@@ -763,10 +763,101 @@ below; counts are re-measured, never quoted from memory.
         prop ADDED + 2 emit ADDED + 4 description paths) + cumulative
         132 · repo-wide lint 0E/473W (467 − 2 no-tabs removed + 8
         carry-overs).
+- [x] Batch 1.12 — form controls A (checkbox, radiobutton,
+      radiobuttongroup, checkboxgroup, toggleswitch, slider,
+      selectbutton, password): types into source → regenerate → gates →
+      apidoc parity → flag list. Scope: 8 shadows → 8 sibling types
+      modules (302/245/139/139/234/216/265/478 lines); SFC macro
+      conversion skipped (1.2–1.11 precedent). Findings:
+      - **Derivation**: scripted lift (`derive-formA.mjs`) with
+        asserted-unique fixes. **48 `| null` truth-fixes**: 44 explicit
+        runtime `default: null` (Checkbox x6, RadioButton x6,
+        ToggleSwitch x6, Slider x3, SelectButton x3 — its own
+        object-form props, no baseInputProps spread, Password x20) + 4
+        spread-inherited baseInputProps size/fluid `default: null`
+        (Checkbox size, RadioButton size, Password size + fluid;
+        variant already published with null in all three).
+        Checkbox inputClass published `object` / inputStyle `string |
+        object` (upstream asymmetry vs RadioButton's `string | object`
+        / `object`) — kept faithful.
+      - **Prop additions** (runtime prop missing from published), 4:
+        Checkbox `fluid` + RadioButton `fluid` (baseInputProps spread,
+        neither published it; InputText JSDoc + `boolean | undefined |
+        null`, after size per InputOtp 1.11 precedent); Password
+        `hideIcon` + `showIcon` (String default undefined —
+        declared-but-unused legacy props, upstream rename leftovers
+        superseded by maskIcon/unmaskIcon; still part of the runtime
+        props contract; `string | undefined` mirrors the sibling
+        maskIcon/unmaskIcon pattern; inserted in strict runtime order).
+      - **Emit addition** (FOURTH; 1.8/1.9/1.11 precedents): Password
+        runtime defineEmits declares 6 emits, published EmitsOptions
+        had 3. Added focus + blur (Checkbox canonical JSDoc; live
+        triggers — InputText `v-bind="attrs"` forwards to the native
+        input) + invalid (real emit site; the trigger path is currently
+        dead upstream — `@invalid` bound on InputText which never emits
+        'invalid'; flagged). Appended in runtime array order after
+        'change'. Emit parity elsewhere: Checkbox 6=6, RadioButton 5=5,
+        ToggleSwitch 5=5, Slider 4=4, RBG 2=2, CG 2=2. SelectButton:
+        published focus/blur emits have NO runtime emit site (attrs
+        fallthrough; campaign only adds truth, never narrows — KEPT,
+        flagged).
+      - **extends-clause Omit widening** (Password): Props extends
+        `Omit<InputHTMLAttributes, 'size'>`; the null truth-fixes on
+        the re-declared autofocus/placeholder/ariaLabelledby/ariaLabel
+        are incompatible with the inherited types (Booleanish/string)
+        → TS2430 at generate time. All four are already re-declared by
+        PasswordProps itself, so widening the Omit to
+        `'size' | 'autofocus' | 'placeholder' | 'ariaLabelledby' |
+        'ariaLabel'` is semantically neutral (effective surface
+        unchanged; 1 apidoc `extendedTypes` metadata path). Generator
+        typecheck caught it — the first gate that does.
+      - **Upstream tab character**: ToggleSwitch.d.ts inputId JSDoc had
+        a literal tab (same typo class as 1.11 InputChips/InputNumber)
+        — removed in the lift (baseline apidoc already stripped it:
+        zero apidoc impact; also removes 1 pre-existing style/no-tabs
+        warning).
+      - **Wrapper description fix** (flagged): Checkbox wrapper carried
+        an Accordion copy-paste error ("groups a collection of contents
+        in tabs."); the header text is correct — generator normalizes
+        automatically (1.11 InputIcon/IconField precedent). Wrapper
+        URLs: all 8 already match their header URLs verbatim (RBG
+        header+wrapper → radiobutton/, CG header+wrapper → checkbox/ —
+        header source of truth, kept; same as 1.11 InputGroupAddon).
+        Zero URL fixes.
+      - **Audit parser blind spots** (verified by hand): Checkbox/
+        RadioButton/Password spread baseInputProps (size/fluid/variant
+        `default: null`); Checkbox `value: null` type-shorthand
+        (normalizes to `{}`; published `any` faithful); SelectButton
+        optionLabel/optionValue/optionDisabled/dataKey `type: null`
+        shorthand (default undefined — not null; published types
+        faithful); Password mediumRegex/strongRegex runtime default is
+        a string literal (published `string | RegExp` kept); appendTo
+        default 'body' (not null).
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any> + generic PT <T = any>; RadioButtonSlots/
+        SliderSlots empty-interface cosmetics (generator shape);
+        SelectButton.d.ts commented-out ToggleButtonPassThroughOptions
+        import stays in the .ts (faithful lift; generator drops it
+        from the .d.ts).
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 14W
+        = 12 new carry-overs — Checkbox.ts 4, Password.ts 5,
+        SelectButton.ts 2, ToggleSwitch.ts 1 verbatim JSDoc — + 2
+        pre-existing Checkbox.spec.js/SelectButton.vue warnings; .d.ts
+        files clean) · unit suite 3F/435P of 438 (baseline; same 3
+        orderlist/picklist) · library build EXIT 0 (8 dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **234 paths, intended-only** = 57 new (48 nulls + 4
+        prop ADDED + 3 emit ADDED + 1 Checkbox description + 1 Password
+        extendedTypes) + cumulative 177 · repo-wide lint 0E/484W (473 +
+        12 carry-overs − 1 no-tabs removed). Also ticked the InputNumber
+        validator item (missed in the 1.11 commit).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
-- [ ] InputNumber validator special case resolved + flagged.
+- [x] InputNumber validator special case resolved + flagged (runtime-only
+      `validator()` on the roundingMode prop is not part of published
+      types and stays runtime-only; resolved by the 1.2 SFC macro-skip
+      precedent — check-off missed in the 1.11 commit, landed with 1.12).
 - [ ] ≈21 JS-module d.ts (composables/services/passthrough) treated.
 
 ## Phase 2: icons · forms · core
@@ -829,6 +920,13 @@ below; counts are re-measured, never quoted from memory.
 | InputIcon, IconField | wrapper descriptions normalized to header text (were InputGroup/Select copy-paste errors) | **doc-only** — headers correct, wrappers wrong; generator aligns to header | apidoc-verified (2 description paths); pending checkpoint |
 | InputNumber, InputMask, InputOtp, Textarea, InputChips | 35 props gain `\| null` (28 explicit runtime `default: null` + 7 spread-inherited baseInputProps size/fluid `default: null`) | runtime default null (Button/overlay/tabs/steps/display precedent, plan-approved truth-fix category); InputChips separator skipped (`any \| null` no-op) | apidoc-verified (35 diff paths); pending checkpoint |
 | InputIcon, FloatLabel, IftaLabel | wrapper Live Demo URLs corrected from inputtext/ to their header pages (inputgroup/floatlabel/iftalabel) | **doc-only** — hand-written wrappers pointed at the wrong page; header is source of truth | generator-normalized; pending checkpoint |
+| Checkbox, RadioButton, ToggleSwitch, Slider, SelectButton, Password | 48 props gain `\| null` (44 explicit runtime `default: null` + 4 spread-inherited baseInputProps size/fluid `default: null`) | runtime default null (Button/overlay/tabs/steps/display/input precedent, plan-approved truth-fix category) | apidoc-verified (48 diff paths); pending checkpoint |
+| Checkbox, RadioButton, Password | new props added to published types: Checkbox `fluid?: boolean \| undefined \| null`, RadioButton `fluid?: boolean \| undefined \| null`, Password `hideIcon?: string \| undefined` + `showIcon?: string \| undefined` | **prop additions** (1.6/1.11 precedent) — fluid from baseInputProps spreads (neither published it); hideIcon/showIcon are declared-but-unused legacy props (upstream rename leftovers superseded by maskIcon/unmaskIcon) still part of the runtime props contract | apidoc-verified (4 ADDED paths); pending checkpoint |
+| Password | new emits `'focus'`/`'blur'` (`(event: Event) => void`) + `'invalid': (event: any) => void` added to published EmitsOptions | **fourth emit addition** — runtime defineEmits declares 6, published had 3; focus/blur triggers live (InputText attrs fallthrough to native input); invalid trigger currently dead upstream (`@invalid` bound on InputText which never emits it) but declared + real emit site | apidoc-verified (3 ADDED paths); pending checkpoint |
+| SelectButton | published `focus`/`blur` emits KEPT despite no runtime emit site | **no-narrow rule** — attrs fallthrough covers them; campaign only adds truth, never narrows | no apidoc change (baseline parity); recorded decision |
+| Password | Props extends clause widened: `Omit<InputHTMLAttributes, 'size'>` → `Omit<InputHTMLAttributes, 'size' \| 'autofocus' \| 'placeholder' \| 'ariaLabelledby' \| 'ariaLabel'>` | **semantically neutral** — all four re-declared by PasswordProps itself; widening lets the null truth-fixes compile (TS2430 otherwise); effective surface unchanged | apidoc-verified (1 extendedTypes metadata path); pending checkpoint |
+| Checkbox | wrapper description normalized to header text (was Accordion copy-paste "groups a collection of contents in tabs.") | **doc-only** — header correct, wrapper wrong; generator aligns to header | apidoc-verified (1 description path); pending checkpoint |
+| ToggleSwitch | upstream tab character removed from inputId JSDoc | **doc-only** — typedoc already stripped it (baseline apidoc has no tab); also removes 1 pre-existing style/no-tabs warning | zero apidoc impact; recorded |
 
 ## Follow-ups recorded (not this plan)
 

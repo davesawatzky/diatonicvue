@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type ToggleSwitchPassThroughOptionType = ToggleSwitchPassThroughAttributes | ((options: ToggleSwitchPassThroughMethodOptions) => ToggleSwitchPassThroughAttributes | string) | string | null | undefined
-
+export type ToggleSwitchPassThroughOptionType = ToggleSwitchPassThroughAttributes | ((options: ToggleSwitchPassThroughMethodOptions) => ToggleSwitchPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface ToggleSwitchPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link ToggleSwitchProps.pt}
@@ -71,14 +69,12 @@ export interface ToggleSwitchPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface ToggleSwitchPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in ToggleSwitch component.
  */
@@ -124,27 +120,27 @@ export interface ToggleSwitchProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: number | undefined
+  tabindex?: number | undefined | null
   /**
-   * 	Identifier of the underlying input element.
+   * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -169,7 +165,6 @@ export interface ToggleSwitchProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines current options in ToggleSwitch component.
  */
@@ -185,7 +180,6 @@ export interface ToggleSwitchContext {
    */
   disabled: boolean
 }
-
 export interface ToggleSwitchSlots {
   /**
    * Custom handle template.
@@ -198,7 +192,6 @@ export interface ToggleSwitchSlots {
     checked: boolean
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in ToggleSwitch component.
  */
@@ -229,8 +222,7 @@ export interface ToggleSwitchEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type ToggleSwitchEmits = EmitFn<ToggleSwitchEmitsOptions>
+export type ToggleSwitchEmits = EmitFn<ToggleSwitchEmitsOptions>
 
 /**
  * **PrimeVue - ToggleSwitch**

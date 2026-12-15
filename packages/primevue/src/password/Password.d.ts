@@ -13,10 +13,8 @@ import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { HTMLAttributes, InputHTMLAttributes, TransitionProps, VNode } from 'vue'
 
-export declare type PasswordPassThroughOptionType = PasswordPassThroughAttributes | ((options: PasswordPassThroughMethodOptions) => PasswordPassThroughAttributes | string) | string | null | undefined
-
-export declare type PasswordPassThroughTransitionType = TransitionProps | ((options: PasswordPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type PasswordPassThroughOptionType = PasswordPassThroughAttributes | ((options: PasswordPassThroughMethodOptions) => PasswordPassThroughAttributes | string) | string | null | undefined
+export type PasswordPassThroughTransitionType = TransitionProps | ((options: PasswordPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -46,7 +44,6 @@ export interface PasswordPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -60,7 +57,6 @@ export interface PasswordSharedPassThroughMethodOptions {
    */
   state: PasswordState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link PasswordProps.pt}
@@ -121,14 +117,12 @@ export interface PasswordPassThroughOptions {
    */
   transition?: PasswordPassThroughTransitionType
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface PasswordPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in Password component.
  */
@@ -158,7 +152,6 @@ export interface PasswordState {
    */
   unmasked: boolean
 }
-
 export interface PasswordMeterStateOptions {
   /**
    * Current strength of the meter state as a string.
@@ -169,11 +162,10 @@ export interface PasswordMeterStateOptions {
    */
   width: string
 }
-
 /**
  * Defines valid properties in Password component.
  */
-export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
+export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autofocus' | 'placeholder' | 'ariaLabelledby' | 'ariaLabel'> {
   /**
    * Value of the component.
    */
@@ -189,7 +181,7 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
   /**
    * Text to prompt password entry. Defaults to PrimeVue Locale configuration.
    */
-  promptLabel?: string | undefined
+  promptLabel?: string | undefined | null
   /**
    * Regex for a medium level password.
    * @defaultValue ^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})
@@ -203,15 +195,15 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
   /**
    * Text for a weak password. Defaults to PrimeVue Locale configuration.
    */
-  weakLabel?: string | undefined
+  weakLabel?: string | undefined | null
   /**
    * Text for a medium password. Defaults to PrimeVue Locale configuration.
    */
-  mediumLabel?: string | undefined
+  mediumLabel?: string | undefined | null
   /**
    * Text for a strong password. Defaults to PrimeVue Locale configuration.
    */
-  strongLabel?: string | undefined
+  strongLabel?: string | undefined | null
   /**
    * Whether to show the strength indicator or not.
    * @defaultValue true
@@ -230,7 +222,15 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
   /**
    * Icon to hide displaying the password as plain text.
    */
+  hideIcon?: string | undefined
+  /**
+   * Icon to hide displaying the password as plain text.
+   */
   maskIcon?: string | undefined
+  /**
+   * Icon to show displaying the password as plain text.
+   */
+  showIcon?: string | undefined
   /**
    * Icon to show displaying the password as plain text.
    */
@@ -243,7 +243,7 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -262,7 +262,7 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
   /**
    * Placeholder text for the input.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * When present, it specifies that an input field must be filled out before submitting the form.
    * @defaultValue false
@@ -272,68 +272,68 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * When present, it specifies that an input element should automatically get focus when the page loads.
    * @defaultValue null
    */
-  autofocus?: boolean | undefined
+  autofocus?: boolean | undefined | null
   /**
    * Identifier of the underlying input element.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
    */
-  inputProps?: InputHTMLAttributes | undefined
+  inputProps?: InputHTMLAttributes | undefined | null
   /**
    * Identifier of the underlying overlay panel element.
    */
-  panelId?: string | undefined
+  panelId?: string | undefined | null
   /**
    * Style class of the overlay panel.
    */
-  panelClass?: string | object | undefined
+  panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay panel.
    */
-  panelStyle?: object | undefined
+  panelStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay panel inside the component.
    */
-  panelProps?: HTMLAttributes | undefined
+  panelProps?: HTMLAttributes | undefined | null
   /**
    * Identifier of the underlying overlay element.
    */
-  overlayId?: string | undefined
+  overlayId?: string | undefined | null
   /**
    * Style class of the overlay.
    */
-  overlayClass?: string | object | undefined
+  overlayClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
    */
-  overlayStyle?: object | undefined
+  overlayStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay inside the component.
    */
-  overlayProps?: HTMLAttributes | undefined
+  overlayProps?: HTMLAttributes | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -358,7 +358,6 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size'> {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Password component.
  */
@@ -429,7 +428,6 @@ export interface PasswordSlots {
     clearCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in Password component.
  */
@@ -449,9 +447,23 @@ export interface PasswordEmitsOptions {
    * @param {Event} event - Browser event.
    */
   'change': (event: Event) => void
+  /**
+   * Callback to invoke when the component receives focus.
+   * @param {Event} event - Browser event.
+   */
+  'focus': (event: Event) => void
+  /**
+   * Callback to invoke when the component loses focus.
+   * @param {Event} event - Browser event.
+   */
+  'blur': (event: Event) => void
+  /**
+   * Callback to invoke when the component is invalid.
+   * @param {any} event - Validation event.
+   */
+  'invalid': (event: any) => void
 }
-
-export declare type PasswordEmits = EmitFn<PasswordEmitsOptions>
+export type PasswordEmits = EmitFn<PasswordEmitsOptions>
 
 /**
  * **PrimeVue - Password**
