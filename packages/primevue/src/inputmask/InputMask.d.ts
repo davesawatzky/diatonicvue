@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { PassThroughOptions } from 'primevue/passthrough'
 
-export declare type InputMaskPassThroughOptionType = InputMaskPassThroughAttributes | ((options: InputMaskPassThroughMethodOptions) => InputMaskPassThroughAttributes | string) | string | null | undefined
-
+export type InputMaskPassThroughOptionType = InputMaskPassThroughAttributes | ((options: InputMaskPassThroughMethodOptions) => InputMaskPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface InputMaskPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -53,7 +51,6 @@ export interface InputMaskSharedPassThroughMethodOptions {
    */
   props: InputMaskProps
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputMaskProps.pt}
@@ -75,14 +72,12 @@ export interface InputMaskPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputMaskPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in InputMask component.
  */
@@ -98,7 +93,6 @@ export interface InputMaskContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in InputMask component.
  */
@@ -119,19 +113,19 @@ export interface InputMaskProps {
   /**
    * Mask pattern.
    */
-  mask?: string | undefined
+  mask?: string | undefined | null
   /**
    * Identifier of the element.
    */
-  id?: string | undefined
+  id?: string | undefined | null
   /**
    * Style class of the input field.
    */
-  class?: string | object | undefined
+  class?: string | object | undefined | null
   /**
    * Placeholder text for the input.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * Clears the incomplete value on blur.
    * @defaultValue true
@@ -159,7 +153,7 @@ export interface InputMaskProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Specifies the input variant of the component.
    * @defaultValue null
@@ -169,12 +163,16 @@ export interface InputMaskProps {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * When present, it specifies that the component should be disabled.
    * @defaultValue false
    */
   disabled?: boolean | undefined
+  /**
+   * Form control object, typically used for handling validation and form state.
+   */
+  formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -195,12 +193,11 @@ export interface InputMaskProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in InputMask component.
  */
-export interface InputMaskSlots {}
-
+export interface InputMaskSlots {
+}
 /**
  * Defines valid emits in InputMask component.
  */
@@ -240,8 +237,7 @@ export interface InputMaskEmitsOptions {
    */
   'complete': (event: Event) => void
 }
-
-export declare type InputMaskEmits = EmitFn<InputMaskEmitsOptions>
+export type InputMaskEmits = EmitFn<InputMaskEmitsOptions>
 
 /**
  * **PrimeVue - InputMask**

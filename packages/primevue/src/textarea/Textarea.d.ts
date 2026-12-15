@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TextareaHTMLAttributes } from 'vue'
 
-export declare type TextareaPassThroughOptionType = TextareaPassThroughAttributes | ((options: TextareaPassThroughMethodOptions) => TextareaPassThroughAttributes | string) | string | null | undefined
-
+export type TextareaPassThroughOptionType = TextareaPassThroughAttributes | ((options: TextareaPassThroughMethodOptions) => TextareaPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface TextareaPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TextareaProps.pt}
@@ -59,14 +57,12 @@ export interface TextareaPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TextareaPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in Textarea component.
  */
@@ -82,7 +78,6 @@ export interface TextareaContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in Textarea component. In addition to these, all properties of TextareaHTMLAttributes can be used in this component.
  */
@@ -107,7 +102,7 @@ export interface TextareaProps extends TextareaHTMLAttributes {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -122,7 +117,7 @@ export interface TextareaProps extends TextareaHTMLAttributes {
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -147,12 +142,11 @@ export interface TextareaProps extends TextareaHTMLAttributes {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in Textarea component.
  */
-export interface TextareaSlots {}
-
+export interface TextareaSlots {
+}
 /**
  * Defines valid emits in Textarea component.
  */
@@ -168,8 +162,7 @@ export interface TextareaEmitsOptions {
    */
   'value-change': (value: string) => void
 }
-
-export declare type TextareaEmits = EmitFn<TextareaEmitsOptions>
+export type TextareaEmits = EmitFn<TextareaEmitsOptions>
 
 /**
  * **PrimeVue - Textarea**

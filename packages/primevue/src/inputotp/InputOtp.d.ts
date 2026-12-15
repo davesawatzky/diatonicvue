@@ -13,8 +13,7 @@ import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type InputOtpPassThroughOptionType = InputOtpPassThroughAttributes | ((options: InputOtpPassThroughMethodOptions) => InputOtpPassThroughAttributes | string) | string | null | undefined
-
+export type InputOtpPassThroughOptionType = InputOtpPassThroughAttributes | ((options: InputOtpPassThroughMethodOptions) => InputOtpPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -40,7 +39,6 @@ export interface InputOtpPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom change event.
  * @see {@link InputOtpEmitsOptions.change}
@@ -55,7 +53,6 @@ export interface InputOtpChangeEvent {
    */
   value: string
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -69,7 +66,6 @@ export interface InputOtpSharedPassThroughMethodOptions {
    */
   state: InputOtpState
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputOtpProps.pt}
@@ -90,14 +86,12 @@ export interface InputOtpPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputOtpPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in InputOtp component.
  */
@@ -107,7 +101,6 @@ export interface InputOtpState {
    */
   tokens: string[] | number[]
 }
-
 /**
  * InputOtp attr options
  */
@@ -117,7 +110,6 @@ export interface InputOtpTemplateAttrsOptions {
    */
   value: string
 }
-
 /**
  * InputOtp templating events
  */
@@ -148,7 +140,6 @@ export interface InputOtpTemplateEvents {
    */
   paste: (event: Event) => void
 }
-
 /**
  * Defines valid properties in InputOtp component.
  */
@@ -169,7 +160,12 @@ export interface InputOtpProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
+  /**
+   * Spans 100% width of the container when enabled.
+   * @defaultValue null
+   */
+  fluid?: boolean | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -193,7 +189,7 @@ export interface InputOtpProps {
   /**
    * Index of the element in tabbing order.
    */
-  tabindex?: number | undefined
+  tabindex?: number | undefined | null
   /**
    * Number of characters to initiate.
    * @defaultValue 4
@@ -233,7 +229,6 @@ export interface InputOtpProps {
    */
   unstyled?: boolean
 }
-
 /**
  *
  */
@@ -260,7 +255,6 @@ export interface InputOtpSlots {
     index: number
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in InputOtp component.
  */
@@ -291,13 +285,12 @@ export interface InputOtpEmitsOptions {
    */
   'blur': (event: Event) => void
 }
-
-export declare type InputOtpEmits = EmitFn<InputOtpEmitsOptions>
+export type InputOtpEmits = EmitFn<InputOtpEmitsOptions>
 
 /**
  * **PrimeVue - InputOtp**
  *
- * _InputOtp  is used to enter one time passwords._
+ * _InputOtp is used to enter one time passwords._
  *
  * [Live Demo](https://www.primevue.org/inputotp/)
  * --- ---

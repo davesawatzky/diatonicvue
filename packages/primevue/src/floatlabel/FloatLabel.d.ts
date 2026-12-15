@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type FloatLabelPassThroughOptionType = FloatLabelPassThroughAttributes | ((options: FloatLabelPassThroughMethodOptions) => FloatLabelPassThroughAttributes | string) | string | null | undefined
-
-export declare type FloatLabelPassThroughTransitionType = TransitionProps | ((options: FloatLabelPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type FloatLabelPassThroughOptionType = FloatLabelPassThroughAttributes | ((options: FloatLabelPassThroughMethodOptions) => FloatLabelPassThroughAttributes | string) | string | null | undefined
+export type FloatLabelPassThroughTransitionType = TransitionProps | ((options: FloatLabelPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -41,7 +39,6 @@ export interface FloatLabelPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link FloatLabelProps.pt}
@@ -57,14 +54,12 @@ export interface FloatLabelPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface FloatLabelPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in FloatLabel component.
  */
@@ -94,7 +89,6 @@ export interface FloatLabelProps {
    */
   variant?: HintedString<'over' | 'in' | 'on'> | undefined
 }
-
 /**
  * Defines valid slots in FloatLabel component.
  */
@@ -104,20 +98,19 @@ export interface FloatLabelSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in FloatLabel component.
  */
-export interface FloatLabelEmitsOptions {}
-
-export declare type FloatLabelEmits = EmitFn<FloatLabelEmitsOptions>
+export interface FloatLabelEmitsOptions {
+}
+export type FloatLabelEmits = EmitFn<FloatLabelEmitsOptions>
 
 /**
  * **PrimeVue - FloatLabel**
  *
  * _FloatLabel visually integrates a label with its form element._
  *
- * [Live Demo](https://www.primevue.org/inputtext/)
+ * [Live Demo](https://www.primevue.org/floatlabel/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type IconFieldPassThroughOptionType<T = any> = IconFieldPassThroughAttributes | ((options: IconFieldPassThroughMethodOptions<T>) => IconFieldPassThroughAttributes | string) | string | null | undefined
-
+export type IconFieldPassThroughOptionType<T = any> = IconFieldPassThroughAttributes | ((options: IconFieldPassThroughMethodOptions<T>) => IconFieldPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface IconFieldPassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link IconFieldProps.pt}
@@ -55,14 +53,12 @@ export interface IconFieldPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface IconFieldPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in IconField component.
  */
@@ -87,7 +83,6 @@ export interface IconFieldProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in IconField component.
  */
@@ -97,18 +92,17 @@ export interface IconFieldSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in IconField component.
  */
-export interface IconFieldEmitsOptions {}
-
-export declare type IconFieldEmits = EmitFn<IconFieldEmitsOptions>
+export interface IconFieldEmitsOptions {
+}
+export type IconFieldEmits = EmitFn<IconFieldEmitsOptions>
 
 /**
  * **PrimeVue - IconField**
  *
- * _IconField is used to select a boolean value._
+ * _IconField wraps an input and an icon._
  *
  * [Live Demo](https://www.primevue.org/iconfield/)
  * --- ---

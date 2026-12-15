@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { InputHTMLAttributes } from 'vue'
 
-export declare type InputTextPassThroughOptionType<T = any> = InputTextPassThroughAttributes | ((options: InputTextPassThroughMethodOptions<T>) => InputTextPassThroughAttributes | string) | string | null | undefined
-
+export type InputTextPassThroughOptionType<T = any> = InputTextPassThroughAttributes | ((options: InputTextPassThroughMethodOptions<T>) => InputTextPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface InputTextPassThroughMethodOptions<T = any> {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputTextProps.pt}
@@ -55,14 +53,12 @@ export interface InputTextPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputTextPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in InputText component.
  */
@@ -78,7 +74,6 @@ export interface InputTextContext {
    */
   disabled: boolean
 }
-
 /**
  * Defines valid properties in InputText component.
  */
@@ -138,12 +133,11 @@ export interface InputTextProps extends Omit<InputHTMLAttributes, 'size'> {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in InputText component.
  */
-export interface InputTextSlots {}
-
+export interface InputTextSlots {
+}
 /**
  * Defines valid emits in InputText component.
  */
@@ -159,8 +153,7 @@ export interface InputTextEmitsOptions {
    */
   'value-change': (value: string | undefined) => void
 }
-
-export declare type InputTextEmits = EmitFn<InputTextEmitsOptions>
+export type InputTextEmits = EmitFn<InputTextEmitsOptions>
 
 /**
  * **PrimeVue - InputText**

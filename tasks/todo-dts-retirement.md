@@ -653,12 +653,15 @@ below; counts are re-measured, never quoted from memory.
         severity: null, rounded: Boolean, icon: String` — explicit
         BaseTag mirror comment in the SFC; published severity HintedString
         is upstream narrowing, kept).
-      - **Generator URL template learned** (matters for future batches):
-        the wrapper Live Demo URL = header URL with `www.` stripped and a
-        trailing slash appended. 3 wrappers changed this way (Avatar
-        www-strip, Divider trailing slash, MeterGroup www-strip); Chip/
-        Tag/ProgressBar/ProgressSpinner/Knob wrappers were already in
-        template shape (zero diff). Doc-only, zero apidoc impact.
+      - **Generator URL template learned** (matters for future batches;
+        wording corrected in 1.11 after IftaLabel disproved the first
+        reading): the wrapper Live Demo URL = the header URL **verbatim
+        with a trailing slash appended** — no www. handling (the 1.10
+        headers happened to all be no-www, which made the first reading
+        look right). 3 wrappers changed this way (Avatar/MeterGroup:
+        header no-www value + slash; Divider: slash appended); Chip/Tag/
+        ProgressBar/ProgressSpinner/Knob wrappers were already in template
+        shape (zero diff). Doc-only, zero apidoc impact.
       - **Knob wrapper description normalization** (doc-only, flagged):
         hand-written wrapper carried a Tabs copy-paste error ("Knob
         groups a collection of contents in tabs."); header text ("Knob is
@@ -686,6 +689,80 @@ below; counts are re-measured, never quoted from memory.
         intended-only** = 17 new (15 nulls + Knob description +
         ProgressBar description repair) + cumulative 115 · repo-wide lint
         0E/467W (459 + 8 carry-overs).
+- [x] Batch 1.11 — input family (inputtext, textarea, inputnumber,
+      inputmask, inputotp, inputchips, inputgroup, inputgroupaddon,
+      inputicon, iconfield, floatlabel, iftalabel): types into source →
+      regenerate → gates → apidoc parity → flag list. Scope: 12 shadows →
+      12 sibling types modules (164/173/512/249/301/338/112/108/107/107/
+      114/109 lines); SFC macro conversion skipped (1.2–1.10 precedent).
+      Findings:
+      - **Derivation**: scripted lift (`derive-input.mjs`) with
+        asserted-unique fixes. **35 `| null` truth-fixes**: 28 explicit
+        runtime `default: null` (InputNumber x12, InputMask x4, InputOtp
+        tabindex, InputChips x11 — separator SKIPPED: published `string |
+        any` collapses, `any | null` no-op per convention) + 7
+        spread-inherited (baseInputProps in @primevue/core/usebaseinput:
+        size/fluid/variant all `default: null` — audit blind spot,
+        verified by hand): Textarea size+fluid, InputNumber size+fluid,
+        InputMask size+fluid, InputOtp size. InputText already
+        consistent. InputChipsRemoveEvent extends InputChipsAddEvent
+        (empty-extends cosmetic).
+      - **Prop additions** (runtime prop missing from published;
+        ToggleButton ariaLabel 1.6 precedent), 4: InputNumber `required`
+        (Boolean default false, bound to the native input; Checkbox JSDoc
+        + `@defaultValue false` — typedoc reads @defaultValue, not
+        @default: Checkbox's `@default false` renders empty in apidoc,
+        verified in baseline), InputMask `formControl` (baseEditableHolder
+        spread), InputOtp `fluid` (baseInputProps spread), InputIcon
+        `class` (any-type; Button/Column/Dock/FileUpload precedent).
+      - **Emit addition** (THIRD; 1.8 TabMenu, 1.9 Steps precedents):
+        InputChips runtime `defineEmits(['update:modelValue','add',
+        'remove','focus','blur'])` with real `emit('focus'/'blur', event)`
+        calls — published EmitsOptions had only 3. Added focus + blur
+        (Checkbox canonical JSDoc, `(event: Event) => void`), appended in
+        runtime order. Emit parity elsewhere: InputNumber 5=5, InputMask
+        8=8, InputOtp 5=5; the rest 0=0.
+      - **Header description fix** (flagged): InputChips header carried a
+        Tabs copy-paste error; the wrapper text was correct — header fixed
+        to the wrapper text (Stepper metadata precedent). InputIcon/
+        IconField wrappers were the wrong ones (InputGroup/Select
+        copy-pastes) with correct headers — generator normalizes those
+        automatically. InputOtp wrapper had a double space (whitespace-
+        only normalization, 1 apidoc description path).
+      - **Upstream tab characters**: InputChips.d.ts + InputNumber.d.ts
+        had literal tabs in inputId JSDoc (upstream typos) — removed in
+        the lifts (typedoc already stripped them: zero apidoc impact;
+        also removes 2 pre-existing style/no-tabs warnings).
+      - **Audit parser blind spots** (verified by hand): the five input
+        SFCs spread baseComponentProps + baseEditableHolderProps (+
+        baseInputProps) — modelValue/defaultValue/name/invalid/
+        disabled/formControl published & consistent (baseEditableHolder
+        defaults all `undefined` → no null fixes there). InputText/
+        Textarea Props extend InputHTMLAttributes/TextareaHTMLAttributes
+        (disabled etc. inherited via extends — published). InputOtp
+        spreads baseInputProps but did NOT publish fluid → added.
+      - **Wrapper URL normalization** (doc-only, zero apidoc impact):
+        InputIcon/FloatLabel/IftaLabel wrappers pointed at inputtext/ —
+        corrected to their header pages (inputgroup/floatlabel/iftalabel);
+        the other 9 wrappers already matched header+slash. InputGroupAddon
+        header+wrapper both point at inputgroup/ (kept — header source of
+        truth).
+      - **Kept as-is**: PT instance/attrs/parent + index signatures +
+        DesignToken<any>; InputChips separator `string | any` (degenerate
+        but faithful; narrowing is the follow-up campaign); InputChips
+        update:modelValue `(value: any[]) => void`; InputMask
+        modelValue/defaultValue `string | undefined | null` (upstream
+        permissive, runtime type null); formControl Record<string, any>.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 12W =
+        8 new carry-overs — InputChips.ts 7, InputNumber.ts 1 verbatim
+        JSDoc — + 4 pre-existing InputNumber.vue regex warnings; .d.ts
+        files clean) · unit suite 3F/435P of 438 (baseline; same 3
+        orderlist/picklist) · library build EXIT 0 (12 dist index.d.ts
+        byte-identical to src) · showcase build EXIT 0 · apidoc parity
+        (semantic): **177 paths, intended-only** = 45 new (35 nulls + 4
+        prop ADDED + 2 emit ADDED + 4 description paths) + cumulative
+        132 · repo-wide lint 0E/473W (467 − 2 no-tabs removed + 8
+        carry-overs).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -745,7 +822,13 @@ below; counts are re-measured, never quoted from memory.
 | Avatar, Chip, Skeleton, Knob, Divider, ProgressBar, MeterGroup | 15 props gain `\| null` (Avatar: label, icon, image, ariaLabelledby, ariaLabel; Chip: label, icon, image; Skeleton: size, borderRadius; Knob: ariaLabelledby, ariaLabel; Divider: align; ProgressBar: value; MeterGroup: value) | runtime `default: null` on each (Button/overlay/tabs/steps precedent, plan-approved truth-fix category) | apidoc-verified (15 diff paths); pending checkpoint |
 | Knob | wrapper description normalized to header text | **doc-only** — hand-written wrapper carried a Tabs copy-paste error; header is the baseline apidoc source (kept) | apidoc-verified (1 description path); pending checkpoint |
 | ProgressBar | wrapper description markdown repaired (missing opening `_` emphasis marker) | **doc-only repair** — broken markdown had poisoned the baseline `.components.default.description` apidoc field (Live Demo link + logo image instead of the description); now the correct text | apidoc-verified (1 description path); pending checkpoint |
-| Avatar, Divider, MeterGroup | wrapper Live Demo URLs normalized to header value (generator template: no-www + trailing slash) | **doc-only** — zero apidoc impact (URLs not surfaced); Chip/Tag/ProgressBar/ProgressSpinner/Knob wrappers already template-shaped | generator-normalized; pending checkpoint |
+| Avatar, Divider, MeterGroup | wrapper Live Demo URLs normalized to header value (generator template: header verbatim + trailing slash) | **doc-only** — zero apidoc impact (URLs not surfaced); Chip/Tag/ProgressBar/ProgressSpinner/Knob wrappers already template-shaped | generator-normalized; pending checkpoint |
+| InputNumber, InputMask, InputOtp, InputIcon | new props added to published types: InputNumber `required?: boolean \| undefined`; InputMask `formControl?: Record<string, any> \| undefined`; InputOtp `fluid?: boolean \| undefined \| null`; InputIcon `class?: any` | **prop additions** (ToggleButton ariaLabel 1.6 precedent) — runtime props missing from published types; required bound to native input, fluid/class from base spreads / any-type mirror | apidoc-verified (4 ADDED paths); pending checkpoint |
+| InputChips | new emits `'focus': (event: Event) => void` + `'blur': (event: Event) => void` added to published EmitsOptions | **third emit addition** — runtime defineEmits + real emit calls; published EmitsOptions had only 3; Checkbox canonical JSDoc/signature | apidoc-verified (2 ADDED paths); pending checkpoint |
+| InputChips | header description fixed: "groups a collection of contents in tabs." → "is used to enter multiple values on an input field." | **metadata correction** — Tabs copy-paste error in the header; the wrapper text was correct; module apidoc description now correct | apidoc-verified (1 description path); pending checkpoint |
+| InputIcon, IconField | wrapper descriptions normalized to header text (were InputGroup/Select copy-paste errors) | **doc-only** — headers correct, wrappers wrong; generator aligns to header | apidoc-verified (2 description paths); pending checkpoint |
+| InputNumber, InputMask, InputOtp, Textarea, InputChips | 35 props gain `\| null` (28 explicit runtime `default: null` + 7 spread-inherited baseInputProps size/fluid `default: null`) | runtime default null (Button/overlay/tabs/steps/display precedent, plan-approved truth-fix category); InputChips separator skipped (`any \| null` no-op) | apidoc-verified (35 diff paths); pending checkpoint |
+| InputIcon, FloatLabel, IftaLabel | wrapper Live Demo URLs corrected from inputtext/ to their header pages (inputgroup/floatlabel/iftalabel) | **doc-only** — hand-written wrappers pointed at the wrong page; header is source of truth | generator-normalized; pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

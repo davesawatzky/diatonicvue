@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type InputGroupPassThroughOptionType = InputGroupPassThroughAttributes | ((options: InputGroupPassThroughMethodOptions) => InputGroupPassThroughAttributes | string) | string | null | undefined
-
+export type InputGroupPassThroughOptionType = InputGroupPassThroughAttributes | ((options: InputGroupPassThroughMethodOptions) => InputGroupPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -39,7 +38,6 @@ export interface InputGroupPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputGroupProps.pt}
@@ -55,14 +53,12 @@ export interface InputGroupPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputGroupPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in InputGroup component.
  */
@@ -87,7 +83,6 @@ export interface InputGroupProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in InputGroup component.
  */
@@ -102,13 +97,12 @@ export interface InputGroupSlots {
    */
   [key: string]: (node: any) => VNode[]
 }
-
 /**
  * Defines valid emits in InputGroup component.
  */
-export interface InputGroupEmitsOptions {}
-
-export declare type InputGroupEmits = EmitFn<InputGroupEmitsOptions>
+export interface InputGroupEmitsOptions {
+}
+export type InputGroupEmits = EmitFn<InputGroupEmitsOptions>
 
 /**
  * **PrimeVue - InputGroup**

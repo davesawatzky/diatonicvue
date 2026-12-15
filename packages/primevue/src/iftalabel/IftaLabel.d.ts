@@ -12,10 +12,8 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { TransitionProps, VNode } from 'vue'
 
-export declare type IftaLabelPassThroughOptionType = IftaLabelPassThroughAttributes | ((options: IftaLabelPassThroughMethodOptions) => IftaLabelPassThroughAttributes | string) | string | null | undefined
-
-export declare type IftaLabelPassThroughTransitionType = TransitionProps | ((options: IftaLabelPassThroughMethodOptions) => TransitionProps) | undefined
-
+export type IftaLabelPassThroughOptionType = IftaLabelPassThroughAttributes | ((options: IftaLabelPassThroughMethodOptions) => IftaLabelPassThroughAttributes | string) | string | null | undefined
+export type IftaLabelPassThroughTransitionType = TransitionProps | ((options: IftaLabelPassThroughMethodOptions) => TransitionProps) | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -41,7 +39,6 @@ export interface IftaLabelPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link IftaLabelProps.pt}
@@ -57,14 +54,12 @@ export interface IftaLabelPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface IftaLabelPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in IftaLabel component.
  */
@@ -89,7 +84,6 @@ export interface IftaLabelProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in IftaLabel component.
  */
@@ -99,20 +93,19 @@ export interface IftaLabelSlots {
    */
   default: () => VNode[]
 }
-
 /**
  * Defines valid emits in IftaLabel component.
  */
-export interface IftaLabelEmitsOptions {}
-
-export declare type IftaLabelEmits = EmitFn<IftaLabelEmitsOptions>
+export interface IftaLabelEmitsOptions {
+}
+export type IftaLabelEmits = EmitFn<IftaLabelEmitsOptions>
 
 /**
  * **PrimeVue - IftaLabel**
  *
  * _IftaLabel visually integrates a label within its form element._
  *
- * [Live Demo](https://www.primevue.org/inputtext/)
+ * [Live Demo](https://www.primevue.org/iftalabel/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

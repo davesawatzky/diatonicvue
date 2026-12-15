@@ -13,10 +13,8 @@ import type { InputTextPassThroughOptions } from 'primevue/inputtext'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type RoundingMode = 'ceil' | 'floor' | 'expand' | 'trunc' | 'halfCeil' | 'halfFloor' | 'halfExpand' | 'halfTrunc' | 'halfEven'
-
-export declare type InputNumberPassThroughOptionType<T = any> = InputNumberPassThroughAttributes | ((options: InputNumberPassThroughMethodOptions<T>) => InputNumberPassThroughAttributes | string) | string | null | undefined
-
+export type RoundingMode = 'ceil' | 'floor' | 'expand' | 'trunc' | 'halfCeil' | 'halfFloor' | 'halfExpand' | 'halfTrunc' | 'halfEven'
+export type InputNumberPassThroughOptionType<T = any> = InputNumberPassThroughAttributes | ((options: InputNumberPassThroughMethodOptions<T>) => InputNumberPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -42,7 +40,6 @@ export interface InputNumberPassThroughMethodOptions<T> {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -56,7 +53,6 @@ export interface InputNumberSharedPassThroughMethodOptions {
    */
   state: InputNumberState
 }
-
 /**
  * Custom input event.
  * @see {@link InputNumberEmitsOptions.input}
@@ -75,7 +71,6 @@ export interface InputNumberInputEvent {
    */
   formattedValue: string
 }
-
 /**
  * Custom blur event.
  * @see {@link InputNumberEmitsOptions.blur}
@@ -90,7 +85,6 @@ export interface InputNumberBlurEvent {
    */
   value: string
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputNumberProps.pt}
@@ -135,14 +129,12 @@ export interface InputNumberPassThroughOptions<T = any> {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputNumberPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in InputNumber component.
  */
@@ -162,7 +154,6 @@ export interface InputNumberState {
    */
   focused: boolean
 }
-
 /**
  * Defines valid listeners in InputNumber component.
  */
@@ -193,7 +184,6 @@ export interface InputNumberButtonListeners {
    */
   onKeyup: (event: Event) => void
 }
-
 /**
  * Defines valid properties in InputNumber component.
  */
@@ -228,11 +218,11 @@ export interface InputNumberProps {
   /**
    * Style class of the increment button.
    */
-  incrementButtonClass?: string | undefined
+  incrementButtonClass?: string | undefined | null
   /**
    * Style class of the decrement button.
    */
-  decrementButtonClass?: string | undefined
+  decrementButtonClass?: string | undefined | null
   /**
    * Style class of the increment icon.
    * @deprecated since v4.0. Use 'incrementIcon'.
@@ -269,11 +259,11 @@ export interface InputNumberProps {
   /**
    * Text to display before the value.
    */
-  prefix?: string | undefined
+  prefix?: string | undefined | null
   /**
    * Text to display after the value.
    */
-  suffix?: string | undefined
+  suffix?: string | undefined | null
   /**
    * The currency to use in currency formatting. Possible values are the [ISO 4217 currency codes](https://www.six-group.com/en/products-services/financial-information/data-standards.html#scrollTo=maintenance-agency), such as 'USD' for the US dollar, 'EUR' for the euro, or 'CNY' for the Chinese RMB.
    * There is no default value; if the style is 'currency', the currency property must be provided.
@@ -307,11 +297,11 @@ export interface InputNumberProps {
   /**
    * Minimum boundary value.
    */
-  min?: number | undefined
+  min?: number | undefined | null
   /**
    * Maximum boundary value.
    */
-  max?: number | undefined
+  max?: number | undefined | null
   /**
    * Step factor to increment/decrement the value.
    * @defaultValue 1
@@ -335,7 +325,7 @@ export interface InputNumberProps {
   /**
    * Defines the size of the component.
    */
-  size?: HintedString<'small' | 'large'> | undefined
+  size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false
@@ -359,32 +349,37 @@ export interface InputNumberProps {
   /**
    * Placeholder text for the input.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * Spans 100% width of the container when enabled.
    * @defaultValue null
    */
-  fluid?: boolean | undefined
+  fluid?: boolean | undefined | null
   /**
-   * 	Identifier of the focus input to match a label defined for the chips.
+   * Identifier of the focus input to match a label defined for the chips.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
+  /**
+   * When present, it specifies that the element is required.
+   * @defaultValue false
+   */
+  required?: boolean | undefined
   /**
    * Form control object, typically used for handling validation and form state.
    */
@@ -409,7 +404,6 @@ export interface InputNumberProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in InputNumber component.
  */
@@ -462,7 +456,6 @@ export interface InputNumberSlots {
     clearCallback: (event: Event) => void
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in InputNumber component.
  */
@@ -493,9 +486,7 @@ export interface InputNumberEmitsOptions {
    */
   'blur': (event: InputNumberBlurEvent) => void
 }
-
-export declare type InputNumberEmits = EmitFn<InputNumberEmitsOptions>
-
+export type InputNumberEmits = EmitFn<InputNumberEmitsOptions>
 export interface InputNumberMethods {
   /**
    * Returns Intl.NumberFormat object.

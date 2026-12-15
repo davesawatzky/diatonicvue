@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type InputGroupAddonPassThroughOptionType = InputGroupAddonPassThroughAttributes | ((options: InputGroupAddonPassThroughMethodOptions) => InputGroupAddonPassThroughAttributes | string) | string | null | undefined
-
+export type InputGroupAddonPassThroughOptionType = InputGroupAddonPassThroughAttributes | ((options: InputGroupAddonPassThroughMethodOptions) => InputGroupAddonPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -35,7 +34,6 @@ export interface InputGroupAddonPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputGroupAddonProps.pt}
@@ -51,14 +49,12 @@ export interface InputGroupAddonPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputGroupAddonPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines valid properties in InputGroupAddon component.
  */
@@ -83,7 +79,6 @@ export interface InputGroupAddonProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in InputGroupAddon component.
  */
@@ -98,20 +93,19 @@ export interface InputGroupAddonSlots {
    */
   [key: string]: (node: any) => VNode[]
 }
-
 /**
  * Defines valid emits in InputGroupAddon component.
  */
-export interface InputGroupAddonEmitsOptions {}
-
-export declare type InputGroupAddonEmits = EmitFn<InputGroupAddonEmitsOptions>
+export interface InputGroupAddonEmitsOptions {
+}
+export type InputGroupAddonEmits = EmitFn<InputGroupAddonEmitsOptions>
 
 /**
  * **PrimeVue - InputGroupAddon**
  *
  * _InputGroupAddon displays text, icon, buttons and other content can be grouped next to an input._
  *
- * [Live Demo](https://www.primevue.org/inputgroupaddon/)
+ * [Live Demo](https://www.primevue.org/inputgroup/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *

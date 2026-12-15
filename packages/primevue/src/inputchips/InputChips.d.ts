@@ -1,6 +1,6 @@
 /**
  *
- * InputChips groups a collection of contents in tabs.
+ * InputChips is used to enter multiple values on an input field.
  *
  * [Live Demo](https://www.primevue.org/inputchips/)
  *
@@ -13,8 +13,7 @@ import type { ChipPassThroughOptions } from 'primevue/chip'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { InputHTMLAttributes, VNode } from 'vue'
 
-export declare type InputChipsPassThroughOptionType = InputChipsPassThroughAttributes | ((options: InputChipsPassThroughMethodOptions) => InputChipsPassThroughAttributes | string) | string | null | undefined
-
+export type InputChipsPassThroughOptionType = InputChipsPassThroughAttributes | ((options: InputChipsPassThroughMethodOptions) => InputChipsPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -44,7 +43,6 @@ export interface InputChipsPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom shared passthrough(pt) option method.
  */
@@ -58,7 +56,6 @@ export interface InputChipsSharedPassThroughMethodOptions {
    */
   state: InputChipsState
 }
-
 /**
  * Custom add event.
  * @see {@link InputChipsEmitsOptions.add}
@@ -73,14 +70,13 @@ export interface InputChipsAddEvent {
    */
   value: any
 }
-
 /**
  * Custom remove event.
  * @see {@link InputChipsEmitsOptions.remove}
  * @extends InputChipsAddEvent
  */
-export interface InputChipsRemoveEvent extends InputChipsAddEvent {}
-
+export interface InputChipsRemoveEvent extends InputChipsAddEvent {
+}
 /**
  * Custom passthrough(pt) options.
  * @see {@link InputChipsProps.pt}
@@ -121,14 +117,12 @@ export interface InputChipsPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface InputChipsPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in InputChips component.
  */
@@ -151,7 +145,6 @@ export interface InputChipsState {
    */
   focusedIndex: number
 }
-
 /**
  * Defines valid properties in InputChips component.
  */
@@ -159,16 +152,16 @@ export interface InputChipsProps {
   /**
    * Value of the component.
    */
-  modelValue?: any[]
+  modelValue?: any[] | null
   /**
    * Maximum number of entries allowed.
    */
-  max?: number | undefined
+  max?: number | undefined | null
   /**
    * Whether to add an item when the input loses focus.
    * @defaultValue false
    */
-  addOnBlur?: boolean | undefined
+  addOnBlur?: boolean | undefined | null
   /**
    * Whether to allow duplicate values or not.
    * @defaultValue true
@@ -179,21 +172,21 @@ export interface InputChipsProps {
    */
   separator?: string | any
   /**
-   * 	Identifier of the focus input to match a label defined for the inputchips.
+   * Identifier of the focus input to match a label defined for the inputchips.
    */
-  inputId?: string | undefined
+  inputId?: string | undefined | null
   /**
    * Style class of the input field.
    */
-  inputClass?: string | object | undefined
+  inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
    */
-  inputStyle?: object | undefined
+  inputStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
    */
-  inputProps?: InputHTMLAttributes | undefined
+  inputProps?: InputHTMLAttributes | undefined | null
   /**
    * Icon to display in chip remove action.
    */
@@ -216,19 +209,19 @@ export interface InputChipsProps {
    * Specifies the input variant of the component.
    * @defaultValue outlined
    */
-  variant?: HintedString<'outlined' | 'filled'> | undefined
+  variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * Placeholder text for the input.
    */
-  placeholder?: string | undefined
+  placeholder?: string | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
    */
-  ariaLabelledby?: string | undefined
+  ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
    */
-  ariaLabel?: string | undefined
+  ariaLabel?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */
@@ -322,9 +315,18 @@ export interface InputChipsEmitsOptions {
    * @param {InputChipsRemoveEvent} event - Custom remove event.
    */
   'remove': (event: InputChipsRemoveEvent) => void
+  /**
+   * Callback to invoke when the component receives focus.
+   * @param {Event} event - Browser event.
+   */
+  'focus': (event: Event) => void
+  /**
+   * Callback to invoke when the component loses focus.
+   * @param {Event} event - Browser event.
+   */
+  'blur': (event: Event) => void
 }
-
-export declare type InputChipsEmits = EmitFn<InputChipsEmitsOptions>
+export type InputChipsEmits = EmitFn<InputChipsEmitsOptions>
 
 /**
  * **PrimeVue - InputChips**
