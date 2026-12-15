@@ -12,8 +12,7 @@ import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
 
-export declare type VirtualScrollerPassThroughOptionType = VirtualScrollerPassThroughAttributes | ((options: VirtualScrollerPassThroughMethodOptions) => VirtualScrollerPassThroughAttributes | string) | string | null | undefined
-
+export type VirtualScrollerPassThroughOptionType = VirtualScrollerPassThroughAttributes | ((options: VirtualScrollerPassThroughMethodOptions) => VirtualScrollerPassThroughAttributes | string) | string | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -43,7 +42,6 @@ export interface VirtualScrollerPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Custom scroll index change event.
  * @see {@link VirtualScrollerEmitsOptions['scroll-index-change']}
@@ -58,21 +56,20 @@ export interface VirtualScrollerScrollIndexChangeEvent {
    */
   last: number
 }
-
 /**
  * Custom lazy event.
  * @see {@link VirtualScrollerEmitsOptions['scroll-index-change']}
  * @extends VirtualScrollerScrollIndexChangeEvent
  */
-export interface VirtualScrollerLazyEvent extends VirtualScrollerScrollIndexChangeEvent {}
-
+export interface VirtualScrollerLazyEvent extends VirtualScrollerScrollIndexChangeEvent {
+}
 /**
  * Custom virtualscroller viewport metadata.
  * @see {@link VirtualScrollerEmitsOptions['scroll-index-change']}
  * @extends VirtualScrollerScrollIndexChangeEvent
  */
-export interface VirtualScrollerViewport extends VirtualScrollerScrollIndexChangeEvent {}
-
+export interface VirtualScrollerViewport extends VirtualScrollerScrollIndexChangeEvent {
+}
 /**
  * Virtual scroller rendered range.
  */
@@ -91,7 +88,6 @@ export interface VirtualScrollerRangeMethod {
    */
   viewport: VirtualScrollerViewport
 }
-
 /**
  * Custom item options.
  */
@@ -125,7 +121,6 @@ export interface VirtualScrollerItemOptions {
    */
   [key: string]: any
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link VirtualScrollerProps.pt}
@@ -157,14 +152,12 @@ export interface VirtualScrollerPassThroughOptions {
    */
   hooks?: ComponentHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface VirtualScrollerPassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current inline state in VirtualScroller component.
  */
@@ -211,14 +204,13 @@ export interface VirtualScrollerState {
    */
   contentStyle: any
 }
-
 /**
  * Custom virtualscroller loader options
  * @see {@link VirtualScrollerItemOptions}
  * @extends VirtualScrollerItemOptions
  */
-export interface VirtualScrollerLoaderOptions extends VirtualScrollerItemOptions {}
-
+export interface VirtualScrollerLoaderOptions extends VirtualScrollerItemOptions {
+}
 /**
  * Defines valid properties in VirtualScroller component.
  */
@@ -226,7 +218,7 @@ export interface VirtualScrollerProps {
   /**
    * Unique identifier of the element.
    */
-  id?: string | undefined
+  id?: string | undefined | null
   /**
    * Inline style of the component.
    */
@@ -261,7 +253,7 @@ export interface VirtualScrollerProps {
    * According to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number.
    * @defaultValue half the number of items shown in the view.
    */
-  numToleratedItems?: number | undefined
+  numToleratedItems?: number | undefined | null
   /**
    * Delay in scroll before new data is loaded.
    * @defaultValue 0
@@ -352,7 +344,6 @@ export interface VirtualScrollerProps {
    */
   unstyled?: boolean
 }
-
 /**
  * Defines valid slots in VirtualScroller component.
  */
@@ -460,7 +451,6 @@ export interface VirtualScrollerSlots {
     class: string
   }) => VNode[]
 }
-
 /**
  * Defines valid emits in VirtualScroller component.
  */
@@ -486,9 +476,7 @@ export interface VirtualScrollerEmitsOptions {
    */
   'lazy-load': (event: VirtualScrollerLazyEvent) => void
 }
-
-export declare type VirtualScrollerEmits = EmitFn<VirtualScrollerEmitsOptions>
-
+export type VirtualScrollerEmits = EmitFn<VirtualScrollerEmitsOptions>
 export interface VirtualScrollerMethods {
   /**
    * Scroll to move to a specific position.

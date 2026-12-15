@@ -2126,6 +2126,83 @@ below; counts are re-measured, never quoted from memory.
         build EXIT 0 · repo-wide lint 0E/818W — ZERO delta vs 1.28 (all
         @param tags match their signatures; Editor's toolbar slot has no
         slot-scope params -> no carry-overs).
+- [x] Batch 1.30 — VirtualScroller: the LAST component shadow (537-line
+      d.ts, largest of the campaign) -> types module -> regenerate ->
+      gates -> apidoc parity -> flag list.
+      - Scope: pure derivation (.d.ts minus wrapper minus DefineComponent,
+        2 `export declare type` -> `export type`; leftover-declare 0);
+        SFC untouched. hasMethods case (VirtualScrollerMethods defined
+        BEFORE the wrapper, survives derivation; generator detected ->
+        4th type arg re-emitted; same path as Chart 1.29). Wrapper JSDoc
+        re-emitted byte-identical to hand-written (header-derived).
+      - **2 truth-fixes** (explicit runtime `default: null`, 1.28
+        precedent): `id` (`{type: String, default: null}`; published
+        `string | undefined` -> `string | undefined | null`) and
+        `numToleratedItems` (`{type: Number, default: null}`; published
+        `number | undefined` -> `number | undefined | null`; existing
+        `@defaultValue half the number...` JSDoc kept verbatim, no new
+        tag). `items` ALREADY had `| null` (published `any[] | any[][] |
+        undefined | null` = runtime `default: null` + official docs'
+        `null | any[] | any[][]`) — no change.
+      - **`columns` runtime prop NOT published — gap KEPT, flagged** (NOT
+        an addition): runtime `{type: Array, default: null}` (present in
+        the original BaseVirtualScroller since the monorepo conversion,
+        git-verified) BUT the official upstream API docs' props table
+        OMITS columns (verified via primevue.dev LLM markdown — the
+        published surface = the official surface discipline; contrast
+        PickList/OrderList/Editor `disabled` additions, which upstream
+        documents). No JSDoc source exists to mirror verbatim; a
+        from-scratch description + type (`any[]`? `number[]`?) would be
+        invented -> Follow-ups pending approval.
+      - Parity audits: emits 4 = 4 (`update:numToleratedItems`/scroll/
+        `scroll-index-change`/`lazy-load` — payload shapes match the
+        runtime emit call sites field-for-field; `scroll` = native
+        Event, the two custom events = ScrollIndexChangeEvent/LazyEvent).
+        Props: published 27 = runtime 27 − columns + onLazyLoad
+        (callback-prop convention for the lazy-load emit). Methods:
+        published VirtualScrollerMethods = 4 (scrollTo/scrollToIndex/
+        scrollInView/getRenderedRange); the extra exposed-channel members
+        (getOptions/getLoaderOptions/contentRef — SFC comment:
+        slot-prop-reachable, FileUpload precedent) stay OUT of the
+        published type by design. `tabindex` published `number | string`
+        vs runtime Number-only — published-looser KEPT (Dock precedent).
+      - `any` census — 21 sites, ALL KEPT (1.26-1.29 pure-derivation
+        mode; eradication deferred): PT boilerplate x5 (instance/attrs/
+        parent + ItemOptions/PassThroughAttributes `[key: string]: any`
+        extension points) + State internals x3 (loaderArr any[],
+        spacerStyle/contentStyle any) + Props extension points x4
+        (style/class any, items `any[] | any[][]`, dt DesignToken<any>)
+        + slot-scope x9 (items, contentRef `el`, getLoaderOptions `ext`,
+        itemSize, rows, columns, spacerStyle, contentStyle, item).
+      - d.ts diff (generated vs hand-written): 10+/22- (537 -> 525
+        lines) = 2 truth-fixes + 2 declare-type + 3 empty-interface
+        `{}` -> multi-line cosmetic (ChartSlots 1.29 pattern) + blank-line
+        normalization. No other surface change.
+      - 12 cross-component importers (DataTable/Select/Listbox/MultiSelect/
+        AutoComplete/Column/Config .ts+.d.ts + root index barrel) import
+        5 stable named types (Props/PassThroughOptions/PassThroughOptionType/
+        ItemOptions/LoaderOptions) — all 16 named exports preserved by the
+        derivation; typecheck + build verify resolution end-to-end.
+      - Retroactive finding (NOT fixed — outside approved categories):
+        published `VirtualScrollerState.d_loading: number` vs runtime
+        `ref<boolean>(props.loading)` (the published JSDoc itself says
+        "Current loading state as a boolean") — a genuine published type
+        mismatch, but State-surface correction is not a null-truth-fix or
+        evidenced prop-addition -> Follow-ups.
+      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (dist
+        index.d.ts byte-identical to src) · apidoc build EXIT 0 · apidoc
+        parity (semantic): **479 paths = 477 + exactly the 2 intended
+        paths** (`props[id].type` + `props[numToleratedItems].type` gain
+        `| null`; 0 REMOVED — declare-type/empty-interface cosmetics
+        apidoc-invisible) · unit suite 3F/435P of 438 (exact baseline;
+        type-only changes) · showcase build EXIT 0 · repo-wide lint
+        **0E/836W = 818 + 18 carry-overs** — all `jsdoc/check-param-names`
+        in VirtualScroller.ts (content slot scope x14, item x2, loader x1,
+        loadingicon x1; rule disabled for `**/*.d.ts` but active for `.ts`
+        — the hand-written d.ts carried the identical JSDoc silently).
+        Verbatim JSDoc KEPT per the 1.18-1.27 carry-over precedent:
+        adding the `scope.*` @param tags would flow into the regenerated
+        d.ts -> unintended apidoc paths. **New lint baseline: 0E/836W.**
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -2256,6 +2333,9 @@ below; counts are re-measured, never quoted from memory.
 | chart | new prop gains `\| null`: `canvasProps?: CanvasHTMLAttributes \| undefined \| null` | runtime explicit `{type: null, default: null}` (the only explicit `default: null` in the 1.29 scope; spread into the canvas v-bind); published type was missing null (Badge precedent, plan-approved truth-fix category) | apidoc-verified (1 diff path, 477 = 475 + 2); pending checkpoint |
 | editor | new prop added to published types: `disabled?: boolean \| undefined` | **prop addition** (PickList/OrderList 1.x precedent) — baseEditableHolderProps spread includes `disabled: {type: Boolean, default: false}` but published EditorProps omitted it while all migrated siblings publish it; AutoComplete sibling JSDoc verbatim + `@defaultValue false`; inserted after `invalid` mirroring AutoComplete adjacency | apidoc-verified (1 ADDED path); pending checkpoint |
 | editor, chart | ~17 + ~11 `any` sites ALL KEPT (pure-derivation mode, 1.26/1.27 precedent; eradication deferred) | Editor: PT boilerplate + defaultValue/formats/editorStyle/modules shorthands (extension points) + formControl `Record<string, any>` (shared base, 9-sibling identical) + Quill emit payloads (quill ships NO .d.ts — untypeable; textValue `string` at runtime recorded as clearest eradication candidate). Chart: PT boilerplate + chart.js-related element/dataset/plugins/loaded/getChart/generateLegend (chart.js HAS .d.ts — ActiveElement/Plugin/Chart knowable — but external-library typing deferred to eradication as an architectural decision) | no apidoc change (any-sites unchanged); recorded decision |
+| virtualscroller | 2 props gain `\| null` — `id` + `numToleratedItems` | runtime explicit `{type: String/Number, default: null}` (established precedent, 1.28); `items` already had null (verified against official docs' `null \| any[] \| any[][]`); numToleratedItems' existing `@defaultValue half the number...` JSDoc kept verbatim (no new tag) | apidoc-verified (2 diff paths, 479 = 477 + 2); pending checkpoint |
+| virtualscroller | `columns` runtime prop (`{type: Array, default: null}`) NOT published — gap KEPT, no addition | official upstream API docs omit columns from the props table (primevue.dev LLM markdown verified); runtime has it since the monorepo conversion (original BaseVirtualScroller, git-verified); published = official surface discipline — contrast PickList/OrderList/Editor `disabled` (upstream-documented copy gaps); no verbatim JSDoc source + type ambiguous (`any[]` vs `number[]` — used as `.slice()`d array whose `.length` = column count) -> would be invented | no apidoc change; recorded decision + Follow-up |
+| virtualscroller | 21 `any` sites ALL KEPT (pure-derivation mode, 1.26-1.29 precedent; eradication deferred) | PT boilerplate x5 + State internals x3 + Props extension points x4 (style/class/items/dt) + slot-scope x9 | no apidoc change (any-sites unchanged); recorded decision |
 
 ## Follow-ups recorded (not this plan)
 
@@ -2320,3 +2400,20 @@ below; counts are re-measured, never quoted from memory.
   prop-addition audit (runtime defineProps props missing from published
   interfaces, all default values — not just `default: null`) is the natural
   companion to the 1.27 truth-fix audit.
+- **VirtualScroller `columns` prop unpublished** (1.30 finding): runtime
+  accepts `{type: Array, default: null}` but upstream's official API docs
+  omit it — adding it would diverge from the official surface with an
+  invented JSDoc + ambiguous type. Pending user approval: either keep the
+  gap (official parity) or publish with an agreed description/type.
+- **VirtualScroller `State.d_loading` type mismatch** (1.30 finding):
+  published `d_loading: number` but runtime is `ref<boolean>(props.loading)`
+  (the published JSDoc itself says "as a boolean"). State-surface correction
+  is outside the approved truth-fix/prop-addition categories (it would
+  narrow/correct an apidoc path) -> follow-up with its own parity budget.
+- **18 lint carry-overs in VirtualScroller.ts** (1.30): `jsdoc/check-param-names`
+  on the 4 slot signatures (content scope x14 members, item x2, loader x1,
+  loadingicon x1) — verbatim JSDoc kept per precedent; fixing would flow
+  into the regenerated d.ts -> apidoc drift. If the rule is ever enabled
+  for style/component `.ts` slot JSDoc, these need a bulk `scope.*` @param
+  pass (content-affecting; separate apidoc budget). Lint baseline is now
+  0E/836W.
