@@ -1657,6 +1657,71 @@ below; counts are re-measured, never quoted from memory.
         + 9 FU null types; 0 unintended, 0 lost) · repo-wide lint
         0E/803W (766 + 37 carry-overs; after the record append; no-tabs
         stays 35).
+- [x] Batch 1.23 — directive-mode generator pass + tooltip (directive
+      spike): generator → types into source → regenerate → gates → apidoc
+      parity → flag list. Scope: generator directive mode (new
+      infrastructure) + 1 shadow → 1 sibling types module (Tooltip.ts,
+      200-line body; retires the 214-line hand-written d.ts). SFC macro
+      conversion skipped (1.2–1.22 precedent). Findings:
+      - **Generator directive mode** (`scripts/generate-dts.mjs`): directive
+        types modules export the `<Name>DirectiveBinding` shape instead of
+        the macro triple, so `isComponentModule` is false and the emitted
+        declarations would otherwise stand alone — missing the wrapper.
+        Added: `isDirectiveModule` (detects the `<Name>DirectiveBinding`
+        export — all 7 directive shadows have it); `ensureObjectDirectiveImport`
+        (the body only uses `DirectiveBinding`, so tsc emit drops
+        `ObjectDirective`; the wrapper needs it back — merged + sorted into
+        the 'vue' import, mirroring `ensureDefineComponentImport`);
+        `buildDirectiveWrapper` (module JSDoc WITHOUT `@group Component`,
+        bare `ObjectDirective` default export, NO `GlobalComponents`
+        augmentation — directives are never globally registered;
+        description/URL derive from the header, single source of truth).
+        Main loop branches component → directive → pure data-shape.
+        Header docstring updated (two shapes → three). Backward-compatible:
+        the 22 regenerated components + pure data-shape modules are
+        unaffected.
+      - **Derivation**: lifted near-verbatim (cp + targeted edits):
+        wrapper stripped (200-line body kept); `export declare type` →
+        `export type` (×1); dropped `ObjectDirective` from the 'vue'
+        import (the generator's ensureObjectDirectiveImport re-adds it —
+        the round-trip reproduces the hand-written import line exactly).
+      - **Audit — tooltip clean**: TooltipOptions 9 option fields match the
+        runtime reads exactly (value, disabled, id, class, escape,
+        fitContent, showDelay, hideDelay, autoHide — all read via
+        `options.value.X` in Tooltip.js). dt/pt/ptOptions/unstyled/hooks
+        are the directive BASE contract, NOT dead drift: BaseDirective
+        consumes them generically (`value.pt`/`value.ptOptions` at
+        BaseDirective.js:29/186, `value.unstyled` at :233, `value.dt` at
+        :237 — preset/cx/PT pipeline runs for every directive use).
+        Modifiers right/left/top/bottom/focus published; runtime reads
+        focus/top/left/bottom; `right` is the implicit else-branch position
+        fallback — no gap. Binding `value?: string | TooltipOptions`
+        matches the runtime string/object handling. DirectiveHooks real
+        (`hooks?: DirectiveHooks` + @see). No dead imports. No runtime
+        `validator()` (clean).
+      - **Wrapper normalization** (doc-only, flagged): the hand-written
+        wrapper diverged from its own module header — `www.` URL vs the
+        header's no-www (Drawer/Popover 1.7, DatePicker 1.21 precedent);
+        the generator takes the header as single source of truth, so the
+        wrapper URL is now `primevue.org/tooltip/` (no-www; the header has
+        no trailing slash, the generator appends one). Directive wrappers
+        are NOT apidoc-indexed (directive nodes have no `components` key —
+        only description/interfaces/tokens/types), so zero parity impact.
+      - **Generator cosmetics**: blank-line removals between declarations +
+        the declare-type conversion (established, 1.20–1.22 precedent).
+      - **No new lint carry-overs** (Tooltip.ts 0W — directive JSDoc has no
+        `@param scope` slot-scope signatures, unlike components).
+      - **Cluster note**: badgedirective is runtime-deprecated
+        (`console.warn('Deprecated since v4. Use OverlayBadge component
+        instead.')`) — an upstream deprecation notice, out of scope per
+        plan; its header carries no `@deprecated` tag.
+      - Gates: primevue typecheck EXIT 0 · eslint 0 errors 0 warnings
+        (cluster; .d.ts + generator clean) · unit suite 3F/435P of 438
+        (baseline; same 3 orderlist/picklist) · library build EXIT 0 (dist
+        index.d.ts byte-identical to src) · showcase build EXIT 0 ·
+        apidoc parity (semantic): **455 paths = 421 + 34 unchanged** (0 new,
+        0 lost — directive wrapper not apidoc-indexed) · repo-wide lint
+        0E/803W (unchanged; after the record append; no-tabs stays 35).
 - [ ] Per batch (≈137 component shadows + 123 styles): types into source →
       public-`any` tightening → regenerate → gates → apidoc parity → flag
       list. Findings appended per batch.
@@ -1771,6 +1836,7 @@ below; counts are re-measured, never quoted from memory.
 | autocomplete, fileupload | 34 props gain `\| null` (AC 25: suggestions, placeholder, dataKey, inputId, inputStyle, inputClass, panelStyle, panelClass, overlayStyle, overlayClass, dropdownIcon, dropdownClass, loader, loadingIcon, removeTokenIcon, chipIcon, virtualScrollerOptions, searchMessage, selectionMessage, emptySelectionMessage, emptySearchMessage, ariaLabel, ariaLabelledby, size, fluid; FU 9: name, url, accept, maxFileSize, fileLimit, chooseLabel, uploadLabel, cancelLabel, chooseButtonProps) | runtime `default: null` on each (AC: 23 explicit + size/fluid via spread-inherited baseInputProps; FU: 8 explicit + chooseButtonProps valid `{ type: null, default: null }`); published types were lying (Badge/DataTable/DatePicker precedent). FU chooseIcon/uploadIcon/cancelIcon (default undefined), style/class (`type: null` quirk + `any` collapse), uploadButtonProps/cancelButtonProps (factory defaults) correctly not re-flagged | apidoc-verified (34 diff paths = 25 AC + 9 FU null types; 0 lost); pending checkpoint |
 | autocomplete | dead published slot `content` KEPT (no runtime site) | **no-narrow rule** — published `content` slot (items/class scope, legacy shape) with no `<slot name="content">` in AutoComplete.vue (Message 'sticky' 1.19 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
 | fileupload | emit naming-form mismatch `remove-uploaded-file` (runtime kebab) vs `removeUploadedFile` (published camel) KEPT as published | **never-widen rule** — published camelCase is the upstream-documented form indexed in the baseline; Vue's camelize emit matching makes both listener forms work; adding a duplicate kebab key would change the apidoc surface without adding user-facing truth; first kebab/camel case in the campaign | no apidoc change (10 = 10 emit parity); recorded decision |
+| tooltip | wrapper Live Demo URL normalization (`www.primevue.org/tooltip/` → `primevue.org/tooltip/`) | **doc-only** — the hand-written wrapper diverged from its own module header (www vs the header's no-www); the generator takes the header as single source of truth (Drawer/Popover 1.7, DatePicker 1.21 precedent); the header has no trailing slash, the generator appends one; directive wrappers are not apidoc-indexed (directive nodes have no `components` key) | apidoc-invisible (455 paths unchanged); pending checkpoint |
 
 ## Follow-ups recorded (not this plan)
 

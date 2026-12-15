@@ -5,12 +5,17 @@
  *
  * The types module is the source of truth for the public API shapes
  * (<Component>Props / <Component>Slots / <Component>Emits / PT family /
- * data-shape types). Types modules come in two shapes:
+ * data-shape types). Types modules come in three shapes:
  *
  * - **component** — exports the full macro triple (`<Component>Props` /
  *   `<Component>Slots` / `<Component>Emits`); the script emits its
  *   declarations and assembles the component wrapper (module JSDoc,
  *   `DefineComponent` default export, `GlobalComponents` augmentation).
+ * - **directive** — exports the `<Component>DirectiveBinding` shape; the
+ *   script emits its declarations and assembles the directive wrapper
+ *   (module JSDoc, bare `ObjectDirective` default export, no
+ *   `GlobalComponents` augmentation — directives are never globally
+ *   registered).
  * - **pure data-shape** — shared interfaces with no props home (`MenuItem`,
  *   `TreeNode`, …); the emitted declarations stand alone.
  *
@@ -92,6 +97,38 @@ function ensureDefineComponentImport(content) {
 }
 
 /**
+ * The directive wrapper references `ObjectDirective`; make sure the 'vue'
+ * type import carries it (merged + sorted — the types module body only uses
+ * `DirectiveBinding`, so tsc emit would otherwise drop `ObjectDirective`).
+ */
+function ensureObjectDirectiveImport(content) {
+  const re = /import type \{([^}]*)\} from 'vue'/
+  const match = content.match(re)
+  if (match) {
+    const specs = match[1]
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+    if (!specs.includes('ObjectDirective')) {
+      specs.push('ObjectDirective')
+      specs.sort((a, b) => a.localeCompare(b))
+      return content.replace(re, `import type { ${specs.join(', ')} } from 'vue'`)
+    }
+    return content
+  }
+  // No vue import at all: insert one after the last existing import.
+  const imports = [
+    ...content.matchAll(/^import .*$/gm),
+  ]
+  const anchor = imports.at(-1)
+  if (!anchor) {
+    throw new Error('Cannot place ObjectDirective import: no import statements found')
+  }
+  const at = anchor.index + anchor[0].length
+  return `${content.slice(0, at)}\nimport type { ObjectDirective } from 'vue'\n${content.slice(at)}`
+}
+
+/**
  * Component types modules export the full macro triple; pure data-shape
  * modules (MenuItem, TreeNode, …) do not and skip the wrapper.
  */
@@ -99,6 +136,17 @@ function isComponentModule(name, content) {
   return ['Props', 'Slots', 'Emits'].every(kind =>
     new RegExp(`export (?:declare )?(?:interface|type) ${name}${kind}\\b`).test(content),
   )
+}
+
+/**
+ * Directive types modules export the `<Component>DirectiveBinding` shape
+ * (the directive-value contract) instead of the macro triple; they get the
+ * directive wrapper (bare `ObjectDirective` default export, no
+ * `GlobalComponents` augmentation — directives are never globally
+ * registered) instead of the component wrapper.
+ */
+function isDirectiveModule(name, content) {
+  return new RegExp(`export (?:declare )?(?:interface|type) ${name}DirectiveBinding\\b`).test(content)
 }
 
 /**
@@ -214,6 +262,39 @@ export default ${name}
 `
 }
 
+/**
+ * Assembles the directive wrapper: module JSDoc (no `@group` tag) and the
+ * bare `ObjectDirective` default export. Directives are not globally
+ * registered, so there is no `GlobalComponents` augmentation (hand-written
+ * shape). The description/live-demo URL derive from the header JSDoc — the
+ * single source of truth (component-wrapper contract).
+ */
+function buildDirectiveWrapper(name, content) {
+  const { description, url, leadingTags } = parseHeaderInfo(name, content)
+
+  // Deprecated directives keep the `@deprecated` line(s) on top of the
+  // wrapper JSDoc (component-wrapper contract).
+  const tagBlock = leadingTags.length
+    ? `\n * ${leadingTags.join('\n * ')}\n *`
+    : ''
+
+  return `
+/**${tagBlock}
+ * **PrimeVue - ${name}**
+ *
+ * _${description}_
+ *
+ * [Live Demo](${url})
+ * --- ---
+ * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
+ *
+ */
+declare const ${name}: ObjectDirective
+
+export default ${name}
+`
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -298,6 +379,10 @@ try {
     if (isComponentModule(m.name, content)) {
       content = ensureDefineComponentImport(content)
       content = `${content.trimEnd()}\n${buildWrapper(m.name, content)}`
+    }
+    else if (isDirectiveModule(m.name, content)) {
+      content = ensureObjectDirectiveImport(content)
+      content = `${content.trimEnd()}\n${buildDirectiveWrapper(m.name, content)}`
     }
     const target = path.join(srcDir, m.dir, `${m.name}.d.ts`)
     fs.writeFileSync(target, content)

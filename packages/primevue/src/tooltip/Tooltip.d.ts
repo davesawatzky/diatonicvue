@@ -12,8 +12,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 
-export declare type TooltipDirectivePassThroughOptionType = TooltipDirectivePassThroughAttributes | ((options: TooltipPassThroughMethodOptions) => TooltipDirectivePassThroughAttributes) | null | undefined
-
+export type TooltipDirectivePassThroughOptionType = TooltipDirectivePassThroughAttributes | ((options: TooltipPassThroughMethodOptions) => TooltipDirectivePassThroughAttributes) | null | undefined
 /**
  * Custom passthrough(pt) option method.
  */
@@ -32,7 +31,6 @@ export interface TooltipPassThroughMethodOptions {
    */
   global: object | undefined
 }
-
 /**
  * Defines options of Tooltip.
  */
@@ -99,7 +97,6 @@ export interface TooltipOptions {
    */
   unstyled?: boolean
 }
-
 /**
  * Custom passthrough(pt) options.
  * @see {@link TooltipOptions.pt}
@@ -123,14 +120,12 @@ export interface TooltipDirectivePassThroughOptions {
    */
   hooks?: DirectiveHooks
 }
-
 /**
  * Custom passthrough attributes for each DOM elements
  */
 export interface TooltipDirectivePassThroughAttributes {
   [key: string]: any
 }
-
 /**
  * Defines current options in Tooltip directive.
  */
@@ -152,7 +147,6 @@ export interface TooltipContext {
    */
   left: boolean
 }
-
 /**
  * Defines modifiers of Tooltip.
  */
@@ -183,7 +177,6 @@ export interface TooltipDirectiveModifiers {
    */
   focus?: boolean | undefined
 }
-
 /**
  * Binding of Tooltip directive.
  */
@@ -204,7 +197,7 @@ export interface TooltipDirectiveBinding extends Omit<DirectiveBinding, 'modifie
  *
  * _Tooltip directive provides advisory information for a component._
  *
- * [Live Demo](https://www.primevue.org/tooltip/)
+ * [Live Demo](https://primevue.org/tooltip/)
  * --- ---
  * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
