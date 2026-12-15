@@ -145,7 +145,7 @@ structure proof in comment) · `expandPath(path: string[])`.
         `menuitem/` (MenuItem.ts shared surface) — 2026-12-15
   - [x] 1.1b contextmenu + tieredmenu (+ their Sub clones) — 2026-12-15
   - [x] 1.1c menubar + megamenu (+ their Sub clones) — 2026-12-15
-  - [ ] 1.1d panelmenu (+ List/Sub), tabmenu
+  - [x] 1.1d panelmenu (+ List/Sub), tabmenu — 2026-12-15
 - [ ] 1.2 selection family — multiselect, autocomplete, select, listbox,
       cascadeselect, virtualscroller, picklist, orderlist, selectbutton,
       inputchips, splitbutton
@@ -486,4 +486,90 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline) ·
   lint 0E/866W · ratchet 4446 unchanged · apidoc skipped (.vue-only) ·
   dts:drift green post-commit.
+- Commit: `582e5a195` `types(any-eradication): batch 1.1c follow-up — dedup
+  ProcessedItem interfaces into parent .vue`
+
+### Batch 1.1d — panelmenu (+ List/Sub), tabmenu (phase 1)
+
+- Targets: `panelmenu/PanelMenu.vue` (32 tokens), `panelmenu/PanelMenuList.vue`
+  (44), `panelmenu/PanelMenuSub.vue` (20), `tabmenu/TabMenu.vue` (23),
+  `panelmenu/PanelMenu.ts` (11), `tabmenu/TabMenu.ts` (8). Total 138 tokens.
+- Settled strategy:
+  1. ProcessedItem dedup (1.1c-followup convention): `PanelMenuProcessedItem`
+     exported from PanelMenuList.vue's plain `<script lang="ts">` block
+     (ContextMenu-style hazard comment); PanelMenuSub.vue type-imports it.
+     Shape = ContextMenuProcessedItem verbatim (no `columnIndex`; `items` is
+     NOT polymorphic). PanelMenu.vue never touches the processed shape
+     (focusedItem/search live in the List).
+  2. `createProcessedItems(items, level = 0, parent: Record<string, never> |
+     PanelMenuProcessedItem = {}, parentKey = '')` — ContextMenu pattern:
+     literal WITHOUT `items` asserted `as PanelMenuProcessedItem`, then
+     `newItem.items = createProcessedItems(item.items, level + 1, newItem,
+     key)`.
+  3. Falsy-normalization quirk preserved: original
+     `findProcessedItemByItemKey` returns `false` when `items` is undefined
+     and level > 0 (`items || (level === 0 && processedItems.value)`);
+     signature is now `PanelMenuProcessedItem | null | undefined` with an
+     appended `|| undefined` + NB comment — runtime unchanged.
+  4. Vue 3.5.47 prop inference RESOLVED (extends 1.1c item 6): bare
+     `type: Object` props resolve to `Record<string, any>` via
+     `InferPropType`/`ExtractPropTypes`; member access like `.some`/
+     `.closest` resolves via the index signature — no re-typing needed.
+     Mirrored ContextMenuSub exactly: `templates`/`expandedKeys`/
+     `activeItemPath` props stay bare.
+  5. Local payload interfaces (1.1b convention) above `defineOptions`, one
+     set per file: PanelMenuList.vue `PanelMenuSubItemToggleEvent` /
+     `PanelMenuSubItemMouseMoveEvent` / `PanelMenuFocusChangeEvent`;
+     PanelMenuSub.vue local `PanelMenuSubItemToggleEvent` (same shape);
+     PanelMenu.vue `PanelMenuItemToggleEvent` + `PanelMenuHeaderFocusEvent`.
+  6. PanelMenuList.vue: `searchValue: string | null = null` + `!` at the
+     isItemMatched read (TieredMenu precedent — preserves the null init);
+     `searchTimeout: ReturnType<typeof setTimeout> | null`;
+     `focusedItem = ref<PanelMenuProcessedItem | null | undefined>(null)`
+     + `!` at all isNotEmpty-guarded reads (1.1c probe finding 10:
+     isNotEmpty is NOT a type guard); `onArrowLeftKey` parent assignment
+     cast `(focusedItem.value!.parent as PanelMenuProcessedItem)` + NB
+     comment (isNotEmpty({}) is false → empty-parent branch unreachable);
+     `isElementInPanel(event: FocusEvent, element: EventTarget | null)` via
+     `(event.currentTarget as Element).closest(...)`.
+  7. PanelMenu.vue: `model` → `Array as PropType<MenuItem[]>`;
+     `styleExposed`/`exposed` → `Record<string, unknown>`; DOM walkers
+     `findNextHeader/findPrevHeader(panelElement: Element | null,
+     selfCheck = false): HTMLElement | null` via `findSingle(panelElement!,
+     ...) as HTMLElement | null` (1.1c Menubar precedent);
+     `changeExpandedKeys` uses `item.key!` (MenuItem.key is
+     `string | undefined`) + NB comment; `onHeaderClick`/`changeActiveItem`
+     take `MouseEvent | KeyboardEvent` with
+     `event.currentTarget as HTMLElement`.
+  8. TabMenu.vue: `model` → `PropType<MenuItem[]>`; `exposed` →
+     `Record<string, unknown>`; `disabled(item)` keeps the TabMenu-specific
+     `item.disabled === true` check; `onItemClick(event: MouseEvent |
+     KeyboardEvent, ...)` (template @click AND getMenuItemProps' onKeyDown);
+     `onKeydownItem` casts `event.target as HTMLElement` for the navigateTo*
+     quartet; `findNextItem/findPrevItem(item: HTMLElement): HTMLElement |
+     null` recurse via `parentElement!.nextElementSibling` +
+     `children[0] as HTMLElement`; `getMenuItemProps` handlers typed
+     `($event: MouseEvent)` / `($event: KeyboardEvent)`; bare `ref()`
+     `nav`/`inkbar` left untyped (`Ref<any>` — zero tokens; the
+     `getOffset(...).left as number` casts stay load-bearing).
+  9. QUIRK DECISION (only literal change of the batch): `setFocusToMenuitem`
+     originally assigns the STRINGS `'-1'`/`'0'` to `tabIndex`; TS2322
+     (`tabIndex: number`) forces a choice → numeric `-1`/`0` + NB comment:
+     the WebIDL long conversion makes it runtime-identical, and the same
+     file's `onTabKey`/`onMounted` already use numeric.
+  10. Track 2 in both `.ts` files: `attrs: any` → `Record<string, any>`
+      (token-neutral), `PanelMenuContext.item`/`TabMenuContext.item` →
+      `MenuItem` (1.1b/1.1c sibling precedent), `PanelMenuPanelOpenEvent.item`
+      → `MenuItem`, `PanelMenuExpandedKeys` index → `boolean` (surface-only —
+      no `.vue` imports it; `changeExpandedKeys` only writes `true` /
+      deletes). Flagged (per generalized entries): `instance: any`,
+      `parent: any` (phase-3 PT), PTA `[key: string]: any`,
+      `DesignToken<any>`, slot `label: string | ((...args: any) => string)`
+      union, itemicon slot `class: any`.
+- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+  same 3 known OrderList/PickList) · apidoc parity 7829 = 7829 paths, 0
+  ADDED / 0 REMOVED / 0 LOST · lint 0E/866W · ratchet 4446 → 4319 (−127 =
+  −119 `.vue` · −4 `.ts` · −4 `.d.ts`) · dts:drift + ratchet green
+  post-commit. Process note: measure the ratchet AFTER `generate:dts` —
+  the first read (4323) predated the two regenerated `.d.ts` files.
 - Commit: TBD (fill in after commit)

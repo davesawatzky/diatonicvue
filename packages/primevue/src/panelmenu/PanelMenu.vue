@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
+import type { PropType } from 'vue'
 import { findSingle, focus, getAttribute } from '@primeuix/utils/dom'
 import { equals, isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -7,6 +9,18 @@ import ChevronRightIcon from '@primevue/icons/chevronright'
 import PanelMenuStyle from 'primevue/panelmenu/style'
 import { mergeProps, provide, ref } from 'vue'
 import PanelMenuList from './PanelMenuList.vue'
+
+// Payloads emitted by PanelMenuList (item-toggle / header-focus).
+interface PanelMenuItemToggleEvent {
+  item: MenuItem
+  expanded?: boolean
+}
+
+interface PanelMenuHeaderFocusEvent {
+  originalEvent: KeyboardEvent
+  focusOnNext?: boolean
+  selfCheck?: boolean
+}
 
 defineOptions({
   name: 'PanelMenu',
@@ -17,7 +31,7 @@ const props = defineProps({
   ...baseComponentProps,
   // BasePanelMenu.vue props (verbatim — <script setup> has no props inheritance)
   model: {
-    type: Array,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   expandedKeys: {
@@ -39,7 +53,7 @@ const emit = defineEmits(['update:expandedKeys', 'panel-open', 'panel-close'])
 // PanelMenuStyle's header callback reads instance.isItemActive /
 // instance.isItemDisabled through the facade; the exposed object is filled
 // after the composable call (the functions below are hoisted declarations).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: PanelMenuStyle, exposed: styleExposed })
 
@@ -50,25 +64,25 @@ provide('$parentInstance', base.hostInstance)
 const { $id } = base
 
 // Mirrors the original's `data()` state.
-const activeItem = ref<any>(null)
-const activeItems = ref<any[]>([])
+const activeItem = ref<MenuItem | null>(null)
+const activeItems = ref<MenuItem[]>([])
 
 Object.assign(styleExposed, {
   isItemActive,
   isItemDisabled,
 })
 
-function getItemProp(item: any, name: string) {
+function getItemProp(item: MenuItem, name: string) {
   return item
     ? resolve(item[name])
     : undefined
 }
 
-function getItemLabel(item: any) {
+function getItemLabel(item: MenuItem) {
   return getItemProp(item, 'label')
 }
 
-function getPTOptions(key: string, item: any, index: number) {
+function getPTOptions(key: string, item: MenuItem, index: number) {
   return base.ptm(key, {
     context: {
       index,
@@ -79,7 +93,7 @@ function getPTOptions(key: string, item: any, index: number) {
   })
 }
 
-function isItemActive(item: any) {
+function isItemActive(item: MenuItem) {
   return props.expandedKeys
     ? props.expandedKeys[getItemProp(item, 'key')]
     : props.multiple
@@ -87,19 +101,19 @@ function isItemActive(item: any) {
       : equals(item, activeItem.value)
 }
 
-function isItemVisible(item: any) {
+function isItemVisible(item: MenuItem) {
   return getItemProp(item, 'visible') !== false
 }
 
-function isItemDisabled(item: any) {
+function isItemDisabled(item: MenuItem) {
   return getItemProp(item, 'disabled')
 }
 
-function isItemFocused(item: any) {
+function isItemFocused(item: MenuItem) {
   return equals(item, activeItem.value)
 }
 
-function isItemGroup(item: any) {
+function isItemGroup(item: MenuItem) {
   return isNotEmpty(item.items)
 }
 
@@ -119,7 +133,7 @@ function getContentId(index: number) {
   return `${getPanelId(index)}_content`
 }
 
-function onHeaderClick(event: any, item: any) {
+function onHeaderClick(event: MouseEvent | KeyboardEvent, item: MenuItem) {
   if (isItemDisabled(item)) {
     event.preventDefault()
 
@@ -131,10 +145,10 @@ function onHeaderClick(event: any, item: any) {
   }
 
   changeActiveItem(event, item)
-  focus(event.currentTarget)
+  focus(event.currentTarget as HTMLElement)
 }
 
-function onHeaderKeyDown(event: any, item: any) {
+function onHeaderKeyDown(event: KeyboardEvent, item: MenuItem) {
   switch (event.code) {
     case 'ArrowDown':
       onHeaderArrowDownKey(event)
@@ -163,9 +177,9 @@ function onHeaderKeyDown(event: any, item: any) {
   }
 }
 
-function onHeaderArrowDownKey(event: any) {
-  const rootList = getAttribute(event.currentTarget, 'data-p-active') === true
-    ? findSingle(event.currentTarget.nextElementSibling, '[data-pc-section="rootlist"]')
+function onHeaderArrowDownKey(event: KeyboardEvent) {
+  const rootList = getAttribute(event.currentTarget as Element, 'data-p-active') === true
+    ? findSingle((event.currentTarget as Element).nextElementSibling!, '[data-pc-section="rootlist"]')
     : null
 
   rootList
@@ -174,10 +188,10 @@ function onHeaderArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onHeaderArrowUpKey(event: any) {
-  const prevHeader = findPrevHeader(event.currentTarget.parentElement) || findLastHeader()
-  const rootList = getAttribute(prevHeader, 'data-p-active') === true
-    ? findSingle(prevHeader.nextElementSibling, '[data-pc-section="rootlist"]')
+function onHeaderArrowUpKey(event: KeyboardEvent) {
+  const prevHeader = findPrevHeader((event.currentTarget as Element).parentElement) || findLastHeader()
+  const rootList = getAttribute(prevHeader!, 'data-p-active') === true
+    ? findSingle(prevHeader!.nextElementSibling!, '[data-pc-section="rootlist"]')
     : null
 
   rootList
@@ -186,18 +200,18 @@ function onHeaderArrowUpKey(event: any) {
   event.preventDefault()
 }
 
-function onHeaderHomeKey(event: any) {
+function onHeaderHomeKey(event: KeyboardEvent) {
   changeFocusedHeader(event, findFirstHeader())
   event.preventDefault()
 }
 
-function onHeaderEndKey(event: any) {
+function onHeaderEndKey(event: KeyboardEvent) {
   changeFocusedHeader(event, findLastHeader())
   event.preventDefault()
 }
 
-function onHeaderEnterKey(event: any, item: any) {
-  const headerAction = findSingle(event.currentTarget, '[data-pc-section="headerlink"]') as HTMLElement
+function onHeaderEnterKey(event: KeyboardEvent, item: MenuItem) {
+  const headerAction = findSingle(event.currentTarget as Element, '[data-pc-section="headerlink"]') as HTMLElement
 
   headerAction
     ? headerAction.click()
@@ -205,9 +219,9 @@ function onHeaderEnterKey(event: any, item: any) {
   event.preventDefault()
 }
 
-function findNextHeader(panelElement: any, selfCheck = false): any {
-  const nextPanelElement = selfCheck ? panelElement : panelElement.nextElementSibling
-  const headerElement = findSingle(nextPanelElement, '[data-pc-section="header"]')
+function findNextHeader(panelElement: Element | null, selfCheck = false): HTMLElement | null {
+  const nextPanelElement = selfCheck ? panelElement : panelElement!.nextElementSibling
+  const headerElement = findSingle(nextPanelElement!, '[data-pc-section="header"]') as HTMLElement | null
 
   return headerElement
     ? (getAttribute(headerElement, 'data-p-disabled')
@@ -216,9 +230,9 @@ function findNextHeader(panelElement: any, selfCheck = false): any {
     : null
 }
 
-function findPrevHeader(panelElement: any, selfCheck = false): any {
-  const prevPanelElement = selfCheck ? panelElement : panelElement.previousElementSibling
-  const headerElement = findSingle(prevPanelElement, '[data-pc-section="header"]')
+function findPrevHeader(panelElement: Element | null, selfCheck = false): HTMLElement | null {
+  const prevPanelElement = selfCheck ? panelElement : panelElement!.previousElementSibling
+  const headerElement = findSingle(prevPanelElement!, '[data-pc-section="header"]') as HTMLElement | null
 
   return headerElement
     ? (getAttribute(headerElement, 'data-p-disabled')
@@ -235,11 +249,11 @@ function findLastHeader() {
   return findPrevHeader(base.hostInstance.$el.lastElementChild, true)
 }
 
-function updateFocusedHeader(event: any) {
+function updateFocusedHeader(event: PanelMenuHeaderFocusEvent) {
   const { originalEvent, focusOnNext, selfCheck } = event
-  const panelElement = originalEvent.currentTarget.closest('[data-pc-section="panel"]')
+  const panelElement = (originalEvent.currentTarget as Element).closest('[data-pc-section="panel"]')
   const header = selfCheck
-    ? findSingle(panelElement, '[data-pc-section="header"]')
+    ? (findSingle(panelElement!, '[data-pc-section="header"]') as HTMLElement | null)
     : focusOnNext
       ? findNextHeader(panelElement)
       : findPrevHeader(panelElement)
@@ -251,7 +265,7 @@ function updateFocusedHeader(event: any) {
       : onHeaderEndKey(originalEvent)
 }
 
-function changeActiveItem(event: any, item: any, selfActive = false) {
+function changeActiveItem(event: MouseEvent | KeyboardEvent, item: MenuItem, selfActive = false) {
   if (!isItemDisabled(item)) {
     const active = isItemActive(item)
     const eventName = !active
@@ -279,23 +293,25 @@ function changeActiveItem(event: any, item: any, selfActive = false) {
   }
 }
 
-function changeExpandedKeys({ item, expanded = false }: any) {
+function changeExpandedKeys({ item, expanded = false }: PanelMenuItemToggleEvent) {
   if (props.expandedKeys) {
     const _keys = { ...props.expandedKeys }
 
+    // NB: MenuItem.key is `string | undefined`; the original indexed unconditionally
+    // (undefined key would no-op against a real object) — `!` preserves that.
     if (expanded)
-      _keys[item.key] = true
-    else delete _keys[item.key]
+      _keys[item.key!] = true
+    else delete _keys[item.key!]
 
     emit('update:expandedKeys', _keys)
   }
 }
 
-function changeFocusedHeader(event: any, element: any) {
+function changeFocusedHeader(event: Event, element: HTMLElement | null) {
   element && focus(element)
 }
 
-function getMenuItemProps(item: any, index: number) {
+function getMenuItemProps(item: MenuItem, index: number) {
   return {
     icon: mergeProps(
       {

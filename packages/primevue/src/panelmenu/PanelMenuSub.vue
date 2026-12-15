@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import type { PanelMenuProcessedItem } from './PanelMenuList.vue'
 import { isNotEmpty, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
 import ChevronRightIcon from '@primevue/icons/chevronright'
 import vRipple from 'primevue/ripple'
 import { mergeProps } from 'vue'
+
+// Payload emitted by nested PanelMenuSub instances (item-toggle) — the same
+// shape PanelMenuList.vue receives from this component (local per finding 11).
+interface PanelMenuSubItemToggleEvent {
+  processedItem: PanelMenuProcessedItem
+  expanded: boolean
+}
 
 defineOptions({
   name: 'PanelMenuSub',
@@ -23,7 +31,7 @@ const props = defineProps({
     default: null,
   },
   items: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<PanelMenuProcessedItem[]>,
     default: null,
   },
   level: {
@@ -50,7 +58,7 @@ const emit = defineEmits(['item-toggle', 'item-mousemove'])
 // instance.isItemFocused / instance.isItemDisabled in its item callback; the
 // exposed object is filled after the composable call (the functions below are
 // hoisted declarations).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // hostName: the original declares `hostName: 'PanelMenu'` on itself — the
 // composable's $getHostInstance walker resolves the PanelMenu host's $style
@@ -66,25 +74,25 @@ Object.assign(styleExposed, {
   isItemDisabled,
 })
 
-function getItemId(processedItem: any) {
+function getItemId(processedItem: PanelMenuProcessedItem) {
   return `${props.panelId}_${processedItem.key}`
 }
 
-function getItemKey(processedItem: any) {
+function getItemKey(processedItem: PanelMenuProcessedItem) {
   return getItemId(processedItem)
 }
 
-function getItemProp(processedItem: any, name: string, params?: any) {
+function getItemProp(processedItem: PanelMenuProcessedItem, name: string, params?: Record<string, unknown>) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name], params)
     : undefined
 }
 
-function getItemLabel(processedItem: any) {
+function getItemLabel(processedItem: PanelMenuProcessedItem) {
   return getItemProp(processedItem, 'label')
 }
 
-function getPTOptions(key: string, processedItem: any, index: number) {
+function getPTOptions(key: string, processedItem: PanelMenuProcessedItem, index: number) {
   return base.ptm(key, {
     context: {
       item: processedItem.item,
@@ -96,36 +104,36 @@ function getPTOptions(key: string, processedItem: any, index: number) {
   })
 }
 
-function isItemActive(processedItem: any) {
-  return props.activeItemPath.some((path: any) => path.key === processedItem.key)
+function isItemActive(processedItem: PanelMenuProcessedItem) {
+  return props.activeItemPath.some((path: PanelMenuProcessedItem) => path.key === processedItem.key)
 }
 
-function isItemVisible(processedItem: any) {
+function isItemVisible(processedItem: PanelMenuProcessedItem) {
   return getItemProp(processedItem, 'visible') !== false
 }
 
-function isItemDisabled(processedItem: any) {
+function isItemDisabled(processedItem: PanelMenuProcessedItem) {
   return getItemProp(processedItem, 'disabled')
 }
 
-function isItemFocused(processedItem: any) {
+function isItemFocused(processedItem: PanelMenuProcessedItem) {
   return props.focusedItemId === getItemId(processedItem)
 }
 
-function isItemGroup(processedItem: any) {
+function isItemGroup(processedItem: PanelMenuProcessedItem) {
   return isNotEmpty(processedItem.items)
 }
 
-function onItemClick(event: any, processedItem: any) {
+function onItemClick(event: MouseEvent, processedItem: PanelMenuProcessedItem) {
   getItemProp(processedItem, 'command', { originalEvent: event, item: processedItem.item })
   emit('item-toggle', { processedItem, expanded: !isItemActive(processedItem) })
 }
 
-function onItemToggle(event: any) {
+function onItemToggle(event: PanelMenuSubItemToggleEvent) {
   emit('item-toggle', event)
 }
 
-function onItemMouseMove(event: any, processedItem: any) {
+function onItemMouseMove(event: MouseEvent, processedItem: PanelMenuProcessedItem) {
   emit('item-mousemove', { originalEvent: event, processedItem })
 }
 
@@ -137,7 +145,7 @@ function getAriaPosInset(index: number) {
   return index - props.items.slice(0, index).filter(processedItem => isItemVisible(processedItem) && getItemProp(processedItem, 'separator')).length + 1
 }
 
-function getMenuItemProps(processedItem: any, index: number) {
+function getMenuItemProps(processedItem: PanelMenuProcessedItem, index: number) {
   return {
     action: mergeProps(
       {

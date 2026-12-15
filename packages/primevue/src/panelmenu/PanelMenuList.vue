@@ -1,9 +1,31 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
+import type { PropType } from 'vue'
 import { findSingle, focus } from '@primeuix/utils/dom'
 import { findLast, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { computed, ref, watch } from 'vue'
 import PanelMenuSub from './PanelMenuSub.vue'
+
+// Payloads emitted by PanelMenuSub (item-toggle / item-mousemove).
+interface PanelMenuSubItemToggleEvent {
+  processedItem: PanelMenuProcessedItem
+  expanded: boolean
+}
+
+interface PanelMenuSubItemMouseMoveEvent {
+  originalEvent: Event
+  processedItem: PanelMenuProcessedItem
+}
+
+// Internal payload for changeFocusedItem (key-nav + search).
+interface PanelMenuFocusChangeEvent {
+  originalEvent: KeyboardEvent
+  processedItem: PanelMenuProcessedItem | null | undefined
+  focusOnNext?: boolean
+  selfCheck?: boolean
+  allowHeaderFocus?: boolean
+}
 
 defineOptions({
   name: 'PanelMenuList',
@@ -17,7 +39,7 @@ const props = defineProps({
     default: null,
   },
   items: {
-    type: Array,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   templates: {
@@ -33,8 +55,8 @@ const props = defineProps({
 const emit = defineEmits(['item-toggle', 'header-focus'])
 
 // Non-reactive instance fields from the original's custom options
-let searchTimeout: any = null
-let searchValue: any = null
+let searchTimeout: ReturnType<typeof setTimeout> | null = null
+let searchValue: string | null = null
 
 // hostName: the original declares `hostName: 'PanelMenu'` on itself — the
 // composable's $getHostInstance walker resolves the PanelMenu host's $style
@@ -43,8 +65,8 @@ const base = useBaseComponent(props, { hostName: 'PanelMenu' })
 
 // Mirrors the original's `data()` state.
 const focused = ref(false)
-const focusedItem = ref<any>(null)
-const activeItemPath = ref<any[]>([])
+const focusedItem = ref<PanelMenuProcessedItem | null | undefined>(null)
+const activeItemPath = ref<PanelMenuProcessedItem[]>([])
 
 // Dependency-first order (computed refs may not reference later computeds).
 const processedItems = computed(() => {
@@ -55,7 +77,7 @@ const visibleItems = computed(() => {
 })
 const focusedItemId = computed(() => {
   return isNotEmpty(focusedItem.value)
-    ? `${props.panelId}_${focusedItem.value.key}`
+    ? `${props.panelId}_${focusedItem.value!.key}`
     : null
 })
 
@@ -67,33 +89,33 @@ watch(() => props.expandedKeys, (newValue) => {
 // (setup, before mount) with every dependency already initialized.
 autoUpdateActiveItemPath(props.expandedKeys)
 
-function getItemProp(processedItem: any, name: string) {
+function getItemProp(processedItem: PanelMenuProcessedItem, name: string) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name])
     : undefined
 }
 
-function getItemLabel(processedItem: any) {
+function getItemLabel(processedItem: PanelMenuProcessedItem) {
   return getItemProp(processedItem, 'label')
 }
 
-function isItemVisible(processedItem: any) {
+function isItemVisible(processedItem: PanelMenuProcessedItem) {
   return getItemProp(processedItem, 'visible') !== false
 }
 
-function isItemDisabled(processedItem: any) {
+function isItemDisabled(processedItem: PanelMenuProcessedItem) {
   return getItemProp(processedItem, 'disabled')
 }
 
-function isItemActive(processedItem: any) {
+function isItemActive(processedItem: PanelMenuProcessedItem) {
   return activeItemPath.value.some(path => path.key === processedItem.parentKey)
 }
 
-function isItemGroup(processedItem: any) {
+function isItemGroup(processedItem: PanelMenuProcessedItem) {
   return isNotEmpty(processedItem.items)
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   focused.value = true
   focusedItem.value = focusedItem.value || (isElementInPanel(event, event.relatedTarget)
     ? findFirstItem()
@@ -106,7 +128,7 @@ function onBlur() {
   searchValue = ''
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   const metaKey = event.metaKey || event.ctrlKey
 
   switch (event.code) {
@@ -162,34 +184,37 @@ function onKeyDown(event: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   const processedItem = isNotEmpty(focusedItem.value)
-    ? findNextItem(focusedItem.value)
+    ? findNextItem(focusedItem.value!)
     : findFirstItem()
 
   changeFocusedItem({ originalEvent: event, processedItem, focusOnNext: true })
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any) {
+function onArrowUpKey(event: KeyboardEvent) {
   const processedItem = isNotEmpty(focusedItem.value)
-    ? findPrevItem(focusedItem.value)
+    ? findPrevItem(focusedItem.value!)
     : findLastItem()
 
   changeFocusedItem({ originalEvent: event, processedItem, selfCheck: true })
   event.preventDefault()
 }
 
-function onArrowLeftKey(event: any) {
+function onArrowLeftKey(event: KeyboardEvent) {
   if (isNotEmpty(focusedItem.value)) {
-    const matched = activeItemPath.value.some(p => p.key === focusedItem.value.key)
+    const matched = activeItemPath.value.some(p => p.key === focusedItem.value!.key)
 
     if (matched) {
-      activeItemPath.value = activeItemPath.value.filter(p => p.key !== focusedItem.value.key)
+      activeItemPath.value = activeItemPath.value.filter(p => p.key !== focusedItem.value!.key)
     }
     else {
-      focusedItem.value = isNotEmpty(focusedItem.value.parent)
-        ? focusedItem.value.parent
+      focusedItem.value = isNotEmpty(focusedItem.value!.parent)
+        // NB: `isNotEmpty({})` is false, so the ternary only ever picks a real
+        // processed item here — the `Record<string, never>` empty-parent branch
+        // is unreachable; the cast narrows the union accordingly.
+        ? (focusedItem.value!.parent as PanelMenuProcessedItem)
         : focusedItem.value
     }
 
@@ -197,19 +222,19 @@ function onArrowLeftKey(event: any) {
   }
 }
 
-function onArrowRightKey(event: any) {
+function onArrowRightKey(event: KeyboardEvent) {
   if (isNotEmpty(focusedItem.value)) {
-    const grouped = isItemGroup(focusedItem.value)
+    const grouped = isItemGroup(focusedItem.value!)
 
     if (grouped) {
-      const matched = activeItemPath.value.some(p => p.key === focusedItem.value.key)
+      const matched = activeItemPath.value.some(p => p.key === focusedItem.value!.key)
 
       if (matched) {
         onArrowDownKey(event)
       }
       else {
-        activeItemPath.value = activeItemPath.value.filter(p => p.parentKey !== focusedItem.value.parentKey)
-        activeItemPath.value.push(focusedItem.value)
+        activeItemPath.value = activeItemPath.value.filter(p => p.parentKey !== focusedItem.value!.parentKey)
+        activeItemPath.value.push(focusedItem.value!)
       }
     }
 
@@ -217,7 +242,7 @@ function onArrowRightKey(event: any) {
   }
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   changeFocusedItem({
     originalEvent: event,
     processedItem: findFirstItem(),
@@ -226,7 +251,7 @@ function onHomeKey(event: any) {
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   changeFocusedItem({
     originalEvent: event,
     processedItem: findLastItem(),
@@ -236,7 +261,7 @@ function onEndKey(event: any) {
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   if (isNotEmpty(focusedItem.value)) {
     const element = findSingle(base.hostInstance.$el, `li[id="${`${focusedItemId.value}`}"]`) as HTMLElement
     const anchorElement = element && ((findSingle(element, '[data-pc-section="itemlink"]') || findSingle(element, 'a,button')) as HTMLElement)
@@ -249,11 +274,11 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onSpaceKey(event: any) {
+function onSpaceKey(event: KeyboardEvent) {
   onEnterKey(event)
 }
 
-function onItemToggle(event: any) {
+function onItemToggle(event: PanelMenuSubItemToggleEvent) {
   const { processedItem, expanded } = event
 
   if (props.expandedKeys) {
@@ -268,30 +293,30 @@ function onItemToggle(event: any) {
   focus(base.hostInstance.$el)
 }
 
-function onItemMouseMove(event: any) {
+function onItemMouseMove(event: PanelMenuSubItemMouseMoveEvent) {
   if (focused.value) {
     focusedItem.value = event.processedItem
   }
 }
 
-function isElementInPanel(event: any, element: any) {
-  const panel = event.currentTarget.closest('[data-pc-section="panel"]')
+function isElementInPanel(event: FocusEvent, element: EventTarget | null) {
+  const panel = (event.currentTarget as Element).closest('[data-pc-section="panel"]')
 
-  return panel && panel.contains(element)
+  return panel && panel.contains(element as Node | null)
 }
 
 // TODO(phase-3): `searchLocale` is not declared anywhere on this component —
 // the original read `this.searchLocale` (always undefined → default locale).
 // `toLocaleLowerCase(undefined)` preserves that exactly.
-function isItemMatched(processedItem: any) {
-  return isValidItem(processedItem) && getItemLabel(processedItem)?.toLocaleLowerCase(undefined).startsWith(searchValue.toLocaleLowerCase(undefined))
+function isItemMatched(processedItem: PanelMenuProcessedItem) {
+  return isValidItem(processedItem) && getItemLabel(processedItem)?.toLocaleLowerCase(undefined).startsWith(searchValue!.toLocaleLowerCase(undefined))
 }
 
-function isVisibleItem(processedItem: any) {
+function isVisibleItem(processedItem: PanelMenuProcessedItem) {
   return !!processedItem && (processedItem.level === 0 || isItemActive(processedItem)) && isItemVisible(processedItem)
 }
 
-function isValidItem(processedItem: any) {
+function isValidItem(processedItem: PanelMenuProcessedItem) {
   return !!processedItem && !isItemDisabled(processedItem) && !getItemProp(processedItem, 'separator')
 }
 
@@ -303,7 +328,7 @@ function findLastItem() {
   return findLast(visibleItems.value, processedItem => isValidItem(processedItem))
 }
 
-function findNextItem(processedItem: any) {
+function findNextItem(processedItem: PanelMenuProcessedItem) {
   const index = visibleItems.value.findIndex(item => item.key === processedItem.key)
   const matchedItem = index < visibleItems.value.length - 1
     ? visibleItems.value.slice(index + 1).find(pItem => isValidItem(pItem))
@@ -312,7 +337,7 @@ function findNextItem(processedItem: any) {
   return matchedItem || processedItem
 }
 
-function findPrevItem(processedItem: any) {
+function findPrevItem(processedItem: PanelMenuProcessedItem) {
   const index = visibleItems.value.findIndex(item => item.key === processedItem.key)
   const matchedItem = index > 0
     ? findLast(visibleItems.value.slice(0, index), pItem => isValidItem(pItem))
@@ -321,14 +346,14 @@ function findPrevItem(processedItem: any) {
   return matchedItem || processedItem
 }
 
-function searchItems(event: any, char: string) {
+function searchItems(event: KeyboardEvent, char: string) {
   searchValue = (searchValue || '') + char
 
-  let matchedItem: any = null
+  let matchedItem: PanelMenuProcessedItem | null | undefined = null
   let matched = false
 
   if (isNotEmpty(focusedItem.value)) {
-    const focusedItemIndex = visibleItems.value.findIndex(processedItem => processedItem.key === focusedItem.value.key)
+    const focusedItemIndex = visibleItems.value.findIndex(processedItem => processedItem.key === focusedItem.value!.key)
 
     matchedItem = visibleItems.value.slice(focusedItemIndex).find(processedItem => isItemMatched(processedItem))
     matchedItem = isEmpty(matchedItem)
@@ -367,10 +392,10 @@ function searchItems(event: any, char: string) {
   return matched
 }
 
-function changeFocusedItem(event: any) {
+function changeFocusedItem(event: PanelMenuFocusChangeEvent) {
   const { originalEvent, processedItem, focusOnNext, selfCheck, allowHeaderFocus = true } = event
 
-  if (isNotEmpty(focusedItem.value) && focusedItem.value.key !== processedItem.key) {
+  if (isNotEmpty(focusedItem.value) && focusedItem.value!.key !== processedItem!.key) {
     focusedItem.value = processedItem
     scrollInView()
   }
@@ -387,8 +412,8 @@ function scrollInView() {
   }
 }
 
-function autoUpdateActiveItemPath(expandedKeys: any) {
-  activeItemPath.value = Object.entries(expandedKeys || {}).reduce((acc: any[], [key, val]) => {
+function autoUpdateActiveItemPath(expandedKeys: Record<string, unknown> | null) {
+  activeItemPath.value = Object.entries(expandedKeys || {}).reduce((acc: PanelMenuProcessedItem[], [key, val]) => {
     if (val) {
       const processedItem = findProcessedItemByItemKey(key)
 
@@ -402,8 +427,11 @@ function autoUpdateActiveItemPath(expandedKeys: any) {
 // NB: the parameter is named `items` (not `processedItems` as in the original)
 // so it does not shadow the `processedItems` computed this function falls back
 // to at level 0.
-function findProcessedItemByItemKey(key: string, items?: any, level = 0): any {
-  items = items || (level === 0 && processedItems.value)
+// NB: `level === 0 && processedItems.value` evaluates to `false` (not undefined)
+// when level > 0; the trailing `|| undefined` normalises that falsy so the
+// `!items` guard below sees a uniform type — runtime behaviour unchanged.
+function findProcessedItemByItemKey(key: string, items?: PanelMenuProcessedItem[], level = 0): PanelMenuProcessedItem | null | undefined {
+  items = items || (level === 0 && processedItems.value) || undefined
 
   if (!items)
     return null
@@ -421,22 +449,22 @@ function findProcessedItemByItemKey(key: string, items?: any, level = 0): any {
   }
 }
 
-function createProcessedItems(items: any, level = 0, parent: any = {}, parentKey = '') {
-  const processedItems: any[] = []
+function createProcessedItems(items: MenuItem[] | undefined, level = 0, parent: Record<string, never> | PanelMenuProcessedItem = {}, parentKey = '') {
+  const processedItems: PanelMenuProcessedItem[] = []
 
   items
-  && items.forEach((item: any, index: number) => {
+  && items.forEach((item, index) => {
     const key = (parentKey !== ''
       ? `${parentKey}_`
       : '') + index
-    const newItem: any = {
+    const newItem = {
       item,
       index,
       level,
       key,
       parent,
       parentKey,
-    }
+    } as PanelMenuProcessedItem
 
     newItem.items = createProcessedItems(item.items, level + 1, newItem, key)
     processedItems.push(newItem)
@@ -445,9 +473,9 @@ function createProcessedItems(items: any, level = 0, parent: any = {}, parentKey
   return processedItems
 }
 
-function flatItems(processedItems: any, processedFlattenItems: any[] = []) {
+function flatItems(processedItems: PanelMenuProcessedItem[] | undefined, processedFlattenItems: PanelMenuProcessedItem[] = []) {
   processedItems
-  && processedItems.forEach((processedItem: any) => {
+  && processedItems.forEach((processedItem) => {
     if (isVisibleItem(processedItem)) {
       processedFlattenItems.push(processedItem)
       flatItems(processedItem.items, processedFlattenItems)
@@ -455,6 +483,29 @@ function flatItems(processedItems: any, processedFlattenItems: any[] = []) {
   })
 
   return processedFlattenItems
+}
+</script>
+
+<script lang="ts">
+// PanelMenuProcessedItem — the processed-item shape built by
+// createProcessedItems in <script setup> above. Exported from this plain
+// <script> block (module scope — Toast/Editor precedent) so PanelMenuSub.vue
+// can type-import it; deliberately NOT in PanelMenu.ts, because the .ts files
+// are the public types surface (generate-dts emits a .d.ts per .ts and
+// typedoc documents every export — apidoc parity gate). MenuItem is NOT
+// re-imported here: both blocks share module scope (a duplicate import across
+// them is TS2300), and import/first flags imports in this block — its
+// --fix "reorder to top" rewrites corrupt the SFC (truncate <script setup>),
+// so the import lives in <script setup> only (probe-verified).
+
+export interface PanelMenuProcessedItem {
+  item: MenuItem
+  index: number
+  level: number
+  key: string
+  parent: Record<string, never> | PanelMenuProcessedItem
+  parentKey: string
+  items: PanelMenuProcessedItem[]
 }
 </script>
 

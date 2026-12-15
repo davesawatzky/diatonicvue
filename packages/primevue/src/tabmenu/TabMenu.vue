@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
 import type { PropType } from 'vue'
 import { find, findSingle, getAttribute, getOffset, getWidth } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -14,7 +15,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   model: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   activeIndex: {
@@ -50,13 +51,13 @@ const inkbar = ref()
 // `instance.d_activeIndex` as a PROPERTY and CALLS `instance.disabled(item)`
 // through the facade). NB: `disabled` here resolves `item.disabled === true`
 // (differs from the Steps family's truthiness check — kept per component).
-function disabled(item: any) {
+function disabled(item: MenuItem) {
   return typeof item.disabled === 'function'
     ? item.disabled()
     : item.disabled === true
 }
 
-const exposed: Record<string, any> = { d_activeIndex, disabled }
+const exposed: Record<string, unknown> = { d_activeIndex, disabled }
 
 const base = useBaseComponent(props, {
   style: TabMenuStyle,
@@ -69,7 +70,7 @@ watch(() => props.activeIndex, (newValue) => {
   updateInkBar()
 }, { flush: 'post' })
 
-function getPTOptions(key: string, item: any, index: number) {
+function getPTOptions(key: string, item: MenuItem, index: number) {
   return base.ptm(key, {
     context: {
       item,
@@ -78,7 +79,7 @@ function getPTOptions(key: string, item: any, index: number) {
   })
 }
 
-function onItemClick(event: any, item: any, index: number) {
+function onItemClick(event: MouseEvent | KeyboardEvent, item: MenuItem, index: number) {
   if (disabled(item)) {
     event.preventDefault()
 
@@ -103,28 +104,28 @@ function onItemClick(event: any, item: any, index: number) {
   })
 }
 
-function onKeydownItem(event: any, item: any, index: number) {
+function onKeydownItem(event: KeyboardEvent, item: MenuItem, index: number) {
   switch (event.code) {
     case 'ArrowRight': {
-      navigateToNextItem(event.target)
+      navigateToNextItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
 
     case 'ArrowLeft': {
-      navigateToPrevItem(event.target)
+      navigateToPrevItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
 
     case 'Home': {
-      navigateToFirstItem(event.target)
+      navigateToFirstItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
 
     case 'End': {
-      navigateToLastItem(event.target)
+      navigateToLastItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
@@ -148,47 +149,47 @@ function onKeydownItem(event: any, item: any, index: number) {
   }
 }
 
-function navigateToNextItem(target: any) {
+function navigateToNextItem(target: HTMLElement) {
   const nextItem = findNextItem(target)
 
   nextItem && setFocusToMenuitem(target, nextItem)
 }
 
-function navigateToPrevItem(target: any) {
+function navigateToPrevItem(target: HTMLElement) {
   const prevItem = findPrevItem(target)
 
   prevItem && setFocusToMenuitem(target, prevItem)
 }
 
-function navigateToFirstItem(target: any) {
+function navigateToFirstItem(target: HTMLElement) {
   const firstItem = findFirstItem()
 
-  firstItem && setFocusToMenuitem(target, firstItem)
+  firstItem && setFocusToMenuitem(target, firstItem as HTMLElement)
 }
 
-function navigateToLastItem(target: any) {
+function navigateToLastItem(target: HTMLElement) {
   const lastItem = findLastItem()
 
-  lastItem && setFocusToMenuitem(target, lastItem)
+  lastItem && setFocusToMenuitem(target, lastItem as HTMLElement)
 }
 
-function findNextItem(item: any): any {
-  const nextItem = item.parentElement.nextElementSibling
+function findNextItem(item: HTMLElement): HTMLElement | null {
+  const nextItem = item.parentElement!.nextElementSibling
 
   return nextItem
     ? (getAttribute(nextItem, 'data-p-disabled') === true
-        ? findNextItem(nextItem.children[0])
-        : nextItem.children[0])
+        ? findNextItem(nextItem.children[0] as HTMLElement)
+        : nextItem.children[0] as HTMLElement)
     : null
 }
 
-function findPrevItem(item: any): any {
-  const prevItem = item.parentElement.previousElementSibling
+function findPrevItem(item: HTMLElement): HTMLElement | null {
+  const prevItem = item.parentElement!.previousElementSibling
 
   return prevItem
     ? (getAttribute(prevItem, 'data-p-disabled') === true
-        ? findPrevItem(prevItem.children[0])
-        : prevItem.children[0])
+        ? findPrevItem(prevItem.children[0] as HTMLElement)
+        : prevItem.children[0] as HTMLElement)
     : null
 }
 
@@ -212,9 +213,12 @@ function findActiveItem() {
   return activeItem ? activeItem.children[0] : null
 }
 
-function setFocusToMenuitem(target: any, focusableItem: any) {
-  target.tabIndex = '-1'
-  focusableItem.tabIndex = '0'
+function setFocusToMenuitem(target: HTMLElement, focusableItem: HTMLElement) {
+  // NB: the original assigns the strings '-1'/'0' to `tabIndex`; the WebIDL
+  // long conversion makes the numeric literals below runtime-identical (the
+  // same file's onTabKey already uses numeric 0/-1).
+  target.tabIndex = -1
+  focusableItem.tabIndex = 0
   focusableItem.focus()
 }
 
@@ -232,13 +236,13 @@ function onTabKey() {
   }
 }
 
-function visible(item: any) {
+function visible(item: MenuItem) {
   return typeof item.visible === 'function'
     ? item.visible()
     : item.visible !== false
 }
 
-function label(item: any) {
+function label(item: MenuItem) {
   return typeof item.label === 'function'
     ? item.label()
     : item.label
@@ -264,14 +268,14 @@ function updateInkBar() {
   }
 }
 
-function getMenuItemProps(item: any, index: number) {
+function getMenuItemProps(item: MenuItem, index: number) {
   return {
     action: mergeProps(
       {
         class: base.cx('itemLink'),
         tabindex: -1,
-        onClick: ($event: any) => onItemClick($event, item, index),
-        onKeyDown: ($event: any) => onKeydownItem($event, item, index),
+        onClick: ($event: MouseEvent) => onItemClick($event, item, index),
+        onKeyDown: ($event: KeyboardEvent) => onKeydownItem($event, item, index),
       },
       getPTOptions('itemLink', item, index),
     ),

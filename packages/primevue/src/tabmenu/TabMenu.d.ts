@@ -37,7 +37,7 @@ export interface TabMenuPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -109,7 +109,7 @@ export interface TabMenuContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Index of the menuitem
    */

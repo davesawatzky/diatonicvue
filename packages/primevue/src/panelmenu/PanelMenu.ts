@@ -40,7 +40,7 @@ export interface PanelMenuPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -168,7 +168,7 @@ export interface PanelMenuContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Index of the menuitem.
    */
@@ -195,7 +195,7 @@ export interface PanelMenuContext {
  * @see {@link PanelMenuProps.expandedKeys}
  */
 export interface PanelMenuExpandedKeys {
-  [key: string]: any
+  [key: string]: boolean
 }
 
 /**
@@ -211,7 +211,7 @@ export interface PanelMenuPanelOpenEvent {
   /**
    * Current item.
    */
-  item: any
+  item: MenuItem
 }
 
 /**
