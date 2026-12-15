@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
 import { cn } from '@primeuix/utils'
 import { resolve } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -26,7 +27,7 @@ const emit = defineEmits(['item-click', 'item-mousemove'])
 // `instance.disabled()` in its item callback; the exposed object is filled
 // after the composable call. `id`/`focusedOptionId` are props and resolve
 // natively through the facade.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // hostName: the original declares `hostName: 'Menu'` on itself — the
 // composable's $getHostInstance walker resolves the Menu host's $style
@@ -45,7 +46,7 @@ const dataP = computed(() => {
 
 Object.assign(styleExposed, { disabled })
 
-function getItemProp(processedItem: any, name: string) {
+function getItemProp(processedItem: MenuItem, name: string) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name])
     : undefined
@@ -66,14 +67,14 @@ function isItemFocused() {
   return props.focusedOptionId === props.id
 }
 
-function onItemClick(event: any) {
+function onItemClick(event: MouseEvent) {
   const command = getItemProp(props.item, 'command')
 
   command && command({ originalEvent: event, item: props.item.item })
   emit('item-click', { originalEvent: event, item: props.item, id: props.id })
 }
 
-function onItemMouseMove(event: any) {
+function onItemMouseMove(event: MouseEvent) {
   emit('item-mousemove', { originalEvent: event, item: props.item, id: props.id })
 }
 
@@ -95,7 +96,7 @@ function label() {
     : props.item.label
 }
 
-function getMenuItemProps(item: any) {
+function getMenuItemProps(item: MenuItem) {
   return {
     action: mergeProps(
       {

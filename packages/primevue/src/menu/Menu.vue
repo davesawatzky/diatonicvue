@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { MenuItem, MenuItemCommandEvent } from 'primevue/menuitem'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, find, findSingle, focus, getOuterWidth, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -25,7 +26,7 @@ const props = defineProps({
     default: false,
   },
   model: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   appendTo: {
@@ -67,19 +68,21 @@ const { $id } = base
 // Mirrors the original's `data()` state.
 const overlayVisible = ref(false)
 const focused = ref(false)
-const focusedOptionIndex = ref<any>(-1)
+// number: the -1 sentinel/reset; string: every real assignment is a DOM id
+// (Menuitem's `:id` binding and getAttribute('id') are both strings).
+const focusedOptionIndex = ref<number | string>(-1)
 // Kept for API parity — declared in Menu.d.ts but never read or written by
 // the component itself (dead state in the original).
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
 const selectedOptionIndex = ref(-1)
 
 // Non-reactive instance fields from the original's custom options
-let target: any = null
-let outsideClickListener: any = null
-let scrollHandler: any = null
-let resizeListener: any = null
-let container: any = null
-let list: any = null
+let target: HTMLElement | null = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let resizeListener: (() => void) | null = null
+let container: HTMLElement | null = null
+let list: HTMLElement | null = null
 
 const focusedOptionId = computed(() => {
   return focusedOptionIndex.value !== -1
@@ -117,7 +120,7 @@ onBeforeUnmount(() => {
   container = null
 })
 
-function itemClick(event: any) {
+function itemClick(event: MenuItemCommandEvent) {
   const item = event.item
 
   if (disabled(item)) {
@@ -136,26 +139,26 @@ function itemClick(event: any) {
   }
 }
 
-function itemMouseMove(event: any) {
+function itemMouseMove(event: MenuItemCommandEvent) {
   if (focused.value) {
     focusedOptionIndex.value = event.id
   }
 }
 
-function onListFocus(event: any) {
+function onListFocus(event: FocusEvent) {
   focused.value = true
   !props.popup && changeFocusedOptionIndex(0)
 
   emit('focus', event)
 }
 
-function onListBlur(event: any) {
+function onListBlur(event: FocusEvent) {
   focused.value = false
   focusedOptionIndex.value = -1
   emit('blur', event)
 }
 
-function onListKeyDown(event: any) {
+function onListKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDownKey(event)
@@ -184,7 +187,7 @@ function onListKeyDown(event: any) {
 
     case 'Escape':
       if (props.popup) {
-        focus(target)
+        focus(target!)
         hide()
       }
 
@@ -197,16 +200,16 @@ function onListKeyDown(event: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   const optionIndex = findNextOptionIndex(focusedOptionIndex.value)
 
   changeFocusedOptionIndex(optionIndex)
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any) {
+function onArrowUpKey(event: KeyboardEvent) {
   if (event.altKey && props.popup) {
-    focus(target)
+    focus(target!)
     hide()
     event.preventDefault()
   }
@@ -218,21 +221,21 @@ function onArrowUpKey(event: any) {
   }
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   changeFocusedOptionIndex(0)
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
-  changeFocusedOptionIndex(find(container, 'li[data-pc-section="item"][data-p-disabled="false"]').length - 1)
+function onEndKey(event: KeyboardEvent) {
+  changeFocusedOptionIndex(find(container!, 'li[data-pc-section="item"][data-p-disabled="false"]').length - 1)
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
-  const element = findSingle(list, `li[id="${`${focusedOptionIndex.value}`}"]`) as HTMLElement
+function onEnterKey(event: KeyboardEvent) {
+  const element = findSingle(list!, `li[id="${`${focusedOptionIndex.value}`}"]`) as HTMLElement
   const anchorElement = element && (findSingle(element, 'a[data-pc-section="itemlink"]') as HTMLElement)
 
-  props.popup && focus(target)
+  props.popup && focus(target!)
   anchorElement
     ? anchorElement.click()
     : element && element.click()
@@ -240,12 +243,12 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onSpaceKey(event: any) {
+function onSpaceKey(event: KeyboardEvent) {
   onEnterKey(event)
 }
 
-function findNextOptionIndex(index: any) {
-  const links = find(container, 'li[data-pc-section="item"][data-p-disabled="false"]')
+function findNextOptionIndex(index: number | string) {
+  const links = find(container!, 'li[data-pc-section="item"][data-p-disabled="false"]')
   const matchedOptionIndex = [...links].findIndex(link => link.id === index)
 
   return matchedOptionIndex > -1
@@ -253,8 +256,8 @@ function findNextOptionIndex(index: any) {
     : 0
 }
 
-function findPrevOptionIndex(index: any) {
-  const links = find(container, 'li[data-pc-section="item"][data-p-disabled="false"]')
+function findPrevOptionIndex(index: number | string) {
+  const links = find(container!, 'li[data-pc-section="item"][data-p-disabled="false"]')
   const matchedOptionIndex = [...links].findIndex(link => link.id === index)
 
   return matchedOptionIndex > -1
@@ -263,28 +266,31 @@ function findPrevOptionIndex(index: any) {
 }
 
 function changeFocusedOptionIndex(index: number) {
-  const links = find(container, 'li[data-pc-section="item"][data-p-disabled="false"]')
+  const links = find(container!, 'li[data-pc-section="item"][data-p-disabled="false"]')
   const order = index >= links.length
     ? links.length - 1
     : index < 0
       ? 0
       : index
 
-  order > -1 && (focusedOptionIndex.value = links[order].getAttribute('id'))
+  order > -1 && (focusedOptionIndex.value = links[order].getAttribute('id') as string)
 }
 
 // Public popup API kept for parity — not bound in this component's template;
 // consumers drive it externally (Menu.spec's `wrapper.vm.toggle({})`).
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function toggle(event: any, targetEl?: any) {
+function toggle(event: Event, targetEl?: HTMLElement) {
   if (overlayVisible.value)
     hide()
   else show(event, targetEl)
 }
 
-function show(event: any, targetEl?: any) {
+function show(event: Event, targetEl?: HTMLElement) {
   overlayVisible.value = true
-  target = targetEl ?? event.currentTarget
+  // `event.currentTarget` is only read when no explicit element is passed
+  // (programmatic callers pass an element); the anchor that triggered the
+  // popup is always an element at runtime.
+  target = targetEl ?? (event.currentTarget as HTMLElement)
 }
 
 function hide() {
@@ -292,8 +298,8 @@ function hide() {
   target = null
 }
 
-function onEnter(el: any) {
-  addStyle(el, { position: 'absolute', top: '0' })
+function onEnter(el: Element) {
+  addStyle(el as HTMLElement, { position: 'absolute', top: '0' })
   alignOverlay()
   bindOutsideClickListener()
   bindResizeListener()
@@ -302,11 +308,12 @@ function onEnter(el: any) {
   if (props.autoZIndex) {
     // `$primevue` channel: the facade bridges the test-env mocks (globalProperties
     // in prod, `global.mocks` in tests) — same as the original's `this.$primevue`.
-    ZIndex.set('menu', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.menu)
+    ZIndex.set('menu', el as HTMLElement, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.menu)
   }
 
   if (props.popup) {
-    focus(list)
+    // Enter hook runs after the overlay is mounted — the list ref is set.
+    focus(list!)
   }
 
   emit('show')
@@ -319,26 +326,30 @@ function onLeave() {
   emit('hide')
 }
 
-function onAfterLeave(el: any) {
+function onAfterLeave(el: Element) {
   if (props.autoZIndex) {
-    ZIndex.clear(el)
+    ZIndex.clear(el as HTMLElement)
   }
 }
 
 function alignOverlay() {
-  absolutePosition(container, target)
+  // Called from the enter hook — container is mounted; popup mode always
+  // has a target (show() set it before the overlay rendered).
+  absolutePosition(container!, target!)
   const targetWidth = getOuterWidth(target)
 
   if (targetWidth > getOuterWidth(container)) {
-    container.style.minWidth = `${getOuterWidth(target)}px`
+    container!.style.minWidth = `${getOuterWidth(target)}px`
   }
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
-      const isOutsideContainer = container && !container.contains(event.target)
-      const isOutsideTarget = !(target && (target === event.target || target.contains(event.target)))
+    outsideClickListener = (event: Event) => {
+      // click targets are always nodes at runtime
+      const clicked = event.target as Node | null
+      const isOutsideContainer = container && !container.contains(clicked)
+      const isOutsideTarget = !(target && (target === clicked || target.contains(clicked)))
 
       if (overlayVisible.value && isOutsideContainer && isOutsideTarget) {
         hide()
@@ -396,37 +407,39 @@ function unbindResizeListener() {
   }
 }
 
-function visible(item: any) {
+function visible(item: MenuItem) {
   return typeof item.visible === 'function'
     ? item.visible()
     : item.visible !== false
 }
 
-function disabled(item: any) {
+function disabled(item: MenuItem) {
   return typeof item.disabled === 'function'
     ? item.disabled()
     : item.disabled
 }
 
-function label(item: any) {
+function label(item: MenuItem) {
   return typeof item.label === 'function'
     ? item.label()
     : item.label
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target,
   })
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 
-function listRef(el: any) {
-  list = el
+function listRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <ul> — an element at runtime, never a component instance
+  list = el as HTMLElement | null
 }
 </script>
 
@@ -459,7 +472,7 @@ function listRef(el: any) {
                   {{ label(item) }}
                 </slot>
               </li>
-              <template v-for="(child, j) of item.items" :key="`${child.label + i}_${j}`">
+              <template v-for="(child, j) of item.items" :key="`${String(child.label) + i}_${j}`">
                 <Menuitem
                   v-if="visible(child) && !child.separator"
                   :id="`${$id}_${i}_${j}`"

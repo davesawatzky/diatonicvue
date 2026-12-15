@@ -25,6 +25,10 @@ from memory.
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
+| MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
+| 13 files, 15 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc. | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); runtime always invokes with zero args | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 10 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
+| Menu | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -127,12 +131,20 @@ structure proof in comment) · `expandPath(path: string[])`.
        in the same commit. Commit: `types(any-eradication): batch 0.1 —
        TreeSelect spike` (source + regenerated d.ts + ratchet + plan/todo;
        mcp components.json + apidoc artifacts deliberately NOT committed).
-- [ ] **Checkpoint**: user reviews TreeSelect diff + judgment calls.
+- [x] **Checkpoint** (2026-12-15): user approved — "Approve — start batch
+      1.1". Judgment calls + calibration accepted as-is.
 
 ## Phase 1: primevue — clusters
 
-- [ ] 1.1 menu family — contextmenu, tieredmenu, menubar, megamenu,
-      panelmenu, menu, tabmenu (+ shared MenuItem surface)
+- [ ] 1.1 menu family — delivered as gated sub-batches (census: ~549
+      internal `.vue` + 80 published `.ts` + 80 generated `.d.ts`; the
+      ContextMenuSub/TieredMenuSub/MenubarSub/MegaMenuSub are structural
+      clones, so patterns transfer after the first):
+  - [x] 1.1a menu foundation — `menu/` (Menu.vue, Menuitem.vue, Menu.ts) +
+        `menuitem/` (MenuItem.ts shared surface) — 2026-12-15
+  - [ ] 1.1b contextmenu + tieredmenu (+ their Sub clones)
+  - [ ] 1.1c menubar + megamenu (+ their Sub clones)
+  - [ ] 1.1d panelmenu (+ List/Sub), tabmenu
 - [ ] 1.2 selection family — multiselect, autocomplete, select, listbox,
       cascadeselect, virtualscroller, picklist, orderlist, selectbutton,
       inputchips, splitbutton
@@ -186,4 +198,63 @@ _(appended per batch — findings, counts, commit hashes)_
   5. **Ratchet counts comment tokens** — reword comments that quote `any`.
   6. **The recorded apidoc baseline was stale** — rebuilt pristine; future
      batches diff against `apidoc-master-baseline-758a52f3c.json`.
-- Commit: (filled in after commit)
+- Commit: `8f77c0a96` `types(any-eradication): batch 0.1 — TreeSelect spike`
+
+### Batch 1.1a — menu foundation (phase 1)
+
+- Files: `Menu.vue` (Track 1, 34 internal sites → 0), `Menuitem.vue`
+  (Track 1, 7 → 0), `Menu.ts` (Track 2, 10 sites: 4 retyped, 6 flagged),
+  `MenuItem.ts` (Track 2, 7 sites: 0 retyped, all flagged — conventions/
+  extension points), regenerated `Menu.d.ts` (exactly the 4 intended
+  sites, zero churn elsewhere), `scripts/any-ratchet.json` (4890 → 4845).
+- Judgment table:
+  - `model` → `PropType<MenuItem[]>` — published model IS `MenuItem[]`;
+    grouped items (`item.items`) ride MenuItem's index signature.
+  - `focusedOptionIndex` → `ref<number | string>(-1)` — number = the -1
+    sentinel/reset; every real assignment is a DOM id string (Menuitem's
+    `:id` binding + `getAttribute('id')`). `getAttribute('id') as string`
+    — the selector only matches item `<li>`s, all template-bound with `:id`.
+  - `target`/`container`/`list` → `HTMLElement | null`; listener handles →
+    typed null-union; `itemClick`/`itemMouseMove` → `MenuItemCommandEvent`
+    (Menuitem's emit shape `{originalEvent, item, id}`); focus/blur →
+    `FocusEvent`; all key handlers → `KeyboardEvent`; `onOverlayClick` →
+    `MouseEvent`.
+  - `toggle`/`show` → `(event: Event, targetEl?: HTMLElement)` — published
+    target retyped likewise: every runtime use is an element op
+    (`focus`, `absolutePosition`, `contains`, `ConnectedOverlayScrollHandler`)
+    and the JSDoc says "Target element"; `event.currentTarget as HTMLElement`
+    internal cast (only read when no explicit element passed).
+  - `MenuContext.item` → `MenuItem` — Menuitem's `getPTOptions` passes
+    `context: { item: props.item, … }`; the model item IS the context item.
+  - PT `attrs` → `Record<string, any>` (spike precedent).
+  - Non-null assertions (6): `focus(target!)` ×3 / `focus(list!)` /
+    `find(container!)` ×4 / `findSingle(list!)` / `absolutePosition(container!,
+    target!)` / `container!.style` — popup mode always has a target before
+    show; refs mounted when these run. One `event.target as Node | null`
+    narrowing in the outside-click closure (clicked targets are nodes).
+- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+  same 3 known) · apidoc parity 17 paths (4 new `.menu.*` + 13 spike
+  `.treeselect.*`), all intended type-string changes, 0 ADDED / 0 REMOVED /
+  0 LOST · lint at baseline · ratchet −45.
+- Calibration findings (apply to 1.1b–d and beyond):
+  7. **Function refs bound via `:ref` ARE policed by vue-tsc** (strict
+     contravariance): `(el: HTMLElement | null) => void` is NOT assignable
+     to `VNodeRef` when the element's props object is typed. TreeSelect's
+     `overlayRef` passes only as an artifact — its `v-bind` spread is
+     `any`-tainted via `ptm(): any`. **Correct pattern**: parameter
+     `Element | ComponentPublicInstance | null` + internal
+     `el as HTMLElement | null` (tag-guaranteed). This is the pattern for
+     every containerRef/listRef/menubarRef in the Sub clones. (Probe-verified
+     with a scratch file; probe deleted.)
+  8. **`ptm(): any` vs `ptmi(): Record<string, any>`** — a `v-bind` of
+     `ptm()` output switches vue-tsc's element prop/ref checking OFF (any
+     taint); `ptmi` keeps it on. Knows which sites are actually checked.
+  9. Template `:key` over a `string | ((…)=>string) | undefined` label
+     union → wrap in `String(…)` — identical stringification in all cases
+     (incl. function-source and "undefined"), typechecks, zero runtime
+     change. (`label(item) + i.toString()` elsewhere compiled clean —
+     the compiler is the gate, don't "fix" what it accepts.)
+  10. `MenuItemCommandEvent` doubles as the internal item-click/mousemove
+      payload type — its index signature covers the extra `id` field.
+- Commit: `bb5c61375` `types(any-eradication): batch 1.1a — menu foundation
+      (menu, menuitem)`

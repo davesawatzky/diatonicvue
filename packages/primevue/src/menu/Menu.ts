@@ -40,7 +40,7 @@ export interface MenuPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -153,7 +153,7 @@ export interface MenuContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Current index of the menuitem.
    */
@@ -352,7 +352,7 @@ export interface MenuMethods {
    *
    * @memberof Menu
    */
-  toggle: (event: Event, target?: any) => void
+  toggle: (event: Event, target?: HTMLElement) => void
   /**
    * Shows the overlay.
    * @param {Event} event - Browser event.
@@ -360,7 +360,7 @@ export interface MenuMethods {
    *
    * @memberof Menu
    */
-  show: (event: Event, target?: any) => void
+  show: (event: Event, target?: HTMLElement) => void
   /**
    * Hides the overlay.
    *
