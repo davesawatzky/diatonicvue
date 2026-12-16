@@ -260,6 +260,12 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; ratchet −6; paginatorContainer PT-union `| any` artifact
         dropped; DataTable paginatorTemplate narrowed in the same batch per
         the coupled flag row — removed as resolved)
+  - [x] 1.5j Paginator SFC internals (18 → 0)
+        (2026-12-16; ratchet −18; styleElement HTMLStyleElement | null per
+        Carousel precedent; templateItems keys union → concrete string[]
+        returns; link handlers MouseEvent; exposed Record<string, unknown>;
+        dropdown opts { label, value }[]; `$event as number` template casts
+        per the ColumnFilter precedent)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2948,3 +2954,48 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `db91db96c` `types(any-eradication): batch 1.5i — Paginator
   public surface (template → Record<string, string> | string,
   paginatorContainer PT union)` (+5 files, +7/−7).
+
+### Batch 1.5j — Paginator SFC internals (18 tokens → 0)
+- Scope: Paginator.vue 12 + JumpToPageDropdown 2 + RowsPerPageDropdown 2 +
+  JumpToPageInput 1 + PageLinks 1 (ratchet 2385 → **2367, −18**; SFC-only
+  batch → generate:dts + apidoc parity skipped, ratchet still counts).
+- styleElement: `any` → `HTMLStyleElement | null` (Carousel.vue L93/L536-573
+  has the identical createStyle shape and narrows same-scope without `!`;
+  DataTable's `styleElement!` differs only because its reads live in other
+  functions).
+- templateItems `keys`: `Record<string, string | string[]>` during mutation
+  (L83 assigns a string default, the loop assigns string[] via
+  `.split(' ').map`), concrete `Record<string, string[]>` at both returns
+  (post-loop invariant the v-for relies on); `props.template as any` →
+  `as Record<string, string>` (3 sites; object form = breakpoint → template
+  string, settled in 1.5i; `hasBreakpoints()` returns boolean, no predicate).
+- Link handlers: changePageToFirst/Prev/Next/Last `(event: any)` →
+  `MouseEvent` — the four link components declare no defineEmits and use
+  default inheritAttrs, so `@click` falls through to the root `<button>`
+  natively; bodies call `event.preventDefault()`. changePageLink →
+  `{ originalEvent: MouseEvent, value: number }` (PageLinks' `click` emit
+  payload); PageLinks' own `onPageLinkClick` event → `MouseEvent` (bound to
+  a native `<button>` at L61).
+- exposed facade: `Record<string, any>` → `Record<string, unknown>` (9
+  converted-component precedents; assignable to UseBaseComponent's
+  `exposed?: Record<string, any>`).
+- Dropdown opts: `any[]` → `{ label: string, value: number }[]` (JumpToPage
+  value = loop index; RowsPerPage value = row count per public
+  `rowsPerPageOptions?: number[]` — `props.options[i] as number` bridges the
+  untyped `options: Array` runtime prop). onChange `any` → `number` (flows
+  to changePage/onRowChange, both `(p: number)`; JumpToPageInput does
+  `value - 1`).
+- Template casts: Select's array-syntax emits type `$event` as `unknown` at
+  call sites → `@update:model-value="onChange($event as number)"` (2 sites;
+  ColumnFilter.vue L807/L822 precedent). JumpToPageInput binds the handler
+  reference directly, so no cast needed.
+- Runtime behavior unchanged: type-only edits + casts (+25/−25 across the
+  5 .vue files + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2385 →
+  **2367 (−18)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `bf29a7dfa` `types(any-eradication): batch 1.5j — Paginator
+  SFC internals (style element, templateItems keys, click handlers,
+  exposed facade, dropdown opts/onChange)` (+6 files, +25/−25).
