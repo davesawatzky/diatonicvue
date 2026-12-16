@@ -967,4 +967,35 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   spec green) · lint 0E/866W (after Menu.vue restore) · apidoc parity 0
   lost · generate:dts diff = exactly the 14 narrowings · ratchet 4052 →
   3904.
-- Commit: (pending backfill) `types(any-eradication): batch 1.2c — listbox`
+- Commit: `a0bff8cf0` `types(any-eradication): batch 1.2c — listbox`
+
+### templateRef follow-up (user-reported 2026-12-15 — RESOLVED)
+
+- Report: clicking Menu in the showcase PopupDoc threw `TypeError:
+  a.value.toggle is not a function`; hypothesis on the table: the refactor
+  left dead `const expose =` variables instead of `defineExpose`. Both
+  disproved with evidence: no dead expose variable anywhere in packages
+  (grep `\b(const|let|var) expose\b`); Menu.vue never had defineExpose/expose
+  in its entire git history (`git log -S`). The `const exposed` object is
+  live — it is passed to useBaseComponent → `instance.exposed = hostInstance`
+  (core, `848505ab0`), which is runtime-equivalent to defineExpose: Vue's
+  setRef → getComponentPublicInstance reads `instance.exposed` and wraps it
+  in the exposeProxy. defineExpose is one way to set that field; the channel
+  is the same field.
+- Root cause: stale preview bundle. `.output` was built 13:33, six hours
+  before the wiring commit `7268df29c` (19:41). Pre-fix Menu.vue called
+  `useBaseComponent(props, { style })` with no exposed channel → the ref
+  resolved to an empty exposeProxy → `.toggle` undefined — exactly the
+  reported error shape (value truthy, toggle not a function). The specs
+  (9/9 incl. the real `h(Menu, { ref })` regression from `7268df29c`) were
+  green against source the whole time; the served artifact was stale.
+- Fix: rebuilt showcase (`pnpm --filter showcase build`, 26.6s) + restarted
+  preview (HTTP 200). New bundle verified to carry the wiring: Menu
+  `exposed:{toggle,show,hide}` (DxstLRUL.js) · ContextMenu
+  `exposed:{queryMatches,toggle,show,hide}` (ClZ-IPqj.js) · Popover
+  `exposed:{toggle,show,hide,alignOverlay}` (D09y0nwu.js). User confirmed
+  working after rebuild.
+- Lesson: runtime verification of package changes requires rebuilding the
+  showcase (`pnpm --filter showcase build`) + browser hard refresh — the
+  preview server serves `.output` verbatim. The `84bf01947` showcase
+  conversions were correct; only the served artifact predated the fix.
