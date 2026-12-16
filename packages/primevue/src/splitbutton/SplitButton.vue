@@ -110,7 +110,7 @@ const emit = defineEmits(['click'])
 
 // Original's `inject: { $pcFluid: { default: null } }` — plain injected value
 // (the Fluid facade), truthiness-checked only.
-const $pcFluid = inject<any>('$pcFluid', null)
+const $pcFluid = inject<unknown>('$pcFluid', null)
 
 // Mirrors the original's `data() { isExpanded }`. Rides `state` for the
 // `$params.state`/`$data` surface (SplitButtonState contract).
@@ -131,7 +131,7 @@ const hasFluid = computed(() => {
 })
 
 // SplitButtonStyle reads `instance.hasFluid` through the facade.
-const exposed: Record<string, any> = { hasFluid }
+const exposed: Record<string, unknown> = { hasFluid }
 
 const base = useBaseComponent(props, {
   style: SplitButtonStyle,
@@ -159,7 +159,7 @@ watch(() => menu.value?.visible, (newValue) => {
 // Spec-gated: `wrapper.vm.onDropdownButtonClick()` / `onDefaultButtonClick()`
 // are DIRECT vm calls — kept as top-level bindings (not in facade `exposed`)
 // per the VTU spy-routing rule.
-function onDropdownButtonClick(event?: any) {
+function onDropdownButtonClick(event?: Event) {
   if (event) {
     event.preventDefault()
   }
@@ -168,14 +168,14 @@ function onDropdownButtonClick(event?: any) {
   isExpanded.value = menu.value.visible
 }
 
-function onDropdownKeydown(event: any) {
+function onDropdownKeydown(event: KeyboardEvent) {
   if (event.code === 'ArrowDown' || event.code === 'ArrowUp') {
     onDropdownButtonClick()
     event.preventDefault()
   }
 }
 
-function onDefaultButtonClick(event?: any) {
+function onDefaultButtonClick(event?: Event) {
   if (isExpanded.value) {
     menu.value.hide(event)
   }

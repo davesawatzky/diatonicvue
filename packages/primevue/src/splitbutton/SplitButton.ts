@@ -285,7 +285,7 @@ export interface SplitButtonSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom content for each menu item.

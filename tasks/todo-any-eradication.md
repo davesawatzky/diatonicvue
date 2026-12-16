@@ -21,13 +21,13 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton/InputChips — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
 | 13 files, 15 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc. | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); runtime always invokes with zero args | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
-| 10 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
+| 12 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
@@ -35,6 +35,7 @@ from memory.
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
 | PickList/OrderList/SelectButton | item/option slot scope `item: any` / `option: any` ×5 (PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
+| MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -1533,4 +1534,54 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   6 new paths vs pristine baseline (135 = 129 + 6 inputchips, incl.
   RemoveEvent inherited-value flattening + chip slot scope; separator
   renders `string | null` — undefined normalized), 0 ADDED/REMOVED/LOST.
+- Commit: `<hash>` — backfilled in the follow-up docs commit.
+
+### Batch 1.2j — SplitButton (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `splitbutton/SplitButton.vue` (Track 1, 5 `any` tokens → 0),
+  `splitbutton/SplitButton.ts` (Track 2, 9 tokens → 8, all KEEP+flag).
+- Track-1 decisions:
+  - `inject<unknown>('$pcFluid', null)` — provider is Fluid.vue L22
+    `provide('$pcFluid', base.hostInstance)`; the only consumer read is
+    the truthiness check `!!$pcFluid` (L129) → `unknown` suffices.
+    (Button.vue L104 carries the same unconverted pattern — future
+    button-family batch, not a KEEP.)
+  - `exposed: Record<string, unknown> = { hasFluid }` (SelectButton 1.2h
+    precedent; assignable to core's `exposed?: Record<string, any>` —
+    core typing is phase 3).
+  - `onDropdownButtonClick(event?: Event)` / `onDefaultButtonClick(event?:
+    Event)` — Button.vue has NO defineEmits (0 "emit" mentions) so
+    SplitButton's `@click` bindings are native fall-through listeners
+    (type-checked: MouseEvent ⊂ Event); `onDefaultButtonClick` re-emits
+    via array-form `emit('click', event)` (payload unchecked locally —
+    documented-only surface).
+  - `onDropdownKeydown(event: KeyboardEvent)` — `@keydown` native
+    fall-through; body reads `event.code` ('ArrowDown'/'ArrowUp').
+  - `menu`/`button` refs are bare `ref()` → Vue's default type param
+    makes `menu.value` `any` — `toggle/hide/visible` stay unconstrained;
+    no new typecheck surface, runtime unchanged.
+- Track-2 decisions:
+  - menuitemicon slot `class: any` → `class: string` — runtime evidence:
+    TieredMenuSub.vue L223 renders `<component :is="templates.itemicon"
+    … :class="base.cx('itemIcon')" />` (DockSub L333 same shape) — the
+    scope class is a style-class string. MultiSelect 1.2b precedent
+    (`class: string` ×5) refines the Select 1.2a / Listbox 1.2c icon-slot
+    KEEPs.
+  - KEEP+flag (8): PT instance/attrs (ALL rows) · parent (row extended to
+    SplitButton) · PassThroughAttributes `[key: string]: any` (ALL row) ·
+    declared props `class?: any` (L158) + `style?: any` (L162) — runtime
+    `type: null` infers `any`; model class/style row corrected to 12
+    files (adds SplitButton + InputIcon) · dt `DesignToken<any>` (row) ·
+    item slot `label: string | ((...args: any) => string) | undefined`
+    (L302) — mirrors MenuItem.ts L35 / TieredMenu.ts L303 exactly;
+    consumer-supplied getter boundary → new flag row.
+- Flag-row changes: parent row extended to SplitButton · "12 files, 15
+  sites" model class/style row corrected (was 10) · NEW row:
+  MenuItem/TieredMenu/SplitButton label getter keep-until-menu-family.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet
+  3373 → **3366 (−7 = 6 source + 1 regenerated .d.ts token)** ·
+  generate:dts 1-line diff = exactly the menuitemicon narrowing · apidoc
+  parity: 1 new path vs pristine baseline (136 = 135 + 1 splitbutton
+  menuitemicon slot scope), 0 ADDED/REMOVED/LOST.
 - Commit: `<hash>` — backfilled in the follow-up docs commit.
