@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { absolutePosition, addClass, isTouchDevice, relativePosition, removeClass } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { baseComponentProps } from '@primevue/core/usebase'
@@ -10,6 +10,21 @@ import ColorPickerStyle from 'primevue/colorpicker/style'
 import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
 import { onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
+
+// Color descriptors shared by the color-math helpers below and the model
+// value cluster (`string | { h, s, b } | { r, g, b } | null`, see
+// ColorPicker.ts); the original Options API code had no types for these.
+interface HSB {
+  h: number
+  s: number
+  b: number
+}
+
+interface RGB {
+  r: number
+  g: number
+  b: number
+}
 
 defineOptions({
   name: 'ColorPicker',
@@ -71,12 +86,12 @@ const emit = defineEmits([
 
 // The original's instance-level (non-reactive) fields — per-instance closure
 // state (Options API instance fields, set by the function refs below).
-let hsbValue: any = null
+let hsbValue: HSB | null = null
 let localHue: number | null = null
-let outsideClickListener: ((event: any) => void) | null = null
-let documentMouseMoveListener: ((event: any) => void) | null = null
-let documentMouseUpListener: ((event: any) => void) | null = null
-let scrollHandler: any = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let documentMouseMoveListener: ((event: MouseEvent) => void) | null = null
+let documentMouseUpListener: ((event: MouseEvent) => void) | null = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
 let resizeListener: (() => void) | null = null
 let hueDragging: boolean | null = null
 let colorDragging: boolean | null = null
@@ -101,7 +116,7 @@ const input = ref<HTMLInputElement | null>(null)
 // Style callbacks read $invalid through the facade; the exposed object is
 // filled AFTER the call (the facade reads `options.exposed` lazily,
 // unwrapping refs).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // `$data`/`$params.state`: the original merged data was { d_value
 // (BaseEditableHolder), overlayVisible (ColorPicker) } — and the extends
@@ -110,7 +125,7 @@ const styleExposed: Record<string, any> = {}
 // until the composable call fills it — assigning into an existing key keeps
 // its position) so the facade's $data/$params.state enumeration order
 // matches the original byte-for-byte.
-const state = reactive<Record<string, any>>({ d_value: undefined, overlayVisible })
+const state = reactive<Record<string, unknown>>({ d_value: undefined, overlayVisible })
 
 const base = useBaseEditableHolder(props, {
   style: ColorPickerStyle,
@@ -163,12 +178,17 @@ onBeforeUnmount(() => {
   clearRefs()
 })
 
-function pickColor(event: any) {
+function pickColor(event: MouseEvent | TouchEvent) {
   const rect = colorSelector!.getBoundingClientRect()
   const top = rect.top + (window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0)
   const left = rect.left + document.body.scrollLeft
-  const saturation = Math.floor((100 * Math.max(0, Math.min(150, (event.pageX || event.changedTouches[0].pageX) - left))) / 150)
-  const brightness = Math.floor((100 * (150 - Math.max(0, Math.min(150, (event.pageY || event.changedTouches[0].pageY) - top)))) / 150)
+  // The original reads `event.pageX || event.changedTouches[0].pageX`: mouse and
+  // touch events both flow through this path, each operand reading the property
+  // the other event kind lacks (`||` short-circuits the unused side).
+  const mouseEvent = event as MouseEvent
+  const touchEvent = event as TouchEvent
+  const saturation = Math.floor((100 * Math.max(0, Math.min(150, (mouseEvent.pageX || touchEvent.changedTouches[0].pageX) - left))) / 150)
+  const brightness = Math.floor((100 * (150 - Math.max(0, Math.min(150, (mouseEvent.pageY || touchEvent.changedTouches[0].pageY) - top)))) / 150)
 
   hsbValue = validateHSB({
     h: localHue,
@@ -182,14 +202,17 @@ function pickColor(event: any) {
   updateModel(event)
 }
 
-function pickHue(event: any) {
+function pickHue(event: MouseEvent | TouchEvent) {
   const top = hueView!.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0)
-  localHue = Math.floor((360 * (150 - Math.max(0, Math.min(150, (event.pageY || event.changedTouches[0].pageY) - top)))) / 150)
+  // See pickColor: `pageY || changedTouches[0].pageY` spans mouse and touch.
+  const mouseEvent = event as MouseEvent
+  const touchEvent = event as TouchEvent
+  localHue = Math.floor((360 * (150 - Math.max(0, Math.min(150, (mouseEvent.pageY || touchEvent.changedTouches[0].pageY) - top)))) / 150)
 
   hsbValue = validateHSB({
     h: localHue,
-    s: hsbValue.s,
-    b: hsbValue.b,
+    s: hsbValue!.s,
+    b: hsbValue!.b,
   })
 
   selfUpdate = true
@@ -199,16 +222,16 @@ function pickHue(event: any) {
   updateInput()
 }
 
-function updateModel(event: any) {
+function updateModel(event: MouseEvent | TouchEvent) {
   let value = d_value.value
 
   switch (props.format) {
     case 'hex':
-      value = HSBtoHEX(hsbValue)
+      value = HSBtoHEX(hsbValue!)
       break
 
     case 'rgb':
-      value = HSBtoRGB(hsbValue)
+      value = HSBtoRGB(hsbValue!)
       break
 
     case 'hsb':
@@ -229,7 +252,7 @@ function updateColorSelector() {
     // The original shadowed `this.hsbValue` with a local `const hsbValue`;
     // renamed to avoid the TDZ shadow (script setup has no `this.`).
     const selectorHsb = validateHSB({
-      h: hsbValue.h,
+      h: hsbValue!.h,
       s: 100,
       b: 100,
     })
@@ -240,20 +263,20 @@ function updateColorSelector() {
 
 function updateColorHandle() {
   if (colorHandle) {
-    colorHandle.style.left = `${Math.floor((150 * hsbValue.s) / 100)}px`
-    colorHandle.style.top = `${Math.floor((150 * (100 - hsbValue.b)) / 100)}px`
+    colorHandle.style.left = `${Math.floor((150 * hsbValue!.s) / 100)}px`
+    colorHandle.style.top = `${Math.floor((150 * (100 - hsbValue!.b)) / 100)}px`
   }
 }
 
 function updateHue() {
   if (hueHandle) {
-    hueHandle.style.top = `${Math.floor(150 - (150 * hsbValue.h) / 360)}px`
+    hueHandle.style.top = `${Math.floor(150 - (150 * hsbValue!.h) / 360)}px`
   }
 }
 
 function updateInput() {
   if (input.value) {
-    input.value.style.backgroundColor = `#${HSBtoHEX(hsbValue)}`
+    input.value.style.backgroundColor = `#${HSBtoHEX(hsbValue!)}`
   }
 }
 
@@ -264,9 +287,11 @@ function updateUI() {
   updateColorSelector()
 }
 
-function validateHSB(hsb: any) {
+function validateHSB(hsb: { h: number | null, s: number, b: number }): HSB {
   return {
-    h: Math.min(360, Math.max(0, hsb.h)),
+    // `h` may arrive null (localHue before a hue is picked); the original
+    // relied on Math.max coercing it to 0 — the cast keeps that at runtime.
+    h: Math.min(360, Math.max(0, hsb.h as number)),
     s: Math.min(100, Math.max(0, hsb.s)),
     b: Math.min(100, Math.max(0, hsb.b)),
   }
@@ -274,7 +299,7 @@ function validateHSB(hsb: any) {
 
 // Dead in the original too — kept for API parity (public method on the original instance)
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function validateRGB(rgb: any) {
+function validateRGB(rgb: RGB): RGB {
   return {
     r: Math.min(255, Math.max(0, rgb.r)),
     g: Math.min(255, Math.max(0, rgb.g)),
@@ -313,7 +338,7 @@ function HEXtoHSB(hex: string) {
   return RGBtoHSB(HEXtoRGB(hex))
 }
 
-function RGBtoHSB(rgb: any) {
+function RGBtoHSB(rgb: RGB): HSB {
   const hsb = {
     h: 0,
     s: 0,
@@ -355,11 +380,11 @@ function RGBtoHSB(rgb: any) {
   return hsb
 }
 
-function HSBtoRGB(hsb: any) {
+function HSBtoRGB(hsb: HSB): RGB {
   let rgb = {
-    r: null as any,
-    g: null as any,
-    b: null as any,
+    r: null as number | null,
+    g: null as number | null,
+    b: null as number | null,
   }
   let h = Math.round(hsb.h)
   const s = Math.round((hsb.s * 255) / 100)
@@ -418,13 +443,13 @@ function HSBtoRGB(hsb: any) {
   }
 
   return {
-    r: Math.round(rgb.r),
-    g: Math.round(rgb.g),
-    b: Math.round(rgb.b),
+    r: Math.round(rgb.r!),
+    g: Math.round(rgb.g!),
+    b: Math.round(rgb.b!),
   }
 }
 
-function RGBtoHEX(rgb: any) {
+function RGBtoHEX(rgb: RGB): string {
   const hex = [
     rgb.r.toString(16),
     rgb.g.toString(16),
@@ -440,25 +465,25 @@ function RGBtoHEX(rgb: any) {
   return hex.join('')
 }
 
-function HSBtoHEX(hsb: any) {
+function HSBtoHEX(hsb: HSB): string {
   return RGBtoHEX(HSBtoRGB(hsb))
 }
 
-function toHSB(value: any) {
-  let hsb: any
+function toHSB(value: string | HSB | RGB | null): HSB {
+  let hsb: HSB | undefined
 
   if (value) {
     switch (props.format) {
       case 'hex':
-        hsb = HEXtoHSB(value)
+        hsb = HEXtoHSB(value as string)
         break
 
       case 'rgb':
-        hsb = RGBtoHSB(value)
+        hsb = RGBtoHSB(value as RGB)
         break
 
       case 'hsb':
-        hsb = value
+        hsb = value as HSB
         break
 
       default:
@@ -469,17 +494,19 @@ function toHSB(value: any) {
     hsb = HEXtoHSB(props.defaultColor)
   }
 
-  if (hsb.s === 0 || hsb.b === 0) {
-    hsb.h = localHue
+  // An unrecognized `format` leaves `hsb` undefined and the reads below throw,
+  // exactly as the original did; the `!` marks that invariant, not a coercion.
+  if (hsb!.s === 0 || hsb!.b === 0) {
+    hsb!.h = localHue as number
   }
   else {
-    localHue = hsb.h
+    localHue = hsb!.h
   }
 
-  return hsb
+  return hsb!
 }
 
-function onOverlayEnter(el: any) {
+function onOverlayEnter(el: Element) {
   updateUI()
   alignOverlay()
   bindOutsideClickListener()
@@ -487,7 +514,7 @@ function onOverlayEnter(el: any) {
   bindResizeListener()
 
   if (props.autoZIndex) {
-    ZIndex.set('overlay', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
+    ZIndex.set('overlay', el as HTMLElement, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
   }
 
   // Issue: #7508
@@ -504,9 +531,9 @@ function onOverlayLeave() {
   emit('hide')
 }
 
-function onOverlayAfterLeave(el: any) {
+function onOverlayAfterLeave(el: Element) {
   if (props.autoZIndex) {
-    ZIndex.clear(el)
+    ZIndex.clear(el as HTMLElement)
   }
 }
 
@@ -530,7 +557,7 @@ function onInputClick() {
   overlayVisible.value = !overlayVisible.value
 }
 
-function onInputKeydown(event: any) {
+function onInputKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Space':
       overlayVisible.value = !overlayVisible.value
@@ -552,7 +579,7 @@ function onInputBlur() {
   base.formField.value.onBlur?.()
 }
 
-function onColorMousedown(event: any) {
+function onColorMousedown(event: MouseEvent) {
   if (props.disabled) {
     return
   }
@@ -561,7 +588,7 @@ function onColorMousedown(event: any) {
   onColorDragStart(event)
 }
 
-function onColorDragStart(event: any) {
+function onColorDragStart(event: MouseEvent | TouchEvent) {
   if (props.disabled) {
     return
   }
@@ -574,7 +601,7 @@ function onColorDragStart(event: any) {
   event.preventDefault()
 }
 
-function onDrag(event: any) {
+function onDrag(event: MouseEvent | TouchEvent) {
   if (colorDragging) {
     pickColor(event)
     event.preventDefault()
@@ -594,7 +621,7 @@ function onDragEnd() {
   unbindDragListeners()
 }
 
-function onHueMousedown(event: any) {
+function onHueMousedown(event: MouseEvent) {
   if (props.disabled) {
     return
   }
@@ -603,7 +630,7 @@ function onHueMousedown(event: any) {
   onHueDragStart(event)
 }
 
-function onHueDragStart(event: any) {
+function onHueDragStart(event: MouseEvent | TouchEvent) {
   if (props.disabled) {
     return
   }
@@ -614,8 +641,8 @@ function onHueDragStart(event: any) {
   event.preventDefault()
 }
 
-function isInputClicked(event: any) {
-  return input.value && input.value.isSameNode(event.target)
+function isInputClicked(event: Event) {
+  return input.value && input.value.isSameNode(event.target as Node)
 }
 
 function bindDragListeners() {
@@ -630,8 +657,8 @@ function unbindDragListeners() {
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
-      if (overlayVisible.value && picker && !picker.contains(event.target) && !isInputClicked(event)) {
+    outsideClickListener = (event: Event) => {
+      if (overlayVisible.value && picker && !picker.contains(event.target as Node) && !isInputClicked(event)) {
         overlayVisible.value = false
       }
     }
@@ -714,24 +741,24 @@ function unbindDocumentMouseUpListener() {
   }
 }
 
-function pickerRef(el: any) {
-  picker = el
+function pickerRef(el: Element | ComponentPublicInstance | null) {
+  picker = el as HTMLElement | null
 }
 
-function colorSelectorRef(el: any) {
-  colorSelector = el
+function colorSelectorRef(el: Element | ComponentPublicInstance | null) {
+  colorSelector = el as HTMLElement | null
 }
 
-function colorHandleRef(el: any) {
-  colorHandle = el
+function colorHandleRef(el: Element | ComponentPublicInstance | null) {
+  colorHandle = el as HTMLElement | null
 }
 
-function hueViewRef(el: any) {
-  hueView = el
+function hueViewRef(el: Element | ComponentPublicInstance | null) {
+  hueView = el as HTMLElement | null
 }
 
-function hueHandleRef(el: any) {
-  hueHandle = el
+function hueHandleRef(el: Element | ComponentPublicInstance | null) {
+  hueHandle = el as HTMLElement | null
 }
 
 function clearRefs() {
@@ -742,7 +769,7 @@ function clearRefs() {
   hueHandle = null
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target: container.value!,
