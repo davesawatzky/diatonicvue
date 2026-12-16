@@ -1534,7 +1534,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   6 new paths vs pristine baseline (135 = 129 + 6 inputchips, incl.
   RemoveEvent inherited-value flattening + chip slot scope; separator
   renders `string | null` — undefined normalized), 0 ADDED/REMOVED/LOST.
-- Commit: `<hash>` — backfilled in the follow-up docs commit.
+- Commit: `0c28cfb3a` `types(any-eradication): batch 1.2i — inputchips`
 
 ### Batch 1.2j — SplitButton (phase 1, selection family sub-batch) — COMPLETE
 
@@ -1584,4 +1584,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   generate:dts 1-line diff = exactly the menuitemicon narrowing · apidoc
   parity: 1 new path vs pristine baseline (136 = 135 + 1 splitbutton
   menuitemicon slot scope), 0 ADDED/REMOVED/LOST.
-- Commit: `<hash>` — backfilled in the follow-up docs commit.
+- Commit: `67d5fa5ee` `types(any-eradication): batch 1.2j — splitbutton`
