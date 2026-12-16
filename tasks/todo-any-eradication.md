@@ -201,7 +201,9 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.4c DatePicker.vue (59 occurrences)
         (2026-12-16; 59 → 0; DateMeta cell descriptor for template v-for
         literals; time-ref ! invariant; runtime quirks preserved verbatim)
-  - [ ] 1.4d InputNumber.vue (50)
+  - [x] 1.4d InputNumber.vue (50)
+        (2026-12-16; 50 → 0; $el template refs typed by use surface;
+        operation string-literal union; selectionStart/End ! invariant)
   - [ ] 1.4e ColorPicker.vue (37)
   - [ ] 1.4f InputMask.vue + Password.vue (42)
   - [ ] 1.4g InputOtp.vue + Slider.vue (39)
@@ -2150,3 +2152,52 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   :3000 HTTP 200.
 - Commit: `e6b478254` `types(any-eradication): batch 1.4c — DatePicker.vue
   internals (59→0)` (+2 files, +222/−203; post-commit dts:drift green).
+
+### Batch 1.4d — InputNumber.vue internals (SFC)
+- Scope: InputNumber.vue 50→0 (ratchet 2797 → **2747, −50**; SFC-only —
+  no .d.ts mirror change, no public .ts change).
+- Refs/closures typed per module census: `input` →
+  `ref<{ $el: HTMLInputElement } | null>` (InputText root is `<input>`),
+  `clearIcon` → `ref<{ $el: HTMLElement } | null>` (DatePicker L351
+  precedent); `_index` → `(d: string) => number | undefined` (Map.get),
+  `timer` → `ReturnType<typeof setTimeout> | undefined` (ScrollPanel L41
+  precedent), `lastValue` → `string | undefined`, `styleExposed` →
+  `Record<string, unknown>` (flag-list L104/L388 pattern; assignable to
+  core `exposed?: Record<string, any>`).
+- Event handlers typed by DOM kind (InputText has no defineEmits → native
+  fallthrough listeners): keydown/keypress → KeyboardEvent, paste →
+  ClipboardEvent, focus/blur → FocusEvent, clear/mousedown → MouseEvent;
+  repeat/spin pass-through → `Event`. onInputBlur keeps its local `input`
+  shadow via `event.target as HTMLInputElement` (DatePicker precedent);
+  window clipboardData fallback → `(window as unknown as { clipboardData:
+  DataTransfer })` (InputChips L214 precedent).
+- Value domain: updateValue/updateInput/handleOnInput/isValueChanged/
+  validateValue/updateModel → `string | number | null` cluster; `operation`
+  → string-literal union ('insert' | 'range-insert' | 'delete-single' |
+  'delete-range' | 'delete-back-single'; updateInput adds 'spin' — all six
+  compared in the body). updateConstructParser → `unknown` pair
+  (heterogeneous watched props — string/number/boolean/null/undefined;
+  compare-only).
+- Probes: TS2365 fires on `string | number < number` → validateValue
+  comparisons get `(value as number)` casts; `string | number !== null`
+  clean (no TS2367); `formatter.format(value as number)` for
+  Intl.NumberFormat; `.replace(_numeral, _index as unknown as (substring:
+  string) => string)` (lib.es5 replacer must return string; avoids an
+  `any` token); setAttribute sites `as string` (DOM coerces — runtime
+  identical); `parseValue(valueStr as string)` sound because updateValue's
+  real call paths pass string|null (the number assignment lives in the
+  Tab/Enter branch, which never calls updateValue).
+- `!` invariants: input ref mounted before any handler runs (unguarded
+  `input.value!.$el.*` sites, Slider `rootEl.value!` precedent);
+  selectionStart/End `!` at arithmetic sites (lib types them
+  `number | null`); guarded read inside `if (input.value)` (spin) stays
+  naturally narrowed; `lastValue!` read gated by isSpecialChar (assigned
+  immediately before).
+- Runtime behavior unchanged: casts/`!` only.
+- Gates: primevue typecheck 0E (one iteration: TS2345 parseValue(valueStr))
+  · showcase typecheck 0E · unit **439P/0F of 439** · lint 0E/**866W**
+  (held exactly, first pass) · generate:dts no drift (SFC-only → apidoc
+  parity N/A) · ratchet 2797 → **2747 (−50)** lowered in the same commit ·
+  preview :3000 HTTP 200.
+- Commit: `843ffef80` `types(any-eradication): batch 1.4d — InputNumber.vue
+  internals (50→0)` (+2 files, +92/−90; post-commit dts:drift green).
