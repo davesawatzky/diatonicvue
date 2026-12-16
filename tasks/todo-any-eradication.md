@@ -2065,4 +2065,5 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
   ratchet 2918 → **2866 (−52)** lowered in the same commit · preview
   :3000 HTTP 200.
-- Commit: (backfill)
+- Commit: `35af6a068` `types(any-eradication): batch 1.4a — input/date
+  public surface A` (+8 files, +189/−61; post-commit dts:drift green).
