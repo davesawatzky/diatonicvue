@@ -50,7 +50,7 @@ const emit = defineEmits([
 ])
 
 // Mirrors the original's `data()` state.
-const tokens = ref<any[]>([])
+const tokens = ref<string[]>([])
 
 // InputOtpStyle is static (no instance reads), so no `exposed` object is
 // needed; `state` surfaces the data object as `$params.state` / `$data` for
@@ -77,16 +77,16 @@ function getTemplateAttrs(index: number) {
 
 function getTemplateEvents(index: number) {
   return {
-    input: (event: any) => onInput(event, index),
-    keydown: (event: any) => onKeyDown(event),
-    focus: (event: any) => onFocus(event),
-    blur: (event: any) => onBlur(event),
-    paste: (event: any) => onPaste(event),
+    input: (event: InputEvent) => onInput(event, index),
+    keydown: (event: KeyboardEvent) => onKeyDown(event),
+    focus: (event: FocusEvent) => onFocus(event),
+    blur: (event: FocusEvent) => onBlur(event),
+    paste: (event: ClipboardEvent) => onPaste(event),
   }
 }
 
-function onInput(event: any, index: number) {
-  tokens.value[index] = event.target.value
+function onInput(event: InputEvent, index: number) {
+  tokens.value[index] = (event.target as HTMLInputElement).value
   updateModel(event)
 
   if (event.inputType === 'deleteContentBackward') {
@@ -97,7 +97,7 @@ function onInput(event: any, index: number) {
   }
 }
 
-function updateModel(event: any) {
+function updateModel(event: InputEvent | ClipboardEvent) {
   const newValue = tokens.value.join('')
 
   writeValue(newValue, event)
@@ -107,8 +107,8 @@ function updateModel(event: any) {
   })
 }
 
-function moveToPrev(event: any) {
-  const prevInput = findPrevInput(event.target)
+function moveToPrev(event: InputEvent | KeyboardEvent) {
+  const prevInput = findPrevInput(event.target as Element)
 
   if (prevInput) {
     prevInput.focus()
@@ -116,8 +116,8 @@ function moveToPrev(event: any) {
   }
 }
 
-function moveToNext(event: any) {
-  const nextInput = findNextInput(event.target)
+function moveToNext(event: InputEvent | KeyboardEvent) {
+  const nextInput = findNextInput(event.target as Element)
 
   if (nextInput) {
     nextInput.focus()
@@ -125,42 +125,42 @@ function moveToNext(event: any) {
   }
 }
 
-function findNextInput(element: any): any {
+function findNextInput(element: Element): HTMLInputElement | undefined {
   const nextElement = element.nextElementSibling
 
   if (!nextElement)
     return
 
   return nextElement.nodeName === 'INPUT'
-    ? nextElement
+    ? (nextElement as HTMLInputElement)
     : findNextInput(nextElement)
 }
 
-function findPrevInput(element: any): any {
+function findPrevInput(element: Element): HTMLInputElement | undefined {
   const prevElement = element.previousElementSibling
 
   if (!prevElement)
     return
 
   return prevElement.nodeName === 'INPUT'
-    ? prevElement
+    ? (prevElement as HTMLInputElement)
     : findPrevInput(prevElement)
 }
 
-function onFocus(event: any) {
-  event.target.select()
+function onFocus(event: FocusEvent) {
+  (event.target as HTMLInputElement).select()
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   emit('blur', event)
 }
 
-function onClick(event: any) {
-  setTimeout(() => event.target.select(), 1)
+function onClick(event: MouseEvent) {
+  setTimeout(() => (event.target as HTMLInputElement).select(), 1)
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.ctrlKey || event.metaKey) {
     return
   }
@@ -179,7 +179,7 @@ function onKeyDown(event: any) {
       break
 
     case 'Backspace':
-      if (event.target.value.length === 0) {
+      if ((event.target as HTMLInputElement).value.length === 0) {
         moveToPrev(event)
         event.preventDefault()
       }
@@ -197,7 +197,7 @@ function onKeyDown(event: any) {
       break
 
     default: {
-      const target = event.target
+      const target = event.target as HTMLInputElement
       const hasSelection = target.selectionStart !== target.selectionEnd
       const isAtMaxLength = tokens.value.join('').length >= props.length
       const isValidKey = props.integerOnly
@@ -213,17 +213,17 @@ function onKeyDown(event: any) {
   }
 }
 
-function onPaste(event: any) {
+function onPaste(event: ClipboardEvent) {
   if (props.readonly || props.disabled) {
     return
   }
 
-  const paste = event.clipboardData.getData('text')
+  const paste = event.clipboardData!.getData('text')
 
   if (paste.length) {
     const pastedCode = paste.substring(0, props.length)
 
-    if (!props.integerOnly || !isNaN(pastedCode)) {
+    if (!props.integerOnly || !isNaN(pastedCode as unknown as number)) {
       tokens.value = pastedCode.split('')
       updateModel(event)
     }

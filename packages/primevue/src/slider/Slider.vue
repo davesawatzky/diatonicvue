@@ -60,20 +60,20 @@ const emit = defineEmits([
 
 // The original's instance-level (non-reactive) fields — per-instance closure state.
 let dragging = false
-let handleIndex: number | null = null
+let handleIndex: number | null | undefined = null
 let initX: number | null = null
 let initY: number | null = null
 let barWidth: number | null = null
 let barHeight: number | null = null
-let dragListener: ((event: any) => void) | null = null
-let dragEndListener: ((event: any) => void) | null = null
+let dragListener: ((event: MouseEvent | TouchEvent) => void) | null = null
+let dragEndListener: ((event: MouseEvent | TouchEvent) => void) | null = null
 
 // Template ref for the root element (the original's `this.$el`).
 const rootEl = ref<HTMLElement | null>(null)
 
 // Style callbacks read $invalid through the facade; the exposed object is
 // filled AFTER the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseEditableHolder(props, {
   style: SliderStyle,
@@ -149,10 +149,10 @@ function updateDomData() {
   barHeight = rootEl.value!.offsetHeight
 }
 
-function setValue(event: any) {
+function setValue(event: MouseEvent | TouchEvent) {
   let handleValue
-  const pageX = event.touches ? event.touches[0].pageX : event.pageX
-  const pageY = event.touches ? event.touches[0].pageY : event.pageY
+  const pageX = (event as TouchEvent).touches ? (event as TouchEvent).touches[0].pageX : (event as MouseEvent).pageX
+  const pageY = (event as TouchEvent).touches ? (event as TouchEvent).touches[0].pageY : (event as MouseEvent).pageY
 
   if (props.orientation === 'horizontal') {
     // @todo: Check this
@@ -187,7 +187,7 @@ function setValue(event: any) {
 
 // The original's `value` parameter is renamed `nextValue` — a parameter named
 // `value` would shadow the top-level `value` computed.
-function updateModel(event: any, nextValue: any) {
+function updateModel(event: MouseEvent | TouchEvent | KeyboardEvent, nextValue: number) {
   let newValue = Math.round(nextValue * 100) / 100
   let modelValue
 
@@ -226,7 +226,7 @@ function updateModel(event: any, nextValue: any) {
   emit('change', modelValue)
 }
 
-function onDragStart(event: any, index?: any) {
+function onDragStart(event: MouseEvent | TouchEvent, index?: number) {
   if (props.disabled) {
     return
   }
@@ -242,16 +242,16 @@ function onDragStart(event: any, index?: any) {
     handleIndex = index
   }
 
-  event.currentTarget.focus()
+  (event.currentTarget as HTMLElement).focus()
 }
 
-function onDrag(event: any) {
+function onDrag(event: MouseEvent | TouchEvent) {
   if (dragging) {
     setValue(event)
   }
 }
 
-function onDragEnd(event: any) {
+function onDragEnd(event: MouseEvent | TouchEvent) {
   if (dragging) {
     dragging = false
     rootEl.value!.setAttribute('data-p-sliding', 'false')
@@ -259,23 +259,23 @@ function onDragEnd(event: any) {
   }
 }
 
-function onBarClick(event: any) {
+function onBarClick(event: MouseEvent) {
   if (props.disabled) {
     return
   }
 
-  if (getAttribute(event.target, 'data-pc-section') !== 'handle') {
+  if (getAttribute(event.target as Element, 'data-pc-section') !== 'handle') {
     updateDomData()
     setValue(event)
   }
 }
 
-function onMouseDown(event: any, index?: any) {
+function onMouseDown(event: MouseEvent, index?: number) {
   bindDragListeners()
   onDragStart(event, index)
 }
 
-function onKeyDown(event: any, index?: any) {
+function onKeyDown(event: KeyboardEvent, index?: number) {
   handleIndex = index
 
   switch (event.code) {
@@ -316,17 +316,17 @@ function onKeyDown(event: any, index?: any) {
   }
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   base.formField.value.onBlur?.(event)
 }
 
-function decrementValue(event: any, index: any, pageKey = false) {
+function decrementValue(event: KeyboardEvent, index: number | undefined, pageKey = false) {
   let newValue
 
   if (props.range) {
     if (props.step)
-      newValue = value.value[index] - props.step
-    else newValue = value.value[index] - 1
+      newValue = value.value[index!] - props.step
+    else newValue = value.value[index!] - 1
   }
   else {
     if (props.step)
@@ -340,13 +340,13 @@ function decrementValue(event: any, index: any, pageKey = false) {
   event.preventDefault()
 }
 
-function incrementValue(event: any, index: any, pageKey = false) {
+function incrementValue(event: KeyboardEvent, index: number | undefined, pageKey = false) {
   let newValue
 
   if (props.range) {
     if (props.step)
-      newValue = value.value[index] + props.step
-    else newValue = value.value[index] + 1
+      newValue = value.value[index!] + props.step
+    else newValue = value.value[index!] + 1
   }
   else {
     if (props.step)
