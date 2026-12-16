@@ -40,7 +40,7 @@ export interface TreeTablePassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -72,7 +72,7 @@ export interface TreeTableFilterMetaData {
   /**
    * Filter value
    */
-  value: any
+  value: unknown
   /**
    * Filter match mode
    */
@@ -170,7 +170,7 @@ export interface TreeTableFilterEvent extends TreeTableSortEvent {
   /**
    * Filtered collection (non-lazy only)
    */
-  filteredValue: any
+  filteredValue: TreeNode[]
 }
 
 /**
@@ -209,7 +209,7 @@ export interface TreeTableExpandedKeys {
   /**
    * Optional
    */
-  [key: string]: any
+  [key: string]: boolean
 }
 
 /**
@@ -219,7 +219,7 @@ export interface TreeTableSelectionKeys {
   /**
    * Optional
    */
-  [key: string]: any
+  [key: string]: boolean | { checked: boolean, partialChecked: boolean }
 }
 
 /**
@@ -349,11 +349,11 @@ export interface TreeTableState {
   /**
    * Current keys of selected rows.
    */
-  d_selectionKeys: any[]
+  d_selectionKeys: TreeTableSelectionKeys | null
   /**
    * Current keys of rows in expanded state.
    */
-  d_expandedRowKeys: any[]
+  d_expandedRowKeys: unknown[]
   /**
    * Current order of the columns.
    */
@@ -361,7 +361,7 @@ export interface TreeTableState {
   /**
    * Current keys of editing rows.
    */
-  d_editingRowKeys: any
+  d_editingRowKeys: unknown
   /**
    * Current editing meta data.
    */
@@ -502,7 +502,7 @@ export interface TreeTableProps {
    */
   alwaysShowPaginator?: boolean | undefined
   /**
-   * Template of the paginator. It can be customized using the template property using the predefined keys. Here are the available elements that can be placed inside a paginator in any order.
+   * Template of the paginator. It can be customized using the template property using the predefined keys.
    *
    * - FirstPageLink
    * - PrevPageLink
@@ -845,7 +845,7 @@ export interface TreeTableEmitsOptions {
    * Emitted when the contextMenuSelection changes.
    * @param {*} value - New value.
    */
-  'update:contextMenuSelection': (value: any[] | any | undefined) => void
+  'update:contextMenuSelection': (value: TreeNode[] | TreeNode | undefined) => void
   /**
    * Emitted when the first changes.
    * @param {number} value - New value.

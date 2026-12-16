@@ -26,7 +26,7 @@ from memory.
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
-| 14 files, 18 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters ×3 (SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 15 files, 22 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters ×3 (SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds ×4 (SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
@@ -182,7 +182,11 @@ structure proof in comment) · `expandPath(path: string[])`.
         mergeProps `.icon` template casts, VNodeRef widening per TieredMenu
         precedent, bus listener `!` bridges; only public DataTable.ts/.d.ts
         remain in datatable)
-  - [ ] 1.3e treetable family
+  - [x] 1.3e-i treetable published surface — TreeTable.ts + .d.ts
+        (2026-12-16; 19 → 9 flagged tokens; attrs per T0.3 calibration,
+        keys maps from runtime evidence, dead State decls unknown-typed)
+  - [ ] 1.3e-ii treetable .vue family — TreeTable/TreeTableRow/HeaderCell/
+        BodyCell/FooterCell (census 87 lines; token recount pending)
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
@@ -1856,5 +1860,54 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   N/A) · ratchet 3180 → **3041 (−139)** · dts:drift green · preview 200.
 - Commit: `02ea3aa94` `types(any-eradication): batch 1.3d — datatable
   subcomponents + ColumnFilter/BodyRow/BodyCell`
+
+### Batch 1.3e-i — TreeTable published surface (phase 1, treetable family) — COMPLETE
+
+- Targets: `treetable/TreeTable.ts` (Track 2, 19 tokens → 9: 10 narrowings
+  removed) + regenerated `TreeTable.d.ts` (same −10). Census re-measure:
+  the plan header's 103 vue / 19+19 ts tokens are token-accurate —
+  `grep -c` line counts undercount lines carrying `any[] | any`-style
+  doubles (emit L848 carried 2); ratchet (token-based) is authoritative.
+- Narrowings (evidence per site):
+  - PT `attrs` → `Record<string, any>` — T0.3 calibration ("shape-true;
+    any-count neutral"; `$trackedAttrs()` returns exactly this); pilot
+    TreeSelect already carries it. NOTE: DataTable 1.3a kept `attrs: any`
+    (instance/attrs/parent triple-block retention) — inconsistency
+    flagged for the phase-3 core pass.
+  - `FilterMetaData.value` → `unknown` (1.3a verbatim).
+  - `FilterEvent.filteredValue` → `TreeNode[]` (filteredNodes collects
+    copyNode off TreeNode children; value prop `TreeNode[]` — concrete
+    beats 1.3a's generic-T `unknown[]`).
+  - `TreeTableExpandedKeys` → `[key: string]: boolean` (runtime
+    `d_expandedKeys.value[key] = true` / delete / `=== true`;
+    DataTableExpandedRows precedent).
+  - `TreeTableSelectionKeys` → `[key: string]: boolean | { checked:
+    boolean, partialChecked: boolean }` (runtime: `= true` TreeTable.vue
+    L464 + TreeTableRow propagateDown `{ checked: true, partialChecked:
+    false }`; reads `=== true` / `.checked` / `.partialChecked`).
+  - `State.d_selectionKeys` → `TreeTableSelectionKeys | null` (runtime
+    map evidence over the published `any[]` — 1.3a "inaccurate" pattern;
+    mirrors the prop).
+  - `State.d_expandedRowKeys` → `unknown[]` (dead declaration — runtime
+    state carries `d_expandedKeys`, never `d_expandedRowKeys`; 1.3a
+    dead-declaration verbatim).
+  - `State.d_editingRowKeys` → `unknown` (dead declaration; TreeTable
+    has no editing runtime — DataTable's `Record<string, number> | null`
+    evidence does not transfer).
+  - `Props.paginatorTemplate` doc: dropped the "in any order" sentence —
+    matches the converted DataTable reference wording verbatim.
+  - `'update:contextMenuSelection'` → `(value: TreeNode[] | TreeNode |
+    undefined)` (1.3a pattern; emit site L523 forwards `event.node`).
+- KEEPs (9, all flagged): PT instance/parent ×2 · `[key: string]: any`
+  PT-attrs bag · `dt?: DesignToken<any>` · `(item: any) => string`
+  getters ×4 (SortEvent.sortField · State.d_sortField · Props.dataKey ·
+  Props.sortField — getter row extended to 15 files/22 sites).
+- apidoc parity: pre/post build attribution (stash-rebuild) = exactly
+  the 10 intended paths, 0 lost/added; vs pristine baseline: 162
+  changed = 152 carryover + 10 treetable, 0 ADDED/REMOVED/LOST.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** · lint 0E/**866W** (held exactly) · generate:dts diff =
+  exactly the 10 narrowings · ratchet 3041 → **3021 (−20 = 10 source +
+  10 regenerated .d.ts tokens)** · preview 200.
 
 
