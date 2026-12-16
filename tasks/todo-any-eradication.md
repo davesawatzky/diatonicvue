@@ -1435,4 +1435,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   MoveAllToSource all `extends PickListMoveToTargetEvent` — + OrderList 8),
   0 ADDED/REMOVED/LOST. Total 123 = 103 carryovers + 20
   picklist/orderlist.
-- Commit: `<hash>` — backfilled in the follow-up docs commit.
+- Commit: `4432edbf9` `types(any-eradication): batch 1.2g — picklist, orderlist`
