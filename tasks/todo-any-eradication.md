@@ -242,6 +242,11 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; ratchet −36; the `?? undefined` child-prop boundary
         and v-if-ancestor template-narrowing discoveries;
         consistent-type-definitions interface + double assertion)
+  - [x] 1.5f GalleriaThumbnails.vue internals (39 → 0)
+        (2026-12-16; ratchet −39; 16 decorative value casts + 7
+        hostInstance casts dropped — vue infers `type: Array` props as
+        `unknown[]`; exact DOM handler types; the member-delimiter-style
+        comma trap on inline object types)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2741,3 +2746,47 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   HTTP 200.
 - Commit: `c9ae26a64` `types(any-eradication): batch 1.5e — Galleria SFC
   internals (36→0)` (+4 files, +86/−51).
+
+### Batch 1.5f — GalleriaThumbnails.vue internals (39 → 0)
+- Scope: GalleriaThumbnails.vue 39→0 (ratchet 2456 → **2417, −39**;
+  SFC-only — no public .ts touched, zero dts diff, no apidoc parity needed).
+- The 16 `props.value as any[]` casts were decorative — every read site is
+  `.length` (number), and vue 3.5.47's inference for `{ type: Array }` props
+  is `unknown[]` (the same `InferPropType` as the 1.5e probe's
+  `unknown[] | undefined` parent-facing target), so the casts drop cleanly.
+  The 7 hostInstance `as any` casts were likewise decorative —
+  `hostInstance` is `any` in UseBaseComponentReturn (the GalleriaItem L290
+  direct-read precedent).
+- Closure lets (1.5e/1.5c precedent): `startPos: { x: number, y: number } |
+  undefined`, `thumbnailsStyle: HTMLStyleElement | null`,
+  `sortedResponsiveOptions: GalleriaResponsiveOptions[] | null`,
+  `documentResizeListener: (() => void) | null`; `itemsContainer` →
+  `ref<HTMLElement | null>` with `!` at the 7 find/findSingle sites plus the
+  3 unguarded onUpdated style sites (find/findSingle take `Element`,
+  `.style` needs HTMLElement).
+- `sortedResponsiveOptions` narrows at the spread-assign site with
+  `as GalleriaResponsiveOptions[]` — vue infers `type: Array` props as
+  `unknown[]`, but the element reads (`.breakpoint`/`.numVisible`) are the
+  evidence for the declared element type (Galleria.ts). New
+  `import type { GalleriaResponsiveOptions } from './Galleria'`
+  (type-import-first; Galleria.ts is interfaces-only, no cycle).
+- Handler types from the template `$event` sources: `navBackward`/
+  `navForward` → `MouseEvent | TouchEvent` (called from @click AND the
+  touch path — the Slider union precedent), `onTouchStart`/`onTouchMove`
+  /`onTouchEnd`/`changePageOnTouch` → `TouchEvent`, `onThumbnailKeydown`
+  → `KeyboardEvent`, `onTransitionEnd` → `TransitionEvent` (reads
+  `e.propertyName`), sort callback → `(data1: GalleriaResponsiveOptions,
+  data2: GalleriaResponsiveOptions)`.
+- **Lint trap — member-delimiter-style**: the first lint run had exactly
+  ONE error — `startPos: { x: number; y: number }` used a semicolon
+  between inline members; antfu's rule wants a comma
+  (`{ x: number, y: number }`, the BodyRow L578 / ColumnFilter L306 /
+  DataTable L642 precedent). Fixed → 0E/866W.
+- Runtime behavior unchanged: type-only edits.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly after the delimiter
+  fix) · ratchet 2456 → **2417 (−39)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000
+  HTTP 200.
+- Commit: `adb043a78` `types(any-eradication): batch 1.5f —
+  GalleriaThumbnails internals (39→0)` (+2 files, +53/−50).
