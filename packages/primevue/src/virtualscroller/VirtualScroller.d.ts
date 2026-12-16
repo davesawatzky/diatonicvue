@@ -194,15 +194,15 @@ export interface VirtualScrollerState {
   /**
    * Loadable items array.
    */
-  loaderArr: any[]
+  loaderArr: unknown[][] | unknown[]
   /**
    * The style of spacer element.
    */
-  spacerStyle: any
+  spacerStyle: Record<string, string>
   /**
    * The style of content element.
    */
-  contentStyle: any
+  contentStyle: Record<string, string>
 }
 /**
  * Custom virtualscroller loader options
@@ -230,7 +230,7 @@ export interface VirtualScrollerProps {
   /**
    * An array of objects to display.
    */
-  items?: any[] | any[][] | undefined | null
+  items?: unknown[] | unknown[][] | undefined | null
   /**
    * The height/width of item according to orientation.
    */
@@ -315,7 +315,7 @@ export interface VirtualScrollerProps {
    */
   step?: number | undefined
   /**
-   * Used to append each loaded item to top without removing any items from the DOM. Using very large data may cause the browser to crash.
+   * Used to append each loaded item to top without removing items from the DOM. Using very large data may cause the browser to crash.
    * @defaultValue false
    */
   appendOnly?: boolean | undefined
@@ -382,7 +382,7 @@ export interface VirtualScrollerSlots {
      * @param {*} [ext] - Extra options
      * @return {@link VirtualScrollerItemOptions}
      */
-    getLoaderOptions: (index: number, ext?: any) => VirtualScrollerLoaderOptions
+    getLoaderOptions: (index: number, ext?: unknown) => VirtualScrollerLoaderOptions
     /**
      * The height/width of item according to orientation.
      */
@@ -390,19 +390,19 @@ export interface VirtualScrollerSlots {
     /**
      * The rendered rows.
      */
-    rows: any[]
+    rows: unknown[]
     /**
      * The rendered columns.
      */
-    columns: any[]
+    columns: unknown[]
     /**
      * The style of spacer element.
      */
-    spacerStyle: any
+    spacerStyle: Record<string, string>
     /**
      * The style of content element.
      */
-    contentStyle: any
+    contentStyle: Record<string, string>
     /**
      * Whether the orientation is vertical.
      */
@@ -424,7 +424,7 @@ export interface VirtualScrollerSlots {
     /**
      * Item data.
      */
-    item: any
+    item: unknown
     /**
      * Item options.
      */

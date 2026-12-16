@@ -30,6 +30,8 @@ from memory.
 | 10 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
+| VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
+| VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -1211,3 +1213,99 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   AutoComplete spec 6/6 green) · lint 0E/866W · apidoc parity 0 lost ·
   generate:dts diff = exactly the 14 narrowings · ratchet 3811 → 3673.
 - Commit: `56de86a8e` `types(any-eradication): batch 1.2e — autocomplete`
+
+### Batch 1.2f — VirtualScroller (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `virtualscroller/VirtualScroller.vue` (Track 1, 131 `any` tokens →
+  0), `virtualscroller/VirtualScroller.ts` (Track 2, 23 tokens / 22 lines → 11
+  tokens / 11 lines, all KEEP+flag). The `.vue` is standalone (runtime
+  defineProps: `items`/`columns` bare `Array` + `default: null` → inferred
+  `unknown[] | null`; `itemSize` `[Number, Array]` → `number | unknown[]`).
+- Track-1 local types:
+  - Orientation polymorphism: `interface VIndexPair { rows, cols }` +
+    `type VIndex = number | VIndexPair` + `interface VScrollPosPair { top,
+    left }` + `type VScrollPos = number | VScrollPosPair` (object shapes are
+    `interface` — ts/consistent-type-definitions; unions stay `type`).
+    `first/last/page/numItemsInViewport: ref<VIndex>`, `lastScrollPos:
+    ref<VScrollPos>`; per-arm casts at ~35 read sites (the runtime orientation
+    guard at each read picks the arm).
+  - `interface LazyLoadState { first?: number | VIndexPair, last?: number }` —
+    members optional because onMounted seeds the channel with `{}`; read sites
+    guard with `!` (the seed precedes them).
+  - Closure lets (all unseeded root options — first read `undefined`; TS2454
+    probe: uninitialized `let x: T | null` fails even for conditional reads,
+    so `| undefined` not `| null`): element/content `HTMLElement | undefined`
+    · scroll/resize timeouts `ReturnType<typeof setTimeout> | undefined` ·
+    defaultWidth/Height + defaultContentWidth/Height `number | undefined` ·
+    isRangeChanged `boolean | undefined` · resizeListener `(() => void) | null
+    | undefined` · resizeObserver `ResizeObserver | null | undefined` ·
+    initialized `boolean | undefined`.
+  - `(props.itemSize as any)` ×20 → `as number[]` in both-orientation branches,
+    `as number` in non-both branches (prop inferred `number | unknown[]`).
+  - d_numToleratedItems `ref<number | number[] | null>` · loaderArr
+    `ref<unknown[][] | unknown[]>` · spacerStyle/contentStyle
+    `ref<Record<string, string>>` (probe: → Vue `StyleValue` ✓) · exposed
+    `Record<string, unknown>`.
+  - Function signatures: scrollTo `(options?: ScrollToOptions)` ·
+    scrollToIndex/scrollInView `index: number | number[]` + `behavior:
+    ScrollBehavior` (per-arm casts; the valid-check casts to the arm the
+    orientation guard picks) · onScroll/onScrollChange/onScrollPositionChange
+    `(event: Event)` with `event.target as HTMLElement` · getLoaderOptions
+    `(index: number, extOptions?: unknown)` + `...(extOptions as Record<
+    string, unknown>)` (template passes `isBoth() && { numCols }` =
+    `false | { numCols }`).
+  - Ref callbacks: elementRef/contentRef `(el: Element | ComponentPublicInstance
+    | null)` + `as HTMLElement | undefined` (AutoComplete/Listbox committed
+    pattern; `import type { ComponentPublicInstance }` own line); setContentEl
+    widened to `… | null | undefined` (contentRef forwards el).
+  - setProp: `(_name: 'height' | 'width', _value: string)` — probe:
+    literal-union-key assignment passes; plain string TS7015; full `keyof`
+    TS2540 (read-only members).
+- Track-1 judgment calls:
+  - setSize `parentElement!.offsetWidth/offsetHeight` ×2 — DOM lib types
+    parentElement `HTMLElement | null`; the original assumed non-null (no
+    runtime guard); `!` at the reads = zero runtime change (no new guard).
+  - onScrollPositionChange local `rangeChanged` widened to
+    `boolean | undefined`: the OR reads the unseeded closure `isRangeChanged`,
+    so the expression can yield undefined — the original carried the same
+    shape (a cast would be a lie).
+  - ASI region untouched (`];` terminates the prior statement — verified no
+    leading-`(` line created).
+  - Existing shadow NB comments (first/last/isRangeChanged/scrollTo renames)
+    kept verbatim; the loader-slot `numItemsInViewport` fix comment kept.
+- Track-2 outcome (VirtualScroller.ts): 10 narrowings (11 tokens) — State
+  loaderArr → `unknown[][] | unknown[]` · State + content-slot
+  spacerStyle/contentStyle → `Record<string, string>` ×4 · props items →
+  `unknown[] | unknown[][] | undefined | null` · content-slot getLoaderOptions
+  ext → `unknown` (JSDoc `{*}` kept per 1.2e precedent) · rows → `unknown[]` ·
+  columns → `unknown[]` (loadedColumns can return props.columns null at
+  runtime — the pre-existing `any[]` was equally silent; a `| null` arm would
+  render `undefined` in apidoc) · item-slot item → `unknown`. Plus one prose
+  tightening: appendOnly JSDoc "removing any items" → "removing items"
+  (meaning-preserving; drops the token instead of keeping it flagged).
+- KEEP+flag (11 tokens / 11 lines): instance/attrs/parent (L24/36/40 — facade
+  family, pre-flagged) · ItemOptions + PassThroughAttributes `[key: string]:
+  any` (L126/165 — architectural extension bags; the ItemOptions bag carries
+  the getLoaderOptions ext spread) · style/class (L233/237 — "10 files model
+  style/class" row, VirtualScroller named) · dt `DesignToken<any>` (L338) ·
+  content slot items (L368 — consumer boundary, NEW flag row) · contentRef
+  `(el: any)` (L377 — builder defect; 1.2a-1.2e kept the identical site) ·
+  content slot itemSize (L398 — builder defect + runtime `number | unknown[]`
+  overstate, NEW flag row).
+- apidoc: 7 virtualscroller paths changed vs pristine baseline — all intended
+  (State 3 · props items 1 · appendOnly description 1 · content-slot scope 1 ·
+  item-slot scope 1), 0 ADDED/REMOVED/LOST. Total 103 = 96 carryovers + 7
+  virtualscroller. Content-slot blob confirms items/contentRef/itemSize still
+  render `any` (KEEP), rows/columns render `unknown` (builder drops `[]` —
+  known defect), spacerStyle/contentStyle render `Record` (a11yAttrs
+  precedent).
+- Ratchet accounting: 3673 → 3518 (−155) = vue −131 + ts −12 + d.ts −12
+  (token-based via the ratchet's own `/\bany\b/` method).
+- Gate loop: primevue typecheck 0E (first run 4E: parentElement-null ×2 +
+  rangeChanged-undefined ×2 — fixed above) · showcase typecheck 0E pre- and
+  post-dts (GridDoc `v-for of item` over `unknown` falls to renderList's
+  generic object overload) · unit 3F/436P of 439 (exact baseline) · lint 0E/
+  866W (after type→interface ×2 + arrow-parens ×2) · apidoc parity 0 lost ·
+  generate:dts diff = exactly the 10 narrowings + 1 prose line · ratchet
+  3673 → 3518.
+- Commit: `(pending backfill)` `types(any-eradication): batch 1.2f — virtualscroller`

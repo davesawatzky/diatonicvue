@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { findSingle, getHeight, getWidth, isVisible } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import SpinnerIcon from '@primevue/icons/spinner'
@@ -104,25 +105,42 @@ const emit = defineEmits([
   'lazy-load',
 ])
 
+// Orientation-polymorphic index/position unions — the both-mode object arm vs
+// the single-axis number arm. The orientation refs and the scroll-position
+// channel carry either shape depending on props.orientation; each read site
+// casts to the arm its branch knows it holds.
+interface VIndexPair { rows: number, cols: number }
+type VIndex = number | VIndexPair
+interface VScrollPosPair { top: number, left: number }
+type VScrollPos = number | VScrollPosPair
+
+// The lazy-load event payload channel (the closure lazyLoadState). Members are
+// optional because onMounted seeds the channel with `{}` before a page has
+// loaded; the read sites guard with `!` (the seed precedes them).
+interface LazyLoadState {
+  first?: number | VIndexPair
+  last?: number
+}
+
 // The original's mutable non-reactive instance fields (root-level custom
 // options) → closure lets (exact Options semantics). NB: NO initializers —
 // component-level custom options are NOT seeded onto the instance (first read
 // is `undefined`, the declared defaults — null/0/false/{} — are dead).
-let element: any
-let content: any
-let scrollTimeout: any
-let resizeTimeout: any
-let defaultWidth: any
-let defaultHeight: any
+let element: HTMLElement | undefined
+let content: HTMLElement | undefined
+let scrollTimeout: ReturnType<typeof setTimeout> | undefined
+let resizeTimeout: ReturnType<typeof setTimeout> | undefined
+let defaultWidth: number | undefined
+let defaultHeight: number | undefined
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only member (the original's defaultContentWidth root option is dead — never seeded; the viewInit/onResize write is never read outside the commented-out autoSize block — parity mirror)
-let defaultContentWidth: any
+let defaultContentWidth: number | undefined
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only member (same as defaultContentWidth)
-let defaultContentHeight: any
-let isRangeChanged: any
-let lazyLoadState: any
-let resizeListener: any
-let resizeObserver: any
-let initialized: any
+let defaultContentHeight: number | undefined
+let isRangeChanged: boolean | undefined
+let lazyLoadState: LazyLoadState | undefined
+let resizeListener: (() => void) | null | undefined
+let resizeObserver: ResizeObserver | null | undefined
+let initialized: boolean | undefined
 
 // The original's orientation methods (defined ahead of the data refs because
 // data()'s `const both = this.isBoth()` call site needs them at setup time;
@@ -144,26 +162,26 @@ function isBoth() {
 // (`__isScriptSetup` → setupState merge) can write them.
 const both = isBoth()
 
-const first = ref<any>(both
+const first = ref<VIndex>(both
   ? { rows: 0, cols: 0 }
   : 0)
-const last = ref<any>(both
+const last = ref<VIndex>(both
   ? { rows: 0, cols: 0 }
   : 0)
-const page = ref<any>(both
+const page = ref<VIndex>(both
   ? { rows: 0, cols: 0 }
   : 0)
-const numItemsInViewport = ref<any>(both
+const numItemsInViewport = ref<VIndex>(both
   ? { rows: 0, cols: 0 }
   : 0)
-const lastScrollPos = ref<any>(both
+const lastScrollPos = ref<VScrollPos>(both
   ? { top: 0, left: 0 }
   : 0)
-const d_numToleratedItems = ref<any>(props.numToleratedItems)
+const d_numToleratedItems = ref<number | number[] | null>(props.numToleratedItems)
 const d_loading = ref<boolean>(props.loading)
-const loaderArr = ref<any[]>([])
-const spacerStyle = ref<Record<string, any>>({})
-const contentStyle = ref<Record<string, any>>({})
+const loaderArr = ref<unknown[][] | unknown[]>([])
+const spacerStyle = ref<Record<string, string>>({})
+const contentStyle = ref<Record<string, string>>({})
 
 // The reactive mirror backs the `$params.state` / `$data` channel for PT
 // callbacks. NB: the keys match the VirtualScrollerState d.ts, which mirrors
@@ -189,7 +207,7 @@ const state = reactive({
 // members (getOptions/getLoaderOptions via the content slot, contentRef via
 // `:content-ref`) join them (FileUpload precedent). elementRef stays internal
 // (template-ref only, never handed to user code). Filled after definitions.
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 // NB: BaseVirtualScroller's `beforeMount() { VirtualScrollerStyle.loadCSS(...) }`
 // is superseded — useBaseComponent's style loading (_loadCoreStyles) loads the
@@ -237,15 +255,15 @@ const loaderClass = computed(() => {
 const loadedItems = computed(() => {
   if (props.items && !d_loading.value) {
     if (isBoth()) {
-      return (props.items as any[]).slice(props.appendOnly ? 0 : first.value.rows, last.value.rows).map(item => (props.columns
+      return props.items.slice(props.appendOnly ? 0 : (first.value as VIndexPair).rows, (last.value as VIndexPair).rows).map(item => (props.columns
         ? item
-        : item.slice(props.appendOnly ? 0 : first.value.cols, last.value.cols)))
+        : (item as unknown[]).slice(props.appendOnly ? 0 : (first.value as VIndexPair).cols, (last.value as VIndexPair).cols)))
     }
     else if (isHorizontal() && props.columns) {
       return props.items
     }
     else {
-      return (props.items as any[]).slice(props.appendOnly ? 0 : first.value, last.value)
+      return props.items.slice(props.appendOnly ? 0 : (first.value as number), last.value as number)
     }
   }
 
@@ -266,7 +284,7 @@ const loadedColumns = computed(() => {
     if (both || horizontal) {
       return d_loading.value && props.loaderDisabled
         ? (both ? loaderArr.value[0] : loaderArr.value)
-        : (props.columns as any[]).slice(both ? first.value.cols : first.value, both ? last.value.cols : last.value)
+        : props.columns.slice(both ? (first.value as VIndexPair).cols : (first.value as number), both ? (last.value as VIndexPair).cols : (last.value as number))
     }
   }
 
@@ -289,7 +307,7 @@ watch(() => props.items, (newValue, oldValue) => {
     calculateAutoSize()
   }
 }, { deep: true })
-watch(() => (props.itemSize as any), () => {
+watch(() => props.itemSize, () => {
   init()
   calculateAutoSize()
 })
@@ -332,10 +350,10 @@ function viewInit() {
     init()
     calculateAutoSize()
 
-    defaultWidth = getWidth(element)
-    defaultHeight = getHeight(element)
-    defaultContentWidth = getWidth(content)
-    defaultContentHeight = getHeight(content)
+    defaultWidth = getWidth(element!)
+    defaultHeight = getHeight(element!)
+    defaultContentWidth = getWidth(content!)
+    defaultContentHeight = getHeight(content!)
     initialized = true
   }
 
@@ -352,35 +370,35 @@ function init() {
   }
 }
 
-function scrollTo(options?: any) {
+function scrollTo(options?: ScrollToOptions) {
   // this.lastScrollPos = this.both ? { top: 0, left: 0 } : 0;
   element && element.scrollTo(options)
 }
 
-function scrollToIndex(index: any, behavior: any = 'auto') {
+function scrollToIndex(index: number | number[], behavior: ScrollBehavior = 'auto') {
   const both = isBoth()
   const horizontal = isHorizontal()
   const valid = both
-    ? index.every((i: any) => i > -1)
-    : index > -1
+    ? (index as number[]).every(i => i > -1)
+    : (index as number) > -1
 
   if (valid) {
     // NB: renamed from the original's `first` local — a same-named const would
     // shadow the top-level `first` ref (the `.value` read would TDZ).
     const currentFirst = first.value
-    const { scrollTop = 0, scrollLeft = 0 } = element
+    const { scrollTop = 0, scrollLeft = 0 } = element!
     const { numToleratedItems } = calculateNumItems()
     const contentPos = getContentPosition()
-    const itemSize = props.itemSize as any
-    const calculateFirst = (_index: any = 0, _numT: any) => (_index <= _numT
+    const itemSize = props.itemSize as number | number[]
+    const calculateFirst = (_index: number = 0, _numT: number) => (_index <= _numT
       ? 0
       : _index)
-    const calculateCoord = (_first: any, _size: any, _cpos: any) => _first * _size + _cpos
+    const calculateCoord = (_first: number, _size: number, _cpos: number) => _first * _size + _cpos
     // NB: renamed from the original's `scrollTo` local helper — a same-named
     // const would shadow the top-level `scrollTo` function and recurse into
     // itself instead of calling it (Carousel isCircular precedent, inverted).
-    const scrollToPosition = (left: any = 0, top: any = 0) => scrollTo({ left, top, behavior })
-    let newFirst: any = both
+    const scrollToPosition = (left: number = 0, top: number = 0) => scrollTo({ left, top, behavior })
+    let newFirst: VIndex = both
       ? { rows: 0, cols: 0 }
       : 0
     // NB: renamed from the original's `isRangeChanged` local — the write below
@@ -391,18 +409,18 @@ function scrollToIndex(index: any, behavior: any = 'auto') {
 
     if (both) {
       newFirst = {
-        rows: calculateFirst(index[0], numToleratedItems[0]),
-        cols: calculateFirst(index[1], numToleratedItems[1]),
+        rows: calculateFirst((index as number[])[0], (numToleratedItems as number[])[0]),
+        cols: calculateFirst((index as number[])[1], (numToleratedItems as number[])[1]),
       }
-      scrollToPosition(calculateCoord(newFirst.cols, itemSize[1], contentPos.left), calculateCoord(newFirst.rows, itemSize[0], contentPos.top))
-      isScrollChanged = lastScrollPos.value.top !== scrollTop || lastScrollPos.value.left !== scrollLeft
-      rangeChanged = newFirst.rows !== currentFirst.rows || newFirst.cols !== currentFirst.cols
+      scrollToPosition(calculateCoord(newFirst.cols, (itemSize as number[])[1], contentPos.left), calculateCoord(newFirst.rows, (itemSize as number[])[0], contentPos.top))
+      isScrollChanged = (lastScrollPos.value as VScrollPosPair).top !== scrollTop || (lastScrollPos.value as VScrollPosPair).left !== scrollLeft
+      rangeChanged = newFirst.rows !== (currentFirst as VIndexPair).rows || newFirst.cols !== (currentFirst as VIndexPair).cols
     }
     else {
-      newFirst = calculateFirst(index, numToleratedItems)
+      newFirst = calculateFirst(index as number, numToleratedItems as number)
       horizontal
-        ? scrollToPosition(calculateCoord(newFirst, itemSize, contentPos.left), scrollTop)
-        : scrollToPosition(scrollLeft, calculateCoord(newFirst, itemSize, contentPos.top))
+        ? scrollToPosition(calculateCoord(newFirst as number, itemSize as number, contentPos.left), scrollTop)
+        : scrollToPosition(scrollLeft, calculateCoord(newFirst as number, itemSize as number, contentPos.top))
       isScrollChanged = lastScrollPos.value !== (horizontal ? scrollLeft : scrollTop)
       rangeChanged = newFirst !== currentFirst
     }
@@ -412,34 +430,34 @@ function scrollToIndex(index: any, behavior: any = 'auto') {
   }
 }
 
-function scrollInView(index: any, to: any, behavior: any = 'auto') {
+function scrollInView(index: number | number[], to: 'to-start' | 'to-end', behavior: ScrollBehavior = 'auto') {
   if (to) {
     const both = isBoth()
     const horizontal = isHorizontal()
     const valid = both
-      ? index.every((i: any) => i > -1)
-      : index > -1
+      ? (index as number[]).every(i => i > -1)
+      : (index as number) > -1
 
     if (valid) {
       const { first, viewport } = getRenderedRange()
       // NB: renamed from the original's `scrollTo` local helper (shadow/recursion
       // — see scrollToIndex).
-      const scrollToPosition = (left: any = 0, top: any = 0) => scrollTo({ left, top, behavior })
+      const scrollToPosition = (left: number = 0, top: number = 0) => scrollTo({ left, top, behavior })
       const isToStart = to === 'to-start'
       const isToEnd = to === 'to-end'
 
       if (isToStart) {
         if (both) {
-          if (viewport.first.rows - first.rows > index[0]) {
-            scrollToPosition(viewport.first.cols * (props.itemSize as any)[1], (viewport.first.rows - 1) * (props.itemSize as any)[0])
+          if ((viewport.first as VIndexPair).rows - (first as VIndexPair).rows > (index as number[])[0]) {
+            scrollToPosition((viewport.first as VIndexPair).cols * (props.itemSize as number[])[1], ((viewport.first as VIndexPair).rows - 1) * (props.itemSize as number[])[0])
           }
-          else if (viewport.first.cols - first.cols > index[1]) {
-            scrollToPosition((viewport.first.cols - 1) * (props.itemSize as any)[1], viewport.first.rows * (props.itemSize as any)[0])
+          else if ((viewport.first as VIndexPair).cols - (first as VIndexPair).cols > (index as number[])[1]) {
+            scrollToPosition(((viewport.first as VIndexPair).cols - 1) * (props.itemSize as number[])[1], (viewport.first as VIndexPair).rows * (props.itemSize as number[])[0])
           }
         }
         else {
-          if (viewport.first - first > index) {
-            const pos = (viewport.first - 1) * (props.itemSize as any)
+          if ((viewport.first as number) - (first as number) > (index as number)) {
+            const pos = ((viewport.first as number) - 1) * (props.itemSize as number)
 
             horizontal
               ? scrollToPosition(pos, 0)
@@ -449,16 +467,16 @@ function scrollInView(index: any, to: any, behavior: any = 'auto') {
       }
       else if (isToEnd) {
         if (both) {
-          if (viewport.last.rows - first.rows <= index[0] + 1) {
-            scrollToPosition(viewport.first.cols * (props.itemSize as any)[1], (viewport.first.rows + 1) * (props.itemSize as any)[0])
+          if ((viewport.last as VIndexPair).rows - (first as VIndexPair).rows <= (index as number[])[0] + 1) {
+            scrollToPosition((viewport.first as VIndexPair).cols * (props.itemSize as number[])[1], ((viewport.first as VIndexPair).rows + 1) * (props.itemSize as number[])[0])
           }
-          else if (viewport.last.cols - first.cols <= index[1] + 1) {
-            scrollToPosition((viewport.first.cols + 1) * (props.itemSize as any)[1], viewport.first.rows * (props.itemSize as any)[0])
+          else if ((viewport.last as VIndexPair).cols - (first as VIndexPair).cols <= (index as number[])[1] + 1) {
+            scrollToPosition(((viewport.first as VIndexPair).cols + 1) * (props.itemSize as number[])[1], (viewport.first as VIndexPair).rows * (props.itemSize as number[])[0])
           }
         }
         else {
-          if (viewport.last - first <= index + 1) {
-            const pos = (viewport.first + 1) * (props.itemSize as any)
+          if ((viewport.last as number) - (first as number) <= (index as number) + 1) {
+            const pos = ((viewport.first as number) + 1) * (props.itemSize as number)
 
             horizontal
               ? scrollToPosition(pos, 0)
@@ -474,10 +492,10 @@ function scrollInView(index: any, to: any, behavior: any = 'auto') {
 }
 
 function getRenderedRange() {
-  const calculateFirstInViewport = (_pos: any, _size: any) => Math.floor(_pos / (_size || _pos))
+  const calculateFirstInViewport = (_pos: number, _size: number) => Math.floor(_pos / (_size || _pos))
 
-  let firstInViewport: any = first.value
-  let lastInViewport: any = 0
+  let firstInViewport: VIndex = first.value
+  let lastInViewport: VIndex = 0
 
   if (element) {
     const both = isBoth()
@@ -486,16 +504,16 @@ function getRenderedRange() {
 
     if (both) {
       firstInViewport = {
-        rows: calculateFirstInViewport(scrollTop, (props.itemSize as any)[0]),
-        cols: calculateFirstInViewport(scrollLeft, (props.itemSize as any)[1]),
+        rows: calculateFirstInViewport(scrollTop, (props.itemSize as number[])[0]),
+        cols: calculateFirstInViewport(scrollLeft, (props.itemSize as number[])[1]),
       }
-      lastInViewport = { rows: firstInViewport.rows + numItemsInViewport.value.rows, cols: firstInViewport.cols + numItemsInViewport.value.cols }
+      lastInViewport = { rows: firstInViewport.rows + (numItemsInViewport.value as VIndexPair).rows, cols: firstInViewport.cols + (numItemsInViewport.value as VIndexPair).cols }
     }
     else {
       const scrollPos = horizontal ? scrollLeft : scrollTop
 
-      firstInViewport = calculateFirstInViewport(scrollPos, (props.itemSize as any))
-      lastInViewport = firstInViewport + numItemsInViewport.value
+      firstInViewport = calculateFirstInViewport(scrollPos, (props.itemSize as number))
+      lastInViewport = firstInViewport + (numItemsInViewport.value as number)
     }
   }
 
@@ -512,7 +530,7 @@ function getRenderedRange() {
 function calculateNumItems() {
   const both = isBoth()
   const horizontal = isHorizontal()
-  const itemSize = props.itemSize as any
+  const itemSize = props.itemSize as number | number[]
   const contentPos = getContentPosition()
   const contentWidth = element
     ? element.offsetWidth - contentPos.left
@@ -520,24 +538,24 @@ function calculateNumItems() {
   const contentHeight = element
     ? element.offsetHeight - contentPos.top
     : 0
-  const calculateNumItemsInViewport = (_contentSize: any, _itemSize: any) => Math.ceil(_contentSize / (_itemSize || _contentSize))
-  const calculateNumToleratedItems = (_numItems: any) => Math.ceil(_numItems / 2)
+  const calculateNumItemsInViewport = (_contentSize: number, _itemSize: number) => Math.ceil(_contentSize / (_itemSize || _contentSize))
+  const calculateNumToleratedItems = (_numItems: number) => Math.ceil(_numItems / 2)
   // NB: the local `numItemsInViewport` intentionally shadows the top-level ref
   // (the original's data field) — the original method also used a bare-name
   // local here and never reads `this.numItemsInViewport` inside this function.
-  const numItemsInViewport: any = both
+  const numItemsInViewport: VIndex = both
     ? {
-        rows: calculateNumItemsInViewport(contentHeight, itemSize[0]),
-        cols: calculateNumItemsInViewport(contentWidth, itemSize[1]),
+        rows: calculateNumItemsInViewport(contentHeight, (itemSize as number[])[0]),
+        cols: calculateNumItemsInViewport(contentWidth, (itemSize as number[])[1]),
       }
-    : calculateNumItemsInViewport(horizontal ? contentWidth : contentHeight, itemSize)
+    : calculateNumItemsInViewport(horizontal ? contentWidth : contentHeight, itemSize as number)
 
   const numToleratedItems = d_numToleratedItems.value || (both
     ? [
-        calculateNumToleratedItems(numItemsInViewport.rows),
-        calculateNumToleratedItems(numItemsInViewport.cols),
+        calculateNumToleratedItems((numItemsInViewport as VIndexPair).rows),
+        calculateNumToleratedItems((numItemsInViewport as VIndexPair).cols),
       ]
-    : calculateNumToleratedItems(numItemsInViewport))
+    : calculateNumToleratedItems(numItemsInViewport as number))
 
   return { numItemsInViewport, numToleratedItems }
 }
@@ -550,15 +568,15 @@ function calculateOptions() {
   // NB: `numItemsInViewport` destructured under an alias — the ref write-back
   // below would otherwise land on the local (shadow).
   const { numItemsInViewport: viewportNumItems, numToleratedItems } = calculateNumItems()
-  const calculateLast = (_first: any, _num: any, _numT: any, _isCols = false) => getLast(_first + _num + (_first < _numT
+  const calculateLast = (_first: number, _num: number, _numT: number, _isCols = false) => getLast(_first + _num + (_first < _numT
     ? 2
     : 3) * _numT, _isCols)
   const currentLast = both
     ? {
-        rows: calculateLast(currentFirst.rows, viewportNumItems.rows, numToleratedItems[0]),
-        cols: calculateLast(currentFirst.cols, viewportNumItems.cols, numToleratedItems[1], true),
+        rows: calculateLast((currentFirst as VIndexPair).rows, (viewportNumItems as VIndexPair).rows, (numToleratedItems as number[])[0]),
+        cols: calculateLast((currentFirst as VIndexPair).cols, (viewportNumItems as VIndexPair).cols, (numToleratedItems as number[])[1], true),
       }
-    : calculateLast(currentFirst, viewportNumItems, numToleratedItems)
+    : calculateLast(currentFirst as number, viewportNumItems as number, numToleratedItems as number)
 
   last.value = currentLast
   numItemsInViewport.value = viewportNumItems
@@ -567,8 +585,8 @@ function calculateOptions() {
 
   if (props.showLoader) {
     loaderArr.value = both
-      ? Array.from({ length: viewportNumItems.rows }).map(() => Array.from({ length: viewportNumItems.cols }))
-      : Array.from({ length: viewportNumItems })
+      ? Array.from({ length: (viewportNumItems as VIndexPair).rows }).map(() => Array.from({ length: (viewportNumItems as VIndexPair).cols }))
+      : Array.from({ length: viewportNumItems as number })
   }
 
   if (props.lazy) {
@@ -576,7 +594,7 @@ function calculateOptions() {
       lazyLoadState = {
         first: props.step
           ? (both
-              ? { rows: 0, cols: currentFirst.cols }
+              ? { rows: 0, cols: (currentFirst as VIndexPair).cols }
               : 0)
           : currentFirst,
         last: Math.min(props.step ? props.step : (currentLast as number), props.items?.length || 0),
@@ -597,7 +615,7 @@ function calculateAutoSize() {
 
         content.style.minHeight = content.style.minWidth = 'auto'
         content.style.position = 'relative'
-        element.style.contain = 'none'
+        element!.style.contain = 'none'
 
         /* const [contentWidth, contentHeight] = [getWidth(this.content), getHeight(this.content)];
 
@@ -605,32 +623,32 @@ function calculateAutoSize() {
                     contentHeight !== this.defaultContentHeight && (this.element.style.height = ''); */
 
         const [width, height] = [
-          getWidth(element),
-          getHeight(element),
+          getWidth(element!),
+          getHeight(element!),
         ];
 
-        (both || horizontal) && (element.style.width = width < defaultWidth
+        (both || horizontal) && (element!.style.width = width < (defaultWidth as number)
           ? `${width}px`
           : props.scrollWidth || `${defaultWidth}px`);
-        (both || vertical) && (element.style.height = height < defaultHeight
+        (both || vertical) && (element!.style.height = height < (defaultHeight as number)
           ? `${height}px`
           : props.scrollHeight || `${defaultHeight}px`)
 
         content.style.minHeight = content.style.minWidth = ''
         content.style.position = ''
-        element.style.contain = ''
+        element!.style.contain = ''
       }
     })
   }
 }
 
-function getLast(last: any = 0, isCols?: any) {
+function getLast(last: number = 0, isCols?: boolean) {
   // NB: the `last` parameter intentionally shadows the top-level ref — the
   // original's method took a same-named parameter and never reads
   // `this.last` inside this function.
   return props.items
     ? Math.min(isCols
-        ? (props.columns || props.items[0])?.length || 0
+        ? ((props.columns || props.items[0]) as unknown[] | undefined)?.length || 0
         : props.items?.length || 0, last)
     : 0
 }
@@ -668,9 +686,9 @@ function setSize() {
     const both = isBoth()
     const horizontal = isHorizontal()
     const parentElement = element.parentElement
-    const width = props.scrollWidth || `${element.offsetWidth || parentElement.offsetWidth}px`
-    const height = props.scrollHeight || `${element.offsetHeight || parentElement.offsetHeight}px`
-    const setProp = (_name: any, _value: any) => (element.style[_name] = _value)
+    const width = props.scrollWidth || `${element.offsetWidth || parentElement!.offsetWidth}px`
+    const height = props.scrollHeight || `${element.offsetHeight || parentElement!.offsetHeight}px`
+    const setProp = (_name: 'height' | 'width', _value: string) => (element!.style[_name] = _value)
 
     if (both || horizontal) {
       setProp('height', height)
@@ -689,41 +707,41 @@ function setSpacerSize() {
     const both = isBoth()
     const horizontal = isHorizontal()
     const contentPos = getContentPosition()
-    const setProp = (_name: any, _value: any, _size: any, _cpos = 0) => (spacerStyle.value = {
+    const setProp = (_name: string, _value: unknown, _size: number, _cpos = 0) => (spacerStyle.value = {
       ...spacerStyle.value,
-      ...{ [`${_name}`]: `${(_value || []).length * _size + _cpos}px` },
+      ...{ [`${_name}`]: `${((_value || []) as unknown[]).length * _size + _cpos}px` },
     })
 
     if (both) {
-      setProp('height', items, (props.itemSize as any)[0], contentPos.y)
-      setProp('width', props.columns || items[1], (props.itemSize as any)[1], contentPos.x)
+      setProp('height', items, (props.itemSize as number[])[0], contentPos.y)
+      setProp('width', props.columns || items[1], (props.itemSize as number[])[1], contentPos.x)
     }
     else {
       horizontal
-        ? setProp('width', props.columns || items, (props.itemSize as any), contentPos.x)
-        : setProp('height', items, (props.itemSize as any), contentPos.y)
+        ? setProp('width', props.columns || items, (props.itemSize as number), contentPos.x)
+        : setProp('height', items, (props.itemSize as number), contentPos.y)
     }
   }
 }
 
-function setContentPosition(pos?: any) {
+function setContentPosition(pos?: { first: VIndex }) {
   if (content && !props.appendOnly) {
     const both = isBoth()
     const horizontal = isHorizontal()
     // NB: renamed from the original's `first` local — a same-named const would
     // shadow the top-level `first` ref (the `.value` read would TDZ).
     const currentFirst = pos ? pos.first : first.value
-    const calculateTranslateVal = (_first: any, _size: any) => _first * _size
-    const setTransform = (_x: any = 0, _y: any = 0) => (contentStyle.value = {
+    const calculateTranslateVal = (_first: number, _size: number) => _first * _size
+    const setTransform = (_x: number = 0, _y: number = 0) => (contentStyle.value = {
       ...contentStyle.value,
       ...{ transform: `translate3d(${_x}px, ${_y}px, 0)` },
     })
 
     if (both) {
-      setTransform(calculateTranslateVal(currentFirst.cols, (props.itemSize as any)[1]), calculateTranslateVal(currentFirst.rows, (props.itemSize as any)[0]))
+      setTransform(calculateTranslateVal((currentFirst as VIndexPair).cols, (props.itemSize as number[])[1]), calculateTranslateVal((currentFirst as VIndexPair).rows, (props.itemSize as number[])[0]))
     }
     else {
-      const translateVal = calculateTranslateVal(currentFirst, (props.itemSize as any))
+      const translateVal = calculateTranslateVal(currentFirst as number, (props.itemSize as number))
 
       horizontal
         ? setTransform(translateVal, 0)
@@ -732,19 +750,19 @@ function setContentPosition(pos?: any) {
   }
 }
 
-function onScrollPositionChange(event: any) {
-  const target = event.target
+function onScrollPositionChange(event: Event) {
+  const target = event.target as HTMLElement
   const both = isBoth()
   const horizontal = isHorizontal()
   const contentPos = getContentPosition()
-  const calculateScrollPos = (_pos: any, _cpos: any) => (_pos
+  const calculateScrollPos = (_pos: number, _cpos: number) => (_pos
     ? (_pos > _cpos
         ? _pos - _cpos
         : _pos)
     : 0)
-  const calculateCurrentIndex = (_pos: any, _size: any) => Math.floor(_pos / (_size || _pos))
+  const calculateCurrentIndex = (_pos: number, _size: number) => Math.floor(_pos / (_size || _pos))
 
-  const calculateTriggerIndex = (_currentIndex: any, _first: any, _last: any, _num: any, _numT: any, _isScrollDownOrRight: any) => {
+  const calculateTriggerIndex = (_currentIndex: number, _first: number, _last: number, _num: number, _numT: number, _isScrollDownOrRight: boolean) => {
     return _currentIndex <= _numT
       ? _numT
       : _isScrollDownOrRight
@@ -752,7 +770,7 @@ function onScrollPositionChange(event: any) {
         : _first + _numT - 1
   }
 
-  const calculateFirst = (_currentIndex: any, _triggerIndex: any, _first: any, _last: any, _num: any, _numT: any, _isScrollDownOrRight: any, _isCols?: any) => {
+  const calculateFirst = (_currentIndex: number, _triggerIndex: number, _first: number, _last: number, _num: number, _numT: number, _isScrollDownOrRight: boolean, _isCols?: boolean) => {
     if (_currentIndex <= _numT)
       return 0
     const firstValue = Math.max(0, _isScrollDownOrRight
@@ -768,7 +786,7 @@ function onScrollPositionChange(event: any) {
     else return firstValue
   }
 
-  const calculateLast = (_currentIndex: any, _first: any, _last: any, _num: any, _numT: any, _isCols?: any) => {
+  const calculateLast = (_currentIndex: number, _first: number, _last: number, _num: number, _numT: number, _isCols?: boolean) => {
     let lastValue = _first + _num + 2 * _numT
 
     if (_currentIndex >= _numT) {
@@ -781,53 +799,55 @@ function onScrollPositionChange(event: any) {
   const scrollTop = calculateScrollPos(target.scrollTop, contentPos.top)
   const scrollLeft = calculateScrollPos(target.scrollLeft, contentPos.left)
 
-  let newFirst: any = both
+  let newFirst: VIndex = both
     ? { rows: 0, cols: 0 }
     : 0
-  let newLast: any = last.value
+  let newLast: VIndex = last.value
   // NB: renamed from the original's `isRangeChanged` local — the OR below reads
   // the top-level closure `isRangeChanged` (the original's root custom option),
-  // which a same-named local would shadow.
-  let rangeChanged = false
-  let newScrollPos: any = lastScrollPos.value
+  // which a same-named local would shadow. Widened to `boolean | undefined`:
+  // the closure is unseeded (first read `undefined`), so the OR can yield
+  // undefined — the original carried the same shape.
+  let rangeChanged: boolean | undefined = false
+  let newScrollPos: VScrollPos = lastScrollPos.value
 
   if (both) {
-    const isScrollDown = lastScrollPos.value.top <= scrollTop
-    const isScrollRight = lastScrollPos.value.left <= scrollLeft
+    const isScrollDown = (lastScrollPos.value as VScrollPosPair).top <= scrollTop
+    const isScrollRight = (lastScrollPos.value as VScrollPosPair).left <= scrollLeft
 
     if (!props.appendOnly || (props.appendOnly && (isScrollDown || isScrollRight))) {
       const currentIndex = {
-        rows: calculateCurrentIndex(scrollTop, (props.itemSize as any)[0]),
-        cols: calculateCurrentIndex(scrollLeft, (props.itemSize as any)[1]),
+        rows: calculateCurrentIndex(scrollTop, (props.itemSize as number[])[0]),
+        cols: calculateCurrentIndex(scrollLeft, (props.itemSize as number[])[1]),
       }
       const triggerIndex = {
-        rows: calculateTriggerIndex(currentIndex.rows, first.value.rows, last.value.rows, numItemsInViewport.value.rows, d_numToleratedItems.value[0], isScrollDown),
-        cols: calculateTriggerIndex(currentIndex.cols, first.value.cols, last.value.cols, numItemsInViewport.value.cols, d_numToleratedItems.value[1], isScrollRight),
+        rows: calculateTriggerIndex(currentIndex.rows, (first.value as VIndexPair).rows, (last.value as VIndexPair).rows, (numItemsInViewport.value as VIndexPair).rows, (d_numToleratedItems.value as number[])[0], isScrollDown),
+        cols: calculateTriggerIndex(currentIndex.cols, (first.value as VIndexPair).cols, (last.value as VIndexPair).cols, (numItemsInViewport.value as VIndexPair).cols, (d_numToleratedItems.value as number[])[1], isScrollRight),
       }
 
       newFirst = {
-        rows: calculateFirst(currentIndex.rows, triggerIndex.rows, first.value.rows, last.value.rows, numItemsInViewport.value.rows, d_numToleratedItems.value[0], isScrollDown),
-        cols: calculateFirst(currentIndex.cols, triggerIndex.cols, first.value.cols, last.value.cols, numItemsInViewport.value.cols, d_numToleratedItems.value[1], isScrollRight, true),
+        rows: calculateFirst(currentIndex.rows, triggerIndex.rows, (first.value as VIndexPair).rows, (last.value as VIndexPair).rows, (numItemsInViewport.value as VIndexPair).rows, (d_numToleratedItems.value as number[])[0], isScrollDown),
+        cols: calculateFirst(currentIndex.cols, triggerIndex.cols, (first.value as VIndexPair).cols, (last.value as VIndexPair).cols, (numItemsInViewport.value as VIndexPair).cols, (d_numToleratedItems.value as number[])[1], isScrollRight, true),
       }
       newLast = {
-        rows: calculateLast(currentIndex.rows, newFirst.rows, last.value.rows, numItemsInViewport.value.rows, d_numToleratedItems.value[0]),
-        cols: calculateLast(currentIndex.cols, newFirst.cols, last.value.cols, numItemsInViewport.value.cols, d_numToleratedItems.value[1], true),
+        rows: calculateLast(currentIndex.rows, newFirst.rows, (last.value as VIndexPair).rows, (numItemsInViewport.value as VIndexPair).rows, (d_numToleratedItems.value as number[])[0]),
+        cols: calculateLast(currentIndex.cols, newFirst.cols, (last.value as VIndexPair).cols, (numItemsInViewport.value as VIndexPair).cols, (d_numToleratedItems.value as number[])[1], true),
       }
 
-      rangeChanged = newFirst.rows !== first.value.rows || newLast.rows !== last.value.rows || newFirst.cols !== first.value.cols || newLast.cols !== last.value.cols || isRangeChanged
+      rangeChanged = newFirst.rows !== (first.value as VIndexPair).rows || newLast.rows !== (last.value as VIndexPair).rows || newFirst.cols !== (first.value as VIndexPair).cols || newLast.cols !== (last.value as VIndexPair).cols || isRangeChanged
       newScrollPos = { top: scrollTop, left: scrollLeft }
     }
   }
   else {
     const scrollPos = horizontal ? scrollLeft : scrollTop
-    const isScrollDownOrRight = lastScrollPos.value <= scrollPos
+    const isScrollDownOrRight = (lastScrollPos.value as number) <= scrollPos
 
     if (!props.appendOnly || (props.appendOnly && isScrollDownOrRight)) {
-      const currentIndex = calculateCurrentIndex(scrollPos, (props.itemSize as any))
-      const triggerIndex = calculateTriggerIndex(currentIndex, first.value, last.value, numItemsInViewport.value, d_numToleratedItems.value, isScrollDownOrRight)
+      const currentIndex = calculateCurrentIndex(scrollPos, (props.itemSize as number))
+      const triggerIndex = calculateTriggerIndex(currentIndex, first.value as number, last.value as number, numItemsInViewport.value as number, d_numToleratedItems.value as number, isScrollDownOrRight)
 
-      newFirst = calculateFirst(currentIndex, triggerIndex, first.value, last.value, numItemsInViewport.value, d_numToleratedItems.value, isScrollDownOrRight)
-      newLast = calculateLast(currentIndex, newFirst, last.value, numItemsInViewport.value, d_numToleratedItems.value)
+      newFirst = calculateFirst(currentIndex, triggerIndex, first.value as number, last.value as number, numItemsInViewport.value as number, d_numToleratedItems.value as number, isScrollDownOrRight)
+      newLast = calculateLast(currentIndex, newFirst as number, last.value as number, numItemsInViewport.value as number, d_numToleratedItems.value as number)
       rangeChanged = newFirst !== first.value || newLast !== last.value || isRangeChanged
       newScrollPos = scrollPos
     }
@@ -841,7 +861,7 @@ function onScrollPositionChange(event: any) {
   }
 }
 
-function onScrollChange(event: any) {
+function onScrollChange(event: Event) {
   // NB: destructured members renamed — `first`/`last` would shadow the
   // top-level refs (the write-backs below target the refs), `isRangeChanged`
   // the top-level closure, and `lazyLoadState` the closure the persist-write
@@ -859,16 +879,16 @@ function onScrollChange(event: any) {
 
     emit('scroll-index-change', newState)
 
-    if (props.lazy && isPageChanged(currentFirst)) {
+    if (props.lazy && isPageChanged(currentFirst as number)) {
       const newLazyLoadState = {
         first: props.step
-          ? Math.min(getPageByFirst(currentFirst) * props.step, (props.items?.length || 0) - props.step)
+          ? Math.min(getPageByFirst(currentFirst as number) * props.step, (props.items?.length || 0) - props.step)
           : currentFirst,
         last: Math.min(props.step
-          ? (getPageByFirst(currentFirst) + 1) * props.step
-          : currentLast, props.items?.length || 0),
+          ? (getPageByFirst(currentFirst as number) + 1) * props.step
+          : (currentLast as number), props.items?.length || 0),
       }
-      const isLazyStateChanged = lazyLoadState.first !== newLazyLoadState.first || lazyLoadState.last !== newLazyLoadState.last
+      const isLazyStateChanged = lazyLoadState!.first !== newLazyLoadState.first || lazyLoadState!.last !== newLazyLoadState.last
 
       isLazyStateChanged && emit('lazy-load', newLazyLoadState)
       lazyLoadState = newLazyLoadState
@@ -876,7 +896,7 @@ function onScrollChange(event: any) {
   }
 }
 
-function onScroll(event: any) {
+function onScroll(event: Event) {
   emit('scroll', event)
 
   if (props.delay) {
@@ -900,7 +920,7 @@ function onScroll(event: any) {
       scrollTimeout = setTimeout(() => {
         onScrollChange(event)
 
-        if (d_loading.value && props.showLoader && (!props.lazy || props.loading === undefined)) {
+        if (d_loading.value && props.showLoader && (!props.lazy || (props.loading as boolean | undefined) === undefined)) {
           d_loading.value = false
           page.value = getPageByFirst()
         }
@@ -923,8 +943,8 @@ function onResize() {
       const vertical = isVertical()
       const horizontal = isHorizontal()
       const [width, height] = [
-        getWidth(element),
-        getHeight(element),
+        getWidth(element!),
+        getHeight(element!),
       ]
       const [isDiffWidth, isDiffHeight] = [width !== defaultWidth, height !== defaultHeight]
       const reinit = both
@@ -937,8 +957,8 @@ function onResize() {
         d_numToleratedItems.value = props.numToleratedItems
         defaultWidth = width
         defaultHeight = height
-        defaultContentWidth = getWidth(content)
-        defaultContentHeight = getHeight(content)
+        defaultContentWidth = getWidth(content!)
+        defaultContentHeight = getHeight(content!)
 
         init()
       }
@@ -957,7 +977,7 @@ function bindResizeListener() {
     resizeObserver = new ResizeObserver(() => {
       onResize()
     })
-    resizeObserver.observe(element)
+    resizeObserver.observe(element!)
   }
 }
 
@@ -974,11 +994,11 @@ function unbindResizeListener() {
   }
 }
 
-function getOptions(renderedIndex: any) {
+function getOptions(renderedIndex: number) {
   const count = (props.items || []).length
   const index = isBoth()
-    ? first.value.rows + renderedIndex
-    : first.value + renderedIndex
+    ? (first.value as VIndexPair).rows + renderedIndex
+    : (first.value as number) + renderedIndex
 
   return {
     index,
@@ -990,7 +1010,7 @@ function getOptions(renderedIndex: any) {
   }
 }
 
-function getLoaderOptions(index: any, extOptions?: any) {
+function getLoaderOptions(index: number, extOptions?: unknown) {
   const count = loaderArr.value.length
 
   return {
@@ -1000,34 +1020,34 @@ function getLoaderOptions(index: any, extOptions?: any) {
     last: index === count - 1,
     even: index % 2 === 0,
     odd: index % 2 !== 0,
-    ...extOptions,
+    ...(extOptions as Record<string, unknown>),
   }
 }
 
 // NB: parameter renamed from the original's `first` — it would shadow the
 // top-level `first` ref (the `??` fallback below reads the ref).
-function getPageByFirst(firstIndex?: any) {
-  return Math.floor(((firstIndex ?? first.value) + d_numToleratedItems.value * 4) / (props.step || 1))
+function getPageByFirst(firstIndex?: number) {
+  return Math.floor(((firstIndex ?? (first.value as number)) + (d_numToleratedItems.value as number) * 4) / (props.step || 1))
 }
 
 // NB: parameter renamed from the original's `first` (shadow — see
 // getPageByFirst).
-function isPageChanged(firstIndex?: any) {
+function isPageChanged(firstIndex?: number) {
   return props.step && !props.lazy
-    ? page.value !== getPageByFirst(firstIndex ?? first.value)
+    ? page.value !== getPageByFirst(firstIndex ?? (first.value as number))
     : true
 }
 
-function setContentEl(el: any) {
-  content = el || content || findSingle(element, '[data-pc-section="content"]')
+function setContentEl(el: Element | ComponentPublicInstance | null | undefined) {
+  content = (el || content || findSingle(element!, '[data-pc-section="content"]')) as HTMLElement | undefined
 }
 
-function elementRef(el: any) {
-  element = el
+function elementRef(el: Element | ComponentPublicInstance | null) {
+  element = el as HTMLElement | undefined
 }
 
-function contentRef(el: any) {
-  content = el
+function contentRef(el: Element | ComponentPublicInstance | null) {
+  content = el as HTMLElement | undefined
 }
 
 // NB: the original's loader-slot call read `d_numItemsInViewport` — an
@@ -1076,7 +1096,7 @@ Object.assign(exposed, {
       <div v-if="!loaderDisabled && showLoader && d_loading" :class="loaderClass" v-bind="base.ptm('loader')">
         <template v-if="$slots && $slots.loader">
           <template v-for="(_, index) of loaderArr" :key="index">
-            <slot name="loader" :options="getLoaderOptions(index, isBoth() && { numCols: numItemsInViewport.cols })" />
+            <slot name="loader" :options="getLoaderOptions(index, isBoth() && { numCols: (numItemsInViewport as VIndexPair).cols })" />
           </template>
         </template>
         <slot name="loadingicon">
