@@ -75,7 +75,7 @@ export interface AutoCompleteChangeEvent {
   /**
    * Selected option value
    */
-  value: any
+  value: unknown
 }
 /**
  * Custom item select event.
@@ -89,7 +89,7 @@ export interface AutoCompleteOptionSelectEvent {
   /**
    * Selected item
    */
-  value: any
+  value: unknown
 }
 /**
  * Custom item unselect event.
@@ -308,11 +308,11 @@ export interface AutoCompleteProps {
   /**
    * Value of the component.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -320,7 +320,7 @@ export interface AutoCompleteProps {
   /**
    * An array of suggestions to display.
    */
-  suggestions?: any[] | null
+  suggestions?: unknown[] | null
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -581,7 +581,7 @@ export interface AutoCompleteSlots {
     /**
      * A value in the selection
      */
-    value: any
+    value: unknown
     /**
      * Index of the token.
      */
@@ -600,11 +600,11 @@ export interface AutoCompleteSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    suggestions: any[]
+    suggestions: unknown[]
   }) => VNode[]
   /**
    * Custom footer template of panel.
@@ -614,11 +614,11 @@ export interface AutoCompleteSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    suggestions: any[]
+    suggestions: unknown[]
   }) => VNode[]
   /**
    * Custom option template.
@@ -656,7 +656,7 @@ export interface AutoCompleteSlots {
     /**
      * An array of objects to display for virtualscroller
      */
-    items: any
+    items: unknown[]
     /**
      * Style class of the component
      */
@@ -743,7 +743,7 @@ export interface AutoCompleteSlots {
     /**
      * Options of the loader items for virtualscroller
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]) & ((scope: {
     /**
      * Style class of the loader.
@@ -791,12 +791,12 @@ export interface AutoCompleteEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: unknown) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: unknown) => void
   /**
    * Callback to invoke on value change.
    * @param {AutoCompleteChangeEvent} event - Custom change event.

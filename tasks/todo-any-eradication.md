@@ -1104,3 +1104,110 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   spec green) · lint 0E/866W · apidoc parity 0 lost · generate:dts diff =
   exactly the 11 narrowings · ratchet 3904 → 3811.
 - Commit: `b59000d65` `types(any-eradication): batch 1.2d — cascadeselect`
+
+### Batch 1.2e — AutoComplete (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `autocomplete/AutoComplete.vue` (Track 1, 110 `any` tokens →
+  0), `autocomplete/AutoComplete.ts` (Track 2, 32 tokens / 31 lines → 18
+  tokens / 17 lines, all KEEP+flag). The `.vue` is standalone (runtime
+  defineProps; no type imports from AutoComplete.ts), so the local option
+  type is defined in the SFC above `defineOptions` (finding 11).
+- Track-1 local type:
+  - `type AutoCompleteOption = Record<string, unknown>` (sibling XOption
+    precedent; NB comment — options ride the untyped resolveFieldData
+    boundary, scalar suggestions pass through getOptionLabel's identity
+    path). flatOptions' group-marker literal `{ optionGroup, group: true,
+    index }` is assignable to the Record; visibleOptions computed carries
+    the boundary cast `((props.suggestions || []) as AutoCompleteOption[])`
+    (Listbox precedent; the prop is bare `Array` → unknown[]).
+- Track-1 judgment calls:
+  - focusInput is genuinely polymorphic: InputText component instance in
+    single mode (`.$el` reads ×7), native `<input>` in multiple mode
+    (`.value` reads/writes + `focus()` ×3). Typed
+    `ref<HTMLInputElement | ComponentPublicInstance | null>` (NOT kept
+    `any`) with per-arm casts at ~13 sites — the runtime mode guards at
+    each read pick the arm (NB comment at the declaration). InputText
+    only emits update:modelValue/value-change, so focus/blur/keydown/input
+    fall through to native listeners → concrete DOM event types are safe.
+  - updateModel `(event: Event | null, value: unknown)` — MultiSelect
+    pattern, NOT CascadeSelect's `Event`: autoUpdateModel genuinely passes
+    `null` through onOptionSelect → updateModel. onOptionSelect
+    `(event: Event | null, option: AutoCompleteOption, isHide = true)`.
+  - search `(event: Event, query: string | null | undefined, source:
+    string)` — the runtime undefined/null guard doubles as the TS
+    narrowing (call sites pass strings; the null path is defensive dead
+    code kept verbatim; NB comment). source literals 'focus'/'input'/
+    'dropdown'.
+  - ASI incident (new hazard): onEnterKey's `(focusInput.value as
+    HTMLInputElement).value = ''` on the line AFTER `updateModel(event,
+    [...])` chains onto the void return — `updateModel(...)(focusInput…)
+    .value = ''` → TS2349 "void has no call signatures". Restructured to
+    `const input = focusInput.value as HTMLInputElement; input.value = ''`
+    (NB comment). No committed file has a leading-`(` line after a
+    statement — the convention is to avoid the trap.
+  - v-for index artifact: chip loop over `d_value` (any) and VS content
+    loop over `items` type the index `string | number`. getOptionIndex/
+    getPTOptions mirror Listbox verbatim (`index: string | number`,
+    `const itemIndex = index as number` inside getOptionIndex); removeOption
+    widens to `index: string | number` (body needs no number: any-index +
+    `!==` comparison).
+  - virtualScroller ref mirrors Listbox committed exactly:
+    `{ scrollToIndex: (index: number) => void } | null` +
+    `virtualScrollerRef(el: Element | ComponentPublicInstance | null)`
+    with cast; overlayRef/listRef same signature family; listRef forwards
+    el to VS contentRef. `findSingle(list!, …)` — list is LIVE here
+    (assigned via listRef), unlike CS's dead read.
+  - DOM handlers typed per binding: FocusEvent (onFocus/onBlur) ·
+    InputEvent (onInput) · KeyboardEvent (onKeyDown + 13-key family +
+    onMultipleContainerKeyDown) · MouseEvent (onContainerClick/
+    onOptionMouseMove/onOverlayClick) · Event (onChange/onDropdownClick/
+    onOptionSelect/onOptionSelectRange/onClearClick). `(event.target as
+    HTMLInputElement).value` + `event.currentTarget as HTMLInputElement`
+    casts per Select's committed pattern.
+  - onDropdownClick `(event: Event)` — NOT MouseEvent: the slot's
+    `toggleCallback: (event: Event) => void` contract; emits are array-form
+    so no interface check. Chip `remove` emits Event (verified). Template
+    lambdas ×3 narrow to `(event: Event)`.
+  - Transition hooks mirror Select/CS exactly: `el: Element` +
+    `const element = el as HTMLElement` / `ZIndex.clear(el as HTMLElement)`;
+    ComponentPublicInstance added to the vue type import. alignOverlay +
+    isOutsideClicked use `overlay!` — deliberately NO new `if (overlay)`
+    guard (runtime parity).
+  - Var group: outsideClickListener `((event: Event) => void) | null` ·
+    resizeListener `(() => void) | null` · scrollHandler
+    `ConnectedOverlayScrollHandler | null` · overlay/list `HTMLElement |
+    null` · searchTimeout `ReturnType<typeof setTimeout> | null`.
+  - find-callbacks de-annotated (contextual from visibleOptions);
+    removeOption filter keeps `_` (argsIgnorePattern `^_`); isEquals
+    `(unknown, unknown)`; d_value callbacks typed `(value: unknown)`.
+  - styleExposed `Record<string, unknown>` — refs-only component, no
+    reactive state bag (unlike CS).
+- Track-2 outcome (AutoComplete.ts): 14 surface narrowings —
+  ChangeEvent.value→unknown · OptionSelectEvent.value→unknown (UnselectEvent
+  is an empty extension, inherits) · props modelValue/defaultValue→unknown
+  + suggestions→unknown[] · chip slot value→unknown · header/footer slot
+  value+suggestions→unknown/unknown[] · content items→unknown[] + loader
+  options→unknown[] (Listbox precedent) · emits update:modelValue/
+  value-change→unknown.
+- KEEP+flag (all architectural, pre-flagged; 18 tokens / 17 lines):
+  instance/attrs/parent (L29/45/49) · PassThroughAttributes `[key: string]:
+  any` (L244) · context.option (L294) · 3 option-field callbacks
+  (L339/343/347 — resolveFieldData boundary) · optionGroupChildren (L351,
+  2 tokens) · 3 prose lines (L518/528/533 — "any results"/"any option" in
+  JSDoc text) · formControl `Record<string, any>` (L562) · dt
+  `DesignToken<any>` (L566) · option slot (L644) · optiongroup slot (L658)
+  · contentRef `(el: any)` (L681 — VS boundary; 1.2c Listbox kept the
+  identical site).
+- apidoc: 13 autocomplete paths changed vs pristine baseline — all
+  intended narrowings (ChangeEvent 1 · OptionSelectEvent 1 · UnselectEvent
+  1 via inheritance · props 3 · slot scopes 5: chip/header/footer/content/
+  loader · emits 2), 0 ADDED/REMOVED/LOST. Total 96 = 83 carryovers (44
+  prior + 17 multiselect + 12 listbox + 10 cascadeselect) + 13
+  autocomplete.
+- Ratchet accounting: 3811 → 3673 (−138) = vue −110 + ts −14 + d.ts −14
+  (token-based via the ratchet's own `/\bany\b/` method).
+- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+  of 439 (exact baseline; failures = known OrderList+PickList×2;
+  AutoComplete spec 6/6 green) · lint 0E/866W · apidoc parity 0 lost ·
+  generate:dts diff = exactly the 14 narrowings · ratchet 3811 → 3673.
+- Commit: `(pending backfill)`
