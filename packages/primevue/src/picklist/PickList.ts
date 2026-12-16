@@ -78,7 +78,7 @@ export interface PickListReorderEvent {
   /**
    * Ordered list
    */
-  value: any[]
+  value: unknown[][]
   /**
    * Direction of the change; 'up', 'down', 'bottom', 'top'
    */
@@ -101,7 +101,7 @@ export interface PickListSelectionChangeEvent {
   /**
    * Selected item
    */
-  value: any[]
+  value: unknown[][]
 }
 
 /**
@@ -116,7 +116,7 @@ export interface PickListMoveToTargetEvent {
   /**
    * Moved items
    */
-  items: any[]
+  items: unknown[]
 }
 
 /**
@@ -263,7 +263,7 @@ export interface PickListState {
   /**
    * Current id state as a string.
    */
-  d_selection: any[]
+  d_selection: unknown[][]
   /**
    * Current view change state as a boolean.
    * @defaultValue false
@@ -294,11 +294,11 @@ export interface PickListProps {
   /**
    * Value of the component as a multidimensional array.
    */
-  modelValue?: any[][] | undefined
+  modelValue?: unknown[][] | undefined
   /**
    * Selected items in the list as a multidimensional array.
    */
-  selection?: any[][] | undefined
+  selection?: unknown[][] | undefined
   /**
    * Name of the field that uniquely identifies the a record in the data.
    */
@@ -323,7 +323,7 @@ export interface PickListProps {
   /**
    * Inline style of the the list element.
    */
-  listStyle?: any | undefined
+  listStyle?: string | undefined
   /**
    * Whether the list optimizes layout based on screen size.
    * @defaultValue true
@@ -565,12 +565,12 @@ export interface PickListEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any[][]) => void
+  'update:modelValue': (value: unknown[][]) => void
   /**
    * Emitted when the selection changes.
    * @param {*} value - New value.
    */
-  'update:selection': (value: any[][]) => void
+  'update:selection': (value: unknown[][]) => void
   /**
    * Callback to invoke when the list is reordered.
    * @param {PickListReorderEvent} event - Custom reorder event.

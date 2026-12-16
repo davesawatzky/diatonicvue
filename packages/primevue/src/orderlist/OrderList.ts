@@ -74,7 +74,7 @@ export interface OrderListReorderEvent {
   /**
    * Ordered list
    */
-  value: any[]
+  value: unknown[]
   /**
    * Direction of the change; 'up', 'down', 'bottom', 'top'
    */
@@ -93,7 +93,7 @@ export interface OrderListSelectionChangeEvent {
   /**
    * Ordered list
    */
-  value: any[]
+  value: unknown[]
 }
 
 /**
@@ -163,7 +163,7 @@ export interface OrderListState {
   /**
    * Current id state as a string.
    */
-  d_selection: any[]
+  d_selection: unknown[]
 }
 
 /**
@@ -173,7 +173,7 @@ export interface OrderListProps {
   /**
    * Value of the component.
    */
-  modelValue?: any[] | null
+  modelValue?: unknown[] | null
   /**
    * Name of the field that uniquely identifies the a record in the data.
    */
@@ -181,7 +181,7 @@ export interface OrderListProps {
   /**
    * Selected items in the list.
    */
-  selection?: any[] | null
+  selection?: unknown[] | null
   /**
    * Defines whether metaKey is required or not for the selection.
    * When true metaKey needs to be pressed to select or unselect an item and
@@ -202,7 +202,7 @@ export interface OrderListProps {
   /**
    * Inline style of the the list element.
    */
-  listStyle?: any
+  listStyle?: string | undefined
   /**
    * Whether the list optimizes layout based on screen size.
    * @defaultValue true
@@ -362,12 +362,12 @@ export interface OrderListEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any[]) => void
+  'update:modelValue': (value: unknown[]) => void
   /**
    * Emitted when the selection changes.
    * @param {*} value - New value.
    */
-  'update:selection': (value: any[]) => void
+  'update:selection': (value: unknown[]) => void
   /**
    * Callback to invoke when the list is reordered.
    * @param {OrderListReorderEvent} event - Custom reorder event.

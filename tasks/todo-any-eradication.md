@@ -21,7 +21,7 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
@@ -33,6 +33,7 @@ from memory.
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
+| PickList/OrderList | item/option slot scope `item: any` / `option: any` ×4 (PickList.ts L442/460 · OrderList.ts L303/321) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -1365,3 +1366,73 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   generate:dts zero-diff (runtime-only change, no .ts touched) · apidoc: no
   public .ts change → parity gate not applicable.
 - Commit: `b2fb56167` `fix(orderlist,picklist): identity-robust selection index lookup`
+
+### Batch 1.2g — PickList + OrderList (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `picklist/PickList.vue` (Track 1, 40 `any` tokens → 0),
+  `orderlist/OrderList.vue` (17 → 0), `picklist/PickList.ts` (Track 2, 16
+  tokens → 7, all KEEP+flag), `orderlist/OrderList.ts` (15 → 7, all
+  KEEP+flag). 88 → 14 tokens, every remainder flagged.
+- Payload imports from the generated d.ts surface: `import type {
+  ListboxChangeEvent, ListboxOptionDblClickEvent } from 'primevue/listbox'`
+  — resolves via `src/listbox/package.json` (`types: ./Listbox.d.ts`) to the
+  1.2c-committed strict component type; Menu.vue `primevue/menuitem`
+  type-import precedent (type-only, elided at runtime).
+- `onChangeSelection(params: ListboxChangeEvent & { event?: Event })`:
+  Listbox.ts types `value` as `unknown` (polymorphic modelValue); for a
+  multiple Listbox it is the selected-items array `d_selection` holds —
+  explicit `params.value as unknown[]` cast. NB comment records the
+  verbatim-parity `params.event` read: the payload never carries `event` at
+  runtime (it has `originalEvent`) — the optional field preserves the read
+  without inventing behavior.
+- Polymorphic event params (PickList): `updateSelection(event: Event | {
+  event: Event } | undefined)` — MouseEvent from template button clicks, the
+  `{ event: Event }` wrapper `onItemDblClick` builds (upstream double-wrap
+  `moveToTarget({ event: event.originalEvent })`), or `params.event`; it
+  only flows into the unconstrained selection-change payload.
+  `moveToTarget/moveToSource(event: MouseEvent | { event: Event })` same
+  class; `moveUp/moveTop/moveDown/moveBottom/moveAllToTarget/
+  moveAllToSource(event: MouseEvent)` template-only callers.
+- focus/blur handlers take `Event`, NOT `FocusEvent`: Listbox.d.ts and all
+  three `.ts` emit contracts type them `(event: Event)`; runtime passes a
+  FocusEvent subtype (covariance). Typecheck caught the FocusEvent mismatch
+  (6 errors — OrderList.vue 471/472, PickList.vue 796/797/861/862) →
+  corrected; Listbox.vue's own typed handlers are the in-package precedent.
+- Structural component refs: `listbox`/`sourceListBox`/`targetListBox` =
+  `ref<{ $el: HTMLElement } | null>(null)` (MultiSelect precedent);
+  `findSingle(listbox.value!.$el, ...) as HTMLElement` (DockSub L228 /
+  TieredMenu L520 cast precedent). PickList `refLookup: Record<string, Ref<
+  { $el: HTMLElement } | null>>` + `listLookup: Record<string, ComputedRef<
+  unknown[] | undefined>>`; `!` at the three `.value.$el` reads (onUpdated
+  ×2, onItemClick).
+- PickList computed casts dropped: `props.modelValue[0]/[1]` are already
+  `unknown[]` once modelValue is `PropType<unknown[][]>` — the old
+  `as any[]` casts became redundant and were removed (runtime identical).
+- OrderList: `selection` prop gained `type: Array as PropType<unknown[]>`
+  (was bare `Array` — explicit parity with the public type); 4×
+  `[...props.modelValue!]` spreads keep the non-null assertion (lint-safe —
+  no-non-null-assertion not enabled).
+- Public `.ts` narrowings (17): PickList 9 (ReorderEvent.value +
+  SelectionChangeEvent.value → `unknown[][]`, MoveToTargetEvent.items →
+  `unknown[]`, State.d_selection → `unknown[][]`, Props.modelValue/
+  selection → `unknown[][]`, listStyle → `string | undefined`, emits
+  update:modelValue/update:selection → `unknown[][]`) · OrderList 8 (same
+  shapes, single-level `unknown[]`). listStyle matches Listbox.ts's
+  pre-campaign `string | undefined` (runtime prop stays `type: null,
+  default: null`; no showcase demo passes it — grep empty).
+- KEEP+flag (14 total, 7 per `.ts`): PT `instance`/`attrs`/`parent` (parent
+  flag row extended to PickList/OrderList — same facade shape as TreeSelect),
+  `[key: string]: any` attr bag, `dt?: DesignToken<any>`, item/option slot
+  scopes ×4 (PickList.ts L442/460 · OrderList.ts L303/321 — NEW flag row:
+  consumer boundary, showcase TemplateDocs read option.image/name/category/
+  price and showcase typecheck resolves `primevue/*` → `src/*`).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet 3518 →
+  **3427 (−91 = 74 source tokens + 17 regenerated .d.ts tokens)** ·
+  generate:dts 17-line diff = exactly the 17 narrowings · apidoc parity:
+  20 new paths vs pristine baseline — all intended (PickList 12: 9 direct +
+  3 inherited `items` flattening — MoveAllToTarget/MoveToSource/
+  MoveAllToSource all `extends PickListMoveToTargetEvent` — + OrderList 8),
+  0 ADDED/REMOVED/LOST. Total 123 = 103 carryovers + 20
+  picklist/orderlist.
+- Commit: `<hash>` — backfilled in the follow-up docs commit.

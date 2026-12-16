@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { PropType } from 'vue'
+import type { ListboxChangeEvent, ListboxOptionDblClickEvent } from 'primevue/listbox'
+import type { ComputedRef, PropType, Ref } from 'vue'
 import { find, scrollInView, setAttribute } from '@primeuix/utils/dom'
 import { findIndexInList, isEmpty } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -36,11 +37,11 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   modelValue: {
-    type: Array as PropType<any[][]>,
+    type: Array as PropType<unknown[][]>,
     default: () => [[], []],
   },
   selection: {
-    type: Array,
+    type: Array as PropType<unknown[][]>,
     default: () => [[], []],
   },
   dataKey: {
@@ -157,17 +158,17 @@ const emit = defineEmits([
 // undefined-vs-null is unobservable; the writes land on ctx in the original.
 // `focusedOptionIndex` was UNDECLARED in the original entirely (the write
 // lands on ctx) → closure let, no initializer (Image `previewClick` precedent).
-let reorderDirection: any
-let styleElement: any
-let media: any
-let mediaChangeListener: any
-let itemTouched: any
+let reorderDirection: 'bottom' | 'down' | 'top' | 'up' | null | undefined
+let styleElement: HTMLStyleElement | null | undefined
+let media: MediaQueryList | null | undefined
+let mediaChangeListener: ((event: MediaQueryListEvent) => void) | null | undefined
+let itemTouched: boolean | undefined
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only member (the original's onItemClick write lands on ctx and is never read — parity mirror)
-let focusedOptionIndex: any
+let focusedOptionIndex: string | null
 
 // Mirrors the original's `data()` state. Top-level refs so VTU's setData
 // (`__isScriptSetup` → setupState merge) can write them.
-const d_selection = ref<any>(props.selection)
+const d_selection = ref<unknown[][]>(props.selection)
 const viewChanged = ref(false)
 
 // The reactive mirror backs the `$params.state` / `$data` channel for PT
@@ -182,13 +183,13 @@ const state = reactive({ d_selection, viewChanged })
 // (canSetSetupRef — runtime-core setRef), so the computed sourceList/
 // targetList would take the write (silently fails, value unchanged —
 // empirically verified on 3.5.47) and the dedicated ref would never bind.
-const sourceListBox = ref<any>(null)
-const targetListBox = ref<any>(null)
+const sourceListBox = ref<{ $el: HTMLElement } | null>(null)
+const targetListBox = ref<{ $el: HTMLElement } | null>(null)
 
 // Spec-read members surfaced through the facade (PickList spec reads
 // sourceList/targetList + calls onItemDblClick/moveUp/moveAllToTarget via
 // wrapper.vm); filled after their definitions (OrderList/TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: PickListStyle, exposed, state })
 
@@ -204,20 +205,20 @@ const idSource = computed(() => `${$id.value}_source`)
 const idTarget = computed(() => `${$id.value}_target`)
 const sourceList = computed(() => {
   return props.modelValue && props.modelValue[0]
-    ? (props.modelValue[0] as any[])
+    ? props.modelValue[0]
     : undefined
 })
 const targetList = computed(() => {
   return props.modelValue && props.modelValue[1]
-    ? (props.modelValue[1] as any[])
+    ? props.modelValue[1]
     : undefined
 })
 
 // Dynamic-lookup maps mirroring the original's `this.$refs[listType]`
 // (onItemClick) and `this[list]` (moveAllDisabled) reads — the keys are the
 // original's $refs names / computed names ('sourceList' | 'targetList').
-const refLookup: Record<string, any> = { sourceList: sourceListBox, targetList: targetListBox }
-const listLookup: Record<string, any> = { sourceList, targetList }
+const refLookup: Record<string, Ref<{ $el: HTMLElement } | null>> = { sourceList: sourceListBox, targetList: targetListBox }
+const listLookup: Record<string, ComputedRef<unknown[] | undefined>> = { sourceList, targetList }
 const moveUpAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveUp : undefined)
 const moveTopAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveTop : undefined)
 const moveDownAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveDown : undefined)
@@ -227,7 +228,7 @@ const moveAllToTargetAriaLabel = computed(() => base.hostInstance.$primevue.conf
 const moveToSourceAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveToSource : undefined)
 const moveAllToSourceAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.moveAllToSource : undefined)
 
-watch(() => props.selection, (newValue: any) => {
+watch(() => props.selection, (newValue: unknown[][]) => {
   d_selection.value = newValue
 })
 watch(() => props.breakpoint, () => {
@@ -237,8 +238,8 @@ watch(() => props.breakpoint, () => {
 
 onUpdated(() => {
   if (reorderDirection) {
-    updateListScroll(sourceListBox.value.$el)
-    updateListScroll(targetListBox.value.$el)
+    updateListScroll(sourceListBox.value!.$el)
+    updateListScroll(targetListBox.value!.$el)
     reorderDirection = null
   }
 })
@@ -255,7 +256,11 @@ onMounted(() => {
   }
 })
 
-function updateSelection(event: any) {
+// NB: the event parameter is polymorphic — a MouseEvent from the template
+// button clicks, the { event: Event } wrapper onItemDblClick builds (the
+// upstream double-wrap), or params.event from onChangeSelection (see the NB
+// there); it only flows into the unconstrained selection-change payload.
+function updateSelection(event: Event | { event: Event } | undefined) {
   emit('update:selection', d_selection.value)
   emit('selection-change', {
     originalEvent: event,
@@ -263,20 +268,26 @@ function updateSelection(event: any) {
   })
 }
 
-function onChangeSelection(params: any, listIndex: number) {
-  d_selection.value[listIndex] = params.value
+// NB: the payload is Listbox's change event. Listbox.ts types `value` as
+// `unknown` (its modelValue is polymorphic); for a multiple Listbox it is
+// the selected-items array d_selection holds — the cast makes that read
+// explicit. `event` is read by the original code but the payload never
+// carries it at runtime (it has `originalEvent` instead) — the optional
+// field preserves the verbatim read.
+function onChangeSelection(params: ListboxChangeEvent & { event?: Event }, listIndex: number) {
+  d_selection.value[listIndex] = params.value as unknown[]
   updateSelection(params.event)
 }
 
-function onListFocus(event: any, listType: string) {
+function onListFocus(event: Event, listType: string) {
   emit('focus', event, listType)
 }
 
-function onListBlur(event: any, listType: string) {
+function onListBlur(event: Event, listType: string) {
   emit('blur', event, listType)
 }
 
-function onReorderUpdate(event: any, value: any, listIndex: number) {
+function onReorderUpdate(event: MouseEvent, value: unknown[][], listIndex: number) {
   emit('update:modelValue', value)
   emit('reorder', {
     originalEvent: event,
@@ -286,7 +297,7 @@ function onReorderUpdate(event: any, value: any, listIndex: number) {
   })
 }
 
-function onItemDblClick(event: any, listIndex: number) {
+function onItemDblClick(event: ListboxOptionDblClickEvent, listIndex: number) {
   if (listIndex === 0)
     moveToTarget({ event: event.originalEvent })
   else if (listIndex === 1)
@@ -319,11 +330,11 @@ function findItemIndex(item: unknown, list: unknown[]): number {
   return -1
 }
 
-function moveUp(event: any, listIndex: number) {
+function moveUp(event: MouseEvent, listIndex: number) {
   if (d_selection.value && d_selection.value[listIndex]) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
-    const selectedIndices = selectionList.map((item: any) => findItemIndex(item, valueList)).sort((a: number, b: number) => a - b)
+    const selectedIndices = selectionList.map((item: unknown) => findItemIndex(item, valueList)).sort((a: number, b: number) => a - b)
 
     for (let i = 0; i < selectedIndices.length; i++) {
       const selectedItemIndex = selectedIndices[i]
@@ -348,7 +359,7 @@ function moveUp(event: any, listIndex: number) {
   }
 }
 
-function moveTop(event: any, listIndex: number) {
+function moveTop(event: MouseEvent, listIndex: number) {
   if (d_selection.value) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
@@ -375,12 +386,12 @@ function moveTop(event: any, listIndex: number) {
   }
 }
 
-function moveDown(event: any, listIndex: number) {
+function moveDown(event: MouseEvent, listIndex: number) {
   if (d_selection.value && d_selection.value[listIndex]) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
 
-    const selectedIndices = selectionList.map((item: any) => findItemIndex(item, valueList)).sort((a: number, b: number) => b - a)
+    const selectedIndices = selectionList.map((item: unknown) => findItemIndex(item, valueList)).sort((a: number, b: number) => b - a)
 
     for (let i = 0; i < selectedIndices.length; i++) {
       const selectedItemIndex = selectedIndices[i]
@@ -405,7 +416,7 @@ function moveDown(event: any, listIndex: number) {
   }
 }
 
-function moveBottom(event: any, listIndex: number) {
+function moveBottom(event: MouseEvent, listIndex: number) {
   if (d_selection.value) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
@@ -432,7 +443,10 @@ function moveBottom(event: any, listIndex: number) {
   }
 }
 
-function moveToTarget(event: any) {
+// NB: the event parameter is polymorphic — MouseEvent from the template
+// click or the { event: Event } wrapper onItemDblClick builds (upstream
+// double-wrap); it only flows into the unconstrained emit payloads.
+function moveToTarget(event: MouseEvent | { event: Event }) {
   const selection = d_selection.value && d_selection.value[0]
     ? d_selection.value[0]
     : null
@@ -468,7 +482,7 @@ function moveToTarget(event: any) {
   }
 }
 
-function moveAllToTarget(event: any) {
+function moveAllToTarget(event: MouseEvent) {
   if (props.modelValue[0]) {
     let sourceList = [...props.modelValue[0]]
     let targetList = [...props.modelValue[1]]
@@ -495,7 +509,8 @@ function moveAllToTarget(event: any) {
   }
 }
 
-function moveToSource(event: any) {
+// NB: the event parameter is polymorphic — see the moveToTarget NB.
+function moveToSource(event: MouseEvent | { event: Event }) {
   const selection = d_selection.value && d_selection.value[1]
     ? d_selection.value[1]
     : null
@@ -530,7 +545,7 @@ function moveToSource(event: any) {
   }
 }
 
-function moveAllToSource(event: any) {
+function moveAllToSource(event: MouseEvent) {
   if (props.modelValue[1]) {
     let sourceList = [...props.modelValue[0]]
     let targetList = [...props.modelValue[1]]
@@ -558,7 +573,7 @@ function moveAllToSource(event: any) {
 }
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- onItemClick kept for API parity (public method on the original; wired NOWHERE — the original template never binds it; DataView getKey precedent)
-function onItemClick(event: any, item: any, index: number, listIndex: number) {
+function onItemClick(event: MouseEvent, item: unknown, index: number, listIndex: number) {
   const listType = listIndex === 0
     ? 'sourceList'
     : 'targetList'
@@ -569,16 +584,16 @@ function onItemClick(event: any, item: any, index: number, listIndex: number) {
   // NB: loose `!=` kept verbatim (see moveToTarget NB).
   const selected = selectedIndex != -1
   const metaSelection = itemTouched ? false : props.metaKeySelection
-  const selectedId = find(refLookup[listType].value.$el, '[data-pc-section="item"]')[index].getAttribute('id')
+  const selectedId = find(refLookup[listType].value!.$el, '[data-pc-section="item"]')[index].getAttribute('id')
 
   focusedOptionIndex = selectedId
-  let _selection: any
+  let _selection: unknown[]
 
   if (metaSelection) {
     const metaKey = event.metaKey || event.ctrlKey
 
     if (selected && metaKey) {
-      _selection = selectionList.filter((val: any, index: number) => index !== selectedIndex)
+      _selection = selectionList.filter((val: unknown, index: number) => index !== selectedIndex)
     }
     else {
       _selection = metaKey
@@ -591,7 +606,7 @@ function onItemClick(event: any, item: any, index: number, listIndex: number) {
   }
   else {
     if (selected) {
-      _selection = selectionList.filter((val: any, index: number) => index !== selectedIndex)
+      _selection = selectionList.filter((val: unknown, index: number) => index !== selectedIndex)
     }
     else {
       _selection = selectionList
@@ -609,7 +624,7 @@ function onItemClick(event: any, item: any, index: number, listIndex: number) {
   updateSelection(event)
 }
 
-function updateListScroll(listElement: any) {
+function updateListScroll(listElement: HTMLElement) {
   const listItems = find(listElement, '[data-pc-section="item"][data-p-selected="true"]')
 
   if (listItems && listItems.length) {
@@ -648,7 +663,7 @@ function destroyMedia() {
 
 function bindMediaChangeListener() {
   if (media && !mediaChangeListener) {
-    mediaChangeListener = (event: any) => {
+    mediaChangeListener = (event: MediaQueryListEvent) => {
       viewChanged.value = event.matches
     }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ListboxChangeEvent } from 'primevue/listbox'
 import type { PropType } from 'vue'
 import { find, findSingle, scrollInView, setAttribute } from '@primeuix/utils/dom'
 import { findIndexInList, isNotEmpty } from '@primeuix/utils/object'
@@ -22,11 +23,11 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   modelValue: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<unknown[]>,
     default: null,
   },
   selection: {
-    type: Array,
+    type: Array as PropType<unknown[]>,
     default: null,
   },
   dataKey: {
@@ -122,13 +123,13 @@ const emit = defineEmits([
 // The original's mutable non-reactive instance fields (root-level custom
 // options) → closure lets (exact Options semantics: no reactivity, persist
 // across renders).
-let reorderDirection: any = null
-let styleElement: any = null
-let list: any = null
+let reorderDirection: 'bottom' | 'down' | 'top' | 'up' | null = null
+let styleElement: HTMLStyleElement | null = null
+let list: HTMLElement | null = null
 
 // Mirrors the original's `data()` state. Top-level ref so VTU's setData
 // (`__isScriptSetup` → setupState merge) can write it (OrderList spec).
-const d_selection = ref<any>(props.selection)
+const d_selection = ref<unknown[]>(props.selection)
 
 // The reactive mirror backs the `$params.state` / `$data` channel for PT
 // callbacks. NB: the OrderListState d.ts `id` field is stale — the original's
@@ -137,12 +138,12 @@ const d_selection = ref<any>(props.selection)
 const state = reactive({ d_selection })
 
 // Template ref for the Listbox (the original read `this.$refs.listbox.$el`).
-const listbox = ref<any>(null)
+const listbox = ref<{ $el: HTMLElement } | null>(null)
 
 // Spec-read members surfaced through the facade (OrderList spec calls the
 // move handlers via wrapper.vm); filled after their definitions (TabView
 // precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: OrderListStyle, exposed, state })
 
@@ -163,7 +164,10 @@ const hasSelectedOption = computed(() => {
   return isNotEmpty(d_selection.value)
 })
 
-function updateSelection(event: any) {
+// NB: the event parameter is the params.event read from onChangeSelection
+// (see the NB there — never present at runtime); it only flows into the
+// unconstrained selection-change payload.
+function updateSelection(event: Event | undefined) {
   emit('update:selection', d_selection.value)
   emit('selection-change', {
     originalEvent: event,
@@ -171,20 +175,26 @@ function updateSelection(event: any) {
   })
 }
 
-function onChangeSelection(params: any) {
-  d_selection.value = params.value
+// NB: the payload is Listbox's change event. Listbox.ts types `value` as
+// `unknown` (its modelValue is polymorphic); for a multiple Listbox it is
+// the selected-items array d_selection holds — the cast makes that read
+// explicit. `event` is read by the original code but the payload never
+// carries it at runtime (it has `originalEvent` instead) — the optional
+// field preserves the verbatim read.
+function onChangeSelection(params: ListboxChangeEvent & { event?: Event }) {
+  d_selection.value = params.value as unknown[]
   updateSelection(params.event)
 }
 
-function onListFocus(event: any) {
+function onListFocus(event: Event) {
   emit('focus', event)
 }
 
-function onListBlur(event: any) {
+function onListBlur(event: Event) {
   emit('blur', event)
 }
 
-function onReorderUpdate(event: any, value: any) {
+function onReorderUpdate(event: MouseEvent, value: unknown[]) {
   emit('update:modelValue', value)
   emit('reorder', {
     originalEvent: event,
@@ -218,7 +228,7 @@ function findItemIndex(item: unknown, list: unknown[]): number {
   return -1
 }
 
-function moveUp(event: any) {
+function moveUp(event: MouseEvent) {
   if (d_selection.value) {
     const value = [...props.modelValue]
 
@@ -243,7 +253,7 @@ function moveUp(event: any) {
   }
 }
 
-function moveTop(event: any) {
+function moveTop(event: MouseEvent) {
   if (d_selection.value) {
     const value = [...props.modelValue]
 
@@ -266,7 +276,7 @@ function moveTop(event: any) {
   }
 }
 
-function moveDown(event: any) {
+function moveDown(event: MouseEvent) {
   if (d_selection.value) {
     const value = [...props.modelValue]
 
@@ -291,7 +301,7 @@ function moveDown(event: any) {
   }
 }
 
-function moveBottom(event: any) {
+function moveBottom(event: MouseEvent) {
   if (d_selection.value) {
     const value = [...props.modelValue]
 
@@ -323,7 +333,7 @@ Object.assign(exposed, {
 })
 
 function updateListScroll() {
-  list = findSingle(listbox.value.$el, '[data-pc-section="list"]')
+  list = findSingle(listbox.value!.$el, '[data-pc-section="list"]') as HTMLElement
 
   const listItems = find(list, '[data-pc-section="item"][data-p-selected="true"]')
 
