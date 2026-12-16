@@ -212,7 +212,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; 42 → 0; LegacyTextRange/LegacyDocument probe types +
         MaskInputEl Omit for caret(); onInput InputEvent | CompositionEvent
         union; PasswordMeterStateOptions meter ref)
-  - [ ] 1.4g InputOtp.vue + Slider.vue (39)
+  - [x] 1.4g InputOtp.vue + Slider.vue (39)
+        (2026-12-16; 39 → 0; findNext/PrevInput Element→HTMLInputElement;
+        Slider MouseEvent | TouchEvent drag path; handleIndex three-member
+        domain for index-less template calls)
   - [ ] 1.4h Editor.vue + FileUpload.vue + FileContent.vue (35)
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
 - [ ] 1.6 long tail — remaining small components
@@ -2311,3 +2314,47 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `9e485cb6d` `types(any-eradication): batch 1.4f — InputMask.vue +
   Password.vue internals (42→0)` (+3 files, +110/−72; post-commit
   dts:drift green).
+
+### Batch 1.4g — InputOtp.vue + Slider.vue internals (SFC)
+- Scope: InputOtp.vue 19→0 + Slider.vue 20→0 (ratchet 2668 → **2629, −39**;
+  SFC-only — no .d.ts mirror change, no public .ts change).
+- InputOtp: `tokens` → `ref<string[]>` (watch assigns `split('')` /
+  `new Array(length)` — the any[] overload fits); `findNextInput`/
+  `findPrevInput` → `(element: Element): HTMLInputElement | undefined`
+  (nodeName === 'INPUT' branch carries an `as HTMLInputElement` cast —
+  callers read .focus()/.select()); moveToPrev/Next →
+  `InputEvent | KeyboardEvent` with `event.target as Element` (the original
+  crashes on a null target — cast preserves it); handlers by DOM kind:
+  onInput → InputEvent (`inputType` probe intact), onPaste → ClipboardEvent
+  (+ `clipboardData!` — lib.dom declares it nullable; the original would
+  throw on null), onFocus/onClick → target `as HTMLInputElement` for
+  .select(), onKeyDown → KeyboardEvent + two target casts; getTemplateEvents
+  arrows typed by their DOM event; `isNaN(pastedCode as unknown as
+  number)` — lib's isNaN signature is narrower than the runtime coercion
+  (DataTable `'0' as unknown as number` precedent).
+- Slider: drag path → 1.4e shape — onDragStart/onDrag/onDragEnd + both
+  document listener handles → `MouseEvent | TouchEvent` (template wires
+  touchstart/touchmove/touchend + mousedown; document mousemove/mouseup
+  feed onDrag/onDragEnd); setValue's `event.touches ? touches[0].pageX :
+  pageX` probe preserved verbatim via two named casts per coordinate
+  (ColorPicker 1.4e precedent); onBarClick → MouseEvent +
+  `event.target as Element` for getAttribute (signature takes Element);
+  onKeyDown/decrementValue/incrementValue → KeyboardEvent; updateModel →
+  `MouseEvent | TouchEvent | KeyboardEvent` + `nextValue: number`.
+- `handleIndex` declaration widened to `number | null | undefined` — the
+  template calls onDragStart/onKeyDown without an index on the single
+  handle, so the original's runtime domain really includes undefined
+  (`handleIndex = index` must not coerce it); the four `value.value[index]`
+  reads get `!` (same shape as the existing `value.value[handleIndex!]`).
+- Runtime behavior unchanged: casts/`!`/annotations only (+52/−52 symmetric).
+- Gates: primevue typecheck 0E (one iteration: TS18047 clipboardData +
+  TS2345 isNaN string + TS2538 ×4 undefined index) · showcase typecheck
+  0E · unit **439P/0F of 439** · lint 0E/**866W** (backgrounded lint r1
+  raced the concurrent dts regen and transiently reported 8327E on
+  regenerated `.d.ts` files; sequential re-run with zero overlap: 866W
+  held exactly) · generate:dts no drift (SFC-only → apidoc parity N/A) ·
+  ratchet 2668 → **2629 (−39)** lowered in the same commit · preview
+  :3000 HTTP 200.
+- Commit: `c8749af33` `types(any-eradication): batch 1.4g — InputOtp.vue +
+  Slider.vue internals (39→0)` (+3 files, +52/−52; post-commit dts:drift
+  green).
