@@ -1660,5 +1660,6 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   · apidoc parity: 152 = 136 + 16 datatable paths, 0
   ADDED/REMOVED/LOST · ratchet 3366 → **3332 (−34 = 17 source + 17
   regenerated .d.ts tokens)** · dts:drift green · preview 200.
-- Commit: (filled in below)
+- Commit: `f85d722bf` `types(any-eradication): batch 1.3a — datatable
+  published surface`
 
