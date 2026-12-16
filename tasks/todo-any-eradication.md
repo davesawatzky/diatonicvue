@@ -1854,5 +1854,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439** · lint 0E/**866W** (held exactly) · generate:dts no drift
   (generator consumes `.ts` modules only — no `.ts` change; apidoc parity
   N/A) · ratchet 3180 → **3041 (−139)** · dts:drift green · preview 200.
+- Commit: `02ea3aa94` `types(any-eradication): batch 1.3d — datatable
+  subcomponents + ColumnFilter/BodyRow/BodyCell`
 
 
