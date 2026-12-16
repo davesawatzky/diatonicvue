@@ -152,7 +152,9 @@ describe('contextMenu.vue', () => {
       preventDefault: () => {},
       stopPropagation: () => {},
     }
-    const show = vi.spyOn(wrapper.vm, 'show')
+    // Spied through the exposed surface: VTU reads `exposed` before
+    // setupState, and this is the surface production template refs see.
+    const show = vi.spyOn(wrapper.vm.$.exposed, 'show')
 
     wrapper.vm.show(event)
     await wrapper.setData({ visible: true })
@@ -164,7 +166,8 @@ describe('contextMenu.vue', () => {
   })
 
   it('should hide menu', async () => {
-    const hide = vi.spyOn(wrapper.vm, 'hide')
+    // Spied through the exposed surface — see the note in the test above.
+    const hide = vi.spyOn(wrapper.vm.$.exposed, 'hide')
 
     await wrapper.setData({ visible: true })
 

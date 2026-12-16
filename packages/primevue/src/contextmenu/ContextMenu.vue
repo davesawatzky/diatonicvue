@@ -124,17 +124,24 @@ let query: MediaQueryList | null = null
 // Mirrored as a closure let for byte fidelity of the reads.
 let popup: undefined
 
-// ContextMenuStyle's root class map reads `instance.queryMatches` through
-// the caller's facade → styleExposed (Dialog `maximized` precedent). The
-// spied public methods (show/hide — ContextMenu.spec spies them through
-// wrapper.vm) stay top-level setup bindings and are deliberately NOT in
-// `exposed` (VTU reads `exposed` before setupState).
-const styleExposed: Record<string, unknown> = { queryMatches }
+// Ref-channel + d.ts surface (ContextMenu.d.ts ContextMenuMethods:
+// toggle/show/hide) + ContextMenuStyle's root class map (reads
+// `instance.queryMatches` through the caller's facade — Dialog `maximized`
+// precedent). VTU reads `exposed` before setupState, so ContextMenu.spec
+// spies through `wrapper.vm.$.exposed` — the same surface production refs
+// see. Function declarations hoist — referenced here regardless of textual
+// position.
+const exposed: Record<string, unknown> = {
+  queryMatches,
+  toggle,
+  show,
+  hide,
+}
 
 const base = useBaseComponent(props, {
   style: ContextMenuStyle,
   state,
-  exposed: styleExposed,
+  exposed,
 })
 
 // Provide topology mirrors BaseContextMenu's provide() ($pcContextMenu/
@@ -230,7 +237,8 @@ function isProccessedItemGroup(processedItem: ContextMenuProcessedItem) {
   return processedItem && isNotEmpty(processedItem.items)
 }
 
-// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- toggle kept for API parity (public method on the original; not referenced from the template)
+// Not referenced from the template — driven through the ref channel above
+// (ContextMenu.d.ts ContextMenuMethods).
 function toggle(event: MouseEvent) {
   visible.value
     ? hide()

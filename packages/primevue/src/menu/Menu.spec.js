@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
+import { h, ref } from 'vue'
 import Menu from './Menu.vue'
 
 describe('menu.vue', () => {
@@ -80,5 +81,39 @@ describe('menu.vue', () => {
     await wrapper.vm.toggle({})
 
     expect(wrapper.find('.p-menu.p-component').exists()).toBe(true)
+  })
+
+  it('should expose the public methods through the component ref', () => {
+    let menuRef
+    const Host = {
+      setup() {
+        menuRef = ref()
+
+        return () => h(Menu, {
+          ref: menuRef,
+          popup: true,
+          model: [
+            { label: 'Options' },
+          ],
+        })
+      },
+    }
+
+    mount(Host, {
+      global: {
+        plugins: [PrimeVue],
+        stubs: {
+          'router-link': true,
+          'teleport': true,
+        },
+      },
+    })
+
+    // Regression: `<script setup>` components are closed by default — without
+    // the `exposed` channel, template refs see only the facade and `toggle`
+    // is undefined (the showcase popup docs broke on exactly this).
+    expect(typeof menuRef.value.toggle).toBe('function')
+    expect(typeof menuRef.value.show).toBe('function')
+    expect(typeof menuRef.value.hide).toBe('function')
   })
 })

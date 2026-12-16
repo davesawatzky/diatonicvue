@@ -54,11 +54,20 @@ const emit = defineEmits(['show', 'hide'])
 const visible = ref(false)
 const state = reactive({ visible })
 
-// PopoverStyle is a pure class map (root/content — no instance/state reads),
-// so there is no styleExposed surface. The public methods (toggle/show/hide/
-// alignOverlay) stay top-level bindings — specs reach them via `wrapper.vm.x`
-// (VTU setupState proxy), matching the repo-wide convention.
-const base = useBaseComponent(props, { style: PopoverStyle, state })
+// Ref-channel + d.ts surface (Popover.d.ts PopoverMethods: toggle/show/hide/
+// alignOverlay) — consumers drive the overlay externally (showcase docs;
+// Popover.spec `wrapper.vm.toggle`). PopoverStyle is a pure class map
+// (root/content — no instance/state reads), so no style members join the
+// channel. Function declarations hoist — referenced here regardless of
+// textual position.
+const exposed: Record<string, unknown> = {
+  toggle,
+  show,
+  hide,
+  alignOverlay,
+}
+
+const base = useBaseComponent(props, { style: PopoverStyle, state, exposed })
 
 // Provide $pcPopover and $parentInstance (mirroring BasePopover's provide topology)
 provide('$pcPopover', base.hostInstance)
@@ -121,7 +130,8 @@ onBeforeUnmount(() => {
   container = null
 })
 
-// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- public API (Popover.d.ts `toggle`); called externally (spec: wrapper.vm.toggle), never internally
+// Public API (Popover.d.ts PopoverMethods) — called externally through the
+// ref channel above (spec: wrapper.vm.toggle), never internally.
 function toggle(event: any, target?: any) {
   if (visible.value)
     hide()

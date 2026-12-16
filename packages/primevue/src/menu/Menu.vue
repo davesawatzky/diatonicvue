@@ -57,7 +57,20 @@ const props = defineProps({
 
 const emit = defineEmits(['show', 'hide', 'focus', 'blur'])
 
-const base = useBaseComponent(props, { style: MenuStyle })
+// Ref-channel + d.ts surface (Menu.d.ts MenuMethods): template refs see
+// `toggle`/`show`/`hide` — consumers drive the popup externally (showcase
+// popup docs; Menu.spec `wrapper.vm.toggle({})`). Function declarations
+// hoist — referenced here regardless of textual position.
+const exposed: Record<string, unknown> = {
+  toggle,
+  show,
+  hide,
+}
+
+const base = useBaseComponent(props, {
+  style: MenuStyle,
+  exposed,
+})
 
 // Provide $pcMenu and $parentInstance (mirroring BaseMenu's provide topology)
 provide('$pcMenu', base.hostInstance)
@@ -276,9 +289,8 @@ function changeFocusedOptionIndex(index: number) {
   order > -1 && (focusedOptionIndex.value = links[order].getAttribute('id') as string)
 }
 
-// Public popup API kept for parity — not bound in this component's template;
-// consumers drive it externally (Menu.spec's `wrapper.vm.toggle({})`).
-// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
+// Not bound in this component's template — driven through the ref channel
+// above (Menu.d.ts MenuMethods).
 function toggle(event: Event, targetEl?: HTMLElement) {
   if (overlayVisible.value)
     hide()

@@ -574,7 +574,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   the first read (4323) predated the two regenerated `.d.ts` files.
 - Commit: `08c753f02` `types(any-eradication): batch 1.1d — panelmenu + tabmenu`
 
-### Batch 1.2a — Select (phase 1, selection family sub-batch) — IN PROGRESS
+### Batch 1.2a — Select (phase 1, selection family sub-batch) — COMPLETE
 
 - Targets: `select/Select.vue` (Track 1, 96 `any` tokens), `select/Select.ts`
   (Track 2, 39 `\bany\b` tokens). Select is the FIRST polymorphic-model
@@ -715,4 +715,57 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   the exact 438 baseline. 9 `style/arrow-parens` errors in Select.vue
   (single-param `(option) =>` in filter/findIndex callbacks) fixed by
   dropping the parens; purely syntactic, no runtime change.
-- Commit: (pending)
+- Commit: `c19118bb7` `types(any-eradication): batch 1.2a — select`
+
+### Component-ref exposure fix + showcase template-ref conversion (2026-12-15)
+
+- Trigger: user reported `menu.value.toggle(event)` doing nothing in
+  PopupDoc.vue and asked for the showcase docs' component refs to be
+  template refs (`useTemplateRef`).
+- Root cause (probe-verified; probe spec deleted after recording): NOT
+  the ref declaration style — `ref<any>(null)` and `useTemplateRef`
+  receive the same `getComponentPublicInstance()` value. `<script setup>`
+  components are closed by default; `useBaseComponent` assigns
+  `instance.exposed = hostInstance` (facade Proxy), but the `exposed:`
+  option channel was EMPTY in Menu/Popover (ContextMenu carried only
+  `queryMatches`), so `toggle/show/hide` — declared in MenuMethods/
+  ContextMenuMethods/PopoverMethods (d.ts `DefineComponent<…, M>`) —
+  were unreachable from production refs. The type contract looked right
+  because showcase typecheck resolves `primevue/x` via the .nuxt tsconfig
+  paths → component dir package.json `types` → d.ts, the demos used
+  `ref<any>` (unchecked), and specs passed because VTU `wrapper.vm`
+  reaches setupState through a different path than production refs.
+  TieredMenu/DataTable/VirtualScroller were already wired (their docs
+  work) — the working model.
+- Package fix (TieredMenu precedent): `exposed` channels — Menu.vue
+  {toggle, show, hide} · ContextMenu.vue {queryMatches, toggle, show,
+  hide} · Popover.vue {toggle, show, hide, alignOverlay}; the now-stale
+  `no-unused-vars` disables on the three `toggle`s removed. No d.ts/apidoc
+  impact (the generator does not read `exposed`).
+- VTU interaction (why ContextMenu had deliberately omitted show/hide):
+  `createVMProxy` get reads `$.exposed` BEFORE setupState while set
+  writes setupState → `vi.spyOn(wrapper.vm, 'show')` would be shadowed.
+  Retargeted both spies to `vi.spyOn(wrapper.vm.$.exposed, …)` — verified
+  viable in vitest 5.1.2 (the has-trap satisfies spyOn's assert;
+  defineProperty falls through to the proxy target, which the facade get
+  reads first). Production surface over test harness.
+- Regression test: Menu.spec.js "should expose the public methods through
+  the component ref" — host renders `<Menu ref>` via h(); asserts
+  toggle/show/hide are functions on the ref (probe recorded `undefined`
+  pre-fix). Popover.spec's `wrapper.vm.toggle` now exercises the exposed
+  channel too (same function object via the facade).
+- Showcase conversion (17 files: `ref<any>(null)` →
+  `useTemplateRef<InstanceType<typeof X>>('name')` + `?.` call sites +
+  `import type X from 'primevue/x'`, type-import-first convention):
+  Menu ×3 (menu/PopupDoc, inputgroup/ButtonDoc, panel/TemplateDoc) ·
+  ContextMenu ×7 (contextmenu/{BasicDoc,TemplateDoc,CommandDoc,RouterDoc,
+  pt/PTViewer}, datatable/ContextMenuDoc, treetable/ContextMenuDoc) ·
+  Popover ×4 (popover/{BasicDoc,SelectDataDoc,DataTableDoc,pt/PTViewer})
+  · already-working ×3 (tieredmenu/PopupDoc, datatable/ExportDoc,
+  datatable/samples/ProductsDoc → exportCSV). The displayed code-sample
+  strings are upstream doc content — left alone; data refs (products,
+  selectedUser, …) are not component refs — excluded.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P of
+  439 (baseline + the regression test) · lint 0E/866W · ratchet 4195
+  unchanged.
+- Commits: (pending)
