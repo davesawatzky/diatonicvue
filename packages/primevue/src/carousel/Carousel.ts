@@ -252,7 +252,7 @@ export interface CarouselProps {
   /**
    * An array of objects to display.
    */
-  value?: any | undefined
+  value?: unknown[] | null
   /**
    * Index of the first item.
    * @defaultValue 0
@@ -286,15 +286,15 @@ export interface CarouselProps {
   /**
    * Style class of the viewport container.
    */
-  containerClass?: any
+  containerClass?: string | undefined
   /**
    * Style class of main content.
    */
-  contentClass?: any
+  contentClass?: string | undefined
   /**
    * Style class of the indicator items.
    */
-  indicatorsContentClass?: any
+  indicatorsContentClass?: string | undefined
   /**
    * Defines if scrolling would be infinite.
    * @defaultValue false
