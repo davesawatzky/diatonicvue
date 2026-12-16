@@ -208,7 +208,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; 37 → 0; HSB/RGB descriptors for color math;
         MouseEvent | TouchEvent drag path preserving || short-circuit;
         hsbValue ! invariant)
-  - [ ] 1.4f InputMask.vue + Password.vue (42)
+  - [x] 1.4f InputMask.vue + Password.vue (42)
+        (2026-12-16; 42 → 0; LegacyTextRange/LegacyDocument probe types +
+        MaskInputEl Omit for caret(); onInput InputEvent | CompositionEvent
+        union; PasswordMeterStateOptions meter ref)
   - [ ] 1.4g InputOtp.vue + Slider.vue (39)
   - [ ] 1.4h Editor.vue + FileUpload.vue + FileContent.vue (35)
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
@@ -2254,3 +2257,57 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   **2710 (−37)** lowered in the same commit · preview :3000 HTTP 200.
 - Commit: `fde6b8e75` `types(any-eradication): batch 1.4e — ColorPicker.vue
   internals (37→0)` (+2 files, +98/−71; post-commit dts:drift green).
+
+### Batch 1.4f — InputMask.vue + Password.vue internals (SFC)
+- Scope: InputMask.vue 23→0 + Password.vue 19→0 (ratchet 2710 → **2668, −42**;
+  SFC-only — no .d.ts mirror change, no public .ts change).
+- InputMask caret(): local `LegacyDocument`/`LegacyTextRange` interfaces
+  (function-property signatures — `ts/method-signature-style` flags shorthand
+  method syntax) + `MaskInputEl` = `Omit<HTMLInputElement,
+  'setSelectionRange'> & { setSelectionRange?, createTextRange? }` — the two
+  runtime-probed members are typed optional (lib.dom declares
+  setSelectionRange required → TS2774 on the truthiness probes); the Omit
+  keeps every other native input member (value/blur/dispatchEvent/
+  offsetParent/activeElement comparisons). lib.dom has neither `TextRange`
+  nor `Document.selection` (probe TS2304/TS2551) → direct
+  `document as LegacyDocument` casts (probe: no double cast needed) + `!`
+  at the two optional-member use sites.
+- `onInput` is bound to both `@input` (InputEvent) and `@compositionend`
+  (CompositionEvent — no `isComposing` member, probe TS2339) → union
+  parameter + `(event as InputEvent).isComposing` cast; the composition-end
+  path reads `undefined` → falsy, exactly as before.
+- InputMask module state: `caretTimeoutId` → `ReturnType<typeof setTimeout>
+  | undefined` (probe TS2322: plain `number` fails under @types/node);
+  `tests` → `(RegExp | null)[]` + `!` at the three `.test()` call sites
+  (element-access narrowing doesn't survive mutable loop indices);
+  `pos`/`begin`/`end`/`p`/`c`/`next` concrete types; `caret()` →
+  `{ begin, end } | undefined` + `!` at its 3 dereferencing call sites
+  (originals crash identically); `selectionStart/End` `!` (1.4d precedent).
+  Handlers by DOM kind: InputEvent/FocusEvent/KeyboardEvent/ClipboardEvent +
+  `(event.target as HTMLInputElement).value` casts (Textarea precedent).
+- Password: `meter` → `ref<PasswordMeterStateOptions | null>` (type import
+  from './Password'); `infoText` → `string | null | undefined` (locale
+  computeds are optional — `weak?: string`); `input` → `ref<{ $el:
+  HTMLInputElement } | null>` (InputNumber precedent) + `!` at use sites;
+  `scrollHandler` → `ConnectedOverlayScrollHandler | null`; `overlay` →
+  `HTMLElement | null` (Select/CascadeSelect precedent) with `overlayRef`
+  callback `Element | ComponentPublicInstance | null` + `as HTMLElement |
+  null` and transition hooks `el: Element` + `as HTMLElement` (1.4e);
+  onOverlayClick → MouseEvent; onInput/onInvalid/onClearClick → `Event`;
+  `checkPasswordStrength(value: string)` with `label: string | null |
+  undefined`; `meterDataP` computed key `[meter.value?.strength as string]`
+  (probe TS2464 rejects `string | undefined` keys).
+- Runtime behavior unchanged: casts/`!`/annotations only.
+- Gates: primevue typecheck 0E (one iteration: TS2774 ×3 always-defined
+  probes + TS2531 ×2 `tests[i]!` + template contravariance on
+  `@compositionend` → union param) · showcase typecheck 0E · unit
+  **439P/0F of 439** · lint 0E/**866W** (r1: 872W — 6×
+  `ts/method-signature-style` on the new interfaces, fixed to function
+  properties; a parallel lint run then raced the concurrent dts regen and
+  transiently reported 8371E on regenerated `.d.ts` files — fresh post-
+  commit run, zero overlap: 866W held exactly) · generate:dts no drift
+  (SFC-only → apidoc parity N/A) · ratchet 2710 → **2668 (−42)** lowered
+  in the same commit · preview :3000 HTTP 200.
+- Commit: `9e485cb6d` `types(any-eradication): batch 1.4f — InputMask.vue +
+  Password.vue internals (42→0)` (+3 files, +110/−72; post-commit
+  dts:drift green).
