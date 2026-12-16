@@ -21,12 +21,12 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
-| 13 files, 15 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc. | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); runtime always invokes with zero args | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 14 files, 18 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters ×3 (SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) | repo-wide convention; consumed via Vue style/class bindings | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
@@ -36,6 +36,8 @@ from memory.
 | PickList/OrderList/SelectButton | item/option slot scope `item: any` / `option: any` ×5 (PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
+| DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
+| Paginator/DataTable | `template?: any \| string` (Paginator.ts L254) / `paginatorTemplate?: any \| string` (DataTable.ts L936) | runtime `[Object, String]` — object template config; the object value shape is only fully documented Paginator-side (unconverted) and DataTable passes `paginatorTemplate` straight into Paginator's `template` prop — narrowing the sender without the receiver splits the doc surface | keep until phase 1.5 (Paginator conversion) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -155,7 +157,19 @@ structure proof in comment) · `expandPath(path: string[])`.
 - [x] 1.2 selection family — multiselect, autocomplete, select, listbox,
       cascadeselect, virtualscroller, picklist, orderlist, selectbutton,
       inputchips, splitbutton — 2026-12-15/16 (sub-batches 1.2a–1.2j)
-- [ ] 1.3 datatable family — datatable, treetable
+- [ ] 1.3 datatable family — delivered as gated sub-batches (census 2026-12-16:
+      `datatable/` 13 `.vue` = 291 internal tokens (DataTable.vue 152, BodyRow
+      38, ColumnFilter 31, BodyCell 28, HeaderCell 13, TableHeader 10,
+      TableBody/TableFooter 6+6, FilterHeaderCell/FooterCell 2+2, checkboxes
+      1+1+1) + DataTable.ts/.d.ts 40+40; `treetable/` 5 `.vue` = 103
+      (TreeTable.vue 64, TreeTableRow 27, HeaderCell 6, BodyCell 4,
+      FooterCell 2) + TreeTable.ts/.d.ts 19+19):
+  - [x] 1.3a datatable published surface — DataTable.ts + .d.ts (2026-12-16)
+  - [ ] 1.3b DataTable.vue part 1 — props/refs/lets/exposed/state helpers
+  - [ ] 1.3c DataTable.vue part 2 — event handlers (~45 params, emit-source
+        + body-usage evidence; child emits are array-form → $event unconstrained)
+  - [ ] 1.3d datatable cell/row subcomponents (+ ColumnFilter)
+  - [ ] 1.3e treetable family
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
@@ -1585,3 +1599,66 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   parity: 1 new path vs pristine baseline (136 = 135 + 1 splitbutton
   menuitemicon slot scope), 0 ADDED/REMOVED/LOST.
 - Commit: `67d5fa5ee` `types(any-eradication): batch 1.2j — splitbutton`
+
+### Batch 1.3a — DataTable published surface (phase 1, datatable family) — COMPLETE
+
+- Targets: `datatable/DataTable.ts` (Track 2, 40 `any` tokens → 23: 16
+  narrowing lines removed 17 tokens; L1517 emit line carried 2) +
+  regenerated `DataTable.d.ts` (same −17).
+- Narrowings (evidence per site):
+  - `FilterMetaData.value` → `unknown` · `FilterEvent.filteredValue` →
+    `unknown[]` (row array; Listbox 1.2c FilterEvent precedent).
+  - `ColumnResizeEndEvent.delta` → `number` (offsetLeft arithmetic
+    L1609-1611).
+  - `RowReorderEvent.value` → `unknown[]` (`[...processedData.value]`).
+  - `CellEditCompleteEvent.value`/`newValue` → `unknown` (field values,
+    forwarded verbatim from `onCellEditComplete`).
+  - `StateEvent.expandedRows`/`expandedRowGroups` → `T[] |
+    DataTableExpandedRows` · `expandedRowKeys` → `unknown[]`.
+  - `StateEvent.selectionKeys` + `State.d_selectionKeys` +
+    `State.d_editingRowKeys` → `Record<string, number> | null` —
+    runtime evidence: `updateSelectionKeys`/`updateEditingRowKeys` build
+    `{String(resolveFieldData(...)): 1}` MAPS (L1418-1441), reads are
+    `map[key] !== undefined` (L1385-1386); published `any[]` was
+    inaccurate. `d_expandedRowKeys` → `unknown[]` (dead declaration,
+    never assigned in .vue — type kept consistent with expandedRowKeys).
+  - `Props.exportFunction` return → `unknown` (return flows through
+    template-literal string coercion in generateCSV).
+  - `'update:contextMenuSelection'` → `(value: T[] | T | undefined)`
+    (prop is `NoInfer<T> | NoInfer<T>[]`; emit site L1071 forwards
+    `event.data` — the old `any[] | any | undefined` collapsed to any).
+  - `EmitsOptions.exportCSV` data → `unknown[]` (generateCSV reassigns
+    `data = processedData.value` / `props.selection` / frozenValue merge —
+    row arrays).
+- KEEPs (23, all flagged): PT instance/attrs/parent ×3 · `[key: string]:
+  any` · `dt?: DesignToken<any>` · sortField getter `((item: any) =>
+  string)` ×3 (SortMeta.field · SortEvent.sortField · State.d_sortField —
+  getter-row extended to 14 files/18 sites) · `paginatorTemplate?: any |
+  string` (runtime `[Object, String]`; narrowing the sender without the
+  unconverted Paginator receiver would split the doc surface → NEW flag
+  row, revisit at phase 1.5).
+- Generic-default decision (14 × `<T = any>` — ExportFunctionOptions ·
+  RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/
+  RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots ·
+  EmitsOptions): KEEP + NEW flag row. Three sub-classes: (1) `keyof T`
+  fields (Props dataKey/sortField/globalFilterFields · StateEvent
+  .sortField) — `keyof any` = string|number|symbol is permissive while
+  `keyof unknown` = never, so `<T = unknown>` is strictly WORSE; (2)
+  ExportFunctionOptions.data — consumer-supplied getter boundary
+  (contravariance, resolveFieldData class); (3) event/surface generics —
+  unparameterized consumer annotations read `.data` domain fields. Zero
+  in-repo usage beyond apidoc; no runtime evidence for a tighter default;
+  PT-family `<T = any>` precedent (Select 1.2a ×3, Listbox 1.2c).
+  DataTable has NO PT-family generics, so the row is datatable-specific,
+  not a copy of the Select row.
+- Flag-row changes: parent row extended to DataTable · getter row 13→14
+  files / 15→18 sites (DataTable sortField getters ×3) · NEW rows:
+  DataTable `<T = any>` ×14 generic-default keep · Paginator/DataTable
+  `template`/`paginatorTemplate` keep-until-1.5.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** · lint 0E/866W · generate:dts diff = exactly the 16 narrowings
+  · apidoc parity: 152 = 136 + 16 datatable paths, 0
+  ADDED/REMOVED/LOST · ratchet 3366 → **3332 (−34 = 17 source + 17
+  regenerated .d.ts tokens)** · dts:drift green · preview 200.
+- Commit: (filled in below)
+

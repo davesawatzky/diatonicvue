@@ -86,7 +86,7 @@ export interface DataTableFilterMetaData {
   /**
    * Filter value
    */
-  value: any
+  value: unknown
   /**
    * Filter match mode
    */
@@ -275,7 +275,7 @@ export interface DataTableFilterEvent extends DataTableSortEvent {
   /**
    * Filtered collection (non-lazy only)
    */
-  filteredValue: any
+  filteredValue: unknown[]
 }
 /**
  * Custom row click event.
@@ -388,7 +388,7 @@ export interface DataTableColumnResizeEndEvent {
   /**
    * Change in column width
    */
-  delta: any
+  delta: number
 }
 /**
  * Custom row column reorder event.
@@ -428,7 +428,7 @@ export interface DataTableRowReorderEvent {
   /**
    * Reordered value
    */
-  value: any[]
+  value: unknown[]
 }
 /**
  * Custom row expand event.
@@ -500,11 +500,11 @@ export interface DataTableCellEditCompleteEvent<T = any> {
   /**
    * Field value of row data to edit.
    */
-  value: any
+  value: unknown
   /**
    * Field value of new row data after editing.
    */
-  newValue: any
+  newValue: unknown
   /**
    * Field name of the row data.
    */
@@ -598,15 +598,15 @@ export interface DataTableStateEvent<T = any> {
   /**
    * Instances of rows in expanded state
    */
-  expandedRows: any[] | DataTableExpandedRows
+  expandedRows: T[] | DataTableExpandedRows
   /**
    * Keys of rows in expanded state
    */
-  expandedRowKeys: any[]
+  expandedRowKeys: unknown[]
   /**
    * Instances of rows in expanded state
    */
-  expandedRowGroups?: any[] | DataTableExpandedRows
+  expandedRowGroups?: T[] | DataTableExpandedRows
   /**
    * Selected rows
    */
@@ -614,7 +614,7 @@ export interface DataTableStateEvent<T = any> {
   /**
    * Keys of selected rows
    */
-  selectionKeys: any[] | null
+  selectionKeys: Record<string, number> | null
 }
 /**
  * Custom passthrough(pt) options.
@@ -790,11 +790,11 @@ export interface DataTableState {
   /**
    * Current keys of selected rows.
    */
-  d_selectionKeys: any[]
+  d_selectionKeys: Record<string, number> | null
   /**
    * Current keys of rows in expanded state.
    */
-  d_expandedRowKeys: any[]
+  d_expandedRowKeys: unknown[]
   /**
    * Current order of the columns.
    */
@@ -802,7 +802,7 @@ export interface DataTableState {
   /**
    * Current keys of editing rows.
    */
-  d_editingRowKeys: any
+  d_editingRowKeys: Record<string, number> | null
   /**
    * Current editing meta data.
    */
@@ -1032,7 +1032,7 @@ export interface DataTableProps<T = any> {
   /**
    * Custom function to export data.
    */
-  exportFunction?: ((options: DataTableExportFunctionOptions) => any) | null
+  exportFunction?: ((options: DataTableExportFunctionOptions) => unknown) | null
   /**
    * When enabled, columns can be resized using drag and drop.
    * @defaultValue false
@@ -1477,7 +1477,7 @@ export interface DataTableEmitsOptions<T = any> {
    * Emitted when the contextMenuSelection changes.
    * @param {*} value - New value.
    */
-  'update:contextMenuSelection': (value: any[] | any | undefined) => void
+  'update:contextMenuSelection': (value: T[] | T | undefined) => void
   /**
    * Emitted when the expandedRows changes.
    * @param {DataTableExpandedRows} value - New value.
@@ -1646,7 +1646,7 @@ export interface DataTableMethods {
    * @param {DataTableExportCSVOptions} [options] - Export options.
    * @param {object[]} [data] - Custom exportable data. This param can be used on lazy dataTable.
    */
-  exportCSV: (options?: DataTableExportCSVOptions, data?: any[]) => void
+  exportCSV: (options?: DataTableExportCSVOptions, data?: unknown[]) => void
 }
 
 /**
