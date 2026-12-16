@@ -251,6 +251,12 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; ratchet −8; 1.5d Galleria value precedent; `String`
         shorthand class props typed; apidoc parity CHANGED 4 · LOST 0;
         item-slot `data` keep row extended to Carousel)
+  - [x] 1.5h Carousel.vue internals (18 → 0)
+        (2026-12-16; ratchet −18; CarouselNavEvent `Event | Record<string,
+        never>` union for the `{}` page-watcher placeholder; TouchEvent/
+        KeyboardEvent/MouseEvent handlers; startPos + `!` GalleriaThumbnails
+        precedent; responsiveOptions CarouselResponsiveOptions[] casts;
+        v-for index `Number()` coercion at the ariaSlideNumber call)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2835,3 +2841,64 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `6c46a1650` `types(any-eradication): batch 1.5g — Carousel
   public surface (value → unknown[], class props → string)` (+3 files,
   +9/−9).
+
+### Batch 1.5h — Carousel.vue SFC internals (event handlers, step, responsive, aria)
+- Scope: Carousel.vue 18→0 (ratchet 2409 → **2391, −18**; SFC-only batch —
+  no public .ts touched → generate:dts + apidoc parity skipped; the SFC
+  declares runtime props inline and never references CarouselProps, so 1.5g
+  has zero ripple here). All 18 tokens evidence-driven; the nav-event union,
+  step page flow, and responsive cast probe-verified before editing
+  (/tmp/opencode/navevent-probe.ts).
+- Nav events: `navBackward`/`navForward` `e: any` → `CarouselNavEvent`
+  (named alias `Event | Record<string, never>` — VirtualScroller VIndex /
+  AutoComplete AutoCompleteOption alias precedent). The props.page watcher
+  calls `navForward({}, newValue)`/`navBackward({}, newValue)` (L152/L155) —
+  probe: plain `Event` REJECTS `{}` (its @ts-expect-error was satisfied),
+  the union accepts `{}` + the template MouseEvent/TouchEvent; only
+  `.cancelable` + `.preventDefault()` are read and the `e.cancelable` guard
+  keeps the placeholder from reaching preventDefault. onIndicatorClick →
+  `MouseEvent` (@click $event; GalleriaItem navBackward precedent);
+  onTouchStart/onTouchMove/onTouchEnd + changePageOnTouch → `TouchEvent`
+  (@touch*; changedTouches/cancelable/preventDefault); onIndicatorKeydown →
+  `KeyboardEvent` (@keydown; .code + preventDefault).
+- step: `page: any` → `number | undefined` (callers `step(1, index)`/
+  `step(-1, index)` with `index?: number`, `step(-1, 0)`,
+  `step(-1, d_page.value + 1)`; probe-verified reassignment-to-number flow;
+  ends at `emit('update:page', page)` + `d_page.value = page`).
+- Responsive: the three `props.responsiveOptions as any[]` casts
+  (calculatePosition twice, createStyle once) → `as CarouselResponsiveOptions[]`
+  via a new sibling type-import `import type { CarouselResponsiveOptions }
+  from './Carousel'` on L2 (GalleriaThumbnails L2 / Badge L2 convention);
+  `matchedResponsiveOptionsData: any` → `Pick<CarouselResponsiveOptions,
+  'numVisible' | 'numScroll''` (initialized `{numVisible, numScroll}`,
+  reassigned to a full `res`; only those two fields read). `sort<T>` +
+  `localeComparator(): (val1: string, val2: string) => number` infer
+  `T = string` on the `.breakpoint` values — tighter than the old `any`.
+- Refs/state: `startPos: any` → `{ x: number, y: number } | undefined` +
+  `!` at the four guarded reads (GalleriaThumbnails L92/L452/L455
+  precedent); `d_oldValue = ref<any>(null)` → `ref<unknown[] | null>(null)`
+  (mirrors the 1.5g-typed `props.value`; written from props.value L176/701,
+  read `d_oldValue.value!.length` L668).
+- d_circular: `(props as any).allowAutoplay` → `(props as { allowAutoplay?:
+  boolean }).allowAutoplay` — `allowAutoplay` is NOT a declared SFC prop
+  (the inline props + baseComponentProps `{pt, ptOptions, unstyled, dt}` lack
+  it; Carousel.ts L190's `allowAutoplay: boolean` sits in a state interface,
+  not props; the L104 local `allowAutoplay` ref is a different binding), so
+  the read is always `undefined` at runtime; the structural cast keeps the
+  exact read, drops the `any`.
+- Aria: `ariaSlideNumber`/`ariaPageLabel` `value: any` → `number` (call
+  sites pass `index` / `i + 1`). vue-tsc types the v-for index over the
+  `value: null` prop as `string | number` → one template coercion
+  `ariaSlideNumber(Number(index))` (L800), matching the file's own
+  `Number(index)` pattern at L799/802/803 (identity at runtime — v-for
+  over an array always yields numeric indices). The `.replace` receiver is
+  `any` (base.hostInstance is any in UseBaseComponentReturn) so no String()
+  coercion is needed.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2409 →
+  **2391 (−18)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `cffb21467` `types(any-eradication): batch 1.5h — Carousel.vue
+  SFC internals (nav/touch/keydown events, step page, responsive options,
+  aria params)` (+2 files, +31/−24).
