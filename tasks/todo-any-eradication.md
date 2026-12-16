@@ -768,4 +768,95 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Gates: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P of
   439 (baseline + the regression test) · lint 0E/866W · ratchet 4195
   unchanged.
-- Commits: (pending)
+- Commits: `7268df29c` `fix(primevue): expose Menu/ContextMenu/Popover
+  public methods on the component ref` · `84bf01947`
+  `docs(showcase): convert component refs to typed template refs`
+
+### Batch 1.2b — MultiSelect (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `multiselect/MultiSelect.vue` (Track 1, 118 `any` tokens → 0),
+  `multiselect/MultiSelect.ts` (Track 2, 45 `\bany\b` tokens / 43 lines →
+  20 tokens / 18 lines = 15 KEEP+flag code + 3 prose). Same polymorphic
+  model shape as Select — calibration mapped 1:1 from the 1.2a final typed
+  state, no new probe cycle (all boundaries proven there: `unknown[]`
+  options inference, `resolveFieldData` any boundary, InputText listener
+  typing, d.ts-is-the-showcase-contract resolution).
+- Track-1 judgment calls:
+  - Local `type MultiSelectOption = Record<string, unknown>` above
+    `defineOptions` (Select L38 mirror; finding 11) + `ComponentPublicInstance`
+    added to the vue type import for the ref callbacks.
+  - Handler map mirrors Select: FocusEvent onFocus/onBlur · KeyboardEvent
+    onKeyDown + every key handler + onFilterKeyDown/onOverlayKeyDown ·
+    MouseEvent onContainerClick/onOverlayClick · Event onClearClick/
+    onOptionSelect/onOptionMouseMove/onOptionSelectRange/onToggleAll/
+    removeOption/searchOptions/changeFocusedOptionIndex · InputEvent
+    onFilterChange · `Event | null` updateModel (array-form `defineEmits`
+    leaves payloads unchecked, so the explicit union is the contract).
+  - onContainerClick: `const target = event.target as HTMLElement` + NB
+    comment (Select precedent — runtime contract is an element click).
+  - onHomeKey/onEndKey: `event.currentTarget as HTMLInputElement` +
+    `(event.target as HTMLInputElement).selectionStart` (Select L869/872
+    mirror; `selectionStart` lives on HTMLInputElement, not EventTarget).
+  - onFirstHiddenFocus/onLastHiddenFocus: FocusEvent (`relatedTarget` —
+    finding 14) + `overlay!` + `focus(focusableEl as HTMLElement)`.
+  - isOutsideClicked: `const target = event.target as HTMLElement`
+    (TreeSelect L626-629 precedent — TreeSelect is fully typed, 0 tokens).
+  - hasFocusableElements: `getFocusableElements(overlay!, ...)` (Select
+    L1133 mirror). onTabKey: `focus((shift ? last : first)!)` (Select
+    L950 mirror). `focus(focusInput.value!)` ×3 (Select L514/526/1095).
+  - Overlay transition hooks `el: Element` → `el as HTMLElement`
+    (finding 4). alignOverlay: `overlay!` + `container.value!` (Select
+    precedent). onFilterChange: `virtualScroller!.scrollToIndex(0)`.
+    scrollInView: `findSingle(list!, ...)` (Select precedent).
+  - getOptionIndex: `const itemIndex = index as number` coercion (Select
+    mirror — the MultiSelect body lacked it).
+  - `label` computed: `let label: string | undefined` — CFA-clean under
+    strict (typecheck-verified; the `+= ', '` branches only run after an
+    assignment).
+  - visibleOptions → `computed<MultiSelectOption[]>` + `props.options`
+    casts at both entry points (visibleOptions + getLabelByValue);
+    flatOptions → `reduce<MultiSelectOption[]>` + `[] as
+    MultiSelectOption[]` seed; `matchedOption as MultiSelectOption` after
+    the find (no-undefined guard is the existing runtime contract).
+  - Lambdas: `(option: any) => pred(option)` → parens-dropped single-param
+    (arrow-parens; 15 replacements across every/filter/map) + template
+    chip lambdas `(event: any) => removeOption(event, item)` →
+    `(event: Event)` ×2 (Chip emits are array-form — `$event` loose).
+  - d_value filter callbacks `(val: unknown)` (polymorphic model).
+- Track-2 outcome (MultiSelect.ts): 16 surface narrowings —
+  ChangeEvent.value→unknown · props modelValue/defaultValue→unknown +
+  options→unknown[] + panelStyle/overlayStyle→`object | undefined | null`
+  + panelClass/overlayClass→`string | object | undefined | null` · chip
+  slot value→unknown + removeCallback item→unknown · header/footer value→
+  unknown + options→unknown[] · content items→unknown[] · loader options→
+  unknown[] · removetokenicon/chipicon item→unknown + removeCallback item→
+  unknown · emits update:modelValue/value-change→unknown. Plus 3 JSDoc
+  `{any}`→`{unknown}` type refs inside the narrowed scopes.
+- KEEP+flag (this batch, all architectural / 1.2a precedent): instance/
+  attrs/parent (L31/47/51) · PassThroughAttributes `[key: string]: any`
+  (L262) · 5 option-field callbacks optionLabel/optionValue/optionDisabled/
+  optionGroupLabel/optionGroupChildren (L338-354 — resolveFieldData
+  boundary, identical to Select) · value slot scope (L616 — Select sibling
+  precedent, demos read fields) · option/optiongroup slot scopes (L674/692)
+  · formControl `Record<string, any>` (L582) · dt `DesignToken<any>`
+  (L586) · content slot contentRef `(el: any) => void` (L723 — builder
+  union-rendering defect, same flag as Select; builder repair = separate
+  task).
+- apidoc: 17 multiselect paths changed vs pristine baseline — all intended
+  narrowings (ChangeEvent 1 · emits 2 · props 7 · slot scopes 7:
+  chip/chipicon/content/footer/header/loader/removetokenicon), 0
+  ADDED/REMOVED/LOST. Total 61 = 44 carryovers (12 select + 32 prior-batch)
+  + 17 multiselect. NOTE: apidoc is built from the GENERATED d.ts, so
+  `generate:dts` must run before the parity diff for Track-2 changes to
+  appear (this batch initially showed 0 multiselect paths pre-regen).
+- Incident (working-tree SFC corruption): `menu/Menu.vue` +
+  `doc/menu/PopupDoc.vue` found dirty with multi-line `<script>` tags +
+  squashed braces — eslint --fix SFC-corruption residue (known hazard) from
+  a pre-session run. Both files' templateRef work was already committed
+  (`7268df29c`/`84bf01947`), so restored to HEAD; lint back to 0E/866W.
+  No source impact; never `eslint --fix` SFCs.
+- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+  of 439 (exact baseline; MultiSelect spec 19/19) · lint 0E/866W · ratchet
+  primevue 4195 → 4052 (−143 tokens = 163 → 20 in the two files) · apidoc
+  parity 0 lost · generate:dts diff = exactly the 16 narrowings.
+- Commit: (pending backfill)

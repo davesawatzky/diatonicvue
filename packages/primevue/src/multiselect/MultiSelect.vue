@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, findSingle, focus, getFirstFocusableElement, getFocusableElements, getLastFocusableElement, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, resolveFieldData } from '@primeuix/utils/object'
@@ -26,6 +26,17 @@ import Portal from 'primevue/portal'
 import vRipple from 'primevue/ripple'
 import VirtualScroller from 'primevue/virtualscroller'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+
+/**
+ * The runtime shape of a single options entry. Object options carry their
+ * domain fields as `unknown` — they are read back through the optionLabel/
+ * optionValue/optionDisabled/optionGroupLabel field accessors, which cross
+ * the untyped resolveFieldData boundary. Scalar options (the degenerate
+ * `options` case, e.g. `['a', 'b']`) ride the same surface through the
+ * props.options `unknown[]` inference, and flatOptions pushes group
+ * wrappers shaped `{ optionGroup, group, index }` — also unknown-valued.
+ */
+type MultiSelectOption = Record<string, unknown>
 
 defineOptions({
   name: 'MultiSelect',
@@ -224,18 +235,18 @@ const emit = defineEmits([
 const clicked = ref(false)
 const focused = ref(false)
 const focusedOptionIndex = ref(-1)
-const filterValue = ref<any>(null)
+const filterValue = ref<string | null>(null)
 const overlayVisible = ref(false)
 
 // The original's instance-level (non-reactive) custom options — per-instance closure state.
-let outsideClickListener: any = null
-let scrollHandler: any = null
-let resizeListener: any = null
-let overlay: any = null
-let list: any = null
-let virtualScroller: any = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let resizeListener: (() => void) | null = null
+let overlay: HTMLElement | null = null
+let list: HTMLElement | null = null
+let virtualScroller: { scrollToIndex: (index: number) => void } | null = null
 let startRangeIndex = -1
-let searchTimeout: any = null
+let searchTimeout: ReturnType<typeof setTimeout> | null = null
 let searchValue = ''
 const selectOnFocus = false
 
@@ -244,10 +255,10 @@ const selectOnFocus = false
 // $refs.container — also stands in for `this.$el`, the same root element) and
 // the overlay's hidden focusable sentinels.
 const container = ref<HTMLElement | null>(null)
-const focusInput = ref<any>(null)
-const filterInput = ref<any>(null)
-const firstHiddenFocusableElementOnOverlay = ref<any>(null)
-const lastHiddenFocusableElementOnOverlay = ref<any>(null)
+const focusInput = ref<HTMLElement | null>(null)
+const filterInput = ref<{ $el: HTMLElement } | null>(null)
+const firstHiddenFocusableElementOnOverlay = ref<HTMLElement | null>(null)
+const lastHiddenFocusableElementOnOverlay = ref<HTMLElement | null>(null)
 
 // The original's own `$pcFluid` injection (default null — BaseInput injects the
 // same key with default undefined; both resolve independently).
@@ -256,7 +267,7 @@ const $pcFluid = inject('$pcFluid', null)
 // Style callbacks read $invalid/$variant/$filled/$fluid/focused/overlayVisible/
 // focusedOptionIndex/label/isSelected/isOptionDisabled/getOptionIndex through
 // the facade; the exposed object is filled AFTER the computeds (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: MultiSelectStyle,
@@ -272,21 +283,21 @@ const { d_value, $filled, writeValue, $id } = base
 const searchFields = computed(() => props.filterFields || [props.optionLabel])
 const equalityKey = computed(() => props.optionValue ? null : props.dataKey)
 const virtualScrollerDisabled = computed(() => !props.virtualScrollerOptions)
-const visibleOptions = computed(() => {
+const visibleOptions = computed<MultiSelectOption[]>(() => {
   const options = props.optionGroupLabel
-    ? flatOptions(props.options)
-    : props.options || []
+    ? flatOptions(props.options as MultiSelectOption[] | undefined)
+    : (props.options as MultiSelectOption[]) || []
 
   if (filterValue.value) {
     const filteredOptions = FilterService.filter(options, searchFields.value, filterValue.value, props.filterMatchMode, props.filterLocale)
 
     if (props.optionGroupLabel) {
-      const optionGroups = props.options || []
-      const filtered: any[] = []
+      const optionGroups = (props.options || []) as MultiSelectOption[]
+      const filtered: MultiSelectOption[] = []
 
-      optionGroups.forEach((group: any) => {
+      optionGroups.forEach((group) => {
         const groupChildren = getOptionGroupChildren(group)
-        const filteredItems = groupChildren.filter((item: any) => filteredOptions.includes(item))
+        const filteredItems = groupChildren.filter((item: MultiSelectOption) => filteredOptions.includes(item))
 
         if (filteredItems.length > 0) {
           filtered.push({
@@ -309,7 +320,7 @@ const visibleOptions = computed(() => {
 const maxSelectionLimitReached = computed(() => props.selectionLimit && d_value.value && d_value.value.length === props.selectionLimit)
 const label = computed(() => {
   // TODO: Refactor
-  let label: any
+  let label: string | undefined
 
   if (d_value.value && d_value.value.length) {
     if (props.loading && (!props.options || props.options.length === 0)) {
@@ -340,7 +351,7 @@ const chipSelectedItems = computed(() => isNotEmpty(props.maxSelectedLabels) && 
 const allSelected = computed(() => {
   return props.selectAll !== null
     ? props.selectAll
-    : isNotEmpty(visibleOptions.value) && visibleOptions.value.every((option: any) => isOptionGroup(option) || isOptionDisabled(option) || isSelected(option))
+    : isNotEmpty(visibleOptions.value) && visibleOptions.value.every(option => isOptionGroup(option) || isOptionDisabled(option) || isSelected(option))
 })
 // @deprecated use $filled instead.
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- deprecated computed on the Options API original instance (kept for API parity)
@@ -365,7 +376,7 @@ const focusedOptionId = computed(() => {
     ? `${$id.value}_${focusedOptionIndex.value}`
     : null
 })
-const ariaSetSize = computed(() => visibleOptions.value.filter((option: any) => !isOptionGroup(option)).length)
+const ariaSetSize = computed(() => visibleOptions.value.filter(option => !isOptionGroup(option)).length)
 const toggleAllAriaLabel = computed(() => {
   return base.hostInstance.$primevue.config.locale.aria
     ? base.hostInstance.$primevue.config.locale.aria[allSelected.value ? 'selectAll' : 'unselectAll']
@@ -451,25 +462,27 @@ onBeforeUnmount(() => {
   }
 })
 
-function getOptionIndex(index: any, fn: any) {
+function getOptionIndex(index: string | number, fn: (index: number) => { index: number }) {
+  const itemIndex = index as number
+
   return virtualScrollerDisabled.value
-    ? index
-    : fn && fn(index).index
+    ? itemIndex
+    : fn && fn(itemIndex).index
 }
 
-function getOptionLabel(option: any) {
+function getOptionLabel(option: MultiSelectOption) {
   return props.optionLabel
     ? resolveFieldData(option, props.optionLabel)
     : option
 }
 
-function getOptionValue(option: any) {
+function getOptionValue(option: MultiSelectOption) {
   return props.optionValue
     ? resolveFieldData(option, props.optionValue)
     : option
 }
 
-function getOptionRenderKey(option: any, index: any) {
+function getOptionRenderKey(option: MultiSelectOption, index: number) {
   return props.dataKey
     ? resolveFieldData(option, props.dataKey)
     : `${getOptionLabel(option)}_${index}`
@@ -483,7 +496,7 @@ function getHeaderCheckboxPTOptions(key: string) {
   })
 }
 
-function getCheckboxPTOptions(option: any, itemOptions: any, index: any, key: string) {
+function getCheckboxPTOptions(option: MultiSelectOption, itemOptions: (index: number) => { index: number }, index: string | number, key: string) {
   return base.ptm(key, {
     context: {
       selected: isSelected(option),
@@ -493,7 +506,7 @@ function getCheckboxPTOptions(option: any, itemOptions: any, index: any, key: st
   })
 }
 
-function isOptionDisabled(option: any) {
+function isOptionDisabled(option: MultiSelectOption) {
   if (maxSelectionLimitReached.value && !isSelected(option)) {
     return true
   }
@@ -503,21 +516,21 @@ function isOptionDisabled(option: any) {
     : false
 }
 
-function isOptionGroup(option: any) {
+function isOptionGroup(option: MultiSelectOption) {
   return !!(props.optionGroupLabel && option.optionGroup && option.group)
 }
 
-function getOptionGroupLabel(optionGroup: any) {
+function getOptionGroupLabel(optionGroup: MultiSelectOption) {
   return resolveFieldData(optionGroup, props.optionGroupLabel)
 }
 
-function getOptionGroupChildren(optionGroup: any) {
+function getOptionGroupChildren(optionGroup: MultiSelectOption) {
   return resolveFieldData(optionGroup, props.optionGroupChildren)
 }
 
-function getAriaPosInset(index: any) {
+function getAriaPosInset(index: number) {
   return (props.optionGroupLabel
-    ? index - visibleOptions.value.slice(0, index).filter((option: any) => isOptionGroup(option)).length
+    ? index - visibleOptions.value.slice(0, index).filter(option => isOptionGroup(option)).length
     : index) + 1
 }
 
@@ -530,7 +543,7 @@ function show(isFocus?: boolean) {
       ? findFirstFocusedOptionIndex()
       : findSelectedOptionIndex()
 
-  isFocus && focus(focusInput.value)
+  isFocus && focus(focusInput.value!)
 }
 
 function hide(isFocus?: boolean) {
@@ -542,7 +555,7 @@ function hide(isFocus?: boolean) {
     searchValue = ''
 
     props.resetFilterOnHide && (filterValue.value = null)
-    isFocus && focus(focusInput.value)
+    isFocus && focus(focusInput.value!)
   }
 
   setTimeout(() => {
@@ -550,7 +563,7 @@ function hide(isFocus?: boolean) {
   }, 0) // For ScreenReaders
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   if (props.disabled) {
     // For ScreenReaders
     return
@@ -570,7 +583,7 @@ function onFocus(event: any) {
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   clicked.value = false
   focused.value = false
   focusedOptionIndex.value = -1
@@ -579,7 +592,7 @@ function onBlur(event: any) {
   base.formField.value.onBlur?.()
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (props.disabled) {
     event.preventDefault()
 
@@ -634,7 +647,7 @@ function onKeyDown(event: any) {
 
     default:
       if (event.code === 'KeyA' && metaKey) {
-        const value = visibleOptions.value.filter((option: any) => isValidOption(option)).map((option: any) => getOptionValue(option))
+        const value = visibleOptions.value.filter(option => isValidOption(option)).map(option => getOptionValue(option))
 
         updateModel(event, value)
 
@@ -654,15 +667,20 @@ function onKeyDown(event: any) {
   clicked.value = false
 }
 
-function onContainerClick(event: any) {
+function onContainerClick(event: MouseEvent) {
   if (props.disabled || props.loading) {
     return
   }
 
-  if (event.target.tagName === 'INPUT' || event.target.getAttribute('data-pc-section') === 'clearicon' || event.target.closest('[data-pc-section="clearicon"]')) {
+  // NB: event.target is EventTarget per the DOM types, but the runtime
+  // contract here is an element click (Select's onContainerClick casts the
+  // same way), so the DOM-method reads below go through the HTMLElement cast.
+  const target = event.target as HTMLElement
+
+  if (target.tagName === 'INPUT' || target.getAttribute('data-pc-section') === 'clearicon' || target.closest('[data-pc-section="clearicon"]')) {
     return
   }
-  else if (!overlay || !overlay.contains(event.target)) {
+  else if (!overlay || !overlay.contains(target)) {
     overlayVisible.value
       ? hide(true)
       : show(true)
@@ -671,28 +689,28 @@ function onContainerClick(event: any) {
   clicked.value = true
 }
 
-function onClearClick(event: any) {
+function onClearClick(event: Event) {
   updateModel(event, [])
   props.resetFilterOnClear && (filterValue.value = null)
 }
 
-function onFirstHiddenFocus(event: any) {
+function onFirstHiddenFocus(event: FocusEvent) {
   const focusableEl = event.relatedTarget === focusInput.value
-    ? getFirstFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    ? getFirstFocusableElement(overlay!, ':not([data-p-hidden-focusable="true"])')
     : focusInput.value
 
-  focus(focusableEl)
+  focus(focusableEl as HTMLElement)
 }
 
-function onLastHiddenFocus(event: any) {
+function onLastHiddenFocus(event: FocusEvent) {
   const focusableEl = event.relatedTarget === focusInput.value
-    ? getLastFocusableElement(overlay, ':not([data-p-hidden-focusable="true"])')
+    ? getLastFocusableElement(overlay!, ':not([data-p-hidden-focusable="true"])')
     : focusInput.value
 
-  focus(focusableEl)
+  focus(focusableEl as HTMLElement)
 }
 
-function onOptionSelect(event: any, option: any, index = -1, isFocus = false) {
+function onOptionSelect(event: Event, option: MultiSelectOption, index = -1, isFocus = false) {
   if (props.disabled || isOptionDisabled(option)) {
     return
   }
@@ -701,7 +719,7 @@ function onOptionSelect(event: any, option: any, index = -1, isFocus = false) {
   let value = null
 
   if (selected) {
-    value = d_value.value.filter((val: any) => !equals(val, getOptionValue(option), equalityKey.value))
+    value = d_value.value.filter((val: unknown) => !equals(val, getOptionValue(option), equalityKey.value))
   }
   else {
     value = [
@@ -712,16 +730,16 @@ function onOptionSelect(event: any, option: any, index = -1, isFocus = false) {
 
   updateModel(event, value)
   index !== -1 && (focusedOptionIndex.value = index)
-  isFocus && focus(focusInput.value)
+  isFocus && focus(focusInput.value!)
 }
 
-function onOptionMouseMove(event: any, index: any) {
+function onOptionMouseMove(event: Event, index: number) {
   if (props.focusOnHover) {
     changeFocusedOptionIndex(event, index)
   }
 }
 
-function onOptionSelectRange(event: any, start = -1, end = -1) {
+function onOptionSelectRange(event: Event, start = -1, end = -1) {
   start === -1 && (start = findNearestSelectedOptionIndex(end, true))
   end === -1 && (end = findNearestSelectedOptionIndex(start))
 
@@ -730,24 +748,24 @@ function onOptionSelectRange(event: any, start = -1, end = -1) {
     const rangeEnd = Math.max(start, end)
     const value = visibleOptions.value
       .slice(rangeStart, rangeEnd + 1)
-      .filter((option: any) => isValidOption(option))
-      .map((option: any) => getOptionValue(option))
+      .filter(option => isValidOption(option))
+      .map(option => getOptionValue(option))
 
     updateModel(event, value)
   }
 }
 
-function onFilterChange(event: any) {
-  const value = event.target.value
+function onFilterChange(event: InputEvent) {
+  const value = (event.target as HTMLInputElement).value
 
   filterValue.value = value
   focusedOptionIndex.value = -1
   emit('filter', { originalEvent: event, value })
 
-  !virtualScrollerDisabled.value && virtualScroller.scrollToIndex(0)
+  !virtualScrollerDisabled.value && virtualScroller!.scrollToIndex(0)
 }
 
-function onFilterKeyDown(event: any) {
+function onFilterKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDownKey(event)
@@ -798,14 +816,14 @@ function onFilterUpdated() {
   }
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target: container.value,
   })
 }
 
-function onOverlayKeyDown(event: any) {
+function onOverlayKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Escape':
       onEscapeKey(event)
@@ -816,7 +834,7 @@ function onOverlayKeyDown(event: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   if (!overlayVisible.value) {
     show()
   }
@@ -837,7 +855,7 @@ function onArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any, pressedInInputText = false) {
+function onArrowUpKey(event: KeyboardEvent, pressedInInputText = false) {
   if (event.altKey && !pressedInInputText) {
     if (focusedOptionIndex.value !== -1) {
       onOptionSelect(event, visibleOptions.value[focusedOptionIndex.value])
@@ -864,16 +882,16 @@ function onArrowUpKey(event: any, pressedInInputText = false) {
   }
 }
 
-function onArrowLeftKey(event: any, pressedInInputText = false) {
+function onArrowLeftKey(event: KeyboardEvent, pressedInInputText = false) {
   pressedInInputText && (focusedOptionIndex.value = -1)
 }
 
-function onHomeKey(event: any, pressedInInputText = false) {
+function onHomeKey(event: KeyboardEvent, pressedInInputText = false) {
   if (pressedInInputText) {
-    const target = event.currentTarget
+    const target = event.currentTarget as HTMLInputElement
 
     if (event.shiftKey) {
-      target.setSelectionRange(0, event.target.selectionStart)
+      target.setSelectionRange(0, (event.target as HTMLInputElement).selectionStart)
     }
     else {
       target.setSelectionRange(0, 0)
@@ -896,12 +914,12 @@ function onHomeKey(event: any, pressedInInputText = false) {
   event.preventDefault()
 }
 
-function onEndKey(event: any, pressedInInputText = false) {
+function onEndKey(event: KeyboardEvent, pressedInInputText = false) {
   if (pressedInInputText) {
-    const target = event.currentTarget
+    const target = event.currentTarget as HTMLInputElement
 
     if (event.shiftKey) {
-      target.setSelectionRange(event.target.selectionStart, target.value.length)
+      target.setSelectionRange((event.target as HTMLInputElement).selectionStart, target.value.length)
     }
     else {
       const len = target.value.length
@@ -926,17 +944,17 @@ function onEndKey(event: any, pressedInInputText = false) {
   event.preventDefault()
 }
 
-function onPageUpKey(event: any) {
+function onPageUpKey(event: KeyboardEvent) {
   scrollInView(0)
   event.preventDefault()
 }
 
-function onPageDownKey(event: any) {
+function onPageDownKey(event: KeyboardEvent) {
   scrollInView(visibleOptions.value.length - 1)
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   if (!overlayVisible.value) {
     focusedOptionIndex.value = -1 // reset
     onArrowDownKey(event)
@@ -955,7 +973,7 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onEscapeKey(event: any) {
+function onEscapeKey(event: KeyboardEvent) {
   if (overlayVisible.value) {
     hide(true)
     event.stopPropagation()
@@ -964,10 +982,10 @@ function onEscapeKey(event: any) {
   event.preventDefault()
 }
 
-function onTabKey(event: any, pressedInInputText = false) {
+function onTabKey(event: KeyboardEvent, pressedInInputText = false) {
   if (!pressedInInputText) {
     if (overlayVisible.value && hasFocusableElements()) {
-      focus(event.shiftKey ? lastHiddenFocusableElementOnOverlay.value : firstHiddenFocusableElementOnOverlay.value)
+      focus((event.shiftKey ? lastHiddenFocusableElementOnOverlay.value : firstHiddenFocusableElementOnOverlay.value)!)
 
       event.preventDefault()
     }
@@ -985,18 +1003,20 @@ function onShiftKey() {
   startRangeIndex = focusedOptionIndex.value
 }
 
-function onOverlayEnter(el: any) {
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+function onOverlayEnter(el: Element) {
+  const element = el as HTMLElement
 
-  addStyle(el, { position: 'absolute', top: '0' })
+  ZIndex.set('overlay', element, base.hostInstance.$primevue.config.zIndex.overlay)
+
+  addStyle(element, { position: 'absolute', top: '0' })
   alignOverlay()
   scrollInView()
 
-  props.autoFilterFocus && focus(filterInput.value.$el)
+  props.autoFilterFocus && focus(filterInput.value!.$el)
   autoUpdateModel()
 
   // Issue: #7508
-  base.$attrSelector && el.setAttribute(base.$attrSelector, '')
+  base.$attrSelector && element.setAttribute(base.$attrSelector, '')
 }
 
 function onOverlayAfterEnter() {
@@ -1007,8 +1027,10 @@ function onOverlayAfterEnter() {
   emit('show')
 }
 
-function onOverlayLeave(el: any) {
-  el.style.pointerEvents = 'none'
+function onOverlayLeave(el: Element) {
+  const element = el as HTMLElement
+
+  element.style.pointerEvents = 'none'
   unbindOutsideClickListener()
   unbindScrollListener()
   unbindResizeListener()
@@ -1017,23 +1039,23 @@ function onOverlayLeave(el: any) {
   overlay = null
 }
 
-function onOverlayAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onOverlayAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
 function alignOverlay() {
   if (props.appendTo === 'self') {
-    relativePosition(overlay, container.value!)
+    relativePosition(overlay!, container.value!)
   }
   else {
-    overlay.style.minWidth = `${getOuterWidth(container.value)}px`
-    absolutePosition(overlay, container.value!)
+    overlay!.style.minWidth = `${getOuterWidth(container.value)}px`
+    absolutePosition(overlay!, container.value!)
   }
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
+    outsideClickListener = (event: Event) => {
       if (overlayVisible.value && isOutsideClicked(event)) {
         hide()
       }
@@ -1087,17 +1109,19 @@ function unbindResizeListener() {
   }
 }
 
-function isOutsideClicked(event: any) {
-  return !(container.value!.isSameNode(event.target) || container.value!.contains(event.target) || (overlay && overlay.contains(event.target)))
+function isOutsideClicked(event: Event) {
+  const target = event.target as HTMLElement
+
+  return !(container.value!.isSameNode(target) || container.value!.contains(target) || (overlay && overlay.contains(target)))
 }
 
-function getLabelByValue(value: any) {
+function getLabelByValue(value: unknown) {
   const options = props.optionGroupLabel
-    ? flatOptions(props.options)
-    : props.options || []
-  const matchedOption = options.find((option: any) => !isOptionGroup(option) && equals(getOptionValue(option), value, equalityKey.value))
+    ? flatOptions(props.options as MultiSelectOption[] | undefined)
+    : (props.options as MultiSelectOption[]) || []
+  const matchedOption = options.find(option => !isOptionGroup(option) && equals(getOptionValue(option), value, equalityKey.value))
 
-  return getOptionLabel(matchedOption)
+  return getOptionLabel(matchedOption as MultiSelectOption)
 }
 
 function getSelectedItemsLabel() {
@@ -1111,22 +1135,22 @@ function getSelectedItemsLabel() {
   return selectedItemsLabel
 }
 
-function onToggleAll(event: any) {
+function onToggleAll(event: Event) {
   if (props.selectAll !== null) {
     emit('selectall-change', { originalEvent: event, checked: !allSelected.value })
   }
   else {
     const value = allSelected.value
       ? []
-      : visibleOptions.value.filter((option: any) => isValidOption(option)).map((option: any) => getOptionValue(option))
+      : visibleOptions.value.filter(option => isValidOption(option)).map(option => getOptionValue(option))
 
     updateModel(event, value)
   }
 }
 
-function removeOption(event: any, optionValue: any) {
+function removeOption(event: Event, optionValue: unknown) {
   event.stopPropagation()
-  const value = d_value.value.filter((val: any) => !equals(val, optionValue, equalityKey.value))
+  const value = d_value.value.filter((val: unknown) => !equals(val, optionValue, equalityKey.value))
 
   updateModel(event, value)
 }
@@ -1137,42 +1161,42 @@ function clearFilter() {
 }
 
 function hasFocusableElements() {
-  return getFocusableElements(overlay, ':not([data-p-hidden-focusable="true"])').length > 0
+  return getFocusableElements(overlay!, ':not([data-p-hidden-focusable="true"])').length > 0
 }
 
-function isOptionMatched(option: any) {
+function isOptionMatched(option: MultiSelectOption) {
   return isValidOption(option) && typeof getOptionLabel(option) === 'string' && getOptionLabel(option)?.toLocaleLowerCase(props.filterLocale).startsWith(searchValue.toLocaleLowerCase(props.filterLocale))
 }
 
-function isValidOption(option: any) {
+function isValidOption(option: MultiSelectOption) {
   return isNotEmpty(option) && !(isOptionDisabled(option) || isOptionGroup(option))
 }
 
-function isValidSelectedOption(option: any) {
+function isValidSelectedOption(option: MultiSelectOption) {
   return isValidOption(option) && isSelected(option)
 }
 
-function isEquals(value1: any, value2: any) {
+function isEquals(value1: unknown, value2: unknown) {
   return equals(value1, value2, equalityKey.value)
 }
 
-function isSelected(option: any) {
+function isSelected(option: MultiSelectOption) {
   const optionValue = getOptionValue(option)
 
-  return (d_value.value || []).some((value: any) => isEquals(value, optionValue))
+  return (d_value.value || []).some((value: unknown) => isEquals(value, optionValue))
 }
 
 function findFirstOptionIndex() {
-  return visibleOptions.value.findIndex((option: any) => isValidOption(option))
+  return visibleOptions.value.findIndex(option => isValidOption(option))
 }
 
 function findLastOptionIndex() {
-  return findLastIndex(visibleOptions.value, (option: any) => isValidOption(option))
+  return findLastIndex(visibleOptions.value, option => isValidOption(option))
 }
 
-function findNextOptionIndex(index: any) {
+function findNextOptionIndex(index: number) {
   const matchedOptionIndex = index < visibleOptions.value.length - 1
-    ? visibleOptions.value.slice(index + 1).findIndex((option: any) => isValidOption(option))
+    ? visibleOptions.value.slice(index + 1).findIndex(option => isValidOption(option))
     : -1
 
   return matchedOptionIndex > -1
@@ -1180,9 +1204,9 @@ function findNextOptionIndex(index: any) {
     : index
 }
 
-function findPrevOptionIndex(index: any) {
+function findPrevOptionIndex(index: number) {
   const matchedOptionIndex = index > 0
-    ? findLastIndex(visibleOptions.value.slice(0, index), (option: any) => isValidOption(option))
+    ? findLastIndex(visibleOptions.value.slice(0, index), option => isValidOption(option))
     : -1
 
   return matchedOptionIndex > -1
@@ -1194,7 +1218,7 @@ function findSelectedOptionIndex() {
   if ($filled.value) {
     for (let index = d_value.value.length - 1; index >= 0; index--) {
       const value = d_value.value[index]
-      const matchedOptionIndex = visibleOptions.value.findIndex((option: any) => isValidSelectedOption(option) && isEquals(value, getOptionValue(option)))
+      const matchedOptionIndex = visibleOptions.value.findIndex(option => isValidSelectedOption(option) && isEquals(value, getOptionValue(option)))
 
       if (matchedOptionIndex > -1) {
         return matchedOptionIndex
@@ -1207,20 +1231,20 @@ function findSelectedOptionIndex() {
 
 function findFirstSelectedOptionIndex() {
   return $filled.value
-    ? visibleOptions.value.findIndex((option: any) => isValidSelectedOption(option))
+    ? visibleOptions.value.findIndex(option => isValidSelectedOption(option))
     : -1
 }
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- public method in the Options API original (kept for API parity)
 function findLastSelectedOptionIndex() {
   return $filled.value
-    ? findLastIndex(visibleOptions.value, (option: any) => isValidSelectedOption(option))
+    ? findLastIndex(visibleOptions.value, option => isValidSelectedOption(option))
     : -1
 }
 
-function findNextSelectedOptionIndex(index: any) {
+function findNextSelectedOptionIndex(index: number) {
   const matchedOptionIndex = $filled.value && index < visibleOptions.value.length - 1
-    ? visibleOptions.value.slice(index + 1).findIndex((option: any) => isValidSelectedOption(option))
+    ? visibleOptions.value.slice(index + 1).findIndex(option => isValidSelectedOption(option))
     : -1
 
   return matchedOptionIndex > -1
@@ -1228,9 +1252,9 @@ function findNextSelectedOptionIndex(index: any) {
     : -1
 }
 
-function findPrevSelectedOptionIndex(index: any) {
+function findPrevSelectedOptionIndex(index: number) {
   const matchedOptionIndex = $filled.value && index > 0
-    ? findLastIndex(visibleOptions.value.slice(0, index), (option: any) => isValidSelectedOption(option))
+    ? findLastIndex(visibleOptions.value.slice(0, index), option => isValidSelectedOption(option))
     : -1
 
   return matchedOptionIndex > -1
@@ -1238,7 +1262,7 @@ function findPrevSelectedOptionIndex(index: any) {
     : -1
 }
 
-function findNearestSelectedOptionIndex(index: any, firstCheckUp = false) {
+function findNearestSelectedOptionIndex(index: number, firstCheckUp = false) {
   let matchedOptionIndex = -1
 
   if ($filled.value) {
@@ -1277,20 +1301,20 @@ function findLastFocusedOptionIndex() {
     : selectedIndex
 }
 
-function searchOptions(event: any) {
+function searchOptions(event: KeyboardEvent) {
   searchValue = (searchValue || '') + event.key
 
   let optionIndex = -1
 
   if (isNotEmpty(searchValue)) {
     if (focusedOptionIndex.value !== -1) {
-      optionIndex = visibleOptions.value.slice(focusedOptionIndex.value).findIndex((option: any) => isOptionMatched(option))
+      optionIndex = visibleOptions.value.slice(focusedOptionIndex.value).findIndex(option => isOptionMatched(option))
       optionIndex = optionIndex === -1
-        ? visibleOptions.value.slice(0, focusedOptionIndex.value).findIndex((option: any) => isOptionMatched(option))
+        ? visibleOptions.value.slice(0, focusedOptionIndex.value).findIndex(option => isOptionMatched(option))
         : optionIndex + focusedOptionIndex.value
     }
     else {
-      optionIndex = visibleOptions.value.findIndex((option: any) => isOptionMatched(option))
+      optionIndex = visibleOptions.value.findIndex(option => isOptionMatched(option))
     }
 
     if (optionIndex === -1 && focusedOptionIndex.value === -1) {
@@ -1312,7 +1336,7 @@ function searchOptions(event: any) {
   }, 500)
 }
 
-function changeFocusedOptionIndex(event: any, index: any) {
+function changeFocusedOptionIndex(event: Event, index: number) {
   if (focusedOptionIndex.value !== index) {
     focusedOptionIndex.value = index
     scrollInView()
@@ -1328,7 +1352,7 @@ function scrollInView(index = -1) {
     const id = index !== -1
       ? `${$id.value}_${index}`
       : focusedOptionId.value
-    const element = findSingle(list, `li[id="${id}"]`)
+    const element = findSingle(list!, `li[id="${id}"]`)
 
     if (element) {
       element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -1353,38 +1377,38 @@ function autoUpdateModel() {
   }
 }
 
-function updateModel(event: any, value: any) {
+function updateModel(event: Event | null, value: unknown) {
   writeValue(value, event)
   emit('change', { originalEvent: event, value })
 }
 
-function flatOptions(options: any) {
-  return (options || []).reduce((result: any, option: any, index: any) => {
+function flatOptions(options: MultiSelectOption[] | undefined) {
+  return (options || []).reduce<MultiSelectOption[]>((result, option, index) => {
     const optionGroupChildren = getOptionGroupChildren(option)
 
     if (optionGroupChildren && Array.isArray(optionGroupChildren)) {
       result.push({ optionGroup: option, group: true, index })
-      optionGroupChildren.forEach((o: any) => result.push(o))
+      optionGroupChildren.forEach((o: MultiSelectOption) => result.push(o))
     }
     else {
       result.push(option)
     }
 
     return result
-  }, [])
+  }, [] as MultiSelectOption[])
 }
 
-function overlayRef(el: any) {
-  overlay = el
+function overlayRef(el: Element | ComponentPublicInstance | null) {
+  overlay = el as HTMLElement | null
 }
 
-function listRef(el: any, contentRef: any) {
-  list = el
+function listRef(el: Element | ComponentPublicInstance | null, contentRef: (el: Element | ComponentPublicInstance | null) => void) {
+  list = el as HTMLElement | null
   contentRef && contentRef(el) // For VirtualScroller
 }
 
-function virtualScrollerRef(el: any) {
-  virtualScroller = el
+function virtualScrollerRef(el: Element | ComponentPublicInstance | null) {
+  virtualScroller = el as { scrollToIndex: (index: number) => void } | null
 }
 </script>
 
@@ -1428,11 +1452,11 @@ function virtualScrollerRef(el: any) {
             </template>
             <template v-else>
               <span v-for="(item, idx) of d_value" :key="`chip-${getLabelByValue(item)}_${idx}`" :class="base.cx('chipItem')" v-bind="base.ptm('chipItem')">
-                <slot name="chip" :value="item" :removeCallback="(event: any) => removeOption(event, item)">
+                <slot name="chip" :value="item" :removeCallback="(event: Event) => removeOption(event, item)">
                   <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
                   <Chip :class="base.cx('pcChip')" :label="getLabelByValue(item)" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeOption($event, item)">
                     <template #removeicon>
-                      <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :item="item" :removeCallback="(event: any) => removeOption(event, item)" />
+                      <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :item="item" :removeCallback="(event: Event) => removeOption(event, item)" />
                     </template>
                   </Chip>
                 </slot>

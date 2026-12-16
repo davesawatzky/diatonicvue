@@ -77,7 +77,7 @@ export interface MultiSelectChangeEvent {
   /**
    * Selected option value
    */
-  value: any
+  value: unknown
 }
 /**
  * Custom all change event.
@@ -308,11 +308,11 @@ export interface MultiSelectProps {
   /**
    * Value of the component.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -320,7 +320,7 @@ export interface MultiSelectProps {
   /**
    * An array of select items to display as the available options.
    */
-  options?: any[] | undefined
+  options?: unknown[] | undefined
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -382,20 +382,20 @@ export interface MultiSelectProps {
    * @deprecated since v4.0. Use 'overlayStyle' instead.
    * Inline style of the overlay.
    */
-  panelStyle?: any
+  panelStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayClass' instead.
    * Style class of the overlay.
    */
-  panelClass?: any
+  panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
    */
-  overlayStyle?: any
+  overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay.
    */
-  overlayClass?: any
+  overlayClass?: string | object | undefined | null
   /**
    * A property to uniquely identify an option.
    */
@@ -615,13 +615,13 @@ export interface MultiSelectSlots {
     /**
      * A value in the selection
      */
-    value: any
+    value: unknown
     /**
      * Chip icon function.
      * @param {Event} event - Browser event
-     * @param {any} item - Item
+     * @param {unknown} item - Item
      */
-    removeCallback: (event: Event, item: any) => void
+    removeCallback: (event: Event, item: unknown) => void
   }) => VNode[]
   /**
    * Custom header template.
@@ -631,11 +631,11 @@ export interface MultiSelectSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom footer template.
@@ -645,11 +645,11 @@ export interface MultiSelectSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom option template.
@@ -699,7 +699,7 @@ export interface MultiSelectSlots {
     /**
      * An array of objects to display for virtualscroller
      */
-    items: any
+    items: unknown[]
     /**
      * Style class of the component
      */
@@ -724,7 +724,7 @@ export interface MultiSelectSlots {
     /**
      * Options of the loader items for virtualscroller
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * @deprecated since v4.0. Use 'chipicon' slot instead.
@@ -739,13 +739,13 @@ export interface MultiSelectSlots {
     /**
      * Item of the token.
      */
-    item: any
+    item: unknown
     /**
      * Chip icon function.
      * @param {Event} event - Browser event
-     * @param {any} item - Item
+     * @param {unknown} item - Item
      */
-    removeCallback: (event: Event, item: any) => void
+    removeCallback: (event: Event, item: unknown) => void
   }) => VNode[]
   /**
    * Custom chip icon template.
@@ -759,13 +759,13 @@ export interface MultiSelectSlots {
     /**
      * Item of the token.
      */
-    item: any
+    item: unknown
     /**
      * Chip icon function.
      * @param {Event} event - Browser event
-     * @param {any} item - Item
+     * @param {unknown} item - Item
      */
-    removeCallback: (event: Event, item: any) => void
+    removeCallback: (event: Event, item: unknown) => void
   }) => VNode[]
   /**
    * Custom header checkbox icon template.
@@ -845,12 +845,12 @@ export interface MultiSelectEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: unknown) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: unknown) => void
   /**
    * Callback to invoke on value change.
    * @param {MultiSelectChangeEvent} event - Custom change event.
