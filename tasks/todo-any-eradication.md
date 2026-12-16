@@ -2101,3 +2101,12 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   L287) pushed after validate() (L289-299). The `file.objectURL =
   createObjectURL(file)` image quirk (L294) is internal — the refs stay
   `ref<any[]>([])` until 1.4h; the public surface types the DOM reality.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+  **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
+  ratchet 2866 → **2856 (−10)** lowered in the same commit · apidoc
+  parity vs 1.4a snapshot: **LOST 0 · ADDED 0 · CHANGED 9** (fileupload
+  4 + password 2 + inputmask/inputotp/slider 1 each — 1:1 with edit
+  sites) · master-baseline: 200 changed (191 carryover + 9) · preview
+  :3000 HTTP 200.
+- Commit: `809f2af23` `types(any-eradication): batch 1.4b — input/date
+  public surface B` (+12 files, +57/−23; post-commit dts:drift green).
