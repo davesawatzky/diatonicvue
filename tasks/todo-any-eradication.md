@@ -230,6 +230,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; ratchet −50; local payload interfaces; DragEvent/
         KeyboardEvent DOM handlers; TreeNode type alias past the component
         import; 3 decorative casts dropped)
+  - [x] 1.5c TreeNode.vue internals (46 → 0)
+        (2026-12-16; ratchet −46; TreeHostFacade inject contract; exact DOM
+        handler types; DataTable focusRowChange precedent; the `;`-after-
+        return parser-absorption antfu/curly trap)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2558,3 +2562,75 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   dts:drift green (4 packages, zero diff) · preview :3000 HTTP 200.
 - Commit: `ed06f0e46` `types(any-eradication): batch 1.5b — Tree.vue
   internals (50→0)` (+2 files, +80/−55 in Tree.vue).
+
+### Batch 1.5c — TreeNode.vue internals (46 → 0)
+- Scope: TreeNode.vue 46→0 (ratchet 2540 → **2494, −46**; SFC-only — zero
+  `.d.ts` mirror change, apidoc parity N/A, no public type change —
+  `label?: string` untouched). All 46 sites resolved from in-repo wire
+  evidence (Tree.ts public interfaces, Tree.vue's `$pcTree` provider +
+  exposed facade, TreeDragDropService.js shapes, DataTable.vue
+  focusRowChange precedent) — nothing kept, no new flag rows. 49 scripted
+  edits, each matched exactly once.
+- Import resolution: `TreeNode as TreeNodeType` from `primevue/treenode`
+  (the component-collision alias pattern 1.5b established — this file
+  imports the TreeNode component as a value for the recursive template),
+  `TreeSelectionKeys` from `./Tree` (the three checkbox-propagation
+  signatures), type-only `useTreeDragDropService` from
+  `./TreeDragDropService` (referenced solely inside `ReturnType<>`).
+- **`TreeHostFacade`** local interface: the read-side contract for the
+  `$pcTree` inject (Tree.vue provides `base.hostInstance` — untyped in
+  core): `allowNodeDrop(dropNode: TreeNodeType | null) => boolean` +
+  unref-on-read drag state (`dragNode`/`dragNodeIndex`/`dragNodeSubNodes`)
+  + `dragDropService: ReturnType<typeof useTreeDragDropService> | null`;
+  `$pcTree!` ×5 at the read sites.
+- Dead-option deletion with typed lets: the original declared
+  `nodeTouched: false`/`toggleClicked: false` as root-level custom options
+  — Vue never proxies unknown options, so the first read returned
+  `undefined` (verified empirically); replaced by closure
+  `let nodeTouched: boolean | undefined` / `let toggleClicked: boolean |
+  undefined` WITHOUT initializers (mirrors the undefined-start semantics
+  exactly; the `=== false` check in setTabIndexForSelectionMode depends on
+  the distinction).
+- `currentNode = ref<HTMLElement | null>(null)` (house pattern:
+  Slider/Carousel/CascadeSelect/ScrollPanel) + `!` ×2 at guarded reads;
+  DOM-walk helpers typed `Element`/`HTMLElement` with the `;(` prefix house
+  pattern + `!` at provably-guarded sites (`parentElement!` ×3,
+  `dataTransfer!` ×5, `dragDropService!` ×3 — no-non-null-assertion OFF).
+- `focusRowChange(firstFocusableRow: Element, currentFocusedRow: Element,
+  lastVisibleDescendant?: Element)` — exact DataTable.vue L1290 precedent
+  (the third param is TreeNode-only); `tabIndex = '-1' as unknown as
+  number` reuses the DataTable L1291 double-cast (lib.dom types tabIndex
+  as number; the original assigns the string).
+- `label(node)`: public type is `label?: string` only, but the original
+  supported function labels — legacy branch preserved via
+  `(node.label as () => string)()` (erasure-identical; NB comment in
+  file). Tree-manipulation fns typed `TreeNodeType[]`/`string`;
+  `props.rootNodes as TreeNodeType[]` (probe: props carry the index
+  signature — direct cast OK); `exposed: Record<string, unknown>`
+  (FileUpload precedent). Probes settled: index-signature `delete`,
+  `parentElement!` chains, `cloneNode(true) as HTMLElement`.
+- **antfu/curly parser-absorption trap** (the one iteration): the `;(`
+  line directly after a bare `return` in `onArrowRight` tripped `Expect
+  curly brackets` — the TS parser consumes a leading `;` as the return's
+  terminator (`return ;` is a legal restricted production; no ASI needed),
+  so the ReturnStatement node spans three lines → multi-line body →
+  `requireCurly(cons)` = true. Evidence: AST probe (consequent source
+  `"return\n\n  ;"`) + `--fix-dry-run` relocating the error to
+  style/max-statements-per-line. The committed HEAD passed because the
+  next statement started with `event` — no `;` token to absorb, pure ASI.
+  Fix: drop the leading `;` after `return` (ASI + the restricted
+  production already guarantee the split; `no-unexpected-multiline` is not
+  enabled — verified), with an NB comment explaining why. The other five
+  `;(` sites are block-initial/after-const — safe. Never `eslint --fix`
+  SFCs (house rule — the `--fix` experiment was reverted from backup and
+  the diff re-verified).
+- Runtime behavior unchanged: type-only (+98/−75).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+  **439P/0F of 439** (80 files) · lint 0E/**866W** (866W held exactly;
+  the 1E curly error root-caused via AST probe, fixed by the no-`;`
+  change, full re-run green) · generate:dts exit 0, 256 declarations,
+  zero `.d.ts` mirror change · ratchet 2540 → **2494 (−46)** lowered in
+  the same commit · post-commit dts:drift green (4 packages, zero diff) ·
+  preview :3000 HTTP 200.
+- Commit: `e0bcaf682` `types(any-eradication): batch 1.5c — TreeNode.vue
+  internals (46→0)` (+2 files, TreeNode.vue +98/−75).
