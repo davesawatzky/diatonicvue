@@ -897,7 +897,7 @@ export interface DataTableProps<T = any> {
    * - CurrentPageReport
    * @defaultValue FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown
    */
-  paginatorTemplate?: any | string
+  paginatorTemplate?: Record<string, string> | string
   /**
    * Number of page links to display.
    * @defaultValue 5

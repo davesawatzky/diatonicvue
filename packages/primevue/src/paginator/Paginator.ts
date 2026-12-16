@@ -68,7 +68,7 @@ export interface PaginatorPassThroughOptions<T = any> {
   /**
    * Used to pass attributes to the paginator container's DOM element.
    */
-  paginatorContainer?: PaginatorPassThroughOptionType<T> | any
+  paginatorContainer?: PaginatorPassThroughOptionType<T>
   /**
    * Used to pass attributes to the root's DOM element.
    */
@@ -251,7 +251,7 @@ export interface PaginatorProps {
    * - JumpToPageInput
    * - CurrentPageReport
    */
-  template?: any | string
+  template?: Record<string, string> | string
   /**
    * Template of the current page report element. It displays information about the pagination state. Available placeholders are the following;
    *
