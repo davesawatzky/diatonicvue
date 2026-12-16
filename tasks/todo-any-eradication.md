@@ -1477,4 +1477,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   **3404 (−23 = 17 source + 6 regenerated .d.ts tokens)** · generate:dts
   6-line diff = exactly the 6 narrowings · apidoc parity: 6 new paths vs
   pristine baseline (129 = 123 + 6 selectbutton), 0 ADDED/REMOVED/LOST.
-- Commit: `<hash>` — backfilled in the follow-up docs commit.
+- Commit: `6092e08bd` `types(any-eradication): batch 1.2h — selectbutton`
