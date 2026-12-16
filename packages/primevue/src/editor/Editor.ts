@@ -7,7 +7,7 @@
  * @module editor
  *
  */
-import type { DesignToken, EmitFn, PassThrough } from '@primevue/core'
+import type { DesignToken, EmitFn, Nullable, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { VNode } from 'vue'
@@ -29,7 +29,7 @@ export interface EditorPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -52,11 +52,11 @@ export interface EditorTextChangeEvent {
   /**
    * Current value as text.
    */
-  textValue: any
+  textValue: string
   /**
    * Representation of the change.
    */
-  delta: any
+  delta: unknown
   /**
    * Source of change. Will be either 'user' or 'api'.
    */
@@ -64,7 +64,7 @@ export interface EditorTextChangeEvent {
   /**
    * Text editor instance.
    */
-  instance: any
+  instance: unknown
 }
 /**
  * Custom selection change event.
@@ -78,15 +78,15 @@ export interface EditorSelectionChangeEvent {
   /**
    * Current value as text.
    */
-  textValue: any
+  textValue: string
   /**
    * Representation of the selection boundaries.
    */
-  range: any
+  range: unknown
   /**
    * Representation of the previous selection boundaries.
    */
-  oldRange: any
+  oldRange: unknown
   /**
    * Source of change. Will be either 'user' or 'api'.
    */
@@ -94,7 +94,7 @@ export interface EditorSelectionChangeEvent {
   /**
    * Text editor instance.
    */
-  instance: any
+  instance: unknown
 }
 /**
  * Custom load event.
@@ -104,7 +104,7 @@ export interface EditorLoadEvent {
   /**
    * Text editor instance.
    */
-  instance: any
+  instance: unknown
 }
 
 /**
@@ -205,7 +205,7 @@ export interface EditorProps {
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: Nullable<string>
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -232,15 +232,15 @@ export interface EditorProps {
   /**
    * Whitelist of formats to display, see [here](https://quilljs.com/docs/formats/) for available options.
    */
-  formats?: any[]
+  formats?: string[]
   /**
    * Inline style of the container.
    */
-  editorStyle?: any
+  editorStyle?: string | object | undefined | null
   /**
    * Modules configuration, see [here](https://quilljs.com/docs/modules/) for available options.
    */
-  modules?: any
+  modules?: unknown
   /**
    * Form control object, typically used for handling validation and form state.
    */

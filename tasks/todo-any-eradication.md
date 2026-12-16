@@ -190,6 +190,18 @@ structure proof in comment) · `expandPath(path: string[])`.
         occurrences — 64/27/6/4/2 per file — all → 0)
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
+  - [x] 1.4a public surface A — Editor.ts + ColorPicker.ts + DatePicker.ts
+        (2026-12-16; 44 → 18 flagged/neutral tokens; ColorPicker value
+        cluster → format-dependent union per FormatDoc shapes; quill-
+        typed Editor fields → unknown; DatePicker slot class ×6 → string)
+  - [ ] 1.4b public surface B — InputNumber.ts + InputMask.ts +
+        Password.ts + InputOtp.ts + FileUpload.ts + Slider.ts (41 tokens)
+  - [ ] 1.4c DatePicker.vue (59 occurrences)
+  - [ ] 1.4d InputNumber.vue (50)
+  - [ ] 1.4e ColorPicker.vue (37)
+  - [ ] 1.4f InputMask.vue + Password.vue (42)
+  - [ ] 1.4g InputOtp.vue + Slider.vue (39)
+  - [ ] 1.4h Editor.vue + FileUpload.vue + FileContent.vue (35)
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
 - [ ] 1.6 long tail — remaining small components
 
@@ -1978,3 +1990,79 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   .vue family`
 
 
+### Batch 1.4a — input/date public surface A (Editor + ColorPicker + DatePicker)
+- Scope: Editor.ts 18→6 · ColorPicker.ts 14→6 · DatePicker.ts 12→6
+  (26 removed; ratchet 2918 → **2866**, ts −26 + .d.ts mirror −26).
+- Kept per existing flag-list rows: PT `instance`/`parent`, attrs bag
+  `[key: string]: any`, `formControl?: Record<string, any>`, `dt?:
+  DesignToken<any>` (5/file ×3); attrs → `Record<string, any>` per T0.3
+  calibration (count-neutral). No new KEEP rows; unknown-narrowings
+  recorded here per 1.3a precedent (batch log, not flag list).
+- Editor.ts narrowings (evidence per site):
+  - `textValue` → `string` ×2 — emit payloads built from
+    `quill.getText().trim()` (Editor.vue L152-189).
+  - `delta` (TextChangeEvent), `range`/`oldRange` (SelectionChangeEvent),
+    `instance` ×3 (all three events), `modules` prop → `unknown` — quill
+    is showcase-only (`catalog:app` in apps/showcase/package.json),
+    NOT a primevue dependency; quill@2.0.3 ships `.d.ts` but importing
+    it into the published `.ts` would cross the dependency boundary
+    (Editor.vue L109-111 comment documents "quill ships no type
+    declarations" for the published surface). No showcase consumer reads
+    these fields (doc/editor/*.vue has zero text-change/selection-change/
+    load handlers) → narrowing is showcase-safe. Deferred: concrete quill
+    types if/when quill enters the dependency boundary.
+  - `defaultValue?: Nullable<string>` — InputText.ts L93 precedent;
+    Editor.vue never reads props.defaultValue.
+  - `formats?: string[]` — runtime `type: Array`; quill format whitelists
+    are name strings; no showcase `:formats` usage.
+  - `editorStyle?: string | object | undefined | null` — Checkbox.ts
+    L182 / DataTable.ts L1194 precedent; showcase passes static string
+    `editorStyle="height: 320px"` (BasicDoc/ReadOnlyDoc/FormsDoc —
+    vue-tsc-checked), so `object`-only would break the demos.
+- ColorPicker.ts narrowings:
+  - Value cluster — `modelValue`/`defaultValue` (±null),
+    `ChangeEvent.value`, `update:modelValue`, `value-change` →
+    `string | { h: number, s: number, b: number } | { r: number, g:
+    number, b: number }` — format-dependent per updateModel switch
+    (ColorPicker.vue L205-225): 'hex' → HSBtoHEX → string; 'rgb' →
+    HSBtoRGB → `{r,g,b}` numbers (null can't leak — every branch
+    assigns before return); 'hsb' → hsbValue `{h,s,b}` (validateHSB
+    shape). FormatDoc.vue binds exactly these shapes
+    (`ref('6466f1')`+hex, `ref({r:100,g:102,b:241})`+rgb,
+    `ref({h:239,s:59,b:95})`+hsb, all `<script setup lang="ts">` →
+    typechecked). Emits carry no null: writeValue always receives the
+    formatted value.
+  - `defaultColor?: string` — sole use `HEXtoHSB(props.defaultColor)`,
+    default `'ff0000'`.
+  - `panelClass`/`overlayClass` → `string | object | undefined | null` —
+    TreeSelect.ts L332 / CascadeSelect.ts L368+381 precedent; runtime
+    `type: null`, template binds both into the panel `:class` array.
+- DatePicker.ts narrowings:
+  - 6× slot `class: any` → `class: string` (dropdownicon, inputicon,
+    previcon, nexticon, incrementicon, decrementicon) — TreeSelect 1.13
+    (`class: string` on cx-bound dropdownicon) + DataTable 1.3a
+    convention. dropdownicon binds `:class="icon"` (prop `icon?:
+    string`); inputicon + ampm inc/dec bind `base.cx(...)` — cx may
+    return undefined in unstyled mode; TreeSelect precedent accepts
+    `class: string` over that.
+  - Observation (no runtime change): previcon/nexticon + timepicker
+    incrementicon/decrementicon are declared but NOT bound in the
+    template (DatePicker.vue L3477/3559/3719/3744/3774/3800/3830/3856 —
+    nested inside Button `#icon` templates; the consumer-facing slot
+    receives an empty scope). No showcase usage. Kept uniform `class:
+    string`; candidate for a runtime fix (bind the class) in a later
+    phase.
+- Emit→ref write-back: vue-tsc does not strictly enforce it (TreeSelect
+  0.1 pilot — modelValue narrowed to `TreeSelectionKeys | null` while
+  BasicDoc binds `ref(null)` → Ref<null>; gate green) → ColorPicker/
+  DatePicker `ref(null)` demos stay safe.
+- apidoc parity: **LOST 0 · ADDED 0** · CHANGED 29 vs the 1.3e-i
+  snapshot — colorpicker 9 + datepicker 7 + editor 13, 1:1 with the 29
+  source edit sites (builder normalizes `| undefined` out of rendered
+  unions; TreeSelect precedent) · master-baseline diff: 191 changed
+  (162 carryover + 29 this batch).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+  **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
+  ratchet 2918 → **2866 (−52)** lowered in the same commit · preview
+  :3000 HTTP 200.
+- Commit: (backfill)

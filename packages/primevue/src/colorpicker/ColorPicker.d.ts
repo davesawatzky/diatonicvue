@@ -33,7 +33,7 @@ export interface ColorPickerPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -55,7 +55,15 @@ export interface ColorPickerChangeEvent {
   /**
    * Selected color value.
    */
-  value: any
+  value: string | {
+    h: number
+    s: number
+    b: number
+  } | {
+    r: number
+    g: number
+    b: number
+  }
 }
 /**
  * Custom passthrough(pt) options.
@@ -131,16 +139,32 @@ export interface ColorPickerProps {
   /**
    * Value of the component.
    */
-  modelValue?: any
+  modelValue?: string | {
+    h: number
+    s: number
+    b: number
+  } | {
+    r: number
+    g: number
+    b: number
+  } | null
   /**
    * Initial color to display when value is not defined.
    * @defaultValue ff0000
    */
-  defaultColor?: any
+  defaultColor?: string
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: string | {
+    h: number
+    s: number
+    b: number
+  } | {
+    r: number
+    g: number
+    b: number
+  } | null
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -187,11 +211,11 @@ export interface ColorPickerProps {
    * Style class of the overlay panel.
    * @deprecated since v4.0. Use 'overlayClass' prop instead.
    */
-  panelClass?: any
+  panelClass?: string | object | undefined | null
   /**
    * Style class of the overlay panel.
    */
-  overlayClass?: any
+  overlayClass?: string | object | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself.
    * @defaultValue body
@@ -231,12 +255,28 @@ export interface ColorPickerEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: string | {
+    h: number
+    s: number
+    b: number
+  } | {
+    r: number
+    g: number
+    b: number
+  }) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: string | {
+    h: number
+    s: number
+    b: number
+  } | {
+    r: number
+    g: number
+    b: number
+  }) => void
   /**
    * Callback to invoke when a color is selected.
    * @param {ColorPickerChangeEvent} event - Custom add event.

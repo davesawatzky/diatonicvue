@@ -41,7 +41,7 @@ export interface DatePickerPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -1086,7 +1086,7 @@ export interface DatePickerSlots {
     /**
      * Style class of the dropdown icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom input icon template.
@@ -1096,7 +1096,7 @@ export interface DatePickerSlots {
     /**
      * Style class of the input icon
      */
-    class: any
+    class: string
     /**
      * Click callback
      */
@@ -1110,7 +1110,7 @@ export interface DatePickerSlots {
     /**
      * Style class of the previous icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom next icon template.
@@ -1120,7 +1120,7 @@ export interface DatePickerSlots {
     /**
      * Style class of the next icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom increment icon template.
@@ -1130,7 +1130,7 @@ export interface DatePickerSlots {
     /**
      * Style class of the increment icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom decrement icon template.
@@ -1140,7 +1140,7 @@ export interface DatePickerSlots {
     /**
      * Style class of the decrement icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom dropdown button template.
