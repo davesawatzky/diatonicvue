@@ -21,7 +21,7 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
@@ -1478,3 +1478,59 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   6-line diff = exactly the 6 narrowings · apidoc parity: 6 new paths vs
   pristine baseline (129 = 123 + 6 selectbutton), 0 ADDED/REMOVED/LOST.
 - Commit: `6092e08bd` `types(any-eradication): batch 1.2h — selectbutton`
+
+### Batch 1.2i — InputChips (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `inputchips/InputChips.vue` (Track 1, 21 `any` tokens → 0),
+  `inputchips/InputChips.ts` (Track 2, 10 tokens → 5, all KEEP+flag).
+- Track-1 decisions:
+  - modelValue `PropType<unknown[]>` (OrderList 1.2g precedent — same
+    shape `Array as PropType<unknown[]>, default: null`).
+  - `inputValue: ref<string | null>(null)` + non-null assertions on the
+    two `.length` reads — pre-existing unguarded reads (upstream latent
+    null crash; runtime unchanged); `!` matches the file's
+    `input.value!`/`container.value!` pattern.
+  - Handlers per template `$event` + emit contracts: `onInput(event:
+    InputEvent)` (AutoComplete 1.2e precedent) + `(event.target as
+    HTMLInputElement).value` (Select L667 precedent); focus/blur
+    `(event: Event)` (1.2g lesson — emit contracts say `Event`);
+    keydown `(event: KeyboardEvent)` (Listbox/AutoComplete precedent);
+    paste `(event: ClipboardEvent)` (lib.dom GlobalEventHandlers.onpaste).
+  - `(window as unknown as { clipboardData: DataTransfer })` double cast
+    — single-step `Window & { clipboardData }` assertion rejected
+    (TS2352 — no overlap).
+  - `props.separator as string` at the `.match` call site — runtime prop
+    `type: [String, Object]` infers `string | Record<string, any>` (Vue
+    maps the Object constructor to Record — that is why `.replace` passed
+    via Record's index signature but the argument position failed
+    TS2769). Cast matches the documented contract ("Separator char") +
+    the `.replace` paste path.
+  - `updateModel(event: Event, value: unknown[], preventDefault: boolean)`
+    · `addItem(event: Event, item: string, preventDefault: boolean)` —
+    item: string evidenced by the `item.trim()` guard · `removeItem(event:
+    Event, index: number)` — Chip `@remove` $event is any (array-form
+    emits) → assignable to Event.
+  - Template `val as string` on the two chip bindings (`:aria-label`,
+    Chip `:label`) — v-for val becomes unknown after PropType<unknown[]>;
+    Chip label accepts `string | number | null`; addItem enforces string
+    items; in-template `as` precedent = VirtualScroller 1.2f.
+    removeCallback lambdas `(event: Event)` ×2 (slot contract).
+- Public `.ts` narrowings (5): AddEvent.value → `unknown` (RemoveEvent
+  extends AddEvent — one change covers both) · Props.modelValue →
+  `unknown[] | null` · Props.separator → `string | undefined | null`
+  (docs: "Separator char"; every code path uses string methods; the
+  runtime tuple's Object slot is never exercised — an object separator
+  crashes the `.replace` paste path) · chip slot value → `unknown` (no
+  demos — apps/showcase/doc has no inputchips — and no in-package
+  consumers) · emits update:modelValue → `unknown[]`.
+- KEEP+flag (5): PT instance/attrs (ALL rows) · parent (row extended to
+  InputChips) · PassThroughAttributes `[key: string]: any` (ALL row) ·
+  dt (row).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet
+  3404 → **3373 (−31 = 26 source + 5 regenerated .d.ts tokens)** ·
+  generate:dts 5-line diff = exactly the 5 narrowings · apidoc parity:
+  6 new paths vs pristine baseline (135 = 129 + 6 inputchips, incl.
+  RemoveEvent inherited-value flattening + chip slot scope; separator
+  renders `string | null` — undefined normalized), 0 ADDED/REMOVED/LOST.
+- Commit: `<hash>` — backfilled in the follow-up docs commit.

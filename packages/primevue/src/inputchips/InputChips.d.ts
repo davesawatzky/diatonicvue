@@ -68,7 +68,7 @@ export interface InputChipsAddEvent {
   /**
    * Added/Removed item value.
    */
-  value: any
+  value: unknown
 }
 /**
  * Custom remove event.
@@ -152,7 +152,7 @@ export interface InputChipsProps {
   /**
    * Value of the component.
    */
-  modelValue?: any[] | null
+  modelValue?: unknown[] | null
   /**
    * Maximum number of entries allowed.
    */
@@ -170,7 +170,7 @@ export interface InputChipsProps {
   /**
    * Separator char to add an item when pressed in addition to the enter key.
    */
-  separator?: string | any
+  separator?: string | undefined | null
   /**
    * Identifier of the focus input to match a label defined for the inputchips.
    */
@@ -254,7 +254,7 @@ export interface InputChipsSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
   }) => VNode[]
   /**
    * @deprecated since v4.0. Use 'chipicon' slot.
@@ -304,7 +304,7 @@ export interface InputChipsEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any[]) => void
+  'update:modelValue': (value: unknown[]) => void
   /**
    * Callback to invoke when a chip is added.
    * @param {InputChipsAddEvent} event - Custom add event.

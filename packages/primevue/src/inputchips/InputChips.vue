@@ -13,7 +13,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   modelValue: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<unknown[]>,
     default: null,
   },
   max: {
@@ -91,7 +91,7 @@ const emit = defineEmits([
 ])
 
 // Mirrors the original's `data()` state.
-const inputValue = ref<any>(null)
+const inputValue = ref<string | null>(null)
 const focused = ref(false)
 const focusedIndex = ref<number | null>(null)
 
@@ -106,7 +106,7 @@ const container = ref<HTMLElement | null>(null)
 // Style callbacks read focused/inputValue through the facade; the exposed
 // object is filled AFTER the call (lazy trap reads). The `input` callback's
 // `$primevue.config` read is bridged by the facade's `instance.proxy` fallback.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, {
   style: InputChipsStyle,
@@ -140,30 +140,30 @@ function onWrapperClick() {
   input.value!.focus()
 }
 
-function onInput(event: any) {
-  inputValue.value = event.target.value
+function onInput(event: InputEvent) {
+  inputValue.value = (event.target as HTMLInputElement).value
   focusedIndex.value = null
 }
 
-function onFocus(event: any) {
+function onFocus(event: Event) {
   focused.value = true
   focusedIndex.value = null
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: Event) {
   focused.value = false
   focusedIndex.value = null
 
   if (props.addOnBlur) {
-    addItem(event, event.target.value, false)
+    addItem(event, (event.target as HTMLInputElement).value, false)
   }
 
   emit('blur', event)
 }
 
-function onKeyDown(event: any) {
-  const inputValue = event.target.value
+function onKeyDown(event: KeyboardEvent) {
+  const inputValue = (event.target as HTMLInputElement).value
 
   switch (event.code) {
     case 'Backspace':
@@ -199,7 +199,7 @@ function onKeyDown(event: any) {
 
     default:
       if (props.separator) {
-        if (props.separator === event.key || event.key.match(props.separator)) {
+        if (props.separator === event.key || event.key.match(props.separator as string)) {
           addItem(event, inputValue, true)
         }
       }
@@ -208,10 +208,10 @@ function onKeyDown(event: any) {
   }
 }
 
-function onPaste(event: any) {
+function onPaste(event: ClipboardEvent) {
   if (props.separator) {
     const separator = props.separator.replace('\\n', '\n').replace('\\r', '\r').replace('\\t', '\t')
-    const pastedData = (event.clipboardData || (window as any).clipboardData).getData('Text')
+    const pastedData = (event.clipboardData || (window as unknown as { clipboardData: DataTransfer }).clipboardData).getData('Text')
 
     if (pastedData) {
       let value = props.modelValue || []
@@ -236,7 +236,7 @@ function onContainerBlur() {
   focused.value = false
 }
 
-function onContainerKeyDown(event: any) {
+function onContainerKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowLeft':
       onArrowLeftKeyOn()
@@ -256,7 +256,7 @@ function onContainerKeyDown(event: any) {
 }
 
 function onArrowLeftKeyOn() {
-  if (inputValue.value.length === 0 && props.modelValue && props.modelValue.length > 0) {
+  if (inputValue.value!.length === 0 && props.modelValue && props.modelValue.length > 0) {
     focusedIndex.value = focusedIndex.value === null
       ? props.modelValue.length - 1
       : focusedIndex.value - 1
@@ -266,7 +266,7 @@ function onArrowLeftKeyOn() {
 }
 
 function onArrowRightKeyOn() {
-  if (inputValue.value.length === 0 && props.modelValue && props.modelValue.length > 0) {
+  if (inputValue.value!.length === 0 && props.modelValue && props.modelValue.length > 0) {
     if (focusedIndex.value === props.modelValue.length - 1) {
       focusedIndex.value = null
       input.value!.focus()
@@ -277,13 +277,13 @@ function onArrowRightKeyOn() {
   }
 }
 
-function onBackspaceKeyOn(event: any) {
+function onBackspaceKeyOn(event: KeyboardEvent) {
   if (focusedIndex.value !== null) {
     removeItem(event, focusedIndex.value)
   }
 }
 
-function updateModel(event: any, value: any, preventDefault: any) {
+function updateModel(event: Event, value: unknown[], preventDefault: boolean) {
   emit('update:modelValue', value)
   emit('add', {
     originalEvent: event,
@@ -301,7 +301,7 @@ function updateModel(event: any, value: any, preventDefault: any) {
   }
 }
 
-function addItem(event: any, item: any, preventDefault: any) {
+function addItem(event: Event, item: string, preventDefault: boolean) {
   if (item && item.trim().length) {
     const value = props.modelValue
       ? [...props.modelValue]
@@ -314,7 +314,7 @@ function addItem(event: any, item: any, preventDefault: any) {
   }
 }
 
-function removeItem(event: any, index: any) {
+function removeItem(event: Event, index: number) {
   if (props.disabled) {
     return
   }
@@ -355,18 +355,18 @@ function removeItem(event: any, index: any) {
         :key="`${i}_${val}`"
         role="option"
         :class="base.cx('chipItem', { index: i })"
-        :aria-label="val"
+        :aria-label="val as string"
         :aria-selected="true"
         :aria-setsize="modelValue.length"
         :aria-posinset="i + 1"
         v-bind="base.ptm('chipItem')"
         :data-p-focused="focusedIndex === i"
       >
-        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :removeCallback="(event: any) => removeItem(event, i)">
+        <slot name="chip" :class="base.cx('pcChip')" :index="i" :value="val" :removeCallback="(event: Event) => removeItem(event, i)">
           <!-- TODO: removetokenicon and removeTokenIcon  deprecated since v4.0. Use chipicon slot and chipIcon prop -->
-          <Chip :class="base.cx('pcChip')" :label="val" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeItem($event, i)">
+          <Chip :class="base.cx('pcChip')" :label="val as string" :remove-icon="chipIcon || removeTokenIcon" removable :unstyled="unstyled" :pt="base.ptm('pcChip')" @remove="removeItem($event, i)">
             <template #removeicon>
-              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :removeCallback="(event: any) => removeItem(event, i)" />
+              <slot :name="$slots.chipicon ? 'chipicon' : 'removetokenicon'" :class="base.cx('chipIcon')" :index="i" :removeCallback="(event: Event) => removeItem(event, i)" />
             </template>
           </Chip>
         </slot>
