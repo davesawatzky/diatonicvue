@@ -1714,6 +1714,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439** · lint 0E/866W · generate:dts no drift (no .ts change — apidoc
   parity N/A) · ratchet 3332 → **3311 (−21, no .d.ts mirror)** · dts:drift
   green · preview 200.
-- Commit: (backfill below)
+- Commit: `22f341806` `types(any-eradication): batch 1.3b — DataTable.vue
+  self-contained internals`
 
 
