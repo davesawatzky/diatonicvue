@@ -36,7 +36,7 @@ export interface PasswordPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -469,9 +469,9 @@ export interface PasswordEmitsOptions {
   'blur': (event: Event) => void
   /**
    * Callback to invoke when the component is invalid.
-   * @param {any} event - Validation event.
+   * @param {Event} event - Validation event.
    */
-  'invalid': (event: any) => void
+  'invalid': (event: Event) => void
 }
 
 export type PasswordEmits = EmitFn<PasswordEmitsOptions>

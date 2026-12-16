@@ -36,7 +36,7 @@ export interface FileUploadPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
@@ -71,7 +71,7 @@ export interface FileUploadSelectEvent {
   /**
    * List of selected files.
    */
-  files: any
+  files: File[]
 }
 /**
  * Custom before upload event.
@@ -294,7 +294,7 @@ export interface FileUploadState {
   /**
    * Current files.
    */
-  files: any[]
+  files: File[]
   /**
    * Current messages.
    */
@@ -306,7 +306,7 @@ export interface FileUploadState {
   /**
    * Current uploaded files.
    */
-  uploadedFiles: any[]
+  uploadedFiles: File[]
 }
 /**
  * Defines valid properties in FileUpload component.

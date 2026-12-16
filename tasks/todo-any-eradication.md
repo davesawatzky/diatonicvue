@@ -194,8 +194,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; 44 → 18 flagged/neutral tokens; ColorPicker value
         cluster → format-dependent union per FormatDoc shapes; quill-
         typed Editor fields → unknown; DatePicker slot class ×6 → string)
-  - [ ] 1.4b public surface B — InputNumber.ts + InputMask.ts +
-        Password.ts + InputOtp.ts + FileUpload.ts + Slider.ts (41 tokens)
+  - [x] 1.4b public surface B — InputNumber.ts + InputMask.ts +
+        Password.ts + InputOtp.ts + FileUpload.ts + Slider.ts
+        (2026-12-16; 41 → 36 tokens; InputNumber all-keep per flag rows
+        30/32; Password invalid → Event; FileUpload files ×3 → File[])
   - [ ] 1.4c DatePicker.vue (59 occurrences)
   - [ ] 1.4d InputNumber.vue (50)
   - [ ] 1.4e ColorPicker.vue (37)
@@ -2067,3 +2069,35 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   :3000 HTTP 200.
 - Commit: `35af6a068` `types(any-eradication): batch 1.4a — input/date
   public surface A` (+8 files, +189/−61; post-commit dts:drift green).
+
+### Batch 1.4b — input/date public surface B (InputNumber + InputMask + Password + InputOtp + FileUpload + Slider)
+- Scope: InputNumber.ts 6→6 · InputMask.ts 6→6 · Password.ts 8→6 ·
+  InputOtp.ts 5→5 · FileUpload.ts 10→7 · Slider.ts 6→6 (.ts −5; ratchet
+  2866 → **2856, −10** incl. .d.ts mirror — generated .d.ts carries the
+  JSDoc `@param {any}` too).
+- Kept per existing flag-list rows (no new rows): instance/parent/bag/
+  formControl/dt triples; InputNumber PT generics `<T = any>` ×2
+  (row 32 — TieredMenu-first generic-PT-family record; Button precedent
+  keeps `T = any`); FileUpload `style?: any` + `class?: any` (row 30 —
+  FileUpload explicitly listed; class flows into `[cx('pcChooseButton'),
+  props.class]` array binding, style into `:style=`).
+- attrs → `Record<string, any>` ×5 (InputMask/Password/InputOtp/
+  FileUpload/Slider) — T0.3 calibration, count-neutral.
+- Password `'invalid': (event: any)` → `(event: Event)` + JSDoc
+  `@param {Event}` — evidence chain: Password.vue L494 binds
+  `@invalid="onInvalid"` on InputText; InputTextEmitsOptions declares
+  only update:modelValue/value-change → listener is a fall-through attr;
+  InputText has `inheritAttrs: false` but its root `<input>` binds
+  `v-bind="attrs"` = `base.ptmi('root', …)` = `mergeProps($_attrsWithoutPT,
+  ptm(…))` (UseBaseComponent L384/L714) → the listener lands on the
+  input as a NATIVE `invalid` listener → HTML form-validation event,
+  payload a plain `Event`. Sibling focus/blur emits already typed
+  `(event: Event)`. No showcase consumer (InvalidDoc uses the `:invalid`
+  prop only).
+- FileUpload files cluster → `File[]` ×3: `FileUploadSelectEvent.files`
+  (emitted L301 as `files.value`), State.files, State.uploadedFiles
+  (`uploadedFiles.value.push(...files.value)` L368). Elements originate
+  from `event.dataTransfer.files : event.target.files` (FileList,
+  L287) pushed after validate() (L289-299). The `file.objectURL =
+  createObjectURL(file)` image quirk (L294) is internal — the refs stay
+  `ref<any[]>([])` until 1.4h; the public surface types the DOM reality.

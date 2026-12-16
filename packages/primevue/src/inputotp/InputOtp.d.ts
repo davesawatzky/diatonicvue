@@ -33,7 +33,7 @@ export interface InputOtpPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines passthrough(pt) options in global config.
    */
