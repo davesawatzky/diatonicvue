@@ -7,6 +7,37 @@ import InputMaskStyle from 'primevue/inputmask/style'
 import InputText from 'primevue/inputtext'
 import { computed, mergeProps, onMounted, onUpdated, provide, ref, watch } from 'vue'
 
+// Legacy IE DOM surface probed by caret(): `document.selection` (absent from
+// lib.dom's Document) and the TextRange objects handed back by
+// `selection.createRange()` / `$el.createTextRange()` (also absent from
+// lib.dom). Members mirror exactly what caret() reads; the feature-detecting
+// original relied on them.
+interface LegacyDocument {
+  selection?: {
+    createRange?: () => LegacyTextRange
+  }
+}
+
+interface LegacyTextRange {
+  collapse: (toStart: boolean) => void
+  moveEnd: (unit: string, count: number) => number
+  moveStart: (unit: string, count: number) => number
+  select: () => void
+  duplicate: () => LegacyTextRange
+  text: string
+}
+
+// caret() truthiness-probes two members at runtime: `setSelectionRange`
+// (lib.dom declares it required, but ancient engines lack it) and
+// `createTextRange` (IE-only). They are typed optional here so the probes
+// stay legal; the Omit keeps every other native input member caret() and
+// the rest of the component touch (value, blur, dispatchEvent,
+// offsetParent, selectionStart/End, ...).
+type MaskInputEl = Omit<HTMLInputElement, 'setSelectionRange'> & {
+  setSelectionRange?: (start: number, end: number) => void
+  createTextRange?: () => LegacyTextRange
+}
+
 defineOptions({
   name: 'InputMask',
   inheritAttrs: false,
@@ -63,7 +94,7 @@ const emit = defineEmits([
 
 // Style callbacks read $filled through the facade; the exposed object is
 // filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: InputMaskStyle,
@@ -82,7 +113,7 @@ const { d_value, writeValue, $fluid } = base
 
 // The component root element (InputText renders a native <input>) — the
 // Options API `this.$el` channel.
-const inputRef = ref<any>(null)
+const inputRef = ref<{ $el: MaskInputEl } | null>(null)
 
 // Reactive state (originally `data()`)
 const currentVal = ref('')
@@ -94,11 +125,11 @@ let focus = false
 let focusText: string | undefined
 let oldVal: string | undefined
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only in the original (vestigial; never cleared)
-let caretTimeoutId: any
+let caretTimeoutId: ReturnType<typeof setTimeout> | undefined
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only in the original (vestigial)
 let isValueChecked: boolean | undefined
 let androidChrome = false
-let tests: any[] = []
+let tests: (RegExp | null)[] = []
 let partialPosition = 0
 let len = 0
 let firstNonMaskPos: number | null = null
@@ -156,19 +187,22 @@ onUpdated(() => {
   }
 })
 
-function onInput(event: any) {
+// Bound to both `@input` (InputEvent) and `@compositionend`
+// (CompositionEvent, which has no `isComposing` member — the probe reads
+// `undefined` there, exactly as before typing).
+function onInput(event: InputEvent | CompositionEvent) {
   // Check if the event is part of a text composition process (e.g., for Asian languages).
   // If event.isComposing is true, it means the user is still composing text and the input is not finalized.
-  if (!event.isComposing) {
+  if (!(event as InputEvent).isComposing) {
     if (androidChrome)
       handleAndroidInput(event)
     else handleInputChange(event)
 
-    updateModelValue(event.target.value)
+    updateModelValue((event.target as HTMLInputElement).value)
   }
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   if (props.readonly) {
     return
   }
@@ -205,10 +239,10 @@ function onFocus(event: any) {
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   focus = false
   checkVal()
-  updateModelValue(event.target.value)
+  updateModelValue((event.target as HTMLInputElement).value)
 
   if (inputRef.value!.$el.value !== focusText) {
     const e = document.createEvent('HTMLEvents')
@@ -221,22 +255,22 @@ function onBlur(event: any) {
   base.formField.value.onBlur?.(event)
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (props.readonly) {
     return
   }
 
   const k = event.code
-  let pos: any
-  let begin: any
-  let end: any
+  let pos: { begin: number, end: number }
+  let begin: number
+  let end: number
   const iPhone = /iphone/i.test(getUserAgent())
 
   oldVal = inputRef.value!.$el.value
 
   // backspace, delete, and escape get special treatment
   if (k === 'Backspace' || k === 'Delete' || (iPhone && k === 'Escape')) {
-    pos = caret()
+    pos = caret()!
     begin = pos.begin
     end = pos.end
 
@@ -251,36 +285,36 @@ function onKeyDown(event: any) {
 
     clearBuffer(begin, end)
     shiftL(begin, end - 1)
-    updateModelValue(event.target.value)
+    updateModelValue((event.target as HTMLInputElement).value)
 
     event.preventDefault()
   }
   else if (k === 'Enter') {
     // enter
     inputRef.value!.$el.blur()
-    updateModelValue(event.target.value)
+    updateModelValue((event.target as HTMLInputElement).value)
   }
   else if (k === 'Escape') {
     // escape
-    inputRef.value!.$el.value = focusText
+    inputRef.value!.$el.value = focusText!
     caret(0, checkVal())
-    updateModelValue(event.target.value)
+    updateModelValue((event.target as HTMLInputElement).value)
     event.preventDefault()
   }
 
   emit('keydown', event)
 }
 
-function onKeyPress(event: any) {
+function onKeyPress(event: KeyboardEvent) {
   if (props.readonly) {
     return
   }
 
   const k = event.code
-  const pos = caret()
-  let p: any
-  let c: any
-  let next: any
+  const pos = caret()!
+  let p: number
+  let c: string
+  let next: number
   let completed: boolean | undefined
 
   if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.key === 'CapsLock' || event.key === 'Escape' || event.key === 'Tab') {
@@ -326,7 +360,7 @@ function onKeyPress(event: any) {
     event.preventDefault()
   }
 
-  updateModelValue(event.target.value)
+  updateModelValue((event.target as HTMLInputElement).value)
 
   if (completed) {
     emit('complete', event)
@@ -335,14 +369,14 @@ function onKeyPress(event: any) {
   emit('keypress', event)
 }
 
-function onPaste(event: any) {
+function onPaste(event: ClipboardEvent) {
   handleInputChange(event)
 
   emit('paste', event)
 }
 
-function caret(first?: number | null, last?: number | null): any {
-  let range: any
+function caret(first?: number | null, last?: number | null): { begin: number, end: number } | undefined {
+  let range: LegacyTextRange | undefined
   let begin: number | undefined
   let end: number | undefined
 
@@ -369,16 +403,16 @@ function caret(first?: number | null, last?: number | null): any {
   }
   else {
     if (inputRef.value!.$el.setSelectionRange) {
-      begin = inputRef.value!.$el.selectionStart
-      end = inputRef.value!.$el.selectionEnd
+      begin = inputRef.value!.$el.selectionStart!
+      end = inputRef.value!.$el.selectionEnd!
     }
-    else if ((document as any).selection && (document as any).selection.createRange) {
-      range = (document as any).selection.createRange()
+    else if ((document as LegacyDocument).selection && (document as LegacyDocument).selection!.createRange) {
+      range = (document as LegacyDocument).selection!.createRange!()
       begin = 0 - range.duplicate().moveStart('character', -100000)
       end = begin + range.text.length
     }
 
-    return { begin, end }
+    return { begin: begin!, end: end! }
   }
 }
 
@@ -422,7 +456,7 @@ function shiftL(begin: number, end: number) {
 
   for (i = begin, j = seekNext(end); i < len; i++) {
     if (tests[i]) {
-      if (j < len && tests[i].test(buffer[j])) {
+      if (j < len && tests[i]!.test(buffer[j])) {
         buffer[i] = buffer[j]
         buffer[j] = getPlaceholder(j)
       }
@@ -450,7 +484,7 @@ function shiftR(pos: number) {
       t = buffer[i]
       buffer[i] = c
 
-      if (j < len && tests[j].test(t)) {
+      if (j < len && tests[j]!.test(t)) {
         c = t
       }
       else {
@@ -460,9 +494,9 @@ function shiftR(pos: number) {
   }
 }
 
-function handleAndroidInput(event: any) {
+function handleAndroidInput(event: Event) {
   const curVal = inputRef.value!.$el.value
-  const pos = caret()
+  const pos = caret()!
 
   if (oldVal && oldVal.length && oldVal.length > curVal.length) {
     // a deletion or backspace happened
@@ -517,7 +551,7 @@ function checkVal(allow?: boolean) {
       while (pos++ < test.length) {
         c = test.charAt(pos - 1)
 
-        if (tests[i].test(c)) {
+        if (tests[i]!.test(c)) {
           buffer[i] = c
           lastMatch = i
           break
@@ -565,7 +599,7 @@ function checkVal(allow?: boolean) {
   return partialPosition ? i : firstNonMaskPos
 }
 
-function handleInputChange(event: any) {
+function handleInputChange(event: Event) {
   const isPasteEvent = event.type === 'paste'
 
   if (props.readonly || isPasteEvent) {
@@ -575,7 +609,7 @@ function handleInputChange(event: any) {
   const pos = checkVal(true)
 
   caret(pos)
-  updateModelValue(event.target.value)
+  updateModelValue((event.target as HTMLInputElement).value)
 
   if (isCompleted()) {
     emit('complete', event)

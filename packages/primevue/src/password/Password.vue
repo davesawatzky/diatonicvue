@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
+import type { PasswordMeterStateOptions } from './Password'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -163,14 +164,14 @@ const emit = defineEmits([
 
 // Mirrors the original's `data()` state.
 const overlayVisible = ref(false)
-const meter = ref<any>(null)
-const infoText = ref<any>(null)
+const meter = ref<PasswordMeterStateOptions | null>(null)
+const infoText = ref<string | null | undefined>(null)
 const focused = ref(false)
 const unmasked = ref(false)
 
 // Template refs: the InputText child (its `$el` resolves through the
 // facade the composable assigns to `instance.exposed`) and the component root.
-const input = ref<any>(null)
+const input = ref<{ $el: HTMLInputElement } | null>(null)
 const rootEl = ref<HTMLElement | null>(null)
 
 // The original's vestigial `$pcFluid` inject is dropped — only the `$fluid`
@@ -178,7 +179,7 @@ const rootEl = ref<HTMLElement | null>(null)
 
 // Style callbacks read $filled/focused/$fluid/meter through the facade; the
 // exposed object is filled AFTER the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: PasswordStyle,
@@ -202,8 +203,8 @@ const { d_value, writeValue, $formName, $id } = base
 let mediumCheckRegExp: RegExp
 let strongCheckRegExp: RegExp
 let resizeListener: (() => void) | null = null
-let scrollHandler: any = null
-let overlay: any = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let overlay: HTMLElement | null = null
 
 // Locale reads go through the facade's `instance.proxy` fallback — the same
 // channel as Options API `this.$primevue` (globalProperties in production,
@@ -223,7 +224,7 @@ const containerDataP = computed(() => {
 })
 const meterDataP = computed(() => {
   return cn({
-    [meter.value?.strength]: meter.value?.strength,
+    [meter.value?.strength as string]: meter.value?.strength,
   })
 })
 const overlayDataP = computed(() => {
@@ -252,10 +253,10 @@ onBeforeUnmount(() => {
   }
 })
 
-function onOverlayEnter(el: any) {
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+function onOverlayEnter(el: Element) {
+  ZIndex.set('overlay', el as HTMLElement, base.hostInstance.$primevue.config.zIndex.overlay)
 
-  addStyle(el, { position: 'absolute', top: '0' })
+  addStyle(el as HTMLElement, { position: 'absolute', top: '0' })
   alignOverlay()
   bindScrollListener()
   bindResizeListener()
@@ -270,17 +271,17 @@ function onOverlayLeave() {
   overlay = null
 }
 
-function onOverlayAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onOverlayAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
 function alignOverlay() {
   if (props.appendTo === 'self') {
-    relativePosition(overlay, input.value.$el)
+    relativePosition(overlay!, input.value!.$el)
   }
   else {
-    overlay.style.minWidth = `${getOuterWidth(input.value.$el)}px`
-    absolutePosition(overlay, input.value.$el)
+    overlay!.style.minWidth = `${getOuterWidth(input.value!.$el)}px`
+    absolutePosition(overlay!, input.value!.$el)
   }
 }
 
@@ -297,12 +298,12 @@ function testStrength(str: string) {
   return level
 }
 
-function onInput(event: any) {
-  writeValue(event.target.value, event)
+function onInput(event: Event) {
+  writeValue((event.target as HTMLInputElement).value, event)
   emit('change', event)
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   focused.value = true
 
   if (props.feedback) {
@@ -313,7 +314,7 @@ function onFocus(event: any) {
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   focused.value = false
 
   if (props.feedback) {
@@ -323,9 +324,9 @@ function onBlur(event: any) {
   emit('blur', event)
 }
 
-function onKeyUp(event: any) {
+function onKeyUp(event: KeyboardEvent) {
   if (props.feedback) {
-    const value = event.target.value
+    const value = (event.target as HTMLInputElement).value
     const strength = checkPasswordStrength(value)
 
     meter.value = strength.meter
@@ -361,9 +362,12 @@ function setPasswordMeter() {
   }
 }
 
-function checkPasswordStrength(value: any) {
-  let label: any = null
-  let strength: any = null
+function checkPasswordStrength(value: string) {
+  // `label` starts null (the original's initializer); every branch
+  // reassigns it from a locale computed whose members are optional
+  // (`weak?: string` etc.) — hence the three-member domain.
+  let label: string | null | undefined = null
+  let strength: PasswordMeterStateOptions | null = null
 
   switch (testStrength(value)) {
     case 1:
@@ -399,13 +403,13 @@ function checkPasswordStrength(value: any) {
   return { label, meter: strength }
 }
 
-function onInvalid(event: any) {
+function onInvalid(event: Event) {
   emit('invalid', event)
 }
 
 function bindScrollListener() {
   if (!scrollHandler) {
-    scrollHandler = new ConnectedOverlayScrollHandler(input.value.$el, () => {
+    scrollHandler = new ConnectedOverlayScrollHandler(input.value!.$el, () => {
       if (overlayVisible.value) {
         overlayVisible.value = false
       }
@@ -440,19 +444,19 @@ function unbindResizeListener() {
   }
 }
 
-function overlayRef(el: any) {
-  overlay = el
+function overlayRef(el: Element | ComponentPublicInstance | null) {
+  overlay = el as HTMLElement | null
 }
 
 function onMaskToggle() {
   unmasked.value = !unmasked.value
 }
 
-function onClearClick(_event: any) {
+function onClearClick(_event: Event) {
   writeValue(null, {})
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target: rootEl.value,
