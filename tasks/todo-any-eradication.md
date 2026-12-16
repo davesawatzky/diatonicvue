@@ -1364,4 +1364,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   baseline — helper adds no warnings) · ratchet 3518 unchanged ·
   generate:dts zero-diff (runtime-only change, no .ts touched) · apidoc: no
   public .ts change → parity gate not applicable.
-- Commit: `(pending backfill)` `fix(orderlist,picklist): identity-robust selection index lookup`
+- Commit: `b2fb56167` `fix(orderlist,picklist): identity-robust selection index lookup`
