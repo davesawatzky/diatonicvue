@@ -278,7 +278,7 @@ export interface GalleriaProps {
   /**
    * An array of objects to display.
    */
-  value?: any[] | null
+  value?: unknown[] | null
   /**
    * Index of the first item.
    * @defaultValue 0
