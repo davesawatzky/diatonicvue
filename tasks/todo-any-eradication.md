@@ -1909,5 +1909,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439** · lint 0E/**866W** (held exactly) · generate:dts diff =
   exactly the 10 narrowings · ratchet 3041 → **3021 (−20 = 10 source +
   10 regenerated .d.ts tokens)** · preview 200.
+- Commit: `80f8471c4` `types(any-eradication): batch 1.3e-i — treetable
+  published surface`
 
 
