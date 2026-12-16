@@ -1103,4 +1103,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439 (exact baseline; failures = known OrderList+PickList×2; CascadeSelect
   spec green) · lint 0E/866W · apidoc parity 0 lost · generate:dts diff =
   exactly the 11 narrowings · ratchet 3904 → 3811.
-- Commit: (pending backfill) `types(any-eradication): batch 1.2d — cascadeselect`
+- Commit: `b59000d65` `types(any-eradication): batch 1.2d — cascadeselect`
