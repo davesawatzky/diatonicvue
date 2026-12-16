@@ -18,7 +18,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   value: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<unknown[]>,
     default: null,
   },
   columns: {
@@ -171,10 +171,10 @@ defineEmits([
 // Mirrors the original's data() { rowGroupHeaderStyleObject } — the $data
 // surface PT callbacks read (`parent.state`). Declared before useBaseComponent
 // so the facade's `$data` picks it up.
-const rowGroupHeaderStyleObject = reactive<Record<string, any>>({})
+const rowGroupHeaderStyleObject = reactive<Record<string, string>>({})
 const state = reactive({ rowGroupHeaderStyleObject })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
@@ -210,7 +210,7 @@ const dataP = computed(() => {
   })
 })
 
-function getRowKey(rowData: any, rowIndex: number) {
+function getRowKey(rowData: unknown, rowIndex: number) {
   return props.dataKey
     ? resolveFieldData(rowData, props.dataKey)
     : rowIndex
@@ -226,15 +226,15 @@ function updateFrozenRowGroupHeaderStickyPosition() {
   rowGroupHeaderStyleObject.top = `${tableHeaderHeight}px`
 }
 
-function getVirtualScrollerProp(option: string, options?: any) {
+function getVirtualScrollerProp(option: string, options?: Record<string, unknown> | null) {
   options = options || props.virtualScrollerContentProps
 
   return options ? options[option] : null
 }
 
-function bodyRef(el: any) {
+function bodyRef(el: HTMLElement | null) {
   // For VirtualScroller
-  const contentRef = getVirtualScrollerProp('contentRef')
+  const contentRef = getVirtualScrollerProp('contentRef') as ((el: HTMLElement | null) => void) | null
 
   contentRef && contentRef(el)
 }

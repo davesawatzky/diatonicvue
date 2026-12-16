@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
+import type { DataTableCellEditCancelEvent, DataTableCellEditCompleteEvent, DataTableCellEditInitEvent, DataTableExpandedRows, DataTableRowEditCancelEvent, DataTableRowEditInitEvent, DataTableRowEditSaveEvent } from './DataTable'
 import { equals as equalsUtil, isNotEmpty, resolveFieldData } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
@@ -18,8 +20,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   rowData: {
-    type: Object,
-    default: null,
+    type: Object as PropType<unknown>,
   },
   index: {
     type: Number,
@@ -191,16 +192,16 @@ const emit = defineEmits([
 const d_rowExpanded = ref(false)
 const state = reactive({ d_rowExpanded })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
-const columnProp = (col: any, prop: string) => getVNodeProp(col, prop)
+const columnProp = (col: unknown, prop: string) => getVNodeProp(col, prop)
 
 // NB: hoisted above the computed block — `rowIndex`'s computed reads it, and
 // the immediate `expandedRows` watcher (registered after the methods) calls
 // `equals` synchronously at setup time.
-function getVirtualScrollerProp(option: string, options?: any) {
+function getVirtualScrollerProp(option: string, options?: Record<string, unknown> | null) {
   options = options || props.virtualScrollerContentProps
 
   return options ? options[option] : null
@@ -211,13 +212,13 @@ function getVirtualScrollerProp(option: string, options?: any) {
 // original's name for facade fidelity. (The original's call site in
 // `isSelectedWithContextMenu` passes a third `dataKey` argument the 2-param
 // method ignores — dropped here, zero behavioral difference.)
-function equals(data1: any, data2: any) {
+function equals(data1: unknown, data2: unknown) {
   return props.compareSelectionBy === 'equals'
     ? data1 === data2
     : equalsUtil(data1, data2, props.dataKey as string)
 }
 
-function findIndex(data: any, collection: any) {
+function findIndex(data: unknown, collection: unknown[]) {
   let index = -1
 
   if (collection && collection.length) {
@@ -232,10 +233,10 @@ function findIndex(data: any, collection: any) {
   return index
 }
 
-const findIndexInSelection = (data: any) => findIndex(data, props.selection)
+const findIndexInSelection = (data: unknown) => findIndex(data, props.selection as unknown[])
 
 const rowIndex = computed(() => {
-  const getItemOptions = getVirtualScrollerProp('getItemOptions')
+  const getItemOptions = getVirtualScrollerProp('getItemOptions') as ((index: number) => { index: number }) | null
 
   return getItemOptions
     ? getItemOptions(props.index).index
@@ -372,7 +373,7 @@ const columnsLength = computed(() => {
   if (props.columns) {
     let hiddenColLength = 0
 
-    props.columns.forEach((column: any) => {
+    props.columns.forEach((column: unknown) => {
       if (columnProp(column, 'hidden'))
         hiddenColLength++
     })
@@ -410,7 +411,7 @@ function getBodyRowPTOptions(key: string) {
   })
 }
 
-function shouldRenderBodyCell(column: any) {
+function shouldRenderBodyCell(column: unknown) {
   const isHidden = columnProp(column, 'hidden')
 
   if (props.rowGroupMode && !isHidden) {
@@ -443,7 +444,7 @@ function shouldRenderBodyCell(column: any) {
   }
 }
 
-function calculateRowGroupSize(column: any) {
+function calculateRowGroupSize(column: unknown) {
   if (isGrouped(column)) {
     let index = rowIndex.value
     const field = columnProp(column, 'field')
@@ -475,7 +476,7 @@ function calculateRowGroupSize(column: any) {
   }
 }
 
-function isGrouped(column: any) {
+function isGrouped(column: unknown) {
   const field = columnProp(column, 'field')
 
   if (props.groupRowsBy && field) {
@@ -488,93 +489,93 @@ function isGrouped(column: any) {
   }
 }
 
-function onRowGroupToggle(event: any) {
+function onRowGroupToggle(event: MouseEvent) {
   emit('rowgroup-toggle', { originalEvent: event, data: props.rowData })
 }
 
-function onRowClick(event: any) {
+function onRowClick(event: MouseEvent) {
   emit('row-click', { originalEvent: event, data: props.rowData, index: rowIndex.value })
 }
 
-function onRowDblClick(event: any) {
+function onRowDblClick(event: MouseEvent) {
   emit('row-dblclick', { originalEvent: event, data: props.rowData, index: rowIndex.value })
 }
 
-function onRowRightClick(event: any) {
+function onRowRightClick(event: MouseEvent) {
   emit('row-rightclick', { originalEvent: event, data: props.rowData, index: rowIndex.value })
 }
 
-function onRowTouchEnd(event: any) {
+function onRowTouchEnd(event: TouchEvent) {
   emit('row-touchend', event)
 }
 
-function onRowKeyDown(event: any) {
+function onRowKeyDown(event: KeyboardEvent) {
   emit('row-keydown', { originalEvent: event, data: props.rowData, index: rowIndex.value })
 }
 
-function onRowMouseDown(event: any) {
+function onRowMouseDown(event: MouseEvent) {
   emit('row-mousedown', event)
 }
 
-function onRowDragStart(event: any) {
+function onRowDragStart(event: DragEvent) {
   emit('row-dragstart', { originalEvent: event, index: rowIndex.value })
 }
 
-function onRowDragOver(event: any) {
+function onRowDragOver(event: DragEvent) {
   emit('row-dragover', { originalEvent: event, index: rowIndex.value })
 }
 
-function onRowDragLeave(event: any) {
+function onRowDragLeave(event: DragEvent) {
   emit('row-dragleave', event)
 }
 
-function onRowDragEnd(event: any) {
+function onRowDragEnd(event: DragEvent) {
   emit('row-dragend', event)
 }
 
-function onRowDrop(event: any) {
+function onRowDrop(event: DragEvent) {
   emit('row-drop', event)
 }
 
-function onRowToggle(event: any) {
+function onRowToggle(event: { originalEvent: Event, data: unknown }) {
   d_rowExpanded.value = !d_rowExpanded.value
 
   emit('row-toggle', { ...event, expanded: d_rowExpanded.value })
 }
 
-function onRadioChange(event: any) {
+function onRadioChange(event: { originalEvent: Event, index: number, data: unknown }) {
   emit('radio-change', event)
 }
 
-function onCheckboxChange(event: any) {
+function onCheckboxChange(event: { originalEvent: Event, index: number, data: unknown }) {
   emit('checkbox-change', event)
 }
 
-function onCellEditInit(event: any) {
+function onCellEditInit(event: DataTableCellEditInitEvent) {
   emit('cell-edit-init', event)
 }
 
-function onCellEditComplete(event: any) {
+function onCellEditComplete(event: DataTableCellEditCompleteEvent) {
   emit('cell-edit-complete', event)
 }
 
-function onCellEditCancel(event: any) {
+function onCellEditCancel(event: DataTableCellEditCancelEvent) {
   emit('cell-edit-cancel', event)
 }
 
-function onRowEditInit(event: any) {
+function onRowEditInit(event: DataTableRowEditInitEvent) {
   emit('row-edit-init', event)
 }
 
-function onRowEditSave(event: any) {
+function onRowEditSave(event: DataTableRowEditSaveEvent) {
   emit('row-edit-save', event)
 }
 
-function onRowEditCancel(event: any) {
+function onRowEditCancel(event: DataTableRowEditCancelEvent) {
   emit('row-edit-cancel', event)
 }
 
-function onEditingMetaChange(event: any) {
+function onEditingMetaChange(event: { data: object, field: string, index: number, editing: boolean }) {
   emit('editing-meta-change', event)
 }
 
@@ -583,14 +584,14 @@ function onEditingMetaChange(event: any) {
 // it touches (`equals`, `d_rowExpanded`, `resolveFieldData`) must be defined.
 watch(() => props.expandedRows, (newValue) => {
   d_rowExpanded.value = props.dataKey
-    ? (newValue as any)?.[resolveFieldData(props.rowData, props.dataKey)] !== undefined
-    : newValue?.some((d: any) => equals(props.rowData, d))
+    ? (newValue as DataTableExpandedRows)?.[resolveFieldData(props.rowData, props.dataKey)] !== undefined
+    : (newValue as unknown[])?.some((d: unknown) => equals(props.rowData, d))
 }, { deep: true, immediate: true })
 
 watch(() => props.rowData, (newValue) => {
   d_rowExpanded.value = props.dataKey
-    ? (props.expandedRows as any)?.[resolveFieldData(newValue, props.dataKey)] !== undefined
-    : props.expandedRows?.some((d: any) => equals(newValue, d))
+    ? (props.expandedRows as DataTableExpandedRows)?.[resolveFieldData(newValue, props.dataKey)] !== undefined
+    : (props.expandedRows as unknown[])?.some((d: unknown) => equals(newValue, d))
 })
 
 Object.assign(exposed, {

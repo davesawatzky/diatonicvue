@@ -4,6 +4,20 @@ import { getVNodeProp, HelperSet } from '@primevue/core/utils'
 import { computed, inject, mergeProps, onBeforeUnmount, provide, reactive } from 'vue'
 import FooterCell from './FooterCell.vue'
 
+// HelperSet Row/Column wrapper reads in the PT builders below: `.props`
+// (for the `.pt` passthrough) and `.children` (for HelperSet.get). Core
+// HelperSet is untyped JS (phase 3) so these are local evidence shapes.
+interface HelperItemShape {
+  props?: { pt?: Record<string, unknown> }
+  children?: unknown
+}
+
+// The only read of the injected `$parentInstance` double-hop is `.scrollable`
+// (template data-p-scrollable + ptmTFootOptions context).
+interface ParentInstanceShape {
+  $parentInstance?: { scrollable?: boolean }
+}
+
 defineOptions({
   name: 'TableFooter',
   // The original declares `hostName: 'DataTable'` — TableFooter has no own
@@ -27,7 +41,7 @@ const props = defineProps({
 // Mirrors the original inject option (BaseComponent) — the template and
 // `ptmTFootOptions` read `$parentInstance?.$parentInstance?.scrollable`
 // (double-hop: TableFooter -> DataTable provider).
-const $parentInstance = inject<any>('$parentInstance', undefined)
+const $parentInstance = inject<ParentInstanceShape | undefined>('$parentInstance', undefined)
 
 // Mirrors the original's data() HelperSets — reactive() so the nested Set is
 // instrumented and the Row/Column wrappers' `.add()` re-renders are tracked,
@@ -36,14 +50,14 @@ const d_footerRows = reactive(new HelperSet({ type: 'Row' }))
 const d_footerColumns = reactive(new HelperSet({ type: 'Column' }))
 const state = reactive({ d_footerRows, d_footerColumns })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
 provide('$rows', d_footerRows)
 provide('$columns', d_footerColumns)
 
-const columnProp = (col: any, prop: string) => getVNodeProp(col, prop)
+const columnProp = (col: unknown, prop: string) => getVNodeProp(col, prop)
 
 const hasFooter = computed(() => {
   let hasFooter = false
@@ -94,7 +108,7 @@ function getColumnGroupProps() {
     : undefined // @todo
 }
 
-function getRowPT(row: any, key: string, index: number) {
+function getRowPT(row: HelperItemShape, key: string, index: number) {
   const rowMetaData = {
     props: row.props,
     parent: {
@@ -110,7 +124,7 @@ function getRowPT(row: any, key: string, index: number) {
   return mergeProps(base.ptm(`row.${key}`, { row: rowMetaData }), base.ptm(`row.${key}`, rowMetaData), base.ptmo(getRowProp(row), key, rowMetaData))
 }
 
-function getRowProp(row: any) {
+function getRowProp(row: HelperItemShape) {
   return row.props && row.props.pt
     ? row.props.pt
     : undefined // @todo
@@ -120,7 +134,7 @@ function getFooterRows() {
   return d_footerRows?.get(props.columnGroup, props.columnGroup.children)
 }
 
-function getFooterColumns(row: any) {
+function getFooterColumns(row: HelperItemShape) {
   return d_footerColumns?.get(row, row.children)
 }
 

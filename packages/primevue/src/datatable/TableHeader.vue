@@ -1,10 +1,25 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import type { DataTableSortMeta } from './DataTable'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp, HelperSet } from '@primevue/core/utils'
 import { computed, inject, mergeProps, onBeforeUnmount, provide, reactive } from 'vue'
 import FilterHeaderCell from './FilterHeaderCell.vue'
 import HeaderCell from './HeaderCell.vue'
+
+// HelperSet Row/Column wrapper reads in the PT builders below: `.props`
+// (for the `.pt` passthrough) and `.children` (for HelperSet.get). Core
+// HelperSet is untyped JS (phase 3) so these are local evidence shapes.
+interface HelperItemShape {
+  props?: { pt?: Record<string, unknown> }
+  children?: unknown
+}
+
+// The only read of the injected `$parentInstance` double-hop is `.scrollable`
+// (template data-p-scrollable + ptmTHeadOptions context).
+interface ParentInstanceShape {
+  $parentInstance?: { scrollable?: boolean }
+}
 
 defineOptions({
   name: 'TableHeader',
@@ -61,7 +76,7 @@ const props = defineProps({
     default: null,
   },
   multiSortMeta: {
-    type: Array,
+    type: Array as PropType<DataTableSortMeta[]>,
     default: null,
   },
   filterDisplay: {
@@ -116,7 +131,7 @@ defineEmits([
 // Mirrors the original inject option (BaseComponent) — the template and the
 // PT builders read `$parentInstance?.$parentInstance?.scrollable` (double-hop:
 // TableHeader -> DataTable provider).
-const $parentInstance = inject<any>('$parentInstance', undefined)
+const $parentInstance = inject<ParentInstanceShape | undefined>('$parentInstance', undefined)
 
 // Mirrors the original's data() HelperSets — reactive() so the nested Set is
 // instrumented and the Row/Column wrappers' `.add()` re-renders are tracked,
@@ -125,14 +140,14 @@ const d_headerRows = reactive(new HelperSet({ type: 'Row' }))
 const d_headerColumns = reactive(new HelperSet({ type: 'Column' }))
 const state = reactive({ d_headerRows, d_headerColumns })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
 provide('$rows', d_headerRows)
 provide('$columns', d_headerColumns)
 
-const columnProp = (col: any, prop: string) => getVNodeProp(col, prop)
+const columnProp = (col: unknown, prop: string) => getVNodeProp(col, prop)
 
 const ptmTHeadOptions = computed(() => {
   return {
@@ -165,7 +180,7 @@ function getColumnGroupProps() {
     : undefined // @todo
 }
 
-function getRowPT(row: any, key: string, index: number) {
+function getRowPT(row: HelperItemShape, key: string, index: number) {
   const rowMetaData = {
     props: row.props,
     parent: {
@@ -181,13 +196,13 @@ function getRowPT(row: any, key: string, index: number) {
   return mergeProps(base.ptm(`row.${key}`, { row: rowMetaData }), base.ptm(`row.${key}`, rowMetaData), base.ptmo(getRowProp(row), key, rowMetaData))
 }
 
-function getRowProp(row: any) {
+function getRowProp(row: HelperItemShape) {
   return row.props && row.props.pt
     ? row.props.pt
     : undefined // @todo
 }
 
-function getColumnPT(column: any, key: string, index: number) {
+function getColumnPT(column: HelperItemShape, key: string, index: number) {
   const columnMetaData = {
     props: column.props,
     parent: {
@@ -203,13 +218,13 @@ function getColumnPT(column: any, key: string, index: number) {
   return mergeProps(base.ptm(`column.${key}`, { column: columnMetaData }), base.ptm(`column.${key}`, columnMetaData), base.ptmo(getColumnProp(column), key, columnMetaData))
 }
 
-function getColumnProp(column: any) {
+function getColumnProp(column: HelperItemShape) {
   return column.props && column.props.pt
     ? column.props.pt
     : undefined // @todo
 }
 
-function getFilterColumnHeaderClass(column: any) {
+function getFilterColumnHeaderClass(column: unknown) {
   return [
     base.cx('headerCell', { column }),
     columnProp(column, 'filterHeaderClass'),
@@ -217,7 +232,7 @@ function getFilterColumnHeaderClass(column: any) {
   ]
 }
 
-function getFilterColumnHeaderStyle(column: any) {
+function getFilterColumnHeaderStyle(column: unknown) {
   return [
     columnProp(column, 'filterHeaderStyle'),
     columnProp(column, 'style'),
@@ -228,7 +243,7 @@ function getHeaderRows() {
   return d_headerRows?.get(props.columnGroup, props.columnGroup.children)
 }
 
-function getHeaderColumns(row: any) {
+function getHeaderColumns(row: HelperItemShape) {
   return d_headerColumns?.get(row, row.children)
 }
 

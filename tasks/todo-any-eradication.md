@@ -177,7 +177,11 @@ structure proof in comment) · `expandPath(path: string[])`.
         draggedRowIndex/droppedRowIndex, styleElement; child emits are
         array-form → $event unconstrained; evidence = body usage +
         BodyRow emit sources L496-542)
-  - [ ] 1.3d datatable cell/row subcomponents (+ ColumnFilter)
+  - [x] 1.3d datatable cell/row subcomponents (+ ColumnFilter) (2026-12-16;
+        12 files 139 → 0; PropType<unknown> default-null poisoning fix,
+        mergeProps `.icon` template casts, VNodeRef widening per TieredMenu
+        precedent, bus listener `!` bridges; only public DataTable.ts/.d.ts
+        remain in datatable)
   - [ ] 1.3e treetable family
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
@@ -1777,5 +1781,78 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   N/A) · ratchet 3311 → **3180 (−131)** · dts:drift green · preview 200.
 - Commit: `42e47a6ec` `types(any-eradication): batch 1.3c — DataTable.vue
   handlers + sort/filter/selection cluster`
+
+### Batch 1.3d — datatable subcomponents + ColumnFilter/BodyRow/BodyCell (phase 1) — COMPLETE
+
+- Targets: 12 files `datatable/` — HeaderCell (13), TableHeader (10),
+  TableFooter (6), TableBody (6), BodyCell (28), ColumnFilter (31), BodyRow
+  (36), FooterCell/FilterHeaderCell/RowCheckbox/HeaderCheckbox/
+  RowRadioButton (9 combined) — 139 → **0** tokens (ratchet 3180 → 3041).
+  Only the public `DataTable.ts` + generated `.d.ts` (23 each) remain in
+  datatable — separate batch.
+- New mechanism: **`PropType<unknown>` + `default: null` poisons inference**
+  — Vue resolves the prop to `null` (default wins over the PropType), which
+  broke the v-for binding chain (`unknown` → `null | undefined`, TS2322 at
+  TableBody `:row-data`). Fix: dropped the dead `default: null` from
+  BodyRow/BodyCell `rowData` (internal-only components — not exported,
+  always bound by parents; runtime default null→undefined unobservable) →
+  `unknown | undefined` chains cleanly TableBody→BodyRow→BodyCell. Probe:
+  `Array as PropType<unknown[]>` + default null NOT poisoned (TableBody
+  `value` unaffected).
+- Cluster narrowings (evidence per site):
+  - PT helpers: `mergeProps` returns `Data` = `Record<string, unknown>` →
+    nested member access (`.icon`) is `unknown` → v-bind spread TS2698 →
+    property casts at template sites `(getColumnPT('…').icon as Record<
+    string, unknown>)` (BodyCell ×3, ColumnFilter ×2); no other component
+    spreads nested PT members.
+  - `$event` from Select's runtime emit array types as `unknown` →
+    call-site casts `$event as string` (evidence: `option-value="value"` +
+    `{label, value}` options; FilterOperator values are 'and'/'or').
+  - `:ref` inside Portal/transition resolves against generic VNodeRef
+    (`Element | ComponentPublicInstance | null`) — native `<tbody>` refs
+    resolve element types, so TableBody `bodyRef` passes unmodified →
+    TieredMenu `containerRef` precedent: widened `overlayRef` parameter +
+    inner cast (`el as HTMLElement | null`).
+  - OverlayEventBus contract: listeners `((e: unknown) => void) | null`;
+    `.off` sites get `!` bridges (no control-flow change → runtime
+    identical); bus payload reads `(e as { target: Node | null }).target`
+    (required property — every emit site includes target; avoids `undefined`
+    reaching `isOutsideClicked(Node | null)`).
+  - DOM sibling walks: `nextElementSibling as HTMLElement | null` at the
+    declaration (one cast covers recursion + return); `cell.parentElement!`
+    in find(Previous|Next)EditableColumn.
+  - BodyRow middle tier mirrors 1.3c: cell/row edit handlers typed with the
+    published DataTableCellEditInit/Complete/Cancel +
+    DataTableRowEditInit/Save/Cancel interfaces; native tr handlers
+    MouseEvent/TouchEvent/KeyboardEvent/DragEvent; onRowToggle
+    `{originalEvent: Event, data: unknown}`; radio/checkbox
+    `{originalEvent, index, data}`; onEditingMetaChange
+    `{data: object, field: string, index: number, editing: boolean}`.
+  - BodyRow helpers: findIndex `(unknown, unknown[])` + findIndexInSelection
+    `props.selection as unknown[]`; equals `(unknown, unknown)`;
+    getVirtualScrollerProp `(option: string, options?: Record<string,
+    unknown> | null)` + getItemOptions accessor cast (TableBody L237
+    precedent); columnProp `(col: unknown, prop: string)`; column helpers
+    `(column: unknown)`; expandedRows/rowData watchers
+    `(newValue as DataTableExpandedRows)?.[resolveFieldData(…)]` /
+    `(newValue as unknown[])?.some(…)`.
+  - ColumnFilter: matchModeOptions → `PropType<{ label: string, value:
+    string }[]>`; operator/matchMode → `string`; `$focustrap` read kept
+    byte-identical via `(HTMLElement & { $focustrap?: { autoFocus: () =>
+    void } }) | null`; `scrollHandler: ConnectedOverlayScrollHandler |
+    null`; findNext/PrevItem `(item: HTMLElement): HTMLElement | null`;
+    tabIndex write `'0' as unknown as number`; ZIndex calls `el as
+    HTMLElement`.
+  - TableHeader/TableFooter: HelperItemShape/ParentInstanceShape interfaces
+    + typed inject + 7 PT helpers; TableBody `value` →
+    `PropType<unknown[]>`, getRowKey `(rowData: unknown, …)`; BodyCell
+    documentEdit/overlay listeners typed + completeEdit `(event: Event,
+    type: 'outside' | 'enter' | 'tab')`; FooterCell/FilterHeaderCell/
+    RowCheckbox/HeaderCheckbox/RowRadioButton exposed → `Record<string,
+    unknown>`, styleObject → `Record<string, string>`.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** · lint 0E/**866W** (held exactly) · generate:dts no drift
+  (generator consumes `.ts` modules only — no `.ts` change; apidoc parity
+  N/A) · ratchet 3180 → **3041 (−139)** · dts:drift green · preview 200.
 
 

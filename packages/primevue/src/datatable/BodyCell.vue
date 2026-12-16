@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { getAttribute, getFirstFocusableElement, getNextElementSibling, getOuterWidth, getPreviousElementSibling, invokeElementMethod } from '@primeuix/utils/dom'
 import { resolveFieldData as resolveFieldDataUtil } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -16,6 +17,13 @@ import { computed, inject, mergeProps, nextTick, onBeforeUnmount, onMounted, onU
 import DTCheckbox from './RowCheckbox.vue'
 import DTRadioButton from './RowRadioButton.vue'
 
+// DataTable provides `$pcDataTable` as the hostInstance proxy (target → props
+// → exposed); the `loading` computed reads `.loading` (DataTable's loading
+// prop).
+interface PcDataTableShape {
+  loading?: boolean
+}
+
 defineOptions({
   name: 'BodyCell',
   // The original declares `hostName: 'DataTable'` — BodyCell has no own style,
@@ -27,8 +35,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   rowData: {
-    type: Object,
-    default: null,
+    type: Object as PropType<unknown>,
   },
   column: {
     type: Object,
@@ -107,24 +114,26 @@ const emit = defineEmits([
 
 // Mirrors the original inject option — DataTable provides `$pcDataTable`
 // (base.hostInstance); the `loading` computed reads it.
-const $pcDataTable = inject<any>('$pcDataTable', undefined)
+const $pcDataTable = inject<PcDataTableShape | undefined>('$pcDataTable', undefined)
 
 // The original's mutable instance fields (root-level custom options) →
 // closure lets with the original initial values.
-let documentEditListener: any = null
+let documentEditListener: ((event: MouseEvent) => void) | null = null
 let selfClick = false
-let overlayEventListener: any = null
-let editCompleteTimeout: any = null
+// OverlayEventBus's Handler contract is `(evt: unknown) => void`; the
+// 'overlay-click' payload carries the clicked overlay's `target`.
+let overlayEventListener: ((e: unknown) => void) | null = null
+let editCompleteTimeout: ReturnType<typeof setTimeout> | null = null
 
 // Mirrors the original's data() { d_editing, styleObject } — d_editing is a
 // ref (template reads + `'$data.d_editing'` watcher rewritten below) plus the
 // reactive mirror for the facade's `$data` surface PT callbacks read
 // (`parent.state`), exactly like the original's reactive data() object.
 const d_editing = ref(props.editing)
-const styleObject = reactive<Record<string, any>>({})
+const styleObject = reactive<Record<string, string>>({})
 const state = reactive({ d_editing, styleObject })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
@@ -195,7 +204,7 @@ const cancelButtonAriaLabel = computed(() => {
   return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.cancelEdit : undefined
 })
 
-function getColumnPT(key: string): any {
+function getColumnPT(key: string) {
   const columnMetaData = {
     props: props.column.props,
     parent: {
@@ -226,18 +235,18 @@ function resolveFieldData() {
   return resolveFieldDataUtil(props.rowData, field.value)
 }
 
-function toggleRow(event: any) {
+function toggleRow(event: Event) {
   emit('row-toggle', {
     originalEvent: event,
     data: props.rowData,
   })
 }
 
-function toggleRowWithRadio(event: any, index: number) {
+function toggleRowWithRadio(event: { originalEvent: Event, data: unknown }, index: number) {
   emit('radio-change', { originalEvent: event.originalEvent, index, data: event.data })
 }
 
-function toggleRowWithCheckbox(event: any, index: number) {
+function toggleRowWithCheckbox(event: { originalEvent: Event, data: unknown }, index: number) {
   emit('checkbox-change', { originalEvent: event.originalEvent, index, data: event.data })
 }
 
@@ -245,12 +254,12 @@ function isEditable() {
   return props.column.children && props.column.children.editor != null
 }
 
-function completeEdit(event: any, type: any) {
+function completeEdit(event: Event, type: 'outside' | 'enter' | 'tab') {
   const completeEvent = {
     originalEvent: event,
     data: props.rowData,
     newData: editingRowData.value,
-    value: props.rowData[field.value],
+    value: (props.rowData as Record<string, unknown>)[field.value],
     newValue: editingRowData.value[field.value],
     field: field.value,
     index: props.rowIndex,
@@ -270,8 +279,10 @@ function completeEdit(event: any, type: any) {
 
 function bindDocumentEditListener() {
   if (!documentEditListener) {
-    documentEditListener = (event: any) => {
-      selfClick = base.hostInstance.$el && (base.hostInstance.$el.contains(event.target) || event.target.closest('[data-pc-section="overlay"]') || event.target.closest('[data-pc-section="panel"]'))
+    documentEditListener = (event: MouseEvent) => {
+      const target = event.target as Element
+
+      selfClick = base.hostInstance.$el && (base.hostInstance.$el.contains(target) || target.closest('[data-pc-section="overlay"]') || target.closest('[data-pc-section="panel"]'))
 
       if (editCompleteTimeout) {
         clearTimeout(editCompleteTimeout)
@@ -304,11 +315,11 @@ function unbindDocumentEditListener() {
 function switchCellToViewMode() {
   d_editing.value = false
   unbindDocumentEditListener()
-  OverlayEventBus.off('overlay-click', overlayEventListener)
+  OverlayEventBus.off('overlay-click', overlayEventListener!)
   overlayEventListener = null
 }
 
-function onClick(event: any) {
+function onClick(event: MouseEvent) {
   if (props.editMode === 'cell' && isEditable()) {
     if (!d_editing.value) {
       d_editing.value = true
@@ -320,8 +331,8 @@ function onClick(event: any) {
         index: props.rowIndex,
       })
 
-      overlayEventListener = (e: any) => {
-        selfClick = base.hostInstance.$el && base.hostInstance.$el.contains(e.target)
+      overlayEventListener = (e: unknown) => {
+        selfClick = base.hostInstance.$el && base.hostInstance.$el.contains((e as { target?: EventTarget | null }).target)
       }
 
       OverlayEventBus.on('overlay-click', overlayEventListener)
@@ -329,9 +340,9 @@ function onClick(event: any) {
   }
 }
 
-function findCell(element: any) {
+function findCell(element: Element | null) {
   if (element) {
-    let cell = element
+    let cell: Element | null = element
 
     while (cell && !getAttribute(cell, 'data-p-cell-editing')) {
       cell = cell.parentElement
@@ -344,11 +355,11 @@ function findCell(element: any) {
   }
 }
 
-function findPreviousEditableColumn(cell: any) {
+function findPreviousEditableColumn(cell: Element): Element | null {
   let prevCell = cell.previousElementSibling
 
   if (!prevCell) {
-    const previousRow = cell.parentElement.previousElementSibling
+    const previousRow = cell.parentElement!.previousElementSibling
 
     if (previousRow) {
       prevCell = previousRow.lastElementChild
@@ -365,11 +376,11 @@ function findPreviousEditableColumn(cell: any) {
   }
 }
 
-function findNextEditableColumn(cell: any) {
+function findNextEditableColumn(cell: Element): Element | null {
   let nextCell = cell.nextElementSibling
 
   if (!nextCell) {
-    const nextRow = cell.parentElement.nextElementSibling
+    const nextRow = cell.parentElement!.nextElementSibling
 
     if (nextRow) {
       nextCell = nextRow.firstElementChild
@@ -386,7 +397,7 @@ function findNextEditableColumn(cell: any) {
   }
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (props.editMode === 'cell') {
     switch (event.code) {
       case 'Enter':
@@ -418,9 +429,9 @@ function onKeyDown(event: any) {
   }
 }
 
-async function moveToPreviousCell(event: any) {
-  const currentCell = findCell(event.target)
-  const targetCell = findPreviousEditableColumn(currentCell)
+async function moveToPreviousCell(event: KeyboardEvent) {
+  const currentCell = findCell(event.target as Element | null)
+  const targetCell = findPreviousEditableColumn(currentCell as Element)
 
   if (targetCell) {
     await nextTick()
@@ -429,9 +440,9 @@ async function moveToPreviousCell(event: any) {
   }
 }
 
-async function moveToNextCell(event: any) {
-  const currentCell = findCell(event.target)
-  const targetCell = findNextEditableColumn(currentCell)
+async function moveToNextCell(event: KeyboardEvent) {
+  const currentCell = findCell(event.target as Element | null)
+  const targetCell = findNextEditableColumn(currentCell as Element)
 
   if (targetCell) {
     await nextTick()
@@ -440,7 +451,7 @@ async function moveToNextCell(event: any) {
   }
 }
 
-function onRowEditInit(event: any) {
+function onRowEditInit(event: MouseEvent) {
   emit('row-edit-init', {
     originalEvent: event,
     data: props.rowData,
@@ -450,7 +461,7 @@ function onRowEditInit(event: any) {
   })
 }
 
-function onRowEditSave(event: any) {
+function onRowEditSave(event: MouseEvent) {
   emit('row-edit-save', {
     originalEvent: event,
     data: props.rowData,
@@ -460,7 +471,7 @@ function onRowEditSave(event: any) {
   })
 }
 
-function onRowEditCancel(event: any) {
+function onRowEditCancel(event: MouseEvent) {
   emit('row-edit-cancel', {
     originalEvent: event,
     data: props.rowData,
@@ -470,7 +481,7 @@ function onRowEditCancel(event: any) {
   })
 }
 
-function editorInitCallback(event: any) {
+function editorInitCallback(event: Event) {
   emit('row-edit-init', {
     originalEvent: event,
     data: props.rowData,
@@ -480,7 +491,7 @@ function editorInitCallback(event: any) {
   })
 }
 
-function editorSaveCallback(event: any) {
+function editorSaveCallback(event: Event) {
   if (props.editMode === 'row') {
     emit('row-edit-save', {
       originalEvent: event,
@@ -495,7 +506,7 @@ function editorSaveCallback(event: any) {
   }
 }
 
-function editorCancelCallback(event: any) {
+function editorCancelCallback(event: Event) {
   if (props.editMode === 'row') {
     emit('row-edit-cancel', {
       originalEvent: event,
@@ -572,7 +583,7 @@ onBeforeUnmount(() => {
 
 // NB: the original's `'$data.d_editing'` path watcher (Vue resolves dot paths
 // via a path getter) → a plain `watch(d_editing, ...)`; same fire-on-change
-// semantics for any mutation source (editing watcher, onClick,
+// semantics for every mutation source (editing watcher, onClick,
 // switchCellToViewMode).
 watch(() => props.editing, (newValue) => {
   d_editing.value = newValue
@@ -728,7 +739,7 @@ Object.assign(exposed, {
         @click="onRowEditInit"
       >
         <template #icon="slotProps">
-          <component :is="(column.children && column.children.roweditoriniticon) || PencilIcon" :class="slotProps.class" v-bind="getColumnPT('pcRowEditorInit').icon" />
+          <component :is="(column.children && column.children.roweditoriniticon) || PencilIcon" :class="slotProps.class" v-bind="(getColumnPT('pcRowEditorInit').icon as Record<string, unknown>)" />
         </template>
       </Button>
       <Button
@@ -742,7 +753,7 @@ Object.assign(exposed, {
         @click="onRowEditSave"
       >
         <template #icon="slotProps">
-          <component :is="(column.children && column.children.roweditorsaveicon) || CheckIcon" :class="slotProps.class" v-bind="getColumnPT('pcRowEditorSave').icon" />
+          <component :is="(column.children && column.children.roweditorsaveicon) || CheckIcon" :class="slotProps.class" v-bind="(getColumnPT('pcRowEditorSave').icon as Record<string, unknown>)" />
         </template>
       </Button>
       <Button
@@ -756,7 +767,7 @@ Object.assign(exposed, {
         @click="onRowEditCancel"
       >
         <template #icon="slotProps">
-          <component :is="(column.children && column.children.roweditorcancelicon) || TimesIcon" :class="slotProps.class" v-bind="getColumnPT('pcRowEditorCancel').icon" />
+          <component :is="(column.children && column.children.roweditorcancelicon) || TimesIcon" :class="slotProps.class" v-bind="(getColumnPT('pcRowEditorCancel').icon as Record<string, unknown>)" />
         </template>
       </Button>
     </template>

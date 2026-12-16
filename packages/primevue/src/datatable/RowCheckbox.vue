@@ -36,7 +36,7 @@ const attrs = useAttrs()
 const isDisabled = computed(() => attrs.disabled as boolean)
 
 // Facade-read surface for the column PT callbacks' `parent.instance` reads.
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed })
 

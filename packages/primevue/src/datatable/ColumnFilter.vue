@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { absolutePosition, addStyle, focus, getAttribute, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { FilterOperator } from '@primevue/core/api'
@@ -71,7 +71,7 @@ const props = defineProps({
     default: true,
   },
   matchModeOptions: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<{ label: string, value: string }[]>,
     default: null,
   },
   maxConstraints: {
@@ -139,7 +139,7 @@ const props = defineProps({
     default: null,
   },
   // NB: the original declares `column: null` (runtime-normalizes to `{}` —
-  // any type, no default) → kept byte-identical.
+  // untyped, no default) → kept byte-identical.
   column: null,
 })
 
@@ -158,12 +158,17 @@ const emit = defineEmits([
 // closure lets with the original initial values. `outsideClickListener`,
 // `scrollHandler` and `resizeListener` were NOT declared on the original
 // (implicitly undefined until assigned) → no initializer here either.
-let overlay: any = null
+// The `$focustrap` read in `onOverlayAfterEnter` targets a property the
+// FocusTrap directive never sets (grep-verified, no writer in source) —
+// kept byte-identical, so the element shape types it structurally.
+let overlay: (HTMLElement & { $focustrap?: { autoFocus: () => void } }) | null = null
 let selfClick = false
-let overlayEventListener: any = null
-let outsideClickListener: any
-let scrollHandler: any
-let resizeListener: any
+// OverlayEventBus's Handler contract is `(evt: unknown) => void`; the
+// 'overlay-click' payload carries the clicked overlay's `target`.
+let overlayEventListener: ((e: unknown) => void) | null = null
+let outsideClickListener: ((event: MouseEvent) => void) | null
+let scrollHandler: ConnectedOverlayScrollHandler | null
+let resizeListener: (() => void) | null
 
 // Mirrors the original's data() { overlayVisible, defaultMatchMode,
 // defaultOperator } — refs for reactivity + the reactive mirror for the
@@ -173,7 +178,7 @@ const defaultMatchMode = ref(null)
 const defaultOperator = ref(null)
 const state = reactive({ overlayVisible, defaultMatchMode, defaultOperator })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
@@ -278,7 +283,7 @@ const ptmFilterMenuParams = computed(() => {
   }
 })
 
-function getColumnPT(key: string, params?: any): any {
+function getColumnPT(key: string, params?: Record<string, unknown>) {
   const columnMetaData = {
     props: props.column.props,
     parent: {
@@ -298,7 +303,7 @@ function getColumnProp() {
     : undefined
 }
 
-function ptmFilterConstraintOptions(matchMode: any) {
+function ptmFilterConstraintOptions(matchMode: { label: string, value: string }) {
   return {
     context: {
       highlighted: matchMode && isRowMatchModeSelected(matchMode.value),
@@ -349,7 +354,7 @@ function hasRowFilter() {
   return props.filters[props.field] && !isFilterBlank(props.filters[props.field].value)
 }
 
-function isFilterBlank(filter: any) {
+function isFilterBlank(filter: unknown) {
   if (filter !== null && filter !== undefined) {
     if ((typeof filter === 'string' && filter.trim().length == 0) || (filter instanceof Array && filter.length == 0))
       return true
@@ -359,13 +364,13 @@ function isFilterBlank(filter: any) {
   return true
 }
 
-function toggleMenu(event: any) {
+function toggleMenu(event: Event) {
   overlayVisible.value = !overlayVisible.value
 
   event.preventDefault()
 }
 
-function onToggleButtonKeyDown(event: any) {
+function onToggleButtonKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Enter':
     case 'NumpadEnter':
@@ -380,7 +385,7 @@ function onToggleButtonKeyDown(event: any) {
   }
 }
 
-function onRowMatchModeChange(matchMode: any) {
+function onRowMatchModeChange(matchMode: string) {
   const _filters = { ...props.filters }
 
   _filters[props.field].matchMode = matchMode
@@ -390,8 +395,8 @@ function onRowMatchModeChange(matchMode: any) {
   hide()
 }
 
-function onRowMatchModeKeyDown(event: any) {
-  const item = event.target
+function onRowMatchModeKeyDown(event: KeyboardEvent) {
+  const item = event.target as HTMLElement
 
   switch (event.code) {
     case 'ArrowDown': {
@@ -399,7 +404,7 @@ function onRowMatchModeKeyDown(event: any) {
 
       if (nextItem) {
         item.removeAttribute('tabindex')
-        nextItem.tabIndex = '0'
+        nextItem.tabIndex = '0' as unknown as number
         nextItem.focus()
       }
 
@@ -412,7 +417,7 @@ function onRowMatchModeKeyDown(event: any) {
 
       if (prevItem) {
         item.removeAttribute('tabindex')
-        prevItem.tabIndex = '0'
+        prevItem.tabIndex = '0' as unknown as number
         prevItem.focus()
       }
 
@@ -422,11 +427,11 @@ function onRowMatchModeKeyDown(event: any) {
   }
 }
 
-function isRowMatchModeSelected(matchMode: any) {
+function isRowMatchModeSelected(matchMode: string) {
   return props.filters[props.field].matchMode === matchMode
 }
 
-function onOperatorChange(value: any) {
+function onOperatorChange(value: string) {
   const _filters = { ...props.filters }
 
   _filters[props.field].operator = value
@@ -439,7 +444,7 @@ function onOperatorChange(value: any) {
   }
 }
 
-function onMenuMatchModeChange(value: any, index: number) {
+function onMenuMatchModeChange(value: string, index: number) {
   const _filters = { ...props.filters }
 
   _filters[props.field].constraints[index].matchMode = value
@@ -479,8 +484,8 @@ function filterCallback() {
   emit('filter-apply')
 }
 
-function findNextItem(item: any): any {
-  const nextItem = item.nextElementSibling
+function findNextItem(item: HTMLElement): HTMLElement | null {
+  const nextItem = item.nextElementSibling as HTMLElement | null
 
   if (nextItem) {
     return getAttribute(nextItem, 'data-pc-section') === 'filterconstraintseparator'
@@ -488,12 +493,12 @@ function findNextItem(item: any): any {
       : nextItem
   }
   else {
-    return item.parentElement.firstElementChild
+    return item.parentElement!.firstElementChild as HTMLElement | null
   }
 }
 
-function findPrevItem(item: any): any {
-  const prevItem = item.previousElementSibling
+function findPrevItem(item: HTMLElement): HTMLElement | null {
+  const prevItem = item.previousElementSibling as HTMLElement | null
 
   if (prevItem) {
     return getAttribute(prevItem, 'data-pc-section') === 'filterconstraintseparator'
@@ -501,7 +506,7 @@ function findPrevItem(item: any): any {
       : prevItem
   }
   else {
-    return item.parentElement.lastElementChild
+    return item.parentElement!.lastElementChild as HTMLElement | null
   }
 }
 
@@ -511,7 +516,7 @@ function hide() {
   showMenuButton.value && focus(base.hostInstance.$refs.icon.$el)
 }
 
-function onContentClick(event: any) {
+function onContentClick(event: MouseEvent) {
   selfClick = true
 
   OverlayEventBus.emit('overlay-click', {
@@ -526,20 +531,20 @@ function onContentMouseDown() {
   selfClick = true
 }
 
-function onOverlayEnter(el: any) {
+function onOverlayEnter(el: Element) {
   if (props.filterMenuStyle) {
-    addStyle(overlay, props.filterMenuStyle)
+    addStyle(overlay!, props.filterMenuStyle)
   }
 
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
-  addStyle(el, { position: 'absolute', top: '0' })
-  absolutePosition(overlay, base.hostInstance.$refs.icon.$el)
+  ZIndex.set('overlay', el as HTMLElement, base.hostInstance.$primevue.config.zIndex.overlay)
+  addStyle(el as HTMLElement, { position: 'absolute', top: '0' })
+  absolutePosition(overlay!, base.hostInstance.$refs.icon.$el)
   bindOutsideClickListener()
   bindScrollListener()
   bindResizeListener()
 
-  overlayEventListener = (e: any) => {
-    if (!isOutsideClicked(e.target)) {
+  overlayEventListener = (e: unknown) => {
+    if (!isOutsideClicked((e as { target: Node | null }).target)) {
       selfClick = true
     }
   }
@@ -555,8 +560,8 @@ function onOverlayLeave() {
   onOverlayHide()
 }
 
-function onOverlayAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onOverlayAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
 function onOverlayHide() {
@@ -564,26 +569,27 @@ function onOverlayHide() {
   unbindResizeListener()
   unbindScrollListener()
   overlay = null
-  OverlayEventBus.off('overlay-click', overlayEventListener)
+  OverlayEventBus.off('overlay-click', overlayEventListener!)
   overlayEventListener = null
 }
 
-function overlayRef(el: any) {
-  overlay = el
+function overlayRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  overlay = el as HTMLElement | null
 }
 
-function isOutsideClicked(target: any) {
+function isOutsideClicked(target: Node | null) {
   return !isTargetClicked(target) && overlay && !(overlay.isSameNode(target) || overlay.contains(target))
 }
 
-function isTargetClicked(target: any) {
+function isTargetClicked(target: Node | null) {
   return base.hostInstance.$refs.icon && (base.hostInstance.$refs.icon.$el.isSameNode(target) || base.hostInstance.$refs.icon.$el.contains(target))
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
-      if (overlayVisible.value && !selfClick && isOutsideClicked(event.target)) {
+    outsideClickListener = (event: MouseEvent) => {
+      if (overlayVisible.value && !selfClick && isOutsideClicked(event.target as Node | null)) {
         overlayVisible.value = false
       }
 
@@ -798,7 +804,7 @@ Object.assign(exposed, {
                 option-value="value"
                 :unstyled="unstyled"
                 :pt="getColumnPT('pcFilterOperatorDropdown')"
-                @update:model-value="onOperatorChange($event)"
+                @update:model-value="onOperatorChange($event as string)"
               />
             </div>
             <div :class="base.cx('filterRuleList')" v-bind="getColumnPT('filterRuleList')">
@@ -813,7 +819,7 @@ Object.assign(exposed, {
                   :aria-label="filterRuleAriaLabel"
                   :unstyled="unstyled"
                   :pt="getColumnPT('pcFilterConstraintDropdown')"
-                  @update:model-value="onMenuMatchModeChange($event, Number(i))"
+                  @update:model-value="onMenuMatchModeChange($event as string, Number(i))"
                 />
                 <component :is="filterElement" v-if="display === 'menu'" :field="field" :filterModel="fieldConstraint" :filterCallback="filterCallback" :applyFilter="applyFilter" />
                 <div v-if="showRemoveIcon" v-bind="getColumnPT('filterRemove')">
@@ -827,7 +833,7 @@ Object.assign(exposed, {
                     @click="removeConstraint(Number(i))"
                   >
                     <template #icon="iconProps">
-                      <component :is="filterRemoveIconTemplate || TrashIcon" :class="iconProps.class" v-bind="getColumnPT('pcFilterRemoveRuleButton').icon" />
+                      <component :is="filterRemoveIconTemplate || TrashIcon" :class="iconProps.class" v-bind="(getColumnPT('pcFilterRemoveRuleButton').icon as Record<string, unknown>)" />
                     </template>
                   </Button>
                 </div>
@@ -845,7 +851,7 @@ Object.assign(exposed, {
                 @click="addConstraint()"
               >
                 <template #icon="iconProps">
-                  <component :is="filterAddIconTemplate || PlusIcon" :class="iconProps.class" v-bind="getColumnPT('pcFilterAddRuleButton').icon" />
+                  <component :is="filterAddIconTemplate || PlusIcon" :class="iconProps.class" v-bind="(getColumnPT('pcFilterAddRuleButton').icon as Record<string, unknown>)" />
                 </template>
               </Button>
             </div>

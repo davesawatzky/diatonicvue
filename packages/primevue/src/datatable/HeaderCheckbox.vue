@@ -25,7 +25,7 @@ const props = defineProps({
 const emit = defineEmits(['change'])
 
 // Facade-read surface for the column PT callbacks' `parent.instance` reads.
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed })
 
