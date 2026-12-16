@@ -32,6 +32,7 @@ from memory.
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
+| DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -1309,3 +1310,58 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   generate:dts diff = exactly the 10 narrowings + 1 prose line · ratchet
   3673 → 3518.
 - Commit: `f19934718` `types(any-eradication): batch 1.2f — virtualscroller`
+
+### Fix — OrderList/PickList selection-identity lookup (pre-1.2g, user-requested) — COMPLETE
+
+- Trigger: user asked to fix the 3 long-standing failing unit tests before
+  1.2g starts (OrderList "should change order" + PickList "should dblclick an
+  item from source list" + "should move item up" — the 3F baseline recorded
+  since campaign start).
+- Root cause (proven by instrumentation, not inferred): `d_selection` is a
+  deep `ref` — reads hand back reactive-wrapped items (the ref stores
+  `toReactive(value)`; indexed reads return `reactive(item)` proxies, never
+  `===` to the raw object). `findIndexInList` (@primeuix/utils 0.6.4)
+  compares with strict `===`, so a wrapped selection item never matches a RAW
+  modelValue item (plain non-reactive parent data) → lookup -1 → OrderList
+  moveUp/moveTop/moveDown/moveBottom swap at negative indices (nothing
+  moves); PickList transfers `splice(-1, 1)` move the LAST item instead of
+  the selected one.
+  - Debug trace: `target === vm.d_selection[0]` false after setData;
+    `findIndexInList(vm.d_selection[0], vm.modelValue)` -1; emitted array
+    unchanged.
+  - Upstream parity: upstream/master carries the IDENTICAL specs
+    (byte-for-byte) and the same `findIndexInList(selectedItem, value)`
+    logic in Options-API `data()` — a scratch Options-API repro fails
+    identically (lookup -1, no move) on BOTH the setData path and the
+    direct-assign path (the real onChangeSelection flow). The bug is
+    upstream-inherited, not a fork-refactor artifact. Upstream has no CI
+    workflow running test:unit.
+  - Not test-only: PickList's failing moveUp goes through the REAL prop →
+    watcher flow (no setData involved). The showcase demos hide the bug via
+    `ref(products)` (reactive data → proxy identity on both sides).
+- Fix: local `findItemIndex(item, list)` helper in each component —
+  findIndexInList fast path, then a toRaw-normalized both-sides fallback
+  (`toRaw(list[i]) === toRaw(item)`). toRaw is a no-op for non-reactive
+  values → already-working (reactive-data) cases unchanged; only the broken
+  raw-data case changes (broken → correct). Both-side normalization is
+  REQUIRED: one-sided `toRaw(item)` would BREAK the reactive-data case (raw
+  selection vs proxy list items).
+  - OrderList.vue: 4 call sites (moveUp/moveTop/moveDown/moveBottom).
+  - PickList.vue: 9 call sites (moveUp/moveTop/moveDown/moveBottom,
+    moveToTarget ×2, moveToSource ×2, onItemClick).
+  - `findIndexInList` import kept (fast path); `toRaw` added to the vue
+    imports. Helper typed `(item: unknown, list: unknown[]): number` — no
+    new `any` tokens; new comments word-checked for the ratchet.
+- Blast radius: DataTable.vue L1211-1219 (selection-identity lookups vs
+  `data`) is the same class — flagged on the list above, NOT fixed here
+  (scope: the two components the failing tests exercise). Step/StepPanel use
+  findIndexInList on raw DOM elements both sides — unaffected (no reactive
+  wrapping).
+- Tests unchanged (they assert correct behavior; upstream-identical).
+- Gates: unit **439P/0F of 439 — NEW baseline** (was 3F/436P; the 3 known
+  failures fixed, zero regressions — future batches gate against 0F) ·
+  primevue typecheck 0E · showcase typecheck 0E · lint 0E/866W (exact
+  baseline — helper adds no warnings) · ratchet 3518 unchanged ·
+  generate:dts zero-diff (runtime-only change, no .ts touched) · apidoc: no
+  public .ts change → parity gate not applicable.
+- Commit: `(pending backfill)` `fix(orderlist,picklist): identity-robust selection index lookup`

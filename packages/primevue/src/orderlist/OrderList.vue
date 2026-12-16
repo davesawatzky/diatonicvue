@@ -10,7 +10,7 @@ import AngleUpIcon from '@primevue/icons/angleup'
 import Button from 'primevue/button'
 import Listbox from 'primevue/listbox'
 import OrderListStyle from 'primevue/orderlist/style'
-import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, toRaw } from 'vue'
 
 defineOptions({
   name: 'OrderList',
@@ -193,13 +193,38 @@ function onReorderUpdate(event: any, value: any) {
   })
 }
 
+// Identity-robust index lookup — findIndexInList with a toRaw fallback.
+// d_selection reads hand back reactive-wrapped items (the ref deep
+// conversion) while the modelValue list can hold raw objects, so a plain ===
+// reports -1 for non-reactive parent data and the move swaps at a negative
+// index (nothing moves). toRaw-normalizing both sides restores reference
+// identity for every data shape; toRaw is a no-op for non-reactive values,
+// so already-working cases are unchanged.
+function findItemIndex(item: unknown, list: unknown[]): number {
+  const index = findIndexInList(item, list)
+
+  if (index !== -1) {
+    return index
+  }
+
+  const rawItem = toRaw(item)
+
+  for (let i = 0; i < list.length; i++) {
+    if (toRaw(list[i]) === rawItem) {
+      return i
+    }
+  }
+
+  return -1
+}
+
 function moveUp(event: any) {
   if (d_selection.value) {
     const value = [...props.modelValue]
 
     for (let i = 0; i < d_selection.value.length; i++) {
       const selectedItem = d_selection.value[i]
-      const selectedItemIndex = findIndexInList(selectedItem, value)
+      const selectedItemIndex = findItemIndex(selectedItem, value)
 
       if (selectedItemIndex !== 0) {
         const movedItem = value[selectedItemIndex]
@@ -224,7 +249,7 @@ function moveTop(event: any) {
 
     for (let i = 0; i < d_selection.value.length; i++) {
       const selectedItem = d_selection.value[i]
-      const selectedItemIndex = findIndexInList(selectedItem, value)
+      const selectedItemIndex = findItemIndex(selectedItem, value)
 
       if (selectedItemIndex !== 0) {
         const movedItem = value.splice(selectedItemIndex, 1)[0]
@@ -247,7 +272,7 @@ function moveDown(event: any) {
 
     for (let i = d_selection.value.length - 1; i >= 0; i--) {
       const selectedItem = d_selection.value[i]
-      const selectedItemIndex = findIndexInList(selectedItem, value)
+      const selectedItemIndex = findItemIndex(selectedItem, value)
 
       if (selectedItemIndex !== value.length - 1) {
         const movedItem = value[selectedItemIndex]
@@ -272,7 +297,7 @@ function moveBottom(event: any) {
 
     for (let i = d_selection.value.length - 1; i >= 0; i--) {
       const selectedItem = d_selection.value[i]
-      const selectedItemIndex = findIndexInList(selectedItem, value)
+      const selectedItemIndex = findItemIndex(selectedItem, value)
 
       if (selectedItemIndex !== value.length - 1) {
         const movedItem = value.splice(selectedItemIndex, 1)[0]

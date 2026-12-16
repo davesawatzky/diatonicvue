@@ -14,7 +14,7 @@ import AngleUpIcon from '@primevue/icons/angleup'
 import Button from 'primevue/button'
 import Listbox from 'primevue/listbox'
 import PickListStyle from 'primevue/picklist/style'
-import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, unref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, toRaw, unref, watch } from 'vue'
 
 // NB: the original's `directives: { ripple: Ripple }` registration is dropped —
 // `v-ripple` is used NOWHERE in the template (9a dead-import rule; OrderList/
@@ -293,11 +293,37 @@ function onItemDblClick(event: any, listIndex: number) {
     moveToSource({ event: event.originalEvent })
 }
 
+// Identity-robust index lookup — findIndexInList with a toRaw fallback.
+// d_selection reads hand back reactive-wrapped items (the ref deep
+// conversion) while the modelValue lists can hold raw objects, so a plain ===
+// reports -1 for non-reactive parent data: moves swap at a negative index
+// (nothing moves) and transfers splice the LAST item instead of the selected
+// one. toRaw-normalizing both sides restores reference identity for every
+// data shape; toRaw is a no-op for non-reactive values, so already-working
+// cases are unchanged.
+function findItemIndex(item: unknown, list: unknown[]): number {
+  const index = findIndexInList(item, list)
+
+  if (index !== -1) {
+    return index
+  }
+
+  const rawItem = toRaw(item)
+
+  for (let i = 0; i < list.length; i++) {
+    if (toRaw(list[i]) === rawItem) {
+      return i
+    }
+  }
+
+  return -1
+}
+
 function moveUp(event: any, listIndex: number) {
   if (d_selection.value && d_selection.value[listIndex]) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
-    const selectedIndices = selectionList.map((item: any) => findIndexInList(item, valueList)).sort((a: number, b: number) => a - b)
+    const selectedIndices = selectionList.map((item: any) => findItemIndex(item, valueList)).sort((a: number, b: number) => a - b)
 
     for (let i = 0; i < selectedIndices.length; i++) {
       const selectedItemIndex = selectedIndices[i]
@@ -329,7 +355,7 @@ function moveTop(event: any, listIndex: number) {
 
     for (let i = 0; i < selectionList.length; i++) {
       const selectedItem = selectionList[i]
-      const selectedItemIndex = findIndexInList(selectedItem, valueList)
+      const selectedItemIndex = findItemIndex(selectedItem, valueList)
 
       if (selectedItemIndex !== 0) {
         const movedItem = valueList.splice(selectedItemIndex, 1)[0]
@@ -354,7 +380,7 @@ function moveDown(event: any, listIndex: number) {
     const valueList = [...props.modelValue[listIndex]]
     const selectionList = d_selection.value[listIndex]
 
-    const selectedIndices = selectionList.map((item: any) => findIndexInList(item, valueList)).sort((a: number, b: number) => b - a)
+    const selectedIndices = selectionList.map((item: any) => findItemIndex(item, valueList)).sort((a: number, b: number) => b - a)
 
     for (let i = 0; i < selectedIndices.length; i++) {
       const selectedItemIndex = selectedIndices[i]
@@ -386,7 +412,7 @@ function moveBottom(event: any, listIndex: number) {
 
     for (let i = selectionList.length - 1; i >= 0; i--) {
       const selectedItem = selectionList[i]
-      const selectedItemIndex = findIndexInList(selectedItem, valueList)
+      const selectedItemIndex = findItemIndex(selectedItem, valueList)
 
       if (selectedItemIndex !== valueList.length - 1) {
         const movedItem = valueList.splice(selectedItemIndex, 1)[0]
@@ -419,8 +445,8 @@ function moveToTarget(event: any) {
 
       // NB: loose `==` kept verbatim (the original's comparison; already in
       // the lint-warning baseline — eqeqeq is a repo 'warn').
-      if (findIndexInList(selectedItem, targetList) == -1) {
-        targetList.push(sourceList.splice(findIndexInList(selectedItem, sourceList), 1)[0])
+      if (findItemIndex(selectedItem, targetList) == -1) {
+        targetList.push(sourceList.splice(findItemIndex(selectedItem, sourceList), 1)[0])
       }
     }
 
@@ -481,8 +507,8 @@ function moveToSource(event: any) {
       const selectedItem = selection[i]
 
       // NB: loose `==` kept verbatim (see moveToTarget NB).
-      if (findIndexInList(selectedItem, sourceList) == -1) {
-        sourceList.push(targetList.splice(findIndexInList(selectedItem, targetList), 1)[0])
+      if (findItemIndex(selectedItem, sourceList) == -1) {
+        sourceList.push(targetList.splice(findItemIndex(selectedItem, targetList), 1)[0])
       }
     }
 
@@ -539,7 +565,7 @@ function onItemClick(event: any, item: any, index: number, listIndex: number) {
 
   itemTouched = false
   const selectionList = d_selection.value[listIndex]
-  const selectedIndex = findIndexInList(item, selectionList)
+  const selectedIndex = findItemIndex(item, selectionList)
   // NB: loose `!=` kept verbatim (see moveToTarget NB).
   const selected = selectedIndex != -1
   const metaSelection = itemTouched ? false : props.metaKeySelection
