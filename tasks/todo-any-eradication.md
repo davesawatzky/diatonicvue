@@ -859,4 +859,112 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439 (exact baseline; MultiSelect spec 19/19) · lint 0E/866W · ratchet
   primevue 4195 → 4052 (−143 tokens = 163 → 20 in the two files) · apidoc
   parity 0 lost · generate:dts diff = exactly the 16 narrowings.
-- Commit: (pending backfill)
+- Commit: `3bcaef9b0` `types(any-eradication): batch 1.2b — multiselect`
+
+### Batch 1.2c — Listbox (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `listbox/Listbox.vue` (Track 1, 95 `any` tokens → 0),
+  `listbox/Listbox.ts` (Track 2, 36 `\bany\b` tokens / 33 lines → 22 tokens
+  / 20 lines = 17 KEEP+flag code + 3 prose). Same polymorphic model shape as
+  Select/MultiSelect — calibration mapped 1:1 from the 1.2a/1.2b final typed
+  state; Listbox-specific items resolved by evidence (template bindings,
+  `autoUpdateModel`'s null-event path, jsdom-verified tabIndex semantics).
+- Track-1 judgment calls:
+  - Local `type ListboxOption = Record<string, unknown>` above
+    `defineOptions` (MultiSelect mirror; finding 11) + JSDoc recording the
+    runtime shape: object options read back through the untyped
+    `resolveFieldData` boundary, scalar options ride `props.options`
+    `unknown[]` inference (getOptionLabel's typeof guard acknowledges them),
+    `optionsListGroup` pushes group wrappers `{ optionGroup, group: true }`.
+  - onOptionSelect/Single: `MouseEvent | KeyboardEvent | null` —
+    `autoUpdateModel` passes `null` (gated on `!props.multiple`, so the
+    multi branch takes `event!` with an NB comment); Single keeps
+    `let value: unknown = null` (scalar model; `d_value` is any-typed so the
+    bare assignment passes strict — typecheck-proven).
+  - onOptionSelectMultiple: `MouseEvent | KeyboardEvent` +
+    `let value: unknown[] = null!` — dead null initializer (every branch
+    assigns an array before updateModel reads; the spread read requires the
+    array type; NB comment).
+  - onOptionSelectRange `Event` · DblClick/MouseDown/MouseMove `MouseEvent`
+    (template `@click`/`@mousedown`/`@dblclick` bindings).
+  - Focus family: onLastHiddenFocus/onFocusout/onListFocus/onListBlur
+    `FocusEvent` (`relatedTarget` — finding 14); onFocusout
+    `contains(event.relatedTarget as Node | null)` (TreeSelect L626-629
+    Node-boundary precedent); sentinel refs `ref<HTMLElement | null>` + `!`
+    at unguarded reads.
+  - **tabIndex = undefined preservation**: lib.dom types
+    `HTMLElement.tabIndex: number`; jsdom 31 verified `el.tabIndex =
+    undefined` sets tabindex="0" (WebIDL reflection — NOT attribute
+    removal; `removeAttribute` would change behavior: attr→null vs "0").
+    Assignments preserved verbatim via `undefined as unknown as number`
+    (ternary site wraps the branch) + NB comment; no precedent in converted
+    siblings — Listbox establishes the pattern.
+  - onFilterChange `InputEvent` + `(event.target as HTMLInputElement).value`
+    (v-model writes a string; the cast records the input-element contract);
+    key handlers KeyboardEvent; onHomeKey/onEndKey
+    `event.currentTarget as HTMLInputElement` +
+    `(event.target as HTMLInputElement).selectionStart` (Select mirror).
+  - searchOptions `(event: KeyboardEvent, char: string)`;
+    listRef/virtualScrollerRef mirror MultiSelect (`Element |
+    ComponentPublicInstance | null` + casts; virtualScroller typed
+    `{ scrollToIndex: (index: number) => void } | null`); scrollInView
+    `findSingle(list!, ...)`.
+  - optionsListFlat/optionsListGroup → `computed<ListboxOption[]>`;
+    optionsListGroup entry cast `((props.options || []) as ListboxOption[])`
+    (unknown[] forEach boundary); optionsListFlat fallback
+    `(props.options as ListboxOption[]) || []`.
+  - getOptionIndex `(index: string | number, fn: (index: number) => { index:
+    number })` + `const itemIndex = index as number` (MultiSelect mirror).
+  - Lambdas: 17 option callbacks de-annotated (inferred from the
+    `ListboxOption[]` arrays; arrow-parens); styleExposed
+    `Record<string, unknown>`; filterValue `ref<string | null>(null)`
+    (MultiSelect precedent); searchTimeout
+    `ReturnType<typeof setTimeout> | null`; list `HTMLElement | null`.
+  - isEquals `(value1: unknown, value2: unknown)`; d_value callbacks
+    `(value: unknown)`/`(val: unknown)` (polymorphic model).
+- Track-2 outcome (Listbox.ts): 14 surface narrowings — ChangeEvent.value→
+  unknown · OptionDblClickEvent.value→unknown · FilterEvent.filterValue→
+  unknown[] · props modelValue/defaultValue→unknown + options→unknown[] ·
+  header/footer value→unknown + options→unknown[] · content items→unknown[]
+  · loader options→unknown[] · emits update:modelValue/value-change→unknown.
+  No `{any}` JSDoc type refs in Listbox.ts (unlike MultiSelect's 3).
+- KEEP+flag (this batch, all architectural / 1.2a+1.2b precedent): PT
+  generics `T = any` ×3 (L19/24/122) · instance (L28) · attrs (L44) ·
+  PassThroughAttributes `[key: string]: any` (L210) · 5 option-field
+  callbacks optionLabel/optionValue/optionDisabled/optionGroupLabel/
+  optionGroupChildren (L281-297 — resolveFieldData boundary, identical to
+  Select) · formControl `Record<string, any>` (L438) · dt `DesignToken<any>`
+  (L442) · option/optiongroup slot scopes (L500/518 — demo evidence:
+  TemplateDoc/GroupDoc/pt/PTViewer read fields off slotProps) · contentRef
+  `(el: any) => void` (L549 — builder defect, same flag as Select/
+  MultiSelect; builder repair = separate task) · filtericon `class: any`
+  (L575 — Select L716/726/736 precedent) · 3 prose lines (L390/400/405 —
+  "any results"/"any option" in JSDoc text, not types). NOTE: Listbox has
+  NO value slot (unlike Select/MultiSelect) and `parent: T` carries no
+  `any` token.
+- apidoc: 12 listbox paths changed vs pristine baseline — all intended
+  narrowings (ChangeEvent 1 · emits 2 · props 3 · slot scopes 4:
+  content/footer/header/loader), 0 ADDED/REMOVED/LOST. Total 73 = 61
+  carryovers (44 prior + 17 multiselect) + 12 listbox.
+- Incident (SFC corruption RECURRENCE): `menu/Menu.vue` found dirty
+  mid-gate with the same eslint --fix corruption signature as the 1.2b
+  incident (multi-line `<script>` tag + squashed braces, 80+/23− pure
+  formatting diff, mtime 20:06 — between the prior restore and this batch's
+  gate). HEAD canonical (templateRef work already committed) → restored;
+  lint back to 0E/866W. `pnpm lint` is `eslint .` (no --fix), so the
+  linter itself is not the culprit; cause unidentified — watch for
+  recurrence. PopupDoc.vue clean this time.
+- Ratchet accounting correction: 4052 → 3904 (−148) = Listbox −120 (vue
+  95→0 · ts 36→22 · d.ts 36→22) + 25 correction of the 1.2b baseline gap.
+  The 1.2b record's math ("163 → 20 in the two files") counted only the
+  source files and missed the regenerated MultiSelect.d.ts (45→20 = −25);
+  the committed tree at 1.2b was actually 4027 (verified: trees at 1.1d/
+  1.2a match their baselines exactly, 1.2b does not). Lesson: ratchet
+  measurement must run strictly AFTER generate:dts and count the whole
+  tree, never per-file source deltas.
+- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+  of 439 (exact baseline; failures = known OrderList+PickList×2; Listbox
+  spec green) · lint 0E/866W (after Menu.vue restore) · apidoc parity 0
+  lost · generate:dts diff = exactly the 14 narrowings · ratchet 4052 →
+  3904.
+- Commit: (pending backfill) `types(any-eradication): batch 1.2c — listbox`

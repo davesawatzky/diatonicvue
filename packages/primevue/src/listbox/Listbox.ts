@@ -78,7 +78,7 @@ export interface ListboxChangeEvent {
   /**
    * Selected option value
    */
-  value: any
+  value: unknown
 }
 
 /**
@@ -93,7 +93,7 @@ export interface ListboxOptionDblClickEvent {
   /**
    * Selected option value
    */
-  value: any
+  value: unknown
 }
 
 /**
@@ -112,7 +112,7 @@ export interface ListboxFilterEvent {
   /**
    * Filtered options
    */
-  filterValue: any[]
+  filterValue: unknown[]
 }
 
 /**
@@ -262,11 +262,11 @@ export interface ListboxProps {
   /**
    * Value of the component.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -274,7 +274,7 @@ export interface ListboxProps {
   /**
    * An array of selectitems to display as the available options.
    */
-  options?: any[] | undefined
+  options?: unknown[] | undefined
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -469,11 +469,11 @@ export interface ListboxSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom footer template.
@@ -483,11 +483,11 @@ export interface ListboxSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom option template.
@@ -537,7 +537,7 @@ export interface ListboxSlots {
     /**
      * An array of objects to display for virtualscroller
      */
-    items: any
+    items: unknown[]
     /**
      * Style class of the component
      */
@@ -562,7 +562,7 @@ export interface ListboxSlots {
     /**
      * Options of the loader items for virtualscroller
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom filter icon template.
@@ -584,12 +584,12 @@ export interface ListboxEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: unknown) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: unknown) => void
   /**
    * Callback to invoke on value change.
    * @param {ListboxChangeEvent} event - Custom change event.
