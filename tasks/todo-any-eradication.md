@@ -237,6 +237,11 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.5d Galleria public surface — value → unknown[]
         (2026-12-16; ratchet −2; VirtualScroller items precedent; apidoc
         parity CHANGED 1:1; ALL-row `attrs` gap closed repo-wide)
+  - [x] 1.5e Galleria.vue + GalleriaContent.vue + GalleriaItem.vue
+        internals (36 → 0)
+        (2026-12-16; ratchet −36; the `?? undefined` child-prop boundary
+        and v-if-ancestor template-narrowing discoveries;
+        consistent-type-definitions interface + double assertion)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2678,3 +2683,61 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   green (4 packages, zero diff) · preview :3000 HTTP 200.
 - Commit: `30705ce7d` `types(any-eradication): batch 1.5d — Galleria
   public surface (value → unknown[])` (+3 files, +3/−3).
+
+### Batch 1.5e — Galleria SFC internals (36 → 0)
+- Scope: Galleria.vue 12→0 + GalleriaContent.vue 9→0 + GalleriaItem.vue
+  15→0 (ratchet 2492 → **2456, −36**; SFC-only — no public .ts touched,
+  zero dts diff, no apidoc parity needed).
+- House precedents applied: closure lets without initializers for the dead
+  root-level options (1.5c precedent) — `container: ComponentPublic
+  Instance | null`, `mask: HTMLElement | null`, `documentKeydownListener:
+  ((event: KeyboardEvent) => void) | null`; the `ReturnType<typeof
+  setInterval>` form for `interval` (Carousel L91); transition hooks
+  `el: Element` + inline `as HTMLElement` casts for ZIndex (DatePicker
+  L1098/L1120); ref callbacks `Element | ComponentPublicInstance | null` +
+  narrowing casts (DatePicker L3267); direct `base.hostInstance.$primevue`
+  reads (the 9 `as any` hostInstance casts were decorative); exact
+  `MouseEvent`/`KeyboardEvent` handler types; `exposed: Record<string,
+  unknown>` (FileUpload L200); `state.target: Element | null` +
+  `focus(state.target as HTMLElement)`.
+- GalleriaItem: the 4 `props.value as any[]` casts were decorative — vue
+  3.5.47's inference for `{ type: Array, default: null }` supports
+  `.length`/index access without null guards (probe-verified), so the
+  casts drop cleanly. `indicatorContent` → `ref<HTMLElement | null>` with
+  `!` at the 7 find/findSingle sites.
+- GalleriaContent attrs: **`GalleriaContentAttrs` interface** — 23 members
+  = exactly the $attrs keys the component reads (Galleria.vue's
+  `v-bind="$props"` applies every prop default). First attempt used a type
+  alias (the object-literal form's implicit index signature makes the
+  direct `useAttrs()` cast legal — probe-verified), but lint errored:
+  `ts/consistent-type-definitions` bans object-literal type aliases →
+  interface + `as unknown as` double assertion (interfaces lack the
+  implicit index signature; the double-assertion idiom is house-accepted —
+  Listbox/InputOtp/FileUpload/TreeNode/Editor/ColumnFilter). JS output
+  byte-identical (types erased); lint held 0E/866W.
+- **Probe discovery 1 — `?? undefined` child-prop boundary**: the
+  parent-facing type of a child prop `{ type: Array, default: null }` is
+  `unknown[] | undefined` (typecheck error message; optional from the
+  default, the null default does not leak as `| null`) — so
+  `attrs.responsiveOptions` (`| null`) needed `?? undefined` at the
+  GalleriaThumbnails binding. Runtime-convergent: the child's
+  `default: null` absorbs undefined back to null.
+- **Probe discovery 2 — v-if-ancestor template narrowing**: volar narrows
+  template expressions through v-if ancestors. The first typecheck run
+  had exactly ONE error (responsiveOptions) even though
+  `:value="attrs.value"` had the same null-vs-undefined shape — because
+  `<GalleriaThumbnails>` is nested inside the root
+  `v-if="attrs.value && attrs.value.length > 0"`, which narrows
+  `attrs.value` to a non-null array inside the subtree. Discrimination
+  probes (bare/alias-source/v-if/v-model variants all erroring; then a
+  narrowed/unnarrowed pair — unnarrowed errors, narrowed passes) confirmed
+  the mechanism and ruled out every other context factor.
+- Runtime behavior unchanged: type-only edits + one convergent
+  `?? undefined`.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly after the interface
+  fix) · ratchet 2492 → **2456 (−36)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000
+  HTTP 200.
+- Commit: `c9ae26a64` `types(any-eradication): batch 1.5e — Galleria SFC
+  internals (36→0)` (+4 files, +86/−51).
