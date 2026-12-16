@@ -572,4 +572,147 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   −119 `.vue` · −4 `.ts` · −4 `.d.ts`) · dts:drift + ratchet green
   post-commit. Process note: measure the ratchet AFTER `generate:dts` —
   the first read (4323) predated the two regenerated `.d.ts` files.
-- Commit: TBD (fill in after commit)
+- Commit: `08c753f02` `types(any-eradication): batch 1.1d — panelmenu + tabmenu`
+
+### Batch 1.2a — Select (phase 1, selection family sub-batch) — IN PROGRESS
+
+- Targets: `select/Select.vue` (Track 1, 96 `any` tokens), `select/Select.ts`
+  (Track 2, 39 `\bany\b` tokens). Select is the FIRST polymorphic-model
+  component of the campaign (no concrete domain type like TreeNode exists).
+- Probe cycle results (vue-tsc, reverted before edits):
+  1. `props.options` (bare `Array` prop) infers **`unknown[] | undefined`**
+     — NOT `any` (earlier session note was wrong; the summary's "flatOptions
+     cast pending probe" resolves: cast at the call site IS needed).
+  2. `optionLabel`/`optionValue`/`optionDisabled`/`optionGroupLabel`/
+     `optionGroupChildren` (`[String, Function]`) infer
+     **`string | Function | undefined`**.
+  3. `dataKey: null` prop infers **`any`** (`InferPropType<null>` → any) —
+     `equalityKey.value` passes to `equals(obj1: any, obj2: any, field?:
+     string)` with NO cast needed (the planned `as string` fallback is
+     dead).
+  4. InputText fall-through listeners ARE type-checked by vue-tsc as the
+     native element's listener types: `@keydown` → `(payload: KeyboardEvent)
+     => void`, `@input` → `(payload: InputEvent) => void`. `@blur` (no-param
+     handler) trivially fine. Native `<input>`/`<span>`/`<li>` listeners
+     inside Select are NOT checked (calibration finding 8 — `ptm(): any`
+     v-bind taint), so their handler param types are judgment + internal
+     consistency only.
+  5. CORRECTED (was: "resolves via exports to Select.vue — showcase
+     typecheck checks the SFC's inferred types, Track-2 cannot break the
+     showcase gate"): TS resolves `primevue/select` via the .nuxt tsconfig
+     paths mapping (`primevue/*` → `packages/primevue/src/*`) to the
+     component dir's package.json `"types"` field → `Select.d.ts`. The
+     generated d.ts (GlobalComponents augmentation + DefineComponent types)
+     IS the showcase type contract (node_modules/primevue symlinks to
+     packages/primevue); the exports map (`"./select": Select.vue`) governs
+     runtime bundling (Vite), not TS. Track-2 d.ts changes are gated by the
+     showcase typecheck (green — no demo consumes the narrowed slot scopes
+     in a type-breaking way) and by apidoc (built from d.ts).
+- Track-1 judgment calls:
+  - Local `type SelectOption = Record<string, unknown>` above `defineOptions`
+    (finding 11; TieredMenu L17/ContextMenu L15 precedent) covering the
+    `{optionGroup, group, index}` group wrappers flatOptions pushes + the
+    scalar degenerate case (scalars ride `props.options`'s `unknown[]`
+    inference — doc comment records this).
+  - Option accessors/finders/validators take `SelectOption`; return types
+    LEFT INFERRED where `resolveFieldData` (untyped JS boundary) is in the
+    expression — `any | T` collapses to `any`, so downstream call sites
+    (label `.length`, isOptionExactMatched `?.toLocaleLowerCase`) compile
+    verbatim with zero source tokens and zero behavior change. Explicit
+    return annotations would force casts at read sites; inference is the
+    evidence-honest choice (the boundary is phase-3 core).
+  - `visibleOptions` → `computed<SelectOption[]>` — forces every branch
+    SelectOption-compatible and gives downstream element type SelectOption;
+    `props.options` casts at the two entry points (`as SelectOption[] |
+    undefined` / `as SelectOption[]`) are comparability-legal (SelectOption
+    → unknown).
+  - Handler map (probe-adjusted): FocusEvent onFocus/onBlur/onFirstHiddenFocus/
+    onLastHiddenFocus · KeyboardEvent all key handlers incl. onFilterKeyDown/
+    onOverlayKeyDown · MouseEvent onContainerClick/onOverlayClick · Event
+    onClearClick (public clearicon slot contract `clearCallback: (event:
+    Event) => void` + dynamic `<component>` binding) · Event onOptionMouseMove/
+    onEditableInput/onFilterChange/searchOptions/changeFocusedOptionIndex
+    (probe: InputText `@input` payload InputEvent is assignable to an Event
+    param — contravariance; `(event.target as HTMLInputElement)` casts per
+    InputText.vue L68 precedent) · `Event | null` onOptionSelect
+    (autoUpdateModel passes null) · `unknown` updateModel value (flagged last
+    resort — polymorphic model; `writeValue(value: any, event?: any)`
+    accepts it).
+  - Refs: focusInput/hidden-focusables `ref<HTMLElement | null>` ·
+    filterInput `ref<{ $el: HTMLElement } | null>` (string ref on InputText;
+    L958 unguarded → `filterInput.value!.$el`) · overlay/list
+    `HTMLElement | null` · virtualScroller
+    `{ scrollToIndex: (index: number) => void } | null` (L722
+    `virtualScroller!.scrollToIndex(0)` — unguarded at runtime today, `!`
+    keeps behavior identical; L1237 stays guarded) · searchTimeout
+    `ReturnType<typeof setTimeout> | null` · searchValue `string | null`
+    (+ `searchValue!` at the two isOptionExactMatched/StartsWith read sites,
+    guarded by isNotEmpty in searchOptions) · filterValue `ref<string |
+    null>(null)` · queryOrientation `ref<MediaQueryList | null>` (bind
+    narrows via assignment; unbind `queryOrientation.value!` — 1.1b
+    precedent) · styleExposed `Record<string, unknown>`.
+  - Ref callbacks (finding 7): overlayRef/listRef/virtualScrollerRef params
+    `Element | ComponentPublicInstance | null` + internal casts;
+    `ComponentPublicInstance` added to the vue type import.
+  - Transition hooks `Element` (finding 4) + `as HTMLElement` casts for
+    ZIndex.set/clear + addStyle + `(el as HTMLElement).style.pointerEvents`
+    in onLeave; `el.setAttribute` needs no cast.
+  - onContainerClick: hoist `const target = event.target as HTMLElement`
+    (TreeSelect L359-367 precedent) + `overlay.contains(target)`.
+  - onHomeKey/onEndKey: `event.currentTarget as HTMLInputElement` +
+    `(event.target as HTMLInputElement)` casts for setSelectionRange/
+    selectionStart/value.
+  - getOptionIndex(index: number, fn: (index: number) => { index: number })
+    structural (VirtualScrollerItemOptions satisfies); getPTItemOptions
+    itemOptions likewise.
+  - flatOptions(options: SelectOption[] | undefined): SelectOption[] with
+    `[] as SelectOption[]` reduce seed + `(o: SelectOption)` — hmm, pending
+    vue-tsc: the children forEach is over resolveFieldData's `any`, so the
+    annotation may be droppable (contextual any); iterate empirically.
+  - Closure lets: outsideClickListener `((event: Event) => void) | null` ·
+    scrollHandler `ConnectedOverlayScrollHandler | null` ·
+    resizeListener/labelClickListener/matchMediaOrientationListener
+    `(() => void) | null` · composedPath `includes(container.value as
+    HTMLElement)` (DatePicker L1322 precedent; overlay narrows via `overlay
+    &&`).
+- Track-2 outcome (Select.ts): 39 → 23 `\bany\b` lines = 20 KEEP+flag +
+  3 prose (L515/525/530 doc comments — not code). Narrowings applied,
+  each probe-verified: SelectChangeEvent.value→unknown ·
+  SelectFilterEvent.value→string · SelectContext.option→unknown · props
+  modelValue/defaultValue→unknown + options→unknown[] · header/footer slot
+  value→unknown + options→unknown[] · loader options→unknown[] · content
+  items→unknown[] · emits update:modelValue/value-change→unknown.
+- KEEP+flag additions this batch:
+  - content slot scope `value`/`option`/`optiongroup` (L588/630/648):
+    demos do field access + method calls on the scope, and DataTable demos
+    (StatefulDoc, BasicFilterDoc, AdvancedFilterDoc, CustomersDoc,
+    RowEditDoc, tailwind samples) pass `slotProps.option` into
+    `getSeverity(string)` — `unknown` breaks the showcase typecheck
+    (gate-enforced). `Record<string, unknown>` inferred to break too
+    (not probed).
+  - content slot `contentRef` (L679): narrowing to
+    `(el: Element | ComponentPublicInstance | null)` renders as
+    `(el: undefined) => void` in apidoc — build-apidoc.mjs (~L477-490)
+    takes `type.name` on unions (→ undefined) and drops `[]` on arrays.
+    Pre-existing builder defect (baseline already carries 1
+    `: undefined)` param hit); repairing it repo-wide would churn every
+    component's rendering — out of campaign scope. User decision: revert
+    to `any` + flag; builder repair = separate task.
+- apidoc builder findings (record): (1) the union-rendering defect above;
+  (2) `…Slots.methods` is a LIST of `{name, parameters, returnType,
+  description}` — navigate by `name`, not by key.
+- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit
+  3F/435P of 438 (failures = OrderList "should change order" + PickList
+  ×2, known/unrelated — exact campaign baseline) · apidoc semantic diff
+  vs pristine baseline: 44 changed paths (12 select — all intended, incl.
+  the content slot `items` path · 32 verified carryovers: treeselect 13,
+  panelmenu 5, menu 4, tieredmenu 2, tabmenu 2, menubar 2, megamenu 2,
+  contextmenu 2), 0 ADDED/REMOVED/LOST · ratchet primevue 4319 → 4195
+  (−124) · lint 0E/866W.
+- Lint notes: the temporary Menu template-ref probe spec (untracked, from
+  the templateRef investigation) was deleted pre-commit — its 17 style
+  errors and 2 passing tests are not part of this batch; unit is back to
+  the exact 438 baseline. 9 `style/arrow-parens` errors in Select.vue
+  (single-param `(option) =>` in filter/findIndex callbacks) fixed by
+  dropping the parens; purely syntactic, no runtime change.
+- Commit: (pending)

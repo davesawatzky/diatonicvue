@@ -76,7 +76,7 @@ export interface SelectChangeEvent {
   /**
    * Selected option value
    */
-  value: any
+  value: unknown
 }
 
 /**
@@ -91,7 +91,7 @@ export interface SelectFilterEvent {
   /**
    * Filter value
    */
-  value: any
+  value: string
 }
 
 /**
@@ -265,7 +265,7 @@ export interface SelectContext {
   /**
    * Current item option.
    */
-  option: any
+  option: unknown
   /**
    * Current item index.
    */
@@ -294,11 +294,11 @@ export interface SelectProps {
   /**
    * Value of the component.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -306,7 +306,7 @@ export interface SelectProps {
   /**
    * An array of select items to display as the available options.
    */
-  options?: any[]
+  options?: unknown[]
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -599,11 +599,11 @@ export interface SelectSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom footer template of panel.
@@ -613,11 +613,11 @@ export interface SelectSlots {
     /**
      * Value of the component
      */
-    value: any
+    value: unknown
     /**
      * Displayed options
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom option template.
@@ -667,7 +667,7 @@ export interface SelectSlots {
     /**
      * An array of objects to display for virtualscroller
      */
-    items: any
+    items: unknown[]
     /**
      * Style class of the component
      */
@@ -692,7 +692,7 @@ export interface SelectSlots {
     /**
      * Options of the loader items for virtualscroller
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom clear icon template.
@@ -745,12 +745,12 @@ export interface SelectEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: unknown) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: unknown) => void
   /**
    * Callback to invoke on value change.
    * @param {SelectChangeEvent} event - Custom change event.
