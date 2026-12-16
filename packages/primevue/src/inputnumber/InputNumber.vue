@@ -183,7 +183,7 @@ const emit = defineEmits([
 // Style callbacks read $invalid/$filled/$fluid/focused/maxBoundry()/minBoundry()
 // through the facade; the exposed object is filled after the call (the facade
 // reads `options.exposed` lazily on every access, unwrapping refs).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: InputNumberStyle,
@@ -209,9 +209,11 @@ provide('$parentInstance', base.hostInstance)
 
 const { d_value, writeValue } = base
 
-// Template refs (originally `this.$refs.input` / `this.$refs.clearIcon`)
-const input = ref<any>(null)
-const clearIcon = ref<any>(null)
+// Template refs (originally `this.$refs.input` / `this.$refs.clearIcon`) —
+// component instances; `$el` is the underlying DOM node (InputText renders a
+// root <input>, TimesIcon a root element). Typed by the actual use surface.
+const input = ref<{ $el: HTMLInputElement } | null>(null)
+const clearIcon = ref<{ $el: HTMLElement } | null>(null)
 
 // Legacy custom options (originally non-reactive component options — per-instance
 // closure state here; `lastValue` was not declared on the Options API instance either).
@@ -223,30 +225,30 @@ let _minusSign: RegExp
 let _currency: RegExp
 let _suffix: RegExp
 let _prefix: RegExp
-let _index: any
+let _index: (d: string) => number | undefined
 let groupChar = ''
 let isSpecialChar: boolean | null = null
 let prefixChar: string | null = null
 let suffixChar: string | null = null
-let timer: any
-let lastValue: any
+let timer: ReturnType<typeof setTimeout> | undefined
+let lastValue: string | undefined
 
 const upButtonListeners = computed(() => {
   return {
-    mousedown: (event: any) => onUpButtonMouseDown(event),
+    mousedown: (event: MouseEvent) => onUpButtonMouseDown(event),
     mouseup: () => onUpButtonMouseUp(),
     mouseleave: () => onUpButtonMouseLeave(),
-    keydown: (event: any) => onUpButtonKeyDown(event),
+    keydown: (event: KeyboardEvent) => onUpButtonKeyDown(event),
     keyup: () => onUpButtonKeyUp(),
   }
 })
 
 const downButtonListeners = computed(() => {
   return {
-    mousedown: (event: any) => onDownButtonMouseDown(event),
+    mousedown: (event: MouseEvent) => onDownButtonMouseDown(event),
     mouseup: () => onDownButtonMouseUp(),
     mouseleave: () => onDownButtonMouseLeave(),
-    keydown: (event: any) => onDownButtonKeyDown(event),
+    keydown: (event: KeyboardEvent) => onDownButtonKeyDown(event),
     keyup: () => onDownButtonKeyUp(),
   }
 })
@@ -343,7 +345,7 @@ function constructParser() {
   _index = (d: string) => index.get(d)
 }
 
-function updateConstructParser(newValue: any, oldValue: any) {
+function updateConstructParser(newValue: unknown, oldValue: unknown) {
   if (newValue !== oldValue) {
     constructParser()
   }
@@ -431,7 +433,7 @@ function getSuffixExpression() {
   return new RegExp(`${escapeRegExp(suffixChar || '')}`, 'g')
 }
 
-function formatValue(value: any) {
+function formatValue(value: number | string | null | undefined): string {
   if (value != null) {
     if (value === '-') {
       // Minus sign
@@ -440,7 +442,7 @@ function formatValue(value: any) {
 
     if (props.format) {
       const formatter = new Intl.NumberFormat(props.locale, getOptions() as Intl.NumberFormatOptions)
-      let formattedValue = formatter.format(value)
+      let formattedValue = formatter.format(value as number)
 
       if (props.prefix) {
         formattedValue = props.prefix + formattedValue
@@ -469,7 +471,7 @@ function parseValue(text: string) {
     .replace(_group, '')
     .replace(_minusSign, '-')
     .replace(_decimal, '.')
-    .replace(_numeral, _index)
+    .replace(_numeral, _index as unknown as (substring: string) => string)
 
   if (filteredText) {
     if (filteredText === '-')
@@ -486,7 +488,7 @@ function parseValue(text: string) {
   return null
 }
 
-function repeat(event: any, interval: any, dir: number) {
+function repeat(event: Event, interval: number | null, dir: number) {
   if (props.readonly) {
     return
   }
@@ -518,7 +520,7 @@ function addWithPrecision(base: number, increment: number) {
   return Math.round((base + increment) * precision) / precision
 }
 
-function spin(event: any, dir: number) {
+function spin(event: Event, dir: number) {
   if (input.value) {
     const step = props.step * dir
     const currentValue = parseValue(input.value.$el.value) || 0
@@ -531,9 +533,9 @@ function spin(event: any, dir: number) {
   }
 }
 
-function onUpButtonMouseDown(event: any) {
+function onUpButtonMouseDown(event: MouseEvent) {
   if (!props.disabled) {
-    input.value.$el.focus()
+    input.value!.$el.focus()
     repeat(event, null, 1)
     event.preventDefault()
   }
@@ -557,15 +559,15 @@ function onUpButtonKeyUp() {
   }
 }
 
-function onUpButtonKeyDown(event: any) {
+function onUpButtonKeyDown(event: KeyboardEvent) {
   if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
     repeat(event, null, 1)
   }
 }
 
-function onDownButtonMouseDown(event: any) {
+function onDownButtonMouseDown(event: MouseEvent) {
   if (!props.disabled) {
-    input.value.$el.focus()
+    input.value!.$el.focus()
     repeat(event, null, -1)
     event.preventDefault()
   }
@@ -589,7 +591,7 @@ function onDownButtonKeyUp() {
   }
 }
 
-function onDownButtonKeyDown(event: any) {
+function onDownButtonKeyDown(event: KeyboardEvent) {
   if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
     repeat(event, null, -1)
   }
@@ -597,13 +599,13 @@ function onDownButtonKeyDown(event: any) {
 
 function onUserInput() {
   if (isSpecialChar) {
-    input.value.$el.value = lastValue
+    input.value!.$el.value = lastValue!
   }
 
   isSpecialChar = false
 }
 
-function onInputKeyDown(event: any) {
+function onInputKeyDown(event: KeyboardEvent) {
   if (props.readonly) {
     return
   }
@@ -615,18 +617,18 @@ function onInputKeyDown(event: any) {
 
   if (event.altKey || event.ctrlKey || event.metaKey) {
     isSpecialChar = true
-    lastValue = input.value.$el.value
+    lastValue = input.value!.$el.value
 
     return
   }
 
-  lastValue = event.target.value
+  lastValue = (event.target as HTMLInputElement).value
 
-  let selectionStart = event.target.selectionStart
-  const selectionEnd = event.target.selectionEnd
+  let selectionStart = (event.target as HTMLInputElement).selectionStart!
+  const selectionEnd = (event.target as HTMLInputElement).selectionEnd!
   const selectionRange = selectionEnd - selectionStart
-  const inputValue = event.target.value
-  let newValueStr: any = null
+  const inputValue = (event.target as HTMLInputElement).value
+  let newValueStr: string | number | null = null
   const code = event.code || event.key
 
   switch (code) {
@@ -646,7 +648,7 @@ function onInputKeyDown(event: any) {
           ? selectionStart + 1
           : selectionStart + 2
 
-        input.value.$el.setSelectionRange(cursorPosition, cursorPosition)
+        input.value!.$el.setSelectionRange(cursorPosition, cursorPosition)
       }
       else if (!isNumeralChar(inputValue.charAt(selectionStart - 1))) {
         event.preventDefault()
@@ -658,7 +660,7 @@ function onInputKeyDown(event: any) {
       if (selectionRange > 1) {
         const cursorPosition = selectionEnd - 1
 
-        input.value.$el.setSelectionRange(cursorPosition, cursorPosition)
+        input.value!.$el.setSelectionRange(cursorPosition, cursorPosition)
       }
       else if (!isNumeralChar(inputValue.charAt(selectionStart))) {
         event.preventDefault()
@@ -670,8 +672,8 @@ function onInputKeyDown(event: any) {
     case 'Enter':
     case 'NumpadEnter':
       newValueStr = validateValue(parseValue(inputValue))
-      input.value.$el.value = formatValue(newValueStr)
-      input.value.$el.setAttribute('aria-valuenow', newValueStr)
+      input.value!.$el.value = formatValue(newValueStr)
+      input.value!.$el.setAttribute('aria-valuenow', newValueStr as string)
       updateModel(event, newValueStr)
       break
 
@@ -681,7 +683,7 @@ function onInputKeyDown(event: any) {
       if (selectionStart === selectionEnd) {
         if (selectionStart >= inputValue.length && suffixChar !== null) {
           selectionStart = inputValue.length - suffixChar.length
-          input.value.$el.setSelectionRange(selectionStart, selectionStart)
+          input.value!.$el.setSelectionRange(selectionStart, selectionStart)
         }
 
         const deleteChar = inputValue.charAt(selectionStart - 1)
@@ -698,7 +700,7 @@ function onInputKeyDown(event: any) {
             _decimal.lastIndex = 0
 
             if (decimalLength) {
-              input.value.$el.setSelectionRange(selectionStart - 1, selectionStart - 1)
+              input.value!.$el.setSelectionRange(selectionStart - 1, selectionStart - 1)
             }
             else {
               newValueStr = inputValue.slice(0, selectionStart - 1) + inputValue.slice(selectionStart)
@@ -750,7 +752,7 @@ function onInputKeyDown(event: any) {
             _decimal.lastIndex = 0
 
             if (decimalLength) {
-              input.value.$el.setSelectionRange(selectionStart + 1, selectionStart + 1)
+              input.value!.$el.setSelectionRange(selectionStart + 1, selectionStart + 1)
             }
             else {
               newValueStr = inputValue.slice(0, selectionStart) + inputValue.slice(selectionStart + 1)
@@ -806,7 +808,7 @@ function onInputKeyDown(event: any) {
   }
 }
 
-function onInputKeyPress(event: any) {
+function onInputKeyPress(event: KeyboardEvent) {
   if (props.readonly) {
     return
   }
@@ -826,13 +828,13 @@ function onInputKeyPress(event: any) {
   }
 }
 
-function onPaste(event: any) {
+function onPaste(event: ClipboardEvent) {
   if (props.readonly || props.disabled) {
     return
   }
 
   event.preventDefault()
-  const data = (event.clipboardData || (window as any).clipboardData).getData('Text')
+  const data = (event.clipboardData || (window as unknown as { clipboardData: DataTransfer }).clipboardData).getData('Text')
 
   if (props.inputId === 'integeronly' && /[^\d-]/.test(data)) {
     return
@@ -847,9 +849,9 @@ function onPaste(event: any) {
   }
 }
 
-function onClearClick(event: any) {
+function onClearClick(event: MouseEvent) {
   updateModel(event, null)
-  input.value.$el.focus()
+  input.value!.$el.focus()
 }
 
 function allowMinusSign() {
@@ -915,7 +917,7 @@ function getCharIndexes(val: string) {
   }
 }
 
-function insert(event: any, text: any, sign = { isDecimalSign: false, isMinusSign: false }) {
+function insert(event: Event, text: string, sign = { isDecimalSign: false, isMinusSign: false }) {
   const minusCharIndexOnText = text.search(_minusSign)
 
   _minusSign.lastIndex = 0
@@ -924,11 +926,11 @@ function insert(event: any, text: any, sign = { isDecimalSign: false, isMinusSig
     return
   }
 
-  const selectionStart = input.value.$el.selectionStart
-  const selectionEnd = input.value.$el.selectionEnd
-  const inputValue = input.value.$el.value.trim()
+  const selectionStart = input.value!.$el.selectionStart!
+  const selectionEnd = input.value!.$el.selectionEnd!
+  const inputValue = input.value!.$el.value.trim()
   const { decimalCharIndex, minusCharIndex, suffixCharIndex, currencyCharIndex } = getCharIndexes(inputValue)
-  let newValueStr: any
+  let newValueStr: string
 
   if (sign.isMinusSign) {
     const isNewMinusSign = minusCharIndex === -1
@@ -1010,7 +1012,7 @@ function insertText(value: string, text: string, start: number, end: number) {
 }
 
 function deleteRange(value: string, start: number, end: number) {
-  let newValueStr: any
+  let newValueStr: string
 
   if (end - start === value.length)
     newValueStr = ''
@@ -1024,10 +1026,10 @@ function deleteRange(value: string, start: number, end: number) {
 }
 
 function initCursor() {
-  let selectionStart = input.value.$el.selectionStart
-  let inputValue = input.value.$el.value
+  let selectionStart = input.value!.$el.selectionStart!
+  let inputValue = input.value!.$el.value
   const valueLength = inputValue.length
-  let index: any = null
+  let index: number | null = null
 
   // remove prefix
   const prefixLength = (prefixChar || '').length
@@ -1057,7 +1059,7 @@ function initCursor() {
   }
 
   if (index !== null) {
-    input.value.$el.setSelectionRange(index + 1, index + 1)
+    input.value!.$el.setSelectionRange(index + 1, index + 1)
   }
   else {
     i = selectionStart
@@ -1075,7 +1077,7 @@ function initCursor() {
     }
 
     if (index !== null) {
-      input.value.$el.setSelectionRange(index, index)
+      input.value!.$el.setSelectionRange(index, index)
     }
   }
 
@@ -1083,7 +1085,7 @@ function initCursor() {
 }
 
 function onInputClick() {
-  const currentValue = input.value.$el.value
+  const currentValue = input.value!.$el.value
 
   if (!props.readonly && currentValue !== getSelection()) {
     initCursor()
@@ -1107,12 +1109,12 @@ function resetRegex() {
   _minusSign.lastIndex = 0
 }
 
-function updateValue(event: any, valueStr: any, insertedValueStr: any, operation: any) {
-  const currentValue = input.value.$el.value
-  let newValue: any = null
+function updateValue(event: Event, valueStr: string | number | null, insertedValueStr: string | null, operation: 'insert' | 'range-insert' | 'delete-single' | 'delete-range' | 'delete-back-single') {
+  const currentValue = input.value!.$el.value
+  let newValue: string | number | null = null
 
   if (valueStr != null) {
-    newValue = parseValue(valueStr)
+    newValue = parseValue(valueStr as string)
     newValue = !newValue && !props.allowEmpty
       ? 0
       : newValue
@@ -1122,14 +1124,14 @@ function updateValue(event: any, valueStr: any, insertedValueStr: any, operation
   }
 }
 
-function handleOnInput(event: any, currentValue: any, newValue: any) {
+function handleOnInput(event: Event, currentValue: string | number, newValue: string | number | null) {
   if (isValueChanged(currentValue, newValue)) {
     emit('input', { originalEvent: event, value: newValue, formattedValue: currentValue })
     base.formField.value.onInput?.({ originalEvent: event, value: newValue })
   }
 }
 
-function isValueChanged(currentValue: any, newValue: any) {
+function isValueChanged(currentValue: string | number, newValue: string | number | null) {
   if (newValue === null && currentValue !== null) {
     return true
   }
@@ -1145,46 +1147,46 @@ function isValueChanged(currentValue: any, newValue: any) {
   return false
 }
 
-function validateValue(value: any) {
+function validateValue(value: string | number | null) {
   if (value === '-' || value == null) {
     return null
   }
 
-  if (props.min != null && value < props.min) {
+  if (props.min != null && (value as number) < props.min) {
     return props.min
   }
 
-  if (props.max != null && value > props.max) {
+  if (props.max != null && (value as number) > props.max) {
     return props.max
   }
 
   return value
 }
 
-function updateInput(value: any, insertedValueStr: any, operation: any, valueStr?: any) {
+function updateInput(value: string | number | null, insertedValueStr: string | null, operation: 'insert' | 'range-insert' | 'delete-single' | 'delete-range' | 'delete-back-single' | 'spin', valueStr?: string | number | null) {
   insertedValueStr = insertedValueStr || ''
 
-  const inputValue = input.value.$el.value
+  const inputValue = input.value!.$el.value
   let newValue = formatValue(value)
   const currentLength = inputValue.length
 
   if (newValue !== valueStr) {
-    newValue = concatValues(newValue, valueStr)
+    newValue = concatValues(newValue, valueStr as string)
   }
 
   if (currentLength === 0) {
-    input.value.$el.value = newValue
-    input.value.$el.setSelectionRange(0, 0)
+    input.value!.$el.value = newValue
+    input.value!.$el.setSelectionRange(0, 0)
     const index = initCursor()
     const selectionEnd = index + insertedValueStr.length
 
-    input.value.$el.setSelectionRange(selectionEnd, selectionEnd)
+    input.value!.$el.setSelectionRange(selectionEnd, selectionEnd)
   }
   else {
-    const selectionStart = input.value.$el.selectionStart
-    let selectionEnd = input.value.$el.selectionEnd
+    const selectionStart = input.value!.$el.selectionStart!
+    let selectionEnd = input.value!.$el.selectionEnd!
 
-    input.value.$el.value = newValue
+    input.value!.$el.value = newValue
     const newLength = newValue.length
 
     if (operation === 'range-insert') {
@@ -1203,17 +1205,17 @@ function updateInput(value: any, insertedValueStr: any, operation: any, valueStr
       tRegex.test(newValue.slice(sRegex.lastIndex))
 
       selectionEnd = sRegex.lastIndex + tRegex.lastIndex
-      input.value.$el.setSelectionRange(selectionEnd, selectionEnd)
+      input.value!.$el.setSelectionRange(selectionEnd, selectionEnd)
     }
     else if (newLength === currentLength) {
       if (operation === 'insert' || operation === 'delete-back-single') {
-        input.value.$el.setSelectionRange(selectionEnd + 1, selectionEnd + 1)
+        input.value!.$el.setSelectionRange(selectionEnd + 1, selectionEnd + 1)
       }
       else if (operation === 'delete-single') {
-        input.value.$el.setSelectionRange(selectionEnd - 1, selectionEnd - 1)
+        input.value!.$el.setSelectionRange(selectionEnd - 1, selectionEnd - 1)
       }
       else if (operation === 'delete-range' || operation === 'spin') {
-        input.value.$el.setSelectionRange(selectionEnd, selectionEnd)
+        input.value!.$el.setSelectionRange(selectionEnd, selectionEnd)
       }
     }
     else if (operation === 'delete-back-single') {
@@ -1230,22 +1232,22 @@ function updateInput(value: any, insertedValueStr: any, operation: any, valueStr
       }
 
       _group.lastIndex = 0
-      input.value.$el.setSelectionRange(selectionEnd, selectionEnd)
+      input.value!.$el.setSelectionRange(selectionEnd, selectionEnd)
     }
     else if (inputValue === '-' && operation === 'insert') {
-      input.value.$el.setSelectionRange(0, 0)
+      input.value!.$el.setSelectionRange(0, 0)
       const index = initCursor()
       const selectionEnd = index + insertedValueStr.length + 1
 
-      input.value.$el.setSelectionRange(selectionEnd, selectionEnd)
+      input.value!.$el.setSelectionRange(selectionEnd, selectionEnd)
     }
     else {
       selectionEnd = selectionEnd + (newLength - currentLength)
-      input.value.$el.setSelectionRange(selectionEnd, selectionEnd)
+      input.value!.$el.setSelectionRange(selectionEnd, selectionEnd)
     }
   }
 
-  input.value.$el.setAttribute('aria-valuenow', value)
+  input.value!.$el.setAttribute('aria-valuenow', value as string)
 
   if (clearIcon.value?.$el?.style) {
     clearIcon.value.$el.style.display = isEmpty(newValue)
@@ -1287,31 +1289,31 @@ function getDecimalLength(value: string) {
   return 0
 }
 
-function updateModel(event: any, value: any) {
+function updateModel(event: Event, value: string | number | null) {
   writeValue(value, event)
 }
 
-function onInputFocus(event: any) {
+function onInputFocus(event: FocusEvent) {
   focused.value = true
 
-  if (!props.disabled && !props.readonly && input.value.$el.value !== getSelection() && props.highlightOnFocus) {
-    event.target.select()
+  if (!props.disabled && !props.readonly && input.value!.$el.value !== getSelection() && props.highlightOnFocus) {
+    (event.target as HTMLInputElement).select()
   }
 
   emit('focus', event)
 }
 
-function onInputBlur(event: any) {
+function onInputBlur(event: FocusEvent) {
   focused.value = false
 
-  const input = event.target
+  const input = event.target as HTMLInputElement
   const newValue = validateValue(parseValue(input.value))
 
   emit('blur', { originalEvent: event, value: input.value })
   base.formField.value.onBlur?.(event)
 
   input.value = formatValue(newValue)
-  input.setAttribute('aria-valuenow', newValue)
+  input.setAttribute('aria-valuenow', newValue as string)
   updateModel(event, newValue)
 
   if (!props.disabled && !props.readonly && props.highlightOnFocus) {
