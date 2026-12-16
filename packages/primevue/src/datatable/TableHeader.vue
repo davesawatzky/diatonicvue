@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp, HelperSet } from '@primevue/core/utils'
 import { computed, inject, mergeProps, onBeforeUnmount, provide, reactive } from 'vue'
@@ -48,15 +49,15 @@ const props = defineProps({
     default: 'single',
   },
   groupRowSortField: {
-    type: [String, Function],
+    type: [String, Function] as PropType<string | ((item: unknown) => string) | null>,
     default: null,
   },
   sortField: {
-    type: [String, Function],
+    type: [String, Function] as PropType<string | ((item: unknown) => string) | null>,
     default: null,
   },
   sortOrder: {
-    type: Number,
+    type: Number as PropType<number | null>,
     default: null,
   },
   multiSortMeta: {

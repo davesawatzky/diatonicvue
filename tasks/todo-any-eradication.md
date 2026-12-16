@@ -170,9 +170,9 @@ structure proof in comment) · `expandPath(path: string[])`.
         range, resize/drag scalars, styleElement — re-scoped into 1.3c
         because precise typing there forces read-site fixes inside the
         handler bodies)
-  - [ ] 1.3c DataTable.vue part 2 — event handlers + sort/filter/selection
-        cluster + re-scoped lets (multiSortMeta PropType, d_sortField/
-        d_sortOrder/d_groupRowsSortMeta, anchor/rangeRowIndex,
+  - [x] 1.3c DataTable.vue part 2 — event handlers + sort/filter/selection
+        cluster + re-scoped lets (2026-12-16; multiSortMeta PropType,
+        d_sortField/d_sortOrder/d_groupRowsSortMeta, anchor/rangeRowIndex,
         lastResizeHelperX, resizeColumnElement, colReorderIcon*,
         draggedRowIndex/droppedRowIndex, styleElement; child emits are
         array-form → $event unconstrained; evidence = body usage +
@@ -1716,5 +1716,64 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   green · preview 200.
 - Commit: `22f341806` `types(any-eradication): batch 1.3b — DataTable.vue
   self-contained internals`
+
+### Batch 1.3c — DataTable.vue part 2, handlers + sort/filter/selection cluster (phase 1) — COMPLETE
+
+- Target: `datatable/DataTable.vue` (131 → **0** tokens, −131; ratchet
+  3311 → 3180). Also widened `TableHeader.vue`/`HeaderCell.vue` sortField/
+  groupRowSortField/sortOrder prop casts (their remaining tokens are 1.3d).
+- Cluster narrowings (evidence per site):
+  - sort: `multiSortMeta` → `PropType<DataTableSortMeta[]>` (1.3a published);
+    `d_sortField` → `ref<string | ((item: unknown) => string) | null>`
+    (published `DataTableSortMeta.field` accessor shape; `unknown` param
+    replaces published `any` — also silences no-unsafe-function-type;
+    `d_sortOrder` → `ref<number | null>`; sortSingle/sortMultiple/multisortField
+    `unknown[]`/`unknown`; addMultiSortField `field: string | accessor` +
+    `.order!` bridges; groupRowSortField binding error L2765 fixed by the
+    child prop casts, NOT by blanket `Function`).
+  - filter: getActiveFilters/removeEmptyFilters/filterValidEntries/
+    executeLocalFilter with property-access casts — NEVER `'constraints' in
+    value` (throws on string filter entries); `filter(data: unknown[])` early
+    return → `unknown[] | undefined`, processedData call site `filter(data)!`;
+    `getActiveFilters(props.filters as DataTableFilterMeta)` (props.filters
+    includes null/undefined; filter() only runs when hasFilters).
+  - keyboard/selection: onRowKeyDown `(e: {originalEvent, data, index},
+    slotProps: {rows?})`; arrow/home/end `(KeyboardEvent, Element, number,
+    slotProps)`; tabIndex string writes `as unknown as number` +
+    `as HTMLElement` (Listbox L341/352 precedent); `props.selection as
+    unknown[]` call-site casts; isSelected/findIndex(InSelection/InList)
+    `(unknown, unknown[])`; equals `(unknown, unknown)`; selectRange
+    `event: Event` + `rangeStart/rangeEnd: number | null` + `!` + `-=`.
+  - CSV/resize/drag: generateCSV/exportCSV `(options?:
+    DataTableExportCSVOptions, data?: unknown[])`; onColumnResizeStart/
+    Resize `MouseEvent` + bind-lambda `event as MouseEvent` bridge;
+    findParentHeader `(Element): HTMLElement | null` with verbatim-quirk
+    `while (parent!.nodeName !== 'TH')`; column/row drag handlers
+    `{originalEvent: DragEvent, ...}` + `dataTransfer!` (BodyRow L520-536
+    emit sources: dragstart/dragover wrapped, dragleave/end/drop raw).
+  - toggle: toggleRow `let expandedRows: DataTableExpandedRows | unknown[]`
+    with dataKey-branch `as DataTableExpandedRows` spread cast (Record<
+    string, unknown> spread would not assign); isRowGroupExpanded
+    `(rowData: unknown)`.
+  - tail: addColumnWidthStyles `(widths: unknown[])` (callers number[] /
+    string split(',')) + `styleElement!.innerHTML`; cell/row edit handlers
+    typed with published DataTableCellEditInit/Complete/Cancel +
+    DataTableRowEditInit/Save/Cancel interfaces (BodyCell emits untyped
+    array → handlers only re-emit); onEditingMetaChange
+    `{data: object, field: string, index: number, editing: boolean}`;
+    createLazyLoadEvent → local `DataTableLazyLoadEventShape` interface
+    (published Sort/Page/Filter events span three shapes; .vue emits
+    array-form; optional mutation fields filteredValue/pageCount/page);
+    cloneFilters `filters?: DataTableFilterMeta` (props.filters nullable) →
+    typed `d_filters` ref; dataToRender `unknown[] | undefined`;
+    hasSpacerStyle `(style: unknown)`.
+- Bridge toolkit applied (probe-verified): `!` for nullable arithmetic;
+  whole-literal `as DataTableSortMeta[]`; `as unknown[]` selection unions;
+  leading-`;` cast-assignment house style.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** · lint 0E/**866W** (held exactly — Function-type warnings
+  eliminated via accessor types, not eslint-disable) · generate:dts no drift
+  (generator consumes `.ts` modules only — no `.ts` change; apidoc parity
+  N/A) · ratchet 3311 → **3180 (−131)** · dts:drift green · preview 200.
 
 
