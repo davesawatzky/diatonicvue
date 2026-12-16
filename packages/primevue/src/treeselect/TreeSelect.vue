@@ -657,7 +657,7 @@ function fillNodeMap(node: TreeNode, nodeMap: Record<string, TreeNode>) {
 
 function isSelected(node: TreeNode, keys: TreeSelectionKeys) {
   return props.selectionMode === 'checkbox'
-    ? keys[node?.key] && keys[node?.key].checked
+    ? keys[node?.key] && (keys[node?.key] as { checked: boolean, partialChecked: boolean }).checked
     : keys[node?.key]
 }
 

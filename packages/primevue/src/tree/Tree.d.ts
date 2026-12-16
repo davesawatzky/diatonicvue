@@ -66,7 +66,7 @@ export interface TreeExpandedKeys {
   /**
    * Optional
    */
-  [key: string]: any
+  [key: string]: boolean
 }
 /**
  * Custom selection keys metadata.
@@ -75,7 +75,10 @@ export interface TreeSelectionKeys {
   /**
    * Optional
    */
-  [key: string]: any
+  [key: string]: boolean | {
+    checked: boolean
+    partialChecked: boolean
+  }
 }
 /**
  * Custom filter event.

@@ -69,7 +69,7 @@ export interface TreeExpandedKeys {
   /**
    * Optional
    */
-  [key: string]: any
+  [key: string]: boolean
 }
 
 /**
@@ -79,7 +79,7 @@ export interface TreeSelectionKeys {
   /**
    * Optional
    */
-  [key: string]: any
+  [key: string]: boolean | { checked: boolean, partialChecked: boolean }
 }
 
 /**

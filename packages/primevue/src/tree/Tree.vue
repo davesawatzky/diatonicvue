@@ -405,7 +405,7 @@ function isNodeSelected(node: any) {
 // `checked`); kept for API parity.
 function isChecked(node: any) {
   return props.selectionKeys
-    ? props.selectionKeys[node.key] && props.selectionKeys[node.key].checked
+    ? props.selectionKeys[node.key] && (props.selectionKeys[node.key] as { checked: boolean, partialChecked: boolean }).checked
     : false
 }
 

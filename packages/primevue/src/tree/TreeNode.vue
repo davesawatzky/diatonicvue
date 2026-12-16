@@ -166,13 +166,13 @@ const checkboxMode = computed(() => {
 
 const checked = computed(() => {
   return props.selectionKeys
-    ? props.selectionKeys[props.node.key] && props.selectionKeys[props.node.key].checked
+    ? props.selectionKeys[props.node.key] && (props.selectionKeys[props.node.key] as { checked: boolean, partialChecked: boolean }).checked
     : false
 })
 
 const partialChecked = computed(() => {
   return props.selectionKeys
-    ? props.selectionKeys[props.node.key] && props.selectionKeys[props.node.key].partialChecked
+    ? props.selectionKeys[props.node.key] && (props.selectionKeys[props.node.key] as { checked: boolean, partialChecked: boolean }).partialChecked
     : false
 })
 
