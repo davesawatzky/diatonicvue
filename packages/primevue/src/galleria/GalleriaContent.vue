@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ButtonHTMLAttributes, HTMLAttributes, Slot, StyleValue } from 'vue'
+import type { GalleriaResponsiveOptions } from './Galleria'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesIcon from '@primevue/icons/times'
 import vRipple from 'primevue/ripple'
@@ -31,11 +33,43 @@ const emit = defineEmits(['activeitem-change', 'mask-hide'])
 // NB: the original's root-level `interval: null` custom option was dead
 // (Vue never proxies unknown options — first read was `undefined`, verified
 // empirically) → closure let without initializer.
-let interval: any
+let interval: ReturnType<typeof setInterval> | undefined
 
 // The original reads every Galleria prop through `this.$attrs` (only
 // BaseComponent's props are declared). useAttrs() is the reactive equivalent.
-const attrs = useAttrs() as any
+// The interface below describes exactly the keys this component reads —
+// Galleria.vue's v-bind="$props" applies every prop default, so all are
+// present at runtime (the null-able members mirror the `default: null`
+// props). Interface per ts/consistent-type-definitions; hence the double
+// assertion: interfaces lack the implicit index signature that makes a
+// direct `useAttrs()` cast legal.
+interface GalleriaContentAttrs {
+  value: unknown[] | null
+  activeIndex: number
+  numVisible: number
+  fullScreen: boolean
+  autoPlay: boolean
+  transitionInterval: number
+  showThumbnails: boolean
+  showThumbnailNavigators: boolean
+  showItemNavigators: boolean
+  showIndicators: boolean
+  changeItemOnIndicatorHover: boolean
+  circular: boolean
+  thumbnailsPosition: string
+  verticalThumbnailViewPortHeight: string
+  responsiveOptions: GalleriaResponsiveOptions[] | null
+  prevButtonProps: ButtonHTMLAttributes | null
+  nextButtonProps: ButtonHTMLAttributes | null
+  containerClass: string | null
+  containerStyle: StyleValue | null
+  containerProps: HTMLAttributes | null
+  ariaLabel: string | null
+  ariaRoledescription: string | null
+  templates: Record<string, Slot | undefined>
+}
+
+const attrs = useAttrs() as unknown as GalleriaContentAttrs
 
 // Mirrors the original's `data()` state; backs the `$params.state`/`$data`
 // channel. NB: the initializers read $attrs at setup time exactly like the
@@ -50,31 +84,31 @@ const state = reactive({
 // component's `cx('root')`): `instance.$attrs.*` resolves via the facade's
 // tracked-$attrs getter; `getPositionClass` needs the exposed channel.
 // Filled after the definition (TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed, state })
 
 const { $id } = base
 
 const closeAriaLabel = computed(() => {
-  return (base.hostInstance as any).$primevue.config.locale.aria ? (base.hostInstance as any).$primevue.config.locale.aria.close : undefined
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined
 })
 
-watch(() => attrs.value, (newVal: any) => {
+watch(() => attrs.value, (newVal) => {
   if (newVal && newVal.length < state.numVisible) {
     state.numVisible = newVal.length
   }
 })
 
-watch(() => attrs.activeIndex, (newVal: any) => {
+watch(() => attrs.activeIndex, (newVal) => {
   state.activeIndex = newVal
 })
 
-watch(() => attrs.numVisible, (newVal: any) => {
+watch(() => attrs.numVisible, (newVal) => {
   state.numVisible = newVal
 })
 
-watch(() => attrs.autoPlay, (newVal: any) => {
+watch(() => attrs.autoPlay, (newVal) => {
   newVal
     ? startSlideShow()
     : stopSlideShow()
@@ -108,7 +142,7 @@ function isAutoPlayActive() {
 
 function startSlideShow() {
   interval = setInterval(() => {
-    const activeIndex = attrs.circular && attrs.value.length - 1 === state.activeIndex
+    const activeIndex = attrs.circular && attrs.value!.length - 1 === state.activeIndex
       ? 0
       : state.activeIndex + 1
 
@@ -185,7 +219,7 @@ Object.assign(exposed, { getPositionClass })
         :value="attrs.value"
         :templates="attrs.templates"
         :num-visible="state.numVisible"
-        :responsive-options="attrs.responsiveOptions"
+        :responsive-options="attrs.responsiveOptions ?? undefined"
         :circular="attrs.circular"
         :is-vertical="isVertical()"
         :content-height="attrs.verticalThumbnailViewPortHeight"

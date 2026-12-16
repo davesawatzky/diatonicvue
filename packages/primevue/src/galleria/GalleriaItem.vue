@@ -67,22 +67,22 @@ const props = defineProps({
 const emit = defineEmits(['start-slideshow', 'stop-slideshow', 'update:activeIndex'])
 
 // Template ref for the indicator <ul> (the original read `this.$refs.indicatorContent`).
-const indicatorContent = ref<any>(null)
+const indicatorContent = ref<HTMLElement | null>(null)
 
 // Facade-read surface for GalleriaStyle's prevButton/nextButton/indicator
 // callbacks (called through this component's `ptm`): the computeds stay live
 // through the facade's unref-on-read. Filled after the definitions
 // (TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed })
 
 const activeItem = computed(() => {
-  return (props.value as any[])[props.activeIndex]
+  return props.value[props.activeIndex]
 })
 
 const ariaSlideLabel = computed(() => {
-  return (base.hostInstance as any).$primevue.config.locale.aria ? (base.hostInstance as any).$primevue.config.locale.aria.slide : undefined
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.slide : undefined
 })
 
 const isNavBackwardDisabled = computed(() => {
@@ -90,7 +90,7 @@ const isNavBackwardDisabled = computed(() => {
 })
 
 const isNavForwardDisabled = computed(() => {
-  return !props.circular && props.activeIndex === (props.value as any[]).length - 1
+  return !props.circular && props.activeIndex === props.value.length - 1
 })
 
 onMounted(() => {
@@ -109,7 +109,7 @@ function getIndicatorPTOptions(index: number) {
 
 function next() {
   const nextItemIndex = props.activeIndex + 1
-  const activeIndex = props.circular && (props.value as any[]).length - 1 === props.activeIndex
+  const activeIndex = props.circular && props.value.length - 1 === props.activeIndex
     ? 0
     : nextItemIndex
 
@@ -121,7 +121,7 @@ function prev() {
     ? props.activeIndex - 1
     : 0
   const activeIndex = props.circular && props.activeIndex === 0
-    ? (props.value as any[]).length - 1
+    ? props.value.length - 1
     : prevItemIndex
 
   emit('update:activeIndex', activeIndex)
@@ -135,7 +135,7 @@ function stopSlideShow() {
   }
 }
 
-function navBackward(e: any) {
+function navBackward(e: MouseEvent) {
   stopSlideShow()
   prev()
 
@@ -144,7 +144,7 @@ function navBackward(e: any) {
   }
 }
 
-function navForward(e: any) {
+function navForward(e: MouseEvent) {
   stopSlideShow()
   next()
 
@@ -166,7 +166,7 @@ function onIndicatorMouseEnter(index: number) {
   }
 }
 
-function onIndicatorKeyDown(event: any, index: number) {
+function onIndicatorKeyDown(event: KeyboardEvent, index: number) {
   switch (event.code) {
     case 'Enter':
     case 'NumpadEnter':
@@ -213,7 +213,7 @@ function onIndicatorKeyDown(event: any, index: number) {
 
 function onRightKey() {
   const indicators = [
-    ...find(indicatorContent.value, '[data-pc-section="indicator"]'),
+    ...find(indicatorContent.value!, '[data-pc-section="indicator"]'),
   ]
   const activeIndex = findFocusedIndicatorIndex()
 
@@ -238,7 +238,7 @@ function onHomeKey() {
 
 function onEndKey() {
   const indicators = [
-    ...find(indicatorContent.value, '[data-pc-section="indicator"]'),
+    ...find(indicatorContent.value!, '[data-pc-section="indicator"]'),
   ]
   const activeIndex = findFocusedIndicatorIndex()
 
@@ -247,11 +247,11 @@ function onEndKey() {
 
 function onTabKey() {
   const indicators = [
-    ...find(indicatorContent.value, '[data-pc-section="indicator"]'),
+    ...find(indicatorContent.value!, '[data-pc-section="indicator"]'),
   ]
   const highlightedIndex = indicators.findIndex(ind => getAttribute(ind, 'data-p-active') === true)
 
-  const activeIndicator = findSingle(indicatorContent.value, '[data-pc-section="indicator"] > [tabindex="0"]')
+  const activeIndicator = findSingle(indicatorContent.value!, '[data-pc-section="indicator"] > [tabindex="0"]')
   const activeIndex = indicators.findIndex(ind => ind === activeIndicator!.parentElement)
 
   const activeCell = indicators[activeIndex].children[0] as HTMLElement
@@ -262,16 +262,16 @@ function onTabKey() {
 
 function findFocusedIndicatorIndex() {
   const indicators = [
-    ...find(indicatorContent.value, '[data-pc-section="indicator"]'),
+    ...find(indicatorContent.value!, '[data-pc-section="indicator"]'),
   ]
-  const activeIndicator = findSingle(indicatorContent.value, '[data-pc-section="indicator"] > [tabindex="0"]')
+  const activeIndicator = findSingle(indicatorContent.value!, '[data-pc-section="indicator"] > [tabindex="0"]')
 
   return indicators.findIndex(ind => ind === activeIndicator!.parentElement)
 }
 
 function changedFocusedIndicator(prevInd: number, nextInd: number) {
   const indicators = [
-    ...find(indicatorContent.value, '[data-pc-section="indicator"]'),
+    ...find(indicatorContent.value!, '[data-pc-section="indicator"]'),
   ]
 
   const prevCell = indicators[prevInd].children[0] as HTMLElement
@@ -287,14 +287,14 @@ function isIndicatorItemActive(index: number) {
 }
 
 function ariaSlideNumber(value: number) {
-  return (base.hostInstance as any).$primevue.config.locale.aria
-    ? (base.hostInstance as any).$primevue.config.locale.aria.slideNumber.replace(/\{slideNumber\}/g, value)
+  return base.hostInstance.$primevue.config.locale.aria
+    ? base.hostInstance.$primevue.config.locale.aria.slideNumber.replace(/\{slideNumber\}/g, value)
     : undefined
 }
 
 function ariaPageLabel(value: number) {
-  return (base.hostInstance as any).$primevue.config.locale.aria
-    ? (base.hostInstance as any).$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
+  return base.hostInstance.$primevue.config.locale.aria
+    ? base.hostInstance.$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
     : undefined
 }
 

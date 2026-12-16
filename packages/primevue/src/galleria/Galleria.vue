@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { addClass, focus } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -145,20 +146,20 @@ const emit = defineEmits(['update:activeIndex', 'update:visible'])
 // (exact Options semantics). NB: the option-level `= null` initializers were
 // dead — Vue never proxies unknown options, so the first read was `undefined`
 // (verified empirically) → lets carry no initializer.
-let container: any
-let mask: any
-let documentKeydownListener: any
+let container: ComponentPublicInstance | null
+let mask: HTMLElement | null
+let documentKeydownListener: ((event: KeyboardEvent) => void) | null
 
 // Mirrors the original's `data()` state; backs the `$params.state`/`$data`
 // channel.
 const state = reactive({
   containerVisible: props.visible,
-  target: null as any,
+  target: null as Element | null,
 })
 
 // Facade-read surface for the spec (`wrapper.vm.onActiveItemChange`); filled
 // after the definition (TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: GalleriaStyle, exposed, state })
 
@@ -187,29 +188,29 @@ onBeforeUnmount(() => {
   }
 })
 
-function onBeforeEnter(el: any) {
-  ZIndex.set('modal', el, props.baseZIndex || (base.hostInstance as any).$primevue.config.zIndex.modal)
+function onBeforeEnter(el: Element) {
+  ZIndex.set('modal', el as HTMLElement, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
 }
 
-function onEnter(el: any) {
+function onEnter(el: Element) {
   state.target = document.activeElement
-  mask.style.zIndex = String(parseInt(el.style.zIndex, 10) - 1)
+  mask!.style.zIndex = String(parseInt((el as HTMLElement).style.zIndex, 10) - 1)
   blockBodyScroll()
   focusFn()
   bindGlobalListeners()
 }
 
 function onBeforeLeave() {
-  !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+  !base.isUnstyled.value && addClass(mask!, 'p-overlay-mask-leave-active')
 }
 
 function onLeave() {
-  focus(state.target)
+  focus(state.target as HTMLElement)
   state.target = null
 }
 
-function onAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
   state.containerVisible = false
   unblockBodyScroll()
   unbindGlobalListeners()
@@ -225,15 +226,15 @@ function maskHide() {
   emit('update:visible', false)
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  container = el as ComponentPublicInstance | null
 }
 
-function maskRef(el: any) {
-  mask = el
+function maskRef(el: Element | ComponentPublicInstance | null) {
+  mask = el as HTMLElement | null
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Escape') {
     maskHide()
   }
@@ -273,7 +274,7 @@ function unbindGlobalListeners() {
 // <script setup> would shadow the import. Not read by specs/style → safe
 // (DataView's `sort` → `sortFn` precedent).
 function focusFn() {
-  const focusTarget = container.$el.querySelector('[autofocus]')
+  const focusTarget = container!.$el.querySelector('[autofocus]')
 
   if (focusTarget) {
     focusTarget.focus()
