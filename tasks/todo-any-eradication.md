@@ -1308,4 +1308,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   866W (after type→interface ×2 + arrow-parens ×2) · apidoc parity 0 lost ·
   generate:dts diff = exactly the 10 narrowings + 1 prose line · ratchet
   3673 → 3518.
-- Commit: `(pending backfill)` `types(any-eradication): batch 1.2f — virtualscroller`
+- Commit: `f19934718` `types(any-eradication): batch 1.2f — virtualscroller`
