@@ -198,7 +198,9 @@ structure proof in comment) · `expandPath(path: string[])`.
         Password.ts + InputOtp.ts + FileUpload.ts + Slider.ts
         (2026-12-16; 41 → 36 tokens; InputNumber all-keep per flag rows
         30/32; Password invalid → Event; FileUpload files ×3 → File[])
-  - [ ] 1.4c DatePicker.vue (59 occurrences)
+  - [x] 1.4c DatePicker.vue (59 occurrences)
+        (2026-12-16; 59 → 0; DateMeta cell descriptor for template v-for
+        literals; time-ref ! invariant; runtime quirks preserved verbatim)
   - [ ] 1.4d InputNumber.vue (50)
   - [ ] 1.4e ColorPicker.vue (37)
   - [ ] 1.4f InputMask.vue + Password.vue (42)
@@ -2110,3 +2112,41 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   :3000 HTTP 200.
 - Commit: `809f2af23` `types(any-eradication): batch 1.4b — input/date
   public surface B` (+12 files, +57/−23; post-commit dts:drift green).
+
+### Batch 1.4c — DatePicker.vue internals (SFC)
+- Scope: DatePicker.vue 59→0 (ratchet 2856 → **2797, −59**; SFC-only —
+  no .d.ts mirror, no public .ts change).
+- Declarations/refs typed per module census: overlay/input lets
+  (`HTMLElement | null` / `HTMLInputElement | null | undefined`), timer/
+  selection-state refs; new `DateMeta` cell-descriptor interface for the
+  template v-for literals (the original Options API code had no type for
+  these literals; some omit otherMonth/today).
+- Computed/consumer casts: `viewDate.value as Date` at .getMonth()/
+  .getFullYear() sites (computed infers `Date | (Date | null)[]`);
+  `(rawValue.value as Date[])` indexing/filter/spread clusters;
+  `(value as Date[])` in formatValue loops.
+- Signatures: onDateSelect/selectDate/dayDataP → `DateMeta`;
+  onMonthSelect/onMonthCellKeydown month param → monthPickerValues
+  element shape `{ value: string, selectable: boolean }`; updateModel
+  mirrors the rawValue domain (incl. `undefined` — parseValue's
+  non-exhaustive selectionMode branch); formatValue → `string`;
+  parseValueForComparison/parseDate/isValidSelection/onInput/getYear
+  per call-site evidence.
+- Time-ref `!` invariant: updateCurrentMetaData() runs synchronously in
+  setup → currentHour/Minute/Second/pm non-null at every arithmetic and
+  validateTime call site (probe-verified: TS reports only the FIRST arg
+  mismatch per call → every arg gets `!` proactively).
+- Runtime behavior unchanged: casts/`!` only; formatDateTime's evolving
+  `let formattedValue = null` kept unannotated (return infers
+  `string | null`); formatValue catch path `value as unknown as string`
+  (TS2352-probed double cast) and parseValueForComparison empty-string
+  crash preserved verbatim.
+- Lint: first pass 2 errors (style/arrow-parens on the new filter/every
+  callbacks) → fixed to as-needed; second pass held exactly.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+  **439P/0F of 439** · lint 0E/**866W** (held exactly) · generate:dts
+  no drift (SFC-only batch, no public .ts change → apidoc parity N/A) ·
+  ratchet 2856 → **2797 (−59)** lowered in the same commit · preview
+  :3000 HTTP 200.
+- Commit: `e6b478254` `types(any-eradication): batch 1.4c — DatePicker.vue
+  internals (59→0)` (+2 files, +222/−203; post-commit dts:drift green).
