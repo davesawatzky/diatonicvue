@@ -216,7 +216,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; 39 → 0; findNext/PrevInput Element→HTMLInputElement;
         Slider MouseEvent | TouchEvent drag path; handleIndex three-member
         domain for index-less template calls)
-  - [ ] 1.4h Editor.vue + FileUpload.vue + FileContent.vue (35)
+  - [x] 1.4h Editor.vue + FileUpload.vue + FileContent.vue (35)
+        (2026-12-16; 35 → 0; quill 2.x real types for Editor (constructor-shape
+        casts for window-global + parceljs branches); FileUploadFile for
+        files/uploadedFiles refs; DragEvent/ProgressEvent handlers)
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
 - [ ] 1.6 long tail — remaining small components
 
@@ -2358,3 +2361,63 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `c8749af33` `types(any-eradication): batch 1.4g — InputOtp.vue +
   Slider.vue internals (39→0)` (+3 files, +52/−52; post-commit dts:drift
   green).
+
+### Batch 1.4h — Editor.vue + FileUpload.vue + FileContent.vue internals (SFC)
+- Scope: Editor.vue 11→0 + FileUpload.vue 22→0 + FileContent.vue 2→0
+  (ratchet 2629 → **2594, −35**; SFC-only — no .d.ts mirror change, no
+  public .ts change).
+- Editor: quill 2.0.3 bundles types (`quill.d.ts` adjacent to `main`; the
+  stale "quill ships no type declarations" comment updated) —
+  `let quill: Quill | null | undefined` (no initializer, first read
+  `undefined`); window global probe → `(window as unknown as {
+  Quill?: EditorQuillConstructor }).Quill`; parceljs branch → `new
+  (QuillModule as unknown as EditorQuillConstructor)(...)` (an ESM
+  namespace is not constructable per the types), webpack branch infers
+  `QuillModule.default`; `on('text-change'|'selection-change')` handler
+  params inferred from quill's literal event overloads (Delta/Range/
+  EmitterSource); `renderValue(value: string)`; `styleExposed` →
+  `Record<string, unknown>`; `formats` prop → `PropType<string[]>` —
+  matches the already-published `Editor.d.ts` (`formats?: string[]`) and
+  fixes the configuration object at all three `new` sites; TS1363 forbids
+  default+named in one `import type`, so two type-only imports from
+  'quill' (import-x no-duplicates exempts type-only imports — probe
+  verified). Import placement per the TieredMenu precedent: imports live
+  in `<script setup>` only (import/first flags the plain block and its
+  --fix corrupts the SFC), while the `EditorQuillConstructor` type
+  declaration stays in the plain block — type declarations in `<script
+  setup>` are function-scoped (TS2304 probe); imports are hoisted to
+  module scope, so the plain block sees them.
+- FileUpload: `files`/`uploadedFiles` → `ref<FileUploadFile[]>` — the
+  existing public `FileUploadFile extends File { objectURL?: string }`
+  from './FileUpload' (1.4f Password→'./Password' precedent; type-only =
+  runtime-erased); `messages` → `ref<string[] | null>([])` + `!` at the
+  three push sites; `progress` → `ref<number | null>(null)` (ProgressBar
+  `value` prop carries `default: null`); `fileInput`/`content` → typed
+  refs + `!` at the unguarded `.click()`/addClass/removeClass sites;
+  `onFileSelect(event: Event | DragEvent)` with `(event as DragEvent)
+  .dataTransfer` double-cast + `(event.target as HTMLInputElement)
+  .files`, `eventFiles!` for-of (lib.dom FileList is iterable under
+  dom.iterable); xhr progress → `ProgressEvent`; drag handlers →
+  `DragEvent` (onDrop's `event.dataTransfer ? ... : ...` narrows within
+  the expression — no cast); helpers (isFileSelected/validate/
+  isFileTypeValid/getFileExtension/isImage) take `File`; `isIE11` →
+  house window/document probe casts; `(file as FileUploadFile)
+  .objectURL = ...`; `duplicateIEEvent: boolean | undefined`; `exposed:
+  Record<string, unknown>`; `setAttribute('data-p-highlight', true as
+  unknown as string)` — DOM coerces identically.
+- FileContent: `files` prop → `PropType<FileUploadFile[]>`;
+  `formatSize(bytes: number)`.
+- Runtime behavior unchanged: casts/`!`/annotations only (+75/−58).
+- Gates: primevue typecheck 0E (iterations: TS2345 `formats` unknown[] vs
+  QuillOptions string[] ×3 `new` sites → PropType; TS18047 `eventFiles`
+  nullable → `!`; TS2304 cross-block type scope → declaration back in the
+  plain block) · showcase typecheck 0E · unit **439P/0F of 439** · lint
+  0E/**866W** (first run on the intermediate tree caught 2E — import/first
+  + import/no-named-default on `{ default as Quill }` in the plain block;
+  fixed per TieredMenu precedent, re-run green) · generate:dts no drift
+  (256 generated, zero diff — SFC-only → apidoc parity N/A) · ratchet
+  2629 → **2594 (−35)** lowered in the same commit · post-commit
+  dts:drift green · preview :3000 HTTP 200.
+- Commit: `e3f627674` `types(any-eradication): batch 1.4h — Editor.vue +
+  FileUpload.vue + FileContent.vue internals (35→0)` (+4 files,
+  +75/−58).
