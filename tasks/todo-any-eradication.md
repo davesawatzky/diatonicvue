@@ -1974,7 +1974,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439** · lint 0E/**866W** (held exactly; 4 self-inflicted errors —
   sort-named-imports R-before-S order + 3 style/arrow-parens — fixed
   pre-commit) · ratchet 3021 → **2918 (−103)** · preview 200.
-- Commit: (pending backfill) `types(any-eradication): batch 1.3e-ii —
-  treetable .vue family`
+- Commit: `698f78e9c` `types(any-eradication): batch 1.3e-ii — treetable
+  .vue family`
 
 
