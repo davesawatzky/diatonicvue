@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { GalleriaResponsiveOptions } from './Galleria'
 import { addClass, find, findSingle, getAttribute, removeClass, setAttribute } from '@primeuix/utils/dom'
 import { localeComparator, sort } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -88,13 +89,13 @@ const emit = defineEmits(['stop-slideshow', 'update:activeIndex'])
 // declarations (Vue never proxies unknown options, so the first read was
 // `undefined`, verified empirically) → lets carry no initializer.
 // `documentResizeListener` was not even declared in the original.
-let startPos: any
-let thumbnailsStyle: any
-let sortedResponsiveOptions: any
-let documentResizeListener: any
+let startPos: { x: number, y: number } | undefined
+let thumbnailsStyle: HTMLStyleElement | null
+let sortedResponsiveOptions: GalleriaResponsiveOptions[] | null
+let documentResizeListener: (() => void) | null
 
 // Template ref for the items container (the original read `this.$refs.itemsContainer`).
-const itemsContainer = ref<any>(null)
+const itemsContainer = ref<HTMLElement | null>(null)
 
 // Mirrors the original's `data()` state; backs the `$params.state`/`$data`
 // channel. NB: the original's dead `page: 0` data member (no reads anywhere)
@@ -111,24 +112,24 @@ const state = reactive({
 // thumbnailItem callbacks (called through this component's `ptm`): the computeds
 // stay live through the facade's unref-on-read. Filled after the definitions
 // (TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed, state })
 
 const ariaPrevButtonLabel = computed(() => {
-  return (base.hostInstance as any).$primevue.config.locale.aria ? (base.hostInstance as any).$primevue.config.locale.aria.prevPageLabel : undefined
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.prevPageLabel : undefined
 })
 
 const ariaNextButtonLabel = computed(() => {
-  return (base.hostInstance as any).$primevue.config.locale.aria ? (base.hostInstance as any).$primevue.config.locale.aria.nextPageLabel : undefined
+  return base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.nextPageLabel : undefined
 })
 
 const isNavBackwardDisabled = computed(() => {
-  return (!props.circular && state.d_activeIndex === 0) || (props.value as any[]).length <= state.d_numVisible
+  return (!props.circular && state.d_activeIndex === 0) || props.value.length <= state.d_numVisible
 })
 
 const isNavForwardDisabled = computed(() => {
-  return (!props.circular && state.d_activeIndex === (props.value as any[]).length - 1) || (props.value as any[]).length <= state.d_numVisible
+  return (!props.circular && state.d_activeIndex === props.value.length - 1) || props.value.length <= state.d_numVisible
 })
 
 watch(() => props.numVisible, (newValue, oldValue) => {
@@ -157,10 +158,10 @@ onUpdated(() => {
     if (state.d_activeIndex <= getMedianItemIndex()) {
       totalShiftedItems = 0
     }
-    else if ((props.value as any[]).length - state.d_numVisible + getMedianItemIndex() < state.d_activeIndex) {
-      totalShiftedItems = state.d_numVisible - (props.value as any[]).length
+    else if (props.value.length - state.d_numVisible + getMedianItemIndex() < state.d_activeIndex) {
+      totalShiftedItems = state.d_numVisible - props.value.length
     }
-    else if ((props.value as any[]).length - state.d_numVisible < state.d_activeIndex && state.d_numVisible % 2 === 0) {
+    else if (props.value.length - state.d_numVisible < state.d_activeIndex && state.d_numVisible % 2 === 0) {
       totalShiftedItems = state.d_activeIndex * -1 + getMedianItemIndex() + 1
     }
     else {
@@ -171,14 +172,14 @@ onUpdated(() => {
       state.totalShiftedItems = totalShiftedItems
     }
 
-    itemsContainer.value.style.transform = props.isVertical
+    itemsContainer.value!.style.transform = props.isVertical
       ? `translate3d(0, ${totalShiftedItems * (100 / state.d_numVisible)}%, 0)`
       : `translate3d(${totalShiftedItems * (100 / state.d_numVisible)}%, 0, 0)`
 
     if (state.d_oldActiveItemIndex !== state.d_activeIndex) {
       document.body.setAttribute('data-p-items-hidden', 'false')
-      !base.isUnstyled.value && removeClass(itemsContainer.value, 'p-items-hidden')
-      itemsContainer.value.style.transition = 'transform 500ms ease 0s'
+      !base.isUnstyled.value && removeClass(itemsContainer.value!, 'p-items-hidden')
+      itemsContainer.value!.style.transition = 'transform 500ms ease 0s'
     }
 
     state.d_oldActiveItemIndex = state.d_activeIndex
@@ -192,26 +193,26 @@ onBeforeUnmount(() => {
   }
 
   if (thumbnailsStyle) {
-    thumbnailsStyle.parentNode.removeChild(thumbnailsStyle)
+    thumbnailsStyle.parentNode!.removeChild(thumbnailsStyle)
   }
 })
 
 function step(dir: number) {
   let totalShiftedItems = state.totalShiftedItems + dir
 
-  if (dir < 0 && -1 * totalShiftedItems + state.d_numVisible > (props.value as any[]).length - 1) {
-    totalShiftedItems = state.d_numVisible - (props.value as any[]).length
+  if (dir < 0 && -1 * totalShiftedItems + state.d_numVisible > props.value.length - 1) {
+    totalShiftedItems = state.d_numVisible - props.value.length
   }
   else if (dir > 0 && totalShiftedItems > 0) {
     totalShiftedItems = 0
   }
 
   if (props.circular) {
-    if (dir < 0 && (props.value as any[]).length - 1 === state.d_activeIndex) {
+    if (dir < 0 && props.value.length - 1 === state.d_activeIndex) {
       totalShiftedItems = 0
     }
     else if (dir > 0 && state.d_activeIndex === 0) {
-      totalShiftedItems = state.d_numVisible - (props.value as any[]).length
+      totalShiftedItems = state.d_numVisible - props.value.length
     }
   }
 
@@ -243,7 +244,7 @@ function getMedianItemIndex() {
     : index - 1
 }
 
-function navBackward(e: any) {
+function navBackward(e: MouseEvent | TouchEvent) {
   stopSlideShow()
 
   const prevItemIndex = state.d_activeIndex !== 0
@@ -256,7 +257,7 @@ function navBackward(e: any) {
   }
 
   const activeIndex = props.circular && state.d_activeIndex === 0
-    ? (props.value as any[]).length - 1
+    ? props.value.length - 1
     : prevItemIndex
 
   emit('update:activeIndex', activeIndex)
@@ -266,18 +267,18 @@ function navBackward(e: any) {
   }
 }
 
-function navForward(e: any) {
+function navForward(e: MouseEvent | TouchEvent) {
   stopSlideShow()
 
-  const nextItemIndex = state.d_activeIndex === (props.value as any[]).length - 1
-    ? (props.value as any[]).length - 1
+  const nextItemIndex = state.d_activeIndex === props.value.length - 1
+    ? props.value.length - 1
     : state.d_activeIndex + 1
 
   if (nextItemIndex + state.totalShiftedItems > getMedianItemIndex() && (-1 * state.totalShiftedItems < getTotalPageNumber() - 1 || props.circular)) {
     step(-1)
   }
 
-  const activeIndex = props.circular && (props.value as any[]).length - 1 === state.d_activeIndex
+  const activeIndex = props.circular && props.value.length - 1 === state.d_activeIndex
     ? 0
     : nextItemIndex
 
@@ -316,7 +317,7 @@ function onItemClick(index: number) {
   }
 }
 
-function onThumbnailKeydown(event: any, index: number) {
+function onThumbnailKeydown(event: KeyboardEvent, index: number) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
     onItemClick(index)
     event.preventDefault()
@@ -356,7 +357,7 @@ function onThumbnailKeydown(event: any, index: number) {
 }
 
 function onRightKey() {
-  const indicators = find(itemsContainer.value, '[data-pc-section="thumbnailitem"]')
+  const indicators = find(itemsContainer.value!, '[data-pc-section="thumbnailitem"]')
   const activeIndex = findFocusedIndicatorIndex()
 
   changedFocusedIndicator(activeIndex, activeIndex + 1 === indicators.length
@@ -379,7 +380,7 @@ function onHomeKey() {
 }
 
 function onEndKey() {
-  const indicators = find(itemsContainer.value, '[data-pc-section="thumbnailitem"]')
+  const indicators = find(itemsContainer.value!, '[data-pc-section="thumbnailitem"]')
   const activeIndex = findFocusedIndicatorIndex()
 
   changedFocusedIndicator(activeIndex, indicators.length - 1)
@@ -387,11 +388,11 @@ function onEndKey() {
 
 function onTabKey() {
   const indicators = [
-    ...find(itemsContainer.value, '[data-pc-section="thumbnailitem"]'),
+    ...find(itemsContainer.value!, '[data-pc-section="thumbnailitem"]'),
   ]
   const highlightedIndex = indicators.findIndex(ind => getAttribute(ind, 'data-p-active') === true)
 
-  const activeIndicator = findSingle(itemsContainer.value, '[tabindex="0"]')
+  const activeIndicator = findSingle(itemsContainer.value!, '[tabindex="0"]')
 
   const activeIndex = indicators.findIndex(ind => ind === activeIndicator!.parentElement)
 
@@ -403,15 +404,15 @@ function onTabKey() {
 
 function findFocusedIndicatorIndex() {
   const indicators = [
-    ...find(itemsContainer.value, '[data-pc-section="thumbnailitem"]'),
+    ...find(itemsContainer.value!, '[data-pc-section="thumbnailitem"]'),
   ]
-  const activeIndicator = findSingle(itemsContainer.value, '[data-pc-section="thumbnailitem"] > [tabindex="0"]')
+  const activeIndicator = findSingle(itemsContainer.value!, '[data-pc-section="thumbnailitem"] > [tabindex="0"]')
 
   return indicators.findIndex(ind => ind === activeIndicator!.parentElement)
 }
 
 function changedFocusedIndicator(prevInd: number, nextInd: number) {
-  const indicators = find(itemsContainer.value, '[data-pc-section="thumbnailitem"]')
+  const indicators = find(itemsContainer.value!, '[data-pc-section="thumbnailitem"]')
 
   const prevCell = indicators[prevInd].children[0] as HTMLElement
   const nextCell = indicators[nextInd].children[0] as HTMLElement
@@ -421,7 +422,7 @@ function changedFocusedIndicator(prevInd: number, nextInd: number) {
   nextCell.focus()
 }
 
-function onTransitionEnd(e: any) {
+function onTransitionEnd(e: TransitionEvent) {
   if (itemsContainer.value && e.propertyName === 'transform') {
     document.body.setAttribute('data-p-items-hidden', 'true')
     !base.isUnstyled.value && addClass(itemsContainer.value, 'p-items-hidden')
@@ -429,7 +430,7 @@ function onTransitionEnd(e: any) {
   }
 }
 
-function onTouchStart(e: any) {
+function onTouchStart(e: TouchEvent) {
   const touchobj = e.changedTouches[0]
 
   startPos = {
@@ -438,24 +439,24 @@ function onTouchStart(e: any) {
   }
 }
 
-function onTouchMove(e: any) {
+function onTouchMove(e: TouchEvent) {
   if (e.cancelable) {
     e.preventDefault()
   }
 }
 
-function onTouchEnd(e: any) {
+function onTouchEnd(e: TouchEvent) {
   const touchobj = e.changedTouches[0]
 
   if (props.isVertical) {
-    changePageOnTouch(e, touchobj.pageY - startPos.y)
+    changePageOnTouch(e, touchobj.pageY - startPos!.y)
   }
   else {
-    changePageOnTouch(e, touchobj.pageX - startPos.x)
+    changePageOnTouch(e, touchobj.pageX - startPos!.x)
   }
 }
 
-function changePageOnTouch(e: any, diff: number) {
+function changePageOnTouch(e: TouchEvent, diff: number) {
   const touchThreshold = 10
 
   if (Math.abs(diff) < touchThreshold) {
@@ -473,8 +474,8 @@ function changePageOnTouch(e: any, diff: number) {
 }
 
 function getTotalPageNumber() {
-  return (props.value as any[]).length > state.d_numVisible
-    ? (props.value as any[]).length - state.d_numVisible + 1
+  return props.value.length > state.d_numVisible
+    ? props.value.length - state.d_numVisible + 1
     : 0
 }
 
@@ -482,7 +483,7 @@ function createStyle() {
   if (!thumbnailsStyle) {
     thumbnailsStyle = document.createElement('style')
     thumbnailsStyle.type = 'text/css'
-    setAttribute(thumbnailsStyle, 'nonce', (base.hostInstance as any).$primevue?.config?.csp?.nonce)
+    setAttribute(thumbnailsStyle, 'nonce', base.hostInstance.$primevue?.config?.csp?.nonce)
     document.body.appendChild(thumbnailsStyle)
   }
 
@@ -495,10 +496,12 @@ function createStyle() {
             `
 
   if (props.responsiveOptions && !base.isUnstyled.value) {
-    sortedResponsiveOptions = [...props.responsiveOptions]
+    // NB: `type: Array` props infer as `unknown[]` (vue) — narrow to the
+    // declared element type (Galleria.ts) for the breakpoint/numVisible reads.
+    sortedResponsiveOptions = [...props.responsiveOptions] as GalleriaResponsiveOptions[]
     const comparer = localeComparator()
 
-    sortedResponsiveOptions.sort((data1: any, data2: any) => {
+    sortedResponsiveOptions.sort((data1: GalleriaResponsiveOptions, data2: GalleriaResponsiveOptions) => {
       const value1 = data1.breakpoint
       const value2 = data2.breakpoint
 
@@ -574,8 +577,8 @@ function isItemActive(index: number) {
 }
 
 function ariaPageLabel(value: number) {
-  return (base.hostInstance as any).$primevue.config.locale.aria
-    ? (base.hostInstance as any).$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
+  return base.hostInstance.$primevue.config.locale.aria
+    ? base.hostInstance.$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
     : undefined
 }
 
