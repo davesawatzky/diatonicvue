@@ -395,10 +395,10 @@ const d_multiSortMeta = ref(props.multiSortMeta
   ? [...props.multiSortMeta]
   : [])
 const d_groupRowsSortMeta = ref<any>(null)
-const d_selectionKeys = ref<any>(null)
+const d_selectionKeys = ref<Record<string, number> | null>(null)
 const d_columnOrder = ref<any>(null)
-const d_editingRowKeys = ref<any>(null)
-const d_editingMeta = ref<any>({})
+const d_editingRowKeys = ref<Record<string, number> | null>(null)
+const d_editingMeta = ref<Record<string, { data: unknown, fields: unknown[] }>>({})
 // cloneFilters is a hoisted function declaration — callable here at init
 // (same position as the original's data() calling this.cloneFilters()).
 const d_filters = ref(cloneFilters(props.filters))
@@ -431,20 +431,20 @@ const state = reactive({
 let rowTouched = false
 let anchorRowIndex: any = null
 let rangeRowIndex: any = null
-let documentColumnResizeListener: any = null
-let documentColumnResizeEndListener: any = null
+let documentColumnResizeListener: ((event: Event) => void) | null = null
+let documentColumnResizeEndListener: (() => void) | null = null
 let lastResizeHelperX: any = null
 let resizeColumnElement: any = null
 let columnResizing = false
 let colReorderIconWidth: any = null
 let colReorderIconHeight: any = null
-let draggedColumn: any = null
-let draggedColumnElement: any = null
+let draggedColumn: unknown = null
+let draggedColumnElement: HTMLElement | null = null
 let draggedRowIndex: any = null
 let droppedRowIndex: any = null
-let rowDragging: any = null
-let columnWidthsState: any = null
-let tableWidthState: any = null
+let rowDragging: boolean | null = null
+let columnWidthsState: string | null = null
+let tableWidthState: string | null = null
 const columnWidthsRestored = false
 
 // Template refs (original `this.$refs.*`) — same-named setup bindings.
@@ -459,16 +459,16 @@ const reorderIndicatorDown = ref()
 // Fields the original never declared (implicitly `undefined` on the Options
 // instance until first assignment) — declared for TS fidelity; the undefined
 // initializers preserve the original semantics exactly.
-let dropPosition: any
+let dropPosition: number | null
 let styleElement: any
 // saveState() compares the serialized state against `_lastSavedState` — the
 // undefined initializer keeps the first-save comparison semantics.
-let _lastSavedState: any
+let _lastSavedState: string | undefined
 // Verbatim quirk: onColumnResizeEnd() only ever assigns null to `resizeColumn`
 // (never read anywhere); the original left it undeclared.
-let resizeColumn: any
+let resizeColumn: null
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: DataTableStyle, exposed, state })
 
@@ -484,7 +484,7 @@ const columns = computed(() => {
   const cols = d_columns.get(base.hostInstance) ?? []
 
   if (cols && props.reorderableColumns && d_columnOrder.value) {
-    const orderedColumns: any[] = []
+    const orderedColumns: unknown[] = []
 
     for (const columnKey of d_columnOrder.value) {
       const column = findColumnByKey(cols, columnKey)
@@ -581,7 +581,7 @@ const allRowsSelected = computed(() => {
         ]
       : processedData.value
 
-    return isNotEmpty(val) && props.selection && Array.isArray(props.selection) && val.every(v => props.selection.some((s: any) => equals(s, v)))
+    return isNotEmpty(val) && props.selection && Array.isArray(props.selection) && val.every(v => props.selection.some((s: unknown) => equals(s, v)))
   }
 })
 
@@ -634,7 +634,7 @@ const dataP = computed(() => {
   })
 })
 
-function columnProp(col: any, prop: string) {
+function columnProp(col: unknown, prop: string) {
   return getVNodeProp(col, prop)
 }
 
@@ -2081,7 +2081,7 @@ function getStorage() {
 
 function saveState() {
   const storage = getStorage()
-  const state: Record<string, any> = {}
+  const state: Record<string, unknown> = {}
 
   if (props.paginator) {
     state.first = d_first.value
@@ -2140,7 +2140,7 @@ function restoreState() {
   const stateString = storage.getItem(props.stateKey)
   const dateFormat = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z/
 
-  const reviver = function (key: string, value: any) {
+  const reviver = function (key: string, value: unknown) {
     if (typeof value === 'string' && dateFormat.test(value)) {
       return new Date(value)
     }
@@ -2158,7 +2158,7 @@ function restoreState() {
     return
   }
 
-  const restoredState: Record<string, any> = {}
+  const restoredState: Record<string, unknown> = {}
 
   if (props.paginator) {
     if (typeof parsedState.first === 'number') {
@@ -2235,7 +2235,7 @@ function restoreState() {
   emit('state-restore', restoredState)
 }
 
-function saveColumnWidths(state: any) {
+function saveColumnWidths(state: Record<string, unknown>) {
   const widths: number[] = []
   const headers = find(base.hostInstance.$el, 'thead[data-pc-section="thead"] > tr > th')
 

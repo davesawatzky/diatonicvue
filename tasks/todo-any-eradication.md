@@ -165,9 +165,18 @@ structure proof in comment) · `expandPath(path: string[])`.
       (TreeTable.vue 64, TreeTableRow 27, HeaderCell 6, BodyCell 4,
       FooterCell 2) + TreeTable.ts/.d.ts 19+19):
   - [x] 1.3a datatable published surface — DataTable.ts + .d.ts (2026-12-16)
-  - [ ] 1.3b DataTable.vue part 1 — props/refs/lets/exposed/state helpers
-  - [ ] 1.3c DataTable.vue part 2 — event handlers (~45 params, emit-source
-        + body-usage evidence; child emits are array-form → $event unconstrained)
+  - [x] 1.3b DataTable.vue part 1 — self-contained lets/refs/exposed/state
+        helpers (2026-12-16; handler-coupled lets — sort mirrors, anchor/
+        range, resize/drag scalars, styleElement — re-scoped into 1.3c
+        because precise typing there forces read-site fixes inside the
+        handler bodies)
+  - [ ] 1.3c DataTable.vue part 2 — event handlers + sort/filter/selection
+        cluster + re-scoped lets (multiSortMeta PropType, d_sortField/
+        d_sortOrder/d_groupRowsSortMeta, anchor/rangeRowIndex,
+        lastResizeHelperX, resizeColumnElement, colReorderIcon*,
+        draggedRowIndex/droppedRowIndex, styleElement; child emits are
+        array-form → $event unconstrained; evidence = body usage +
+        BodyRow emit sources L496-542)
   - [ ] 1.3d datatable cell/row subcomponents (+ ColumnFilter)
   - [ ] 1.3e treetable family
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
@@ -1662,4 +1671,49 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   regenerated .d.ts tokens)** · dts:drift green · preview 200.
 - Commit: `f85d722bf` `types(any-eradication): batch 1.3a — datatable
   published surface`
+
+### Batch 1.3b — DataTable.vue part 1, self-contained internals (phase 1) — COMPLETE
+
+- Target: `datatable/DataTable.vue` (152 → 131 tokens, −21). Scope
+  re-cut mid-batch: only lets/refs whose precise types compile without
+  touching handler bodies; handler-coupled lets (sort mirrors, anchor/
+  range, resize/drag scalars, styleElement) re-scoped to 1.3c — their
+  read sites live in handler bodies and would force cross-batch edits.
+- Narrowings (evidence per site):
+  - `d_selectionKeys`/`d_editingRowKeys` → `Record<string, number> | null`
+    (1.3a published parity; `{key: 1}` map construction).
+  - `d_editingMeta` → `Record<string, { data: unknown, fields: unknown[] }>`
+    (onEditingMetaChange constructs `{ data: {...data}, fields: [] }` per
+    index; `&&`-idiom narrowing verified by typecheck).
+  - documentColumnResize(End)Listener → `((event: Event) => void) | null` /
+    `(() => void) | null` (L1698/L1708 assignment shapes; addEventListener
+    call sites are post-assignment or guarded).
+  - `draggedColumn` → `unknown` (Column instance from HelperSet — core
+    untyped, phase 3); `draggedColumnElement` → `HTMLElement | null`
+    (findParentHeader returns TH element; every read guarded — L1763/1768
+    `&&`-narrowed, L1795/L1807 `if`-guarded incl. L1857 `.draggable`;
+    getIndex(element: HTMLElement) satisfied inside guards).
+  - `rowDragging` → `boolean | null` · `columnWidthsState`/`tableWidthState`
+    → `string | null` (split(',') + CSS width reads, both guarded).
+  - `dropPosition` → `number | null` (assigned 1/-1/null; reads are `===`
+    comparisons only — null-safe).
+  - `_lastSavedState` → `string | undefined` (serializedState compare/assign).
+  - `resizeColumn` → `null` (verbatim quirk: assigned null only, never read
+    — comment already documents).
+  - `exposed` → `Record<string, unknown>` (SelectButton 1.2h precedent;
+    core `exposed?: Record<string, any>` accepts; Object.assign target).
+  - `orderedColumns` → `unknown[]` (HelperSet.get → any[]; spread union
+    collapses to any[] so columns computed surface unchanged).
+  - selection-check lambda `(s: any)` → `(s: unknown)` (equals takes any).
+  - `columnProp(col: any)` → `col: unknown` (getVNodeProp(vnode: any) core).
+  - saveState `state` / restoreState `restoredState` / saveColumnWidths
+    `state` → `Record<string, unknown>` (all write-sites; emit array-form
+    unchecked) · reviver `value: any` → `unknown` (JSON.parse reviver
+    accepts; typeof-narrowed body).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** · lint 0E/866W · generate:dts no drift (no .ts change — apidoc
+  parity N/A) · ratchet 3332 → **3311 (−21, no .d.ts mirror)** · dts:drift
+  green · preview 200.
+- Commit: (backfill below)
+
 
