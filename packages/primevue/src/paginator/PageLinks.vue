@@ -32,7 +32,7 @@ function getPTOptions(pageLink: number, key: string) {
   })
 }
 
-function onPageLinkClick(event: any, pageLink: number) {
+function onPageLinkClick(event: MouseEvent, pageLink: number) {
   emit('click', {
     originalEvent: event,
     value: pageLink,

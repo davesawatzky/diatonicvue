@@ -32,7 +32,7 @@ watch(() => props.page, (newValue) => {
   d_page.value = newValue
 })
 
-function onChange(value: any) {
+function onChange(value: number) {
   if (value !== props.page) {
     d_page.value = value
     emit('page-change', value - 1)

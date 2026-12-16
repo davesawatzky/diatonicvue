@@ -67,36 +67,36 @@ const state = reactive({ d_first, d_rows })
 
 // The original's mutable non-reactive instance field (root-level custom
 // option) → closure let (exact Options semantics; Dialog precedent).
-let styleElement: any = null
+let styleElement: HTMLStyleElement | null = null
 
 function hasBreakpoints() {
   return typeof props.template === 'object'
 }
 
 const templateItems = computed(() => {
-  let keys: any = {}
+  let keys: Record<string, string | string[]> = {}
 
   if (hasBreakpoints()) {
-    keys = props.template
+    keys = props.template as Record<string, string>
 
     if (!keys.default) {
       keys.default = 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
     }
 
     for (const item in keys) {
-      keys[item] = (props.template as any)[item].split(' ').map((value: string) => {
+      keys[item] = (props.template as Record<string, string>)[item].split(' ').map((value: string) => {
         return value.trim()
       })
     }
 
-    return keys
+    return keys as Record<string, string[]>
   }
 
   keys.default = (props.template as string).split(' ').map((value: string) => {
     return value.trim()
   })
 
-  return keys
+  return keys as Record<string, string[]>
 })
 
 const page = computed(() => {
@@ -184,7 +184,7 @@ function changePage(p: number) {
   }
 }
 
-function changePageToFirst(event: any) {
+function changePageToFirst(event: MouseEvent) {
   if (!isFirstPage.value) {
     changePage(0)
   }
@@ -192,22 +192,22 @@ function changePageToFirst(event: any) {
   event.preventDefault()
 }
 
-function changePageToPrev(event: any) {
+function changePageToPrev(event: MouseEvent) {
   changePage(page.value - 1)
   event.preventDefault()
 }
 
-function changePageLink(event: any) {
+function changePageLink(event: { originalEvent: MouseEvent, value: number }) {
   changePage(event.value - 1)
   event.originalEvent.preventDefault()
 }
 
-function changePageToNext(event: any) {
+function changePageToNext(event: MouseEvent) {
   changePage(page.value + 1)
   event.preventDefault()
 }
 
-function changePageToLast(event: any) {
+function changePageToLast(event: MouseEvent) {
   if (!isLastPage.value) {
     changePage(pageCount.value - 1)
   }
@@ -237,7 +237,7 @@ watch(() => props.totalRecords, (newValue) => {
 // Style-read + spec-read members surfaced through the facade:
 // PaginatorStyle's paginator class reads `instance.hasBreakpoints()` and the
 // spec reads pageCount/d_rows and calls changePageToLast/onRowChange.
-const exposed: Record<string, any> = {
+const exposed: Record<string, unknown> = {
   hasBreakpoints,
   pageCount,
   d_rows,
@@ -262,11 +262,11 @@ function createStyle() {
 
     let innerHTML = ''
 
-    const keys = Object.keys(props.template as any)
-    const sortedBreakpoints: any = {}
+    const keys = Object.keys(props.template as Record<string, string>)
+    const sortedBreakpoints: Record<string, string> = {}
 
     keys.sort((a, b) => parseInt(a) - parseInt(b)).forEach((key) => {
-      sortedBreakpoints[key] = (props.template as any)[key]
+      sortedBreakpoints[key] = (props.template as Record<string, string>)[key]
     })
 
     for (const [index, [key]] of Object.entries(Object.entries(sortedBreakpoints))) {

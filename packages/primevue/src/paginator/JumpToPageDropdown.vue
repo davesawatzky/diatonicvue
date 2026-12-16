@@ -26,7 +26,7 @@ const emit = defineEmits(['page-change'])
 const base = useBaseComponent(props, { hostName: 'Paginator' })
 
 const pageOptions = computed(() => {
-  const opts: any[] = []
+  const opts: { label: string, value: number }[] = []
 
   for (let i = 0; i < (props.pageCount ?? 0); i++) {
     opts.push({
@@ -38,7 +38,7 @@ const pageOptions = computed(() => {
   return opts
 })
 
-function onChange(value: any) {
+function onChange(value: number) {
   emit('page-change', value)
 }
 </script>
@@ -54,7 +54,7 @@ function onChange(value: any) {
     :unstyled="unstyled"
     :pt="base.ptm('pcJumpToPageDropdown')"
     data-pc-group-section="pagedropdown"
-    @update:model-value="onChange($event)"
+    @update:model-value="onChange($event as number)"
   >
     <template v-if="templates.jumptopagedropdownicon" #dropdownicon="slotProps">
       <component :is="templates.jumptopagedropdownicon" :class="slotProps.class" />

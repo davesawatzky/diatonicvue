@@ -26,13 +26,13 @@ const emit = defineEmits(['rows-change'])
 const base = useBaseComponent(props, { hostName: 'Paginator' })
 
 const rowsOptions = computed(() => {
-  const opts: any[] = []
+  const opts: { label: string, value: number }[] = []
 
   if (props.options) {
     for (let i = 0; i < props.options.length; i++) {
       opts.push({
         label: String(props.options[i]),
-        value: props.options[i],
+        value: props.options[i] as number,
       })
     }
   }
@@ -40,7 +40,7 @@ const rowsOptions = computed(() => {
   return opts
 })
 
-function onChange(value: any) {
+function onChange(value: number) {
   emit('rows-change', value)
 }
 </script>
@@ -56,7 +56,7 @@ function onChange(value: any) {
     :unstyled="unstyled"
     :pt="base.ptm('pcRowPerPageDropdown')"
     data-pc-group-section="pagedropdown"
-    @update:model-value="onChange($event)"
+    @update:model-value="onChange($event as number)"
   >
     <template v-if="templates.rowsperpagedropdownicon" #dropdownicon="slotProps">
       <component :is="templates.rowsperpagedropdownicon" :class="slotProps.class" />
