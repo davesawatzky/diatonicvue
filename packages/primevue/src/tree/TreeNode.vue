@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { TreeNode as TreeNodeType } from 'primevue/treenode'
+import type { TreeSelectionKeys } from './Tree'
+import type { useTreeDragDropService } from './TreeDragDropService'
 import { find, findSingle, getAttribute, getOuterHeight, getOuterWidth } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
@@ -97,6 +100,19 @@ const emit = defineEmits([
   'node-dragleave',
 ])
 
+// The shape of Tree's host facade this component reads through `$pcTree`
+// (Tree provides `base.hostInstance` — untyped in core — so this
+// interface is the read-side contract: unref-on-read drag state through the
+// facade, the drag-service closure let behind a live getter (Tree.vue), and
+// allowNodeDrop).
+interface TreeHostFacade {
+  allowNodeDrop: (dropNode: TreeNodeType | null) => boolean
+  dragNode: TreeNodeType | null
+  dragNodeIndex: number | null
+  dragNodeSubNodes: TreeNodeType[] | null
+  dragDropService: ReturnType<typeof useTreeDragDropService> | null
+}
+
 // NB: the original declares `nodeTouched: false` / `toggleClicked: false` as
 // root-level custom options — dead declarations: Vue never proxies unknown
 // options, so the first read returned `undefined` and later reads/writes went
@@ -104,8 +120,8 @@ const emit = defineEmits([
 // initializers mirror that exactly (the `=== false` check in
 // setTabIndexForSelectionMode distinguishes undefined from false); the option
 // declarations are deleted.
-let nodeTouched: any
-let toggleClicked: any
+let nodeTouched: boolean | undefined
+let toggleClicked: boolean | undefined
 
 // Mirrors the original's `data()` state; backs the `$params.state`/`$data`
 // channel.
@@ -116,13 +132,13 @@ const state = reactive({
 })
 
 // Template ref for the node's <li> (the original read `this.$refs.currentNode`).
-const currentNode = ref<any>(null)
+const currentNode = ref<HTMLElement | null>(null)
 
 // Facade-read surface for TreeStyle's node/nodeContent callbacks (`instance.leaf`,
 // `instance.selectable`, ...); `node` resolves via the facade's props step and
 // `$parentInstance` via the facade target. Filled after the definitions
 // (TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed, state })
 
@@ -132,7 +148,7 @@ const base = useBaseComponent(props, { exposed, state })
 // the RAW host (not a facade proxy) for the style callbacks' `instance.leaf`
 // reads to work. `$pcTree` is provided by Tree as `base.hostInstance` →
 // re-providing it unchanged keeps the chain identical to the original.
-const $pcTree = inject<any>('$pcTree', undefined)
+const $pcTree = inject<TreeHostFacade | undefined>('$pcTree', undefined)
 
 const hasChildren = computed(() => {
   return props.node.children && props.node.children.length > 0
@@ -209,7 +225,7 @@ const isDraggable = computed(() => {
 })
 
 const isDroppable = computed(() => {
-  return props.droppableNodes && $pcTree.allowNodeDrop(props.node)
+  return props.droppableNodes && $pcTree!.allowNodeDrop(props.node)
 })
 
 const isNodeDraggable = computed(() => {
@@ -233,13 +249,15 @@ function toggle() {
   toggleClicked = true
 }
 
-function label(node: any) {
+// NB: the public type is `label?: string` only, but the original supported
+// function labels — the cast preserves that legacy branch (erasure-identical).
+function label(node: TreeNodeType) {
   return typeof node.label === 'function'
-    ? node.label()
+    ? (node.label as () => string)()
     : node.label
 }
 
-function onChildNodeToggle(node: any) {
+function onChildNodeToggle(node: TreeNodeType) {
   emit('node-toggle', node)
 }
 
@@ -257,8 +275,8 @@ function getPTOptions(key: string) {
   })
 }
 
-function onClick(event: any) {
-  if (toggleClicked || getAttribute(event.target, '[data-pc-section="nodetogglebutton"]') || getAttribute(event.target.parentElement, '[data-pc-section="nodetogglebutton"]')) {
+function onClick(event: MouseEvent | KeyboardEvent) {
+  if (toggleClicked || getAttribute(event.target as Element, '[data-pc-section="nodetogglebutton"]') || getAttribute((event.target as HTMLElement).parentElement!, '[data-pc-section="nodetogglebutton"]')) {
     toggleClicked = false
 
     return
@@ -280,7 +298,7 @@ function onClick(event: any) {
   nodeTouched = false
 }
 
-function onChildNodeClick(event: any) {
+function onChildNodeClick(event: { originalEvent: MouseEvent | KeyboardEvent, nodeTouched: boolean | undefined, node: TreeNodeType }) {
   emit('node-click', event)
 }
 
@@ -288,7 +306,7 @@ function onTouchEnd() {
   nodeTouched = true
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (!isSameNode(event))
     return
 
@@ -330,10 +348,11 @@ function onKeyDown(event: any) {
   }
 }
 
-function onArrowDown(event: any) {
-  const nodeElement = event.target.getAttribute('data-pc-section') === 'nodetogglebutton'
-    ? event.target.closest('[role="treeitem"]')
-    : event.target
+function onArrowDown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement
+  const nodeElement = target.getAttribute('data-pc-section') === 'nodetogglebutton'
+    ? target.closest('[role="treeitem"]')!
+    : target
   const listElement = nodeElement.children[1]
 
   if (listElement) {
@@ -355,8 +374,8 @@ function onArrowDown(event: any) {
   event.preventDefault()
 }
 
-function onArrowUp(event: any) {
-  const nodeElement = event.target
+function onArrowUp(event: KeyboardEvent) {
+  const nodeElement = event.target as HTMLElement
 
   if (nodeElement.previousElementSibling) {
     focusRowChange(nodeElement, nodeElement.previousElementSibling, findLastVisibleDescendant(nodeElement.previousElementSibling))
@@ -372,11 +391,14 @@ function onArrowUp(event: any) {
   event.preventDefault()
 }
 
-function onArrowRight(event: any) {
+function onArrowRight(event: KeyboardEvent) {
   if (leaf.value || expanded.value)
     return
 
-  event.currentTarget.tabIndex = -1
+  // NB: no leading `;` — after a bare `return` the parser consumes it as the
+  // return's terminator (multi-line ReturnStatement → antfu/curly); the
+  // restricted production + ASI already guarantee the split here.
+  (event.currentTarget as HTMLElement).tabIndex = -1
 
   emit('node-toggle', props.node)
   nextTick(() => {
@@ -384,8 +406,9 @@ function onArrowRight(event: any) {
   })
 }
 
-function onArrowLeft(event: any) {
-  const togglerElement = findSingle(event.currentTarget, '[data-pc-section="nodetogglebutton"]') as HTMLElement
+function onArrowLeft(event: KeyboardEvent) {
+  const currentTarget = event.currentTarget as HTMLElement
+  const togglerElement = findSingle(currentTarget, '[data-pc-section="nodetogglebutton"]') as HTMLElement
 
   if (props.level === 0 && !expanded.value) {
     return false
@@ -397,14 +420,14 @@ function onArrowLeft(event: any) {
     return false
   }
 
-  const target = findBeforeClickableNode(event.currentTarget)
+  const target = findBeforeClickableNode(currentTarget)
 
   if (target) {
-    focusRowChange(event.currentTarget, target)
+    focusRowChange(currentTarget, target)
   }
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   setTabIndexForSelectionMode(event, nodeTouched)
   onClick(event)
 
@@ -415,8 +438,8 @@ function onTabKey() {
   setAllNodesTabIndexes()
 }
 
-function removeNodeFromTree(nodes: any[], nodeToRemove: any) {
-  return nodes.reduce((acc: any[], node) => {
+function removeNodeFromTree(nodes: TreeNodeType[], nodeToRemove: TreeNodeType) {
+  return nodes.reduce((acc: TreeNodeType[], node) => {
     if (node.key === nodeToRemove.key) {
       return acc
     }
@@ -432,7 +455,7 @@ function removeNodeFromTree(nodes: any[], nodeToRemove: any) {
   }, [])
 }
 
-function insertNodeInSiblings(nodes: any[], targetKey: any, nodeToInsert: any, offset: number): any[] {
+function insertNodeInSiblings(nodes: TreeNodeType[], targetKey: string, nodeToInsert: TreeNodeType, offset: number): TreeNodeType[] {
   const targetIndex = nodes.findIndex(n => n.key === targetKey)
 
   if (targetIndex !== -1) {
@@ -451,7 +474,7 @@ function insertNodeInSiblings(nodes: any[], targetKey: any, nodeToInsert: any, o
   })
 }
 
-function addNodeAsChild(nodes: any[], parentKey: any, nodeToInsert: any): any[] {
+function addNodeAsChild(nodes: TreeNodeType[], parentKey: string, nodeToInsert: TreeNodeType): TreeNodeType[] {
   return nodes.map((node) => {
     if (node.key === parentKey) {
       return {
@@ -475,14 +498,14 @@ function addNodeAsChild(nodes: any[], parentKey: any, nodeToInsert: any): any[] 
 }
 
 function insertNodeOnDrop() {
-  const { dragNode, dragNodeIndex, dragNodeSubNodes, dragDropService } = $pcTree
+  const { dragNode, dragNodeIndex, dragNodeSubNodes, dragDropService } = $pcTree!
 
   if (!props.node || dragNodeIndex == null || !dragNode || !dragNodeSubNodes) {
     return null
   }
 
   const position = dropPosition.value
-  let updatedNodes = removeNodeFromTree(props.rootNodes as any[], dragNode)
+  let updatedNodes = removeNodeFromTree(props.rootNodes as TreeNodeType[], dragNode)
 
   if (position < 0) {
     // insert before a Node
@@ -499,7 +522,7 @@ function insertNodeOnDrop() {
 
   emit('value-change', { nodes: updatedNodes })
 
-  dragDropService.stopDrag({
+  dragDropService!.stopDrag({
     node: dragNode,
     subNodes: updatedNodes,
     index: dragNodeIndex,
@@ -508,12 +531,12 @@ function insertNodeOnDrop() {
   return updatedNodes
 }
 
-function onNodeDrop(event: any) {
+function onNodeDrop(event: DragEvent) {
   if (isDroppable.value) {
     event.preventDefault()
     event.stopPropagation()
 
-    const { dragNode } = $pcTree
+    const { dragNode } = $pcTree!
     const position = dropPosition.value
     const isValidDrop = position !== 0 || (position === 0 && isNodeDroppable.value)
 
@@ -560,28 +583,28 @@ function onNodeDrop(event: any) {
   }
 }
 
-function onNodeDragStart(event: any) {
+function onNodeDragStart(event: DragEvent) {
   if (isNodeDraggable.value) {
-    event.dataTransfer.effectAllowed = 'all'
-    event.dataTransfer.setData('text', 'data')
+    event.dataTransfer!.effectAllowed = 'all'
+    event.dataTransfer!.setData('text', 'data')
 
-    const target = event.currentTarget
-    const dragEl = target.cloneNode(true)
-    const toggler = dragEl.querySelector('[data-pc-section="nodetogglebutton"]')
+    const target = event.currentTarget as HTMLElement
+    const dragEl = target.cloneNode(true) as HTMLElement
+    const toggler = dragEl.querySelector<HTMLElement>('[data-pc-section="nodetogglebutton"]')
     const checkbox = dragEl.querySelector('[data-pc-name="pcnodecheckbox"]')
 
     target.setAttribute('data-p-dragging', 'true')
     dragEl.style.width = `${getOuterWidth(target)}px`
     dragEl.style.height = `${getOuterHeight(target)}px`
     dragEl.setAttribute('data-pc-section', 'drag-image')
-    toggler.style.visibility = 'hidden'
+    toggler!.style.visibility = 'hidden'
     checkbox?.remove()
     document.body.appendChild(dragEl)
-    event.dataTransfer.setDragImage(dragEl, 0, 0)
+    event.dataTransfer!.setDragImage(dragEl, 0, 0)
 
     setTimeout(() => document.body.removeChild(dragEl), 0)
 
-    $pcTree.dragDropService.startDrag({
+    $pcTree!.dragDropService!.startDrag({
       node: props.node,
       subNodes: subNodes.value,
       index: props.index,
@@ -593,10 +616,10 @@ function onNodeDragStart(event: any) {
   }
 }
 
-function onNodeDragOver(event: any) {
+function onNodeDragOver(event: DragEvent) {
   if (isDroppable.value) {
-    event.dataTransfer.dropEffect = 'copy'
-    const nodeElement = event.currentTarget
+    event.dataTransfer!.dropEffect = 'copy'
+    const nodeElement = event.currentTarget as HTMLElement
     const rect = nodeElement.getBoundingClientRect()
     const y = event.clientY - rect.top
 
@@ -615,7 +638,7 @@ function onNodeDragOver(event: any) {
     }
   }
   else {
-    event.dataTransfer.dropEffect = 'none'
+    event.dataTransfer!.dropEffect = 'none'
   }
 
   if (props.droppableNodes) {
@@ -640,10 +663,10 @@ function onNodeDragLeave() {
   state.isNodeDropHovered = false
 }
 
-function onNodeDragEnd(event: any) {
-  event.currentTarget?.removeAttribute('data-p-dragging')
+function onNodeDragEnd(event: DragEvent) {
+  ;(event.currentTarget as HTMLElement | null)?.removeAttribute('data-p-dragging')
 
-  $pcTree.dragDropService.stopDrag({
+  $pcTree!.dragDropService!.stopDrag({
     node: props.node,
     subNodes: subNodes.value,
     index: props.index,
@@ -651,7 +674,7 @@ function onNodeDragEnd(event: any) {
 }
 
 function setAllNodesTabIndexes() {
-  const nodes = find(currentNode.value.closest('[data-pc-section="rootchildren"]'), '[role="treeitem"]') as HTMLElement[]
+  const nodes = find(currentNode.value!.closest('[data-pc-section="rootchildren"]')!, '[role="treeitem"]') as HTMLElement[]
 
   // NB: the trailing semicolon is syntactically necessary — without it the
   // next line's `[...nodes]` continues the previous expression (ASI hazard).
@@ -672,13 +695,13 @@ function setAllNodesTabIndexes() {
   [...nodes][0].tabIndex = 0
 }
 
-function setTabIndexForSelectionMode(event: any, nodeTouched: any) {
+function setTabIndexForSelectionMode(event: KeyboardEvent, nodeTouched: boolean | undefined) {
   if (props.selectionMode !== null) {
     const elements = [
-      ...(find(currentNode.value.parentElement, '[role="treeitem"]') as HTMLElement[]),
+      ...(find(currentNode.value!.parentElement!, '[role="treeitem"]') as HTMLElement[]),
     ]
 
-    event.currentTarget.tabIndex = nodeTouched === false
+    ;(event.currentTarget as HTMLElement).tabIndex = nodeTouched === false
       ? -1
       : 0
 
@@ -688,15 +711,15 @@ function setTabIndexForSelectionMode(event: any, nodeTouched: any) {
   }
 }
 
-function focusRowChange(firstFocusableRow: any, currentFocusedRow: any, lastVisibleDescendant?: any) {
-  firstFocusableRow.tabIndex = '-1'
-  currentFocusedRow.tabIndex = '0'
+function focusRowChange(firstFocusableRow: Element, currentFocusedRow: Element, lastVisibleDescendant?: Element) {
+  ;(firstFocusableRow as HTMLElement).tabIndex = '-1' as unknown as number
+  ;(currentFocusedRow as HTMLElement).tabIndex = '0' as unknown as number
 
   focusNode(lastVisibleDescendant || currentFocusedRow)
 }
 
-function findBeforeClickableNode(node: any) {
-  const parentListElement = node.closest('ul').closest('li')
+function findBeforeClickableNode(node: Element) {
+  const parentListElement = node.closest('ul')!.closest('li')
 
   if (parentListElement) {
     const prevNodeButton = findSingle(parentListElement, 'button') as HTMLElement
@@ -705,7 +728,7 @@ function findBeforeClickableNode(node: any) {
       return parentListElement
     }
 
-    return findBeforeClickableNode(node.previousElementSibling)
+    return findBeforeClickableNode(node.previousElementSibling!)
   }
 
   return null
@@ -726,7 +749,7 @@ function toggleCheckbox() {
   })
 }
 
-function propagateDown(node: any, check: boolean, selectionKeys: any) {
+function propagateDown(node: TreeNodeType, check: boolean, selectionKeys: TreeSelectionKeys) {
   if (check && node.selectable != false)
     selectionKeys[node.key] = { checked: true, partialChecked: false }
   else delete selectionKeys[node.key]
@@ -738,16 +761,16 @@ function propagateDown(node: any, check: boolean, selectionKeys: any) {
   }
 }
 
-function propagateUp(event: any) {
+function propagateUp(event: { node: TreeNodeType, check: boolean, selectionKeys: TreeSelectionKeys }) {
   const check = event.check
   const _selectionKeys = { ...event.selectionKeys }
   let checkedChildCount = 0
   let childPartialSelected = false
 
   for (const child of props.node.children) {
-    if (_selectionKeys[child.key] && _selectionKeys[child.key].checked)
+    if (_selectionKeys[child.key] && (_selectionKeys[child.key] as { checked: boolean, partialChecked: boolean }).checked)
       checkedChildCount++
-    else if (_selectionKeys[child.key] && _selectionKeys[child.key].partialChecked)
+    else if (_selectionKeys[child.key] && (_selectionKeys[child.key] as { checked: boolean, partialChecked: boolean }).partialChecked)
       childPartialSelected = true
   }
 
@@ -773,11 +796,11 @@ function propagateUp(event: any) {
 
 // NB: dead in the original (the template wires `@checkbox-change` straight to
 // `propagateUp`, so this relay never runs); kept for API parity.
-function onChildCheckboxChange(event: any) {
+function onChildCheckboxChange(event: { node: TreeNodeType, check: boolean, selectionKeys: TreeSelectionKeys }) {
   emit('checkbox-change', event)
 }
 
-function findNextSiblingOfAncestor(nodeElement: any) {
+function findNextSiblingOfAncestor(nodeElement: Element) {
   const parentNodeElement = getParentNodeElement(nodeElement)
 
   if (parentNodeElement) {
@@ -790,7 +813,7 @@ function findNextSiblingOfAncestor(nodeElement: any) {
   }
 }
 
-function findLastVisibleDescendant(nodeElement: any) {
+function findLastVisibleDescendant(nodeElement: Element) {
   const childrenListElement = nodeElement.children[1]
 
   if (childrenListElement) {
@@ -803,24 +826,24 @@ function findLastVisibleDescendant(nodeElement: any) {
   }
 }
 
-function getParentNodeElement(nodeElement: any) {
-  const parentNodeElement = nodeElement.parentElement.parentElement
+function getParentNodeElement(nodeElement: Element) {
+  const parentNodeElement = nodeElement.parentElement!.parentElement
 
-  return getAttribute(parentNodeElement, 'role') === 'treeitem'
+  return getAttribute(parentNodeElement!, 'role') === 'treeitem'
     ? parentNodeElement
     : null
 }
 
-function focusNode(element: any) {
-  element.focus()
+function focusNode(element: Element) {
+  ;(element as HTMLElement).focus()
 }
 
 function isCheckboxSelectionMode() {
   return props.selectionMode === 'checkbox'
 }
 
-function isSameNode(event: any) {
-  return event.currentTarget && (event.currentTarget.isSameNode(event.target) || event.currentTarget.isSameNode(event.target.closest('[role="treeitem"]')))
+function isSameNode(event: KeyboardEvent) {
+  return event.currentTarget && ((event.currentTarget as Node).isSameNode(event.target as Node | null) || (event.currentTarget as Node).isSameNode((event.target as Element).closest('[role="treeitem"]')))
 }
 
 Object.assign(exposed, {
