@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CarouselResponsiveOptions } from './Carousel'
 import { addClass, find, findSingle, getAttribute, removeClass, setAttribute } from '@primeuix/utils/dom'
 import { localeComparator, sort } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -86,7 +87,7 @@ const emit = defineEmits(['update:page'])
 // start/stopAutoplay, `carouselStyle` in createStyle) — non-reactive;
 // per-instance closure lets mirror them (DeferredContent precedent).
 let isRemainingItemsAdded = false
-let startPos: any
+let startPos: { x: number, y: number } | undefined
 let documentResizeListener: (() => void) | null = null
 let interval: ReturnType<typeof setInterval> | null = null
 let carouselStyle: HTMLStyleElement | null = null
@@ -97,11 +98,11 @@ const d_numVisible = ref(props.numVisible)
 const d_numScroll = ref(props.numScroll)
 const d_oldNumScroll = ref(0)
 const d_oldNumVisible = ref(0)
-const d_oldValue = ref<any>(null)
+const d_oldValue = ref<unknown[] | null>(null)
 const d_page = ref(props.page)
 const totalShiftedItems = ref(props.page * props.numScroll * -1)
 const allowAutoplay = ref(!!props.autoplayInterval)
-const d_circular = ref(props.circular || (props as any).allowAutoplay)
+const d_circular = ref(props.circular || (props as { allowAutoplay?: boolean }).allowAutoplay)
 const swipeThreshold = ref(20)
 
 // Template refs for the original's `this.$refs.itemsContainer` /
@@ -194,7 +195,7 @@ function getItemPTOptions(key: string, index: number) {
   })
 }
 
-function step(dir: number, page: any) {
+function step(dir: number, page: number | undefined) {
   let _totalShiftedItems = totalShiftedItems.value
   const isCircular = isCircularFn()
 
@@ -252,13 +253,13 @@ function step(dir: number, page: any) {
 function calculatePosition() {
   if (itemsContainer.value && props.responsiveOptions) {
     const windowWidth = window.innerWidth
-    let matchedResponsiveOptionsData: any = {
+    let matchedResponsiveOptionsData: Pick<CarouselResponsiveOptions, 'numVisible' | 'numScroll'> = {
       numVisible: props.numVisible,
       numScroll: props.numScroll,
     }
 
-    for (let i = 0; i < (props.responsiveOptions as any[]).length; i++) {
-      const res = (props.responsiveOptions as any[])[i]
+    for (let i = 0; i < (props.responsiveOptions as CarouselResponsiveOptions[]).length; i++) {
+      const res = (props.responsiveOptions as CarouselResponsiveOptions[])[i]
 
       if (parseInt(res.breakpoint, 10) >= windowWidth) {
         matchedResponsiveOptionsData = res
@@ -288,7 +289,13 @@ function calculatePosition() {
   }
 }
 
-function navBackward(e: any, index?: number) {
+// navBackward/navForward receive a real DOM event (click/touch) or, from the
+// props.page watcher, an empty `{}` placeholder; only `.cancelable` and
+// `.preventDefault()` are read, and the `e.cancelable` guard keeps the
+// placeholder from ever reaching preventDefault.
+type CarouselNavEvent = Event | Record<string, never>
+
+function navBackward(e: CarouselNavEvent, index?: number) {
   if (d_circular.value || d_page.value !== 0) {
     step(1, index)
   }
@@ -300,7 +307,7 @@ function navBackward(e: any, index?: number) {
   }
 }
 
-function navForward(e: any, index?: number) {
+function navForward(e: CarouselNavEvent, index?: number) {
   if (d_circular.value || d_page.value < totalIndicators.value - 1) {
     step(-1, index)
   }
@@ -312,7 +319,7 @@ function navForward(e: any, index?: number) {
   }
 }
 
-function onIndicatorClick(e: any, index: number) {
+function onIndicatorClick(e: MouseEvent, index: number) {
   const page = d_page.value
 
   if (index > page) {
@@ -336,7 +343,7 @@ function onTransitionEnd() {
   }
 }
 
-function onTouchStart(e: any) {
+function onTouchStart(e: TouchEvent) {
   const touchobj = e.changedTouches[0]
 
   startPos = {
@@ -345,29 +352,29 @@ function onTouchStart(e: any) {
   }
 }
 
-function onTouchMove(e: any) {
+function onTouchMove(e: TouchEvent) {
   const touchobj = e.changedTouches[0]
   const diff = isVertical()
-    ? touchobj.pageY - startPos.y
-    : touchobj.pageX - startPos.x
+    ? touchobj.pageY - startPos!.y
+    : touchobj.pageX - startPos!.x
 
   if (Math.abs(diff) > swipeThreshold.value && e.cancelable) {
     e.preventDefault()
   }
 }
 
-function onTouchEnd(e: any) {
+function onTouchEnd(e: TouchEvent) {
   const touchobj = e.changedTouches[0]
 
   if (isVertical()) {
-    changePageOnTouch(e, touchobj.pageY - startPos.y)
+    changePageOnTouch(e, touchobj.pageY - startPos!.y)
   }
   else {
-    changePageOnTouch(e, touchobj.pageX - startPos.x)
+    changePageOnTouch(e, touchobj.pageX - startPos!.x)
   }
 }
 
-function changePageOnTouch(e: any, diff: number) {
+function changePageOnTouch(e: TouchEvent, diff: number) {
   if (Math.abs(diff) > swipeThreshold.value) {
     if (diff < 0) {
       // left
@@ -380,7 +387,7 @@ function changePageOnTouch(e: any, diff: number) {
   }
 }
 
-function onIndicatorKeydown(event: any) {
+function onIndicatorKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowRight':
       onRightKey()
@@ -540,7 +547,7 @@ function createStyle() {
         `
 
   if (props.responsiveOptions && !base.isUnstyled.value) {
-    const _responsiveOptions = [...(props.responsiveOptions as any[])]
+    const _responsiveOptions = [...(props.responsiveOptions as CarouselResponsiveOptions[])]
     const comparer = localeComparator()
 
     _responsiveOptions.sort((data1, data2) => {
@@ -596,13 +603,13 @@ function lastIndex() {
   return firstIndex() + d_numVisible.value - 1
 }
 
-function ariaSlideNumber(value: any) {
+function ariaSlideNumber(value: number) {
   return base.hostInstance.$primevue.config.locale.aria
     ? base.hostInstance.$primevue.config.locale.aria.slideNumber.replace(/\{slideNumber\}/g, value)
     : undefined
 }
 
-function ariaPageLabel(value: any) {
+function ariaPageLabel(value: number) {
   return base.hostInstance.$primevue.config.locale.aria
     ? base.hostInstance.$primevue.config.locale.aria.pageLabel.replace(/\{page\}/g, value)
     : undefined
@@ -790,7 +797,7 @@ provide('$parentInstance', base.hostInstance)
               :class="base.cx('item', { index })"
               role="group"
               :aria-hidden="firstIndex() > Number(index) || lastIndex() < Number(index) ? true : undefined"
-              :aria-label="ariaSlideNumber(index)"
+              :aria-label="ariaSlideNumber(Number(index))"
               :aria-roledescription="ariaSlideLabel"
               v-bind="getItemPTOptions('item', Number(index))"
               :data-p-carousel-item-active="firstIndex() <= Number(index) && lastIndex() >= Number(index)"
