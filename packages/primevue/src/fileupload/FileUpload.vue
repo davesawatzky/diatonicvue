@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FileUploadFile } from './FileUpload'
 import { addClass, removeClass } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import PlusIcon from '@primevue/icons/plus'
@@ -159,16 +160,16 @@ const emit = defineEmits([
 // component-level custom options are NOT seeded onto the instance (first read
 // `undefined`, the declared `false` is dead; truthiness-equivalent). The
 // clearIEInput write precedes the next onFileSelect read anyway.
-let duplicateIEEvent: any
+let duplicateIEEvent: boolean | undefined
 
 // Mirrors the original's `data()` state. Top-level refs so VTU's setData
 // (`__isScriptSetup` → setupState merge) can write them.
 const uploadedFileCount = ref(0)
-const files = ref<any[]>([])
-const messages = ref<any>([])
+const files = ref<FileUploadFile[]>([])
+const messages = ref<string[] | null>([])
 const focused = ref(false)
-const progress = ref<any>(null)
-const uploadedFiles = ref<any[]>([])
+const progress = ref<number | null>(null)
+const uploadedFiles = ref<FileUploadFile[]>([])
 
 // The reactive mirror backs the `$params.state` / `$data` channel for PT
 // callbacks. NB: the FileUploadState d.ts is stale — it lists 5 fields, the
@@ -185,8 +186,8 @@ const state = reactive({
 
 // Template refs (the original's string refs `fileInput` — advanced AND basic
 // branches, only one renders at a time — and `content`).
-const fileInput = ref<any>(null)
-const content = ref<any>(null)
+const fileInput = ref<HTMLInputElement | null>(null)
+const content = ref<HTMLElement | null>(null)
 
 // Public surface via the facade `exposed:` channel (never defineExpose — the
 // composable assigns instance.exposed = hostInstance, so template refs and the
@@ -196,7 +197,7 @@ const content = ref<any>(null)
 // plus `upload` were Options-API-public (ref-reachable) in the original and
 // stay exposed (Chart precedent). Everything else (onFileSelect, validate,
 // isIE11, clearInputElement, ...) is template/internal-only → internal.
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: FileUploadStyle, exposed, state })
 
@@ -263,12 +264,12 @@ function upload() {
     uploader()
 }
 
-function onBasicUploaderClick(event: any) {
+function onBasicUploaderClick(event: MouseEvent) {
   if (event.button === 0)
-    fileInput.value.click()
+    fileInput.value!.click()
 }
 
-function onFileSelect(event: any) {
+function onFileSelect(event: Event | DragEvent) {
   if (event.type !== 'drop' && isIE11() && duplicateIEEvent) {
     duplicateIEEvent = false
 
@@ -284,13 +285,13 @@ function onFileSelect(event: any) {
   // NB: local renamed from `files` — the original's `const files` (event
   // FileList) shadowed nothing in Options API (data lives on `this`), but in
   // <script setup> it would shadow the `files` ref (TS + runtime break).
-  const eventFiles = event.dataTransfer ? event.dataTransfer.files : event.target.files
+  const eventFiles = (event as DragEvent).dataTransfer ? (event as DragEvent).dataTransfer!.files : (event.target as HTMLInputElement).files
 
-  for (const file of eventFiles) {
+  for (const file of eventFiles!) {
     if (!isFileSelected(file) && !isFileLimitExceeded()) {
       if (validate(file)) {
         if (isImage(file)) {
-          file.objectURL = window.URL.createObjectURL(file)
+          (file as FileUploadFile).objectURL = window.URL.createObjectURL(file)
         }
 
         files.value.push(file)
@@ -317,7 +318,7 @@ function onFileSelect(event: any) {
 }
 
 function choose() {
-  fileInput.value.click()
+  fileInput.value!.click()
 }
 
 function uploader() {
@@ -341,7 +342,7 @@ function uploader() {
       formData.append(props.name, file, file.name)
     }
 
-    xhr.upload.addEventListener('progress', (event: any) => {
+    xhr.upload.addEventListener('progress', (event: ProgressEvent) => {
       if (event.lengthComputable) {
         progress.value = Math.round((event.loaded * 100) / event.total)
       }
@@ -411,7 +412,7 @@ function onBlur() {
   focused.value = false
 }
 
-function isFileSelected(file: any) {
+function isFileSelected(file: File) {
   if (files.value && files.value.length) {
     for (const sFile of files.value) {
       if (sFile.name + sFile.type + sFile.size === file.name + file.type + file.size)
@@ -423,18 +424,18 @@ function isFileSelected(file: any) {
 }
 
 function isIE11() {
-  return !!(window as any).MSInputMethodContext && !!(document as any).documentMode
+  return !!(window as unknown as { MSInputMethodContext?: unknown }).MSInputMethodContext && !!(document as unknown as { documentMode?: number }).documentMode
 }
 
-function validate(file: any) {
+function validate(file: File) {
   if (props.accept && !isFileTypeValid(file)) {
-    messages.value.push(props.invalidFileTypeMessage.replace('{0}', file.name).replace('{1}', props.accept))
+    messages.value!.push(props.invalidFileTypeMessage.replace('{0}', file.name).replace('{1}', props.accept))
 
     return false
   }
 
   if (props.maxFileSize && file.size > props.maxFileSize) {
-    messages.value.push(props.invalidFileSizeMessage.replace('{0}', file.name).replace('{1}', formatSize(props.maxFileSize)))
+    messages.value!.push(props.invalidFileSizeMessage.replace('{0}', file.name).replace('{1}', formatSize(props.maxFileSize)))
 
     return false
   }
@@ -442,7 +443,7 @@ function validate(file: any) {
   return true
 }
 
-function isFileTypeValid(file: any) {
+function isFileTypeValid(file: File) {
   const acceptableTypes = props.accept!.split(',').map((type: string) => type.trim())
 
   for (const type of acceptableTypes) {
@@ -468,25 +469,25 @@ function isWildcard(fileType: string) {
   return fileType.includes('*')
 }
 
-function getFileExtension(file: any) {
+function getFileExtension(file: File) {
   return `.${file.name.split('.').pop()}`
 }
 
-function isImage(file: any) {
+function isImage(file: File) {
   return /^image\//.test(file.type)
 }
 
-function onDragEnter(event: any) {
+function onDragEnter(event: DragEvent) {
   if (!props.disabled && (!hasFiles.value || props.multiple)) {
     event.stopPropagation()
     event.preventDefault()
   }
 }
 
-function onDragOver(event: any) {
+function onDragOver(event: DragEvent) {
   if (!props.disabled && (!hasFiles.value || props.multiple)) {
-    !base.isUnstyled.value && addClass(content.value, 'p-fileupload-highlight')
-    content.value && content.value.setAttribute('data-p-highlight', true)
+    !base.isUnstyled.value && addClass(content.value!, 'p-fileupload-highlight')
+    content.value && content.value.setAttribute('data-p-highlight', true as unknown as string)
     event.stopPropagation()
     event.preventDefault()
   }
@@ -494,19 +495,19 @@ function onDragOver(event: any) {
 
 function onDragLeave() {
   if (!props.disabled) {
-    !base.isUnstyled.value && removeClass(content.value, 'p-fileupload-highlight')
-    content.value && content.value.setAttribute('data-p-highlight', false)
+    !base.isUnstyled.value && removeClass(content.value!, 'p-fileupload-highlight')
+    content.value && content.value.setAttribute('data-p-highlight', false as unknown as string)
   }
 }
 
-function onDrop(event: any) {
+function onDrop(event: DragEvent) {
   if (!props.disabled) {
-    !base.isUnstyled.value && removeClass(content.value, 'p-fileupload-highlight')
-    content.value && content.value.setAttribute('data-p-highlight', false)
+    !base.isUnstyled.value && removeClass(content.value!, 'p-fileupload-highlight')
+    content.value && content.value.setAttribute('data-p-highlight', false as unknown as string)
     event.stopPropagation()
     event.preventDefault()
 
-    const files = event.dataTransfer ? event.dataTransfer.files : event.target.files
+    const files = event.dataTransfer ? event.dataTransfer.files : (event.target as HTMLInputElement).files
     const allowDrop = props.multiple || (files && files.length === 1)
 
     if (allowDrop) {
@@ -537,7 +538,7 @@ function removeUploadedFile(index: number) {
 }
 
 function clearInputElement() {
-  fileInput.value.value = ''
+  fileInput.value!.value = ''
 }
 
 function clearIEInput() {
@@ -547,7 +548,7 @@ function clearIEInput() {
   }
 }
 
-function formatSize(bytes: any) {
+function formatSize(bytes: number) {
   const k = 1024
   const dm = 3
   const sizes = base.hostInstance.$primevue.config.locale?.fileSizeTypes || [
@@ -582,7 +583,7 @@ function isFileLimitExceeded() {
 
 function checkFileLimit() {
   if (isFileLimitExceeded()) {
-    messages.value.push(props.invalidFileLimitMessage.replace('{0}', props.fileLimit!.toString()))
+    messages.value!.push(props.invalidFileLimitMessage.replace('{0}', props.fileLimit!.toString()))
   }
 }
 

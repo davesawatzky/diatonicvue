@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import type { FileUploadFile } from './FileUpload'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import TimesIcon from '@primevue/icons/times'
 import Badge from 'primevue/badge'
@@ -13,7 +14,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   files: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<FileUploadFile[]>,
     default: () => [],
   },
   badgeSeverity: {
@@ -44,7 +45,7 @@ const base = useBaseComponent(props, {
   hostName: 'FileUpload',
 })
 
-function formatSize(bytes: any) {
+function formatSize(bytes: number) {
   const k = 1024
   const dm = 3
   const sizes = base.hostInstance.$primevue.config.locale?.fileSizeTypes || [

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type Quill from 'quill'
+import type { QuillOptions } from 'quill'
+import type { PropType } from 'vue'
 import { isExist } from '@primeuix/utils/dom'
 import { baseComponentProps } from '@primevue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@primevue/core/usebaseeditableholder'
@@ -23,7 +26,7 @@ const props = defineProps({
     type: Boolean,
   },
   formats: {
-    type: Array,
+    type: Array as PropType<string[]>,
   },
   editorStyle: null,
   modules: null,
@@ -44,7 +47,7 @@ const emit = defineEmits([
 
 // Style callbacks read $invalid through the facade; the exposed object is
 // filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseEditableHolder(props, {
   style: EditorStyle,
@@ -68,8 +71,9 @@ const editorElement = ref<HTMLElement | null>(null)
 // Mirrors the original's `quill: null` root custom option — a per-instance
 // mutable slot. NB: NO initializer — component-level custom options are NOT
 // seeded onto the instance (the original's first read is `undefined`; the
-// declared `null` default is dead).
-let quill: any
+// declared `null` default is dead). Type includes `undefined` for the same
+// reason (first read before the onMounted assignment).
+let quill: Quill | null | undefined
 
 // Watch order mirrors the original `watch` option (the composable's form
 // watchers register first, matching the extends chain's merged watchers).
@@ -101,24 +105,27 @@ onMounted(() => {
 
   if (QuillJS) {
     // Loaded by script only
-    quill = new QuillJS(editorElement.value, configuration)
+    quill = new QuillJS(editorElement.value!, configuration)
     initQuill()
     handleLoad()
   }
   else {
-    // quill ships no type declarations (webpack bundle, no .d.ts) — the
-    // interop branches below are verbatim from the original.
+    // The interop branches below are verbatim from the original (webpack
+    // default export vs parceljs namespace). quill 2.x bundles declarations
+    // (main → quill.d.ts), so the imported namespace is inferred; the
+    // parceljs branch casts to the constructor shape (an ESM namespace is
+    // not constructable per the types).
     import('quill')
-      .then((QuillModule: any) => {
+      .then((QuillModule) => {
         if (QuillModule && isExist(editorElement.value!)) {
           if (QuillModule.default) {
             // webpack
             // eslint-disable-next-line new-cap -- interop: webpack/quill ESM default export is lowercase 'default' by spec
-            quill = new QuillModule.default(editorElement.value, configuration)
+            quill = new QuillModule.default(editorElement.value!, configuration)
           }
           else {
             // parceljs
-            quill = new QuillModule(editorElement.value, configuration)
+            quill = new (QuillModule as unknown as EditorQuillConstructor)(editorElement.value!, configuration)
           }
 
           initQuill()
@@ -134,7 +141,7 @@ onBeforeUnmount(() => {
   quill = null
 })
 
-function renderValue(value: any) {
+function renderValue(value: string) {
   if (quill) {
     if (value) {
       const delta = quill.clipboard.convert({ html: value })
@@ -149,10 +156,10 @@ function renderValue(value: any) {
 function initQuill() {
   renderValue(d_value.value)
 
-  quill.on('text-change', (delta: any, oldContents: any, source: any) => {
+  quill!.on('text-change', (delta, oldContents, source) => {
     if (source === 'user') {
-      let html = quill.getSemanticHTML()
-      const text = quill.getText().trim()
+      let html = quill!.getSemanticHTML()
+      const text = quill!.getText().trim()
 
       if (html === '<p><br></p>') {
         html = ''
@@ -169,9 +176,9 @@ function initQuill() {
     }
   })
 
-  quill.on('selection-change', (range: any, oldRange: any, source: any) => {
-    const html = quill.getSemanticHTML()
-    const text = quill.getText().trim()
+  quill!.on('selection-change', (range, oldRange, source) => {
+    const html = quill!.getSemanticHTML()
+    const text = quill!.getText().trim()
 
     emit('selection-change', {
       htmlValue: html,
@@ -197,6 +204,14 @@ function handleReadOnlyChange() {
 </script>
 
 <script lang="ts">
+// Constructor shape for the two `new` targets that are not statically typed
+// as constructable: the window global probe below + the parceljs namespace
+// branch in <script setup>. Stays in this block because type declarations in
+// <script setup> are function-scoped. The quill type imports live in
+// <script setup> (imports are hoisted to module scope, so this block sees
+// them; import/first flags imports in this block — TieredMenu precedent).
+type EditorQuillConstructor = new (container: HTMLElement | string, options?: QuillOptions) => Quill
+
 // Module-scope Quill resolution (original: top-level
 // `const QuillJS = (function () { try { return window.Quill } catch { return null } })()`
 // — resolved once at module load, shared across every Editor instance). Kept
@@ -205,7 +220,7 @@ function handleReadOnlyChange() {
 // (Toast precedent).
 const QuillJS = (function () {
   try {
-    return (window as any).Quill
+    return (window as unknown as { Quill?: EditorQuillConstructor }).Quill
   }
   catch {
     return null
