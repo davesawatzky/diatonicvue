@@ -104,7 +104,7 @@ export interface SelectButtonChangeEvent {
   /**
    * Single value or an array of values that are selected.
    */
-  value: any
+  value: unknown
 }
 
 /**
@@ -124,11 +124,11 @@ export interface SelectButtonProps {
   /**
    * Value of the component.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -136,7 +136,7 @@ export interface SelectButtonProps {
   /**
    * An array of selectitems to display as the available options.
    */
-  options?: any[] | undefined
+  options?: unknown[] | undefined
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -239,12 +239,12 @@ export interface SelectButtonEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: unknown) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: unknown) => void
   /**
    * Callback to invoke on value change.
    * @param {SelectButtonChangeEvent} event - Custom change event.

@@ -21,7 +21,7 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
@@ -33,7 +33,8 @@ from memory.
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
-| PickList/OrderList | item/option slot scope `item: any` / `option: any` ×4 (PickList.ts L442/460 · OrderList.ts L303/321) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| PickList/OrderList/SelectButton | item/option slot scope `item: any` / `option: any` ×5 (PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -1436,3 +1437,44 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   0 ADDED/REMOVED/LOST. Total 123 = 103 carryovers + 20
   picklist/orderlist.
 - Commit: `4432edbf9` `types(any-eradication): batch 1.2g — picklist, orderlist`
+
+### Batch 1.2h — SelectButton (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `selectbutton/SelectButton.vue` (Track 1, 11 `any` tokens → 0),
+  `selectbutton/SelectButton.ts` (Track 2, 17 tokens → 11, all KEEP+flag).
+- Track-1 decisions:
+  - Option helpers `(option: unknown)` ×6 — options are primitives
+    (BasicDoc: `['One-Way', 'Return']`) OR objects (TemplateDoc: icon/value
+    records), so the `Record<string, unknown>` ListboxOption precedent is
+    wrong for this family; `resolveFieldData(data: any, field: any): any`
+    accepts `unknown` and the inferred return stays `any` → `:on-label` /
+    `:off-label` (ToggleButton `onLabel?: string | undefined`) bindings pass.
+  - `onOptionSelect(event: Event, option: unknown, index?: number)` —
+    ToggleButton.d.ts `'change': (event: Event) => void` → template `$event`
+    is Event.
+  - `let newValue: unknown` (polymorphic: scalar | array | null) +
+    `(newValue as unknown[]).length` read-site cast right after the array
+    assignment — typecheck caught `newValue.length` on unknown (TS18046);
+    no sibling precedent (Select/MultiSelect/Listbox carry no newValue var).
+  - `styleExposed: Record<string, unknown>` (established exposed pattern;
+    core `exposed?: Record<string, any>` accepts).
+  - Runtime props untouched: `options: Array` stays bare (infers
+    `unknown[] | undefined` — 1.2a probe #1), `optionLabel/optionValue/
+    optionDisabled: null` untyped (mirrors BaseSelectButton).
+- Public `.ts` narrowings (6): ChangeEvent.value → `unknown`, Props.
+  modelValue/defaultValue → `unknown`, options → `unknown[] | undefined`,
+  emits update:modelValue/value-change → `unknown`.
+- KEEP+flag (11): PT instance/attrs (ALL rows) · parent (row extended) ·
+  PassThroughAttributes `[key: string]: any` (ALL row) · option-field
+  callbacks optionLabel/optionValue/optionDisabled (L143/147×2/151 — NEW
+  flag row formalizing the resolveFieldData-boundary KEEP from the 1.2a/b/c
+  records: 6 files, 27 sites repo-wide) · formControl `Record<string, any>`
+  (TreeSelect row) · dt `DesignToken<any>` (row) · option slot scope L226
+  (slot-scope row extended — demo evidence: TemplateDoc reads
+  `slotProps.option.icon`).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet 3427 →
+  **3404 (−23 = 17 source + 6 regenerated .d.ts tokens)** · generate:dts
+  6-line diff = exactly the 6 narrowings · apidoc parity: 6 new paths vs
+  pristine baseline (129 = 123 + 6 selectbutton), 0 ADDED/REMOVED/LOST.
+- Commit: `<hash>` — backfilled in the follow-up docs commit.

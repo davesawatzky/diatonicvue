@@ -47,7 +47,7 @@ const emit = defineEmits(['update:modelValue', 'value-change', 'change'])
 
 // Style callbacks read $invalid through the facade; the exposed object is
 // filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseEditableHolder(props, {
   style: SelectButtonStyle,
@@ -74,31 +74,31 @@ const dataP = computed(() => {
   })
 })
 
-function getOptionLabel(option: any) {
+function getOptionLabel(option: unknown) {
   return props.optionLabel
     ? resolveFieldData(option, props.optionLabel)
     : option
 }
 
-function getOptionValue(option: any) {
+function getOptionValue(option: unknown) {
   return props.optionValue
     ? resolveFieldData(option, props.optionValue)
     : option
 }
 
-function getOptionRenderKey(option: any) {
+function getOptionRenderKey(option: unknown) {
   return props.dataKey
     ? resolveFieldData(option, props.dataKey)
     : getOptionLabel(option)
 }
 
-function isOptionDisabled(option: any) {
+function isOptionDisabled(option: unknown) {
   return props.optionDisabled
     ? resolveFieldData(option, props.optionDisabled)
     : false
 }
 
-function isOptionReadonly(option: any) {
+function isOptionReadonly(option: unknown) {
   if (props.allowEmpty)
     return false
 
@@ -112,19 +112,19 @@ function isOptionReadonly(option: any) {
   }
 }
 
-function onOptionSelect(event: any, option: any, index?: number) {
+function onOptionSelect(event: Event, option: unknown, index?: number) {
   if (props.disabled || isOptionDisabled(option) || isOptionReadonly(option)) {
     return
   }
 
   const selected = isSelected(option)
   const optionValue = getOptionValue(option)
-  let newValue: any
+  let newValue: unknown
 
   if (props.multiple) {
     if (selected) {
-      newValue = d_value.value.filter((val: any) => !equals(val, optionValue, equalityKey.value))
-      if (!props.allowEmpty && newValue.length === 0)
+      newValue = d_value.value.filter((val: unknown) => !equals(val, optionValue, equalityKey.value))
+      if (!props.allowEmpty && (newValue as unknown[]).length === 0)
         return
     }
     else {
@@ -143,7 +143,7 @@ function onOptionSelect(event: any, option: any, index?: number) {
   emit('change', { originalEvent: event, value: newValue })
 }
 
-function isSelected(option: any) {
+function isSelected(option: unknown) {
   let selected = false
   const optionValue = getOptionValue(option)
 
