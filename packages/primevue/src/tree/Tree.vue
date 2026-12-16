@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { TreeNode as TreeNodeType } from 'primevue/treenode'
+import type { TreeExpandedKeys, TreeNodeDropEvent, TreeSelectionKeys } from './Tree'
 import { cn } from '@primeuix/utils'
 import { isFunction, resolveFieldData } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -132,32 +134,55 @@ const emit = defineEmits([
   'drag-leave',
 ])
 
+// Internal payload types: the drag service's startDrag event (TreeDragEvent),
+// the node-click relay shape (TreeClickEvent — TreeNode.vue emits it), and
+// the shared filter-params object (TreeFilterParams).
+
+interface TreeDragEvent {
+  node: TreeNodeType
+  subNodes: TreeNodeType[]
+  index: number
+  scope: string | unknown[] | null
+}
+
+interface TreeClickEvent {
+  originalEvent: MouseEvent
+  nodeTouched: boolean
+  node: TreeNodeType
+}
+
+interface TreeFilterParams {
+  searchFields: Array<string | ((...args: unknown[]) => unknown)>
+  filterText: string
+  strict: boolean
+}
+
 // The original's mutable non-reactive instance fields (root-level custom
 // options `dragDropService`/`dragStartCleanup`/`dragStopCleanup`) → closure
 // lets (exact Options semantics: no reactivity, persist across renders). NB:
 // the option-level `= null` initializers were dead — Vue never proxies unknown
 // options, so the first read was `undefined` (verified empirically) → lets
 // carry no initializer.
-let dragDropService: any
-let dragStartCleanup: any
-let dragStopCleanup: any
+let dragDropService: ReturnType<typeof useTreeDragDropService> | null
+let dragStartCleanup: (() => void) | null
+let dragStopCleanup: (() => void) | null
 
 // Mirrors the original's `data()` state; backs the `$params.state`/`$data`
 // channel (TreeStyle's root reads `state.dragHover`) and the exposed channel
 // TreeNode reads through `$pcTree`.
 const state = reactive({
-  d_expandedKeys: props.expandedKeys || {} as any,
-  filterValue: null as any,
-  dragNode: null as any,
-  dragNodeSubNodes: null as any,
-  dragNodeIndex: null as any,
-  dragNodeScope: null as any,
-  dragHover: null as any,
+  d_expandedKeys: (props.expandedKeys || {}) as TreeExpandedKeys,
+  filterValue: null as string | null,
+  dragNode: null as TreeNodeType | null,
+  dragNodeSubNodes: null as TreeNodeType[] | null,
+  dragNodeIndex: null as number | null,
+  dragNodeScope: null as string | unknown[] | null,
+  dragHover: null as boolean | null,
 })
 
 // Facade-read members for TreeNode's `$pcTree.*` reads and the style
 // callbacks; filled after their definitions (TabView precedent).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: TreeStyle, exposed, state })
 
@@ -171,14 +196,14 @@ provide('$parentInstance', base.hostInstance)
 const $pcTreeSelect = inject('$pcTreeSelect', null)
 
 const filteredValue = computed(() => {
-  const filteredNodes: any[] = []
+  const filteredNodes: TreeNodeType[] = []
   const searchFields = isFunction(props.filterBy)
     ? [props.filterBy]
     : (props.filterBy as string).split(',')
-  const filterText = state.filterValue.trim().toLocaleLowerCase(props.filterLocale)
+  const filterText = state.filterValue!.trim().toLocaleLowerCase(props.filterLocale)
   const strict = props.filterMode === 'strict'
 
-  for (const node of props.value as any[]) {
+  for (const node of props.value) {
     const _node = { ...node }
     const paramsWithoutNode = { searchFields, filterText, strict }
 
@@ -200,11 +225,11 @@ const valueToRender = computed(() => {
 })
 
 const empty = computed(() => {
-  return !valueToRender.value || (valueToRender.value as any[]).length === 0
+  return !valueToRender.value || valueToRender.value.length === 0
 })
 
 const emptyMessageText = computed(() => {
-  return (base.hostInstance as any).$primevue.config?.locale?.emptyMessage || ''
+  return base.hostInstance.$primevue.config?.locale?.emptyMessage || ''
 })
 
 const containerDataP = computed(() => {
@@ -249,7 +274,7 @@ function initDragDropService() {
 
   dragDropService = useTreeDragDropService()
 
-  dragStartCleanup = dragDropService.onDragStart((event: any) => {
+  dragStartCleanup = dragDropService.onDragStart((event: TreeDragEvent) => {
     state.dragNode = event.node
     state.dragNodeSubNodes = event.subNodes
     state.dragNodeIndex = event.index
@@ -279,7 +304,7 @@ function cleanupDragDropService() {
   dragDropService = null
 }
 
-function onNodeToggle(node: any) {
+function onNodeToggle(node: TreeNodeType) {
   const key = node.key
 
   if (state.d_expandedKeys[key]) {
@@ -295,7 +320,7 @@ function onNodeToggle(node: any) {
   emit('update:expandedKeys', state.d_expandedKeys)
 }
 
-function onNodeClick(event: any) {
+function onNodeClick(event: TreeClickEvent) {
   if (props.selectionMode != null && event.node.selectable !== false) {
     const metaSelection = event.nodeTouched ? false : props.metaKeySelection
     const _selectionKeys = metaSelection
@@ -306,7 +331,7 @@ function onNodeClick(event: any) {
   }
 }
 
-function onCheckboxChange(event: any) {
+function onCheckboxChange(event: { node: TreeNodeType, check: boolean, selectionKeys: TreeSelectionKeys }) {
   emit('update:selectionKeys', event.selectionKeys)
 
   if (event.check)
@@ -314,7 +339,7 @@ function onCheckboxChange(event: any) {
   else emit('node-unselect', event.node)
 }
 
-function handleSelectionWithMetaKey(event: any) {
+function handleSelectionWithMetaKey(event: TreeClickEvent) {
   const originalEvent = event.originalEvent
   const node = event.node
   const metaKey = originalEvent.metaKey || originalEvent.ctrlKey
@@ -351,10 +376,10 @@ function handleSelectionWithMetaKey(event: any) {
   return _selectionKeys
 }
 
-function handleSelectionWithoutMetaKey(event: any) {
+function handleSelectionWithoutMetaKey(event: TreeClickEvent) {
   const node = event.node
   const selected = isNodeSelected(node)
-  let _selectionKeys: any
+  let _selectionKeys: TreeSelectionKeys
 
   if (isSingleSelectionMode()) {
     if (selected) {
@@ -395,7 +420,7 @@ function isMultipleSelectionMode() {
   return props.selectionMode === 'multiple'
 }
 
-function isNodeSelected(node: any) {
+function isNodeSelected(node: TreeNodeType) {
   return props.selectionMode && props.selectionKeys
     ? props.selectionKeys[node.key] === true
     : false
@@ -403,27 +428,27 @@ function isNodeSelected(node: any) {
 
 // NB: dead in the original (no caller — the checkbox flow reads TreeNode's own
 // `checked`); kept for API parity.
-function isChecked(node: any) {
+function isChecked(node: TreeNodeType) {
   return props.selectionKeys
     ? props.selectionKeys[node.key] && (props.selectionKeys[node.key] as { checked: boolean, partialChecked: boolean }).checked
     : false
 }
 
-function isNodeLeaf(node: any) {
+function isNodeLeaf(node: TreeNodeType) {
   return node.leaf === false
     ? false
     : !(node.children && node.children.length)
 }
 
-function onFilterKeyup(event: any) {
+function onFilterKeyup(event: KeyboardEvent) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter') {
     event.preventDefault()
   }
 
-  emit('filter', { originalEvent: event, value: event.target.value, filteredNodes: valueToRender.value })
+  emit('filter', { originalEvent: event, value: (event.target as HTMLInputElement).value, filteredNodes: valueToRender.value })
 }
 
-function findFilteredNodes(node: any, paramsWithoutNode: any) {
+function findFilteredNodes(node: TreeNodeType, paramsWithoutNode: TreeFilterParams) {
   if (node) {
     let matched = false
 
@@ -448,7 +473,7 @@ function findFilteredNodes(node: any, paramsWithoutNode: any) {
   }
 }
 
-function isFilterMatched(node: any, { searchFields, filterText, strict }: any) {
+function isFilterMatched(node: TreeNodeType, { searchFields, filterText, strict }: TreeFilterParams) {
   let matched = false
 
   for (const field of searchFields) {
@@ -466,24 +491,24 @@ function isFilterMatched(node: any, { searchFields, filterText, strict }: any) {
   return matched
 }
 
-function onNodeDrop(event: any) {
+function onNodeDrop(event: TreeNodeDropEvent) {
   emit('node-drop', event)
 }
 
-function onNodeDragEnter(event: any) {
+function onNodeDragEnter(event: { node: TreeNodeType }) {
   emit('node-dragenter', event)
 }
 
-function onNodeDragLeave(event: any) {
+function onNodeDragLeave(event: { node: TreeNodeType }) {
   emit('node-dragleave', event)
 }
 
-function onValueChanged(event: any) {
-  state.dragNodeSubNodes.splice(state.dragNodeIndex, 1)
+function onValueChanged(event: { nodes: TreeNodeType[] }) {
+  state.dragNodeSubNodes!.splice(state.dragNodeIndex!, 1)
   emit('update:value', event.nodes)
 }
 
-function isDescendantOf(node: any, target: any) {
+function isDescendantOf(node: TreeNodeType, target: TreeNodeType) {
   if (!node || !node.children) {
     return false
   }
@@ -497,7 +522,7 @@ function isDescendantOf(node: any, target: any) {
   return false
 }
 
-function allowDrop(dragNode: any, dropNode: any, dragNodeScope: any) {
+function allowDrop(dragNode: TreeNodeType | null, dropNode: TreeNodeType | null, dragNodeScope: string | unknown[] | null) {
   if (!dragNode) {
     return false
   }
@@ -513,11 +538,11 @@ function allowDrop(dragNode: any, dropNode: any, dragNodeScope: any) {
   return true
 }
 
-function allowNodeDrop(dropNode: any) {
+function allowNodeDrop(dropNode: TreeNodeType | null) {
   return allowDrop(state.dragNode, dropNode, state.dragNodeScope)
 }
 
-function hasCommonScope(dragScope: any, dropScope: any) {
+function hasCommonScope(dragScope: string | unknown[] | null, dropScope: string | unknown[] | null) {
   if (dragScope === null && dropScope === null) {
     return true
   }
@@ -550,7 +575,7 @@ function hasCommonScope(dragScope: any, dropScope: any) {
   return false
 }
 
-function isValidDragScope(dragScope: any) {
+function isValidDragScope(dragScope: string | unknown[] | null) {
   if (props.droppableScope === null) {
     return true
   }
@@ -558,22 +583,22 @@ function isValidDragScope(dragScope: any) {
   return hasCommonScope(dragScope, props.droppableScope)
 }
 
-function isSameTreeScope(dragScope: any) {
+function isSameTreeScope(dragScope: string | unknown[] | null) {
   return hasCommonScope(dragScope, props.draggableScope)
 }
 
-function onDragOver(event: any) {
+function onDragOver(event: DragEvent) {
   if (props.droppableNodes && allowDrop(state.dragNode, null, state.dragNodeScope)) {
-    event.dataTransfer.dropEffect = 'copy'
+    event.dataTransfer!.dropEffect = 'copy'
   }
   else {
-    event.dataTransfer.dropEffect = 'none'
+    event.dataTransfer!.dropEffect = 'none'
   }
 
   event.preventDefault()
 }
 
-function onDragEnter(event: any) {
+function onDragEnter(event: DragEvent) {
   if (props.droppableNodes && allowDrop(state.dragNode, null, state.dragNodeScope)) {
     state.dragHover = true
 
@@ -586,11 +611,11 @@ function onDragEnter(event: any) {
   }
 }
 
-function onDragLeave(event: any) {
+function onDragLeave(event: DragEvent) {
   if (props.droppableNodes) {
-    const rect = event.currentTarget.getBoundingClientRect()
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
 
-    if (event.x >= parseInt(rect.right) || event.x <= parseInt(rect.left) || event.y >= parseInt(rect.bottom) || event.y <= parseInt(rect.top)) {
+    if (event.x >= parseInt(String(rect.right)) || event.x <= parseInt(String(rect.left)) || event.y >= parseInt(String(rect.bottom)) || event.y <= parseInt(String(rect.top))) {
       state.dragHover = false
     }
 
@@ -603,20 +628,20 @@ function onDragLeave(event: any) {
   }
 }
 
-function processTreeDrop(dragNode: any, dragNodeIndex: any) {
-  state.dragNodeSubNodes.splice(dragNodeIndex, 1)
+function processTreeDrop(dragNode: TreeNodeType, dragNodeIndex: number) {
+  state.dragNodeSubNodes!.splice(dragNodeIndex, 1)
   const newValue = [
     ...(props.value || []),
     dragNode,
   ]
   emit('update:value', newValue)
 
-  dragDropService.stopDrag({
+  dragDropService!.stopDrag({
     node: dragNode,
   })
 }
 
-function onDrop(event: any) {
+function onDrop(event: DragEvent) {
   if (props.droppableNodes) {
     event.preventDefault()
     const dragNode = state.dragNode
@@ -625,7 +650,7 @@ function onDrop(event: any) {
       const dragNodeIndex = state.dragNodeIndex
 
       if (isSameTreeScope(state.dragNodeScope)) {
-        dragDropService.stopDrag({
+        dragDropService!.stopDrag({
           node: dragNode,
         })
 
@@ -640,7 +665,7 @@ function onDrop(event: any) {
           dropNode: null,
           index: dragNodeIndex,
           accept: () => {
-            processTreeDrop(dragNode, dragNodeIndex)
+            processTreeDrop(dragNode!, dragNodeIndex!)
           },
         })
       }
@@ -653,7 +678,7 @@ function onDrop(event: any) {
           index: dragNodeIndex,
         })
 
-        processTreeDrop(dragNode, dragNodeIndex)
+        processTreeDrop(dragNode!, dragNodeIndex!)
       }
     }
   }
