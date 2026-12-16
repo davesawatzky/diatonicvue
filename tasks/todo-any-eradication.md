@@ -21,7 +21,7 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
@@ -33,7 +33,7 @@ from memory.
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
-| PickList/OrderList/SelectButton/Galleria | item/option slot scope `item: any` / `option: any` ×5 (PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` ×3 (L449/459/487) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| PickList/OrderList/SelectButton/Galleria/Carousel | item/option slot scope `item: any` / `option: any` ×5 (PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` ×3 (L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
@@ -247,6 +247,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         hostInstance casts dropped — vue infers `type: Array` props as
         `unknown[]`; exact DOM handler types; the member-delimiter-style
         comma trap on inline object types)
+  - [x] 1.5g Carousel public surface — value → unknown[], class props → string
+        (2026-12-16; ratchet −8; 1.5d Galleria value precedent; `String`
+        shorthand class props typed; apidoc parity CHANGED 4 · LOST 0;
+        item-slot `data` keep row extended to Carousel)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2790,3 +2794,44 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   HTTP 200.
 - Commit: `adb043a78` `types(any-eradication): batch 1.5f —
   GalleriaThumbnails internals (39→0)` (+2 files, +53/−50).
+
+### Batch 1.5g — Carousel public surface (Carousel.ts value + class props)
+- Scope: Carousel.ts 10→6 + Carousel.d.ts mirror 10→6 (ratchet 2417 →
+  **2409, −8**; public .ts change → apidoc parity). Four resolvable sites:
+  `CarouselProps.value?: any | undefined` → `unknown[] | null` (1.5d
+  Galleria.ts L281 `value?: unknown[] | null` precedent; SFC `value: null`
+  default; showcase passes typed `Product[]`), and `containerClass` /
+  `contentClass` / `indicatorsContentClass?: any` → `string | undefined`
+  (SFC `String` shorthand, no default — sibling `verticalViewPortHeight?:
+  string | undefined` L285 house style). Zero ripple: Carousel.vue declares
+  runtime props inline and does NOT reference CarouselProps (the L21-23
+  comment marks `value: null` an untyped-prop mirror), showcase passes
+  `containerClass="flex items-center"` (string) and `:value="products"`
+  (array). The apidoc builder documents the generated `.d.ts`, so the dts
+  mirror is the parity path.
+- Evidence-driven split vs 1.5d: Galleria's `containerClass?` stayed `any`
+  (runtime `type: null`, style/class convention row); Carousel's are
+  `String` shorthand (unambiguous) → typed `string`. The runtime prop type
+  decides, not the prop name.
+- Keeps (6 tokens, all flag-covered): `instance: any` + `attrs: any` (ALL
+  PT-families row — repo-wide), `parent: any` (TreeSelect row — **Carousel
+  named**), `[key: string]: any` PT attrs bag (ALL row), `dt?:
+  DesignToken<any>` (238-sites row), item-slot scope `data: any` L361
+  (**PickList/OrderList/SelectButton/Galleria row extended**: showcase
+  BasicDoc/CircularDoc read `slotProps.data.image`/`name`/
+  `price`/`inventoryStatus`, `unknown` would break showcase typecheck).
+- Runtime behavior unchanged: four type-string edits (+9/−9 across .ts/.d.ts/
+  ratchet).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly; re-certified after
+  the apidoc build, no overlap per the race rule) · generate:dts exit 0,
+  256 declarations, only Carousel.d.ts mirror changed (1:1 with the edit
+  sites) · apidoc parity vs pre snapshot (`diff-apidoc.mjs --semantic`):
+  **CHANGED 4 · LOST 0 · ADDED 0** —
+  `value: "any" → "unknown[] | null"` + 3 class props `"any" → "string"`,
+  1:1 with the edit sites · ratchet 2417 → **2409 (−8)** lowered in
+  the same commit · post-commit dts:drift green (4 packages, zero diff) ·
+  preview :3000 HTTP 200, clean `lsof -ti:3000` teardown.
+- Commit: `6c46a1650` `types(any-eradication): batch 1.5g — Carousel
+  public surface (value → unknown[], class props → string)` (+3 files,
+  +9/−9).
