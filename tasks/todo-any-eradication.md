@@ -143,18 +143,18 @@ structure proof in comment) · `expandPath(path: string[])`.
 
 ## Phase 1: primevue — clusters
 
-- [ ] 1.1 menu family — delivered as gated sub-batches (census: ~549
+- [x] 1.1 menu family — delivered as gated sub-batches (census: ~549
       internal `.vue` + 80 published `.ts` + 80 generated `.d.ts`; the
       ContextMenuSub/TieredMenuSub/MenubarSub/MegaMenuSub are structural
-      clones, so patterns transfer after the first):
+      clones, so patterns transfer after the first) — 2026-12-15:
   - [x] 1.1a menu foundation — `menu/` (Menu.vue, Menuitem.vue, Menu.ts) +
         `menuitem/` (MenuItem.ts shared surface) — 2026-12-15
   - [x] 1.1b contextmenu + tieredmenu (+ their Sub clones) — 2026-12-15
   - [x] 1.1c menubar + megamenu (+ their Sub clones) — 2026-12-15
   - [x] 1.1d panelmenu (+ List/Sub), tabmenu — 2026-12-15
-- [ ] 1.2 selection family — multiselect, autocomplete, select, listbox,
+- [x] 1.2 selection family — multiselect, autocomplete, select, listbox,
       cascadeselect, virtualscroller, picklist, orderlist, selectbutton,
-      inputchips, splitbutton
+      inputchips, splitbutton — 2026-12-15/16 (sub-batches 1.2a–1.2j)
 - [ ] 1.3 datatable family — datatable, treetable
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
