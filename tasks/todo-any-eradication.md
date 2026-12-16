@@ -38,6 +38,8 @@ from memory.
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
 | Paginator/DataTable | `template?: any \| string` (Paginator.ts L254) / `paginatorTemplate?: any \| string` (DataTable.ts L936) | runtime `[Object, String]` — object template config; the object value shape is only fully documented Paginator-side (unconverted) and DataTable passes `paginatorTemplate` straight into Paginator's `template` prop — narrowing the sender without the receiver splits the doc surface | keep until phase 1.5 (Paginator conversion) |
+| TreeNode | model `data?: any` + `[key: string]: any` index signature | data = consumer-supplied domain payload — showcase TemplateDoc binds `slotProps.node.data` to `:href` ×4 (`unknown` breaks showcase typecheck), zero typed reads in-repo, no runtime evidence for a tighter type (DataTable data-generic row rationale); index signature = intentional custom-field extension point (MenuItem model row class) | keep |
+| Tree (then InputGroup, InputGroupAddon, OrganizationChart — same shape ×4) | Slots catch-all `[key: string]: (node: any) => VNode[]` | `@todo`-marked placeholder in source — the named slots carry the real contract; param shape undocumented, no runtime evidence for a tighter type; 4 files share the shape with divergent param meanings | keep (placeholder catch-all — revisit with a slots typing pass) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -221,6 +223,9 @@ structure proof in comment) · `expandPath(path: string[])`.
         casts for window-global + parceljs branches); FileUploadFile for
         files/uploadedFiles refs; DragEvent/ProgressEvent handlers)
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
+  - [x] 1.5a tree public surface — TreeExpandedKeys/TreeSelectionKeys maps
+        (2026-12-16; ratchet −4; TreeTable 1.3e-i keys-map precedent; 4
+        erasure-identical ripple casts in Tree/TreeNode/TreeSelect SFCs)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2421,3 +2426,48 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `e3f627674` `types(any-eradication): batch 1.4h — Editor.vue +
   FileUpload.vue + FileContent.vue internals (35→0)` (+4 files,
   +75/−58).
+
+### Batch 1.5a — tree public surface (Tree.ts keys maps)
+- Scope: Tree.ts 9→7 + Tree.d.ts mirror 9→7 (ratchet 2594 → **2590, −4**;
+  public .ts change → apidoc parity). TreeNode.ts 3→3 — all keep, new flag
+  row, no file change.
+- `TreeExpandedKeys` value `any` → `boolean`; `TreeSelectionKeys` value →
+  `boolean | { checked: boolean, partialChecked: boolean }` — exact
+  TreeTable.ts shapes (1.3e-i precedent). Runtime evidence: tree-family
+  writes to the maps are `= true` / `delete` / spread-copies (Tree.vue
+  onNodeClick paths) and `{ checked, partialChecked }` objects (TreeNode.vue
+  propagateDown/Up); reads are `=== true` / truthy / `.checked` /
+  `.partialChecked` — nothing else. T0.3 had already narrowed TreeSelect's
+  modelValue/defaultValue to `TreeSelectionKeys` (interface was dead-weight
+  `TreeNode | any` until now); TreeTable's twins converted in 1.3e-i —
+  Tree's were the last `any`-valued keys maps in the tree family.
+- Ripple — 4 typed union reads, all erasure-identical narrowing casts to
+  the object member: Tree.vue `isChecked` (dead-for-parity code, NB comment
+  kept), TreeNode.vue `checked` + `partialChecked` computeds, TreeSelect.vue
+  `isSelected`. propagateDown/Up carry `any` params (SFC internals — later
+  tree SFC batch) so their reads/writes are untouched; TreeTable.ts L841
+  `@param {TreeSelectionKeys}` is a stale JSDoc reference only (actual param
+  type TreeTableSelectionKeys); TreeSelect.d.ts references the maps by name
+  (import) — no mirror churn there.
+- Keeps: TreeNode `data?: any` (showcase TemplateDoc binds
+  `slotProps.node.data` → `:href` ×4; consumer payload, no runtime evidence)
+  + TreeNode model `[key: string]: any` index signature (MenuItem-row
+  extension-point class) + Slots catch-all `[key: string]: (node: any) =>
+  VNode[]` ×4 repo-wide (Tree, InputGroup, InputGroupAddon, OrganizationChart
+  — `@todo` placeholder) — 2 new flag rows; pre-existing rows cover the
+  rest: instance (row 23), PT generics ×3 (row 32), PT attrs bag (row 27),
+  `dt?: DesignToken<any>` (row 26).
+- Runtime behavior unchanged: casts/annotations only (+12/−9).
+- Gates: primevue typecheck 0E (first pass) · showcase typecheck 0E (first
+  pass) · unit **439P/0F of 439** · lint 0E/**866W** (held exactly, first
+  pass — run strictly after generate:dts completed, no overlap per the
+  1.4g/1.4h race rule) · generate:dts exit 0, 256 declarations, only
+  Tree.d.ts mirror changed (pre-commit check = no UNEXPECTED drift; the
+  dts:drift run on the WIP tree legitimately flagged the dirty mirror —
+  it diffs against committed state, so it is a post-commit gate) · apidoc
+  parity vs pre snapshot: **LOST 0 · ADDED 0 · CHANGED 1** (tree — exactly
+  2 type strings, the keys-map value types, 1:1 with edit sites) · ratchet
+  2594 → **2590 (−4)** lowered in the same commit · post-commit dts:drift
+  green (4 packages, zero diff) · preview :3000 HTTP 200.
+- Commit: `c78777552` `types(any-eradication): batch 1.5a — tree public
+  surface — TreeExpandedKeys/TreeSelectionKeys maps` (+6 files, +12/−9).
