@@ -1210,4 +1210,4 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   of 439 (exact baseline; failures = known OrderList+PickList×2;
   AutoComplete spec 6/6 green) · lint 0E/866W · apidoc parity 0 lost ·
   generate:dts diff = exactly the 14 narrowings · ratchet 3811 → 3673.
-- Commit: `(pending backfill)`
+- Commit: `56de86a8e` `types(any-eradication): batch 1.2e — autocomplete`
