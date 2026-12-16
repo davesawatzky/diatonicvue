@@ -1775,5 +1775,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   eliminated via accessor types, not eslint-disable) · generate:dts no drift
   (generator consumes `.ts` modules only — no `.ts` change; apidoc parity
   N/A) · ratchet 3311 → **3180 (−131)** · dts:drift green · preview 200.
+- Commit: `42e47a6ec` `types(any-eradication): batch 1.3c — DataTable.vue
+  handlers + sort/filter/selection cluster`
 
 
