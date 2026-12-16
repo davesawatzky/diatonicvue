@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import type ContextMenu from 'primevue/contextmenu'
+import { onMounted, ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const products = ref<any>(null)
@@ -248,11 +249,11 @@ const onRightClick = (event, id) => {
 <\/script>
 `,
 })
-const menu = ref<any>(null)
+const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
 
 function onRightClick(event: any, id: any) {
   selectedId.value = id
-  menu.value.show(event)
+  menu.value?.show(event)
 }
 
 onMounted(() => {

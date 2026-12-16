@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import type Popover from 'primevue/popover'
+import { ref, useTemplateRef } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
 const members = ref([
@@ -28,10 +29,10 @@ const docs = ref([
     key: 'Popover',
   },
 ])
-const op = ref<any>(null)
+const op = useTemplateRef<InstanceType<typeof Popover>>('op')
 
 function toggle(event: any) {
-  op.value.show(event)
+  op.value?.show(event)
 }
 </script>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import type ContextMenu from 'primevue/contextmenu'
+import { ref, useTemplateRef } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
 const items = ref([
@@ -18,10 +19,10 @@ const docs = ref([
     key: 'ContextMenu',
   },
 ])
-const menu = ref<any>(null)
+const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
 
 function onImageRightClick(event: any) {
-  menu.value.show(event)
+  menu.value?.show(event)
 }
 </script>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import type Menu from 'primevue/menu'
+import { ref, useTemplateRef } from 'vue'
 
 const items = ref([
   {
@@ -182,10 +183,10 @@ const save = () => {
 <\/script>
 `,
 })
-const menu = ref<any>(null)
+const menu = useTemplateRef<InstanceType<typeof Menu>>('menu')
 
 function toggle(event: any) {
-  menu.value.toggle(event)
+  menu.value?.toggle(event)
 }
 </script>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import type ContextMenu from 'primevue/contextmenu'
+import { ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -176,10 +177,10 @@ const onRightClick = (event) => {
 <\/script>
 `,
 })
-const routemenu = ref<any>(null)
+const routemenu = useTemplateRef<InstanceType<typeof ContextMenu>>('routemenu')
 
 function onRightClick(event: any) {
-  routemenu.value.show(event)
+  routemenu.value?.show(event)
 }
 </script>
 

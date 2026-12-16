@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type ContextMenu from 'primevue/contextmenu'
 import { useToast } from 'primevue/usetoast'
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
@@ -159,13 +160,13 @@ const formatCurrency = (value) => {
 },
 ...`,
 })
-const cm = ref<any>(null)
+const cm = useTemplateRef<InstanceType<typeof ContextMenu>>('cm')
 
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
 function onRowContextMenu(event: any) {
-  cm.value.show(event.originalEvent)
+  cm.value?.show(event.originalEvent)
 }
 function viewProduct(product: any) {
   toast.add({

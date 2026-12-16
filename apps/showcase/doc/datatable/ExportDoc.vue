@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import type DataTable from 'primevue/datatable'
+import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const products = ref<any>(null)
@@ -103,13 +104,13 @@ const exportCSV = () => {
 },
 ...`,
 })
-const dt = ref<any>(null)
+const dt = useTemplateRef<InstanceType<typeof DataTable>>('dt')
 
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
 function exportCSV(_event?: Event) {
-  dt.value.exportCSV()
+  dt.value?.exportCSV()
 }
 </script>
 

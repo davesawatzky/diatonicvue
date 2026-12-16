@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type ContextMenu from 'primevue/contextmenu'
 import { useToast } from 'primevue/usetoast'
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 
 const toast = useToast()
 
@@ -260,11 +261,11 @@ const getBadge = (user) => {
 <\/script>
 `,
 })
-const menu = ref<any>(null)
+const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
 
 function onRightClick(event: any, user: any) {
   selectedUser.value = user
-  menu.value.show(event)
+  menu.value?.show(event)
 }
 function getBadge(user: any) {
   if (user.role === 'Member')

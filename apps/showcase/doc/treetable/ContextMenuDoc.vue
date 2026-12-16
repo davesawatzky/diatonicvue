@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type ContextMenu from 'primevue/contextmenu'
 import { useToast } from 'primevue/usetoast'
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
@@ -186,13 +187,13 @@ const filterNodes = (nodeList, keyToRemove) => {
 ...
 `,
 })
-const cm = ref<any>(null)
+const cm = useTemplateRef<InstanceType<typeof ContextMenu>>('cm')
 
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
 function onRowContextMenu(event: any) {
-  cm.value.show(event.originalEvent)
+  cm.value?.show(event.originalEvent)
 }
 function viewNode(node: any) {
   toast.add({

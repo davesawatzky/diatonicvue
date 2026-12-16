@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type DataTable from 'primevue/datatable'
 import { FilterMatchMode } from '@primevue/core/api'
 import { useToast } from 'primevue/usetoast'
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
@@ -690,7 +691,7 @@ const getStatusLabel = (status) => {
 },
 ...`,
 })
-const dt = ref<any>(null)
+const dt = useTemplateRef<InstanceType<typeof DataTable>>('dt')
 
 function loadDemoData() {
   ProductService.getProducts().then(data => products.value = data)
@@ -782,7 +783,7 @@ function createId() {
   return id
 }
 function exportCSV(_event?: Event) {
-  dt.value.exportCSV()
+  dt.value?.exportCSV()
 }
 function confirmDeleteSelected() {
   deleteProductsDialog.value = true

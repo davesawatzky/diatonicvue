@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import type Popover from 'primevue/popover'
+import { ref, useTemplateRef } from 'vue'
 
 const members = ref([
   {
@@ -185,10 +186,10 @@ const toggle = (event) => {
 <\/script>
 `,
 })
-const op = ref<any>(null)
+const op = useTemplateRef<InstanceType<typeof Popover>>('op')
 
 function toggle(event: any) {
-  op.value.toggle(event)
+  op.value?.toggle(event)
 }
 </script>
 

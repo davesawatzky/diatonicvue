@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
+import type Popover from 'primevue/popover'
+import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const products = ref<any>(null)
@@ -274,22 +275,22 @@ const getSeverity = (product) => {
 ...
         `,
 })
-const op = ref<any>(null)
+const op = useTemplateRef<InstanceType<typeof Popover>>('op')
 
 function displayProduct(event: any, product: any) {
-  op.value.hide()
+  op.value?.hide()
   if (selectedProduct.value?.id === product.id) {
     selectedProduct.value = null
   }
   else {
     selectedProduct.value = product
     nextTick(() => {
-      op.value.show(event)
+      op.value?.show(event)
     })
   }
 }
 function hidePopover() {
-  op.value.hide()
+  op.value?.hide()
 }
 function getSeverity(product: any) {
   switch (product.inventoryStatus) {
