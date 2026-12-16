@@ -62,7 +62,7 @@ export interface CascadeSelectChangeEvent {
   /**
    * Selected option value.
    */
-  value: any
+  value: unknown
 }
 
 /**
@@ -214,7 +214,7 @@ export interface CascadeSelectState {
    * Current focused state as a boolean.
    * @defaultValue false
    */
-  activeOptionPath: any[]
+  activeOptionPath: Record<string, unknown>[]
   /**
    * Current overlay visible state as a boolean.
    * @defaultValue false
@@ -266,11 +266,11 @@ export interface CascadeSelectProps {
   /**
    * Value of the component.
    */
-  modelValue?: any | undefined
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any | undefined
+  defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
    */
@@ -278,7 +278,7 @@ export interface CascadeSelectProps {
   /**
    * An array of selectitems to display as the available options.
    */
-  options?: any[] | undefined
+  options?: unknown[]
   /**
    * Property name or getter function to use as the label of an option.
    */
@@ -547,11 +547,11 @@ export interface CascadeSelectSlots {
     /**
      * Current value
      */
-    value: any
+    value: unknown
     /**
      * Options of the component
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom footer template.
@@ -560,11 +560,11 @@ export interface CascadeSelectSlots {
     /**
      * Current value
      */
-    value: any
+    value: unknown
     /**
      * Options of the component
      */
-    options: any[]
+    options: unknown[]
   }) => VNode[]
   /**
    * Custom clear icon template.
@@ -587,12 +587,12 @@ export interface CascadeSelectEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:modelValue': (value: any) => void
+  'update:modelValue': (value: unknown) => void
   /**
    * Emitted when the value changes in uncontrolled mode.
    * @param {*} value - New value.
    */
-  'value-change': (value: any) => void
+  'value-change': (value: unknown) => void
   /**
    * Callback to invoke on value change.
    * @param { CascadeSelectChangeEvent } event - Custom change event.

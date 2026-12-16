@@ -999,3 +999,108 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   showcase (`pnpm --filter showcase build`) + browser hard refresh — the
   preview server serves `.output` verbatim. The `84bf01947` showcase
   conversions were correct; only the served artifact predated the fix.
+
+### Batch 1.2d — CascadeSelect (phase 1, selection family sub-batch) — COMPLETE
+
+- Targets: `cascadeselect/CascadeSelect.vue` (Track 1, 71 `any` tokens /
+  65 lines → 0), `cascadeselect/CascadeSelect.ts` (Track 2, 30 tokens / 28
+  lines → 19 tokens / 17 lines, all KEEP+flag). The `.vue` is standalone
+  (runtime defineProps; no type imports from CascadeSelect.ts), so every
+  local type is defined in the SFC above `defineOptions` (finding 11).
+- Track-1 local types:
+  - `type CascadeSelectOption = Record<string, unknown>` (sibling XOption
+    precedent) for option-callback params + the options prop boundary.
+  - `interface ProcessedOption` (option/index/level/key/parent/parentKey/
+    children + optional selected) — the nested option-path node shape
+    threaded through activeOptionPath/visibleOptions and Sub's events;
+    `children` is assigned post-literal → `as ProcessedOption` cast in
+    createProcessedOptions (NB comment).
+  - `interface FocusedOptionInfo { index; level?; parentKey }` — level
+    optional because the runtime omits it at the ArrowLeft/ArrowRight
+    focused resets (quirk preserved, not fixed; level is never read back).
+  - `interface OptionChangeEvent { originalEvent?; processedOption; type?;
+    isFocus?; isHide?; preventSelection? }` — mirrors Sub's array-form
+    emit payloads (untyped `defineEmits`) + the synthetic hover/search
+    objects (`{ ...event, type: 'hover' }`, `{ originalEvent, processedOption }`).
+- Track-1 judgment calls:
+  - `searchValue: string = null!` (1.2c dead-null-init pattern; NB comment
+    — isOptionMatched only runs via searchOptions, which assigns a string
+    first) + `list: Element | null = null` dead read kept verbatim with a
+    `findSingle(list as Element, …)` cast at the single call site.
+  - Sub event chain: onOptionClick/onOptionChange/onOptionMouseEnter/
+    onOptionMouseMove take OptionChangeEvent; the two destructure sites
+    feeding the change emit use `originalEvent!` (CascadeSelectChangeEvent
+    .originalEvent: Event is required; runtime always carries a real event
+    there — Sub's emits always include originalEvent).
+  - changeFocusedOptionIndex `(event: Event | OptionChangeEvent, …)`: the
+    hover path (onOptionMouseMove) forwards Sub's payload object, which
+    lands nested as `originalEvent` at runtime (NB comment + `as Event`
+    casts preserve the quirk; the public ChangeEvent.originalEvent: Event
+    is therefore slightly imprecise on that path — noted, not fixed).
+  - onOptionSelect/onOptionGroupSelect `(event: Event, processedOption:
+    ProcessedOption, …)`; updateModel `(event: Event, value: unknown)` —
+    MultiSelect mirror but `Event`, not `Event | null`: the CS chain
+    carries undefined (OptionChangeEvent.originalEvent?), never null.
+  - findOptionPathByValue `(value: unknown, options: ProcessedOption[] |
+    undefined = undefined, level = 0): ProcessedOption[] | null |
+    undefined`; both call sites assert with `!` (label computed + show()) —
+    isNotEmpty is not a type guard (finding 10); runtime null/undefined
+    returns preserved (label's isNotEmpty guard still runs).
+  - DOM handlers typed per template binding: FocusEvent (focus/blur) ·
+    KeyboardEvent (keydown family, 10 handlers) · MouseEvent (container/
+    overlay click) · Event (clearicon — the slot declares `clearCallback:
+    (event: Event) => void`). onContainerClick: `const target = event.target
+    as HTMLElement` (MultiSelect isOutsideClicked pattern).
+  - Transition hooks mirror Select/MultiSelect exactly: `el: Element` +
+    `const element = el as HTMLElement` / `ZIndex.clear(el as HTMLElement)`;
+    overlayRef `(el: Element | ComponentPublicInstance | null)` +
+    `el as HTMLElement | null` (ComponentPublicInstance added to the type
+    import). alignOverlay: `overlay!` ×3 — deliberately NO new
+    `if (overlay)` guard (Select's else-branch has one; adding it would
+    change runtime behavior on the null path).
+  - bindOutsideClickListener: `const target = event.target as HTMLElement`
+    inside the arrow (CS keeps the event.target read — Select's
+    composedPath variant is a different runtime, not mirrored).
+  - styleExposed `Record<string, unknown>` (sibling precedent) + state bag
+    `reactive<Record<string, unknown>>` (refs-only bag, no local reads,
+    sole write `state.d_value = base.d_value`; core option is `state?: any`).
+  - getProccessedOptionLabel `(processedOption: ProcessedOption = {} as
+    ProcessedOption)` — dead default kept verbatim (function is not
+    exposed; the sole caller passes a real path node).
+  - createProcessedOptions `(options: CascadeSelectOption[], level = 0,
+    parent: ProcessedOption | Record<string, unknown> = {}, parentKey = '')`;
+    computed boundary `((props.options || []) as CascadeSelectOption[])`
+    (Listbox boundary-cast precedent; the prop is bare `Array` → unknown[]).
+  - find-callbacks de-annotated: 4× isValidOption, 3× isOptionMatched,
+    1× isValidSelectedOption (inferred from ProcessedOption[] arrays;
+    arrow-parens, finding 12).
+- Track-2 outcome (CascadeSelect.ts): 11 surface narrowings — ChangeEvent
+  .value→unknown (GroupChangeEvent inherits) · State.activeOptionPath→
+  Record<string, unknown>[] (revises the earlier KEEP+flag plan) · props
+  modelValue/defaultValue→unknown + options→unknown[] · header/footer slot
+  value/options→unknown/unknown[] · emits update:modelValue/value-change→
+  unknown.
+- KEEP+flag (all architectural, pre-flagged; 19 tokens / 17 lines):
+  instance/attrs/parent (L26/38/42) · PassThroughAttributes `[key: string]:
+  any` (L174) · context.option (L232) · 5 option-field callbacks
+  (L285-301 — resolveFieldData boundary, L301 carries 2 tokens) · 3 prose
+  lines (L428/438/443 — "any results"/"any option" in JSDoc text) ·
+  formControl `Record<string, any>` (L472) · dt `DesignToken<any>` (L476) ·
+  option slot (L506) · value slot (L520).
+- Scope: `CascadeSelectSub.vue` (19 tokens) deferred to the follow-up —
+  1.2c precedent touched only the main component + generated d.ts; Sub's
+  array-form emits and `activeOptionPath: PropType<any[]>` stay untyped
+  for now (its `.key` read at L137 is the main typing hook).
+- apidoc: 10 cascadeselect paths changed vs pristine baseline — all
+  intended narrowings (ChangeEvent 1 · GroupChangeEvent 1 · State 1 ·
+  props 3 · slot scopes 2: header/footer · emits 2), 0 ADDED/REMOVED/LOST.
+  Total 83 = 73 carryovers (44 prior + 17 multiselect + 12 listbox) + 10
+  cascadeselect.
+- Ratchet accounting: 3904 → 3811 (−93) = vue −71 + ts −11 + d.ts −11
+  (token-based via the ratchet's own `/\bany\b/` method; HEAD tree verified
+  at exactly 3904 before the edit — no baseline gap this time).
+- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+  of 439 (exact baseline; failures = known OrderList+PickList×2; CascadeSelect
+  spec green) · lint 0E/866W · apidoc parity 0 lost · generate:dts diff =
+  exactly the 11 narrowings · ratchet 3904 → 3811.
+- Commit: (pending backfill) `types(any-eradication): batch 1.2d — cascadeselect`

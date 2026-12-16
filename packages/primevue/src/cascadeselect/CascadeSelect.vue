@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { absolutePosition, addStyle, findSingle, focus, getOuterWidth, isTouchDevice, relativePosition } from '@primeuix/utils/dom'
 import { equals, findLastIndex, isEmpty, isNotEmpty, isPrintableCharacter, isString, resolveFieldData } from '@primeuix/utils/object'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -16,6 +16,38 @@ import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import CascadeSelectSub from './CascadeSelectSub.vue'
+
+// Internal record shape produced by createProcessedOptions — the nested option
+// path nodes threaded through activeOptionPath / visibleOptions and the Sub's
+// option events. Raw option data stays a loose record (resolveFieldData reads
+// user-supplied fields off it).
+type CascadeSelectOption = Record<string, unknown>
+
+interface ProcessedOption {
+  option: CascadeSelectOption
+  index: number
+  level: number
+  key: string
+  parent: ProcessedOption | Record<string, unknown>
+  parentKey: string
+  children: ProcessedOption[]
+  selected?: boolean
+}
+
+interface FocusedOptionInfo {
+  index: number
+  level?: number
+  parentKey: string
+}
+
+interface OptionChangeEvent {
+  originalEvent?: Event
+  processedOption: ProcessedOption
+  type?: string
+  isFocus?: boolean
+  isHide?: boolean
+  preventSelection?: boolean
+}
 
 defineOptions({
   name: 'CascadeSelect',
@@ -178,25 +210,27 @@ const emit = defineEmits([
 // The original's instance-level (non-reactive) fields — per-instance closure
 // state. `list` is the original's dead read (`this.list` is never declared →
 // undefined, and findSingle(undefined, …) returns null — kept verbatim, inert).
-let overlay: any = null
-let outsideClickListener: ((event: any) => void) | null = null
+let overlay: HTMLElement | null = null
+let outsideClickListener: ((event: Event) => void) | null = null
 let matchMediaListener: (() => void) | null = null
-let scrollHandler: any = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
 let resizeListener: (() => void) | null = null
-let searchTimeout: any = null
-let searchValue: any = null
-const list: any = null
+let searchTimeout: ReturnType<typeof setTimeout> | null = null
+// NB: dead null initializer — isOptionMatched only runs via searchOptions,
+// which assigns a string first; the runtime null init is preserved.
+let searchValue: string = null!
+const list: Element | null = null
 
 // The original's reactive state (data()), one top-level ref per key so the
 // template, the listeners and the facade's `state` share the same bindings.
 const clicked = ref(false)
 const focused = ref(false)
-const focusedOptionInfo = ref<any>({ index: -1, level: 0, parentKey: '' })
-const activeOptionPath = ref<any[]>([])
+const focusedOptionInfo = ref<FocusedOptionInfo>({ index: -1, level: 0, parentKey: '' })
+const activeOptionPath = ref<ProcessedOption[]>([])
 const overlayVisible = ref(false)
 const dirty = ref(false)
 const mobileActive = ref(false)
-const query = ref<any>(null)
+const query = ref<MediaQueryList | null>(null)
 const queryMatches = ref(false)
 
 // Template refs keep their ORIGINAL names — `ref="container"`/`ref="focusInput"`
@@ -209,14 +243,14 @@ const focusInput = ref<HTMLInputElement | null>(null)
 // Style callbacks read $invalid/$variant/$filled/$fluid/label/queryMatches/
 // focused/overlayVisible through the facade; the exposed object is filled
 // AFTER the call (the facade reads `options.exposed` lazily, unwrapping refs).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // `$data`/`$params.state`: the original merged data was { d_value
 // (BaseEditableHolder), clicked, focused, … } — the extends merge enumerates
 // the base keys FIRST. d_value is declared up front (undefined until the
 // composable call fills it — assigning into an existing key keeps its
 // position) so the enumeration order matches the original byte-for-byte.
-const state = reactive<Record<string, any>>({
+const state = reactive<Record<string, unknown>>({
   d_value: undefined,
   clicked,
   focused,
@@ -248,7 +282,7 @@ const label = computed(() => {
   const lbl = props.placeholder || 'p-emptylabel'
 
   if ($filled.value) {
-    const path = findOptionPathByValue(d_value.value)
+    const path = findOptionPathByValue(d_value.value)!
     const processedOption = isNotEmpty(path)
       ? path[path.length - 1]
       : null
@@ -260,7 +294,7 @@ const label = computed(() => {
 
   return lbl
 })
-const processedOptions = computed(() => createProcessedOptions(props.options || []))
+const processedOptions = computed(() => createProcessedOptions((props.options || []) as CascadeSelectOption[]))
 const visibleOptions = computed(() => {
   const processedOption = activeOptionPath.value && activeOptionPath.value.find(p => p.key === focusedOptionInfo.value.parentKey)
 
@@ -340,31 +374,31 @@ onBeforeUnmount(() => {
   }
 })
 
-function getOptionLabel(option: any) {
+function getOptionLabel(option: CascadeSelectOption) {
   return props.optionLabel
     ? resolveFieldData(option, props.optionLabel)
     : option
 }
 
-function getOptionValue(option: any) {
+function getOptionValue(option: CascadeSelectOption) {
   return props.optionValue
     ? resolveFieldData(option, props.optionValue)
     : option
 }
 
-function isOptionDisabled(option: any) {
+function isOptionDisabled(option: CascadeSelectOption) {
   return props.optionDisabled
     ? resolveFieldData(option, props.optionDisabled)
     : false
 }
 
-function getOptionGroupLabel(optionGroup: any) {
+function getOptionGroupLabel(optionGroup: CascadeSelectOption) {
   return props.optionGroupLabel
     ? resolveFieldData(optionGroup, props.optionGroupLabel)
     : null
 }
 
-function getOptionGroupChildren(optionGroup: any, level: number) {
+function getOptionGroupChildren(optionGroup: CascadeSelectOption, level: number) {
   return isString(props.optionGroupChildren)
     ? resolveFieldData(optionGroup, props.optionGroupChildren)
     : resolveFieldData(optionGroup, props.optionGroupChildren[level])
@@ -372,11 +406,11 @@ function getOptionGroupChildren(optionGroup: any, level: number) {
 
 // Dead in the original too — kept for API parity (public method on the original instance)
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function isOptionGroup(option: any, level: number) {
+function isOptionGroup(option: CascadeSelectOption, level: number) {
   return Object.hasOwn(option, props.optionGroupChildren[level])
 }
 
-function getProccessedOptionLabel(processedOption: any = {}) {
+function getProccessedOptionLabel(processedOption: ProcessedOption = {} as ProcessedOption) {
   const grouped = isProccessedOptionGroup(processedOption)
 
   return grouped
@@ -384,7 +418,7 @@ function getProccessedOptionLabel(processedOption: any = {}) {
     : getOptionLabel(processedOption.option)
 }
 
-function isProccessedOptionGroup(processedOption: any) {
+function isProccessedOptionGroup(processedOption: ProcessedOption) {
   return isNotEmpty(processedOption?.children)
 }
 
@@ -392,7 +426,7 @@ function show(isFocus?: boolean) {
   emit('before-show')
   overlayVisible.value = true
   activeOptionPath.value = $filled.value
-    ? findOptionPathByValue(d_value.value)
+    ? findOptionPathByValue(d_value.value)!
     : activeOptionPath.value
 
   if ($filled.value && isNotEmpty(activeOptionPath.value)) {
@@ -429,7 +463,7 @@ function hide(isFocus?: boolean) {
   }, 0) // For ScreenReaders
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   if (props.disabled) {
     // For ScreenReaders
     return
@@ -439,7 +473,7 @@ function onFocus(event: any) {
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   focused.value = false
   focusedOptionInfo.value = { index: -1, level: 0, parentKey: '' }
   searchValue = ''
@@ -447,7 +481,7 @@ function onBlur(event: any) {
   base.formField.value.onBlur?.()
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (props.disabled || props.loading) {
     event.preventDefault()
 
@@ -518,7 +552,7 @@ function onKeyDown(event: any) {
   clicked.value = false
 }
 
-function onOptionChange(event: any) {
+function onOptionChange(event: OptionChangeEvent) {
   const { processedOption, type } = event
 
   if (isEmpty(processedOption))
@@ -543,7 +577,7 @@ function onOptionChange(event: any) {
   activeOptionPath.value = path
 }
 
-function onOptionClick(event: any) {
+function onOptionClick(event: OptionChangeEvent) {
   const { originalEvent, processedOption, isFocus, isHide, preventSelection } = event
   const { index, key, level, parentKey } = processedOption
   const grouped = isProccessedOptionGroup(processedOption)
@@ -556,7 +590,7 @@ function onOptionClick(event: any) {
   else {
     if (grouped) {
       onOptionChange(event)
-      onOptionGroupSelect(originalEvent, processedOption)
+      onOptionGroupSelect(originalEvent!, processedOption)
     }
     else {
       const path = activeOptionPath.value.filter(p => p.parentKey !== parentKey)
@@ -567,7 +601,7 @@ function onOptionClick(event: any) {
 
       if (!preventSelection || processedOption?.children.length !== 0) {
         activeOptionPath.value = path
-        onOptionSelect(originalEvent, processedOption, isHide)
+        onOptionSelect(originalEvent!, processedOption, isHide)
       }
     }
   }
@@ -575,7 +609,7 @@ function onOptionClick(event: any) {
   isFocus && focus(focusInput.value!)
 }
 
-function onOptionMouseEnter(event: any) {
+function onOptionMouseEnter(event: OptionChangeEvent) {
   if (props.focusOnHover) {
     if (event.processedOption.level === 0) {
       dirty.value = true
@@ -590,13 +624,13 @@ function onOptionMouseEnter(event: any) {
   }
 }
 
-function onOptionMouseMove(event: any) {
+function onOptionMouseMove(event: OptionChangeEvent) {
   if (focused.value && props.focusOnHover) {
     changeFocusedOptionIndex(event, event.processedOption.index)
   }
 }
 
-function onOptionSelect(event: any, processedOption: any, isHide = true) {
+function onOptionSelect(event: Event, processedOption: ProcessedOption, isHide = true) {
   const value = getOptionValue(processedOption?.option)
 
   activeOptionPath.value.forEach(p => (p.selected = true))
@@ -604,20 +638,22 @@ function onOptionSelect(event: any, processedOption: any, isHide = true) {
   isHide && hide(true)
 }
 
-function onOptionGroupSelect(event: any, processedOption: any) {
+function onOptionGroupSelect(event: Event, processedOption: ProcessedOption) {
   dirty.value = true
   emit('group-change', { originalEvent: event, value: processedOption.option })
 }
 
-function onContainerClick(event: any) {
+function onContainerClick(event: MouseEvent) {
   if (props.disabled || props.loading) {
     return
   }
 
-  if (event.target.getAttribute('data-pc-section') === 'clearicon' || event.target.closest('[data-pc-section="clearicon"]')) {
+  const target = event.target as HTMLElement
+
+  if (target.getAttribute('data-pc-section') === 'clearicon' || target.closest('[data-pc-section="clearicon"]')) {
     return
   }
-  else if (!overlay || !overlay.contains(event.target)) {
+  else if (!overlay || !overlay.contains(target)) {
     overlayVisible.value
       ? hide()
       : show()
@@ -628,18 +664,18 @@ function onContainerClick(event: any) {
   emit('click', event)
 }
 
-function onClearClick(event: any) {
+function onClearClick(event: Event) {
   updateModel(event, null)
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target: container.value,
   })
 }
 
-function onOverlayKeyDown(event: any) {
+function onOverlayKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Escape':
       onEscapeKey(event)
@@ -650,7 +686,7 @@ function onOverlayKeyDown(event: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
+function onArrowDownKey(event: KeyboardEvent) {
   if (!overlayVisible.value) {
     show()
   }
@@ -667,7 +703,7 @@ function onArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any) {
+function onArrowUpKey(event: KeyboardEvent) {
   if (event.altKey) {
     if (focusedOptionInfo.value.index !== -1) {
       const processedOption = visibleOptions.value[focusedOptionInfo.value.index]
@@ -693,7 +729,7 @@ function onArrowUpKey(event: any) {
   }
 }
 
-function onArrowLeftKey(event: any) {
+function onArrowLeftKey(event: KeyboardEvent) {
   if (overlayVisible.value) {
     const processedOption = visibleOptions.value[focusedOptionInfo.value.index]
     const parentOption = activeOptionPath.value.find(p => p.key === processedOption?.parentKey)
@@ -717,7 +753,7 @@ function onArrowLeftKey(event: any) {
   }
 }
 
-function onArrowRightKey(event: any) {
+function onArrowRightKey(event: KeyboardEvent) {
   if (overlayVisible.value) {
     const processedOption = visibleOptions.value[focusedOptionInfo.value.index]
     const grouped = isProccessedOptionGroup(processedOption)
@@ -739,21 +775,21 @@ function onArrowRightKey(event: any) {
   }
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   changeFocusedOptionIndex(event, findFirstOptionIndex())
 
   !overlayVisible.value && show()
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   changeFocusedOptionIndex(event, findLastOptionIndex())
 
   !overlayVisible.value && show()
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   if (!overlayVisible.value) {
     // eslint-disable-next-line ts/no-unused-expressions -- TODO(phase-3): looks like a botched '= -1' reset; confirm intent during conversion
     focusedOptionInfo.value.index !== -1 // reset
@@ -772,16 +808,16 @@ function onEnterKey(event: any) {
   event.preventDefault()
 }
 
-function onSpaceKey(event: any) {
+function onSpaceKey(event: KeyboardEvent) {
   onEnterKey(event)
 }
 
-function onEscapeKey(event: any) {
+function onEscapeKey(event: KeyboardEvent) {
   overlayVisible.value && hide(true)
   event.preventDefault()
 }
 
-function onTabKey(event: any) {
+function onTabKey(event: KeyboardEvent) {
   if (focusedOptionInfo.value.index !== -1) {
     const processedOption = visibleOptions.value[focusedOptionInfo.value.index]
     const grouped = isProccessedOptionGroup(processedOption)
@@ -792,15 +828,17 @@ function onTabKey(event: any) {
   overlayVisible.value && hide()
 }
 
-function onOverlayEnter(el: any) {
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+function onOverlayEnter(el: Element) {
+  const element = el as HTMLElement
 
-  addStyle(el, { position: 'absolute', top: '0' })
+  ZIndex.set('overlay', element, base.hostInstance.$primevue.config.zIndex.overlay)
+
+  addStyle(element, { position: 'absolute', top: '0' })
   alignOverlay()
   scrollInView()
 
   // Issue: #7508
-  base.$attrSelector && el.setAttribute(base.$attrSelector, '')
+  base.$attrSelector && element.setAttribute(base.$attrSelector, '')
 }
 
 function onOverlayAfterEnter() {
@@ -811,8 +849,10 @@ function onOverlayAfterEnter() {
   emit('show')
 }
 
-function onOverlayLeave(el: any) {
-  el.style.pointerEvents = 'none'
+function onOverlayLeave(el: Element) {
+  const element = el as HTMLElement
+
+  element.style.pointerEvents = 'none'
   unbindOutsideClickListener()
   unbindScrollListener()
   unbindResizeListener()
@@ -822,24 +862,26 @@ function onOverlayLeave(el: any) {
   dirty.value = false
 }
 
-function onOverlayAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onOverlayAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
 function alignOverlay() {
   if (props.appendTo === 'self') {
-    relativePosition(overlay, container.value!)
+    relativePosition(overlay!, container.value!)
   }
   else {
-    overlay.style.minWidth = `${getOuterWidth(container.value)}px`
-    absolutePosition(overlay, container.value!)
+    overlay!.style.minWidth = `${getOuterWidth(container.value)}px`
+    absolutePosition(overlay!, container.value!)
   }
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
     outsideClickListener = (event) => {
-      if (overlayVisible.value && overlay && !container.value!.contains(event.target) && !overlay.contains(event.target)) {
+      const target = event.target as HTMLElement
+
+      if (overlayVisible.value && overlay && !container.value!.contains(target) && !overlay.contains(target)) {
         hide()
       }
     }
@@ -915,33 +957,33 @@ function unbindMatchMediaListener() {
   }
 }
 
-function isOptionMatched(processedOption: any) {
+function isOptionMatched(processedOption: ProcessedOption) {
   return isValidOption(processedOption) && getProccessedOptionLabel(processedOption)?.toLocaleLowerCase(props.searchLocale).startsWith(searchValue.toLocaleLowerCase(props.searchLocale))
 }
 
-function isValidOption(processedOption: any) {
+function isValidOption(processedOption: ProcessedOption) {
   return isNotEmpty(processedOption) && !isOptionDisabled(processedOption.option)
 }
 
-function isValidSelectedOption(processedOption: any) {
+function isValidSelectedOption(processedOption: ProcessedOption) {
   return isValidOption(processedOption) && isSelected(processedOption)
 }
 
-function isSelected(processedOption: any) {
+function isSelected(processedOption: ProcessedOption) {
   return activeOptionPath.value && activeOptionPath.value.some(p => p.key === processedOption.key)
 }
 
 function findFirstOptionIndex() {
-  return visibleOptions.value.findIndex((processedOption: any) => isValidOption(processedOption))
+  return visibleOptions.value.findIndex(processedOption => isValidOption(processedOption))
 }
 
 function findLastOptionIndex() {
-  return findLastIndex(visibleOptions.value, (processedOption: any) => isValidOption(processedOption))
+  return findLastIndex(visibleOptions.value, processedOption => isValidOption(processedOption))
 }
 
 function findNextOptionIndex(index: number) {
   const matchedOptionIndex = index < visibleOptions.value.length - 1
-    ? visibleOptions.value.slice(index + 1).findIndex((processedOption: any) => isValidOption(processedOption))
+    ? visibleOptions.value.slice(index + 1).findIndex(processedOption => isValidOption(processedOption))
     : -1
 
   return matchedOptionIndex > -1
@@ -951,7 +993,7 @@ function findNextOptionIndex(index: number) {
 
 function findPrevOptionIndex(index: number) {
   const matchedOptionIndex = index > 0
-    ? findLastIndex(visibleOptions.value.slice(0, index), (processedOption: any) => isValidOption(processedOption))
+    ? findLastIndex(visibleOptions.value.slice(0, index), processedOption => isValidOption(processedOption))
     : -1
 
   return matchedOptionIndex > -1
@@ -960,7 +1002,7 @@ function findPrevOptionIndex(index: number) {
 }
 
 function findSelectedOptionIndex() {
-  return visibleOptions.value.findIndex((processedOption: any) => isValidSelectedOption(processedOption))
+  return visibleOptions.value.findIndex(processedOption => isValidSelectedOption(processedOption))
 }
 
 function findFirstFocusedOptionIndex() {
@@ -982,7 +1024,7 @@ function findLastFocusedOptionIndex() {
 // Param renamed from the original's `processedOptions` (it would shadow the
 // top-level computed of the same name); the original reassigns the param —
 // same semantics via the local `processed`.
-function findOptionPathByValue(value: any, options: any = undefined, level = 0): any {
+function findOptionPathByValue(value: unknown, options: ProcessedOption[] | undefined = undefined, level = 0): ProcessedOption[] | null | undefined {
   const processed = options || (level === 0 && processedOptions.value)
 
   if (!processed)
@@ -1007,7 +1049,7 @@ function findOptionPathByValue(value: any, options: any = undefined, level = 0):
   }
 }
 
-function searchOptions(event: any, char: string) {
+function searchOptions(event: KeyboardEvent, char: string) {
   searchValue = (searchValue || '') + char
 
   let optionIndex = -1
@@ -1015,13 +1057,13 @@ function searchOptions(event: any, char: string) {
 
   if (isNotEmpty(searchValue)) {
     if (focusedOptionInfo.value.index !== -1) {
-      optionIndex = visibleOptions.value.slice(focusedOptionInfo.value.index).findIndex((processedOption: any) => isOptionMatched(processedOption))
+      optionIndex = visibleOptions.value.slice(focusedOptionInfo.value.index).findIndex(processedOption => isOptionMatched(processedOption))
       optionIndex = optionIndex === -1
-        ? visibleOptions.value.slice(0, focusedOptionInfo.value.index).findIndex((processedOption: any) => isOptionMatched(processedOption))
+        ? visibleOptions.value.slice(0, focusedOptionInfo.value.index).findIndex(processedOption => isOptionMatched(processedOption))
         : optionIndex + focusedOptionInfo.value.index
     }
     else {
-      optionIndex = visibleOptions.value.findIndex((processedOption: any) => isOptionMatched(processedOption))
+      optionIndex = visibleOptions.value.findIndex(processedOption => isOptionMatched(processedOption))
     }
 
     if (optionIndex !== -1) {
@@ -1049,14 +1091,16 @@ function searchOptions(event: any, char: string) {
   return matched
 }
 
-function changeFocusedOptionIndex(event: any, index: number, preventSelection?: boolean) {
+// NB: the hover path (onOptionMouseMove) forwards Sub's payload object here —
+// it lands nested as `originalEvent` at runtime; the casts preserve that.
+function changeFocusedOptionIndex(event: Event | OptionChangeEvent, index: number, preventSelection?: boolean) {
   if (focusedOptionInfo.value.index !== index) {
     focusedOptionInfo.value.index = index
     scrollInView()
 
     if (props.focusOnHover) {
       onOptionClick({
-        originalEvent: event,
+        originalEvent: event as Event,
         processedOption: visibleOptions.value[index],
         isHide: false,
         preventSelection,
@@ -1064,7 +1108,7 @@ function changeFocusedOptionIndex(event: any, index: number, preventSelection?: 
     }
 
     if (props.selectOnFocus) {
-      onOptionChange({ originalEvent: event, processedOption: visibleOptions.value[index], isHide: false })
+      onOptionChange({ originalEvent: event as Event, processedOption: visibleOptions.value[index], isHide: false })
     }
   }
 }
@@ -1074,7 +1118,7 @@ function scrollInView(index = -1) {
     const id = index !== -1
       ? `${$id.value}_${index}`
       : focusedOptionId.value
-    const element = findSingle(list, `li[id="${id}"]`)
+    const element = findSingle(list as Element, `li[id="${id}"]`)
 
     if (element) {
       element.scrollIntoView && element.scrollIntoView({ block: 'nearest', inline: 'start' })
@@ -1091,27 +1135,29 @@ function autoUpdateModel() {
   }
 }
 
-function updateModel(event: any, value: any) {
+function updateModel(event: Event, value: unknown) {
   writeValue(value, event)
   emit('change', { originalEvent: event, value })
 }
 
-function createProcessedOptions(options: any[], level = 0, parent: any = {}, parentKey = '') {
-  const processedOptions: any[] = []
+function createProcessedOptions(options: CascadeSelectOption[], level = 0, parent: ProcessedOption | Record<string, unknown> = {}, parentKey = '') {
+  const processedOptions: ProcessedOption[] = []
 
   options
   && options.forEach((option, index) => {
     const key = (parentKey !== ''
       ? `${parentKey}_`
       : '') + index
-    const newOption: any = {
+    // NB: `children` is filled in right below (recursive groups) — the cast
+    // covers the post-literal field.
+    const newOption = {
       option,
       index,
       level,
       key,
       parent,
       parentKey,
-    }
+    } as ProcessedOption
 
     newOption.children = createProcessedOptions(getOptionGroupChildren(option, level), level + 1, newOption, key)
     processedOptions.push(newOption)
@@ -1120,8 +1166,8 @@ function createProcessedOptions(options: any[], level = 0, parent: any = {}, par
   return processedOptions
 }
 
-function overlayRef(el: any) {
-  overlay = el
+function overlayRef(el: Element | ComponentPublicInstance | null) {
+  overlay = el as HTMLElement | null
 }
 </script>
 
