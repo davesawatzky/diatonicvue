@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { absolutePosition, addStyle, find, findSingle, getAttribute, getFocusableElements, getIndex, getOuterWidth, isTouchDevice, relativePosition, setAttribute } from '@primeuix/utils/dom'
 import { isDate, isEmpty, isNotEmpty, localeComparator } from '@primeuix/utils/object'
@@ -22,6 +22,18 @@ import OverlayEventBus from 'primevue/overlayeventbus'
 import Portal from 'primevue/portal'
 import vRipple from 'primevue/ripple'
 import { computed, onBeforeUnmount, onMounted, onUpdated, provide, reactive, ref, watch } from 'vue'
+
+// Picker cell descriptor shared by the template v-for loops, the selection
+// handlers and the ptmi options (the original Options API code had no type
+// for these literals; some omit otherMonth/today).
+interface DateMeta {
+  day: number
+  month: number
+  year: number
+  otherMonth?: boolean
+  today?: boolean
+  selectable: boolean
+}
 
 defineOptions({
   name: 'DatePicker',
@@ -285,66 +297,71 @@ const emit = defineEmits([
 // options (declared at the component-definition level) plus undeclared
 // assignments. Per-instance closure state, exactly like the original's
 // non-reactive instance fields.
-let navigationState: any = null
+let navigationState: { backward?: boolean, button?: boolean } | null = null
 // Declared as a custom option field in the original; write-only (dead) there too — kept verbatim
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-let timePickerChange: any = false
-let scrollHandler: any = null
-let outsideClickListener: any = null
-let resizeListener: any = null
-let matchMediaListener: any = null
-let matchMediaOrientationListener: any = null
-let overlay: any = null
-let input: any = null
-let previousButton: any = null
-let nextButton: any = null
-let timePickerTimer: any = null
+let timePickerChange = false
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let resizeListener: (() => void) | null = null
+let matchMediaListener: (() => void) | null = null
+let matchMediaOrientationListener: (() => void) | null = null
+let overlay: HTMLElement | null = null
+let input: HTMLInputElement | null | undefined = null
+let previousButton: HTMLElement | null | undefined = null
+let nextButton: HTMLElement | null | undefined = null
+let timePickerTimer: ReturnType<typeof setTimeout> | null = null
 let preventFocus = false
 let typeUpdate = false
 // Undeclared instance fields (never in data()) — same closure treatment.
 // Write-only (dead) in the original too — kept verbatim
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-let mobileActive: any = false
-let selectionStart: any = null
-let selectionEnd: any = null
-let responsiveStyleElement: any = null
+let mobileActive = false
+let selectionStart: number | null = null
+let selectionEnd: number | null = null
+let responsiveStyleElement: HTMLStyleElement | null = null
 
 // The original's reactive state (data()), one top-level ref per key so the
 // template, the listeners and the facade's `state` share the same bindings.
-const currentMonth = ref<any>(null)
-const currentYear = ref<any>(null)
-const currentHour = ref<any>(null)
-const currentMinute = ref<any>(null)
-const currentSecond = ref<any>(null)
-const pm = ref<any>(null)
+// updateCurrentMetaData() runs synchronously below, so these are always
+// numbers after setup — the `!` at arithmetic/relational sites encodes that
+// invariant (equality comparisons need no assertion).
+const currentMonth = ref<number | null>(null)
+const currentYear = ref<number | null>(null)
+const currentHour = ref<number | null>(null)
+const currentMinute = ref<number | null>(null)
+const currentSecond = ref<number | null>(null)
+const pm = ref<boolean | null>(null)
 const focused = ref(false)
 const overlayVisible = ref(false)
 const currentView = ref(props.view)
-const query = ref<any>(null)
+const query = ref<MediaQueryList | null>(null)
 const queryMatches = ref(false)
-const queryOrientation = ref<any>(null)
+const queryOrientation = ref<MediaQueryList | null>(null)
 const focusedDateIndex = ref(0)
-const rawValue = ref<any>(null)
+// Mirrors the published modelValue contract (DatePicker.ts) plus `string`,
+// which enters via onInput when updateModelType === 'string'.
+const rawValue = ref<Date | Date[] | Array<Date | null> | string | null | undefined>(null)
 
 // Template refs keep their ORIGINAL names — `ref="container"`/`ref="clearIcon"`
 // set both the setup binding and `$refs.*` (the facade's dynamic `$refs`
 // getter keeps them visible to PT consumers). The root span is both
 // `$refs.container` and the original's root element.
 const container = ref<HTMLElement | null>(null)
-const clearIcon = ref<any>(null)
+const clearIcon = ref<{ $el: HTMLElement } | null>(null)
 
 // Style callbacks read $invalid/$filled/$fluid/isRangeSelection/isSelected/
 // parseValue/isDateEquals/isMonthSelected/isYearSelected through the facade;
 // the exposed object is filled AFTER the methods exist (the facade reads
 // `options.exposed` lazily, unwrapping refs).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // `$data`/`$params.state`: the original merged data was { d_value
 // (BaseEditableHolder), currentMonth, … } — the extends merge enumerates the
 // base keys FIRST. d_value is declared up front (undefined until the
 // composable call fills it — assigning into an existing key keeps its
 // position) so the enumeration order matches the original byte-for-byte.
-const state = reactive<Record<string, any>>({
+const state = reactive({
   d_value: undefined,
   currentMonth,
   currentYear,
@@ -390,7 +407,7 @@ const viewDate = computed(() => {
       }
       else {
         const start = parseValueForComparison(propValue[0])
-        const lastVisibleMonth = new Date(start.getFullYear(), start.getMonth() + props.numberOfMonths, 1)
+        const lastVisibleMonth = new Date(start!.getFullYear(), start!.getMonth() + props.numberOfMonths, 1)
 
         if (!propValue[1] || propValue[1] < lastVisibleMonth) {
           propValue = propValue[0]
@@ -398,7 +415,7 @@ const viewDate = computed(() => {
         else {
           const end = parseValueForComparison(propValue[1])
 
-          propValue = new Date(end.getFullYear(), end.getMonth() - props.numberOfMonths + 1, 1)
+          propValue = new Date(end!.getFullYear(), end!.getMonth() - props.numberOfMonths + 1, 1)
         }
       }
     }
@@ -431,8 +448,8 @@ const months = computed(() => {
   const months = []
 
   for (let i = 0; i < props.numberOfMonths; i++) {
-    let month = currentMonth.value + i
-    let year = currentYear.value
+    let month = currentMonth.value! + i
+    let year = currentYear.value!
 
     if (month > 11) {
       month = (month % 11) - 1
@@ -555,7 +572,7 @@ const monthPickerValues = computed(() => {
       const minMonth = props.minDate.getMonth()
       const minYear = props.minDate.getFullYear()
 
-      if (currentYear.value < minYear || (currentYear.value === minYear && baseMonth < minMonth)) {
+      if (currentYear.value! < minYear || (currentYear.value === minYear && baseMonth < minMonth)) {
         return false
       }
     }
@@ -564,7 +581,7 @@ const monthPickerValues = computed(() => {
       const maxMonth = props.maxDate.getMonth()
       const maxYear = props.maxDate.getFullYear()
 
-      if (currentYear.value > maxYear || (currentYear.value === maxYear && baseMonth > maxMonth)) {
+      if (currentYear.value! > maxYear || (currentYear.value === maxYear && baseMonth > maxMonth)) {
         return false
       }
     }
@@ -583,7 +600,7 @@ const monthPickerValues = computed(() => {
 })
 const yearPickerValues = computed(() => {
   const yearPickerValues = []
-  const base = currentYear.value - (currentYear.value % 10)
+  const base = currentYear.value! - (currentYear.value! % 10)
 
   const isSelectableYear = (baseYear: number) => {
     if (props.minDate) {
@@ -613,17 +630,17 @@ const formattedCurrentHour = computed(() => {
     return currentHour.value + 12
   }
 
-  return currentHour.value < 10
+  return currentHour.value! < 10
     ? `0${currentHour.value}`
     : currentHour.value
 })
 const formattedCurrentMinute = computed(() => {
-  return currentMinute.value < 10
+  return currentMinute.value! < 10
     ? `0${currentMinute.value}`
     : currentMinute.value
 })
 const formattedCurrentSecond = computed(() => {
-  return currentSecond.value < 10
+  return currentSecond.value! < 10
     ? `0${currentSecond.value}`
     : currentSecond.value
 })
@@ -728,7 +745,7 @@ const secondDecrementCallbacks = computed(() => {
   }
 })
 
-watch(() => props.modelValue, (newValue: any) => {
+watch(() => props.modelValue, (newValue: Date | Date[] | Array<Date | null> | undefined | null) => {
   rawValue.value = typeof newValue === 'string'
     ? safeParse(newValue)
     : newValue
@@ -785,7 +802,7 @@ watch(currentView, () => {
   Promise.resolve(null).then(() => alignOverlay())
 })
 
-watch(() => props.view, (newValue: any) => {
+watch(() => props.view, (newValue: string) => {
   currentView.value = newValue
 })
 
@@ -804,7 +821,7 @@ onMounted(() => {
     }
   }
   else {
-    input.value = inputFieldValue.value
+    input!.value = inputFieldValue.value
 
     if (clearIcon.value?.$el?.style) {
       clearIcon.value.$el.style.display = !$filled.value
@@ -852,15 +869,15 @@ onBeforeUnmount(() => {
   overlay = null
 })
 
-function isSelected(dateMeta: any) {
+function isSelected(dateMeta: DateMeta) {
   if (rawValue.value) {
     if (isSingleSelection()) {
-      return isDateEquals(parseValueForComparison(rawValue.value), dateMeta)
+      return isDateEquals(parseValueForComparison(rawValue.value as Date), dateMeta)
     }
     else if (isMultipleSelection()) {
       let selected = false
 
-      for (const date of rawValue.value) {
+      for (const date of rawValue.value as Date[]) {
         selected = isDateEquals(parseValueForComparison(date), dateMeta)
 
         if (selected) {
@@ -871,10 +888,10 @@ function isSelected(dateMeta: any) {
       return selected
     }
     else if (isRangeSelection()) {
-      const start = parseValueForComparison(rawValue.value[0])
+      const start = parseValueForComparison((rawValue.value as Date[])[0])
 
-      if (rawValue.value[1]) {
-        const end = parseValueForComparison(rawValue.value[1])
+      if ((rawValue.value as Date[])[1]) {
+        const end = parseValueForComparison((rawValue.value as Date[])[1])
 
         return isDateEquals(start, dateMeta) || isDateEquals(end, dateMeta) || isDateBetween(start, end, dateMeta)
       }
@@ -888,48 +905,48 @@ function isSelected(dateMeta: any) {
 }
 function isMonthSelected(month: number) {
   if (isMultipleSelection()) {
-    return rawValue.value?.some((currentValue: any) => {
+    return (rawValue.value as Date[])?.some((currentValue) => {
       const parsedDate = parseValueForComparison(currentValue)
 
-      return parsedDate.getMonth() === month && parsedDate.getFullYear() === currentYear.value
+      return parsedDate!.getMonth() === month && parsedDate!.getFullYear() === currentYear.value
     })
   }
   else if (isRangeSelection()) {
-    const parsedStart = rawValue.value?.[0]
-      ? parseValueForComparison(rawValue.value[0])
+    const parsedStart = (rawValue.value as Date[])?.[0]
+      ? parseValueForComparison((rawValue.value as Date[])[0])
       : null
-    const parsedEnd = rawValue.value?.[1]
-      ? parseValueForComparison(rawValue.value[1])
+    const parsedEnd = (rawValue.value as Date[])?.[1]
+      ? parseValueForComparison((rawValue.value as Date[])[1])
       : null
 
     if (!parsedEnd) {
       return parsedStart?.getFullYear() === currentYear.value && parsedStart?.getMonth() === month
     }
     else {
-      const currentDate = new Date(currentYear.value, month, 1)
-      const startDate = new Date(parsedStart.getFullYear(), parsedStart.getMonth(), 1)
+      const currentDate = new Date(currentYear.value!, month, 1)
+      const startDate = new Date(parsedStart!.getFullYear(), parsedStart!.getMonth(), 1)
       const endDate = new Date(parsedEnd.getFullYear(), parsedEnd.getMonth(), 1)
       return currentDate >= startDate && currentDate <= endDate
     }
   }
   else {
-    return rawValue.value?.getMonth() === month && rawValue.value?.getFullYear() === currentYear.value
+    return (rawValue.value as Date)?.getMonth() === month && (rawValue.value as Date)?.getFullYear() === currentYear.value
   }
 }
 function isYearSelected(year: number) {
   if (isMultipleSelection()) {
-    return rawValue.value?.some((currentValue: any) => {
+    return (rawValue.value as Date[])?.some((currentValue) => {
       const parsedDate = parseValueForComparison(currentValue)
 
-      return parsedDate.getFullYear() === year
+      return parsedDate!.getFullYear() === year
     })
   }
   else if (isRangeSelection()) {
-    const parsedStart = rawValue.value?.[0]
-      ? parseValueForComparison(rawValue.value[0])
+    const parsedStart = (rawValue.value as Date[])?.[0]
+      ? parseValueForComparison((rawValue.value as Date[])[0])
       : null
-    const parsedEnd = rawValue.value?.[1]
-      ? parseValueForComparison(rawValue.value[1])
+    const parsedEnd = (rawValue.value as Date[])?.[1]
+      ? parseValueForComparison((rawValue.value as Date[])[1])
       : null
 
     const start = parsedStart
@@ -939,18 +956,18 @@ function isYearSelected(year: number) {
       ? parsedEnd.getFullYear()
       : null
 
-    return start === year || end === year || (start < year && end > year)
+    return start === year || end === year || (start! < year && end! > year)
   }
   else {
-    return rawValue.value?.getFullYear() === year
+    return (rawValue.value as Date)?.getFullYear() === year
   }
 }
-function isDateEquals(value: Date, dateMeta: any) {
+function isDateEquals(value: Date | null | undefined, dateMeta: DateMeta) {
   if (value)
     return value.getDate() === dateMeta.day && value.getMonth() === dateMeta.month && value.getFullYear() === dateMeta.year
   else return false
 }
-function isDateBetween(start: Date, end: Date, dateMeta: any) {
+function isDateBetween(start: Date | null | undefined, end: Date | null | undefined, dateMeta: DateMeta) {
   const between = false
   const parsedStart = parseValueForComparison(start)
   const parsedEnd = parseValueForComparison(end)
@@ -977,7 +994,7 @@ function getFirstDayOfMonthIndex(month: number, year: number) {
     : dayIndex
 }
 function getDaysCountInMonth(month: number, year: number) {
-  return 32 - daylightSavingAdjust(new Date(year, month, 32)).getDate()
+  return 32 - daylightSavingAdjust(new Date(year, month, 32))!.getDate()
 }
 function getDaysCountInPrevMonth(month: number, year: number) {
   const prev = getPreviousMonthAndYear(month, year)
@@ -1012,7 +1029,7 @@ function getNextMonthAndYear(month: number, year: number) {
 
   return { month: m, year: y }
 }
-function daylightSavingAdjust(date: any) {
+function daylightSavingAdjust(date: Date | null): Date | null {
   if (!date) {
     return null
   }
@@ -1078,15 +1095,15 @@ function isSelectable(day: number, month: number, year: number, otherMonth: bool
 
   return validMin && validMax && validDate && validDay
 }
-function onOverlayEnter(el: any) {
+function onOverlayEnter(el: Element) {
   const styles = !props.inline
     ? { position: 'absolute', top: '0' }
     : undefined
 
-  addStyle(el, styles!)
+  addStyle(el as HTMLElement, styles!)
 
   if (props.autoZIndex) {
-    ZIndex.set('overlay', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
+    ZIndex.set('overlay', el as HTMLElement, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
   }
 
   // Issue: #7508
@@ -1100,9 +1117,9 @@ function onOverlayEnterComplete() {
   bindScrollListener()
   bindResizeListener()
 }
-function onOverlayAfterLeave(el: any) {
+function onOverlayAfterLeave(el: Element) {
   if (props.autoZIndex) {
-    ZIndex.clear(el)
+    ZIndex.clear(el as HTMLElement)
   }
 }
 function onOverlayLeave() {
@@ -1146,10 +1163,10 @@ function navBackward(event: MouseEvent | KeyboardEvent) {
         decrementYear()
       }
       else {
-        currentMonth.value--
+        currentMonth.value!--
       }
 
-      emit('month-change', { month: currentMonth.value + 1, year: currentYear.value })
+      emit('month-change', { month: currentMonth.value! + 1, year: currentYear.value })
     }
   }
 }
@@ -1177,24 +1194,24 @@ function navForward(event: MouseEvent | KeyboardEvent) {
         incrementYear()
       }
       else {
-        currentMonth.value++
+        currentMonth.value!++
       }
 
-      emit('month-change', { month: currentMonth.value + 1, year: currentYear.value })
+      emit('month-change', { month: currentMonth.value! + 1, year: currentYear.value })
     }
   }
 }
 function decrementYear() {
-  currentYear.value--
+  currentYear.value!--
 }
 function decrementDecade() {
-  currentYear.value = currentYear.value - 10
+  currentYear.value = currentYear.value! - 10
 }
 function incrementYear() {
-  currentYear.value++
+  currentYear.value!++
 }
 function incrementDecade() {
-  currentYear.value = currentYear.value + 10
+  currentYear.value = currentYear.value! + 10
 }
 function switchToMonthView(event: Event) {
   currentView.value = 'month'
@@ -1293,7 +1310,7 @@ function bindMatchMediaListener() {
 }
 function unbindMatchMediaListener() {
   if (matchMediaListener) {
-    query.value.removeEventListener('change', matchMediaListener)
+    query.value!.removeEventListener('change', matchMediaListener)
     matchMediaListener = null
   }
 }
@@ -1312,17 +1329,17 @@ function bindMatchMediaOrientationListener() {
 }
 function unbindMatchMediaOrientationListener() {
   if (matchMediaOrientationListener) {
-    queryOrientation.value.removeEventListener('change', matchMediaOrientationListener)
+    queryOrientation.value!.removeEventListener('change', matchMediaOrientationListener)
     queryOrientation.value = null
     matchMediaOrientationListener = null
   }
 }
 function isOutsideClicked(event: Event) {
   const composedPath = event.composedPath()
-  return !(container.value!.isSameNode(event.target as Node) || isNavIconClicked(event) || composedPath.includes(container.value as HTMLElement) || composedPath.includes(overlay))
+  return !(container.value!.isSameNode(event.target as Node) || isNavIconClicked(event) || composedPath.includes(container.value as HTMLElement) || composedPath.includes(overlay!))
 }
 function isNavIconClicked(event: Event) {
-  return (previousButton && (previousButton.isSameNode(event.target) || previousButton.contains(event.target))) || (nextButton && (nextButton.isSameNode(event.target) || nextButton.contains(event.target)))
+  return (previousButton && (previousButton.isSameNode(event.target as Node) || previousButton.contains(event.target as Node))) || (nextButton && (nextButton.isSameNode(event.target as Node) || nextButton.contains(event.target as Node)))
 }
 function alignOverlay() {
   if (overlay) {
@@ -1345,7 +1362,7 @@ function alignOverlay() {
 function onButtonClick() {
   if (isEnabled()) {
     if (!overlayVisible.value) {
-      input.focus()
+      input!.focus()
       overlayVisible.value = true
     }
     else {
@@ -1386,19 +1403,19 @@ function onYearDropdownChange(value: string) {
   currentYear.value = parseInt(value)
   emit('year-change', { month: currentMonth.value, year: currentYear.value })
 }
-function onDateSelect(event: Event | null, dateMeta: any) {
+function onDateSelect(event: Event | null, dateMeta: DateMeta) {
   if (props.disabled || !dateMeta.selectable) {
     return
   }
 
-  find(overlay, 'table td span:not([data-p-disabled="true"])').forEach(cell => ((cell as HTMLElement).tabIndex = -1))
+  find(overlay!, 'table td span:not([data-p-disabled="true"])').forEach(cell => ((cell as HTMLElement).tabIndex = -1))
 
   if (event) {
     (event.currentTarget as HTMLElement).focus()
   }
 
   if (isMultipleSelection() && isSelected(dateMeta)) {
-    const newValue = rawValue.value.filter((date: any) => !isDateEquals(parseValueForComparison(date), dateMeta))
+    const newValue = (rawValue.value as Date[]).filter(date => !isDateEquals(parseValueForComparison(date), dateMeta))
 
     updateModel(newValue)
   }
@@ -1425,16 +1442,16 @@ function onDateSelect(event: Event | null, dateMeta: any) {
     }, 150)
   }
 }
-function selectDate(dateMeta: any) {
+function selectDate(dateMeta: DateMeta) {
   let date = new Date(dateMeta.year, dateMeta.month, dateMeta.day)
 
   if (props.showTime) {
     props.hourFormat === '12' && currentHour.value !== 12 && pm.value
-      ? date.setHours(currentHour.value + 12)
-      : date.setHours(currentHour.value)
+      ? date.setHours(currentHour.value! + 12)
+      : date.setHours(currentHour.value!)
 
-    date.setMinutes(currentMinute.value)
-    date.setSeconds(props.showSeconds ? currentSecond.value : 0)
+    date.setMinutes(currentMinute.value!)
+    date.setSeconds(props.showSeconds ? currentSecond.value! : 0)
   }
 
   if (props.minDate && props.minDate > date) {
@@ -1451,21 +1468,21 @@ function selectDate(dateMeta: any) {
     currentSecond.value = date.getSeconds()
   }
 
-  let modelVal: any = null
+  let modelVal: Date | Date[] | Array<Date | null> | null = null
 
   if (isSingleSelection()) {
     modelVal = date
   }
   else if (isMultipleSelection()) {
     modelVal = rawValue.value
-      ? [...rawValue.value, date]
+      ? [...(rawValue.value as Date[]), date]
       : [date]
   }
   else if (isRangeSelection()) {
-    if (rawValue.value && rawValue.value.length) {
-      let startDate = parseValueForComparison(rawValue.value[0])
-      let endDate = rawValue.value[1]
-      if (!endDate && date.getTime() >= startDate.getTime()) {
+    if (rawValue.value && (rawValue.value as Date[]).length) {
+      let startDate = parseValueForComparison((rawValue.value as Date[])[0])
+      let endDate: Date | null = (rawValue.value as Date[])[1]
+      if (!endDate && date.getTime() >= startDate!.getTime()) {
         endDate = date
         focusedDateIndex.value = 1
       }
@@ -1474,7 +1491,7 @@ function selectDate(dateMeta: any) {
         endDate = null
         focusedDateIndex.value = 0
       }
-      modelVal = [startDate, endDate]
+      modelVal = [startDate!, endDate]
     }
     else {
       modelVal = [date, null]
@@ -1486,7 +1503,7 @@ function selectDate(dateMeta: any) {
     updateModel(modelVal)
   }
 
-  if (isRangeSelection() && props.hideOnRangeSelection && modelVal[1] !== null) {
+  if (isRangeSelection() && props.hideOnRangeSelection && (modelVal as Array<Date | null>)[1] !== null) {
     setTimeout(() => {
       overlayVisible.value = false
     }, 150)
@@ -1494,7 +1511,7 @@ function selectDate(dateMeta: any) {
 
   emit('date-select', date)
 }
-function updateModel(value: any) {
+function updateModel(value: Date | Date[] | Array<Date | null> | string | null | undefined) {
   rawValue.value = value
 
   if (props.updateModelType === 'date') {
@@ -1513,7 +1530,7 @@ function updateModel(value: any) {
   }
   else if (props.updateModelType == 'string') {
     if (isSingleSelection()) {
-      writeValue(formatDateTime(value))
+      writeValue(formatDateTime(value as Date | string))
     }
     else if (isMultipleSelection()) {
       let stringArrValue = null
@@ -1545,7 +1562,7 @@ function updateModel(value: any) {
 function shouldSelectDate() {
   if (isMultipleSelection()) {
     return props.maxDateCount != null
-      ? props.maxDateCount > (rawValue.value ? rawValue.value.length : 0)
+      ? props.maxDateCount > (rawValue.value ? (rawValue.value as Date[]).length : 0)
       : true
   }
   else {
@@ -1561,7 +1578,7 @@ function isRangeSelection() {
 function isMultipleSelection() {
   return props.selectionMode === 'multiple'
 }
-function formatValue(value: any) {
+function formatValue(value: Date | Date[] | Array<Date | null> | string | null | undefined): string {
   if (typeof value === 'string') {
     return props.dateFormat
       ? (isNaN(new Date(value).getTime())
@@ -1575,27 +1592,27 @@ function formatValue(value: any) {
   if (value) {
     try {
       if (isSingleSelection()) {
-        formattedValue = formatDateTime(value)
+        formattedValue = formatDateTime(value as Date)!
       }
       else if (isMultipleSelection()) {
-        for (let i = 0; i < value.length; i++) {
-          const dateAsString = typeof value[i] === 'string'
-            ? formatDateTime(parseValueForComparison(value[i]))
-            : formatDateTime(value[i])
+        for (let i = 0; i < (value as Date[]).length; i++) {
+          const dateAsString = typeof (value as Date[])[i] === 'string'
+            ? formatDateTime(parseValueForComparison((value as Date[])[i]))
+            : formatDateTime((value as Date[])[i])
 
           formattedValue += dateAsString
 
-          if (i !== value.length - 1) {
+          if (i !== (value as Date[]).length - 1) {
             formattedValue += ', '
           }
         }
       }
       else if (isRangeSelection()) {
-        if (value && value.length) {
-          const startDate = parseValueForComparison(value[0])
-          const endDate = parseValueForComparison(value[1])
+        if (value && (value as Date[]).length) {
+          const startDate = parseValueForComparison((value as Date[])[0])
+          const endDate = parseValueForComparison((value as Date[])[1])
 
-          formattedValue = formatDateTime(startDate)
+          formattedValue = formatDateTime(startDate)!
 
           if (endDate) {
             formattedValue += ` - ${formatDateTime(endDate)}`
@@ -1604,13 +1621,13 @@ function formatValue(value: any) {
       }
     }
     catch (err) {
-      formattedValue = value
+      formattedValue = value as unknown as string
     }
   }
 
   return formattedValue
 }
-function formatDateTime(date: any) {
+function formatDateTime(date: Date | string | null | undefined) {
   let formattedValue = null
 
   if (isDate(date) && isNotEmpty(date)) {
@@ -1626,7 +1643,7 @@ function formatDateTime(date: any) {
     }
   }
   else if (props.updateModelType === 'string') {
-    formattedValue = date
+    formattedValue = date as string
   }
 
   return formattedValue
@@ -1882,18 +1899,18 @@ function validateTime(hour: number, minute: number, second: number, pm: boolean)
 
   if (isRangeSelection()) {
     value = rawValue.value
-      ? rawValue.value[1] || rawValue.value[0]
+      ? (rawValue.value as Date[])[1] || (rawValue.value as Date[])[0]
       : value
   }
 
   if (isMultipleSelection()) {
     value = rawValue.value
-      ? rawValue.value[rawValue.value.length - 1]
+      ? (rawValue.value as Date[])[(rawValue.value as Date[]).length - 1]
       : value
   }
 
   const valueDateString = value
-    ? value.toDateString()
+    ? (value as Date).toDateString()
     : null
 
   if (props.minDate && valueDateString && props.minDate.toDateString() === valueDateString) {
@@ -1935,9 +1952,9 @@ function validateTime(hour: number, minute: number, second: number, pm: boolean)
   return true
 }
 function incrementHour(event: Event) {
-  const prevHour = currentHour.value
-  let newHour = currentHour.value + Number(props.stepHour)
-  let newPM = pm.value
+  const prevHour = currentHour.value!
+  let newHour = currentHour.value! + Number(props.stepHour)
+  let newPM = pm.value!
 
   if (props.hourFormat == '24') {
     newHour = newHour >= 24
@@ -1955,7 +1972,7 @@ function incrementHour(event: Event) {
       : newHour
   }
 
-  if (validateTime(newHour, currentMinute.value, currentSecond.value, newPM)) {
+  if (validateTime(newHour, currentMinute.value!, currentSecond.value!, newPM)) {
     currentHour.value = newHour
     pm.value = newPM
   }
@@ -1963,8 +1980,8 @@ function incrementHour(event: Event) {
   event.preventDefault()
 }
 function decrementHour(event: Event) {
-  let newHour = currentHour.value - props.stepHour
-  let newPM = pm.value
+  let newHour = currentHour.value! - props.stepHour
+  let newPM = pm.value!
 
   if (props.hourFormat == '24') {
     newHour = newHour < 0
@@ -1982,7 +1999,7 @@ function decrementHour(event: Event) {
       : newHour
   }
 
-  if (validateTime(newHour, currentMinute.value, currentSecond.value, newPM)) {
+  if (validateTime(newHour, currentMinute.value!, currentSecond.value!, newPM)) {
     currentHour.value = newHour
     pm.value = newPM
   }
@@ -1990,9 +2007,9 @@ function decrementHour(event: Event) {
   event.preventDefault()
 }
 function incrementMinute(event: Event) {
-  const newMinute = currentMinute.value + Number(props.stepMinute)
+  const newMinute = currentMinute.value! + Number(props.stepMinute)
 
-  if (validateTime(currentHour.value, newMinute, currentSecond.value, pm.value)) {
+  if (validateTime(currentHour.value!, newMinute, currentSecond.value!, pm.value!)) {
     currentMinute.value = newMinute > 59
       ? newMinute - 60
       : newMinute
@@ -2001,22 +2018,22 @@ function incrementMinute(event: Event) {
   event.preventDefault()
 }
 function decrementMinute(event: Event) {
-  let newMinute = currentMinute.value - props.stepMinute
+  let newMinute = currentMinute.value! - props.stepMinute
 
   newMinute = newMinute < 0
     ? 60 + newMinute
     : newMinute
 
-  if (validateTime(currentHour.value, newMinute, currentSecond.value, pm.value)) {
+  if (validateTime(currentHour.value!, newMinute, currentSecond.value!, pm.value!)) {
     currentMinute.value = newMinute
   }
 
   event.preventDefault()
 }
 function incrementSecond(event: Event) {
-  const newSecond = currentSecond.value + Number(props.stepSecond)
+  const newSecond = currentSecond.value! + Number(props.stepSecond)
 
-  if (validateTime(currentHour.value, currentMinute.value, newSecond, pm.value)) {
+  if (validateTime(currentHour.value!, currentMinute.value!, newSecond, pm.value!)) {
     currentSecond.value = newSecond > 59
       ? newSecond - 60
       : newSecond
@@ -2025,13 +2042,13 @@ function incrementSecond(event: Event) {
   event.preventDefault()
 }
 function decrementSecond(event: Event) {
-  let newSecond = currentSecond.value - props.stepSecond
+  let newSecond = currentSecond.value! - props.stepSecond
 
   newSecond = newSecond < 0
     ? 60 + newSecond
     : newSecond
 
-  if (validateTime(currentHour.value, currentMinute.value, newSecond, pm.value)) {
+  if (validateTime(currentHour.value!, currentMinute.value!, newSecond, pm.value!)) {
     currentSecond.value = newSecond
   }
 
@@ -2043,18 +2060,18 @@ function updateModelTime() {
 
   if (isRangeSelection()) {
     value = rawValue.value
-      ? rawValue.value[focusedDateIndex.value] || rawValue.value[0]
+      ? (rawValue.value as Date[])[focusedDateIndex.value] || (rawValue.value as Date[])[0]
       : value
   }
 
   if (isMultipleSelection()) {
     value = rawValue.value
-      ? rawValue.value[rawValue.value.length - 1]
+      ? (rawValue.value as Date[])[(rawValue.value as Date[]).length - 1]
       : value
   }
 
   value = value
-    ? new Date(value.getTime())
+    ? new Date((value as Date).getTime())
     : new Date()
 
   if (props.hourFormat == '12') {
@@ -2063,23 +2080,23 @@ function updateModelTime() {
     }
     else {
       value.setHours(pm.value
-        ? currentHour.value + 12
-        : currentHour.value)
+        ? currentHour.value! + 12
+        : currentHour.value!)
     }
   }
   else {
-    value.setHours(currentHour.value)
+    value.setHours(currentHour.value!)
   }
 
-  value.setMinutes(currentMinute.value)
-  value.setSeconds(currentSecond.value)
+  value.setMinutes(currentMinute.value!)
+  value.setSeconds(currentSecond.value!)
 
   if (isRangeSelection()) {
-    if (rawValue.value && focusedDateIndex.value === 1 && rawValue.value[1]) {
-      value = [rawValue.value[0], value]
+    if (rawValue.value && focusedDateIndex.value === 1 && (rawValue.value as Date[])[1]) {
+      value = [(rawValue.value as Date[])[0], value]
     }
     else if (rawValue.value && focusedDateIndex.value === 0) {
-      value = [value, rawValue.value[1]]
+      value = [value, (rawValue.value as Date[])[1]]
     }
     else {
       value = [value, null]
@@ -2089,10 +2106,10 @@ function updateModelTime() {
   if (isMultipleSelection()) {
     value = rawValue.value
       ? [
-          ...rawValue.value.slice(0, -1),
-          value,
+          ...(rawValue.value as Date[]).slice(0, -1),
+          value as Date,
         ]
-      : [value]
+      : [value as Date]
   }
 
   updateModel(value)
@@ -2100,7 +2117,7 @@ function updateModelTime() {
   setTimeout(() => (timePickerChange = false), 0)
 }
 function toggleAMPM(event: Event) {
-  const validHour = validateTime(currentHour.value, currentMinute.value, currentSecond.value, !pm.value)
+  const validHour = validateTime(currentHour.value!, currentMinute.value!, currentSecond.value!, !pm.value)
 
   if (!validHour && (props.maxDate || props.minDate))
     return
@@ -2114,10 +2131,10 @@ function clearTimePickerTimer() {
     clearInterval(timePickerTimer)
   }
 }
-function onMonthSelect(event: Event, { month, index }: { month: any, index: number }) {
+function onMonthSelect(event: Event, { month, index }: { month: { value: string, selectable: boolean }, index: number }) {
   if (props.view === 'month') {
     onDateSelect(event, {
-      year: currentYear.value,
+      year: currentYear.value!,
       month: index,
       day: 1,
       selectable: true,
@@ -2149,7 +2166,7 @@ function onYearSelect(event: Event, year: { value: number }) {
   setTimeout(updateFocus, 0)
 }
 function updateCurrentMetaData() {
-  const currentDate = viewDate.value
+  const currentDate = viewDate.value as Date
 
   currentMonth.value = currentDate.getMonth()
   currentYear.value = currentDate.getFullYear()
@@ -2157,14 +2174,14 @@ function updateCurrentMetaData() {
   if (props.showTime || props.timeOnly) {
     let timeDate = currentDate
 
-    if (isRangeSelection() && rawValue.value && rawValue.value[focusedDateIndex.value]) {
-      timeDate = rawValue.value[focusedDateIndex.value]
+    if (isRangeSelection() && rawValue.value && (rawValue.value as Date[])[focusedDateIndex.value]) {
+      timeDate = (rawValue.value as Date[])[focusedDateIndex.value]
     }
 
     updateCurrentTimeMeta(timeDate)
   }
 }
-function isValidSelection(value: any) {
+function isValidSelection(value: Date | (Date | null)[] | null | undefined) {
   if (value == null) {
     return true
   }
@@ -2172,13 +2189,13 @@ function isValidSelection(value: any) {
   let isValid = true
 
   if (isSingleSelection()) {
-    if (!isSelectable(value.getDate(), value.getMonth(), value.getFullYear(), false)) {
+    if (!isSelectable((value as Date).getDate(), (value as Date).getMonth(), (value as Date).getFullYear(), false)) {
       isValid = false
     }
   }
-  else if (value.every((v: any) => isSelectable(v.getDate(), v.getMonth(), v.getFullYear(), false))) {
+  else if ((value as Date[]).every(v => isSelectable(v.getDate(), v.getMonth(), v.getFullYear(), false))) {
     if (isRangeSelection()) {
-      isValid = value.length > 1 && value[1] >= value[0]
+      isValid = (value as Date[]).length > 1 && (value as Date[])[1] >= (value as Date[])[0]
     }
   }
 
@@ -2229,13 +2246,13 @@ function safeParse(value: string) {
       : null
   }
 }
-function parseValueForComparison(value: any) {
+function parseValueForComparison(value: Date | string | null | undefined): Date | null | undefined {
   if (typeof value === 'string') {
     const parsedValue = parseValue(value)
 
     return isSingleSelection()
-      ? parsedValue
-      : parsedValue[0]
+      ? (parsedValue as Date | null | undefined)
+      : (parsedValue as Date[])[0]
   }
 
   return value
@@ -2256,7 +2273,7 @@ function parseDateTime(text: string) {
 
     if (props.showTime) {
       date = parseDate(parts[1], dateFormat)
-      populateTime(date, parts[2], parts[3])
+      populateTime(date!, parts[2], parts[3])
     }
     else {
       date = parseDate(text, dateFormat)
@@ -2306,7 +2323,7 @@ function parseTime(value: string) {
     return { hour: h, minute: m, second: s }
   }
 }
-function parseDate(value: any, format: string) {
+function parseDate(value: string | Date | null, format: string) {
   if (format == null || value == null) {
     throw 'Invalid arguments'
   }
@@ -2504,7 +2521,7 @@ function parseDate(value: any, format: string) {
     } while (true)
   }
 
-  date = daylightSavingAdjust(new Date(year, month - 1, day))
+  date = daylightSavingAdjust(new Date(year, month - 1, day))!
 
   if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {
     throw 'Invalid date' // E.g. 31/02/00
@@ -2523,7 +2540,7 @@ function getWeekNumber(date: Date) {
 
   return Math.floor(Math.round((time - checkDate.getTime()) / 86400000) / 7) + 1
 }
-function onDateCellKeydown(event: KeyboardEvent, date: any, groupIndex: number) {
+function onDateCellKeydown(event: KeyboardEvent, date: DateMeta, groupIndex: number) {
   event.preventDefault()
   const cellContent = event.currentTarget as HTMLElement
   const cell = cellContent.parentElement as HTMLElement
@@ -2769,7 +2786,7 @@ function navigateToMonth(event: KeyboardEvent, prev: boolean, groupIndex: number
       navBackward(event)
     }
     else {
-      const prevMonthContainer = overlay.children[groupIndex - 1]
+      const prevMonthContainer = overlay!.children[groupIndex - 1]
       const cells = find(prevMonthContainer, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])') as HTMLElement[]
       const focusCell = cells[cells.length - 1]
 
@@ -2783,7 +2800,7 @@ function navigateToMonth(event: KeyboardEvent, prev: boolean, groupIndex: number
       navForward(event)
     }
     else {
-      const nextMonthContainer = overlay.children[groupIndex + 1]
+      const nextMonthContainer = overlay!.children[groupIndex + 1]
       const focusCell = findSingle(nextMonthContainer, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])') as HTMLElement
 
       focusCell.tabIndex = 0
@@ -2791,7 +2808,7 @@ function navigateToMonth(event: KeyboardEvent, prev: boolean, groupIndex: number
     }
   }
 }
-function onMonthCellKeydown(event: KeyboardEvent, index: { month: any, index: number }) {
+function onMonthCellKeydown(event: KeyboardEvent, index: { month: { value: string, selectable: boolean }, index: number }) {
   const cell = event.currentTarget as HTMLElement
 
   switch (event.code) {
@@ -3010,13 +3027,13 @@ function updateFocus() {
         let cells
 
         if (currentView.value === 'month') {
-          cells = find(overlay, '[data-pc-section="monthview"] [data-pc-section="month"]:not([data-p-disabled="true"])')
+          cells = find(overlay!, '[data-pc-section="monthview"] [data-pc-section="month"]:not([data-p-disabled="true"])')
         }
         else if (currentView.value === 'year') {
-          cells = find(overlay, '[data-pc-section="yearview"] [data-pc-section="year"]:not([data-p-disabled="true"])')
+          cells = find(overlay!, '[data-pc-section="yearview"] [data-pc-section="year"]:not([data-p-disabled="true"])')
         }
         else {
-          cells = find(overlay, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
+          cells = find(overlay!, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
         }
 
         if (cells && cells.length > 0) {
@@ -3025,13 +3042,13 @@ function updateFocus() {
       }
       else {
         if (currentView.value === 'month') {
-          cell = findSingle(overlay, '[data-pc-section="monthview"] [data-pc-section="month"]:not([data-p-disabled="true"])')
+          cell = findSingle(overlay!, '[data-pc-section="monthview"] [data-pc-section="month"]:not([data-p-disabled="true"])')
         }
         else if (currentView.value === 'year') {
-          cell = findSingle(overlay, '[data-pc-section="yearview"] [data-pc-section="year"]:not([data-p-disabled="true"])')
+          cell = findSingle(overlay!, '[data-pc-section="yearview"] [data-pc-section="year"]:not([data-p-disabled="true"])')
         }
         else {
-          cell = findSingle(overlay, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
+          cell = findSingle(overlay!, 'table td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
         }
       }
 
@@ -3052,28 +3069,28 @@ function initFocusableCell() {
   let cell
 
   if (currentView.value === 'month') {
-    const cells = find(overlay, '[data-pc-section="monthview"] [data-pc-section="month"]') as HTMLElement[]
-    const selectedCell = findSingle(overlay, '[data-pc-section="monthview"] [data-pc-section="month"][data-p-selected="true"]')
+    const cells = find(overlay!, '[data-pc-section="monthview"] [data-pc-section="month"]') as HTMLElement[]
+    const selectedCell = findSingle(overlay!, '[data-pc-section="monthview"] [data-pc-section="month"][data-p-selected="true"]')
 
     cells.forEach(cell => (cell.tabIndex = -1))
     cell = selectedCell || cells[0]
   }
   else if (currentView.value === 'year') {
-    const cells = find(overlay, '[data-pc-section="yearview"] [data-pc-section="year"]') as HTMLElement[]
-    const selectedCell = findSingle(overlay, '[data-pc-section="yearview"] [data-pc-section="year"][data-p-selected="true"]')
+    const cells = find(overlay!, '[data-pc-section="yearview"] [data-pc-section="year"]') as HTMLElement[]
+    const selectedCell = findSingle(overlay!, '[data-pc-section="yearview"] [data-pc-section="year"][data-p-selected="true"]')
 
     cells.forEach(cell => (cell.tabIndex = -1))
     cell = selectedCell || cells[0]
   }
   else {
-    cell = findSingle(overlay, 'span[data-p-selected="true"]')
+    cell = findSingle(overlay!, 'span[data-p-selected="true"]')
 
     if (!cell) {
-      const todayCell = findSingle(overlay, 'td[data-p-today="true"] span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
+      const todayCell = findSingle(overlay!, 'td[data-p-today="true"] span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
 
       if (todayCell)
         cell = todayCell
-      else cell = findSingle(overlay, '.p-datepicker-calendar td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
+      else cell = findSingle(overlay!, '.p-datepicker-calendar td span:not([data-p-disabled="true"]):not([data-p-ink="true"])')
     }
   }
 
@@ -3090,7 +3107,7 @@ function initFocusableCell() {
 }
 function trapFocus(event: KeyboardEvent) {
   event.preventDefault()
-  const focusableElements = getFocusableElements(overlay) as HTMLElement[]
+  const focusableElements = getFocusableElements(overlay!) as HTMLElement[]
 
   if (focusableElements && focusableElements.length > 0) {
     if (!document.activeElement) {
@@ -3152,18 +3169,18 @@ function onContainerButtonKeydown(event: KeyboardEvent) {
 
   emit('keydown', event)
 }
-function onInput(event: any) {
+function onInput(event: Event) {
   try {
-    selectionStart = input.selectionStart
-    selectionEnd = input.selectionEnd
+    selectionStart = input!.selectionStart
+    selectionEnd = input!.selectionEnd
 
     if (clearIcon.value?.$el?.style) {
-      clearIcon.value.$el.style.display = isEmpty(event.target.value)
+      clearIcon.value.$el.style.display = isEmpty((event.target as HTMLInputElement).value)
         ? 'none'
         : 'block'
     }
 
-    const value = parseValue(event.target.value)
+    const value = parseValue((event.target as HTMLInputElement).value)
 
     if (isValidSelection(value)) {
       typeUpdate = true
@@ -3247,22 +3264,24 @@ function onKeyDown(event: KeyboardEvent) {
     emit('keydown', event)
   }
 }
-function overlayRef(el: any) {
-  overlay = el
+function overlayRef(el: Element | ComponentPublicInstance | null) {
+  overlay = el as HTMLElement | null
 }
-function inputRef(el: any) {
-  input = el ? el.$el : undefined
+function inputRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on <InputText> — a component instance at runtime; $el is its
+  // root <input> (the original's `this.$refs.input.$el`).
+  input = el ? (el as ComponentPublicInstance).$el : undefined
 }
-function previousButtonRef(el: any) {
-  previousButton = el ? el.$el : undefined
+function previousButtonRef(el: Element | ComponentPublicInstance | null) {
+  previousButton = el ? (el as ComponentPublicInstance).$el : undefined
 }
-function nextButtonRef(el: any) {
-  nextButton = el ? el.$el : undefined
+function nextButtonRef(el: Element | ComponentPublicInstance | null) {
+  nextButton = el ? (el as ComponentPublicInstance).$el : undefined
 }
 function getMonthName(index: number) {
   return base.hostInstance.$primevue.config.locale.monthNames[index]
 }
-function getYear(month: any) {
+function getYear(month: { month: number, year: number }) {
   return currentView.value === 'month'
     ? currentYear.value
     : month.year
@@ -3285,7 +3304,7 @@ function onOverlayKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Escape':
       if (!props.inline) {
-        input.focus()
+        input!.focus()
         overlayVisible.value = false
         event.stopPropagation()
       }
@@ -3347,7 +3366,7 @@ function destroyResponsiveStyleElement() {
     responsiveStyleElement = null
   }
 }
-function dayDataP(date: any) {
+function dayDataP(date: DateMeta) {
   return cn({
     'today': date.today,
     'other-month': date.otherMonth,
