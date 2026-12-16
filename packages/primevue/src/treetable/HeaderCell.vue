@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import type { TreeTableSortMeta } from './TreeTable'
 import { getAttribute, getIndex, getNextElementSibling, getOuterWidth, getPreviousElementSibling } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import { getVNodeProp } from '@primevue/core/utils'
@@ -30,15 +31,15 @@ const props = defineProps({
     default: false,
   },
   sortField: {
-    type: [String, Function],
+    type: [String, Function] as PropType<string | ((item: unknown) => string) | null>,
     default: null,
   },
   sortOrder: {
-    type: Number,
+    type: Number as PropType<number | null>,
     default: null,
   },
   multiSortMeta: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<TreeTableSortMeta[]>,
     default: null,
   },
   sortMode: {
@@ -56,10 +57,10 @@ const emit = defineEmits(['column-click', 'column-resizestart'])
 // Mirrors the original's data() { styleObject } — the $data surface PT
 // callbacks read (`parent.state`). Declared before useBaseComponent so the
 // facade's `$data` picks it up.
-const styleObject = reactive<Record<string, any>>({})
+const styleObject = reactive<Record<string, string>>({})
 const state = reactive({ styleObject })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 
@@ -82,7 +83,7 @@ const containerStyle = computed(() => {
 
 const sortState = computed(() => {
   let sorted = false
-  let sortOrder = null
+  let sortOrder: number | null = null
 
   if (props.sortMode === 'single') {
     sorted = !!props.sortField && (props.sortField === columnProp('field') || props.sortField === columnProp('sortField'))
@@ -93,7 +94,7 @@ const sortState = computed(() => {
 
     if (metaIndex > -1) {
       sorted = true
-      sortOrder = props.multiSortMeta[metaIndex].order
+      sortOrder = props.multiSortMeta[metaIndex].order!
     }
   }
 
@@ -108,9 +109,9 @@ const sortableColumnIcon = computed(() => {
 
   if (!sorted)
     return SortAltIcon
-  else if (sorted && sortOrder > 0)
+  else if (sorted && sortOrder! > 0)
     return SortAmountUpAltIcon
-  else if (sorted && sortOrder < 0)
+  else if (sorted && sortOrder! < 0)
     return SortAmountDownIcon
 
   return null
@@ -120,9 +121,9 @@ const ariaSort = computed(() => {
   if (columnProp('sortable')) {
     const { sorted, sortOrder } = sortState.value
 
-    if (sorted && sortOrder < 0)
+    if (sorted && sortOrder! < 0)
       return 'descending'
-    else if (sorted && sortOrder > 0)
+    else if (sorted && sortOrder! > 0)
       return 'ascending'
     else return 'none'
   }
@@ -199,19 +200,19 @@ function updateStickyPosition() {
   }
 }
 
-function onClick(event: any) {
+function onClick(event: MouseEvent) {
   emit('column-click', { originalEvent: event, column: props.column })
 }
 
-function onKeyDown(event: any) {
-  if ((event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') && event.currentTarget.nodeName === 'TH' && getAttribute(event.currentTarget, 'data-p-sortable-column')) {
+function onKeyDown(event: KeyboardEvent) {
+  if ((event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') && (event.currentTarget as Element).nodeName === 'TH' && getAttribute(event.currentTarget as Element, 'data-p-sortable-column')) {
     emit('column-click', { originalEvent: event, column: props.column })
 
     event.preventDefault()
   }
 }
 
-function onResizeStart(event: any) {
+function onResizeStart(event: MouseEvent) {
   emit('column-resizestart', event)
 }
 

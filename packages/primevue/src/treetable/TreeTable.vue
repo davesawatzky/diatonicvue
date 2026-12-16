@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import type { TreeNode } from 'primevue/treenode'
 import type { PropType } from 'vue'
+import type { TreeTableExpandedKeys, TreeTableFilterMeta, TreeTableRowContextMenuEvent, TreeTableSelectionKeys, TreeTableSortMeta } from './TreeTable'
 import { cn } from '@primeuix/utils'
 import { addStyle, clearSelection, find, getAttribute, getIndex, getOffset, getOuterWidth, isRTL, setAttribute } from '@primeuix/utils/dom'
 import { localeComparator, resolveFieldData, sort } from '@primeuix/utils/object'
@@ -120,7 +122,7 @@ const props = defineProps({
     default: false,
   },
   sortField: {
-    type: [String, Function],
+    type: [String, Function] as PropType<string | ((item: unknown) => string) | null>,
     default: null,
   },
   sortOrder: {
@@ -132,7 +134,7 @@ const props = defineProps({
     default: 1,
   },
   multiSortMeta: {
-    type: Array,
+    type: Array as PropType<TreeTableSortMeta[]>,
     default: null,
   },
   sortMode: {
@@ -219,12 +221,12 @@ const emit = defineEmits([
 
 // Mirrors the original's data() — the reactive mirror backs the `$params.state`
 // / `$data` channel for PT callbacks.
-const d_expandedKeys = ref<any>(props.expandedKeys || {})
+const d_expandedKeys = ref<TreeTableExpandedKeys>(props.expandedKeys || {})
 const d_first = ref(props.first)
 const d_rows = ref(props.rows)
-const d_sortField = ref<any>(props.sortField)
-const d_sortOrder = ref<any>(props.sortOrder)
-const d_multiSortMeta = ref<any>(props.multiSortMeta
+const d_sortField = ref<string | ((item: unknown) => string) | null>(props.sortField)
+const d_sortOrder = ref<number | null>(props.sortOrder)
+const d_multiSortMeta = ref(props.multiSortMeta
   ? [...props.multiSortMeta]
   : [])
 const hasASelectedNode = ref(false)
@@ -247,25 +249,25 @@ const state = reactive({
 
 // The original's root-level custom options (merged onto the Options instance,
 // non-reactive) → closure lets (exact Options semantics; DataTable precedent).
-let documentColumnResizeListener: any = null
-let documentColumnResizeEndListener: any = null
-let lastResizeHelperX: any = null
-let resizeColumnElement: any = null
+let documentColumnResizeListener: unknown = null
+let documentColumnResizeEndListener: unknown = null
+let lastResizeHelperX: number | null = null
+let resizeColumnElement: HTMLElement | null = null
 
 // Fields the original never declared (implicitly `undefined` on the Options
 // instance until first assignment) — declared for TS fidelity; the undefined
 // initializers preserve the original semantics exactly.
-let styleElement: any
-let columnResizing: any
+let styleElement: HTMLStyleElement | null
+let columnResizing: boolean | undefined
 // Verbatim quirk: onColumnResizeEnd() only ever assigns null to `resizeColumn`
 // (never read anywhere); the original left it undeclared.
-let resizeColumn: any
+let resizeColumn: null
 
 // Template refs (original `this.$refs.*`) — same-named setup bindings.
 const table = ref()
 const resizeHelper = ref()
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: TreeTableStyle, exposed, state })
 
@@ -384,11 +386,11 @@ const dataP = computed(() => {
   })
 })
 
-function columnProp(col: any, prop: string) {
+function columnProp(col: unknown, prop: string) {
   return getVNodeProp(col, prop)
 }
 
-function ptHeaderCellOptions(column: any) {
+function ptHeaderCellOptions(column: unknown) {
   return {
     context: {
       frozen: columnProp(column, 'frozen'),
@@ -396,7 +398,7 @@ function ptHeaderCellOptions(column: any) {
   }
 }
 
-function onNodeToggle(node: any) {
+function onNodeToggle(node: TreeNode) {
   const key = nodeKey(node)
 
   if (d_expandedKeys.value[key]) {
@@ -412,7 +414,7 @@ function onNodeToggle(node: any) {
   emit('update:expandedKeys', d_expandedKeys.value)
 }
 
-function onNodeClick(event: any) {
+function onNodeClick(event: { originalEvent: MouseEvent, nodeTouched: boolean | undefined, node: TreeNode }) {
   if (rowSelectionMode.value && event.node.selectable !== false) {
     const metaSelection = event.nodeTouched ? false : props.metaKeySelection
     const _selectionKeys = metaSelection
@@ -423,11 +425,11 @@ function onNodeClick(event: any) {
   }
 }
 
-function nodeKey(node: any) {
+function nodeKey(node: TreeNode) {
   return resolveFieldData(node, props.dataKey)
 }
 
-function handleSelectionWithMetaKey(event: any) {
+function handleSelectionWithMetaKey(event: { originalEvent: MouseEvent, node: TreeNode }) {
   const originalEvent = event.originalEvent
   const node = event.node
   // Original local const was named `nodeKey` (shadowing the method, harmless
@@ -468,12 +470,12 @@ function handleSelectionWithMetaKey(event: any) {
   return _selectionKeys
 }
 
-function handleSelectionWithoutMetaKey(event: any) {
+function handleSelectionWithoutMetaKey(event: { originalEvent: MouseEvent, node: TreeNode }) {
   const node = event.node
   // Renamed local — see handleSelectionWithMetaKey (TDZ; DataTable precedent).
   const nodeKeyValue = nodeKey(node)
   const selected = isNodeSelected(node)
-  let _selectionKeys: any
+  let _selectionKeys: TreeTableSelectionKeys
 
   if (isSingleSelectionMode()) {
     if (selected) {
@@ -506,7 +508,7 @@ function handleSelectionWithoutMetaKey(event: any) {
   return _selectionKeys
 }
 
-function onCheckboxChange(event: any) {
+function onCheckboxChange(event: { node: TreeNode, check: boolean, selectionKeys: Record<string, { checked: boolean, partialChecked: boolean }> }) {
   emit('update:selectionKeys', event.selectionKeys)
 
   if (event.check)
@@ -514,10 +516,10 @@ function onCheckboxChange(event: any) {
   else emit('node-unselect', event.node)
 }
 
-function onRowRightClick(event: any) {
+function onRowRightClick(event: TreeTableRowContextMenuEvent) {
   if (props.contextMenu) {
     clearSelection()
-    event.originalEvent.target.focus()
+    ;(event.originalEvent.target as HTMLElement).focus()
   }
 
   emit('update:contextMenuSelection', event.node)
@@ -532,7 +534,7 @@ function isMultipleSelectionMode() {
   return props.selectionMode === 'multiple'
 }
 
-function onPage(event: any) {
+function onPage(event: { page: number, first: number, rows: number, pageCount?: number }) {
   d_first.value = event.first
   d_rows.value = event.rows
 
@@ -554,19 +556,19 @@ function resetPage() {
   emit('update:first', d_first.value)
 }
 
-function getFilterColumnHeaderClass(column: any) {
+function getFilterColumnHeaderClass(column: unknown) {
   return [
     base.cx('headerCell', { column }),
     columnProp(column, 'filterHeaderClass'),
   ]
 }
 
-function onColumnHeaderClick(e: any) {
+function onColumnHeaderClick(e: { originalEvent: MouseEvent | KeyboardEvent, column: unknown }) {
   const event = e.originalEvent
   const column = e.column
 
   if (columnProp(column, 'sortable')) {
-    const targetNode = event.target
+    const targetNode = event.target as Element
     const columnField = columnProp(column, 'sortField') || columnProp(column, 'field')
 
     if (
@@ -574,20 +576,20 @@ function onColumnHeaderClick(e: any) {
       || getAttribute(targetNode, 'data-pc-section') === 'columntitle'
       || getAttribute(targetNode, 'data-pc-section') === 'columnheadercontent'
       || getAttribute(targetNode, 'data-pc-section') === 'sorticon'
-      || getAttribute(targetNode.parentElement, 'data-pc-section') === 'sorticon'
-      || getAttribute(targetNode.parentElement.parentElement, 'data-pc-section') === 'sorticon'
+      || getAttribute(targetNode.parentElement!, 'data-pc-section') === 'sorticon'
+      || getAttribute(targetNode.parentElement!.parentElement!, 'data-pc-section') === 'sorticon'
       || targetNode.closest('[data-p-sortable-column="true"]')
     ) {
       clearSelection()
 
       if (props.sortMode === 'single') {
         if (d_sortField.value === columnField) {
-          if (props.removableSort && d_sortOrder.value * -1 === props.defaultSortOrder) {
+          if (props.removableSort && d_sortOrder.value! * -1 === props.defaultSortOrder) {
             d_sortOrder.value = null
             d_sortField.value = null
           }
           else {
-            d_sortOrder.value = d_sortOrder.value * -1
+            d_sortOrder.value = d_sortOrder.value! * -1
           }
         }
         else {
@@ -603,7 +605,7 @@ function onColumnHeaderClick(e: any) {
         const metaKey = event.metaKey || event.ctrlKey
 
         if (!metaKey) {
-          d_multiSortMeta.value = d_multiSortMeta.value.filter((meta: any) => meta.field === columnField)
+          d_multiSortMeta.value = d_multiSortMeta.value.filter(meta => meta.field === columnField)
         }
 
         addMultiSortField(columnField)
@@ -615,36 +617,36 @@ function onColumnHeaderClick(e: any) {
   }
 }
 
-function addMultiSortField(field: any) {
-  const index = d_multiSortMeta.value.findIndex((meta: any) => meta.field === field)
+function addMultiSortField(field: string) {
+  const index = d_multiSortMeta.value.findIndex(meta => meta.field === field)
 
   if (index >= 0) {
-    if (props.removableSort && d_multiSortMeta.value[index].order * -1 === props.defaultSortOrder)
+    if (props.removableSort && d_multiSortMeta.value[index].order! * -1 === props.defaultSortOrder)
       d_multiSortMeta.value.splice(index, 1)
-    else d_multiSortMeta.value[index] = { field, order: d_multiSortMeta.value[index].order * -1 }
+    else d_multiSortMeta.value[index] = { field, order: d_multiSortMeta.value[index].order! * -1 } as TreeTableSortMeta
   }
   else {
-    d_multiSortMeta.value.push({ field, order: props.defaultSortOrder })
+    d_multiSortMeta.value.push({ field, order: props.defaultSortOrder } as TreeTableSortMeta)
   }
 
   d_multiSortMeta.value = [...d_multiSortMeta.value]
 }
 
-function sortSingle(nodes: any) {
+function sortSingle(nodes: TreeNode[]) {
   return sortNodesSingle(nodes)
 }
 
-function sortNodesSingle(nodes: any): any[] {
+function sortNodesSingle(nodes: TreeNode[]): TreeNode[] {
   const comparer = localeComparator()
 
   return [...nodes]
-    .sort((node1: any, node2: any) => {
+    .sort((node1, node2) => {
       const value1 = resolveFieldData(node1.data, d_sortField.value)
       const value2 = resolveFieldData(node2.data, d_sortField.value)
 
-      return sort(value1, value2, d_sortOrder.value, comparer)
+      return sort(value1, value2, d_sortOrder.value!, comparer)
     })
-    .map((node: any) => (node.children && node.children.length
+    .map(node => (node.children && node.children.length
       ? {
           ...node,
           children: sortNodesSingle(node.children),
@@ -652,16 +654,16 @@ function sortNodesSingle(nodes: any): any[] {
       : node))
 }
 
-function sortMultiple(nodes: any) {
+function sortMultiple(nodes: TreeNode[]) {
   return sortNodesMultiple(nodes)
 }
 
-function sortNodesMultiple(nodes: any): any[] {
+function sortNodesMultiple(nodes: TreeNode[]): TreeNode[] {
   return [...nodes]
-    .sort((node1: any, node2: any) => {
+    .sort((node1, node2) => {
       return multisortField(node1, node2, 0)
     })
-    .map((node: any) => (node.children && node.children.length
+    .map(node => (node.children && node.children.length
       ? {
           ...node,
           children: sortNodesMultiple(node.children),
@@ -669,7 +671,7 @@ function sortNodesMultiple(nodes: any): any[] {
       : node))
 }
 
-function multisortField(node1: any, node2: any, index: number): number {
+function multisortField(node1: TreeNode, node2: TreeNode, index: number): number {
   const value1 = resolveFieldData(node1.data, d_multiSortMeta.value[index].field)
   const value2 = resolveFieldData(node2.data, d_multiSortMeta.value[index].field)
   const comparer = localeComparator()
@@ -680,13 +682,20 @@ function multisortField(node1: any, node2: any, index: number): number {
       : 0
   }
 
-  return sort(value1, value2, d_multiSortMeta.value[index].order, comparer)
+  return sort(value1, value2, d_multiSortMeta.value[index].order!, comparer)
+}
+
+interface TreeTableFilterParams {
+  filterField: string
+  filterValue: unknown
+  filterConstraint: (value: unknown, filter: string, filterLocale?: string) => boolean
+  strict: boolean
 }
 
 // NB verbatim quirk: `filter()` reads the bare global `event` (window.event)
 // for the filter event's `originalEvent` — never a parameter of this function.
-function filter(value: any) {
-  const filteredNodes = []
+function filter(value: TreeNode[]) {
+  const filteredNodes: TreeNode[] = []
   const strict = props.filterMode === 'strict'
 
   for (const node of value) {
@@ -763,7 +772,7 @@ function filter(value: any) {
   return filteredNodes
 }
 
-function findFilteredNodes(node: any, paramsWithoutNode: any) {
+function findFilteredNodes(node: TreeNode, paramsWithoutNode: TreeTableFilterParams): boolean | undefined {
   if (node) {
     let matched = false
 
@@ -788,11 +797,11 @@ function findFilteredNodes(node: any, paramsWithoutNode: any) {
   }
 }
 
-function isFilterMatched(node: any, { filterField, filterValue, filterConstraint, strict }: any) {
+function isFilterMatched(node: TreeNode, { filterField, filterValue, filterConstraint, strict }: TreeTableFilterParams): boolean {
   let matched = false
   const dataFieldValue = resolveFieldData(node.data, filterField)
 
-  if (filterConstraint(dataFieldValue, filterValue, props.filterLocale)) {
+  if (filterConstraint(dataFieldValue, filterValue as string, props.filterLocale)) {
     matched = true
   }
 
@@ -808,26 +817,40 @@ function isFilterMatched(node: any, { filterField, filterValue, filterConstraint
   return matched
 }
 
-function isNodeSelected(node: any) {
+function isNodeSelected(node: TreeNode) {
   return props.selectionMode && props.selectionKeys
     ? props.selectionKeys[nodeKey(node)] === true
     : false
 }
 
-function isNodeLeaf(node: any) {
+function isNodeLeaf(node: TreeNode) {
   return node.leaf === false
     ? false
     : !(node.children && node.children.length)
 }
 
-function createLazyLoadEvent(event: any): any {
-  let filterMatchModes
+interface TreeTableLazyLoadEventShape {
+  originalEvent: unknown
+  first: number
+  rows: number
+  sortField: string | ((item: unknown) => string) | null
+  sortOrder: number | null
+  multiSortMeta: TreeTableSortMeta[]
+  filters: TreeTableFilterMeta
+  filterMatchModes?: Record<string, unknown>
+  filteredValue?: TreeNode[]
+  pageCount?: number
+  page?: number
+}
+
+function createLazyLoadEvent(event?: unknown): TreeTableLazyLoadEventShape {
+  let filterMatchModes: Record<string, unknown> | undefined
 
   if (hasFilters()) {
     filterMatchModes = {}
-    columns.value.forEach((col: any) => {
+    columns.value.forEach((col) => {
       if (columnProp(col, 'field')) {
-        filterMatchModes[col.props.field] = columnProp(col, 'filterMatchMode')
+        filterMatchModes![col.props.field] = columnProp(col, 'filterMatchMode')
       }
     })
   }
@@ -844,17 +867,17 @@ function createLazyLoadEvent(event: any): any {
   }
 }
 
-function onColumnResizeStart(event: any) {
+function onColumnResizeStart(event: MouseEvent) {
   const containerLeft = getOffset(base.hostInstance.$el).left as number
 
-  resizeColumnElement = event.target.parentElement
+  resizeColumnElement = (event.target as HTMLElement).parentElement
   columnResizing = true
   lastResizeHelperX = event.pageX - containerLeft + base.hostInstance.$el.scrollLeft
 
   bindColumnResizeEvents()
 }
 
-function onColumnResize(event: any) {
+function onColumnResize(event: MouseEvent) {
   const containerLeft = getOffset(base.hostInstance.$el).left as number
 
   base.hostInstance.$el.setAttribute('data-p-unselectable-text', 'true')
@@ -868,15 +891,15 @@ function onColumnResize(event: any) {
 
 function onColumnResizeEnd() {
   const delta = isRTL(base.hostInstance.$el)
-    ? lastResizeHelperX - resizeHelper.value.offsetLeft
-    : resizeHelper.value.offsetLeft - lastResizeHelperX
-  const columnWidth = resizeColumnElement.offsetWidth
+    ? lastResizeHelperX! - resizeHelper.value.offsetLeft
+    : resizeHelper.value.offsetLeft - lastResizeHelperX!
+  const columnWidth = resizeColumnElement!.offsetWidth
   const newColumnWidth = columnWidth + delta
-  const minWidth = resizeColumnElement.style.minWidth || 15
+  const minWidth = resizeColumnElement!.style.minWidth || 15
 
-  if (columnWidth + delta > parseInt(minWidth, 10)) {
+  if (columnWidth + delta > parseInt(minWidth as string, 10)) {
     if (props.columnResizeMode === 'fit') {
-      const nextColumn = resizeColumnElement.nextElementSibling
+      const nextColumn = resizeColumnElement!.nextElementSibling as HTMLElement
       const nextColumnWidth = nextColumn.offsetWidth - delta
 
       if (newColumnWidth > 15 && nextColumnWidth > 15) {
@@ -886,7 +909,7 @@ function onColumnResizeEnd() {
     else if (props.columnResizeMode === 'expand') {
       const tableWidth = `${table.value.offsetWidth + delta}px`
 
-      const updateTableWidth = (el: any) => {
+      const updateTableWidth = (el: HTMLElement | null) => {
         !!el && (el.style.width = el.style.minWidth = tableWidth)
       }
 
@@ -909,12 +932,12 @@ function onColumnResizeEnd() {
   unbindColumnResizeEvents()
 }
 
-function resizeTableCells(newColumnWidth: any, nextColumnWidth?: any) {
-  const colIndex = getIndex(resizeColumnElement)
+function resizeTableCells(newColumnWidth: number, nextColumnWidth?: number) {
+  const colIndex = getIndex(resizeColumnElement!)
   const widths: number[] = []
   const headers = find(table.value, 'thead[data-pc-section="thead"] > tr > th')
 
-  headers.forEach((header: any) => widths.push(getOuterWidth(header)))
+  headers.forEach(header => widths.push(getOuterWidth(header)))
 
   destroyStyleElement()
   createStyleElement()
@@ -922,7 +945,7 @@ function resizeTableCells(newColumnWidth: any, nextColumnWidth?: any) {
   let innerHTML = ''
   const selector = `[data-pc-name="treetable"][${base.$attrSelector}] > [data-pc-section="tablecontainer"] > table[data-pc-section="table"]`
 
-  widths.forEach((width: any, index: number) => {
+  widths.forEach((width, index) => {
     const colWidth = index === colIndex
       ? newColumnWidth
       : nextColumnWidth && index === colIndex + 1
@@ -939,14 +962,14 @@ function resizeTableCells(newColumnWidth: any, nextColumnWidth?: any) {
             `
   })
 
-  styleElement.innerHTML = innerHTML
+  styleElement!.innerHTML = innerHTML
 }
 
 function bindColumnResizeEvents() {
   // NB verbatim quirk: `addEventListener` returns undefined — the "listener"
   // fields never hold a removable reference (unbind matches the original).
   if (!documentColumnResizeListener) {
-    documentColumnResizeListener = document.addEventListener('mousemove', (event: any) => {
+    documentColumnResizeListener = document.addEventListener('mousemove', (event: MouseEvent) => {
       if (columnResizing) {
         onColumnResize(event)
       }
@@ -967,12 +990,12 @@ function unbindColumnResizeEvents() {
   // NB verbatim quirk: `removeEventListener('document', ...)` — the event name
   // never matches the 'mousemove'/'mouseup' bindings above.
   if (documentColumnResizeListener) {
-    document.removeEventListener('document', documentColumnResizeListener)
+    document.removeEventListener('document', documentColumnResizeListener as EventListener)
     documentColumnResizeListener = null
   }
 
   if (documentColumnResizeEndListener) {
-    document.removeEventListener('document', documentColumnResizeEndListener)
+    document.removeEventListener('document', documentColumnResizeEndListener as EventListener)
     documentColumnResizeEndListener = null
   }
 }
@@ -981,9 +1004,9 @@ function unbindColumnResizeEvents() {
 // `e.originalEvent`/`e.column`, but this passes the raw KeyboardEvent. Never
 // wired up in the template; kept for facade fidelity. (`_col` underscore-
 // prefixed: the dropped 2nd call arg orphaned it; lint-sanctioned pattern.)
-function onColumnKeyDown(event: any, _col: any) {
-  if ((event.code === 'Enter' || event.code === 'NumpadEnter') && event.currentTarget.nodeName === 'TH' && getAttribute(event.currentTarget, 'data-p-sortable-column')) {
-    onColumnHeaderClick(event)
+function onColumnKeyDown(event: KeyboardEvent, _col: unknown) {
+  if ((event.code === 'Enter' || event.code === 'NumpadEnter') && (event.currentTarget as Element).nodeName === 'TH' && getAttribute(event.currentTarget as Element, 'data-p-sortable-column')) {
+    onColumnHeaderClick(event as unknown as { originalEvent: MouseEvent | KeyboardEvent, column: unknown })
   }
 }
 
@@ -1007,7 +1030,7 @@ function hasGlobalFilter() {
   return props.filters && Object.hasOwn(props.filters, 'global')
 }
 
-function getItemLabel(node: any) {
+function getItemLabel(node: TreeNode) {
   return node.data.name
 }
 
@@ -1025,7 +1048,7 @@ function destroyStyleElement() {
   }
 }
 
-function setTabindex(node: any, index: number | string) {
+function setTabindex(node: TreeNode, index: number | string) {
   if (isNodeSelected(node)) {
     hasASelectedNode.value = true
 

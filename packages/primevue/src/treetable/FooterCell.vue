@@ -29,10 +29,10 @@ const props = defineProps({
 // Mirrors the original's data() { styleObject } — the $data surface PT
 // callbacks read (`parent.state`). Declared before useBaseComponent so the
 // facade's `$data` picks it up.
-const styleObject = reactive<Record<string, any>>({})
+const styleObject = reactive<Record<string, string>>({})
 const state = reactive({ styleObject })
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { state, exposed })
 

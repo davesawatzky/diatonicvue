@@ -185,8 +185,9 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.3e-i treetable published surface — TreeTable.ts + .d.ts
         (2026-12-16; 19 → 9 flagged tokens; attrs per T0.3 calibration,
         keys maps from runtime evidence, dead State decls unknown-typed)
-  - [ ] 1.3e-ii treetable .vue family — TreeTable/TreeTableRow/HeaderCell/
-        BodyCell/FooterCell (census 87 lines; token recount pending)
+  - [x] 1.3e-ii treetable .vue family — TreeTable/TreeTableRow/HeaderCell/
+        BodyCell/FooterCell (2026-12-16; census recount: 87 lines / 103
+        occurrences — 64/27/6/4/2 per file — all → 0)
 - [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
 - [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
@@ -1911,5 +1912,69 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   10 regenerated .d.ts tokens)** · preview 200.
 - Commit: `80f8471c4` `types(any-eradication): batch 1.3e-i — treetable
   published surface`
+
+### Batch 1.3e-ii — treetable .vue family (phase 1, treetable family) — COMPLETE
+
+- Targets: TreeTable.vue (64 tokens/54 lines), TreeTableRow.vue (27/22),
+  HeaderCell.vue (6/6), BodyCell.vue (4/3), FooterCell.vue (2/2) — 103
+  occurrences → 0; ratchet recount confirms exactly −103. Census "87
+  lines" was line-accurate; the occurrence recount (grep -o vs grep -c)
+  is the 1.3e-i lesson applied.
+- Cells mirror DataTable 1.3d verbatim: `styleObject → Record<string,
+  string>`, `exposed → Record<string, unknown>`; BodyCell wrapper
+  `resolveFieldData(rowData: unknown, field: unknown)`.
+- HeaderCell: sortField → `PropType<string | ((item: unknown) => string)
+  | null>`, sortOrder → `Number as PropType<number | null>`, multiSortMeta
+  → `Array as PropType<TreeTableSortMeta[]>`; `props.multiSortMeta[metaIndex].order!`
+  bridges the published `1 | 0 | -1 | undefined | null` union (TS2322 fix
+  over the naive annotation).
+- TreeTableRow (27): `TreeNode` + `TreeTableSelectionKeys` type imports;
+  `columnProp(col: unknown, prop: string)`; event cluster → MouseEvent/
+  KeyboardEvent with hoisted `event.target/currentTarget as Element`
+  casts; `focusRowChange(Element, Element)` DataTable-mirror (leading-`;`
+  tabIndex cast-assignment); `findBeforeClickableNode(node: Element):
+  Element | null`; `propagateDown(node: TreeNode, check: boolean,
+  selectionKeys: TreeTableSelectionKeys)`; checkbox events typed inline
+  (zero casts on `.checked` reads); `onKeyDown(event: KeyboardEvent,
+  _item?: unknown)` — optional 2nd param required by the bare template
+  binding; `setTabIndexForSelectionMode(event: MouseEvent | KeyboardEvent,
+  nodeTouched: boolean | undefined)`.
+- TreeTable.vue (64): props sortField/multiSortMeta → PropType (DataTable
+  verbatim; sortOrder stays `type: Number`); d_ refs concrete
+  (`TreeTableExpandedKeys`, `string | ((item: unknown) => string) | null`,
+  `number | null`, inferred multiSortMeta via the ternary); resize quirk
+  fields → `unknown` (addEventListener-return void-assignment preserved)
+  + `as EventListener` at the two dead unbind sites; `lastResizeHelperX:
+  number | null` / `resizeColumnElement: HTMLElement | null` / `styleElement:
+  HTMLStyleElement | null` / `columnResizing: boolean | undefined` /
+  `resizeColumn: null` with `!`/cast bridges (DataTable resize cluster
+  verbatim incl. `minWidth as string` + `nextElementSibling as HTMLElement`
+  + `updateTableWidth(el: HTMLElement | null)`); local interfaces
+  `TreeTableFilterParams` + `TreeTableLazyLoadEventShape`; filterConstraint
+  typed to the FilterService contract (`value: unknown, filter: string,
+  filterLocale?: string`) with `filterValue as string` (1.3a verbatim);
+  `filterMatchModes` → explicit `Record<string, unknown> | undefined` +
+  `!` inside the forEach closure (evolving-let return-site TS7034);
+  sort cluster → `TreeNode[]` + `d_sortOrder.value!`/`.order!` (sort util
+  takes `number | undefined`); addMultiSortField DataTable-mirror with
+  `as TreeTableSortMeta` casts; `onPage`/`onColumnHeaderClick` DataTable
+  signatures; recursive `findFilteredNodes` → explicit `boolean |
+  undefined` return; onColumnKeyDown wrong-arg call → `as unknown as`
+  double cast (TS2559 weak-type) + inline `(event.currentTarget as
+  Element)` casts preserving evaluation order; `onRowRightClick(event:
+  TreeTableRowContextMenuEvent)` + `;`-prefixed `target as HTMLElement`
+  focus cast; node handlers typed to the TTRow emit payloads (array-emits
+  `$event` is `any` — TTRow L612 evidence). Verbatim quirks preserved:
+  bare-global-`event` in filter(), addEventListener-return assignment,
+  `'document'` unbind event name, plain-`{}` onPage assign, write-only
+  `resizeColumn`, undefined-initializer closure lets.
+- apidoc parity: N/A (no public .ts changes; generate:dts regeneration
+  zero-diff — porcelain under src = the 5 source .vue only).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** · lint 0E/**866W** (held exactly; 4 self-inflicted errors —
+  sort-named-imports R-before-S order + 3 style/arrow-parens — fixed
+  pre-commit) · ratchet 3021 → **2918 (−103)** · preview 200.
+- Commit: (pending backfill) `types(any-eradication): batch 1.3e-ii —
+  treetable .vue family`
 
 

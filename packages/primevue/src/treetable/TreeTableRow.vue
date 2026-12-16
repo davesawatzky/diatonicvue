@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { TreeNode } from 'primevue/treenode'
+import type { TreeTableSelectionKeys } from './TreeTable'
 import { find, findSingle, focus, getAttribute, isClickable } from '@primeuix/utils/dom'
 import { equals, resolveFieldData } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -108,7 +110,7 @@ let nodeTouched: boolean | undefined
 // prop; PickList rule).
 const nodeRef = ref()
 
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { exposed })
 
@@ -171,7 +173,7 @@ const ptmOptions = computed(() => {
   }
 })
 
-function columnProp(col: any, prop: string) {
+function columnProp(col: unknown, prop: string) {
   return getVNodeProp(col, prop)
 }
 
@@ -179,8 +181,10 @@ function toggle() {
   emit('node-toggle', props.node)
 }
 
-function onClick(event: any) {
-  if (isClickable(event.target) || getAttribute(event.target, 'data-pc-section') === 'nodetogglebutton' || getAttribute(event.target, 'data-pc-section') === 'nodetoggleicon' || event.target.tagName === 'path') {
+function onClick(event: MouseEvent) {
+  const target = event.target as Element
+
+  if (isClickable(target) || getAttribute(target, 'data-pc-section') === 'nodetogglebutton' || getAttribute(target, 'data-pc-section') === 'nodetoggleicon' || target.tagName === 'path') {
     return
   }
 
@@ -194,7 +198,7 @@ function onClick(event: any) {
   nodeTouched = false
 }
 
-function onRowRightClick(event: any) {
+function onRowRightClick(event: MouseEvent) {
   emit('row-rightclick', {
     originalEvent: event,
     node: props.node,
@@ -205,14 +209,14 @@ function onTouchEnd() {
   nodeTouched = true
 }
 
-function nodeKey(node: any) {
+function nodeKey(node: TreeNode) {
   return resolveFieldData(node, props.dataKey)
 }
 
 // NB: `_item` underscore-prefixed — the Enter-path call dropped its 2nd arg
 // (onEnterKey takes 1 param), orphaning it. The template binds bare
 // `onKeyDown`, so `item` was always undefined at runtime anyway.
-function onKeyDown(event: any, _item: any) {
+function onKeyDown(event: KeyboardEvent, _item?: unknown) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDownKey(event)
@@ -241,7 +245,7 @@ function onKeyDown(event: any, _item: any) {
     case 'Enter':
     case 'NumpadEnter':
     case 'Space':
-      if (!isClickable(event.target)) {
+      if (!isClickable(event.target as Element)) {
         onEnterKey(event)
       }
 
@@ -256,24 +260,26 @@ function onKeyDown(event: any, _item: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
-  const nextElementSibling = event.currentTarget.nextElementSibling
+function onArrowDownKey(event: KeyboardEvent) {
+  const currentTarget = event.currentTarget as Element
+  const nextElementSibling = currentTarget.nextElementSibling
 
-  nextElementSibling && focusRowChange(event.currentTarget, nextElementSibling)
-
-  event.preventDefault()
-}
-
-function onArrowUpKey(event: any) {
-  const previousElementSibling = event.currentTarget.previousElementSibling
-
-  previousElementSibling && focusRowChange(event.currentTarget, previousElementSibling)
+  nextElementSibling && focusRowChange(currentTarget, nextElementSibling)
 
   event.preventDefault()
 }
 
-function onArrowRightKey(event: any) {
-  const ishiddenIcon = (findSingle(event.currentTarget, 'button') as HTMLElement).style.visibility === 'hidden'
+function onArrowUpKey(event: KeyboardEvent) {
+  const currentTarget = event.currentTarget as Element
+  const previousElementSibling = currentTarget.previousElementSibling
+
+  previousElementSibling && focusRowChange(currentTarget, previousElementSibling)
+
+  event.preventDefault()
+}
+
+function onArrowRightKey(event: KeyboardEvent) {
+  const ishiddenIcon = (findSingle(event.currentTarget as Element, 'button') as HTMLElement).style.visibility === 'hidden'
   const togglerElement = findSingle(nodeRef.value, '[data-pc-section="nodetogglebutton"]') as HTMLElement
 
   if (ishiddenIcon)
@@ -288,12 +294,12 @@ function onArrowRightKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowLeftKey(event: any) {
+function onArrowLeftKey(event: KeyboardEvent) {
   if (props.level === 0 && !expanded.value) {
     return
   }
 
-  const currentTarget = event.currentTarget
+  const currentTarget = event.currentTarget as Element
   const ishiddenIcon = (findSingle(currentTarget, 'button') as HTMLElement).style.visibility === 'hidden'
   const togglerElement = findSingle(currentTarget, '[data-pc-section="nodetogglebutton"]') as HTMLElement
 
@@ -308,16 +314,16 @@ function onArrowLeftKey(event: any) {
   target && focusRowChange(currentTarget, target)
 }
 
-function onHomeKey(event: any) {
-  const findFirstElement = findSingle(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`)
+function onHomeKey(event: KeyboardEvent) {
+  const findFirstElement = findSingle((event.currentTarget as Element).parentElement!, `tr[aria-level="${props.level + 1}"]`)
 
   findFirstElement && focus(findFirstElement as HTMLElement)
 
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
-  const nodes = find(event.currentTarget.parentElement, `tr[aria-level="${props.level + 1}"]`)
+function onEndKey(event: KeyboardEvent) {
+  const nodes = find((event.currentTarget as Element).parentElement!, `tr[aria-level="${props.level + 1}"]`)
   const findFirstElement = nodes[nodes.length - 1]
 
   focus(findFirstElement as HTMLElement)
@@ -325,7 +331,7 @@ function onEndKey(event: any) {
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   event.preventDefault()
   setTabIndexForSelectionMode(event, nodeTouched)
 
@@ -352,12 +358,12 @@ function onTabKey() {
   ]
   const hasSelectedRow = rows.some(row => getAttribute(row, 'data-p-selected') || row.getAttribute('aria-checked') === 'true')
 
-  rows.forEach((row: any) => {
+  rows.forEach((row) => {
     row.tabIndex = -1
   })
 
   if (hasSelectedRow) {
-    const selectedNodes = rows.filter((node: any) => getAttribute(node, 'data-p-selected') || node.getAttribute('aria-checked') === 'true')
+    const selectedNodes = rows.filter(node => getAttribute(node, 'data-p-selected') || node.getAttribute('aria-checked') === 'true')
 
     selectedNodes[0].tabIndex = 0
 
@@ -367,17 +373,17 @@ function onTabKey() {
   rows[0].tabIndex = 0
 }
 
-function focusRowChange(firstFocusableRow: any, currentFocusedRow: any) {
-  firstFocusableRow.tabIndex = '-1'
-  currentFocusedRow.tabIndex = '0'
-  focus(currentFocusedRow)
+function focusRowChange(firstFocusableRow: Element, currentFocusedRow: Element) {
+  ;(firstFocusableRow as HTMLElement).tabIndex = '-1' as unknown as number
+  ;(currentFocusedRow as HTMLElement).tabIndex = '0' as unknown as number
+  focus(currentFocusedRow as HTMLElement)
 }
 
-function findBeforeClickableNode(node: any) {
+function findBeforeClickableNode(node: Element): Element | null {
   const prevNode = node.previousElementSibling
 
   if (prevNode) {
-    const prevNodeButton = prevNode.querySelector('button')
+    const prevNodeButton = prevNode.querySelector<HTMLElement>('button')
 
     if (prevNodeButton && prevNodeButton.style.visibility !== 'hidden') {
       return prevNode
@@ -404,7 +410,7 @@ function toggleCheckbox() {
   })
 }
 
-function propagateDown(node: any, check: any, selectionKeys: any) {
+function propagateDown(node: TreeNode, check: boolean, selectionKeys: TreeTableSelectionKeys) {
   if (check)
     selectionKeys[nodeKey(node)] = { checked: true, partialChecked: false }
   else delete selectionKeys[nodeKey(node)]
@@ -417,7 +423,7 @@ function propagateDown(node: any, check: any, selectionKeys: any) {
 }
 
 // NB: near-duplicate of onCheckboxChange() in the original — both kept.
-function propagateUp(event: any) {
+function propagateUp(event: { node: TreeNode, check: boolean, selectionKeys: Record<string, { checked: boolean, partialChecked: boolean }> }) {
   const check = event.check
   const _selectionKeys = { ...event.selectionKeys }
   let checkedChildCount = 0
@@ -450,7 +456,7 @@ function propagateUp(event: any) {
   })
 }
 
-function onCheckboxChange(event: any) {
+function onCheckboxChange(event: { node: TreeNode, check: boolean, selectionKeys: Record<string, { checked: boolean, partialChecked: boolean }> }) {
   const check = event.check
   const _selectionKeys = { ...event.selectionKeys }
   let checkedChildCount = 0
@@ -483,17 +489,17 @@ function onCheckboxChange(event: any) {
   })
 }
 
-function setTabIndexForSelectionMode(event: any, nodeTouched: any) {
+function setTabIndexForSelectionMode(event: MouseEvent | KeyboardEvent, nodeTouched: boolean | undefined) {
   if (props.selectionMode !== null) {
     const elements = [
       ...(find(nodeRef.value.parentElement, 'tr') as HTMLElement[]),
     ]
 
-    event.currentTarget.tabIndex = nodeTouched === false
+    ;(event.currentTarget as HTMLElement).tabIndex = nodeTouched === false
       ? -1
       : 0
 
-    if (elements.every((element: any) => element.tabIndex === -1)) {
+    if (elements.every(element => element.tabIndex === -1)) {
       elements[0].tabIndex = 0
     }
   }
