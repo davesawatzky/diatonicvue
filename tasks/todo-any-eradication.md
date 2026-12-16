@@ -226,6 +226,10 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.5a tree public surface — TreeExpandedKeys/TreeSelectionKeys maps
         (2026-12-16; ratchet −4; TreeTable 1.3e-i keys-map precedent; 4
         erasure-identical ripple casts in Tree/TreeNode/TreeSelect SFCs)
+  - [x] 1.5b Tree.vue internals (50 → 0)
+        (2026-12-16; ratchet −50; local payload interfaces; DragEvent/
+        KeyboardEvent DOM handlers; TreeNode type alias past the component
+        import; 3 decorative casts dropped)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2471,3 +2475,86 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   green (4 packages, zero diff) · preview :3000 HTTP 200.
 - Commit: `c78777552` `types(any-eradication): batch 1.5a — tree public
   surface — TreeExpandedKeys/TreeSelectionKeys maps` (+6 files, +12/−9).
+
+### Batch 1.5b — Tree.vue internals (50 → 0)
+- Scope: Tree.vue 50→0 (ratchet 2590 → **2540, −50**; SFC-only — zero
+  `.d.ts` mirror change, apidoc parity N/A). Census-first: every one of the
+  50 sites resolved from in-repo wire evidence (TreeNode.vue emit payloads,
+  TreeDragDropService.js shapes, Tree.ts public interfaces) — nothing kept,
+  no new flag rows.
+- Local payload interfaces in `<script setup>`: `TreeDragEvent` (service
+  startDrag wire `{node, subNodes, index, scope}` — TreeNode.vue L584 call
+  site), `TreeClickEvent` (TreeNode node-click relay
+  `{originalEvent, nodeTouched, node}`), `TreeFilterParams` (the shared
+  filter object threaded through findFilteredNodes/isFilterMatched); inline
+  types for the checkbox-change (`{node, check, selectionKeys}`),
+  node-dragenter/leave (`{node}`) and value-change (`{nodes}`) payloads.
+  Node/handler params → public `TreeNode` from `primevue/treenode`;
+  `TreeExpandedKeys`/`TreeNodeDropEvent`/`TreeSelectionKeys` from `./Tree`
+  (self-module relative type import — Badge/DataTable house style).
+- **TreeNode alias** (`import type { TreeNode as TreeNodeType }`): the file
+  imports the TreeNode component as a value for the template, so the type
+  needs an alias — first alias precedent in the repo (none existed);
+  TreeTableRow/TreeTable use the plain name because they have no component
+  collision.
+- State/lets: `dragDropService: ReturnType<typeof useTreeDragDropService> |
+  null` (service is internal-only plain JS — not in package.json exports,
+  inferred params stay internal; `ReturnType` avoids naming them) + cleanup
+  lets `(() => void) | null`; NO `= null` initializers (preserve the
+  original's undefined-start semantics). State reactive:
+  `d_expandedKeys: (props.expandedKeys || {}) as TreeExpandedKeys`
+  (erasure-identical cast), `filterValue: null as string | null` (Listbox
+  L153 precedent), drag-state fields typed from the wire evidence;
+  `exposed: Record<string, unknown>` (FileUpload L200 precedent — the
+  option type accepts it).
+- DOM handlers: the four root drag handlers take exact `DragEvent`
+  (intersection params break vue-tsc template contravariance — verified by
+  probing); `event.dataTransfer!` (both branches),
+  `(event.currentTarget as HTMLElement)` for getBoundingClientRect in
+  onDragLeave; lib.dom MouseEvent HAS `x`/`y` (verified) so the drop-edge
+  comparisons need no cast; `onFilterKeyup(event: KeyboardEvent)` +
+  `(event.target as HTMLInputElement).value` (Listbox onFilterChange +
+  Slider precedent). InputText declares neither modelValue nor keyup —
+  attrs fallthrough; typed handlers on it typecheck (Listbox keydown
+  precedent).
+- Cast removals (all decorative — the operands were already `any`):
+  `(base.hostInstance as any).$primevue...` → direct read (hostInstance is
+  `any` in UseBaseComponentReturn; Carousel.vue L147 direct-access
+  precedent), `props.value as any[]` → direct for-of,
+  `(valueToRender.value as any[])` → direct `.length` (union collapses to
+  any).
+- `!` at unguarded sites (no-non-null-assertion is OFF; runtime provably
+  guarded): `dragDropService!` at the two stopDrag call sites (the third is
+  narrowed by its own assignment), `state.dragNodeSubNodes!`/
+  `state.dragNodeIndex!` at the splice sites, `state.filterValue!` in the
+  filterText read (filteredValue only runs on a truthy filterValue),
+  `processTreeDrop(dragNode!, dragNodeIndex!)` ×2 (allowDrop has proven
+  dragNode non-null at runtime on both paths).
+- **WithMetaKey `let _selectionKeys` stays an evolving let**: the else
+  branch has a latent assignment gap (selectionMode neither single nor
+  multiple); annotating it → TS2454 ×2 and "fixing" the gap would change
+  runtime — recorded keep (original code verbatim).
+- `parseInt(rect.right)` ×4 → `parseInt(String(...))`: DOMRect fields are
+  numbers under the new typing; String() makes the coercion explicit and is
+  identical at runtime (parseInt's own ToString step).
+- Emits stay an untyped array: a typed `TreeEmitsOptions` would fail — the
+  drop emit sends `dropNode: null` + an `accept` callback, violating the
+  published `TreeNodeDropEvent` (`dropNode: TreeNode`). Out of 1.5b scope;
+  carries no `any` token, so no ratchet/flag impact.
+- Runtime behavior unchanged: type-only (+80/−55).
+- Gates: primevue typecheck 0E (iterations: TS2300 TreeNode duplicate →
+  alias; TS2454 WithMetaKey → evolving let kept; TS18047 dataTransfer
+  else-branch → `!`; TS2345 parseInt(number) ×4 → String(); TS2345
+  processTreeDrop args ×2 → `!`; TS2724 a blanket re.sub corrupted the
+  alias import's source name → restored; comment-prose corruption ×5 from
+  the same re.sub → restored line-wise) · showcase typecheck 0E (re-run on
+  the final tree after the comment/import-order fixes) · unit
+  **439P/0F of 439** (re-run) · lint 0E/**866W** (first run on the
+  intermediate tree caught 2E — perfectionist sort-named-imports +
+  type-import-before-type-sibling on the new import block; fixed, re-run
+  green; run strictly after generate:dts completed per the race rule) ·
+  generate:dts exit 0, 256 declarations, zero `.d.ts` mirror change ·
+  ratchet 2590 → **2540 (−50)** lowered in the same commit · post-commit
+  dts:drift green (4 packages, zero diff) · preview :3000 HTTP 200.
+- Commit: `ed06f0e46` `types(any-eradication): batch 1.5b — Tree.vue
+  internals (50→0)` (+2 files, +80/−55 in Tree.vue).
