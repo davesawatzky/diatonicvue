@@ -37,7 +37,6 @@ from memory.
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
-| Paginator/DataTable | `template?: any \| string` (Paginator.ts L254) / `paginatorTemplate?: any \| string` (DataTable.ts L936) | runtime `[Object, String]` — object template config; the object value shape is only fully documented Paginator-side (unconverted) and DataTable passes `paginatorTemplate` straight into Paginator's `template` prop — narrowing the sender without the receiver splits the doc surface | keep until phase 1.5 (Paginator conversion) |
 | TreeNode | model `data?: any` + `[key: string]: any` index signature | data = consumer-supplied domain payload — showcase TemplateDoc binds `slotProps.node.data` to `:href` ×4 (`unknown` breaks showcase typecheck), zero typed reads in-repo, no runtime evidence for a tighter type (DataTable data-generic row rationale); index signature = intentional custom-field extension point (MenuItem model row class) | keep |
 | Tree (then InputGroup, InputGroupAddon, OrganizationChart — same shape ×4) | Slots catch-all `[key: string]: (node: any) => VNode[]` | `@todo`-marked placeholder in source — the named slots carry the real contract; param shape undocumented, no runtime evidence for a tighter type; 4 files share the shape with divergent param meanings | keep (placeholder catch-all — revisit with a slots typing pass) |
 
@@ -257,6 +256,10 @@ structure proof in comment) · `expandPath(path: string[])`.
         KeyboardEvent/MouseEvent handlers; startPos + `!` GalleriaThumbnails
         precedent; responsiveOptions CarouselResponsiveOptions[] casts;
         v-for index `Number()` coercion at the ariaSlideNumber call)
+  - [x] 1.5i Paginator public surface — template → Record<string, string> | string
+        (2026-12-16; ratchet −6; paginatorContainer PT-union `| any` artifact
+        dropped; DataTable paginatorTemplate narrowed in the same batch per
+        the coupled flag row — removed as resolved)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -2902,3 +2905,46 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `cffb21467` `types(any-eradication): batch 1.5h — Carousel.vue
   SFC internals (nav/touch/keydown events, step page, responsive options,
   aria params)` (+2 files, +31/−24).
+
+### Batch 1.5i — Paginator public surface (template + paginatorContainer; DataTable coupling)
+- Scope: Paginator.ts 7→5 + mirrors (ratchet 2391 → **2385, −6**; public .ts
+  change → generate:dts + apidoc parity). Three resolvable sites; four kept
+  (flag-covered): `<T = any>` −2 (TieredMenu generic-PT-family row),
+  `instance: any` (ALL PT-families row), `[key: string]: any` (ALL PT-attrs
+  row), `dt?: DesignToken<any>` (238-sites row).
+- `paginatorContainer?: PaginatorPassThroughOptionType<T> | any` → drop the
+  `| any`: repo-wide grep — sole occurrence; every sibling option in the same
+  interface is the plain union, which is exactly the PT runtime contract
+  (attributes | function | string | null | undefined). Generator artifact.
+- `template?: any | string` → `Record<string, string> | string`: runtime
+  `[Object, String]` (Paginator.vue L45-48); the object form is a
+  breakpoint → space-separated-template-string map (showcase ResponsiveDoc
+  `{'640px': '...', default: '...'}`; runtime `.split(' ')` on every value
+  — values must be strings). The flag row said "keep until phase 1.5
+  (Paginator conversion)" — this is that conversion; the row is removed as
+  resolved.
+- DataTable coupling (same flag row): `paginatorTemplate?: any | string` →
+  `Record<string, string> | string` (DataTable.ts L936). DataTable passes it
+  straight into Paginator's `template` prop (DataTable.vue L2689
+  `:template="paginatorTemplate"`; same `[Object, String]` runtime L81-84)
+  — the row's rationale: narrowing the sender without the receiver splits the
+  doc surface, so both narrow together. Zero in-repo ripple: no importer of
+  PaginatorProps/DataTableProps outside their own files; the SFCs declare
+  runtime props inline (`[Object, String]`) and never reference the
+  interfaces.
+- apidoc parity vs pre snapshot: **CHANGED 3 · LOST 0 · ADDED 0** —
+  `template`/`paginatorTemplate` `"any" → "string | Record<string, string>"`
+  (builder normalizes union order) + `paginatorContainer` `"any" →
+  "PaginatorPassThroughOptionType<T>"`, 1:1 with the edit sites.
+- Runtime behavior unchanged: three type-string edits (+7/−7 across .ts/.d.ts/
+  ratchet).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly; certified after the
+  apidoc build, no overlap per the race rule) · generate:dts exit 0, 256
+  declarations, mirrors 1:1 (Paginator.d.ts −2 + DataTable.d.ts −1) ·
+  ratchet 2391 → **2385 (−6)** lowered in the same commit · post-commit
+  dts:drift green (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `db91db96c` `types(any-eradication): batch 1.5i — Paginator
+  public surface (template → Record<string, string> | string,
+  paginatorContainer PT union)` (+5 files, +7/−7).
