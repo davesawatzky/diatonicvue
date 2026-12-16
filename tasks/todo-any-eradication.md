@@ -204,7 +204,10 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.4d InputNumber.vue (50)
         (2026-12-16; 50 → 0; $el template refs typed by use surface;
         operation string-literal union; selectionStart/End ! invariant)
-  - [ ] 1.4e ColorPicker.vue (37)
+  - [x] 1.4e ColorPicker.vue (37)
+        (2026-12-16; 37 → 0; HSB/RGB descriptors for color math;
+        MouseEvent | TouchEvent drag path preserving || short-circuit;
+        hsbValue ! invariant)
   - [ ] 1.4f InputMask.vue + Password.vue (42)
   - [ ] 1.4g InputOtp.vue + Slider.vue (39)
   - [ ] 1.4h Editor.vue + FileUpload.vue + FileContent.vue (35)
@@ -2201,3 +2204,53 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   preview :3000 HTTP 200.
 - Commit: `843ffef80` `types(any-eradication): batch 1.4d — InputNumber.vue
   internals (50→0)` (+2 files, +92/−90; post-commit dts:drift green).
+
+### Batch 1.4e — ColorPicker.vue internals (SFC)
+- Scope: ColorPicker.vue 37→0 (ratchet 2747 → **2710, −37**; SFC-only —
+  no .d.ts mirror change, no public .ts change).
+- Local `HSB`/`RGB` interfaces (DatePicker `DateMeta` placement/comment
+  precedent) mirroring the 1.4a public cluster `string | {h,s,b} | {r,g,b} |
+  null`; color-math cluster typed: validateHSB →
+  `{ h: number | null, s: number, b: number }` → `HSB` (null hue = localHue
+  before the first pick; Math.max coercion preserved via `as number`),
+  validateRGB/RGBtoHSB/HSBtoRGB/RGBtoHEX/HSBtoHEX → `HSB`/`RGB`/`string`,
+  toHSB → `string | HSB | RGB | null` → `HSB` with an `HSB | undefined`
+  local (`!` invariants preserve the original crash on an unknown `format`;
+  switch cases get `as string`/`as RGB`/`as HSB` per the documented format
+  contract).
+- HSBtoRGB `null as any` ×3 → `null as number | null`; Math.round read
+  sites get `!` (every branch assigns all three before return).
+- `hsbValue` → `HSB | null` + `!` at the 9 read sites (house style:
+  Slider/TieredMenuSub nullable + use-site `!`; the immediate watch
+  assigns during setup before any handler runs).
+- Module state: listener handles → `((event: Event) => void) | null`
+  (outside click, DatePicker L305 precedent) / `((event: MouseEvent) =>
+  void) | null` (mousemove/mouseup; onDrag's wider param assigns
+  contravariantly); `scrollHandler` → `ConnectedOverlayScrollHandler |
+  null`; `styleExposed` → `Record<string, unknown>` (flag-list L104/L388
+  pattern); `state` → `reactive<Record<string, unknown>>` (1.2d
+  CascadeSelect precedent).
+- Drag path: pickColor/pickHue/updateModel/onColorDragStart/onDrag/
+  onHueDragStart → `MouseEvent | TouchEvent` (template wires mousedown +
+  touchstart/touchmove; document mousemove feeds onDrag). The original's
+  `event.pageX || event.changedTouches[0].pageX` is preserved verbatim via
+  two named casts (`event as MouseEvent`/`event as TouchEvent` — TieredMenu
+  L248 / DataTable L1701 cast precedent); the `||` short-circuit keeps the
+  runtime reads identical. No converted precedent existed (Splitter/
+  Carousel/GalleriaThumbnails are phase 1.5).
+- Handlers by DOM kind: onInputKeydown → KeyboardEvent;
+  onColorMousedown/onHueMousedown/onOverlayClick → MouseEvent;
+  isInputClicked + the outside-click closure → `Event` with `event.target
+  as Node` (DatePicker L1339 / ColumnFilter precedent). Transition hooks →
+  `el: Element` + `as HTMLElement` for ZIndex (DatePicker L1098/L1120
+  precedent). Five ref callbacks → `Element | ComponentPublicInstance |
+  null` + `as HTMLElement | null` (DatePicker L3267 precedent;
+  ComponentPublicInstance type import added).
+- Runtime behavior unchanged: casts/`!` only.
+- Gates: primevue typecheck 0E (one iteration: TS2345 ×2 at updateModel's
+  HSBtoHEX/HSBtoRGB call sites) · showcase typecheck 0E · unit
+  **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
+  generate:dts no drift (SFC-only → apidoc parity N/A) · ratchet 2747 →
+  **2710 (−37)** lowered in the same commit · preview :3000 HTTP 200.
+- Commit: `fde6b8e75` `types(any-eradication): batch 1.4e — ColorPicker.vue
+  internals (37→0)` (+2 files, +98/−71; post-commit dts:drift green).
