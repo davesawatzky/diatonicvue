@@ -22,7 +22,7 @@ from memory.
 | --- | --- | --- | --- |
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
 | TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
-| TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
+| TreeSelect (then Checkbox family — 1.7a normalized CheckboxGroup/RadioButtonGroup bare `any` to this Record shape; Checkbox/RadioButton/ToggleSwitch/Knob already carried it) | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
@@ -40,6 +40,7 @@ from memory.
 | TreeNode | model `data?: any` + `[key: string]: any` index signature | data = consumer-supplied domain payload — showcase TemplateDoc binds `slotProps.node.data` to `:href` ×4 (`unknown` breaks showcase typecheck), zero typed reads in-repo, no runtime evidence for a tighter type (DataTable data-generic row rationale); index signature = intentional custom-field extension point (MenuItem model row class) | keep |
 | Tree (then InputGroup, InputGroupAddon, OrganizationChart — same shape ×4) | Slots catch-all `[key: string]: (node: any) => VNode[]` | `@todo`-marked placeholder in source — the named slots carry the real contract; param shape undocumented, no runtime evidence for a tighter type; 4 files share the shape with divergent param meanings | keep (placeholder catch-all — revisit with a slots typing pass) |
 | ConfirmationOptions (1.6f — not an `any` retention) | `acceptProps`/`rejectProps` `object` → `ButtonProps` + new `closeOnEscape?: boolean` member | ConfirmDialog template/script read the ButtonProps surface (`rejectProps?.text`, `acceptProps.icon`) and the JSDoc already declared `@type {ButtonProps}`; `closeOnEscape` is consumed by the ConfirmDialog computed → Dialog `close-on-escape` but was absent from the interface. Object-literal consumers now face excess-property checks (narrowing) | accepted root-cause fix (1.6f; apidoc parity CHANGED 2 + ADDED 1 · LOST 0) |
+| Checkbox/RadioButton/CheckboxGroup/RadioButtonGroup (1.7a) | value-family emits `update:modelValue`/`value-change` `(value: any) => void` (8 sites: Checkbox.ts L273/283 · RadioButton.ts L221/226 · CheckboxGroup.ts L130/135 · RadioButtonGroup.ts L130/135) | consumer boundary (OUT direction): the emit payload reaches consumer handlers with arbitrary param shapes — showcase `doc/forms/ResolversDoc.vue` binds RadioButtonGroup `@update:model-value` to `changeResolver: (schema: string) => void`, and under strictFunctionTypes an `unknown` payload is not assignable to a string-param handler (contravariance); showcase is out of scope (plan decision 6), and external consumers write typed-param handlers that `any` accepts and `unknown` rejects. Props (IN) converted to `unknown` per 1.2a — contrast Select 1.2a emits → `unknown` (its in-repo consumers happened to be compatible) | keep (consumer boundary — same class as the slot-scope / option-field-callback rows) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -160,7 +161,7 @@ structure proof in comment) · `expandPath(path: string[])`.
 - [x] 1.2 selection family — multiselect, autocomplete, select, listbox,
       cascadeselect, virtualscroller, picklist, orderlist, selectbutton,
       inputchips, splitbutton — 2026-12-15/16 (sub-batches 1.2a–1.2j)
-- [ ] 1.3 datatable family — delivered as gated sub-batches (census 2026-12-16:
+- [x] 1.3 datatable family — delivered as gated sub-batches (census 2026-12-16:
       `datatable/` 13 `.vue` = 291 internal tokens (DataTable.vue 152, BodyRow
       38, ColumnFilter 31, BodyCell 28, HeaderCell 13, TableHeader 10,
       TableBody/TableFooter 6+6, FilterHeaderCell/FooterCell 2+2, checkboxes
@@ -191,7 +192,7 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 1.3e-ii treetable .vue family — TreeTable/TreeTableRow/HeaderCell/
         BodyCell/FooterCell (2026-12-16; census recount: 87 lines / 103
         occurrences — 64/27/6/4/2 per file — all → 0)
-- [ ] 1.4 input/date family — datepicker, inputnumber, colorpicker,
+- [x] 1.4 input/date family — datepicker, inputnumber, colorpicker,
       inputmask, password, inputotp, fileupload, editor, slider
   - [x] 1.4a public surface A — Editor.ts + ColorPicker.ts + DatePicker.ts
         (2026-12-16; 44 → 18 flagged/neutral tokens; ColorPicker value
@@ -223,7 +224,7 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; 35 → 0; quill 2.x real types for Editor (constructor-shape
         casts for window-global + parceljs branches); FileUploadFile for
         files/uploadedFiles refs; DragEvent/ProgressEvent handlers)
-- [ ] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
+- [x] 1.5 data display — tree, galleria, carousel, paginator, timeline, …
   - [x] 1.5a tree public surface — TreeExpandedKeys/TreeSelectionKeys maps
         (2026-12-16; ratchet −4; TreeTable 1.3e-i keys-map precedent; 4
         erasure-identical ripple casts in Tree/TreeNode/TreeSelect SFCs)
@@ -278,7 +279,7 @@ structure proof in comment) · `expandPath(path: string[])`.
         page-state interface; 2 template casts `$event as PageState` per the
         ColumnFilter precedent — array-syntax emits type $event as unknown
         at call sites)
-- [ ] 1.6 long tail — remaining small components
+- [x] 1.6 long tail — remaining small components
   - [x] 1.6a exposed/styleExposed Record bags (28 → 0 across
         28 files)
         (2026-12-16; ratchet −28; converted-component convention — every
@@ -666,6 +667,20 @@ structure proof in comment) · `expandPath(path: string[])`.
         ZIndex.clear → `mask!` (the onBeforeUnmount clear is guarded by `if
         (mask && ...)` and narrows — untouched); probe: 0 errors first run;
         file fully any-free)
+- [ ] 1.7 long-tail published `.ts` residue (Track 2) — the published
+      `*Props`/emit interfaces the family SFCs do NOT consume (runtime props
+      are inline `{ type: null }`); triaged from the post-1.6v census into
+      family batches; public API → flag list + apidoc parity discipline:
+  - [x] 1.7a value-family public surface (Checkbox/RadioButton/CheckboxGroup/
+        RadioButtonGroup/ToggleSwitch/Knob .ts) (2026-12-16; ratchet −30;
+        value props → unknown per 1.2a Select precedent, Knob defaultValue →
+        number | undefined (concrete — sibling modelValue is number), group
+        formControl bare `any` → Record<string, any> | undefined (TreeSelect
+        row shape, ratchet-neutral); emits KEPT any — consumer boundary:
+        showcase ResolversDoc binds RadioButtonGroup @update:model-value to
+        (schema: string) => void, strictFunctionTypes contravariance breaks
+        under unknown + showcase out of scope (new flag row); 17 type edits
+        1:1 with apidoc CHANGED 17 · LOST 0 · ADDED 0)
 
 ## Phase 2: forms + icons
 
@@ -4807,3 +4822,59 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `e58fa6b28` `types(any-eradication): batch 1.6v — drawer refs,
   listener contracts, handler signatures (19 tokens)` (+2 files,
   +42/−31).
+
+### Batch 1.7a — value-family public surface (Checkbox/RadioButton/CheckboxGroup/RadioButtonGroup/ToggleSwitch/Knob .ts)
+
+- Scope: 6 published `.ts` + 6 `.d.ts` mirrors, 30 `any` tokens removed
+  (15 + 15; ratchet 1883 → **1853, −30**; public `.ts` change → apidoc
+  parity). First Track-2 (plan:49-52) long-tail batch — the `*Props`
+  interfaces the family SFCs do NOT consume: all 6 SFCs declare runtime
+  props inline via `defineProps({...})` + base-prop spread (Checkbox.vue:21
+  `value: null` mirror comment), and the only in-repo importers are volt's
+  `interface Props extends …Props {}` + `@vue-ignore` (Checkbox/
+  RadioButton/ToggleSwitch; the other 3 have zero importers) — zero
+  in-package ripple, confirmed by the gates.
+- Evidence: 1.2a Select precedent (value-family props → `unknown`; the
+  Select *emits* conversions were in-repo-compatible, the checkbox-family
+  emits are not — see Keeps); Knob's sibling mirror (`modelValue?: number`
+  L121 → `defaultValue?: number | undefined`, the 1.5g concrete-sibling
+  form); TreeSelect formControl flag row (the only formControl shape in
+  the repo — no `FormControl` type exists).
+- Conversions (15 `any` removals + 2 ratchet-neutral normalizations):
+  - value-family → `unknown` (1.2a): Checkbox.ts L100/104/108/165/170
+    (value/modelValue/defaultValue/trueValue/falseValue), RadioButton.ts
+    L99/103/107, CheckboxGroup.ts L73/77, RadioButtonGroup.ts L73/77,
+    ToggleSwitch.ts L103/108 (trueValue/falseValue)
+  - Knob.ts L125 `defaultValue?: any` → `number | undefined` (concrete —
+    sibling `modelValue?: number` L121)
+  - CheckboxGroup.ts L90 + RadioButtonGroup.ts L90 bare `formControl?:
+    any` → `Record<string, any> | undefined` (TreeSelect row shape;
+    ratchet-neutral — the token moves into the Record; flag row extended
+    in this backfill)
+- Keeps (flagged): 8 value-family emits — `update:modelValue` /
+  `value-change` `(value: any) => void` at Checkbox.ts L273/283,
+  RadioButton.ts L221/226, CheckboxGroup.ts L130/135,
+  RadioButtonGroup.ts L130/135. Consumer boundary (OUT direction): the
+  payload reaches consumer handlers with arbitrary param shapes —
+  showcase `doc/forms/ResolversDoc.vue:333` binds RadioButtonGroup
+  `@update:model-value` to `changeResolver: (schema: string) => void`
+  and strictFunctionTypes contravariance rejects an `unknown` payload;
+  external consumers write typed-param handlers that `any` accepts and
+  `unknown` rejects. Probe: with the 8 conversions applied, showcase
+  typecheck rejects that site; reverted via /tmp/opencode/revert-17a-
+  emits.py (8 sites, 4 files); new flag row added in this backfill — same
+  class as the slot-scope / option-field-callback rows. The remaining 46
+  `any` tokens across the 6 `.ts` files are all flag-covered (PT
+  instance/attrs/parent + `[key: string]: any` option bags, formControl,
+  `dt?: DesignToken<any>`, the emits above).
+- Gates: primevue + showcase typecheck 0E (showcase re-run after the
+  emit revert) · unit 439P/0F of 439 · lint 0E/866W · generate:dts 6
+  `.d.ts` mirrors 17/17 · apidoc parity 17 intended `.type` changes
+  (15 → `unknown`/`number | undefined` + 2 formControl →
+  `Record<string, any>`), 0 REMOVED/ADDED/LOST (parity-17a.txt;
+  snapshots apidoc-17a-before/after.json) · ratchet recount green at
+  1853, baseline lowered in the same commit · post-commit dts:drift
+  green (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `0fca7172d` `types(any-eradication): batch 1.7a — value-family
+  props → unknown/number` (13 files, +35/−35).
