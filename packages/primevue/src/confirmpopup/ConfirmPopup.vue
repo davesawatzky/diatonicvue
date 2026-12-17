@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ConfirmationOptions } from 'primevue/confirmationoptions'
+import type { ComponentPublicInstance } from 'vue'
 import { $dt } from '@primeuix/styled'
 import { absolutePosition, addClass, focus as focusElement, getOffset, isTouchDevice } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -28,9 +30,9 @@ const props = defineProps({
 // { visible, confirmation }); autoFocusAccept/autoFocusReject are
 // internal-only (not in ConfirmPopupState) and stay top-level refs.
 const visible = ref(false)
-const confirmation = ref<any>(null)
-const autoFocusAccept = ref<any>(null)
-const autoFocusReject = ref<any>(null)
+const confirmation = ref<ConfirmationOptions | null>(null)
+const autoFocusAccept = ref<boolean | null>(null)
+const autoFocusReject = ref<boolean | null>(null)
 const state = reactive({ visible, confirmation })
 
 // ConfirmPopupStyle is a pure class map (no instance reads) — no styleExposed.
@@ -46,13 +48,13 @@ provide('$parentInstance', base.hostInstance)
 // original but is only ever read from JS (never the template), so a closure
 // let is behavior-identical (Popover 6a precedent for the mutable custom
 // options). `container` is set through the containerRef template ref.
-let target: any = null
-let outsideClickListener: any = null
-let scrollHandler: any = null
-let resizeListener: any = null
-let container: any = null
-let confirmListener: any = null
-let closeListener: any = null
+let target: HTMLElement | null | undefined = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let resizeListener: (() => void) | null = null
+let container: HTMLElement | null = null
+let confirmListener: ((options: unknown) => void) | null = null
+let closeListener: (() => void) | null = null
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- message (kept for API parity; the original's template reads confirmation.message directly)
 const message = computed(() => {
@@ -81,28 +83,29 @@ const rejectLabel = computed(() => {
   return base.hostInstance.$primevue.config.locale.reject
 })
 
-// The dead false-branch ternary is preserved verbatim (byte-fidelity bar).
+// The dead false-branch ternary is preserved (byte-fidelity bar); `!`
+// assertions type the provably-null branch (the reads never execute).
 const acceptIcon = computed(() => {
   return confirmation.value
     ? confirmation.value.acceptIcon
-    : confirmation.value?.acceptProps ? confirmation.value.acceptProps.icon : null
+    : confirmation.value!.acceptProps ? confirmation.value!.acceptProps.icon : null
 })
 
 const rejectIcon = computed(() => {
   return confirmation.value
     ? confirmation.value.rejectIcon
-    : confirmation.value?.rejectProps ? confirmation.value.rejectProps.icon : null
+    : confirmation.value!.rejectProps ? confirmation.value!.rejectProps.icon : null
 })
 
 onMounted(() => {
-  confirmListener = (options: any) => {
+  confirmListener = (options: unknown) => {
     if (!options) {
       return
     }
 
-    if (options.group === props.group) {
-      confirmation.value = options
-      target = options.target
+    if ((options as ConfirmationOptions).group === props.group) {
+      confirmation.value = options as ConfirmationOptions
+      target = (options as ConfirmationOptions).target
 
       if (confirmation.value.onShow) {
         confirmation.value.onShow()
@@ -122,8 +125,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  ConfirmationEventBus.off('confirm', confirmListener)
-  ConfirmationEventBus.off('close', closeListener)
+  ConfirmationEventBus.off('confirm', confirmListener!)
+  ConfirmationEventBus.off('close', closeListener!)
 
   unbindOutsideClickListener()
 
@@ -144,16 +147,16 @@ onBeforeUnmount(() => {
 })
 
 function accept() {
-  if (confirmation.value.accept) {
-    confirmation.value.accept()
+  if (confirmation.value!.accept) {
+    confirmation.value!.accept()
   }
 
   visible.value = false
 }
 
 function reject() {
-  if (confirmation.value.reject) {
-    confirmation.value.reject()
+  if (confirmation.value!.reject) {
+    confirmation.value!.reject()
   }
 
   visible.value = false
@@ -161,40 +164,40 @@ function reject() {
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- onHide (kept for API parity; the original's template never binds it either — external callers only)
 function onHide() {
-  if (confirmation.value.onHide) {
-    confirmation.value.onHide()
+  if (confirmation.value!.onHide) {
+    confirmation.value!.onHide()
   }
 
   visible.value = false
 }
 
-function onAcceptKeydown(event: any) {
+function onAcceptKeydown(event: KeyboardEvent) {
   if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
     accept()
-    focusElement(target)
+    focusElement(target!)
     event.preventDefault()
   }
 }
 
-function onRejectKeydown(event: any) {
+function onRejectKeydown(event: KeyboardEvent) {
   if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
     reject()
-    focusElement(target)
+    focusElement(target!)
     event.preventDefault()
   }
 }
 
-function onEnter(el: any) {
-  autoFocusAccept.value = !!(confirmation.value.defaultFocus === undefined || confirmation.value.defaultFocus === 'accept')
-  autoFocusReject.value = confirmation.value.defaultFocus === 'reject'
+function onEnter(el: Element) {
+  autoFocusAccept.value = !!(confirmation.value!.defaultFocus === undefined || confirmation.value!.defaultFocus === 'accept')
+  autoFocusReject.value = confirmation.value!.defaultFocus === 'reject'
 
-  target = target || document.activeElement
+  target = target || (document.activeElement as HTMLElement | null)
 
   bindOutsideClickListener()
   bindScrollListener()
   bindResizeListener()
 
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+  ZIndex.set('overlay', el as HTMLElement, base.hostInstance.$primevue.config.zIndex.overlay)
 }
 
 function onAfterEnter() {
@@ -205,7 +208,7 @@ function onLeave() {
   autoFocusAccept.value = null
   autoFocusReject.value = null
 
-  focusElement(target)
+  focusElement(target!)
   target = null
 
   unbindOutsideClickListener()
@@ -213,12 +216,12 @@ function onLeave() {
   unbindResizeListener()
 }
 
-function onAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
 function alignOverlay() {
-  absolutePosition(container, target, false)
+  absolutePosition(container!, target!, false)
 
   const containerOffset = getOffset(container)
   const targetOffset = getOffset(target)
@@ -228,20 +231,20 @@ function alignOverlay() {
     arrowLeft = (targetOffset.left as number) - (containerOffset.left as number)
   }
 
-  container.style.setProperty($dt('confirmpopup.arrow.left').name, `${arrowLeft}px`)
+  container!.style.setProperty($dt('confirmpopup.arrow.left').name, `${arrowLeft}px`)
 
   if (containerOffset.top < targetOffset.top) {
-    container.setAttribute('data-p-confirmpopup-flipped', 'true')
-    !base.isUnstyled.value && addClass(container, 'p-confirmpopup-flipped')
+    container!.setAttribute('data-p-confirmpopup-flipped', 'true')
+    !base.isUnstyled.value && addClass(container!, 'p-confirmpopup-flipped')
   }
 }
 
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
-      if (visible.value && container && !container.contains(event.target) && !isTargetClicked(event)) {
-        if (confirmation.value.onHide) {
-          confirmation.value.onHide()
+    outsideClickListener = (event: Event) => {
+      if (visible.value && container && !container.contains(event.target as Node | null) && !isTargetClicked(event)) {
+        if (confirmation.value!.onHide) {
+          confirmation.value!.onHide()
         }
 
         visible.value = false
@@ -300,32 +303,36 @@ function unbindResizeListener() {
 }
 
 function focus() {
-  const focusTarget = container.querySelector('[autofocus]')
+  const focusTarget = container!.querySelector('[autofocus]')
 
   if (focusTarget) {
-    focusTarget.focus({ preventScroll: true }) // Firefox requires preventScroll
+    // querySelector yields Element — the autofocus target is an HTML
+    // element at runtime (Dialog:285/334 seam form).
+    ;(focusTarget as HTMLElement).focus({ preventScroll: true }) // Firefox requires preventScroll
   }
 }
 
-function isTargetClicked(event: any) {
-  return target && (target === event.target || target.contains(event.target))
+function isTargetClicked(event: Event) {
+  // click targets are always nodes at runtime (TieredMenu:618 form)
+  return target && (target === event.target || target.contains(event.target as Node | null))
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target,
   })
 }
 
-function onOverlayKeydown(event: any) {
+function onOverlayKeydown(event: KeyboardEvent) {
   if (event.code === 'Escape') {
     ConfirmationEventBus.emit('close', closeListener)
-    focusElement(target)
+    focusElement(target!)
   }
 }
 </script>
@@ -340,20 +347,20 @@ function onOverlayKeydown(event: any) {
             <div :class="base.cx('content')" v-bind="base.ptm('content')">
               <slot name="icon">
                 <component :is="$slots.icon" v-if="$slots.icon" :class="base.cx('icon')" />
-                <span v-else-if="confirmation.icon" :class="[confirmation.icon, base.cx('icon')]" v-bind="base.ptm('icon')" />
+                <span v-else-if="(confirmation as ConfirmationOptions).icon" :class="[(confirmation as ConfirmationOptions).icon, base.cx('icon')]" v-bind="base.ptm('icon')" />
               </slot>
-              <span :class="base.cx('message')" v-bind="base.ptm('message')">{{ confirmation.message }}</span>
+              <span :class="base.cx('message')" v-bind="base.ptm('message')">{{ (confirmation as ConfirmationOptions).message }}</span>
             </div>
           </template>
           <component :is="$slots.message" v-else :message="confirmation" />
           <div :class="base.cx('footer')" v-bind="base.ptm('footer')">
             <Button
-              :class="[base.cx('pcRejectButton'), confirmation.rejectClass]"
-              :autofocus="autoFocusReject"
+              :class="[base.cx('pcRejectButton'), (confirmation as ConfirmationOptions).rejectClass]"
+              :autofocus="autoFocusReject as boolean"
               :unstyled="unstyled"
-              :size="confirmation.rejectProps?.size || 'small'"
-              :text="confirmation.rejectProps?.text || false"
-              v-bind="confirmation.rejectProps"
+              :size="(confirmation as ConfirmationOptions).rejectProps?.size || 'small'"
+              :text="(confirmation as ConfirmationOptions).rejectProps?.text || false"
+              v-bind="(confirmation as ConfirmationOptions).rejectProps"
               :label="rejectLabel"
               :pt="base.ptm('pcRejectButton')"
               @click="reject()"
@@ -366,11 +373,11 @@ function onOverlayKeydown(event: any) {
               </template>
             </Button>
             <Button
-              :class="[base.cx('pcAcceptButton'), confirmation.acceptClass]"
-              :autofocus="autoFocusAccept"
+              :class="[base.cx('pcAcceptButton'), (confirmation as ConfirmationOptions).acceptClass]"
+              :autofocus="autoFocusAccept as boolean"
               :unstyled="unstyled"
-              :size="confirmation.acceptProps?.size || 'small'"
-              v-bind="confirmation.acceptProps"
+              :size="(confirmation as ConfirmationOptions).acceptProps?.size || 'small'"
+              v-bind="(confirmation as ConfirmationOptions).acceptProps"
               :label="acceptLabel"
               :pt="base.ptm('pcAcceptButton')"
               @click="accept()"
