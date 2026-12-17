@@ -29,8 +29,11 @@ const props = defineProps({
 // precedent).
 const initialized = false
 let documentResizeListener: (() => void) | null = null
-let documentMouseMoveListener: ((e: any) => void) | null = null
-let documentMouseUpListener: ((e: any) => void) | null = null
+// The mousemove listener's param is the event it reads (pageX/pageY); the
+// mouseup wrapper takes no arguments (see the bind-site NB) — the let types
+// mirror the assigned functions exactly.
+let documentMouseMoveListener: ((e: MouseEvent) => void) | null = null
+let documentMouseUpListener: (() => void) | null = null
 let frame: number | null = null
 let scrollXRatio: number | null = null
 let scrollYRatio: number | null = null
@@ -130,7 +133,7 @@ function moveBar() {
   }
 }
 
-function onYBarMouseDown(e: any) {
+function onYBarMouseDown(e: MouseEvent) {
   isYBarClicked = true
   yBar.value!.focus()
   lastPageY = e.pageY
@@ -143,7 +146,7 @@ function onYBarMouseDown(e: any) {
   e.preventDefault()
 }
 
-function onXBarMouseDown(e: any) {
+function onXBarMouseDown(e: MouseEvent) {
   isXBarClicked = true
   xBar.value!.focus()
   lastPageX = e.pageX
@@ -158,20 +161,24 @@ function onXBarMouseDown(e: any) {
   e.preventDefault()
 }
 
-function onScroll(event: any) {
-  if (lastScrollLeft.value !== event.target.scrollLeft) {
-    lastScrollLeft.value = event.target.scrollLeft
+function onScroll(event: Event) {
+  // The scroll target is the content div carrying @scroll — the cast pins
+  // the read surface (VirtualScroller:754 local-const precedent).
+  const target = event.target as HTMLElement
+
+  if (lastScrollLeft.value !== target.scrollLeft) {
+    lastScrollLeft.value = target.scrollLeft
     orientation.value = 'horizontal'
   }
-  else if (lastScrollTop.value !== event.target.scrollTop) {
-    lastScrollTop.value = event.target.scrollTop
+  else if (lastScrollTop.value !== target.scrollTop) {
+    lastScrollTop.value = target.scrollTop
     orientation.value = 'vertical'
   }
 
   moveBar()
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (orientation.value === 'vertical') {
     switch (event.code) {
       case 'ArrowDown': {
@@ -230,12 +237,12 @@ function onKeyUp() {
   clearTimer()
 }
 
-function repeat(bar: string, step: number) {
-  ;(content.value as any)[bar] += step
+function repeat(bar: 'scrollTop' | 'scrollLeft', step: number) {
+  ;(content.value as HTMLElement)[bar] += step
   moveBar()
 }
 
-function setTimer(bar: string, step: number) {
+function setTimer(bar: 'scrollTop' | 'scrollLeft', step: number) {
   clearTimer()
   timer = setTimeout(() => {
     repeat(bar, step)
@@ -248,7 +255,7 @@ function clearTimer() {
   }
 }
 
-function onDocumentMouseMove(e: any) {
+function onDocumentMouseMove(e: MouseEvent) {
   if (isXBarClicked) {
     onMouseMoveForXBar(e)
   }
@@ -261,7 +268,7 @@ function onDocumentMouseMove(e: any) {
   }
 }
 
-function onMouseMoveForXBar(e: any) {
+function onMouseMoveForXBar(e: MouseEvent) {
   const deltaX = e.pageX - lastPageX!
 
   lastPageX = e.pageX
@@ -271,7 +278,7 @@ function onMouseMoveForXBar(e: any) {
   })
 }
 
-function onMouseMoveForYBar(e: any) {
+function onMouseMoveForYBar(e: MouseEvent) {
   const deltaY = e.pageY - lastPageY!
 
   lastPageY = e.pageY
@@ -281,11 +288,11 @@ function onMouseMoveForYBar(e: any) {
   })
 }
 
-function onFocus(event: any) {
-  if (xBar.value!.isSameNode(event.target)) {
+function onFocus(event: FocusEvent) {
+  if (xBar.value!.isSameNode(event.target as Node)) {
     orientation.value = 'horizontal'
   }
-  else if (yBar.value!.isSameNode(event.target)) {
+  else if (yBar.value!.isSameNode(event.target as Node)) {
     orientation.value = 'vertical'
   }
 }
@@ -347,7 +354,7 @@ function timeoutFrame(fn: (t: number) => void) {
 
 function bindDocumentMouseListeners() {
   if (!documentMouseMoveListener) {
-    documentMouseMoveListener = (e: any) => {
+    documentMouseMoveListener = (e: MouseEvent) => {
       onDocumentMouseMove(e)
     }
 
