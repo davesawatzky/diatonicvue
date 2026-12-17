@@ -25,7 +25,7 @@ retirement = decision point at core C close-out).
 
 ## Phase 1: pilot + infra
 
-- [ ] Batch 1 — keyfilter pilot + AD-4 infra chain (prebuild scanner ·
+- [x] Batch 1 — keyfilter pilot + AD-4 infra chain (prebuild scanner ·
       rollup addFile/addPassThrough · generator runtime-module mode ·
       folder + root package.json) · full gate sweep + `build:packages`
       dist parity + preview smoke · checkpoint: user reviews KeyFilter
@@ -33,7 +33,7 @@ retirement = decision point at core C close-out).
 
 ## Phase 2: directives
 
-- [ ] Batch 2 — ripple (+ spec) · animateonscroll · badgedirective.
+- [x] Batch 2 — ripple (+ spec) · animateonscroll · badgedirective.
 - [ ] Batch 3 — focustrap · styleclass.
 - [ ] Batch 4 — tooltip (583-line runtime, own batch).
 
@@ -80,7 +80,7 @@ retirement = decision point at core C close-out).
 
 ## Batch logs
 
-### Batch 1 — keyfilter pilot + infra (implemented, gates green, checkpoint pending)
+### Batch 1 — keyfilter pilot + infra (implemented, gates green, checkpoint passed 2026-12-17)
 
 Merged `KeyFilter.js` + `BaseKeyFilter.js` into `KeyFilter.ts` (types
 block verbatim + typed runtime). **AD-1 refinement:** `Base*` machinery
@@ -149,4 +149,74 @@ Findings:
   = `exports.default`) — the AD-5 bridge is runtime-safe.
 
 Commits: `b940e203d` (code+infra) + docs backfill (this file).
-Checkpoint: user reviews KeyFilter d.ts diff + infra diff before volume.
+Checkpoint passed 2026-12-17: user reviewed and approved volume —
+"Proceed to batch 2, but also go through the same process in core"
+(recorded in the scope-amendment note above; plan amendment `56c0b4b51`).
+
+### Batch 2 — directives: ripple · animateonscroll · badgedirective (implemented, gates green, post-commit drift clean)
+
+Merged each runtime `.js` + sibling `Base*.js` into the existing `<X>.ts`
+types module (AD-1 refinement): `Ripple.ts` · `AnimateOnScroll.ts` ·
+`BadgeDirective.ts`. The six `.js` runtimes + three `Base*.js` are
+deleted; folder package.json main/module → `./<X>.ts`; root exports map
++ UMD barrel regenerated (prebuild) — diff is the three directive lines
+only, style entries stay `.js`. No infra changes needed — the batch-1
+resolver/generator chain (`.vue > .js > .ts` priority + default-export
+gate) handled all three unchanged. Pattern replicated from batch 1:
+types block verbatim + local Methods/Instance/Definition + element
+interfaces + AD-5 namespace-cast bridge + `const <X>: ObjectDirective`;
+each Instance interface declares only the BaseDirective-injected members
+the directive actually uses.
+
+Batch-specific decisions:
+
+- Badge duck-typed `binding.value`: local `BadgeDirectiveRuntimeBinding`
+  (value union `string | number | { value? } | null`); the public
+  `BadgeDirectiveBinding` stays untouched (AD-3).
+- AD-7 subtleties preserved: `(el.$_badgeValue as string).length` keeps
+  the original single-digit-number → `undefined → false` behavior (a
+  `String()` wrap would change it); `setAttribute(..., true)` still
+  DOM-coerces; AnimateOnScroll's `unbindIntersectionObserver(this.$el)`
+  extra-arg call kept (interface declares optional param, implementation
+  ignores it).
+- Ripple watcher `'config.ripple'` uses longform `function` (string
+  literal key — eslint object-shorthand); the `this` annotation is
+  preserved.
+
+Declaration surface: all three `.d.ts` diffs are **whitespace-only** (two
+blank lines each — generator runtime-module normalization, identical to
+the keyfilter precedent). Types blocks verified verbatim against HEAD —
+four deviations found and fixed before commit (see findings).
+
+Gates (re-measured 2026-12-17, post-commit): typecheck 0E ×11 pkgs ·
+unit 439P/0F of 439 (80 files) · lint 0E/3687W · ratchet primevue 1720 /
+core 351 / icons 5 / forms 131 · apidoc index.json byte-identical to
+pristine baseline · dts:drift zero-diff post-commit.
+
+Findings:
+
+- **d.ts const-title convention:** the generator synthesizes the
+  `**PrimeVue - X**` title from the runtime filename base (PascalCase);
+  the hand-written const JSDoc must match it or the d.ts surface shifts.
+  First badge attempt said `Badge` — caught by the verbatim-diff pass,
+  fixed to `BadgeDirective`.
+- The mechanical verbatim types-block diff (merged file vs. the HEAD
+  types module, ignoring the appended local-interface section) caught 4
+  deviations — 2 aos comment wordings, badge `@defaultValue` spacing,
+  badge const title. Keep this check in the loop for every batch.
+- eslint `--fix` auto-fixed 5 style errors in the merged files (eol-last
+  ×3, object-shorthand, member-delimiter-style); all type-only, `this`
+  annotations verified intact, and the d.ts diffs were re-verified
+  whitespace-only after the fixes (d.ts regenerated post-fix).
+- Ratchet: the merged files' `any` tokens (ripple 2, badge 4) are all in
+  verbatim types blocks already counted in the 1720 baseline; the
+  runtime code introduces none (`unknown`/casts instead) — primevue
+  stays exactly at baseline.
+- Specs import extensionless → resolve to `.ts` automatically (ripple +
+  badge specs: 4 passed). animateonscroll has **no spec** — its AD-7
+  evidence is the manual original-vs-merged review (every diff a
+  type-only assertion/cast that compiles away).
+- Ripple's blast radius is ~30 components importing `primevue/ripple`;
+  the full 439-test suite + vue-tsc cover it (zero delta).
+
+Commits: `8b79020cb` (code + generated) + ledger backfill (this file).
