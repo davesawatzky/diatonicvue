@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
 import type { PropType } from 'vue'
 import { find, findSingle } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -16,7 +17,7 @@ const props = defineProps({
     type: String,
   },
   model: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   readonly: {
@@ -32,8 +33,11 @@ const props = defineProps({
 const emit = defineEmits(['update:activeStep', 'step-change'])
 
 // Mirrors the original's `data() { d_activeStep }`. Rides `state` for the
-// `$params.state`/`$data` surface.
-const d_activeStep = ref(props.activeStep)
+// `$params.state`/`$data` surface. `undefined` is in the domain: the keydown
+// path calls onItemClick without an index, and the `index !==
+// d_activeStep.value` branch then assigns it (the Tabs/Stepper
+// `ref<... | undefined>` scalar-state family pattern).
+const d_activeStep = ref<number | undefined>(props.activeStep)
 
 const state = reactive({ d_activeStep })
 
@@ -51,13 +55,13 @@ function isActive(index: number) {
   return index === d_activeStep.value
 }
 
-function disabled(item: any) {
+function disabled(item: MenuItem) {
   return typeof item.disabled === 'function'
     ? item.disabled()
     : item.disabled
 }
 
-function isItemDisabled(item: any, index: number) {
+function isItemDisabled(item: MenuItem, index: number) {
   return disabled(item) || (props.readonly && !isActive(index))
 }
 
@@ -69,7 +73,7 @@ const base = useBaseComponent(props, {
   exposed,
 })
 
-function getPTOptions(key: string, item: any, index: number) {
+function getPTOptions(key: string, item: MenuItem, index: number) {
   return base.ptm(key, {
     context: {
       item,
@@ -80,7 +84,7 @@ function getPTOptions(key: string, item: any, index: number) {
   })
 }
 
-function onItemClick(event: any, item: any, index?: any) {
+function onItemClick(event: MouseEvent | KeyboardEvent, item: MenuItem, index?: number) {
   if (disabled(item) || props.readonly) {
     event.preventDefault()
 
@@ -105,28 +109,28 @@ function onItemClick(event: any, item: any, index?: any) {
   })
 }
 
-function onItemKeydown(event: any, item: any) {
+function onItemKeydown(event: KeyboardEvent, item: MenuItem) {
   switch (event.code) {
     case 'ArrowRight': {
-      navigateToNextItem(event.target)
+      navigateToNextItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
 
     case 'ArrowLeft': {
-      navigateToPrevItem(event.target)
+      navigateToPrevItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
 
     case 'Home': {
-      navigateToFirstItem(event.target)
+      navigateToFirstItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
 
     case 'End': {
-      navigateToLastItem(event.target)
+      navigateToLastItem(event.target as HTMLElement)
       event.preventDefault()
       break
     }
@@ -149,40 +153,40 @@ function onItemKeydown(event: any, item: any) {
   }
 }
 
-function navigateToNextItem(target: any) {
+function navigateToNextItem(target: HTMLElement) {
   const nextItem = findNextItem(target)
 
   nextItem && setFocusToMenuitem(target, nextItem)
 }
 
-function navigateToPrevItem(target: any) {
+function navigateToPrevItem(target: HTMLElement) {
   const prevItem = findPrevItem(target)
 
   prevItem && setFocusToMenuitem(target, prevItem)
 }
 
-function navigateToFirstItem(target: any) {
+function navigateToFirstItem(target: HTMLElement) {
   const firstItem = findFirstItem()
 
-  firstItem && setFocusToMenuitem(target, firstItem)
+  firstItem && setFocusToMenuitem(target, firstItem as HTMLElement)
 }
 
-function navigateToLastItem(target: any) {
+function navigateToLastItem(target: HTMLElement) {
   const lastItem = findLastItem()
 
-  lastItem && setFocusToMenuitem(target, lastItem)
+  lastItem && setFocusToMenuitem(target, lastItem as HTMLElement)
 }
 
-function findNextItem(item: any) {
-  const nextItem = item.parentElement.nextElementSibling
+function findNextItem(item: HTMLElement): HTMLElement | null {
+  const nextItem = item.parentElement!.nextElementSibling
 
-  return nextItem ? nextItem.children[0] : null
+  return nextItem ? nextItem.children[0] as HTMLElement : null
 }
 
-function findPrevItem(item: any) {
-  const prevItem = item.parentElement.previousElementSibling
+function findPrevItem(item: HTMLElement): HTMLElement | null {
+  const prevItem = item.parentElement!.previousElementSibling
 
-  return prevItem ? prevItem.children[0] : null
+  return prevItem ? prevItem.children[0] as HTMLElement : null
 }
 
 function findFirstItem() {
@@ -199,31 +203,34 @@ function findLastItem() {
     : null
 }
 
-function setFocusToMenuitem(target: any, focusableItem: any) {
-  target.tabIndex = '-1'
-  focusableItem.tabIndex = '0'
+function setFocusToMenuitem(target: HTMLElement, focusableItem: HTMLElement) {
+  // NB: the original assigns the strings '-1'/'0' to `tabIndex`; the WebIDL
+  // long conversion makes the numeric literals below runtime-identical (the
+  // same file's onMounted already uses numeric 0).
+  target.tabIndex = -1
+  focusableItem.tabIndex = 0
   focusableItem.focus()
 }
 
-function visible(item: any) {
+function visible(item: MenuItem) {
   return typeof item.visible === 'function'
     ? item.visible()
     : item.visible !== false
 }
 
-function label(item: any) {
+function label(item: MenuItem) {
   return typeof item.label === 'function'
     ? item.label()
     : item.label
 }
 
-function getMenuItemProps(item: any, index: number) {
+function getMenuItemProps(item: MenuItem, index: number) {
   return {
     action: mergeProps(
       {
         class: base.cx('itemLink'),
-        onClick: ($event: any) => onItemClick($event, item),
-        onKeyDown: ($event: any) => onItemKeydown($event, item),
+        onClick: ($event: MouseEvent) => onItemClick($event, item),
+        onKeyDown: ($event: KeyboardEvent) => onItemKeydown($event, item),
       },
       getPTOptions('itemLink', item, index),
     ),
