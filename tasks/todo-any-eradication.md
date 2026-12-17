@@ -21,19 +21,19 @@ from memory.
 | component | site | reason | decision |
 |---|---|---|---|
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
-| 15 files, 22 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters ×3 (SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds ×4 (SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts …); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
-| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
@@ -270,6 +270,12 @@ structure proof in comment) · `expandPath(path: string[])`.
         (2026-12-16; ratchet −3; 1.5d/1.5g value precedent; SFC getKey item
         → unknown at the resolveFieldData any-boundary; apidoc parity
         CHANGED 1 · LOST 0; slot-scope item keep row extended to Timeline)
+  - [x] 1.5l DataView SFC internals (2 → 0)
+        (2026-12-16; ratchet −2; getKey item → unknown per the 1.5k
+        Timeline precedent; page event → PageState per Paginator's exported
+        page-state interface; 2 template casts `$event as PageState` per the
+        ColumnFilter precedent — array-syntax emits type $event as unknown
+        at call sites)
 - [ ] 1.6 long tail — remaining small components
 
 ## Phase 2: forms + icons
@@ -3042,3 +3048,48 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   preview :3000 HTTP 200, clean `lsof -ti:3000` teardown.
 - Commit: `665aa9ecf` `types(any-eradication): batch 1.5k — Timeline
   value → unknown[] | null + SFC getKey → unknown` (+4 files, +4/−4).
+
+### Batch 1.5l — DataView SFC internals (2 tokens → 0)
+- Scope: DataView.vue 2→0 (ratchet 2364 → **2362, −2**; SFC-only batch
+  — DataView.ts untouched, its 8 tokens are all flag-covered: instance/attrs
+  ALL-row, parent TreeSelect-row (**DataView named**), PT-attrs bag ALL-row,
+  sortField getter row (**DataView named — extended to 16 files/23 sites**),
+  dt 238-sites row, list/grid items slot scope row (**DataView named**)).
+  No public .ts change → generate:dts + apidoc parity skipped.
+- getKey(item): any → unknown (Timeline 1.5k precedent — identical body
+  shape `props.dataKey ? resolveFieldData(item, props.dataKey) : index`;
+  the function is kept for API parity per the eslint-disable note, not
+  read internally).
+- onPage(event): any → PageState (the `page` emit payload of DVPaginator
+  — Paginator.vue changePage emits `{ page, first, rows, pageCount }`, matching the
+  exported PageState interface in Paginator.ts exactly; onPage reads .first/.rows,
+  both number in PageState; the re-emit `emit('page', event)` is DataView's own
+  array-syntax emit, untyped).
+- Template casts (2 sites: top + bottom DVPaginator): `@page="onPage($event
+  as PageState)"` — Paginator declares array-syntax emits (defineEmits(
+  ['update:first', 'update:rows', 'page'])) and array-syntax emits type `$event`
+  as `unknown` at template call sites (1.5j Select finding); the `$event as T`
+  cast is the ColumnFilter.vue L807/L822 precedent. A direct handler-reference
+  binding would also pass, but the cast keeps the file's existing binding form.
+- Import: `import type { PageState } from 'primevue/paginator'` placed
+  before `import type { PropType } from 'vue'` — perfectionist/sort-imports
+  probe-verified; import/no-duplicates does not fire for a type import
+  alongside the existing value import from the same module (probe).
+- Keeps (8 tokens in DataView.ts, all flag-covered): instance/attrs (ALL
+  PT-families row), parent (TreeSelect row), `[key: string]: any` PT-attrs
+  bag (ALL row), `sortField?: string | ((item: any) => string)` (getter row
+ — invoked resolveFieldData-style via sortFn, consumer-supplied getter,
+  contravariance class), `dt?: DesignToken<any>` (238-sites row), list/grid
+  slot scope `items: any` (row extended — showcase BasicDoc/LayoutDoc v-for
+  over `slotProps.items` and read `item.image`/`name`/`category`/`rating`/
+  `inventoryStatus`, `unknown` would break the demos).
+- Runtime behavior unchanged: type-only edits + casts (+6/−5 across the
+  SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2364 →
+  **2362 (−2)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `dad6ebb4a` `types(any-eradication): batch 1.5l — DataView SFC
+  internals (getKey → unknown, page event → PageState)` (+2 files,
+  +6/−5).
