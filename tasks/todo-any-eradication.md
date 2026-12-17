@@ -639,6 +639,33 @@ structure proof in comment) · `expandPath(path: string[])`.
         ConfirmDialog:101-106 `!.` dead-branch form (probe: 4 errors first
         run — the acceptProps/rejectProps `never` narrowing in the dead
         false-branches, 0 on run 2); file fully any-free)
+  - [x] 1.6v drawer refs, listener contracts, handler signatures (19 → 0
+        across 1 file) (2026-12-16; ratchet −19; the type-import group joins
+        ComponentPublicInstance (TieredMenu:4 form); container/mask/
+        headerContainer/footerContainer → `HTMLElement | null` (all :ref on
+        <div>; the mask feeds ZIndex/addClass); content write-only
+        `HTMLElement | null` (the eslint-disable comment stays untouched
+        between the two anchors); closeButton → `HTMLElement | null |
+        undefined` (the TieredMenu:92 menubar form — the Button's $el or
+        undefined); outsideClickListener `((event: Event) => void) | null`
+        (TieredMenu:86); documentKeydownListener `((event: KeyboardEvent) =>
+        void) | null` (the Popover 1.6t form — assigned the onKeydown
+        function); onMaskClick → MouseEvent (@mousedown family);
+        findFocusableElement → `(el: HTMLElement | null)` (querySelector
+        yields Element | null); the focus call → `focusElement(focusTarget as
+        HTMLElement)` (the Dialog:335 seam form — the autofocus targets are
+        HTML elements at runtime); onKeydown → KeyboardEvent (the document
+        keydown family — the assignment to documentKeydownListener mirrors
+        the type); the five <div> ref callbacks → the house form `el: Element
+        | ComponentPublicInstance | null` + `container = el as HTMLElement |
+        null` (TieredMenu:851/Toast:121); closeButtonRef → the TieredMenu:
+        856-860 menubarRef form (`el ? (el as ComponentPublicInstance).$el :
+        undefined`); the outside-click arrow → `(event: Event)` (TieredMenu:
+        617); isOutsideClicked → `(event: Event)` + the `event.target as Node
+        | null` contains cast (TieredMenu:618); seams: ZIndex.set/addClass/
+        ZIndex.clear → `mask!` (the onBeforeUnmount clear is guarded by `if
+        (mask && ...)` and narrows — untouched); probe: 0 errors first run;
+        file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4716,3 +4743,67 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `e24675d44` `types(any-eradication): batch 1.6u — confirmpopup
   refs, bus listeners, handler contracts (20 tokens)` (+2 files,
   +73/−66).
+
+### Batch 1.6v — drawer refs, listener contracts, handler signatures (19 tokens → 0)
+- Scope: 1 SFC (Drawer), 19 `any` tokens (ratchet 1902 → **1883, −19**).
+  The file is now fully `any`-free — and with it the **last SFC carrying
+  `any` in primevue** (the post-1.6u census was ConfirmPopup 20 + Drawer 19;
+  both now cleared). SFC-only batch — no public .ts change (drawer/Drawer.d.ts
+  untouched) → generate:dts + apidoc parity skipped; post-commit dts:drift
+  green.
+- Evidence: TieredMenu.vue:4 (the `import type { ComponentPublicInstance,
+  PropType } from 'vue'` group), :92 (`let menubar: HTMLElement | null |
+  undefined = null` — the closeButton shape), :851-854 (containerRef house
+  form), :856-860 (menubarRef — the `el ? (el as ComponentPublicInstance).$el
+  : undefined` form for a component-instance ref); Toast.vue:121-124 (the
+  same containerRef form); Dialog.vue:335 (`focusElement(focusTarget as
+  HTMLElement, { focusVisible: true })` — the exact focus seam this batch's
+  R8 mirrors); @primeuix/utils dom/index.d.mts:62 (`focus(element:
+  HTMLElement, options?: FocusOptions): void` — the HTMLElement demand);
+  vue.d.mts:526 (`$el` on ComponentPublicInstance). The Popover 1.6t forms
+  cover outsideClickListener/documentKeydownListener; the 1.6n keyboard/
+  click families cover onKeydown/onMaskClick/isOutsideClicked; the
+  TieredMenu:617-618 forms cover the outside-click Event + `as Node | null`
+  contains cast. lib.dom: Element has no focus(); ZIndex.set/addClass/
+  ZIndex.clear all demand non-nullable HTMLElement (@primeuix/utils
+  dom/zindex).
+- Contracts: the type-import group joins ComponentPublicInstance. The closure
+  lets — container/mask/headerContainer/footerContainer `HTMLElement | null`
+  (all :ref on <div>; the mask feeds ZIndex.set/addClass/ZIndex.clear);
+  content `HTMLElement | null` (write-only — the eslint-disable comment
+  stays byte-untouched between the two split anchors); closeButton
+  `HTMLElement | null | undefined` (the TieredMenu:92 menubar form — the
+  Button's $el or undefined, the null init stays); outsideClickListener
+  `((event: Event) => void) | null` (TieredMenu:86); documentKeydownListener
+  `((event: KeyboardEvent) => void) | null` (the Popover 1.6t form —
+  `documentKeydownListener = onKeydown` mirrors the type). Handlers —
+  onMaskClick → MouseEvent (@mousedown); onKeydown → KeyboardEvent (the
+  document keydown family); isOutsideClicked → `event: Event` + the
+  `event.target as Node | null` contains cast (TieredMenu:618 form); the
+  outside-click arrow → `(event: Event)` (TieredMenu:617 form).
+  findFocusableElement → `(el: HTMLElement | null)` (querySelector yields
+  Element | null). Ref callbacks — the five <div> refs (container/mask/
+  content/headerContainer/footerContainer) take the house form `el: Element
+  | ComponentPublicInstance | null` + the house comment + `x = el as
+  HTMLElement | null` (TieredMenu:851/Toast:121); closeButtonRef takes the
+  TieredMenu:856-860 menubarRef form (`el ? (el as ComponentPublicInstance).
+  $el : undefined` — the <Button> component instance). Seams: ZIndex.set
+  (onEnter), addClass (onBeforeLeave), ZIndex.clear (onAfterLeave) →
+  `mask!` (the onBeforeUnmount clear is guarded by `if (mask && ...)` and
+  narrows — untouched); the focus call → `focusElement(focusTarget as
+  HTMLElement)` (focusTarget is Element | null | undefined — the
+  querySelector results plus the closeButton fallback; focus demands
+  HTMLElement — the Dialog:335 seam form).
+- Kept: none — all 19 converted (8 closure lets + 5 handler/arrow params —
+  onMaskClick/findFocusableElement/onKeydown/the outside-click arrow/
+  isOutsideClicked — + 6 ref-callback params).
+- Runtime behavior unchanged: type-only edits (+42/−31 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1902 →
+  **1883 (−19)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `e58fa6b28` `types(any-eradication): batch 1.6v — drawer refs,
+  listener contracts, handler signatures (19 tokens)` (+2 files,
+  +42/−31).
