@@ -356,6 +356,16 @@ structure proof in comment) · `expandPath(path: string[])`.
         inner casts, `key!` index reads, `getTemplateItems(unknown)` →
         `unknown[]` (:is accepts unknown — probe-verified); all four files
         fully any-free)
+  - [x] 1.6j tab list/tab inject + ref + event contracts (27 → 0 across 2 files)
+        (2026-12-16; ratchet −27; boundary-cast injects for the required
+        direct reads — Vue 3.5 string-key inject returns `T | undefined`
+        (AccordionPanel:53 precedent); TabList PcTabsShape ($slots facade +
+        exposed/props members, orientation union for aria-orientation) +
+        HTMLElement refs + ResizeObserver lets + `@scroll` Event +
+        `parseInt(String(scrollTop))` coercion-identical fix; Tab dual inject
+        (PcTabListShape `$refs.tabs`) + KeyboardEvent chain + find*Tab
+        `Element | null` with `tabElement!` + focus cast; both files fully
+        any-free)
 
 ## Phase 2: forms + icons
 
@@ -3601,3 +3611,76 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `cae605bd3` `types(any-eradication): batch 1.6i — Image/StepPanel/
   Rating/DynamicDialog event + ref + inject types (35 tokens)` (+5 files,
   +81/−50).
+
+### Batch 1.6j — tab list/tab inject + ref + event contracts (27 tokens → 0)
+- Scope: 2 SFCs (TabList, Tab), 27 `any` tokens (ratchet 2208 → **2181,
+  −27**). Both files now fully `any`-free. SFC-only batch — no public .ts
+  change → generate:dts + apidoc parity skipped. Contracts probe-verified
+  with vue-tsc before apply (throwaway SFC, scratch deleted): the decisive
+  finding is that **Vue 3.5's string-key `inject<T>(key)` returns
+  `T | undefined`** (the only non-undefined overload needs an
+  `InjectionKey<T>`), so every required-direct-read site in this family
+  needs the boundary cast — the internal house pattern confirmed across
+  AccordionPanel:53 / AccordionContent:44 / MeterGroupLabel:43 / Step:55 /
+  StepperSeparator:27 (`inject<Shape | undefined>(key) as Shape`). Also
+  probe-verified: `@scroll` handler type is `Event` (VirtualScroller:899
+  house precedent), aria-orientation binding needs the literal union
+  `'horizontal' | 'vertical'` (plain `string` → TS2322), and
+  `parseInt(numericValue)` fails (TS2345) — the original's redundant
+  `parseInt(scrollTop)` on the numeric destructure becomes
+  `parseInt(String(scrollTop))`, the identical ToString coercion parseInt
+  performs on its first argument.
+- Utility evidence (before typing): `focus` guards `t&&` internally
+  (null-safe at runtime), `getHeight`/`getWidth`/`getOuterHeight` take
+  `HTMLElement`, `getOffset(element?: Element | null)` →
+  `{ top: number | string, left: number | string }` (existing `as number`
+  call sites stay), `getOuterWidth(element: unknown)` (why the L178-style
+  call compiled before), `findSingle` guards isElement internally.
+  `$pcTabs` shape evidence: the real provider is tabs/Tabs.vue
+  (`provide('$pcTabs', base.hostInstance)` L81); the hostInstance Proxy
+  reads target → props → exposed → globalProperties → proxy, which is
+  where `$slots`/`$id`/`$refs` (target), `showNavigators`/`scrollable`/
+  `tabindex` (Tabs props), `d_value`/`isVertical`/`updateValue` (Tabs
+  exposed) all resolve from.
+- Contracts: TabList `PcTabsShape` (7 members: `$slots:
+  Record<string, unknown>` through the facade, `d_value?: string | number |
+  undefined`, `showNavigators?`/`scrollable?` booleans, `isVertical: () =>
+  boolean`, `tabindex?: number`, `orientation?: 'horizontal' |
+  'vertical'` — the carry-over flag is never provided, the template's
+  `|| 'horizontal'` fallback is the live path) + boundary-cast inject;
+  six template refs → `ref<HTMLElement | null>(null)` (list/prevButton/
+  content/tabs/inkbar/nextButton); `resizeObserver`/`inkBarObserver`
+  unassigned lets → `ResizeObserver | undefined` (assign-or-reset pattern,
+  `?.` at the unbind sites); `onScroll(event: Event)`; `content.value!`/
+  `list.value!` at the 9 post-guard read sites; `contentEl` local const
+  (`content.value!`) in onPrevButtonClick/onClick; `getWidth(content.value!
+  )`/`getHeight(content.value!)` (caught by the first typecheck pass — the
+  probe had the `!` but the anchor list didn't, the count-verified script
+  pattern's lesson: probe + recount catch what the dry-run misses);
+  `getOuterHeight(activeTab as HTMLElement)` (activeTab is `Element |
+  null` from findSingle, guarded truthy above). Tab dual injects —
+  `PcTabsShape { d_value?, $id?, tabindex?, selectOnFocus?, updateValue:
+  (value: string | number | undefined) => void }` + `PcTabListShape {
+  $refs: { tabs: Element } }` (TabList's `tabs` string ref via the facade's
+  `$refs` getter), both boundary-cast; the full keydown chain →
+  `KeyboardEvent` (onKeydown + six on*Key handlers + onEnterKey);
+  findNextTab/findPrevTab → `(tabElement: Element | null, selfCheck =
+  false): Element | null` with `tabElement!` in the selfCheck=false
+  branches (callers: event.currentTarget — always the listener element
+  during dispatch — and truthy-checked recursion; the selfCheck=true path
+  takes firstElementChild/lastElementChild, which the existing `element ?`
+  guard tolerates — original null-tolerance preserved); `event.currentTarget
+  as Element` ×2; changeFocusedTab → `(event: KeyboardEvent, element:
+  Element | null)` + `focus(element as HTMLElement)` (focus guards
+  internally); scrollInView → `(element: Element | null)` (optional-chained
+  `?.scrollIntoView?.()` unchanged).
+- Keeps: none — all 27 converted.
+- Runtime behavior unchanged: type-only edits (+77/−44 across 3 files —
+  2 SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2208 → **2181 (−27)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `989b4e787` `types(any-eradication): batch 1.6j — tab list/tab
+  inject + ref + event contracts (27 tokens)` (+3 files, +77/−44).
