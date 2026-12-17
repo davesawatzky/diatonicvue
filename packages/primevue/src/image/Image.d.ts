@@ -10,7 +10,7 @@
 import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { PassThroughOptions } from 'primevue/passthrough'
-import type { TransitionProps, VNode } from 'vue'
+import type { CSSProperties, TransitionProps, VNode } from 'vue'
 
 export type ImagePassThroughOptionType = ImagePassThroughAttributes | ((options: ImagePassThroughMethodOptions) => ImagePassThroughAttributes | string) | string | null | undefined
 export type ImagePassThroughTransitionType = TransitionProps | ((options: ImagePassThroughMethodOptions) => TransitionProps) | undefined
@@ -197,7 +197,7 @@ export interface ImageProps {
    * Used to pass all properties of the HTMLButtonElement to the preview button.
    * @defaultValue null
    */
-  previewButtonProps?: any
+  previewButtonProps?: Record<string, unknown>
   /**
    * Custom indicator icon.
    * @deprecated since v4.0. Use 'previewIcon' prop instead.
@@ -282,7 +282,7 @@ export interface ImageSlots {
     /**
      * Style of the image element.
      */
-    style: any
+    style: CSSProperties
     /**
      * Preview click function.
      */
@@ -301,7 +301,7 @@ export interface ImageSlots {
     /**
      * Style of the preview image element.
      */
-    style: any
+    style: CSSProperties
     /**
      * Preview click function.
      */
@@ -319,7 +319,7 @@ export interface ImageSlots {
     /**
      * Style of the original image element.
      */
-    style: any
+    style: CSSProperties
     /**
      * Preview click function.
      */

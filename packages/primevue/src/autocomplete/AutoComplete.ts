@@ -291,7 +291,7 @@ export interface AutoCompleteContext {
   /**
    * Current option.
    */
-  option?: any
+  option?: unknown
   /**
    * Index of the current option.
    */
