@@ -1,5 +1,5 @@
 {
-  "main": "./KeyFilter.js",
-  "module": "./KeyFilter.js",
+  "main": "./KeyFilter.ts",
+  "module": "./KeyFilter.ts",
   "types": "./KeyFilter.d.ts"
 }

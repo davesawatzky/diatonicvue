@@ -43,8 +43,9 @@ const EXTERNALS = [
 // A component folder may hold a pure-TS types module beside the runtime
 // file (e.g. Badge.ts + Badge.vue); pick the runtime file, .vue > .js > .ts.
 // The .ts fallback serves style modules (runtime enums, .js → .ts in the
-// styles migration); a component folder whose only match is .ts is a pure
-// data-shape types module (menuitem, treenode) with no runtime at all.
+// styles migration) and converted runtimes (js → ts parity, e.g. keyfilter);
+// a .ts-only match without a default export is a pure data-shape types
+// module (menuitem, treenode) with no runtime at all.
 function resolveComponentFile(files, name) {
   return ['.vue', '.js', '.ts']
     .map(ext => files.find(file => path.extname(file) === ext && path.basename(file, ext).toLowerCase() === name.toLowerCase()))
@@ -284,11 +285,15 @@ function addFile() {
     .forEach(({ name: folderName }) => {
       const files = fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName))
       const targetFile = resolveComponentFile(files, folderName)
-      // A .ts-only match is a pure types module (menuitem, treenode): no
-      // runtime to bundle — only its generated d.ts ships (copyDependencies
-      // + renameDTSFile). Emitting it as an entry would write an empty
-      // dist/<dir>/index.mjs and a main-less package.json gains a main.
-      if (targetFile && !targetFile.endsWith('.ts')) {
+      // A .ts match is a runtime entry iff it carries a default export
+      // (converted runtimes, e.g. keyfilter); pure types modules (menuitem,
+      // treenode) never do — no runtime to bundle, only their generated d.ts
+      // ships (copyDependencies + renameDTSFile). Emitting a pure types
+      // module as an entry would write an empty dist/<dir>/index.mjs and a
+      // main-less package.json gains a main.
+      const isRuntimeEntry = targetFile && (!targetFile.endsWith('.ts') || /\bexport default\b/.test(fs.readFileSync(path.resolve(__dirname, `${process.env.INPUT_DIR}${folderName}/${targetFile}`), 'utf8')))
+
+      if (isRuntimeEntry) {
         const input = `${process.env.INPUT_DIR + folderName}/${targetFile}`
         const output = `${process.env.OUTPUT_DIR + folderName}/index`
 

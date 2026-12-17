@@ -153,7 +153,7 @@
     "./inputotp/style": "./src/inputotp/style/InputOtpStyle.js",
     "./inputtext": "./src/inputtext/InputText.vue",
     "./inputtext/style": "./src/inputtext/style/InputTextStyle.js",
-    "./keyfilter": "./src/keyfilter/KeyFilter.js",
+    "./keyfilter": "./src/keyfilter/KeyFilter.ts",
     "./keyfilter/style": "./src/keyfilter/style/KeyFilterStyle.js",
     "./knob": "./src/knob/Knob.vue",
     "./knob/style": "./src/knob/style/KnobStyle.js",

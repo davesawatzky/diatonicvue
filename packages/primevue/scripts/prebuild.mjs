@@ -84,63 +84,79 @@ export * from 'primevue/usestyle';
   ],
 }
 
+// Runtime resolution per folder: .vue > .js > .ts. The .ts arm serves the
+// js → ts parity migration (converted runtimes) and the styles migration; a
+// .ts types companion beside an unconverted runtime must not hijack the
+// folder export, so a .ts file only counts as a runtime when it carries a
+// default export (pure types modules — menuitem, treenode — never do).
+// .d.ts never matches: its stem gains a `.d`.
+const RUNTIME_EXTENSIONS = ['.vue', '.js', '.ts']
+
+function resolveRuntimeFile(dir, stem) {
+  const files = fs.readdirSync(dir)
+
+  for (const ext of RUNTIME_EXTENSIONS) {
+    const file = files.find(file => path.extname(file) === ext && path.basename(file, ext).toLowerCase() === stem)
+
+    if (file && (ext !== '.ts' || /\bexport default\b/.test(fs.readFileSync(path.join(dir, file), 'utf8')))) {
+      return file
+    }
+  }
+}
+
 fs.readdirSync(path.resolve(__root, INPUT_DIR), { withFileTypes: true })
   .filter(dir => dir.isDirectory())
   .forEach(({ name: folderName }) => {
     const folderPath = path.resolve(__root, INPUT_DIR + folderName)
+    const file = resolveRuntimeFile(folderPath, folderName)
 
-    fs.readdirSync(folderPath).forEach((file) => {
-      const fileName = file.split(/(.vue)$|(.js)$/)[0]
-      const name = fileName.toLowerCase()
+    if (file) {
+      const fileName = path.basename(file, path.extname(file))
+      const validModuleFolder = !modules.ignoredFolders.includes(folderName)
 
-      if (name === folderName) {
-        const validModuleFolder = !modules.ignoredFolders.includes(folderName)
+      exports[`./${folderName}`] = `./${INPUT_DIR}${folderName}/${file}`
 
-        exports[`./${folderName}`] = `./${INPUT_DIR}${folderName}/${file}`
-
-        if (validModuleFolder) {
-          modules.umd.push(
-            `
+      if (validModuleFolder) {
+        modules.umd.push(
+          `
 // ${fileName}
 export * from '../${folderName}/${file}';
 export { default as ${fileName} } from '../${folderName}/${file}';
 `,
-          )
-          modules.esm.push(
-            `
+        )
+        modules.esm.push(
+          `
 // ${fileName}
 export * from 'primevue/${folderName}';
 export { default as ${fileName} } from 'primevue/${folderName}';
 `,
-          )
-        }
+        )
+      }
 
-        try {
-          fs.readdirSync(`${folderPath}/style`).forEach((file) => {
-            const subFileName = file.split(/(.js)$/)[0]
-            const subName = subFileName.toLowerCase()
+      try {
+        const styleFile = resolveRuntimeFile(`${folderPath}/style`, `${folderName}style`)
 
-            if (subName === `${folderName}style`) {
-              exports[`./${folderName}/style`] = `./${INPUT_DIR}${folderName}/style/${file}`
+        if (styleFile) {
+          const subFileName = path.basename(styleFile, path.extname(styleFile))
 
-              if (validModuleFolder) {
-                modules.umd.push(
-                  `export * from '../${folderName}/style/${file}';
-export { default as ${subFileName} } from '../${folderName}/style/${file}';
+          exports[`./${folderName}/style`] = `./${INPUT_DIR}${folderName}/style/${styleFile}`
+
+          if (validModuleFolder) {
+            modules.umd.push(
+              `export * from '../${folderName}/style/${styleFile}';
+export { default as ${subFileName} } from '../${folderName}/style/${styleFile}';
 `,
-                )
-                modules.esm.push(
-                  `export * from 'primevue/${folderName}/style';
+            )
+            modules.esm.push(
+              `export * from 'primevue/${folderName}/style';
 export { default as ${subFileName} } from 'primevue/${folderName}/style';
 `,
-                )
-              }
-            }
-          })
+            )
+          }
         }
-        catch {}
       }
-    })
+      catch {}
+    }
   })
 exports['./*'] = './*'
 

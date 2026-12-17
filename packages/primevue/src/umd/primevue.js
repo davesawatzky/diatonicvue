@@ -394,8 +394,8 @@ export * from '../inputtext/style/InputTextStyle.js';
 export { default as InputTextStyle } from '../inputtext/style/InputTextStyle.js';
 
 // KeyFilter
-export * from '../keyfilter/KeyFilter.js';
-export { default as KeyFilter } from '../keyfilter/KeyFilter.js';
+export * from '../keyfilter/KeyFilter.ts';
+export { default as KeyFilter } from '../keyfilter/KeyFilter.ts';
 export * from '../keyfilter/style/KeyFilterStyle.js';
 export { default as KeyFilterStyle } from '../keyfilter/style/KeyFilterStyle.js';
 

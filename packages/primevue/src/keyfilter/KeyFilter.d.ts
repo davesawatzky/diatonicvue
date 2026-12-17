@@ -132,7 +132,6 @@ export interface KeyFilterDirectiveBinding extends Omit<DirectiveBinding, 'modif
    */
   modifiers?: KeyFilterModifiers | undefined
 }
-
 /**
  * **PrimeVue - KeyFilter**
  *
@@ -144,5 +143,4 @@ export interface KeyFilterDirectiveBinding extends Omit<DirectiveBinding, 'modif
  *
  */
 declare const KeyFilter: ObjectDirective
-
 export default KeyFilter

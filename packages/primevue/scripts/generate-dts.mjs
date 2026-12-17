@@ -19,6 +19,10 @@
  *   registered).
  * - **pure data-shape** — shared interfaces with no props home (`MenuItem`,
  *   `TreeNode`, …); the emitted declarations stand alone.
+ * - **runtime** — merged modules from the js → ts parity migration that
+ *   carry the runtime's own default export (the directive/component object);
+ *   the emitted declarations stand alone — wrapper synthesis is skipped so
+ *   the default export is not duplicated.
  * - **style** — `<Name>Style` modules under `src/<dir>/style/`: type-only
  *   companions of the runtime `.js` (classes enum + style interface); the
  *   emitted declarations stand alone and the d.ts stays the checked-in public
@@ -426,7 +430,8 @@ try {
   }
 
   // Assemble each declaration file (component wrapper for component
-  // modules only; pure data-shape modules stand alone).
+  // modules, directive wrapper for directive modules; pure data-shape and
+  // runtime modules stand alone).
   const generated = []
   for (const m of modules) {
     const emittedPath = path.join(tmpOut, m.dir, `${m.name}.d.ts`)
@@ -435,13 +440,20 @@ try {
       process.exit(1)
     }
     let content = fs.readFileSync(emittedPath, 'utf8')
-    if (isComponentModule(m.name, content)) {
-      content = ensureDefineComponentImport(content)
-      content = `${content.trimEnd()}\n${buildWrapper(m.name, content)}`
-    }
-    else if (isDirectiveModule(m.name, content)) {
-      content = ensureObjectDirectiveImport(content)
-      content = `${content.trimEnd()}\n${buildDirectiveWrapper(m.name, content)}`
+    // Runtime modules (js → ts parity migration) carry their own default
+    // export in the emit — assembling a wrapper would duplicate it, so the
+    // emitted declarations stand alone (AD-2).
+    const hasOwnDefaultExport = /\bexport default\b/.test(content)
+
+    if (!hasOwnDefaultExport) {
+      if (isComponentModule(m.name, content)) {
+        content = ensureDefineComponentImport(content)
+        content = `${content.trimEnd()}\n${buildWrapper(m.name, content)}`
+      }
+      else if (isDirectiveModule(m.name, content)) {
+        content = ensureObjectDirectiveImport(content)
+        content = `${content.trimEnd()}\n${buildDirectiveWrapper(m.name, content)}`
+      }
     }
     const target = path.join(srcDir, m.dir, `${m.name}.d.ts`)
     fs.writeFileSync(target, content)
