@@ -366,6 +366,21 @@ structure proof in comment) · `expandPath(path: string[])`.
         (PcTabListShape `$refs.tabs`) + KeyboardEvent chain + find*Tab
         `Element | null` with `tabElement!` + focus cast; both files fully
         any-free)
+  - [x] 1.6k accordion slot-node + dual-mode value + inject contracts
+        (31 → 0 across 2 files) (2026-12-16; ratchet −31; AccordionTabNode
+        structural interface + boundary cast at the `slots.default!()` read
+        (probe: direct `as AccordionTabNode[]` from VNode[] compiles);
+        d_value dual-mode union `string | number | unknown[] | null |
+        undefined` (OrderList:132 `unknown[]` pattern) with `as unknown[]`
+        casts at the four array-method sites; isItemActive/updateValue take
+        the family `unknown`/scalar domain (Step + AccordionPanel:47
+        precedents); getTabProp unknown + call-site casts (`as boolean`
+        :disabled, `as string` :class, `as string || index` getKey,
+        `as Record<string, unknown>` ×4 mergeProps/ptmo); AccordionHeader
+        PcAccordionShape/PcAccordionPanelShape boundary-cast injects
+        (AccordionContent 1.6b shape + `disabled`) + KeyboardEvent chain +
+        find*Panel `Element | null | undefined` domain (findPanel's `?.`
+        yields undefined) + findSingle `!`; both files fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -3684,3 +3699,72 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   200, clean `lsof -ti:3000` teardown.
 - Commit: `989b4e787` `types(any-eradication): batch 1.6j — tab list/tab
   inject + ref + event contracts (27 tokens)` (+3 files, +77/−44).
+
+### Batch 1.6k — accordion slot-node + dual-mode value + inject contracts (31 tokens → 0)
+- Scope: 2 SFCs (Accordion, AccordionHeader), 31 `any` tokens (ratchet
+  2181 → **2150, −31**). Both files now fully `any`-free. SFC-only batch —
+  no public .ts change → generate:dts + apidoc parity skipped. Contracts
+  probe-verified with vue-tsc before apply (throwaway SFC importing the
+  REAL AccordionPanel/AccordionHeader/AccordionContent components to
+  exercise the template prop flows; scratch deleted). Probe findings:
+  (1) `slots.default!() as AccordionTabNode[]` compiles DIRECTLY from
+  `VNode[]` (no `as unknown as` needed — the structural interface is
+  comparable); (2) `unknown || number` yields `{} | number`, which `:key`
+  (PropertyKey) rejects — `as string` pins the label domain; (3) the
+  getTabProp unknown FAILS `:disabled` (AccordionPanel's Boolean prop) and
+  `:class` (HTMLAttributes `class?: ClassValue`) — call-site casts
+  `as boolean`/`as string` (no ClassValue import precedent in the repo);
+  (4) mergeProps items: `unknown` is not assignable to the
+  `Data & VNodeProps` inference — option objects cast through
+  `Record<string, unknown>` (×4: headerProps/headeractionprops/
+  contentProps/pt); (5) findPanel's `?.` yields `Element | null |
+  undefined` — the find*Panel param domain must include undefined;
+  (6) VNodeNormalizedChildren includes RawSlots — the runtime shape behind
+  `tab.children.headericon`.
+- Utility evidence: `findSingle(element: Element, ...)` (the `!` at the
+  null-tolerant input mirrors the 1.6i ternary precedent — the impl guards
+  isElement); `ptmo(obj?: Record<string, any>, ...)`; Step's committed
+  `PcStepperShape` uses `$el: Element` + `updateValue: (value: unknown) =>
+  void` + `isStepActive: (value: unknown)` — the family domain convention
+  AccordionPanel:47 already committed (`isItemActive: (value: unknown) =>
+  boolean | undefined`). `$pcAccordion` shape evidence: the hostInstance
+  Proxy reads target → props → exposed, so `$el`/`$id`/`$slots` ride the
+  facade, `tabindex`/`selectOnFocus`/`collapseIcon`/`expandIcon` are
+  Accordion's props, `updateValue` is its exposed member (Object.assign'd
+  into styleExposed after the composable — same object reference the trap
+  reads).
+- Contracts: Accordion `AccordionTabNode { type: { name?: string },
+  children?: Record<string, unknown>, props?: Record<string, unknown> }`
+  (non-optional `type` — vnodes always carry one; the boundary cast at the
+  slots read pins the surface) + `d_value = ref<string | number |
+  unknown[] | null | undefined>` (OrderList:132 pattern for the domain not
+  statically pinned — scalar single mode, array multiple mode, null on
+  deactivate, string[] from the deprecated activeIndex watch's map(String))
+  + `as unknown[]` casts at includes/filter/push/map + `isItemActive(value:
+  unknown)` / `updateValue(newValue: string | number | undefined)` + the
+  six get* helpers on AccordionTabNode + `onTabClick(event: MouseEvent)` +
+  template casts (`as boolean` :disabled, `as string` :class).
+  AccordionHeader `PcAccordionShape` ($el: Element, $id?, $slots, tabindex?,
+  selectOnFocus?, collapseIcon?, expandIcon?, updateValue) +
+  `PcAccordionPanelShape` (value?, disabled?, active: boolean | undefined —
+  the AccordionContent 1.6b shape plus the header-only disabled read),
+  both boundary-cast injects (AccordionPanel:53 house pattern); the
+  six-handler keydown chain → KeyboardEvent; findPanel → `(headerElement:
+  Element | null)`, findHeader → `(panelElement: Element | null)` +
+  `findSingle(panelElement!, ...)`; findNextPanel/findPrevPanel →
+  `(panelElement: Element | null | undefined, selfCheck = false): Element |
+  null` with `panelElement!` (Tab 1.6j precedent); changeFocusedPanel →
+  `(event: KeyboardEvent, element: Element | null)` (the existing
+  `focus(findHeader(element) as HTMLElement)` cast untouched);
+  `event.currentTarget as Element` ×2 at the findPanel call sites.
+- Keeps: none — all 31 converted.
+- Runtime behavior unchanged: type-only edits (+80/−43 across 3 files —
+  2 SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2181 → **2150 (−31)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `094225473` `types(any-eradication): batch 1.6k — accordion
+  slot-node + dual-mode value + inject contracts (31 tokens)` (+3 files,
+  +80/−43).
