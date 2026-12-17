@@ -16,6 +16,13 @@ Recording convention (from dts-retirement / any-eradication): every batch
 appends findings, counts, and commit hashes here; public-API deviations go
 on the flag list below; counts are re-measured, never quoted from memory.
 
+**Scope amended 2026-12-17 (after batch 1):** user at the checkpoint —
+"Proceed to batch 2, but also go through the same process in core." →
+`packages/core` joins (plan amendment section carries the inventory +
+core batch plan A–E); forms/icons stay out (AD-6 amended for core only);
+AD-5 option 3's explicit-approval precondition is now met (cast
+retirement = decision point at core C close-out).
+
 ## Phase 1: pilot + infra
 
 - [ ] Batch 1 — keyfilter pilot + AD-4 infra chain (prebuild scanner ·
@@ -40,6 +47,20 @@ on the flag list below; counts are re-measured, never quoted from memory.
 
 - [ ] Batch 6 — 4 event buses (first-ever types; folder `types` fields) ·
       4 composables (shadow d.ts → generated; AD-3 surface parity).
+
+## Phase 4.5: core (scope amendment 2026-12-17)
+
+- [ ] Core A — PrimeVueService · UseAttrSelector · UseId (pilot + full
+      core chain: folder pkg → exports map → primevue alias → core rollup
+      → generate:dts → drift).
+- [ ] Core B — api (6 files) + utils (4 files), folder-level merges.
+- [ ] Core C — basedirective (342 lines; AD-5 enabler — d.ts gains the
+      default export; additive flag row) + cast-retirement decision point.
+- [ ] Core D — config/PrimeVue (357) + usestyle/UseStyle (113); addCore
+      hardcoded paths follow.
+- [ ] Core E — base/Base (new .ts, no d.ts) + BaseStyle +
+      BaseComponentStyle (mechanical style pattern). index.js barrel:
+      leave (AD-6 logic), revisit at close-out.
 
 ## Phase 5: styles
 

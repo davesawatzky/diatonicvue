@@ -178,3 +178,72 @@ touched · explicit-file-list commits (`refactor(primevue): batch <id> — …`)
   source annotations; d.ts diff must be empty-or-explained per batch.
 - **UMD barrel `.ts` paths** — rollup tsPlugin already transforms plain
   `.ts`; the pilot's UMD build proves it for keyfilter before volume.
+
+## Scope amendment (2026-12-17, after batch 1)
+
+User at the batch-1 checkpoint: *"Proceed to batch 2, but also go through
+the same process in core."* — `packages/core` joins the campaign; the same
+merge-into-typed-module process, the same AD gates, the same batch
+discipline. **forms/icons remain out of scope** (AD-6 amended for core
+only). This is also the explicit approval AD-5 option 3 required for core
+touch — it opens the cast-retirement path (below).
+
+Measured core inventory (2026-12-17, at `3388ad9fa`): **20 non-spec
+`.js`** — api 6 (Api 7 · FilterMatchMode 20 · FilterOperator 6 ·
+FilterService 275 · PrimeIcons 310 · ToastSeverity 8) · base 2 (Base 18 —
+no types module, no d.ts, internal-only · BaseStyle 113) ·
+basecomponent/style 1 (BaseComponentStyle 5) · basedirective 1
+(BaseDirective 342) · config 1 (PrimeVue 357) · service 1 (PrimeVueService
+3) · index.js 1 (31, hand-written barrel) · useattrselector 1 (7) · useid
+1 (8) · usestyle 1 (113) · utils 4 (Utils 30 · ConnectedOverlayScrollHandler
+· HelperSet · UniqueComponentId). No core specs.
+
+Core mechanics that differ from primevue (recon 2026-12-17):
+
+- Core **reuses the primevue generator** (`generate:dts --package core` +
+  dir list); runtime-module mode already verified idempotent there (drift
+  green at batch 1). `usebase*` are hand-maintained mirrors excluded from
+  generation — untouched by this campaign (already `.ts`).
+- Core `addFile` already implements the `.ts` runtime contract
+  (folder-package main/module → `.ts`, the `usebase*` shape) — **no rollup
+  guard change needed**; the hardcoded `addCore` paths (config/service) and
+  primevue's rollup alias replacements (`@primevue/core/*` → `../core/src/
+  *.js`) follow the files per conversion.
+- Core prebuild generates no barrels; the root exports map is
+  hand-maintained — each conversion edits folder `package.json` + exports
+  map entries by hand.
+- Core tsconfig: `strict: true`, `skipLibCheck: true` (primevue has
+  `false`) — merged runtimes must hold up under both.
+- `base` has no d.ts today and stays out of the generate list — its merge
+  adds a types module with **no surface change** (AD-3 trivially holds).
+
+Core batch plan (after primevue batches 2–6, before the styles phase):
+
+- **Core A — pilot + chain:** PrimeVueService (3) · UseAttrSelector (7) ·
+  UseId (8) — three tiny merges validating the full core chain (folder pkg
+  → exports map → primevue alias → core rollup → generate:dts → drift).
+- **Core B — api + utils:** the 6-file api dir (merge target + the
+  no-d.ts siblings' fate is an evidence question — recon at batch time) +
+  the 4-file utils dir (folder-level merge; mixed `.js` imports must not
+  straddle).
+- **Core C — basedirective (342, own batch):** the campaign's hardest
+  typing task next to tooltip, and the AD-5 enabler — the merged emit
+  carries `export default`, so the generated d.ts gains the default-export
+  declaration (additive surface — flag-list row). Follow-up decision point:
+  retire the primevue structural cast (7 `Base<X>.js` + keyfilter) in a
+  cross-package fix-forward, or keep the proven bridge. Default: propose
+  retirement at close-out, user decides.
+- **Core D — config + usestyle:** PrimeVue (357) · UseStyle (113) — the
+  two medium/big singletons; `addCore` hardcoded paths follow.
+- **Core E — base + core styles:** Base.js (new `.ts`, AD-1 new-file rule,
+  no d.ts) · BaseStyle (113) · BaseComponentStyle (5) — the style merges
+  follow the mechanical pattern of the primevue styles phase (phantom
+  enums become real runtime enums — same documented deviation).
+- `index.js` (31-line hand-written re-export barrel): **leave** — same
+  AD-6 logic as the primevue barrels (re-exports only, zero type gain);
+  revisited at close-out.
+
+Core gate loop (extends the primevue one): typecheck ×11 · lint 0E/3687W
+solo · `dts:drift` (4 packages — core included) · ratchet **core ≤ 351** ·
+unit 439P/0F (primevue suite exercises core consumers) · apidoc N/A (core
+is outside apidoc) · `build:packages` at phase end.
