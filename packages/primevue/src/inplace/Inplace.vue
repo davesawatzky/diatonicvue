@@ -36,7 +36,7 @@ watch(() => props.active, (newValue) => {
   d_active.value = newValue
 })
 
-function open(event: any) {
+function open(event: Event) {
   if (props.disabled) {
     return
   }
@@ -47,7 +47,10 @@ function open(event: any) {
   emit('update:active', true)
 }
 
-function close(event: any) {
+// Optional param: the .d.ts slot contract types `closeCallback: () => void`
+// (InplaceSlots.content), so `:closeCallback="close"` needs an optional
+// parameter; runtime callers pass the browser event through verbatim.
+function close(event?: Event) {
   d_active.value = false
 
   emit('close', event)

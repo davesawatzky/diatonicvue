@@ -44,7 +44,7 @@ const getMenuItemProps = computed(() => {
       {
         'class': base.cx('itemLink'),
         'aria-current': isCurrentUrl(),
-        'onClick': ($event: any) => onClick($event),
+        'onClick': ($event: Event) => onClick($event),
       },
       base.ptm('itemLink', ptmOptions.value),
     ),
@@ -66,7 +66,7 @@ const getMenuItemProps = computed(() => {
   }
 })
 
-function onClick(event: any) {
+function onClick(event: Event) {
   if (props.item.command) {
     props.item.command({
       originalEvent: event,

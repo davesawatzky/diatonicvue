@@ -116,14 +116,14 @@ function getPTOptions(key: string) {
   })
 }
 
-function onChange(event: any) {
+function onChange(event: Event) {
   if (!props.disabled && !props.readonly) {
     writeValue(!d_value.value, event)
     emit('change', event)
   }
 }
 
-function onBlur(event: any) {
+function onBlur(event: Event) {
   formField.value.onBlur?.(event)
 }
 

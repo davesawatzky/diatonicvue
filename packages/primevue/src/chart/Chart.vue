@@ -98,7 +98,7 @@ function reinit() {
   initChart()
 }
 
-function onCanvasClick(event: any) {
+function onCanvasClick(event: MouseEvent) {
   if (chart) {
     const element = chart.getElementsAtEventForMode(event, 'nearest', { intersect: true }, false)
     const dataset = chart.getElementsAtEventForMode(event, 'dataset', { intersect: true }, false)

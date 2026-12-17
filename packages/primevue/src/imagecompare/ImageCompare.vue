@@ -27,11 +27,11 @@ const props = defineProps({
   },
 })
 
-function onSlide(event: any) {
-  const value = event.target.value
-  const image = event.target.previousElementSibling
+function onSlide(event: InputEvent) {
+  const value = (event.target as HTMLInputElement).value
+  const image = (event.target as HTMLInputElement).previousElementSibling
 
-  setCSSProperty(image, $dt('imagecompare.scope.x').name, `${value}%`)
+  setCSSProperty(image as HTMLElement, $dt('imagecompare.scope.x').name, `${value}%`)
 }
 
 const base = useBaseComponent(props, {

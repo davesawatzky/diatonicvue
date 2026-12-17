@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { getWindowScrollTop } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -111,19 +112,19 @@ function unbindDocumentScrollListener() {
   }
 }
 
-function onEnter(el: any) {
-  ZIndex.set('overlay', el, base.hostInstance.$primevue.config.zIndex.overlay)
+function onEnter(el: Element) {
+  ZIndex.set('overlay', el as HTMLElement, base.hostInstance.$primevue.config.zIndex.overlay)
 }
 
-function onAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
 }
 
-function containerRef(el: any) {
+function containerRef(el: Element | ComponentPublicInstance | null) {
   // The ref receives the Button's public instance (converted: the facade —
   // its `$el` getter delegates to the component proxy, so `el.$el` is the
   // Button's root DOM exactly as the original's Options-API chain gave).
-  container = el ? el.$el : undefined
+  container = el ? (el as ComponentPublicInstance).$el : undefined
 }
 
 onMounted(() => {

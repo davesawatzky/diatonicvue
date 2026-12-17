@@ -101,8 +101,8 @@ function getNodeOptions(lineTop: boolean, key: string) {
   })
 }
 
-function onNodeClick(event: any) {
-  if (isAttributeEquals(event.target, 'data-pc-section', 'nodetogglebutton') || isAttributeEquals(event.target, 'data-pc-section', 'nodetogglebuttonicon')) {
+function onNodeClick(event: MouseEvent) {
+  if (isAttributeEquals(event.target as Element, 'data-pc-section', 'nodetogglebutton') || isAttributeEquals(event.target as Element, 'data-pc-section', 'nodetogglebuttonicon')) {
     return
   }
 
@@ -123,7 +123,7 @@ function onChildNodeToggle(node: any) {
   emit('node-toggle', node)
 }
 
-function onKeydown(event: any) {
+function onKeydown(event: KeyboardEvent) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
     toggleNode()
     event.preventDefault()

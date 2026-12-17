@@ -54,7 +54,7 @@ const dataP = computed(() => {
 
 // Spec-gated: `wrapper.vm.toggle({})` is a DIRECT vm call — kept as a
 // top-level binding (not in facade `exposed`) per the VTU spy-routing rule.
-function toggle(event: any) {
+function toggle(event: Event) {
   d_collapsed.value = !d_collapsed.value
   emit('update:collapsed', d_collapsed.value)
   emit('toggle', {
@@ -63,7 +63,7 @@ function toggle(event: any) {
   })
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Enter' || event.code === 'NumpadEnter' || event.code === 'Space') {
     toggle(event)
     event.preventDefault()

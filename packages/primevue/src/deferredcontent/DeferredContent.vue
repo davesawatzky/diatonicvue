@@ -58,7 +58,7 @@ function shouldLoad() {
 
 // The `event` param is never passed by either internal caller (kept for
 // verbatim parity — the original emits `$emit('load', undefined)`).
-function load(event?: any) {
+function load(event?: unknown) {
   loaded.value = true
   emit('load', event)
 }

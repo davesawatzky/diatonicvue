@@ -38,7 +38,7 @@ function onClick() {
   input.value!.focus()
 }
 
-function onKeydown(event: any) {
+function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Enter' && commandText.value) {
     commands.value.push({ text: commandText.value })
     TerminalService.emit('command', commandText.value)
