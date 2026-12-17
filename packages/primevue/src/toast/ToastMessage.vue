@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ToastMessageOptions } from './Toast'
 import { cn } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import CheckIcon from '@primevue/icons/check'
@@ -76,9 +77,9 @@ const base = useBaseComponent(props, { hostName: 'Toast' })
 // lifeRemaining before startTimeout; handleMouseEnter after startTimeout),
 // so the null init is indistinguishable from the original's first-read
 // undefined.
-let closeTimeout: any = null
-let createdAt: any = null
-let lifeRemaining: any = null
+let closeTimeout: ReturnType<typeof setTimeout> | null = null
+let createdAt: number | null = null
+let lifeRemaining: number | null = null
 
 const iconComponent = computed(() => {
   return {
@@ -114,10 +115,10 @@ function startTimeout() {
   createdAt = new Date().valueOf()
   closeTimeout = setTimeout(() => {
     close({ message: props.message, type: 'life-end' })
-  }, lifeRemaining)
+  }, lifeRemaining!)
 }
 
-function close(params: any) {
+function close(params: { message: ToastMessageOptions, type: 'close' | 'life-end' }) {
   emit('close', params)
 }
 
@@ -133,11 +134,11 @@ function clearCloseTimeout() {
   }
 }
 
-function onMessageClick(event: any) {
+function onMessageClick(event: MouseEvent) {
   props.onClick?.({ originalEvent: event, message: props.message })
 }
 
-function handleMouseEnter(event: any) {
+function handleMouseEnter(event: MouseEvent) {
   if (props.onMouseEnter) {
     props.onMouseEnter({ originalEvent: event, message: props.message })
 
@@ -146,14 +147,14 @@ function handleMouseEnter(event: any) {
     }
 
     if (props.message.life) {
-      lifeRemaining = createdAt + lifeRemaining - new Date().valueOf()
+      lifeRemaining = createdAt! + lifeRemaining! - new Date().valueOf()
       createdAt = null
       clearCloseTimeout()
     }
   }
 }
 
-function handleMouseLeave(event: any) {
+function handleMouseLeave(event: MouseEvent) {
   if (props.onMouseLeave) {
     props.onMouseLeave({ originalEvent: event, message: props.message })
 

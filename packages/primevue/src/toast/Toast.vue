@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
+import type { ToastMessageOptions } from './Toast'
 import { cn } from '@primeuix/utils'
 import { setAttribute } from '@primeuix/utils/dom'
 import { isEmpty } from '@primeuix/utils/object'
@@ -78,19 +80,23 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'life-end'])
 
+// The original's `add` assigns `message.id ??= messageIdx++` at runtime —
+// the public ToastMessageOptions declares no id → local intersection.
+type ToastMessageEntry = ToastMessageOptions & { id?: number }
+
 // Mirrors the original's `data()` state. The reactive mirror backs the
 // facade's `$data` / PT `state` context (Toast.d.ts declares ToastState
 // { messages }); top-level ref so VTU's mount `data()` option and `setData`
 // (which merge into setupState) land on it.
-const messages = ref<any[]>([])
+const messages = ref<ToastMessageEntry[]>([])
 const state = reactive({
   messages,
 })
 
 // The original's mutable instance field (root-level custom option) →
 // closure let. `container` is set through the containerRef template ref.
-let styleElement: any = null
-let container: any = null
+let styleElement: HTMLStyleElement | null = null
+let container: HTMLElement | null = null
 
 // ToastStyle reads props only (zero instance reads) → no styleExposed. The
 // public methods (add/remove/onRemoveAllGroups/... — Toast.spec calls them
@@ -112,17 +118,18 @@ const dataP = computed(() => {
   })
 })
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 
-function add(message: any) {
+function add(message: ToastMessageEntry) {
   message.id ??= messageIdx++
 
   messages.value = [...messages.value, message]
 }
 
-function remove(params: any) {
+function remove(params: { message: ToastMessageEntry, type: 'close' | 'life-end' }) {
   const index = messages.value.findIndex(m => m.id === params.message.id)
 
   if (index !== -1) {
@@ -131,17 +138,17 @@ function remove(params: any) {
   }
 }
 
-function onAdd(message: any) {
-  if (props.group == message.group) {
-    add(message)
+function onAdd(message: unknown) {
+  if (props.group == (message as ToastMessageEntry).group) {
+    add(message as ToastMessageEntry)
   }
 }
 
-function onRemove(message: any) {
-  remove({ message, type: 'close' })
+function onRemove(message: unknown) {
+  remove({ message: message as ToastMessageEntry, type: 'close' })
 }
 
-function onRemoveGroup(group: any) {
+function onRemoveGroup(group: unknown) {
   if (props.group === group) {
     messages.value = []
   }
@@ -154,14 +161,14 @@ function onRemoveAllGroups() {
 
 function onEnter() {
   if (props.autoZIndex) {
-    ZIndex.set('modal', container, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+    ZIndex.set('modal', container!, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
   }
 }
 
 function onLeave() {
   if (container && props.autoZIndex && isEmpty(messages.value)) {
     setTimeout(() => {
-      ZIndex.clear(container)
+      ZIndex.clear(container!)
     }, 200)
   }
 }
