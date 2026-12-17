@@ -31,7 +31,7 @@ from memory.
 | Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
-| VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
+| VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
 | PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus`) and showcase typecheck resolves`primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
@@ -693,6 +693,15 @@ structure proof in comment) · `expandPath(path: string[])`.
         v-model:value target is ref(1) (number), neither the concrete union
         nor unknown assignable (new flag row); apidoc parity CHANGED 2 ·
         LOST 0 · ADDED 0)
+  - [x] 1.7c a11yAttrs slot bags — Tab/Step/StepPanel/TabPanel .ts (2026-12-16;
+        ratchet −8; flat bags → Record<string, unknown>, Step nested section
+        map → Record<string, Record<string, unknown>>; runtime producers are
+        heterogeneous attribute bags (Step's header bag carries onClick), all
+        showcase consumers whole-bag v-bind spread; zero ripple — Slots
+        interfaces have zero importers, no typed defineSlots in the SFCs
+        (showcase slot types from template inference); apidoc parity CHANGED
+        4 · LOST 0 · ADDED 0 — builder renders Record as bare name (type.name
+        defect class, row 34 reason extended))
 
 ## Phase 2: forms + icons
 
@@ -4928,3 +4937,42 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   200, clean `lsof -ti:3000` teardown.
 - Commit: `20b61c03b` `types(any-eradication): batch 1.7b — Tag value →
   unknown, Stepper d_value → concrete` (5 files, +5/−5).
+
+### Batch 1.7c — a11yAttrs slot bags (Tab/Step/StepPanel/TabPanel .ts)
+
+- Scope: 4 published `.ts` + 4 `.d.ts` mirrors, 4 tokens → 0 (ratchet 1849 →
+  **1841, −8**: `.ts` −4 + `.d.ts` −4; public `.ts` change → apidoc parity).
+  Third Track-2 long-tail batch — the tab/stepper slot-scope family.
+- Evidence: runtime producers are plain attribute bags — Tab.vue:84-99 flat
+  (id/tabindex/role/aria-selected/aria-controls/data-p-*), StepPanel.vue:
+  109-117 + TabPanel.vue:72-81 flat, Step.vue:108-131 nested sections
+  root/header with heterogeneous values (string/number/boolean/undefined +
+  an `onClick` function in the header bag); the `taindex` typo in Step's
+  header bag and the "A11t attributes" JSDoc are source quirks kept
+  verbatim. All showcase consumers spread the whole bag:
+  tabs/TemplateDoc.vue:17-121 `v-bind="slotProps.a11yAttrs"`,
+  stepper/TemplateDoc.vue:23-24 `v-bind="a11yAttrs.root"`/`.header`,
+  button/HeadlessDoc.vue:8-59 — 1.6a bag precedent → `Record<string,
+  unknown>`; Step keeps its section structure as `Record<string,
+  Record<string, unknown>>`.
+- Zero ripple: the four Slots interfaces have zero importers (verified —
+  only their own definitions); none of the four SFCs uses typed
+  defineSlots, so showcase slot types come from template inference via the
+  exports map (the 1.7a emit lesson does not apply — slot scopes are not
+  the emit channel).
+- Conversions: Tab.ts L141 + StepPanel.ts L128 + TabPanel.ts L216
+  `a11yAttrs: any` → `Record<string, unknown>`; Step.ts L155 →
+  `Record<string, Record<string, unknown>>`.
+- apidoc: 4 intended `.type` changes (the slot-scope embedded-source
+  renderings), 0 REMOVED/ADDED/LOST (parity-17c.txt; snapshot
+  apidoc-17c-before.json). Builder renders `Record<string, unknown>` as
+  bare `Record` (type.name defect class — flag row 34 reason extended);
+  rendering loss recorded, source of truth correct.
+- Gates: primevue + showcase typecheck 0E · unit 439P/0F of 439 · lint
+  0E/866W (first run failed transiently under the vitest-parallel load —
+  clean solo re-run, no file changes between runs) · generate:dts 256
+  files, 4 mirrors verified · ratchet recount green at 1841, baseline
+  lowered in the same commit · post-commit dts:drift green (4 packages,
+  zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000` teardown.
+- Commit: `ed627466a` `types(any-eradication): batch 1.7c — a11yAttrs slot
+  bags → Record` (9 files, +9/−9).
