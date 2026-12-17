@@ -567,6 +567,40 @@ structure proof in comment) · `expandPath(path: string[])`.
         the two .style.flexBasis writes keep the crash-on-null with `!`
         (probe: 6 errors first run — the 4 getOuterHeight + 2 .style sites,
         0 on run 2); file fully any-free)
+  - [x] 1.6t popover refs, listeners, handler contracts (25 → 0 across
+        1 file) (2026-12-16; ratchet −25; the ten closure lets → targetEl/
+        eventTarget `HTMLElement | null` (TieredMenu:90 form + the
+        currentTarget seam casts — TieredMenu:247), outsideClickListener
+        `((event: Event) => void) | null` (TieredMenu:86), scrollHandler
+        `ConnectedOverlayScrollHandler | null` (TieredMenu:88),
+        resizeListener `(() => void) | null` (CascadeSelect:200 — mirrors
+        the zero-arg arrow), container `HTMLElement | null` (TieredMenu:91/
+        Toast:99), styleElement `HTMLStyleElement | null` (Dialog:201),
+        overlayEventListener `((e: unknown) => void) | null` (BodyCell:125),
+        documentKeydownListener `((event: KeyboardEvent) => void) | null`,
+        contentResizeObserver `ResizeObserver | null`; toggle/show →
+        `(event: Event, target?: HTMLElement | null)` (Popover.d.ts:209/217
+        pins event: Event — the target domain is the anchor element);
+        onEnter/onAfterLeave → `el: Element` + `as HTMLElement` casts
+        (TieredMenu:569/598 form); onContentKeydown/onButtonKeydown/
+        onKeyDown → KeyboardEvent (onButtonKeydown follows Chip.vue:55/77 —
+        the fully typed component with the same keydownCallback slot prop
+        passes its KeyboardEvent handler straight through despite the d.ts's
+        loose Event); onOverlayClick → MouseEvent; containerRef →
+        `el: Element | ComponentPublicInstance | null` + the house comment +
+        `as HTMLElement | null` (TieredMenu:851/Toast:121 form); the
+        overlay-click listener body → `container!.contains((e as { target?:
+        Node | null }).target!)` (BodyCell:334 form — every emitter sends
+        { originalEvent, target }, so the `!` is type-only); the unguarded
+        onLeave off → `overlayEventListener!` (BodyCell:318);
+        absolutePosition `(container!, targetEl!, false)` + the container!
+        seams (style/setAttribute/addClass/querySelector/observe) +
+        focusElement `(targetEl!)` + `;(focusTarget as HTMLElement).focus()`
+        (Element lacks focus in lib.dom — the Dialog:285/334 seam form);
+        isTargetClicked → `event: Event` + the `event.target as Node | null`
+        cast (TieredMenu:618 form); the template keydownCallback arrow →
+        KeyboardEvent (probe: 1 error first run — the missed
+        observe(container!) seam, 0 on run 2); file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4481,3 +4515,83 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `lsof -ti:3000` teardown.
 - Commit: `586baac61` `types(any-eradication): batch 1.6s — splitter
   panel-node + resize handler contracts (29 tokens)` (+2 files, +60/−49).
+
+### Batch 1.6t — popover refs, listeners, handler contracts (25 tokens → 0)
+- Scope: 1 SFC (Popover), 25 `any` tokens (ratchet 1947 → **1922, −25**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (popover/Popover.d.ts untouched — it still pins `toggle/show: (event:
+  Event, target?: any)` and the container slot's `keydownCallback: (event:
+  Event) => void`) → generate:dts + apidoc parity skipped; post-commit
+  dts:drift green.
+- Evidence: Popover.d.ts:209/217 pins the public `toggle/show` event
+  contract (`event: Event`); :180 pins the container slot's keydownCallback.
+  Chip.vue — fully typed, 0 tokens — passes `onKeydown(event: KeyboardEvent)`
+  (Chip.vue:55/77) straight through as the same `keydownCallback` slot prop
+  despite Chip.d.ts:163's loose `Event`: the internal convention is
+  KeyboardEvent. TieredMenu:86-91 (the outsideClickListener/scrollHandler/
+  container lets), :247 (the currentTarget seam cast), :569-573/:598-600
+  (the transition-hook Element + `as HTMLElement` forms), :617-622 (the
+  outside-click Event + `as Node | null` form), :851-854 (containerRef);
+  Toast:99/121-124 (the same containerRef form); CascadeSelect:200
+  (`(() => void) | null` resizeListener); BodyCell:125/318/334-338
+  (overlayEventListener `((e: unknown) => void) | null` + the unguarded
+  off `!` + the structural `{ target? }` cast); Dialog:201 (styleElement) +
+  :285/:334 (the `as HTMLElement` focus seams). ConnectedOverlayScrollHandler's
+  constructor `(element: any, listener?)` (core Utils.d.ts:3). Every
+  `overlay-click` emitter sends `{ originalEvent, target }` (Popover:364,
+  ColumnFilter:522, TieredMenu:390, CascadeSelect:655, ColorPicker:773,
+  Select:805) — the listener's `.target!` is type-only. lib.dom: Element has
+  no focus() (only HTMLOrSVGElement/HTMLElement declare it) — the
+  querySelector seam cast. absolutePosition/addStyle/ZIndex.set/clear/
+  addClass/setAttribute all demand non-nullable HTMLElement
+  (@primeuix/utils dom:20/24 + zindex). The showcase docs call only
+  `toggle(event)` (no target) — the narrowed SFC param breaks no caller.
+- Contracts: the ten closure lets — targetEl/eventTarget `HTMLElement |
+  null` (the trigger element feeds absolutePosition/focusElement/contains;
+  the show() assignment keeps the TieredMenu:247 `currentTarget as
+  HTMLElement | null` seam casts); outsideClickListener `((event: Event) =>
+  void) | null` (TieredMenu:86 — addEventListener accepts it
+  contravariantly); scrollHandler `ConnectedOverlayScrollHandler | null`
+  (TieredMenu:88 — the constructor takes any element + an optional
+  listener); resizeListener `(() => void) | null` (CascadeSelect:200 —
+  mirrors the zero-arg arrow); container `HTMLElement | null` (TieredMenu:
+  91/Toast:99); styleElement `HTMLStyleElement | null` (Dialog:201 —
+  createStyle/destroyStyle are byte-shape twins of Dialog's);
+  overlayEventListener `((e: unknown) => void) | null` (BodyCell:125);
+  documentKeydownListener `((event: KeyboardEvent) => void) | null` (the
+  onKeyDown mirror — 1.6n family); contentResizeObserver `ResizeObserver |
+  null`. toggle/show → `(event: Event, target?: HTMLElement | null)` — the
+  d.ts pins event: Event; the target's domain is the anchor element (the
+  d.ts's `any` stays — public surface untouched). onEnter/onAfterLeave →
+  `el: Element` (the transition-hook contract) + the `as HTMLElement` casts
+  at addStyle/ZIndex.set/ZIndex.clear (TieredMenu:571/573/600 form).
+  onContentKeydown/onKeyDown → KeyboardEvent (@keydown/document keydown —
+  1.6n family); onButtonKeydown → KeyboardEvent (the Chip:55/77 precedent);
+  onOverlayClick → MouseEvent (@click — 1.6n family). containerRef →
+  `el: Element | ComponentPublicInstance | null` + the house comment +
+  `container = el as HTMLElement | null` (TieredMenu:851/Toast:121 form;
+  ComponentPublicInstance joins the vue type-import group — TieredMenu:4).
+  isTargetClicked → `event: Event` + the `event.target as Node | null` cast
+  (the TieredMenu:618 "click targets are always nodes at runtime" form).
+  The template keydownCallback arrow → `(event: KeyboardEvent) =>` (mirrors
+  onButtonKeydown — Chip's d.ts pins the same loose Event shape; the
+  runtime delivers KeyboardEvent). Seams: the overlay listener body →
+  `container!.contains((e as { target?: Node | null }).target!)` (the
+  BodyCell:334 structural-cast form — `{ target? }` because every emitter
+  always includes target; the `!` is type-only); the unguarded onLeave
+  `OverlayEventBus.off` → `overlayEventListener!` (BodyCell:318);
+  `absolutePosition(container!, targetEl!, false)`; the container! seams
+  (.style.setProperty/setAttribute/addClass/querySelector/observe);
+  `focusElement(targetEl!)`; `;(focusTarget as HTMLElement).focus()` (the
+  house leading-`;` form — Element lacks focus() in lib.dom).
+- Kept: none — all 25 converted (10 closure lets + 4 toggle/show params +
+  10 handler/arrow params + the 1 template arrow param).
+- Runtime behavior unchanged: type-only edits (+48/−42 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1947 →
+  **1922 (−25)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `bc4b33126` `types(any-eradication): batch 1.6t — popover refs,
+  listeners, handler contracts (25 tokens)` (+2 files, +48/−42).
