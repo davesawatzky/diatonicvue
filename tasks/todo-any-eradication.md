@@ -20,8 +20,8 @@ from memory.
 
 | component | site | reason | decision |
 | --- | --- | --- | --- |
-| ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) + per-component `attrs: Record<string, any>` variant ×17 (1.7k recount: Slider/TieredMenu/InputOtp/InputMask/Password/TreeSelect/DatePicker/Menu/Menubar/TreeTable/ColorPicker/Editor/PanelMenu/FileUpload/TabMenu/MegaMenu/ContextMenu) + `state`/`context` facade bags — CheckboxState/RadioButtonState/AccordionPanelContext/TabListContext/TabPanelsContext pure `[key: string]: any` (same PT method-options interface family; 1.7k) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape; + Select.ts:42 `parent: T \| any` — the lone generic-form variant, 1.7i) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) + per-component `attrs: Record<string, any>` variant ×17 (1.7k recount: Slider/TieredMenu/InputOtp/InputMask/Password/TreeSelect/DatePicker/Menu/Menubar/TreeTable/ColorPicker/Editor/PanelMenu/FileUpload/TabMenu/MegaMenu/ContextMenu) + `state`/`context` facade bags — CheckboxState/RadioButtonState/AccordionPanelContext/TabListContext/TabPanelsContext pure `[key: string]: any` (same PT method-options interface family; 1.7k) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | 3.1 FINAL (2026-12-17): attrs ×89 → `Record<string, any>` (shape-true — `$params.attrs` = `$trackedAttrs()`; class complete 104/104); instance/state/context keep+flag — probe: facade Proxy get trap answers arbitrary keys (props → exposed → globalProperties → instance.proxy); no shape-true finite type; index signature = laundering (decision 2); zero in-repo member reads |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape; + Select.ts:42 `parent: T \| any` — the lone generic-form variant, 1.7i) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | 3.1 FINAL (2026-12-17): keep+flag — probe: parent.instance is a union of two runtime shapes (Options API public instance or composable host facade — `$getHostInstance` walks `$parentInstance`); no single shape-true type |
 | TreeSelect (then Checkbox family — 1.7a normalized CheckboxGroup/RadioButtonGroup bare `any` to this Record shape; Checkbox/RadioButton/ToggleSwitch/Knob already carried it) | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide; + forms Form.ts:201/FormField.ts:125 — 2.1) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
@@ -858,7 +858,14 @@ structure proof in comment) · `expandPath(path: string[])`.
 
 ## Phase 3: core (dedicated late phase)
 
-- [ ] 3.1 PT `instance` riskiest-case probe
+- [x] 3.1 PT `instance` riskiest-case probe — 2026-12-17: verdict
+      FINAL keep+flag for instance/parent/state-context (dynamic facade
+      Proxy — get trap answers arbitrary keys; parent = Options-API-or-
+      facade union; no shape-true finite type; zero in-repo member
+      reads); attrs portion landed: `attrs: any` → `Record<string,
+      any>` ×89 (87 primevue + 2 forms; class complete 104/104; spike
+      precedent). Ratchet-neutral (Record keeps the any token — all
+      four baselines unchanged); apidoc 87 CHANGED / LOST 0 / ADDED 0
 - [ ] 3.2 `UseBaseComponent.ts` (78) + `UseBaseEditableHolder.ts` (25)
 - [ ] 3.3 `Api.ts` (19) + `BaseStyle.ts` (14) + remainder (439 total)
 
@@ -5706,3 +5713,58 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `41eb8957e` `types(any-eradication): batch 2.1 — forms
   register slot/scope typing + FormField slot props (phase 2 opener)`
   (6 files, +13/−11 incl. ratchet baseline).
+
+### Batch 3.1 — phase 3 opener: PT attrs shape-true pass + instance/parent probe verdict (ratchet-neutral, 89 conversions)
+
+- Scope: PT method-options family across primevue (87) + forms (2):
+  `attrs: any` → `attrs: Record<string, any>`; decision-5 probe on
+  `instance`/`parent`/`state`-`context` → FINAL keep+flag verdict.
+  Ratchet-neutral by design (Record retains the single any token per
+  site): primevue 1720 / core 439 / icons 5 / forms 131 — all at
+  baseline, no baseline change.
+- Evidence (probe):
+  - Facade: PT options carry the core host-facade Proxy
+    (UseBaseComponent.ts:284-351) — ~25 declared members + get trap
+    falling through to arbitrary keys (props → options.exposed →
+    globalProperties → instance.proxy); `instance.exposed = hostInstance`
+    (:362) so template refs see the same surface. Dynamic by design
+    (mimics Options API `this`).
+  - `parent.instance` = union of two runtime shapes: Options API public
+    instance (legacy BaseX wrappers) or composable host facade
+    ($getHostInstance walks `$parentInstance` :236-244).
+  - `state`/`context` bags: per-component arbitrary (`options.state ??
+    {}`).
+  - Consumers: zero member reads of PT options instance in-repo —
+    showcase demos prose-only; primevue internals construct/pass-through
+    only (HeaderCheckbox/RowCheckbox/RowRadioButton assign
+    `parent.instance = base.hostInstance`); `resolve(value, {instance})`
+    opaque pass-through (@primeuix/utils).
+  - Ruled out: ComponentInternalInstance (wrong shape — facade exposes
+    `$props`/`$attrs`, `$: instance` nested); ComponentPublicInstance
+    (facade is not a Vue public instance); finite BaseInstance subset
+    (lie-by-omission vs the dynamic trap); `[key: string]: any` index
+    signature (laundering — decision 2); `: unknown` (breaks every
+    member read).
+  - `BaseComponentPassThroughMethodOptions<I = any, P = any, S = any>`
+    (core basecomponent, `@todo Update all d.ts`): zero consumers;
+    converting defaults = token-cosmetic (1.7i precedent) — untouched.
+- Conversion (shape-true, class-completing): `attrs: any` →
+  `Record<string, any>` ×89 (87 primevue + Form/FormField PT) — all
+  full-line fields inside `*PassThroughMethodOptions` (verified: zero
+  other `attrs:<any>` variants, zero .vue sites, core clean); basis
+  `$params.attrs = $trackedAttrs()` = exactly `Record<string, any>`
+  (UseBaseComponent.ts:175); spike precedent (T0.3 attrs row) + the 17
+  components already carrying the Record variant (row 23) → 104/104
+  consistent. Mirrors regenerated (primevue 256 + forms 11 files).
+- Keeps: rows 23/24 finalized — instance/parent/state/context keep+flag
+  with the definitive 3.1 probe verdict (decision cells updated).
+- Gates: primevue typecheck 0E · forms typecheck 0E · showcase typecheck
+  0E · unit 439P/0F of 439 · lint 0E/866W held solo · generate:dts
+  drift surface exactly 89 source + 89 mirror files · apidoc parity 87
+  differing — all exactly `PassThroughMethodOptions.props[N].type "any"
+  -> "Record<string, any>"`, LOST 0 ADDED 0 (forms: no apidoc surface,
+  2.1 discovery) · dts:drift green post-commit · ratchet recounted: all
+  four at baseline (neutral batch).
+- Commit: `6b164ff8c` `types(any-eradication): batch 3.1 — PT
+  method-options attrs shape-true pass + instance/parent probe verdict
+  (phase 3 opener)` (178 files, +178/−178).
