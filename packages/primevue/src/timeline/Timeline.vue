@@ -33,7 +33,7 @@ const dataP = computed(() => cn({
   [props.align]: props.align,
 }))
 
-function getKey(item: any, index: number | string) {
+function getKey(item: unknown, index: number | string) {
   return props.dataKey
     ? resolveFieldData(item, props.dataKey)
     : index

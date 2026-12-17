@@ -112,7 +112,7 @@ export interface TimelineProps {
   /**
    * An array of events to display.
    */
-  value?: any[] | undefined
+  value?: unknown[] | null
   /**
    * Position of the timeline bar relative to the content.
    * @defaultValue left
