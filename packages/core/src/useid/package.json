@@ -1,5 +1,5 @@
 {
-  "main": "./UseId.js",
-  "module": "./UseId.js",
+  "main": "./UseId.ts",
+  "module": "./UseId.ts",
   "types": "./UseId.d.ts"
 }

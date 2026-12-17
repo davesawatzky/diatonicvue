@@ -101,11 +101,11 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/core/service',
-    replacement: path.resolve(__dirname, '../core/src/service/PrimeVueService.js'),
+    replacement: path.resolve(__dirname, '../core/src/service/PrimeVueService.ts'),
   },
   {
     find: '@primevue/core/useattrselector',
-    replacement: path.resolve(__dirname, '../core/src/useattrselector/UseAttrSelector.js'),
+    replacement: path.resolve(__dirname, '../core/src/useattrselector/UseAttrSelector.ts'),
   },
   {
     find: '@primevue/core/usebase',
@@ -121,7 +121,7 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/core/useid',
-    replacement: path.resolve(__dirname, '../core/src/useid/UseId.js'),
+    replacement: path.resolve(__dirname, '../core/src/useid/UseId.ts'),
   },
   {
     find: '@primevue/core/usestyle',

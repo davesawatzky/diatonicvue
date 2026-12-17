@@ -197,7 +197,7 @@ const ENTRY = {
 function addCore() {
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}index.js`, output: `${process.env.OUTPUT_DIR}index` })
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}config/PrimeVue.js`, output: `${process.env.OUTPUT_DIR}config/index` })
-  ENTRY.format.es({ input: `${process.env.INPUT_DIR}service/PrimeVueService.js`, output: `${process.env.OUTPUT_DIR}service/index` })
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}service/PrimeVueService.ts`, output: `${process.env.OUTPUT_DIR}service/index` })
   // @todo - Remove once every component folder is addFile-discoverable; `usebase/UseBaseComponent.ts` basename does not match its folder name
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}usebase/UseBaseComponent.ts`, output: `${process.env.OUTPUT_DIR}usebase/index` })
 }
