@@ -50,7 +50,7 @@ retirement = decision point at core C close-out).
 
 ## Phase 4.5: core (scope amendment 2026-12-17)
 
-- [ ] Core A — PrimeVueService · UseAttrSelector · UseId (pilot + full
+- [x] Core A — PrimeVueService · UseAttrSelector · UseId (pilot + full
       core chain: folder pkg → exports map → primevue alias → core rollup
       → generate:dts → drift).
 - [ ] Core B — api (6 files) + utils (4 files), folder-level merges.
@@ -79,6 +79,7 @@ retirement = decision point at core C close-out).
 | Module | Surface | Evidence | Decision |
 |---|---|---|---|
 | `primevue/passthrough` | `usePassThrough` d.ts: `pt1: object, pt2: object` → `pt1?: object, pt2?: object`; third param `options?` → `ptOptions?`; JSDoc added | batch-5 `git diff src/passthrough/index.d.ts` — one hunk, the batch's only non-whitespace declaration diff | **Verbatim wins:** `= {}` defaults kept in the runtime body (dropping them is an observable runtime change; the emitted optionality mirrors them), `ptOptions` identifier kept (the AD-7 normalized check strips param types but preserves identifiers). TS calls are positional — the rename breaks nothing. Zero `usePassThrough` callers in src. |
+| `@primevue/core/service` | d.ts gains `declare const PrimeVueServiceInstance: EventBusOptions` + `export default PrimeVueServiceInstance` (the interface stays verbatim) | core A `git diff src/service/PrimeVueService.d.ts` — +2 lines, additive-only | Merge artifact: the runtime's default export must be declared; the ambient stub never declared it. Additive — existing named-type consumers unaffected (`export *` doesn't carry defaults); the default-import consumers are untyped `.js`. Const named `…Instance`, not `PrimeVueService`: ts/no-redeclare rejects the interface+const same-name pair (probe-verified). |
 
 ## Batch logs
 
@@ -633,3 +634,94 @@ Findings:
   packages/mcp/data/components.json.
 
 Commits: `848c20295` (code + generated, 34 files) + ledger backfill (this file).
+
+### Core A — PrimeVueService · UseAttrSelector · UseId (implemented, gates green, post-commit drift clean)
+
+First core batch (scope amendment 2026-12-17) — opens the core chain:
+folder pkg -> exports map -> primevue alias -> core rollup ->
+generate:dts -> drift. Core's pre-existing pattern differs from
+primevue's: each module had a `.js` runtime + an ambient
+`export declare …` stub `.ts` + a line-identical `.d.ts` mirror. AD-1
+merge replaces the stub with the runtime; the two composable mirrors
+regenerate **byte-identical** (inference matches the stub signatures
+exactly — UseAttrSelector needs zero annotations, UseId the single
+`initialValue?: string`).
+
+Batch-specific decisions:
+
+- PrimeVueService merge: ambient interface stub + bus runtime
+  (`export default EventBus()` — the batch-6 bus shape) into one module.
+  Named const (`const PrimeVueServiceInstance: EventBusOptions =
+  EventBus()`) per the bus precedent; the const is **not** named
+  `PrimeVueService` because ts/no-redeclare rejects the interface+const
+  same-name pair — tsc allows the merge (probe-verified: emit is clean)
+  but the antfu rule flags it, and the generator's eslint --fix step
+  hard-fails on errors (first generate:dts run crashed exactly here).
+  The interface stays verbatim as the published type contract; the
+  generated d.ts gains the default declaration — additive, AD-3 flag
+  row above.
+- Core rollup entry discovery: `service` is NOT addFile-discoverable
+  (stem `PrimeVueService` != folder `service`) — addCore hardcodes it,
+  and that line flips to `.ts`. useattrselector/useid ARE
+  addFile-discoverable (case-insensitive stem match) and pass the
+  `.ts`-runtime gate (folder pkg main/module ends `.ts` — the usebase*
+  shape) via the folder pkg flip. addCore's `config/PrimeVue.js` stays
+  `.js` (core D).
+- primevue aliases: the three `@primevue/core/{service,useattrselector,
+  useid}` replacements flip to `.ts`, matching the existing usebase*
+  `.ts` aliases — primevue's tsPlugin already transforms core `.ts`
+  (Badge.vue et al. import `@primevue/core/usebase`; green builds prove
+  the mechanism). `config`/`usestyle`/`utils` aliases stay `.js`
+  (cores B/D).
+- Core exports map is hand-carried (core prebuild only syncs metadata —
+  no exports regeneration like primevue's): three entries flipped by
+  hand.
+- generate:dts guard untouched: core still requires explicit dirs
+  (`RUNTIME_TS_PACKAGES`); the package script's dir list already
+  carried `service useattrselector useid`.
+
+Declaration surface: UseAttrSelector.d.ts + UseId.d.ts regenerate
+byte-identical (better than batch 6 — the one-line stubs have no import
+blocks to drift); PrimeVueService.d.ts +2 additive lines (flag row).
+index.d.ts regenerates zero-churn (the star re-export carries named
+exports only — the new default doesn't ripple).
+
+Gates (re-measured 2026-12-17, post-code-commit): core tsc 0E ·
+primevue vue-tsc 0E · typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80
+files) · lint 0E/3687W (zero new; the no-redeclare error fixed
+pre-commit by the const rename) · ratchet primevue 1720 / core 351 /
+icons 5 / forms 131 (all at baseline — zero new `any` tokens) · apidoc
+index.json byte-identical to pristine baseline (2616968 bytes) · core
+build green — dist/service, dist/useattrselector, dist/useid ship
+index.mjs + index.d.ts + folder pkg; annotations stripped in dist
+(`function useId(initialValue)`) · primevue build green — UMD bundles
+the merged core runtimes (`pv_id` marker, `replaceAll(/v-|-/g` intact),
+no `.ts` leakage, batch-6 entries intact · dts:drift zero-diff
+post-commit (4 packages).
+
+AD-7 evidence (machine check, all 3 pairs): both sides transpiled with
+`tsc --removeComments` (target es2022, module esnext, `--ignoreConfig`
++ `--allowJs`) and diffed — 2/3 **byte-identical** (UseAttrSelector:
+pure rename; UseId: the single param annotation erases) + 1/3 differing
+**only** in the documented non-observable binding conversion
+(`export default EventBus();` -> `const PrimeVueServiceInstance =
+EventBus(); export default PrimeVueServiceInstance;` — the batch 5/6
+category). Nothing else differs.
+
+Findings:
+
+- ts/no-redeclare vs tsc declaration merging: interface+const same-name
+  is legal TS (probe) but flagged by the lint rule — the generator's
+  eslint step turns it into a hard failure. Rule of thumb for later core
+  batches: never name a runtime const after a sibling interface in the
+  same module.
+- Core's d.ts story differs from primevue's: mirrors were hand-written
+  line-identical copies of the ambient stubs; after the merge the
+  generator owns them (drift-checked). The remaining core runtime-`.ts`
+  folders (usebase*) keep their hand-maintained mirrors — the
+  `RUNTIME_TS_PACKAGES` no-args guard stays until those convert.
+- Stale-reference sweep: zero `.js` references to the three converted
+  modules; the remaining core `.js` refs are config/usestyle/utils
+  (cores B/D) + the core index barrels.
+
+Commits: `94c57a8ab` (code + generated, 13 files) + ledger backfill (this file).
