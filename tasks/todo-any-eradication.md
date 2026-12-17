@@ -57,6 +57,10 @@ from memory.
 | forms (2.1) | `[key: string]: any` ×5 — Form.ts:64 PT attrs · Form.ts:251 slot catch-all (JSDoc rationale: "field names are runtime strings") · FormField.ts:62 PT attrs · useform index.ts:22/31 options/props extension — + `props?: Record<string, any> \| ((state) => Record<string, any>)` ×2 (index.ts:14) | same class as rows 27/52 (attribute/extension bags; the slot catch-all is the dynamic field-name tree) | keep |
 | forms (2.1) | `handleSubmit`/`handleReset` `(event: any) => any` + `validate` `=> any` (useform index.ts:49/50/51) + Form.vue internal `(e: any)` ×2 (:87/:91) + FormField.vue `inject<any>('$pcForm')` (:55) | handleSubmit payload spreads the resolver result (`...results` — open record; index.js:182-188/250) — precise typing needs an open-record intersection (speculative); validate return same class; injected `$pcForm` is the core host facade Proxy (rows 23/24 class) | keep (payload/inject — phase 3 core coordination) |
 | icons UseBaseIcon (2.1) | `pti: () => Record<string, any>` (:29) + `useBaseIcon(props: Record<string, any>, ...)` (:46) + 3 mirror sites (UseBaseIcon.d.ts) | pti returns a PT-attrs bag (class/role/aria-label/aria-hidden — row 27 class); props bag feeds core `useBaseComponent` (host facade — phase 3); every icon spreads `baseIconProps` into defineProps — single-component narrowing inconsistent | keep (props bag — phase 3 coordination) |
+| core UseBaseComponent (3.2a) | `uid: any` + `$id: Ref<any>` (interface :77/:81; impl :201/:223 — `attrs.id \|\| $attrSelector.replace('pc','pv_id_')` / `attrs.id \|\| uid`) | fallthrough id — value domain open: vue `Attrs = Data & AllowedAttrs` types the fallthrough `id` as `unknown` (a `:id="number"` binding is possible); the generated fallback is a string but the attrs branch wins; `string` would lie against the unknown domain (spike criterion); zero in-repo `uid` reads; `$id` consumers are string-context (DockSub:102, TieredMenu:818/894/899/909 — template ids) but do not prove the domain | keep |
+| core UseBaseComponent (3.2a) | style/config surface: `style?: any` (options :42) · `$theme`/`$style`/`$primevueConfig` Refs (:83/:84/:86) · `sx` return `[any, any]` (:98) · `state?: any` (:56) · internals `scopedStyleEl`/`_themeScopedListener` lets (:207/:208) + dt watcher callback (:645) | producer types still carry the any — BaseStyleModule `load: (...) => any` (BaseStyle.ts:29) + PrimeVueConfiguration `theme?: any` (PrimeVue.ts:13); `scopedStyleEl` = the `load(...)` result's `.el` (any producer); `_themeScopedListener` = the ThemeService listener handle (service typing is remainder); `state` = row-23-class producer side (per-component arbitrary bag → `$params.state`); dt watcher: `props.dt` is any (row 26/27 class) — inference yields any anyway (annotation removal = token-cosmetic, 1.7i precedent) | keep (phase 3 — 3.3 coordination; rows 23/26) |
+| core UseBaseComponent (3.2a) | PT plumbing + facade return surface: `$params`/`globalPT`/`defaultPT` (:88-90) · `ptm`/`ptmo` returns (:94/:96) · `_mergeProps` (:108) · `_getHostInstance`/`_getPropValue`/`_getOptionValue`/`_getPTValue`/`_getPTSelf`/`_getPTClassValue`/`_getPT`/`_usePT`/`_useGlobalPT`/`_useDefaultPT` (:118-128) · `hostInstance` (:135 + let :212) · impl chains (:237/:365-525/:706-723) · `datasets` local annotation (:476) | rows 23/24 class — open PT plumbing on the host facade (3.1 probe: the get trap answers arbitrary keys); @primeuix/utils `getKeyValue`/`resolve` conservatively typed (unknown return — the cx conversion needed the proven `as string \| undefined` assertion); `datasets` = the `_getPTDatasets` result (now `Record<string, string> \| false`) flowing into `_mergeProps(...args: any[])` — annotation removal deferred to the 3.3 remainder sweep | keep (rows 23/24 class — 3.3 micro-site) |
+| core UseBaseComponent (3.2a) | attribute/extension bags + facade inject + escape-hatch casts: `exposed?: Record<string, any>` (:65) · `$inProps`/`$styleOptions`/`$_attrsPT`/`$_attrsWithoutPT` (:82/:85/:91/:92) · `props: Record<string, any>` (:157) · `$trackedAttrs` (:176) · `inject<any>('$parentInstance')` (:177) · casts: `(instance.type as any)` name/hostName/style (:179/:202/:203) · `(instance.proxy as any).$parent` (:262) + dynamic key (:337) · `(target as any)[key]` (:324) · `(rootEl.value as any).$pc` (:676) · isUnstyled watcher callback annotation (:636) | rows 27/58 class (attribute bags; `$parentInstance` = the Options-API-or-facade union — 3.1 probe) + escape-hatch cast class: `instance.type` is `ConcreteComponent` — the custom name/hostName/style options are undeclared (removal → TS2538/TS2345 — load-bearing); the facade get trap answers arbitrary dynamic keys; the `$pc` attach is a runtime injection point; isUnstyled watcher arg is convertible (inference `boolean \| undefined`) — deferred to the 3.3 remainder sweep | keep (rows 27/58 class) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -867,6 +871,28 @@ structure proof in comment) · `expandPath(path: string[])`.
       precedent). Ratchet-neutral (Record keeps the any token — all
       four baselines unchanged); apidoc 87 CHANGED / LOST 0 / ADDED 0
 - [ ] 3.2 `UseBaseComponent.ts` (78) + `UseBaseEditableHolder.ts` (25)
+  - [x] 3.2a UseBaseComponent.ts — shape-true conversions + vestigial
+        cast removals (2026-12-17; ratchet core 439 → 423, −16 = source
+        −11 + hand-mirror −5; the mirror is hand-maintained — generate:dts
+        deliberately excludes core usebase*, surface parity manual,
+        forms-useform precedent): isUnstyled → `Ref<boolean | undefined>`
+        · $name → `Ref<string>` · cx → `string | undefined` (impl
+        assertion — getKeyValue conservatively typed unknown; `as Element`
+        :672 precedent) · _loadScopedThemeStyles preset → `DesignToken`
+        (type-only import '../index') · _getPTDatasets → `Record<string,
+        string> | false` · 5 vestigial cast removals (proxy?.$attrs ·
+        proxy?.$el ×2 · globalProperties[key] · `key in proxy`);
+        `(instance.type as any).name` REVERTED load-bearing (string |
+        undefined → index access + toFlatCase — TS2538/TS2345); keeps →
+        flag rows 60–63 (uid/$id open id domain · style/config family
+        3.3 coordination · PT plumbing rows 23/24 class · attribute
+        bags/inject/escape-hatch casts rows 27/58 class) + deferred
+        micro-sites (watcher annotations · datasets local ·
+        _themeScopedListener let) → 3.3 remainder sweep; apidoc parity
+        IDENTICAL 0 differing (core is not an apidoc entryPoint — the
+        2.1-class parity gap); gates green: core/primevue/forms/showcase
+        typecheck 0E · unit 439P/0F · lint 0E/866W solo · dts:drift
+        green · preview :3000 HTTP 200 + teardown
 - [ ] 3.3 `Api.ts` (19) + `BaseStyle.ts` (14) + remainder (439 total)
 
 ## Phase 4: close-out
@@ -5768,3 +5794,60 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `6b164ff8c` `types(any-eradication): batch 3.1 — PT
   method-options attrs shape-true pass + instance/parent probe verdict
   (phase 3 opener)` (178 files, +178/−178).
+
+### Batch 3.2a — core linchpin: UseBaseComponent shape-true conversions + vestigial cast removals (ratchet core 439 → 423)
+
+- Scope: `UseBaseComponent.ts` interface + impl (phase 3, first of the
+  two 3.2 files — `UseBaseEditableHolder.ts` rides 3.2b). The mirror
+  `UseBaseComponent.d.ts` is hand-maintained (generate:dts deliberately
+  excludes core `usebase*` — surface parity manual, forms-useform
+  precedent); the 5 mirror conversions are 1:1 with the source interface
+  fields.
+- Evidence:
+  - `isUnstyled`: the only consumer of the computed — `props.unstyled`
+    is `Boolean | undefined` (:26-29) + config `unstyled?: boolean`
+    (PrimeVue.ts:14).
+  - `$name`: `hostName || componentName` — the name is required by the
+    PT-resolution invariant (interface comment :13-15).
+  - `cx`: `_getOptionValue($style.value.classes, ...)` → string or
+    undefined; `getKeyValue` is conservatively typed unknown → proven
+    `as string | undefined` assertion (same assertion style as the
+    pre-existing `as Element` :672; 1.7d precedent: 20 components bind
+    cx as string).
+  - `_loadScopedThemeStyles` preset: the dt prop value — `DesignToken`
+    is the canonical dt type minus the flagged `<any>` (row 26 class);
+    new type-only import `'../index'` (erased at runtime).
+  - `_getPTDatasets`: data-pc-* dataset strings via toFlatCase or
+    `false` when `key === 'transition'`.
+  - Cast removals: `$attrs`/`$el` declared on ComponentPublicInstance
+    (vue 3.5.47 runtime-core :519/:526); `globalProperties` carries an
+    index signature (`ComponentCustomProperties & Record<string, any>`
+    — :1103); `key in proxy` is guarded by the pre-existing null check.
+  - Reverted load-bearing: `(instance.type as any).name` — `instance.type`
+    is `ConcreteComponent`; `name` is `string | undefined` feeding index
+    access + toFlatCase (TS2538/TS2345 on removal).
+- Conversions (shape-true, runtime unchanged): `isUnstyled` · `$name` ·
+  `cx` return · `_loadScopedThemeStyles` preset (interface + impl) ·
+  `_getPTDatasets` return · 5 vestigial cast removals — source −11 +
+  mirror −5 = −16; ratchet core 439 → 423, baseline lowered in the
+  main commit.
+- Keeps: flag rows 60–63 — uid/$id (fallthrough id — vue `Attrs` types
+  `id` unknown; a `:id="number"` binding is possible; zero uid
+  consumers) · style/config family (style option/$theme/$style/
+  $primevueConfig/sx/state — producer-side any; BaseStyle.ts +
+  PrimeVue.ts are 3.3) · PT plumbing + facade return surface (rows
+  23/24 class) · attribute bags + `$parentInstance` inject + escape-
+  hatch casts (rows 27/58 class; the `ConcreteComponent` custom-option
+  casts are load-bearing). Deferred micro-sites → 3.3 remainder sweep:
+  isUnstyled/dt watcher callback annotations · `datasets` local
+  annotation · `_themeScopedListener` let.
+- Gates: core typecheck 0E (`tsc -p tsconfig.json` — the arbiter for
+  the cast removals) · primevue 0E · forms 0E · showcase 0E · unit
+  439P/0F of 439 · lint 0E/866W held solo · apidoc parity IDENTICAL 0
+  differing (core is not an apidoc entryPoint — the 2.1-class parity
+  gap; parity vacuous, LOST 0) · ratchet recounted 423, baseline
+  lowered in the main commit · dts:drift green post-commit · preview
+  :3000 HTTP 200 + teardown.
+- Commit: `7a62ec4ea` `types(any-eradication): batch 3.2a —
+  UseBaseComponent shape-true conversions + vestigial cast removals`
+  (3 files, +21/−19).
