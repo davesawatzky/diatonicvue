@@ -750,6 +750,17 @@ structure proof in comment) · `expandPath(path: string[])`.
         consumer reads beyond `.summary`, all reads inside display
         strings). apidoc parity CHANGED 6 · LOST 0 · ADDED 0;
         TerminalService absent from apidoc surface (0 occurrences)
+  - [x] 1.7h Image style slots + previewButtonProps + AutoCompleteContext
+        .option (2026-12-17; ratchet −10 (5 sites, .ts source + .d.ts
+        mirror), 1757 → 1747): Image previewButtonProps →
+        Record<string, unknown> + image/preview/original slot scope
+        style → CSSProperties (producer imagePreviewStyle returns a
+        plain { transform } object; uniform with 1.7d converting all
+        three class fields of the interface); AutoCompleteContext.option
+        → unknown (producer binds the raw suggestion which may be a
+        scalar — suggestions prop unknown[] | null; AutoCompleteSlots
+        option/optiongroup scope stay any per row 36). apidoc parity
+        CHANGED 5 · LOST 0 · ADDED 0
 
 ## Phase 2: forms + icons
 
@@ -5238,3 +5249,71 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `e3021b1ef` `types(any-eradication): batch 1.7g — Context item
   MenuItem, TerminalService handlers, Toast message types` (11 files,
   +19/−19 incl. ratchet baseline).
+
+### Batch 1.7h — Image style slots + previewButtonProps + AutoCompleteContext option (5 sites)
+
+- Scope: 5 published `.ts` sites across 2 components — Image
+  previewButtonProps + image/preview/original slot scope `style`, and
+  AutoCompleteContext `option`. Ratchet 1757 → 1747 (−10 = 5 sites
+  across .ts source + .d.ts mirror; consistent with the 1.7e/1.7g
+  2-tokens-per-site calibration).
+- Evidence:
+  - Image previewButtonProps: runtime spreads it onto the preview
+    button (`v-bind="{ ...previewButtonProps, ...base.ptm('previewMask') }"`,
+    Image.vue:277); JSDoc says "pass all properties of the
+    HTMLButtonElement". Record<string, unknown> accepts any button-attr
+    object; no compiled consumer reads it back (showcase typecheck 0E).
+  - Image slot scope style (3 sites): runtime producer is the
+    imagePreviewStyle computed (Image.vue:109-111) returning
+    `{ transform: ... }` — a plain CSS object, so CSSProperties is the
+    precise published type for the preview/original slots (both bind
+    :style="imagePreviewStyle" at Image.vue:333). The image slot's scope
+    is not bound at runtime (Image.vue:273 binds only errorCallback) —
+    converted anyway for uniformity: 1.7d already converted all three
+    `class` fields of this interface (Image.d.ts:281/300/318 mirrors),
+    and leaving `style: any` would split the interface's precision.
+    Compiled demo reads: the TemplateDoc `slotProps.style`/
+    `slotProps.onClick` occurrences are inside `code = ref` display-
+    string samples; the #image slot reads no scope at all.
+  - AutoCompleteContext.option: producer getPTOptions (AutoComplete.vue:435-445)
+    binds the raw suggestion value into context.option; suggestions can
+    be scalars (the SFC comment documents the scalar identity path, and
+    the suggestions prop is `unknown[] | null`), so the SFC-local
+    `AutoCompleteOption = Record<string, unknown>` annotation
+    over-approximates — `unknown` is the honest published type. The
+    AutoCompleteSlots option/optiongroup scope `option: any` (L644/658)
+    are flag-covered by row 36 (1.7f revert record) and stay.
+- Conversions: previewButtonProps → Record<string, unknown> (1 site);
+  slot scope style → CSSProperties (3 sites: image/preview/original);
+  AutoCompleteContext.option → unknown (1 site).
+- Keeps/deferrals for 1.7i+: Config filterMatchModeOptions/theme/css
+  (runtime defaults live in core PrimeVueConfiguration, which carries
+  the same anys — phase-3 coordination needed); DynamicDialogOptions
+  family (header/footer templates, data, DynamicDialogInstance.content,
+  DialogService.open content — demos pass markRaw(Component) as footer,
+  probe needed); OrganizationChartNode key/data (key: string candidate
+  per TreeNode.key precedent; data = consumer-supplied domain payload);
+  ToggleButton icon-slot value (runtime d_value is core-typed any);
+  Select.ts:42 parent: T | any (row 24 family); Column.ts:76
+  ColumnFilterModelType.value — the compiled AdvancedFilterDoc template
+  v-models it against InputText (string), MultiSelect (array),
+  DatePicker (Date) and InputNumber (number), so no single type
+  satisfies all four and `unknown` would fail both v-model directions —
+  keep (consumer boundary, row-36 class), flag row pending; Button.ts:199
+  /Row.ts:81 PassThrough<…Options<any>> instantiations (row 32 family);
+  Chart element/dataset/plugins (plan-known chart.js blocker — flag row
+  needed); Toast detail (opaque content bag — flag row needed).
+- apidoc parity: CHANGED 5 · LOST 0 · ADDED 0 — AutoCompleteContext.props
+  [0] any → unknown; ImageProps.props[6] any → Record<string, unknown>;
+  ImageSlots.methods[7]/[8]/[9] parameters[0] scope style any →
+  CSSProperties (member types render cleanly — no row-34 class
+  degradation). Baseline snapshot: /tmp/opencode/apidoc-17g-before.json.
+- Gates: primevue typecheck 0E (pre-mirror-regen) · showcase typecheck 0E
+  on regenerated mirrors · unit 439P/0F of 439 · lint 0E/866W held solo ·
+  generate:dts 256 files, drift surface exactly the 2 components (.ts +
+  .d.ts each; Image.d.ts mirrors verified at 200/285/304/322,
+  AutoComplete.d.ts:283) · post-commit dts:drift green (4 packages, zero
+  diff) · preview :3000 HTTP 200, clean teardown.
+- Commit: `5458eff1e` `types(any-eradication): batch 1.7h — Image style
+  slots + previewButtonProps, AutoCompleteContext option` (5 files,
+  +13/−13 incl. ratchet baseline).
