@@ -277,6 +277,12 @@ structure proof in comment) · `expandPath(path: string[])`.
         ColumnFilter precedent — array-syntax emits type $event as unknown
         at call sites)
 - [ ] 1.6 long tail — remaining small components
+  - [x] 1.6a exposed/styleExposed Record bags (28 → 0 across
+        28 files)
+        (2026-12-16; ratchet −28; converted-component convention — every
+        converted file already carries Record<string, unknown>; no member-
+        read site depends on any — only CheckboxGroup/RadioButtonGroup
+        write sites, unknown-compatible)
 
 ## Phase 2: forms + icons
 
@@ -3093,3 +3099,34 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `dad6ebb4a` `types(any-eradication): batch 1.5l — DataView SFC
   internals (getKey → unknown, page event → PageState)` (+2 files,
   +6/−5).
+
+### Batch 1.6a — exposed/styleExposed Record bags (28 tokens → 0)
+- Scope: 28 long-tail SFCs, 1 token each (ratchet 2362 → **2334, −28**;
+  SFC-only batch — no public .ts change → generate:dts + apidoc parity
+  skipped).
+- Class: useBaseComponent `exposed` option bags (12) + `styleExposed`
+  marker objects (16) — `Record<string, any>` → `Record<string,
+  unknown>`. Established convention in every converted component
+  (Slider, CascadeSelect, MegaMenu, ContextMenuSub, ColorPicker, Select,
+  Editor, PanelMenu, TieredMenu(+Sub), Galleria family, Popover,
+  OrderList, VirtualScroller, TabMenu — all already
+  Record<string, unknown>).
+- Safety evidence: core `exposed?: Record<string, any>`
+  (UseBaseComponent.ts:64) accepts the narrower bag; zero member-read
+  sites depend on `any` across the 28 files — only write sites
+  (CheckboxGroup L55-57 / RadioButtonGroup L56-58 `exposed.d_value =
+  base.d_value` etc.), and writing any value into a Record<string,
+  unknown> slot is fine; SpeedDial `{ d_visible }` ref initializer
+  assignable to unknown; Object.assign(styleExposed, {...}) sites
+  accept unknown.
+- Keeps: none — all 28 converted, no flag-row coverage needed.
+- Runtime behavior unchanged: type-only edits (+29/−29 across 28
+  SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2362 →
+  **2334 (−28)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `05c2a9662` `types(any-eradication): batch 1.6a — exposed/
+  styleExposed Record bags → Record<string, unknown>` (+29 files,
+  +29/−29).
