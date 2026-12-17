@@ -532,6 +532,41 @@ structure proof in comment) · `expandPath(path: string[])`.
         lastPageX!/lastPageY! arithmetic (ScrollPanel:272); full-file probe —
         3 errors first run (TS2531 the closest chain + 2 :autofocus
         Booleanish), 0 on run 2; file fully any-free)
+  - [x] 1.6s splitter panel-node + resize contracts (29 → 0 across
+        1 file) (2026-12-16; ratchet −29; the four document listener lets →
+        the assigned arrows' mirror `((event: MouseEvent) => void) | null`
+        (mousemove/mouseup) + `((event: TouchEvent) => void) | null`
+        (touchmove/touchend) (1.6q form); gutterElement/prevPanelElement/
+        nextPanelElement → `HTMLElement | null` (the sibling assignment
+        keeps the crash-on-null with `gutterElement!` + the `as HTMLElement
+        | null` sibling cast — the sibling IS the panel div); panelSizes →
+        `number[] | null` (the public resize events pin `sizes: number[]` —
+        Splitter.ts:55-90); the resizeEnd quirk → `((event: TouchEvent) =>
+        void) | undefined` with the call site's `!` (the TypeError failure
+        mode stays identical); prevSize → `ref<string | null>` (both writers
+        are `.toFixed(4)`); gutter → `ref<HTMLElement[]>` (the v-for
+        string-ref array); the SplitterPanelNode structural interface
+        (AccordionTabNode 1.6k form — type.name + children + props.size;
+        size's domain = SplitterPanel's declared Number prop,
+        SplitterPanel.vue:16-19, so getPanelSize needs no cast) + the
+        slots-read boundary cast with the house leading-`;` form;
+        isSplitterPanel/getPanelSize → SplitterPanelNode; _panelSizes →
+        `number[]` + the parseFloat seam (`as unknown as string` —
+        ColumnFilter:407 form); onResizeStart → `MouseEvent | TouchEvent |
+        KeyboardEvent` (repeat forwards the keydown event; isKeyDown=true
+        skips the coordinate reads) + the currentTarget/parentElement
+        casts + the pageX/changedTouches seam casts; onResize → `MouseEvent
+        | TouchEvent | Touch | KeyboardEvent` (the touchmove listener passes
+        changedTouches[0], onGutterTouchMove forwards the TouchEvent
+        verbatim) + the three pageX/pageY seam casts; onResizeEnd →
+        `event?: MouseEvent | TouchEvent` (the keyup path calls it with no
+        args); repeat/setTimer/onGutterKeyDown → KeyboardEvent; the four
+        gutter template handlers → their DOM event types; the two
+        setAttribute boolean seams → `as unknown as string` (lib.dom takes
+        string — the DOM coerces identically); getOuterHeight (4 sites) +
+        the two .style.flexBasis writes keep the crash-on-null with `!`
+        (probe: 6 errors first run — the 4 getOuterHeight + 2 .style sites,
+        0 on run 2); file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4374,3 +4409,75 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `lsof -ti:3000` teardown.
 - Commit: `1d6035bd9` `types(any-eradication): batch 1.6r — dialog refs,
   handlers, drag listeners typed (34 tokens)` (+2 files, +73/−64).
+
+### Batch 1.6s — splitter panel-node + resize handler contracts (29 tokens → 0)
+- Scope: 1 SFC (Splitter), 29 `any` tokens (ratchet 1976 → **1947, −29**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (splitter/Splitter.ts untouched) → generate:dts + apidoc parity skipped;
+  post-commit dts:drift green.
+- Evidence: Splitter.ts:55-90 pins the resize payload `sizes: number[]` +
+  `originalEvent: Event` (the SFC emits are a string array — unconstrained,
+  but the panelSizes domain is the public contract). SplitterPanel.vue:16-19
+  declares `size: { type: Number, default: null }` — the structural
+  interface's props surface. SplitterPanel.vue:39-45 reads the same slot
+  children surface (`child.type` name check). The Accordion:88-110
+  AccordionTabNode precedent is the exact structural match for the panels
+  walk. getOuterHeight demands HTMLElement / getOuterWidth takes unknown
+  (@primeuix/utils dom declarations:115/117). The ORIGINAL passed the
+  untyped closure lets + `$refs`-equivalent everywhere — both seams
+  preserved type-only.
+- Contracts: the four document listener lets → the assigned arrows' mirror
+  (mousemove/mouseup `((event: MouseEvent) => void) | null`;
+  touchmove/touchend `((event: TouchEvent) => void) | null` — 1.6q
+  listener-mirror form); gutterElement/prevPanelElement/nextPanelElement
+  `HTMLElement | null` (the sibling assignment: `gutterElement!` keeps the
+  crash-on-null + the `as HTMLElement | null` sibling cast — the sibling IS
+  the panel div); panelSizes `number[] | null` (the public resize events pin
+  `sizes: number[]`; JSON.parse assigns cleanly); the resizeEnd quirk →
+  `((event: TouchEvent) => void) | undefined` with the call site's `!` —
+  the TypeError failure mode stays identical (the comment above already
+  documents the mirror); prevSize `ref<string | null>(null)` (both writers
+  are `.toFixed(4)`); gutter `ref<HTMLElement[]>([])` (the v-for string-ref
+  array — the gutter divs); the SplitterPanelNode structural interface
+  (AccordionTabNode 1.6k form: `type: { name?: string }` + `children?:
+  Record<string, unknown>` + `props?: { size?: number | null }` — size's
+  domain is SplitterPanel's declared prop, so getPanelSize's `?? 100/len`
+  yields number with NO cast) + the slots-read boundary cast
+  `(slots.default!() as SplitterPanelNode[])` with the house leading-`;`
+  form (the previous line has no semicolon — the L242/L298 precedent);
+  isSplitterPanel/getPanelSize → SplitterPanelNode (the Accordion:135
+  `child.type.name` form); _panelSizes `number[]` + the parseFloat seam
+  (`_panelSizes[0] as unknown as string` — lib.dom parseFloat takes string,
+  the ORIGINAL passes the number — the ColumnFilter:407 house seam);
+  onResizeStart → `MouseEvent | TouchEvent | KeyboardEvent` (mousedown/
+  touchstart deliver; repeat() forwards the keydown event with
+  isKeyDown=true — the ORIGINAL's state machine depends on that path
+  skipping the coordinate reads) + the `(event.currentTarget as HTMLElement)
+  || (event.target as HTMLElement).parentElement` assignment casts + the
+  `(event as MouseEvent).pageX` / `(event as TouchEvent).changedTouches[0]`
+  seam casts (the Slider:154 form); onResize → `MouseEvent | TouchEvent |
+  Touch | KeyboardEvent` (the touchmove listener passes `changedTouches[0]`,
+  onGutterTouchMove forwards the TouchEvent verbatim — its pageX read
+  yields undefined → NaN, the ORIGINAL's behavior; repeat the KeyboardEvent)
+  + the three pageX/pageY seam casts; onResizeEnd → `event?: MouseEvent |
+  TouchEvent` (the keyup path calls it with no args; the body only emits —
+  string-array emits); repeat/setTimer → KeyboardEvent (only the keydown
+  path reaches them); onGutterKeyDown → KeyboardEvent (event.code +
+  preventDefault — the 1.6n family); the four gutter template handlers →
+  MouseEvent/TouchEvent per event type; the two setAttribute boolean seams →
+  `true/false as unknown as string` (lib.dom takes string — Splitter is the
+  codebase's only boolean setAttribute site; the DOM coerces identically,
+  type-only); getOuterHeight (4 sites) + the two .style.flexBasis writes
+  keep the ORIGINAL's crash-on-null with the house `!`.
+- Kept: none — all 29 converted (4 listener lets + 3 element lets + 1
+  panelSizes + 1 resizeEnd quirk + 2 refs + 1 panelsList + 2 node predicates
+  + 1 _panelSizes + 10 handler params + 4 listener arrows).
+- Runtime behavior unchanged: type-only edits (+60/−49 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1976 →
+  **1947 (−29)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `586baac61` `types(any-eradication): batch 1.6s — splitter
+  panel-node + resize handler contracts (29 tokens)` (+2 files, +60/−49).
