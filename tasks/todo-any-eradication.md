@@ -601,6 +601,44 @@ structure proof in comment) · `expandPath(path: string[])`.
         cast (TieredMenu:618 form); the template keydownCallback arrow →
         KeyboardEvent (probe: 1 error first run — the missed
         observe(container!) seam, 0 on run 2); file fully any-free)
+  - [x] 1.6u confirmpopup refs, bus listeners, handler contracts (20 → 0
+        across 1 file) (2026-12-16; ratchet −20; confirmation →
+        `ref<ConfirmationOptions | null>` — ConfirmPopup.d.ts:124 pins the
+        domain, ConfirmDialog:33 the same ref form; autoFocusAccept/Reject →
+        `ref<boolean | null>` (onEnter writes booleans, onLeave nulls); the
+        seven closure lets — target `HTMLElement | null | undefined`
+        (the options.target domain carries undefined), outsideClickListener/
+        scrollHandler/resizeListener/container the Popover 1.6t forms,
+        confirmListener `((options: unknown) => void) | null` + closeListener
+        `(() => void) | null` (ConfirmDialog:45/46 bus forms — the EventBus
+        Handler is (evt: unknown) => void); the confirm listener →
+        `options: unknown` + the per-read `as ConfirmationOptions` casts
+        (ConfirmDialog:128-134 form); the unguarded bus offs →
+        `confirmListener!/closeListener!` (ConfirmDialog:154-155);
+        accept/reject/onHide → `confirmation.value!` (ConfirmDialog:159-178
+        form); onAcceptKeydown/onRejectKeydown → KeyboardEvent +
+        `focusElement(target!)`; onEnter/onAfterLeave → `el: Element` + the
+        `as HTMLElement` casts (TieredMenu:569/598 form) + the
+        `confirmation.value!.defaultFocus` seams (ConfirmDialog:116/120);
+        onLeave's focus return → `focusElement(target!)`; absolutePosition
+        `(container!, target!, false)` + the container! style/setAttribute/
+        addClass seams; the outside-click arrow → `(event: Event)` + the
+        `event.target as Node | null` contains cast + the onHide `!` seams;
+        the focus function → `container!.querySelector` + `;(focusTarget as
+        HTMLElement).focus({ preventScroll: true })` (Element lacks focus in
+        lib.dom — the Dialog:285/334 seam form); isTargetClicked →
+        `event: Event` + the `as Node | null` cast (TieredMenu:618 form);
+        containerRef → `el: Element | ComponentPublicInstance | null` +
+        `container = el as HTMLElement | null` (TieredMenu:851/Toast:121
+        form); onOverlayClick → MouseEvent; onOverlayKeydown → KeyboardEvent
+        + `focusElement(target!)`; the template reads →
+        `(confirmation as ConfirmationOptions).X` (ConfirmDialog's template-
+        assertion form) + `:autofocus="autoFocusX as boolean"` (Dialog:550/
+        569 form — Button's fall-through attr is Booleanish | undefined; the
+        null passes through at runtime); acceptIcon/rejectIcon → the
+        ConfirmDialog:101-106 `!.` dead-branch form (probe: 4 errors first
+        run — the acceptProps/rejectProps `never` narrowing in the dead
+        false-branches, 0 on run 2); file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4595,3 +4633,86 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `lsof -ti:3000` teardown.
 - Commit: `bc4b33126` `types(any-eradication): batch 1.6t — popover refs,
   listeners, handler contracts (25 tokens)` (+2 files, +48/−42).
+
+### Batch 1.6u — confirmpopup refs, bus listeners, handler contracts (20 tokens → 0)
+- Scope: 1 SFC (ConfirmPopup), 20 `any` tokens (ratchet 1922 → **1902,
+  −20**). The file is now fully `any`-free. SFC-only batch — no public .ts
+  change (confirmpopup/ConfirmPopup.d.ts untouched — it still pins
+  `confirmation: ConfirmationOptions` on the slot-facing data) →
+  generate:dts + apidoc parity skipped; post-commit dts:drift green.
+- Evidence: ConfirmPopup.d.ts:13/124 imports and pins the state domain
+  (`ConfirmationOptions`); confirmationoptions/ConfirmationOptions.ts pins
+  the full options interface (target?: HTMLElement | undefined,
+  defaultFocus?: string, accept/reject/onShow/onHide callbacks).
+  ConfirmDialog.vue — the 0-token twin on the same ConfirmationEventBus —
+  supplies every contract: :33 (`ref<ConfirmationOptions | null>`), :45/46
+  (`((options: unknown) => void) | null` / `(() => void) | null` bus lets —
+  the EventBus Handler is `(evt: unknown) => void`), :101-106 (the
+  documented `!.` dead-branch seam — "the reads never execute"), :128-134
+  (`options: unknown` + per-read `as ConfirmationOptions` casts), :154-155
+  (the unguarded bus offs `!`), :159-178 (`confirmation.value!` in
+  accept/reject/onHide), :230 (`(confirmation as ConfirmationOptions).
+  acceptClass` template assertion). Popover 1.6t supplies the
+  outsideClickListener/scrollHandler/resizeListener/container forms
+  (TieredMenu:86/88/91 + CascadeSelect:200); TieredMenu:569/598/600 the
+  transition-hook Element + `as HTMLElement` casts; TieredMenu:617-618 the
+  outside-click Event + `as Node | null` form; TieredMenu:851/Toast:121 the
+  containerRef form; BlockUI:75 (`document.activeElement as HTMLElement`);
+  Dialog:285/334 (the `as HTMLElement` focus seams) + :550/569 (the
+  `:autofocus="... as boolean"` template seam — Button's fall-through attr
+  is Booleanish | undefined, the null passes through at runtime). lib.dom:
+  Element has no focus(); absolutePosition/addClass/ZIndex.set/clear all
+  demand non-nullable HTMLElement (@primeuix/utils dom).
+- Contracts: the state ref → `ref<ConfirmationOptions | null>(null)`;
+  autoFocusAccept/autoFocusReject → `ref<boolean | null>(null)` (onEnter's
+  booleans + onLeave's null resets). The seven closure lets — target
+  `HTMLElement | null | undefined` (the ConfirmationOptions.target domain
+  carries undefined; the null resets stay); outsideClickListener
+  `((event: Event) => void) | null`; scrollHandler
+  `ConnectedOverlayScrollHandler | null`; resizeListener `(() => void) |
+  null`; container `HTMLElement | null`; confirmListener
+  `((options: unknown) => void) | null` + closeListener `(() => void) |
+  null` (the ConfirmDialog bus forms — the listener must accept the bus's
+  unknown). The confirm listener body → `options: unknown` + the per-read
+  `as ConfirmationOptions` casts (group read + assignment + target).
+  onAcceptKeydown/onRejectKeydown/onOverlayKeydown → KeyboardEvent (the
+  1.6n keyboard family); onOverlayClick → MouseEvent (@click family).
+  onEnter/onAfterLeave → `el: Element` (the transition-hook contract) +
+  the `as HTMLElement` casts at ZIndex.set/ZIndex.clear; the
+  `confirmation.value!.defaultFocus` seams (ConfirmDialog:116/120 form);
+  the target fallback → `document.activeElement as HTMLElement | null`
+  (BlockUI:75 form). isTargetClicked → `event: Event` + the
+  `event.target as Node | null` cast (TieredMenu:618 form). containerRef →
+  `el: Element | ComponentPublicInstance | null` + `container = el as
+  HTMLElement | null` (the house comment + cast — ComponentPublicInstance
+  joins the vue type-import group). Template: the eight confirmation reads
+  → `(confirmation as ConfirmationOptions).X` (the ConfirmDialog template-
+  assertion form); the two `:autofocus` bindings → `as boolean` (the
+  Dialog:550/569 seam). Seams: the unguarded bus offs → `confirmListener!/
+  closeListener!` (ConfirmDialog:154-155); accept/reject/onHide + the
+  onLeave onHide read + the onEnter/onAfterLeave focus reads →
+  `confirmation.value!` (the original reads unguarded while visible —
+  crash-on-null preserved); `focusElement(target!)` at the four call sites
+  (onAcceptKeydown/onRejectKeydown/onLeave/onOverlayKeydown);
+  `absolutePosition(container!, target!, false)`; the container! seams
+  (.style.setProperty/setAttribute/addClass/querySelector); `;(focusTarget
+  as HTMLElement).focus({ preventScroll: true })` (the house leading-`;`
+  form — querySelector yields Element, which lacks focus() in lib.dom);
+  the outside-click arrow's contains →
+  `container.contains(event.target as Node | null)` (TieredMenu:618 form);
+  acceptIcon/rejectIcon → the `!.` dead-branch form (the false branch
+  narrows confirmation.value to null, so `?.` would yield `never` — the
+  ConfirmDialog:101-106 assertion types the provably-null branch; the reads
+  never execute — visible=true implies confirmation set).
+- Kept: none — all 20 converted (3 refs + 7 closure lets + 1 listener
+  param + 6 handler params + the template/icon computed seams).
+- Runtime behavior unchanged: type-only edits (+73/−66 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1922 →
+  **1902 (−20)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `e24675d44` `types(any-eradication): batch 1.6u — confirmpopup
+  refs, bus listeners, handler contracts (20 tokens)` (+2 files,
+  +73/−66).
