@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
+import type { ProcessedOption } from './CascadeSelect.vue'
 import { equals, isNotEmpty, resolveFieldData } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import AngleRightIcon from '@primevue/icons/angleright'
@@ -22,7 +23,7 @@ const props = defineProps({
   selectId: String,
   focusedOptionId: String,
   options: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<ProcessedOption[]>,
     default: null,
   },
   optionLabel: {
@@ -37,7 +38,7 @@ const props = defineProps({
     default: null,
   },
   activeOptionPath: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<ProcessedOption[]>,
     default: null,
   },
   level: {
@@ -77,11 +78,11 @@ Object.assign(exposed, {
 // read; the function ref + field are kept verbatim for $refs/API parity.
 const container = ref<HTMLElement | null>(null)
 
-function getOptionId(processedOption: any) {
+function getOptionId(processedOption: ProcessedOption) {
   return `${props.selectId}_${processedOption.key}`
 }
 
-function getOptionLabel(processedOption: any) {
+function getOptionLabel(processedOption: ProcessedOption) {
   return props.optionLabel
     ? resolveFieldData(processedOption.option, props.optionLabel)
     : processedOption.option
@@ -89,13 +90,13 @@ function getOptionLabel(processedOption: any) {
 
 // Dead in the original too — kept for API parity (public method on the original instance)
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function getOptionValue(processedOption: any) {
+function getOptionValue(processedOption: ProcessedOption) {
   return props.optionValue
     ? resolveFieldData(processedOption.option, props.optionValue)
     : processedOption.option
 }
 
-function getPTOptions(processedOption: any, index: number, key: string) {
+function getPTOptions(processedOption: ProcessedOption, index: number, key: string) {
   return base.ptm(key, {
     context: {
       option: processedOption,
@@ -109,58 +110,59 @@ function getPTOptions(processedOption: any, index: number, key: string) {
   })
 }
 
-function isOptionDisabled(processedOption: any) {
+function isOptionDisabled(processedOption: ProcessedOption) {
   return props.optionDisabled
     ? resolveFieldData(processedOption.option, props.optionDisabled)
     : false
 }
 
-function getOptionGroupLabel(processedOption: any) {
+function getOptionGroupLabel(processedOption: ProcessedOption) {
   return props.optionGroupLabel
     ? resolveFieldData(processedOption.option, props.optionGroupLabel)
     : null
 }
 
-function getOptionGroupChildren(processedOption: any) {
+function getOptionGroupChildren(processedOption: ProcessedOption) {
   return processedOption.children
 }
 
-function isOptionGroup(processedOption: any) {
+function isOptionGroup(processedOption: ProcessedOption) {
   return isNotEmpty(processedOption.children)
 }
 
-function isOptionSelected(processedOption: any) {
+function isOptionSelected(processedOption: ProcessedOption) {
   return equals(props.value, processedOption?.option)
 }
 
-function isOptionActive(processedOption: any) {
+function isOptionActive(processedOption: ProcessedOption) {
   return props.activeOptionPath && props.activeOptionPath.some(path => path.key === processedOption.key)
 }
 
-function isOptionFocused(processedOption: any) {
+function isOptionFocused(processedOption: ProcessedOption) {
   return props.focusedOptionId === getOptionId(processedOption)
 }
 
-function getOptionLabelToRender(processedOption: any) {
+function getOptionLabelToRender(processedOption: ProcessedOption) {
   return isOptionGroup(processedOption)
     ? getOptionGroupLabel(processedOption)
     : getOptionLabel(processedOption)
 }
 
-function onOptionClick(event: any, processedOption: any) {
+function onOptionClick(event: MouseEvent, processedOption: ProcessedOption) {
   emit('option-change', { originalEvent: event, processedOption, isFocus: true })
 }
 
-function onOptionMouseEnter(event: any, processedOption: any) {
+function onOptionMouseEnter(event: MouseEvent, processedOption: ProcessedOption) {
   emit('option-focus-enter-change', { originalEvent: event, processedOption })
 }
 
-function onOptionMouseMove(event: any, processedOption: any) {
+function onOptionMouseMove(event: MouseEvent, processedOption: ProcessedOption) {
   emit('option-focus-change', { originalEvent: event, processedOption })
 }
 
-function containerRef(el: any) {
-  container.value = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <ul> — an element at runtime, never a component instance
+  container.value = el as HTMLElement | null
 }
 
 // Dead in the template too — kept for API parity (public method on the original instance)

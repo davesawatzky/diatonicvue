@@ -17,23 +17,6 @@ import Portal from 'primevue/portal'
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import CascadeSelectSub from './CascadeSelectSub.vue'
 
-// Internal record shape produced by createProcessedOptions — the nested option
-// path nodes threaded through activeOptionPath / visibleOptions and the Sub's
-// option events. Raw option data stays a loose record (resolveFieldData reads
-// user-supplied fields off it).
-type CascadeSelectOption = Record<string, unknown>
-
-interface ProcessedOption {
-  option: CascadeSelectOption
-  index: number
-  level: number
-  key: string
-  parent: ProcessedOption | Record<string, unknown>
-  parentKey: string
-  children: ProcessedOption[]
-  selected?: boolean
-}
-
 interface FocusedOptionInfo {
   index: number
   level?: number
@@ -1168,6 +1151,36 @@ function createProcessedOptions(options: CascadeSelectOption[], level = 0, paren
 
 function overlayRef(el: Element | ComponentPublicInstance | null) {
   overlay = el as HTMLElement | null
+}
+</script>
+
+<script lang="ts">
+// CascadeSelectOption + ProcessedOption — the raw-option record and the
+// processed-option shape built by createProcessedOptions in <script setup>
+// above. Exported from this plain <script> block (module scope —
+// TieredMenu/MegaMenu precedent) so CascadeSelectSub.vue can type-import
+// them; deliberately NOT in CascadeSelect.ts, because the .ts files are the
+// public types surface (generate-dts emits a .d.ts per .ts and typedoc
+// documents every export — apidoc parity gate). No imports here: both blocks
+// share module scope (a duplicate import across them is TS2300), and
+// import/first flags imports in this block — its --fix "reorder to top"
+// rewrites corrupt the SFC (truncate <script setup>).
+
+// Internal record shape produced by createProcessedOptions — the nested option
+// path nodes threaded through activeOptionPath / visibleOptions and the Sub's
+// option events. Raw option data stays a loose record (resolveFieldData reads
+// user-supplied fields off it).
+export type CascadeSelectOption = Record<string, unknown>
+
+export interface ProcessedOption {
+  option: CascadeSelectOption
+  index: number
+  level: number
+  key: string
+  parent: ProcessedOption | Record<string, unknown>
+  parentKey: string
+  children: ProcessedOption[]
+  selected?: boolean
 }
 </script>
 
