@@ -127,7 +127,7 @@ export interface DockContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Current active state of menuitem as a boolean.
    * @defaultValue false

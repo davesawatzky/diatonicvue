@@ -99,7 +99,7 @@ export interface BreadcrumbContext {
   /**
    * Current menuitem
    */
-  item: any
+  item: MenuItem
   /**
    * Index of the menuitem
    */

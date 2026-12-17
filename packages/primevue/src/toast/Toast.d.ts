@@ -164,7 +164,7 @@ export interface ToastState {
   /**
    * Current messages.
    */
-  messages: any[]
+  messages: ToastMessageOptions[]
 }
 /**
  * Defines valid properties in Toast component.
@@ -267,7 +267,7 @@ export interface ToastSlots {
     /**
      * Message of the component
      */
-    message: any
+    message: ToastMessageOptions
   }) => VNode[]
   /**
    * @deprecated since v4.0. Use 'messageicon' slot instead.
@@ -308,7 +308,7 @@ export interface ToastSlots {
     /**
      * Message of the component
      */
-    message: any
+    message: ToastMessageOptions
     /**
      * Close sidebar function.
      */
