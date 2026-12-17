@@ -20,16 +20,16 @@ from memory.
 
 | component | site | reason | decision |
 | --- | --- | --- | --- |
-| ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
+| ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) + per-component `attrs: Record<string, any>` variant ×17 (1.7k recount: Slider/TieredMenu/InputOtp/InputMask/Password/TreeSelect/DatePicker/Menu/Menubar/TreeTable/ColorPicker/Editor/PanelMenu/FileUpload/TabMenu/MegaMenu/ContextMenu) + `state`/`context` facade bags — CheckboxState/RadioButtonState/AccordionPanelContext/TabListContext/TabPanelsContext pure `[key: string]: any` (same PT method-options interface family; 1.7k) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
 | TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape; + Select.ts:42 `parent: T \| any` — the lone generic-form variant, 1.7i) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect (then Checkbox family — 1.7a normalized CheckboxGroup/RadioButtonGroup bare `any` to this Record shape; Checkbox/RadioButton/ToggleSwitch/Knob already carried it) | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
-| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
-| 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
+| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class); Column adds (4 sites: Props.field L376 · Props.sortField L380 · Props.filterField L384 · body slot scope field L676 — resolveFieldData-style, same class; 1.7k) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) + prop variants (1.7k recount): Toast `styleClass` · Image `imageStyle`/`imageClass` · SpeedDial `maskStyle` · Column `footerStyle`/`footerClass`/`filterHeaderStyle`/`filterHeaderClass`/`filterMenuStyle`/`filterMenuClass` · SplitButton `style?: any \| undefined` (L162) — same style/class binding convention | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) — 1.7d: 20 components, 30 sites (not an `any` retention) | slot-scope `class` (itemicon/headericon/closeicon/filtericon/dropdownicon/…): `any` → `string` | mirrors `base.cx()` (string at runtime); prior "slot can't be tighter than its producer (`UseBaseComponent.ts:96` types cx `any`)" rationale voided — repo-wide slot dormancy (only Badge.vue uses defineSlots, BadgeSlots has no class field) + 8-file `class: string` precedent (Button/DataTable/Rating/Checkbox/Step/CascadeSelect/VirtualScroller/MegaMenu) | converted → `string` in 1.7d — see batch log |
-| TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) + 18 component-level `*PassThroughOptions<T = any>` defaults (Badge/TieredMenu/IconField/Row/Button/Select/ProgressBar/Paginator/Tree/ToggleButton/OverlayBadge/Listbox/Message/InputIcon/Chip/Dialog/InputText/InputNumber) + explicit `PassThrough<*PassThroughOptions<any>>` instantiations (Button.ts:199 · Row.ts:81 — 1.7i) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first; Select (1.2a) / Listbox (1.2c) keeps are per-component instances; Button.ts:199 / Row.ts:81 explicit `<any>`: dropping to rely on the `T = any` default is token-cosmetic (ratchet-gaming without a type win), kept here | phase 3 (core) |
+| TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) + 18 component-level `*PassThroughOptions<T = any>` defaults (Badge/TieredMenu/IconField/Row/Button/Select/ProgressBar/Paginator/Tree/ToggleButton/OverlayBadge/Listbox/Message/InputIcon/Chip/Dialog/InputText/InputNumber) + explicit `PassThrough<*PassThroughOptions<any>>` instantiations (Button.ts:199 · Row.ts:81 — 1.7i); 1.7k recount: 48 `T = any` sites across 18 files (per-component ×3 pattern: OptionType/TransitionType/Options aliases — the 18 listed above; DataTable's 14 data-generics are row 39, DynamicDialogCloseOptions row 48) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first; Select (1.2a) / Listbox (1.2c) keeps are per-component instances; Button.ts:199 / Row.ts:81 explicit `<any>`: dropping to rely on the `T = any` default is token-cosmetic (ratchet-gaming without a type win), kept here | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family; Tab default-slot dataP — 1.7e revert) | content slot `contentRef: (el: any) => void` + `itemSize: any`; TabSlots.default scope `dataP: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); 1.7e revert record: dataP converted `any` → `string \| undefined` (producer `cn()` declared `string \| undefined` — Tab.vue:110 computed bound at :255) then REVERTED pre-commit — slot-scope union rendered as bare `undefined` (last member), actively misleading, not 1.7c-style degradation; itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
@@ -43,11 +43,14 @@ from memory.
 | Checkbox/RadioButton/CheckboxGroup/RadioButtonGroup (1.7a) | value-family emits `update:modelValue`/`value-change` `(value: any) => void` (8 sites: Checkbox.ts L273/283 · RadioButton.ts L221/226 · CheckboxGroup.ts L130/135 · RadioButtonGroup.ts L130/135) | consumer boundary (OUT direction): the emit payload reaches consumer handlers with arbitrary param shapes — showcase `doc/forms/ResolversDoc.vue` binds RadioButtonGroup `@update:model-value` to `changeResolver: (schema: string) => void`, and under strictFunctionTypes an `unknown` payload is not assignable to a string-param handler (contravariance); showcase is out of scope (plan decision 6), and external consumers write typed-param handlers that `any` accepts and `unknown` rejects. Props (IN) converted to `unknown` per 1.2a — contrast Select 1.2a emits → `unknown` (its in-repo consumers happened to be compatible) | keep (consumer boundary — same class as the slot-scope / option-field-callback rows) |
 | Stepper (1.7b) | `'update:value': (value: any) => void` + its `@param {any}` JSDoc (Stepper.ts L146/148) | consumer boundary (OUT direction): the payload is the concrete union `string \| number \| undefined` (updateValue signature — Stepper.vue:38), but the showcase binds `v-model:value` to `ref(1)` (number, TemplateDoc.vue:4/20): neither the concrete union nor `unknown` is assignable to a number-typed v-model target; external consumers write typed-param handlers | keep (consumer boundary — same class as the 1.7a value-family emits row) |
 | DataTable filter slot (1.7i) | `ColumnFilterModelType.value: any` (Column.ts:76) — the #filter slot scope `filterModel.value` | consumer boundary: the compiled AdvancedFilterDoc template v-models it against InputText (string) · MultiSelect (array) · DatePicker (Date) · InputNumber (number) — no single type satisfies all four and `unknown` fails v-model in both directions (row 36 class); same pattern across LazyLoad/Customers/Stateful/BasicFilter docs | keep |
-| Chart (1.7i) | `ChartSelectEvent.element: HTMLElement \| any` (Chart.ts:82) · `.dataset: any` (L86) · `plugins?: any[]` (L108) | chart.js is not a primevue dependency — no typed shim available in-repo; element/dataset/plugin shapes are chart.js-internal (plan-known blocker); a typed shim would be speculative | keep |
+| Chart (1.7i) | `ChartSelectEvent.element: HTMLElement \| any` (Chart.ts:82) · `.dataset: any` (L86) · `plugins?: any[]` (L108) · `loaded: (chart: any)` (L159) · `generateLegend: () => string \| any` (L182) · `getChart: () => any` (L188 — 1.7k) | chart.js is not a primevue dependency — no typed shim available in-repo; element/dataset/plugin shapes are chart.js-internal (plan-known blocker); a typed shim would be speculative | keep |
 | Toast (1.7i) | `ToastMessageOptions.detail?: any \| undefined` (Toast.ts:128) | opaque polymorphic user-content bag rendered via `{{ message.detail }}` interpolation (string/number/object/VNode all valid); zero compiled consumers read it in-repo; `unknown` would be a consumer-breaking last resort with no evidence of need (plan decision 2) | keep |
 | DynamicDialogOptions (1.7j) | `DynamicDialogCloseOptions<T = any>` generic default (DynamicDialogOptions.ts:31) + unparameterized `onClose?: (options?: DynamicDialogCloseOptions) => void` | consumer boundary: onClose consumers read `options.data.<field>` off the close payload (compiled ExampleDoc onClose reads data.buttonType/data.name; runtime forwards close params via the event bus); `T = unknown` breaks those property reads; row-39 data-generic class (consumer-supplied payload, no in-repo evidence for a tighter default) | keep |
 | DynamicDialogOptions (1.7j) | `DynamicDialogOptions.data?: any` (:59) + `[key: string]: any` extension (:67) + `DynamicDialogInstance.data: any` (:87) + `close: (params?: any) => void` (:92) | row-40 class: consumer-supplied domain payload — demos only write `data: {...}` at open (compiled ProductListDemo/InfoDemo calls) and read back via `inject<any>('dialogRef')`; close params flow to onClose untyped; zero typed reads in-repo; `unknown` = consumer-breaking last resort without evidence (plan decision 2); index signature = intentional options extension point ("Optional" JSDoc) | keep |
 | Config (1.7j) | `PrimeVuePTOptions.global.css` callback param `(options: any)` (Config.ts:284 — `((options: any) => string \| undefined) \| string \| undefined`) | getter/callback-param class (rows 29/37 — contravariant consumer-written function); runtime `BaseStyle.load(global?.css, ...)` accepts string-or-function; core mirror (core/src/config/PrimeVue.ts) carries the same callback any — phase-3 coordination (unify both interfaces before converting; the PrimeVueConfiguration siblings filterMatchModeOptions/theme converted in 1.7j via local-interface-wins precedence) | keep (phase 3 — core coordination) |
+| DataTable/TreeTable (1.7k) | ColumnSlots row slot scope: body/node/editor/loading scope `data: any` ×4 (Column.ts:664/704/764/899) + `node: any` ×2 (:668/:708) | consumer boundary: DataTable BodyCell binds `rowData`/`editingRowData` (runtime prop `PropType<unknown>` — BodyCell.vue:37/150); TreeTable BodyCell binds `:node` (domain tree node — treetable/BodyCell.vue:279); demos read domain fields off the slot props; ColumnSlots.node itself is never rendered (TreeTable renders `children.body`) — phantom declaration, removal blocked by the 0-lost-paths parity gate; same class as rows 36/40 (`unknown` breaks property reads — plan decision 2) | keep |
+| Dock/SpeedDial/Toast/VirtualScroller/MeterGroup (1.7k) | trailing `[key: string]: any` extension signature ×5: DockTooltipOptions (Dock.ts:159) · SpeedDialTooltipOptions (SpeedDial.ts:179) · ToastBreakpointsType (Toast.ts:164) · VirtualScrollerItemOptions (VirtualScroller.ts:126) · MeterItem (MeterGroup.ts:129) | intentional extension points on public options/model types — the Toast breakpoints JSDoc shows the consumer media-query map (`{'960px': { width: '75vw', ... }}`); tooltip options, item options, and MeterItem carry consumer-supplied extra fields; no in-repo evidence for a tighter shape; `unknown` value = consumer-breaking last resort (plan decision 2) | keep |
+| ConfirmDialog (1.7k) | container slot scope `message: any` (ConfirmDialog.ts:252) — binds the `confirmation` prop, typed `ConfirmationOptions \| null` (:148) at ConfirmDialog.vue:201 | ConfirmPopup sibling converted in 1.7k (non-null prop :130 → scope `message: ConfirmationOptions`); ConfirmDialog keeps: HeadlessDoc reads `message.header`/`message.message` — `ConfirmationOptions \| null` breaks those reads (TS18047 possibly-null) and non-null would be a type lie against the nullable prop | keep |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -674,10 +677,14 @@ structure proof in comment) · `expandPath(path: string[])`.
         ZIndex.clear → `mask!` (the onBeforeUnmount clear is guarded by `if
         (mask && ...)` and narrows — untouched); probe: 0 errors first run;
         file fully any-free)
-- [ ] 1.7 long-tail published `.ts` residue (Track 2) — the published
+- [x] 1.7 long-tail published `.ts` residue (Track 2) — the published
       `*Props`/emit interfaces the family SFCs do NOT consume (runtime props
       are inline `{ type: null }`); triaged from the post-1.6v census into
-      family batches; public API → flag list + apidoc parity discipline:
+      family batches; public API → flag list + apidoc parity discipline —
+      CLOSED 2026-12-17 at 1.7k: 1.7a–1.7k delivered; the close-out sweep
+      verified the full residue dump (850 source sites + 851 `.d.ts`
+      mirrors incl. hand-written UseDialog.d.ts) with every site converted
+      or flag-covered (flag rows 23–53):
   - [x] 1.7a value-family public surface (Checkbox/RadioButton/CheckboxGroup/
         RadioButtonGroup/ToggleSwitch/Knob .ts) (2026-12-16; ratchet −30;
         value props → unknown per 1.2a Select precedent, Knob defaultValue →
@@ -805,6 +812,24 @@ structure proof in comment) · `expandPath(path: string[])`.
         the only extra site. DynamicDialog.ts:3 + DynamicDialogStyle.ts:3
         prose kept (not-code precedent). apidoc parity CHANGED 10 ·
         LOST 0 · ADDED 0
+  - [x] 1.7k close-out sweep — container-slot conversion + full-residue
+        row coverage (2026-12-17; ratchet −2 (ConfirmPopup.ts + .d.ts
+        mirror), 1722 → 1720): ConfirmPopup container slot `message: any`
+        → ConfirmationOptions (runtime binds the non-null `confirmation`
+        prop, ConfirmPopup.vue:344/:130; HeadlessDoc `.message` read
+        resolves). Row extensions: 23 (+`attrs: Record<string, any>` ×17
+        variant + 5 pure-bag state/context interfaces) · 29 (+Column
+        resolveFieldData getters ×4) · 30 (+style/class prop variants
+        ×11) · 32 (+recount: 48 `T = any` sites / 18 files) · 46 (+Chart
+        loaded/generateLegend/getChart). NEW rows: 51 ColumnSlots row
+        slot scope data/node ×6 (BodyCell `rowData` PropType<unknown> +
+        TreeTable `:node`; ColumnSlots.node phantom — parity-blocked) ·
+        52 options/model extension bags ×5 · 53 ConfirmDialog container
+        message (TS18047 class — nullable prop). Close-out verified the
+        full residue dump (850 source sites + 851 mirrors incl.
+        hand-written UseDialog.d.ts) — every site converted or
+        row-covered; 1.7 parent closed. apidoc parity CHANGED 1 · LOST 0
+        · ADDED 0
 
 ## Phase 2: forms + icons
 
@@ -5536,3 +5561,72 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `e132a9964` `types(any-eradication): batch 1.7j —
   DynamicDialog component templates, OrgChart keys/node/emit, Config
   filter/theme` (10 files, +27/−24 incl. ratchet baseline).
+
+### Batch 1.7k — 1.7 close-out: ConfirmPopup container slot + full-residue row coverage (1 site)
+
+- Scope: ConfirmPopup.ts container slot `message: any` →
+  `ConfirmationOptions` (1 site + mirror); flag-row extensions
+  23/29/30/32/46 + NEW rows 51-53; 1.7 parent closed. Ratchet
+  1722 → 1720 (−2 = source + mirror).
+- Evidence:
+  - ConfirmPopup container slot: runtime binds `:message="confirmation"`
+    (ConfirmPopup.vue:344) where the prop is `confirmation:
+    ConfirmationOptions` (ConfirmPopup.ts:130, non-null); confirmpopup
+    HeadlessDoc reads `message.message` — resolves against the typed
+    interface (showcase typecheck 0E on regenerated mirrors).
+  - ConfirmDialog container slot (row 53 keep): prop is
+    `ConfirmationOptions | null` (:148), bound at ConfirmDialog.vue:201;
+    HeadlessDoc reads `message.header`/`message.message` —
+    `ConfirmationOptions | null` breaks those reads (TS18047
+    possibly-null) and non-null would be a type lie against the nullable
+    prop. Sibling asymmetry is justified by the prop types.
+  - Close-out sweep: fresh full-token dump (all file types, ratchet
+    method) = 850 source `.ts` sites + 851 `.d.ts` mirrors (850
+    component mirrors + hand-written UseDialog.d.ts) — consistent with
+    the 1.7i dump (862: −2 from 1.7i, −10 from 1.7j source sites).
+    Every source site classified: row 23 (instance/attrs + Record
+    variant ×17 + 5 state/context bags) · 24 (parent ×96) · 25
+    (formControl ×25) · 26 (dt ×119) · 27 (PT attrs bags ×119) · 28
+    (MenuItem ×2 incl. CommandEvent) · 29 (getters + Column ×4) · 30
+    (style/class + variants ×11) · 32 (PT `T = any` ×48/18 files) · 33
+    (VirtualScroller items) · 34 (contentRef/itemSize/dataP) · 36
+    (item/option/value slots ×22 + Carousel data + DataView items) · 37
+    (option-field callbacks) · 38 (menu label) · 39 (DataTable generics
+    ×14) · 40 (TreeNode/OrgChartNode model) · 41 (slot catch-all ×4) ·
+    45 (Column filter value) · 46 (Chart + methods ×3) · 47 (Toast
+    detail) · 48 (CloseOptions generic) · 49 (DynDialog payload family)
+    · 50 (Config css callback) · 51 (ColumnSlots row scope ×6 — NEW) ·
+    52 (extension bags ×5 — NEW) · 53 (ConfirmDialog message — NEW) ·
+    5 prose sites (not code, DynamicDialog.ts:3 + DynamicDialogStyle.ts:3
+    + locale strings).
+- Conversions: 1 (ConfirmPopup container message).
+- Keeps + flag-row changes: rows 23/29/30/32/46 extended with recount
+  figures; NEW row 51 (ColumnSlots body/node/editor/loading scope
+  `data: any` ×4 + `node: any` ×2 — DataTable BodyCell binds
+  `rowData`/`editingRowData` with runtime prop `PropType<unknown>`
+  (BodyCell.vue:37/150), TreeTable BodyCell binds `:node`
+  (treetable/BodyCell.vue:279); ColumnSlots.node slot itself never
+  rendered — phantom declaration, removal blocked by the 0-lost-paths
+  parity gate); NEW row 52 (DockTooltipOptions:159 ·
+  SpeedDialTooltipOptions:179 · ToastBreakpointsType:164 ·
+  VirtualScrollerItemOptions:126 · MeterItem:129 trailing `[key:
+  string]: any` extension signatures — intentional extension points,
+  Toast breakpoints JSDoc shows the consumer media-query map); NEW row
+  53 (ConfirmDialog message — TS18047 class).
+- Discovery: DataTable BodyCell's body-slot component never binds
+  `:node` (phantom scope member — only TreeTable binds it, via
+  `children.body`); ColumnSlots.node slot declared "Custom body
+  template for TreeTable" but never rendered (TreeTable renders
+  `children.body`) — noted, not changed (parity gate). Transient: the
+  row-30 extension initially carried an unescaped `|` inside
+  `style?: any | undefined` → markdown/table-column-count lint error
+  (1E/866W); fixed to `\|` before commit, lint held 0E/866W.
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit 439P/0F
+  of 439 · lint 0E/866W held solo · generate:dts 256 files, drift
+  surface exactly ConfirmPopup .ts + .d.ts · apidoc parity CHANGED 1 ·
+  LOST 0 · ADDED 0 (ConfirmPopupSlots.methods[4] container scope renders
+  `ConfirmationOptions` cleanly — no row-34 class) · ratchet recounted
+  1720, baseline lowered in this commit.
+- Commit: `ea6b98089` `types(any-eradication): batch 1.7k — ConfirmPopup
+  container slot message + 1.7 close-out coverage` (3 files, +3/−3 incl.
+  ratchet baseline).
