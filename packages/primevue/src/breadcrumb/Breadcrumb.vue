@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronRightIcon from '@primevue/icons/chevronright'
@@ -15,7 +16,7 @@ const props = defineProps({
   ...baseComponentProps,
   // BaseBreadcrumb.vue props (verbatim — <script setup> has no props inheritance)
   model: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   home: {

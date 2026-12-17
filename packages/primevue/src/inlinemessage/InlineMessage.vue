@@ -52,10 +52,10 @@ onMounted(() => {
   // original — likely copy-paste from Message), so `!sticky` is always true,
   // the timeout schedules with an undefined delay, and the `visible`
   // assignment is a no-op. Kept faithful rather than "fixed".
-  if (!(props as any).sticky) {
+  if (!(props as { sticky?: unknown }).sticky) {
     setTimeout(() => {
       visible.value = false
-    }, (props as any).life)
+    }, (props as { life?: number }).life)
   }
 })
 </script>

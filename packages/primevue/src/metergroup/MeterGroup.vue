@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import type { MeterItem } from './MeterGroup'
 import { cn } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import MeterGroupStyle from 'primevue/metergroup/style'
@@ -14,7 +15,7 @@ defineOptions({
 const props = defineProps({
   ...baseComponentProps,
   value: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MeterItem[]>,
     default: null,
   },
   min: {
@@ -74,7 +75,7 @@ function percentValue(meter: number) {
   return `${roundedPercent(meter)}%`
 }
 
-function meterCalculatedStyles(val: any) {
+function meterCalculatedStyles(val: MeterItem) {
   return {
     backgroundColor: val.color,
     width: props.orientation === 'horizontal' && `${percent(val.value)}%`,
@@ -96,7 +97,7 @@ const base = useBaseComponent(props, {
 
 // Declared after `base` (no-use-before-define): the template's meter-section
 // PT merge. Internal helper — not d.ts-declared, stays off `exposed`.
-function getPTOptions(key: string, value: any, index: number) {
+function getPTOptions(key: string, value: MeterItem, index: number) {
   return base.ptm(key, {
     context: {
       value,

@@ -180,7 +180,7 @@ const valueToDisplay = computed(() => {
     return props.valueTemplate.replace(/\{value\}/g, d_value.value)
   }
   else {
-    return (props.valueTemplate as (val: any) => any)(d_value.value)
+    return (props.valueTemplate as (val: number) => string)(d_value.value)
   }
 })
 
