@@ -146,7 +146,7 @@ export interface StepSlots {
     /**
      * A11t attributes
      */
-    a11yAttrs: any
+    a11yAttrs: Record<string, Record<string, unknown>>
     /**
      * Click function.
      */

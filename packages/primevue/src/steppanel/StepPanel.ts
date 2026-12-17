@@ -125,7 +125,7 @@ export interface StepPanelSlots {
     /**
      * A11t attributes
      */
-    a11yAttrs: any
+    a11yAttrs: Record<string, unknown>
     /**
      * Click function.
      */

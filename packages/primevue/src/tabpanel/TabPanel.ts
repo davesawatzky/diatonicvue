@@ -213,7 +213,7 @@ export interface TabPanelSlots {
     /**
      * Accessibility attributes.
      */
-    a11yAttrs: any
+    a11yAttrs: Record<string, unknown>
   }) => VNode[]
   /**
    * Custom header template.

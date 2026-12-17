@@ -138,7 +138,7 @@ export interface TabSlots {
     /**
      * Accessibility attributes of the root element.
      */
-    a11yAttrs: any
+    a11yAttrs: Record<string, unknown>
     /**
      * Click handler of the root element.
      */
