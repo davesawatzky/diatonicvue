@@ -53,7 +53,9 @@ retirement = decision point at core C close-out).
 - [x] Core A — PrimeVueService · UseAttrSelector · UseId (pilot + full
       core chain: folder pkg → exports map → primevue alias → core rollup
       → generate:dts → drift).
-- [ ] Core B — api (6 files) + utils (4 files), folder-level merges.
+- [x] Core B — utils full merge · api 4 simple siblings → .ts (Api.js
+      barrel + FilterService deferred — rationale in the batch log),
+      folder-level merges.
 - [ ] Core C — basedirective (342 lines; AD-5 enabler — d.ts gains the
       default export; additive flag row) + cast-retirement decision point.
 - [ ] Core D — config/PrimeVue (357) + usestyle/UseStyle (113); addCore
@@ -725,3 +727,135 @@ Findings:
   (cores B/D) + the core index barrels.
 
 Commits: `94c57a8ab` (code + generated, 13 files) + ledger backfill (this file).
+
+### Core B — api + utils (implemented, gates green, post-commit drift clean)
+
+Second core batch: the utils folder merges fully into `Utils.ts` (4
+runtime files: barrel + 3 siblings) and the 4 simple api constant
+siblings convert to `.ts`; the Api.js barrel + FilterService defer
+(rationale below). Core rollup picks Utils.ts via the existing
+`.vue > .js > .ts` priority — no rollup config change; the api folder
+keeps Api.js as its entry (`.js` priority, no folder-pkg flip).
+
+Batch-specific decisions:
+
+- Private-member hiding (the mechanism question this batch had to
+  settle): `private` alone does NOT hide from declaration emit (the
+  member is emitted as `private x;`). Probe-verified route:
+  `/** @internal */ private` members + `stripInternal: true` in the
+  core tsconfig — emit strips them, class + public members survive
+  (minimal probe decisive; an earlier larger-probe anomaly turned out
+  to be a `declare`-field artifact, unrelated). `declare` fields emit
+  NOTHING in either pipeline (transpileModule + tsc), so COSHC's
+  `element`/`listener`/`scrollableParents` use `private declare` (the
+  old JS had no field declarations → byte-identical output), while
+  HelperSet's `helpers`/`type` stay plain `@internal private` (the old
+  JS had bare `helpers;`/`type;` fields → the native-field emit
+  matches the old output). First repo use of stripInternal — scoped
+  to the core tsconfig (primevue untouched); no other core module
+  carries `@internal` markers, so the emit effect is confined to
+  Utils.ts.
+- HelperSet ctor: the published d.ts pins `constructor(options:
+  { init?: any, type?: string })` (the pre-merge hand declaration);
+  the old runtime destructured `({ init, type })`. AD-3 (byte-identical
+  surface) wins: keep the `options:` form. The emit then differs only
+  in param-binding form (`new Set(options.init)` vs `new Set(init)`) —
+  behavior identical for all valid inputs; a nullish arg throws
+  TypeError either way (only the stack frame differs).
+- Cast-only local interfaces for HelperSet's internals (component
+  graph + slot views): zero `any` tokens, elided from emit (batch-6
+  pattern). The 8 pre-existing `any` annotations are reused 1:1 —
+  merged source holds exactly 8; ratchet core stays exactly 351.
+- `getScrollableParents(element: Element)` is non-nullable in
+  @primeuix/utils → `as Element` call-site cast (erases); two
+  add/removeEventListener sites cast `as EventListener` (lib.dom
+  rejects `| null` listeners). Both casts are source-only.
+- api siblings: pure `.js → .ts` renames, zero content change (git
+  rename 100%); ToastSeverity's internal const stays `ToastSeverities`
+  (the barrel aliases `ToastSeverities as ToastSeverity` — verified in
+  the dist bundle). All 4 join INTERNAL_RUNTIME_HELPERS: postbuild's
+  `renameDTSFile(…, 'index')` collapses every folder d.ts to one
+  index.d.ts (readdir order decides the survivor), so runtime constant
+  modules without a standalone d.ts must be excluded — their published
+  types live in Api.ts (`export declare const …`).
+- Pointers: utils folder pkg main/module → `./Utils.ts`; core exports
+  `./utils` → `./src/utils/Utils.ts`; primevue rollup
+  `@primevue/core/utils` alias → Utils.ts (retiring the batch-5 note
+  at rollup.config.mjs:132). The `./api` exports entry, the api folder
+  pkg, and the primevue api alias stay Api.js (barrel deferred).
+- tsconfig key order: jsonc/sort-keys (antfu default) is not
+  alphabetical — eslint --fix placed `stripInternal` after `noEmit`
+  (before `esModuleInterop`).
+
+Deferred: Api.js barrel + FilterService.js (documented rationale):
+
+- Namespace/value collision: FilterService is a type-only namespace
+  (Api.ts) + a runtime module attaching filter/filters/register;
+  merging into one module = TS2395 ×2 / TS2484 (namespace + const
+  same name).
+- Body wall: the published `filters.*` signatures (`value: unknown`)
+  are "lies" about the body (`value.toString()`, `.getTime()`,
+  `.toDateString()` on unknown; `between` treats filter as an array);
+  honest `any` annotations add ~16 tokens → ratchet fails (core
+  baseline 351, decrease-only). The generics route was probed and is
+  closed: unconstrained `T` fails the body (TS2339), constrained `T`
+  rejects what the published `value: unknown` surface accepts (TS2345),
+  the d.ts surface is AD-3-pinned, and the ratchet math doesn't move.
+  Erasure-cast targets need non-`any` interfaces + ~30 invasive edits.
+  The eradication campaign (plan decision 4) is the right venue.
+- The Api.js barrel needs no change: tsPlugin resolveId maps
+  extensionless relative imports to `.ts` when no `.js`/`.mjs` sibling
+  exists — it picks up the converted siblings automatically.
+
+Declaration surface: Utils.d.ts + Api.d.ts regenerate BYTE-IDENTICAL
+(first full run, empty diff). No AD-3 flag rows. index.d.ts zero churn.
+
+Gates (re-measured 2026-12-17, post-code-commit): core tsc 0E ·
+typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) · lint
+0E/3687W (the single jsonc/sort-keys error fixed pre-commit by
+--fix) · ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all
+at baseline — zero new `any` tokens) · core build green — dist/utils
+ships the merged runtime (named exports + star re-export intact,
+`pv_id_` marker present), dist/api keeps `ToastSeverities as
+ToastSeverity`, no `.ts` leakage · primevue build green (UMD + ESM) ·
+dts:drift zero-diff post-commit (4 packages, 14 d.ts regenerated) ·
+apidoc: semantic parity vs the HEAD build = 0 paths (see findings —
+the fixed-baseline byte gate is stale vs HEAD).
+
+AD-7 evidence (machine check): old 4 files vs merged Utils.ts, both
+sides transpiled with `tsc --removeComments` (target es2022, module
+esnext, `--ignoreConfig` + `--allowJs`) and diffed: getVNodeProp
+**byte-identical**; 3 documented non-observable binding conversions
+(COSHC/HelperSet/UniqueComponentId `export default` → named — the
+batch 5/6 category); 1 documented param-binding form (HelperSet ctor,
+above). The `@internal private declare` fields and the erasing
+casts/interfaces leave no trace in the emit.
+
+Findings:
+
+- apidoc baseline staleness (measured this batch): the 2616968-byte
+  pristine baseline (captured 10:58) is stale vs HEAD by exactly 6
+  semantic paths — `diff-apidoc.mjs --semantic` reports the SAME 6 for
+  HEAD and for Core B: usePassThrough param `options` → `ptOptions` +
+  description ADDED (reflects the passthrough d.ts committed Dec 14)
+  and the UseConfirm/UseDialog/UseStyle/UseToast module entries
+  REMOVED (their 4 `.js` runtimes were deleted by batch 6 at 14:35,
+  AFTER the baseline capture; a clean HEAD build does not reproduce
+  the entries — TypeDoc module inclusion is tree-state-sensitive, the
+  same class as the union-order noise documented in batch 1.3).
+  Union-order noise re-observed: 21 paths in the HEAD build, 0 in the
+  Core B build. Operational conclusion: the fixed-baseline byte
+  comparison is no longer attainable at HEAD; the per-batch gate is
+  `node apps/showcase/scripts/diff-apidoc.mjs --semantic <HEAD build>
+  <batch build>` = 0 paths (Core B measured IDENTICAL). The batch
+  4/5/6/Core A "byte-identical" records cannot be re-verified against
+  the current HEAD build state (the trees they were measured on are
+  gone); the semantic harness is the durable gate going forward.
+- The generator's eslint pass over merged Utils.ts: 0 errors / 8
+  warnings = exactly the 8 reused `any` tokens (ts/no-explicit-any is
+  warn-only).
+- Stale-reference sweep: zero references to the deleted utils `.js`
+  files or the api sibling `.js` paths remain (the only hits are in
+  apps .output build artifacts — untracked, regenerated by builds).
+
+Commits: `7e6a8b1f4` (code, 14 files) + ledger backfill (this file).
