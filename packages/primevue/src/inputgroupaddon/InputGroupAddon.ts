@@ -25,7 +25,7 @@ export interface InputGroupAddonPassThroughMethodOptions {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */

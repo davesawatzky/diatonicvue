@@ -24,7 +24,7 @@ export interface InputIconPassThroughMethodOptions<T = any> {
   /**
    * Defines valid attributes.
    */
-  attrs: any
+  attrs: Record<string, any>
   /**
    * Defines parent options.
    */
