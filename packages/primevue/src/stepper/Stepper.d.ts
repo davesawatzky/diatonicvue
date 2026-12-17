@@ -74,7 +74,7 @@ export interface StepperState {
   /**
    * Current active value state.
    */
-  d_value: any
+  d_value: string | number | undefined
   /**
    * Unique id for the Stepper component.
    */

@@ -74,7 +74,7 @@ export interface TagProps {
   /**
    * Value to display inside the tag.
    */
-  value?: any
+  value?: unknown
   /**
    * Severity type of the tag.
    */
