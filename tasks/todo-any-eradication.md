@@ -33,7 +33,7 @@ from memory.
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family; Tab default-slot dataP — 1.7e revert) | content slot `contentRef: (el: any) => void` + `itemSize: any`; TabSlots.default scope `dataP: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); 1.7e revert record: dataP converted `any` → `string \| undefined` (producer `cn()` declared `string \| undefined` — Tab.vue:110 computed bound at :255) then REVERTED pre-commit — slot-scope union rendered as bare `undefined` (last member), actively misleading, not 1.7c-style degradation; itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
-| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus`) and showcase typecheck resolves`primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView (then Select family — 1.7f) | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) + Select family value/option/optiongroup slot scope `value: any` / `option: any` (12 sites: Select.ts L588/630/648 · MultiSelect.ts L616/674/692 · Listbox.ts L500/518 · CascadeSelect.ts L506/520 · AutoComplete.ts L644/658 — 1.7f revert record) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus; 1.7f Select family: FormDoc/FilterDoc #value read `slotProps.value.label/.name/.code` + #option `.label/.name`, GroupDoc/PTViewer #optiongroup `.label/.code`) and showcase typecheck resolves`primevue/*` → `src/*` — `unknown` would break the demos. 1.7f mechanism confirmation: paths map → component dir `package.json` `types` → `<Component>.d.ts` mirror whose `DefineComponent<Props, Slots, Emits, Methods>` (Select.d.ts:811) binds the published *Slots — demo slotProps typed from there; the 12-site `unknown` conversion failed showcase typecheck (TS18046) and was reverted; voids the 1.7c dormancy finding — see 1.7f batch log | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
@@ -719,6 +719,18 @@ structure proof in comment) · `expandPath(path: string[])`.
         in-batch — apidoc renders slot-scope unions as last member (bare
         `undefined`, row 34 defect) — row 34 extended; apidoc parity
         CHANGED 3 · LOST 0 · ADDED 0)
+  - [x] 1.7f Select-family slot scope — probe + revert + flag (2026-12-17;
+        no source change; ratchet 1775 held): converted the 12 Select-family
+        slot-scope value/option/optiongroup sites to `unknown` (header/
+        footer precedent in the same files) → showcase typecheck FAILED
+        (FormDoc reads `slotProps.value.label/.name/.code` +
+        `slotProps.option.label/.name`; TS18046 on `slotProps.option`
+        observed) → root cause: component dir `package.json`
+        `types` → `.d.ts` mirror → `DefineComponent` binds the published
+        *Slots (Select.d.ts:811) — the 1.7c dormancy finding is voided;
+        reverted byte-exact to the 1.7e state; row 36 extended with the
+        mechanism + Select family; 1.7c/1.7d conversions stand on type-
+        compatibility with demo usage, not dormancy)
 
 ## Phase 2: forms + icons
 
@@ -5077,3 +5089,57 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   zero diff) · preview :3000 HTTP 200, clean teardown.
 - Commit: `07d7b7cb4` `types(any-eradication): batch 1.7e — ConfirmDialog
   confirmation + Popover target` (5 files, +11/−11).
+
+### Batch 1.7f — Select-family slot scope: probe, revert, flag (12 sites, no source change)
+
+- Scope: no committed source change — calibration batch. Attempted the 12
+  Select-family slot-scope `value: any` / `option: any` sites (Select.ts
+  L588/630/648 · MultiSelect.ts L616/674/692 · Listbox.ts L500/518 ·
+  CascadeSelect.ts L506/520 · AutoComplete.ts L644/658) → `unknown`
+  (header/footer precedent in the same files; internal SelectOption is
+  scalar-or-object). Result: showcase typecheck FAILED → reverted all 10
+  files to the committed 1.7e state; ratchet 1775 held; flag row 36
+  extended.
+- Probe history: a Select-only probe (.ts edit, no dts regeneration) passed
+  showcase typecheck — this seeded the false belief that the published
+  *Slots interfaces were compile-time-inert (the 1.7c "dormancy" finding).
+  The full 12-site batch + generate:dts then failed showcase typecheck —
+  observed: `doc/tailwind/samples/FormDoc.vue(130,153)` and `(131,25):
+  error TS18046: 'slotProps.option' is of type 'unknown'` (output was
+  tail-truncated; the #value reads at :121-122 are typed the same way and
+  very likely errored above the cut).
+- Root cause (mechanism, now precise): showcase tsconfig.typecheck extends
+  .nuxt/tsconfig which paths-maps `primevue/*` → `packages/primevue/src/*`;
+  TS directory resolution reads the component dir `package.json`
+  (`select/package.json`: `"types": "./Select.d.ts"`) → the showcase
+  resolves component TYPES from the generated `.d.ts` mirror, whose
+  `declare const Select: DefineComponent<SelectProps, SelectSlots,
+  SelectEmits, SelectMethods>` (Select.d.ts:811) binds the published
+  *Slots. Demo slotProps are typed from there — `unknown` breaks every demo
+  that reads domain fields off slot scope. The Select-only probe was clean
+  only because generate:dts had not run (the mirror still said `any`).
+- Ledger corrections: (1) the 1.7c dormancy finding ("only Badge.vue uses
+  defineSlots → published Slots interfaces are apidoc/doc surfaces only")
+  is VOID for slot typing — the mirror's DefineComponent binding is the
+  live path; (2) 1.7c/1.7d conversions remain VALID — their gates ran with
+  regenerated mirrors and passed because the target types are compatible
+  with demo usage (`class: string` feeds class bindings;
+  `a11yAttrs: Record<string, unknown>` spreads; header/footer
+  `value: unknown`/`options: unknown[]` — TemplateDoc uses `<template
+  #header>`/`#footer>` with NO slotProps binding), not because the
+  interfaces were inert; (3) row 36's original mechanism claim ("showcase
+  typecheck resolves `primevue/*` → `src/*` — unknown would break the demos")
+  is CONFIRMED, now with the exact resolution chain.
+- Demos read (evidence): FilterDoc #value (`slotProps.value` truthiness +
+  `.label`/`.name`/`.code`) + #option (`.label`/`.name`); FormDoc same;
+  GroupDoc/PTViewer #optiongroup (`.label`/`.code`). The other four
+  family components share the slot-scope shape.
+- Gates: source tree restored byte-exact (`git status` clean for
+  packages/primevue/src + scripts/; ratchet recount 1775 at baseline) —
+  the batch's gates are the committed 1.7e state's (all green at
+  cd9aded55) plus the probe record above.
+- Lesson for remaining slot-scope work (1.7g+, phases 2-4): EVERY published
+  *Slots edit is a live compile-time change for the showcase — run showcase
+  typecheck AFTER generate:dts (mirror regenerated), never on .ts-only
+  state; and type the target against what demos actually read off slot
+  scope, not just the runtime producer.
