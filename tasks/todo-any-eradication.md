@@ -41,6 +41,7 @@ from memory.
 | Tree (then InputGroup, InputGroupAddon, OrganizationChart — same shape ×4) | Slots catch-all `[key: string]: (node: any) => VNode[]` | `@todo`-marked placeholder in source — the named slots carry the real contract; param shape undocumented, no runtime evidence for a tighter type; 4 files share the shape with divergent param meanings | keep (placeholder catch-all — revisit with a slots typing pass) |
 | ConfirmationOptions (1.6f — not an `any` retention) | `acceptProps`/`rejectProps` `object` → `ButtonProps` + new `closeOnEscape?: boolean` member | ConfirmDialog template/script read the ButtonProps surface (`rejectProps?.text`, `acceptProps.icon`) and the JSDoc already declared `@type {ButtonProps}`; `closeOnEscape` is consumed by the ConfirmDialog computed → Dialog `close-on-escape` but was absent from the interface. Object-literal consumers now face excess-property checks (narrowing) | accepted root-cause fix (1.6f; apidoc parity CHANGED 2 + ADDED 1 · LOST 0) |
 | Checkbox/RadioButton/CheckboxGroup/RadioButtonGroup (1.7a) | value-family emits `update:modelValue`/`value-change` `(value: any) => void` (8 sites: Checkbox.ts L273/283 · RadioButton.ts L221/226 · CheckboxGroup.ts L130/135 · RadioButtonGroup.ts L130/135) | consumer boundary (OUT direction): the emit payload reaches consumer handlers with arbitrary param shapes — showcase `doc/forms/ResolversDoc.vue` binds RadioButtonGroup `@update:model-value` to `changeResolver: (schema: string) => void`, and under strictFunctionTypes an `unknown` payload is not assignable to a string-param handler (contravariance); showcase is out of scope (plan decision 6), and external consumers write typed-param handlers that `any` accepts and `unknown` rejects. Props (IN) converted to `unknown` per 1.2a — contrast Select 1.2a emits → `unknown` (its in-repo consumers happened to be compatible) | keep (consumer boundary — same class as the slot-scope / option-field-callback rows) |
+| Stepper (1.7b) | `'update:value': (value: any) => void` + its `@param {any}` JSDoc (Stepper.ts L146/148) | consumer boundary (OUT direction): the payload is the concrete union `string \| number \| undefined` (updateValue signature — Stepper.vue:38), but the showcase binds `v-model:value` to `ref(1)` (number, TemplateDoc.vue:4/20): neither the concrete union nor `unknown` is assignable to a number-typed v-model target; external consumers write typed-param handlers | keep (consumer boundary — same class as the 1.7a value-family emits row) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -681,6 +682,17 @@ structure proof in comment) · `expandPath(path: string[])`.
         (schema: string) => void, strictFunctionTypes contravariance breaks
         under unknown + showcase out of scope (new flag row); 17 type edits
         1:1 with apidoc CHANGED 17 · LOST 0 · ADDED 0)
+  - [x] 1.7b value-family residue — Tag + Stepper .ts (2026-12-16; ratchet
+        −4; TagProps.value → unknown (1.7a/1.2a precedent — display-only
+        value, SFC mirrors `value: null` + `{{ value }}` interpolation);
+        StepperState.d_value → string | number | undefined (concrete SFC
+        mirror — Stepper.vue:30 `ref<string | number | undefined>(props.value)`;
+        both interfaces dormant in-package: TagProps only via volt
+        @vue-ignore extends, StepperState zero importers); Stepper
+        'update:value' emit KEPT any — consumer boundary: showcase
+        v-model:value target is ref(1) (number), neither the concrete union
+        nor unknown assignable (new flag row); apidoc parity CHANGED 2 ·
+        LOST 0 · ADDED 0)
 
 ## Phase 2: forms + icons
 
@@ -4878,3 +4890,41 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `lsof -ti:3000` teardown.
 - Commit: `0fca7172d` `types(any-eradication): batch 1.7a — value-family
   props → unknown/number` (13 files, +35/−35).
+
+### Batch 1.7b — value-family residue (Tag value → unknown, Stepper d_value → concrete)
+
+- Scope: Tag.ts 1 token + Stepper.ts 1 token + `.d.ts` mirrors (ratchet
+  1853 → **1849, −4**: `.ts` −2 + `.d.ts` −2; public `.ts` change → apidoc
+  parity). Second Track-2 long-tail batch — the 1.7a continuation.
+- Evidence: TagProps.value — 1.7a value-family precedent (display-domain
+  value, no concrete domain type); Tag.vue:14-15 `value: null` mirror +
+  Tag.vue:41-42 `value != null` guard / `{{ value }}` interpolation;
+  showcase binds `:value="slotProps.data.inventoryStatus"` (any slot scope —
+  assignable to unknown). StepperState.d_value — concrete SFC mirror:
+  Stepper.vue:30 `ref<string | number | undefined>(props.value)` + the value
+  prop `string | number | undefined` (Stepper.ts:95) + updateValue/
+  isStepActive signatures (Stepper.vue:38/45); both interfaces dormant
+  in-package (TagProps: only volt's `@vue-ignore` extends; StepperState:
+  zero importers) — zero ripple, gates confirmed.
+- Conversions: Tag.ts L81 `value?: any` → `unknown`; Stepper.ts L81
+  `d_value: any` → `string | number | undefined`.
+- Keeps (flagged): Stepper.ts L146/148 `'update:value': (value: any) => void`
+  + its `@param {any}` JSDoc — consumer boundary (OUT direction): the payload
+  is the concrete union `string | number | undefined` (updateValue
+  signature), but the showcase binds `v-model:value="activeStep"` with
+  `activeStep = ref(1)` (number, TemplateDoc.vue:4/20) — neither the
+  concrete union nor `unknown` is assignable to a number-typed v-model
+  target; external consumers write typed-param handlers. New flag row in
+  this backfill — same class as the 1.7a value-family emits row. The
+  remaining `any` in the two files are all flag-covered (PT
+  instance/attrs/parent + `[key: string]: any` attribute bags +
+  `dt?: DesignToken<any>`).
+- Gates: primevue + showcase typecheck 0E · unit 439P/0F of 439 · lint
+  0E/866W · generate:dts 256 files generated, 2 mirrors verified · apidoc
+  parity 2 intended `.type` changes (StepperState.d_value + TagProps.value),
+  0 REMOVED/ADDED/LOST (parity-17b.txt; snapshot apidoc-17b-before.json) ·
+  ratchet recount green at 1849, baseline lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `20b61c03b` `types(any-eradication): batch 1.7b — Tag value →
+  unknown, Stepper d_value → concrete` (5 files, +5/−5).
