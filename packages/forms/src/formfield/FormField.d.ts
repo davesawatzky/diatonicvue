@@ -10,6 +10,7 @@ import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevu
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { Component, VNode } from 'vue'
 import type { PassThroughOptions } from '../types'
+import type { useFormFieldProps } from '../useform'
 
 export type FormFieldPassThroughOptionType = FormFieldPassThroughAttributes | ((options: FormFieldPassThroughMethodOptions) => FormFieldPassThroughAttributes | string) | string | null | undefined
 /**
@@ -146,7 +147,7 @@ export interface FormFieldSlots {
     /**
      * @todo
      */
-    props: any
+    props: useFormFieldProps
     /**
      * The value of the form field.
      */

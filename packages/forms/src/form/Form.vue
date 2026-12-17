@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { useFormOptions, useFormReturn } from '@primevue/forms/useform'
+import type { useFormFieldOptions, useFormFieldProps, useFormOptions, useFormReturn } from '@primevue/forms/useform'
 import type { PropType } from 'vue'
 import { omit } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -56,7 +56,7 @@ const emit = defineEmits(['submit', 'reset'])
 // type-only macro — no runtime delta.
 defineSlots<{
   default: (props: {
-    register: (field: string, options: any) => any
+    register: (field: string, options: useFormFieldOptions) => useFormFieldProps | Record<string, unknown>
     valid: boolean
     reset: () => void
     [key: string]: any
@@ -67,14 +67,14 @@ defineSlots<{
 // setup()): useForm() ran inside setup(), i.e. BEFORE BaseComponent's
 // beforeCreate hook, immediate watchers and provides (applyOptions) — the
 // call order below keeps that sequence (useForm before useBaseComponent).
-const formRef = ref<any>(null)
+const formRef = ref<HTMLFormElement | null>(null)
 const $form = useForm(props)
 
 function submit() {
   formRef.value?.requestSubmit()
 }
 
-function register(field: any, options: any) {
+function register(field: string, options: useFormFieldOptions): useFormFieldProps | Record<string, unknown> {
   if (!options?.novalidate) {
     const [, fieldProps] = $form.defineField(field, options)
 

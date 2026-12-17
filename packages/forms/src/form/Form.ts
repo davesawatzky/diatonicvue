@@ -11,7 +11,7 @@ import type { DesignToken, EmitFn, PassThrough } from '@primevue/core'
 import type { ComponentHooks } from '@primevue/core/basecomponent'
 import type { VNode } from 'vue'
 import type { PassThroughOptions } from '../types'
-import type { useFormFieldState } from '../useform'
+import type { useFormFieldOptions, useFormFieldProps, useFormFieldState } from '../useform'
 
 export type FormPassThroughOptionType = FormPassThroughAttributes | ((options: FormPassThroughMethodOptions) => FormPassThroughAttributes | string) | string | null | undefined
 
@@ -232,7 +232,7 @@ export interface FormSlots {
        * @param options - Configuration options for the field, such as validation rules.
        * @returns - Returns an object or value representing the registered field.
        */
-      register: (field: string, options: any) => any
+      register: (field: string, options: useFormFieldOptions) => useFormFieldProps | Record<string, unknown>
       /**
        * Resets the entire form state, clearing values and validation statuses.
        */
