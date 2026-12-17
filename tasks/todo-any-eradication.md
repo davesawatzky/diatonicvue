@@ -342,6 +342,20 @@ structure proof in comment) · `expandPath(path: string[])`.
         `HTMLStyleElement`/`HTMLElement` containers with the TieredMenu
         div-ref cast, `!` at the unguarded onEnter set + the onLeave
         setTimeout closure; unknown-param EventBus handlers with inner casts)
+  - [x] 1.6i ref/inject/event/instance-map contracts (35 → 0 across 4 files)
+        (2026-12-16; ratchet −35; Image mask/container `HTMLElement | null`
+        + `previewClick` boolean with the div-ref cast, `!` at the
+        unguarded ZIndex/addClass/focus reads, `querySelector<HTMLElement>`,
+        after-leave `el: Element` + cast (TieredMenu house pattern);
+        StepPanel three local inject interfaces (PcStepperShape mirrors the
+        Stepper 1.6e signature) + `string | number | undefined` value chain;
+        Rating MouseEvent/FocusEvent/Event per binding + sourceCapabilities
+        structural intersection (absent from lib.dom) + `number | null`
+        model value; DynamicDialog `DynamicDialogEntry` local intersection
+        (declared instance + runtime visible/key), unknown bus handlers with
+        inner casts, `key!` index reads, `getTemplateItems(unknown)` →
+        `unknown[]` (:is accepts unknown — probe-verified); all four files
+        fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -3523,3 +3537,67 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   HTTP 200, clean `lsof -ti:3000` teardown.
 - Commit: `0da479336` `types(any-eradication): batch 1.6h — toast message
   & container contracts (16 tokens, 2 files)` (+3 files, +33/−25).
+
+### Batch 1.6i — ref/inject/event/instance-map contracts (35 tokens → 0)
+- Scope: 4 SFCs (Image, StepPanel, Rating, DynamicDialog), 35 `any` tokens
+  (ratchet 2243 → **2208, −35**). All four files now fully `any`-free.
+  SFC-only batch — no public .ts change (DynamicDialogEntry + the three
+  inject interfaces are SFC-internal; DynamicDialogOptions.ts untouched —
+  its consumer-boundary `any`s (data payloads/templates/index signature/
+  generic defaults) are a flag-list candidate for a dialog-family batch)
+  → generate:dts + apidoc parity skipped. Contracts probe-verified with
+  vue-tsc before apply (throwaway SFC: TS2630 fires identically on the
+  typed toolbarRef param — the @ts-expect-error stays consumed; an
+  unassigned-let closure read is clean (no TS2454) but null-init lets need
+  `!` at the off() sites (TS2345); `<component :is>` accepts `unknown`;
+  scratch deleted).
+- Contracts: Image `mask`/`container` → `HTMLElement | null` (the unassigned
+  `container` keeps the vestigial literal read — `!` at the sole unguarded
+  `ZIndex.clear(container!)`), `previewClick` → `boolean | undefined`,
+  maskRef `(el: Element | ComponentPublicInstance | null)` + `el as
+  HTMLElement | null` (TieredMenu:851 div-ref precedent), toolbarRef typed
+  param (self-assignment quirk + directive intact — probe-verified),
+  onMaskClick → `MouseEvent` + `event.target as Element` local const
+  (VirtualScroller:754 precedent), onMaskKeydown → `KeyboardEvent`,
+  `mask!` at the three post-assignment ZIndex/addClass/focus reads,
+  `mask!.querySelector<HTMLElement>` (TreeNode:593 precedent — plain
+  querySelector yields `Element | null`, which lacks `.focus()`),
+  onAfterLeave `(el: Element)` + `ZIndex.clear(el as HTMLElement)`
+  (TieredMenu:598 house pattern). StepPanel three file-local inject
+  interfaces — `PcStepperShape { $el, $id, d_value?: unknown, updateValue }`
+  (mirrors the Stepper 1.6e signature) + `PcStepItemShape { value?, $el }`
+  + `PcStepListShape { $el }` (StepItem 1.6b precedent), `$pcStepper!.$el`
+  + the ternary `!` on the findSingle input (the impl guards isElement —
+  undefined input returns null, original tolerance preserved), updateValue
+  `(val: string | number | undefined)` + four slot lambdas. Rating event
+  chain per binding — onOptionClick `MouseEvent`, onFocus/onBlur
+  `FocusEvent`, onChange/onOptionSelect/updateModel `Event` (Checkbox/
+  RadioButton precedent) — `sourceCapabilities` via structural intersection
+  cast (absent from lib.dom: no InputDeviceCapabilities/firesTouchEvents in
+  TS 6.0.3), `updateModel` value → `number | null` (the `value || null`
+  0→null quirk preserved), both toggleCallback slot lambdas → `(event:
+  Event)` (no showcase Rating consumers). DynamicDialog `DynamicDialogEntry`
+  = declared `DynamicDialogInstance` & `{ visible?: boolean, key?: string }`
+  (local alias — 1.6h ToastMessageEntry precedent; the runtime openListener
+  assigns visible/key before storing), instanceMap →
+  `Record<string, DynamicDialogEntry>`, openListener/closeListener →
+  `(evt: unknown)` bus handlers with inner destructure casts (EventBus
+  Handler signature — ConfirmDialog 1.6f precedent), closure lets keep the
+  `= null` init + `!` ×2 at the off() sites (probe: TS2345), `key!` at both
+  instanceMap index reads, onDialogHide/onDialogAfterHide →
+  `DynamicDialogEntry`, `getTemplateItems(template: unknown): unknown[]` —
+  probe-verified `<component :is>` accepts unknown (the
+  DynamicDialogTemplates.header `any` input stays public/untouched).
+- Keeps: none — all 35 converted. Note: the Rating census "9" was
+  line-based; L134 `updateModel(event: any, value: any)` carries two tokens
+  (actual 10).
+- Runtime behavior unchanged: type-only edits (+81/−50 across 5 files —
+  4 SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2243 → **2208 (−35)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000
+  HTTP 200, clean `lsof -ti:3000` teardown.
+- Commit: `cae605bd3` `types(any-eradication): batch 1.6i — Image/StepPanel/
+  Rating/DynamicDialog event + ref + inject types (35 tokens)` (+5 files,
+  +81/−50).
