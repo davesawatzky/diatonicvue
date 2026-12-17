@@ -9,7 +9,7 @@
 import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import { addClass, removeClass } from '@primeuix/utils/dom'
-import * as BaseDirectiveModule from '@primevue/core/basedirective'
+import BaseDirective from '@primevue/core/basedirective'
 import AnimateOnScrollStyle from 'primevue/animateonscroll/style'
 
 /**
@@ -110,38 +110,6 @@ interface AnimateOnScrollDirectiveInstance extends AnimateOnScrollDirectiveMetho
   animationState: 'enter' | 'leave' | undefined
   animationEndListener: (() => void) | undefined
 }
-
-/**
- * Directive definition accepted by `BaseAnimateOnScroll.extend` — the local
- * shape of the core `_extend` options (see the `BaseDirective` bridge below).
- */
-interface AnimateOnScrollDirectiveDefinition {
-  created?: (this: AnimateOnScrollDirectiveInstance) => void
-  mounted?: (this: AnimateOnScrollDirectiveInstance) => void
-  unmounted?: (this: AnimateOnScrollDirectiveInstance) => void
-  observer?: IntersectionObserver | undefined
-  resetObserver?: IntersectionObserver | undefined
-  isObserverActive?: boolean
-  animationState?: 'enter' | 'leave' | undefined
-  animationEndListener?: (() => void) | undefined
-  methods: AnimateOnScrollDirectiveMethods
-}
-
-/**
- * AD-5 bridge (js-to-ts-parity): the core `basedirective` types module
- * declares the hook/instance interfaces but no default export, so a default
- * import resolves to a synthetic namespace without `extend`. Bridge the
- * runtime module's actual shape locally — no untyped escapes, no core
- * churn — until core grows a proper enabler type (escalation path recorded
- * in the campaign plan).
- */
-const BaseDirective = (BaseDirectiveModule as unknown as {
-  default: {
-    extend: (options?: { style?: unknown }) => {
-      extend: (name: string, definition: AnimateOnScrollDirectiveDefinition) => ObjectDirective
-    }
-  }
-}).default
 
 /**
  * Merged from BaseAnimateOnScroll.js — the directive base shared with the

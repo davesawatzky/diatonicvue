@@ -15,7 +15,7 @@ import { addClass, createElement, fadeIn, findSingle, getAttribute, getOuterHeig
 import { isEmpty } from '@primeuix/utils/object'
 import { uuid } from '@primeuix/utils/uuid'
 import { ZIndex } from '@primeuix/utils/zindex'
-import * as BaseDirectiveModule from '@primevue/core/basedirective'
+import BaseDirective from '@primevue/core/basedirective'
 import { ConnectedOverlayScrollHandler } from '@primevue/core/utils'
 import TooltipStyle from 'primevue/tooltip/style'
 
@@ -262,17 +262,6 @@ interface TooltipDirectiveInstance extends TooltipDirectiveMethods {
 }
 
 /**
- * Directive definition accepted by `BaseTooltip.extend` — the local shape
- * of the core `_extend` options (see the `BaseDirective` bridge below).
- */
-interface TooltipDirectiveDefinition {
-  beforeMount?: (this: TooltipDirectiveInstance, el: TooltipElement, options: TooltipRuntimeBinding) => void
-  updated?: (this: TooltipDirectiveInstance, el: TooltipElement, options: TooltipRuntimeBinding) => void
-  unmounted?: (this: TooltipDirectiveInstance, el: TooltipElement, options: TooltipRuntimeBinding) => void
-  methods: TooltipDirectiveMethods
-}
-
-/**
  * Host/target element the directive binds to, plus the tooltip overlay it
  * spawns — both share the `$_ptooltip_*` bookkeeping namespace, except the
  * window resize listener, which uses the `$_p*` prefix verbatim from the
@@ -321,22 +310,6 @@ interface TooltipRuntimeBinding {
   modifiers?: TooltipDirectiveModifiers | undefined
   instance?: DirectiveBinding['instance']
 }
-
-/**
- * AD-5 bridge (js-to-ts-parity): the core `basedirective` types module
- * declares the hook/instance interfaces but no default export, so a default
- * import resolves to a synthetic namespace without `extend`. Bridge the
- * runtime module's actual shape locally — no untyped escapes, no core
- * churn — until core grows a proper enabler type (escalation path recorded
- * in the campaign plan).
- */
-const BaseDirective = (BaseDirectiveModule as unknown as {
-  default: {
-    extend: (options?: { style?: unknown }) => {
-      extend: (name: string, definition: TooltipDirectiveDefinition) => ObjectDirective
-    }
-  }
-}).default
 
 /**
  * Merged from BaseTooltip.js — the directive base shared with the

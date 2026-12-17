@@ -12,7 +12,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import { addClass, getTargetElement, hasClass, isElement, removeClass } from '@primeuix/utils/dom'
-import * as BaseDirectiveModule from '@primevue/core/basedirective'
+import BaseDirective from '@primevue/core/basedirective'
 import StyleClassStyle from 'primevue/styleclass/style'
 
 /**
@@ -140,16 +140,6 @@ interface StyleClassDirectiveInstance extends StyleClassDirectiveMethods {
 }
 
 /**
- * Directive definition accepted by `BaseStyleClass.extend` — the local shape
- * of the core `_extend` options (see the `BaseDirective` bridge below).
- */
-interface StyleClassDirectiveDefinition {
-  mounted?: (this: StyleClassDirectiveInstance, el: StyleClassElement, binding: StyleClassRuntimeBinding) => void
-  unmounted?: (this: StyleClassDirectiveInstance, el: StyleClassElement) => void
-  methods: StyleClassDirectiveMethods
-}
-
-/**
  * Host element StyleClass binds to and the resolved target it decorates —
  * the directive's bookkeeping state lives on the host
  * (`$_pstyleclass_clicklistener`) and on the target
@@ -180,22 +170,6 @@ interface StyleClassElement extends HTMLElement {
 interface StyleClassRuntimeBinding {
   value: StyleClassOptions
 }
-
-/**
- * AD-5 bridge (js-to-ts-parity): the core `basedirective` types module
- * declares the hook/instance interfaces but no default export, so a default
- * import resolves to a synthetic namespace without `extend`. Bridge the
- * runtime module's actual shape locally — no untyped escapes, no core
- * churn — until core grows a proper enabler type (escalation path recorded
- * in the campaign plan).
- */
-const BaseDirective = (BaseDirectiveModule as unknown as {
-  default: {
-    extend: (options?: { style?: unknown }) => {
-      extend: (name: string, definition: StyleClassDirectiveDefinition) => ObjectDirective
-    }
-  }
-}).default
 
 /**
  * Merged from BaseStyleClass.js — the directive base shared with the

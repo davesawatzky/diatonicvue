@@ -13,7 +13,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import { createElement, focus, getFirstFocusableElement, getLastFocusableElement, isFocusableElement } from '@primeuix/utils/dom'
 import { isNotEmpty } from '@primeuix/utils/object'
-import * as BaseDirectiveModule from '@primevue/core/basedirective'
+import BaseDirective from '@primevue/core/basedirective'
 import FocusTrapStyle from 'primevue/focustrap/style'
 
 export type FocusTrapDirectivePassThroughOptionType = FocusTrapDirectivePassThroughAttributes | null | undefined
@@ -143,17 +143,6 @@ interface FocusTrapDirectiveInstance extends FocusTrapDirectiveMethods {
 }
 
 /**
- * Directive definition accepted by `BaseFocusTrap.extend` — the local shape
- * of the core `_extend` options (see the `BaseDirective` bridge below).
- */
-interface FocusTrapDirectiveDefinition {
-  mounted?: (this: FocusTrapDirectiveInstance, el: FocusTrapElement, binding: FocusTrapRuntimeBinding) => void
-  updated?: (this: FocusTrapDirectiveInstance, el: FocusTrapElement, binding: FocusTrapRuntimeBinding) => void
-  unmounted?: (this: FocusTrapDirectiveInstance, el: FocusTrapElement) => void
-  methods: FocusTrapDirectiveMethods
-}
-
-/**
  * Host element FocusTrap binds to — the trapped container plus the hidden
  * focusable elements it injects, sharing the `$_pfocustrap_*` bookkeeping
  * namespace (mutation observer, focus listeners, hidden-element links).
@@ -178,22 +167,6 @@ interface FocusTrapElement extends HTMLElement {
 interface FocusTrapRuntimeBinding {
   value?: FocusTrapOptions | undefined
 }
-
-/**
- * AD-5 bridge (js-to-ts-parity): the core `basedirective` types module
- * declares the hook/instance interfaces but no default export, so a default
- * import resolves to a synthetic namespace without `extend`. Bridge the
- * runtime module's actual shape locally — no untyped escapes, no core
- * churn — until core grows a proper enabler type (escalation path recorded
- * in the campaign plan).
- */
-const BaseDirective = (BaseDirectiveModule as unknown as {
-  default: {
-    extend: (options?: { style?: unknown }) => {
-      extend: (name: string, definition: FocusTrapDirectiveDefinition) => ObjectDirective
-    }
-  }
-}).default
 
 /**
  * Merged from BaseFocusTrap.js — the directive base shared with the

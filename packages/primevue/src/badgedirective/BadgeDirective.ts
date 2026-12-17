@@ -12,7 +12,7 @@ import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import { addClass, createElement, hasClass, removeClass } from '@primeuix/utils/dom'
 import { uuid } from '@primeuix/utils/uuid'
-import * as BaseDirectiveModule from '@primevue/core/basedirective'
+import BaseDirective from '@primevue/core/basedirective'
 import BadgeDirectiveStyle from 'primevue/badgedirective/style'
 
 export type BadgeDirectivePassThroughOptionType = BadgeDirectivePassThroughAttributes | ((options: BadgeDirectivePassThroughMethodOptions) => BadgeDirectivePassThroughAttributes) | null | undefined
@@ -194,31 +194,6 @@ interface BadgeDirectiveInstance {
   cx: (key?: string) => string | undefined
   ptm: (key?: string, params?: Record<string, unknown>) => Record<string, unknown>
 }
-
-/**
- * Directive definition accepted by `BaseBadgeDirective.extend` — the local
- * shape of the core `_extend` options (see the `BaseDirective` bridge below).
- */
-interface BadgeDirectiveDefinition {
-  mounted?: (this: BadgeDirectiveInstance, el: BadgeHostElement, binding: BadgeDirectiveRuntimeBinding) => void
-  updated?: (this: BadgeDirectiveInstance, el: BadgeHostElement, binding: BadgeDirectiveRuntimeBinding) => void
-}
-
-/**
- * AD-5 bridge (js-to-ts-parity): the core `basedirective` types module
- * declares the hook/instance interfaces but no default export, so a default
- * import resolves to a synthetic namespace without `extend`. Bridge the
- * runtime module's actual shape locally — no untyped escapes, no core
- * churn — until core grows a proper enabler type (escalation path recorded
- * in the campaign plan).
- */
-const BaseDirective = (BaseDirectiveModule as unknown as {
-  default: {
-    extend: (options?: { style?: unknown }) => {
-      extend: (name: string, definition: BadgeDirectiveDefinition) => ObjectDirective
-    }
-  }
-}).default
 
 /**
  * Merged from BaseBadgeDirective.js — the directive base shared with the

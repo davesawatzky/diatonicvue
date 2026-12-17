@@ -12,7 +12,7 @@ import type { DirectiveHooks } from '@primevue/core/basedirective'
 import type { PassThroughOptions } from 'primevue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import { addClass, createElement, getAttribute, getHeight, getOffset, getOuterHeight, getOuterWidth, getWidth, removeClass } from '@primeuix/utils/dom'
-import * as BaseDirectiveModule from '@primevue/core/basedirective'
+import BaseDirective from '@primevue/core/basedirective'
 import RippleStyle from 'primevue/ripple/style'
 
 export type RippleDirectivePassThroughOptionType = RippleDirectivePassThroughAttributes | null | undefined
@@ -105,35 +105,6 @@ interface RippleDirectiveInstance extends RippleDirectiveMethods {
   cx: (key?: string) => string | undefined
   ptm: (key?: string, params?: Record<string, unknown>) => Record<string, unknown>
 }
-
-/**
- * Directive definition accepted by `BaseRipple.extend` — the local shape
- * of the core `_extend` options (see the `BaseDirective` bridge below).
- */
-interface RippleDirectiveDefinition {
-  watch?: {
-    'config.ripple'?: (this: RippleDirectiveInstance, newValue: boolean) => void
-  }
-  unmounted?: (this: RippleDirectiveInstance, el: HTMLElement) => void
-  timeout?: ReturnType<typeof setTimeout> | undefined
-  methods: RippleDirectiveMethods
-}
-
-/**
- * AD-5 bridge (js-to-ts-parity): the core `basedirective` types module
- * declares the hook/instance interfaces but no default export, so a default
- * import resolves to a synthetic namespace without `extend`. Bridge the
- * runtime module's actual shape locally — no untyped escapes, no core
- * churn — until core grows a proper enabler type (escalation path recorded
- * in the campaign plan).
- */
-const BaseDirective = (BaseDirectiveModule as unknown as {
-  default: {
-    extend: (options?: { style?: unknown }) => {
-      extend: (name: string, definition: RippleDirectiveDefinition) => ObjectDirective
-    }
-  }
-}).default
 
 /**
  * Merged from BaseRipple.js — the directive base shared with the
