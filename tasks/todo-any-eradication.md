@@ -297,6 +297,13 @@ structure proof in comment) · `expandPath(path: string[])`.
         Element + `as HTMLElement` for the ZIndex hooks, menubarRef-style
         ComponentPublicInstance cast for the function ref; Inplace close
         optional param for the `closeCallback: () => void` slot contract)
+  - [x] 1.6d declared-type contracts (9 → 0 across 5 files)
+        (2026-12-16; ratchet −9; PropType<any[]> → .d.ts-backed types —
+        MenuItem[] for Breadcrumb model, MeterItem[] for MeterGroup/
+        MeterGroupLabel value (+ meterCalculatedStyles/getPTOptions param
+        family); Carousel structural-cast precedent for the InlineMessage
+        vestigial sticky/life reads; Knob valueTemplate cast per its .d.ts
+        `(val: number) => string`)
 
 ## Phase 2: forms + icons
 
@@ -3230,3 +3237,45 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   teardown.
 - Commit: `afe77fd5f` `types(any-eradication): batch 1.6c — DOM event
   handler contracts (17 tokens, 10 files)` (+11 files, +29/−25).
+
+### Batch 1.6d — declared-type contracts (9 tokens → 0)
+- Scope: 5 long-tail SFCs, 9 `any` tokens (ratchet 2300 → **2291, −9**;
+  SFC-only batch — no public .ts change → generate:dts + apidoc parity
+  skipped). All 5 files are now fully `any`-free.
+- Contracts: Breadcrumb `model` → `PropType<MenuItem[]>` (Breadcrumb.d.ts
+  `model?: MenuItem[] | undefined | null`; `import type { MenuItem } from
+  'primevue/menuitem'` per TieredMenu/TabMenu/MegaMenu/ContextMenu — type-
+  import group, external paths alphabetical). MeterGroup `value` →
+  `PropType<MeterItem[]>` + `meterCalculatedStyles(val)` /
+  `getPTOptions(value)` params → `MeterItem` (MeterGroup.d.ts `value?:
+  MeterItem[] | undefined | null`; MeterItem exported from MeterGroup.ts —
+  label/value/color/icon; sibling type import `from './MeterGroup'` per
+  Badge/Carousel/Galleria/TableHeader precedent; internal type import after
+  externals per TieredMenuSub). MeterGroupLabel `value` → `PropType<
+  MeterItem[]>` (local $parentInstance shape already types `percentValue:
+  (meter: number) => string` — exact match for val.value).
+- InlineMessage `(props as any).sticky/.life` → `(props as { sticky?:
+  unknown })` / `(props as { life?: number })` (Carousel.vue:105
+  `(props as { allowAutoplay?: boolean }).allowAutoplay` precedent for
+  undeclared/vestigial reads; life typed number per Message.vue
+  `life: { type: Number }` — `number | undefined` assignable to the
+  setTimeout delay; the existing comment already documents the vestigial
+  always-undefined semantics). Knob `(props.valueTemplate as (val: any)
+  => any)` → `(val: number) => string` (Knob.d.ts `valueTemplate?:
+  ((val: number) => string) | string | undefined`; string branch handled by
+  the typeof guard above; d_value.value any-typed via the core
+  UseBaseEditableHolder interface).
+- Nullability note: `default: null` + `PropType<T[]>` infers non-nullable
+  under vue-tsc (TieredMenu `PropType<MenuItem[]>` + `default: null`
+  precedent; MeterGroup's existing unguarded `props.value.reduce` proves
+  it) — the element-type swap preserves the inference.
+- Keeps: none — all 9 converted, no flag-row coverage needed.
+- Runtime behavior unchanged: type-only edits (+12/−9 across 5 SFCs +
+  ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2300 →
+  **2291 (−9)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `e5cd3425d` `types(any-eradication): batch 1.6d — declared-type
+  contracts (9 tokens, 5 files)` (+6 files, +12/−9).
