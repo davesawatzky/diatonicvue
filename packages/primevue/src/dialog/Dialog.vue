@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { cn } from '@primeuix/utils'
 import { addClass, addStyle, focus as focusElement, getOuterHeight, getOuterWidth, getViewport, setAttribute } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -165,9 +165,9 @@ const emit = defineEmits([
 // internal-only (not in DialogState) and stay top-level refs.
 const containerVisible = ref(props.visible)
 const maximized = ref(false)
-const focusableMax = ref<any>(null)
-const focusableClose = ref<any>(null)
-const target = ref<any>(null)
+const focusableMax = ref<boolean | null>(null)
+const focusableClose = ref<boolean | null>(null)
+const target = ref<Element | null>(null)
 const state = reactive({ containerVisible, maximized })
 
 // DialogStyle reads `instance.maximized` (root class map) — exposed members
@@ -189,21 +189,23 @@ const slots = useSlots()
 // lets. NB: the `focus` util import is renamed `focusElement` so the public
 // `focus()` method does not shadow it (the original resolved the bare `focus`
 // call to the import, the method to `this`).
-let documentKeydownListener: any = null
-let container: any = null
-let mask: any = null
-let content: any = null
-let headerContainer: any = null
-let footerContainer: any = null
-let maximizableButton: any = null
-let closeButton: any = null
-let styleElement: any = null
-let dragging: any = null
-let documentDragListener: any = null
-let documentDragEndListener: any = null
-let lastPageX: any = null
-let lastPageY: any = null
-let maskMouseDownTarget: any = null
+let documentKeydownListener: ((event: KeyboardEvent) => void) | null = null
+let container: HTMLElement | null = null
+let mask: HTMLElement | null = null
+let content: HTMLElement | null = null
+let headerContainer: HTMLElement | null = null
+let footerContainer: HTMLElement | null = null
+// The Button component refs unset to undefined, not null (TieredMenu:92 form).
+let maximizableButton: HTMLElement | null | undefined = null
+let closeButton: HTMLElement | null | undefined = null
+let styleElement: HTMLStyleElement | null = null
+let dragging: boolean | null = null
+let documentDragListener: ((event: MouseEvent) => void) | null = null
+// onBeforeLeave calls the drag-end listener with no args — optional event.
+let documentDragEndListener: ((event?: MouseEvent) => void) | null = null
+let lastPageX: number | null = null
+let lastPageY: number | null = null
+let maskMouseDownTarget: EventTarget | null = null
 
 // String `:is` names do not resolve script-setup bindings (resolveDynamicComponent
 // checks the `components` option / global registry only), so the icon computeds
@@ -263,7 +265,7 @@ function onEnter() {
   bindGlobalListeners()
 
   if (props.autoZIndex) {
-    ZIndex.set('modal', mask, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+    ZIndex.set('modal', mask!, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
   }
 }
 function onAfterEnter() {
@@ -271,7 +273,7 @@ function onAfterEnter() {
 }
 function onBeforeLeave() {
   if (props.modal) {
-    !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+    !base.isUnstyled.value && addClass(mask!, 'p-overlay-mask-leave-active')
   }
 
   if (dragging && documentDragEndListener) {
@@ -280,14 +282,14 @@ function onBeforeLeave() {
 }
 function onLeave() {
   emit('hide')
-  focusElement(target.value)
+  focusElement(target.value as HTMLElement)
   target.value = null
   focusableClose.value = null
   focusableMax.value = null
 }
 function onAfterLeave() {
   if (props.autoZIndex) {
-    ZIndex.clear(mask)
+    ZIndex.clear(mask!)
   }
 
   containerVisible.value = false
@@ -295,7 +297,7 @@ function onAfterLeave() {
   unbindGlobalListeners()
   emit('after-hide')
 }
-function onMaskMouseDown(event: any) {
+function onMaskMouseDown(event: MouseEvent) {
   maskMouseDownTarget = event.target
 }
 function onMaskMouseUp() {
@@ -304,7 +306,7 @@ function onMaskMouseUp() {
   }
 }
 function focus() {
-  const findFocusableElement = (el: any) => {
+  const findFocusableElement = (el: HTMLElement | null) => {
     return el && el.querySelector('[autofocus]')
   }
 
@@ -330,10 +332,10 @@ function focus() {
   }
 
   if (focusTarget) {
-    focusElement(focusTarget, { focusVisible: true })
+    focusElement(focusTarget as HTMLElement, { focusVisible: true })
   }
 }
-function maximize(event: any) {
+function maximize(event: Event) {
   if (maximized.value) {
     maximized.value = false
     emit('unmaximize', event)
@@ -359,7 +361,7 @@ function unbindDocumentState() {
     unblockBodyScroll()
   }
 }
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Escape' && props.closeOnEscape && !event.isComposing) {
     close()
   }
@@ -376,26 +378,31 @@ function unbindDocumentKeyDownListener() {
     documentKeydownListener = null
   }
 }
-function containerRef(el: any) {
-  container = el
+// Element template refs (:ref on plain divs — an element at runtime, never
+// a component instance; the house ref signature).
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  container = el as HTMLElement | null
 }
-function maskRef(el: any) {
-  mask = el
+function maskRef(el: Element | ComponentPublicInstance | null) {
+  mask = el as HTMLElement | null
 }
-function contentRef(el: any) {
-  content = el
+function contentRef(el: Element | ComponentPublicInstance | null) {
+  content = el as HTMLElement | null
 }
-function headerContainerRef(el: any) {
-  headerContainer = el
+function headerContainerRef(el: Element | ComponentPublicInstance | null) {
+  headerContainer = el as HTMLElement | null
 }
-function footerContainerRef(el: any) {
-  footerContainer = el
+function footerContainerRef(el: Element | ComponentPublicInstance | null) {
+  footerContainer = el as HTMLElement | null
 }
-function maximizableRef(el: any) {
-  maximizableButton = el ? el.$el : undefined
+
+// Button component refs — read the component root (`$el`; TieredMenu:859
+// form). Unset to undefined, not null.
+function maximizableRef(el: Element | ComponentPublicInstance | null) {
+  maximizableButton = el ? (el as ComponentPublicInstance).$el : undefined
 }
-function closeButtonRef(el: any) {
-  closeButton = el ? el.$el : undefined
+function closeButtonRef(el: Element | ComponentPublicInstance | null) {
+  closeButton = el ? (el as ComponentPublicInstance).$el : undefined
 }
 function createStyle() {
   if (!styleElement && !base.isUnstyled.value) {
@@ -425,17 +432,19 @@ function destroyStyle() {
     styleElement = null
   }
 }
-function initDrag(event: any) {
-  if (event.target.closest('div').getAttribute('data-pc-section') === 'headeractions') {
+function initDrag(event: Event) {
+  // closest() returns Element | null — the `!` keeps the ORIGINAL's
+  // crash-on-null (house form, 1.6p find*HeaderAction).
+  if ((event.target as Element).closest('div')!.getAttribute('data-pc-section') === 'headeractions') {
     return
   }
 
   if (props.draggable) {
     dragging = true
-    lastPageX = event.pageX
-    lastPageY = event.pageY
+    lastPageX = (event as MouseEvent).pageX
+    lastPageY = (event as MouseEvent).pageY
 
-    container.style.margin = '0'
+    container!.style.margin = '0'
     document.body.setAttribute('data-p-unselectable-text', 'true')
     !base.isUnstyled.value && addStyle(document.body, { 'user-select': 'none' })
 
@@ -458,38 +467,38 @@ function unbindGlobalListeners() {
   unbindDocumentKeyDownListener()
 }
 function bindDocumentDragListener() {
-  documentDragListener = (event: any) => {
+  documentDragListener = (event: MouseEvent) => {
     if (dragging) {
       const width = getOuterWidth(container)
-      const height = getOuterHeight(container)
-      const deltaX = event.pageX - lastPageX
-      const deltaY = event.pageY - lastPageY
-      const offset = container.getBoundingClientRect()
+      const height = getOuterHeight(container!)
+      const deltaX = event.pageX - lastPageX!
+      const deltaY = event.pageY - lastPageY!
+      const offset = container!.getBoundingClientRect()
       const leftPos = offset.left + deltaX
       const topPos = offset.top + deltaY
       const viewport = getViewport()
-      const containerComputedStyle = getComputedStyle(container)
+      const containerComputedStyle = getComputedStyle(container!)
       const marginLeft = parseFloat(containerComputedStyle.marginLeft)
       const marginTop = parseFloat(containerComputedStyle.marginTop)
 
-      container.style.position = 'fixed'
+      container!.style.position = 'fixed'
 
       if (props.keepInViewport) {
         if (leftPos >= props.minX && leftPos + width < viewport.width) {
           lastPageX = event.pageX
-          container.style.left = `${leftPos - marginLeft}px`
+          container!.style.left = `${leftPos - marginLeft}px`
         }
 
         if (topPos >= props.minY && topPos + height < viewport.height) {
           lastPageY = event.pageY
-          container.style.top = `${topPos - marginTop}px`
+          container!.style.top = `${topPos - marginTop}px`
         }
       }
       else {
         lastPageX = event.pageX
-        container.style.left = `${leftPos - marginLeft}px`
+        container!.style.left = `${leftPos - marginLeft}px`
         lastPageY = event.pageY
-        container.style.top = `${topPos - marginTop}px`
+        container!.style.top = `${topPos - marginTop}px`
       }
     }
   }
@@ -503,7 +512,7 @@ function unbindDocumentDragListener() {
   }
 }
 function bindDocumentDragEndListener() {
-  documentDragEndListener = (event: any) => {
+  documentDragEndListener = (event?: MouseEvent) => {
     if (dragging) {
       dragging = false
       document.body.removeAttribute('data-p-unselectable-text')
@@ -528,17 +537,17 @@ function unbindDocumentDragEndListener() {
     <div v-if="containerVisible" :ref="maskRef" :class="base.cx('mask')" :style="base.sx('mask', true, { position, modal })" :data-p="dataP" v-bind="base.ptm('mask')" @mousedown="onMaskMouseDown" @mouseup="onMaskMouseUp">
       <transition name="p-dialog" appear v-bind="base.ptm('transition')" @enter="onEnter" @after-enter="onAfterEnter" @before-leave="onBeforeLeave" @leave="onLeave" @after-leave="onAfterLeave">
         <div v-if="visible" :ref="containerRef" v-focustrap="{ disabled: !modal }" :class="base.cx('root')" :style="base.sx('root')" role="dialog" :aria-labelledby="ariaLabelledById ?? undefined" :aria-modal="modal" :data-p="dataP" v-bind="base.ptmi('root')">
-          <slot v-if="$slots.container" name="container" :closeCallback="close" :maximizeCallback="(event: any) => maximize(event)" :initDragCallback="initDrag" />
+          <slot v-if="$slots.container" name="container" :closeCallback="close" :maximizeCallback="(event: Event) => maximize(event)" :initDragCallback="initDrag" />
           <template v-else>
             <div v-if="showHeader" :ref="headerContainerRef" :class="base.cx('header')" v-bind="base.ptm('header')" @mousedown="initDrag">
               <slot name="header" :class="base.cx('title')">
                 <span v-if="header" :id="ariaLabelledById" :class="base.cx('title')" v-bind="base.ptm('title')">{{ header }}</span>
               </slot>
               <div :class="base.cx('headerActions')" v-bind="base.ptm('headerActions')">
-                <slot v-if="maximizable" name="maximizebutton" :maximized="maximized" :maximizeCallback="(event: any) => maximize(event)">
+                <slot v-if="maximizable" name="maximizebutton" :maximized="maximized" :maximizeCallback="(event: Event) => maximize(event)">
                   <Button
                     :ref="maximizableRef"
-                    :autofocus="focusableMax"
+                    :autofocus="focusableMax as boolean"
                     :class="base.cx('pcMaximizeButton')"
                     :tabindex="maximizable ? '0' : '-1'"
                     :unstyled="unstyled"
@@ -557,7 +566,7 @@ function unbindDocumentDragEndListener() {
                 <slot v-if="closable" name="closebutton" :closeCallback="close">
                   <Button
                     :ref="closeButtonRef"
-                    :autofocus="focusableClose"
+                    :autofocus="focusableClose as boolean"
                     :class="base.cx('pcCloseButton')"
                     :aria-label="closeAriaLabel"
                     :unstyled="unstyled"
