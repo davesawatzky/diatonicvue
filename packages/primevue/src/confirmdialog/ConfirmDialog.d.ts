@@ -140,7 +140,7 @@ export interface ConfirmDialogState {
   /**
    * Current confirmation message.
    */
-  confirmation: any
+  confirmation: ConfirmationOptions | null
 }
 /**
  * Breakpoint metadata.

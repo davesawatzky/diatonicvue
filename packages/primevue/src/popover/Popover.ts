@@ -213,19 +213,19 @@ export interface PopoverMethods {
   /**
    * Toggles the visibility of the overlay.
    * @param {Event} event - Browser event.
-   * @param {*} [target] - Optional target if event.currentTarget should not be used.
+   * @param {HTMLElement | null} [target] - Optional target if event.currentTarget should not be used.
    *
    * @memberof Popover
    */
-  toggle: (event: Event, target?: any) => void
+  toggle: (event: Event, target?: HTMLElement | null) => void
   /**
    * Shows the overlay.
    * @param {Event} event - Browser event.
-   * @param {*} [target] - Optional target if event.currentTarget should not be used.
+   * @param {HTMLElement | null} [target] - Optional target if event.currentTarget should not be used.
    *
    * @memberof Popover
    */
-  show: (event: Event, target?: any) => void
+  show: (event: Event, target?: HTMLElement | null) => void
   /**
    * Hides the overlay.
    *
