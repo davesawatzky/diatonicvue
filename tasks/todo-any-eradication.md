@@ -445,6 +445,28 @@ structure proof in comment) · `expandPath(path: string[])`.
         in-place verified — the cross-file type export rules out a scratch
         probe, both files committed as the revert net, vue-tsc 0E first
         run; both files fully any-free)
+  - [x] 1.6p tabview node + dom + handler contracts (35 → 0 across 1
+        file) (2026-12-16; ratchet −35; TabPanelNode structural interface —
+        Accordion:88-97 form (type.name/children/props read surface + the
+        slots-read boundary cast); the five string template refs →
+        `ref<HTMLElement | null>` (ScrollPanel:52 — same field name);
+        find*HeaderAction → `Element | null` domain (the selfCheck=false
+        deref keeps the ORIGINAL's crash-on-null via `!`); the keyboard/
+        mouse handlers → Event/KeyboardEvent/MouseEvent (changeActiveIndex
+        → the `MouseEvent | KeyboardEvent` union the call sites actually
+        pass — Steps 1.6m precedent; both satisfy the public
+        TabViewChangeEvent.originalEvent: Event); changeFocusedTab →
+        `focus(element as HTMLElement)` (TieredMenu:264) +
+        `dataset.pcIndex as string` (DOMStringMap is string | undefined —
+        DataTable:1617 form); the parseInt(scrollLeft) seam →
+        `as unknown as string` (lib.dom parseInt takes string, the
+        ORIGINAL passes the number — ColumnFilter:407 house seam form);
+        template: the three prop-read spreads → `as Record<string, unknown>`
+        (Accordion/VirtualScroller:1023 form), the two :style reads →
+        `as StyleValue` (GalleriaContent:2/65 domain), aria-disabled →
+        `as boolean` (Accordion:228); full-file probe — 4 errors first
+        run (3 spreads + the masked parseInt), 3 more on run 2 (:style ×2 +
+        aria), 0 on run 3; file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4087,3 +4109,81 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   200, clean `lsof -ti:3000` teardown.
 - Commit: `cbf8fdb4d` `types(any-eradication): batch 1.6o — cascadeselect
   processed-option contracts (21 tokens)` (+3 files, +53/−38).
+
+### Batch 1.6p — tabview node + dom + handler contracts (35 tokens → 0)
+- Scope: 1 SFC (TabView), 35 `any` tokens (ratchet 2079 → **2044, −35**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (tabview/TabView.ts untouched; the d.ts generator reads types modules,
+  not SFCs) → generate:dts + apidoc parity skipped; post-commit dts:drift
+  green.
+- Evidence: Accordion.vue is the direct precedent — the deprecated slot
+  children are read by the same surface (`type.name` / `children` /
+  `props`) and Accordion:88-97 pins it with a structural interface + a
+  boundary cast at the slots read; TabView gets the identical
+  `TabPanelNode` shape + `(slots.default!() as TabPanelNode[]).reduce(...)`
+  form. The template mirrors Accordion's line-for-line (`<component :is=
+  "tab" />`, `tab.props.header`, `tab.children.header`), so the Accordion
+  template-cast precedents transfer directly. The ORIGINAL
+  (git history f5fe822af^ components/tabview/TabView.vue) reads
+  `this.$refs.content` untyped and calls `parseInt(scrollLeft)` on the
+  numeric scrollLeft — both seams preserved type-only.
+- Contracts: the five string template refs (content/nav/inkbar/prevBtn/
+  nextBtn — all native elements) → `ref<HTMLElement | null>(null)`
+  (ScrollPanel:52 — the same `content` field name — Slider:72,
+  Carousel:110); the direct reads keep the ORIGINAL's crash-on-null with
+  the house `!` form (`content.value!` ×3, `nav.value!` ×5,
+  `inkbar.value!` ×2, `tabElement!` in the selfCheck=false branch — the
+  truthy ternary below narrows the findSingle/getAttribute args to
+  Element); find*HeaderAction → `(tabElement: Element | null, selfCheck =
+  false): Element | null` (findSingle returns Element | null; the call
+  sites pass HTMLElement | null or the recursion's value); onScroll →
+  Event (ScrollPanel 1.6l); onTabClick → MouseEvent; onTabKeyDown + the
+  six key handlers → KeyboardEvent; changeActiveIndex →
+  `MouseEvent | KeyboardEvent` (the union the call sites actually pass —
+  Steps 1.6m onItemClick precedent; both members satisfy the public
+  TabViewChangeEvent.originalEvent: Event, TabView.ts:57); changeFocusedTab
+  → `(KeyboardEvent, Element | null)` with `focus(element as HTMLElement)`
+  (focus takes HTMLElement — TieredMenu:264 form) +
+  `element.parentElement!.dataset.pcIndex as string` (DOMStringMap's index
+  signature is `string | undefined`; parseInt needs string —
+  DataTable:1617 cast form); scrollInView → `{ element?: Element, index?:
+  number }`; getVisibleButtonWidths → `el: HTMLElement | null` (the
+  truthy check narrows for getWidth); updateInkBar's tabHeader →
+  `as HTMLElement` (getWidth demands HTMLElement; children[index] is
+  Element); getOffset accepts Element | null (no cast) and its existing
+  `as number` left-casts stay; getKey → `as string` on the unknown header
+  read (Accordion:179 — the :key domain is string | number); getTabPT's
+  ptmo arg → `as Record<string, unknown>` (ptmo takes
+  `obj?: Record<string, any>` — core UseBaseComponent:81; Accordion:217
+  form); the `StyleValue` type import (GalleriaContent:2/65 types the
+  user-supplied style domain).
+- Seam fix (probe-surfaced): `parseInt(scrollLeft)` — lib.dom declares
+  parseInt(string), the ORIGINAL passes the numeric scrollLeft (JS
+  coerces); fixed with `scrollLeft as unknown as string` (the house seam
+  form — ColumnFilter:407/420 + DataTable:1052/1291-1292 tabIndex
+  string-vs-number, MegaMenuSub:247 template form). The String() wrapper
+  was rejected: it would add a runtime op to a type-only batch.
+- Template casts: the three prop-read spreads (headerProps/headerAction
+  Props/contentProps) → `...(getTabProp(tab, '...') as Record<string,
+  unknown>)` (Accordion:186-187/193 + VirtualScroller:1023 form — spread
+  of unknown is TS2698); the two :style reads (headerStyle/contentStyle)
+  → `as StyleValue` (the StyleValue domain — LiHTMLAttributes/
+  HTMLAttributes style is StyleValue); :aria-disabled → `as boolean`
+  (Booleanish domain — Accordion:228 form; the sibling :data-p-disabled
+  needs no cast — data-* attributes accept unknown, probe-verified).
+- Verification: full-file probe (1.6n methodology) — run 1: 4 errors (the
+  three spreads + the previously masked parseInt); run 2: 3 more
+  (:style ×2 + aria-disabled — masked in run 1 by the TS2698 recovery);
+  run 3: 0 errors; scratch deleted, edits applied to the real file,
+  vue-tsc 0E.
+- Keeps: none — all 35 converted (5 refs + 3 tabs-reduce + 12 handler/
+  helper params + 2 find* return types + 12 remaining param/prop tokens).
+- Runtime behavior unchanged: type-only edits (+67/−53 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2079 →
+  **2044 (−35)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `488c56633` `types(any-eradication): batch 1.6p — tabview node +
+  dom + handler contracts (35 tokens)` (+2 files, +67/−53).
