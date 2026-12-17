@@ -125,7 +125,7 @@ function generateLegend() {
 // original but undocumented. ChartStyle reads no instance members, so
 // `exposed` carries only the public-method surface. initChart/onCanvasClick
 // stay internal (template/internal callers only).
-const exposed: Record<string, any> = {
+const exposed: Record<string, unknown> = {
   refresh,
   reinit,
   generateLegend,

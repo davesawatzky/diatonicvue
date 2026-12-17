@@ -32,7 +32,7 @@ const props = defineProps({
 // AccordionPanelStyle's root callback reads `instance.active` through the
 // facade, and the panel's consumers ($pcAccordionPanel) read `.active` too;
 // the exposed object is filled after the computed (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, {
   style: AccordionPanelStyle,

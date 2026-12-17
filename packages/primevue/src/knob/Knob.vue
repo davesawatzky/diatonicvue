@@ -84,7 +84,7 @@ const Math_PI = 3.14159265358979
 
 // Style callbacks read $invalid through the facade; the exposed object is
 // filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseEditableHolder(props, {
   style: KnobStyle,

@@ -130,7 +130,7 @@ let list: any = null
 // methods (onClick/show/hide — SpeedDial.spec calls them through wrapper.vm)
 // stay top-level setup bindings and are deliberately NOT in `exposed` (VTU
 // reads `exposed` before setupState).
-const styleExposed: Record<string, any> = { d_visible }
+const styleExposed: Record<string, unknown> = { d_visible }
 
 const base = useBaseComponent(props, {
   style: SpeedDialStyle,

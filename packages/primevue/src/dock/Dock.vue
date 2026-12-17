@@ -61,7 +61,7 @@ const state = reactive({ query, queryMatches })
 
 // DockStyle's `root` class callback reads `instance.queryMatches` through
 // the facade (Dock calls `cx('root')` itself).
-const exposed: Record<string, any> = { queryMatches }
+const exposed: Record<string, unknown> = { queryMatches }
 
 const base = useBaseComponent(props, {
   style: DockStyle,

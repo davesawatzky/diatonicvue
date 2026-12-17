@@ -63,7 +63,7 @@ const $pcRadioButtonGroup = inject<any>('$pcRadioButtonGroup', undefined)
 
 // Style callbacks read checked/$pcRadioButtonGroup/$invalid/$variant through
 // the facade; the exposed object is filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: RadioButtonStyle,

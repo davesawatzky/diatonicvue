@@ -22,7 +22,7 @@ const props = defineProps({
 
 // Style callbacks read $filled/$invalid/$variant/$fluid through the facade;
 // the exposed object is filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: TextareaStyle,

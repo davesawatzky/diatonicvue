@@ -39,7 +39,7 @@ onMounted(() => {
 // RadioButton reads groupName/d_value/writeValue through the facade — the
 // facade has no state fallback, so all four ride `exposed` (the carry-over
 // $invalid flag).
-const exposed: Record<string, any> = {
+const exposed: Record<string, unknown> = {
   groupName,
   $invalid: undefined,
   writeValue: undefined,

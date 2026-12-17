@@ -17,7 +17,7 @@ const props = defineProps({
 // BreadcrumbStyle (resolved through the host walker below) reads
 // `instance.disabled()` in its item callback; the exposed object is filled
 // after the composable call.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 // hostName: the original declares `hostName: 'Breadcrumb'` on itself — the
 // composable's $getHostInstance walker resolves the Breadcrumb host's $style

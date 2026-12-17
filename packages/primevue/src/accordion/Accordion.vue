@@ -67,7 +67,7 @@ const state = reactive({ d_value })
 // AccordionStyle is a pure class map; the exposed members are the injection
 // consumers (AccordionPanel reads isItemActive, AccordionHeader reads
 // updateValue through $pcAccordion). Filled AFTER the composable call.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, {
   style: AccordionStyle,

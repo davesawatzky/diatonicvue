@@ -61,7 +61,7 @@ function isItemDisabled(item: any, index: number) {
   return disabled(item) || (props.readonly && !isActive(index))
 }
 
-const exposed: Record<string, any> = { isActive, isItemDisabled }
+const exposed: Record<string, unknown> = { isActive, isItemDisabled }
 
 const base = useBaseComponent(props, {
   style: StepsStyle,

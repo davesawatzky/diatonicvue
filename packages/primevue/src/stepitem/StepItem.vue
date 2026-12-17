@@ -18,7 +18,7 @@ const props = defineProps({
 
 // StepItemStyle's root callback reads `instance.isActive` through the facade;
 // the exposed object is filled after the call (mutable styleExposed pattern).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, {
   style: StepItemStyle,

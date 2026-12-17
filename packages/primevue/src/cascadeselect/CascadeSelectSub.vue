@@ -59,7 +59,7 @@ const emit = defineEmits(['option-change', 'option-focus-change', 'option-focus-
 // facade and read isOptionActive/isOptionSelected/isOptionFocused/
 // isOptionDisabled through it — production inline builds leave setupState
 // empty, so these go through `exposed` (the only deterministic channel).
-const exposed: Record<string, any> = {}
+const exposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, {
   hostName: 'CascadeSelect',

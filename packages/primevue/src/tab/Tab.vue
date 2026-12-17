@@ -41,7 +41,7 @@ const $pcTabList = inject<any>('$pcTabList')
 // TabStyle's root callback reads instance.active through the facade; the
 // exposed object is filled after the composable call (the computeds below
 // are hoisted refs defined after it).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: TabStyle, exposed: styleExposed })
 

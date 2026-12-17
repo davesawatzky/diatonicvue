@@ -74,7 +74,7 @@ const isStepDisabled = computed(() => {
 // StepStyle's `root` class callback reads `instance.active`/
 // `instance.isStepDisabled` as PROPERTY reads (computeds, not calls) through
 // the facade.
-const exposed: Record<string, any> = { active, isStepDisabled }
+const exposed: Record<string, unknown> = { active, isStepDisabled }
 
 const base = useBaseComponent(props, {
   style: StepStyle,

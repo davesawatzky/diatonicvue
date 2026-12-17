@@ -68,7 +68,7 @@ const active = computed(() => {
 // StepPanelStyle's `root` class callback reads `instance.isVertical`/
 // `instance.active` as PROPERTY reads (computeds, not calls) through the
 // facade.
-const exposed: Record<string, any> = { isVertical, active }
+const exposed: Record<string, unknown> = { isVertical, active }
 
 const base = useBaseComponent(props, {
   style: StepPanelStyle,

@@ -85,7 +85,7 @@ function meterCalculatedStyles(val: any) {
 // MeterGroupStyle is a pure class map, but MeterGroupLabel (the default
 // label-slot fallback) reads `$parentInstance.percentValue` through the
 // facade → percentValue rides `exposed`.
-const exposed: Record<string, any> = {
+const exposed: Record<string, unknown> = {
   percentValue,
 }
 

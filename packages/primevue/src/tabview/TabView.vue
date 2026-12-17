@@ -67,7 +67,7 @@ const state = reactive({ d_activeIndex, isPrevButtonDisabled, isNextButtonDisabl
 
 // TabViewStyle's tab callbacks read instance.getTabProp / instance.d_activeIndex
 // through the facade (the exposed read unrefs the ref).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: TabViewStyle, exposed: styleExposed, state })
 

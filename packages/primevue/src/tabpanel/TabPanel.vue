@@ -45,7 +45,7 @@ const $pcTabs = inject<any>('$pcTabs')
 
 // TabPanelStyle's root callback reads instance.active through the facade;
 // the exposed object is filled after the composable call.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseComponent(props, { style: TabPanelStyle, exposed: styleExposed })
 

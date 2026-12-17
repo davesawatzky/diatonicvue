@@ -61,7 +61,7 @@ const emit = defineEmits([
 
 // Style callbacks read checked/$invalid through the facade; the exposed object
 // is filled after the call (lazy trap reads).
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseEditableHolder(props, {
   style: ToggleSwitchStyle,

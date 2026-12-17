@@ -53,7 +53,7 @@ function isStepDisabled() {
 // StepperStyle is a pure class map (no instance reads), but the inject-channel
 // consumers (Step/StepPanel/StepItem/StepperSeparator) read the members above
 // via $pcStepper.
-const exposed: Record<string, any> = {
+const exposed: Record<string, unknown> = {
   d_value,
   isStepActive,
   isStepDisabled,

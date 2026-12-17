@@ -21,7 +21,7 @@ const props = defineProps({
 // Those members come from the composable's return, so the exposed object is
 // filled AFTER the call — the facade's get/has traps read `options.exposed`
 // lazily on every access (UseBaseComponent.ts), so late population works.
-const styleExposed: Record<string, any> = {}
+const styleExposed: Record<string, unknown> = {}
 
 const base = useBaseInput(props, {
   style: InputTextStyle,

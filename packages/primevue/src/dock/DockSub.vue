@@ -78,7 +78,7 @@ function disabled(item: any) {
     : item.disabled
 }
 
-const exposed: Record<string, any> = { isItemActive, disabled }
+const exposed: Record<string, unknown> = { isItemActive, disabled }
 
 const base = useBaseComponent(props, {
   hostName: 'Dock',

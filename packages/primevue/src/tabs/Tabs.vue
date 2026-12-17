@@ -65,7 +65,7 @@ function isVertical() {
 
 // TabsStyle is a pure class map (no instance reads), but the inject-channel
 // consumers (TabList/Tab) read d_value/isVertical/updateValue via $pcTabs.
-const exposed: Record<string, any> = {
+const exposed: Record<string, unknown> = {
   d_value,
   isVertical,
   updateValue,
