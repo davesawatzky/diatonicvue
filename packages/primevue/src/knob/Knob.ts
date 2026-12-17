@@ -122,7 +122,7 @@ export interface KnobProps {
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: number | undefined
   /**
    * The name attribute for the element, typically used in form submissions.
    */

@@ -97,15 +97,15 @@ export interface CheckboxProps {
   /**
    * Value of the checkbox.
    */
-  value?: any
+  value?: unknown
   /**
    * Value binding of the checkbox.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * Name of the input element.
    */
@@ -162,12 +162,12 @@ export interface CheckboxProps {
    * Value in checked state.
    * @default true
    */
-  trueValue?: any
+  trueValue?: unknown
   /**
    * Value in unchecked state.
    * @default false
    */
-  falseValue?: any
+  falseValue?: unknown
   /**
    * Identifier of the underlying input element.
    */

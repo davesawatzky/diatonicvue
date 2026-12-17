@@ -70,11 +70,11 @@ export interface RadioButtonGroupProps {
   /**
    * Value binding of the radiobuttons.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * Default values of the radiobuttons in uncontrolled mode.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * Name of the input elements.
    */
@@ -87,7 +87,7 @@ export interface RadioButtonGroupProps {
   /**
    * Used to set form control options.
    */
-  formControl?: any
+  formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */

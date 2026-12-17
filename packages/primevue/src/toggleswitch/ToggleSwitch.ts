@@ -100,12 +100,12 @@ export interface ToggleSwitchProps {
    * Value in checked state.
    * @defaultValue true
    */
-  trueValue?: any
+  trueValue?: unknown
   /**
    * Value in unchecked state.
    * @defaultValue false
    */
-  falseValue?: any
+  falseValue?: unknown
   /**
    * When present, it specifies that the component should have invalid state style.
    * @defaultValue false

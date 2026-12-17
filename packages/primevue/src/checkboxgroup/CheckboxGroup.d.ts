@@ -66,11 +66,11 @@ export interface CheckboxGroupProps {
   /**
    * Value binding of the checkboxes.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * Default values of the checkboxes in uncontrolled mode.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * Name of the input elements.
    */
@@ -83,7 +83,7 @@ export interface CheckboxGroupProps {
   /**
    * Used to set form control options.
    */
-  formControl?: any
+  formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
    */

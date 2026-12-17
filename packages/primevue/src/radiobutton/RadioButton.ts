@@ -96,15 +96,15 @@ export interface RadioButtonProps {
   /**
    * Value of the checkbox.
    */
-  value?: any
+  value?: unknown
   /**
    * Value binding of the checkbox.
    */
-  modelValue?: any
+  modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
    */
-  defaultValue?: any
+  defaultValue?: unknown
   /**
    * Name of the input element.
    */
