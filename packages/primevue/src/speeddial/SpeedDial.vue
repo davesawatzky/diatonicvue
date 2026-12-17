@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
+import type { ComponentPublicInstance } from 'vue'
 import { $dt } from '@primeuix/styled'
 import { find, findSingle, focus } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -121,9 +123,9 @@ const state = reactive({
 // The original's mutable instance fields (root-level custom options) →
 // closure lets. `container`/`list` are set through the containerRef/listRef
 // template refs; `documentClickListener` through bind/unbind.
-let documentClickListener: any = null
-let container: any = null
-let list: any = null
+let documentClickListener: ((event: MouseEvent) => void) | null = null
+let container: HTMLElement | null = null
+let list: HTMLElement | null = null
 
 // SpeedDialStyle's root class map reads `instance.d_visible` through the
 // caller's facade → styleExposed (Dialog `maximized` precedent). The public
@@ -164,15 +166,15 @@ watch(() => props.visible, (newValue) => {
 
 onMounted(() => {
   if (props.type !== 'linear') {
-    const button = findSingle(container, '[data-pc-name="pcbutton"]') as HTMLElement
-    const firstItem = findSingle(list, '[data-pc-section="item"]') as HTMLElement
+    const button = findSingle(container!, '[data-pc-name="pcbutton"]') as HTMLElement
+    const firstItem = findSingle(list!, '[data-pc-section="item"]') as HTMLElement
 
     if (button && firstItem) {
       const wDiff = Math.abs(button.offsetWidth - firstItem.offsetWidth)
       const hDiff = Math.abs(button.offsetHeight - firstItem.offsetHeight)
 
-      list.style.setProperty($dt('item.diff.x').name, `${wDiff / 2}px`)
-      list.style.setProperty($dt('item.diff.y').name, `${hDiff / 2}px`)
+      list!.style.setProperty($dt('item.diff.x').name, `${wDiff / 2}px`)
+      list!.style.setProperty($dt('item.diff.y').name, `${hDiff / 2}px`)
     }
   }
 
@@ -185,7 +187,7 @@ onBeforeUnmount(() => {
   unbindDocumentClickListener()
 })
 
-function getPTOptions(id: any, key: string) {
+function getPTOptions(id: string, key: string) {
   return base.ptm(key, {
     context: {
       active: isItemActive(id),
@@ -194,16 +196,16 @@ function getPTOptions(id: any, key: string) {
   })
 }
 
-function onFocus(event: any) {
+function onFocus(event: FocusEvent) {
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent | KeyboardEvent) {
   focusedOptionIndex.value = -1
   emit('blur', event)
 }
 
-function onItemClick(e: any, item: any) {
+function onItemClick(e: Event, item: MenuItem) {
   if (isItemDisabled(item)) {
     e.preventDefault()
 
@@ -220,7 +222,7 @@ function onItemClick(e: any, item: any) {
   e.preventDefault()
 }
 
-function onClick(event: any) {
+function onClick(event: MouseEvent) {
   d_visible.value
     ? hide()
     : show()
@@ -247,7 +249,7 @@ function calculateTransitionDelay(index: number) {
     : length - index - 1) * props.transitionDelay
 }
 
-function onTogglerKeydown(event: any) {
+function onTogglerKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
     case 'ArrowLeft':
@@ -271,7 +273,7 @@ function onTogglerKeydown(event: any) {
   }
 }
 
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDown(event)
@@ -312,24 +314,24 @@ function onKeyDown(event: any) {
   }
 }
 
-function onTogglerArrowUp(event: any) {
+function onTogglerArrowUp(event: KeyboardEvent) {
   show()
   navigatePrevItem(event)
 
   event.preventDefault()
 }
 
-function onTogglerArrowDown(event: any) {
+function onTogglerArrowDown(event: KeyboardEvent) {
   show()
   navigateNextItem(event)
 
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
-  const items = find(container, '[data-pc-section="item"]')
+function onEnterKey(event: KeyboardEvent) {
+  const items = find(container!, '[data-pc-section="item"]')
   const itemIndex = [...items].findIndex(item => item.id === focusedOptionIndex.value)
-  const buttonEl = findSingle(container, 'button')
+  const buttonEl = findSingle(container!, 'button')
 
   onItemClick(event, props.model[itemIndex])
   onBlur(event)
@@ -340,12 +342,12 @@ function onEnterKey(event: any) {
 function onEscapeKey() {
   hide()
 
-  const buttonEl = findSingle(container, 'button')
+  const buttonEl = findSingle(container!, 'button')
 
   buttonEl && focus(buttonEl as HTMLElement)
 }
 
-function onArrowUp(event: any) {
+function onArrowUp(event: KeyboardEvent) {
   if (props.direction === 'down') {
     navigatePrevItem(event)
   }
@@ -354,7 +356,7 @@ function onArrowUp(event: any) {
   }
 }
 
-function onArrowDown(event: any) {
+function onArrowDown(event: KeyboardEvent) {
   if (props.direction === 'down') {
     navigateNextItem(event)
   }
@@ -363,7 +365,7 @@ function onArrowDown(event: any) {
   }
 }
 
-function onArrowLeft(event: any) {
+function onArrowLeft(event: KeyboardEvent) {
   const leftValidDirections = ['left', 'up-right', 'down-left']
   const rightValidDirections = ['right', 'up-left', 'down-right']
 
@@ -378,7 +380,7 @@ function onArrowLeft(event: any) {
   }
 }
 
-function onArrowRight(event: any) {
+function onArrowRight(event: KeyboardEvent) {
   const leftValidDirections = ['left', 'up-right', 'down-left']
   const rightValidDirections = ['right', 'up-left', 'down-right']
 
@@ -393,21 +395,21 @@ function onArrowRight(event: any) {
   }
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   event.preventDefault()
 
   focusedOptionIndex.value = -1
   navigatePrevItem(event)
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   event.preventDefault()
 
   focusedOptionIndex.value = -1
   navigateNextItem(event)
 }
 
-function navigateNextItem(event: any) {
+function navigateNextItem(event: KeyboardEvent) {
   const optionIndex = findNextOptionIndex(focusedOptionIndex.value)
 
   changeFocusedOptionIndex(optionIndex)
@@ -415,7 +417,7 @@ function navigateNextItem(event: any) {
   event.preventDefault()
 }
 
-function navigatePrevItem(event: any) {
+function navigatePrevItem(event: KeyboardEvent) {
   const optionIndex = findPrevOptionIndex(focusedOptionIndex.value)
 
   changeFocusedOptionIndex(optionIndex)
@@ -423,8 +425,8 @@ function navigatePrevItem(event: any) {
   event.preventDefault()
 }
 
-function changeFocusedOptionIndex(index: any) {
-  const items = find(container, '[data-pc-section="item"]')
+function changeFocusedOptionIndex(index: number) {
+  const items = find(container!, '[data-pc-section="item"]')
   const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
 
   if (filteredItems[index]) {
@@ -435,8 +437,8 @@ function changeFocusedOptionIndex(index: any) {
   }
 }
 
-function findPrevOptionIndex(index: any) {
-  const items = find(container, '[data-pc-section="item"]')
+function findPrevOptionIndex(index: number | string | null): number {
+  const items = find(container!, '[data-pc-section="item"]')
   const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
   const newIndex = index === -1
     ? filteredItems[filteredItems.length - 1].id
@@ -450,8 +452,8 @@ function findPrevOptionIndex(index: any) {
   return matchedOptionIndex
 }
 
-function findNextOptionIndex(index: any) {
-  const items = find(container, '[data-pc-section="item"]')
+function findNextOptionIndex(index: number | string | null): number {
+  const items = find(container!, '[data-pc-section="item"]')
   const filteredItems = [...items].filter(item => item.getAttribute('data-p-disabled') !== 'true')
   const newIndex = index === -1
     ? filteredItems[0].id
@@ -535,7 +537,7 @@ function getItemStyle(index: number) {
 
 function bindDocumentClickListener() {
   if (!documentClickListener) {
-    documentClickListener = (event: any) => {
+    documentClickListener = (event: MouseEvent) => {
       if (d_visible.value && isOutsideClicked(event)) {
         hide()
       }
@@ -554,32 +556,35 @@ function unbindDocumentClickListener() {
   }
 }
 
-function isOutsideClicked(event: any) {
-  return container && !(container.isSameNode(event.target) || container.contains(event.target) || isItemClicked.value)
+function isOutsideClicked(event: MouseEvent) {
+  const target = event.target as Node
+  return container && !(container.isSameNode(target) || container.contains(target) || isItemClicked.value)
 }
 
-function isItemVisible(item: any) {
+function isItemVisible(item: MenuItem) {
   return typeof item.visible === 'function'
     ? item.visible()
     : item.visible !== false
 }
 
-function isItemDisabled(item: any) {
+function isItemDisabled(item: MenuItem) {
   return typeof item.disabled === 'function'
     ? item.disabled()
     : !!item.disabled
 }
 
-function isItemActive(id: any) {
+function isItemActive(id: string) {
   return id === focusedOptionId.value
 }
 
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 
-function listRef(el: any) {
-  list = el
+function listRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <ul> — an element at runtime, never a component instance
+  list = el as HTMLElement | null
 }
 </script>
 
@@ -641,7 +646,7 @@ function listRef(el: any) {
               </template>
             </Button>
           </template>
-          <component :is="$slots.item" v-else :item="item" :onClick="(event: any) => onItemClick(event, item)" :toggleCallback="(event: any) => onItemClick(event, item)" />
+          <component :is="$slots.item" v-else :item="item" :onClick="(event: Event) => onItemClick(event, item)" :toggleCallback="(event: Event) => onItemClick(event, item)" />
         </li>
       </template>
     </ul>
