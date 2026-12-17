@@ -467,6 +467,30 @@ structure proof in comment) · `expandPath(path: string[])`.
         `as boolean` (Accordion:228); full-file probe — 4 errors first
         run (3 spreads + the masked parseInt), 3 more on run 2 (:style ×2 +
         aria), 0 on run 3; file fully any-free)
+  - [x] 1.6q speeddial dom + item + keyboard-nav contracts (34 → 0 across
+        1 file) (2026-12-16; ratchet −34; the three closure lets → the
+        assigned listener's mirror `((event: MouseEvent) => void) | null` +
+        `HTMLElement | null` (1.6l ScrollPanel form); onFocus/onBlur →
+        FocusEvent / `FocusEvent | KeyboardEvent` (the ul @blur AND the
+        onEnterKey KeyboardEvent call site — all three emits declare
+        `(event: Event) => void`, SpeedDial.ts:384/397/402, so both members
+        satisfy them); onItemClick → `(Event, MenuItem)` (the item slot's
+        public contract types onClick/toggleCallback as `(event: Event) =>
+        void`; `item.command({ originalEvent: e, item })` matches
+        MenuItemCommandEvent — originalEvent: Event + item: MenuItem + the
+        index signature); the eleven key handlers → KeyboardEvent;
+        `find\*OptionIndex` → `(index: number | string | null): number`
+        (focusedOptionIndex is that union — the −1 sentinel + the
+        getAttribute string ids); changeFocusedOptionIndex → `index: number`
+        (only the find\* return values reach it); isItemActive → `id:
+        string`; the container/list reads keep the ORIGINAL's crash-on-null
+        with the house `!` form; isOutsideClicked → the TieredMenu:619
+        `event.target as Node` local-const form; containerRef/listRef → the
+        TieredMenu:851 signature + `as HTMLElement | null` (both bound to
+        plain div/ul); the two item-slot lambdas → `(event: Event)` (the
+        SpeedDialSlots contract); `model: null` stays — flag-list entry for
+        the cross-cutting pass; full-file probe, 0 errors first run; file
+        fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4187,3 +4211,60 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `lsof -ti:3000` teardown.
 - Commit: `488c56633` `types(any-eradication): batch 1.6p — tabview node +
   dom + handler contracts (35 tokens)` (+2 files, +67/−53).
+
+### Batch 1.6q — speeddial dom + item + keyboard-nav contracts (34 tokens → 0)
+- Scope: 1 SFC (SpeedDial), 34 `any` tokens (ratchet 2044 → **2010, −34**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (speeddial/SpeedDial.ts untouched) → generate:dts + apidoc parity skipped;
+  post-commit dts:drift green.
+- Evidence: SpeedDial.ts:189 declares `model?: MenuItem[] | undefined` and
+  the item slot scopes (SpeedDialSlots) carry `item: MenuItem` — MenuItem is
+  the item domain. The emits (SpeedDial.ts:384/397/402) all declare
+  `(event: Event) => void`, so every handler's concrete event type satisfies
+  the emit calls. The ORIGINAL (git history f5fe822af^ components/speeddial)
+  reads `this.$refs`-equivalent closure lets untyped — both seams preserved
+  type-only. `model: null` (the SFC prop) stays verbatim — flag-list entry
+  for the dedicated cross-cutting pass, not this batch.
+- Contracts: the three closure lets → the assigned listener's mirror
+  `((event: MouseEvent) => void) | null` (document 'click' delivers
+  MouseEvent; bind/unbind only ever add/remove that function) + container/
+  list `HTMLElement | null` (1.6l ScrollPanel form); onFocus → FocusEvent;
+  onBlur → `FocusEvent | KeyboardEvent` (the ul @blur delivers FocusEvent,
+  onEnterKey forwards its KeyboardEvent — L335); onItemClick →
+  `(e: Event, item: MenuItem)` — Event, not a MouseEvent union, because the
+  item slot's public contract (SpeedDialSlots) types onClick/toggleCallback
+  as `(event: Event) => void` and the template's item-slot lambdas forward
+  straight here; `item.command({ originalEvent: e, item })` matches
+  MenuItemCommandEvent (originalEvent: Event + item: MenuItem + the
+  `[key: string]: any` index signature); onClick → MouseEvent; the two
+  bound keydown switches + the nine key/navigate handlers → KeyboardEvent
+  (the DockSub 1.6n keyboard-nav family); getPTOptions → `id: string` (the
+  three call sites pass `${$id}_${index}` template literals);
+  `findPrev/NextOptionIndex` → `(index: number | string | null): number`
+  (focusedOptionIndex is that union — the −1 sentinel + the getAttribute
+  string ids; the body's `index === -1` ternary + findIndex compare
+  cleanly); changeFocusedOptionIndex → `index: number` (only the find\*
+  return values reach it, L413/421); isItemActive → `id: string` (the
+  template-literal call site); isItemVisible/isItemDisabled → MenuItem
+  (the visible/disabled function-or-boolean reads are MenuItem's shape);
+  the container/list reads keep the ORIGINAL's crash-on-null with the house
+  `!` form (`container!` ×7, `list!` ×3 — refs set before mounted/keydown
+  run); isOutsideClicked → the TieredMenu:619 `const target =
+  event.target as Node` local-const form (isSameNode + contains both take
+  Node | null); containerRef/listRef → the TieredMenu:851
+  `Element | ComponentPublicInstance | null` signature + `as HTMLElement |
+  null` (both bound to plain div/ul at L587/611 — an element at runtime,
+  never a component instance); the two item-slot lambdas →
+  `(event: Event) => onItemClick(event, item)` (the SpeedDialSlots contract).
+- Kept: none — all 34 converted (3 closure lets + 1 getPTOptions + 20
+  handler params + 2 find\* return types + 2 index-domain params + 1
+  listener + 3 predicates + 2 ref signatures).
+- Runtime behavior unchanged: type-only edits (+51/−46 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2044 →
+  **2010 (−34)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `4e9a9cc26` `types(any-eradication): batch 1.6q — speeddial dom +
+  item + keyboard-nav contracts (34 tokens)` (+2 files, +51/−46).
