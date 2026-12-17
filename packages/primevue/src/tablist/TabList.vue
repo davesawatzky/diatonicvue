@@ -20,8 +20,23 @@ const props = defineProps({
 
 // The Tabs host ($pcTabs) — required inject, exactly like the original's
 // `inject: ['$pcTabs']` (BaseTabView provides the key as `undefined` for
-// backwards compatibility, but TabList is only used inside Tabs).
-const $pcTabs = inject<any>('$pcTabs')
+// backwards compatibility, but TabList is only used inside Tabs) — boundary
+// cast per the required-direct-read house pattern (AccordionPanel:53). The
+// read surface: $slots rides the facade target; d_value/isVertical are Tabs'
+// exposed members; showNavigators/scrollable/tabindex are Tabs' props;
+// orientation is the original's carry-over flag (never provided → the
+// template's `|| 'horizontal'` fallback is the live path).
+interface PcTabsShape {
+  $slots: Record<string, unknown>
+  d_value?: string | number | undefined
+  showNavigators?: boolean
+  scrollable?: boolean
+  isVertical: () => boolean
+  tabindex?: number
+  orientation?: 'horizontal' | 'vertical'
+}
+
+const $pcTabs = inject<PcTabsShape | undefined>('$pcTabs') as PcTabsShape
 
 // TabListStyle is a pure class map — no instance reads, no styleExposed.
 const base = useBaseComponent(props, { style: TabListStyle })
@@ -35,16 +50,16 @@ const isPrevButtonEnabled = ref(false)
 const isNextButtonEnabled = ref(true)
 
 // String template refs (the original read `this.$refs.list` & co.).
-const list = ref<any>(null)
-const prevButton = ref<any>(null)
-const content = ref<any>(null)
-const tabs = ref<any>(null)
-const inkbar = ref<any>(null)
-const nextButton = ref<any>(null)
+const list = ref<HTMLElement | null>(null)
+const prevButton = ref<HTMLElement | null>(null)
+const content = ref<HTMLElement | null>(null)
+const tabs = ref<HTMLElement | null>(null)
+const inkbar = ref<HTMLElement | null>(null)
+const nextButton = ref<HTMLElement | null>(null)
 
 // Non-reactive instance fields from the original's custom options.
-let resizeObserver: any
-let inkBarObserver: any
+let resizeObserver: ResizeObserver | undefined
+let inkBarObserver: ResizeObserver | undefined
 
 const templates = computed(() => {
   return $pcTabs.$slots
@@ -102,14 +117,14 @@ onBeforeUnmount(() => {
   unbindInkBarObserver()
 })
 
-function onScroll(event: any) {
+function onScroll(event: Event) {
   showNavigators.value && updateButtonState()
 
   event.preventDefault()
 }
 
 function onPrevButtonClick() {
-  const contentEl = content.value
+  const contentEl = content.value!
   const buttonWidths = getVisibleButtonWidths()
   const width = getWidth(contentEl) - buttonWidths
   const currentScrollLeft = Math.abs(contentEl.scrollLeft)
@@ -123,7 +138,7 @@ function onPrevButtonClick() {
 }
 
 function onNextButtonClick() {
-  const contentEl = content.value
+  const contentEl = content.value!
   const buttonWidths = getVisibleButtonWidths()
   const width = getWidth(contentEl) - buttonWidths
   const currentScrollLeft = Math.abs(contentEl.scrollLeft)
@@ -139,18 +154,18 @@ function onNextButtonClick() {
 
 function bindResizeObserver() {
   resizeObserver = new ResizeObserver(() => updateButtonState())
-  resizeObserver.observe(list.value)
+  resizeObserver.observe(list.value!)
 }
 
 function unbindResizeObserver() {
-  resizeObserver?.unobserve(list.value)
+  resizeObserver?.unobserve(list.value!)
   resizeObserver = undefined
 }
 
 function bindInkBarObserver() {
   unbindInkBarObserver()
 
-  const activeTab = findSingle(content.value, '[data-pc-name="tab"][data-p-active="true"]')
+  const activeTab = findSingle(content.value!, '[data-pc-name="tab"][data-p-active="true"]')
 
   if (activeTab) {
     inkBarObserver = new ResizeObserver(() => updateInkBar())
@@ -168,7 +183,7 @@ function updateInkBar() {
     return
   }
 
-  const activeTab = findSingle(content.value, '[data-pc-name="tab"][data-p-active="true"]')
+  const activeTab = findSingle(content.value!, '[data-pc-name="tab"][data-p-active="true"]')
 
   if ($pcTabs.isVertical()) {
     inkbar.value.style.height = `${getOuterHeight(activeTab as HTMLElement)}px`
@@ -181,20 +196,20 @@ function updateInkBar() {
 }
 
 function updateButtonState() {
-  const { scrollTop, scrollWidth, scrollHeight, offsetWidth, offsetHeight } = content.value
-  const scrollLeft = Math.abs(content.value.scrollLeft)
+  const { scrollTop, scrollWidth, scrollHeight, offsetWidth, offsetHeight } = content.value!
+  const scrollLeft = Math.abs(content.value!.scrollLeft)
   const [width, height] = [
-    getWidth(content.value),
-    getHeight(content.value),
+    getWidth(content.value!),
+    getHeight(content.value!),
   ]
 
   if ($pcTabs.isVertical()) {
     isPrevButtonEnabled.value = scrollTop !== 0
-    isNextButtonEnabled.value = list.value.offsetHeight >= offsetHeight && parseInt(scrollTop) !== scrollHeight - height
+    isNextButtonEnabled.value = list.value!.offsetHeight >= offsetHeight && parseInt(String(scrollTop)) !== scrollHeight - height
   }
   else {
     isPrevButtonEnabled.value = scrollLeft !== 0
-    isNextButtonEnabled.value = list.value.offsetWidth >= offsetWidth && parseInt(String(scrollLeft)) !== scrollWidth - width
+    isNextButtonEnabled.value = list.value!.offsetWidth >= offsetWidth && parseInt(String(scrollLeft)) !== scrollWidth - width
   }
 }
 

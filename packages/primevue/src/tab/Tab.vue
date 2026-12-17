@@ -34,9 +34,27 @@ const props = defineProps({
 })
 
 // The Tabs host ($pcTabs) and the enclosing TabList ($pcTabList) — required
-// injects, exactly like the original's `inject: ['$pcTabs', '$pcTabList']`.
-const $pcTabs = inject<any>('$pcTabs')
-const $pcTabList = inject<any>('$pcTabList')
+// injects, exactly like the original's `inject: ['$pcTabs', '$pcTabList']` —
+// boundary cast per the required-direct-read house pattern (AccordionPanel:53).
+// PcTabsShape reads: d_value (Tabs' exposed/state channel), $id (facade
+// target), tabindex/selectOnFocus (Tabs' props), updateValue (exposed).
+// PcTabListShape: TabList's `tabs` string ref via the facade's $refs getter.
+interface PcTabsShape {
+  d_value?: string | number | undefined
+  $id?: string | number
+  tabindex?: number
+  selectOnFocus?: boolean
+  updateValue: (value: string | number | undefined) => void
+}
+
+interface PcTabListShape {
+  $refs: {
+    tabs: Element
+  }
+}
+
+const $pcTabs = inject<PcTabsShape | undefined>('$pcTabs') as PcTabsShape
+const $pcTabList = inject<PcTabListShape | undefined>('$pcTabList') as PcTabListShape
 
 // TabStyle's root callback reads instance.active through the facade; the
 // exposed object is filled after the composable call (the computeds below
@@ -105,7 +123,7 @@ function onClick() {
   changeActiveValue()
 }
 
-function onKeydown(event: any) {
+function onKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowRight':
       onArrowRightKey(event)
@@ -142,8 +160,8 @@ function onKeydown(event: any) {
   }
 }
 
-function onArrowRightKey(event: any) {
-  const nextTab = findNextTab(event.currentTarget)
+function onArrowRightKey(event: KeyboardEvent) {
+  const nextTab = findNextTab(event.currentTarget as Element)
 
   nextTab
     ? changeFocusedTab(event, nextTab)
@@ -151,8 +169,8 @@ function onArrowRightKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowLeftKey(event: any) {
-  const prevTab = findPrevTab(event.currentTarget)
+function onArrowLeftKey(event: KeyboardEvent) {
+  const prevTab = findPrevTab(event.currentTarget as Element)
 
   prevTab
     ? changeFocusedTab(event, prevTab)
@@ -160,36 +178,36 @@ function onArrowLeftKey(event: any) {
   event.preventDefault()
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   const firstTab = findFirstTab()
 
   changeFocusedTab(event, firstTab)
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   const lastTab = findLastTab()
 
   changeFocusedTab(event, lastTab)
   event.preventDefault()
 }
 
-function onPageDownKey(event: any) {
+function onPageDownKey(event: KeyboardEvent) {
   scrollInView(findLastTab())
   event.preventDefault()
 }
 
-function onPageUpKey(event: any) {
+function onPageUpKey(event: KeyboardEvent) {
   scrollInView(findFirstTab())
   event.preventDefault()
 }
 
-function onEnterKey(_event: any) {
+function onEnterKey(_event: KeyboardEvent) {
   changeActiveValue()
 }
 
-function findNextTab(tabElement: any, selfCheck = false): any {
-  const element = selfCheck ? tabElement : tabElement.nextElementSibling
+function findNextTab(tabElement: Element | null, selfCheck = false): Element | null {
+  const element = selfCheck ? tabElement : tabElement!.nextElementSibling
 
   return element
     ? (getAttribute(element, 'data-p-disabled') || getAttribute(element, 'data-pc-section') === 'activebar'
@@ -198,8 +216,8 @@ function findNextTab(tabElement: any, selfCheck = false): any {
     : null
 }
 
-function findPrevTab(tabElement: any, selfCheck = false): any {
-  const element = selfCheck ? tabElement : tabElement.previousElementSibling
+function findPrevTab(tabElement: Element | null, selfCheck = false): Element | null {
+  const element = selfCheck ? tabElement : tabElement!.previousElementSibling
 
   return element
     ? (getAttribute(element, 'data-p-disabled') || getAttribute(element, 'data-pc-section') === 'activebar'
@@ -220,12 +238,12 @@ function changeActiveValue() {
   $pcTabs.updateValue(props.value)
 }
 
-function changeFocusedTab(event: any, element: any) {
-  focus(element)
+function changeFocusedTab(event: KeyboardEvent, element: Element | null) {
+  focus(element as HTMLElement)
   scrollInView(element)
 }
 
-function scrollInView(element: any) {
+function scrollInView(element: Element | null) {
   element?.scrollIntoView?.({ block: 'nearest' })
 }
 </script>
