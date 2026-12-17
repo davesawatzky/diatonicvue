@@ -731,6 +731,25 @@ structure proof in comment) · `expandPath(path: string[])`.
         reverted byte-exact to the 1.7e state; row 36 extended with the
         mechanism + Select family; 1.7c/1.7d conversions stand on type-
         compatibility with demo usage, not dormancy)
+  - [x] 1.7g Context item + TerminalService + Toast message types (2026-12-17;
+        ratchet −18 (9 sites, .ts source + .d.ts mirror), 1775 → 1757):
+        DockContext/BreadcrumbContext/StepsContext `item: any` →
+        `MenuItem` (producers confirmed — DockSub.getPTOptions(item:
+        MenuItem), BreadcrumbItem ptmOptions context.item = props.item,
+        Steps.getPTOptions(item: MenuItem); item slot scopes already
+        MenuItem in all three); TerminalService on/off `fn: any` →
+        `(evt: unknown) => void` + emit `params?: any` → `unknown`
+        (mirrors upstream @primeuix/utils EventBus Handler — the runtime
+        impl IS `EventBus()`; compiled consumers Terminal.vue
+        `responseListener(response: unknown)` + PTViewer
+        `commandHandler(text: any)` compatible; AdvancedDoc/BasicDoc
+        consumers are display strings); ToastState.messages →
+        `ToastMessageOptions[]` + message/container slot scope `message:
+        any` → `ToastMessageOptions` (runtime entry adds internal queue
+        `id` — intentional under-typing, safe direction; no compiled
+        consumer reads beyond `.summary`, all reads inside display
+        strings). apidoc parity CHANGED 6 · LOST 0 · ADDED 0;
+        TerminalService absent from apidoc surface (0 occurrences)
 
 ## Phase 2: forms + icons
 
@@ -5143,3 +5162,79 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   typecheck AFTER generate:dts (mirror regenerated), never on .ts-only
   state; and type the target against what demos actually read off slot
   scope, not just the runtime producer.
+
+### Batch 1.7g — Context item MenuItem + TerminalService handlers + Toast message types (9 sites)
+
+- Scope: 9 published `.ts` sites across 5 components — DockContext.item,
+  BreadcrumbContext.item, StepsContext.item, TerminalServiceOptions
+  on/off `fn` + emit `params`, ToastState.messages + ToastSlots.message
+  and .container slot scope `message`. Ratchet 1775 → 1757 (−18 = 9
+  sites across .ts source + .d.ts mirror; consistent with 1.7e's −6
+  for 3 sites).
+- Evidence:
+  - Context `item` producers located: DockSub.vue `getPTOptions(key, item:
+    MenuItem, index)` builds the PT context; BreadcrumbItem.vue ptmOptions
+    `context.item = props.item` (BreadcrumbItemProps.item: MenuItem,
+    Breadcrumb.ts:184); Steps.vue `getPTOptions(key, item: MenuItem,
+    index)`. In-file precedent: the item SLOT scopes in all three
+    components already bind `MenuItem`, and all three files already import
+    it. The `*Context` interfaces are referenced only from the
+    `*PassThroughMethodOptions.context` field (Dock.d.ts:36 family) — no
+    external importers.
+  - TerminalService: runtime impl IS `EventBus()` from @primeuix/utils
+    (TerminalService.js:3); upstream EventBus types the handler as
+    `(evt: unknown) => void` and emit payload as `unknown` — the
+    conversion mirrors upstream exactly. Compiled consumers verified:
+    Terminal.vue `responseListener(response: unknown)` +
+    `emit('command', commandText.value)` (string); showcase
+    terminal/pt/PTViewer.vue `commandHandler(text: any)` — an explicit
+    `any` param is bidirectionally assignable, so contravariance is not
+    an issue. Calibration fact: the dock/terminal BasicDoc/AdvancedDoc
+    consumers flagged in evidence-gathering (AdvancedDoc:462/576,
+    BasicDoc:81/85) are inside display-string samples (`code = ref`
+    template literals), not compiled — the 1.6f deferral rationale
+    ("public .ts, out of scope") does not apply to them.
+  - Toast: runtime slot binding is `<component :is="templates.message"
+    :message="message">` (ToastMessage.vue:185) where `message` is the
+    ToastMessageEntry from Toast.vue's `ref<ToastMessageEntry[]>` state
+    (Toast.vue:91, entry = ToastMessageOptions & { id?: number } —
+    internal queue id from the messageIdx counter, never documented).
+    Published `ToastMessageOptions` intentionally under-types the
+    internal id — safe direction. Consumer survey: the only compiled
+    reads of Toast slot props anywhere in showcase are `.summary`
+    (TemplateDoc, 4 sites; HeadlessDoc) and all are inside display
+    strings; no other doc uses Toast's #message/#container slots. ToastState has
+    zero importers outside the mirror's DefineComponent binding.
+- Conversions: `item: any` → `item: MenuItem` (Dock/Breadcrumb/Steps);
+  `fn: any` → `(evt: unknown) => void` (on/off) + `params?: any` →
+  `params?: unknown` (emit); `messages: any[]` →
+  `messages: ToastMessageOptions[]` + `message: any` →
+  `message: ToastMessageOptions` (message + container slot scopes).
+- Keeps: none new in this batch. Deferred to 1.7h+: ToastMessageOptions
+  `detail?: any | undefined` (opaque user-content bag rendered via
+  `{{ message.detail }}` — flag candidate), AutoCompleteContext.option,
+  ToggleButton icon-slot `value`, OrganizationChartNode key/data,
+  Config filterMatchModeOptions/theme/css, DynamicDialogOptions family,
+  Image style slots + previewButtonProps, Button/Row `PassThrough<…
+  Options<any>>` instantiation sites, Select.ts:42 `parent: T | any`,
+  Column ColumnFilterModelType.value.
+- apidoc parity: CHANGED 6 · LOST 0 · ADDED 0 — BreadcrumbContext.props
+  [0] + DockContext.props[1] + StepsContext.props[0] `any` → `MenuItem`;
+  ToastState.props[0] `any[]` → `ToastMessageOptions[]`; ToastSlots
+  methods[0]/methods[4] parameter scope `message: any` →
+  `message: ToastMessageOptions` (named types render cleanly — no row-34
+  class degradation). TerminalService is absent from the apidoc surface
+  (0 occurrences in index.json — service-only module), so its 3
+  conversions produce no apidoc delta. Baseline snapshot:
+  /tmp/opencode/apidoc-17f-before.json (verified byte-identical to the
+  working-tree index.json before the rebuild).
+- Gates: primevue typecheck 0E (pre-mirror-regen and post-regen) ·
+  showcase typecheck 0E on regenerated mirrors (1.7f lesson applied) ·
+  unit 439P/0F of 439 · lint 0E/866W held solo · generate:dts 256 files,
+  `git status` shows exactly the 5 components (.ts + .d.ts each) — no
+  drift ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000
+  HTTP 200, clean teardown.
+- Commit: `e3021b1ef` `types(any-eradication): batch 1.7g — Context item
+  MenuItem, TerminalService handlers, Toast message types` (11 files,
+  +19/−19 incl. ratchet baseline).
