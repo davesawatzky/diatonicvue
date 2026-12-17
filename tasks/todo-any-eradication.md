@@ -64,6 +64,12 @@ from memory.
 | core UseBaseEditableHolder (3.2b) | form-value domain cluster: `d_value: any` (:42) · `$formDefaultValue`/`$formValue` computeds (:49/:50) · `writeValue` value param (:57) | row 54 class — open form-value domain: the `modelValue`/`defaultValue` props are `type: null` (any type — baseEditableHolderProps :12-18); the computeds are `findNonEmpty` results over the facade-injected initial values; components read domain fields off them | keep |
 | core UseBaseEditableHolder (3.2b) | facade inject chain: `$formControl`/`$formNovalidate`/`$formName` computeds (:46-48) · `inject<any>('$pcForm')`/`inject<any>('$pcFormField')` (:81/:82) · `formField` + `shallowRef<any>({})` registration record (:55/:103) | row 58 class — the injects ARE the core host facade Proxy (`provide('$pcForm', base.hostInstance)` Form.vue:126 · `provide('$pcFormField', base.hostInstance)` FormField.vue:98 — confirms the 3.1 probe class); the registration record is `useFormFieldProps \| Record<string, unknown>` per the forms register signature (Form.vue:59/77) — a forms-domain type core cannot import (dependency direction); row 57 class bag | keep (row 58 chain) |
 | core UseBaseEditableHolder (3.2b) | emitter boundary + bags + watcher annotations: `writeValue` event param (:57) · `props: Record<string, any>` (:76) · 6 watcher `(newValue: any)` annotations (:106/:109/:112/:115/:118/:121) | row 55 class — the event forwards to any-typed `onChange` (`formField.value.onChange?.({ originalEvent: event, value })`); all in-repo callers pass DOM events but external consumers write their own handlers (public surface); props bag row 27; watcher sources are any via the injects/props bag — inference yields any, removal = token-cosmetic (1.7i precedent) | keep |
+| core Utils (3.3) | `getVNodeProp(vnode: any, prop: string): any` (Utils.ts:19) | polymorphic arguments — Splitter passes `SplitterPanelNode` (Splitter.vue:94 local interface; :149/:159 call sites), the 1.3c `columnProp(col: unknown, ...)` wrappers pass `unknown` (DataTable:639 · TableHeader:150 · TreeTable:390 · TreeTableRow:177), column-definition bags pass `props.column` (BodyCell:140 · FooterCell:37 · FilterHeaderCell:86 · HeaderCell:135 · treetable HeaderCell:136); the narrowed `VNode \| undefined` form failed 15+ call sites (TS2345) — no single concrete type fits; return stays any (arbitrary vnode prop values — Splitter reads `minSize`) | keep (consumer boundary) |
+| core Utils (3.3) | `HelperSet` cluster: constructor `init?: any` (:11) · `add(instance: any)` (:12) · `delete(instance: any)` (:14) · `get(parentInstance?: any, slots?: any): any[] \| null \| undefined` (:16) | instance params row 23/61 class (column-group/row bags — sole in-repo construction TableHeader.vue:139 passes no init; `_get` reads `slots \|\| parentInstance?.$slots`); `add`/`delete`/`init` have zero in-repo consumers; `get`'s `any[]` is load-bearing — the DataTable `columns` computed collapses over it (the 1.7 `draggedColumn`/`orderedColumns` conversions cited "HelperSet.get → any[]", todo:2423/2437); a shape-true `VNode[]` return would lie about the column-definition reads | keep |
+| core Api (3.3) | `FilterService.filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]` (Api.ts:35) | row 36/37 class — consumer boundary: Listbox.vue:198 passes optional `props.options` (`unknown[] \| undefined` — a generic `filter<T>` fails overload resolution), Select.vue:309 returns the result from `computed<SelectOption[]>` (the `any[]` return collapses; an element-preserving `<T>` generic breaks that annotation), GroupDoc flows untyped (`filteredCities = ref<any>(null)`); the generic form was tried and reverted after 19 primevue typecheck errors (fallback policy) | keep (consumer boundary) |
+| core Api (3.3) | `FilterService.register(rule: string, fn: (...arg: any[]) => boolean)` (Api.ts:55) | row 38/55 class — `register` receives consumer-provided filter functions (runtime `this.filters[rule] = fn`); the contravariant parameter position must stay open — a typed `fn` would reject external custom matchers; the `filters` interface matchers convert to `value: unknown` safely (parameter-position contravariance; TreeTable 1.3a matcher contract) | keep |
+| core BaseDirective (3.3) | `DirectiveInstance`/`DirectiveOptions`/`DirectiveHooks` generic defaults (BaseDirective.ts:10/:26/:33 — `T = any` · `V = any` · `Prev = VNode<any, T> \| null`) · `defaultPT: any` (:20) · `[key: string]: any` (:22) · `VNode<any, T>` at :29/:37/:38 — 12 tokens | row 32 class — zero in-repo explicit instantiations (Ripple.ts:55 · BadgeDirective consume the default generics); `defaultPT` is a PT bag (row 23/24); the index signature is an open instance bag — the runtime spreads arbitrary consumer methods onto directive instances; `VNode<any, T>` mirrors vue's own VNode type | keep (row 32 class) |
+| core BaseComponent (3.3) | `BaseComponentPassThroughMethodOptions<I = any, P = any, S = any>` (BaseComponent.ts:26) — 3 tokens | row 32 class — PT generic defaults with zero in-repo explicit instantiations (consumers rely on the defaults; partial instantiation depends on them); no shape-true finite type for the PT options triple | keep (row 32 class) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -918,7 +924,43 @@ structure proof in comment) · `expandPath(path: string[])`.
         3.2a backfill emphasis-marker error fixed in `5cebbd2bc`) ·
         apidoc parity IDENTICAL (core not an entryPoint) · dts:drift
         green · preview :3000 HTTP 200 + teardown
-- [ ] 3.3 `Api.ts` (19) + `BaseStyle.ts` (14) + remainder (439 total)
+- [x] 3.3 `Api.ts` (19) + `BaseStyle.ts` (14) + remainder (439 total)
+      (2026-12-17; closes 3.3 — core remainder; ratchet core 412 →
+      351, −61 = source −32 + mirror −29): FilterService `filters`
+      interface ×16 + record → `value: unknown` (TreeTable 1.3a
+      matcher-contract evidence; zero errors in all four typechecks)
+      · `ConnectedOverlayScrollHandler` constructor → `(element:
+      Element | null | undefined, listener?: (event: Event) => void)`
+      (Popover:282/ConfirmPopup:270 pass `() => void` — TieredMenu:645
+      passes `(event: Event) => void`; contravariance rejects the
+      optional-parameter form) · BaseStyle `style?: StyleType` +
+      `getLayerOrderThemeCSS: () => string` + `getStyleSheet` props →
+      `Record<string, any>` (propagates to all style modules —
+      showcase typecheck arbiter green) · UseStyle props →
+      `Record<string, any>` + `Style.css` → `Ref<string>` · PrimeVue
+      row-50 sync (`filterMatchModeOptions?: Record<string, string[]>`
+      + `theme?: string`; hand-synced mirror + regenerate resolved the
+      TS2717 `$primevue` redeclaration clash) · UseBaseComponent
+      row-61 cascade (`$theme` → `Ref<string | undefined>` ·
+      `$primevueConfig` → `Ref<PrimeVueConfiguration | undefined>`) +
+      `_themeScopedListener` → `(() => void) | undefined` (`!` at the
+      two `ThemeService.off` sites — EventBus.off runtime no-ops on an
+      unassigned handle; resolves the 3.2a deferral) + micro-sites
+      (`datasets` annotation removed — `_getPTDatasets` returns
+      `Record<string, string> | false`; isUnstyled watcher annotation
+      removed — inference `boolean | undefined`, genuine win row 63;
+      dt watcher annotation KEPT — 1.7i, `props.dt` is any) ·
+      UseBaseInput `$fluid`/`hasFluid` → `Ref<boolean>` + `$variant` →
+      `Ref<string | undefined>` · keeps → flag rows 67–72
+      (`getVNodeProp` polymorphic args · `HelperSet` instance params +
+      load-bearing `any[]` · `FilterService.filter` consumer boundary
+      — generic form tried, 19 primevue errors, reverted per fallback
+      policy · `register` fn contravariance · BaseDirective/BaseComponent
+      row 32 class) · in-batch lint fixes: arrow-parens + perfectionist
+      import order (both UseBaseInput files) · gates green:
+      core/primevue/forms/showcase typecheck 0E · unit 439P/0F · lint
+      0E/866W solo · apidoc parity IDENTICAL (core not an entryPoint) ·
+      dts:drift green · preview :3000 HTTP 200 + teardown
 
 ## Phase 4: close-out
 
@@ -5935,3 +5977,126 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commits: `9b74d95c8` `types(any-eradication): batch 3.2b —
   UseBaseEditableHolder boolean + generic conversions` (3 files,
   +12/−10) + `5cebbd2bc` lint fix (preceding).
+
+### Batch 3.3 — core remainder: FilterService matchers + style/config/composable cascade (ratchet core 412 → 351; closes 3.3)
+
+- Scope: the core remainder sweep — `Api.ts` FilterService namespace,
+  `BaseStyle.ts`, `UseStyle.ts`, `PrimeVue.ts` (row-50 sync),
+  `UseBaseComponent.ts` (row-61 cascade + the 3.2a-deferred
+  micro-sites), `UseBaseInput.ts` (hand-written pair), `Utils.ts`
+  (`ConnectedOverlayScrollHandler` only). `BaseDirective.ts` +
+  `BaseComponent.ts` classified keep-only (flag rows). Generated
+  mirrors via `generate:dts` (`api base/style config usestyle utils`
+  in the safe list); `UseBaseComponent.d.ts`/`UseBaseInput.d.ts`
+  hand-synced 1:1 (usebase*/usebaseinput excluded — 3.2a precedent).
+- Evidence:
+  - FilterService matchers → `value: unknown`: TreeTable 1.3a typed
+    its own filterConstraint "to the FilterService contract
+    (`value: unknown, filter: string, filterLocale?: string`)"
+    (todo:2677) — the calibrated contract view; the runtime matchers
+    run `resolveFieldData` + loose comparisons (no narrowing reads of
+    the parameter).
+  - `filter()` generic form tried and reverted: Listbox.vue:198 passes
+    optional `props.options` (`unknown[] | undefined` — overload
+    resolution fails), Select.vue:309 returns the result from
+    `computed<SelectOption[]>` (the `any[]` return is load-bearing per
+    the 1.3c collapse note), GroupDoc flows untyped — 19 primevue
+    typecheck errors total across the attempt → fallback policy
+    (revert + flag row 69).
+  - `ConnectedOverlayScrollHandler`: Popover.vue:282/ConfirmPopup.vue:270
+    pass `() => void`; TieredMenu.vue:645 passes `(event: Event) =>
+    void` — strictFunctionTypes contravariance rejects the
+    `(event?: Event)` target form; ConfirmPopup's element is
+    `HTMLElement | null | undefined`. Runtime forwards the listener to
+    `addEventListener('scroll')` — the native event is the contract.
+  - `getVNodeProp` → keep: callers pass `SplitterPanelNode`
+    (Splitter.vue:94 local interface), the 1.3c `columnProp(col:
+    unknown, ...)` wrappers, column-definition bags (`props.column`),
+    and `undefined` — the narrowed `VNode | undefined` form failed 15+
+    call sites (TS2345 across datatable/treetable/splitter).
+  - `HelperSet` → keep: sole in-repo construction TableHeader.vue:139
+    (no init passed); `_get` reads `slots || parentInstance?.$slots`;
+    `get`'s `any[]` feeds the DataTable `columns` computed collapse
+    (the 1.7 `draggedColumn`/`orderedColumns` conversions cited
+    "HelperSet.get → any[]" — todo:2423/2437).
+  - BaseStyle/UseStyle: `StyleType<T = StyleOptions> = string |
+    ((options?: T) => string)` (@primeuix/styled); `useStyle` returns
+    `{ el: styleRef, css: cssRef }` — `Style.css` is `Ref<string>`
+    (`el` stays absent from the published interface — runtime gap,
+    documented, no regression). The style-module cascade
+    (`interface XStyle extends BaseStyle {}` across all components)
+    was arbitrated by the showcase typecheck — green.
+  - `_themeScopedListener`: EventBus runtime `off(e, t)` =
+    `splice(indexOf(t) >>> 0, 1)` — an undefined handler misses →
+    indexOf -1 → `>>> 0` → splice no-op, so the immediate dt watcher's
+    `off`-before-assignment already tolerates it; `!` is compile-time
+    only (no `no-non-null-assertion` rule in eslint.config.mjs — new
+    but minimal, two sites; recorded per ledger convention).
+  - `BaseDirective`/`BaseComponent`: zero in-repo explicit
+    instantiations (Ripple.ts:55 + BadgeDirective consume the default
+    generics) — row 32 class keep, no edits.
+- Conversions (−61 = source −32 + mirror −29; generated −24,
+  hand-written −5):
+  - Api.ts: `filters` interface ×16 + `filters` record → `value:
+    unknown` (−17 ×2 mirror). Keeps: `filter()` (row 69) + `register`
+    fn (row 70).
+  - Utils.ts: constructor → `(element: Element | null | undefined,
+    listener?: (event: Event) => void)` (−2 ×2).
+  - BaseStyle.ts: `style?: StyleType` · `getLayerOrderThemeCSS: () =>
+    string` (−2 ×2); `getStyleSheet` props → `Record<string, any>`
+    (narrowing — token count unchanged, 3.1 attrs precedent).
+  - UseStyle.ts: `StyleOptions.props`/`Style.load` props →
+    `Record<string, any>` (net 0) · `Style.css` → `Ref<string>` (−1
+    ×2) + type-only `Ref` import.
+  - PrimeVue.ts (+ hand-synced mirror): `filterMatchModeOptions?:
+    Record<string, string[]>` · `theme?: string` (−2 ×2 — row 50
+    runtime + primevue-side 1.7j evidence; the primevue-side
+    `PrimeVuePTOptions.global.css` callback stays a primevue-package
+    item — separate ratchet 1720). The stale mirror (`theme?: any`)
+    had caused the TS2717 `$primevue` redeclaration clash —
+    sync-then-regenerate resolved it (the generator refuses on type
+    errors — "Refusing to generate").
+  - UseBaseComponent.ts (−5) + hand mirror (−2): `$theme` →
+    `Ref<string | undefined>` · `$primevueConfig` →
+    `Ref<PrimeVueConfiguration | undefined>` (type-only import from
+    `../config`) · `_themeScopedListener` → `(() => void) | undefined`
+    + `!` at the two `ThemeService.off` sites (:619/:652) · `const
+    datasets: any` annotation removed (`_getPTDatasets` returns
+    `Record<string, string> | false`) · isUnstyled watcher annotation
+    removed (inference `boolean | undefined` — genuine win, row 63).
+    dt watcher `(newValue: any)` RESTORED (1.7i — `props.dt` is any,
+    inference yields any; removal = token-cosmetic ratchet-gaming).
+  - UseBaseInput.ts + hand mirror (−3 ×2): `$fluid`/`hasFluid` →
+    `Ref<boolean>` · `$variant` → `Ref<string | undefined>`
+    (`props.variant ?? (inputStyle || inputVariant)` — provable
+    post-row-61) + type-only `Ref` import.
+- Keeps (flag rows 67–72): `getVNodeProp` (row 67 — polymorphic
+  args) · `HelperSet` (row 68 — instance params row 23/61 class +
+  load-bearing `any[]` + zero-consumer members) ·
+  `FilterService.filter` (row 69 — consumer boundary) ·
+  `FilterService.register` fn (row 70 — row 38/55 contravariance) ·
+  BaseDirective ×12 (row 71 — row 32 class) · BaseComponent ×3 (row
+  72 — row 32 class). Also kept without new rows (covered): BaseStyle
+  Theme-returning methods (row 26 — upstream shapes carry
+  `tokens: any`; inlining would RAISE the ratchet above 351) ·
+  PrimeVue `pt`/`ptOptions` (rows 23/24 — core cannot import primevue
+  Config types, circular) · UseBaseComponent `$style` +
+  `options.style` (row 61 — the producer `(instance.type as any).style`
+  cast; converting would drag ~80 style-module assignability checks
+  for one token) · UseBaseInput `props` + `inject<any>('$pcFluid')`
+  (rows 27/58) · `index.ts` `UnionToIntersection`/`NoInfer`/`EmitFn`
+  stdlib idioms (row 55) · BaseEditableHolder (row 54 values +
+  `formControl` row 61).
+- Gates: core typecheck 0E (`tsc -p tsconfig.json`) · primevue 0E ·
+  forms 0E · showcase 0E · unit 439P/0F of 439 (80 files) · lint
+  0E/866W held exactly (solo; three in-batch errors fixed before the
+  recount — arrow-parens on the isUnstyled watcher + perfectionist
+  import order in both UseBaseInput files) · generate:dts 14
+  declaration files, no unexpected drift · apidoc parity IDENTICAL
+  (core not an apidoc entryPoint — vacuous, LOST 0, 2.1-class gap) ·
+  ratchet recounted 351, baseline lowered in the main commit ·
+  dts:drift green post-commit (zero diff, 4 packages) · preview :3000
+  HTTP 200 + teardown.
+- Commits: `70a1a3f30` `types(any-eradication): batch 3.3 —
+  core remainder: FilterService matchers + style/config/composable
+  cascade` (15 files, +83/−68).
