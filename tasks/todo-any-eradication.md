@@ -491,6 +491,47 @@ structure proof in comment) · `expandPath(path: string[])`.
         SpeedDialSlots contract); `model: null` stays — flag-list entry for
         the cross-cutting pass; full-file probe, 0 errors first run; file
         fully any-free)
+  - [x] 1.6r dialog dom + drag + slot contracts (34 → 0 across
+        1 file) (2026-12-16; ratchet −34; the three data refs → focusableMax/
+        Close `boolean | null` (the autofocus flag — the :autofocus binding
+        is Button's fall-through attr typed Booleanish | undefined
+        (ButtonProps extends ButtonHTMLAttributes, Button.d.ts:81), so the
+        Accordion:228 `as boolean` template assertion — type-only, the
+        runtime null passes through untouched); target → `Element | null`
+        (document.activeElement); the fifteen closure lets →
+        documentKeydownListener mirrors onKeyDown's `((event: KeyboardEvent)
+        => void) | null`; container/mask/content/headerContainer/
+        footerContainer → `HTMLElement | null`; maximizableButton/closeButton
+        → `HTMLElement | null | undefined` (the Button component refs unset
+        to undefined — TieredMenu:92 form); styleElement → `HTMLStyleElement
+        | null`; dragging → `boolean | null`; documentDragListener →
+        `((event: MouseEvent) => void) | null`; documentDragEndListener →
+        `((event?: MouseEvent) => void) | null` (onBeforeLeave L279-280
+        calls it with zero args — optional event or TS2554); lastPageX/Y →
+        `number | null` (ScrollPanel:42 form); maskMouseDownTarget →
+        `EventTarget | null`; onMaskMouseDown → MouseEvent;
+        findFocusableElement → `(el: HTMLElement | null)` (the element lets
+        reach it); maximize → Event, onKeyDown → KeyboardEvent, initDrag →
+        Event (the Dialog.ts:365/394/399 slot contracts pin
+        maximizeCallback/initDragCallback as `(event: Event) => void` and
+        the template forwards straight here — L540 `:initDragCallback=
+        "initDrag"`; the mouse members take the house seam casts — DockSub:
+        128 `(event.target as Element).closest('div')!` keeping the
+        ORIGINAL's crash-on-null + Slider:154 `(event as MouseEvent).pageX`);
+        the seven template-ref functions → the five element refs take the
+        TieredMenu:851 signature + `as HTMLElement | null` (all bound to
+        plain divs), the two Button refs read `(el as ComponentPublicInstance)
+        .$el` (TieredMenu:859 form); the two document drag listeners typed
+        as arrows (the optional event mirrors the let); the two template
+        maximize lambdas → `(event: Event) => maximize(event)`; ZIndex.set/
+        clear + addClass + getOuterHeight demand HTMLElement → the house `!`
+        form (3 `mask!` + 9 `container!` sites — refs set before onEnter/
+        drag run); focusElement → the TieredMenu:264 cast (`target.value as
+        HTMLElement`, `focusTarget as HTMLElement` — focusTarget infers
+        `undefined | Element | null` from the `slots.X &&` reads);
+        lastPageX!/lastPageY! arithmetic (ScrollPanel:272); full-file probe —
+        3 errors first run (TS2531 the closest chain + 2 :autofocus
+        Booleanish), 0 on run 2; file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -4268,3 +4309,68 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `lsof -ti:3000` teardown.
 - Commit: `4e9a9cc26` `types(any-eradication): batch 1.6q — speeddial dom +
   item + keyboard-nav contracts (34 tokens)` (+2 files, +51/−46).
+
+### Batch 1.6r — dialog dom + drag + slot contracts (34 tokens → 0)
+- Scope: 1 SFC (Dialog), 34 `any` tokens (ratchet 2010 → **1976, −34**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (dialog/Dialog.ts untouched) → generate:dts + apidoc parity skipped;
+  post-commit dts:drift green.
+- Evidence: the Dialog.ts slot contracts (L365/394 maximizeCallback,
+  L399 initDragCallback) type the two callbacks as `(event: Event) => void`,
+  pinning maximize/initDrag to the Event domain; the template forwards
+  straight into them (L540 `:initDragCallback="initDrag"`, L540/547
+  `:maximizeCallback="(event: Event) => maximize(event)"`). Button's
+  fall-through `autofocus` attr is typed Booleanish | undefined (ButtonProps
+  extends ButtonHTMLAttributes, Button.d.ts:81; Booleanish = boolean |
+  'true' | 'false', @vue/runtime-dom:107). ZIndex.set/clear, addClass and
+  getOuterHeight all demand HTMLElement (@primeuix/utils dom declarations);
+  focus demands HTMLElement (the TieredMenu:264 cast form). The ORIGINAL
+  (pre-batch) passed the untyped closure lets / `$refs`-equivalent
+  everywhere — both seams preserved type-only.
+- Contracts: the three data refs → focusableMax/Close `boolean | null`
+  (set true, reset null; the two `:autofocus` template bindings take the
+  Accordion:228 `as boolean` assertion — type-only, Vue removes null/
+  undefined attrs identically, so behavior is unchanged); target →
+  `Element | null` (document.activeElement); the fifteen closure lets →
+  documentKeydownListener `((event: KeyboardEvent) => void) | null` (mirrors
+  onKeyDown); container/mask/content/headerContainer/footerContainer
+  `HTMLElement | null`; maximizableButton/closeButton `HTMLElement | null |
+  undefined` (the Button refs unset to undefined — TieredMenu:92);
+  styleElement `HTMLStyleElement | null`; dragging `boolean | null`;
+  documentDragListener `((event: MouseEvent) => void) | null`;
+  documentDragEndListener `((event?: MouseEvent) => void) | null`
+  (onBeforeLeave L279-280 calls it with zero args — the optional event
+  avoids TS2554; the ORIGINAL emits dragend with undefined on that path —
+  preserved); lastPageX/Y `number | null` (ScrollPanel:42);
+  maskMouseDownTarget `EventTarget | null` (event.target verbatim);
+  onMaskMouseDown → MouseEvent; findFocusableElement → `(el: HTMLElement |
+  null)` (the `el && el.querySelector('[autofocus]')` body — the Galleria:
+  277 autofocus-selector precedent); maximize → Event; onKeyDown →
+  KeyboardEvent (event.code + isComposing); initDrag → Event with the house
+  seam casts (`(event.target as Element).closest('div')!` — DockSub:128
+  form, the `!` keeps the ORIGINAL's crash-on-null; `(event as
+  MouseEvent).pageX/pageY` — Slider:154 form); the seven template-ref
+  functions → the five element refs the TieredMenu:851 `Element |
+  ComponentPublicInstance | null` signature + `as HTMLElement | null` (all
+  :ref'd plain divs), the two Button refs read `(el as ComponentPublicInstance).$el`
+  (TieredMenu:859 — $el is any, no further cast); the two document drag
+  listeners typed as arrows (mousemove MouseEvent; mouseup the optional-
+  event mirror); the two template maximize lambdas → `(event: Event) =>
+  maximize(event)`; the HTMLElement-demanding call sites keep the ORIGINAL's
+  crash-on-null with the house `!` (3 `mask!` + 9 `container!` — refs set
+  before onEnter/drag run); focusElement casts (`target.value as
+  HTMLElement` — document.activeElement is Element | null; `focusTarget as
+  HTMLElement` — focusTarget infers `undefined | Element | null` from the
+  `slots.X &&` chain + the button-root assignments); lastPageX!/lastPageY!
+  arithmetic (ScrollPanel:272).
+- Kept: none — all 34 converted (3 data refs + 15 closure lets + 5 handlers
+  + 7 ref signatures + 2 listener arrows + 2 template lambdas).
+- Runtime behavior unchanged: type-only edits (+73/−64 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2010 →
+  **1976 (−34)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean
+  `lsof -ti:3000` teardown.
+- Commit: `1d6035bd9` `types(any-eradication): batch 1.6r — dialog refs,
+  handlers, drag listeners typed (34 tokens)` (+2 files, +73/−64).
