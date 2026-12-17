@@ -14,7 +14,8 @@ function onSelectAllChange(event: MultiSelectAllChangeEvent) {
   selectAll.value = event.checked
 }
 function onChange(event: MultiSelectChangeEvent) {
-  selectAll.value = event.value.length === items.value.length
+  // optionValue="value" — the change event carries the selected values array.
+  selectAll.value = (event.value as number[]).length === items.value.length
 }
 
 const code = ref(`

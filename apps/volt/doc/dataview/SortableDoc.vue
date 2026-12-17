@@ -13,7 +13,12 @@ onMounted(() => {
 })
 
 const products = ref<Product[]>([])
-const sortKey = ref(null)
+interface SortOption {
+  label: string
+  value: string
+}
+
+const sortKey = ref<SortOption | null>(null)
 const sortOrder = ref<number | null>(null)
 const sortField = ref<string | null>(null)
 const sortOptions = ref([
@@ -22,8 +27,10 @@ const sortOptions = ref([
 ])
 
 function onSortChange(event: SelectChangeEvent) {
-  const value = event.value.value
-  const sortValue = event.value
+  // No optionValue prop — the change event carries the full option object.
+  const option = event.value as SortOption
+  const value = option.value
+  const sortValue = option
 
   if (value.indexOf('!') === 0) {
     sortOrder.value = -1
