@@ -39,7 +39,7 @@ retirement = decision point at core C close-out).
 
 ## Phase 3: services + tree
 
-- [ ] Batch 5 — Config · ConfirmationService · DialogService ·
+- [x] Batch 5 — Config · ConfirmationService · DialogService ·
       TerminalService · ToastService · Utils · passthrough/index ·
       TreeDragDropService (+ Tree.vue/TreeNode.vue consumer fix-forward).
 
@@ -76,7 +76,9 @@ retirement = decision point at core C close-out).
 
 ## Public-API flag list (AD-3)
 
-(none yet — deviations get a row here: module · surface · evidence · decision)
+| Module | Surface | Evidence | Decision |
+|---|---|---|---|
+| `primevue/passthrough` | `usePassThrough` d.ts: `pt1: object, pt2: object` → `pt1?: object, pt2?: object`; third param `options?` → `ptOptions?`; JSDoc added | batch-5 `git diff src/passthrough/index.d.ts` — one hunk, the batch's only non-whitespace declaration diff | **Verbatim wins:** `= {}` defaults kept in the runtime body (dropping them is an observable runtime change; the emitted optionality mirrors them), `ptOptions` identifier kept (the AD-7 normalized check strips param types but preserves identifiers). TS calls are positional — the rename breaks nothing. Zero `usePassThrough` callers in src. |
 
 ## Batch logs
 
@@ -405,3 +407,126 @@ Findings:
   normalized-identical machine check + manual review above.
 
 Commits: `7b651c844` (code + generated, 12 files) + ledger backfill (this file).
+
+### Batch 5 — services · utils · passthrough · TreeDragDropService (implemented, gates green, post-commit drift clean)
+
+Merged seven runtimes into their existing typed modules (AD-1):
+ConfirmationService · DialogService · ToastService · TerminalService ·
+Utils · passthrough/index. `Config.ts` was already line-identical to
+`Config.js` (lines 132–133) — untouched. TreeDragDropService got the
+AD-1 new-file rule (no sibling types module): new
+`tree/TreeDragDropService.ts` — the campaign's first new runtime module.
+The eight `.js` runtimes are deleted; folder package.json main/module ->
+`.ts` (7 folders); root exports map + UMD barrel regenerated (prebuild)
+— ESM barrel byte-identical (path-based entries).
+
+Batch-specific decisions:
+
+- TerminalService cast: `const TerminalService: TerminalServiceOptions =
+  EventBus() as TerminalServiceOptions` — the interface's action union
+  includes `undefined`, which breaks bivariance vs EventBusOptions
+  (`type: string`) in both directions; standalone `tsc --strict` probe
+  verified the direct `as` is accepted (comparability is looser than
+  assignability) and compiles away — emit + runtime untouched (AD-7).
+  Named-const shape required for d.ts parity (anonymous
+  `export default EventBus()` would emit `_default`).
+- passthrough/index.ts — the batch's one judgment diff (AD-3 flag row
+  above): runtime body kept byte-faithful — `= {}` defaults kept
+  (dropping them is an observable runtime change), the `ptOptions`
+  identifier kept (the AD-7 normalized check preserves identifiers),
+  annotations (`pt1: object = {}, pt2: object = {}, ptOptions?:
+  PassThroughOptions): object`) + the runtime's JSDoc added only.
+  Zero `usePassThrough` callers in src.
+- TreeDragDropService d.ts exclusion: postbuild's `renameDTSFile(
+  OUTPUT_DIR, 'index')` collapses every `dist/<folder>/*.d.ts` to
+  index.d.ts — a second d.ts in `tree/` would overwrite Tree's public
+  d.ts (readdir-order dependent). The service d.ts is unaddressable (no
+  exports entry) and unreferenced by Tree.d.ts -> `INTERNAL_RUNTIME_
+  HELPERS` exclusion in generate-dts `findTypesModules`.
+- Tree.vue/TreeNode.vue fix-forward NOT needed (verified
+  structurally): Tree.vue's local `TreeDragEvent` is structurally
+  identical to the service's start event; TreeNode props are
+  `any`-typed (`type: null`); stop payloads match the optional-fields
+  stop interface. Extensionless imports resolve to `.ts` automatically.
+- Mirror symbol exports (additive): the useconfirm/usedialog/usetoast
+  hand-written `.d.ts` mirrors gained `export declare const
+  PrimeVue{Confirm,Dialog,Toast}Symbol: symbol` — the merged services
+  import the symbols and the folder package.json `types` resolves to
+  the mirrors. Mirrors are not drift-regenerated (only `.ts` files are
+  walked), so the additions are hand-maintained.
+- Gate extension: shared `isTsRuntimeModule(file)` in build-helper.mjs
+  (regex accepts `export default`, `export { … default … }` re-exports,
+  and `export function|const|let|var|class|enum`; excludes `export
+  declare`/`export type`) — used by prebuild `resolveRuntimeFile` and
+  rollup `addFile` `isRuntimeEntry`; Config.ts's
+  `export { default } from '@primevue/core/config'` re-export is the
+  regex motivator. False-positive scan across pure-types modules: empty.
+- tsPlugin resolveId hook (scripts/rollup-plugin-ts.mjs): rollup's
+  built-in resolver extension-guesses `.js`/`.mjs` only — Tree.vue's
+  value import of `./TreeDragDropService` was the first `.vue` ->
+  sibling `.ts` value import and hard-failed resolution (minimal rollup
+  probe confirmed). The hook fires only for relative extensionless
+  imports with no `.js`/`.mjs` sibling — mid-migration pairs keep `.js`
+  priority and no green build can depend on the new branch. Shared by
+  all five runtime packages; strictly additive.
+- UMD template `../utils/Utils.js` -> `.ts`; `addPassThrough()` input
+  `index.js` -> `index.ts`.
+
+Declaration surface: services/Utils/Terminal **zero-diff** (body-only
+imports elided from emit: `App`, `markRaw`, event buses, symbols,
+`EventBus`, `$dt`, `utils`); passthrough carries the one documented
+judgment diff (AD-3 row); three mirrors additive-only (+2 lines each).
+JSDoc placement mattered: moving the runtime's module JSDoc above the
+imports in TerminalService.ts/Utils.ts brought their d.ts to true
+zero-diff (tsc emit preserves comment position; the originals had the
+comment first, import after).
+
+Gates (re-measured 2026-12-17, post-code-commit): vue-tsc primevue 0E ·
+typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) — Tree.spec.js +
+ConfirmDialog.spec.js green · lint 0E/3687W (zero new eslint-disable) ·
+ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at baseline)
+· apidoc index.json byte-identical to pristine baseline (2616968 bytes)
+· full `build` green — dist verified: config/4 services/utils/
+passthrough ship index.mjs + index.d.ts + folder pkg main `./index.mjs`;
+TreeDragDropService bundled into `dist/tree/index.mjs` (6 marker hits);
+`dist/tree/index.d.ts` still Tree's (exclusion works); UMD exports
+`ConfirmationService`/`DialogService`/`ToastService`/`TerminalService`/
+`Config`/`useConfirm`; no `.ts` source leakage · dts:drift zero-diff
+post-commit (4 packages).
+
+AD-7 evidence (machine check, all 8 pairs): both sides transpiled with
+`tsc --removeComments` (target es2022, module esnext) and diffed —
+4/8 **byte-identical** (Config, Utils, TreeDragDropService, passthrough)
++ 4/8 differing **only** in the documented non-observable binding
+conversions (`export default {…}` -> `const plugin = {…}; export default
+plugin;` ×3 and the TerminalService version — the cast strips away).
+Nothing else differs.
+
+Findings:
+
+- Three lint errors in build tooling (batch-introduced): import-sort in
+  rollup.config.mjs + single-line ternary in generate-dts.mjs
+  (antfu/reasonable-newline — the file's existing style uses line-broken
+  ternaries); fixed pre-commit, lint back to 0E/3687W.
+- UMD structural facts (verified; pre-existing, provably unchanged):
+  `usePassThrough` was never in the UMD barrel (no passthrough section
+  in src/umd/primevue.js); `blockBodyScroll`/`unblockBodyScroll` are
+  excluded by ES star-export ambiguity — the barrel `export *`s from
+  both `@primevue/core` (-> core Utils -> `@primeuix/utils`, which
+  exports the same names) and `../utils/Utils.ts`. The Utils export set
+  is byte-identical pre/post (AD-7) and the barrel structure unchanged
+  apart from the extension, so the bundle export set is unchanged.
+- Ratchet: the merged files introduce zero new `any` tokens (the
+  passthrough `args: any` was already counted verbatim in the baseline)
+  — primevue stays exactly 1720.
+- Spec deps: 24 specs import `primevue/config` + 1 imports
+  `primevue/terminalservice` — both resolve via the prebuild-regenerated
+  exports map; vite handles `.ts`. Full 439-test suite green.
+- Stale-reference sweep: zero `.js` references to the eight converted
+  modules remain; the only `Utils.js` hit is the rollup **core** utils
+  alias (rollup.config.mjs:132) — intentionally `.js`, core B batch.
+- Known-dirty generated artifacts left uncommitted per campaign
+  convention: apps/showcase apidoc/llms files,
+  packages/mcp/data/components.json.
+
+Commits: `42614ef83` (code + generated, 33 files) + ledger backfill (this file).
