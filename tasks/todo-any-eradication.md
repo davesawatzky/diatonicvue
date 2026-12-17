@@ -28,7 +28,7 @@ from memory.
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
 | 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
-| Menu family (Menu, ContextMenu, TieredMenu, …) | `itemicon` slot scope `class: any` | mirrors `base.cx()` which core types `any` (`UseBaseComponent.ts:96`) — slot can't be tighter than its producer | phase 3 (core cx typing) |
+| Menu family (Menu, ContextMenu, TieredMenu, …) — 1.7d: 20 components, 30 sites (not an `any` retention) | slot-scope `class` (itemicon/headericon/closeicon/filtericon/dropdownicon/…): `any` → `string` | mirrors `base.cx()` (string at runtime); prior "slot can't be tighter than its producer (`UseBaseComponent.ts:96` types cx `any`)" rationale voided — repo-wide slot dormancy (only Badge.vue uses defineSlots, BadgeSlots has no class field) + 8-file `class: string` precedent (Button/DataTable/Rating/Checkbox/Step/CascadeSelect/VirtualScroller/MegaMenu) | converted → `string` in 1.7d — see batch log |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
@@ -702,6 +702,13 @@ structure proof in comment) · `expandPath(path: string[])`.
         (showcase slot types from template inference); apidoc parity CHANGED
         4 · LOST 0 · ADDED 0 — builder renders Record as bare name (type.name
         defect class, row 34 reason extended))
+  - [x] 1.7d slot-scope class → string — 20 components .ts (2026-12-17;
+        ratchet −60; 30 class: any → class: string across 20 published .ts +
+        .d.ts mirrors; uniform base.cx producer (string at runtime), 8-file
+        class: string precedent (Button/DataTable/Rating/Checkbox/Step/
+        CascadeSelect/VirtualScroller/MegaMenu), repo-wide slot dormancy
+        (only Badge.vue uses defineSlots, BadgeSlots has no class field) —
+        retires flag row 31; apidoc parity CHANGED 30 · LOST 0 · ADDED 0)
 
 ## Phase 2: forms + icons
 
@@ -4976,3 +4983,49 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000` teardown.
 - Commit: `ed627466a` `types(any-eradication): batch 1.7c — a11yAttrs slot
   bags → Record` (9 files, +9/−9).
+
+### Batch 1.7d — slot-scope class → string (20 components, 30 sites)
+
+- Scope: 30 slot-scope `class: any` → `string` across 20 published `.ts` +
+  20 `.d.ts` mirrors (Breadcrumb · ConfirmDialog · ConfirmPopup · ContextMenu ·
+  Dialog · Drawer · Image · Listbox · MegaMenu · Menu · Menubar · Message ·
+  PanelMenu · Select · SpeedDial · Tab · TabMenu · TieredMenu · Toast ·
+  ToggleButton) → ratchet 1841 → **1781, −60** (`.ts` −30 + `.d.ts` −30;
+  public `.ts` change → apidoc parity). Fourth Track-2 long-tail batch —
+  surfaced by the flag-coverage verification pass (residue sites vs flag
+  rows), not the pre-listed cluster queue.
+- Evidence: uniform producer — every site is a slot-scope `class` bound to
+  `base.cx('itemIcon'/'root'/'closeicon'/…)` which returns a string at
+  runtime (DockSub.vue:341 · TieredMenuSub.vue:223 · TabMenu.vue:337 ·
+  BreadcrumbItem.vue:115 · MegaMenuSub.vue:228 · ContextMenuSub.vue:231 ·
+  Tab.vue:255 · Image.vue:333). Precedent: 8 files already publish
+  `class: string` slot scope — Button.ts (3 sites) · DataTable.ts (6 sites) ·
+  Rating.ts (2 sites) · Checkbox.ts · Step.ts:143 · CascadeSelect.ts ·
+  VirtualScroller.ts · MegaMenu.ts:344 — several coexisting with `class: any`
+  in the SAME
+  interface (MegaMenu :344 string vs :376 any), i.e. the drift this batch
+  resolves. Dormancy: repo-wide only Badge.vue uses `defineSlots` and
+  BadgeSlots carries no class field, so the published Slots interfaces are
+  apidoc/doc surfaces, not compile-time contracts (showcase slot types come
+  from template inference via the exports map — the 1.7c finding, now
+  confirmed repo-wide). Word-boundary replacement — model `class?: any`
+  (flag row 30) untouched; zero external importers of the 20 Slots
+  interfaces (verified).
+- Conversions: `class: any` → `class: string` at all 30 sites (apply-17d.py,
+  count-verified 30/30).
+- Flag-row effect (row 31 retired): the menu-family `itemicon` `class: any`
+  row's "slot can't be tighter than its producer" rationale has no
+  compile-time force given the dormancy above and is contradicted by the
+  8-file `class: string` precedent; row updated to record the resolution.
+  All other residue sites in the 20 files remain flag-covered (PT
+  instance/attrs/parent · `[key: string]: any` bags · option-field callbacks ·
+  getters · item/option slot scope — rows 23-44).
+- Gates: primevue + showcase typecheck 0E · unit 439P/0F of 439 · lint
+  0E/866W · generate:dts 256 files, mirrors verified (Menu.d.ts:285 ·
+  Image.d.ts:281/300/318) · apidoc parity 30 intended `.type` changes, 0
+  REMOVED/ADDED/LOST (parity-17d.txt; snapshot apidoc-17d-before.json) ·
+  ratchet recount green at 1781, baseline lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `4b832664f` `types(any-eradication): batch 1.7d — slot-scope class
+  → string` (41 files, +61/−61).
