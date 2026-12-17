@@ -31,7 +31,7 @@ from memory.
 | Menu family (Menu, ContextMenu, TieredMenu, …) — 1.7d: 20 components, 30 sites (not an `any` retention) | slot-scope `class` (itemicon/headericon/closeicon/filtericon/dropdownicon/…): `any` → `string` | mirrors `base.cx()` (string at runtime); prior "slot can't be tighter than its producer (`UseBaseComponent.ts:96` types cx `any`)" rationale voided — repo-wide slot dormancy (only Badge.vue uses defineSlots, BadgeSlots has no class field) + 8-file `class: string` precedent (Button/DataTable/Rating/Checkbox/Step/CascadeSelect/VirtualScroller/MegaMenu) | converted → `string` in 1.7d — see batch log |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
-| VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
+| VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family; Tab default-slot dataP — 1.7e revert) | content slot `contentRef: (el: any) => void` + `itemSize: any`; TabSlots.default scope `dataP: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); 1.7e revert record: dataP converted `any` → `string \| undefined` (producer `cn()` declared `string \| undefined` — Tab.vue:110 computed bound at :255) then REVERTED pre-commit — slot-scope union rendered as bare `undefined` (last member), actively misleading, not 1.7c-style degradation; itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
 | PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus`) and showcase typecheck resolves`primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
@@ -709,6 +709,16 @@ structure proof in comment) · `expandPath(path: string[])`.
         CascadeSelect/VirtualScroller/MegaMenu), repo-wide slot dormancy
         (only Badge.vue uses defineSlots, BadgeSlots has no class field) —
         retires flag row 31; apidoc parity CHANGED 30 · LOST 0 · ADDED 0)
+  - [x] 1.7e ConfirmDialog confirmation + Popover target .ts (2026-12-17;
+        ratchet −6; ConfirmDialogState.confirmation → ConfirmationOptions |
+        null (runtime ref<ConfirmationOptions | null>, import pre-existing,
+        dormant interface); PopoverMethods.toggle/show target?: any →
+        HTMLElement | null (SFC signature match Popover.vue:135/140;
+        showcase callers never pass target; showcase typecheck 0E with
+        narrowing); Tab dataP → string | undefined TRIED + REVERTED
+        in-batch — apidoc renders slot-scope unions as last member (bare
+        `undefined`, row 34 defect) — row 34 extended; apidoc parity
+        CHANGED 3 · LOST 0 · ADDED 0)
 
 ## Phase 2: forms + icons
 
@@ -5029,3 +5039,41 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   200, clean `lsof -ti:3000` teardown.
 - Commit: `4b832664f` `types(any-eradication): batch 1.7d — slot-scope class
   → string` (41 files, +61/−61).
+
+### Batch 1.7e — ConfirmDialog confirmation + Popover target (3 sites)
+
+- Scope: 3 sites across 2 published `.ts` + `.d.ts` mirrors → ratchet 1781
+  → **1775, −6**: ConfirmDialogState.confirmation → `ConfirmationOptions |
+  null`; PopoverMethods.toggle/show `target?: any` → `target?: HTMLElement |
+  null` (+ JSDoc `{*}` → `{HTMLElement | null}` sync, 2 sites). Public `.ts`
+  change → apidoc parity. Fifth Track-2 long-tail batch — plan-queue clusters
+  (Popover target · ConfirmDialog confirmation), evidence gathered during
+  the flag-coverage verification pass.
+- Evidence: ConfirmDialog runtime is `ref<ConfirmationOptions | null>`
+  (ConfirmDialog.vue:33); the `ConfirmationOptions` import is already
+  present (ConfirmDialog.ts:13, used at :224); ConfirmDialogState referenced
+  comment-only in the SFC (:29) — dormant. Popover SFC signatures are
+  `target?: HTMLElement | null` (Popover.vue:135/140), consumed as
+  `targetEl = target || event.currentTarget` (:145); every showcase caller
+  invokes `toggle(event)`/`show(event)`/`hide()` WITHOUT target (SelectDataDoc
+  · BasicDoc · PTViewer) — narrowing is consumer-safe; showcase typecheck 0E
+  with the change applied proves it; PopoverMethods referenced comment-only
+  (Popover.vue:57/133) — dormant.
+- Reverted in-batch (row 34 record): TabSlots.default.dataP `any` →
+  `string | undefined` — producer `cn()` is declared `string | undefined`
+  (@primeuix/utils classnames d.mts; Tab.vue:110 computed, bound at :255) —
+  source-honest, but the apidoc builder renders slot-scope unions as their
+  last member: the parity diff showed `dataP: undefined` (actively
+  misleading, not 1.7c-style bare-`Record` degradation). Reverted to `any`
+  before commit; ratchet −6 not −8; flag row 34 extended with the revert
+  record.
+- Gates: primevue + showcase typecheck 0E (re-run after the revert) · unit
+  439P/0F of 439 · lint 0E/866W · generate:dts 256 files, mirrors verified
+  (Tab.d.ts manual revert byte-exact — post-commit dts:drift green) ·
+  apidoc parity 3 intended `.type` changes, 0 REMOVED/ADDED/LOST
+  (parity-17e.txt; snapshot apidoc-17e-before.json; the first build included
+  the Tab change and was superseded) · ratchet recount green at 1775,
+  baseline lowered in-commit · post-commit dts:drift green (4 packages,
+  zero diff) · preview :3000 HTTP 200, clean teardown.
+- Commit: `07d7b7cb4` `types(any-eradication): batch 1.7e — ConfirmDialog
+  confirmation + Popover target` (5 files, +11/−11).
