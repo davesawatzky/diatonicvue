@@ -332,6 +332,16 @@ structure proof in comment) · `expandPath(path: string[])`.
         declared interface + node handlers → aliased `OrganizationChartNode as
         OrganizationChartNodeType` (the component value import occupies the
         name — TreeNode alias precedent); both files fully any-free)
+  - [x] 1.6h toast message & container contracts (16 → 0 across 2 files)
+        (2026-12-16; ratchet −16; ToastMessage timer trio
+        `ReturnType<typeof setTimeout> | null` + `number | null` pair with
+        `!` at the two post-assignment read sites; close params
+        `{ message: ToastMessageOptions, type }` (ToastEvent.message shape);
+        MouseEvent per binding; Toast `ToastMessageEntry` local intersection
+        (runtime-assigned id over the id-less public options),
+        `HTMLStyleElement`/`HTMLElement` containers with the TieredMenu
+        div-ref cast, `!` at the unguarded onEnter set + the onLeave
+        setTimeout closure; unknown-param EventBus handlers with inner casts)
 
 ## Phase 2: forms + icons
 
@@ -3459,3 +3469,57 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   HTTP 200, clean `lsof -ti:3000` teardown.
 - Commit: `7f4712247` `types(any-eradication): batch 1.6g — node-payload
   contracts (5 tokens, 2 files)` (+3 files, +8/−6).
+
+### Batch 1.6h — toast message & container contracts (16 tokens → 0)
+- Scope: 2 SFCs (Toast, ToastMessage), 16 `any` tokens (ratchet 2259 →
+  **2243, −16**). Both files now fully `any`-free. SFC-only batch — no
+  public .ts change (the type imports are `import type`, the entry alias is
+  SFC-internal; Toast.d.ts `ToastState.messages: any[]` stays public/flagged)
+  → generate:dts + apidoc parity skipped. Contracts probe-verified with
+  vue-tsc before apply (throwaway SFC incl. the real ToastEventBus import +
+  both emit names declared — 0 errors; scratch deleted).
+- Contracts: ToastMessage `closeTimeout` → `ReturnType<typeof setTimeout> |
+  null` (TieredMenu:93/ScrollPanel:41/BodyCell:126 precedent; the
+  `if (closeTimeout)` guard narrows for clearTimeout) + `createdAt`/
+  `lifeRemaining` → `number | null` with `!` at exactly the two unguarded
+  read sites the existing L74-78 comment already documents as
+  post-assignment (startTimeout's setTimeout delay — lib.dom wants `number`;
+  the handleMouseEnter `createdAt! + lifeRemaining!` arithmetic — `+`
+  rejects null operands). Null-init semantics preserved. `close(params)` →
+  `{ message: ToastMessageOptions, type: 'close' | 'life-end' }` — the
+  declared public message shape (ToastEvent.message) + the two internal type
+  domains; the call sites pass `props.message` (any via `type: null`);
+  type import from './Toast' (Carousel precedent). onMessageClick/
+  handleMouseEnter/handleMouseLeave → `MouseEvent` per binding (1.6c
+  precedent; `defaultPrevented` is on MouseEvent). Toast `messages` →
+  `ref<ToastMessageEntry[]>` with local alias
+  `ToastMessageEntry = ToastMessageOptions & { id?: number }` — the runtime
+  `add` assigns `message.id ??= messageIdx++` but the public options
+  interface declares no id (the intersection documents the addition; `??=`
+  + the findIndex key reads + the template `:key` all compile; the spec's
+  `remove({ message, type: 'close' })` call shape verified). `styleElement`
+  → `HTMLStyleElement | null` (Carousel:93 precedent — `document.createElement('style')`
+  returns HTMLStyleElement, NO `!` needed; same-function reads narrow via
+  assignment). `container` → `HTMLElement | null` + containerRef
+  `(el: Element | ComponentPublicInstance | null)` with `el as HTMLElement |
+  null` (TieredMenu:851 div-ref precedent, comment included); `!` at the
+  two unguarded ZIndex reads — onEnter's `ZIndex.set('modal', container!,
+  ...)` (no guard today — latent null-reachability preserved) and the
+  onLeave setTimeout closure (narrowing does not cross closures for `let`)
+  — while the onBeforeUnmount `if (container && ...)` guard narrows in-body
+  (no `!`). add/remove → concrete entry/params types; onAdd/onRemove/
+  onRemoveGroup → `(x: unknown)` bus handlers with inner `as ToastMessageEntry`
+  casts (EventBus `Handler = (evt: unknown) => void` contravariance —
+  ConfirmDialog 1.6f precedent; `===` with unknown compiles; the
+  array-syntax emit accepts the union-typed `params.type` because both
+  event names are declared).
+- Keeps: none — all 16 converted.
+- Runtime behavior unchanged: type-only edits (+33/−25 across 3 files —
+  2 SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2259 → **2243 (−16)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000
+  HTTP 200, clean `lsof -ti:3000` teardown.
+- Commit: `0da479336` `types(any-eradication): batch 1.6h — toast message
+  & container contracts (16 tokens, 2 files)` (+3 files, +33/−25).
