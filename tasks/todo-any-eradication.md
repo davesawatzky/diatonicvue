@@ -45,6 +45,9 @@ from memory.
 | DataTable filter slot (1.7i) | `ColumnFilterModelType.value: any` (Column.ts:76) — the #filter slot scope `filterModel.value` | consumer boundary: the compiled AdvancedFilterDoc template v-models it against InputText (string) · MultiSelect (array) · DatePicker (Date) · InputNumber (number) — no single type satisfies all four and `unknown` fails v-model in both directions (row 36 class); same pattern across LazyLoad/Customers/Stateful/BasicFilter docs | keep |
 | Chart (1.7i) | `ChartSelectEvent.element: HTMLElement \| any` (Chart.ts:82) · `.dataset: any` (L86) · `plugins?: any[]` (L108) | chart.js is not a primevue dependency — no typed shim available in-repo; element/dataset/plugin shapes are chart.js-internal (plan-known blocker); a typed shim would be speculative | keep |
 | Toast (1.7i) | `ToastMessageOptions.detail?: any \| undefined` (Toast.ts:128) | opaque polymorphic user-content bag rendered via `{{ message.detail }}` interpolation (string/number/object/VNode all valid); zero compiled consumers read it in-repo; `unknown` would be a consumer-breaking last resort with no evidence of need (plan decision 2) | keep |
+| DynamicDialogOptions (1.7j) | `DynamicDialogCloseOptions<T = any>` generic default (DynamicDialogOptions.ts:31) + unparameterized `onClose?: (options?: DynamicDialogCloseOptions) => void` | consumer boundary: onClose consumers read `options.data.<field>` off the close payload (compiled ExampleDoc onClose reads data.buttonType/data.name; runtime forwards close params via the event bus); `T = unknown` breaks those property reads; row-39 data-generic class (consumer-supplied payload, no in-repo evidence for a tighter default) | keep |
+| DynamicDialogOptions (1.7j) | `DynamicDialogOptions.data?: any` (:59) + `[key: string]: any` extension (:67) + `DynamicDialogInstance.data: any` (:87) + `close: (params?: any) => void` (:92) | row-40 class: consumer-supplied domain payload — demos only write `data: {...}` at open (compiled ProductListDemo/InfoDemo calls) and read back via `inject<any>('dialogRef')`; close params flow to onClose untyped; zero typed reads in-repo; `unknown` = consumer-breaking last resort without evidence (plan decision 2); index signature = intentional options extension point ("Optional" JSDoc) | keep |
+| Config (1.7j) | `PrimeVuePTOptions.global.css` callback param `(options: any)` (Config.ts:284 — `((options: any) => string \| undefined) \| string \| undefined`) | getter/callback-param class (rows 29/37 — contravariant consumer-written function); runtime `BaseStyle.load(global?.css, ...)` accepts string-or-function; core mirror (core/src/config/PrimeVue.ts) carries the same callback any — phase-3 coordination (unify both interfaces before converting; the PrimeVueConfiguration siblings filterMatchModeOptions/theme converted in 1.7j via local-interface-wins precedence) | keep (phase 3 — core coordination) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -777,6 +780,31 @@ structure proof in comment) · `expandPath(path: string[])`.
         any` variant · 18 component-level PT generics + Button:199/
         Row:81 instantiations · OrganizationChartNode data/index
         signature). apidoc parity CHANGED 2 · LOST 0 · ADDED 0
+  - [x] 1.7j DynamicDialog component templates + OrgChart keys/node/emit
+        + Config filter/theme (2026-12-17; ratchet −21 (11 sites: 10
+        across .ts source + .d.ts mirror, plus the hand-written
+        UseDialog.d.ts as 1 site), 1743 → 1722): DynamicDialogTemplates
+        header/footer → Component | Component[] (getTemplateItems
+        normalizes single or array; defineAsyncComponent T extends
+        Component) · DynamicDialogInstance.content + DialogService/useDialog
+        open content → Component (markRaw + <component :is>; demos pass
+        SFC/async components) · OrgChart SelectionKeys/CollapsedKeys
+        index signatures → boolean (runtime writes only true) ·
+        update:selectionKeys emit → OrganizationChartSelectionKeys
+        (runtime emits the record) · default slot node →
+        OrganizationChartNode (sibling emits already type it; TemplateDoc
+        .label read via the kept row-40 index signature) · Config
+        filterMatchModeOptions → Record<string, string[]> (core
+        defaultOptions shape; ColumnFilter consumer) + theme → string
+        ('none' comparison + ThemeService string assignment). Flag rows:
+        NEW DynamicDialogCloseOptions generic default (row 39 class) ·
+        DynamicDialog data/params payload family (row 40 class) · Config
+        global.css callback param (phase-3 core coordination).
+        UseDialog.d.ts was residue-dump-blind (hand-written .d.ts
+        without .ts source); the hand-written-.d.ts sweep found it as
+        the only extra site. DynamicDialog.ts:3 + DynamicDialogStyle.ts:3
+        prose kept (not-code precedent). apidoc parity CHANGED 10 ·
+        LOST 0 · ADDED 0
 
 ## Phase 2: forms + icons
 
@@ -5413,3 +5441,98 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `e3255641a` `types(any-eradication): batch 1.7i —
   OrganizationChartNode key string + ToggleButton icon-slot value
   boolean` (5 files, +5/−5 incl. ratchet baseline).
+
+### Batch 1.7j — DynamicDialog component templates + OrgChart keys/node/emit + Config filter/theme (11 sites)
+
+- Scope: 11 sites / 5 files — DynamicDialogOptions.ts (header/footer/
+  instance content) · DialogService.ts (open content) · UseDialog.d.ts
+  (open content, hand-written) · OrganizationChart.ts (SelectionKeys/
+  CollapsedKeys index signatures · update:selectionKeys emit · default
+  slot node) · Config.ts (filterMatchModeOptions · theme). Ratchet
+  1743 → 1722 (−21 = 10 sites across .ts source + .d.ts mirror + 1
+  hand-written .d.ts site with no mirror duplicate).
+- Evidence:
+  - DynamicDialogTemplates header/footer (any): runtime
+    `getTemplateItems(template: unknown)` normalizes single-or-array
+    (DynamicDialog.vue:95-99) and binds `<component :is>`; demos pass
+    `markRaw(FooterDemo)` where FooterDemo is a `defineAsyncComponent`
+    result — vue's signature `defineAsyncComponent<T extends
+    Component>(...): T` (runtime-core.d.ts:1566) guarantees
+    assignability to `Component`. ExampleDoc's template usage lives in
+    a plain-JS `<script setup>` block (not typechecked), so the gates
+    verify the mirror surface instead.
+  - DynamicDialogInstance.content / DialogServiceMethods.open content /
+    useDialog().open content (any): runtime `content: content &&
+    markRaw(content)` (DialogService.js:10) then `<component
+    :is="instance.content">` (DynamicDialog.vue:108); compiled demos
+    pass SFC components (ProductListDemo `dialog.open(InfoDemo, ...)` —
+    showcase typecheck resolves primevue/usedialog → the hand-written
+    UseDialog.d.ts).
+  - OrganizationChartSelectionKeys/CollapsedKeys `[key: string]: any`:
+    runtime writes only `true` (`_selectionKeys[key] = true` /
+    `d_collapsedKeys.value[key] = true`, OrganizationChart.vue
+    onNodeClick/onNodeToggle) and truthy-checks/deletes; demos v-model
+    `ref({})` which stays assignable — primevue's own typecheck
+    verifies `ref<...>(props.collapsedKeys || {})` in the SFC.
+  - 'update:selectionKeys' emit value: any: runtime emits the record
+    (`emit('update:selectionKeys', _selectionKeys)`); sibling emits
+    node-select/unselect/expand already type their node as
+    OrganizationChartNode.
+  - default slot scope node: any: runtime binds `:node="node"` from the
+    node v-for (OrganizationChartNode.vue:144). NOT the row-36 class:
+    TemplateDoc `#default` reads `.label` (undeclared member), which
+    resolves through the kept row-40 index signature (any) — unlike the
+    row-36 `unknown` conversions that broke demos (TS18046).
+  - Config filterMatchModeOptions: any: core `defaultOptions` carries
+    text/numeric/date keys of FilterMatchMode string constants
+    (PrimeVue.js:193-218); ColumnFilter.vue:198 indexes `[props.type]`
+    and `.map((key: string) =>`. theme: any: `PrimeVue.config?.theme
+    === 'none'` sentinel comparison (PrimeVue.js:275) + ThemeService
+    assigns theme-name strings (PrimeVue.js:294). The local
+    `PrimeVueConfiguration` in Config.ts wins over `export * from
+    '@primevue/core/config'` (explicit local declaration shadows the
+    star re-export) and has zero in-repo importers — primevue-side
+    conversion only; the core mirror keeps the same anys for phase-3
+    unification.
+- Conversions: 11 sites (see Scope).
+- Keeps + flag-row changes (this batch):
+  - NEW row: `DynamicDialogCloseOptions<T = any>` generic default (:31)
+    + unparameterized onClose — row-39 class (consumers read
+    `options.data.<field>`; `T = unknown` breaks property access).
+  - NEW row: DynamicDialog data/params payload family — `data?: any`
+    (:59) · `[key: string]: any` (:67) · instance `data: any` (:87) ·
+    `close: (params?: any)` (:92) — row-40 class (demos write only;
+    InfoDemo reads back via `inject<any>`; zero typed reads in-repo).
+  - NEW row: Config `PrimeVuePTOptions.global.css` callback param
+    `(options: any)` (:284) — rows 29/37 class (contravariant
+    consumer-written function; `BaseStyle.load` accepts string-or-
+    function); phase-3 core coordination (core mirror carries the same
+    callback any).
+  - OrgChart catch-all slot `[key: string]: (node: any) => VNode[]`
+    (:294) covered by row 41 (OrganizationChart explicitly listed).
+  - Prose keeps (not-code precedent, batch-log only): DynamicDialog.ts:3
+    + dynamicdialog/style/DynamicDialogStyle.ts:3 ("...with any
+    component as the content...").
+- Discovery: UseDialog.d.ts was residue-dump-blind (hand-written .d.ts
+  without a corresponding .ts source — generate:dts does not touch it;
+  git status clean post-regen). The hand-written-.d.ts sweep (find
+  *.d.ts lacking a same-name .ts, grep any) found exactly this 1 site;
+  usestyle/useconfirm/index/portal/usetoast .d.ts are clean. The 1.7
+  close-out sweep must include this class.
+- Gates: primevue typecheck 0E post-mirror-regen — pre-regen showed the
+  expected TS2717 `$dialog` augmentation conflict (DialogService.ts vs
+  stale DialogService.d.ts mirror), gone after generate:dts · showcase
+  typecheck 0E on regenerated mirrors · unit 439P/0F of 439 · lint
+  0E/866W held solo · generate:dts 256 files, drift surface exactly the
+  4 components' .ts + .d.ts mirrors + hand-written UseDialog.d.ts
+  (mirrors verified: DynamicDialogOptions.d.ts:9/19/23/76 ·
+  DialogService.d.ts:25 · OrganizationChart.d.ts:92/98/278/315 ·
+  Config.d.ts:136/138) · apidoc parity CHANGED 10 · LOST 0 · ADDED 0
+  (Config props[4]/[6] · DynamicDialogTemplates/Instance · OrgChart
+  SelectionKeys/CollapsedKeys/Slots/EmitsOptions · UseDialog useDialog
+  returnType; slot scope renders cleanly — no row-34 class) · post-
+  commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean teardown.
+- Commit: `e132a9964` `types(any-eradication): batch 1.7j —
+  DynamicDialog component templates, OrgChart keys/node/emit, Config
+  filter/theme` (10 files, +27/−24 incl. ratchet baseline).
