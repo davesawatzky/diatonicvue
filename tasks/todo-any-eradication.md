@@ -21,7 +21,7 @@ from memory.
 | component | site | reason | decision |
 | --- | --- | --- | --- |
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
-| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
+| TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape; + Select.ts:42 `parent: T \| any` — the lone generic-form variant, 1.7i) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect (then Checkbox family — 1.7a normalized CheckboxGroup/RadioButtonGroup bare `any` to this Record shape; Checkbox/RadioButton/ToggleSwitch/Knob already carried it) | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
 | TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
@@ -29,7 +29,7 @@ from memory.
 | 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) — 1.7d: 20 components, 30 sites (not an `any` retention) | slot-scope `class` (itemicon/headericon/closeicon/filtericon/dropdownicon/…): `any` → `string` | mirrors `base.cx()` (string at runtime); prior "slot can't be tighter than its producer (`UseBaseComponent.ts:96` types cx `any`)" rationale voided — repo-wide slot dormancy (only Badge.vue uses defineSlots, BadgeSlots has no class field) + 8-file `class: string` precedent (Button/DataTable/Rating/Checkbox/Step/CascadeSelect/VirtualScroller/MegaMenu) | converted → `string` in 1.7d — see batch log |
-| TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first | phase 3 (core) |
+| TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) + 18 component-level `*PassThroughOptions<T = any>` defaults (Badge/TieredMenu/IconField/Row/Button/Select/ProgressBar/Paginator/Tree/ToggleButton/OverlayBadge/Listbox/Message/InputIcon/Chip/Dialog/InputText/InputNumber) + explicit `PassThrough<*PassThroughOptions<any>>` instantiations (Button.ts:199 · Row.ts:81 — 1.7i) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first; Select (1.2a) / Listbox (1.2c) keeps are per-component instances; Button.ts:199 / Row.ts:81 explicit `<any>`: dropping to rely on the `T = any` default is token-cosmetic (ratchet-gaming without a type win), kept here | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family; Tab default-slot dataP — 1.7e revert) | content slot `contentRef: (el: any) => void` + `itemSize: any`; TabSlots.default scope `dataP: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); 1.7e revert record: dataP converted `any` → `string \| undefined` (producer `cn()` declared `string \| undefined` — Tab.vue:110 computed bound at :255) then REVERTED pre-commit — slot-scope union rendered as bare `undefined` (last member), actively misleading, not 1.7c-style degradation; itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
@@ -37,11 +37,14 @@ from memory.
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
-| TreeNode | model `data?: any` + `[key: string]: any` index signature | data = consumer-supplied domain payload — showcase TemplateDoc binds `slotProps.node.data` to `:href` ×4 (`unknown` breaks showcase typecheck), zero typed reads in-repo, no runtime evidence for a tighter type (DataTable data-generic row rationale); index signature = intentional custom-field extension point (MenuItem model row class) | keep |
+| TreeNode (then OrganizationChartNode — 1.7i: `key: any` → `string` converted on the TreeNode.key precedent; `data?: any` + index signature kept — same class) | model `data?: any` + `[key: string]: any` index signature | data = consumer-supplied domain payload — showcase TemplateDoc binds `slotProps.node.data` to `:href` ×4 (`unknown` breaks showcase typecheck), zero typed reads in-repo, no runtime evidence for a tighter type (DataTable data-generic row rationale); index signature = intentional custom-field extension point (MenuItem model row class) | keep |
 | Tree (then InputGroup, InputGroupAddon, OrganizationChart — same shape ×4) | Slots catch-all `[key: string]: (node: any) => VNode[]` | `@todo`-marked placeholder in source — the named slots carry the real contract; param shape undocumented, no runtime evidence for a tighter type; 4 files share the shape with divergent param meanings | keep (placeholder catch-all — revisit with a slots typing pass) |
 | ConfirmationOptions (1.6f — not an `any` retention) | `acceptProps`/`rejectProps` `object` → `ButtonProps` + new `closeOnEscape?: boolean` member | ConfirmDialog template/script read the ButtonProps surface (`rejectProps?.text`, `acceptProps.icon`) and the JSDoc already declared `@type {ButtonProps}`; `closeOnEscape` is consumed by the ConfirmDialog computed → Dialog `close-on-escape` but was absent from the interface. Object-literal consumers now face excess-property checks (narrowing) | accepted root-cause fix (1.6f; apidoc parity CHANGED 2 + ADDED 1 · LOST 0) |
 | Checkbox/RadioButton/CheckboxGroup/RadioButtonGroup (1.7a) | value-family emits `update:modelValue`/`value-change` `(value: any) => void` (8 sites: Checkbox.ts L273/283 · RadioButton.ts L221/226 · CheckboxGroup.ts L130/135 · RadioButtonGroup.ts L130/135) | consumer boundary (OUT direction): the emit payload reaches consumer handlers with arbitrary param shapes — showcase `doc/forms/ResolversDoc.vue` binds RadioButtonGroup `@update:model-value` to `changeResolver: (schema: string) => void`, and under strictFunctionTypes an `unknown` payload is not assignable to a string-param handler (contravariance); showcase is out of scope (plan decision 6), and external consumers write typed-param handlers that `any` accepts and `unknown` rejects. Props (IN) converted to `unknown` per 1.2a — contrast Select 1.2a emits → `unknown` (its in-repo consumers happened to be compatible) | keep (consumer boundary — same class as the slot-scope / option-field-callback rows) |
 | Stepper (1.7b) | `'update:value': (value: any) => void` + its `@param {any}` JSDoc (Stepper.ts L146/148) | consumer boundary (OUT direction): the payload is the concrete union `string \| number \| undefined` (updateValue signature — Stepper.vue:38), but the showcase binds `v-model:value` to `ref(1)` (number, TemplateDoc.vue:4/20): neither the concrete union nor `unknown` is assignable to a number-typed v-model target; external consumers write typed-param handlers | keep (consumer boundary — same class as the 1.7a value-family emits row) |
+| DataTable filter slot (1.7i) | `ColumnFilterModelType.value: any` (Column.ts:76) — the #filter slot scope `filterModel.value` | consumer boundary: the compiled AdvancedFilterDoc template v-models it against InputText (string) · MultiSelect (array) · DatePicker (Date) · InputNumber (number) — no single type satisfies all four and `unknown` fails v-model in both directions (row 36 class); same pattern across LazyLoad/Customers/Stateful/BasicFilter docs | keep |
+| Chart (1.7i) | `ChartSelectEvent.element: HTMLElement \| any` (Chart.ts:82) · `.dataset: any` (L86) · `plugins?: any[]` (L108) | chart.js is not a primevue dependency — no typed shim available in-repo; element/dataset/plugin shapes are chart.js-internal (plan-known blocker); a typed shim would be speculative | keep |
+| Toast (1.7i) | `ToastMessageOptions.detail?: any \| undefined` (Toast.ts:128) | opaque polymorphic user-content bag rendered via `{{ message.detail }}` interpolation (string/number/object/VNode all valid); zero compiled consumers read it in-repo; `unknown` would be a consumer-breaking last resort with no evidence of need (plan decision 2) | keep |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -761,6 +764,19 @@ structure proof in comment) · `expandPath(path: string[])`.
         scalar — suggestions prop unknown[] | null; AutoCompleteSlots
         option/optiongroup scope stay any per row 36). apidoc parity
         CHANGED 5 · LOST 0 · ADDED 0
+  - [x] 1.7i OrganizationChartNode key + ToggleButton icon-slot value
+        (2026-12-17; ratchet −4 (2 sites, .ts source + .d.ts mirror),
+        1747 → 1743): OrganizationChartNode.key → string (TreeNode.key
+        precedent; runtime indexes the [key: string] selection/collapsed
+        records; demos carry string keys; index signature + data kept
+        per row 40 extension); ToggleButton icon-slot value → boolean
+        (runtime d_value from boolean modelValue/defaultValue; no doc
+        uses #icon). Flag rows: NEW DataTable filter-slot
+        ColumnFilterModelType.value · Chart element/dataset/plugins ·
+        Toast detail keeps; rows 24/32/40 extended (Select `parent: T |
+        any` variant · 18 component-level PT generics + Button:199/
+        Row:81 instantiations · OrganizationChartNode data/index
+        signature). apidoc parity CHANGED 2 · LOST 0 · ADDED 0
 
 ## Phase 2: forms + icons
 
@@ -5317,3 +5333,83 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `5458eff1e` `types(any-eradication): batch 1.7h — Image style
   slots + previewButtonProps, AutoCompleteContext option` (5 files,
   +13/−13 incl. ratchet baseline).
+
+### Batch 1.7i — OrganizationChartNode key string + ToggleButton icon-slot value boolean (2 sites)
+
+- Scope: 2 published `.ts` sites / 2 components — OrganizationChartNode
+  `key`, ToggleButton icon slot scope `value`. Ratchet 1747 → 1743 (−4 =
+  2 sites across .ts source + .d.ts mirror).
+- Evidence:
+  - OrganizationChartNode.key (`key: any`, required): TreeNode.key is
+    `string` (treenode/TreeNode.ts:16) — the direct published precedent
+    for a node-model key. Runtime indexes the selection/collapsed-keys
+    records with node.key (OrganizationChart.vue onNodeClick L56 /
+    onNodeToggle L81: `_selectionKeys[key]`, `d_collapsedKeys.value[key]`);
+    the records themselves are `[key: string]: any` (OrganizationChart.ts
+    L91-103), i.e. string-indexed. All showcase demos carry string keys
+    (BasicDoc/ColoredDoc `ref<any>` with '0'/'0_0' keys; SelectionDoc/
+    TemplateDoc inferred literals). The model's own `[key: string]: any`
+    index signature stays (row 40 class).
+  - ToggleButton icon slot scope value (`value: any`, ToggleButton.ts:210):
+    runtime binds `:value="d_value"` (ToggleButton.vue:155); d_value is
+    initialized from `defaultValue ?? modelValue` (UseBaseEditableHolder
+    L85-86) and both props are published `boolean` (ToggleButton.ts:104/106)
+    — boolean is the honest published type. No showcase doc uses the #icon
+    slot (grep across doc/togglebutton: zero hits), so no compiled
+    consumer reads the scope (1.7f lesson checked). The core `d_value: any`
+    (UseBaseEditableHolder.ts:42) is a phase-3 core-facade item, not this
+    surface.
+- Conversions: `key: any` → `key: string` (1 site); icon slot scope
+  `value: any` → `value: boolean` (1 site).
+- Keeps + flag-row changes (this batch):
+  - NEW row: DataTable filter slot `ColumnFilterModelType.value: any`
+    (Column.ts:76) — consumer boundary: the compiled AdvancedFilterDoc
+    template v-models filterModel.value against InputText (string) ·
+    MultiSelect (array) · DatePicker (Date) · InputNumber (number); no
+    single type satisfies all four, `unknown` fails v-model both
+    directions (row-36 class); same pattern across LazyLoad/Customers/
+    Stateful/BasicFilter docs.
+  - NEW row: Chart `ChartSelectEvent.element: HTMLElement | any` (L82) ·
+    `.dataset: any` (L86) · `plugins?: any[]` (L108) — chart.js is NOT a
+    primevue dependency (package.json grep: zero hits), so no typed shim
+    is available in-repo; plan-known blocker confirmed.
+  - NEW row: Toast `ToastMessageOptions.detail?: any | undefined`
+    (Toast.ts:128) — opaque polymorphic content bag rendered via
+    `{{ message.detail }}`; zero compiled consumers read it in-repo;
+    `unknown` would be a consumer-breaking last resort with no evidence
+    of need (plan decision 2).
+  - Row 24 extended: Select.ts:42 `parent: T | any` — the lone
+    generic-form PT parent site (repo-wide grep: 1 occurrence), phase 3.
+  - Row 32 extended: 18 component-level `*PassThroughOptions<T = any>`
+    defaults (Badge/TieredMenu/IconField/Row/Button/Select/ProgressBar/
+    Paginator/Tree/ToggleButton/OverlayBadge/Listbox/Message/InputIcon/
+    Chip/Dialog/InputText/InputNumber) + explicit
+    `PassThrough<*PassThroughOptions<any>>` instantiations (Button.ts:199
+    · Row.ts:81 — the only 2 in the repo; Select/Listbox rely on the
+    default). T flows into `*PassThroughOptionType<T>` — the parent-
+    facade lineage (row-32 rationale). Button/Row explicit `<any>`
+    removal would be token-cosmetic (T defaults to any regardless) —
+    ratchet-gaming without a type win, so kept under the row.
+  - Row 40 extended: OrganizationChartNode joins TreeNode (data + index
+    signature; key converted this batch on the TreeNode.key precedent).
+- Deferred to 1.7j: Config.ts filterMatchModeOptions:143 / theme:145 /
+  css:284 — the runtime defaults and the mirror type live in core
+  PrimeVueConfiguration (core/src/config/PrimeVue.ts, same anys; phase-3
+  coordination); DynamicDialogOptions family (header/footer templates,
+  data, DynamicDialogInstance.content, DialogService.open content —
+  demos pass markRaw(Component) as footer, probe needed).
+- apidoc parity: CHANGED 2 · LOST 0 · ADDED 0 — OrganizationChartNode.
+  props[0] `any` → `string`; ToggleButtonSlots.methods[1] (icon) scope
+  `value: any` → `value: boolean` (object scope renders cleanly — no
+  row-34 class degradation). Baseline snapshot:
+  /tmp/opencode/apidoc-17h-before.json (verified byte-identical to the
+  working-tree index.json before the rebuild).
+- Gates: primevue typecheck 0E (pre-mirror-regen) · showcase typecheck 0E
+  on regenerated mirrors · unit 439P/0F of 439 · lint 0E/866W held solo ·
+  generate:dts 256 files, drift surface exactly the 2 components (.ts +
+  .d.ts each; mirrors verified OrganizationChart.d.ts:56 ·
+  ToggleButton.d.ts:204) · post-commit dts:drift green (4 packages, zero
+  diff) · preview :3000 HTTP 200, clean teardown.
+- Commit: `e3255641a` `types(any-eradication): batch 1.7i —
+  OrganizationChartNode key string + ToggleButton icon-slot value
+  boolean` (5 files, +5/−5 incl. ratchet baseline).
