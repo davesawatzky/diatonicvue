@@ -48,18 +48,18 @@ const slots = useSlots()
 // the original too). NB: the original's `dragging: false` option is written
 // (onResizeStart/clear) but NEVER read — dropped (ScrollTop `overlay`
 // dead-assignment precedent).
-let mouseMoveListener: ((event: any) => void) | null = null
-let mouseUpListener: ((event: any) => void) | null = null
-let touchMoveListener: ((event: any) => void) | null = null
-let touchEndListener: ((event: any) => void) | null = null
+let mouseMoveListener: ((event: MouseEvent) => void) | null = null
+let mouseUpListener: ((event: MouseEvent) => void) | null = null
+let touchMoveListener: ((event: TouchEvent) => void) | null = null
+let touchEndListener: ((event: TouchEvent) => void) | null = null
 let size: number | null = null
-let gutterElement: any = null
+let gutterElement: HTMLElement | null = null
 let startPos: number | null = null
-let prevPanelElement: any = null
-let nextPanelElement: any = null
+let prevPanelElement: HTMLElement | null = null
+let nextPanelElement: HTMLElement | null = null
 let nextPanelSize: number | null = null
 let prevPanelSize: number | null = null
-let panelSizes: any[] | null = null
+let panelSizes: number[] | null = null
 let prevPanelIndex: number | null = null
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -68,15 +68,15 @@ let timer: ReturnType<typeof setInterval> | null = null
 // onResizeEnd) → TypeError at runtime when touchend fires. Mirrored with an
 // unassigned local so the failure mode stays identical (a silent "fix" to
 // onResizeEnd would change behavior).
-const resizeEnd: any = undefined
+const resizeEnd: ((event: TouchEvent) => void) | undefined = undefined
 
 // Mirrors the original's `data()`.
-const prevSize = ref<any>(null)
+const prevSize = ref<string | null>(null)
 
 // Template ref for the original's `this.$refs.gutter` — a v-for ref, so the
 // runtime collects the gutter elements into an array (indexed by v-for
 // order), exactly as `this.$refs.gutter` was in the Options API.
-const gutter = ref<any[]>([])
+const gutter = ref<HTMLElement[]>([])
 
 // The original's methods read `this.$el` — `getCurrentInstance().proxy.$el`
 // is the exact same channel as Options API `this.$el` (ScrollTop precedent).
@@ -86,10 +86,21 @@ const base = useBaseComponent(props, {
   style: SplitterStyle,
 })
 
-const panels = computed(() => {
-  const panelsList: any[] = []
+// Structural read surface of the <SplitterPanel> slot children: the vnodes
+// (VNode[] from slots.default!) are read by `type.name`, `children` (nested
+// arrays) and `props.size`; the boundary cast at the slots read pins that
+// surface (VNode's own type/children unions are far wider than the reads).
+// `size`'s domain is SplitterPanel's declared prop (Number, default null).
+interface SplitterPanelNode {
+  type: { name?: string }
+  children?: Record<string, unknown>
+  props?: { size?: number | null }
+}
 
-  slots.default!().forEach((child) => {
+const panels = computed(() => {
+  const panelsList: SplitterPanelNode[] = []
+
+  ;(slots.default!() as SplitterPanelNode[]).forEach((child) => {
     if (isSplitterPanel(child)) {
       panelsList.push(child)
     }
@@ -165,11 +176,11 @@ watch(panelSizeConfig, () => {
   initializePanels()
 })
 
-function isSplitterPanel(child: any) {
+function isSplitterPanel(child: SplitterPanelNode) {
   return child.type.name === 'SplitterPanel'
 }
 
-function getPanelSize(panel: any) {
+function getPanelSize(panel: SplitterPanelNode) {
   const sizeProp = panel.props && isNotEmpty(panel.props.size)
     ? panel.props.size
     : null
@@ -187,7 +198,7 @@ function initializePanels() {
 
     if (!initialized) {
       const children = [...(instance.proxy!.$el as HTMLElement).children].filter(child => child.getAttribute('data-pc-name') === 'splitterpanel') as HTMLElement[]
-      const _panelSizes: any[] = []
+      const _panelSizes: number[] = []
 
       panels.value.forEach((panel, i) => {
         const panelSize = getPanelSize(panel)
@@ -197,13 +208,13 @@ function initializePanels() {
       })
 
       panelSizes = _panelSizes
-      prevSize.value = parseFloat(_panelSizes[0]).toFixed(4)
+      prevSize.value = parseFloat(_panelSizes[0] as unknown as string).toFixed(4)
     }
   }
 }
 
-function onResizeStart(event: any, index: number, isKeyDown?: boolean) {
-  gutterElement = event.currentTarget || event.target.parentElement
+function onResizeStart(event: MouseEvent | TouchEvent | KeyboardEvent, index: number, isKeyDown?: boolean) {
+  gutterElement = (event.currentTarget as HTMLElement) || (event.target as HTMLElement).parentElement
   size = horizontal.value
     ? getWidth(instance.proxy!.$el as HTMLElement)
     : getHeight(instance.proxy!.$el as HTMLElement)
@@ -212,37 +223,37 @@ function onResizeStart(event: any, index: number, isKeyDown?: boolean) {
     // NB: verbatim state machine — the original also set `this.dragging =
     // true` here (a write-only option, dropped; see the declaration comment).
     startPos = props.layout === 'horizontal'
-      ? event.pageX || event.changedTouches[0].pageX
-      : event.pageY || event.changedTouches[0].pageY
+      ? (event as MouseEvent).pageX || (event as TouchEvent).changedTouches[0].pageX
+      : (event as MouseEvent).pageY || (event as TouchEvent).changedTouches[0].pageY
   }
 
-  prevPanelElement = gutterElement.previousElementSibling
-  nextPanelElement = gutterElement.nextElementSibling
+  prevPanelElement = gutterElement!.previousElementSibling as HTMLElement | null
+  nextPanelElement = gutterElement!.nextElementSibling as HTMLElement | null
 
   if (isKeyDown) {
     prevPanelSize = horizontal.value
       ? getOuterWidth(prevPanelElement, true)
-      : getOuterHeight(prevPanelElement, true)
+      : getOuterHeight(prevPanelElement!, true)
     nextPanelSize = horizontal.value
       ? getOuterWidth(nextPanelElement, true)
-      : getOuterHeight(nextPanelElement, true)
+      : getOuterHeight(nextPanelElement!, true)
   }
   else {
     prevPanelSize = (100 * (horizontal.value
       ? getOuterWidth(prevPanelElement, true)
-      : getOuterHeight(prevPanelElement, true))) / size!
+      : getOuterHeight(prevPanelElement!, true))) / size!
     nextPanelSize = (100 * (horizontal.value
       ? getOuterWidth(nextPanelElement, true)
-      : getOuterHeight(nextPanelElement, true))) / size!
+      : getOuterHeight(nextPanelElement!, true))) / size!
   }
 
   prevPanelIndex = index
   emit('resizestart', { originalEvent: event, sizes: panelSizes })
-  gutter.value[index].setAttribute('data-p-gutter-resizing', true)
+  gutter.value[index].setAttribute('data-p-gutter-resizing', true as unknown as string)
   ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', 'true')
 }
 
-function onResize(event: any, step?: number, isKeyDown?: boolean) {
+function onResize(event: MouseEvent | TouchEvent | Touch | KeyboardEvent, step?: number, isKeyDown?: boolean) {
   let newPos, newPrevPanelSize, newNextPanelSize
 
   if (isKeyDown) {
@@ -258,14 +269,14 @@ function onResize(event: any, step?: number, isKeyDown?: boolean) {
   else {
     if (horizontal.value) {
       if (isRTL(instance.proxy!.$el as HTMLElement)) {
-        newPos = ((startPos! - event.pageX) * 100) / size!
+        newPos = ((startPos! - (event as MouseEvent).pageX) * 100) / size!
       }
       else {
-        newPos = ((event.pageX - startPos!) * 100) / size!
+        newPos = (((event as MouseEvent).pageX - startPos!) * 100) / size!
       }
     }
     else {
-      newPos = ((event.pageY - startPos!) * 100) / size!
+      newPos = (((event as MouseEvent).pageY - startPos!) * 100) / size!
     }
 
     newPrevPanelSize = prevPanelSize! + newPos
@@ -277,8 +288,8 @@ function onResize(event: any, step?: number, isKeyDown?: boolean) {
     newNextPanelSize = Math.min(Math.max(nextPanelMinSize.value, newNextPanelSize), 100 - prevPanelMinSize.value)
   }
 
-  prevPanelElement.style.flexBasis = `calc(${newPrevPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
-  nextPanelElement.style.flexBasis = `calc(${newNextPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
+  prevPanelElement!.style.flexBasis = `calc(${newPrevPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
+  nextPanelElement!.style.flexBasis = `calc(${newNextPanelSize}% - ${(panels.value.length - 1) * props.gutterSize}px)`
   panelSizes![prevPanelIndex!] = newPrevPanelSize
   panelSizes![prevPanelIndex! + 1] = newNextPanelSize
   prevSize.value = parseFloat(String(newPrevPanelSize)).toFixed(4)
@@ -286,7 +297,7 @@ function onResize(event: any, step?: number, isKeyDown?: boolean) {
   emit('resize', { originalEvent: event, sizes: panelSizes })
 }
 
-function onResizeEnd(event?: any) {
+function onResizeEnd(event?: MouseEvent | TouchEvent) {
   if (isStateful()) {
     saveState()
   }
@@ -294,17 +305,17 @@ function onResizeEnd(event?: any) {
   emit('resizeend', { originalEvent: event, sizes: panelSizes })
   // NB: verbatim — the arrow parameter shadows the `gutter` ref here, as
   // `gutter` was a plain parameter name in the original (no ref existed).
-  gutter.value.forEach(gutter => gutter.setAttribute('data-p-gutter-resizing', false))
+  gutter.value.forEach(gutter => gutter.setAttribute('data-p-gutter-resizing', false as unknown as string))
   ;(instance.proxy!.$el as HTMLElement).setAttribute('data-p-resizing', 'false')
   clear()
 }
 
-function repeat(event: any, index: number, step: number) {
+function repeat(event: KeyboardEvent, index: number, step: number) {
   onResizeStart(event, index, true)
   onResize(event, step, true)
 }
 
-function setTimer(event: any, index: number, step: number) {
+function setTimer(event: KeyboardEvent, index: number, step: number) {
   if (!timer) {
     timer = setInterval(() => {
       repeat(event, index, step)
@@ -324,7 +335,7 @@ function onGutterKeyUp() {
   onResizeEnd()
 }
 
-function onGutterKeyDown(event: any, index: number) {
+function onGutterKeyDown(event: KeyboardEvent, index: number) {
   switch (event.code) {
     case 'ArrowLeft': {
       if (props.layout === 'horizontal') {
@@ -368,23 +379,23 @@ function onGutterKeyDown(event: any, index: number) {
   }
 }
 
-function onGutterMouseDown(event: any, index: number) {
+function onGutterMouseDown(event: MouseEvent, index: number) {
   onResizeStart(event, index)
   bindMouseListeners()
 }
 
-function onGutterTouchStart(event: any, index: number) {
+function onGutterTouchStart(event: TouchEvent, index: number) {
   onResizeStart(event, index)
   bindTouchListeners()
   event.preventDefault()
 }
 
-function onGutterTouchMove(event: any) {
+function onGutterTouchMove(event: TouchEvent) {
   onResize(event)
   event.preventDefault()
 }
 
-function onGutterTouchEnd(event: any) {
+function onGutterTouchEnd(event: TouchEvent) {
   onResizeEnd(event)
   unbindTouchListeners()
   event.preventDefault()
@@ -392,12 +403,12 @@ function onGutterTouchEnd(event: any) {
 
 function bindMouseListeners() {
   if (!mouseMoveListener) {
-    mouseMoveListener = (event: any) => onResize(event)
+    mouseMoveListener = (event: MouseEvent) => onResize(event)
     document.addEventListener('mousemove', mouseMoveListener)
   }
 
   if (!mouseUpListener) {
-    mouseUpListener = (event: any) => {
+    mouseUpListener = (event: MouseEvent) => {
       onResizeEnd(event)
       unbindMouseListeners()
     }
@@ -408,15 +419,15 @@ function bindMouseListeners() {
 
 function bindTouchListeners() {
   if (!touchMoveListener) {
-    touchMoveListener = (event: any) => onResize(event.changedTouches[0])
+    touchMoveListener = (event: TouchEvent) => onResize(event.changedTouches[0])
     document.addEventListener('touchmove', touchMoveListener)
   }
 
   if (!touchEndListener) {
     // NB: verbatim — calls the nonexistent `resizeEnd` (original typo; see
     // the declaration comment above) → TypeError, mirrored 1:1.
-    touchEndListener = (event: any) => {
-      resizeEnd(event)
+    touchEndListener = (event: TouchEvent) => {
+      resizeEnd!(event)
       unbindTouchListeners()
     }
 
