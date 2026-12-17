@@ -1,5 +1,5 @@
 {
-  "main": "./Utils.js",
-  "module": "./Utils.js",
+  "main": "./Utils.ts",
+  "module": "./Utils.ts",
   "types": "./Utils.d.ts"
 }

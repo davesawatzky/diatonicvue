@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import ts from 'typescript'
 
 /**
@@ -12,10 +14,34 @@ import ts from 'typescript'
  * Everything else — `.js` files, compiled template/style virtual modules,
  * node_modules — passes through untouched, so already-compiled output is
  * never reformatted.
+ *
+ * Also resolves extensionless relative imports of converted `.ts` runtimes
+ * (rollup's built-in resolver extension-guesses `.js`/`.mjs` but not `.ts`);
+ * see `resolveId` below.
  */
 export function tsPlugin() {
   return {
     name: 'ts-plugin',
+    resolveId(source, importer) {
+      // js-to-ts parity: a value import of a sibling converted runtime
+      // (`./TreeDragDropService` from Tree.vue) fails rollup's default
+      // resolution once the `.js` is gone — the built-in resolver only
+      // extension-guesses `.js`/`.mjs`. Fire only when no `.js`/`.mjs`
+      // sibling exists: mid-migration pairs keep `.js` priority, and no
+      // green build can depend on this branch (the case resolved to a hard
+      // error before). Shared by all runtime packages — strictly additive.
+      if (!source.startsWith('.') || !importer) {
+        return null
+      }
+
+      const base = path.resolve(path.dirname(importer.split('?')[0]), source)
+
+      if (fs.existsSync(`${base}.js`) || fs.existsSync(`${base}.mjs`) || !fs.existsSync(`${base}.ts`)) {
+        return null
+      }
+
+      return `${base}.ts`
+    },
     transform(code, id) {
       if (id.includes('/node_modules/')) {
         return null

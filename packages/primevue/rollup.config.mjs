@@ -10,6 +10,7 @@ import vue from 'rollup-plugin-vue'
 import ts from 'typescript'
 import { registerTS } from 'vue/compiler-sfc'
 
+import { isTsRuntimeModule } from '../../scripts/build-helper.mjs'
 import { tsPlugin } from '../../scripts/rollup-plugin-ts.mjs'
 
 // rollup-plugin-vue calls compileScript() without an `fs` option, so
@@ -285,13 +286,14 @@ function addFile() {
     .forEach(({ name: folderName }) => {
       const files = fs.readdirSync(path.resolve(__dirname, process.env.INPUT_DIR + folderName))
       const targetFile = resolveComponentFile(files, folderName)
-      // A .ts match is a runtime entry iff it carries a default export
-      // (converted runtimes, e.g. keyfilter); pure types modules (menuitem,
-      // treenode) never do — no runtime to bundle, only their generated d.ts
-      // ships (copyDependencies + renameDTSFile). Emitting a pure types
-      // module as an entry would write an empty dist/<dir>/index.mjs and a
-      // main-less package.json gains a main.
-      const isRuntimeEntry = targetFile && (!targetFile.endsWith('.ts') || /\bexport default\b/.test(fs.readFileSync(path.resolve(__dirname, `${process.env.INPUT_DIR}${folderName}/${targetFile}`), 'utf8')))
+      // A .ts match is a runtime entry iff it carries a value export
+      // (isTsRuntimeModule — converted runtimes like keyfilter, and
+      // named-export modules like utils/passthrough); pure types modules
+      // (menuitem, treenode) never do — no runtime to bundle, only their
+      // generated d.ts ships (copyDependencies + renameDTSFile). Emitting a
+      // pure types module as an entry would write an empty dist/<dir>/index.mjs
+      // and a main-less package.json gains a main.
+      const isRuntimeEntry = targetFile && (!targetFile.endsWith('.ts') || isTsRuntimeModule(path.resolve(__dirname, `${process.env.INPUT_DIR}${folderName}/${targetFile}`)))
 
       if (isRuntimeEntry) {
         const input = `${process.env.INPUT_DIR + folderName}/${targetFile}`
@@ -330,7 +332,7 @@ function addStyle() {
 }
 
 function addPassThrough() {
-  ENTRY.format.es({ input: `${process.env.INPUT_DIR}passthrough/index.js`, output: `${process.env.OUTPUT_DIR}passthrough/index` })
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}passthrough/index.ts`, output: `${process.env.OUTPUT_DIR}passthrough/index` })
 }
 
 function addLibrary() {

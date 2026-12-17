@@ -6,9 +6,26 @@
  *
  */
 import type { ConfirmationOptions } from 'primevue/confirmationoptions'
-import type { Plugin } from 'vue'
+import type { App, Plugin } from 'vue'
+import ConfirmationEventBus from 'primevue/confirmationeventbus'
+import { PrimeVueConfirmSymbol } from 'primevue/useconfirm'
 
-declare const plugin: Plugin
+const plugin: Plugin = {
+  install: (app: App) => {
+    const ConfirmationService = {
+      require: (options: ConfirmationOptions) => {
+        ConfirmationEventBus.emit('confirm', options)
+      },
+      close: () => {
+        ConfirmationEventBus.emit('close')
+      },
+    }
+
+    app.config.globalProperties.$confirm = ConfirmationService
+    app.provide(PrimeVueConfirmSymbol, ConfirmationService)
+  },
+}
+
 export default plugin
 
 /**

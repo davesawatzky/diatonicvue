@@ -1,5 +1,5 @@
 {
-  "main": "./TerminalService.js",
-  "module": "./TerminalService.js",
+  "main": "./TerminalService.ts",
+  "module": "./TerminalService.ts",
   "types": "./TerminalService.d.ts"
 }

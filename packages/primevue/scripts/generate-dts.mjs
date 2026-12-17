@@ -79,6 +79,16 @@ const srcDir = path.join(pkgRoot, 'src')
 // ---------------------------------------------------------------------------
 
 /**
+ * Internal runtime helpers ship inside their folder's bundle (imported by the
+ * component, no exports entry of their own, not referenced by the folder's
+ * generated d.ts) and get no standalone declarations: postbuild's
+ * `renameDTSFile(OUTPUT_DIR, 'index')` collapses every `dist/<folder>/*.d.ts`
+ * to `index.d.ts`, so a second d.ts in the same folder would silently
+ * overwrite the folder's public types (readdir order decides the survivor).
+ */
+const INTERNAL_RUNTIME_HELPERS = new Set(['tree/TreeDragDropService'])
+
+/**
  * Collects the pure-TS types modules by walking `src/` recursively: component
  * siblings (`src/<dir>/<Component>.ts`), style modules (`src/<dir>/style/`),
  * root-level modules (`src/*.ts` — forms' types.ts/index.ts) and nested
@@ -97,11 +107,18 @@ function findTypesModules() {
           : entry.name)
       }
       else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts')) {
-        found.push({
-          dir: dirRel,
-          name: entry.name.replace(/\.ts$/, ''),
-          file: path.join(dirPath, entry.name),
-        })
+        const name = entry.name.replace(/\.ts$/, '')
+        const rel = dirRel
+          ? `${dirRel}/${name}`
+          : name
+
+        if (!INTERNAL_RUNTIME_HELPERS.has(rel)) {
+          found.push({
+            dir: dirRel,
+            name,
+            file: path.join(dirPath, entry.name),
+          })
+        }
       }
     }
   }

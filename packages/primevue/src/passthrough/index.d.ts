@@ -3,4 +3,11 @@ export interface PassThroughOptions {
   mergeSections?: boolean | undefined
   mergeProps?: PassThroughMergePropsType
 }
-export declare function usePassThrough(pt1: object, pt2: object, options?: PassThroughOptions): object
+/**
+ * @todo: Add dynamic params support;
+ *
+ * Exp;
+ * usePassThrough(pt1, pt2, pt3, pt*, { mergeSections: true });
+ * usePassThrough(pt1, { mergeSections: true });
+ */
+export declare function usePassThrough(pt1?: object, pt2?: object, ptOptions?: PassThroughOptions): object

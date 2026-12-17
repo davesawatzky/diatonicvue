@@ -11,7 +11,7 @@ export { default as BaseIconStyle } from '@primevue/icons/baseicon/style';
 export * from '@primeuix/styled';
 
 // Utils
-export * from '../utils/Utils.js';
+export * from '../utils/Utils.ts';
 
 // UseConfirm
 export * from '../useconfirm/UseConfirm.js';
@@ -182,16 +182,16 @@ export * from '../columngroup/style/ColumnGroupStyle.js';
 export { default as ColumnGroupStyle } from '../columngroup/style/ColumnGroupStyle.js';
 
 // Config
-export * from '../config/Config.js';
-export { default as Config } from '../config/Config.js';
+export * from '../config/Config.ts';
+export { default as Config } from '../config/Config.ts';
 
 // ConfirmationEventBus
 export * from '../confirmationeventbus/ConfirmationEventBus.js';
 export { default as ConfirmationEventBus } from '../confirmationeventbus/ConfirmationEventBus.js';
 
 // ConfirmationService
-export * from '../confirmationservice/ConfirmationService.js';
-export { default as ConfirmationService } from '../confirmationservice/ConfirmationService.js';
+export * from '../confirmationservice/ConfirmationService.ts';
+export { default as ConfirmationService } from '../confirmationservice/ConfirmationService.ts';
 
 // ConfirmDialog
 export * from '../confirmdialog/ConfirmDialog.vue';
@@ -242,8 +242,8 @@ export * from '../dialog/style/DialogStyle.js';
 export { default as DialogStyle } from '../dialog/style/DialogStyle.js';
 
 // DialogService
-export * from '../dialogservice/DialogService.js';
-export { default as DialogService } from '../dialogservice/DialogService.js';
+export * from '../dialogservice/DialogService.ts';
+export { default as DialogService } from '../dialogservice/DialogService.ts';
 
 // Divider
 export * from '../divider/Divider.vue';
@@ -716,8 +716,8 @@ export * from '../terminal/style/TerminalStyle.js';
 export { default as TerminalStyle } from '../terminal/style/TerminalStyle.js';
 
 // TerminalService
-export * from '../terminalservice/TerminalService.js';
-export { default as TerminalService } from '../terminalservice/TerminalService.js';
+export * from '../terminalservice/TerminalService.ts';
+export { default as TerminalService } from '../terminalservice/TerminalService.ts';
 
 // Textarea
 export * from '../textarea/Textarea.vue';
@@ -748,8 +748,8 @@ export * from '../toasteventbus/ToastEventBus.js';
 export { default as ToastEventBus } from '../toasteventbus/ToastEventBus.js';
 
 // ToastService
-export * from '../toastservice/ToastService.js';
-export { default as ToastService } from '../toastservice/ToastService.js';
+export * from '../toastservice/ToastService.ts';
+export { default as ToastService } from '../toastservice/ToastService.ts';
 
 // ToggleButton
 export * from '../togglebutton/ToggleButton.vue';

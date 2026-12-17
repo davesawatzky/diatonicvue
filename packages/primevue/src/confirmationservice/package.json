@@ -1,5 +1,5 @@
 {
-  "main": "./ConfirmationService.js",
-  "module": "./ConfirmationService.js",
+  "main": "./ConfirmationService.ts",
+  "module": "./ConfirmationService.ts",
   "types": "./ConfirmationService.d.ts"
 }

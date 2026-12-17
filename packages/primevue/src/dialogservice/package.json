@@ -1,5 +1,5 @@
 {
-  "main": "./DialogService.js",
-  "module": "./DialogService.js",
+  "main": "./DialogService.ts",
+  "module": "./DialogService.ts",
   "types": "./DialogService.d.ts"
 }

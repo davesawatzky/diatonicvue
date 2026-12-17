@@ -1,6 +1,6 @@
 import path from 'node:path'
 import fs from 'fs-extra'
-import { removeBuild, resolvePath, updatePackageJson } from '../../../scripts/build-helper.mjs'
+import { isTsRuntimeModule, removeBuild, resolvePath, updatePackageJson } from '../../../scripts/build-helper.mjs'
 
 removeBuild(import.meta.url)
 
@@ -36,7 +36,7 @@ export { default as BaseIconStyle } from '@primevue/icons/baseicon/style';
 export * from '@primeuix/styled';
 
 // Utils
-export * from '../utils/Utils.js';
+export * from '../utils/Utils.ts';
 
 // UseConfirm
 export * from '../useconfirm/UseConfirm.js';
@@ -88,7 +88,7 @@ export * from 'primevue/usestyle';
 // js → ts parity migration (converted runtimes) and the styles migration; a
 // .ts types companion beside an unconverted runtime must not hijack the
 // folder export, so a .ts file only counts as a runtime when it carries a
-// default export (pure types modules — menuitem, treenode — never do).
+// value export (isTsRuntimeModule — pure types modules never do).
 // .d.ts never matches: its stem gains a `.d`.
 const RUNTIME_EXTENSIONS = ['.vue', '.js', '.ts']
 
@@ -98,7 +98,7 @@ function resolveRuntimeFile(dir, stem) {
   for (const ext of RUNTIME_EXTENSIONS) {
     const file = files.find(file => path.extname(file) === ext && path.basename(file, ext).toLowerCase() === stem)
 
-    if (file && (ext !== '.ts' || /\bexport default\b/.test(fs.readFileSync(path.join(dir, file), 'utf8')))) {
+    if (file && (ext !== '.ts' || isTsRuntimeModule(path.join(dir, file)))) {
       return file
     }
   }

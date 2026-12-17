@@ -6,9 +6,32 @@
  * @todo 'use' is not a valid name for a module. Next release will change.
  */
 import type { ToastMessageOptions } from 'primevue/toast'
-import type { Plugin } from 'vue'
+import type { App, Plugin } from 'vue'
+import ToastEventBus from 'primevue/toasteventbus'
+import { PrimeVueToastSymbol } from 'primevue/usetoast'
 
-declare const plugin: Plugin
+const plugin: Plugin = {
+  install: (app: App) => {
+    const ToastService = {
+      add: (message: ToastMessageOptions) => {
+        ToastEventBus.emit('add', message)
+      },
+      remove: (message: ToastMessageOptions) => {
+        ToastEventBus.emit('remove', message)
+      },
+      removeGroup: (group: string) => {
+        ToastEventBus.emit('remove-group', group)
+      },
+      removeAllGroups: () => {
+        ToastEventBus.emit('remove-all-groups')
+      },
+    }
+
+    app.config.globalProperties.$toast = ToastService
+    app.provide(PrimeVueToastSymbol, ToastService)
+  },
+}
+
 export default plugin
 
 /**
