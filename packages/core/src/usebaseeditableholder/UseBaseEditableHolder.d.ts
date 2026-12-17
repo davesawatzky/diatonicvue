@@ -1,4 +1,5 @@
 import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@primevue/core/usebase'
+import type { Ref } from 'vue'
 
 /**
  * Base prop surface for components extending BaseEditableHolder.
@@ -26,21 +27,21 @@ export interface UseBaseEditableHolderReturn extends UseBaseComponentReturn {
   // state
   d_value: any
   // computeds
-  $filled: any
+  $filled: Ref<boolean>
   $invalid: any
   $formName: any
   $formControl: any
   $formNovalidate: any
   $formDefaultValue: any
   $formValue: any
-  controlled: any
+  controlled: Ref<boolean>
   /** @deprecated use $filled instead */
-  filled: any
+  filled: Ref<boolean>
   // instance property (set by form watchers)
   formField: any
   // methods
   writeValue: (value: any, event?: any) => void
-  findNonEmpty: (...values: any[]) => any
+  findNonEmpty: <T>(...values: T[]) => T | undefined
 }
 
 /**

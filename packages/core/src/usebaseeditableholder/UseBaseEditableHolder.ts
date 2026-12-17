@@ -1,4 +1,5 @@
 import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@primevue/core/usebase'
+import type { Ref } from 'vue'
 import { isNotEmpty } from '@primeuix/utils'
 import { useBaseComponent } from '@primevue/core/usebase'
 import { computed, inject, ref, shallowRef, watch } from 'vue'
@@ -41,21 +42,21 @@ export interface UseBaseEditableHolderReturn extends UseBaseComponentReturn {
   // state
   d_value: any
   // computeds
-  $filled: any
+  $filled: Ref<boolean>
   $invalid: any
   $formName: any
   $formControl: any
   $formNovalidate: any
   $formDefaultValue: any
   $formValue: any
-  controlled: any
+  controlled: Ref<boolean>
   /** @deprecated use $filled instead */
-  filled: any
+  filled: Ref<boolean>
   // instance property (set by form watchers)
   formField: any
   // methods
   writeValue: (value: any, event?: any) => void
-  findNonEmpty: (...values: any[]) => any
+  findNonEmpty: <T>(...values: T[]) => T | undefined
 }
 
 /**
@@ -136,7 +137,7 @@ export function useBaseEditableHolder(props: Record<string, any>, options: UseBa
     formField.value.onChange?.({ originalEvent: event, value })
   }
 
-  function findNonEmpty(...values: any[]) {
+  function findNonEmpty<T>(...values: T[]) {
     return values.find(isNotEmpty)
   }
 
