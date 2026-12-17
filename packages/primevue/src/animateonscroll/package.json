@@ -1,5 +1,5 @@
 {
-  "main": "./AnimateOnScroll.js",
-  "module": "./AnimateOnScroll.js",
+  "main": "./AnimateOnScroll.ts",
+  "module": "./AnimateOnScroll.ts",
   "types": "./AnimateOnScroll.d.ts"
 }

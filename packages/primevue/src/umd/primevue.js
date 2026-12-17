@@ -68,8 +68,8 @@ export * from '../accordiontab/style/AccordionTabStyle.js';
 export { default as AccordionTabStyle } from '../accordiontab/style/AccordionTabStyle.js';
 
 // AnimateOnScroll
-export * from '../animateonscroll/AnimateOnScroll.js';
-export { default as AnimateOnScroll } from '../animateonscroll/AnimateOnScroll.js';
+export * from '../animateonscroll/AnimateOnScroll.ts';
+export { default as AnimateOnScroll } from '../animateonscroll/AnimateOnScroll.ts';
 export * from '../animateonscroll/style/AnimateOnScrollStyle.js';
 export { default as AnimateOnScrollStyle } from '../animateonscroll/style/AnimateOnScrollStyle.js';
 
@@ -98,8 +98,8 @@ export * from '../badge/style/BadgeStyle.js';
 export { default as BadgeStyle } from '../badge/style/BadgeStyle.js';
 
 // BadgeDirective
-export * from '../badgedirective/BadgeDirective.js';
-export { default as BadgeDirective } from '../badgedirective/BadgeDirective.js';
+export * from '../badgedirective/BadgeDirective.ts';
+export { default as BadgeDirective } from '../badgedirective/BadgeDirective.ts';
 export * from '../badgedirective/style/BadgeDirectiveStyle.js';
 export { default as BadgeDirectiveStyle } from '../badgedirective/style/BadgeDirectiveStyle.js';
 
@@ -542,8 +542,8 @@ export * from '../rating/style/RatingStyle.js';
 export { default as RatingStyle } from '../rating/style/RatingStyle.js';
 
 // Ripple
-export * from '../ripple/Ripple.js';
-export { default as Ripple } from '../ripple/Ripple.js';
+export * from '../ripple/Ripple.ts';
+export { default as Ripple } from '../ripple/Ripple.ts';
 export * from '../ripple/style/RippleStyle.js';
 export { default as RippleStyle } from '../ripple/style/RippleStyle.js';
 

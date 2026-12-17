@@ -67,7 +67,6 @@ export interface AnimateOnScrollDirectiveBinding extends Omit<DirectiveBinding, 
    */
   modifiers?: AnimateOnScrollDirectiveModifiers | undefined
 }
-
 /**
  * **PrimeVue - AnimateOnScroll**
  *
@@ -79,5 +78,4 @@ export interface AnimateOnScrollDirectiveBinding extends Omit<DirectiveBinding, 
  *
  */
 declare const AnimateOnScroll: ObjectDirective
-
 export default AnimateOnScroll

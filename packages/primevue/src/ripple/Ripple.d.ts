@@ -67,7 +67,6 @@ export interface RippleDirectiveBinding extends Omit<DirectiveBinding, 'modifier
    */
   value?: RippleOptions | undefined
 }
-
 /**
  * **PrimeVue - Ripple**
  *
@@ -79,5 +78,4 @@ export interface RippleDirectiveBinding extends Omit<DirectiveBinding, 'modifier
  *
  */
 declare const Ripple: ObjectDirective
-
 export default Ripple

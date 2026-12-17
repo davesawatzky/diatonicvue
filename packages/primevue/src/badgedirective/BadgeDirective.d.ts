@@ -147,7 +147,6 @@ export interface BadgeDirectiveBinding extends Omit<DirectiveBinding, 'modifiers
    */
   modifiers?: BadgeDirectiveModifiers | undefined
 }
-
 /**
  * **PrimeVue - BadgeDirective**
  *
@@ -159,5 +158,4 @@ export interface BadgeDirectiveBinding extends Omit<DirectiveBinding, 'modifiers
  *
  */
 declare const BadgeDirective: ObjectDirective
-
 export default BadgeDirective

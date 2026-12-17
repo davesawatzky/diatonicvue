@@ -1,5 +1,5 @@
 {
-  "main": "./BadgeDirective.js",
-  "module": "./BadgeDirective.js",
+  "main": "./BadgeDirective.ts",
+  "module": "./BadgeDirective.ts",
   "types": "./BadgeDirective.d.ts"
 }
