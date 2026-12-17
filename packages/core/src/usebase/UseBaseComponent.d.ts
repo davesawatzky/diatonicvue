@@ -1,4 +1,5 @@
 import type { ComponentInternalInstance, Ref } from 'vue'
+import type { DesignToken } from '../index'
 
 /**
  * Base prop surface every component extending BaseComponent declares today.
@@ -62,14 +63,14 @@ export interface UseBaseComponentReturn {
   uid: any
   rootEl: Ref<Element | null | undefined>
   // computeds
-  isUnstyled: Ref<any>
+  isUnstyled: Ref<boolean | undefined>
   $id: Ref<any>
   $inProps: Ref<Record<string, any>>
   $theme: Ref<any>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
   $primevueConfig: Ref<any>
-  $name: Ref<any>
+  $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>
   defaultPT: Ref<any>
@@ -79,7 +80,7 @@ export interface UseBaseComponentReturn {
   ptm: (key?: string, params?: Record<string, any>) => any
   ptmi: (key?: string, params?: Record<string, any>) => Record<string, any>
   ptmo: (obj?: Record<string, any>, key?: string, params?: Record<string, any>) => any
-  cx: (key?: string, params?: Record<string, any>) => any
+  cx: (key?: string, params?: Record<string, any>) => string | undefined
   sx: (key?: string, when?: boolean, params?: Record<string, any>) => [any, any] | undefined
   // internal helpers (used by converted families during migration)
   _hook: (hookName: string) => void
@@ -96,7 +97,7 @@ export interface UseBaseComponentReturn {
   _loadCoreStyles: () => void
   _loadGlobalStyles: () => void
   _loadThemeStyles: () => void
-  _loadScopedThemeStyles: (preset: any) => void
+  _loadScopedThemeStyles: (preset: DesignToken) => void
   _unloadScopedThemeStyles: () => void
   _themeChangeListener: (callback?: () => void) => void
   _removeThemeListeners: () => void
@@ -105,7 +106,7 @@ export interface UseBaseComponentReturn {
   _getOptionValue: (options?: any, key?: string, params?: any) => any
   _getPTValue: (obj?: any, key?: string, params?: any, searchInDefaultPT?: boolean) => any
   _getPTSelf: (obj?: any, ...args: any[]) => any
-  _getPTDatasets: (key?: string) => any
+  _getPTDatasets: (key?: string) => Record<string, string> | false
   _getPTClassValue: (...args: any[]) => any
   _getPT: (pt?: any, key?: string, callback?: any) => any
   _usePT: (pt: any, callback: any, key?: any, params?: any) => any

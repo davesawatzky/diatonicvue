@@ -3,7 +3,7 @@
   "note": "any-ratchet baselines (dts-retirement T3.2 / plan decision 4). Coarse /\\bany\\b/ count over packages/*/src (.ts incl .d.ts + .vue + .js). Totals may only DECREASE; update only on a decrease.",
   "packages": {
     "primevue": 1720,
-    "core": 439,
+    "core": 423,
     "icons": 5,
     "forms": 131
   }

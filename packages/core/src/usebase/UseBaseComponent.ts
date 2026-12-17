@@ -1,4 +1,5 @@
 import type { ComponentInternalInstance, Ref } from 'vue'
+import type { DesignToken } from '../index'
 import { Theme, ThemeService } from '@primeuix/styled'
 import { findSingle, isElement } from '@primeuix/utils/dom'
 import { getKeyValue, isArray, isFunction, isNotEmpty, isString, resolve, toFlatCase } from '@primeuix/utils/object'
@@ -76,14 +77,14 @@ export interface UseBaseComponentReturn {
   uid: any
   rootEl: Ref<Element | null | undefined>
   // computeds
-  isUnstyled: Ref<any>
+  isUnstyled: Ref<boolean | undefined>
   $id: Ref<any>
   $inProps: Ref<Record<string, any>>
   $theme: Ref<any>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
   $primevueConfig: Ref<any>
-  $name: Ref<any>
+  $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>
   defaultPT: Ref<any>
@@ -93,7 +94,7 @@ export interface UseBaseComponentReturn {
   ptm: (key?: string, params?: Record<string, any>) => any
   ptmi: (key?: string, params?: Record<string, any>) => Record<string, any>
   ptmo: (obj?: Record<string, any>, key?: string, params?: Record<string, any>) => any
-  cx: (key?: string, params?: Record<string, any>) => any
+  cx: (key?: string, params?: Record<string, any>) => string | undefined
   sx: (key?: string, when?: boolean, params?: Record<string, any>) => [any, any] | undefined
   // internal helpers (used by converted families during migration)
   _hook: (hookName: string) => void
@@ -110,7 +111,7 @@ export interface UseBaseComponentReturn {
   _loadCoreStyles: () => void
   _loadGlobalStyles: () => void
   _loadThemeStyles: () => void
-  _loadScopedThemeStyles: (preset: any) => void
+  _loadScopedThemeStyles: (preset: DesignToken) => void
   _unloadScopedThemeStyles: () => void
   _themeChangeListener: (callback?: () => void) => void
   _removeThemeListeners: () => void
@@ -119,7 +120,7 @@ export interface UseBaseComponentReturn {
   _getOptionValue: (options?: any, key?: string, params?: any) => any
   _getPTValue: (obj?: any, key?: string, params?: any, searchInDefaultPT?: boolean) => any
   _getPTSelf: (obj?: any, ...args: any[]) => any
-  _getPTDatasets: (key?: string) => any
+  _getPTDatasets: (key?: string) => Record<string, string> | false
   _getPTClassValue: (...args: any[]) => any
   _getPT: (pt?: any, key?: string, callback?: any) => any
   _usePT: (pt: any, callback: any, key?: any, params?: any) => any
@@ -172,7 +173,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   // NB: `$params.parent.attrs` keeps the facade read — a converted parent
   // facade has no track hook (tracked core follow-up), but the data itself is
   // a live object reference.
-  const $trackedAttrs = (): Record<string, any> => (instance.proxy as any)?.$attrs || attrs || {}
+  const $trackedAttrs = (): Record<string, any> => instance.proxy?.$attrs || attrs || {}
   const parentInstance = inject<any>('$parentInstance', undefined)
   const globalProperties = instance.appContext.config.globalProperties
   const componentName = (instance.type as any).name
@@ -315,7 +316,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     get $name() { return $name.value },
     get $params() { return $params.value },
     get isUnstyled() { return isUnstyled.value },
-    get $el() { return (instance.proxy as any)?.$el },
+    get $el() { return instance.proxy?.$el },
     get rootEl() { return rootEl.value },
   }, {
     get(target, key) {
@@ -331,7 +332,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
         return unref(exposed[key as string])
 
       if (globalProperties && key in globalProperties)
-        return (globalProperties as any)[key as string]
+        return globalProperties[key as string]
 
       return (instance.proxy as any)?.[key]
     },
@@ -345,7 +346,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
           ? key in globalProperties
           : false)
         || (instance.proxy
-          ? key in (instance.proxy as any)
+          ? key in instance.proxy
           : false)
     },
   })
@@ -590,7 +591,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     }
   }
 
-  function _loadScopedThemeStyles(preset: any) {
+  function _loadScopedThemeStyles(preset: DesignToken) {
     const { css } = $style.value?.getPresetTheme?.(preset, `[${$attrSelector}]`) || {}
     const scopedStyle = $style.value?.load(css, { name: `${$attrSelector}-${$style.value.name}`, ...$styleOptions.value })
 
@@ -665,7 +666,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   // --- lifecycle hooks ---
   onBeforeMount(() => {
     // @deprecated - remove in v5
-    const el = (instance.proxy as any)?.$el
+    const el = instance.proxy?.$el
 
     rootEl.value = findSingle((isElement(el)
       ? el
@@ -724,10 +725,10 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
 
   function cx(key = '', params: Record<string, any> = {}) {
     return !isUnstyled.value
-      ? _getOptionValue($style.value.classes, key, {
+      ? (_getOptionValue($style.value.classes, key, {
           ...$params.value,
           ...params,
-        })
+        }) as string | undefined)
       : undefined
   }
 
