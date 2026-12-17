@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { OrganizationChartNode } from './OrganizationChart'
 import { isAttributeEquals } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronDownIcon from '@primevue/icons/chevrondown'
@@ -111,7 +112,7 @@ function onNodeClick(event: MouseEvent) {
   }
 }
 
-function onChildNodeClick(node: any) {
+function onChildNodeClick(node: OrganizationChartNode) {
   emit('node-click', node)
 }
 
@@ -119,7 +120,7 @@ function toggleNode() {
   emit('node-toggle', props.node)
 }
 
-function onChildNodeToggle(node: any) {
+function onChildNodeToggle(node: OrganizationChartNode) {
   emit('node-toggle', node)
 }
 

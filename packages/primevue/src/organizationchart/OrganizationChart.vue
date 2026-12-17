@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { OrganizationChartCollapsedKeys, OrganizationChartNode as OrganizationChartNodeType } from './OrganizationChart'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import OrganizationChartStyle from 'primevue/organizationchart/style'
 import { provide, ref, watch } from 'vue'
@@ -45,13 +46,13 @@ const emit = defineEmits([
 ])
 
 // Mirrors the original's `data()`.
-const d_collapsedKeys = ref<any>(props.collapsedKeys || {})
+const d_collapsedKeys = ref<OrganizationChartCollapsedKeys>(props.collapsedKeys || {})
 
 watch(() => props.collapsedKeys, (newValue) => {
   d_collapsedKeys.value = newValue
 })
 
-function onNodeClick(node: any) {
+function onNodeClick(node: OrganizationChartNodeType) {
   const key = node.key
 
   if (props.selectionMode) {
@@ -76,7 +77,7 @@ function onNodeClick(node: any) {
   }
 }
 
-function onNodeToggle(node: any) {
+function onNodeToggle(node: OrganizationChartNodeType) {
   const key = node.key
 
   if (d_collapsedKeys.value[key]) {
