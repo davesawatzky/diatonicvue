@@ -92,7 +92,7 @@ function getPTOptions(key: string, value: number) {
   })
 }
 
-function onOptionClick(event: any, value: number) {
+function onOptionClick(event: MouseEvent, value: number) {
   if (!props.readonly && !props.disabled) {
     onOptionSelect(event, value)
     isFocusVisibleItem.value = false
@@ -102,25 +102,27 @@ function onOptionClick(event: any, value: number) {
   }
 }
 
-function onFocus(event: any, value: number) {
+function onFocus(event: FocusEvent, value: number) {
   focusedOptionIndex.value = value
-  isFocusVisibleItem.value = (event as any).sourceCapabilities?.firesTouchEvents === false
+  // sourceCapabilities (Safari touch detection) is absent from lib.dom —
+  // a structural mirror of the original's untyped read.
+  isFocusVisibleItem.value = (event as FocusEvent & { sourceCapabilities?: { firesTouchEvents?: boolean } }).sourceCapabilities?.firesTouchEvents === false
 
   emit('focus', event)
 }
 
-function onBlur(event: any) {
+function onBlur(event: FocusEvent) {
   focusedOptionIndex.value = -1
   emit('blur', event)
   base.formField.value.onBlur?.()
 }
 
-function onChange(event: any, value: number) {
+function onChange(event: Event, value: number) {
   onOptionSelect(event, value)
   isFocusVisibleItem.value = true
 }
 
-function onOptionSelect(event: any, value: number) {
+function onOptionSelect(event: Event, value: number) {
   if (focusedOptionIndex.value === value || d_value.value === value) {
     focusedOptionIndex.value = -1
     updateModel(event, null)
@@ -131,7 +133,7 @@ function onOptionSelect(event: any, value: number) {
   }
 }
 
-function updateModel(event: any, value: any) {
+function updateModel(event: Event, value: number | null) {
   writeValue(value, event)
   emit('change', { originalEvent: event, value })
 }
@@ -164,10 +166,10 @@ function dataOption(value: number) {
             @focus="onFocus($event, value)" @blur="onBlur" @change="onChange($event, value)"
           >
         </span>
-        <slot v-if="value <= d_value" name="onicon" :value="value" :toggleCallback="(event: any) => onChange(event, value)" :class="base.cx('onIcon')">
+        <slot v-if="value <= d_value" name="onicon" :value="value" :toggleCallback="(event: Event) => onChange(event, value)" :class="base.cx('onIcon')">
           <component :is="onIcon ? 'span' : StarFillIcon" :class="[base.cx('onIcon'), onIcon]" v-bind="base.ptm('onIcon')" />
         </slot>
-        <slot v-else name="officon" :value="value" :class="base.cx('offIcon')" :toggleCallback="(event: any) => onChange(event, value)">
+        <slot v-else name="officon" :value="value" :class="base.cx('offIcon')" :toggleCallback="(event: Event) => onChange(event, value)">
           <component :is="offIcon ? 'span' : StarIcon" :class="[base.cx('offIcon'), offIcon]" v-bind="base.ptm('offIcon')" />
         </slot>
       </div>

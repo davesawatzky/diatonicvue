@@ -33,9 +33,25 @@ const props = defineProps({
 // provides it): `.$el`, `.$id`, `.d_value` and updateValue are read directly.
 // $pcStepItem/$pcStepList are the converted StepItem/StepList facades (`.$el`
 // rides the public-proxy fallback → vnode.el).
-const $pcStepper = inject<any>('$pcStepper', null)
-const $pcStepItem = inject<any>('$pcStepItem', null)
-const $pcStepList = inject<any>('$pcStepList', null)
+interface PcStepperShape {
+  $el: Element
+  $id: string
+  d_value?: unknown
+  updateValue: (value: string | number | undefined) => void
+}
+
+interface PcStepItemShape {
+  value?: string | number
+  $el: Element
+}
+
+interface PcStepListShape {
+  $el: Element
+}
+
+const $pcStepper = inject<PcStepperShape | null>('$pcStepper', null)
+const $pcStepItem = inject<PcStepItemShape | null>('$pcStepItem', null)
+const $pcStepList = inject<PcStepListShape | null>('$pcStepList', null)
 
 // Mirrors the original's `data() { isSeparatorVisible }`. Rides `state` for
 // the `$params.state`/`$data` surface.
@@ -116,8 +132,8 @@ const dataP = computed(() => {
 
 function updateSeparator() {
   if (rootEl.value) {
-    const stepElements = find($pcStepper.$el, '[data-pc-name="step"]')
-    const stepPanelEl = findSingle(isVertical.value ? $pcStepItem?.$el : $pcStepList?.$el, '[data-pc-name="step"]')
+    const stepElements = find($pcStepper!.$el, '[data-pc-name="step"]')
+    const stepPanelEl = findSingle((isVertical.value ? $pcStepItem?.$el : $pcStepList?.$el)!, '[data-pc-name="step"]')
     const stepPanelIndex = findIndexInList(stepPanelEl, stepElements)
 
     isSeparatorVisible.value = isVertical.value && stepPanelIndex !== stepElements.length - 1
@@ -136,8 +152,8 @@ function getPTOptions(key: string) {
   })
 }
 
-function updateValue(val: any) {
-  $pcStepper.updateValue(val)
+function updateValue(val: string | number | undefined) {
+  $pcStepper!.updateValue(val)
 }
 
 onMounted(() => {
@@ -162,20 +178,20 @@ provide('$parentInstance', base.hostInstance)
           <div :class="base.cx('contentWrapper')" v-bind="base.ptm('contentWrapper', ptParams)">
             <StepperSeparator v-if="isSeparatorVisible" :data-p="dataP" />
             <div :class="base.cx('content')" :data-p="dataP" v-bind="getPTOptions('content')">
-              <slot :active="active" :activateCallback="(val: any) => updateValue(val)" />
+              <slot :active="active" :activateCallback="(val: string | number | undefined) => updateValue(val)" />
             </div>
           </div>
         </component>
       </transition>
     </template>
-    <slot v-else :active="active" :a11yAttrs="a11yAttrs" :activateCallback="(val: any) => updateValue(val)" />
+    <slot v-else :active="active" :a11yAttrs="a11yAttrs" :activateCallback="(val: string | number | undefined) => updateValue(val)" />
   </template>
   <template v-else>
     <template v-if="!asChild">
       <component :is="as" v-show="active" :id="id" ref="rootEl" :class="base.cx('root')" role="tabpanel" :aria-controls="ariaControls" v-bind="getPTOptions('root')">
-        <slot :active="active" :activateCallback="(val: any) => updateValue(val)" />
+        <slot :active="active" :activateCallback="(val: string | number | undefined) => updateValue(val)" />
       </component>
     </template>
-    <slot v-else-if="asChild && active" :active="active" :a11yAttrs="a11yAttrs" :activateCallback="(val: any) => updateValue(val)" />
+    <slot v-else-if="asChild && active" :active="active" :a11yAttrs="a11yAttrs" :activateCallback="(val: string | number | undefined) => updateValue(val)" />
   </template>
 </template>

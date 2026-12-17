@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { addClass, focus as focusUtility, isAttributeEquals } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -71,18 +72,18 @@ const emit = defineEmits(['show', 'hide', 'error'])
 // The original's `mask: null` root custom option — a non-reactive instance
 // property; the per-instance `let` mirrors it (BlockUI precedent). Assigned
 // by the `maskRef` function ref.
-let mask: any = null
+let mask: HTMLElement | null = null
 
 // The original's beforeUnmount reads `this.container` — a property defined
 // NOWHERE on Image/BaseImage/BaseComponent (vestigial; the mask element is
 // tracked by `maskRef`) → always undefined → `ZIndex.clear(undefined)` is a
 // no-op (clear guards `e &&`). Mirrored as an unassigned closure let so the
 // read stays literal.
-let container: any
+let container: HTMLElement | null
 
 // The original reads/writes `this.previewClick` — an UNDECLARED instance
 // property (not in data()); non-reactive, starts undefined. Closure let.
-let previewClick: any
+let previewClick: boolean | undefined
 
 // Mirrors the original's `data()`.
 const maskVisible = ref(false)
@@ -133,15 +134,16 @@ const zoomImageAriaLabel = computed(() => base.hostInstance.$primevue.config.loc
 
 const closeAriaLabel = computed(() => base.hostInstance.$primevue.config.locale.aria ? base.hostInstance.$primevue.config.locale.aria.close : undefined)
 
-function maskRef(el: any) {
-  mask = el
+function maskRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  mask = el as HTMLElement | null
 }
 
 // Dead method mirrored 1:1: the original assigns `this.toolbarRef = el` (the
 // method replacing itself) and NO template ref binds to it — never called.
 // Kept for surface parity with the self-assignment quirk intact.
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function toolbarRef(el: any) {
+function toolbarRef(el: Element | ComponentPublicInstance | null) {
   // @ts-expect-error self-assignment of the function binding is the original's quirk (dead code, never called; see NB above).
   toolbarRef = el
 }
@@ -160,8 +162,9 @@ function onPreviewImageClick() {
   previewClick = true
 }
 
-function onMaskClick(event: any) {
-  const isBarActionsClicked = isAttributeEquals(event.target, 'data-pc-section-group', 'action') || event.target.closest('[data-pc-section-group="action"]')
+function onMaskClick(event: MouseEvent) {
+  const target = event.target as Element
+  const isBarActionsClicked = isAttributeEquals(target, 'data-pc-section-group', 'action') || target.closest('[data-pc-section-group="action"]')
 
   if (!previewClick && !isBarActionsClicked) {
     previewVisible.value = false
@@ -172,7 +175,7 @@ function onMaskClick(event: any) {
   previewClick = false
 }
 
-function onMaskKeydown(event: any) {
+function onMaskKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'Escape':
       hidePreview()
@@ -213,7 +216,7 @@ function zoomOut() {
 }
 
 function onBeforeEnter() {
-  ZIndex.set('modal', mask, base.hostInstance.$primevue.config.zIndex.modal)
+  ZIndex.set('modal', mask!, base.hostInstance.$primevue.config.zIndex.modal)
 }
 
 function onEnter() {
@@ -222,7 +225,7 @@ function onEnter() {
 }
 
 function onBeforeLeave() {
-  !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+  !base.isUnstyled.value && addClass(mask!, 'p-overlay-mask-leave-active')
 }
 
 function onLeave() {
@@ -230,8 +233,8 @@ function onLeave() {
   emit('hide')
 }
 
-function onAfterLeave(el: any) {
-  ZIndex.clear(el)
+function onAfterLeave(el: Element) {
+  ZIndex.clear(el as HTMLElement)
   maskVisible.value = false
 }
 
@@ -239,7 +242,7 @@ function onAfterLeave(el: any) {
 // original's `focus()` METHOD keeps its name (onEnter calls it); the two
 // lived in different namespaces (module vs `this`) in the Options API.
 function focus() {
-  const focusTarget = mask.querySelector('[autofocus]')
+  const focusTarget = mask!.querySelector<HTMLElement>('[autofocus]')
 
   if (focusTarget) {
     focusTarget.focus()
@@ -255,7 +258,7 @@ function hidePreview() {
 
 onBeforeUnmount(() => {
   if (mask) {
-    ZIndex.clear(container)
+    ZIndex.clear(container!)
   }
 })
 

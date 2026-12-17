@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions'
 import { uuid } from '@primeuix/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import DDialog from 'primevue/dialog'
@@ -18,7 +19,12 @@ const props = defineProps({
 // Mirrors the original's `data()` state (instanceMap — the original's $data
 // surface; DynamicDialog.d.ts declares no DynamicDialogState, mirrored for
 // parity). reactive() tracks the add/delete mutations the bus listeners do.
-const instanceMap = reactive<Record<string, any>>({})
+// Local entry alias (1.6h precedent): the declared DynamicDialogInstance +
+// the runtime-added visible/key fields (openListener assigns them before
+// storing; the template reads visible back through v-model).
+type DynamicDialogEntry = DynamicDialogInstance & { visible?: boolean, key?: string }
+
+const instanceMap = reactive<Record<string, DynamicDialogEntry>>({})
 const state = reactive({ instanceMap })
 
 // DynamicDialogStyle declares no classes and no instance reads — no styleExposed.
@@ -30,13 +36,15 @@ provide('$pcDynamicDialog', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
 // The original's `openListener`/`closeListener`/`currentInstance` instance
-// fields → closure lets.
-let openListener: any = null
-let closeListener: any = null
-let currentInstance: any = null
+// fields → closure lets. The bus handlers take `unknown` (the EventBus
+// Handler signature) and destructure inside.
+let openListener: ((evt: unknown) => void) | null = null
+let closeListener: ((evt: unknown) => void) | null = null
+let currentInstance: DynamicDialogEntry | null = null
 
 onMounted(() => {
-  openListener = ({ instance }: any) => {
+  openListener = (evt: unknown) => {
+    const { instance } = evt as { instance: DynamicDialogEntry }
     const key = `${uuid()}_dynamic_dialog`
 
     instance.visible = true
@@ -44,12 +52,13 @@ onMounted(() => {
     instanceMap[key] = instance
   }
 
-  closeListener = ({ instance, params }: any) => {
+  closeListener = (evt: unknown) => {
+    const { instance, params } = evt as { instance: DynamicDialogEntry, params: unknown }
     const key = instance.key
     // The original shadows `currentInstance` with a local const here
     // (`const currentInstance = this.instanceMap[key]`) before assigning
     // `this.currentInstance` — a non-shadowing local preserves the logic.
-    const closedInstance = instanceMap[key]
+    const closedInstance = instanceMap[key!]
 
     if (closedInstance) {
       closedInstance.visible = false
@@ -64,25 +73,26 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  DynamicDialogEventBus.off('open', openListener)
-  DynamicDialogEventBus.off('close', closeListener)
+  // assigned in onMounted before unmount — latent null-reachability preserved.
+  DynamicDialogEventBus.off('open', openListener!)
+  DynamicDialogEventBus.off('close', closeListener!)
 })
 
-function onDialogHide(instance: any) {
+function onDialogHide(instance: DynamicDialogEntry) {
   if (!currentInstance && instance.options.onClose) {
     instance.options.onClose({ type: 'dialog-close' })
   }
 }
 
-function onDialogAfterHide(instance: any) {
+function onDialogAfterHide(instance: DynamicDialogEntry) {
   // The original's `this.currentInstance && delete this.currentInstance` is a
   // no-op quirk on an instance field (delete + immediate reassign to null) —
   // assigning null to the closure let is behavior-identical.
   currentInstance = null
-  delete instanceMap[instance.key]
+  delete instanceMap[instance.key!]
 }
 
-function getTemplateItems(template: any) {
+function getTemplateItems(template: unknown): unknown[] {
   return Array.isArray(template)
     ? template
     : [template]
