@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PageState } from 'primevue/paginator'
 import type { PropType } from 'vue'
 import { localeComparator, resolveFieldData, sort } from '@primeuix/utils/object'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
@@ -143,13 +144,13 @@ const items = computed(() => {
 })
 
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- getKey kept for API parity (public method on the original; not read internally)
-function getKey(item: any, index: number) {
+function getKey(item: unknown, index: number) {
   return props.dataKey
     ? resolveFieldData(item, props.dataKey)
     : index
 }
 
-function onPage(event: any) {
+function onPage(event: PageState) {
   d_first.value = event.first
   d_rows.value = event.rows
 
@@ -220,7 +221,7 @@ watch(() => props.sortOrder, () => {
       :always-show="alwaysShowPaginator"
       :unstyled="unstyled"
       :pt="base.ptm('pcPaginator')"
-      @page="onPage($event)"
+      @page="onPage($event as PageState)"
     >
       <template v-if="$slots.paginatorcontainer" #container="slotProps">
         <slot
@@ -271,7 +272,7 @@ watch(() => props.sortOrder, () => {
       :always-show="alwaysShowPaginator"
       :unstyled="unstyled"
       :pt="base.ptm('pcPaginator')"
-      @page="onPage($event)"
+      @page="onPage($event as PageState)"
     >
       <template v-if="$slots.paginatorcontainer" #container="slotProps">
         <slot
