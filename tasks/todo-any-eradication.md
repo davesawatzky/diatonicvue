@@ -407,6 +407,27 @@ structure proof in comment) · `expandPath(path: string[])`.
         (TabMenu:216 NB — WebIDL long conversion); router-bind action
         handlers `($event: MouseEvent)`/`($event: KeyboardEvent)`; file
         fully any-free)
+  - [x] 1.6n dock model + focus-index + menu-item contracts (16 → 0 across 1
+        file) (2026-12-16; ratchet −16; model prop realigned to the public
+        contract — Dock.ts declares `MenuItem[] | undefined | null` (Steps
+        1.6m precedent, TabMenu:18 shape); focusedOptionIndex → `ref<number
+        | string | null>` — the -1 sentinel plus the getAttribute string ids
+        changeFocusedOptionIndex writes (probe-verified: the number-only
+        domain breaks both that assignment and the aria-activedescendant
+        binding; null is tolerated, number is not — the committed Select/
+        TieredMenu `string | null` computeds pass the same binding);
+        focusedOptionId carries the `as string` boundary cast; isItemActive
+        → `id: string` (the getItemId template-literal domain); disabled/
+        getItemProp/getPTOptions/getMenuItemProps → MenuItem (TabMenu:54
+        committed shape — getItemProp's `.item` read is the ORIGINAL's
+        verbatim legacy quirk, git history f5fe822af^ L124-125, satisfied by
+        MenuItem's index signature); isSameMenuItem → MouseEvent +
+        `currentTarget as HTMLElement | null` local const (Slider:245/
+        Rating:99 house pattern, 1.6l form) + `event.target` casts
+        (ScrollPanel 1.6l); onItemClick → `(MouseEvent, MenuItem)`;
+        onListFocus/Blur → FocusEvent; onListKeyDown → KeyboardEvent;
+        find*OptionIndex → `string | number | null` (the focusedOptionIndex
+        call-site domain); file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -3882,7 +3903,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `(event: MouseEvent | KeyboardEvent, item: MenuItem, index?: number)`
   (the union + optional index are the call-site set: template click,
   keydown Enter/Space, router-bind action onClick); onItemKeydown →
-  `(event: KeyboardEvent, item: MenuItem)`; navigate* → `(target:
+  `(event: KeyboardEvent, item: MenuItem)`; navigate\* → `(target:
   HTMLElement)` + `firstItem/lastItem as HTMLElement` at the setFocus call
   sites (findFirst/LastItem keep inferred `Element | null`); find*Item →
   `(item: HTMLElement): HTMLElement | null` with `parentElement!`;
@@ -3898,3 +3919,65 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   200, clean `lsof -ti:3000` teardown.
 - Commit: `19252175e` `types(any-eradication): batch 1.6m — steps model +
   item + keyboard-nav contracts (22 tokens)` (+2 files, +40/−33).
+
+### Batch 1.6n — dock model + focus-index + menu-item contracts (16 tokens → 0)
+- Scope: 1 SFC (DockSub), 16 `any` tokens (ratchet 2116 → **2100, −16**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (dock/Dock.ts untouched; the d.ts generator reads types modules, not
+  SFCs) → generate:dts + apidoc parity skipped; post-commit dts:drift
+  still green.
+- Evidence: full-file probe methodology — the real SFC copied to
+  `__scratch-16n.vue` (package root, tsconfig-included), the candidate
+  edits applied to the COPY, vue-tsc 0 errors across the package (the
+  raw `processedItem.label` template bindings against MenuItem's
+  function-union label pass — the label-union risk did not materialize);
+  scratch deleted after the clean run, edits then applied to the real
+  file. Contracts: Dock.ts `model?: MenuItem[] | undefined` is the public
+  contract the SFC realigns to (Steps 1.6m precedent — `Array as
+  PropType<MenuItem[]>` + `default: null`, TabMenu:18 shape); the
+  ORIGINAL Options API DockSub (git history f5fe822af^
+  components/dock/DockSub.vue L124-125/139-145) reads
+  `processedItem.item` verbatim in getItemProp/onItemClick — legacy quirk
+  preserved, satisfied by MenuItem's `[key: string]: any` index
+  signature; resolve() of an any returns any.
+- Probe-verified domain math (throwaway model probe, 2 errors first run):
+  `focusedOptionIndex` holds the -1 sentinel (number — initial value +
+  blur reset) AND the string item ids changeFocusedOptionIndex writes via
+  getAttribute (string | null) — the honest `number | string | null`
+  domain; the number-only variant broke the getAttribute assignment
+  (TS2322) and the aria-activedescendant binding (number rejected; null
+  tolerated — the committed Select/TieredMenu focusedItemId/focusedOptionId
+  `string | null` computeds pass the same binding, and this file's own
+  `:aria-label="ariaLabel"` (default null) predates the batch). The
+  focusedOptionId computed carries the `as string` boundary cast (a
+  non-sentinel index always holds the getAttribute string id).
+- Contracts: model prop `PropType<MenuItem[]>`; isItemActive → `id:
+  string` (the getItemId(index) template-literal domain); disabled →
+  MenuItem (TabMenu:54 shape — the typeof-narrowed function form is
+  callable with no args); getItemProp/getPTOptions/getMenuItemProps →
+  MenuItem; isSameMenuItem → MouseEvent with the `currentTarget as
+  HTMLElement | null` local const (Slider:245/Rating:99/DataTable:1048
+  house pattern, 1.6l onScroll local-const form) + `event.target as Node`
+  / `as Element` casts (ScrollPanel 1.6l); onItemClick → `(event:
+  MouseEvent, processedItem: MenuItem)`; onListFocus/onListBlur →
+  FocusEvent; onListKeyDown → KeyboardEvent; find*OptionIndex →
+  `string | number | null` (the sole call sites pass the
+  focusedOptionIndex value); `import type { MenuItem } from
+  'primevue/menuitem'` (TabMenu:2 form, before the vue type import).
+- Keeps: none — all 16 converted (15 code tokens + the 1 comment mention
+  "→ `any`" rewritten to document the new domain).
+- Lint repair (docs): the 1.6m backfill introduced a markdown md037
+  error (ledger L3885 `navigate* →` — bare `*` + space parsed as an
+  emphasis marker); this batch's lint gate was the first run to see it
+  post-commit (the 1.6m gate ran pre-backfill). Fixed with a backslash
+  escape (`navigate\*`) — the fix rides in this backfill commit; lint
+  back to 0E/866W before the gates closed.
+- Runtime behavior unchanged: type-only edits (+26/−18 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly after the ledger
+  repair above) · ratchet 2116 → **2100 (−16)** lowered in the same
+  commit · post-commit dts:drift green (4 packages, zero diff) · preview
+  :3000 HTTP 200, clean `lsof -ti:3000` teardown.
+- Commit: `4f462acf5` `types(any-eradication): batch 1.6n — dock model +
+  focus-index + menu-item contracts (16 tokens)` (+2 files, +26/−18).
