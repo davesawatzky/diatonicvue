@@ -381,6 +381,17 @@ structure proof in comment) · `expandPath(path: string[])`.
         (AccordionContent 1.6b shape + `disabled`) + KeyboardEvent chain +
         find*Panel `Element | null | undefined` domain (findPanel's `?.`
         yields undefined) + findSingle `!`; both files fully any-free)
+  - [x] 1.6l scroll panel event + listener + indexed-write contracts
+        (12 → 0 across 1 file) (2026-12-16; ratchet −12; listener lets
+        mirror the assigned functions — `((e: MouseEvent) => void)` for
+        mousemove, `(() => void)` for the argument-less mouseup wrapper;
+        six mouse handlers → MouseEvent; onScroll → Event +
+        `event.target as HTMLElement` local const (VirtualScroller:754
+        precedent); onKeyDown → KeyboardEvent; repeat/setTimer bar →
+        `'scrollTop' | 'scrollLeft'` union (onKeyDown call-site set) pinning
+        the union-key indexed compound write (probe-verified); onFocus →
+        FocusEvent + `event.target as Node` for isSameNode; the mousemove
+        wrapper `(e: MouseEvent)` at the bind site; file fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -3768,3 +3779,52 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `094225473` `types(any-eradication): batch 1.6k — accordion
   slot-node + dual-mode value + inject contracts (31 tokens)` (+3 files,
   +80/−43).
+
+### Batch 1.6l — scroll panel event + listener + indexed-write contracts (12 tokens → 0)
+- Scope: 1 SFC (ScrollPanel), 12 `any` tokens (ratchet 2150 → **2138,
+  −12**). The file is now fully `any`-free. SFC-only batch — no public .ts
+  change → generate:dts + apidoc parity skipped. Contracts probe-verified
+  with vue-tsc before apply (throwaway SFC; scratch deleted). Probe
+  findings: the union-key indexed compound write
+  `;(content.value as HTMLElement)[bar] += step` (bar: `'scrollTop' |
+  'scrollLeft'`) compiles directly — no cast gymnastics needed; the
+  `@focus` binding
+  types the handler param as FocusEvent and `isSameNode` takes
+  `Node | null` (the `event.target as Node` cast is the minimal exact
+  type); `(() => void) | null` listener lets pass `addEventListener`/
+  `removeEventListener` for the argument-less mouseup wrapper.
+- Evidence: the file's refs were already `HTMLElement | null` with `!` at
+  the post-guard sites (prior batch); the mouse handlers' read surface is
+  `pageX`/`pageY`/`preventDefault` (MouseEvent); onKeyDown reads
+  `event.code`/`preventDefault` (KeyboardEvent — the template binds
+  `@keydown="onKeyDown($event)"`); the bar domain is exactly the onKeyDown
+  call-site set ('scrollTop'/'scrollLeft' literals, L178/184/204/210);
+  onScroll's target is the content div carrying `@scroll` (the local const
+  + `as HTMLElement` cast follows the VirtualScroller:754 precedent —
+  event.target is stable during synchronous handling, so the single read
+  is identical to the original's four); the mouseup wrapper takes no
+  arguments (the existing bind-site NB) so `(() => void)` is the exact let
+  type; the mousemove wrapper's param is the event it forwards (pageX/
+  pageY reads downstream).
+- Contracts: `documentMouseMoveListener: ((e: MouseEvent) => void) | null`
+  + `documentMouseUpListener: (() => void) | null` (+ the bind-site
+  wrapper `(e: MouseEvent)`); onYBarMouseDown/onXBarMouseDown/
+  onDocumentMouseMove/onMouseMoveForXBar/onMouseMoveForYBar → MouseEvent;
+  onScroll → `Event` + `const target = event.target as HTMLElement`
+  (four reads → the const); onKeyDown → KeyboardEvent; repeat →
+  `(bar: 'scrollTop' | 'scrollLeft', step: number)` +
+  `;(content.value as HTMLElement)[bar] += step` (the original's cast
+  style kept, `any` → HTMLElement); setTimer → the same union param;
+  onFocus → `(event: FocusEvent)` + `event.target as Node` ×2 for
+  isSameNode.
+- Keeps: none — all 12 converted.
+- Runtime behavior unchanged: type-only edits (+28/−21 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2150 → **2138 (−12)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `579890694` `types(any-eradication): batch 1.6l — scroll panel
+  event + listener + indexed-write contracts (12 tokens)` (+2 files,
+  +28/−21).
