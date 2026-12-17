@@ -34,7 +34,7 @@ retirement = decision point at core C close-out).
 ## Phase 2: directives
 
 - [x] Batch 2 — ripple (+ spec) · animateonscroll · badgedirective.
-- [ ] Batch 3 — focustrap · styleclass.
+- [x] Batch 3 — focustrap · styleclass.
 - [ ] Batch 4 — tooltip (583-line runtime, own batch).
 
 ## Phase 3: services + tree
@@ -220,3 +220,89 @@ Findings:
   the full 439-test suite + vue-tsc cover it (zero delta).
 
 Commits: `8b79020cb` (code + generated) + ledger backfill (this file).
+
+### Batch 3 — directives: focustrap · styleclass (implemented, gates green, post-commit drift clean)
+
+Merged each runtime `.js` + sibling `Base*.js` into the existing `<X>.ts`
+types module (AD-1 refinement): `FocusTrap.ts` · `StyleClass.ts`. The four
+`.js` runtimes are deleted; folder package.json main/module → `./<X>.ts`;
+root exports map + UMD barrel regenerated (prebuild) — diff is the two
+directive entries only (2 exports-map lines + 4 UMD lines), style entries
+stay `.js`, ESM barrel byte-identical. No infra changes — the batch-1
+resolver/generator chain handled both unchanged.
+
+Batch-specific decisions:
+
+- `FocusTrapRuntimeBinding { value?: FocusTrapOptions }`: the public
+  `FocusTrapDirectiveBinding` inherits `instance`/`oldValue`/`dir` from
+  Vue's `DirectiveBinding`, which rejects `autoFocus`'s partial binding
+  construction (`{ value: { ...options, autoFocus: true } }` — as in the
+  original JS). The local shape mirrors the runtime's
+  `binding.value || {}` destructure at every access site; probe-verified
+  the destructure infers `boolean|undefined` / `number|undefined` (not
+  `any`), so no casts are needed at the access sites.
+- `StyleClassRuntimeBinding { value: StyleClassOptions }` — required
+  `value` mirrors the unguarded `binding.value.*` access (~30 sites; the
+  original throws on undefined — no guards added; badge precedent).
+- `getTargetElement(...) as StyleClassElement` keeps the runtime's
+  Element assumption everywhere downstream (the null-target throw is
+  preserved); `$el` is assigned-only (never read) — declared
+  `StyleClassElement | undefined`.
+- StyleClass bookkeeping namespaces preserved verbatim:
+  `$_pstyleclass_*` (host click listener, enter/leave animating flags)
+  vs `$p_styleclass_*` (animation/document/resize listeners + observer)
+  — the single-underscore variants are original, not a typo to normalize.
+- AD-7 preserves: unused `el` param in `bindResizeListener` kept as-is
+  (noUnusedParameters off; eslint unused-imports is warn/after-used);
+  braceless if/else kept; `setAttribute(..., true)` still DOM-coerces;
+  `!` assertions — `defaultView` ×2, self-referencing animation
+  listeners ×6 (closures run only after registration inside the
+  active-class guards), `enterActiveClass` inside the enterlistener
+  closure (TS narrowing does not cross closures; the original throws on
+  undefined there), FocusTrap `parentElement!`/`this.$el!`.
+- Const JSDoc titles: `**PrimeVue - FocusTrap**` (capital T —
+  filename-based, batch-2 convention) and `**PrimeVue - StyleClass**`
+  (keeping the original "declaratively to during" wording) — both
+  reproduce the generator synthesis exactly.
+
+Declaration surface: both `.d.ts` diffs are **whitespace-only** (two
+blank lines each — generator runtime-module normalization, keyfilter /
+batch-2 precedent). Types blocks verified verbatim against HEAD: each
+file's diff is exactly two hunks — the import section + a pure EOF
+append, zero removals outside imports.
+
+Gates (re-measured 2026-12-17, post-commit): vue-tsc primevue 0E ·
+typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) — StyleClass spec
+**2/2** passed (recon notes said 1 test; re-measured) · lint 0E/3687W ·
+ratchet primevue 1720 / core 351 / icons 5 / forms 131 · apidoc
+index.json byte-identical to pristine baseline (2616968 bytes) · full
+`build` green — merged runtimes present in `dist/focustrap/index.mjs` +
+the UMD bundle, zero rollup warnings · dts:drift zero-diff post-commit.
+
+Findings:
+
+- focustrap has **no spec** — AD-7 evidence is the manual
+  original-vs-merged review. The build source maps embed the complete
+  original sources (all four deleted files); the review cross-checked
+  them line-by-line — every delta is a type-only assertion/cast/
+  annotation that compiles away.
+- Property narrowing does not persist inside closures (TS semantics) —
+  the only bite: `binding.value.enterActiveClass` inside the
+  enterlistener closure; resolved with `!` (the runtime already assumes
+  non-null at that point).
+- Ratchet: the merged runtime code introduces zero `any` tokens — the
+  `DesignToken<any>` in the types blocks is already counted in the 1720
+  baseline; primevue stays exactly at baseline.
+- Blast radius (measured 2026-12-17): 8 styleclass + 13 focustrap
+  component importers (non-spec); the full 439-test suite + vue-tsc
+  cover them (zero delta).
+- StyleClass.spec.js imports extensionless → resolves to the merged
+  `.ts` automatically (same as the batch-2 ripple/badge specs).
+- `prebuild.mjs` run standalone needs the build script's env
+  (`INPUT_DIR=src/ OUTPUT_DIR=dist/` from packages/primevue):
+  `removeBuild` resolves `OUTPUT_DIR` against the CWD and throws on
+  undefined; running it that way matches the `build:prebuild` flow
+  (dist removal included — dist is untracked and regenerated by
+  `pnpm run build`).
+
+Commits: `7b651c844` (code + generated, 12 files) + ledger backfill (this file).
