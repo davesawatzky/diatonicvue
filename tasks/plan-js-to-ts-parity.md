@@ -3,7 +3,9 @@
 Date: 2026-12-17 · Branch: `master` · Status: **APPROVED** (user 2026-12-17,
 scope question: "Directives + services (Recommended)" then revised in the
 same session: "I would like to change my mind. Do everything in PrimeVue" —
-full primevue scope, styles included)
+full primevue scope, styles included. **Amended 2026-12-17 post batch 1:**
+core joins — "Proceed to batch 2, but also go through the same process in
+core"; see the Scope amendment section)
 Task tracking: `tasks/todo-js-to-ts-parity.md` (new files per standing
 convention; `tasks/todo.md` / `tasks/plan.md` untouched).
 
@@ -45,7 +47,8 @@ delta).
 
 Plus 80 `*.spec.js` test files — **out of scope** (AD-6).
 Core (20 `.js`) and forms (9 `.js`) runtimes: **out of scope** (user said
-primevue; recorded as follow-up candidates).
+primevue; recorded as follow-up candidates). *(Superseded 2026-12-17:
+core joins the campaign — see Scope amendment; forms remain out.)*
 
 ## Architecture Decisions
 
@@ -122,7 +125,7 @@ primevue; recorded as follow-up candidates).
 - **Batch 1 — keyfilter pilot + infra chain.** BaseKeyFilter.js +
   KeyFilter.js merged into the existing KeyFilter.ts; AD-4 infra changes;
   generator runtime-module mode; regenerate + drift; exports map; full
-  gate sweep (typecheck ×11 · unit 439P/0F · lint 0E/866W solo · ratchet ·
+  gate sweep (typecheck ×11 · unit 439P/0F · lint 0E/3687W solo · ratchet ·
   apidoc parity · `build:packages` + dist spot-check · preview :3000).
   Validates AD-1..AD-5 end-to-end. Checkpoint: user reviews the KeyFilter
   d.ts diff + infra diff before volume.
@@ -146,7 +149,7 @@ primevue; recorded as follow-up candidates).
   subpath.
 
 Per-batch gate loop (established campaign discipline): primevue typecheck ·
-full root typecheck (11 pkgs incl. volt) · unit 439P/0F · lint 0E/866W (solo
+full root typecheck (11 pkgs incl. volt) · unit 439P/0F · lint 0E/3687W (solo
 run) · `dts:drift` · ratchet recount (primevue ≤ 1720 — expect decreases as
 merged files drop no new `any`) · apidoc parity when the public surface
 touched · explicit-file-list commits (`refactor(primevue): batch <id> — …`)
@@ -156,7 +159,9 @@ touched · explicit-file-list commits (`refactor(primevue): batch <id> — …`)
 
 - typecheck: 0 errors across all 11 packages (`pnpm typecheck`)
 - unit: 439P/0F of 439 (80 files) — re-verified at batch 1 start
-- lint: 0E/866W (`pnpm lint`, solo)
+- lint: 0E/866W (`pnpm lint`, solo) — *superseded 2026-12-17: the plan's
+  866W predates the intentional `ts/no-explicit-any: warn` enablement
+  (`23be45b86`); live measured baseline 0E/3687W, hard gate remains 0E*
 - ratchet: primevue 1720 · core 351 · icons 5 · forms 131
 - apidoc: fresh pristine-HEAD baseline regenerated at batch 1 (the committed
   `index.json` is stale legacy — parity compares regenerated outputs)
