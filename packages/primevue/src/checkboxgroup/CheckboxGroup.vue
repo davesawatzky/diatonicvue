@@ -21,11 +21,11 @@ defineEmits(['update:modelValue', 'value-change'])
 
 // Mirrors the original's `data() { groupName }`. Rides `state` for the
 // `$params.state`/`$data` surface AND `exposed` for the inject channel.
-const groupName = ref<any>(props.name)
+const groupName = ref<string | undefined>(props.name)
 
 // $data key order: BaseEditableHolder merge puts `d_value` first, then the
 // own `groupName` (7a enumeration-order rule).
-const state = reactive({ d_value: undefined as any, groupName })
+const state = reactive({ d_value: undefined as unknown, groupName })
 
 watch(() => props.name, (newValue) => {
   groupName.value = newValue || uuid('checkbox-group-')

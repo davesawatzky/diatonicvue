@@ -27,7 +27,7 @@ const emit = defineEmits(['update:value'])
 // (StepItem/StepPanel read `$pcStepper.d_value` through the facade — the
 // facade has no state fallback, see UseBaseComponent.ts hostInstance get
 // trap). Same pattern as Tabs (batch 8).
-const d_value = ref<any>(props.value)
+const d_value = ref<string | number | undefined>(props.value)
 
 const state = reactive({ d_value })
 
@@ -35,14 +35,14 @@ watch(() => props.value, (newValue) => {
   d_value.value = newValue
 })
 
-function updateValue(newValue: any) {
+function updateValue(newValue: string | number | undefined) {
   if (d_value.value !== newValue) {
     d_value.value = newValue
     emit('update:value', newValue)
   }
 }
 
-function isStepActive(value: any) {
+function isStepActive(value: string | number | undefined) {
   return d_value.value === value
 }
 

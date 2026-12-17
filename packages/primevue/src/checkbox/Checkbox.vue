@@ -169,7 +169,7 @@ function getPTOptions(key: string) {
 function onChange(event: Event) {
   if (!props.disabled && !props.readonly) {
     const value = $pcCheckboxGroup ? $pcCheckboxGroup.d_value : d_value.value
-    let newModelValue: any
+    let newModelValue: unknown
 
     if (props.binary) {
       newModelValue = d_indeterminate.value
@@ -178,7 +178,7 @@ function onChange(event: Event) {
     }
     else {
       if (checked.value || d_indeterminate.value) {
-        newModelValue = value.filter((val: any) => !equals(val, props.value))
+        newModelValue = value.filter((val: unknown) => !equals(val, props.value))
       }
       else {
         newModelValue = value

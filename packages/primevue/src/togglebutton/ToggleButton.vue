@@ -60,7 +60,7 @@ const emit = defineEmits([
 
 // Mirrors the original's inherited `$data` ({ d_value } from
 // BaseEditableHolder) for the `$params.state`/`$data` surface.
-const state = reactive({ d_value: undefined as any })
+const state = reactive({ d_value: undefined as unknown })
 
 // ToggleButtonStyle reads active/$invalid through the facade; the exposed
 // object is filled after the call (lazy trap reads).

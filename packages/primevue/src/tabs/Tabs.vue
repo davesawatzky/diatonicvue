@@ -42,7 +42,7 @@ const emit = defineEmits(['update:value'])
 // `$params.state`/`$data` surface AND `exposed` for the inject channel
 // (TabList/Tab read `$pcTabs.d_value` through the facade — the facade has
 // no state fallback, see UseBaseComponent.ts hostInstance get trap).
-const d_value = ref<any>(props.value)
+const d_value = ref<string | number | undefined>(props.value)
 
 const state = reactive({ d_value })
 
@@ -50,7 +50,7 @@ watch(() => props.value, (newValue) => {
   d_value.value = newValue
 })
 
-function updateValue(newValue: any) {
+function updateValue(newValue: string | number | undefined) {
   if (d_value.value !== newValue) {
     d_value.value = newValue
     emit('update:value', newValue)
@@ -60,7 +60,7 @@ function updateValue(newValue: any) {
 // Original quirk preserved: `orientation` is NOT a declared prop (carry-over
 // flag) → `this.orientation` was always undefined → isVertical() always false.
 function isVertical() {
-  return (props as any).orientation === 'vertical'
+  return (props as { orientation?: unknown }).orientation === 'vertical'
 }
 
 // TabsStyle is a pure class map (no instance reads), but the inject-channel
