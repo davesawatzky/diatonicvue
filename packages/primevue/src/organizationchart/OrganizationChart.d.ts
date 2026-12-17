@@ -53,7 +53,7 @@ export interface OrganizationChartNode {
   /**
    * Unique identifier of the node. (required)
    */
-  key: any
+  key: string
   /**
    * Type of the node to match a template.
    */

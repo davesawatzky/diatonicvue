@@ -207,7 +207,7 @@ export interface ToggleButtonSlots {
     /**
      * Current value
      */
-    value: any
+    value: boolean
     /**
      * Icon style class
      */
