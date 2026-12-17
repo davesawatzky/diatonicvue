@@ -392,6 +392,21 @@ structure proof in comment) · `expandPath(path: string[])`.
         the union-key indexed compound write (probe-verified); onFocus →
         FocusEvent + `event.target as Node` for isSameNode; the mousemove
         wrapper `(e: MouseEvent)` at the bind site; file fully any-free)
+  - [x] 1.6m steps model + item + keyboard-nav contracts (22 → 0 across 1
+        file) (2026-12-16; ratchet −22; model prop realigned to the public
+        contract — Steps.ts already declared `MenuItem[] | undefined | null`
+        (TabMenu:18 shape); d_activeStep widened to `number | undefined`
+        because the keydown path calls onItemClick without an index and the
+        `index !==` branch then assigns undefined (Tabs/Stepper family
+        pattern); seven item helpers → MenuItem (TabMenu:54/239/245
+        committed shapes); onItemClick → `MouseEvent | KeyboardEvent` union
+        (TabMenu:82) + `index?: number`; onItemKeydown → KeyboardEvent +
+        `event.target as HTMLElement` ×4 (TabMenu:110-128); find*Item →
+        `parentElement!` + `children[0] as HTMLElement` (TabMenu:177 form);
+        setFocusToMenuitem → HTMLElement params + numeric tabIndex swap
+        (TabMenu:216 NB — WebIDL long conversion); router-bind action
+        handlers `($event: MouseEvent)`/`($event: KeyboardEvent)`; file
+        fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -3828,3 +3843,58 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `579890694` `types(any-eradication): batch 1.6l — scroll panel
   event + listener + indexed-write contracts (12 tokens)` (+2 files,
   +28/−21).
+
+### Batch 1.6m — steps model + item + keyboard-nav contracts (22 tokens → 0)
+- Scope: 1 SFC (Steps), 22 `any` tokens (ratchet 2138 → **2116, −22**).
+  The file is now fully `any`-free. SFC-only batch — no public .ts change
+  (the d.ts source of truth is `steps/Steps.ts`, untouched; the generator
+  reads types modules, not SFCs) → generate:dts + apidoc parity skipped;
+  post-commit dts:drift still green. Contracts probe-verified with vue-tsc
+  before apply (throwaway SFC mirroring the new signatures + template;
+  scratch deleted) — 0 errors first run.
+- Evidence: TabMenu is the near-perfect committed template — identical
+  `model` prop shape (`Array as PropType<MenuItem[]>`, `default: null`,
+  TabMenu:18), identical `disabled`/`visible`/`label` bodies on MenuItem
+  (TabMenu:54/239/245 — Steps keeps its own `item.disabled` truthiness
+  body per component), identical keyboard-nav topology (`onItemClick(event:
+  MouseEvent | KeyboardEvent, item: MenuItem, index)` TabMenu:82;
+  `event.target as HTMLElement` ×4 TabMenu:110-128; `find*Item` with
+  `parentElement!` + `children[0] as HTMLElement` TabMenu:177/186;
+  `setFocusToMenuitem(target: HTMLElement, focusableItem: HTMLElement)`
+  TabMenu:216; router-bind action handlers TabMenu:277/278). The original
+  Options API Steps (git history `components/lib/steps/Steps.vue`) had a
+  different router-command onItemClick — the current file is the sole
+  source of truth; `dist/steps/Steps.vue` is the identical untyped port.
+- Runtime quirk preserved + documented: the keydown path calls
+  `onItemClick(event, item)` WITHOUT an index (L142), so with
+  `readonly=false` the `index !== d_activeStep.value` branch assigns
+  `undefined` to `d_activeStep` — the widened `ref<number | undefined>`
+  domain documents the real flow (the Tabs/Stepper `ref<... | undefined>`
+  scalar-state family pattern); no guard added. The `tabIndex = '-1'/'0'`
+  string assignments became numeric `-1`/`0` under the TabMenu:216 NB
+  (WebIDL long conversion — runtime-identical; this file's onMounted
+  already uses numeric 0).
+- Contracts: model prop `PropType<MenuItem[]>` (realigned to the public
+  `Steps.ts` `MenuItem[] | undefined | null` — the SFC was out of sync);
+  `import type { MenuItem } from 'primevue/menuitem'` (TabMenu:2 form,
+  ordered before the vue type import); disabled/isItemDisabled/visible/
+  label/getPTOptions/getMenuItemProps → `MenuItem`; onItemClick →
+  `(event: MouseEvent | KeyboardEvent, item: MenuItem, index?: number)`
+  (the union + optional index are the call-site set: template click,
+  keydown Enter/Space, router-bind action onClick); onItemKeydown →
+  `(event: KeyboardEvent, item: MenuItem)`; navigate* → `(target:
+  HTMLElement)` + `firstItem/lastItem as HTMLElement` at the setFocus call
+  sites (findFirst/LastItem keep inferred `Element | null`); find*Item →
+  `(item: HTMLElement): HTMLElement | null` with `parentElement!`;
+  setFocusToMenuitem → HTMLElement params + numeric tabIndex; the action
+  handlers `($event: MouseEvent)`/`($event: KeyboardEvent)`.
+- Keeps: none — all 22 converted.
+- Runtime behavior unchanged: type-only edits (+40/−33 across 2 files —
+  1 SFC + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2138 → **2116 (−22)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `19252175e` `types(any-eradication): batch 1.6m — steps model +
+  item + keyboard-nav contracts (22 tokens)` (+2 files, +40/−33).
