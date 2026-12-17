@@ -14,16 +14,16 @@ export * from '@primeuix/styled';
 export * from '../utils/Utils.ts';
 
 // UseConfirm
-export * from '../useconfirm/UseConfirm.js';
+export * from '../useconfirm/UseConfirm.ts';
 
 // UseDialog
-export * from '../usedialog/UseDialog.js';
+export * from '../usedialog/UseDialog.ts';
 
 // UseToast
-export * from '../usetoast/UseToast.js';
+export * from '../usetoast/UseToast.ts';
 
 // UseStyle
-export * from '../usestyle/UseStyle.js';
+export * from '../usestyle/UseStyle.ts';
 
 // Editor
 export * from '../editor/Editor.vue';
@@ -186,8 +186,8 @@ export * from '../config/Config.ts';
 export { default as Config } from '../config/Config.ts';
 
 // ConfirmationEventBus
-export * from '../confirmationeventbus/ConfirmationEventBus.js';
-export { default as ConfirmationEventBus } from '../confirmationeventbus/ConfirmationEventBus.js';
+export * from '../confirmationeventbus/ConfirmationEventBus.ts';
+export { default as ConfirmationEventBus } from '../confirmationeventbus/ConfirmationEventBus.ts';
 
 // ConfirmationService
 export * from '../confirmationservice/ConfirmationService.ts';
@@ -270,8 +270,8 @@ export * from '../dynamicdialog/style/DynamicDialogStyle.js';
 export { default as DynamicDialogStyle } from '../dynamicdialog/style/DynamicDialogStyle.js';
 
 // DynamicDialogEventBus
-export * from '../dynamicdialogeventbus/DynamicDialogEventBus.js';
-export { default as DynamicDialogEventBus } from '../dynamicdialogeventbus/DynamicDialogEventBus.js';
+export * from '../dynamicdialogeventbus/DynamicDialogEventBus.ts';
+export { default as DynamicDialogEventBus } from '../dynamicdialogeventbus/DynamicDialogEventBus.ts';
 
 // Fieldset
 export * from '../fieldset/Fieldset.vue';
@@ -466,8 +466,8 @@ export * from '../overlaybadge/style/OverlayBadgeStyle.js';
 export { default as OverlayBadgeStyle } from '../overlaybadge/style/OverlayBadgeStyle.js';
 
 // OverlayEventBus
-export * from '../overlayeventbus/OverlayEventBus.js';
-export { default as OverlayEventBus } from '../overlayeventbus/OverlayEventBus.js';
+export * from '../overlayeventbus/OverlayEventBus.ts';
+export { default as OverlayEventBus } from '../overlayeventbus/OverlayEventBus.ts';
 
 // Paginator
 export * from '../paginator/Paginator.vue';
@@ -744,8 +744,8 @@ export * from '../toast/style/ToastStyle.js';
 export { default as ToastStyle } from '../toast/style/ToastStyle.js';
 
 // ToastEventBus
-export * from '../toasteventbus/ToastEventBus.js';
-export { default as ToastEventBus } from '../toasteventbus/ToastEventBus.js';
+export * from '../toasteventbus/ToastEventBus.ts';
+export { default as ToastEventBus } from '../toasteventbus/ToastEventBus.ts';
 
 // ToastService
 export * from '../toastservice/ToastService.ts';

@@ -1,5 +1,5 @@
 {
-  "main": "./UseDialog.js",
-  "module": "./UseDialog.js",
+  "main": "./UseDialog.ts",
+  "module": "./UseDialog.ts",
   "types": "./UseDialog.d.ts"
 }

@@ -1,4 +1,5 @@
 {
-  "main": "./ToastEventBus.js",
-  "module": "./ToastEventBus.js"
+  "main": "./ToastEventBus.ts",
+  "module": "./ToastEventBus.ts",
+  "types": "./ToastEventBus.d.ts"
 }

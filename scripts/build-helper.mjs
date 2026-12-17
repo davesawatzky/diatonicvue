@@ -107,11 +107,14 @@ export async function renameDTSFile(dir, newName, resolver) {
 
 // js-to-ts parity: a `.ts` file counts as a runtime entry (prebuild scanner,
 // rollup addFile) iff it carries a value export — `export default …` (incl.
-// `export { default }` / `export { default as X }` re-exports) or a named
-// value export (`export function|const|let|var|class|enum`). Pure types
-// modules (menuitem, treenode — interfaces/types only) never match; ambient
-// `export declare …` and `export type { … }` are type-only and don't either.
-const TS_VALUE_EXPORT_RE = /\bexport default\b|\bexport\s*\{[^}]*\bdefault\b|\bexport\s+(?:function|const|let|var|class|enum)\b/
+// `export { default }` / `export { default as X }` re-exports), a named
+// value export (`export function|const|let|var|class|enum`), or an
+// `export *` / `export * as ns` re-export (a converted pure re-export
+// runtime such as usestyle/UseStyle.ts; `export type *` stays type-only —
+// the `type` keyword precedes the star). Pure types modules (menuitem,
+// treenode — interfaces/types only) never match; ambient `export declare …`
+// and `export type { … }` are type-only and don't either.
+const TS_VALUE_EXPORT_RE = /\bexport default\b|\bexport\s*\{[^}]*\bdefault\b|\bexport\s+(?:function|const|let|var|class|enum)\b|\bexport\s+\*/
 
 export function isTsRuntimeModule(file) {
   return TS_VALUE_EXPORT_RE.test(fs.readFileSync(file, 'utf8'))

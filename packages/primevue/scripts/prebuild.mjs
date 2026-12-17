@@ -39,16 +39,16 @@ export * from '@primeuix/styled';
 export * from '../utils/Utils.ts';
 
 // UseConfirm
-export * from '../useconfirm/UseConfirm.js';
+export * from '../useconfirm/UseConfirm.ts';
 
 // UseDialog
-export * from '../usedialog/UseDialog.js';
+export * from '../usedialog/UseDialog.ts';
 
 // UseToast
-export * from '../usetoast/UseToast.js';
+export * from '../usetoast/UseToast.ts';
 
 // UseStyle
-export * from '../usestyle/UseStyle.js';
+export * from '../usestyle/UseStyle.ts';
 
 // Editor
 export * from '../editor/Editor.vue';
