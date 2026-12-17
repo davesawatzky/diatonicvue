@@ -129,7 +129,7 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/core/utils',
-    replacement: path.resolve(__dirname, '../core/src/utils/Utils.js'),
+    replacement: path.resolve(__dirname, '../core/src/utils/Utils.ts'),
   },
   {
     find: '@primevue/core',

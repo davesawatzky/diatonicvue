@@ -35,7 +35,7 @@
     "./usebaseeditableholder": "./src/usebaseeditableholder/UseBaseEditableHolder.ts",
     "./usebaseinput": "./src/usebaseinput/UseBaseInput.ts",
     "./usestyle": "./src/usestyle/UseStyle.js",
-    "./utils": "./src/utils/Utils.js"
+    "./utils": "./src/utils/Utils.ts"
   },
   "main": "./src/index.js",
   "module": "./src/index.js",

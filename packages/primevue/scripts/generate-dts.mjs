@@ -86,7 +86,17 @@ const srcDir = path.join(pkgRoot, 'src')
  * to `index.d.ts`, so a second d.ts in the same folder would silently
  * overwrite the folder's public types (readdir order decides the survivor).
  */
-const INTERNAL_RUNTIME_HELPERS = new Set(['tree/TreeDragDropService'])
+const INTERNAL_RUNTIME_HELPERS = new Set([
+  'tree/TreeDragDropService',
+  // Core B: runtime constant modules converted to .ts; their published types
+  // live in api/Api.ts (export declare const ...), so these get no standalone
+  // declarations — a second d.ts in the api folder would lose the postbuild
+  // index.d.ts collapse to readdir order.
+  'api/FilterMatchMode',
+  'api/FilterOperator',
+  'api/PrimeIcons',
+  'api/ToastSeverity',
+])
 
 /**
  * Collects the pure-TS types modules by walking `src/` recursively: component
