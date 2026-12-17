@@ -1,4 +1,5 @@
 import type { UseBaseEditableHolderOptions, UseBaseEditableHolderReturn } from '@primevue/core/usebaseeditableholder'
+import type { Ref } from 'vue'
 import { useBaseEditableHolder } from '@primevue/core/usebaseeditableholder'
 import { computed, inject } from 'vue'
 
@@ -26,10 +27,10 @@ export interface UseBaseInputOptions extends UseBaseEditableHolderOptions {}
 
 export interface UseBaseInputReturn extends UseBaseEditableHolderReturn {
   // computeds
-  $variant: any
-  $fluid: any
+  $variant: Ref<string | undefined>
+  $fluid: Ref<boolean>
   /** @deprecated use $fluid instead */
-  hasFluid: any
+  hasFluid: Ref<boolean>
 }
 
 /**

@@ -25,25 +25,25 @@ export declare const FilterOperator: FilterOperatorOptions
 export declare namespace FilterService {
   function filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]
   interface filters {
-    startsWith(value: any, filter: string, filterLocale?: string): boolean
-    contains(value: any, filter: string, filterLocale?: string): boolean
-    notContains(value: any, filter: string, filterLocale?: string): boolean
-    endsWith(value: any, filter: string, filterLocale?: string): boolean
-    equals(value: any, filter: string, filterLocale?: string): boolean
-    notEquals(value: any, filter: string, filterLocale?: string): boolean
-    in(value: any, filter: string): boolean
-    between(value: any, filter: string): boolean
-    lt(value: any, filter: string): boolean
-    lte(value: any, filter: string): boolean
-    gt(value: any, filter: string): boolean
-    gte(value: any, filter: string): boolean
-    dateIs(value: any, filter: string): boolean
-    dateIsNot(value: any, filter: string): boolean
-    dateBefore(value: any, filter: string): boolean
-    dateAfter(value: any, filter: string): boolean
+    startsWith(value: unknown, filter: string, filterLocale?: string): boolean
+    contains(value: unknown, filter: string, filterLocale?: string): boolean
+    notContains(value: unknown, filter: string, filterLocale?: string): boolean
+    endsWith(value: unknown, filter: string, filterLocale?: string): boolean
+    equals(value: unknown, filter: string, filterLocale?: string): boolean
+    notEquals(value: unknown, filter: string, filterLocale?: string): boolean
+    in(value: unknown, filter: string): boolean
+    between(value: unknown, filter: string): boolean
+    lt(value: unknown, filter: string): boolean
+    lte(value: unknown, filter: string): boolean
+    gt(value: unknown, filter: string): boolean
+    gte(value: unknown, filter: string): boolean
+    dateIs(value: unknown, filter: string): boolean
+    dateIsNot(value: unknown, filter: string): boolean
+    dateBefore(value: unknown, filter: string): boolean
+    dateAfter(value: unknown, filter: string): boolean
   }
   const filters: {
-    [matchMode: string]: (value: any, filter: string, filterLocale?: string) => boolean
+    [matchMode: string]: (value: unknown, filter: string, filterLocale?: string) => boolean
   }
   function register(rule: string, fn: (...arg: any[]) => boolean): void
 }

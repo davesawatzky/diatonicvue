@@ -1,4 +1,5 @@
 import type { ComponentInternalInstance, Ref } from 'vue'
+import type { PrimeVueConfiguration } from '../config'
 import type { DesignToken } from '../index'
 import { Theme, ThemeService } from '@primeuix/styled'
 import { findSingle, isElement } from '@primeuix/utils/dom'
@@ -80,10 +81,10 @@ export interface UseBaseComponentReturn {
   isUnstyled: Ref<boolean | undefined>
   $id: Ref<any>
   $inProps: Ref<Record<string, any>>
-  $theme: Ref<any>
+  $theme: Ref<string | undefined>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
-  $primevueConfig: Ref<any>
+  $primevueConfig: Ref<PrimeVueConfiguration | undefined>
   $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>
@@ -205,7 +206,12 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   // --- mutable internals (plain closure state; not reactive in the original) ---
   const rootEl = shallowRef<Element | null | undefined>(undefined)
   let scopedStyleEl: any
-  let _themeScopedListener: any
+  // Listener handle for the scoped-theme reload; the dt watcher assigns it and
+  // the cleanups `off` it — possibly before assignment (immediate watcher).
+  // EventBusOptions.off rejects undefined in its signature, but the runtime
+  // tolerates it (splice(indexOf(x) >>> 0) on a miss is a no-op), so the off
+  // call sites assert; the assertion is compile-time only.
+  let _themeScopedListener: (() => void) | undefined
   // host facade — assigned below once every computed it exposes exists; all
   // reads happen lazily (computed callbacks / proxy getters), so the late
   // assignment is safe.
@@ -473,7 +479,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     const self = searchOut
       ? undefined
       : _getPTSelf(obj, _getPTClassValue, key, { ...params, global: global || {} })
-    const datasets: any = _getPTDatasets(key)
+    const datasets = _getPTDatasets(key)
 
     return mergeSections || (!mergeSections && self)
       ? (useMergeProps
@@ -610,7 +616,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   function _removeThemeListeners() {
     ThemeService.off('theme:change', _loadCoreStyles)
     ThemeService.off('theme:change', _load)
-    ThemeService.off('theme:change', _themeScopedListener)
+    ThemeService.off('theme:change', _themeScopedListener!)
   }
 
   function _loadStyles() {
@@ -633,7 +639,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   // NB: callback form — vue 3.5 typings only declare the (source, cb, options)
   // overloads; the options-object form does not type-check (runtime still
   // supports it, but setup() code should use the typed form anyway).
-  watch(isUnstyled, (newValue: any) => {
+  watch(isUnstyled, (newValue) => {
     ThemeService.off('theme:change', _loadCoreStyles)
 
     if (!newValue) {
@@ -643,7 +649,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   }, { immediate: true })
 
   watch(() => props.dt, (newValue: any) => {
-    ThemeService.off('theme:change', _themeScopedListener)
+    ThemeService.off('theme:change', _themeScopedListener!)
 
     if (newValue) {
       _loadScopedThemeStyles(newValue)

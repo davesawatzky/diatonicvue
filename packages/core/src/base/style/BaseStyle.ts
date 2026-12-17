@@ -5,6 +5,7 @@
  * @module basestyle
  *
  */
+import type { StyleType } from '@primeuix/styled'
 import type { Style, StyleOptions } from '@primevue/core/usestyle'
 
 export enum BaseClasses {}
@@ -15,7 +16,7 @@ export interface BaseStyle {
   classes?: object | undefined
   inlineStyles?: object | undefined
   load?: ((style: string | ((params?: any) => string | undefined), options?: StyleOptions) => Style | object | undefined) | undefined
-  getStyleSheet?: ((extendedCSS?: string, props?: any) => string | undefined) | undefined
+  getStyleSheet?: ((extendedCSS?: string, props?: Record<string, any>) => string | undefined) | undefined
 }
 
 /**
@@ -25,7 +26,7 @@ export interface BaseStyle {
  * style-loading pipeline dynamically.
  */
 export interface BaseStyleModule extends BaseStyle {
-  style?: any
+  style?: StyleType
   load: (style?: any, options?: any, transform?: (css: any) => any) => any
   loadCSS: (options?: any) => any
   loadStyle: (options?: any, style?: any) => any
@@ -33,7 +34,7 @@ export interface BaseStyleModule extends BaseStyle {
   getComponentTheme: (params?: any) => any
   getDirectiveTheme: (params?: any) => any
   getPresetTheme: (preset?: any, selector?: any, params?: any) => any
-  getLayerOrderThemeCSS: () => any
+  getLayerOrderThemeCSS: () => string
   getCommonThemeStyleSheet: (params?: any, props?: any) => any
   getThemeStyleSheet: (params?: any, props?: any) => any
   extend: (inStyle?: any) => any

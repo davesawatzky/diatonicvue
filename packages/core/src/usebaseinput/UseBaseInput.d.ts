@@ -1,4 +1,5 @@
 import type { UseBaseEditableHolderOptions, UseBaseEditableHolderReturn } from '@primevue/core/usebaseeditableholder'
+import type { Ref } from 'vue'
 
 /**
  * Base prop surface for components extending BaseInput.
@@ -20,10 +21,10 @@ export interface UseBaseInputOptions extends UseBaseEditableHolderOptions {}
 
 export interface UseBaseInputReturn extends UseBaseEditableHolderReturn {
   // computeds
-  $variant: any
-  $fluid: any
+  $variant: Ref<string | undefined>
+  $fluid: Ref<boolean>
   /** @deprecated use $fluid instead */
-  hasFluid: any
+  hasFluid: Ref<boolean>
 }
 
 /**

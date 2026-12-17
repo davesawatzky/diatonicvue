@@ -1,3 +1,5 @@
+import type { Ref } from 'vue'
+
 export interface StyleOptions {
   document?: HTMLElement
   immediate?: boolean
@@ -6,15 +8,15 @@ export interface StyleOptions {
   id?: string
   media?: string
   nonce?: string
-  props?: any
+  props?: Record<string, any>
 }
 
 export interface Style {
   id: string
   name: string
-  css: any
+  css: Ref<string>
   unload: () => void
-  load: (css?: string, props?: any) => void
+  load: (css?: string, props?: Record<string, any>) => void
   isLoaded: boolean
 }
 
