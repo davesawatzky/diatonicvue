@@ -23,10 +23,10 @@ from memory.
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) + per-component `attrs: Record<string, any>` variant ×17 (1.7k recount: Slider/TieredMenu/InputOtp/InputMask/Password/TreeSelect/DatePicker/Menu/Menubar/TreeTable/ColorPicker/Editor/PanelMenu/FileUpload/TabMenu/MegaMenu/ContextMenu) + `state`/`context` facade bags — CheckboxState/RadioButtonState/AccordionPanelContext/TabListContext/TabPanelsContext pure `[key: string]: any` (same PT method-options interface family; 1.7k) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
 | TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape; + Select.ts:42 `parent: T \| any` — the lone generic-form variant, 1.7i) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect (then Checkbox family — 1.7a normalized CheckboxGroup/RadioButtonGroup bare `any` to this Record shape; Checkbox/RadioButton/ToggleSwitch/Knob already carried it) | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
-| TreeSelect (then 238 sites repo-wide) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
+| TreeSelect (then 238 sites repo-wide; + forms Form.ts:201/FormField.ts:125 — 2.1) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
-| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class); Column adds (4 sites: Props.field L376 · Props.sortField L380 · Props.filterField L384 · body slot scope field L676 — resolveFieldData-style, same class; 1.7k) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class); Column adds (4 sites: Props.field L376 · Props.sortField L380 · Props.filterField L384 · body slot scope field L676 — resolveFieldData-style, same class; 1.7k); forms/types.ts:4 `PassThroughMergePropsType` `(...args: any)` (forms copy of the primevue passthrough/index.ts signature — 2.1) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) + prop variants (1.7k recount): Toast `styleClass` · Image `imageStyle`/`imageClass` · SpeedDial `maskStyle` · Column `footerStyle`/`footerClass`/`filterHeaderStyle`/`filterHeaderClass`/`filterMenuStyle`/`filterMenuClass` · SplitButton `style?: any \| undefined` (L162) — same style/class binding convention | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) — 1.7d: 20 components, 30 sites (not an `any` retention) | slot-scope `class` (itemicon/headericon/closeicon/filtericon/dropdownicon/…): `any` → `string` | mirrors `base.cx()` (string at runtime); prior "slot can't be tighter than its producer (`UseBaseComponent.ts:96` types cx `any`)" rationale voided — repo-wide slot dormancy (only Badge.vue uses defineSlots, BadgeSlots has no class field) + 8-file `class: string` precedent (Button/DataTable/Rating/Checkbox/Step/CascadeSelect/VirtualScroller/MegaMenu) | converted → `string` in 1.7d — see batch log |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) + 18 component-level `*PassThroughOptions<T = any>` defaults (Badge/TieredMenu/IconField/Row/Button/Select/ProgressBar/Paginator/Tree/ToggleButton/OverlayBadge/Listbox/Message/InputIcon/Chip/Dialog/InputText/InputNumber) + explicit `PassThrough<*PassThroughOptions<any>>` instantiations (Button.ts:199 · Row.ts:81 — 1.7i); 1.7k recount: 48 `T = any` sites across 18 files (per-component ×3 pattern: OptionType/TransitionType/Options aliases — the 18 listed above; DataTable's 14 data-generics are row 39, DynamicDialogCloseOptions row 48) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first; Select (1.2a) / Listbox (1.2c) keeps are per-component instances; Button.ts:199 / Row.ts:81 explicit `<any>`: dropping to rely on the `T = any` default is token-cosmetic (ratchet-gaming without a type win), kept here | phase 3 (core) |
@@ -51,6 +51,12 @@ from memory.
 | DataTable/TreeTable (1.7k) | ColumnSlots row slot scope: body/node/editor/loading scope `data: any` ×4 (Column.ts:664/704/764/899) + `node: any` ×2 (:668/:708) | consumer boundary: DataTable BodyCell binds `rowData`/`editingRowData` (runtime prop `PropType<unknown>` — BodyCell.vue:37/150); TreeTable BodyCell binds `:node` (domain tree node — treetable/BodyCell.vue:279); demos read domain fields off the slot props; ColumnSlots.node itself is never rendered (TreeTable renders `children.body`) — phantom declaration, removal blocked by the 0-lost-paths parity gate; same class as rows 36/40 (`unknown` breaks property reads — plan decision 2) | keep |
 | Dock/SpeedDial/Toast/VirtualScroller/MeterGroup (1.7k) | trailing `[key: string]: any` extension signature ×5: DockTooltipOptions (Dock.ts:159) · SpeedDialTooltipOptions (SpeedDial.ts:179) · ToastBreakpointsType (Toast.ts:164) · VirtualScrollerItemOptions (VirtualScroller.ts:126) · MeterItem (MeterGroup.ts:129) | intentional extension points on public options/model types — the Toast breakpoints JSDoc shows the consumer media-query map (`{'960px': { width: '75vw', ... }}`); tooltip options, item options, and MeterItem carry consumer-supplied extra fields; no in-repo evidence for a tighter shape; `unknown` value = consumer-breaking last resort (plan decision 2) | keep |
 | ConfirmDialog (1.7k) | container slot scope `message: any` (ConfirmDialog.ts:252) — binds the `confirmation` prop, typed `ConfirmationOptions \| null` (:148) at ConfirmDialog.vue:201 | ConfirmPopup sibling converted in 1.7k (non-null prop :130 → scope `message: ConfirmationOptions`); ConfirmDialog keeps: HeadlessDoc reads `message.header`/`message.message` — `ConfirmationOptions \| null` breaks those reads (TS18047 possibly-null) and non-null would be a type lie against the nullable prop | keep |
+| forms (useform/Form/FormField) (2.1) | domain values/errors/resolver cluster: `useFormFieldState.value/error/errors` + `FormFieldState` mirror + FormFieldSlots scope value/error/errors + `setFieldValue` value + `FormFieldResolverOptions.value` + `initialValue` ×2 + resolver signatures (option values + `Record<string, any>` returns across useform/Form/FormField) + `FormResolverOptions.values` + `FormSubmitEvent<T>` constraint/values/errors + `useFormOptions.initialValues`/`useFormResolverOptions.values`/`setValues` values + `FormInstance.validate` return values/errors | resolver-dependent domain boundary (zod issues / yup errors / custom strings); showcase reads `.message` off errors (BasicDoc `error?.message`, SubmitDoc `errors` v-for `error.message`) — `unknown` breaks property reads (plan decision 2); value-shape genericization is architectural. NOTE (discovery, not fixed): `FormSubmitEvent.errors: any[]` + `FormInstance.validate` errors — runtime produces a RECORD (`groupKeys` — index.js:37/250; SubmitDoc comment "An object that holds ... errors"); published array is a type lie; container-shape fix is a separate change class; no in-repo `e.errors` consumers | keep |
+| forms useform (2.1) | `onInput`/`onChange` `Event \| any` ×4 (index.ts:19/20/28/29) | runtime handles DOM Event OR a custom object with own `value` (`Object.hasOwn(event, 'value')` branch — index.js:134-145) — heterogeneous emitter boundary; `any` is load-bearing; `unknown` breaks handler bodies | keep |
+| forms Form/FormField (2.1) | PT method-options `instance`/`attrs`/`parent` ×6 (Form.ts:25/33/37 · FormField.ts:23/31/35) | same core host-facade Proxy class as rows 23/24 (primevue PT families) | phase 3 (core) — coordinate with rows 23/24 |
+| forms (2.1) | `[key: string]: any` ×5 — Form.ts:64 PT attrs · Form.ts:251 slot catch-all (JSDoc rationale: "field names are runtime strings") · FormField.ts:62 PT attrs · useform index.ts:22/31 options/props extension — + `props?: Record<string, any> \| ((state) => Record<string, any>)` ×2 (index.ts:14) | same class as rows 27/52 (attribute/extension bags; the slot catch-all is the dynamic field-name tree) | keep |
+| forms (2.1) | `handleSubmit`/`handleReset` `(event: any) => any` + `validate` `=> any` (useform index.ts:49/50/51) + Form.vue internal `(e: any)` ×2 (:87/:91) + FormField.vue `inject<any>('$pcForm')` (:55) | handleSubmit payload spreads the resolver result (`...results` — open record; index.js:182-188/250) — precise typing needs an open-record intersection (speculative); validate return same class; injected `$pcForm` is the core host facade Proxy (rows 23/24 class) | keep (payload/inject — phase 3 core coordination) |
+| icons UseBaseIcon (2.1) | `pti: () => Record<string, any>` (:29) + `useBaseIcon(props: Record<string, any>, ...)` (:46) + 3 mirror sites (UseBaseIcon.d.ts) | pti returns a PT-attrs bag (class/role/aria-label/aria-hidden — row 27 class); props bag feeds core `useBaseComponent` (host facade — phase 3); every icon spreads `baseIconProps` into defineProps — single-component narrowing inconsistent | keep (props bag — phase 3 coordination) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -833,7 +839,22 @@ structure proof in comment) · `expandPath(path: string[])`.
 
 ## Phase 2: forms + icons
 
-- [ ] 2.1 forms (142) + icons quick win (5)
+- [x] 2.1 forms (142) + icons quick win (5) — 2026-12-17: forms
+      142 → 131 (−11); icons stays 5 (flagged) — phase closed, every
+      remaining site flag-covered:
+  - [x] 2.1a forms register slot/scope typing + FormField slot props —
+        Form.ts FormSlots register options/return → `useFormFieldOptions`
+        / `useFormFieldProps \| Record<string, unknown>` (runtime: options
+        → defineField; return = defineField fieldProps or `{}` novalidate
+        branch), mirrored in the Form.vue defineSlots macro + impl;
+        Form.vue formRef → `HTMLFormElement \| null`; FormField.ts slot
+        scope props → `useFormFieldProps` (runtime binds field.props =
+        mergeProps result). Keeps: flag rows 54-59 (domain cluster incl.
+        the FormSubmitEvent errors array-vs-record type-lie discovery,
+        `Event \| any` ×4, PT ×6, bags ×7, callback wrappers + inject,
+        icons PT/props bags) + dt row and row 29 extensions. apidoc:
+        forms has NO apidoc surface (the entryPoint produces nothing —
+        pre-existing gap); parity IDENTICAL 0/0/0
 
 ## Phase 3: core (dedicated late phase)
 
@@ -5630,3 +5651,58 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `ea6b98089` `types(any-eradication): batch 1.7k — ConfirmPopup
   container slot message + 1.7 close-out coverage` (3 files, +3/−3 incl.
   ratchet baseline).
+
+### Batch 2.1 — forms + icons phase-2 opener: register slot/scope typing, FormField slot props (3 clusters, −11)
+
+- Scope: forms register slot/scope typing + FormField slot `props` +
+  Form.vue internals; icons flagged (PT/props bags — not convertible
+  without core coordination). Ratchet forms 142 → 131 (−11 = Form.ts/.d.ts
+  −2, Form.vue −5, FormField.ts/.d.ts −1); icons 5 unchanged. Phase 2
+  closed — every remaining forms/icons site flag-covered (rows 54-59 +
+  dt row + row 29 extension).
+- Evidence:
+  - Form.ts FormSlots register: runtime `register(field, options)` passes
+    options to `$form.defineField(field, options)` (defineField typed
+    `useFormFieldOptions`); returns the defineField fieldProps (second
+    tuple member — typed `useFormFieldProps`) or `{}` (novalidate
+    branch). No showcase `register` consumers (demos use FormField name
+    props); NonPrimeVueDoc `v-bind="$field.props"` unaffected.
+  - Form.vue formRef: template binds `<form ref="formRef">`; only usage
+    is `formRef.value?.requestSubmit()` — HTMLFormElement.
+  - FormField.ts slot scope props: runtime binds `:props="field.props"`
+    where `fields[name].props` is the mergeProps result (name + handlers
+    + user props — exactly the `useFormFieldProps` shape); non-optional
+    like the sibling scope members (pre-existing idealization).
+- Conversions: 3 clusters — register (Form.ts + Form.vue macro + impl,
+  incl. explicit return annotation so the `{}` branch is covered by
+  `Record<string, unknown>`), formRef, FormField slot props.
+- Keeps + flag rows: NEW rows 54-59 — 54 domain values/errors/resolver
+  cluster (showcase `.message` reads — `unknown` breaks; genericization
+  architectural) · 55 `Event | any` ×4 (`Object.hasOwn(event, 'value')`
+  custom-emitter branch — any load-bearing) · 56 PT instance/attrs/parent
+  ×6 (rows 23/24 class — phase 3) · 57 bags ×7 (rows 27/52 class, incl.
+  the slot catch-all with its JSDoc rationale) · 58 handleSubmit/
+  handleReset/validate callback wrappers (resolver-open `...results`
+  spread payload) + FormField `inject<any>` (core host facade) · 59 icons
+  UseBaseIcon pti/props bags (row 27 class + core useBaseComponent —
+  phase 3). Extensions: dt row (+forms Form.ts:201/FormField.ts:125) ·
+  row 29 (+forms/types.ts:4 PassThroughMergePropsType copy).
+- Discovery: (1) apidoc has NO forms surface — the `forms` entryPoint
+  (build-apidoc.mjs:816) produces nothing in index.json (no form/
+  formfield keys); pre-existing gap; parity vacuous (IDENTICAL 0/0/0).
+  (2) `FormSubmitEvent.errors: any[]` + `FormInstance.validate` errors —
+  runtime produces a RECORD (`groupKeys` — index.js:37/250; SubmitDoc
+  comment "An object that holds ... errors"); the published array is a
+  type lie — recorded in row 54, NOT fixed (container-shape change is a
+  separate class; no in-repo `e.errors` consumers). (3) Transient:
+  perfectionist import-sort error on the new Form.vue named imports
+  (1E/866W) — reordered pre-commit, lint held 0E/866W.
+- Gates: forms typecheck 0E · primevue typecheck 0E · showcase typecheck
+  0E · unit 439P/0F of 439 · lint 0E/866W held solo · generate:dts
+  (forms) 11 files, drift surface exactly the 5 forms files (useform
+  mirror regenerated identical) · apidoc parity IDENTICAL (0 differing) ·
+  dts:drift green post-commit · ratchet recounted 131, baseline lowered
+  in this commit.
+- Commit: `41eb8957e` `types(any-eradication): batch 2.1 — forms
+  register slot/scope typing + FormField slot props (phase 2 opener)`
+  (6 files, +13/−11 incl. ratchet baseline).
