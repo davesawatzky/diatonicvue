@@ -1,5 +1,6 @@
 import type { DynamicDialogInstance, DynamicDialogOptions } from 'primevue/dynamicdialogoptions'
+import type { Component } from 'vue'
 
 export declare function useDialog(): {
-  open: (content: any, options?: DynamicDialogOptions) => DynamicDialogInstance
+  open: (content: Component, options?: DynamicDialogOptions) => DynamicDialogInstance
 }

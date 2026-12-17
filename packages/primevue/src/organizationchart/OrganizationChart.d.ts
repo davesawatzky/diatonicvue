@@ -89,13 +89,13 @@ export interface OrganizationChartSelectionKeys {
   /**
    * Optional keys
    */
-  [key: string]: any
+  [key: string]: boolean
 }
 export interface OrganizationChartCollapsedKeys {
   /**
    * Optional keys
    */
-  [key: string]: any
+  [key: string]: boolean
 }
 /**
  * Custom passthrough(pt) options.
@@ -275,7 +275,7 @@ export interface OrganizationChartSlots {
     /**
      * Current node
      */
-    node: any
+    node: OrganizationChartNode
   }) => VNode[]
   /**
    * Dynamic content template.
@@ -312,7 +312,7 @@ export interface OrganizationChartEmitsOptions {
    * Emitted when the value changes.
    * @param {*} value - New value.
    */
-  'update:selectionKeys': (value: any) => void
+  'update:selectionKeys': (value: OrganizationChartSelectionKeys) => void
   /**
    * Emitted when the value changes.
    * @param {boolean} value - New value.

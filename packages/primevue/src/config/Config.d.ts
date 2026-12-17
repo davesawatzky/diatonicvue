@@ -133,9 +133,9 @@ export interface PrimeVueConfiguration {
   inputStyle?: 'filled' | 'outlined' | undefined
   inputVariant?: 'filled' | 'outlined' | undefined
   locale?: PrimeVueLocaleOptions
-  filterMatchModeOptions?: any
+  filterMatchModeOptions?: Record<string, string[]>
   zIndex?: PrimeVueZIndexOptions
-  theme?: any
+  theme?: string
   unstyled?: boolean
   pt?: PassThrough<PrimeVuePTOptions>
   ptOptions?: PassThroughOptions

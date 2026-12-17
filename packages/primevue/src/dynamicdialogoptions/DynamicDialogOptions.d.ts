@@ -6,6 +6,7 @@
  *
  */
 import type { DialogProps } from 'primevue/dialog'
+import type { Component } from 'vue'
 /**
  * Custom dialog templates.
  *
@@ -15,11 +16,11 @@ export interface DynamicDialogTemplates {
   /**
    * Custom header template.
    */
-  header?: any
+  header?: Component | Component[]
   /**
    * Custom footer template.
    */
-  footer?: any
+  footer?: Component | Component[]
 }
 /**
  * Dynamic Dialog close method options.
@@ -72,7 +73,7 @@ export interface DynamicDialogInstance {
   /**
    * Dynamic component for content template
    */
-  content: any
+  content: Component
   /**
    * Instance options
    */

@@ -5,7 +5,7 @@
  * @module dialogservice-usedialog
  */
 import type { DynamicDialogInstance, DynamicDialogOptions } from 'primevue/dynamicdialogoptions'
-import type { Plugin } from 'vue'
+import type { Component, Plugin } from 'vue'
 
 declare const plugin: Plugin
 export default plugin
@@ -23,7 +23,7 @@ export interface DialogServiceMethods {
    * @param {DynamicDialogOptions} options - DynamicDialog Object
    * @return {@link DynamicDialogInstance}
    */
-  open: (content: any, options?: DynamicDialogOptions) => DynamicDialogInstance
+  open: (content: Component, options?: DynamicDialogOptions) => DynamicDialogInstance
 }
 
 declare module 'vue' {
