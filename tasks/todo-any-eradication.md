@@ -874,12 +874,12 @@ structure proof in comment) · `expandPath(path: string[])`.
   - [x] 3.2a UseBaseComponent.ts — shape-true conversions + vestigial
         cast removals (2026-12-17; ratchet core 439 → 423, −16 = source
         −11 + hand-mirror −5; the mirror is hand-maintained — generate:dts
-        deliberately excludes core usebase*, surface parity manual,
+        deliberately excludes core `usebase*`, surface parity manual,
         forms-useform precedent): isUnstyled → `Ref<boolean | undefined>`
         · $name → `Ref<string>` · cx → `string | undefined` (impl
         assertion — getKeyValue conservatively typed unknown; `as Element`
-        :672 precedent) · _loadScopedThemeStyles preset → `DesignToken`
-        (type-only import '../index') · _getPTDatasets → `Record<string,
+        :672 precedent) · `_loadScopedThemeStyles` preset → `DesignToken`
+        (type-only import '../index') · `_getPTDatasets` → `Record<string,
         string> | false` · 5 vestigial cast removals (proxy?.$attrs ·
         proxy?.$el ×2 · globalProperties[key] · `key in proxy`);
         `(instance.type as any).name` REVERTED load-bearing (string |
@@ -888,7 +888,7 @@ structure proof in comment) · `expandPath(path: string[])`.
         3.3 coordination · PT plumbing rows 23/24 class · attribute
         bags/inject/escape-hatch casts rows 27/58 class) + deferred
         micro-sites (watcher annotations · datasets local ·
-        _themeScopedListener let) → 3.3 remainder sweep; apidoc parity
+        `_themeScopedListener` let) → 3.3 remainder sweep; apidoc parity
         IDENTICAL 0 differing (core is not an apidoc entryPoint — the
         2.1-class parity gap); gates green: core/primevue/forms/showcase
         typecheck 0E · unit 439P/0F · lint 0E/866W solo · dts:drift
