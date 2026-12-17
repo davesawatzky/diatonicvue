@@ -29,7 +29,7 @@ const slots = useSlots()
 // isNested computed (original quirk) and read by a NESTED Splitter through
 // the injected `$parentInstance` facade — exposed so the facade read
 // resolves in prod inline builds too (empty setupState).
-const nestedState = ref<any>(null)
+const nestedState = ref<boolean | null>(null)
 
 // Template ref for the original's `ref="container"` (never read by script —
 // kept for ref-surface parity).
@@ -37,7 +37,7 @@ const container = ref<HTMLElement | null>(null)
 
 const isNested = computed(() => {
   return slots.default!().some((child) => {
-    nestedState.value = (child.type as any).name === 'Splitter'
+    nestedState.value = (child.type as unknown as { name?: string }).name === 'Splitter'
       ? true
       : null
 

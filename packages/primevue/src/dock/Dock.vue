@@ -54,7 +54,7 @@ const props = defineProps({
 
 // Mirrors the original's `data() { query, queryMatches }`. Rides `state` for
 // the `$params.state`/`$data` surface.
-const query = ref<any>(null)
+const query = ref<MediaQueryList | null>(null)
 const queryMatches = ref(false)
 
 const state = reactive({ query, queryMatches })
@@ -71,7 +71,7 @@ const base = useBaseComponent(props, {
 
 // The original's root-level custom option `matchMediaListener: null` (a
 // non-reactive instance field) → closure let (ToastMessage precedent).
-let matchMediaListener: any = null
+let matchMediaListener: (() => void) | null = null
 
 const containerClass = computed(() => {
   return [
@@ -100,7 +100,7 @@ function bindMatchMediaListener() {
 
 function unbindMatchMediaListener() {
   if (matchMediaListener) {
-    query.value.removeEventListener('change', matchMediaListener)
+    query.value!.removeEventListener('change', matchMediaListener)
     matchMediaListener = null
   }
 }

@@ -6,6 +6,7 @@
  *
  */
 import type { HintedString } from '@primevue/core'
+import type { ButtonProps } from 'primevue/button'
 
 /**
  * Confirmation Service options.
@@ -101,10 +102,15 @@ export interface ConfirmationOptions {
    * Used to pass all properties of the ButtonProps to the reject button inside the component.
    * @type {ButtonProps}
    */
-  rejectProps?: object | undefined
+  rejectProps?: ButtonProps | undefined
   /**
    * Used to pass all properties of the ButtonProps to the accept button inside the component.
    * @type {ButtonProps}
    */
-  acceptProps?: object | undefined
+  acceptProps?: ButtonProps | undefined
+  /**
+   * Whether to close the confirmation when the escape key is pressed.
+   * @defaultValue true
+   */
+  closeOnEscape?: boolean | undefined
 }

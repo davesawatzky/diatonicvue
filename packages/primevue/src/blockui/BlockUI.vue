@@ -39,7 +39,7 @@ const isBlocked = ref(false)
 
 // Mirrors the original's custom `mask: null` component option: a per-instance
 // mutable slot (the setup scope runs per instance).
-let mask: any = null
+let mask: HTMLElement | null = null
 
 const base = useBaseComponent(props, {
   style: BlockUIStyle,
@@ -68,7 +68,7 @@ function block() {
       },
       'class': !base.isUnstyled.value && styleClass,
       'p-bind': base.ptm('mask'),
-    })
+    })!
 
     document.body.appendChild(mask)
     blockBodyScroll()
@@ -86,7 +86,7 @@ function block() {
       },
       'class': !base.isUnstyled.value && styleClass,
       'p-bind': base.ptm('mask'),
-    })
+    })!
     container.value?.appendChild(mask)
   }
 
@@ -130,14 +130,14 @@ function unblock() {
 }
 
 function removeMask() {
-  ZIndex.clear(mask)
+  ZIndex.clear(mask!)
 
   if (props.fullScreen) {
-    document.body.removeChild(mask)
+    document.body.removeChild(mask!)
     unblockBodyScroll()
   }
   else {
-    container.value?.removeChild(mask)
+    container.value?.removeChild(mask!)
   }
 
   isBlocked.value = false

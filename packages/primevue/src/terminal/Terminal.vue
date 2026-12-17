@@ -32,7 +32,7 @@ const rootEl = ref<HTMLElement | null>(null)
 
 // Mirrors the original's `data()` (commandText starts null).
 const commandText = ref<string | null>(null)
-const commands = ref<any[]>([])
+const commands = ref<{ text: string, response?: unknown }[]>([])
 
 function onClick() {
   input.value!.focus()
@@ -46,7 +46,7 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
-function responseListener(response: any) {
+function responseListener(response: unknown) {
   commands.value[commands.value.length - 1].response = response
 }
 

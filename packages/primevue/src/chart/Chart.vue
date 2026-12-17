@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChartTypeRegistry } from 'chart.js'
+import type { Chart, ChartTypeRegistry } from 'chart.js'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChartStyle from 'primevue/chart/style'
 import { onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
@@ -32,11 +32,11 @@ const props = defineProps({
 const emit = defineEmits(['select', 'loaded'])
 
 // Template ref for the original's `this.$refs.canvas`.
-const canvas = ref<any>(null)
+const canvas = ref<HTMLCanvasElement | null>(null)
 
 // The original's root-level custom option `chart: null` (a non-reactive
 // instance field) → closure let (Dock/ToastMessage precedent).
-let chart: any = null
+let chart: Chart | null = null
 
 // Use deep watch to enable triggering watch for changes within structure
 // otherwise the entire data object needs to be replaced to trigger watch
@@ -61,7 +61,7 @@ function initChart() {
 
     if (ChartModule && ChartModule.default) {
       // eslint-disable-next-line new-cap -- interop: chart.js ESM default export is lowercase 'default' by spec
-      chart = new ChartModule.default(canvas.value, {
+      chart = new ChartModule.default(canvas.value!, {
         type: props.type as keyof ChartTypeRegistry,
         data: props.data,
         options: props.options,
@@ -85,7 +85,7 @@ function getChart() {
 }
 
 function getBase64Image() {
-  return chart.toBase64Image()
+  return chart!.toBase64Image()
 }
 
 function refresh() {
@@ -113,7 +113,7 @@ function onCanvasClick(event: MouseEvent) {
 // live chart throws. Kept for API parity (TODO(phase-3)).
 function generateLegend() {
   if (chart) {
-    return chart.generateLegend()
+    return (chart as Chart & { generateLegend: () => unknown }).generateLegend()
   }
 }
 

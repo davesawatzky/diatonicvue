@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ConfirmationOptions } from 'primevue/confirmationoptions'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import Button from 'primevue/button'
 import ConfirmationEventBus from 'primevue/confirmationeventbus'
@@ -29,7 +30,7 @@ const props = defineProps({
 // { visible, confirmation }) — the same channel that exposes `state` to
 // user PT functions.
 const visible = ref(false)
-const confirmation = ref<any>(null)
+const confirmation = ref<ConfirmationOptions | null>(null)
 const state = reactive({ visible, confirmation })
 
 // ConfirmDialogStyle is a pure class map (no instance reads) — no styleExposed.
@@ -41,8 +42,8 @@ provide('$pcConfirmDialog', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
 // The original's `confirmListener`/`closeListener` instance fields → closure lets.
-let confirmListener: any = null
-let closeListener: any = null
+let confirmListener: ((options: unknown) => void) | null = null
+let closeListener: (() => void) | null = null
 
 const appendTo = computed(() => {
   return confirmation.value ? confirmation.value.appendTo : 'body'
@@ -97,25 +98,26 @@ const rejectLabel = computed(() => {
   return base.hostInstance.$primevue.config.locale.reject
 })
 
-// The dead false-branch ternary is preserved verbatim (byte-fidelity bar).
+// The dead false-branch ternary is preserved (byte-fidelity bar); `!`
+// assertions type the provably-null branch (the reads never execute).
 const acceptIcon = computed(() => {
   return confirmation.value
     ? confirmation.value.acceptIcon
-    : confirmation.value?.acceptProps ? confirmation.value.acceptProps.icon : null
+    : confirmation.value!.acceptProps ? confirmation.value!.acceptProps.icon : null
 })
 
 const rejectIcon = computed(() => {
   return confirmation.value
     ? confirmation.value.rejectIcon
-    : confirmation.value?.rejectProps ? confirmation.value.rejectProps.icon : null
+    : confirmation.value!.rejectProps ? confirmation.value!.rejectProps.icon : null
 })
 
 const autoFocusAccept = computed(() => {
-  return !!(confirmation.value.defaultFocus === undefined || confirmation.value.defaultFocus === 'accept')
+  return !!(confirmation.value!.defaultFocus === undefined || confirmation.value!.defaultFocus === 'accept')
 })
 
 const autoFocusReject = computed(() => {
-  return confirmation.value.defaultFocus === 'reject'
+  return confirmation.value!.defaultFocus === 'reject'
 })
 
 const closeOnEscape = computed(() => {
@@ -123,13 +125,13 @@ const closeOnEscape = computed(() => {
 })
 
 onMounted(() => {
-  confirmListener = (options: any) => {
+  confirmListener = (options: unknown) => {
     if (!options) {
       return
     }
 
-    if (options.group === props.group) {
-      confirmation.value = options
+    if ((options as ConfirmationOptions).group === props.group) {
+      confirmation.value = options as ConfirmationOptions
 
       if (confirmation.value.onShow) {
         confirmation.value.onShow()
@@ -149,29 +151,29 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  ConfirmationEventBus.off('confirm', confirmListener)
-  ConfirmationEventBus.off('close', closeListener)
+  ConfirmationEventBus.off('confirm', confirmListener!)
+  ConfirmationEventBus.off('close', closeListener!)
 })
 
 function accept() {
-  if (confirmation.value.accept) {
-    confirmation.value.accept()
+  if (confirmation.value!.accept) {
+    confirmation.value!.accept()
   }
 
   visible.value = false
 }
 
 function reject() {
-  if (confirmation.value.reject) {
-    confirmation.value.reject()
+  if (confirmation.value!.reject) {
+    confirmation.value!.reject()
   }
 
   visible.value = false
 }
 
 function onHide() {
-  if (confirmation.value.onHide) {
-    confirmation.value.onHide()
+  if (confirmation.value!.onHide) {
+    confirmation.value!.onHide()
   }
 
   visible.value = false
@@ -187,7 +189,7 @@ function onHide() {
     :header="header"
     :block-scroll="blockScroll"
     :append-to="appendTo"
-    :position="position"
+    :position="position as ConfirmationOptions['position']"
     :breakpoints="breakpoints"
     :close-on-escape="closeOnEscape"
     :draggable="draggable"
@@ -202,7 +204,7 @@ function onHide() {
       <template v-if="!$slots.message">
         <slot name="icon">
           <component :is="$slots.icon" v-if="$slots.icon" :class="base.cx('icon')" />
-          <span v-else-if="confirmation.icon" :class="[confirmation.icon, base.cx('icon')]" v-bind="base.ptm('icon')" />
+          <span v-else-if="(confirmation as ConfirmationOptions).icon" :class="[(confirmation as ConfirmationOptions).icon, base.cx('icon')]" v-bind="base.ptm('icon')" />
         </slot>
         <span :class="base.cx('message')" v-bind="base.ptm('message')">{{ message }}</span>
       </template>
@@ -210,11 +212,11 @@ function onHide() {
     </template>
     <template v-if="!$slots.container" #footer>
       <Button
-        :class="[base.cx('pcRejectButton'), confirmation.rejectClass]"
+        :class="[base.cx('pcRejectButton'), (confirmation as ConfirmationOptions).rejectClass]"
         :autofocus="autoFocusReject"
         :unstyled="unstyled"
-        :text="confirmation.rejectProps?.text || false"
-        v-bind="confirmation.rejectProps"
+        :text="(confirmation as ConfirmationOptions).rejectProps?.text || false"
+        v-bind="(confirmation as ConfirmationOptions).rejectProps"
         :label="rejectLabel"
         :pt="base.ptm('pcRejectButton')"
         @click="reject()"
@@ -225,7 +227,7 @@ function onHide() {
           </slot>
         </template>
       </Button>
-      <Button :label="acceptLabel" :class="[base.cx('pcAcceptButton'), confirmation.acceptClass]" :autofocus="autoFocusAccept" :unstyled="unstyled" v-bind="confirmation.acceptProps" :pt="base.ptm('pcAcceptButton')" @click="accept()">
+      <Button :label="acceptLabel" :class="[base.cx('pcAcceptButton'), (confirmation as ConfirmationOptions).acceptClass]" :autofocus="autoFocusAccept" :unstyled="unstyled" v-bind="(confirmation as ConfirmationOptions).acceptProps" :pt="base.ptm('pcAcceptButton')" @click="accept()">
         <template v-if="acceptIcon || $slots.accepticon" #icon="iconProps">
           <slot name="accepticon">
             <span :class="[acceptIcon, iconProps.class]" v-bind="base.ptm('pcAcceptButton').icon" data-pc-section="acceptbuttonicon" />

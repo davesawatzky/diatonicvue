@@ -49,7 +49,7 @@ const visible = ref(false)
 // lets mirror them (BlockUI `mask` precedent). `container` is set by the
 // `containerRef` function ref on the Button.
 let scrollListener: (() => void) | null = null
-let container: any = null
+let container: HTMLElement | null | undefined = null
 
 // The original's methods read `this.$el` (the component's root DOM — with
 // the <transition> root: the Button element when visible, a comment node
