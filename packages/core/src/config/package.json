@@ -1,5 +1,5 @@
 {
-  "main": "./PrimeVue.js",
-  "module": "./PrimeVue.js",
+  "main": "./PrimeVue.ts",
+  "module": "./PrimeVue.ts",
   "types": "./PrimeVue.d.ts"
 }

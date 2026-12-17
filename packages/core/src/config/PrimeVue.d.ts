@@ -1,4 +1,4 @@
-import type { Plugin } from 'vue'
+import type { App, Plugin } from 'vue'
 
 export interface PrimeVueConfiguration {
   ripple?: boolean
@@ -16,7 +16,6 @@ export interface PrimeVueConfiguration {
   ptOptions?: any
   csp?: PrimeVueCSPOptions
 }
-export declare const defaultOptions: PrimeVueConfiguration
 export interface PrimeVueZIndexOptions {
   modal?: number
   overlay?: number
@@ -148,11 +147,6 @@ export interface PrimeVueLocaleOptions {
   noFileChosenMessage?: string
   aria?: PrimeVueLocaleAriaOptions
 }
-export declare function usePrimeVue(): {
-  config: PrimeVueConfiguration
-}
-declare const plugin: Plugin
-export default plugin
 declare module 'vue' {
   interface ComponentCustomProperties {
     $primevue: {
@@ -160,3 +154,16 @@ declare module 'vue' {
     }
   }
 }
+export declare const defaultOptions: PrimeVueConfiguration
+export declare function usePrimeVue(): {
+  config: PrimeVueConfiguration
+}
+export declare function setup(app: App, options: PrimeVueConfiguration): {
+  config: PrimeVueConfiguration
+}
+export declare function clearConfig(): void
+export declare function setupConfig(app: App, PrimeVue: {
+  config: PrimeVueConfiguration
+}): void
+declare const plugin: Plugin
+export default plugin
