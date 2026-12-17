@@ -283,6 +283,13 @@ structure proof in comment) · `expandPath(path: string[])`.
         converted file already carries Record<string, unknown>; no member-
         read site depends on any — only CheckboxGroup/RadioButtonGroup
         write sites, unknown-compatible)
+  - [x] 1.6b inject contracts (17 → 0 across 13 files)
+        (2026-12-16; ratchet −17; SplitButton/TreeNode/TableHeader
+        precedents — HelperSet for $columns/$columnGroups/$rows, unknown
+        for $pcFluid/$pcStepList, local shape interfaces for member
+        reads; direct-read required injects keep their null/undefined
+        default + boundary `as`; union absorption zeroes Checkbox/
+        RadioButton ripple)
 
 ## Phase 2: forms + icons
 
@@ -3130,3 +3137,46 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `05c2a9662` `types(any-eradication): batch 1.6a — exposed/
   styleExposed Record bags → Record<string, unknown>` (+29 files,
   +29/−29).
+
+### Batch 1.6b — inject contracts (17 tokens → 0)
+- Scope: 13 long-tail SFCs, 17 `inject<any>` tokens (ratchet 2334 →
+  **2317, −17**; SFC-only batch — no public .ts change → generate:dts +
+  apidoc parity skipped).
+- Contracts: Button `$pcFluid` → `unknown` (SplitButton.vue:113 —
+  identical key/default/`!!`-read precedent); Column/ColumnGroup/Row →
+  `HelperSet | undefined` type-imported from '@primevue/core/utils' (the
+  concrete class the DataTable/TableHeader/TableFooter/TreeTable providers
+  hold; `.add`/`.delete` reads only); local shape interfaces (TableHeader
+  `ParentInstanceShape` / TreeNode `TreeHostFacade` precedent) for
+  StepperSeparator `.pt`, Step `$pcStepper` (+ `$pcStepItem` `.value`,
+  `$pcStepList` unknown — truthy-check only), StepItem `.d_value`,
+  Checkbox/RadioButton group bags, MeterGroupLabel `.labelOrientation` +
+  `.percentValue`, TabPanel `d_value`/`$id`/`tabindex`/`lazy`,
+  AccordionPanel `.isItemActive`, AccordionContent `$pcAccordion` +
+  `$pcAccordionPanel`.
+- Boundary `as` assertions (7 sites) only where the original's required
+  inject is read directly (StepperSeparator `.pt` no-`?.` quirk; Step
+  `active`/`isCompleted`; MeterGroupLabel ×2; AccordionPanel;
+  AccordionContent ×2) — the null/undefined default is unreachable in the
+  rendered tree; absent-ancestor use throws on the first member read
+  identically on both sides (runtime unchanged — assertions are
+  type-level only). Guarded reads (`?.`, ternary, `!$pcTabs` branch) need
+  none.
+- Union absorption (Checkbox/RadioButton): every `$pcX ? $pcX.member :
+  base.member` fallback is core `any` (UseBaseEditableHolderReturn
+  `d_value`/`$formName`) — `unknown | any` collapses to `any`, so the
+  downstream `contains`/`equals`/filter/spread sites stay exactly as
+  typed as today. Zero ripple.
+- Keeps: none — all 17 converted, no flag-row coverage needed.
+- Import order: `import type { HelperSet }` sits in the `type-import`
+  perfectionist group (first line) — antfu's sort-imports is error-level;
+  TieredMenu.vue precedent (type imports above all value imports).
+- Runtime behavior unchanged: type-only edits (+96/−18 across 13 SFCs +
+  ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2334 →
+  **2317 (−17)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `10aa1f2c9` `types(any-eradication): batch 1.6b — inject
+  contracts across 13 SFCs (17 tokens)` (+14 files, +96/−18).
