@@ -118,6 +118,7 @@ export default antfu(
       'no-throw-literal': 'warn',
       'no-use-before-define': 'warn',
       'ts/no-use-before-define': 'warn',
+      'ts/no-explicit-any': 'warn',
       // dead-code cleanup (conversion phases rewrite these files anyway)
       // options mirror antfu's defaults — severity-only downgrade, do not
       // reset them (a bare 'warn' re-enables the default args:'after-used'
