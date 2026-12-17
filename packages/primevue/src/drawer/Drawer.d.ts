@@ -215,7 +215,7 @@ export interface DrawerSlots {
     /**
      * Style class of the header title
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom close button template.
@@ -235,7 +235,7 @@ export interface DrawerSlots {
     /**
      * Style class of the close icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom container slot.

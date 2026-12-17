@@ -702,7 +702,7 @@ export interface SelectSlots {
     /**
      * Style class of the select icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom loading icon template.
@@ -712,7 +712,7 @@ export interface SelectSlots {
     /**
      * Style class of the loading icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom filter icon template.
@@ -722,7 +722,7 @@ export interface SelectSlots {
     /**
      * Style class of the filter icon
      */
-    class: any
+    class: string
   }) => VNode[]
 }
 /**

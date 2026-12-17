@@ -374,7 +374,7 @@ export interface MenubarSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
 }
 /**

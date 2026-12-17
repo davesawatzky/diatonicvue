@@ -285,7 +285,7 @@ export interface ImageSlots {
     /**
      * Style class of the image element.
      */
-    class: any
+    class: string
     /**
      * Style of the image element.
      */
@@ -304,7 +304,7 @@ export interface ImageSlots {
     /**
      * Style class of the preview image element.
      */
-    class: any
+    class: string
     /**
      * Style of the preview image element.
      */
@@ -322,7 +322,7 @@ export interface ImageSlots {
     /**
      * Style class of the original image element.
      */
-    class: any
+    class: string
     /**
      * Style of the original image element.
      */

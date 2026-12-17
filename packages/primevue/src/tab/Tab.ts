@@ -130,7 +130,7 @@ export interface TabSlots {
     /**
      * Style class of the root element.
      */
-    class: any
+    class: string
     /**
      * Whether the tab is active.
      */

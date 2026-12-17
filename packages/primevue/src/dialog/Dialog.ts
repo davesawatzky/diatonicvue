@@ -347,7 +347,7 @@ export interface DialogSlots {
     /**
      * Style class of the close icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom maximize button template.
@@ -376,7 +376,7 @@ export interface DialogSlots {
     /**
      * Style class of the maximize icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom container slot.

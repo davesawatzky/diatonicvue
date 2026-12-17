@@ -369,7 +369,7 @@ export interface SpeedDialSlots {
     /**
      * Style class of the icon template
      */
-    class: any
+    class: string
   }) => VNode[]
 }
 

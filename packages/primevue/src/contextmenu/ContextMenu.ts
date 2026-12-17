@@ -323,7 +323,7 @@ export interface ContextMenuSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom submenu icon template.

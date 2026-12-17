@@ -223,7 +223,7 @@ export interface ConfirmDialogSlots {
     /**
      * Style class of the icon template
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom icon template.

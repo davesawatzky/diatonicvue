@@ -291,7 +291,7 @@ export interface MenuSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * @deprecated since v4.0. Use submenulabel slot instead.

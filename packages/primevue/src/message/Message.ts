@@ -187,7 +187,7 @@ export interface MessageSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom close icon template.
@@ -197,7 +197,7 @@ export interface MessageSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom container slot.

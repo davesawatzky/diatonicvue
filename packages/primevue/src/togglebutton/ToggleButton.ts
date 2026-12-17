@@ -211,7 +211,7 @@ export interface ToggleButtonSlots {
     /**
      * Icon style class
      */
-    class: any
+    class: string
   }) => VNode[]
 }
 

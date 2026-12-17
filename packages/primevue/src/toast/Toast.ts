@@ -287,7 +287,7 @@ export interface ToastSlots {
     /**
      * Style class of the message icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom message icon template.
@@ -297,7 +297,7 @@ export interface ToastSlots {
     /**
      * Style class of the icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom close icon template.
@@ -307,7 +307,7 @@ export interface ToastSlots {
     /**
      * Style class of the close icon
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom container slot.

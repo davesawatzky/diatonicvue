@@ -322,7 +322,7 @@ export interface TieredMenuSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom start template.

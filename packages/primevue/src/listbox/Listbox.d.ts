@@ -561,7 +561,7 @@ export interface ListboxSlots {
     /**
      * Style class of the filter icon
      */
-    class: any
+    class: string
   }) => VNode[]
 }
 /**

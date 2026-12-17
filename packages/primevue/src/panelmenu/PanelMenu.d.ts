@@ -339,7 +339,7 @@ export interface PanelMenuSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
   /**
    * Custom item icon template.
@@ -353,7 +353,7 @@ export interface PanelMenuSlots {
     /**
      * Style class of the item icon element.
      */
-    class: any
+    class: string
   }) => VNode[]
 }
 /**
