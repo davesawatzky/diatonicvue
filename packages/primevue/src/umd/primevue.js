@@ -298,8 +298,8 @@ export * from '../fluid/style/FluidStyle.js';
 export { default as FluidStyle } from '../fluid/style/FluidStyle.js';
 
 // FocusTrap
-export * from '../focustrap/FocusTrap.js';
-export { default as FocusTrap } from '../focustrap/FocusTrap.js';
+export * from '../focustrap/FocusTrap.ts';
+export { default as FocusTrap } from '../focustrap/FocusTrap.ts';
 export * from '../focustrap/style/FocusTrapStyle.js';
 export { default as FocusTrapStyle } from '../focustrap/style/FocusTrapStyle.js';
 
@@ -656,8 +656,8 @@ export * from '../steps/style/StepsStyle.js';
 export { default as StepsStyle } from '../steps/style/StepsStyle.js';
 
 // StyleClass
-export * from '../styleclass/StyleClass.js';
-export { default as StyleClass } from '../styleclass/StyleClass.js';
+export * from '../styleclass/StyleClass.ts';
+export { default as StyleClass } from '../styleclass/StyleClass.ts';
 export * from '../styleclass/style/StyleClassStyle.js';
 export { default as StyleClassStyle } from '../styleclass/style/StyleClassStyle.js';
 

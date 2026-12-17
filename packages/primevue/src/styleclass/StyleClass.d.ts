@@ -100,7 +100,6 @@ export interface StyleClassDirectiveBinding extends Omit<DirectiveBinding, 'modi
    */
   value?: StyleClassOptions | undefined
 }
-
 /**
  * **PrimeVue - StyleClass**
  *
@@ -112,5 +111,4 @@ export interface StyleClassDirectiveBinding extends Omit<DirectiveBinding, 'modi
  *
  */
 declare const StyleClass: ObjectDirective
-
 export default StyleClass

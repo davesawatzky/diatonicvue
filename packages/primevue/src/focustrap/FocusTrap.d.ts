@@ -108,7 +108,6 @@ export interface FocusTrapDirectiveBinding extends Omit<DirectiveBinding, 'modif
    */
   value?: FocusTrapOptions | undefined
 }
-
 /**
  * **PrimeVue - FocusTrap**
  *
@@ -120,5 +119,4 @@ export interface FocusTrapDirectiveBinding extends Omit<DirectiveBinding, 'modif
  *
  */
 declare const FocusTrap: ObjectDirective
-
 export default FocusTrap

@@ -1,5 +1,5 @@
 {
-  "main": "./FocusTrap.js",
-  "module": "./FocusTrap.js",
+  "main": "./FocusTrap.ts",
+  "module": "./FocusTrap.ts",
   "types": "./FocusTrap.d.ts"
 }
