@@ -1,5 +1,5 @@
 {
-  "main": "./BaseDirective.js",
-  "module": "./BaseDirective.js",
+  "main": "./BaseDirective.ts",
+  "module": "./BaseDirective.ts",
   "types": "./BaseDirective.d.ts"
 }

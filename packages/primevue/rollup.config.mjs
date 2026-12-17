@@ -93,7 +93,7 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/core/basedirective',
-    replacement: path.resolve(__dirname, '../core/src/basedirective/BaseDirective.js'),
+    replacement: path.resolve(__dirname, '../core/src/basedirective/BaseDirective.ts'),
   },
   {
     find: '@primevue/core/config',

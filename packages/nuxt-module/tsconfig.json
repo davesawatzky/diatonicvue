@@ -8,6 +8,7 @@
       "@primevue/metadata/*": ["../../packages/metadata/src/*"],
       "@primevue/auto-import-resolver/*": ["../../packages/auto-import-resolver/src/*"]
     },
+    "allowJs": true,
     "strict": true,
     "skipLibCheck": true
   },

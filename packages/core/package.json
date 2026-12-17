@@ -25,7 +25,7 @@
     "./base": "./src/base/Base.js",
     "./basecomponent/style": "./src/basecomponent/style/BaseComponentStyle.js",
     "./basecomponent": "./src/basecomponent/BaseComponent.d.ts",
-    "./basedirective": "./src/basedirective/BaseDirective.js",
+    "./basedirective": "./src/basedirective/BaseDirective.ts",
     "./baseeditableholder": "./src/baseeditableholder/BaseEditableHolder.d.ts",
     "./baseinput": "./src/baseinput/BaseInput.d.ts",
     "./config": "./src/config/PrimeVue.js",
