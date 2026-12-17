@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HintedString } from '@primevue/core'
-import type { PropType } from 'vue'
+import type { ComponentPublicInstance, PropType } from 'vue'
 import { $dt } from '@primeuix/styled'
 import { absolutePosition, addClass, addStyle, focus as focusElement, getOffset, isClient, isTouchDevice, setAttribute } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -77,16 +77,16 @@ provide('$parentInstance', base.hostInstance)
 // lets. NB: `target` is renamed `targetEl` so `show(event, target)`'s parameter
 // does not shadow it (the original assigned `this.target`, a distinct channel).
 let selfClick = false
-let targetEl: any = null
-let eventTarget: any = null
-let outsideClickListener: any = null
-let scrollHandler: any = null
-let resizeListener: any = null
-let container: any = null
-let styleElement: any = null
-let overlayEventListener: any = null
-let documentKeydownListener: any = null
-let contentResizeObserver: any = null
+let targetEl: HTMLElement | null = null
+let eventTarget: HTMLElement | null = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let scrollHandler: ConnectedOverlayScrollHandler | null = null
+let resizeListener: (() => void) | null = null
+let container: HTMLElement | null = null
+let styleElement: HTMLStyleElement | null = null
+let overlayEventListener: ((e: unknown) => void) | null = null
+let documentKeydownListener: ((event: KeyboardEvent) => void) | null = null
+let contentResizeObserver: ResizeObserver | null = null
 
 watch(() => props.dismissable, (newValue) => {
   if (newValue) {
@@ -132,15 +132,17 @@ onBeforeUnmount(() => {
 
 // Public API (Popover.d.ts PopoverMethods) — called externally through the
 // ref channel above (spec: wrapper.vm.toggle), never internally.
-function toggle(event: any, target?: any) {
+function toggle(event: Event, target?: HTMLElement | null) {
   if (visible.value)
     hide()
   else show(event, target)
 }
-function show(event: any, target?: any) {
+function show(event: Event, target?: HTMLElement | null) {
   visible.value = true
-  eventTarget = event.currentTarget
-  targetEl = target || event.currentTarget
+  // currentTarget is the trigger element — the positioning anchor
+  // (TieredMenu:247 seam form).
+  eventTarget = event.currentTarget as HTMLElement | null
+  targetEl = target || (event.currentTarget as HTMLElement | null)
 }
 function hide() {
   visible.value = false
@@ -148,8 +150,8 @@ function hide() {
 function onContentClick() {
   selfClick = true
 }
-function onEnter(el: any) {
-  addStyle(el, { position: 'absolute', top: '0' })
+function onEnter(el: Element) {
+  addStyle(el as HTMLElement, { position: 'absolute', top: '0' })
   alignOverlay()
 
   if (props.dismissable) {
@@ -160,11 +162,11 @@ function onEnter(el: any) {
   bindResizeListener()
 
   if (props.autoZIndex) {
-    ZIndex.set('overlay', el, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
+    ZIndex.set('overlay', el as HTMLElement, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.overlay)
   }
 
-  overlayEventListener = (e: any) => {
-    if (container.contains(e.target)) {
+  overlayEventListener = (e: unknown) => {
+    if (container!.contains((e as { target?: Node | null }).target!)) {
       selfClick = true
     }
   }
@@ -184,17 +186,17 @@ function onLeave() {
   unbindResizeListener()
   unbindDocumentKeyDownListener()
   unbindContentResizeListener()
-  OverlayEventBus.off('overlay-click', overlayEventListener)
+  OverlayEventBus.off('overlay-click', overlayEventListener!)
   overlayEventListener = null
   emit('hide')
 }
-function onAfterLeave(el: any) {
+function onAfterLeave(el: Element) {
   if (props.autoZIndex) {
-    ZIndex.clear(el)
+    ZIndex.clear(el as HTMLElement)
   }
 }
 function alignOverlay() {
-  absolutePosition(container, targetEl, false)
+  absolutePosition(container!, targetEl!, false)
 
   const containerOffset = getOffset(container)
   const targetOffset = getOffset(targetEl)
@@ -204,20 +206,20 @@ function alignOverlay() {
     arrowLeft = (targetOffset.left as number) - (containerOffset.left as number)
   }
 
-  container.style.setProperty($dt('popover.arrow.left').name, `${arrowLeft}px`)
+  container!.style.setProperty($dt('popover.arrow.left').name, `${arrowLeft}px`)
 
   if (containerOffset.top < targetOffset.top) {
-    container.setAttribute('data-p-popover-flipped', 'true')
-    !base.isUnstyled.value && addClass(container, 'p-popover-flipped')
+    container!.setAttribute('data-p-popover-flipped', 'true')
+    !base.isUnstyled.value && addClass(container!, 'p-popover-flipped')
   }
 }
-function onContentKeydown(event: any) {
+function onContentKeydown(event: KeyboardEvent) {
   if (event.code === 'Escape' && props.closeOnEscape) {
     hide()
-    focusElement(targetEl)
+    focusElement(targetEl!)
   }
 }
-function onButtonKeydown(event: any) {
+function onButtonKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
     case 'ArrowUp':
@@ -230,13 +232,15 @@ function onButtonKeydown(event: any) {
   }
 }
 function focus() {
-  const focusTarget = container.querySelector('[autofocus]')
+  const focusTarget = container!.querySelector('[autofocus]')
 
   if (focusTarget) {
-    focusTarget.focus()
+    // querySelector yields Element — the autofocus target is an HTML
+    // element at runtime (Dialog:285/334 seam form).
+    ;(focusTarget as HTMLElement).focus()
   }
 }
-function onKeyDown(event: any) {
+function onKeyDown(event: KeyboardEvent) {
   if (event.code === 'Escape' && props.closeOnEscape) {
     visible.value = false
   }
@@ -255,7 +259,7 @@ function unbindDocumentKeyDownListener() {
 }
 function bindOutsideClickListener() {
   if (!outsideClickListener && isClient()) {
-    outsideClickListener = (event: any) => {
+    outsideClickListener = (event: Event) => {
       if (visible.value && !selfClick && !isTargetClicked(event)) {
         visible.value = false
       }
@@ -314,7 +318,7 @@ function bindContentResizeListener() {
       }
     })
 
-    contentResizeObserver.observe(container)
+    contentResizeObserver.observe(container!)
   }
 }
 function unbindContentResizeListener() {
@@ -323,11 +327,13 @@ function unbindContentResizeListener() {
     contentResizeObserver = null
   }
 }
-function isTargetClicked(event: any) {
-  return eventTarget && (eventTarget === event.target || eventTarget.contains(event.target))
+function isTargetClicked(event: Event) {
+  // click targets are always nodes at runtime (TieredMenu:618 form)
+  return eventTarget && (eventTarget === event.target || eventTarget.contains(event.target as Node | null))
 }
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
 function createStyle() {
   if (!styleElement && !base.isUnstyled.value) {
@@ -360,7 +366,7 @@ function destroyStyle() {
     styleElement = null
   }
 }
-function onOverlayClick(event: any) {
+function onOverlayClick(event: MouseEvent) {
   OverlayEventBus.emit('overlay-click', {
     originalEvent: event,
     target: targetEl,
@@ -372,7 +378,7 @@ function onOverlayClick(event: any) {
   <Portal :append-to="appendTo">
     <transition name="p-anchored-overlay" v-bind="base.ptm('transition')" @enter="onEnter" @leave="onLeave" @after-leave="onAfterLeave">
       <div v-if="visible" :ref="containerRef" v-focustrap role="dialog" :aria-modal="visible" :class="base.cx('root')" v-bind="base.ptmi('root')" @click="onOverlayClick">
-        <slot v-if="$slots.container" name="container" :closeCallback="hide" :keydownCallback="(event: any) => onButtonKeydown(event)" />
+        <slot v-if="$slots.container" name="container" :closeCallback="hide" :keydownCallback="(event: KeyboardEvent) => onButtonKeydown(event)" />
         <template v-else>
           <div :class="base.cx('content')" v-bind="base.ptm('content')" @click="onContentClick" @mousedown="onContentClick" @keydown="onContentKeydown">
             <slot />
