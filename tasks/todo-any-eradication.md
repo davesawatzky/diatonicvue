@@ -324,6 +324,14 @@ structure proof in comment) · `expandPath(path: string[])`.
         precedent) + EventBus contravariant listeners; ConfirmationOptions
         public widening — acceptProps/rejectProps → ButtonProps +
         closeOnEscape member)
+  - [x] 1.6g node-payload contracts (5 → 0 across 2 files)
+        (2026-12-16; ratchet −5; OrganizationChartNode relay handlers →
+        sibling .ts `OrganizationChartNode` type (Carousel/Badge
+        precedent; probe-verified against the array-syntax child emits);
+        OrganizationChart `d_collapsedKeys` → `OrganizationChartCollapsedKeys`
+        declared interface + node handlers → aliased `OrganizationChartNode as
+        OrganizationChartNodeType` (the component value import occupies the
+        name — TreeNode alias precedent); both files fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -3422,3 +3430,32 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   teardown.
 - Commit: `9d2af5264` `types(any-eradication): batch 1.6f — instance-field
   & event-bus contracts (14 tokens, 7 files)` (+10 files, +64/−50).
+
+### Batch 1.6g — node-payload contracts (5 tokens → 0)
+- Scope: 2 SFCs (OrganizationChartNode, OrganizationChart), 5 `any` tokens
+  (ratchet 2264 → **2259, −5**). Both files now fully `any`-free. SFC-only
+  batch — no public .ts change (the new imports are `import type`, the
+  handlers are SFC-internal) → generate:dts + apidoc parity skipped.
+- Contracts: Node relay handlers `onChildNodeClick`/`onChildNodeToggle` →
+  `node: OrganizationChartNode` (type-imported from the sibling .ts —
+  Carousel/Badge/DataTable/BodyRow precedent); the array-syntax child emits
+  type handlers bivariantly, so concrete params are accepted (probe-verified
+  with a throwaway SFC incl. the template binding + a re-emit shape —
+  0 errors; scratch deleted). OrganizationChart `d_collapsedKeys` →
+  `ref<OrganizationChartCollapsedKeys>` (the declared public interface —
+  `[key: string]: any` index map; all reads/writes/delete/spread + the
+  watch's `any` newValue are compatible) + `onNodeClick`/`onNodeToggle` →
+  aliased `OrganizationChartNode as OrganizationChartNodeType` (the
+  component VALUE import from './OrganizationChartNode.vue' occupies the
+  name — TreeNode-as-TreeNodeType alias precedent Tree/TreeNode.vue). The
+  `node.key` reads + re-emits compile against the concrete shape (probe 3).
+- Keeps: none — all 5 converted.
+- Runtime behavior unchanged: type-only edits (+8/−6 across 3 files —
+  2 SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2264 → **2259 (−5)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000
+  HTTP 200, clean `lsof -ti:3000` teardown.
+- Commit: `7f4712247` `types(any-eradication): batch 1.6g — node-payload
+  contracts (5 tokens, 2 files)` (+3 files, +8/−6).
