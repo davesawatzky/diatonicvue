@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { cn } from '@primeuix/utils'
 import { addClass, focus as focusElement } from '@primeuix/utils/dom'
 import { ZIndex } from '@primeuix/utils/zindex'
@@ -110,15 +111,15 @@ const slots = useSlots()
 // lets. NB: the `focus` util import is renamed `focusElement` so the public
 // `focus()` method does not shadow it (the original resolved the bare `focus`
 // call to the import, the method to `this`).
-let container: any = null
-let mask: any = null
+let container: HTMLElement | null = null
+let mask: HTMLElement | null = null
 // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars -- write-only in the original too (content stored via contentRef, never read); kept for structural parity
-let content: any = null
-let headerContainer: any = null
-let footerContainer: any = null
-let closeButton: any = null
-let outsideClickListener: any = null
-let documentKeydownListener: any = null
+let content: HTMLElement | null = null
+let headerContainer: HTMLElement | null = null
+let footerContainer: HTMLElement | null = null
+let closeButton: HTMLElement | null | undefined = null
+let outsideClickListener: ((event: Event) => void) | null = null
+let documentKeydownListener: ((event: KeyboardEvent) => void) | null = null
 
 // String `:is` names do not resolve script-setup bindings (resolveDynamicComponent
 // checks the `components` option / global registry only), so the close icon
@@ -172,7 +173,7 @@ function onEnter() {
   bindDocumentKeyDownListener()
 
   if (props.autoZIndex) {
-    ZIndex.set('modal', mask, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
+    ZIndex.set('modal', mask!, props.baseZIndex || base.hostInstance.$primevue.config.zIndex.modal)
   }
 }
 function onAfterEnter() {
@@ -181,7 +182,7 @@ function onAfterEnter() {
 }
 function onBeforeLeave() {
   if (props.modal) {
-    !base.isUnstyled.value && addClass(mask, 'p-overlay-mask-leave-active')
+    !base.isUnstyled.value && addClass(mask!, 'p-overlay-mask-leave-active')
   }
 
   emit('before-hide')
@@ -191,7 +192,7 @@ function onLeave() {
 }
 function onAfterLeave() {
   if (props.autoZIndex) {
-    ZIndex.clear(mask)
+    ZIndex.clear(mask!)
   }
 
   unbindDocumentKeyDownListener()
@@ -199,13 +200,13 @@ function onAfterLeave() {
   disableDocumentSettings()
   emit('after-hide')
 }
-function onMaskClick(event: any) {
+function onMaskClick(event: MouseEvent) {
   if (props.dismissable && props.modal && mask === event.target) {
     hide()
   }
 }
 function focus() {
-  const findFocusableElement = (el: any) => {
+  const findFocusableElement = (el: HTMLElement | null) => {
     return el && el.querySelector('[autofocus]')
   }
 
@@ -223,7 +224,9 @@ function focus() {
     }
   }
 
-  focusTarget && focusElement(focusTarget)
+  // querySelector yields Element — the autofocus targets are HTML
+  // elements at runtime (Dialog:285/334 seam form).
+  focusTarget && focusElement(focusTarget as HTMLElement)
 }
 function enableDocumentSettings() {
   if (props.dismissable && !props.modal) {
@@ -241,28 +244,35 @@ function disableDocumentSettings() {
     unblockBodyScroll()
   }
 }
-function onKeydown(event: any) {
+function onKeydown(event: KeyboardEvent) {
   if (event.code === 'Escape' && props.closeOnEscape) {
     hide()
   }
 }
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  container = el as HTMLElement | null
 }
-function maskRef(el: any) {
-  mask = el
+function maskRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  mask = el as HTMLElement | null
 }
-function contentRef(el: any) {
-  content = el
+function contentRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  content = el as HTMLElement | null
 }
-function headerContainerRef(el: any) {
-  headerContainer = el
+function headerContainerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  headerContainer = el as HTMLElement | null
 }
-function footerContainerRef(el: any) {
-  footerContainer = el
+function footerContainerRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on a <div> — an element at runtime, never a component instance
+  footerContainer = el as HTMLElement | null
 }
-function closeButtonRef(el: any) {
-  closeButton = el ? el.$el : undefined
+function closeButtonRef(el: Element | ComponentPublicInstance | null) {
+  // :ref on <Button> — a component instance at runtime; $el is its root
+  // element (the TieredMenu:856-860 menubarRef form).
+  closeButton = el ? (el as ComponentPublicInstance).$el : undefined
 }
 function bindDocumentKeyDownListener() {
   if (!documentKeydownListener) {
@@ -278,7 +288,7 @@ function unbindDocumentKeyDownListener() {
 }
 function bindOutsideClickListener() {
   if (!outsideClickListener) {
-    outsideClickListener = (event: any) => {
+    outsideClickListener = (event: Event) => {
       if (isOutsideClicked(event)) {
         hide()
       }
@@ -293,8 +303,9 @@ function unbindOutsideClickListener() {
     outsideClickListener = null
   }
 }
-function isOutsideClicked(event: any) {
-  return container && !container.contains(event.target)
+function isOutsideClicked(event: Event) {
+  // click targets are always nodes at runtime (TieredMenu:618 form)
+  return container && !container.contains(event.target as Node | null)
 }
 </script>
 
