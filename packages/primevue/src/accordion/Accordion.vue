@@ -59,7 +59,11 @@ const emit = defineEmits([
 ])
 
 // Mirrors the original's `data()` state — the local copy of the `value` prop.
-const d_value = ref<any>(props.value)
+// Runtime domain: scalar (single mode), array (multiple mode), null (active
+// item deactivated), string[] (the deprecated activeIndex watch's
+// map(String)). The `unknown[]` members are the OrderList:132 pattern for a
+// domain not statically pinned; the array-method sites cast through unknown[].
+const d_value = ref<string | number | unknown[] | null | undefined>(props.value)
 // The original's $params.state / facade $data surface was the reactive data()
 // object { d_value }; `state:` reproduces it for PT callbacks.
 const state = reactive({ d_value })
@@ -81,13 +85,24 @@ provide('$parentInstance', base.hostInstance)
 
 const slots = useSlots()
 
+// Structural read surface of the deprecated <AccordionTab> slot children:
+// the vnodes (VNode[] from slots.default!) are read by `type.name`,
+// `children` (named slots or nested arrays) and `props`; the boundary cast
+// at the slots read pins that surface (VNode's own type/children unions are
+// far wider than the reads).
+interface AccordionTabNode {
+  type: { name?: string }
+  children?: Record<string, unknown>
+  props?: Record<string, unknown>
+}
+
 const tabs = computed(() => {
-  return slots.default!().reduce((tabs: any[], child: any) => {
+  return (slots.default!() as AccordionTabNode[]).reduce((tabs: AccordionTabNode[], child) => {
     if (isAccordionTab(child)) {
       tabs.push(child)
     }
     else if (child.children && child.children instanceof Array) {
-      child.children.forEach((nestedChild: any) => {
+      child.children.forEach((nestedChild) => {
         if (isAccordionTab(nestedChild)) {
           tabs.push(nestedChild)
         }
@@ -117,26 +132,26 @@ Object.assign(styleExposed, {
 })
 
 // @deprecated since v4. Use new structure instead.
-function isAccordionTab(child: any) {
+function isAccordionTab(child: AccordionTabNode) {
   return child.type.name === 'AccordionTab'
 }
 
-function isItemActive(value: any) {
+function isItemActive(value: unknown) {
   return props.multiple
-    ? d_value.value?.includes(value)
+    ? (d_value.value as unknown[])?.includes(value)
     : d_value.value === value
 }
 
-function updateValue(newValue: any) {
+function updateValue(newValue: string | number | undefined) {
   const active = isItemActive(newValue)
 
   if (props.multiple) {
     if (active) {
-      d_value.value = d_value.value.filter((v: any) => v !== newValue)
+      d_value.value = (d_value.value as unknown[]).filter((v: unknown) => v !== newValue)
     }
     else {
       if (d_value.value)
-        d_value.value.push(newValue)
+        (d_value.value as unknown[]).push(newValue)
       else d_value.value = [newValue]
     }
   }
@@ -148,7 +163,7 @@ function updateValue(newValue: any) {
 
   // @deprecated since v4.
   emit('update:activeIndex', props.multiple
-    ? d_value.value?.map(Number)
+    ? (d_value.value as unknown[])?.map(Number)
     : Number(d_value.value))
   emit(active ? 'tab-close' : 'tab-open', {
     originalEvent: undefined,
@@ -156,32 +171,32 @@ function updateValue(newValue: any) {
   })
 }
 
-function getTabProp(tab: any, name: string) {
+function getTabProp(tab: AccordionTabNode, name: string) {
   return tab.props ? tab.props[name] : undefined
 }
 
-function getKey(tab: any, index: number) {
-  return getTabProp(tab, 'header') || index
+function getKey(tab: AccordionTabNode, index: number) {
+  return getTabProp(tab, 'header') as string || index
 }
 
-function getHeaderPT(tab: any, index: number) {
+function getHeaderPT(tab: AccordionTabNode, index: number) {
   return {
     root: mergeProps({
-      onClick: (event: any) => onTabClick(event, index),
-    }, getTabProp(tab, 'headerProps'), getTabPT(tab, 'header', index)),
-    toggleicon: mergeProps(getTabProp(tab, 'headeractionprops'), getTabPT(tab, 'headeraction', index)),
+      onClick: (event: MouseEvent) => onTabClick(event, index),
+    }, getTabProp(tab, 'headerProps') as Record<string, unknown>, getTabPT(tab, 'header', index)),
+    toggleicon: mergeProps(getTabProp(tab, 'headeractionprops') as Record<string, unknown>, getTabPT(tab, 'headeraction', index)),
   }
 }
 
-function getContentPT(tab: any, index: number) {
+function getContentPT(tab: AccordionTabNode, index: number) {
   return {
-    root: mergeProps(getTabProp(tab, 'contentProps'), getTabPT(tab, 'toggleablecontent', index)),
+    root: mergeProps(getTabProp(tab, 'contentProps') as Record<string, unknown>, getTabPT(tab, 'toggleablecontent', index)),
     transition: getTabPT(tab, 'transition', index),
     content: getTabPT(tab, 'content', index),
   }
 }
 
-function getTabPT(tab: any, key: string, index: number) {
+function getTabPT(tab: AccordionTabNode, key: string, index: number) {
   const count = tabs.value.length
   const tabMetaData = {
     props: tab.props || {},
@@ -199,10 +214,10 @@ function getTabPT(tab: any, key: string, index: number) {
     },
   }
 
-  return mergeProps(base.ptm(`accordiontab.${key}`, tabMetaData), base.ptmo(getTabProp(tab, 'pt'), key, tabMetaData))
+  return mergeProps(base.ptm(`accordiontab.${key}`, tabMetaData), base.ptmo(getTabProp(tab, 'pt') as Record<string, unknown>, key, tabMetaData))
 }
 
-function onTabClick(event: any, index: number) {
+function onTabClick(event: MouseEvent, index: number) {
   emit('tab-click', { originalEvent: event, index })
 }
 </script>
@@ -210,8 +225,8 @@ function onTabClick(event: any, index: number) {
 <template>
   <div :class="base.cx('root')" v-bind="base.ptmi('root')">
     <template v-if="hasAccordionTab">
-      <AccordionPanel v-for="(tab, i) of tabs" :key="getKey(tab, i)" :value="`${i}`" :pt="{ root: getTabPT(tab, 'root', i) }" :disabled="getTabProp(tab, 'disabled')">
-        <AccordionHeader :class="getTabProp(tab, 'headerClass')" :pt="getHeaderPT(tab, i)">
+      <AccordionPanel v-for="(tab, i) of tabs" :key="getKey(tab, i)" :value="`${i}`" :pt="{ root: getTabPT(tab, 'root', i) }" :disabled="getTabProp(tab, 'disabled') as boolean">
+        <AccordionHeader :class="getTabProp(tab, 'headerClass') as string" :pt="getHeaderPT(tab, i)">
           <component :is="tab.children.headericon" v-if="tab.children && tab.children.headericon" :isTabActive="isItemActive(`${i}`)" :active="isItemActive(`${i}`)" :index="i" />
           <span v-if="tab.props && tab.props.header" v-bind="getTabPT(tab, 'headertitle', i)">{{ tab.props.header }}</span>
           <template #toggleicon="slotProps">

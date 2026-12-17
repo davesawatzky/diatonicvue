@@ -33,8 +33,30 @@ provide('$pcAccordionHeader', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
 // No inject defaults — mirrors the Options API `inject: ['$pcAccordion', '$pcAccordionPanel']`
-const $pcAccordion = inject<any>('$pcAccordion')
-const $pcAccordionPanel = inject<any>('$pcAccordionPanel')
+// boundary casts per the required-direct-read house pattern (AccordionPanel:53).
+// PcAccordionShape reads: $el/$id/$slots ride the Accordion facade;
+// tabindex/selectOnFocus/collapseIcon/expandIcon are its props; updateValue
+// is its exposed member. PcAccordionPanelShape mirrors the AccordionContent
+// 1.6b shape plus the header-only `disabled` read.
+interface PcAccordionShape {
+  $el: Element
+  $id?: string | number
+  $slots: Record<string, unknown>
+  tabindex?: number
+  selectOnFocus?: boolean
+  collapseIcon?: string
+  expandIcon?: string
+  updateValue: (value: string | number | undefined) => void
+}
+
+interface PcAccordionPanelShape {
+  value?: string | number
+  disabled?: boolean
+  active: boolean | undefined
+}
+
+const $pcAccordion = inject<PcAccordionShape | undefined>('$pcAccordion') as PcAccordionShape
+const $pcAccordionPanel = inject<PcAccordionPanelShape | undefined>('$pcAccordionPanel') as PcAccordionPanelShape
 
 // Dependency-first order (computeds may not reference later computeds)
 const id = computed(() => `${$pcAccordion.$id}_accordionheader_${$pcAccordionPanel.value}`)
@@ -79,7 +101,7 @@ function onClick() {
   !$pcAccordion.selectOnFocus && changeActiveValue()
 }
 
-function onKeydown(event: any) {
+function onKeydown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown':
       onArrowDownKey(event)
@@ -108,8 +130,8 @@ function onKeydown(event: any) {
   }
 }
 
-function onArrowDownKey(event: any) {
-  const nextPanel = findNextPanel(findPanel(event.currentTarget))
+function onArrowDownKey(event: KeyboardEvent) {
+  const nextPanel = findNextPanel(findPanel(event.currentTarget as Element))
 
   nextPanel
     ? changeFocusedPanel(event, nextPanel)
@@ -117,8 +139,8 @@ function onArrowDownKey(event: any) {
   event.preventDefault()
 }
 
-function onArrowUpKey(event: any) {
-  const prevPanel = findPrevPanel(findPanel(event.currentTarget))
+function onArrowUpKey(event: KeyboardEvent) {
+  const prevPanel = findPrevPanel(findPanel(event.currentTarget as Element))
 
   prevPanel
     ? changeFocusedPanel(event, prevPanel)
@@ -126,35 +148,35 @@ function onArrowUpKey(event: any) {
   event.preventDefault()
 }
 
-function onHomeKey(event: any) {
+function onHomeKey(event: KeyboardEvent) {
   const firstPanel = findFirstPanel()
 
   changeFocusedPanel(event, firstPanel)
   event.preventDefault()
 }
 
-function onEndKey(event: any) {
+function onEndKey(event: KeyboardEvent) {
   const lastPanel = findLastPanel()
 
   changeFocusedPanel(event, lastPanel)
   event.preventDefault()
 }
 
-function onEnterKey(event: any) {
+function onEnterKey(event: KeyboardEvent) {
   changeActiveValue()
   event.preventDefault()
 }
 
-function findPanel(headerElement: any) {
+function findPanel(headerElement: Element | null) {
   return headerElement?.closest('[data-pc-name="accordionpanel"]')
 }
 
-function findHeader(panelElement: any) {
-  return findSingle(panelElement, '[data-pc-name="accordionheader"]')
+function findHeader(panelElement: Element | null) {
+  return findSingle(panelElement!, '[data-pc-name="accordionheader"]')
 }
 
-function findNextPanel(panelElement: any, selfCheck = false): any {
-  const element = selfCheck ? panelElement : panelElement.nextElementSibling
+function findNextPanel(panelElement: Element | null | undefined, selfCheck = false): Element | null {
+  const element = selfCheck ? panelElement : panelElement!.nextElementSibling
 
   return element
     ? (getAttribute(element, 'data-p-disabled')
@@ -163,8 +185,8 @@ function findNextPanel(panelElement: any, selfCheck = false): any {
     : null
 }
 
-function findPrevPanel(panelElement: any, selfCheck = false): any {
-  const element = selfCheck ? panelElement : panelElement.previousElementSibling
+function findPrevPanel(panelElement: Element | null | undefined, selfCheck = false): Element | null {
+  const element = selfCheck ? panelElement : panelElement!.previousElementSibling
 
   return element
     ? (getAttribute(element, 'data-p-disabled')
@@ -185,7 +207,7 @@ function changeActiveValue() {
   $pcAccordion.updateValue($pcAccordionPanel.value)
 }
 
-function changeFocusedPanel(event: any, element: any) {
+function changeFocusedPanel(event: KeyboardEvent, element: Element | null) {
   focus(findHeader(element) as HTMLElement)
 }
 </script>
