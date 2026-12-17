@@ -61,8 +61,9 @@ retired, user decision; see the Core C batch log).
       default export; additive flag row) + cast-retirement decision point
       (resolved: retired — 7 bridges → direct default import,
       `3ba72c9e1`; see the batch log).
-- [ ] Core D — config/PrimeVue (357) + usestyle/UseStyle (113); addCore
-      hardcoded paths follow.
+- [x] Core D — config/PrimeVue (357) + usestyle/UseStyle (113); addCore
+      hardcoded paths follow; d.ts additive flag row + the consumed-declare
+      AD-1 exception (see the batch log).
 - [ ] Core E — base/Base (new .ts, no d.ts) + BaseStyle +
       BaseComponentStyle (mechanical style pattern). index.js barrel:
       leave (AD-6 logic), revisit at close-out.
@@ -86,6 +87,7 @@ retired, user decision; see the Core C batch log).
 | `primevue/passthrough` | `usePassThrough` d.ts: `pt1: object, pt2: object` → `pt1?: object, pt2?: object`; third param `options?` → `ptOptions?`; JSDoc added | batch-5 `git diff src/passthrough/index.d.ts` — one hunk, the batch's only non-whitespace declaration diff | **Verbatim wins:** `= {}` defaults kept in the runtime body (dropping them is an observable runtime change; the emitted optionality mirrors them), `ptOptions` identifier kept (the AD-7 normalized check strips param types but preserves identifiers). TS calls are positional — the rename breaks nothing. Zero `usePassThrough` callers in src. |
 | `@primevue/core/service` | d.ts gains `declare const PrimeVueServiceInstance: EventBusOptions` + `export default PrimeVueServiceInstance` (the interface stays verbatim) | core A `git diff src/service/PrimeVueService.d.ts` — +2 lines, additive-only | Merge artifact: the runtime's default export must be declared; the ambient stub never declared it. Additive — existing named-type consumers unaffected (`export *` doesn't carry defaults); the default-import consumers are untyped `.js`. Const named `…Instance`, not `PrimeVueService`: ts/no-redeclare rejects the interface+const same-name pair (probe-verified). |
 | `@primevue/core/basedirective` | d.ts gains `declare const BaseDirective: BaseDirectiveApi` + `export default BaseDirective` + the 9 non-exported local interfaces/types they reference (7 interfaces + 2 type aliases); the types block stays verbatim; the only non-additive line is the widened vue import (`ObjectDirective` added) | core C `712e2726d` — BaseDirective.d.ts diff: +119/-1, additive-only | Merge artifact: the runtime's default export must be declared — the old types module had NO default export, which is exactly why the AD-5 bridges existed. Additive — `export *` consumers unaffected; the 7 primevue bridge consumers move to the direct default import in the retirement follow-up (`3ba72c9e1`). |
+| `@primevue/core/config` | d.ts gains `setup` / `clearConfig` / `setupConfig` declarations (the 3 runtime functions the old types module never stubbed) + the widened vue import (`App` added); the stubbed `defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically (reordered to the runtime export order); `UseStyle.d.ts` zero-diff | core D `a36b58434` — PrimeVue.d.ts diff: +14/−7, additive-only (the −7 are reorder moves that reappear as adds); apidoc semantic diff = 3 ADDED paths under `primevue/src/config/Config.functions`, zero REMOVED | d.ts gap corrected: `setup`/`clearConfig`/`setupConfig` were always `export function` in the old PrimeVue.js (L247/263/270) but the old types module never stubbed them, so the generated d.ts never declared them — `@primevue/core/config` consumers had no types for the 3 functions. The merge pulls the runtime into the types module, closing the gap. Additive — no declaration removed, no signature change; hiding them from the d.ts would require not exporting them in the `.ts` (an AD-7 runtime violation). |
 
 ## Batch logs
 
@@ -976,3 +978,106 @@ Findings:
 
 Commits: `712e2726d` (merge, 7 files, +604/-348) + `3ba72c9e1`
 (bridge retirement, 7 files, +7/-201) + ledger backfill (this file).
+
+### Core D — config/PrimeVue + usestyle/UseStyle (implemented, gates green, post-commit drift clean)
+
+Fourth core batch: the 357-line `PrimeVue.js` runtime merges into the
+existing `PrimeVue.ts` types module, and the 113-line `UseStyle.js` runtime
+merges into the existing `UseStyle.ts` types module (AD-1). This is the
+batch that flips both `@primevue/core/config` and `@primevue/core/usestyle`
+entry points to their typed modules — the core exports map, both folder
+package.json main/module, the core rollup addCore input, and the primevue
+rollup aliases — deleting both runtime `.js` files.
+
+Batch-specific decisions:
+
+- Consumed declares (AD-1's recorded exception): the old types modules were
+  not interfaces-only — they carried `declare` stubs for the runtime's own
+  exports (`PrimeVue.ts`: `export declare const defaultOptions`,
+  `export declare function usePrimeVue`, `declare const plugin`;
+  `UseStyle.ts`: `export declare function useStyle`). The merge consumed
+  those stubs — the real runtime now supplies the values — so the stub lines
+  are removed; the interfaces themselves stay verbatim. `export default
+  plugin` moves to follow the new `const plugin: Plugin = {...}`.
+- PrimeVue typing design (zero new `any` tokens): `defaultOptions:
+  PrimeVueConfiguration = {...} as unknown as PrimeVueConfiguration`;
+  `usePrimeVue(): { config: PrimeVueConfiguration }` returns `PrimeVue as
+  { config: PrimeVueConfiguration }`; the double call-site casts
+  `mergeKeys(defaultOptions as unknown as Record<string, unknown>, options)`
+  and `setup(app, configOptions as unknown as PrimeVueConfiguration)` are
+  required because the required `locale` member breaks direct comparability
+  (TS2352 on a single cast); `newTheme as string` on the globalProperties
+  assignment; `const plugin: Plugin` + `export default plugin`.
+- UseStyle typing design (zero new `any` tokens): local
+  `UseStyleRuntimeOptions` + `UseStyleInstanceLike` interfaces give the
+  runtime a permissive view of the options bag / instance; destructure
+  `} = options as UseStyleRuntimeOptions`; `ref<HTMLElement | null>(null)`;
+  `load(_css?: string, _props: Record<string, unknown> = {})`; per-operand
+  `as HTMLElement` casts on the querySelector chain (paren-survival probe:
+  per-operand erasure is byte-identical); `styleRef.value!` at the two
+  strict-null sites (house style per BadgeDirective/Tooltip/
+  AnimateOnScroll); return `} as unknown as Style` — the object carries an
+  extra `el` member and `readonly(isLoaded)` (a Readonly<Ref>, not boolean),
+  neither of which survives a single cast.
+- The plugin-const shape is the batch's only PrimeVue transpile delta (2
+  lines, below). The alternative — an inline `export default {...}` — would
+  keep the diff at zero but degrade the generated d.ts to `declare const
+  _default`, losing the named `Plugin` type on the public surface.
+  Named-const wins for d.ts clarity.
+- The merged files carry exactly the 4 existing types-block `any` tokens
+  (PrimeVue.ts:21-22, UseStyle.ts:18,26); the old runtime `.js` files had 0;
+  zero new (core ratchet unchanged at 351 — the 4 tokens are the same ones
+  the pre-merge types modules already carried).
+
+Declaration surface: `UseStyle.d.ts` regenerates BYTE-IDENTICAL — the real
+`useStyle(css, options: StyleOptions = {})` emits the same
+`useStyle(css, options?: StyleOptions)` declaration the consumed stub
+produced (TS normalizes a defaulted param to optional in d.ts emit).
+`PrimeVue.d.ts` is additive-only (flag row above): the stubbed
+`defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically
+(reordered to the runtime export order), and `setup`/`clearConfig`/
+`setupConfig` are newly declared — the d.ts gap the runtime's exports always
+had but the types module never stubbed. Every other regenerated declaration
+is a byte-identical no-op — the post-commit dts:drift gate confirms zero diff
+across all 4 packages.
+
+Gates (re-measured 2026-12-17). core tsc 0E · typecheck 0E ×11 pkgs · unit
+439P/0F of 439 (80 files) · lint 0E/3685W (net −2 vs the 3687 baseline: the
+old `PrimeVue.js` carried two `ts/no-use-before-define` warnings —
+`clearConfig`/`setupConfig` referenced in `setup` before their declarations
+— and the merged `.ts` does not; probe-verified the TS rule does not flag
+the hoisted-function pattern in `.ts`, and function hoisting makes
+declaration order runtime-non-observable) · ratchet primevue 1720 / core 351
+/ icons 5 / forms 131 (all at baseline) · core build green (dist/config +
+dist/usestyle ship the merged runtime; the published config d.ts carries the
+additive surface) · primevue build green (UMD inlines the runtime via the
+rollup alias) · apidoc semantic vs the baseline = 3 ADDED paths (setup /
+clearConfig / setupConfig under `primevue/src/config/Config.functions`),
+zero REMOVED — the typedoc star re-export resolves into core's declarations
+· dts:drift zero-diff post-commit (4 packages, zero diff; 14 declaration
+files regenerated idempotently).
+
+AD-7 evidence (machine check): merge — old vs merged, both transpiled with
+`tsc --removeComments` (target es2022, module esnext, `--noResolve`;
+`--allowJs` for the .js side) and diffed: `UseStyle` **BYTE-IDENTICAL**;
+`PrimeVue` differs in exactly the 2 documented lines — `export default {`
+becomes `const plugin = {`, plus an appended `export default plugin;` (the
+named-const shape above). No statement splits/merges, no added guards; every
+annotation/assertion/cast erases.
+
+Findings:
+
+- Consumed declares: config/PrimeVue + usestyle/UseStyle shipped `declare`
+  stubs for their runtime exports in the old types modules; the merge
+  consumes them (AD-1 exception). The public d.ts surface is unchanged for
+  the stubbed members and additive for the 3 never-stubbed functions.
+- d.ts emit normalization: a real function with a defaulted param
+  (`options: StyleOptions = {}`) emits the same optional-param declaration
+  (`options?`) the old `declare` stub carried — which is why UseStyle.d.ts
+  is zero-diff despite the `.ts` stub→runtime swap.
+- Stale-reference sweep: zero references to the deleted `config/PrimeVue.js`
+  or `usestyle/UseStyle.js` paths remain in sources (the only hits are
+  provenance comments naming the old `.js` — intentional historical prose,
+  per the batch-6 convention).
+
+Commits: `a36b58434` (merge, 10 files, +547/-497) + ledger backfill (this file).
