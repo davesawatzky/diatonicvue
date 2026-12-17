@@ -304,6 +304,14 @@ structure proof in comment) · `expandPath(path: string[])`.
         family); Carousel structural-cast precedent for the InlineMessage
         vestigial sticky/life reads; Knob valueTemplate cast per its .d.ts
         `(val: number) => string`)
+  - [x] 1.6e value-state contracts (13 → 0 across 6 files)
+        (2026-12-16; ratchet −13; groupName → `string | undefined` per
+        name-prop contract + 1.6b reader shapes; d_value state bags →
+        unknown per the 1.6b group shapes + `state?: any`; Checkbox
+        newModelValue/filter → unknown (equals takes any); Stepper/Tabs
+        d_value/updateValue/isStepActive → `string | number | undefined`
+        per the [String, Number] prop domain; Tabs orientation cast per
+        the documented vestigial-read quirk)
 
 ## Phase 2: forms + icons
 
@@ -3279,3 +3287,49 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   teardown.
 - Commit: `e5cd3425d` `types(any-eradication): batch 1.6d — declared-type
   contracts (9 tokens, 5 files)` (+6 files, +12/−9).
+
+### Batch 1.6e — value-state contracts (13 tokens → 0)
+- Scope: 6 editable-holder-family SFCs, 13 `any` tokens (ratchet 2291 →
+  **2278, −13**; SFC-only batch — no public .ts change → generate:dts +
+  apidoc parity skipped). All 6 files are now fully `any`-free.
+- Contracts: CheckboxGroup/RadioButtonGroup `groupName` →
+  `ref<string | undefined>` (baseEditableHolderProps `name: { type: String,
+  default: undefined }`; the 1.6b reader-side Checkbox/RadioButton shapes
+  already type `groupName: string | undefined` — exact match; the watch/
+  onMounted `newValue || uuid(...)` assignments produce string).
+  CheckboxGroup/RadioButtonGroup/ToggleButton `d_value: undefined as any`
+  → `undefined as unknown` (1.6b reader-side group shapes type `d_value:
+  unknown`; `state?: any` on UseBaseComponentOptions; baseEditableHolderProps
+  modelValue/defaultValue are `type: null` so the runtime domain is any —
+  unknown matches the committed reader contract + the 1.6a
+  Record<string, unknown> convention). Checkbox `newModelValue` →
+  `unknown` + filter callback `(val: unknown)` (writeValue accepts
+  any/unknown per the core interface + the 1.6b group shape
+  `writeValue: (value: unknown, event?: unknown) => void`;
+  `equals(obj1: any, obj2: any)` accepts unknown; the `value` ternary
+  collapses to any via unknown|any union absorption per the 1.6b log).
+  Stepper/Tabs `d_value` ref → `ref<string | number | undefined>` (both
+  declare `value: { type: [String, Number], default: undefined }`; the refs
+  ride `state?: any` + `exposed: Record<string, unknown>` — no narrower
+  consumer; d_value is not read in either template). Stepper/Tabs
+  `updateValue`/`isStepActive` params → `string | number | undefined` (the
+  prop domain; Tab.vue:220 `$pcTabs.updateValue(props.value)` passes
+  exactly that; the 1.6b reader-side PcStepperShape types the params
+  `unknown` but it is a reader-only view over the loosely-typed
+  hostInstance provide — no compile-time writer coupling; StepPanel/
+  TabList inject `any`). Tabs `(props as any).orientation` →
+  `(props as { orientation?: unknown }).orientation` (the comment above
+  documents orientation as an undeclared carry-over flag — always
+  undefined, isVertical() always false; the Carousel.vue:105
+  `(props as { allowAutoplay?: boolean })` precedent covers undeclared-prop
+  reads; `unknown === 'vertical'` compiles).
+- Keeps: none — all 13 converted, no flag-row coverage needed.
+- Runtime behavior unchanged: type-only edits (+14/−14 across 6 SFCs +
+  ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2291 →
+  **2278 (−13)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `634047e1f` `types(any-eradication): batch 1.6e — value-state
+  contracts (13 tokens, 6 files)` (+7 files, +14/−14).
