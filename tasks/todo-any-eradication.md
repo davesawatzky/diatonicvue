@@ -61,6 +61,9 @@ from memory.
 | core UseBaseComponent (3.2a) | style/config surface: `style?: any` (options :42) · `$theme`/`$style`/`$primevueConfig` Refs (:83/:84/:86) · `sx` return `[any, any]` (:98) · `state?: any` (:56) · internals `scopedStyleEl`/`_themeScopedListener` lets (:207/:208) + dt watcher callback (:645) | producer types still carry the any — BaseStyleModule `load: (...) => any` (BaseStyle.ts:29) + PrimeVueConfiguration `theme?: any` (PrimeVue.ts:13); `scopedStyleEl` = the `load(...)` result's `.el` (any producer); `_themeScopedListener` = the ThemeService listener handle (service typing is remainder); `state` = row-23-class producer side (per-component arbitrary bag → `$params.state`); dt watcher: `props.dt` is any (row 26/27 class) — inference yields any anyway (annotation removal = token-cosmetic, 1.7i precedent) | keep (phase 3 — 3.3 coordination; rows 23/26) |
 | core UseBaseComponent (3.2a) | PT plumbing + facade return surface: `$params`/`globalPT`/`defaultPT` (:88-90) · `ptm`/`ptmo` returns (:94/:96) · `_mergeProps` (:108) · `_getHostInstance`/`_getPropValue`/`_getOptionValue`/`_getPTValue`/`_getPTSelf`/`_getPTClassValue`/`_getPT`/`_usePT`/`_useGlobalPT`/`_useDefaultPT` (:118-128) · `hostInstance` (:135 + let :212) · impl chains (:237/:365-525/:706-723) · `datasets` local annotation (:476) | rows 23/24 class — open PT plumbing on the host facade (3.1 probe: the get trap answers arbitrary keys); @primeuix/utils `getKeyValue`/`resolve` conservatively typed (unknown return — the cx conversion needed the proven `as string \| undefined` assertion); `datasets` = the `_getPTDatasets` result (now `Record<string, string> \| false`) flowing into `_mergeProps(...args: any[])` — annotation removal deferred to the 3.3 remainder sweep | keep (rows 23/24 class — 3.3 micro-site) |
 | core UseBaseComponent (3.2a) | attribute/extension bags + facade inject + escape-hatch casts: `exposed?: Record<string, any>` (:65) · `$inProps`/`$styleOptions`/`$_attrsPT`/`$_attrsWithoutPT` (:82/:85/:91/:92) · `props: Record<string, any>` (:157) · `$trackedAttrs` (:176) · `inject<any>('$parentInstance')` (:177) · casts: `(instance.type as any)` name/hostName/style (:179/:202/:203) · `(instance.proxy as any).$parent` (:262) + dynamic key (:337) · `(target as any)[key]` (:324) · `(rootEl.value as any).$pc` (:676) · isUnstyled watcher callback annotation (:636) | rows 27/58 class (attribute bags; `$parentInstance` = the Options-API-or-facade union — 3.1 probe) + escape-hatch cast class: `instance.type` is `ConcreteComponent` — the custom name/hostName/style options are undeclared (removal → TS2538/TS2345 — load-bearing); the facade get trap answers arbitrary dynamic keys; the `$pc` attach is a runtime injection point; isUnstyled watcher arg is convertible (inference `boolean \| undefined`) — deferred to the 3.3 remainder sweep | keep (rows 27/58 class) |
+| core UseBaseEditableHolder (3.2b) | form-value domain cluster: `d_value: any` (:42) · `$formDefaultValue`/`$formValue` computeds (:49/:50) · `writeValue` value param (:57) | row 54 class — open form-value domain: the `modelValue`/`defaultValue` props are `type: null` (any type — baseEditableHolderProps :12-18); the computeds are `findNonEmpty` results over the facade-injected initial values; components read domain fields off them | keep |
+| core UseBaseEditableHolder (3.2b) | facade inject chain: `$formControl`/`$formNovalidate`/`$formName` computeds (:46-48) · `inject<any>('$pcForm')`/`inject<any>('$pcFormField')` (:81/:82) · `formField` + `shallowRef<any>({})` registration record (:55/:103) | row 58 class — the injects ARE the core host facade Proxy (`provide('$pcForm', base.hostInstance)` Form.vue:126 · `provide('$pcFormField', base.hostInstance)` FormField.vue:98 — confirms the 3.1 probe class); the registration record is `useFormFieldProps \| Record<string, unknown>` per the forms register signature (Form.vue:59/77) — a forms-domain type core cannot import (dependency direction); row 57 class bag | keep (row 58 chain) |
+| core UseBaseEditableHolder (3.2b) | emitter boundary + bags + watcher annotations: `writeValue` event param (:57) · `props: Record<string, any>` (:76) · 6 watcher `(newValue: any)` annotations (:106/:109/:112/:115/:118/:121) | row 55 class — the event forwards to any-typed `onChange` (`formField.value.onChange?.({ originalEvent: event, value })`); all in-repo callers pass DOM events but external consumers write their own handlers (public surface); props bag row 27; watcher sources are any via the injects/props bag — inference yields any, removal = token-cosmetic (1.7i precedent) | keep |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -870,7 +873,9 @@ structure proof in comment) · `expandPath(path: string[])`.
       any>` ×89 (87 primevue + 2 forms; class complete 104/104; spike
       precedent). Ratchet-neutral (Record keeps the any token — all
       four baselines unchanged); apidoc 87 CHANGED / LOST 0 / ADDED 0
-- [ ] 3.2 `UseBaseComponent.ts` (78) + `UseBaseEditableHolder.ts` (25)
+- [x] 3.2 `UseBaseComponent.ts` (78) + `UseBaseEditableHolder.ts` (25)
+      — CLOSED 2026-12-17 at 3.2b: 3.2a + 3.2b delivered; ratchet core
+      439 → 412 (−27)
   - [x] 3.2a UseBaseComponent.ts — shape-true conversions + vestigial
         cast removals (2026-12-17; ratchet core 439 → 423, −16 = source
         −11 + hand-mirror −5; the mirror is hand-maintained — generate:dts
@@ -892,6 +897,26 @@ structure proof in comment) · `expandPath(path: string[])`.
         IDENTICAL 0 differing (core is not an apidoc entryPoint — the
         2.1-class parity gap); gates green: core/primevue/forms/showcase
         typecheck 0E · unit 439P/0F · lint 0E/866W solo · dts:drift
+        green · preview :3000 HTTP 200 + teardown
+  - [x] 3.2b UseBaseEditableHolder.ts — boolean + generic conversions
+        (2026-12-17; closes 3.2; ratchet core 423 → 412, −11 = source
+        −6 + hand-mirror −5): `$filled`/`filled`/`controlled` →
+        `Ref<boolean>` (`isNotEmpty` returns boolean — @primeuix/utils
+        object/index.d.mts:46; `controlled` = pure `Object.hasOwn`
+        logic; consumers destructure + read `.value` or reassign into
+        `Record<string, unknown>` bags — propagates to the input family
+        via `UseBaseInputReturn`) · `findNonEmpty` →
+        `<T>(...values: T[]) => T | undefined` (interface + impl —
+        `Array.find` truth; the old `any` lied about the all-empty
+        case; zero in-repo consumers) · type-only `Ref` import (source
+        + mirror); keeps → flag rows 64–66 (`d_value` row 54 domain ·
+        `$form*` chain + injects row 58 — provide sites confirmed
+        facade `base.hostInstance` · `formField` registration record
+        row 57 class · `writeValue` value/event rows 54/55 · watcher
+        annotations token-cosmetic); gates green: core/primevue/forms/
+        showcase typecheck 0E · unit 439P/0F · lint 0E/866W solo (the
+        3.2a backfill emphasis-marker error fixed in `5cebbd2bc`) ·
+        apidoc parity IDENTICAL (core not an entryPoint) · dts:drift
         green · preview :3000 HTTP 200 + teardown
 - [ ] 3.3 `Api.ts` (19) + `BaseStyle.ts` (14) + remainder (439 total)
 
@@ -5851,3 +5876,62 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `7a62ec4ea` `types(any-eradication): batch 3.2a —
   UseBaseComponent shape-true conversions + vestigial cast removals`
   (3 files, +21/−19).
+
+### Batch 3.2b — core form integration: UseBaseEditableHolder boolean + generic conversions (ratchet core 423 → 412; closes 3.2)
+
+- Scope: `UseBaseEditableHolder.ts` interface + impl (second of the two
+  3.2 files). Hand-maintained mirror `UseBaseEditableHolder.d.ts`
+  edited 1:1 (generate:dts excludes core `usebase*` — 3.2a precedent).
+  Propagates to the input family via `UseBaseInputReturn extends
+  UseBaseEditableHolderReturn` (useBaseInput wraps this composable).
+- Evidence:
+  - `isNotEmpty(value: any): boolean` — @primeuix/utils
+    object/index.d.mts:46 → `$filled` (the only consumer of the
+    computed) is boolean; `filled` mirrors it (deprecated).
+  - `controlled` = pure `Object.hasOwn` logic over `$inProps` — no
+    any flow; zero in-repo consumers.
+  - `findNonEmpty` = `values.find(isNotEmpty)` → `T | undefined`
+    (Array.find); the old `=> any` lied about the all-empty case;
+    zero in-repo consumers outside the file (internal callers
+    `$formDefaultValue`/`$invalid` infer T = any via the injects —
+    unchanged).
+  - Consumer audit: `$filled` read via `.value` after destructuring
+    (Select:277/316/343, CascadeSelect:262/267/297) or reassigned
+    into `Record<string, unknown>` styleExposed bags (Textarea:33,
+    InputText:32-38, Password, …); `filled` sole consumer InputText:37
+    (same bag). No value-vs-ref misuse — showcase typecheck 0E first
+    run.
+  - Inject class confirmed at the provide sites:
+    `provide('$pcForm', base.hostInstance)` (Form.vue:126) /
+    `provide('$pcFormField', base.hostInstance)` (FormField.vue:98)
+    — the core host facade Proxy (3.1 probe class).
+- Conversions (shape-true, runtime unchanged): `$filled` · `filled` ·
+  `controlled` → `Ref<boolean>` · `findNonEmpty` → generic
+  `<T>(...values: T[]) => T | undefined` (interface + impl) ·
+  type-only `Ref` import (source + mirror) — source −6 + mirror −5
+  = −11; ratchet core 423 → 412, baseline lowered in the main commit.
+- Keeps: flag rows 64–66 — d_value + `$formDefaultValue`/`$formValue`
+  (row 54 open form-value domain; `type: null` props) · `$formControl`/
+  `$formNovalidate`/`$formName` + the two `inject<any>`s + `formField`
+  registration record (row 58 facade chain — provide sites confirmed;
+  the record is `useFormFieldProps | Record<string, unknown>` per the
+  forms register signature — a forms-domain type core cannot import) ·
+  `writeValue` value (row 54) + event (row 55 public emitter boundary)
+  · props bag (row 27) · 6 watcher `(newValue: any)` annotations
+  (sources any via injects/props — removal token-cosmetic, 1.7i).
+  Considered and rejected: `d_value` → `Ref<any>` / `$formControl` →
+  `Ref<Record<string, any> | undefined>` (Ref-wrapper documentation
+  conversions — ratchet-neutral churn without a class-consistency
+  mandate; the 3.1 attrs precedent required a 104-site class).
+- Gates: core typecheck 0E (`tsc -p tsconfig.json`) · primevue 0E ·
+  forms 0E · showcase 0E · unit 439P/0F of 439 · lint 0E/866W held
+  solo (the 3.2a backfill carried a `markdown/no-space-in-emphasis`
+  error — bare underscore identifiers paired as emphasis across lines;
+  fixed in `5cebbd2bc` by code-spanning them, ledger convention) ·
+  apidoc parity IDENTICAL 0 differing (core not an apidoc entryPoint
+  — vacuous, LOST 0) · ratchet recounted 412, baseline lowered in the
+  main commit · dts:drift green post-commit · preview :3000 HTTP 200 +
+  teardown.
+- Commits: `9b74d95c8` `types(any-eradication): batch 3.2b —
+  UseBaseEditableHolder boolean + generic conversions` (3 files,
+  +12/−10) + `5cebbd2bc` lint fix (preceding).
