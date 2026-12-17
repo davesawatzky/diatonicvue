@@ -43,8 +43,14 @@ const base = useBaseComponent(props, {
 provide('$pcAccordionPanel', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
+interface PcAccordionShape {
+  isItemActive: (value: unknown) => boolean | undefined
+}
+
 // No inject default — mirrors the Options API `inject: ['$pcAccordion']` (undefined when absent)
-const $pcAccordion = inject<any>('$pcAccordion')
+// `as` assertion: Accordion is the sole provider (the panel is only rendered
+// inside it) — absent-ancestor use throws on `.isItemActive` identically.
+const $pcAccordion = inject<PcAccordionShape | undefined>('$pcAccordion') as PcAccordionShape
 
 const active = computed(() => $pcAccordion.isItemActive(props.value))
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { HelperSet } from '@primevue/core/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ColumnStyle from 'primevue/column/style'
 import { inject, onMounted, onUnmounted, provide } from 'vue'
@@ -211,7 +212,7 @@ provide('$parentInstance', base.hostInstance)
 // `$` resolves to the internal ComponentInternalInstance
 // (publicPropertiesMap), so the converted stub registers `base.instance`,
 // the very same object.
-const $columns = inject<any>('$columns')
+const $columns = inject<HelperSet | undefined>('$columns')
 
 onMounted(() => {
   $columns?.add(base.instance)

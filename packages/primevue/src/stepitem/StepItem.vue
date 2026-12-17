@@ -31,8 +31,12 @@ const base = useBaseComponent(props, {
 provide('$pcStepItem', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
+interface PcStepperShape {
+  d_value?: unknown
+}
+
 // No inject default — mirrors the Options API `inject: ['$pcStepper']` (undefined when absent)
-const $pcStepper = inject<any>('$pcStepper')
+const $pcStepper = inject<PcStepperShape | undefined>('$pcStepper')
 
 const isActive = computed(() => {
   return $pcStepper?.d_value === props.value

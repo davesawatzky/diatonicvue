@@ -10,6 +10,10 @@ const props = defineProps({
   ...baseComponentProps,
 })
 
+interface PcStepperShape {
+  pt?: Record<string, unknown>
+}
+
 // Original: inject { $pcStepper: { default: null } }. Quirk preserved: no
 // `?.` in the template — a standalone StepperSeparator (no Stepper ancestor)
 // throws on `$pcStepper.pt` identically on both sides. `$pcStepper.pt` reads
@@ -17,7 +21,10 @@ const props = defineProps({
 // instance exposes it as a prop too). No `inheritAttrs: false` — the
 // original BaseComponent inherits attrs (fallthrough lands on the span,
 // same as DockSub).
-const $pcStepper = inject<any>('$pcStepper', null)
+// `as` assertion: the null default is unreachable in the rendered tree (a
+// StepperSeparator is only rendered inside a Stepper); standalone use throws
+// on `.pt` identically on both sides.
+const $pcStepper = inject<PcStepperShape | null>('$pcStepper', null) as PcStepperShape
 
 // hostName: 'Stepper' — no own style; host-walk resolves StepperStyle
 // (separator: 'p-stepper-separator').

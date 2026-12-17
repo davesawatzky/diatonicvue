@@ -37,11 +37,18 @@ const props = defineProps({
   disabled: Boolean,
 })
 
+interface PcTabsShape {
+  d_value?: unknown
+  $id?: string | number
+  tabindex?: number
+  lazy?: boolean
+}
+
 // The Tabs host ($pcTabs) — required inject, exactly like the original's
 // `inject: ['$pcTabs']`. NB: inside <TabView> the key is provided as
 // `undefined` (backwards compatibility) — the template's `!$pcTabs` branch
 // renders the plain slot there.
-const $pcTabs = inject<any>('$pcTabs')
+const $pcTabs = inject<PcTabsShape | undefined>('$pcTabs')
 
 // TabPanelStyle's root callback reads instance.active through the facade;
 // the exposed object is filled after the composable call.

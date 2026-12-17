@@ -76,9 +76,15 @@ const emit = defineEmits([
   'update:indeterminate',
 ])
 
+interface PcCheckboxGroupShape {
+  groupName: string | undefined
+  d_value: unknown
+  writeValue: (value: unknown, event?: unknown) => void
+}
+
 // BaseCheckbox injects $pcCheckboxGroup (provided by CheckboxGroup; the style
 // callback reads it through the facade, so it is exposed below).
-const $pcCheckboxGroup = inject<any>('$pcCheckboxGroup', undefined)
+const $pcCheckboxGroup = inject<PcCheckboxGroupShape | undefined>('$pcCheckboxGroup', undefined)
 
 // Mirrors the original's `data() { d_indeterminate }`.
 const d_indeterminate = ref(props.indeterminate)

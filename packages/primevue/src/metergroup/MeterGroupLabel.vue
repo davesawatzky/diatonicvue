@@ -25,15 +25,26 @@ const props = defineProps({
   },
 })
 
+interface PcMeterGroupShape {
+  labelOrientation: string
+}
+
+interface ParentInstanceShape {
+  percentValue: (meter: number) => string
+}
+
 // No inject default — mirrors the Options API `inject: ['$pcMeterGroup']`
 // (required; warns when absent). dataP reads the HOST's labelOrientation
 // (the facade resolves it from props).
-const $pcMeterGroup = inject<any>('$pcMeterGroup')
+// `as` assertions: MeterGroup is the sole provider of both keys (the label is
+// only rendered by it) — absent-ancestor use throws on the first member read
+// identically on both sides.
+const $pcMeterGroup = inject<PcMeterGroupShape | undefined>('$pcMeterGroup') as PcMeterGroupShape
 
 // Mirrors the BaseComponent-inherited `inject: { $parentInstance: { default:
 // undefined } }` — the template reads `$parentInstance.percentValue(...)`
 // (MeterGroup's facade carries percentValue in `exposed`).
-const $parentInstance = inject<any>('$parentInstance', undefined)
+const $parentInstance = inject<ParentInstanceShape | undefined>('$parentInstance', undefined) as ParentInstanceShape
 
 const dataP = computed(() => {
   return cn({

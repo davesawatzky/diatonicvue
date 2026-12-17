@@ -27,9 +27,22 @@ const base = useBaseComponent(props, { style: AccordionContentStyle })
 provide('$pcAccordionContent', base.hostInstance)
 provide('$parentInstance', base.hostInstance)
 
+interface PcAccordionShape {
+  $id?: string | number
+  lazy?: boolean
+}
+
+interface PcAccordionPanelShape {
+  value?: string | number
+  active: boolean | undefined
+}
+
 // No inject defaults — mirrors the Options API `inject: ['$pcAccordion', '$pcAccordionPanel']`
-const $pcAccordion = inject<any>('$pcAccordion')
-const $pcAccordionPanel = inject<any>('$pcAccordionPanel')
+// `as` assertions: Accordion/AccordionPanel are the sole providers (the content
+// is only rendered inside them) — absent-ancestor use throws on the first
+// member read identically on both sides.
+const $pcAccordion = inject<PcAccordionShape | undefined>('$pcAccordion') as PcAccordionShape
+const $pcAccordionPanel = inject<PcAccordionPanelShape | undefined>('$pcAccordionPanel') as PcAccordionPanelShape
 
 // Dependency-first order (computeds may not reference later computeds)
 const id = computed(() => `${$pcAccordion.$id}_accordioncontent_${$pcAccordionPanel.value}`)

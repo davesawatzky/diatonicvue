@@ -32,14 +32,29 @@ const props = defineProps({
   },
 })
 
+interface PcStepperShape {
+  $el: Element
+  $id?: string | number
+  linear?: boolean
+  isStepActive: (value: unknown) => boolean
+  isStepDisabled: () => boolean
+  updateValue: (value: unknown) => void
+}
+
+interface PcStepItemShape {
+  value?: string | number
+}
+
 // Original's `inject: { $pcStepper/$pcStepList/$pcStepItem: { default: null } }`
 // — $pcStepper is the (Options API) Stepper's public instance (BaseStepper
 // provides it): `.$el`, `.$id`, `.linear` and the isStepActive/
 // isStepDisabled/updateValue methods are read directly. $pcStepItem/$pcStepList
 // are the converted StepItem/StepList facades (`.value` rides props).
-const $pcStepper = inject<any>('$pcStepper', null)
-const $pcStepList = inject<any>('$pcStepList', null)
-const $pcStepItem = inject<any>('$pcStepItem', null)
+// `as` assertion: Step requires a Stepper (see the `active` quirk below) —
+// the null default is unreachable in the rendered tree.
+const $pcStepper = inject<PcStepperShape | null>('$pcStepper', null) as PcStepperShape
+const $pcStepList = inject<unknown>('$pcStepList', null)
+const $pcStepItem = inject<PcStepItemShape | null>('$pcStepItem', null)
 
 // Mirrors the original's `data() { isSeparatorVisible, isCompleted }`. Rides
 // `state` for the `$params.state`/`$data` surface.

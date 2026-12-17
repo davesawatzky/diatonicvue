@@ -101,7 +101,7 @@ const props = defineProps({
 })
 
 // Inject
-const $pcFluid = inject<any>('$pcFluid', null)
+const $pcFluid = inject<unknown>('$pcFluid', null)
 
 // Use attrs for the disabled check (Button reads from $attrs)
 const attrs = useAttrs()

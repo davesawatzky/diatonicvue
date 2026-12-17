@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { HelperSet } from '@primevue/core/utils'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ColumnGroupStyle from 'primevue/columngroup/style'
 import { inject, onMounted, onUnmounted, provide } from 'vue'
@@ -32,7 +33,7 @@ provide('$parentInstance', base.hostInstance)
 // provides it, TreeTable does not; Vue dev-warns when missing, the `?.` calls
 // below handle the absence) + `mounted()`/`unmounted()` add/delete `this.$`
 // (the internal instance — registered here as `base.instance`).
-const $columnGroups = inject<any>('$columnGroups')
+const $columnGroups = inject<HelperSet | undefined>('$columnGroups')
 
 onMounted(() => {
   $columnGroups?.add(base.instance)

@@ -57,9 +57,15 @@ const emit = defineEmits([
   'blur',
 ])
 
+interface PcRadioButtonGroupShape {
+  groupName: string | undefined
+  d_value: unknown
+  writeValue: (value: unknown, event?: unknown) => void
+}
+
 // BaseRadioButton injects $pcRadioButtonGroup (provided by RadioButtonGroup;
 // the style callback reads it through the facade, so it is exposed below).
-const $pcRadioButtonGroup = inject<any>('$pcRadioButtonGroup', undefined)
+const $pcRadioButtonGroup = inject<PcRadioButtonGroupShape | undefined>('$pcRadioButtonGroup', undefined)
 
 // Style callbacks read checked/$pcRadioButtonGroup/$invalid/$variant through
 // the facade; the exposed object is filled after the call (lazy trap reads).
