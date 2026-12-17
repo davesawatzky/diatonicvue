@@ -191,7 +191,7 @@ export interface ConfirmPopupSlots {
     /**
      * Message of the component
      */
-    message: any
+    message: ConfirmationOptions
     /**
      * Accept function of the component
      */
