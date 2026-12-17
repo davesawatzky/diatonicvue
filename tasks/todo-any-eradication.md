@@ -19,7 +19,7 @@ from memory.
 ## Flag list (public-surface `any` kept deliberately — the contract)
 
 | component | site | reason | decision |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ALL (PT families) | `PassThroughMethodOptions.instance: any` + `.attrs: any` (repo-wide, 174 files) | runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); real type = core facade type; `attrs` is the same facade-typed shape (TreeSelect row) | phase 3 (core) — spike probe confirmed single-component fix not viable |
 | TreeSelect (then PickList/OrderList/SelectButton/InputChips/SplitButton/DataTable/Galleria/Carousel/Timeline/DataView — same shape) | PT `parent: any` | shape `{instance, props, state, attrs}` is all facade-typed; typing the shape adds 3 any-tokens (ratchet-worse) | phase 3 (core) |
 | TreeSelect | `formControl?: Record<string, any>` | architectural form-integration bag | keep |
@@ -33,7 +33,7 @@ from memory.
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family) | content slot `contentRef: (el: any) => void` + `itemSize: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
-| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus`) and showcase typecheck resolves `primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus`) and showcase typecheck resolves`primevue/*` → `src/*` — `unknown` would break the demos | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
@@ -70,7 +70,7 @@ parent = `{instance, props, state, attrs}` of the facade/Options instance) ·
 **TreeSelect.ts (published, 17 sites):**
 
 | site | was | now | basis |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | PT `instance` | `any` | KEEP + flag | decision-5 probe RESULT: runtime value is the core host-facade Proxy (`UseBaseComponent.ts:264/284`); a real type requires the core facade type → phase 3. Cross-component (all 130+ PT families). |
 | PT `attrs` | `any` | `Record<string, any>` | `$trackedAttrs()` returns exactly this (UseBaseComponent.ts:175). Shape-true; any-count neutral. |
 | PT `parent` | `any` | KEEP + flag | runtime shape `{instance, props, state, attrs}` all facade-typed (any); typing the shape would ADD 3 any-tokens (ratchet-worse). Phase 3. |
@@ -119,6 +119,7 @@ casts for ZIndex/addStyle — existing precedent at the old line 541) ·
 `updateTreeBranchState(node: TreeNode | null, path: string[] | null, keys:
 TreeSelectionKeys)` + two `path!` (path non-null iff node non-null — call
 structure proof in comment) · `expandPath(path: string[])`.
+
 - [x] T0.4 Regenerate + drift (2026-12-15): primevue `generate:dts` → 256
        declarations, 0 errors (5 pre-existing warnings). `TreeSelect.d.ts`
        diff = exactly the intended source surface (attrs/modelValue/
@@ -428,6 +429,22 @@ structure proof in comment) · `expandPath(path: string[])`.
         onListFocus/Blur → FocusEvent; onListKeyDown → KeyboardEvent;
         find*OptionIndex → `string | number | null` (the focusedOptionIndex
         call-site domain); file fully any-free)
+  - [x] 1.6o cascadeselect processed-option contracts (21 → 0 across 2
+        files) (2026-12-16; ratchet −21; the parent's canonical
+        `ProcessedOption`/`CascadeSelectOption` moved to a plain
+        `<script lang="ts">` block and exported (TieredMenu:868/MegaMenu:839
+        precedent — SFC exports never reach the d.ts generator or typedoc);
+        Sub type-imports it (TieredMenuSub:3 form — circular but type-only);
+        options/activeOptionPath props → `PropType<ProcessedOption[]>`
+        (the parent passes processedOptions + the activeOptionPath ref);
+        twelve processed-option helpers → `ProcessedOption` (`.option` stays
+        the loose record — resolveFieldData reads user fields off it); the
+        three option handlers → `(MouseEvent, ProcessedOption)`;
+        containerRef → the house `Element | ComponentPublicInstance | null`
+        signature + `as HTMLElement | null` cast (TieredMenu:851 form);
+        in-place verified — the cross-file type export rules out a scratch
+        probe, both files committed as the revert net, vue-tsc 0E first
+        run; both files fully any-free)
 
 ## Phase 2: forms + icons
 
@@ -446,7 +463,7 @@ structure proof in comment) · `expandPath(path: string[])`.
 
 ## Batch log
 
-_(appended per batch — findings, counts, commit hashes)_
+*(appended per batch — findings, counts, commit hashes)*
 
 ### Batch 0.1 — TreeSelect spike (phase 0)
 
@@ -800,7 +817,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
      isItemMatched read (TieredMenu precedent — preserves the null init);
      `searchTimeout: ReturnType<typeof setTimeout> | null`;
      `focusedItem = ref<PanelMenuProcessedItem | null | undefined>(null)`
-     + `!` at all isNotEmpty-guarded reads (1.1c probe finding 10:
+     - `!` at all isNotEmpty-guarded reads (1.1c probe finding 10:
      isNotEmpty is NOT a type guard); `onArrowLeftKey` parent assignment
      cast `(focusedItem.value!.parent as PanelMenuProcessedItem)` + NB
      comment (isNotEmpty({}) is false → empty-parent branch unreachable);
@@ -1100,7 +1117,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Track-2 outcome (MultiSelect.ts): 16 surface narrowings —
   ChangeEvent.value→unknown · props modelValue/defaultValue→unknown +
   options→unknown[] + panelStyle/overlayStyle→`object | undefined | null`
-  + panelClass/overlayClass→`string | object | undefined | null` · chip
+  - panelClass/overlayClass→`string | object | undefined | null` · chip
   slot value→unknown + removeCallback item→unknown · header/footer value→
   unknown + options→unknown[] · content items→unknown[] · loader options→
   unknown[] · removetokenicon/chipicon item→unknown + removeCallback item→
@@ -1120,7 +1137,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   narrowings (ChangeEvent 1 · emits 2 · props 7 · slot scopes 7:
   chip/chipicon/content/footer/header/loader/removetokenicon), 0
   ADDED/REMOVED/LOST. Total 61 = 44 carryovers (12 select + 32 prior-batch)
-  + 17 multiselect. NOTE: apidoc is built from the GENERATED d.ts, so
+  - 17 multiselect. NOTE: apidoc is built from the GENERATED d.ts, so
   `generate:dts` must run before the parity diff for Track-2 changes to
   appear (this batch initially showed 0 multiselect paths pre-regen).
 - Incident (working-tree SFC corruption): `menu/Menu.vue` +
@@ -1459,7 +1476,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Track-2 outcome (AutoComplete.ts): 14 surface narrowings —
   ChangeEvent.value→unknown · OptionSelectEvent.value→unknown (UnselectEvent
   is an empty extension, inherits) · props modelValue/defaultValue→unknown
-  + suggestions→unknown[] · chip slot value→unknown · header/footer slot
+  - suggestions→unknown[] · chip slot value→unknown · header/footer slot
   value+suggestions→unknown/unknown[] · content items→unknown[] + loader
   options→unknown[] (Listbox precedent) · emits update:modelValue/
   value-change→unknown.
@@ -2085,7 +2102,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     tabIndex write `'0' as unknown as number`; ZIndex calls `el as
     HTMLElement`.
   - TableHeader/TableFooter: HelperItemShape/ParentInstanceShape interfaces
-    + typed inject + 7 PT helpers; TableBody `value` →
+    - typed inject + 7 PT helpers; TableBody `value` →
     `PropType<unknown[]>`, getRowKey `(rowData: unknown, …)`; BodyCell
     documentEdit/overlay listeners typed + completeEdit `(event: Event,
     type: 'outside' | 'enter' | 'tab')`; FooterCell/FilterHeaderCell/
@@ -2180,12 +2197,12 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (`TreeTableExpandedKeys`, `string | ((item: unknown) => string) | null`,
   `number | null`, inferred multiSortMeta via the ternary); resize quirk
   fields → `unknown` (addEventListener-return void-assignment preserved)
-  + `as EventListener` at the two dead unbind sites; `lastResizeHelperX:
+  - `as EventListener` at the two dead unbind sites; `lastResizeHelperX:
   number | null` / `resizeColumnElement: HTMLElement | null` / `styleElement:
   HTMLStyleElement | null` / `columnResizing: boolean | undefined` /
   `resizeColumn: null` with `!`/cast bridges (DataTable resize cluster
   verbatim incl. `minWidth as string` + `nextElementSibling as HTMLElement`
-  + `updateTableWidth(el: HTMLElement | null)`); local interfaces
+  - `updateTableWidth(el: HTMLElement | null)`); local interfaces
   `TreeTableFilterParams` + `TreeTableLazyLoadEventShape`; filterConstraint
   typed to the FilterService contract (`value: unknown, filter: string,
   filterLocale?: string`) with `filterValue as string` (1.3a verbatim);
@@ -2213,8 +2230,8 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Commit: `698f78e9c` `types(any-eradication): batch 1.3e-ii — treetable
   .vue family`
 
-
 ### Batch 1.4a — input/date public surface A (Editor + ColorPicker + DatePicker)
+
 - Scope: Editor.ts 18→6 · ColorPicker.ts 14→6 · DatePicker.ts 12→6
   (26 removed; ratchet 2918 → **2866**, ts −26 + .d.ts mirror −26).
 - Kept per existing flag-list rows: PT `instance`/`parent`, attrs bag
@@ -2293,6 +2310,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   public surface A` (+8 files, +189/−61; post-commit dts:drift green).
 
 ### Batch 1.4b — input/date public surface B (InputNumber + InputMask + Password + InputOtp + FileUpload + Slider)
+
 - Scope: InputNumber.ts 6→6 · InputMask.ts 6→6 · Password.ts 8→6 ·
   InputOtp.ts 5→5 · FileUpload.ts 10→7 · Slider.ts 6→6 (.ts −5; ratchet
   2866 → **2856, −10** incl. .d.ts mirror — generated .d.ts carries the
@@ -2334,6 +2352,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   public surface B` (+12 files, +57/−23; post-commit dts:drift green).
 
 ### Batch 1.4c — DatePicker.vue internals (SFC)
+
 - Scope: DatePicker.vue 59→0 (ratchet 2856 → **2797, −59**; SFC-only —
   no .d.ts mirror, no public .ts change).
 - Declarations/refs typed per module census: overlay/input lets
@@ -2372,6 +2391,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   internals (59→0)` (+2 files, +222/−203; post-commit dts:drift green).
 
 ### Batch 1.4d — InputNumber.vue internals (SFC)
+
 - Scope: InputNumber.vue 50→0 (ratchet 2797 → **2747, −50**; SFC-only —
   no .d.ts mirror change, no public .ts change).
 - Refs/closures typed per module census: `input` →
@@ -2421,6 +2441,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   internals (50→0)` (+2 files, +92/−90; post-commit dts:drift green).
 
 ### Batch 1.4e — ColorPicker.vue internals (SFC)
+
 - Scope: ColorPicker.vue 37→0 (ratchet 2747 → **2710, −37**; SFC-only —
   no .d.ts mirror change, no public .ts change).
 - Local `HSB`/`RGB` interfaces (DatePicker `DateMeta` placement/comment
@@ -2471,6 +2492,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   internals (37→0)` (+2 files, +98/−71; post-commit dts:drift green).
 
 ### Batch 1.4f — InputMask.vue + Password.vue internals (SFC)
+
 - Scope: InputMask.vue 23→0 + Password.vue 19→0 (ratchet 2710 → **2668, −42**;
   SFC-only — no .d.ts mirror change, no public .ts change).
 - InputMask caret(): local `LegacyDocument`/`LegacyTextRange` interfaces
@@ -2525,6 +2547,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   dts:drift green).
 
 ### Batch 1.4g — InputOtp.vue + Slider.vue internals (SFC)
+
 - Scope: InputOtp.vue 19→0 + Slider.vue 20→0 (ratchet 2668 → **2629, −39**;
   SFC-only — no .d.ts mirror change, no public .ts change).
 - InputOtp: `tokens` → `ref<string[]>` (watch assigns `split('')` /
@@ -2569,6 +2592,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   green).
 
 ### Batch 1.4h — Editor.vue + FileUpload.vue + FileContent.vue internals (SFC)
+
 - Scope: Editor.vue 11→0 + FileUpload.vue 22→0 + FileContent.vue 2→0
   (ratchet 2629 → **2594, −35**; SFC-only — no .d.ts mirror change, no
   public .ts change).
@@ -2619,7 +2643,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   nullable → `!`; TS2304 cross-block type scope → declaration back in the
   plain block) · showcase typecheck 0E · unit **439P/0F of 439** · lint
   0E/**866W** (first run on the intermediate tree caught 2E — import/first
-  + import/no-named-default on `{ default as Quill }` in the plain block;
+  - import/no-named-default on `{ default as Quill }` in the plain block;
   fixed per TieredMenu precedent, re-run green) · generate:dts no drift
   (256 generated, zero diff — SFC-only → apidoc parity N/A) · ratchet
   2629 → **2594 (−35)** lowered in the same commit · post-commit
@@ -2629,6 +2653,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +75/−58).
 
 ### Batch 1.5a — tree public surface (Tree.ts keys maps)
+
 - Scope: Tree.ts 9→7 + Tree.d.ts mirror 9→7 (ratchet 2594 → **2590, −4**;
   public .ts change → apidoc parity). TreeNode.ts 3→3 — all keep, new flag
   row, no file change.
@@ -2652,7 +2677,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (import) — no mirror churn there.
 - Keeps: TreeNode `data?: any` (showcase TemplateDoc binds
   `slotProps.node.data` → `:href` ×4; consumer payload, no runtime evidence)
-  + TreeNode model `[key: string]: any` index signature (MenuItem-row
+  - TreeNode model `[key: string]: any` index signature (MenuItem-row
   extension-point class) + Slots catch-all `[key: string]: (node: any) =>
   VNode[]` ×4 repo-wide (Tree, InputGroup, InputGroupAddon, OrganizationChart
   — `@todo` placeholder) — 2 new flag rows; pre-existing rows cover the
@@ -2674,6 +2699,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   surface — TreeExpandedKeys/TreeSelectionKeys maps` (+6 files, +12/−9).
 
 ### Batch 1.5b — Tree.vue internals (50 → 0)
+
 - Scope: Tree.vue 50→0 (ratchet 2590 → **2540, −50**; SFC-only — zero
   `.d.ts` mirror change, apidoc parity N/A). Census-first: every one of the
   50 sites resolved from in-repo wire evidence (TreeNode.vue emit payloads,
@@ -2757,6 +2783,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   internals (50→0)` (+2 files, +80/−55 in Tree.vue).
 
 ### Batch 1.5c — TreeNode.vue internals (46 → 0)
+
 - Scope: TreeNode.vue 46→0 (ratchet 2540 → **2494, −46**; SFC-only — zero
   `.d.ts` mirror change, apidoc parity N/A, no public type change —
   `label?: string` untouched). All 46 sites resolved from in-repo wire
@@ -2774,7 +2801,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `$pcTree` inject (Tree.vue provides `base.hostInstance` — untyped in
   core): `allowNodeDrop(dropNode: TreeNodeType | null) => boolean` +
   unref-on-read drag state (`dragNode`/`dragNodeIndex`/`dragNodeSubNodes`)
-  + `dragDropService: ReturnType<typeof useTreeDragDropService> | null`;
+  - `dragDropService: ReturnType<typeof useTreeDragDropService> | null`;
   `$pcTree!` ×5 at the read sites.
 - Dead-option deletion with typed lets: the original declared
   `nodeTouched: false`/`toggleClicked: false` as root-level custom options
@@ -2829,6 +2856,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   internals (46→0)` (+2 files, TreeNode.vue +98/−75).
 
 ### Batch 1.5d — Galleria public surface (Galleria.ts value → unknown[])
+
 - Scope: Galleria.ts 11→10 + Galleria.d.ts mirror 11→10 (ratchet 2494 →
   **2492, −2**; public .ts change → apidoc parity). The one resolvable
   site: `GalleriaProps.value?: any[] | null` → `unknown[] | null` —
@@ -2870,6 +2898,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   public surface (value → unknown[])` (+3 files, +3/−3).
 
 ### Batch 1.5e — Galleria SFC internals (36 → 0)
+
 - Scope: Galleria.vue 12→0 + GalleriaContent.vue 9→0 + GalleriaItem.vue
   15→0 (ratchet 2492 → **2456, −36**; SFC-only — no public .ts touched,
   zero dts diff, no apidoc parity needed).
@@ -2928,6 +2957,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   internals (36→0)` (+4 files, +86/−51).
 
 ### Batch 1.5f — GalleriaThumbnails.vue internals (39 → 0)
+
 - Scope: GalleriaThumbnails.vue 39→0 (ratchet 2456 → **2417, −39**;
   SFC-only — no public .ts touched, zero dts diff, no apidoc parity needed).
 - The 16 `props.value as any[]` casts were decorative — every read site is
@@ -2972,6 +3002,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   GalleriaThumbnails internals (39→0)` (+2 files, +53/−50).
 
 ### Batch 1.5g — Carousel public surface (Carousel.ts value + class props)
+
 - Scope: Carousel.ts 10→6 + Carousel.d.ts mirror 10→6 (ratchet 2417 →
   **2409, −8**; public .ts change → apidoc parity). Four resolvable sites:
   `CarouselProps.value?: any | undefined` → `unknown[] | null` (1.5d
@@ -3013,6 +3044,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +9/−9).
 
 ### Batch 1.5h — Carousel.vue SFC internals (event handlers, step, responsive, aria)
+
 - Scope: Carousel.vue 18→0 (ratchet 2409 → **2391, −18**; SFC-only batch —
   no public .ts touched → generate:dts + apidoc parity skipped; the SFC
   declares runtime props inline and never references CarouselProps, so 1.5g
@@ -3074,6 +3106,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   aria params)` (+2 files, +31/−24).
 
 ### Batch 1.5i — Paginator public surface (template + paginatorContainer; DataTable coupling)
+
 - Scope: Paginator.ts 7→5 + mirrors (ratchet 2391 → **2385, −6**; public .ts
   change → generate:dts + apidoc parity). Three resolvable sites; four kept
   (flag-covered): `<T = any>` −2 (TieredMenu generic-PT-family row),
@@ -3117,6 +3150,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   paginatorContainer PT union)` (+5 files, +7/−7).
 
 ### Batch 1.5j — Paginator SFC internals (18 tokens → 0)
+
 - Scope: Paginator.vue 12 + JumpToPageDropdown 2 + RowsPerPageDropdown 2 +
   JumpToPageInput 1 + PageLinks 1 (ratchet 2385 → **2367, −18**; SFC-only
   batch → generate:dts + apidoc parity skipped, ratchet still counts).
@@ -3162,6 +3196,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   exposed facade, dropdown opts/onChange)` (+6 files, +25/−25).
 
 ### Batch 1.5k — Timeline public surface + SFC getKey (value → unknown[] | null)
+
 - Scope: Timeline.ts 10→9 + Timeline.d.ts mirror 10→9 + Timeline.vue 1→0
   (ratchet 2367 → **2364, −3**; public .ts change → apidoc parity). Two
   resolvable sites: `TimelineProps.value?: any[] | undefined` →
@@ -3201,6 +3236,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   value → unknown[] | null + SFC getKey → unknown` (+4 files, +4/−4).
 
 ### Batch 1.5l — DataView SFC internals (2 tokens → 0)
+
 - Scope: DataView.vue 2→0 (ratchet 2364 → **2362, −2**; SFC-only batch
   — DataView.ts untouched, its 8 tokens are all flag-covered: instance/attrs
   ALL-row, parent TreeSelect-row (**DataView named**), PT-attrs bag ALL-row,
@@ -3246,6 +3282,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +6/−5).
 
 ### Batch 1.6a — exposed/styleExposed Record bags (28 tokens → 0)
+
 - Scope: 28 long-tail SFCs, 1 token each (ratchet 2362 → **2334, −28**;
   SFC-only batch — no public .ts change → generate:dts + apidoc parity
   skipped).
@@ -3277,6 +3314,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +29/−29).
 
 ### Batch 1.6b — inject contracts (17 tokens → 0)
+
 - Scope: 13 long-tail SFCs, 17 `inject<any>` tokens (ratchet 2334 →
   **2317, −17**; SFC-only batch — no public .ts change → generate:dts +
   apidoc parity skipped).
@@ -3320,6 +3358,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   contracts across 13 SFCs (17 tokens)` (+14 files, +96/−18).
 
 ### Batch 1.6c — DOM event handler contracts (17 tokens → 0)
+
 - Scope: 10 long-tail SFCs, 17 DOM-handler `any` tokens (ratchet 2317 →
   **2300, −17**; SFC-only batch — no public .ts change → generate:dts +
   apidoc parity skipped).
@@ -3363,6 +3402,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   handler contracts (17 tokens, 10 files)` (+11 files, +29/−25).
 
 ### Batch 1.6d — declared-type contracts (9 tokens → 0)
+
 - Scope: 5 long-tail SFCs, 9 `any` tokens (ratchet 2300 → **2291, −9**;
   SFC-only batch — no public .ts change → generate:dts + apidoc parity
   skipped). All 5 files are now fully `any`-free.
@@ -3405,6 +3445,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   contracts (9 tokens, 5 files)` (+6 files, +12/−9).
 
 ### Batch 1.6e — value-state contracts (13 tokens → 0)
+
 - Scope: 6 editable-holder-family SFCs, 13 `any` tokens (ratchet 2291 →
   **2278, −13**; SFC-only batch — no public .ts change → generate:dts +
   apidoc parity skipped). All 6 files are now fully `any`-free.
@@ -3451,6 +3492,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   contracts (13 tokens, 6 files)` (+7 files, +14/−14).
 
 ### Batch 1.6f — instance-field & event-bus contracts (14 tokens → 0)
+
 - Scope: 7 SFCs (Dock, ScrollTop, BlockUI, Terminal, SplitterPanel, Chart,
   ConfirmDialog), 14 `any` tokens (ratchet 2278 → **2264, −14**) + the
   ConfirmationOptions public widening below. All 7 files are now fully
@@ -3528,6 +3570,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   & event-bus contracts (14 tokens, 7 files)` (+10 files, +64/−50).
 
 ### Batch 1.6g — node-payload contracts (5 tokens → 0)
+
 - Scope: 2 SFCs (OrganizationChartNode, OrganizationChart), 5 `any` tokens
   (ratchet 2264 → **2259, −5**). Both files now fully `any`-free. SFC-only
   batch — no public .ts change (the new imports are `import type`, the
@@ -3557,6 +3600,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   contracts (5 tokens, 2 files)` (+3 files, +8/−6).
 
 ### Batch 1.6h — toast message & container contracts (16 tokens → 0)
+
 - Scope: 2 SFCs (Toast, ToastMessage), 16 `any` tokens (ratchet 2259 →
   **2243, −16**). Both files now fully `any`-free. SFC-only batch — no
   public .ts change (the type imports are `import type`, the entry alias is
@@ -3582,7 +3626,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `ToastMessageEntry = ToastMessageOptions & { id?: number }` — the runtime
   `add` assigns `message.id ??= messageIdx++` but the public options
   interface declares no id (the intersection documents the addition; `??=`
-  + the findIndex key reads + the template `:key` all compile; the spec's
+  - the findIndex key reads + the template `:key` all compile; the spec's
   `remove({ message, type: 'close' })` call shape verified). `styleElement`
   → `HTMLStyleElement | null` (Carousel:93 precedent — `document.createElement('style')`
   returns HTMLStyleElement, NO `!` needed; same-function reads narrow via
@@ -3611,6 +3655,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   & container contracts (16 tokens, 2 files)` (+3 files, +33/−25).
 
 ### Batch 1.6i — ref/inject/event/instance-map contracts (35 tokens → 0)
+
 - Scope: 4 SFCs (Image, StepPanel, Rating, DynamicDialog), 35 `any` tokens
   (ratchet 2243 → **2208, −35**). All four files now fully `any`-free.
   SFC-only batch — no public .ts change (DynamicDialogEntry + the three
@@ -3638,8 +3683,8 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (TieredMenu:598 house pattern). StepPanel three file-local inject
   interfaces — `PcStepperShape { $el, $id, d_value?: unknown, updateValue }`
   (mirrors the Stepper 1.6e signature) + `PcStepItemShape { value?, $el }`
-  + `PcStepListShape { $el }` (StepItem 1.6b precedent), `$pcStepper!.$el`
-  + the ternary `!` on the findSingle input (the impl guards isElement —
+  - `PcStepListShape { $el }` (StepItem 1.6b precedent), `$pcStepper!.$el`
+  - the ternary `!` on the findSingle input (the impl guards isElement —
   undefined input returns null, original tolerance preserved), updateValue
   `(val: string | number | undefined)` + four slot lambdas. Rating event
   chain per binding — onOptionClick `MouseEvent`, onFocus/onBlur
@@ -3675,6 +3720,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +81/−50).
 
 ### Batch 1.6j — tab list/tab inject + ref + event contracts (27 tokens → 0)
+
 - Scope: 2 SFCs (TabList, Tab), 27 `any` tokens (ratchet 2208 → **2181,
   −27**). Both files now fully `any`-free. SFC-only batch — no public .ts
   change → generate:dts + apidoc parity skipped. Contracts probe-verified
@@ -3748,6 +3794,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   inject + ref + event contracts (27 tokens)` (+3 files, +77/−44).
 
 ### Batch 1.6k — accordion slot-node + dual-mode value + inject contracts (31 tokens → 0)
+
 - Scope: 2 SFCs (Accordion, AccordionHeader), 31 `any` tokens (ratchet
   2181 → **2150, −31**). Both files now fully `any`-free. SFC-only batch —
   no public .ts change → generate:dts + apidoc parity skipped. Contracts
@@ -3787,7 +3834,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   unknown[] | null | undefined>` (OrderList:132 pattern for the domain not
   statically pinned — scalar single mode, array multiple mode, null on
   deactivate, string[] from the deprecated activeIndex watch's map(String))
-  + `as unknown[]` casts at includes/filter/push/map + `isItemActive(value:
+  - `as unknown[]` casts at includes/filter/push/map + `isItemActive(value:
   unknown)` / `updateValue(newValue: string | number | undefined)` + the
   six get* helpers on AccordionTabNode + `onTabClick(event: MouseEvent)` +
   template casts (`as boolean` :disabled, `as string` :class).
@@ -3817,6 +3864,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +80/−43).
 
 ### Batch 1.6l — scroll panel event + listener + indexed-write contracts (12 tokens → 0)
+
 - Scope: 1 SFC (ScrollPanel), 12 `any` tokens (ratchet 2150 → **2138,
   −12**). The file is now fully `any`-free. SFC-only batch — no public .ts
   change → generate:dts + apidoc parity skipped. Contracts probe-verified
@@ -3836,14 +3884,14 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `@keydown="onKeyDown($event)"`); the bar domain is exactly the onKeyDown
   call-site set ('scrollTop'/'scrollLeft' literals, L178/184/204/210);
   onScroll's target is the content div carrying `@scroll` (the local const
-  + `as HTMLElement` cast follows the VirtualScroller:754 precedent —
+  - `as HTMLElement` cast follows the VirtualScroller:754 precedent —
   event.target is stable during synchronous handling, so the single read
   is identical to the original's four); the mouseup wrapper takes no
   arguments (the existing bind-site NB) so `(() => void)` is the exact let
   type; the mousemove wrapper's param is the event it forwards (pageX/
   pageY reads downstream).
 - Contracts: `documentMouseMoveListener: ((e: MouseEvent) => void) | null`
-  + `documentMouseUpListener: (() => void) | null` (+ the bind-site
+  - `documentMouseUpListener: (() => void) | null` (+ the bind-site
   wrapper `(e: MouseEvent)`); onYBarMouseDown/onXBarMouseDown/
   onDocumentMouseMove/onMouseMoveForXBar/onMouseMoveForYBar → MouseEvent;
   onScroll → `Event` + `const target = event.target as HTMLElement`
@@ -3866,6 +3914,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   +28/−21).
 
 ### Batch 1.6m — steps model + item + keyboard-nav contracts (22 tokens → 0)
+
 - Scope: 1 SFC (Steps), 22 `any` tokens (ratchet 2138 → **2116, −22**).
   The file is now fully `any`-free. SFC-only batch — no public .ts change
   (the d.ts source of truth is `steps/Steps.ts`, untouched; the generator
@@ -3921,6 +3970,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   item + keyboard-nav contracts (22 tokens)` (+2 files, +40/−33).
 
 ### Batch 1.6n — dock model + focus-index + menu-item contracts (16 tokens → 0)
+
 - Scope: 1 SFC (DockSub), 16 `any` tokens (ratchet 2116 → **2100, −16**).
   The file is now fully `any`-free. SFC-only batch — no public .ts change
   (dock/Dock.ts untouched; the d.ts generator reads types modules, not
@@ -3981,3 +4031,59 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   :3000 HTTP 200, clean `lsof -ti:3000` teardown.
 - Commit: `4f462acf5` `types(any-eradication): batch 1.6n — dock model +
   focus-index + menu-item contracts (16 tokens)` (+2 files, +26/−18).
+
+### Batch 1.6o — cascadeselect processed-option contracts (21 tokens → 0)
+- Scope: 2 SFCs (CascadeSelectSub 21 tokens; CascadeSelect parent carries
+  the export block, 0 tokens before/after), ratchet 2100 → **2079, −21**.
+  Both files fully `any`-free. SFC-only batch — no public .ts change
+  (cascadeselect/CascadeSelect.ts untouched; the d.ts generator reads types
+  modules, not SFCs, and SFC exports never reach typedoc) → generate:dts +
+  apidoc parity skipped; post-commit dts:drift green. The 1.2c deferral
+  ("CascadeSelectSub deferred to the follow-up — its `.key` read at L137 is
+  the main typing hook") is discharged here.
+- Evidence: the parent already owned the canonical shapes —
+  `ProcessedOption` (option/index/level/key/parent/parentKey/children/
+  selected) + `type CascadeSelectOption = Record<string, unknown>` +
+  `activeOptionPath = ref<ProcessedOption[]>` +
+  `processedOptions = computed(() => createProcessedOptions(...))` — but
+  unexported. The TieredMenu:868/MegaMenu:839 precedent exports the family
+  shape from a plain `<script lang="ts">` block "so TieredMenuSub.vue can
+  type-import it; deliberately NOT in TieredMenu.ts, because the .ts files
+  are the public types surface" — CascadeSelect.vue gets the identical
+  block (CascadeSelectOption rides along so the exported shape is
+  self-contained; the original "Internal record shape" comment moves with
+  it; FocusedOptionInfo/OptionChangeEvent stay in setup — both blocks share
+  module scope, MegaMenu precedent). The Sub imports
+  `import type { ProcessedOption } from './CascadeSelect.vue'`
+  (TieredMenuSub:2-3 exact form — circular but type-only, the cycle erases
+  at runtime).
+- Contracts: options/activeOptionPath props → `PropType<ProcessedOption[]>`
+  (the parent passes processedOptions + the activeOptionPath ref; the Sub's
+  recursion passes processedOption.children — same type all the way down);
+  twelve processed-option helpers → `processedOption: ProcessedOption`
+  (`.option` stays the loose `Record<string, unknown>` — resolveFieldData
+  `(data: any, field: any): any` reads user-supplied fields off it; equals
+  `(obj1: any, obj2: any): boolean`; isNotEmpty `(value: any): boolean`);
+  isOptionActive's `path.key` read (the 1.2c typing hook) now resolves
+  through the typed activeOptionPath; the three option handlers →
+  `(event: MouseEvent, processedOption: ProcessedOption)` (the template
+  binds @click/@mouseenter/@mousemove; the array-form emits are unchecked);
+  containerRef → the house function-ref signature
+  `el: Element | ComponentPublicInstance | null` + `container.value = el as
+  HTMLElement | null` (TieredMenu:851/TieredMenuSub:187/Toast:121/
+  Galleria:229 + the parent's own overlayRef in the same file).
+- Verification: in-place — the cross-file type export rules out a scratch
+  probe (the Sub imports the parent's export; both files were committed,
+  git checkout the revert net); vue-tsc 0E first run across the package,
+  then the full gate loop.
+- Keeps: none — all 21 converted (12 single-param helpers + 3 double-token
+  handlers + 2 array props + containerRef).
+- Runtime behavior unchanged: type-only edits (+53/−38 across 3 files —
+  2 SFCs + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
+  needed) · ratchet 2100 → **2079 (−21)** lowered in the same commit ·
+  post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
+  200, clean `lsof -ti:3000` teardown.
+- Commit: `cbf8fdb4d` `types(any-eradication): batch 1.6o — cascadeselect
+  processed-option contracts (21 tokens)` (+3 files, +53/−38).
