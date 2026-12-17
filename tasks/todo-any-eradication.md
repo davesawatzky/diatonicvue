@@ -39,6 +39,7 @@ from memory.
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
 | TreeNode | model `data?: any` + `[key: string]: any` index signature | data = consumer-supplied domain payload — showcase TemplateDoc binds `slotProps.node.data` to `:href` ×4 (`unknown` breaks showcase typecheck), zero typed reads in-repo, no runtime evidence for a tighter type (DataTable data-generic row rationale); index signature = intentional custom-field extension point (MenuItem model row class) | keep |
 | Tree (then InputGroup, InputGroupAddon, OrganizationChart — same shape ×4) | Slots catch-all `[key: string]: (node: any) => VNode[]` | `@todo`-marked placeholder in source — the named slots carry the real contract; param shape undocumented, no runtime evidence for a tighter type; 4 files share the shape with divergent param meanings | keep (placeholder catch-all — revisit with a slots typing pass) |
+| ConfirmationOptions (1.6f — not an `any` retention) | `acceptProps`/`rejectProps` `object` → `ButtonProps` + new `closeOnEscape?: boolean` member | ConfirmDialog template/script read the ButtonProps surface (`rejectProps?.text`, `acceptProps.icon`) and the JSDoc already declared `@type {ButtonProps}`; `closeOnEscape` is consumed by the ConfirmDialog computed → Dialog `close-on-escape` but was absent from the interface. Object-literal consumers now face excess-property checks (narrowing) | accepted root-cause fix (1.6f; apidoc parity CHANGED 2 + ADDED 1 · LOST 0) |
 
 ## Phase 0: spike — TreeSelect end-to-end
 
@@ -312,6 +313,17 @@ structure proof in comment) · `expandPath(path: string[])`.
         d_value/updateValue/isStepActive → `string | number | undefined`
         per the [String, Number] prop domain; Tabs orientation cast per
         the documented vestigial-read quirk)
+  - [x] 1.6f instance-field & event-bus contracts (14 → 0 across 7 files)
+        (2026-12-16; ratchet −14; Dock `MediaQueryList | null` + Slider-
+        style listener closure; ScrollTop/BlockUI element containers with
+        `!` at the unguarded/assign sites; Terminal commands
+        `{ text, response? }` + unknown listener param; SplitterPanel
+        vnode name via `as unknown as { name?: string }`; Chart root
+        typed `Chart` class + generateLegend cast; ConfirmDialog
+        `ConfirmationOptions | null` + template casts (MegaMenuSub 1.1c
+        precedent) + EventBus contravariant listeners; ConfirmationOptions
+        public widening — acceptProps/rejectProps → ButtonProps +
+        closeOnEscape member)
 
 ## Phase 2: forms + icons
 
@@ -3333,3 +3345,80 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   teardown.
 - Commit: `634047e1f` `types(any-eradication): batch 1.6e — value-state
   contracts (13 tokens, 6 files)` (+7 files, +14/−14).
+
+### Batch 1.6f — instance-field & event-bus contracts (14 tokens → 0)
+- Scope: 7 SFCs (Dock, ScrollTop, BlockUI, Terminal, SplitterPanel, Chart,
+  ConfirmDialog), 14 `any` tokens (ratchet 2278 → **2264, −14**) + the
+  ConfirmationOptions public widening below. All 7 files are now fully
+  `any`-free. Contracts scratch-verified with vue-tsc before apply
+  (throwaway SFC reproducing every pattern, incl. template reads of
+  nullable refs → TS18047/TS2339; 0 errors after the final shapes).
+- Contracts: Dock `query` → `ref<MediaQueryList | null>` (bind side narrows
+  via assignment — persists across calls; `!` at the unbind
+  `removeEventListener`) + `matchMediaListener` → `(() => void) | null`
+  (Slider.vue:68 precedent). ScrollTop `container` →
+  `HTMLElement | null | undefined` (TieredMenu `menubar` precedent;
+  `if (container)` narrows for `ZIndex.clear`). BlockUI `mask` →
+  `HTMLElement | null` + `!` on both `createElement` assignments (returns
+  `HTMLElement | undefined`) and the three unguarded `removeMask` reads
+  (latent null-reachability preserved — `removeChild` still throws as
+  before). Terminal `commands` → `ref<{ text: string, response?: unknown
+  }[]>` (comma delimiter per `style/member-delimiter-style`; TieredMenu:105
+  precedent) + `responseListener(response: unknown)` (TerminalService
+  on/off take `fn: any` — its 3 `any`s are public .ts, out of scope).
+  SplitterPanel `nestedState` → `ref<boolean | null>` + vnode name read
+  via `(child.type as unknown as { name?: string }).name` (VNodeTypes
+  union has no `.name`; double-cast precedent GalleriaContent/InputOtp/
+  ColumnFilter/DataTable). Chart: the root `'chart.js'` `Chart` export is
+  the TYPED generic class (`dist/types/index.d.ts:421`), not the loose
+  `core.controller` class the plan notes assumed — `update(mode?)` is
+  optional (the planned `update(undefined)` workaround unnecessary; bare
+  `chart.update()` compiles), `toBase64Image(): string` typed, and
+  `generateLegend` is ABSENT → `(chart as Chart & { generateLegend: () =>
+  unknown }).generateLegend()` cast kept (function-property form per
+  `ts/method-signature-style`; documented latent throw, existing comment
+  "Kept for API parity (TODO(phase-3))"). `canvas` →
+  `ref<HTMLCanvasElement | null>` + `canvas.value!` at the ctor; `chart`
+  → `Chart | null` + `chart!` at getBase64Image. ConfirmDialog
+  `confirmation` → `ref<ConfirmationOptions | null>`; template read sites
+  cast `(confirmation as ConfirmationOptions).x` (template casts are
+  campaign practice — MegaMenuSub 1.1c `e53a19dc6` verified via git
+  blame); `confirmListener` → `((options: unknown) => void) | null`
+  (EventBus `Handler = (evt: unknown) => void` contravariance,
+  strictFunctionTypes) with inner `(options as ConfirmationOptions)`
+  casts + `!` at the `off()` calls (no assignment narrowing in
+  onBeforeUnmount); `closeListener` → `(() => void) | null`; unguarded
+  script reads get `!` (autoFocusAccept/Reject, accept/reject/onHide —
+  latent null-throws preserved); the dead false-branch ternaries
+  (acceptIcon/rejectIcon) preserved with `!` on the provably-null branch
+  (comment updated from "verbatim"; TS2339 on `never` otherwise — member
+  access on a null-narrowed ref errors even via `?.`); `:position` cast
+  `position as ConfirmationOptions['position']` — the computed must keep
+  returning `null` (Vue prop semantics: `null` ≠ `undefined`, defaults do
+  not fire for `null`), so the runtime-preserving fix is the cast, not a
+  `?? undefined` swap.
+- Public .ts: ConfirmationOptions.ts `acceptProps`/`rejectProps` `object`
+  → `ButtonProps` (JSDoc already declared `@type {ButtonProps}`; template
+  `rejectProps?.text` cannot be cast through `object` — TS2339; Carousel.d.ts
+  `primevue/button` type-import precedent) + `closeOnEscape?: boolean |
+  undefined` (the ConfirmDialog computed consumes it → Dialog
+  `close-on-escape`; absent from the interface despite the runtime read —
+  honest typing of the consumed contract). Flag-list row added (consumer
+  narrowing: excess-property checks on object literals). dts regenerated
+  in-batch; drift confined to confirmationoptions (expected).
+- Keeps: none — all 14 converted; the flag row records the public-surface
+  deviation, not a retained `any`.
+- Runtime behavior unchanged: type-only edits (+64/−50 across 10 files —
+  7 SFCs + ConfirmationOptions .ts/.d.ts + ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly — after fixing the
+  batch's own `member-delimiter-style` error + `method-signature-style`
+  warning to house style and re-certifying typecheck/unit) · ratchet
+  2278 → **2264 (−14)** lowered in the same commit · apidoc parity vs
+  pre snapshot: CHANGED 2 (acceptProps/rejectProps type) + ADDED 1
+  (closeOnEscape) · LOST 0 (also 0 REMOVED vs the 758a52f3c master
+  baseline — 214 cumulative changed paths) · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `9d2af5264` `types(any-eradication): batch 1.6f — instance-field
+  & event-bus contracts (14 tokens, 7 files)` (+10 files, +64/−50).
