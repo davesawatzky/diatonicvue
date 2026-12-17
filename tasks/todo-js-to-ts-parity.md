@@ -45,7 +45,7 @@ retirement = decision point at core C close-out).
 
 ## Phase 4: buses + composables
 
-- [ ] Batch 6 — 4 event buses (first-ever types; folder `types` fields) ·
+- [x] Batch 6 — 4 event buses (first-ever types; folder `types` fields) ·
       4 composables (shadow d.ts → generated; AD-3 surface parity).
 
 ## Phase 4.5: core (scope amendment 2026-12-17)
@@ -530,3 +530,106 @@ Findings:
   packages/mcp/data/components.json.
 
 Commits: `42614ef83` (code + generated, 33 files) + ledger backfill (this file).
+
+### Batch 6 — event buses · composables (implemented, gates green, post-commit drift clean)
+
+Converted eight primevue runtimes (AD-1; no merges — every module kept its
+own folder): four identical 2-line event bus runtimes (ConfirmationEventBus
+· ToastEventBus · DynamicDialogEventBus · OverlayEventBus — first-ever
+generated types, no mirror existed), the three inject-pattern composables
+(UseConfirm · UseDialog · UseToast — shadow d.ts mirrors -> generated) and
+UseStyle (pure `export * from '@primevue/core/usestyle'`, byte-identical to
+its mirror). The eight `.js` runtimes are deleted; folder package.json
+main/module -> `.ts` (8 folders; the four bus folders gain the `types`
+field); root exports map + UMD barrel regenerated (prebuild) — ESM barrel
+byte-identical (folder-based entries).
+
+Batch-specific decisions:
+
+- Bus named-const pattern: `const <Name>EventBus: EventBusOptions =
+  EventBus()` + `export default` — the anonymous `export default
+  EventBus()` form emits `declare const _default` (probe-verified), which
+  is unacceptable in a first-ever public d.ts; named-const matches the
+  committed terminalservice/TerminalService shape (batch 5 precedent) and
+  emits `import type { EventBusOptions }` + `declare const <Name>:
+  EventBusOptions`. The annotation is redundant for inference (EventBus()
+  returns EventBusOptions — probe without it emits an inline
+  `import("…").EventBusOptions` reference instead) but keeps the emit a
+  clean house-style reference. Compiles away (AD-7); the four conversions
+  are the documented default→const category (batch 5's TerminalService).
+- Composable typing: explicit `: symbol` on the injection symbols — plain
+  `Symbol('x')` infers `unique symbol` (probe-verified) and the mirrors
+  declare `symbol`. Inline return annotations reproduce the mirror surfaces
+  verbatim (multi-line emit preserved — probe-verified). vue's `inject`
+  overloads accept only `InjectionKey<T> | string`, so the key is cast at
+  the call site (`as InjectionKey<Use{Confirm,Dialog,Toast}Instance>`)
+  through a cast-only local interface — elided from the d.ts emit
+  (probe-verified); the public surface keeps the mirror shape. The runtime's
+  `if (!x) throw` guard narrows the first overload's `T | undefined` —
+  bodies byte-preserved.
+  Lint forced `interface` over object-literal `type` for the cast helpers
+  (ts/consistent-type-definitions, 2 errors, fixed pre-commit).
+- AD-3: the three composable mirrors regenerate **whitespace-only**
+  (the hand-written blank line after the import block; the generated emit
+  has none) — within the campaign allowance, no flag-list row. The bus d.ts
+  files are first-ever (no parity target). UseStyle.d.ts regenerates
+  identical.
+- Gate regex extension: `TS_VALUE_EXPORT_RE` gains `\bexport\s+\*` —
+  UseStyle.ts is a converted pure re-export runtime and would otherwise
+  lose the `primevue/usestyle` entry (the gate never matched `export *`).
+  `export type *` stays type-only (the `type` keyword precedes the star).
+  False-positive scan: within primevue/src only Config.ts already carries
+  `export *` (accepted via its default re-export); core's index.ts/utils
+  and forms' index.ts are accepted the same way; `.d.ts` mirrors are never
+  gated. Blast radius: primevue prebuild + rollup only (the sole
+  `isTsRuntimeModule` consumers).
+- prebuild: UMD template's four hardcoded composable paths flip `.js` ->
+  `.ts` (the batch-1 note "composable paths follow files per-directory");
+  the generated bus UMD sections pick up `.ts` automatically from
+  `resolveRuntimeFile` (`.vue > .js > .ts`, `.ts` arm gated).
+- Import style: type import line + value import line from the same module
+  (`@primeuix/utils/eventbus`) — no dual-import precedent existed in the
+  repo; antfu import-sort accepted the pair unmodified.
+
+Declaration surface: composables mirror-parity (whitespace-only); buses
+carry clean first-ever types; generator run stable — 264 declarations,
+batch 1–5 outputs zero-churn.
+
+Gates (re-measured 2026-12-17, post-code-commit): vue-tsc primevue 0E ·
+typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) · lint 0E/3687W
+(zero new; the two consistent-type-definitions errors fixed pre-commit) ·
+ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at baseline —
+zero new `any` tokens) · apidoc index.json byte-identical to pristine
+baseline (2616968 bytes) · full primevue `build` green — dist verified:
+the 8 folders ship index.mjs + index.d.ts + folder pkg (types ->
+./index.d.ts); UMD bundles all four buses + three composables (the three
+"No PrimeVue … provided!" error strings intact, `@primeuix/utils/eventbus`
+inlined, no `.ts` source leakage); `dist/tree/index.d.ts` still Tree's
+(batch-5 exclusion intact) · dts:drift zero-diff post-commit (4 packages).
+
+AD-7 evidence (machine check, all 8 pairs): both sides transpiled with
+`tsc --removeComments` (target es2022, module esnext; harness needs
+`--ignoreConfig` — a tsconfig in cwd blocks file args — and `--allowJs`
+for the `.js` side) and diffed — 4/8 **byte-identical** (UseConfirm ·
+UseDialog · UseToast · UseStyle: annotations + casts erase, UseStyle is a
+pure rename) + 4/8 differing **only** in the documented non-observable
+binding conversion (`export default EventBus();` -> `const <Name>EventBus
+= EventBus(); export default <Name>EventBus;` ×4 — the batch-5 category).
+Nothing else differs.
+
+Findings:
+
+- tsc emit probes (all informed the design): `const S = Symbol('x')` ->
+  `unique symbol`; anonymous default export -> `declare const _default`;
+  unannotated bus const -> inline `import("…").EventBusOptions` reference;
+  local types used only in erased casts -> elided from emit.
+- Stale-reference sweep: zero `.js` references to the eight converted
+  modules; the only hits are the **core** usestyle folder package.json +
+  core exports map (core D batch — intentionally `.js`).
+- No specs touch the buses/composables (spec sweep empty); the ~20
+  non-spec importers resolve via the prebuild-regenerated exports map.
+- Known-dirty generated artifacts left uncommitted per campaign
+  convention: apps/showcase apidoc/llms files,
+  packages/mcp/data/components.json.
+
+Commits: `848c20295` (code + generated, 34 files) + ledger backfill (this file).
