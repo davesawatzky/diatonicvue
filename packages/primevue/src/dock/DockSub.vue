@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MenuItem } from 'primevue/menuitem'
 import type { PropType } from 'vue'
 import { find, findSingle } from '@primeuix/utils/dom'
 import { resolve } from '@primeuix/utils/object'
@@ -18,7 +19,7 @@ const props = defineProps({
     default: 'bottom',
   },
   model: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<MenuItem[]>,
     default: null,
   },
   templates: {
@@ -51,10 +52,11 @@ const emit = defineEmits(['focus', 'blur'])
 // Mirrors the original's `data() { currentIndex, focused,
 // focusedOptionIndex }`. Rides `state` for the `$params.state`/`$data`
 // surface. NB: `focusedOptionIndex` is DECLARED as -1 but assigned string
-// item ids in `changeFocusedOptionIndex` (original quirk) → `any`.
+// item ids in `changeFocusedOptionIndex` (original quirk) — the
+// `number | string | null` domain documents it.
 const currentIndex = ref(-3)
 const focused = ref(false)
-const focusedOptionIndex = ref<any>(-1)
+const focusedOptionIndex = ref<number | string | null>(-1)
 
 const state = reactive({ currentIndex, focused, focusedOptionIndex })
 
@@ -68,11 +70,11 @@ const list = ref()
 // `instance.disabled` through THIS facade (DockSub calls `cx('item')`
 // itself) → both in `exposed`. Declared before the `useBaseComponent` call
 // (function declarations hoist; order kept explicit for readability).
-function isItemActive(id: any) {
+function isItemActive(id: string) {
   return id === focusedOptionIndex.value
 }
 
-function disabled(item: any) {
+function disabled(item: MenuItem) {
   return typeof item.disabled === 'function'
     ? item.disabled()
     : item.disabled
@@ -87,8 +89,12 @@ const base = useBaseComponent(props, {
 })
 
 const focusedOptionId = computed(() => {
+  // NB: the `as string` — a non-sentinel index holds the string item id
+  // changeFocusedOptionIndex writes (getAttribute); the
+  // aria-activedescendant domain is string (the Select/TieredMenu
+  // committed `string | null` shape).
   return focusedOptionIndex.value !== -1
-    ? focusedOptionIndex.value
+    ? focusedOptionIndex.value as string
     : null
 })
 
@@ -100,13 +106,13 @@ function getItemId(index: number) {
   return `${idx.value}_${index}`
 }
 
-function getItemProp(processedItem: any, name: string) {
+function getItemProp(processedItem: MenuItem, name: string) {
   return processedItem && processedItem.item
     ? resolve(processedItem.item[name])
     : undefined
 }
 
-function getPTOptions(key: string, item: any, index: number) {
+function getPTOptions(key: string, item: MenuItem, index: number) {
   return base.ptm(key, {
     context: {
       index,
@@ -116,8 +122,10 @@ function getPTOptions(key: string, item: any, index: number) {
   })
 }
 
-function isSameMenuItem(event: any) {
-  return event.currentTarget && (event.currentTarget.isSameNode(event.target) || event.currentTarget.isSameNode(event.target.closest('[data-pc-section="item"]')))
+function isSameMenuItem(event: MouseEvent) {
+  const currentTarget = event.currentTarget as HTMLElement | null
+
+  return currentTarget && (currentTarget.isSameNode(event.target as Node) || currentTarget.isSameNode((event.target as Element).closest('[data-pc-section="item"]')))
 }
 
 function onListMouseLeave() {
@@ -128,7 +136,7 @@ function onItemMouseEnter(index: number) {
   currentIndex.value = index
 }
 
-function onItemClick(event: any, processedItem: any) {
+function onItemClick(event: MouseEvent, processedItem: MenuItem) {
   if (isSameMenuItem(event)) {
     const command = getItemProp(processedItem, 'command')
 
@@ -136,19 +144,19 @@ function onItemClick(event: any, processedItem: any) {
   }
 }
 
-function onListFocus(event: any) {
+function onListFocus(event: FocusEvent) {
   focused.value = true
   changeFocusedOptionIndex(0)
   emit('focus', event)
 }
 
-function onListBlur(event: any) {
+function onListBlur(event: FocusEvent) {
   focused.value = false
   focusedOptionIndex.value = -1
   emit('blur', event)
 }
 
-function onListKeyDown(event: any) {
+function onListKeyDown(event: KeyboardEvent) {
   switch (event.code) {
     case 'ArrowDown': {
       if (props.position === 'left' || props.position === 'right')
@@ -233,7 +241,7 @@ function onSpaceKey() {
     : element && element.click()
 }
 
-function findNextOptionIndex(index: any) {
+function findNextOptionIndex(index: string | number | null) {
   const menuitems = find(list.value, 'li[data-pc-section="item"][data-p-disabled="false"]')
   const matchedOptionIndex = [...menuitems].findIndex(link => link.id === index)
 
@@ -242,7 +250,7 @@ function findNextOptionIndex(index: any) {
     : 0
 }
 
-function findPrevOptionIndex(index: any) {
+function findPrevOptionIndex(index: string | number | null) {
   const menuitems = find(list.value, 'li[data-pc-section="item"][data-p-disabled="false"]')
   const matchedOptionIndex = [...menuitems].findIndex(link => link.id === index)
 
@@ -263,7 +271,7 @@ function changeFocusedOptionIndex(index: number) {
   focusedOptionIndex.value = menuitems[order].getAttribute('id')
 }
 
-function getMenuItemProps(item: any, index: number) {
+function getMenuItemProps(item: MenuItem, index: number) {
   return {
     action: mergeProps(
       {
