@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { StyleValue } from 'vue'
 import { findSingle, focus, getAttribute, getOffset, getWidth } from '@primeuix/utils/dom'
 import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
 import ChevronLeftIcon from '@primevue/icons/chevronleft'
@@ -82,21 +83,32 @@ const { $id } = base
 const slots = useSlots()
 
 // String template refs (the original read `this.$refs.content` & co.).
-const content = ref<any>(null)
-const nav = ref<any>(null)
-const inkbar = ref<any>(null)
-const prevBtn = ref<any>(null)
-const nextBtn = ref<any>(null)
+const content = ref<HTMLElement | null>(null)
+const nav = ref<HTMLElement | null>(null)
+const inkbar = ref<HTMLElement | null>(null)
+const prevBtn = ref<HTMLElement | null>(null)
+const nextBtn = ref<HTMLElement | null>(null)
 
 Object.assign(styleExposed, { getTabProp, d_activeIndex })
 
+// Structural read surface of the deprecated <TabPanel> slot children:
+// the vnodes (VNode[] from slots.default!) are read by `type.name`,
+// `children` (named slots or nested arrays) and `props`; the boundary cast
+// at the slots read pins that surface (VNode's own type/children unions are
+// far wider than the reads).
+interface TabPanelNode {
+  type: { name?: string }
+  children?: Record<string, unknown>
+  props?: Record<string, unknown>
+}
+
 const tabs = computed(() => {
-  return slots.default!().reduce((tabs: any[], child: any) => {
+  return (slots.default!() as TabPanelNode[]).reduce((tabs: TabPanelNode[], child) => {
     if (isTabPanel(child)) {
       tabs.push(child)
     }
     else if (child.children && child.children instanceof Array) {
-      child.children.forEach((nestedChild: any) => {
+      child.children.forEach((nestedChild) => {
         if (isTabPanel(nestedChild)) {
           tabs.push(nestedChild)
         }
@@ -134,7 +146,7 @@ onUpdated(() => {
   props.scrollable && updateButtonState()
 })
 
-function isTabPanel(child: any) {
+function isTabPanel(child: TabPanelNode) {
   return child.type.name === 'TabPanel'
 }
 
@@ -142,12 +154,12 @@ function isTabActive(index: number) {
   return d_activeIndex.value === index
 }
 
-function getTabProp(tab: any, name: string) {
+function getTabProp(tab: TabPanelNode, name: string) {
   return tab.props ? tab.props[name] : undefined
 }
 
-function getKey(tab: any, index: number) {
-  return getTabProp(tab, 'header') || index
+function getKey(tab: TabPanelNode, index: number) {
+  return getTabProp(tab, 'header') as string || index
 }
 
 function getTabHeaderActionId(index: number) {
@@ -158,7 +170,7 @@ function getTabContentId(index: number) {
   return `${$id.value}_${index}_content`
 }
 
-function getTabPT(tab: any, key: string, index: number) {
+function getTabPT(tab: TabPanelNode, key: string, index: number) {
   const count = tabs.value.length
   const tabMetaData = {
     props: tab.props,
@@ -176,17 +188,17 @@ function getTabPT(tab: any, key: string, index: number) {
     },
   }
 
-  return mergeProps(base.ptm(`tabpanel.${key}`, { tabpanel: tabMetaData }), base.ptm(`tabpanel.${key}`, tabMetaData), base.ptmo(getTabProp(tab, 'pt'), key, tabMetaData))
+  return mergeProps(base.ptm(`tabpanel.${key}`, { tabpanel: tabMetaData }), base.ptm(`tabpanel.${key}`, tabMetaData), base.ptmo(getTabProp(tab, 'pt') as Record<string, unknown>, key, tabMetaData))
 }
 
-function onScroll(event: any) {
+function onScroll(event: Event) {
   props.scrollable && updateButtonState()
 
   event.preventDefault()
 }
 
 function onPrevButtonClick() {
-  const contentEl = content.value
+  const contentEl = content.value!
   const width = getWidth(contentEl)
   const pos = contentEl.scrollLeft - width
 
@@ -196,7 +208,7 @@ function onPrevButtonClick() {
 }
 
 function onNextButtonClick() {
-  const contentEl = content.value
+  const contentEl = content.value!
   const width = getWidth(contentEl) - getVisibleButtonWidths()
   const pos = contentEl.scrollLeft + width
   const lastPos = contentEl.scrollWidth - width
@@ -206,12 +218,12 @@ function onNextButtonClick() {
     : pos
 }
 
-function onTabClick(event: any, tab: any, index: number) {
+function onTabClick(event: MouseEvent, tab: TabPanelNode, index: number) {
   changeActiveIndex(event, tab, index)
   emit('tab-click', { originalEvent: event, index })
 }
 
-function onTabKeyDown(event: any, tab: any, index: number) {
+function onTabKeyDown(event: KeyboardEvent, tab: TabPanelNode, index: number) {
   switch (event.code) {
     case 'ArrowLeft':
       onTabArrowLeftKey(event)
@@ -248,8 +260,8 @@ function onTabKeyDown(event: any, tab: any, index: number) {
   }
 }
 
-function onTabArrowRightKey(event: any) {
-  const nextHeaderAction = findNextHeaderAction(event.target.parentElement)
+function onTabArrowRightKey(event: KeyboardEvent) {
+  const nextHeaderAction = findNextHeaderAction((event.target as HTMLElement).parentElement)
 
   nextHeaderAction
     ? changeFocusedTab(event, nextHeaderAction)
@@ -257,8 +269,8 @@ function onTabArrowRightKey(event: any) {
   event.preventDefault()
 }
 
-function onTabArrowLeftKey(event: any) {
-  const prevHeaderAction = findPrevHeaderAction(event.target.parentElement)
+function onTabArrowLeftKey(event: KeyboardEvent) {
+  const prevHeaderAction = findPrevHeaderAction((event.target as HTMLElement).parentElement)
 
   prevHeaderAction
     ? changeFocusedTab(event, prevHeaderAction)
@@ -266,38 +278,38 @@ function onTabArrowLeftKey(event: any) {
   event.preventDefault()
 }
 
-function onTabHomeKey(event: any) {
+function onTabHomeKey(event: KeyboardEvent) {
   const firstHeaderAction = findFirstHeaderAction()
 
   changeFocusedTab(event, firstHeaderAction)
   event.preventDefault()
 }
 
-function onTabEndKey(event: any) {
+function onTabEndKey(event: KeyboardEvent) {
   const lastHeaderAction = findLastHeaderAction()
 
   changeFocusedTab(event, lastHeaderAction)
   event.preventDefault()
 }
 
-function onPageDownKey(event: any) {
-  scrollInView({ index: nav.value.children.length - 2 })
+function onPageDownKey(event: KeyboardEvent) {
+  scrollInView({ index: nav.value!.children.length - 2 })
   event.preventDefault()
 }
 
-function onPageUpKey(event: any) {
+function onPageUpKey(event: KeyboardEvent) {
   scrollInView({ index: 0 })
   event.preventDefault()
 }
 
-function onTabEnterKey(event: any, tab: any, index: number) {
+function onTabEnterKey(event: KeyboardEvent, tab: TabPanelNode, index: number) {
   changeActiveIndex(event, tab, index)
 
   event.preventDefault()
 }
 
-function findNextHeaderAction(tabElement: any, selfCheck = false): any {
-  const headerElement = selfCheck ? tabElement : tabElement.nextElementSibling
+function findNextHeaderAction(tabElement: Element | null, selfCheck = false): Element | null {
+  const headerElement = selfCheck ? tabElement : tabElement!.nextElementSibling
 
   return headerElement
     ? getAttribute(headerElement, 'data-p-disabled') || getAttribute(headerElement, 'data-pc-section') === 'inkbar'
@@ -306,8 +318,8 @@ function findNextHeaderAction(tabElement: any, selfCheck = false): any {
     : null
 }
 
-function findPrevHeaderAction(tabElement: any, selfCheck = false): any {
-  const headerElement = selfCheck ? tabElement : tabElement.previousElementSibling
+function findPrevHeaderAction(tabElement: Element | null, selfCheck = false): Element | null {
+  const headerElement = selfCheck ? tabElement : tabElement!.previousElementSibling
 
   return headerElement
     ? getAttribute(headerElement, 'data-p-disabled') || getAttribute(headerElement, 'data-pc-section') === 'inkbar'
@@ -317,14 +329,14 @@ function findPrevHeaderAction(tabElement: any, selfCheck = false): any {
 }
 
 function findFirstHeaderAction() {
-  return findNextHeaderAction(nav.value.firstElementChild, true)
+  return findNextHeaderAction(nav.value!.firstElementChild, true)
 }
 
 function findLastHeaderAction() {
-  return findPrevHeaderAction(nav.value.lastElementChild, true)
+  return findPrevHeaderAction(nav.value!.lastElementChild, true)
 }
 
-function changeActiveIndex(event: any, tab: any, index: number) {
+function changeActiveIndex(event: MouseEvent | KeyboardEvent, tab: TabPanelNode, index: number) {
   if (!getTabProp(tab, 'disabled') && d_activeIndex.value !== index) {
     d_activeIndex.value = index
 
@@ -335,13 +347,13 @@ function changeActiveIndex(event: any, tab: any, index: number) {
   }
 }
 
-function changeFocusedTab(event: any, element: any) {
+function changeFocusedTab(event: KeyboardEvent, element: Element | null) {
   if (element) {
-    focus(element)
+    focus(element as HTMLElement)
     scrollInView({ element })
 
     if (props.selectOnFocus) {
-      const index = parseInt(element.parentElement.dataset.pcIndex, 10)
+      const index = parseInt(element.parentElement!.dataset.pcIndex as string, 10)
       const tab = tabs.value[index]
 
       changeActiveIndex(event, tab, index)
@@ -349,8 +361,8 @@ function changeFocusedTab(event: any, element: any) {
   }
 }
 
-function scrollInView({ element, index = -1 }: { element?: any, index?: number }) {
-  const currentElement = element || nav.value.children[index]
+function scrollInView({ element, index = -1 }: { element?: Element, index?: number }) {
+  const currentElement = element || nav.value!.children[index]
 
   if (currentElement) {
     currentElement.scrollIntoView && currentElement.scrollIntoView({ block: 'nearest' })
@@ -358,23 +370,25 @@ function scrollInView({ element, index = -1 }: { element?: any, index?: number }
 }
 
 function updateInkBar() {
-  const tabHeader = nav.value.children[d_activeIndex.value]
+  const tabHeader = nav.value!.children[d_activeIndex.value] as HTMLElement
 
-  inkbar.value.style.width = `${getWidth(tabHeader)}px`
-  inkbar.value.style.left = `${(getOffset(tabHeader).left as number) - (getOffset(nav.value).left as number)}px`
+  inkbar.value!.style.width = `${getWidth(tabHeader)}px`
+  inkbar.value!.style.left = `${(getOffset(tabHeader).left as number) - (getOffset(nav.value).left as number)}px`
 }
 
 function updateButtonState() {
-  const contentEl = content.value
+  const contentEl = content.value!
   const { scrollLeft, scrollWidth } = contentEl
   const width = getWidth(contentEl)
 
   isPrevButtonDisabled.value = scrollLeft === 0
-  isNextButtonDisabled.value = parseInt(scrollLeft) === scrollWidth - width
+  // lib.dom parseInt takes string; the ORIGINAL passes the numeric scrollLeft
+  // (the ColumnFilter:407 `as unknown as` seam form keeps that type-only).
+  isNextButtonDisabled.value = parseInt(scrollLeft as unknown as string) === scrollWidth - width
 }
 
 function getVisibleButtonWidths() {
-  return [prevBtn.value, nextBtn.value].reduce((acc: number, el: any) => (el
+  return [prevBtn.value, nextBtn.value].reduce((acc: number, el: HTMLElement | null) => (el
     ? acc + getWidth(el)
     : acc), 0)
 }
@@ -404,10 +418,10 @@ function getVisibleButtonWidths() {
           <li
             v-for="(tab, index) of tabs"
             :key="getKey(tab, index)"
-            :style="getTabProp(tab, 'headerStyle')"
+            :style="getTabProp(tab, 'headerStyle') as StyleValue"
             :class="base.cx('tab.header', { tab, index })"
             role="presentation"
-            v-bind="{ ...getTabProp(tab, 'headerProps'), ...getTabPT(tab, 'root', index), ...getTabPT(tab, 'header', index) }"
+            v-bind="{ ...(getTabProp(tab, 'headerProps') as Record<string, unknown>), ...getTabPT(tab, 'root', index), ...getTabPT(tab, 'header', index) }"
             data-pc-name="tabpanel"
             :data-p-active="d_activeIndex === index"
             :data-p-disabled="getTabProp(tab, 'disabled')"
@@ -419,10 +433,10 @@ function getVisibleButtonWidths() {
               :class="base.cx('tab.headerAction')"
               :tabindex="getTabProp(tab, 'disabled') || !isTabActive(index) ? -1 : tabindex"
               role="tab"
-              :aria-disabled="getTabProp(tab, 'disabled')"
+              :aria-disabled="getTabProp(tab, 'disabled') as boolean"
               :aria-selected="isTabActive(index)"
               :aria-controls="getTabContentId(index)"
-              v-bind="{ ...getTabProp(tab, 'headerActionProps'), ...getTabPT(tab, 'headerAction', index) }"
+              v-bind="{ ...(getTabProp(tab, 'headerActionProps') as Record<string, unknown>), ...getTabPT(tab, 'headerAction', index) }"
               @click="onTabClick($event, tab, index)"
               @keydown="onTabKeyDown($event, tab, index)"
             >
@@ -456,11 +470,11 @@ function getVisibleButtonWidths() {
           v-if="lazy ? isTabActive(index) : true"
           v-show="lazy ? true : isTabActive(index)"
           :id="getTabContentId(index)"
-          :style="getTabProp(tab, 'contentStyle')"
+          :style="getTabProp(tab, 'contentStyle') as StyleValue"
           :class="base.cx('tab.content', { tab })"
           role="tabpanel"
           :aria-labelledby="getTabHeaderActionId(index)"
-          v-bind="{ ...getTabProp(tab, 'contentProps'), ...getTabPT(tab, 'root', index), ...getTabPT(tab, 'content', index) }"
+          v-bind="{ ...(getTabProp(tab, 'contentProps') as Record<string, unknown>), ...getTabPT(tab, 'root', index), ...getTabPT(tab, 'content', index) }"
           data-pc-name="tabpanel"
           :data-pc-index="index"
           :data-p-active="d_activeIndex === index"
