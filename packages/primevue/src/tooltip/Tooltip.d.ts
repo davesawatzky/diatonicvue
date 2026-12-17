@@ -191,7 +191,6 @@ export interface TooltipDirectiveBinding extends Omit<DirectiveBinding, 'modifie
    */
   modifiers?: TooltipDirectiveModifiers | undefined
 }
-
 /**
  * **PrimeVue - Tooltip**
  *
@@ -203,5 +202,4 @@ export interface TooltipDirectiveBinding extends Omit<DirectiveBinding, 'modifie
  *
  */
 declare const Tooltip: ObjectDirective
-
 export default Tooltip

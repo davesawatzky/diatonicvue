@@ -277,7 +277,7 @@
     "./toggleswitch/style": "./src/toggleswitch/style/ToggleSwitchStyle.js",
     "./toolbar": "./src/toolbar/Toolbar.vue",
     "./toolbar/style": "./src/toolbar/style/ToolbarStyle.js",
-    "./tooltip": "./src/tooltip/Tooltip.js",
+    "./tooltip": "./src/tooltip/Tooltip.ts",
     "./tooltip/style": "./src/tooltip/style/TooltipStyle.js",
     "./tree": "./src/tree/Tree.vue",
     "./tree/style": "./src/tree/style/TreeStyle.js",

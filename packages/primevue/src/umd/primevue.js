@@ -770,8 +770,8 @@ export * from '../toolbar/style/ToolbarStyle.js';
 export { default as ToolbarStyle } from '../toolbar/style/ToolbarStyle.js';
 
 // Tooltip
-export * from '../tooltip/Tooltip.js';
-export { default as Tooltip } from '../tooltip/Tooltip.js';
+export * from '../tooltip/Tooltip.ts';
+export { default as Tooltip } from '../tooltip/Tooltip.ts';
 export * from '../tooltip/style/TooltipStyle.js';
 export { default as TooltipStyle } from '../tooltip/style/TooltipStyle.js';
 
