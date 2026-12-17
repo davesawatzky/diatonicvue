@@ -964,8 +964,29 @@ structure proof in comment) · `expandPath(path: string[])`.
 
 ## Phase 4: close-out
 
-- [ ] 4.1 Final `build:check` + ratchet record; todo closed; flag list
-      finalized; eslint `no-explicit-any` option recorded for the user.
+- [x] 4.1 Final `build:check` + ratchet record; todo closed; flag list
+      finalized; eslint `no-explicit-any` option recorded for the user
+      (2026-12-17): `build:check` green end-to-end — lint 0E/866W held
+      exactly · typecheck 0E across all packages including volt ·
+      dts:drift zero diff (4 packages) · any:ratchet at baseline ·
+      security:check passed at `--audit-level high` (4 prod advisories
+      — 1 low + 3 moderate, none high/critical). Gate-list gap found at
+      close-out: apps/volt was absent from the per-batch gate list, so
+      the 1.2a/1.2b event-type conversions (`SelectChangeEvent.value` /
+      `MultiSelectChangeEvent.value` → `unknown`) broke the volt strict
+      gate (zeroed in `d9c9c28f4`) invisibly — restored in `3a076bca3`
+      (consumer-boundary narrowing, runtime identical). Final ratchet
+      record: primevue 1720 · core 351 · icons 5 · forms 131 — campaign
+      total −3334 `any` tokens from the phase-0 baseline 4955/439/5/142
+      (primevue −3235 · core −88 · forms −11 · icons 0). Todo closed:
+      every phase checkbox `[x]`. Flag list finalized at 72 rows (the
+      contract above — public-surface `any` kept deliberately, each row
+      evidence-backed). eslint `no-explicit-any` option recorded for the
+      user: the ratchet script now mechanically blocks per-package
+      count increases; optionally enable `@typescript-eslint/no-explicit-any`
+      (warn) in `eslint.config.mjs` for editor-level visibility of the
+      remaining sites — deferred to the user, not enabled by this
+      campaign.
 
 ## Batch log
 
