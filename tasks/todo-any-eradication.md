@@ -290,6 +290,13 @@ structure proof in comment) · `expandPath(path: string[])`.
         reads; direct-read required injects keep their null/undefined
         default + boundary `as`; union absorption zeroes Checkbox/
         RadioButton ripple)
+  - [x] 1.6c DOM event handler contracts (17 → 0 across 10 files)
+        (2026-12-16; ratchet −17; native event types per binding — Event/
+        MouseEvent/KeyboardEvent/InputEvent — Slider/InputOtp inline target
+        casts; .d.ts emit/slot contracts win where declared; TieredMenu
+        Element + `as HTMLElement` for the ZIndex hooks, menubarRef-style
+        ComponentPublicInstance cast for the function ref; Inplace close
+        optional param for the `closeCallback: () => void` slot contract)
 
 ## Phase 2: forms + icons
 
@@ -3180,3 +3187,46 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   teardown.
 - Commit: `10aa1f2c9` `types(any-eradication): batch 1.6b — inject
   contracts across 13 SFCs (17 tokens)` (+14 files, +96/−18).
+
+### Batch 1.6c — DOM event handler contracts (17 tokens → 0)
+- Scope: 10 long-tail SFCs, 17 DOM-handler `any` tokens (ratchet 2317 →
+  **2300, −17**; SFC-only batch — no public .ts change → generate:dts +
+  apidoc parity skipped).
+- Contracts: native event types per binding — BreadcrumbItem `onClick` +
+  PT arrow → Event (MenuItemCommandEvent.originalEvent: Event); Fieldset
+  toggle → Event (Fieldset.d.ts FieldsetToggleEvent.originalEvent + legend
+  slot `toggleCallback: (event: Event) => void`; the spec's `toggle({})`
+  vm call is in a .js file, not typechecked), onKeyDown → KeyboardEvent;
+  Inplace open → Event (.d.ts 'open': (event: Event)), close → **optional**
+  `event?: Event` (.d.ts content slot types `closeCallback: () => void` —
+  `(event: Event) => void` is not assignable to `() => void`, the optional
+  form is; runtime callers pass the browser event verbatim); Chart
+  onCanvasClick → MouseEvent (Slider onBarClick precedent); Terminal
+  onKeydown + OrgChartNode onKeydown → KeyboardEvent; ToggleButton
+  onChange/onBlur → Event (Checkbox onChange/onBlur precedent — identical
+  writeValue / `formField.value.onBlur?.(event)` internals; ToggleButton.d.ts
+  'change': (event: Event)); ImageCompare onSlide → InputEvent (InputOtp
+  onInput precedent); DeferredContent load → `event?: unknown` (.d.ts
+  `load: () => void`; param never passed by either internal caller — kept
+  for verbatim parity).
+- Inline target casts per Slider (`event.target as Element` for
+  isAttributeEquals) / Textarea-InputOtp (`(event.target as
+  HTMLInputElement)` value reads) precedents: ImageCompare ×2 + `image as
+  HTMLElement` (setCSSProperty requires HTMLElement); OrgChartNode
+  onNodeClick ×2.
+- ScrollTop transition hooks + ref (TieredMenu precedents): onEnter/
+  onAfterLeave → `el: Element` + `el as HTMLElement` (ZIndex.set/clear
+  require HTMLElement); containerRef → `Element | ComponentPublicInstance |
+  null` + `(el as ComponentPublicInstance).$el` (menubarRef pattern) +
+  `import type { ComponentPublicInstance } from 'vue'` in the type-import
+  group.
+- Keeps: none — all 17 converted, no flag-row coverage needed.
+- Runtime behavior unchanged: type-only edits (+29/−25 across 10 SFCs +
+  ratchet baseline).
+- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+  of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2317 →
+  **2300 (−17)** lowered in the same commit · post-commit dts:drift green
+  (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
+  teardown.
+- Commit: `afe77fd5f` `types(any-eradication): batch 1.6c — DOM event
+  handler contracts (17 tokens, 10 files)` (+11 files, +29/−25).
