@@ -299,11 +299,6 @@
   "unpkg": "umd/primevue.min.js",
   "jsdelivr": "umd/primevue.min.js",
   "types": "./src/index.d.ts",
-  "web-types": "./web-types.json",
-  "vetur": {
-    "tags": "./vetur-tags.json",
-    "attributes": "./vetur-attributes.json"
-  },
   "publishConfig": {
     "main": "./index.mjs",
     "module": "./index.mjs",
@@ -330,8 +325,7 @@
   "scripts": {
     "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
-    "build:package": "pnpm run build:prebuild && pnpm run build:api && rollup -c && pnpm run build:postbuild",
-    "build:api": "node ./scripts/build-api.js",
+    "build:package": "pnpm run build:prebuild && rollup -c && pnpm run build:postbuild",
     "generate:dts": "node ./scripts/generate-dts.mjs",
     "build:prebuild": "node ./scripts/prebuild.mjs",
     "build:postbuild": "node ./scripts/postbuild.mjs",

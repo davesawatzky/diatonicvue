@@ -9,7 +9,7 @@ export default antfu(
       'pnpm-publish-summary.json', // generated publish artifact
       'apps/showcase/server/assets/llms/**', // generated LLM docs (build:llmdocs)
       'packages/mcp/data/**', // generated MCP component data (prebuild)
-      // Build-regenerated entry points: prebuild/build-api/rollup rewrite these in generated style
+      // Build-regenerated entry points: prebuild/rollup rewrite these in generated style
       // (4-space + semicolons) on every `pnpm build`, byte-identical to the committed state.
       // Linting them would fight the build; they are tracked as generated artifacts.
       'packages/primevue/src/index.js',
