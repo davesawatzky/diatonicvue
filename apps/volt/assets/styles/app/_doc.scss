@@ -1,3 +1,5 @@
+@use './_mixins' as *;
+
 @mixin mark() {
     border-radius: 6px;
     padding: 2px 6px;
