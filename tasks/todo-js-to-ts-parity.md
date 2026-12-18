@@ -71,9 +71,15 @@ retired, user decision; see the Core C batch log).
 
 ## Phase 5: styles
 
-- [ ] Batches 7+ — 123 style runtimes merged into `<X>Style.ts`,
-      alphabetical sub-batches (~30 each); gates = drift + typecheck +
-      build (style d.ts are outside the apidoc baseline).
+- [x] Batch 7 — 30 style runtimes accordion→dataview (782 lines; uniform
+      merge shape; `ClassParams` callback design, zero `any`; pointer
+      flips with zero rollup changes; checkbox-omission finding — typecheck
+      structurally cannot see a missing style default, unit tests are the
+      gate; see the batch log).
+- [ ] Batches 8+ — remaining 93 style runtimes (alphabetical ~30 each;
+      gates = drift + typecheck + unit + build; style d.ts are outside the
+      apidoc baseline). datepicker (117 lines) and megamenu are the other
+      if/for-bearing files.
 
 ## Final
 
@@ -89,6 +95,7 @@ retired, user decision; see the Core C batch log).
 | `@primevue/core/service` | d.ts gains `declare const PrimeVueServiceInstance: EventBusOptions` + `export default PrimeVueServiceInstance` (the interface stays verbatim) | core A `git diff src/service/PrimeVueService.d.ts` — +2 lines, additive-only | Merge artifact: the runtime's default export must be declared; the ambient stub never declared it. Additive — existing named-type consumers unaffected (`export *` doesn't carry defaults); the default-import consumers are untyped `.js`. Const named `…Instance`, not `PrimeVueService`: ts/no-redeclare rejects the interface+const same-name pair (probe-verified). |
 | `@primevue/core/basedirective` | d.ts gains `declare const BaseDirective: BaseDirectiveApi` + `export default BaseDirective` + the 9 non-exported local interfaces/types they reference (7 interfaces + 2 type aliases); the types block stays verbatim; the only non-additive line is the widened vue import (`ObjectDirective` added) | core C `712e2726d` — BaseDirective.d.ts diff: +119/-1, additive-only | Merge artifact: the runtime's default export must be declared — the old types module had NO default export, which is exactly why the AD-5 bridges existed. Additive — `export *` consumers unaffected; the 7 primevue bridge consumers move to the direct default import in the retirement follow-up (`3ba72c9e1`). |
 | `@primevue/core/config` | d.ts gains `setup` / `clearConfig` / `setupConfig` declarations (the 3 runtime functions the old types module never stubbed) + the widened vue import (`App` added); the stubbed `defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically (reordered to the runtime export order); `UseStyle.d.ts` zero-diff | core D `a36b58434` — PrimeVue.d.ts diff: +14/−7, additive-only (the −7 are reorder moves that reappear as adds); apidoc semantic diff = 3 ADDED paths under `primevue/src/config/Config.functions`, zero REMOVED | d.ts gap corrected: `setup`/`clearConfig`/`setupConfig` were always `export function` in the old PrimeVue.js (L247/263/270) but the old types module never stubbed them, so the generated d.ts never declared them — `@primevue/core/config` consumers had no types for the 3 functions. The merge pulls the runtime into the types module, closing the gap. Additive — no declaration removed, no signature change; hiding them from the d.ts would require not exporting them in the `.ts` (an AD-7 runtime violation). |
+| 30 style modules `primevue/<dir>/style` (accordion→dataview) | each d.ts gains `declare const <x>Style: BaseStyle` + `export default <x>Style` (the enums/interfaces stay verbatim); the enums with real members gain their first real runtime export | batch 7 `a9f682885` — 30 style d.ts diffs, each +2/−0 additive-only | Merge artifact: the runtime's default export must be declared — the checked-in d.ts declared NO default export at all (consumer default-imports resolved through the .js/.d.ts pairing under allowJs). Additive — `export *` consumers unaffected; the enum members (d.ts-declared but runtime-absent all along) now exist at runtime (Core E phantom-enum precedent, additive). Class-level row: one flag covers all 30, identical shape. |
 
 ## Batch logs
 
@@ -1186,3 +1193,90 @@ Findings:
   comments naming them — intentional historical prose, batch-6 convention).
 
 Commits: `ce3f15731` (merge, 11 files, +189/-150) + ledger backfill (this file).
+
+### Batch 7 — style modules: 30 runtimes accordion→dataview (implemented, gates green, 2026-12-17)
+
+Merged the first 30 of 123 style runtimes (782 runtime lines, re-measured
+from the HEAD blobs) into their `<X>Style.ts` types modules. Recon: all 123
+share one shape — value imports + `const classes = {...}` (sometimes
+`inlineStyles`) + a single `export default BaseStyle.extend({ name, style?,
+classes })`; zero named value exports across all 123 — so the merge is
+uniform and generator-driven.
+
+Per-module shape (all 30 identical):
+
+- types block verbatim; runtime section appended under the provenance
+  comment: value imports (original order) + `import BaseStyleRuntime from
+  '@primevue/core/base/style'` (Core E rename precedent — the verbatim
+  block binds the name `BaseStyle` to the same-module interface),
+  `const <x>Style: BaseStyle = BaseStyleRuntime.extend({...})`,
+  `export default <x>Style`. The annotation is load-bearing: unannotated,
+  `extend`'s `any` return would widen into the d.ts emit (a `: any` token —
+  ratchet fail).
+- 13 callbacks-bearing files (accordionpanel, autocomplete, avatar, badge,
+  breadcrumb, button, carousel, cascadeselect, checkbox, colorpicker,
+  contextmenu, datatable, dataview): TS7031 on the unannotated destructured
+  params under strict; `as` casts and `Record<string, unknown>` param
+  annotations do NOT suppress it (probe-verified), only `any` context does
+  (forbidden). Chosen design: a file-local structural `ClassParams`
+  interface + ONE contextual annotation on the `classes` const —
+  `Record<string, string | ((params: ClassParams) => unknown)>` — which
+  contextually types every callback; zero `any` tokens across the batch.
+  The interface is unreferenced from the public surface → excluded from the
+  d.ts emit. Token-free operations the callbacks rely on, all verified:
+  unknown truthiness reads, `unknown === 'literal'` comparisons, template
+  interpolation of unknown, structural callable members
+  (`columnProp: (...args: unknown[]) => unknown`), nested object literals,
+  evolving string arrays. Per-file structural exceptions: carousel (numeric
+  `d_page`/`d_numVisible`/`totalShiftedItems`/`index`, `firstIndex`/`lastIndex`
+  → number — the callbacks do arithmetic and comparisons); datatable
+  (nested `$parentInstance.$parentInstance.highlightOnSelect`,
+  `matchMode: { value: unknown }`, `columnSelectionMode`, `index: number`);
+  checkbox (`$pcCheckboxGroup?: { $invalid: unknown }`); cascadeselect
+  (`label?: string` + the same annotation on its `inlineStyles` callbacks).
+- Pointer flips: 30 root exports entries + 30 folder package.json
+  main/module `.js` → `.ts` (types field unchanged); 30 `.js` deleted. Zero
+  rollup changes — `resolveComponentFile`'s `.vue > .js > .ts` priority
+  auto-switches and `addStyle()`'s `.js`-wins guard self-disables.
+
+AD-7 evidence (machine check): transpile harness (tsc `--removeComments`,
+target es2022, module esnext, `--noResolve`; `--allowJs` for the `.js`
+side), per-file diff with an allow-list regex over diff lines: 30/30 within
+the three documented classes — the import rename (`BaseStyle` →
+`BaseStyleRuntime`), the enum-IIFE addition (the `.js` never carried the
+enums; the d.ts always declared them — additive runtime export), and the
+default→const conversion (`export default BaseStyle.extend({` →
+`const <x>Style = BaseStyleRuntime.extend({` + appended
+`export default <x>Style;`). No statement splits/merges, no added guards;
+every annotation erases.
+
+Process finding (checkbox omission — caught by unit tests, invisible to
+typecheck):
+
+- The callback generator's FILES map encoded 12 of the 13 surveyed
+  callbacks-bearing files; checkbox's `.js` was deleted and its pointers
+  flipped while its runtime never merged. Symptom: 4 unit failures
+  (checkbox ×2, datatable checkbox-selection, multiselect) — the style
+  default import was `undefined` at runtime.
+- Typecheck ×11 could not catch it, and cannot catch this class: under the
+  project's resolution (tsconfig paths → folder package.json `types` →
+  `<X>Style.d.ts`), a default import of a module whose declaration lacks a
+  default resolves to the SYNTHESIZED namespace type (`typeof import(...)`,
+  no TS1192) — probe-verified both directions: a `.d.ts` target synthesizes
+  (datepicker probe: `S: typeof import('.../DatePickerStyle')`, no error),
+  a `.ts` target errors TS1192. `style: CheckboxStyle` is then absorbed by
+  `useBaseComponent`'s `style?: any`. The type/runtime divergence is
+  structural, not incidental.
+- The d.ts regen + drift gates are also blind to the omission (regen is a
+  no-op when the runtime never landed). Lesson for batches 8+: unit tests
+  are the true gate for style default-export integrity — after every
+  pointer flip, run the component specs that consume the flipped style.
+
+Gates (re-measured): vue-tsc 0E · typecheck 0E ×11 · unit 439P/0F (80
+files) · lint 0E/3685W (zero new vs baseline) · any:ratchet primevue 1720
+/ core 351 / icons 5 / forms 131 all at baseline (zero new tokens across
+30 merges) · AD-7 harness 30/30 · 30 style d.ts each +2/−0 additive ·
+dts:drift zero-diff (post-commit) · stale-reference sweep: zero references
+to the 30 deleted `.js` paths.
+
+Commits: `a9f682885` (merge, 121 files, +1463/−872) + ledger backfill (this file).
