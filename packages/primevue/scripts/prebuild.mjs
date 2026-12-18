@@ -53,14 +53,14 @@ export * from '../usestyle/UseStyle.ts';
 // Editor
 export * from '../editor/Editor.vue';
 export { default as Editor } from '../editor/Editor.vue';
-export * from '../editor/style/EditorStyle.js';
-export { default as EditorStyle } from '../editor/style/EditorStyle.js';
+export * from '../editor/style/EditorStyle.ts';
+export { default as EditorStyle } from '../editor/style/EditorStyle.ts';
 
 // Chart
 export * from '../chart/Chart.vue';
 export { default as Chart } from '../chart/Chart.vue';
-export * from '../chart/style/ChartStyle.js';
-export { default as ChartStyle } from '../chart/style/ChartStyle.js';
+export * from '../chart/style/ChartStyle.ts';
+export { default as ChartStyle } from '../chart/style/ChartStyle.ts';
 `,
   ],
   esm: [
