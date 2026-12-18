@@ -1,28 +1,26 @@
 {
-  "name": "primevue",
-  "version": "4.5.5",
-  "description": "PrimeVue is an open source UI library for Vue featuring a rich set of 80+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 370+ ready to use UI blocks to build spectacular applications in no time.",
-  "author": "PrimeTek Informatics",
+  "name": "diatonicvue",
+  "version": "1.0.0",
+  "description": "DiatonicVue is an open source UI library for Vue featuring a rich set of 80+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 370+ ready to use UI blocks to build spectacular applications in no time.",
+  "author": "Diatonic Web Designa and Development",
   "license": "MIT",
-  "homepage": "https://primevue.org/",
+  "homepage": "https://diatonic.io/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/primefaces/primevue.git",
-    "directory": "packages/primevue"
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
+    "directory": "packages/diatonicvue"
   },
   "bugs": {
-    "url": "https://github.com/primefaces/primevue/issues"
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
   },
   "keywords": [
-    "primevue",
+    "diatonicvue",
     "vue",
-    "vue.js",
-    "vue2",
+    "vuejs",
     "vue3",
     "ui library",
     "component library",
     "material",
-    "bootstrap",
     "fluent",
     "tailwind",
     "unstyled",
