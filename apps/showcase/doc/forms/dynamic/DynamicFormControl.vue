@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+import type { Component } from 'vue'
+import type { DynamicFormContext, DynamicFormFieldContext } from './types'
 import * as PrimeVue from 'primevue'
 import { computed, inject } from 'vue'
 
@@ -13,14 +15,14 @@ const props = defineProps({
   },
 })
 
-const $fcDynamicForm = inject('$fcDynamicForm', undefined)
-const $fcDynamicFormField = inject('$fcDynamicFormField', undefined)
+const $fcDynamicForm = inject<DynamicFormContext | undefined>('$fcDynamicForm', undefined)
+const $fcDynamicFormField = inject<DynamicFormFieldContext | undefined>('$fcDynamicFormField', undefined)
 
 const id = computed(() => $fcDynamicFormField?.groupId)
 const name = computed(() => $fcDynamicFormField?.name)
-const component = computed(() => PrimeVue[props.as] ?? props.as)
+const component = computed(() => (PrimeVue as unknown as Record<string, Component>)[props.as] ?? props.as)
 
-$fcDynamicForm?.addField(name.value, props.schema, props.defaultValue)
+$fcDynamicForm?.addField(name.value!, props.schema, props.defaultValue)
 </script>
 
 <template>

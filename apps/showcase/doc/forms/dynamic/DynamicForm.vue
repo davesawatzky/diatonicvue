@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+import type { ZodTypeAny } from 'zod'
+import type { DynamicFormContext } from './types'
 import { isNotEmpty } from '@primeuix/utils'
 import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
@@ -14,20 +16,20 @@ const props = defineProps({
 
 const emit = defineEmits(['submit'])
 
-const defaultValues = ref({})
-const schemas = ref({})
+const defaultValues = ref<Record<string, unknown>>({})
+const schemas = ref<Record<string, ZodTypeAny>>({})
 
 const resolver = computed(() => (isNotEmpty(schemas.value)
   ? zodResolver(z.object(schemas.value))
   : undefined))
 const initialValues = computed(() => defaultValues.value)
 
-function addField(name, schema, defaultValue) {
+function addField(name: string, schema: ZodTypeAny | undefined, defaultValue: unknown) {
   schema && (schemas.value[name] = schema)
   defaultValues.value[name] = defaultValue
 }
 
-provide('$fcDynamicForm', {
+provide<DynamicFormContext>('$fcDynamicForm', {
   addField,
 })
 </script>
