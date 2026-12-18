@@ -9,7 +9,7 @@ const products = ref<Product[] | null>(null)
 
 function rowClass(data: Product) {
   return [
-    { '!bg-primary !text-primary-contrast': data.category === 'Fitness' },
+    { 'bg-primary! text-primary-contrast!': data.category === 'Fitness' },
   ]
 }
 
@@ -44,7 +44,7 @@ import { ref, onMounted } from 'vue';
 const products = ref(null);
 
 const rowClass = (data) => {
-    return [{ '!bg-primary !text-primary-contrast': data.category === 'Fitness' }];
+    return [{ 'bg-primary! text-primary-contrast!': data.category === 'Fitness' }];
 };
 
 const rowStyle = (data) => {

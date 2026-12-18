@@ -57,7 +57,7 @@ const theme = ref<MessagePassThroughOptions>({
     enterActiveClass: 'transition-opacity duration-300',
     leaveFromClass: 'max-h-40',
     leaveActiveClass: 'overflow-hidden transition-all duration-300 ease-in',
-    leaveToClass: 'max-h-0 opacity-0 !m-0',
+    leaveToClass: 'max-h-0 opacity-0 m-0!',
   },
 })
 </script>

@@ -53,7 +53,7 @@ const events = ref([
           Timeline
         </Tab>
       </TabList>
-      <TabPanels class="!px-0">
+      <TabPanels class="px-0!">
         <TabPanel value="0">
           <span class="block font-medium text-surface-900 dark:text-surface-0 mb-3">Chatbot & Cloud Migration</span>
           <div class="flex flex-wrap items-center gap-2 mb-3">
