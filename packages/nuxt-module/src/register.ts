@@ -67,11 +67,19 @@ function registerComponents(resolvePath: any, moduleOptions: ModuleOptions) {
       from: _item.from,
       type: 'component',
     })
+    // No `global` flag: Nuxt's global-components plugin imports every globally
+    // registered component through its `?nuxt_component=async` wrapper (pi0:
+    // "in addition to inlining components, a global plugin registers async
+    // version" — nuxt#13349). Those wrappers `import()` the same SFC that
+    // auto-import already pulls in statically, so rollup reports
+    // INEFFECTIVE_DYNAMIC_IMPORT for every component used in a template.
+    // Auto-import (resolveReference) ignores `global` entirely, so template
+    // usage, `<Lazy*>` and object-based `<component :is>` all keep working;
+    // only string-name global resolution goes away — no app here uses it.
     const opt = {
       export: 'default',
       name,
       filePath: from,
-      global: true,
     }
 
     // !moduleOptions.autoImport && addComponent(opt);
