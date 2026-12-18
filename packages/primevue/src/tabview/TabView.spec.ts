@@ -5,7 +5,7 @@ import TabView from './TabView.vue'
 // Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
 // NB: the component signature is (event, tab, index); the legacy call below passes (event, index),
 // which lands `index` as undefined — preserved verbatim.
-type TabViewVM = { onTabClick: (event: unknown, tab: unknown, index?: number) => void }
+interface TabViewVM { onTabClick: (event: unknown, tab: unknown, index?: number) => void }
 
 describe('tabPanel.vue', () => {
   let wrapper!: ReturnType<typeof mount<typeof TabView>>

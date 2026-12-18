@@ -12,8 +12,8 @@
       "@primevue/icons/*": ["../../packages/icons/src/*"]
     },
     "resolveJsonModule": true,
-    "allowJs": true,
     "types": ["vitest/globals", "node"],
+    "allowJs": true,
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,

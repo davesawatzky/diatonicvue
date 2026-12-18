@@ -3,7 +3,7 @@ import { expect } from 'vitest'
 import Badge from './Badge.vue'
 
 // Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
-type BadgeVM = { containerClass: string }
+interface BadgeVM { containerClass: string }
 
 let wrapper!: ReturnType<typeof mount<typeof Badge>>
 

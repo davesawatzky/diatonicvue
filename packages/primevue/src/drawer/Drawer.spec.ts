@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import Drawer from './Drawer.vue'
 
 // Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
-type DrawerVM = {
+interface DrawerVM {
   containerVisible: boolean
   onEnter: () => void
   onAfterEnter: () => void

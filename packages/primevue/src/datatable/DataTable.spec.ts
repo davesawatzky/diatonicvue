@@ -16,7 +16,7 @@ type SelectionProp = NonNullable<DataTableProps['selection']>
 type ExpandedRowGroupsProp = NonNullable<DataTableProps['expandedRowGroups']>
 
 // Row shape of the column-grouping fixture.
-type SaleRow = {
+interface SaleRow {
   product: string
   lastYearSale: number
   thisYearSale: number
@@ -26,7 +26,7 @@ type SaleRow = {
 
 // Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
 // Member signatures are the loosest forms that accept the tests' mock payloads.
-type DataTableVM = {
+interface DataTableVM {
   columnResizing: boolean
   filter: (data: unknown[]) => void
   getStorage: () => unknown
