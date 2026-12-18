@@ -12,3 +12,5 @@ export declare enum BaseIconClasses {
 }
 export interface BaseIconStyle extends BaseStyle {
 }
+declare const baseIconStyle: BaseStyle
+export default baseIconStyle

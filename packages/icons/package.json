@@ -30,7 +30,7 @@
     "./ban": "./src/ban/BanIcon.vue",
     "./bars": "./src/bars/BarsIcon.vue",
     "./baseicon": "./src/baseicon/BaseIcon.vue",
-    "./baseicon/style": "./src/baseicon/style/BaseIconStyle.js",
+    "./baseicon/style": "./src/baseicon/style/BaseIconStyle.ts",
     "./blank": "./src/blank/BlankIcon.vue",
     "./calendar": "./src/calendar/CalendarIcon.vue",
     "./check": "./src/check/CheckIcon.vue",

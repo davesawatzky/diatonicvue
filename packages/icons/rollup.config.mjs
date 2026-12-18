@@ -60,7 +60,7 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/icons/baseicon/style',
-    replacement: path.resolve(__dirname, './src/baseicon/style/BaseIconStyle.js'),
+    replacement: path.resolve(__dirname, './src/baseicon/style/BaseIconStyle.ts'),
   },
   {
     find: '@primevue/icons/baseicon',

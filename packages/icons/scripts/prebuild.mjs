@@ -65,8 +65,23 @@ export { default as ${fileName} } from '@primevue/icons/${folderName}';
         }
 
         try {
-          fs.readdirSync(`${folderPath}/style`).forEach((file) => {
-            const subFileName = file.split(/(.js)$/)[0]
+          const styleFiles = fs.readdirSync(`${folderPath}/style`)
+          styleFiles.forEach((file) => {
+            // Same ownership rules as the main-folder scan above: a .d.ts
+            // never owns the entry; a .ts owns it only when no same-stem
+            // .vue/.js exists. icons-js-to-ts: the style runtime merged into
+            // its .ts types module, so the .ts IS the runtime file now.
+            if (file.endsWith('.d.ts'))
+              return
+
+            if (file.endsWith('.ts')) {
+              const stem = file.slice(0, -'.ts'.length)
+
+              if (styleFiles.includes(`${stem}.vue`) || styleFiles.includes(`${stem}.js`))
+                return
+            }
+
+            const subFileName = file.split(/(.js)$|(.ts)$/)[0]
             const subName = subFileName.toLowerCase()
 
             if (subName === `${folderName}style`) {
