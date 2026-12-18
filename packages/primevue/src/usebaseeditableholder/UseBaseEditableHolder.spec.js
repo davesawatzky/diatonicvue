@@ -69,6 +69,31 @@ describe('useBaseEditableHolder', () => {
     })
   })
 
+  describe('controlled computed', () => {
+    // Real templates bind kebab-case (`:default-value`, `:model-value`), so the
+    // vnode prop keys stay kebab-case while resolved props are camelCase.
+    // `$inProps` must normalize the casing, otherwise a kebab-bound
+    // `defaultValue` is invisible and the component is misdetected as
+    // controlled (writeValue then clobbers d_value for uncontrolled holders).
+    it('is false when defaultValue is bound kebab-case (template style)', () => {
+      const { base } = mountHolder({ 'default-value': 'initial' })
+
+      expect(base.controlled.value).toBe(false)
+    })
+
+    it('is true when modelValue is bound kebab-case', () => {
+      const { base } = mountHolder({ 'model-value': 'initial' })
+
+      expect(base.controlled.value).toBe(true)
+    })
+
+    it('is true when neither modelValue nor defaultValue is passed', () => {
+      const { base } = mountHolder({})
+
+      expect(base.controlled.value).toBe(true)
+    })
+  })
+
   describe('writeValue method', () => {
     it('emits update:modelValue and value-change in controlled mode', async () => {
       const { base, wrapper } = mountHolder({ modelValue: 'initial' })

@@ -3,7 +3,7 @@ import type { PrimeVueConfiguration } from '../config'
 import type { DesignToken } from '../index'
 import { Theme, ThemeService } from '@primeuix/styled'
 import { findSingle, isElement } from '@primeuix/utils/dom'
-import { getKeyValue, isArray, isFunction, isNotEmpty, isString, resolve, toFlatCase } from '@primeuix/utils/object'
+import { getKeyValue, isArray, isFunction, isNotEmpty, isString, resolve, toCamelCase, toFlatCase } from '@primeuix/utils/object'
 import Base from '@primevue/core/base'
 import BaseStyle from '@primevue/core/base/style'
 import BaseComponentStyle from '@primevue/core/basecomponent/style'
@@ -229,7 +229,11 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   const $id = computed(() => attrs.id || uid)
 
   const $inProps = computed(() => {
-    const nodePropKeys = Object.keys(instance.vnode?.props || {})
+    // vnode props keep the template's casing (`:default-value` stays
+    // `default-value`) while resolved props are camelCase, so normalize before
+    // matching; otherwise kebab bindings are silently dropped and consumers
+    // like `controlled` detection misjudge uncontrolled holders.
+    const nodePropKeys = Object.keys(instance.vnode?.props || {}).map(toCamelCase)
 
     return Object.fromEntries(Object.entries(props).filter(([k]) => nodePropKeys?.includes(k)))
   })

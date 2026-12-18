@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils'
 import PrimeVue from 'primevue/config'
+import { nextTick } from 'vue'
 import MultiSelect from './MultiSelect.vue'
 
 describe('multiSelect.vue', () => {
@@ -439,6 +440,88 @@ describe('multiSelect.vue', () => {
 
       expect(wrapper.findAll('.p-multiselect-option-group').length).toBe(2)
       expect(wrapper.findAll('.p-multiselect-option').length).toBe(4)
+    })
+  })
+
+  // The option Checkbox is uncontrolled (`:default-value` only); selection is
+  // driven by the <li> click. Real browsers deliver the native `change` event
+  // in a task AFTER Vue has flushed the selection (the `defaultValue` watcher
+  // has already synced `d_value`), so Checkbox `onChange` toggles against the
+  // synced state. If the Checkbox misdetects itself as controlled, that toggle
+  // write clobbers `d_value` and the check visually never happens.
+  // Note: the option list nodes are re-created on re-render, so elements are
+  // re-queried after each flush instead of being captured up front.
+  describe('option checkbox (browser event order)', () => {
+    const firstOptionNodes = () => {
+      const li = wrapper.findAll('li.p-multiselect-option')[0].element
+
+      return {
+        li,
+        inputEl: li.querySelector('input[type="checkbox"]'),
+        cbRoot: li.querySelector('.p-checkbox'),
+      }
+    }
+
+    it('stays checked when an unselected option is clicked on its checkbox', async () => {
+      await wrapper.vm.$refs.container.click()
+
+      // 1. click dispatch: bubbles to <li>, onOptionSelect selects the option
+      firstOptionNodes().inputEl.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+      // 2. Vue flush: MultiSelect re-renders, the Checkbox defaultValue watcher syncs d_value
+      await nextTick()
+      await nextTick()
+
+      expect(wrapper.emitted()['update:modelValue'][0]).toEqual([
+        [wrapper.vm.options[0]],
+      ])
+      // the checkbox is synced to the selection before the change event arrives
+      expect(firstOptionNodes().inputEl.checked).toBe(true)
+
+      // 3. native activation toggles the input and fires change (separate task in browsers)
+      const { inputEl } = firstOptionNodes()
+
+      inputEl.checked = true
+      inputEl.dispatchEvent(new Event('change', { bubbles: true }))
+      await nextTick()
+      await nextTick()
+
+      // the toggle must not clobber the synced state
+      const nodes = firstOptionNodes()
+
+      expect(nodes.li.getAttribute('data-p-selected')).toBe('true')
+      expect(nodes.inputEl.checked).toBe(true)
+      expect(nodes.cbRoot.getAttribute('data-p-checked')).toBe('true')
+    })
+
+    it('stays unchecked when a selected option is clicked on its checkbox', async () => {
+      await wrapper.setProps({
+        modelValue: [wrapper.vm.options[0]],
+      })
+      await wrapper.vm.$refs.container.click()
+
+      expect(firstOptionNodes().inputEl.checked).toBe(true)
+
+      // same browser order as above: li click deselects, flush syncs d_value=false,
+      // then the native activation toggles the input and fires change
+      firstOptionNodes().inputEl.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+      await nextTick()
+      await nextTick()
+
+      expect(wrapper.emitted()['update:modelValue'][0]).toEqual([[]])
+      expect(firstOptionNodes().inputEl.checked).toBe(false)
+
+      const { inputEl } = firstOptionNodes()
+
+      inputEl.checked = false
+      inputEl.dispatchEvent(new Event('change', { bubbles: true }))
+      await nextTick()
+      await nextTick()
+
+      const nodes = firstOptionNodes()
+
+      expect(nodes.li.getAttribute('data-p-selected')).toBe('false')
+      expect(nodes.inputEl.checked).toBe(false)
+      expect(nodes.cbRoot.getAttribute('data-p-checked')).toBe('false')
     })
   })
 })
