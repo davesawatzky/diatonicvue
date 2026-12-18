@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./BaseComponentStyle.js",
-  "module": "./BaseComponentStyle.js",
+  "main": "./BaseComponentStyle.ts",
+  "module": "./BaseComponentStyle.ts",
   "types": "./BaseComponentStyle.d.ts"
 }

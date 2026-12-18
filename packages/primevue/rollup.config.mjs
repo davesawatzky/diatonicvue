@@ -81,15 +81,15 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/core/base/style',
-    replacement: path.resolve(__dirname, '../core/src/base/style/BaseStyle.js'),
+    replacement: path.resolve(__dirname, '../core/src/base/style/BaseStyle.ts'),
   },
   {
     find: '@primevue/core/base',
-    replacement: path.resolve(__dirname, '../core/src/base/Base.js'),
+    replacement: path.resolve(__dirname, '../core/src/base/Base.ts'),
   },
   {
     find: '@primevue/core/basecomponent/style',
-    replacement: path.resolve(__dirname, '../core/src/basecomponent/style/BaseComponentStyle.js'),
+    replacement: path.resolve(__dirname, '../core/src/basecomponent/style/BaseComponentStyle.ts'),
   },
   {
     find: '@primevue/core/basedirective',
