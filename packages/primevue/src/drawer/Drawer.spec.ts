@@ -4,8 +4,19 @@ import PrimeVue from 'primevue/config'
 import { describe, expect, it, vi } from 'vitest'
 import Drawer from './Drawer.vue'
 
+// Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
+type DrawerVM = {
+  containerVisible: boolean
+  onEnter: () => void
+  onAfterEnter: () => void
+  onBeforeLeave: () => void
+  onLeave: () => void
+  onAfterLeave: () => void
+  onKeydown: (event: { code: string }) => void
+}
+
 vi.mock('@primeuix/utils/dom', async (getModule) => {
-  const original = await getModule()
+  const original = (await getModule()) as typeof import('@primeuix/utils/dom')
 
   return {
     ...original,
@@ -14,7 +25,7 @@ vi.mock('@primeuix/utils/dom', async (getModule) => {
   }
 })
 describe('drawer.vue', () => {
-  let wrapper
+  let wrapper!: ReturnType<typeof mount<typeof Drawer>>
 
   beforeEach(async () => {
     wrapper = mount(Drawer, {
@@ -58,17 +69,17 @@ describe('drawer.vue', () => {
     // in the provided slots), so spying the button element's focus proves the
     // same public behavior (Chip.spec precedent). NB: VTU mounts detached by
     // default, so document.activeElement cannot change here.
-    const focusSpy = vi.spyOn(wrapper.find('.p-drawer-close-button').element, 'focus')
+    const focusSpy = vi.spyOn(wrapper.find('.p-drawer-close-button').element as HTMLElement, 'focus')
 
-    await wrapper.vm.onEnter()
+    await (wrapper.vm as unknown as DrawerVM).onEnter()
 
     expect(wrapper.emitted().show.length).toBe(1)
-    expect(wrapper.vm.containerVisible).toBeTruthy()
+    expect((wrapper.vm as unknown as DrawerVM).containerVisible).toBeTruthy()
     expect(focusSpy).toHaveBeenCalled()
   })
 
   it('when transition trigger to onLeave, hide should be triggered', async () => {
-    await wrapper.vm.onLeave()
+    await (wrapper.vm as unknown as DrawerVM).onLeave()
 
     expect(wrapper.emitted().hide.length).toBe(1)
   })
@@ -80,7 +91,7 @@ describe('drawer.vue', () => {
     // outside-click listener, so a document click reaching hide() proves the
     // method ran (Chip.spec precedent).
     await wrapper.setProps({ modal: false })
-    await wrapper.vm.onAfterEnter()
+    await (wrapper.vm as unknown as DrawerVM).onAfterEnter()
 
     document.dispatchEvent(new MouseEvent('click', { bubbles: true }))
 
@@ -90,7 +101,7 @@ describe('drawer.vue', () => {
   })
 
   it('when keydown is triggered , hide method should be triggered', async () => {
-    await wrapper.vm.onKeydown({ code: 'Escape' })
+    await (wrapper.vm as unknown as DrawerVM).onKeydown({ code: 'Escape' })
 
     expect(wrapper.emitted()['update:visible'].length).toBe(1)
   })
@@ -112,7 +123,7 @@ describe('drawer.vue', () => {
     // the original's options-object field (always null) — preserved verbatim
     // on the component via defineOptions, asserted below.
     await wrapper.setProps({ modal: false })
-    await wrapper.vm.onAfterEnter()
+    await (wrapper.vm as unknown as DrawerVM).onAfterEnter()
 
     const removeSpy = vi.spyOn(document, 'removeEventListener')
     await wrapper.unmount()
@@ -123,15 +134,16 @@ describe('drawer.vue', () => {
 
   it('when onBeforeLeave is triggered , addClass util should be called', async () => {
     await wrapper.setProps({ modal: true })
-    wrapper.vm.onBeforeLeave()
+    const vm = wrapper.vm as unknown as DrawerVM
+    vm.onBeforeLeave()
 
     expect(addClass).toHaveBeenCalled()
   })
 
   it('when onAfterLeave is triggered , containerVisible should be false', async () => {
-    wrapper.vm.onAfterLeave()
+    (wrapper.vm as unknown as DrawerVM).onAfterLeave()
 
-    expect(wrapper.vm.containerVisible).toBeFalsy()
+    expect((wrapper.vm as unknown as DrawerVM).containerVisible).toBeFalsy()
   })
 
   it('when component is mounted , dismissable property should still be reactive', async () => {
@@ -139,6 +151,6 @@ describe('drawer.vue', () => {
 
     await wrapper.setProps({ dismissable: true })
 
-    expect(wrapper.vm.containerVisible).toBeTruthy()
+    expect((wrapper.vm as unknown as DrawerVM).containerVisible).toBeTruthy()
   })
 })

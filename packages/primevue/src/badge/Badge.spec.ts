@@ -2,7 +2,10 @@ import { mount } from '@vue/test-utils'
 import { expect } from 'vitest'
 import Badge from './Badge.vue'
 
-let wrapper = null
+// Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
+type BadgeVM = { containerClass: string }
+
+let wrapper!: ReturnType<typeof mount<typeof Badge>>
 
 describe('badge.vue', () => {
   beforeEach(() => {
@@ -20,7 +23,7 @@ describe('badge.vue', () => {
     expect(wrapper.find('.p-badge-lg').exists()).toBe(true)
     expect(wrapper.find('.p-badge-no-gutter').exists()).toBe(false)
 
-    expect(wrapper.vm.containerClass).not.toBe('p-overlay-badge')
+    expect((wrapper.vm as unknown as BadgeVM).containerClass).not.toBe('p-overlay-badge')
   })
 
   it('should render empty badge without value', () => {

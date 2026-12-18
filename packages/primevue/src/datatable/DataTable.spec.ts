@@ -9,7 +9,43 @@ import ColumnGroup from '../columngroup/ColumnGroup.vue'
 import Row from '../row/Row.vue'
 import DataTable from './DataTable.vue'
 
-window.URL.createObjectURL = function () {}
+// Declared prop types the tests feed null to: the runtime accepts null (Vue skips
+// validation for null), the declared types don't include it.
+type DataTableProps = InstanceType<typeof DataTable>['$props']
+type SelectionProp = NonNullable<DataTableProps['selection']>
+type ExpandedRowGroupsProp = NonNullable<DataTableProps['expandedRowGroups']>
+
+// Row shape of the column-grouping fixture.
+type SaleRow = {
+  product: string
+  lastYearSale: number
+  thisYearSale: number
+  lastYearProfit: number
+  thisYearProfit: number
+}
+
+// Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
+// Member signatures are the loosest forms that accept the tests' mock payloads.
+type DataTableVM = {
+  columnResizing: boolean
+  filter: (data: unknown[]) => void
+  getStorage: () => unknown
+  onColumnHeaderClick: () => void
+  onColumnResize: (event: object) => void
+  onColumnResizeEnd: () => void
+  onColumnResizeStart: (event: { target: unknown }) => void
+  onRowClick: (event: { originalEvent: object, data: unknown, index: number }) => void
+  onRowEditCancel: (event: { data: unknown }) => void
+  onRowEditInit: (event: { data: unknown }) => void
+  onRowEditSave: (event: { data: unknown }) => void
+  saveState: () => void
+  toggleRow: (event: { originalEvent: object, data: unknown, expanded?: boolean }) => void
+  toggleRowWithCheckbox: (event: { originalEvent: object, data: unknown, index: number }) => void
+  toggleRowWithRadio: (event: { originalEvent: object, data: unknown, index: number }) => void
+  toggleRowsWithCheckbox: (event: { originalEvent: object, checked: boolean }) => void
+}
+
+window.URL.createObjectURL = (function () {}) as unknown as typeof window.URL.createObjectURL
 
 const smallData = [
   {
@@ -83,7 +119,7 @@ const data = [
 ]
 
 describe('dataTable.vue', () => {
-  let wrapper
+  let wrapper!: ReturnType<typeof mount<typeof DataTable>>
 
   beforeEach(() => {
     wrapper = mount(DataTable, {
@@ -217,7 +253,7 @@ describe('dataTable.vue', () => {
 
   // column grouping
   it('should exist', () => {
-    wrapper = mount({
+    const groupWrapper = mount(defineComponent({
       components: {
         DataTable,
         ColumnGroup,
@@ -253,7 +289,7 @@ describe('dataTable.vue', () => {
             `,
       data() {
         return {
-          sales: null,
+          sales: null as SaleRow[] | null,
         }
       },
       created() {
@@ -282,7 +318,7 @@ describe('dataTable.vue', () => {
         ]
       },
       methods: {
-        formatCurrency(value) {
+        formatCurrency(value: number) {
           return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
         },
       },
@@ -290,7 +326,7 @@ describe('dataTable.vue', () => {
         lastYearTotal() {
           let total = 0
 
-          for (const sale of this.sales) {
+          for (const sale of this.sales!) {
             total += sale.lastYearProfit
           }
 
@@ -299,19 +335,19 @@ describe('dataTable.vue', () => {
         thisYearTotal() {
           let total = 0
 
-          for (const sale of this.sales) {
+          for (const sale of this.sales!) {
             total += sale.thisYearProfit
           }
 
           return this.formatCurrency(total)
         },
       },
-    })
+    }))
 
-    expect(wrapper.find('.p-datatable .p-datatable-tfoot').exists()).toBe(true)
-    expect(wrapper.find('.p-datatable .p-datatable-thead').exists()).toBe(true)
+    expect(groupWrapper.find('.p-datatable .p-datatable-tfoot').exists()).toBe(true)
+    expect(groupWrapper.find('.p-datatable .p-datatable-thead').exists()).toBe(true)
 
-    const headerRows = wrapper.findAll('.p-datatable-thead > tr')
+    const headerRows = groupWrapper.findAll('.p-datatable-thead > tr')
 
     expect(headerRows.length).toEqual(3)
 
@@ -330,7 +366,7 @@ describe('dataTable.vue', () => {
     expect(headerRows[2].findAll('th')[2].text()).toEqual('Last Year')
     expect(headerRows[2].findAll('th')[3].text()).toEqual('This Year')
 
-    const footerRows = wrapper.findAll('.p-datatable-tfoot > tr')
+    const footerRows = groupWrapper.findAll('.p-datatable-tfoot > tr')
 
     expect(footerRows.length).toEqual(1)
 
@@ -361,15 +397,15 @@ describe('dataTable.vue', () => {
 
     const sortableTH = wrapper.findAll('.p-datatable-sortable-column')[0]
     const firstCellText = wrapper.findAll('.p-datatable-tbody > tr')[0].findAll('td')[1].text()
-    const headerClick = vi.spyOn(wrapper.vm, 'onColumnHeaderClick')
+    const headerClick = vi.spyOn(wrapper.vm as unknown as DataTableVM, 'onColumnHeaderClick')
 
     await sortableTH.trigger('click')
 
     expect(headerClick).toHaveBeenCalled()
     expect(sortableTH.classes()).toContain('p-datatable-column-sorted')
     expect(wrapper.findAll('.p-datatable-tbody > tr')[0].findAll('td')[1].text()).not.toEqual(firstCellText)
-    expect(wrapper.emitted()['update:sortField'][0]).toEqual(['code'])
-    expect(wrapper.emitted()['value-change'][0]).not.toBeNull()
+    expect(wrapper.emitted('update:sortField')![0]).toEqual(['code'])
+    expect(wrapper.emitted('value-change')![0]).not.toBeNull()
   })
 
   it('should multiple sort', async () => {
@@ -394,7 +430,7 @@ describe('dataTable.vue', () => {
 
     const sortableTHs = wrapper.findAll('.p-datatable-sortable-column')
     const firstCellText = wrapper.findAll('.p-datatable-tbody > tr')[0].findAll('td')[1].text()
-    const headerClick = vi.spyOn(wrapper.vm, 'onColumnHeaderClick')
+    const headerClick = vi.spyOn(wrapper.vm as unknown as DataTableVM, 'onColumnHeaderClick')
 
     await sortableTHs[0].trigger('click')
 
@@ -407,17 +443,17 @@ describe('dataTable.vue', () => {
 
     expect(headerClick).toHaveBeenCalled()
     expect(sortableTHs[1].classes()).toContain('p-datatable-column-sorted')
-    expect(wrapper.emitted()['update:multiSortMeta'][0]).toEqual([
+    expect(wrapper.emitted('update:multiSortMeta')![0]).toEqual([
       [
         { field: 'code', order: 1 },
       ],
     ])
-    expect(wrapper.emitted()['update:multiSortMeta'][1]).toEqual([
+    expect(wrapper.emitted('update:multiSortMeta')![1]).toEqual([
       [
         { field: 'name', order: 1 },
       ],
     ])
-    expect(wrapper.emitted()['value-change'][0]).not.toEqual(wrapper.emitted()['value-change'][1])
+    expect(wrapper.emitted('value-change')![0]).not.toEqual(wrapper.emitted('value-change')![1])
     expect(wrapper.findAll('.p-datatable-tbody > tr')[1].findAll('td')[1].text()).not.toEqual(seconCellText)
   })
 
@@ -499,9 +535,9 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.filter(smallData)
+    await (wrapper.vm as unknown as DataTableVM).filter(smallData)
 
-    expect(wrapper.emitted().filter[0][0].filteredValue.length).not.toEqual(3)
+    expect(wrapper.emitted('filter')![0][0].filteredValue.length).not.toEqual(3)
   })
 
   it('should filtered with menu display', async () => {
@@ -513,10 +549,10 @@ describe('dataTable.vue', () => {
       globalFilterFields: ['name'],
     })
 
-    await wrapper.vm.filter(smallData)
+    await (wrapper.vm as unknown as DataTableVM).filter(smallData)
 
-    expect(wrapper.emitted().filter[0][0].filteredValue.length).not.toEqual(3)
-    expect(wrapper.emitted()['value-change'][0][0].length).not.toEqual(3)
+    expect(wrapper.emitted('filter')![0][0].filteredValue.length).not.toEqual(3)
+    expect(wrapper.emitted('value-change')![0][0].length).not.toEqual(3)
   })
 
   it('should filtered with row display', async () => {
@@ -528,10 +564,10 @@ describe('dataTable.vue', () => {
       globalFilterFields: ['name'],
     })
 
-    await wrapper.vm.filter(smallData)
+    await (wrapper.vm as unknown as DataTableVM).filter(smallData)
 
-    expect(wrapper.emitted().filter[0][0].filteredValue.length).not.toEqual(3)
-    expect(wrapper.emitted()['value-change'][0][0].length).not.toEqual(3)
+    expect(wrapper.emitted('filter')![0][0].filteredValue.length).not.toEqual(3)
+    expect(wrapper.emitted('value-change')![0][0].length).not.toEqual(3)
   })
 
   // Regression: the eslint attribute-hyphenation fixer renamed the camelCase
@@ -576,65 +612,65 @@ describe('dataTable.vue', () => {
     // the callback chain works end to end: typing updates the filter model and applies it
     await wrapper.find('[data-test="name-filter"]').setValue('b')
 
-    expect(wrapper.emitted('update:filters')[0][0].name.value).toBe('b')
+    expect(wrapper.emitted('update:filters')![0][0].name.value).toBe('b')
   })
 
   // selection
   it('should single select', async () => {
-    await wrapper.setProps({ selection: null, selectionMode: 'single' })
+    await wrapper.setProps({ selection: null as unknown as SelectionProp, selectionMode: 'single' })
 
-    await wrapper.vm.onRowClick({
+    await (wrapper.vm as unknown as DataTableVM).onRowClick({
       originalEvent: { currentTarget: wrapper.findAll('tr.p-datatable-selectable-row')[0].element },
       data: smallData[0],
       index: 0,
     })
 
-    expect(wrapper.emitted()['row-click'][0][0].index).toEqual(0)
-    expect(wrapper.emitted()['update:selection'][0][0]).toEqual(smallData[0])
-    expect(wrapper.emitted()['row-select'][0][0].index).toEqual(0)
+    expect(wrapper.emitted('row-click')![0][0].index).toEqual(0)
+    expect(wrapper.emitted('update:selection')![0][0]).toEqual(smallData[0])
+    expect(wrapper.emitted('row-select')![0][0].index).toEqual(0)
   })
 
   it('should multiple selection with meta key', async () => {
-    await wrapper.setProps({ selection: null, selectionMode: 'multiple' })
+    await wrapper.setProps({ selection: null as unknown as SelectionProp, selectionMode: 'multiple' })
 
-    await wrapper.vm.onRowClick({
+    await (wrapper.vm as unknown as DataTableVM).onRowClick({
       originalEvent: { shiftKey: true, currentTarget: wrapper.findAll('tr.p-datatable-selectable-row')[0].element },
       data: smallData[0],
       index: 0,
     })
 
-    await wrapper.vm.onRowClick({
+    await (wrapper.vm as unknown as DataTableVM).onRowClick({
       originalEvent: { shiftKey: true, currentTarget: wrapper.findAll('tr.p-datatable-selectable-row')[1].element },
       data: smallData[1],
       index: 1,
     })
 
-    expect(wrapper.emitted()['row-click'][0][0].index).toEqual(0)
-    expect(wrapper.emitted()['row-click'][1][0].index).toEqual(1)
-    expect(wrapper.emitted()['update:selection'][1][0]).toEqual([smallData[0], smallData[1]])
+    expect(wrapper.emitted('row-click')![0][0].index).toEqual(0)
+    expect(wrapper.emitted('row-click')![1][0].index).toEqual(1)
+    expect(wrapper.emitted('update:selection')![1][0]).toEqual([smallData[0], smallData[1]])
   })
 
   it('should multiple selection without meta key', async () => {
-    await wrapper.setProps({ selection: null, selectionMode: 'multiple', metaKeySelection: false })
+    await wrapper.setProps({ selection: null as unknown as SelectionProp, selectionMode: 'multiple', metaKeySelection: false })
 
-    await wrapper.vm.onRowClick({
+    await (wrapper.vm as unknown as DataTableVM).onRowClick({
       originalEvent: { currentTarget: wrapper.findAll('.p-datatable-selectable-row')[0].element },
       data: smallData[0],
       index: 0,
     })
 
-    await wrapper.vm.onRowClick({
+    await (wrapper.vm as unknown as DataTableVM).onRowClick({
       originalEvent: { currentTarget: wrapper.findAll('tr.p-datatable-selectable-row')[1].element },
       data: smallData[1],
       index: 1,
     })
 
-    expect(wrapper.emitted()['row-click'][0][0].index).toEqual(0)
-    expect(wrapper.emitted()['row-click'][1][0].index).toEqual(1)
-    expect(wrapper.emitted()['update:selection'][0][0]).toEqual([smallData[0]])
-    expect(wrapper.emitted()['update:selection'][1][0]).toEqual([smallData[1]])
-    expect(wrapper.emitted()['row-select'][0][0].index).toBe(0)
-    expect(wrapper.emitted()['row-select'][1][0].index).toBe(1)
+    expect(wrapper.emitted('row-click')![0][0].index).toEqual(0)
+    expect(wrapper.emitted('row-click')![1][0].index).toEqual(1)
+    expect(wrapper.emitted('update:selection')![0][0]).toEqual([smallData[0]])
+    expect(wrapper.emitted('update:selection')![1][0]).toEqual([smallData[1]])
+    expect(wrapper.emitted('row-select')![0][0].index).toBe(0)
+    expect(wrapper.emitted('row-select')![1][0].index).toBe(1)
   })
 
   // radio selection
@@ -648,7 +684,7 @@ describe('dataTable.vue', () => {
       },
       props: {
         value: smallData,
-        selection: null,
+        selection: null as unknown as SelectionProp,
       },
       slots: {
         default: `
@@ -662,15 +698,15 @@ describe('dataTable.vue', () => {
     expect(wrapper.findAll('td[data-p-selection-column="true"]').length).toBe(3)
     expect(wrapper.findAll('.p-radiobutton').length).toBe(3)
 
-    await wrapper.vm.toggleRowWithRadio({ originalEvent: {}, data: smallData[0], index: 0 })
+    await (wrapper.vm as unknown as DataTableVM).toggleRowWithRadio({ originalEvent: {}, data: smallData[0], index: 0 })
 
-    expect(wrapper.emitted()['update:selection'][0][0]).toEqual(smallData[0])
-    expect(wrapper.emitted()['row-select'][0][0].index).toBe(0)
+    expect(wrapper.emitted('update:selection')![0][0]).toEqual(smallData[0])
+    expect(wrapper.emitted('row-select')![0][0].index).toBe(0)
 
-    await wrapper.vm.toggleRowWithRadio({ originalEvent: {}, data: smallData[1], index: 1 })
+    await (wrapper.vm as unknown as DataTableVM).toggleRowWithRadio({ originalEvent: {}, data: smallData[1], index: 1 })
 
-    expect(wrapper.emitted()['update:selection'][1][0]).toEqual(smallData[1])
-    expect(wrapper.emitted()['row-select'][1][0].index).toBe(1)
+    expect(wrapper.emitted('update:selection')![1][0]).toEqual(smallData[1])
+    expect(wrapper.emitted('row-select')![1][0].index).toBe(1)
   })
 
   // checkbox selection
@@ -684,7 +720,7 @@ describe('dataTable.vue', () => {
       },
       props: {
         value: smallData,
-        selection: null,
+        selection: null as unknown as SelectionProp,
       },
       slots: {
         default: `
@@ -697,15 +733,15 @@ describe('dataTable.vue', () => {
 
     expect(wrapper.findAll('.p-checkbox').length).toBe(4)
 
-    await wrapper.vm.toggleRowWithCheckbox({ originalEvent: {}, data: smallData[0], index: 0 })
+    await (wrapper.vm as unknown as DataTableVM).toggleRowWithCheckbox({ originalEvent: {}, data: smallData[0], index: 0 })
 
-    expect(wrapper.emitted()['update:selection'][0][0]).toEqual([smallData[0]])
-    expect(wrapper.emitted()['row-select'][0][0].index).toBe(0)
+    expect(wrapper.emitted('update:selection')![0][0]).toEqual([smallData[0]])
+    expect(wrapper.emitted('row-select')![0][0].index).toBe(0)
 
-    await wrapper.vm.toggleRowWithCheckbox({ originalEvent: {}, data: smallData[1], index: 1 })
+    await (wrapper.vm as unknown as DataTableVM).toggleRowWithCheckbox({ originalEvent: {}, data: smallData[1], index: 1 })
 
-    expect(wrapper.emitted()['update:selection'][1][0]).toEqual([smallData[1]])
-    expect(wrapper.emitted()['row-select'][1][0].index).toBe(1)
+    expect(wrapper.emitted('update:selection')![1][0]).toEqual([smallData[1]])
+    expect(wrapper.emitted('row-select')![1][0].index).toBe(1)
   })
 
   it('should not select row when inner button is clicked', async () => {
@@ -748,7 +784,7 @@ describe('dataTable.vue', () => {
 
     await button.trigger('click')
 
-    expect(wrapper.emitted()['row-click']).toBeUndefined()
+    expect(wrapper.emitted('row-click')!).toBeUndefined()
   })
 
   it('should select all rows', async () => {
@@ -761,7 +797,7 @@ describe('dataTable.vue', () => {
       },
       props: {
         value: smallData,
-        selection: null,
+        selection: null as unknown as SelectionProp,
       },
       slots: {
         default: `
@@ -772,10 +808,10 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.toggleRowsWithCheckbox({ originalEvent: {}, checked: true })
+    await (wrapper.vm as unknown as DataTableVM).toggleRowsWithCheckbox({ originalEvent: {}, checked: true })
 
-    expect(wrapper.emitted()['row-select-all'][0][0].data).toEqual(smallData)
-    expect(wrapper.emitted()['update:selection'][0][0]).toEqual(smallData)
+    expect(wrapper.emitted('row-select-all')![0][0].data).toEqual(smallData)
+    expect(wrapper.emitted('update:selection')![0][0]).toEqual(smallData)
   })
 
   it('should unselect all rows', async () => {
@@ -799,10 +835,10 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.toggleRowsWithCheckbox({ originalEvent: {}, checked: false })
+    await (wrapper.vm as unknown as DataTableVM).toggleRowsWithCheckbox({ originalEvent: {}, checked: false })
 
-    expect(wrapper.emitted()['row-unselect-all'][0][0].data).toBe(undefined)
-    expect(wrapper.emitted()['update:selection'][0][0]).toEqual([])
+    expect(wrapper.emitted('row-unselect-all')![0][0].data).toBe(undefined)
+    expect(wrapper.emitted('update:selection')![0][0]).toEqual([])
   })
 
   // scrolling
@@ -829,7 +865,6 @@ describe('dataTable.vue', () => {
       frozenValue: [smallData[0]],
       scrollable: true,
       scrollHeight: '100px',
-      scrollDirection: 'both',
     })
 
     expect(wrapper.findAll('.p-datatable-tbody')[0].classes()).toContain('p-datatable-frozen-tbody')
@@ -838,7 +873,6 @@ describe('dataTable.vue', () => {
 
   // frozen columns
   it('should have frozen columns', () => {
-    wrapper = null
     wrapper = mount(DataTable, {
       global: {
         plugins: [PrimeVue],
@@ -848,7 +882,7 @@ describe('dataTable.vue', () => {
       },
       props: {
         value: smallData,
-        selection: null,
+        selection: null as unknown as SelectionProp,
         scrollable: true,
         scrollDirection: 'both',
       },
@@ -876,10 +910,10 @@ describe('dataTable.vue', () => {
   it('should expand a row', async () => {
     await wrapper.setProps({ expandedRows: [] })
 
-    await wrapper.vm.toggleRow({ originalEvent: {}, data: smallData[0], expanded: true })
+    await (wrapper.vm as unknown as DataTableVM).toggleRow({ originalEvent: {}, data: smallData[0], expanded: true })
 
-    expect(wrapper.emitted()['update:expandedRows'][0][0]).toEqual([smallData[0]])
-    expect(wrapper.emitted()['row-expand'][0][0].data).toEqual(smallData[0])
+    expect(wrapper.emitted('update:expandedRows')![0][0]).toEqual([smallData[0]])
+    expect(wrapper.emitted('row-expand')![0][0].data).toEqual(smallData[0])
   })
 
   it('should collapse a row', async () => {
@@ -887,10 +921,10 @@ describe('dataTable.vue', () => {
       expandedRows: [smallData[0]],
     })
 
-    await wrapper.vm.toggleRow({ originalEvent: {}, data: smallData[0] })
+    await (wrapper.vm as unknown as DataTableVM).toggleRow({ originalEvent: {}, data: smallData[0] })
 
-    expect(wrapper.emitted()['update:expandedRows'][0][0]).toEqual([])
-    expect(wrapper.emitted()['row-collapse'][0][0].data).toEqual(smallData[0])
+    expect(wrapper.emitted('update:expandedRows')![0][0]).toEqual([])
+    expect(wrapper.emitted('row-collapse')![0][0].data).toEqual(smallData[0])
   })
 
   // editing
@@ -931,10 +965,10 @@ describe('dataTable.vue', () => {
     expect(wrapper.findAll('[data-p-editable-column="true"]').length).toBe(6)
     expect(wrapper.findAll('.p-datatable-row-editor-init').length).toBe(3)
 
-    await wrapper.vm.onRowEditInit({ data: smallData[0] })
+    await (wrapper.vm as unknown as DataTableVM).onRowEditInit({ data: smallData[0] })
 
-    expect(wrapper.emitted()['update:editingRows'][0][0]).toEqual([smallData[0]])
-    expect(wrapper.emitted()['row-edit-init'][0][0].data).toEqual(smallData[0])
+    expect(wrapper.emitted('update:editingRows')![0][0]).toEqual([smallData[0]])
+    expect(wrapper.emitted('row-edit-init')![0][0].data).toEqual(smallData[0])
     expect(wrapper.findAll('.p-datatable-tbody > tr > td')[wrapper.findAll('.p-datatable-tbody > tr > td').length - 1].find('.p-datatable-row-editor-init').exists()).toBe(true)
   })
 
@@ -969,12 +1003,12 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.onRowEditSave({
+    await (wrapper.vm as unknown as DataTableVM).onRowEditSave({
       data: { id: '9999', code: 'vbb124btr', name: 'Game Controller' },
     })
 
-    expect(wrapper.emitted()['update:editingRows'][0][0]).toEqual([])
-    expect(wrapper.emitted()['row-edit-save'][0][0].data).toEqual({ id: '9999', code: 'vbb124btr', name: 'Game Controller' })
+    expect(wrapper.emitted('update:editingRows')![0][0]).toEqual([])
+    expect(wrapper.emitted('row-edit-save')![0][0].data).toEqual({ id: '9999', code: 'vbb124btr', name: 'Game Controller' })
   })
 
   it('should cancel row editing', async () => {
@@ -1008,10 +1042,10 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.onRowEditCancel({ data: smallData[0] })
+    await (wrapper.vm as unknown as DataTableVM).onRowEditCancel({ data: smallData[0] })
 
-    expect(wrapper.emitted()['update:editingRows'][0][0]).toEqual([])
-    expect(wrapper.emitted()['row-edit-cancel'][0][0].data).toEqual(smallData[0])
+    expect(wrapper.emitted('update:editingRows')![0][0]).toEqual([])
+    expect(wrapper.emitted('row-edit-cancel')![0][0].data).toEqual(smallData[0])
   })
 
   // column resize
@@ -1064,9 +1098,9 @@ describe('dataTable.vue', () => {
 
     const resizer = wrapper.findAll('.p-datatable-column-resizer')[0]
 
-    await wrapper.vm.onColumnResizeStart({ target: resizer.element })
+    await (wrapper.vm as unknown as DataTableVM).onColumnResizeStart({ target: resizer.element })
 
-    expect(wrapper.componentVM.columnResizing).toBe(true)
+    expect((wrapper.vm as unknown as DataTableVM).columnResizing).toBe(true)
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none;')
   })
 
@@ -1091,7 +1125,7 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.onColumnResize({})
+    await (wrapper.vm as unknown as DataTableVM).onColumnResize({})
 
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none; height: 0px; top: 0px;')
   })
@@ -1119,9 +1153,9 @@ describe('dataTable.vue', () => {
 
     const resizer = wrapper.findAll('.p-datatable-column-resizer')[0]
 
-    await wrapper.vm.onColumnResizeStart({ target: resizer.element })
+    await (wrapper.vm as unknown as DataTableVM).onColumnResizeStart({ target: resizer.element })
 
-    await wrapper.vm.onColumnResizeEnd()
+    await (wrapper.vm as unknown as DataTableVM).onColumnResizeEnd()
 
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none;')
   })
@@ -1149,9 +1183,9 @@ describe('dataTable.vue', () => {
 
     const resizer = wrapper.findAll('.p-datatable-column-resizer')[0]
 
-    await wrapper.vm.onColumnResizeStart({ target: resizer.element })
+    await (wrapper.vm as unknown as DataTableVM).onColumnResizeStart({ target: resizer.element })
 
-    expect(wrapper.componentVM.columnResizing).toBe(true)
+    expect((wrapper.vm as unknown as DataTableVM).columnResizing).toBe(true)
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none;')
   })
 
@@ -1176,7 +1210,7 @@ describe('dataTable.vue', () => {
       },
     })
 
-    await wrapper.vm.onColumnResize({})
+    await (wrapper.vm as unknown as DataTableVM).onColumnResize({})
 
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none; height: 0px; top: 0px;')
   })
@@ -1204,9 +1238,9 @@ describe('dataTable.vue', () => {
 
     const resizer = wrapper.findAll('.p-datatable-column-resizer')[0]
 
-    await wrapper.vm.onColumnResizeStart({ target: resizer.element })
+    await (wrapper.vm as unknown as DataTableVM).onColumnResizeStart({ target: resizer.element })
 
-    await wrapper.vm.onColumnResizeEnd()
+    await (wrapper.vm as unknown as DataTableVM).onColumnResizeEnd()
 
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none;')
   })
@@ -1435,7 +1469,7 @@ describe('dataTable.vue', () => {
         sortOrder: 1,
         scrollable: true,
         expandableRowGroups: true,
-        expandedRowGroups: null,
+        expandedRowGroups: null as unknown as ExpandedRowGroupsProp,
       },
       slots: {
         default: `
@@ -1460,10 +1494,10 @@ describe('dataTable.vue', () => {
 
     await firstToggler.trigger('click')
 
-    expect(wrapper.emitted()['update:expandedRowGroups'][0]).toEqual([
+    expect(wrapper.emitted('update:expandedRowGroups')![0]).toEqual([
       ['Amy Elsner'],
     ])
-    expect(wrapper.emitted()['rowgroup-expand'][0][0].data).toBe('Amy Elsner')
+    expect(wrapper.emitted('rowgroup-expand')![0][0].data).toBe('Amy Elsner')
   })
 
   it('should have rowspan grouping', async () => {
@@ -1548,29 +1582,29 @@ describe('dataTable.vue', () => {
   it('should get storage', async () => {
     await wrapper.setProps({ stateStorage: 'session', stateKey: 'dt-state-demo-session', paginator: true })
 
-    await wrapper.vm.getStorage()
+    await (wrapper.vm as unknown as DataTableVM).getStorage()
 
-    expect(wrapper.emitted()['state-save'][0]).not.toBeNull()
+    expect(wrapper.emitted('state-save')![0]).not.toBeNull()
   })
 
   it('should save session storage', async () => {
     vi.spyOn(window.sessionStorage.__proto__, 'setItem')
     window.sessionStorage.__proto__.setItem = vi.fn()
 
-    await wrapper.vm.saveState()
+    await (wrapper.vm as unknown as DataTableVM).saveState()
 
     expect(sessionStorage.setItem).toHaveBeenCalled()
-    expect(wrapper.emitted()['state-save'][0]).not.toBeNull()
+    expect(wrapper.emitted('state-save')![0]).not.toBeNull()
   })
 
   it('should save local storage', async () => {
     vi.spyOn(window.localStorage.__proto__, 'setItem')
     window.localStorage.__proto__.setItem = vi.fn()
 
-    await wrapper.vm.saveState()
+    await (wrapper.vm as unknown as DataTableVM).saveState()
 
     expect(localStorage.setItem).toHaveBeenCalled()
-    expect(wrapper.emitted()['state-save'][0]).not.toBeNull()
+    expect(wrapper.emitted('state-save')![0]).not.toBeNull()
   })
 
   // contextmenu
@@ -1586,7 +1620,7 @@ describe('dataTable.vue', () => {
       },
       props: {
         value: smallData,
-        selection: null,
+        selection: null as unknown as SelectionProp,
       },
       slots: {
         default: `
@@ -1617,7 +1651,7 @@ describe('dataTable.vue', () => {
       },
       props: {
         value: smallData,
-        selection: null,
+        selection: null as unknown as SelectionProp,
       },
       slots: {
         default: `

@@ -187,7 +187,8 @@ export default antfu(
   {
     // Test files: legacy vitest patterns (prototype spying, console fixtures,
     // duplicate titles across describe blocks) — rewritten in the testing phase.
-    files: ['**/*.spec.js', '**/*.spec.ts'],
+    // Phase 10 converted all specs to TS; the .js glob is gone with them.
+    files: ['**/*.spec.ts'],
     rules: {
       'no-console': 'off',
       'no-proto': 'off',

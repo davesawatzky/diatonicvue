@@ -2,8 +2,13 @@ import { mount } from '@vue/test-utils'
 import TabPanel from '../tabpanel/TabPanel.vue'
 import TabView from './TabView.vue'
 
+// Internal script-setup surface the tests reach through `.vm` (not exposed on the instance type).
+// NB: the component signature is (event, tab, index); the legacy call below passes (event, index),
+// which lands `index` as undefined — preserved verbatim.
+type TabViewVM = { onTabClick: (event: unknown, tab: unknown, index?: number) => void }
+
 describe('tabPanel.vue', () => {
-  let wrapper
+  let wrapper!: ReturnType<typeof mount<typeof TabView>>
 
   window.HTMLElement.prototype.scrollIntoView = function () {}
 
@@ -40,7 +45,7 @@ describe('tabPanel.vue', () => {
   })
 
   it('should change the active item', async () => {
-    await wrapper.vm.onTabClick({}, 1)
+    await (wrapper.vm as unknown as TabViewVM).onTabClick({}, 1)
 
     // expect(wrapper.findAll('li[role="presentation"]')[1].classes()).toContain('p-tabview-header');
     expect(wrapper.findAll('.p-tabview-panel')[0].attributes().style).toBe('display: none;')
