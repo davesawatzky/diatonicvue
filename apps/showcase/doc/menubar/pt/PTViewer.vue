@@ -5,39 +5,39 @@ import { getPTOptions } from '@/components/doc/helpers'
 const items = ref([
   {
     label: 'Home',
-    icon: 'pi pi-home',
+    icon: 'di di-home',
   },
   {
     label: 'Features',
-    icon: 'pi pi-star',
+    icon: 'di di-star',
   },
   {
     label: 'Projects',
-    icon: 'pi pi-search',
+    icon: 'di di-search',
     items: [
       {
         label: 'Components',
-        icon: 'pi pi-bolt',
+        icon: 'di di-bolt',
       },
       {
         label: 'Blocks',
-        icon: 'pi pi-server',
+        icon: 'di di-server',
       },
       {
         label: 'UI Kit',
-        icon: 'pi pi-pencil',
+        icon: 'di di-pencil',
       },
       {
         label: 'Templates',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         items: [
           {
             label: 'Apollo',
-            icon: 'pi pi-palette',
+            icon: 'di di-palette',
           },
           {
             label: 'Ultima',
-            icon: 'pi pi-palette',
+            icon: 'di di-palette',
           },
         ],
       },
@@ -45,7 +45,7 @@ const items = ref([
   },
   {
     label: 'Contact',
-    icon: 'pi pi-envelope',
+    icon: 'di di-envelope',
   },
 ])
 const docs = ref([

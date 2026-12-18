@@ -5,10 +5,10 @@ import TabList from '@/volt/TabList.vue'
 import Tabs from '@/volt/Tabs.vue'
 
 const items = ref([
-  { route: '/dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-  { route: '/transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-  { route: '/products', label: 'Products', icon: 'pi pi-list' },
-  { route: '/messages', label: 'Messages', icon: 'pi pi-inbox' },
+  { route: '/dashboard', label: 'Dashboard', icon: 'di di-home' },
+  { route: '/transactions', label: 'Transactions', icon: 'di di-chart-line' },
+  { route: '/products', label: 'Products', icon: 'di di-list' },
+  { route: '/messages', label: 'Messages', icon: 'di di-inbox' },
 ])
 
 const code = ref(`
@@ -32,10 +32,10 @@ import TabList from '@/volt/TabList.vue';
 import { ref } from "vue";
 
 const items = ref([
-    { route: '/dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-    { route: '/transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-    { route: '/products', label: 'Products', icon: 'pi pi-list' },
-    { route: '/messages', label: 'Messages', icon: 'pi pi-inbox' }
+    { route: '/dashboard', label: 'Dashboard', icon: 'di di-home' },
+    { route: '/transactions', label: 'Transactions', icon: 'di di-chart-line' },
+    { route: '/products', label: 'Products', icon: 'di di-list' },
+    { route: '/messages', label: 'Messages', icon: 'di di-inbox' }
 ]);
 <\/script>
 `)

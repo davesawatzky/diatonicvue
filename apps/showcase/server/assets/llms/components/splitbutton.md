@@ -83,7 +83,7 @@ const save = () => {
 The buttons and menuitems have support to display icons.
 
 ```vue
-<SplitButton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" @click="save" :model="items" />
+<SplitButton label="Save" icon="di di-check" dropdownIcon="di di-cog" @click="save" :model="items" />
 ```
 
 <details>
@@ -93,7 +93,7 @@ The buttons and menuitems have support to display icons.
 <template>
     <div class="card flex justify-center">
         <Toast />
-        <SplitButton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" @click="save" :model="items" />
+        <SplitButton label="Save" icon="di di-check" dropdownIcon="di di-cog" @click="save" :model="items" />
     </div>
 </template>
 
@@ -104,14 +104,14 @@ const toast = useToast();
 const items = [
     {
         label: 'Update',
-        icon: 'pi pi-refresh',
+        icon: 'di di-refresh',
         command: () => {
             toast.add({ severity: 'success', summary: 'Updated', detail: 'Data Updated', life: 3000 });
         }
     },
     {
         label: 'Delete',
-        icon: 'pi pi-times',
+        icon: 'di di-times',
         command: () => {
             toast.add({ severity: 'warn', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
         }
@@ -121,7 +121,7 @@ const items = [
     },
     {
         label: 'Quit',
-        icon: 'pi pi-power-off',
+        icon: 'di di-power-off',
         command: () => {
             window.location.href = 'https://vuejs.org/';
         }
@@ -157,68 +157,68 @@ Multi-level menus are supported with a nested menu hierarchy.
 const items = [
     {
         label: 'File',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: 'di di-plus',
                 items: [
                     {
                         label: 'Document',
-                        icon: 'pi pi-file'
+                        icon: 'di di-file'
                     },
                     {
                         label: 'Image',
-                        icon: 'pi pi-image'
+                        icon: 'di di-image'
                     },
                     {
                         label: 'Video',
-                        icon: 'pi pi-video'
+                        icon: 'di di-video'
                     }
                 ]
             },
             {
                 label: 'Open',
-                icon: 'pi pi-folder-open'
+                icon: 'di di-folder-open'
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print'
+                icon: 'di di-print'
             }
         ]
     },
     {
         label: 'Edit',
-        icon: 'pi pi-file-edit',
+        icon: 'di di-file-edit',
         items: [
             {
                 label: 'Copy',
-                icon: 'pi pi-copy'
+                icon: 'di di-copy'
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-times'
+                icon: 'di di-times'
             }
         ]
     },
     {
         label: 'Search',
-        icon: 'pi pi-search'
+        icon: 'di di-search'
     },
     {
         separator: true
     },
     {
         label: 'Share',
-        icon: 'pi pi-share-alt',
+        icon: 'di di-share-alt',
         items: [
             {
                 label: 'Slack',
-                icon: 'pi pi-slack'
+                icon: 'di di-slack'
             },
             {
                 label: 'Whatsapp',
-                icon: 'pi pi-whatsapp'
+                icon: 'di di-whatsapp'
             }
         ]
     }
@@ -574,9 +574,9 @@ const save = () => {
 SplitButton provides small and large sizes as alternatives to the standard.
 
 ```vue
-<SplitButton label="Save" :model="items" icon="pi pi-plus" size="small"></SplitButton>
-<SplitButton label="Save" :model="items" icon="pi pi-plus"></SplitButton>
-<SplitButton label="Save" :model="items" icon="pi pi-plus" size="large"></SplitButton>
+<SplitButton label="Save" :model="items" icon="di di-plus" size="small"></SplitButton>
+<SplitButton label="Save" :model="items" icon="di di-plus"></SplitButton>
+<SplitButton label="Save" :model="items" icon="di di-plus" size="large"></SplitButton>
 ```
 
 <details>
@@ -586,9 +586,9 @@ SplitButton provides small and large sizes as alternatives to the standard.
 <template>
     <div class="card flex items-center justify-center flex-wrap gap-4">
         <Toast />
-        <SplitButton label="Save" :model="items" icon="pi pi-plus" size="small"></SplitButton>
-        <SplitButton label="Save" :model="items" icon="pi pi-plus"></SplitButton>
-        <SplitButton label="Save" :model="items" icon="pi pi-plus" size="large"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus" size="small"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus" size="large"></SplitButton>
     </div>
 </template>
 

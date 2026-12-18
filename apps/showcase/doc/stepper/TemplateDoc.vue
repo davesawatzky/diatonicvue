@@ -28,7 +28,7 @@ const code = ref({
                             { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                         ]"
                     >
-                        <i class="pi pi-user" />
+                        <i class="di di-user" />
                     </span>
                 </button>
                 <Divider />
@@ -43,7 +43,7 @@ const code = ref({
                             { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                         ]"
                     >
-                        <i class="pi pi-star" />
+                        <i class="di di-star" />
                     </span>
                 </button>
                 <Divider />
@@ -58,7 +58,7 @@ const code = ref({
                             { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                         ]"
                     >
-                        <i class="pi pi-id-card" />
+                        <i class="di di-id-card" />
                     </span>
                 </button>
             </div>
@@ -79,7 +79,7 @@ const code = ref({
                 </div>
             </div>
             <div class="flex pt-6 justify-end">
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(2)" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(2)" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" :value="2">
@@ -99,8 +99,8 @@ const code = ref({
                 </div>
             </div>
             <div class="flex pt-6 justify-between">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(1)" />
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(3)" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(1)" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(3)" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" :value="3">
@@ -111,7 +111,7 @@ const code = ref({
                 </div>
             </div>
             <div class="flex pt-6 justify-start">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(2)" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(2)" />
             </div>
         </StepPanel>
     </StepPanels>
@@ -131,7 +131,7 @@ const code = ref({
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-user" />
+                                <i class="di di-user" />
                             </span>
                         </button>
                         <Divider />
@@ -146,7 +146,7 @@ const code = ref({
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-star" />
+                                <i class="di di-star" />
                             </span>
                         </button>
                         <Divider />
@@ -161,7 +161,7 @@ const code = ref({
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-id-card" />
+                                <i class="di di-id-card" />
                             </span>
                         </button>
                     </div>
@@ -182,7 +182,7 @@ const code = ref({
                         </div>
                     </div>
                     <div class="flex pt-6 justify-end">
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(2)" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(2)" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" :value="2">
@@ -202,8 +202,8 @@ const code = ref({
                         </div>
                     </div>
                     <div class="flex pt-6 justify-between">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(1)" />
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(3)" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(1)" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(3)" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" :value="3">
@@ -214,7 +214,7 @@ const code = ref({
                         </div>
                     </div>
                     <div class="flex pt-6 justify-start">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(2)" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(2)" />
                     </div>
                 </StepPanel>
             </StepPanels>
@@ -259,7 +259,7 @@ export default {
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-user" />
+                                <i class="di di-user" />
                             </span>
                         </button>
                         <Divider />
@@ -274,7 +274,7 @@ export default {
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-star" />
+                                <i class="di di-star" />
                             </span>
                         </button>
                         <Divider />
@@ -289,7 +289,7 @@ export default {
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-id-card" />
+                                <i class="di di-id-card" />
                             </span>
                         </button>
                     </div>
@@ -310,7 +310,7 @@ export default {
                         </div>
                     </div>
                     <div class="flex pt-6 justify-end">
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(2)" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(2)" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" :value="2">
@@ -330,8 +330,8 @@ export default {
                         </div>
                     </div>
                     <div class="flex pt-6 justify-between">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(1)" />
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(3)" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(1)" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(3)" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" :value="3">
@@ -342,7 +342,7 @@ export default {
                         </div>
                     </div>
                     <div class="flex pt-6 justify-start">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(2)" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(2)" />
                     </div>
                 </StepPanel>
             </StepPanels>
@@ -391,7 +391,7 @@ const option10 = ref(false);
                   { 'bg-primary text-primary-contrast border-primary': Number(value) <= activeStep, 'border-surface-200 dark:border-surface-700': Number(value) > activeStep },
                 ]"
               >
-                <i class="pi pi-user" />
+                <i class="di di-user" />
               </span>
             </button>
             <Divider />
@@ -405,7 +405,7 @@ const option10 = ref(false);
                   { 'bg-primary text-primary-contrast border-primary': Number(value) <= activeStep, 'border-surface-200 dark:border-surface-700': Number(value) > activeStep },
                 ]"
               >
-                <i class="pi pi-star" />
+                <i class="di di-star" />
               </span>
             </button>
             <Divider />
@@ -419,7 +419,7 @@ const option10 = ref(false);
                   { 'bg-primary text-primary-contrast border-primary': Number(value) <= activeStep, 'border-surface-200 dark:border-surface-700': Number(value) > activeStep },
                 ]"
               >
-                <i class="pi pi-id-card" />
+                <i class="di di-id-card" />
               </span>
             </button>
           </div>
@@ -442,7 +442,7 @@ const option10 = ref(false);
             </div>
           </div>
           <div class="flex pt-6 justify-end">
-            <Button label="Next" icon="pi pi-arrow-right" icon-pos="right" @click="activateCallback(2)" />
+            <Button label="Next" icon="di di-arrow-right" icon-pos="right" @click="activateCallback(2)" />
           </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" :value="2">
@@ -464,8 +464,8 @@ const option10 = ref(false);
             </div>
           </div>
           <div class="flex pt-6 justify-between">
-            <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(1)" />
-            <Button label="Next" icon="pi pi-arrow-right" icon-pos="right" @click="activateCallback(3)" />
+            <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(1)" />
+            <Button label="Next" icon="di di-arrow-right" icon-pos="right" @click="activateCallback(3)" />
           </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" :value="3">
@@ -478,7 +478,7 @@ const option10 = ref(false);
             </div>
           </div>
           <div class="flex pt-6 justify-start">
-            <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(2)" />
+            <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(2)" />
           </div>
         </StepPanel>
       </StepPanels>

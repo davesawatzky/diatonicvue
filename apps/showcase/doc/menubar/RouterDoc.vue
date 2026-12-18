@@ -7,7 +7,7 @@ const router = useRouter()
 const items = ref([
   {
     label: 'Router',
-    icon: 'pi pi-palette',
+    icon: 'di di-palette',
     items: [
       {
         label: 'Styled',
@@ -21,14 +21,14 @@ const items = ref([
   },
   {
     label: 'Programmatic',
-    icon: 'pi pi-link',
+    icon: 'di di-link',
     command: () => {
       router.push('/introduction')
     },
   },
   {
     label: 'External',
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     items: [
       {
         label: 'Vue.js',
@@ -54,7 +54,7 @@ const code = ref({
         <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
             <span :class="item.icon" />
             <span>{{ item.label }}</span>
-            <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+            <span v-if="hasSubmenu" class="di di-fw di-angle-down" />
         </a>
     </template>
 </Menubar>
@@ -73,7 +73,7 @@ const code = ref({
                 <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
                     <span :class="item.icon" />
                     <span>{{ item.label }}</span>
-                    <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+                    <span v-if="hasSubmenu" class="di di-fw di-angle-down" />
                 </a>
             </template>
         </Menubar>
@@ -87,7 +87,7 @@ export default {
             items: [
                 {
                     label: 'Router',
-                    icon: 'pi pi-palette',
+                    icon: 'di di-palette',
                     items: [
                         {
                             label: 'Styled',
@@ -101,14 +101,14 @@ export default {
                 },
                 {
                     label: 'Programmatic',
-                    icon: 'pi pi-link',
+                    icon: 'di di-link',
                     command: () => {
                         this.$router.push('/introduction');
                     }
                 },
                 {
                     label: 'External',
-                    icon: 'pi pi-home',
+                    icon: 'di di-home',
                     items: [
                         {
                             label: 'Vue.js',
@@ -140,7 +140,7 @@ export default {
                 <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
                     <span :class="item.icon" />
                     <span>{{ item.label }}</span>
-                    <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+                    <span v-if="hasSubmenu" class="di di-fw di-angle-down" />
                 </a>
             </template>
         </Menubar>
@@ -156,7 +156,7 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Router',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         items: [
             {
                 label: 'Styled',
@@ -170,14 +170,14 @@ const items = ref([
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/introduction');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         items: [
             {
                 label: 'Vue.js',
@@ -211,7 +211,7 @@ const items = ref([
         <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
           <span :class="item.icon" />
           <span>{{ item.label }}</span>
-          <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+          <span v-if="hasSubmenu" class="di di-fw di-angle-down" />
         </a>
       </template>
     </Menubar>

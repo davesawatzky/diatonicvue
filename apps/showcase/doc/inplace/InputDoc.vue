@@ -11,7 +11,7 @@ const code = ref({
     <template #content="{ closeCallback }">
         <span class="inline-flex items-center gap-2">
             <InputText v-model="text" autofocus />
-            <Button icon="pi pi-times" text severity="danger" @click="closeCallback" />
+            <Button icon="di di-times" text severity="danger" @click="closeCallback" />
         </span>
     </template>
 </Inplace>
@@ -26,7 +26,7 @@ const code = ref({
             <template #content="{ closeCallback }">
                 <span class="inline-flex items-center gap-2">
                     <InputText v-model="text" autofocus />
-                    <Button icon="pi pi-times" text severity="danger" @click="closeCallback" />
+                    <Button icon="di di-times" text severity="danger" @click="closeCallback" />
                 </span>
             </template>
         </Inplace>
@@ -53,7 +53,7 @@ export default {
             <template #content="{ closeCallback }">
                 <span class="inline-flex items-center gap-2">
                     <InputText v-model="text" autofocus />
-                    <Button icon="pi pi-times" text severity="danger" @click="closeCallback" />
+                    <Button icon="di di-times" text severity="danger" @click="closeCallback" />
                 </span>
             </template>
         </Inplace>
@@ -81,7 +81,7 @@ const text = ref();
       <template #content="{ closeCallback }">
         <span class="inline-flex items-center gap-2">
           <InputText v-model="text" autofocus />
-          <Button icon="pi pi-times" text severity="danger" @click="closeCallback" />
+          <Button icon="di di-times" text severity="danger" @click="closeCallback" />
         </span>
       </template>
     </Inplace>

@@ -3,23 +3,23 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<Button icon="pi pi-home" aria-label="Save" />
-<Button label="Profile" icon="pi pi-user" />
-<Button label="Save" icon="pi pi-check" iconPos="right" />
-<Button label="Search" icon="pi pi-search" iconPos="top" />
-<Button label="Update" icon="pi pi-refresh" iconPos="bottom" />
+<Button icon="di di-home" aria-label="Save" />
+<Button label="Profile" icon="di di-user" />
+<Button label="Save" icon="di di-check" iconPos="right" />
+<Button label="Search" icon="di di-search" iconPos="top" />
+<Button label="Update" icon="di di-refresh" iconPos="bottom" />
 `,
   options: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div class="flex flex-wrap gap-4 justify-center">
-            <Button icon="pi pi-home" aria-label="Save" />
-            <Button label="Profile" icon="pi pi-user" />
-            <Button label="Save" icon="pi pi-check" iconPos="right" />
+            <Button icon="di di-home" aria-label="Save" />
+            <Button label="Profile" icon="di di-user" />
+            <Button label="Save" icon="di di-check" iconPos="right" />
         </div>
         <div class="flex flex-wrap gap-4 justify-center">
-            <Button label="Search" icon="pi pi-search" iconPos="top" />
-            <Button label="Update" icon="pi pi-refresh" iconPos="bottom" />
+            <Button label="Search" icon="di di-search" iconPos="top" />
+            <Button label="Update" icon="di di-refresh" iconPos="bottom" />
         </div>
     </div>
 </template>
@@ -31,13 +31,13 @@ const code = ref({
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div class="flex flex-wrap gap-4 justify-center">
-            <Button icon="pi pi-home" aria-label="Save" />
-            <Button label="Profile" icon="pi pi-user" />
-            <Button label="Save" icon="pi pi-check" iconPos="right" />
+            <Button icon="di di-home" aria-label="Save" />
+            <Button label="Profile" icon="di di-user" />
+            <Button label="Save" icon="di di-check" iconPos="right" />
         </div>
         <div class="flex flex-wrap gap-4 justify-center">
-            <Button label="Search" icon="pi pi-search" iconPos="top" />
-            <Button label="Update" icon="pi pi-refresh" iconPos="bottom" />
+            <Button label="Search" icon="di di-search" iconPos="top" />
+            <Button label="Update" icon="di di-refresh" iconPos="bottom" />
         </div>
     </div>
 </template>
@@ -54,13 +54,13 @@ const code = ref({
   </DocSectionText>
   <div class="card flex flex-col items-center gap-4">
     <div class="flex flex-wrap gap-4 justify-center">
-      <Button icon="pi pi-home" aria-label="Save" />
-      <Button label="Profile" icon="pi pi-user" />
-      <Button label="Save" icon="pi pi-check" icon-pos="right" />
+      <Button icon="di di-home" aria-label="Save" />
+      <Button label="Profile" icon="di di-user" />
+      <Button label="Save" icon="di di-check" icon-pos="right" />
     </div>
     <div class="flex flex-wrap gap-4 justify-center">
-      <Button label="Search" icon="pi pi-search" icon-pos="top" />
-      <Button label="Update" icon="pi pi-refresh" icon-pos="bottom" />
+      <Button label="Search" icon="di di-search" icon-pos="top" />
+      <Button label="Update" icon="di di-refresh" icon-pos="bottom" />
     </div>
   </div>
   <DocSectionCode :code="code" />

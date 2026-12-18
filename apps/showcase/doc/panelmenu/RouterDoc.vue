@@ -7,39 +7,39 @@ const router = useRouter()
 const items = ref([
   {
     label: 'Router',
-    icon: 'pi pi-palette',
+    icon: 'di di-palette',
     items: [
       {
         label: 'Styled',
-        icon: 'pi pi-eraser',
+        icon: 'di di-eraser',
         route: '/theming/styled',
       },
       {
         label: 'Unstyled',
-        icon: 'pi pi-heart',
+        icon: 'di di-heart',
         route: '/theming/unstyled',
       },
     ],
   },
   {
     label: 'Programmatic',
-    icon: 'pi pi-link',
+    icon: 'di di-link',
     command: () => {
       router.push('/introduction')
     },
   },
   {
     label: 'External',
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     items: [
       {
         label: 'Vue.js',
-        icon: 'pi pi-star',
+        icon: 'di di-star',
         url: 'https://vuejs.org/',
       },
       {
         label: 'Vite.js',
-        icon: 'pi pi-bookmark',
+        icon: 'di di-bookmark',
         url: 'https://vuejs.org/',
       },
     ],
@@ -58,7 +58,7 @@ const code = ref({
         <a v-else v-ripple class="flex items-center cursor-pointer text-surface-700 dark:text-surface-0 px-4 py-2" :href="item.url" :target="item.target">
             <span :class="item.icon" />
             <span class="ml-2">{{ item.label }}</span>
-            <span v-if="item.items" class="pi pi-angle-down text-primary ml-auto" />
+            <span v-if="item.items" class="di di-angle-down text-primary ml-auto" />
         </a>
     </template>
 </PanelMenu>
@@ -77,7 +77,7 @@ const code = ref({
                 <a v-else v-ripple class="flex items-center cursor-pointer text-surface-700 dark:text-surface-0 px-4 py-2" :href="item.url" :target="item.target">
                     <span :class="item.icon" />
                     <span class="ml-2">{{ item.label }}</span>
-                    <span v-if="item.items" class="pi pi-angle-down text-primary ml-auto" />
+                    <span v-if="item.items" class="di di-angle-down text-primary ml-auto" />
                 </a>
             </template>
         </PanelMenu>
@@ -91,39 +91,39 @@ export default {
             items: [
                 {
                     label: 'Router',
-                    icon: 'pi pi-palette',
+                    icon: 'di di-palette',
                     items: [
                         {
                             label: 'Styled',
-                            icon: 'pi pi-eraser',
+                            icon: 'di di-eraser',
                             route: '/theming/styled'
                         },
                         {
                             label: 'Unstyled',
-                            icon: 'pi pi-heart',
+                            icon: 'di di-heart',
                             route: '/theming/unstyled'
                         }
                     ]
                 },
                 {
                     label: 'Programmatic',
-                    icon: 'pi pi-link',
+                    icon: 'di di-link',
                     command: () => {
                         this.$router.push('/introduction');
                     }
                 },
                 {
                     label: 'External',
-                    icon: 'pi pi-home',
+                    icon: 'di di-home',
                     items: [
                         {
                             label: 'Vue.js',
-                            icon: 'pi pi-star',
+                            icon: 'di di-star',
                             url: 'https://vuejs.org/'
                         },
                         {
                             label: 'Vite.js',
-                            icon: 'pi pi-bookmark',
+                            icon: 'di di-bookmark',
                             url: 'https://vuejs.org/'
                         }
                     ]
@@ -148,7 +148,7 @@ export default {
                 <a v-else v-ripple class="flex items-center cursor-pointer text-surface-700 dark:text-surface-0 px-4 py-2" :href="item.url" :target="item.target">
                     <span :class="item.icon" />
                     <span class="ml-2">{{ item.label }}</span>
-                    <span v-if="item.items" class="pi pi-angle-down text-primary ml-auto" />
+                    <span v-if="item.items" class="di di-angle-down text-primary ml-auto" />
                 </a>
             </template>
         </PanelMenu>
@@ -164,39 +164,39 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Router',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         items: [
             {
                 label: 'Styled',
-                icon: 'pi pi-eraser',
+                icon: 'di di-eraser',
                 route: '/theming/styled'
             },
             {
                 label: 'Unstyled',
-                icon: 'pi pi-heart',
+                icon: 'di di-heart',
                 route: '/theming/unstyled'
             }
         ]
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/introduction');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         items: [
             {
                 label: 'Vue.js',
-                icon: 'pi pi-star',
+                icon: 'di di-star',
                 url: 'https://vuejs.org/'
             },
             {
                 label: 'Vite.js',
-                icon: 'pi pi-bookmark',
+                icon: 'di di-bookmark',
                 url: 'https://vuejs.org/'
             }
         ]
@@ -223,7 +223,7 @@ const items = ref([
         <a v-else v-ripple class="flex items-center cursor-pointer text-surface-700 dark:text-surface-0 px-4 py-2" :href="item.url" :target="item.target">
           <span :class="item.icon" />
           <span class="ml-2">{{ item.label }}</span>
-          <span v-if="item.items" class="pi pi-angle-down text-primary ml-auto" />
+          <span v-if="item.items" class="di di-angle-down text-primary ml-auto" />
         </a>
       </template>
     </PanelMenu>

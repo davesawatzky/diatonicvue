@@ -24,7 +24,7 @@ describe('tag.vue', () => {
     expect(wrapper.find('span').text()).toBe(value)
   })
   it('renders props icon when passed', () => {
-    const icon = 'pi pi-discord'
+    const icon = 'di di-discord'
     const wrapper = mount(Tag, {
       props: { icon },
     })

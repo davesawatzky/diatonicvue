@@ -140,20 +140,20 @@ const code = ref({
     <template #option="slotProps">
         <div class="flex items-center">
             <img v-if="slotProps.option.states" :alt="slotProps.option.name" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="\`flag flag-\${slotProps.option.code.toLowerCase()} mr-2\`" style="width: 18px"  />
-            <i v-if="slotProps.option.cities" class="pi pi-compass mr-2"></i>
-            <i v-if="slotProps.option.cname" class="pi pi-map-marker mr-2"></i>
+            <i v-if="slotProps.option.cities" class="di di-compass mr-2"></i>
+            <i v-if="slotProps.option.cname" class="di di-map-marker mr-2"></i>
             <span>{{ slotProps.option.cname || slotProps.option.name }}</span>
         </div>
     </template>
     <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
     </template>
     <template #header>
         <div class="font-medium px-3 py-2">Available Countries</div>
     </template>
     <template #footer>
         <div class="px-3 py-1">
-            <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+            <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
         </div>
     </template>
 </CascadeSelect>
@@ -166,20 +166,20 @@ const code = ref({
             <template #option="slotProps">
                 <div class="flex items-center">
                     <img v-if="slotProps.option.states" :alt="slotProps.option.name" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="\`flag flag-\${slotProps.option.code.toLowerCase()} mr-2\`" style="width: 18px"  />
-                    <i v-if="slotProps.option.cities" class="pi pi-compass mr-2"></i>
-                    <i v-if="slotProps.option.cname" class="pi pi-map-marker mr-2"></i>
+                    <i v-if="slotProps.option.cities" class="di di-compass mr-2"></i>
+                    <i v-if="slotProps.option.cname" class="di di-map-marker mr-2"></i>
                     <span>{{ slotProps.option.cname || slotProps.option.name }}</span>
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Countries</div>
             </template>
             <template #footer>
                 <div class="px-3 py-1">
-                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
                 </div>
             </template>
         </CascadeSelect>
@@ -278,20 +278,20 @@ export default {
             <template #option="slotProps">
                 <div class="flex items-center">
                     <img v-if="slotProps.option.states" :alt="slotProps.option.name" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="\`flag flag-\${slotProps.option.code.toLowerCase()} mr-2\`" style="width: 18px"  />
-                    <i v-if="slotProps.option.cities" class="pi pi-compass mr-2"></i>
-                    <i v-if="slotProps.option.cname" class="pi pi-map-marker mr-2"></i>
+                    <i v-if="slotProps.option.cities" class="di di-compass mr-2"></i>
+                    <i v-if="slotProps.option.cname" class="di di-map-marker mr-2"></i>
                     <span>{{ slotProps.option.cname || slotProps.option.name }}</span>
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Countries</div>
             </template>
             <template #footer>
                 <div class="px-3 py-1">
-                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
                 </div>
             </template>
         </CascadeSelect>
@@ -390,13 +390,13 @@ const countries = ref([
       <template #option="slotProps">
         <div class="flex items-center">
           <img v-if="slotProps.option.states" :alt="slotProps.option.name" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="`flag flag-${slotProps.option.code.toLowerCase()} mr-2`" style="width: 18px">
-          <i v-if="slotProps.option.cities" class="pi pi-compass mr-2" />
-          <i v-if="slotProps.option.cname" class="pi pi-map-marker mr-2" />
+          <i v-if="slotProps.option.cities" class="di di-compass mr-2" />
+          <i v-if="slotProps.option.cname" class="di di-map-marker mr-2" />
           <span>{{ slotProps.option.cname || slotProps.option.name }}</span>
         </div>
       </template>
       <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
       </template>
       <template #header>
         <div class="font-medium px-3 py-2">
@@ -405,7 +405,7 @@ const countries = ref([
       </template>
       <template #footer>
         <div class="px-3 py-1">
-          <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+          <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
         </div>
       </template>
     </CascadeSelect>

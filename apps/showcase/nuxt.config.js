@@ -198,7 +198,7 @@ export default defineNuxtConfig({
     },
   },
   css: [
-    'primeicons/primeicons.css',
+    '@diatonicvue/diatonicicons/diatonicicons.css',
     '@/assets/styles/flags.css',
     '@docsearch/css/dist/style.css',
     '@/assets/styles/tailwind/main.css',

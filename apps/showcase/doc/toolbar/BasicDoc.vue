@@ -4,26 +4,26 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'Update',
-    icon: 'pi pi-refresh',
+    icon: 'di di-refresh',
   },
   {
     label: 'Delete',
-    icon: 'pi pi-times',
+    icon: 'di di-times',
   },
 ])
 const code = ref({
   basic: `
 <Toolbar>
     <template #start>
-        <Button icon="pi pi-plus" class="mr-2" severity="secondary" text />
-        <Button icon="pi pi-print" class="mr-2" severity="secondary" text />
-        <Button icon="pi pi-upload" severity="secondary" text />
+        <Button icon="di di-plus" class="mr-2" severity="secondary" text />
+        <Button icon="di di-print" class="mr-2" severity="secondary" text />
+        <Button icon="di di-upload" severity="secondary" text />
     </template>
 
     <template #center>
         <IconField>
             <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
             </InputIcon>
             <InputText placeholder="Search" />
         </IconField>
@@ -37,15 +37,15 @@ const code = ref({
     <div class="card">
         <Toolbar>
             <template #start>
-                <Button icon="pi pi-plus" class="mr-2" severity="secondary" text />
-                <Button icon="pi pi-print" class="mr-2" severity="secondary" text />
-                <Button icon="pi pi-upload" severity="secondary" text />
+                <Button icon="di di-plus" class="mr-2" severity="secondary" text />
+                <Button icon="di di-print" class="mr-2" severity="secondary" text />
+                <Button icon="di di-upload" severity="secondary" text />
             </template>
 
             <template #center>
                 <IconField>
                     <InputIcon>
-                        <i class="pi pi-search" />
+                        <i class="di di-search" />
                     </InputIcon>
                     <InputText placeholder="Search" />
                 </IconField>
@@ -63,11 +63,11 @@ export default {
             items: [
                 {
                     label: 'Update',
-                    icon: 'pi pi-refresh'
+                    icon: 'di di-refresh'
                 },
                 {
                     label: 'Delete',
-                    icon: 'pi pi-times'
+                    icon: 'di di-times'
                 }
             ]
         };
@@ -80,15 +80,15 @@ export default {
     <div class="card">
         <Toolbar>
             <template #start>
-                <Button icon="pi pi-plus" class="mr-2" severity="secondary" text />
-                <Button icon="pi pi-print" class="mr-2" severity="secondary" text />
-                <Button icon="pi pi-upload" severity="secondary" text />
+                <Button icon="di di-plus" class="mr-2" severity="secondary" text />
+                <Button icon="di di-print" class="mr-2" severity="secondary" text />
+                <Button icon="di di-upload" severity="secondary" text />
             </template>
 
             <template #center>
                 <IconField>
                     <InputIcon>
-                        <i class="pi pi-search" />
+                        <i class="di di-search" />
                     </InputIcon>
                     <InputText placeholder="Search" />
                 </IconField>
@@ -105,11 +105,11 @@ import { ref } from 'vue';
 const items = ref([
     {
         label: 'Update',
-        icon: 'pi pi-refresh'
+        icon: 'di di-refresh'
     },
     {
         label: 'Delete',
-        icon: 'pi pi-times'
+        icon: 'di di-times'
     }
 ])
 <\/script>
@@ -124,15 +124,15 @@ const items = ref([
   <div class="card">
     <Toolbar>
       <template #start>
-        <Button icon="pi pi-plus" class="mr-2" severity="secondary" text />
-        <Button icon="pi pi-print" class="mr-2" severity="secondary" text />
-        <Button icon="pi pi-upload" severity="secondary" text />
+        <Button icon="di di-plus" class="mr-2" severity="secondary" text />
+        <Button icon="di di-print" class="mr-2" severity="secondary" text />
+        <Button icon="di di-upload" severity="secondary" text />
       </template>
 
       <template #center>
         <IconField>
           <InputIcon>
-            <i class="pi pi-search" />
+            <i class="di di-search" />
           </InputIcon>
           <InputText placeholder="Search" />
         </IconField>

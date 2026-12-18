@@ -13,11 +13,11 @@ const menu = ref()
 const items = ref([
   {
     label: 'Upload',
-    icon: 'pi pi-upload',
+    icon: 'di di-upload',
   },
   {
     label: 'Clear',
-    icon: 'pi pi-times',
+    icon: 'di di-times',
   },
 ])
 
@@ -29,10 +29,10 @@ function toggle(event: Event) {
 <template>
   <div class="p-6 shadow-lg border border-transparent dark:border-surface-800 bg-surface-0 dark:bg-surface-900">
     <div class="flex items-center gap-2 mb-4">
-      <i class="pi pi-cloud-upload text-muted-color" />
+      <i class="di di-cloud-upload text-muted-color" />
       <span class="font-medium text-surface-900 dark:text-surface-0">Publish Files</span>
       <div class="ms-auto">
-        <SecondaryButton text icon="pi pi-ellipsis-v" aria-haspopup="true" aria-controls="overlay_menu" size="small" @click="toggle" />
+        <SecondaryButton text icon="di di-ellipsis-v" aria-haspopup="true" aria-controls="overlay_menu" size="small" @click="toggle" />
         <Menu id="overlay_menu" ref="menu" :model="items" :popup="true" />
       </div>
     </div>
@@ -52,12 +52,12 @@ function toggle(event: Event) {
       <label for="input_tags" class="font-medium block text-color">Privacy</label>
       <div class="flex gap-2">
         <div class="flex items-center gap-2 grow border border-surface py-2 px-3 rounded-lg w-1/2">
-          <i class="pi pi-globe text-muted-color" />
+          <i class="di di-globe text-muted-color" />
           <label for="privacy_public" class="text-color">Public</label>
           <RadioButton v-model="privacy" input-id="privacy_public" name="privacy" value="public" class="ms-auto" />
         </div>
         <div class="flex items-center gap-2 grow border border-surface py-2 px-3 rounded-lg w-1/2">
-          <i class="pi pi-lock text-muted-color" />
+          <i class="di di-lock text-muted-color" />
           <label for="privacy_private" class="text-color">Private</label>
           <RadioButton v-model="privacy" input-id="privacy_private" name="privacy" value="private" class="ms-auto" />
         </div>

@@ -22,10 +22,10 @@ const code = ref(`
             <label for="horizontal-buttons" class="font-bold block mb-2"> Horizontal with Step </label>
             <InputNumber v-model="value3" inputId="horizontal-buttons" showButtons buttonLayout="horizontal" :step="0.25" mode="currency" currency="EUR" fluid>
                 <template #incrementbuttonicon>
-                    <span class="pi pi-plus" />
+                    <span class="di di-plus" />
                 </template>
                 <template #decrementbuttonicon>
-                    <span class="pi pi-minus" />
+                    <span class="di di-minus" />
                 </template>
             </InputNumber>
         </div>
@@ -61,10 +61,10 @@ const value3 = ref(10.5);
       <label for="horizontal-buttons" class="font-bold block mb-2"> Horizontal with Step </label>
       <InputNumber v-model="value3" input-id="horizontal-buttons" show-buttons button-layout="horizontal" :step="0.25" mode="currency" currency="EUR" fluid>
         <template #incrementbuttonicon>
-          <span class="pi pi-plus" />
+          <span class="di di-plus" />
         </template>
         <template #decrementbuttonicon>
-          <span class="pi pi-minus" />
+          <span class="di di-minus" />
         </template>
       </InputNumber>
     </div>

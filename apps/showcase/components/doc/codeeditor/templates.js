@@ -19,7 +19,7 @@ const core_dependencies = {
   '@primeuix/themes': 'latest',
   '@diatonicvue/auto-import-resolver': pkg.version || DiatonicVue.version || 'latest',
   '@diatonicvue/forms': pkg.version || DiatonicVue.version || 'latest',
-  'primeicons': app_dependencies.primeicons || 'latest',
+  'diatonicicons': app_dependencies.diatonicicons || 'latest',
   'tailwindcss': app_dependencies.tailwindcss || 'latest',
   'autoprefixer': app_dependencies.autoprefixer || 'latest',
   'postcss': app_dependencies.postcss || 'latest',
@@ -107,7 +107,7 @@ export default defineConfig({
         <meta name="theme-color" content="#000000" />
         <meta name="description" content="**${description}** ${DiatonicVue.description}" />
         <!-- Added to show icons in the editor -->
-        <link rel="stylesheet" href="https://unpkg.com/primeicons@${dependencies.primeicons.replace(/[\^|~]/g, '')}/primeicons.css">
+        <link rel="stylesheet" href="https://unpkg.com/@diatonicvue/diatonicicons@${dependencies.diatonicicons.replace(/[\^|~]/g, '')}/diatonicicons.css">
         <title>DiatonicVue App</title>
     </head>
     <body>
@@ -136,7 +136,7 @@ export default {
 `,
     },
     [`${path}main.js`]: {
-      content: `import "primeicons/primeicons.css";
+      content: `import "@diatonicvue/diatonicicons/diatonicicons.css";
 import "./style.css";
 import "./flags.css";
 
@@ -183,7 +183,7 @@ app.mount("#app");
                 <button type="button"
                     class="inline-flex w-8 h-8 p-0 items-center justify-center surface-0 dark:surface-800 border border-surface-200 dark:border-surface-600 rounded"
                     @click="onThemeToggler">
-                    <i :class="\`dark:text-white pi \${iconClass}\`" />
+                    <i :class="\`dark:text-white di \${iconClass}\`" />
                 </button>
             </li>
             <li class="relative">
@@ -196,7 +196,7 @@ app.mount("#app");
                     hideOnOutsideClick: true,
                 }" type="button"
                     class="inline-flex w-8 h-8 p-0 items-center justify-center surface-0 dark:surface-800 border border-surface-200 dark:border-surface-600 rounded">
-                    <i class="pi pi-palette dark:text-white"></i>
+                    <i class="di di-palette dark:text-white"></i>
                 </button>
                 <div
                     class="absolute top-[2.5rem] right-0 hidden w-[16rem] p-3 bg-white dark:bg-surface-800 rounded-md shadow border border-surface-200 dark:border-surface-700 flex-col justify-start items-start gap-3.5 inline-flex origin-top z-10">
@@ -256,7 +256,7 @@ const presets = {
 export default {
     data() {
         return {
-            iconClass: 'pi-moon',
+            iconClass: 'di-moon',
             presets: Object.keys(presets),
             selectedPrimaryColor: 'noir',
             selectedSurfaceColor: null,
@@ -664,7 +664,7 @@ export default {
             const root = document.getElementsByTagName('html')[0];
 
             root.classList.toggle('p-dark');
-            this.iconClass = this.iconClass === 'pi-moon' ? 'pi-sun' : 'pi-moon';
+            this.iconClass = this.iconClass === 'di-moon' ? 'di-sun' : 'di-moon';
         },
         getPresetExt() {
             const color = this.primaryColors.find(

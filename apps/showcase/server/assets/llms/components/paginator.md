@@ -60,7 +60,7 @@ There are two templates available named start and end to add custom content to t
         Rows: {{ slotProps.state.rows }}
     </template>
     <template #end>
-        <Button type="button" icon="pi pi-search" />
+        <Button type="button" icon="di di-search" />
     </template>
 </Paginator>
 ```
@@ -78,7 +78,7 @@ There are two templates available named start and end to add custom content to t
                 Rows: {{ slotProps.state.rows }}
             </template>
             <template #end>
-                <Button type="button" icon="pi pi-search" />
+                <Button type="button" icon="di di-search" />
             </template>
         </Paginator>
     </div>
@@ -97,12 +97,12 @@ Headless mode is enabled by defining a container slot that lets you implement en
 <Paginator :rows="10" :totalRecords="120">
     <template #container="{ first, last, page, pageCount, prevPageCallback, nextPageCallback, totalRecords }">
         <div class="flex items-center gap-4 border border-primary bg-transparent rounded-full w-full py-1 px-2 justify-between">
-            <Button icon="pi pi-chevron-left" rounded variant="text" @click="prevPageCallback" :disabled="page === 0" />
+            <Button icon="di di-chevron-left" rounded variant="text" @click="prevPageCallback" :disabled="page === 0" />
             <div class="text-color font-medium">
                 <span class="hidden sm:block">Showing {{ first }} to {{ last }} of {{ totalRecords }}</span>
                 <span class="block sm:hidden">Page {{ page + 1 }} of {{ pageCount }}</span>
             </div>
-            <Button icon="pi pi-chevron-right" rounded variant="text" @click="nextPageCallback" :disabled="page === pageCount - 1" />
+            <Button icon="di di-chevron-right" rounded variant="text" @click="nextPageCallback" :disabled="page === pageCount - 1" />
         </div>
     </template>
 </Paginator>
@@ -117,12 +117,12 @@ Headless mode is enabled by defining a container slot that lets you implement en
         <Paginator :rows="10" :totalRecords="120">
             <template #container="{ first, last, page, pageCount, prevPageCallback, nextPageCallback, totalRecords }">
                 <div class="flex items-center gap-4 border border-primary bg-transparent rounded-full w-full py-1 px-2 justify-between">
-                    <Button icon="pi pi-chevron-left" rounded variant="text" @click="prevPageCallback" :disabled="page === 0" />
+                    <Button icon="di di-chevron-left" rounded variant="text" @click="prevPageCallback" :disabled="page === 0" />
                     <div class="text-color font-medium">
                         <span class="hidden sm:block">Showing {{ first }} to {{ last }} of {{ totalRecords }}</span>
                         <span class="block sm:hidden">Page {{ page + 1 }} of {{ pageCount }}</span>
                     </div>
-                    <Button icon="pi pi-chevron-right" rounded variant="text" @click="nextPageCallback" :disabled="page === pageCount - 1" />
+                    <Button icon="di di-chevron-right" rounded variant="text" @click="nextPageCallback" :disabled="page === pageCount - 1" />
                 </div>
             </template>
         </Paginator>

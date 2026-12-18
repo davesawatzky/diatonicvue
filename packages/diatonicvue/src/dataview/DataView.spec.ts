@@ -59,7 +59,7 @@ describe('dataView.vue', () => {
                                 <div class="product-grid-item card">
                                     <div class="product-grid-item-top">
                                         <div>
-                                            <i class="pi pi-tag product-category-icon"></i>
+                                            <i class="di di-tag product-category-icon"></i>
                                             <span class="product-category">{{item.category}}</span>
                                         </div>
                                         <span :class="'product-badge status-'+item.inventoryStatus.toLowerCase()">{{item.inventoryStatus}}</span>

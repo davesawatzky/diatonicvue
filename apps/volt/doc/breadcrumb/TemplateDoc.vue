@@ -2,13 +2,13 @@
 import { ref } from 'vue'
 import Breadcrumb from '@/volt/Breadcrumb.vue'
 
-const home = ref({ icon: 'pi pi-home' })
+const home = ref({ icon: 'di di-home' })
 const items = ref([
-  { icon: 'pi pi-sitemap' },
-  { icon: 'pi pi-book' },
-  { icon: 'pi pi-wallet' },
-  { icon: 'pi pi-shopping-bag' },
-  { icon: 'pi pi-calculator' },
+  { icon: 'di di-sitemap' },
+  { icon: 'di di-book' },
+  { icon: 'di di-wallet' },
+  { icon: 'di di-shopping-bag' },
+  { icon: 'di di-calculator' },
 ])
 
 const code = ref(`
@@ -31,8 +31,8 @@ const code = ref(`
 import Breadcrumb from '@/volt/Breadcrumb.vue';
 import { ref } from 'vue';
 
-const home = ref({ icon: 'pi pi-home' });
-const items = ref([{ icon: 'pi pi-sitemap' }, { icon: 'pi pi-book' }, { icon: 'pi pi-wallet' }, { icon: 'pi pi-shopping-bag' }, { icon: 'pi pi-calculator' }]);
+const home = ref({ icon: 'di di-home' });
+const items = ref([{ icon: 'di di-sitemap' }, { icon: 'di di-book' }, { icon: 'di di-wallet' }, { icon: 'di di-shopping-bag' }, { icon: 'di di-calculator' }]);
 <\/script>
 `)
 </script>

@@ -42,14 +42,14 @@ export default {
                 target: event.currentTarget,
                 group: 'templating',
                 message: 'Please confirm to proceed moving forward.',
-                icon: 'pi pi-exclamation-circle',
+                icon: 'di di-exclamation-circle',
                 rejectProps: {
-                    icon: 'pi pi-times',
+                    icon: 'di di-times',
                     label: 'Cancel',
                     outlined: true
                 },
                 acceptProps: {
-                    icon: 'pi pi-check',
+                    icon: 'di di-check',
                     label: 'Confirm'
                 },
                 accept: () => {
@@ -92,14 +92,14 @@ const showTemplate = (event) => {
         target: event.currentTarget,
         group: 'templating',
         message: 'Please confirm to proceed moving forward.',
-        icon: 'pi pi-exclamation-circle',
+        icon: 'di di-exclamation-circle',
         rejectProps: {
-            icon: 'pi pi-times',
+            icon: 'di di-times',
             label: 'Cancel',
             outlined: true
         },
         acceptProps: {
-            icon: 'pi pi-check',
+            icon: 'di di-check',
             label: 'Confirm'
         },
         accept: () => {
@@ -119,14 +119,14 @@ function showTemplate(event: any) {
     target: event.currentTarget,
     group: 'templating',
     message: 'Please confirm to proceed moving forward.',
-    icon: 'pi pi-exclamation-circle',
+    icon: 'di di-exclamation-circle',
     rejectProps: {
-      icon: 'pi pi-times',
+      icon: 'di di-times',
       label: 'Cancel',
       outlined: true,
     },
     acceptProps: {
-      icon: 'pi pi-check',
+      icon: 'di di-check',
       label: 'Confirm',
     },
     accept: () => {

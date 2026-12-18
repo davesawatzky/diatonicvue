@@ -22,38 +22,38 @@ describe('panelMenu', () => {
           {
             key: '2',
             label: 'Users',
-            icon: 'pi pi-fw pi-user',
+            icon: 'di di-fw di-user',
             items: [
               {
                 key: '2_0',
                 label: 'New',
-                icon: 'pi pi-fw pi-user-plus',
+                icon: 'di di-fw di-user-plus',
               },
               {
                 key: '2_1',
                 label: 'Delete',
-                icon: 'pi pi-fw pi-user-minus',
+                icon: 'di di-fw di-user-minus',
               },
               {
                 key: '2_2',
                 label: 'Search',
-                icon: 'pi pi-fw pi-users',
+                icon: 'di di-fw di-users',
                 items: [
                   {
                     key: '2_2_0',
                     label: 'Filter',
-                    icon: 'pi pi-fw pi-filter',
+                    icon: 'di di-fw di-filter',
                     items: [
                       {
                         key: '2_2_0_0',
                         label: 'Print',
-                        icon: 'pi pi-fw pi-print',
+                        icon: 'di di-fw di-print',
                       },
                     ],
                   },
                   {
                     key: '2_2_1',
-                    icon: 'pi pi-fw pi-bars',
+                    icon: 'di di-fw di-bars',
                     label: 'List',
                   },
                 ],

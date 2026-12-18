@@ -9,15 +9,15 @@ const code = ref({
   basic: `
 <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" class="md:w-80 w-full">
     <template #dropdownicon>
-        <i class="pi pi-search" />
+        <i class="di di-search" />
     </template>
     <template #header>
         <div class="font-medium px-3 py-2">Available Files</div>
     </template>
     <template #footer>
         <div class="px-3 pt-1 pb-2 flex justify-between">
-            <Button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-            <Button label="Remove All" severity="danger" text size="small" icon="pi pi-plus" />
+            <Button label="Add New" severity="secondary" text size="small" icon="di di-plus" />
+            <Button label="Remove All" severity="danger" text size="small" icon="di di-plus" />
         </div>
     </template>
 </TreeSelect>
@@ -27,15 +27,15 @@ const code = ref({
     <div class="card flex justify-center">
         <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" class="md:w-80 w-full">
             <template #dropdownicon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Files</div>
             </template>
             <template #footer>
                 <div class="px-3 pt-1 pb-2 flex justify-between">
-                    <Button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-                    <Button label="Remove All" severity="danger" text size="small" icon="pi pi-plus" />
+                    <Button label="Add New" severity="secondary" text size="small" icon="di di-plus" />
+                    <Button label="Remove All" severity="danger" text size="small" icon="di di-plus" />
                 </div>
             </template>
         </TreeSelect>
@@ -63,15 +63,15 @@ export default {
     <div class="card flex justify-center">
         <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" class="md:w-80 w-full">
             <template #dropdownicon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Files</div>
             </template>
             <template #footer>
                 <div class="px-3 pt-1 pb-2 flex justify-between">
-                    <Button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-                    <Button label="Remove All" severity="danger" text size="small" icon="pi pi-plus" />
+                    <Button label="Add New" severity="secondary" text size="small" icon="di di-plus" />
+                    <Button label="Remove All" severity="danger" text size="small" icon="di di-plus" />
                 </div>
             </template>
         </TreeSelect>
@@ -95,24 +95,24 @@ onMounted(() => {
     key: '0',
     label: 'Documents',
     data: 'Documents Folder',
-    icon: 'pi pi-fw pi-inbox',
+    icon: 'di di-fw di-inbox',
     children: [
         {
             key: '0-0',
             label: 'Work',
             data: 'Work Folder',
-            icon: 'pi pi-fw pi-cog',
+            icon: 'di di-fw di-cog',
             children: [
-                { key: '0-0-0', label: 'Expenses.doc', icon: 'pi pi-fw pi-file', data: 'Expenses Document' },
-                { key: '0-0-1', label: 'Resume.doc', icon: 'pi pi-fw pi-file', data: 'Resume Document' }
+                { key: '0-0-0', label: 'Expenses.doc', icon: 'di di-fw di-file', data: 'Expenses Document' },
+                { key: '0-0-1', label: 'Resume.doc', icon: 'di di-fw di-file', data: 'Resume Document' }
             ]
         },
         {
             key: '0-1',
             label: 'Home',
             data: 'Home Folder',
-            icon: 'pi pi-fw pi-home',
-            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'pi pi-fw pi-file', data: 'Invoices for this month' }]
+            icon: 'di di-fw di-home',
+            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'di di-fw di-file', data: 'Invoices for this month' }]
         }
     ]
 },
@@ -131,7 +131,7 @@ onMounted(() => {
   <div class="card flex justify-center">
     <TreeSelect v-model="selectedValue" :options="nodes" placeholder="Select Item" class="md:w-80 w-full">
       <template #dropdownicon>
-        <i class="pi pi-search" />
+        <i class="di di-search" />
       </template>
       <template #header>
         <div class="font-medium px-3 py-2">
@@ -140,8 +140,8 @@ onMounted(() => {
       </template>
       <template #footer>
         <div class="px-3 pt-1 pb-2 flex justify-between">
-          <Button label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-          <Button label="Remove All" severity="danger" text size="small" icon="pi pi-plus" />
+          <Button label="Add New" severity="secondary" text size="small" icon="di di-plus" />
+          <Button label="Remove All" severity="danger" text size="small" icon="di di-plus" />
         </div>
       </template>
     </TreeSelect>

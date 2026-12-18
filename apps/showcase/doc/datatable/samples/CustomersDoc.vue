@@ -62,10 +62,10 @@ const code = ref({
     :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
     <template #header>
         <div class="flex justify-between">
-            <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+            <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
             <IconField>
                 <InputIcon>
-                    <i class="pi pi-search" />
+                    <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
             </IconField>
@@ -152,7 +152,7 @@ const code = ref({
     </Column>
     <Column headerStyle="width: 5rem; text-align: center" bodyStyle="text-align: center; overflow: visible">
         <template #body>
-            <Button type="button" icon="pi pi-cog" rounded />
+            <Button type="button" icon="di di-cog" rounded />
         </template>
     </Column>
 </DataTable>
@@ -164,10 +164,10 @@ const code = ref({
             :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
             <template #header>
                 <div class="flex justify-between">
-                    <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+                    <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
                     <IconField>
                         <InputIcon>
-                            <i class="pi pi-search" />
+                            <i class="di di-search" />
                         </InputIcon>
                         <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
                     </IconField>
@@ -254,7 +254,7 @@ const code = ref({
             </Column>
             <Column headerStyle="width: 5rem; text-align: center" bodyStyle="text-align: center; overflow: visible">
                 <template #body>
-                    <Button type="button" icon="pi pi-cog" rounded />
+                    <Button type="button" icon="di di-cog" rounded />
                 </template>
             </Column>
         </DataTable>
@@ -357,10 +357,10 @@ export default {
             :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
             <template #header>
                 <div class="flex justify-between">
-                    <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+                    <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
                     <IconField>
                         <InputIcon>
-                            <i class="pi pi-search" />
+                            <i class="di di-search" />
                         </InputIcon>
                         <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
                     </IconField>
@@ -447,7 +447,7 @@ export default {
             </Column>
             <Column headerStyle="width: 5rem; text-align: center" bodyStyle="text-align: center; overflow: visible">
                 <template #body>
-                    <Button type="button" icon="pi pi-cog" rounded />
+                    <Button type="button" icon="di di-cog" rounded />
                 </template>
             </Column>
         </DataTable>
@@ -691,10 +691,10 @@ initFilters()
       >
         <template #header>
           <div class="flex justify-between">
-            <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+            <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
             <IconField>
               <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
               </InputIcon>
               <InputText v-model="filters.global.value" placeholder="Keyword Search" />
             </IconField>
@@ -783,7 +783,7 @@ initFilters()
         </Column>
         <Column header-style="width: 5rem; text-align: center" body-style="text-align: center; overflow: visible">
           <template #body>
-            <Button type="button" icon="pi pi-cog" rounded />
+            <Button type="button" icon="di di-cog" rounded />
           </template>
         </Column>
       </DataTable>

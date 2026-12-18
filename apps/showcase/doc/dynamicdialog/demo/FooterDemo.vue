@@ -9,5 +9,5 @@ function closeDialog(e: any) {
 </script>
 
 <template>
-  <Button type="button" label="Cancel" icon="pi pi-times" autofocus @click="closeDialog({ buttonType: 'Cancel' })" />
+  <Button type="button" label="Cancel" icon="di di-times" autofocus @click="closeDialog({ buttonType: 'Cancel' })" />
 </template>

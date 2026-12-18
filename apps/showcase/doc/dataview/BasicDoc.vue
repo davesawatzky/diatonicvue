@@ -25,15 +25,15 @@ const code = ref({
                             <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                 <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                     <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                    <i class="pi pi-star-fill text-yellow-500"></i>
+                                    <i class="di di-star-fill text-yellow-500"></i>
                                 </div>
                             </div>
                         </div>
                         <div class="flex flex-col md:items-end gap-8">
                             <span class="text-xl font-semibold">\${{ item.price }}</span>
                             <div class="flex flex-row-reverse md:flex-row gap-2">
-                                <Button icon="pi pi-heart" variant="outlined"></Button>
-                                <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
+                                <Button icon="di di-heart" variant="outlined"></Button>
+                                <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
                             </div>
                         </div>
                     </div>
@@ -66,15 +66,15 @@ const code = ref({
                                     <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                         <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                             <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                            <i class="pi pi-star-fill text-yellow-500"></i>
+                                            <i class="di di-star-fill text-yellow-500"></i>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="flex flex-col md:items-end gap-8">
                                     <span class="text-xl font-semibold">\${{ item.price }}</span>
                                     <div class="flex flex-row-reverse md:flex-row gap-2">
-                                        <Button icon="pi pi-heart" variant="outlined"></Button>
-                                        <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
+                                        <Button icon="di di-heart" variant="outlined"></Button>
+                                        <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
                                     </div>
                                 </div>
                             </div>
@@ -141,15 +141,15 @@ export default {
                                     <div class="bg-surface-100 p-1" style="border-radius: 30px">
                                         <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                             <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                            <i class="pi pi-star-fill text-yellow-500"></i>
+                                            <i class="di di-star-fill text-yellow-500"></i>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="flex flex-col md:items-end gap-8">
                                     <span class="text-xl font-semibold">\${{ item.price }}</span>
                                     <div class="flex flex-row-reverse md:flex-row gap-2">
-                                        <Button icon="pi pi-heart" variant="outlined"></Button>
-                                        <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
+                                        <Button icon="di di-heart" variant="outlined"></Button>
+                                        <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
                                     </div>
                                 </div>
                             </div>
@@ -258,15 +258,15 @@ onMounted(() => {
                                             "
                     >
                       <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                      <i class="pi pi-star-fill text-yellow-500" />
+                      <i class="di di-star-fill text-yellow-500" />
                     </div>
                   </div>
                 </div>
                 <div class="flex flex-col md:items-end gap-8">
                   <span class="text-xl font-semibold">${{ item.price }}</span>
                   <div class="flex flex-row-reverse md:flex-row gap-2">
-                    <Button icon="pi pi-heart" variant="outlined" />
-                    <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap" />
+                    <Button icon="di di-heart" variant="outlined" />
+                    <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap" />
                   </div>
                 </div>
               </div>

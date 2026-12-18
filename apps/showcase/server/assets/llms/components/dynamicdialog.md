@@ -66,7 +66,7 @@ The emits object defines callbacks to handle events emitted by the component wit
 A sample implementation to demonstrate loading components asynchronously, nested content and passing data.
 
 ```vue
-<Button label="Select a Product" icon="pi pi-search" @click="showProducts" />
+<Button label="Select a Product" icon="di di-search" @click="showProducts" />
 
 <DynamicDialog />
 ```
@@ -77,7 +77,7 @@ A sample implementation to demonstrate loading components asynchronously, nested
 ```vue
 <template>
     <div class="card flex justify-center">
-        <Button label="Select a Product" icon="pi pi-search" @click="showProducts" />
+        <Button label="Select a Product" icon="di di-search" @click="showProducts" />
         <Toast />
         <DynamicDialog />
     </div>

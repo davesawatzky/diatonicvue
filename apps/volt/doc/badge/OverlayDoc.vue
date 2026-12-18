@@ -6,13 +6,13 @@ const code = ref(`
 <template>
     <div class="card flex flex-wrap justify-center gap-6">
         <OverlayBadge value="2">
-            <i class="pi pi-bell" style="font-size: 2rem" />
+            <i class="di di-bell" style="font-size: 2rem" />
         </OverlayBadge>
         <OverlayBadge value="4" severity="danger">
-            <i class="pi pi-calendar" style="font-size: 2rem" />
+            <i class="di di-calendar" style="font-size: 2rem" />
         </OverlayBadge>
         <OverlayBadge severity="danger">
-            <i class="pi pi-envelope" style="font-size: 2rem" />
+            <i class="di di-envelope" style="font-size: 2rem" />
         </OverlayBadge>
     </div>
 </template>
@@ -29,13 +29,13 @@ import OverlayBadge from '@/volt/OverlayBadge.vue';
   </DocSectionText>
   <div class="card flex flex-wrap justify-center gap-6">
     <OverlayBadge value="2">
-      <i class="pi pi-bell" style="font-size: 2rem" />
+      <i class="di di-bell" style="font-size: 2rem" />
     </OverlayBadge>
     <OverlayBadge value="4" severity="danger">
-      <i class="pi pi-calendar" style="font-size: 2rem" />
+      <i class="di di-calendar" style="font-size: 2rem" />
     </OverlayBadge>
     <OverlayBadge severity="danger">
-      <i class="pi pi-envelope" style="font-size: 2rem" />
+      <i class="di di-envelope" style="font-size: 2rem" />
     </OverlayBadge>
   </div>
   <DocSectionCode :code="code" />

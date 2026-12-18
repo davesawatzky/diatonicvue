@@ -13,12 +13,12 @@ const items = ref([
     items: [
       {
         label: 'New',
-        icon: 'pi pi-plus',
+        icon: 'di di-plus',
         shortcut: '⌘+N',
       },
       {
         label: 'Search',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
         shortcut: '⌘+S',
       },
     ],
@@ -28,17 +28,17 @@ const items = ref([
     items: [
       {
         label: 'Settings',
-        icon: 'pi pi-cog',
+        icon: 'di di-cog',
         shortcut: '⌘+O',
       },
       {
         label: 'Messages',
-        icon: 'pi pi-inbox',
+        icon: 'di di-inbox',
         badge: 2,
       },
       {
         label: 'Logout',
-        icon: 'pi pi-sign-out',
+        icon: 'di di-sign-out',
         shortcut: '⌘+Q',
       },
     ],
@@ -106,12 +106,12 @@ const items = ref([
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: 'di di-plus',
                 shortcut: '⌘+N'
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: 'di di-search',
                 shortcut: '⌘+S'
             }
         ]
@@ -121,17 +121,17 @@ const items = ref([
         items: [
             {
                 label: 'Settings',
-                icon: 'pi pi-cog',
+                icon: 'di di-cog',
                 shortcut: '⌘+O'
             },
             {
                 label: 'Messages',
-                icon: 'pi pi-inbox',
+                icon: 'di di-inbox',
                 badge: 2
             },
             {
                 label: 'Logout',
-                icon: 'pi pi-sign-out',
+                icon: 'di di-sign-out',
                 shortcut: '⌘+Q'
             }
         ]

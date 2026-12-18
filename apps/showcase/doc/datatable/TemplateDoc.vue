@@ -9,7 +9,7 @@ const code = ref({
     <template #header>
         <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xl font-bold">Products</span>
-            <Button icon="pi pi-refresh" rounded raised />
+            <Button icon="di di-refresh" rounded raised />
         </div>
     </template>
     <Column field="name" header="Name"></Column>
@@ -44,7 +44,7 @@ const code = ref({
             <template #header>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xl font-bold">Products</span>
-                    <Button icon="pi pi-refresh" rounded raised />
+                    <Button icon="di di-refresh" rounded raised />
                 </div>
             </template>
             <Column field="name" header="Name"></Column>
@@ -116,7 +116,7 @@ export default {
             <template #header>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xl font-bold">Products</span>
-                    <Button icon="pi pi-refresh" rounded raised />
+                    <Button icon="di di-refresh" rounded raised />
                 </div>
             </template>
             <Column field="name" header="Name"></Column>
@@ -226,7 +226,7 @@ function getSeverity(product: any) {
         <template #header>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xl font-bold">Products</span>
-            <Button icon="pi pi-refresh" rounded raised />
+            <Button icon="di di-refresh" rounded raised />
           </div>
         </template>
         <Column field="name" header="Name" />

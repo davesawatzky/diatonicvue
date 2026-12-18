@@ -54,18 +54,18 @@ const code = ref({
         </div>
     </template>
     <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
     </template>
     <template #filtericon>
-        <i class="pi pi-map-marker" />
+        <i class="di di-map-marker" />
     </template>
     <template #header>
         <div class="font-medium px-3 py-2">Available Countries</div>
     </template>
     <template #footer>
         <div class="p-3 flex justify-between">
-            <Button label="Add New" severity="secondary" variant="text" size="small" icon="pi pi-plus" />
-            <Button label="Remove All" severity="danger" variant="text" size="small" icon="pi pi-times" />
+            <Button label="Add New" severity="secondary" variant="text" size="small" icon="di di-plus" />
+            <Button label="Remove All" severity="danger" variant="text" size="small" icon="di di-times" />
         </div>
     </template>
 </MultiSelect>
@@ -81,18 +81,18 @@ const code = ref({
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #filtericon>
-                <i class="pi pi-map-marker" />
+                <i class="di di-map-marker" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Countries</div>
             </template>
             <template #footer>
                 <div class="p-3 flex justify-between">
-                    <Button label="Add New" severity="secondary" variant="text" size="small" icon="pi pi-plus" />
-                    <Button label="Remove All" severity="danger" variant="text" size="small" icon="pi pi-times" />
+                    <Button label="Add New" severity="secondary" variant="text" size="small" icon="di di-plus" />
+                    <Button label="Remove All" severity="danger" variant="text" size="small" icon="di di-times" />
                 </div>
             </template>
         </MultiSelect>
@@ -132,18 +132,18 @@ export default {
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #filtericon>
-                <i class="pi pi-map-marker" />
+                <i class="di di-map-marker" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Countries</div>
             </template>
             <template #footer>
                 <div class="p-3 flex justify-between">
-                    <Button label="Add New" severity="secondary" variant="text" size="small" icon="pi pi-plus" />
-                    <Button label="Remove All" severity="danger" variant="text" size="small" icon="pi pi-times" />
+                    <Button label="Add New" severity="secondary" variant="text" size="small" icon="di di-plus" />
+                    <Button label="Remove All" severity="danger" variant="text" size="small" icon="di di-times" />
                 </div>
             </template>
         </MultiSelect>
@@ -184,10 +184,10 @@ const countries = ref([
         </div>
       </template>
       <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
       </template>
       <template #filtericon>
-        <i class="pi pi-map-marker" />
+        <i class="di di-map-marker" />
       </template>
       <template #header>
         <div class="font-medium px-3 py-2">
@@ -196,8 +196,8 @@ const countries = ref([
       </template>
       <template #footer>
         <div class="p-3 flex justify-between">
-          <Button label="Add New" severity="secondary" variant="text" size="small" icon="pi pi-plus" />
-          <Button label="Remove All" severity="danger" variant="text" size="small" icon="pi pi-times" />
+          <Button label="Add New" severity="secondary" variant="text" size="small" icon="di di-plus" />
+          <Button label="Remove All" severity="danger" variant="text" size="small" icon="di di-times" />
         </div>
       </template>
     </MultiSelect>

@@ -36,7 +36,7 @@ Any content such as an image can be placed inside an Inplace.
 <Inplace>
     <template #display>
         <span class="inline-flex items-center gap-2">
-            <span class="pi pi-image"></span>
+            <span class="di di-image"></span>
             <span>View Photo</span>
         </span>
     </template>
@@ -55,7 +55,7 @@ Any content such as an image can be placed inside an Inplace.
         <Inplace>
             <template #display>
                 <span class="inline-flex items-center gap-2">
-                    <span class="pi pi-image"></span>
+                    <span class="di di-image"></span>
                     <span>View Photo</span>
                 </span>
             </template>
@@ -84,7 +84,7 @@ The closeCallback switches the state back to display mode when called from an ev
     <template #content="{ closeCallback }">
         <span class="inline-flex items-center gap-2">
             <InputText v-model="text" autofocus />
-            <Button icon="pi pi-times" text severity="danger" @click="closeCallback" />
+            <Button icon="di di-times" text severity="danger" @click="closeCallback" />
         </span>
     </template>
 </Inplace>
@@ -103,7 +103,7 @@ The closeCallback switches the state back to display mode when called from an ev
             <template #content="{ closeCallback }">
                 <span class="inline-flex items-center gap-2">
                     <InputText v-model="text" autofocus />
-                    <Button icon="pi pi-times" text severity="danger" @click="closeCallback" />
+                    <Button icon="di di-times" text severity="danger" @click="closeCallback" />
                 </span>
             </template>
         </Inplace>

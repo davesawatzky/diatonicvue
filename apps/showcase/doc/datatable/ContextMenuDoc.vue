@@ -11,12 +11,12 @@ const selectedProduct = ref(null)
 const menuModel = ref([
   {
     label: 'View',
-    icon: 'pi pi-fw pi-search',
+    icon: 'di di-fw di-search',
     command: () => viewProduct(selectedProduct.value),
   },
   {
     label: 'Delete',
-    icon: 'pi pi-fw pi-times',
+    icon: 'di di-fw di-times',
     command: () => deleteProduct(selectedProduct.value),
   },
 ])
@@ -63,8 +63,8 @@ export default {
             products: null,
             selectedProduct: null,
             menuModel: [
-                {label: 'View', icon: 'pi pi-fw pi-search', command: () => this.viewProduct(this.selectedProduct)},
-                {label: 'Delete', icon: 'pi pi-fw pi-times', command: () => this.deleteProduct(this.selectedProduct)}
+                {label: 'View', icon: 'di di-fw di-search', command: () => this.viewProduct(this.selectedProduct)},
+                {label: 'Delete', icon: 'di di-fw di-times', command: () => this.deleteProduct(this.selectedProduct)}
             ]
         }
     },
@@ -124,8 +124,8 @@ const toast = useToast();
 const products = ref();
 const selectedProduct = ref();
 const menuModel = ref([
-    {label: 'View', icon: 'pi pi-fw pi-search', command: () => viewProduct(selectedProduct)},
-    {label: 'Delete', icon: 'pi pi-fw pi-times', command: () => deleteProduct(selectedProduct)}
+    {label: 'View', icon: 'di di-fw di-search', command: () => viewProduct(selectedProduct)},
+    {label: 'Delete', icon: 'di di-fw di-times', command: () => deleteProduct(selectedProduct)}
 ]);
 const onRowContextMenu = (event) => {
     cm.value.show(event.originalEvent);

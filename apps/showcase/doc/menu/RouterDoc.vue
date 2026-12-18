@@ -10,19 +10,19 @@ const items = ref([
     items: [
       {
         label: 'Router Link',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         route: '/theming/unstyled',
       },
       {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
           router.push('/introduction')
         },
       },
       {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         url: 'https://vuejs.org/',
       },
     ],
@@ -72,19 +72,19 @@ export default {
             items: [
                 {
                     label: 'Router Link',
-                    icon: 'pi pi-palette',
+                    icon: 'di di-palette',
                     route: '/theming/unstyled'
                 },
                 {
                     label: 'Programmatic',
-                    icon: 'pi pi-link',
+                    icon: 'di di-link',
                     command: () => {
                         this.$router.push('/introduction');
                     }
                 },
                 {
                     label: 'External',
-                    icon: 'pi pi-home',
+                    icon: 'di di-home',
                     url: 'https://vuejs.org/'
                 }
             ]
@@ -122,19 +122,19 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Router Link',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         route: '/theming/unstyled'
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/introduction');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         url: 'https://vuejs.org/'
     }
 ]);

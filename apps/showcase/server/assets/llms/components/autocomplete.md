@@ -666,7 +666,7 @@ AutoComplete offers multiple slots for customization through templating.
     </template>
     <template #footer>
         <div class="px-3 py-3">
-            <Button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+            <Button label="Add New" fluid severity="secondary" text size="small" icon="di di-plus" />
         </div>
     </template>
 </AutoComplete>
@@ -690,7 +690,7 @@ AutoComplete offers multiple slots for customization through templating.
             </template>
             <template #footer>
                 <div class="px-3 py-3">
-                    <Button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" text size="small" icon="di di-plus" />
                 </div>
             </template>
         </AutoComplete>

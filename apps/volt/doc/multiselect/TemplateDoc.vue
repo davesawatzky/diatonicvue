@@ -29,18 +29,18 @@ const code = ref(`
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #filtericon>
-                <i class="pi pi-map-marker" />
+                <i class="di di-map-marker" />
             </template>
             <template #header>
                 <div class="font-medium px-3 py-2">Available Countries</div>
             </template>
             <template #footer>
                 <div class="p-3 flex justify-between">
-                    <SecondaryButton label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-                    <DangerButton label="Remove All" severity="danger" text size="small" icon="pi pi-times" />
+                    <SecondaryButton label="Add New" severity="secondary" text size="small" icon="di di-plus" />
+                    <DangerButton label="Remove All" severity="danger" text size="small" icon="di di-times" />
                 </div>
             </template>
         </MultiSelect>
@@ -83,10 +83,10 @@ const countries = ref([
         </div>
       </template>
       <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
       </template>
       <template #filtericon>
-        <i class="pi pi-map-marker" />
+        <i class="di di-map-marker" />
       </template>
       <template #header>
         <div class="font-medium px-3 py-2">
@@ -95,8 +95,8 @@ const countries = ref([
       </template>
       <template #footer>
         <div class="p-3 flex justify-between">
-          <SecondaryButton label="Add New" severity="secondary" text size="small" icon="pi pi-plus" />
-          <DangerButton label="Remove All" severity="danger" text size="small" icon="pi pi-times" />
+          <SecondaryButton label="Add New" severity="secondary" text size="small" icon="di di-plus" />
+          <DangerButton label="Remove All" severity="danger" text size="small" icon="di di-times" />
         </div>
       </template>
     </MultiSelect>

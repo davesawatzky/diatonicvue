@@ -11,7 +11,7 @@ describe('avatarGroup.vue', () => {
         },
       },
       slots: {
-        default: '<Avatar icon="pi pi-user" size="xlarge" shape="circle" />',
+        default: '<Avatar icon="di di-user" size="xlarge" shape="circle" />',
       },
     })
 

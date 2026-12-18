@@ -53,18 +53,18 @@ const toast = useToast();
 const items = ref([
     {
         label: 'File',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: 'di di-plus',
                 command: () => {
                     toast.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                 }
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print',
+                icon: 'di di-print',
                 command: () => {
                     toast.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                 }
@@ -73,7 +73,7 @@ const items = ref([
     },
     {
         label: 'Search',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
         command: () => {
             toast.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
         }
@@ -83,18 +83,18 @@ const items = ref([
     },
     {
         label: 'Sync',
-        icon: 'pi pi-cloud',
+        icon: 'di di-cloud',
         items: [
             {
                 label: 'Import',
-                icon: 'pi pi-cloud-download',
+                icon: 'di di-cloud-download',
                 command: () => {
                     toast.add({ severity: 'info', summary: 'Downloads', detail: 'Downloaded from cloud', life: 3000 });
                 }
             },
             {
                 label: 'Export',
-                icon: 'pi pi-cloud-upload',
+                icon: 'di di-cloud-upload',
                 command: () => {
                     toast.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                 }
@@ -122,7 +122,7 @@ Items with navigation are defined with templating to be able to use a router lin
         <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
             <span :class="item.icon" />
             <span>{{ item.label }}</span>
-            <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+            <span v-if="hasSubmenu" class="di di-fw di-angle-down" />
         </a>
     </template>
 </Menubar>
@@ -145,7 +145,7 @@ Items with navigation are defined with templating to be able to use a router lin
                 <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
                     <span :class="item.icon" />
                     <span>{{ item.label }}</span>
-                    <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+                    <span v-if="hasSubmenu" class="di di-fw di-angle-down" />
                 </a>
             </template>
         </Menubar>
@@ -161,7 +161,7 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Router',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         items: [
             {
                 label: 'Styled',
@@ -175,14 +175,14 @@ const items = ref([
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/introduction');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         items: [
             {
                 label: 'Vue.js',
@@ -216,7 +216,7 @@ Menubar offers item customization with the item template that receives the menui
             <span>{{ item.label }}</span>
             <Badge v-if="item.badge" :class="{ 'ml-auto': !root, 'ml-2': root }" :value="item.badge" />
             <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-            <i v-if="hasSubmenu" :class="['pi pi-angle-down ml-auto', { 'pi-angle-down': root, 'pi-angle-right': !root }]"></i>
+            <i v-if="hasSubmenu" :class="['di di-angle-down ml-auto', { 'di-angle-down': root, 'di-angle-right': !root }]"></i>
         </a>
     </template>
     <template #end>
@@ -252,7 +252,7 @@ Menubar offers item customization with the item template that receives the menui
                     <span>{{ item.label }}</span>
                     <Badge v-if="item.badge" :class="{ 'ml-auto': !root, 'ml-2': root }" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="hasSubmenu" :class="['pi pi-angle-down ml-auto', { 'pi-angle-down': root, 'pi-angle-right': !root }]"></i>
+                    <i v-if="hasSubmenu" :class="['di di-angle-down ml-auto', { 'di-angle-down': root, 'di-angle-right': !root }]"></i>
                 </a>
             </template>
             <template #end>
@@ -271,21 +271,21 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Home',
-        icon: 'pi pi-home'
+        icon: 'di di-home'
     },
     {
         label: 'Projects',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
         badge: 3,
         items: [
             {
                 label: 'Core',
-                icon: 'pi pi-bolt',
+                icon: 'di di-bolt',
                 shortcut: '⌘+S'
             },
             {
                 label: 'Blocks',
-                icon: 'pi pi-server',
+                icon: 'di di-server',
                 shortcut: '⌘+B'
             },
             {
@@ -293,7 +293,7 @@ const items = ref([
             },
             {
                 label: 'UI Kit',
-                icon: 'pi pi-pencil',
+                icon: 'di di-pencil',
                 shortcut: '⌘+U'
             }
         ]

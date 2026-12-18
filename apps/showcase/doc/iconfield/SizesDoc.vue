@@ -7,36 +7,36 @@ const value3 = ref(null)
 const code = ref({
   basic: `
 <IconField>
-    <InputIcon class="pi pi-search" />
+    <InputIcon class="di di-search" />
     <InputText v-model="value1" placeholder="Small" size="small" />
 </IconField>
 
 <IconField>
-    <InputIcon class="pi pi-search" />
+    <InputIcon class="di di-search" />
     <InputText v-model="value2" placeholder="Normal" />
 </IconField>
 
 <IconField>
     <InputText v-model="value3" placeholder="Large" size="large" />
-    <InputIcon class="pi pi-spin pi-spinner" />
+    <InputIcon class="di di-spin di-spinner" />
 </IconField>
 `,
   options: `
 <template>
     <div class="card flex flex-col items-center gap-4">
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value1" placeholder="Small" size="small" />
         </IconField>
 
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value2" placeholder="Normal" />
         </IconField>
 
         <IconField>
             <InputText v-model="value3" placeholder="Large" size="large" />
-            <InputIcon class="pi pi-spin pi-spinner" />
+            <InputIcon class="di di-spin di-spinner" />
         </IconField>
     </div>
 </template>
@@ -57,18 +57,18 @@ export default {
 <template>
     <div class="card flex flex-col items-center gap-4">
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value1" placeholder="Small" size="small" />
         </IconField>
 
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value2" placeholder="Normal" />
         </IconField>
 
         <IconField>
             <InputText v-model="value3" placeholder="Large" size="large" />
-            <InputIcon class="pi pi-spin pi-spinner" />
+            <InputIcon class="di di-spin di-spinner" />
         </IconField>
     </div>
 </template>
@@ -90,19 +90,19 @@ const value3 = ref(null);
   </DocSectionText>
   <div class="card flex flex-col items-center gap-4">
     <IconField>
-      <InputIcon class="pi pi-search" />
+      <InputIcon class="di di-search" />
       <InputText v-model="value1" placeholder="Small" size="small" />
     </IconField>
 
     <IconField>
       <InputText v-model="value2" placeholder="Normal" />
-      <InputIcon class="pi pi-user" />
+      <InputIcon class="di di-user" />
     </IconField>
 
     <IconField>
-      <InputIcon class="pi pi-lock" />
+      <InputIcon class="di di-lock" />
       <InputText v-model="value3" placeholder="Large" size="large" />
-      <InputIcon class="pi pi-spin pi-spinner" />
+      <InputIcon class="di di-spin di-spinner" />
     </IconField>
   </div>
   <DocSectionCode :code="code" />

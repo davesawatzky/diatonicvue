@@ -33,7 +33,7 @@ function toggle(event: MouseEvent) {
 const code = ref(`
 <template>
     <div class="card flex justify-center">
-        <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+        <Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
 
         <Popover ref="op">
             <div class="flex flex-col gap-4 w-[25rem]">
@@ -42,7 +42,7 @@ const code = ref(`
                     <div class="flex items-stretch w-full">
                         <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly pt:root="flex-1 rounded-e-none rounded-s-md"></InputText>
                         <span class="flex items-center justify-center w-10 border-y border-e border-surface-300 dark:border-surface-700 bg-surface-0 dark:bg-surface-950 text-surface-400 rounded-e-md">
-                            <i class="pi pi-copy"></i>
+                            <i class="di di-copy"></i>
                         </span>
                     </div>
                 </div>
@@ -51,7 +51,7 @@ const code = ref(`
                     <div class="flex items-stretch w-full">
                         <InputText disabled pt:root="flex-1 rounded-s-md rounded-e-none" />
                         <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-                            <Button icon="pi pi-users" pt:root="rounded-none" />
+                            <Button icon="di di-users" pt:root="rounded-none" />
                         </span>
                     </div>
                 </div>
@@ -66,7 +66,7 @@ const code = ref(`
                             </div>
                             <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                                 <span>{{ member.role }}</span>
-                                <i class="pi pi-angle-down"></i>
+                                <i class="di di-angle-down"></i>
                             </div>
                         </li>
                     </ul>
@@ -100,7 +100,7 @@ const toggle = (event) => {
     <p>Popover is accessed via its ref and visibility is controlled using <i>toggle</i>, <i>show</i> and <i>hide</i> functions with an event of the target.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+    <Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
 
     <Popover ref="op">
       <div class="flex flex-col gap-4 w-[25rem]">
@@ -109,7 +109,7 @@ const toggle = (event) => {
           <div class="flex items-stretch w-full">
             <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly pt:root="flex-1 rounded-e-none rounded-s-md" />
             <span class="flex items-center justify-center w-10 border-y border-e border-surface-300 dark:border-surface-700 bg-surface-0 dark:bg-surface-950 text-surface-400 rounded-e-md">
-              <i class="pi pi-copy" />
+              <i class="di di-copy" />
             </span>
           </div>
         </div>
@@ -118,7 +118,7 @@ const toggle = (event) => {
           <div class="flex items-stretch w-full">
             <InputText disabled pt:root="flex-1 rounded-s-md rounded-e-none" />
             <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-              <Button icon="pi pi-users" pt:root="rounded-none" />
+              <Button icon="di di-users" pt:root="rounded-none" />
             </span>
           </div>
         </div>
@@ -135,7 +135,7 @@ const toggle = (event) => {
               </div>
               <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                 <span>{{ member.role }}</span>
-                <i class="pi pi-angle-down" />
+                <i class="di di-angle-down" />
               </div>
             </li>
           </ul>

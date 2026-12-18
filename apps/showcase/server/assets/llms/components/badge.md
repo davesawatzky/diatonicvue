@@ -28,8 +28,8 @@ Content to display is defined with the value property or the default slot.
 Buttons have built-in support for badges to display a badge inline.
 
 ```vue
-<Button type="button" label="Notifications" icon="pi pi-bell" badge="2" />
-<Button type="button" label="Inbox" icon="pi pi-inbox" badge="2" badgeSeverity="contrast" variant="outlined" />
+<Button type="button" label="Notifications" icon="di di-bell" badge="2" />
+<Button type="button" label="Inbox" icon="di di-inbox" badge="2" badgeSeverity="contrast" variant="outlined" />
 ```
 
 <details>
@@ -38,8 +38,8 @@ Buttons have built-in support for badges to display a badge inline.
 ```vue
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
-        <Button type="button" label="Notifications" icon="pi pi-bell" badge="2" />
-        <Button type="button" label="Inbox" icon="pi pi-inbox" badge="2" badgeSeverity="contrast" variant="outlined" />
+        <Button type="button" label="Notifications" icon="di di-bell" badge="2" />
+        <Button type="button" label="Inbox" icon="di di-inbox" badge="2" badgeSeverity="contrast" variant="outlined" />
     </div>
 </template>
 
@@ -54,13 +54,13 @@ A badge can be added to any element by encapsulating the content with the Overla
 
 ```vue
 <OverlayBadge value="2">
-    <i class="pi pi-bell" style="font-size: 2rem" />
+    <i class="di di-bell" style="font-size: 2rem" />
 </OverlayBadge>
 <OverlayBadge value="4" severity="danger">
-    <i class="pi pi-calendar" style="font-size: 2rem" />
+    <i class="di di-calendar" style="font-size: 2rem" />
 </OverlayBadge>
 <OverlayBadge severity="danger">
-    <i class="pi pi-envelope" style="font-size: 2rem" />
+    <i class="di di-envelope" style="font-size: 2rem" />
 </OverlayBadge>
 ```
 
@@ -71,13 +71,13 @@ A badge can be added to any element by encapsulating the content with the Overla
 <template>
     <div class="card flex flex-wrap justify-center gap-6">
         <OverlayBadge value="2">
-            <i class="pi pi-bell" style="font-size: 2rem" />
+            <i class="di di-bell" style="font-size: 2rem" />
         </OverlayBadge>
         <OverlayBadge value="4" severity="danger">
-            <i class="pi pi-calendar" style="font-size: 2rem" />
+            <i class="di di-calendar" style="font-size: 2rem" />
         </OverlayBadge>
         <OverlayBadge severity="danger">
-            <i class="pi pi-envelope" style="font-size: 2rem" />
+            <i class="di di-envelope" style="font-size: 2rem" />
         </OverlayBadge>
     </div>
 </template>

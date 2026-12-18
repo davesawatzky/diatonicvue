@@ -4,13 +4,13 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 <Button type="button" label="Emails" badge="2" />
-<Button type="button" label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
+<Button type="button" label="Messages" icon="di di-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
 `,
   options: `
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Button type="button" label="Emails" badge="2" />
-        <Button type="button" label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
+        <Button type="button" label="Messages" icon="di di-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
     </div>
 </template>
 
@@ -21,7 +21,7 @@ const code = ref({
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Button type="button" label="Emails" badge="2" />
-        <Button type="button" label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
+        <Button type="button" label="Messages" icon="di di-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
     </div>
 </template>
 
@@ -37,7 +37,7 @@ const code = ref({
   </DocSectionText>
   <div class="card flex justify-center flex-wrap gap-4">
     <Button type="button" label="Emails" badge="2" />
-    <Button type="button" label="Messages" icon="pi pi-users" badge="2" badge-severity="contrast" variant="outlined" />
+    <Button type="button" label="Messages" icon="di di-users" badge="2" badge-severity="contrast" variant="outlined" />
   </div>
   <DocSectionCode :code="code" />
 </template>

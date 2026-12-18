@@ -225,20 +225,20 @@ function hidePopover() {
           The analysis list here shows all users
         </div>
       </div>
-      <Button icon="pi pi-circle-fill text-green-500" label="950 Active User" variant="outlined" severity="secondary" />
+      <Button icon="di di-circle-fill text-green-500" label="950 Active User" variant="outlined" severity="secondary" />
     </div>
     <div class="mt-10 mb-4 flex items-center justify-between">
       <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText v-model="search" placeholder="Search" />
       </IconField>
       <div class="flex items-center gap-3">
-        <Button icon="pi pi-filter" variant="outlined" severity="secondary" />
+        <Button icon="di di-filter" variant="outlined" severity="secondary" />
         <Divider layout="vertical" class="m-0" />
-        <Button icon="pi pi-refresh" variant="outlined" severity="secondary" />
+        <Button icon="di di-refresh" variant="outlined" severity="secondary" />
         <Button label="1 of 15" variant="outlined" severity="secondary" />
-        <Button icon="pi pi-chevron-left" variant="outlined" severity="secondary" />
-        <Button icon="pi pi-chevron-right" variant="outlined" severity="secondary" />
+        <Button icon="di di-chevron-left" variant="outlined" severity="secondary" />
+        <Button icon="di di-chevron-right" variant="outlined" severity="secondary" />
       </div>
     </div>
     <div class="flex-1 last:[&>td]:border-0 rounded-lg border border-surface w-full overflow-auto">
@@ -324,7 +324,7 @@ function hidePopover() {
         <Column field="more" header="More">
           <template #body>
             <div class="flex justify-end w-full">
-              <Button icon="pi pi-search" rounded variant="outlined" severity="secondary" @click="displayPopover" />
+              <Button icon="di di-search" rounded variant="outlined" severity="secondary" @click="displayPopover" />
             </div>
           </template>
         </Column>

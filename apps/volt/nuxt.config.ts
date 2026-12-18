@@ -76,7 +76,7 @@ export default defineNuxtConfig({
     '@/assets/styles/tailwind.css',
     '@/assets/styles/app/app.css',
     '@/assets/styles/demo/flags.css',
-    'primeicons/primeicons.css',
+    '@diatonicvue/diatonicicons/diatonicicons.css',
   ],
   /* layouts: {
         default: '~/layouts/default.vue'

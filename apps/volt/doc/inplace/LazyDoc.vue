@@ -63,15 +63,15 @@ const code = ref(`
                                                     "
                                                 >
                                                     <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                                                    <i class="pi pi-star-fill text-yellow-500"></i>
+                                                    <i class="di di-star-fill text-yellow-500"></i>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="flex flex-col md:items-end gap-8">
                                             <span class="text-xl font-semibold">\${{ item.price }}</span>
                                             <div class="flex flex-row-reverse md:flex-row gap-2">
-                                                <Button icon="pi pi-heart" outlined></Button>
-                                                <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
+                                                <Button icon="di di-heart" outlined></Button>
+                                                <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap"></Button>
                                             </div>
                                         </div>
                                     </div>
@@ -158,15 +158,15 @@ const getSeverity = (product) => {
                                                     "
                         >
                           <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                          <i class="pi pi-star-fill text-yellow-500" />
+                          <i class="di di-star-fill text-yellow-500" />
                         </div>
                       </div>
                     </div>
                     <div class="flex flex-col md:items-end gap-8">
                       <span class="text-xl font-semibold">${{ item.price }}</span>
                       <div class="flex flex-row-reverse md:flex-row gap-2">
-                        <Button icon="pi pi-heart" outlined />
-                        <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap" />
+                        <Button icon="di di-heart" outlined />
+                        <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap" />
                       </div>
                     </div>
                   </div>

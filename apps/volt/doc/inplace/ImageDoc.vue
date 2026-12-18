@@ -8,7 +8,7 @@ const code = ref(`
         <Inplace>
             <template #display>
                 <span class="inline-flex items-center gap-2">
-                    <span class="pi pi-image"></span>
+                    <span class="di di-image"></span>
                     <span>View Photo</span>
                 </span>
             </template>
@@ -33,7 +33,7 @@ import Inplace from '@/volt/Inplace.vue';
     <Inplace>
       <template #display>
         <span class="inline-flex items-center gap-2">
-          <span class="pi pi-image" />
+          <span class="di di-image" />
           <span>View Photo</span>
         </span>
       </template>

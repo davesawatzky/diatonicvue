@@ -25,20 +25,20 @@ describe('splitButton.vue', () => {
         model: [
           {
             label: 'Update',
-            icon: 'pi pi-refresh',
+            icon: 'di di-refresh',
           },
           {
             label: 'Delete',
-            icon: 'pi pi-times',
+            icon: 'di di-times',
           },
           {
             label: 'Vue Website',
-            icon: 'pi pi-external-link',
+            icon: 'di di-external-link',
             command: () => {
               window.location.href = 'https://vuejs.org/'
             },
           },
-          { label: 'Upload', icon: 'pi pi-upload', to: '/fileupload' },
+          { label: 'Upload', icon: 'di di-upload', to: '/fileupload' },
         ],
       },
     })

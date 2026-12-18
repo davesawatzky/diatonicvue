@@ -34,7 +34,7 @@ onMounted(() => {
 <template>
   <div>
     <div class="flex justify-end mt-1 mb-4">
-      <Button icon="pi pi-external-link" label="Nested Dialog" outlined severity="success" @click="showInfo" />
+      <Button icon="di di-external-link" label="Nested Dialog" outlined severity="success" @click="showInfo" />
     </div>
     <DataTable :value="products">
       <Column field="code" header="Code" />
@@ -48,7 +48,7 @@ onMounted(() => {
       <Column field="quantity" header="Quantity" />
       <Column style="width: 5rem">
         <template #body="slotProps">
-          <Button type="button" icon="pi pi-plus" text rounded @click="selectProduct(slotProps.data)" />
+          <Button type="button" icon="di di-plus" text rounded @click="selectProduct(slotProps.data)" />
         </template>
       </Column>
     </DataTable>

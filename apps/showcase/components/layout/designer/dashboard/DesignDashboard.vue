@@ -24,13 +24,13 @@ const currentTheme = ref<DesignerThemeSummary | null>(null)
 const themeOptions = ref([
   {
     label: 'Delete',
-    icon: 'pi pi-times',
+    icon: 'di di-times',
     command: () => {
       confirm.require({
         group: 'designer',
         message: 'Are you sure you want to delete this theme?',
         header: 'Confirmation',
-        icon: 'pi pi-exclamation-triangle',
+        icon: 'di di-exclamation-triangle',
         acceptProps: {
           severity: 'contrast',
         },
@@ -45,14 +45,14 @@ const themeOptions = ref([
   },
   {
     label: 'Duplicate',
-    icon: 'pi pi-copy',
+    icon: 'di di-copy',
     command: () => {
       duplicateTheme(currentTheme.value!)
     },
   },
   {
     label: 'Download',
-    icon: 'pi pi-download',
+    icon: 'di di-download',
     command: () => {
       designerService.downloadTheme(currentTheme.value!)
     },
@@ -443,7 +443,7 @@ onBeforeUnmount(() => {
       ]"
       @click="openNewTheme"
     >
-      <i class="pi pi-plus" />
+      <i class="di di-plus" />
     </button>
     <div
       v-for="theme of $appState.designer.themes"
@@ -477,7 +477,7 @@ onBeforeUnmount(() => {
           >
           <i
             v-if="theme.t_origin === 'web'"
-            class="hidden group-hover:block pi pi-pencil text-xs! absolute top-50 text-muted-color"
+            class="hidden group-hover:block di di-pencil text-xs! absolute top-50 text-muted-color"
             style="right: 2px"
           />
         </div>
@@ -488,7 +488,7 @@ onBeforeUnmount(() => {
         class="hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-500 dark:text-surface-400 flex absolute top-1 right-1 w-8 h-8 rounded-lg items-center justify-center"
         @click="toggleMenuOptions($event, theme)"
       >
-        <i class="pi pi-ellipsis-h text-xs!" />
+        <i class="di di-ellipsis-h text-xs!" />
       </button>
     </div>
     <Menu

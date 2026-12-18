@@ -24,85 +24,85 @@ describe('contextMenu.vue', () => {
         model: [
           {
             label: 'File',
-            icon: 'pi pi-fw pi-file',
+            icon: 'di di-fw di-file',
             items: [
               {
                 label: 'New',
-                icon: 'pi pi-fw pi-plus',
+                icon: 'di di-fw di-plus',
                 items: [
                   {
                     label: 'Bookmark',
-                    icon: 'pi pi-fw pi-bookmark',
+                    icon: 'di di-fw di-bookmark',
                   },
                   {
                     label: 'Video',
-                    icon: 'pi pi-fw pi-video',
+                    icon: 'di di-fw di-video',
                   },
                 ],
               },
               {
                 label: 'Delete',
-                icon: 'pi pi-fw pi-trash',
+                icon: 'di di-fw di-trash',
               },
               {
                 separator: true,
               },
               {
                 label: 'Export',
-                icon: 'pi pi-fw pi-external-link',
+                icon: 'di di-fw di-external-link',
               },
             ],
           },
           {
             label: 'Edit',
-            icon: 'pi pi-fw pi-pencil',
+            icon: 'di di-fw di-pencil',
             items: [
               {
                 label: 'Left',
-                icon: 'pi pi-fw pi-align-left',
+                icon: 'di di-fw di-align-left',
               },
               {
                 label: 'Right',
-                icon: 'pi pi-fw pi-align-right',
+                icon: 'di di-fw di-align-right',
               },
               {
                 label: 'Center',
-                icon: 'pi pi-fw pi-align-center',
+                icon: 'di di-fw di-align-center',
               },
               {
                 label: 'Justify',
-                icon: 'pi pi-fw pi-align-justify',
+                icon: 'di di-fw di-align-justify',
               },
             ],
           },
           {
             label: 'Users',
-            icon: 'pi pi-fw pi-user',
+            icon: 'di di-fw di-user',
             items: [
               {
                 label: 'New',
-                icon: 'pi pi-fw pi-user-plus',
+                icon: 'di di-fw di-user-plus',
               },
               {
                 label: 'Delete',
-                icon: 'pi pi-fw pi-user-minus',
+                icon: 'di di-fw di-user-minus',
               },
               {
                 label: 'Search',
-                icon: 'pi pi-fw pi-users',
+                icon: 'di di-fw di-users',
                 items: [
                   {
                     label: 'Filter',
-                    icon: 'pi pi-fw pi-filter',
+                    icon: 'di di-fw di-filter',
                     items: [
                       {
                         label: 'Print',
-                        icon: 'pi pi-fw pi-print',
+                        icon: 'di di-fw di-print',
                       },
                     ],
                   },
                   {
-                    icon: 'pi pi-fw pi-bars',
+                    icon: 'di di-fw di-bars',
                     label: 'List',
                   },
                 ],
@@ -111,29 +111,29 @@ describe('contextMenu.vue', () => {
           },
           {
             label: 'Events',
-            icon: 'pi pi-fw pi-calendar',
+            icon: 'di di-fw di-calendar',
             items: [
               {
                 label: 'Edit',
-                icon: 'pi pi-fw pi-pencil',
+                icon: 'di di-fw di-pencil',
                 items: [
                   {
                     label: 'Save',
-                    icon: 'pi pi-fw pi-calendar-plus',
+                    icon: 'di di-fw di-calendar-plus',
                   },
                   {
                     label: 'Delete',
-                    icon: 'pi pi-fw pi-calendar-minus',
+                    icon: 'di di-fw di-calendar-minus',
                   },
                 ],
               },
               {
                 label: 'Archive',
-                icon: 'pi pi-fw pi-calendar-times',
+                icon: 'di di-fw di-calendar-times',
                 items: [
                   {
                     label: 'Remove',
-                    icon: 'pi pi-fw pi-calendar-minus',
+                    icon: 'di di-fw di-calendar-minus',
                   },
                 ],
               },
@@ -144,7 +144,7 @@ describe('contextMenu.vue', () => {
           },
           {
             label: 'Quit',
-            icon: 'pi pi-fw pi-power-off',
+            icon: 'di di-fw di-power-off',
           },
         ],
       },

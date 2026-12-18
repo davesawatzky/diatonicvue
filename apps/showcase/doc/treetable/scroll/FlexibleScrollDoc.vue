@@ -6,7 +6,7 @@ const nodes = ref<any>(null)
 const dialogVisible = ref(false)
 const code = ref({
   basic: `
-<Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+<Button label="Show" icon="di di-external-link" @click="dialogVisible = true" />
 <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :contentStyle="{ height: '300px' }">
     <TreeTable :value="nodes" :scrollable="true" scrollHeight="flex" tableStyle="min-width: 50rem">
         <Column field="name" header="Name" :expander="true" style="min-width: 200px"></Column>
@@ -14,14 +14,14 @@ const code = ref({
         <Column field="type" header="Type" style="min-width: 200px"></Column>
     </TreeTable>
     <template #footer>
-        <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+        <Button label="Ok" icon="di di-check" @click="dialogVisible = false" />
     </template>
 </Dialog>
 `,
   options: `
 <template>
     <div class="card flex justify-center">
-        <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+        <Button label="Show" icon="di di-external-link" @click="dialogVisible = true" />
         <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :contentStyle="{ height: '300px' }">
             <TreeTable :value="nodes" :scrollable="true" scrollHeight="flex" tableStyle="min-width: 50rem">
                 <Column field="name" header="Name" :expander="true" style="min-width: 200px"></Column>
@@ -29,7 +29,7 @@ const code = ref({
                 <Column field="type" header="Type" style="min-width: 200px"></Column>
             </TreeTable>
             <template #footer>
-                <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+                <Button label="Ok" icon="di di-check" @click="dialogVisible = false" />
             </template>
         </Dialog>
     </div>
@@ -54,7 +54,7 @@ export default {
   composition: `
 <template>
     <div class="card flex justify-center">
-        <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+        <Button label="Show" icon="di di-external-link" @click="dialogVisible = true" />
         <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :contentStyle="{ height: '300px' }">
             <TreeTable :value="nodes" :scrollable="true" scrollHeight="flex" tableStyle="min-width: 50rem">
                 <Column field="name" header="Name" :expander="true" style="min-width: 200px"></Column>
@@ -62,7 +62,7 @@ export default {
                 <Column field="type" header="Type" style="min-width: 200px"></Column>
             </TreeTable>
             <template #footer>
-                <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+                <Button label="Ok" icon="di di-check" @click="dialogVisible = false" />
             </template>
         </Dialog>
     </div>
@@ -97,7 +97,7 @@ function loadDemoData() {
   </DocSectionText>
   <DeferredDemo @load="loadDemoData">
     <div class="card flex justify-center">
-      <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+      <Button label="Show" icon="di di-external-link" @click="dialogVisible = true" />
 
       <Dialog v-model:visible="dialogVisible" header="Flex Scroll" :style="{ width: '75vw' }" maximizable modal :content-style="{ height: '300px' }">
         <TreeTable :value="nodes" :scrollable="true" scroll-height="flex" table-style="min-width: 50rem">
@@ -106,7 +106,7 @@ function loadDemoData() {
           <Column field="type" header="Type" style="min-width: 200px" />
         </TreeTable>
         <template #footer>
-          <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+          <Button label="Ok" icon="di di-check" @click="dialogVisible = false" />
         </template>
       </Dialog>
     </div>

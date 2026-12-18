@@ -7,8 +7,8 @@ const expandedKeys = ref<any>({})
 const code = ref({
   basic: `
 <div class="flex flex-wrap gap-2 mb-6">
-    <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-    <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+    <Button type="button" icon="di di-plus" label="Expand All" @click="expandAll" />
+    <Button type="button" icon="di di-minus" label="Collapse All" @click="collapseAll" />
 </div>
 <Tree v-model:expandedKeys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]"></Tree>
 `,
@@ -16,8 +16,8 @@ const code = ref({
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-2 mb-6">
-            <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button type="button" icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button type="button" icon="di di-minus" label="Collapse All" @click="collapseAll" />
         </div>
         <Tree v-model:expandedKeys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]"></Tree>
     </div>
@@ -64,8 +64,8 @@ export default {
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-2 mb-6">
-            <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button type="button" icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button type="button" icon="di di-minus" label="Collapse All" @click="collapseAll" />
         </div>
         <Tree v-model:expandedKeys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]"></Tree>
     </div>
@@ -110,24 +110,24 @@ const expandNode = (node) => {
     key: '0',
     label: 'Documents',
     data: 'Documents Folder',
-    icon: 'pi pi-fw pi-inbox',
+    icon: 'di di-fw di-inbox',
     children: [
         {
             key: '0-0',
             label: 'Work',
             data: 'Work Folder',
-            icon: 'pi pi-fw pi-cog',
+            icon: 'di di-fw di-cog',
             children: [
-                { key: '0-0-0', label: 'Expenses.doc', icon: 'pi pi-fw pi-file', data: 'Expenses Document' },
-                { key: '0-0-1', label: 'Resume.doc', icon: 'pi pi-fw pi-file', data: 'Resume Document' }
+                { key: '0-0-0', label: 'Expenses.doc', icon: 'di di-fw di-file', data: 'Expenses Document' },
+                { key: '0-0-1', label: 'Resume.doc', icon: 'di di-fw di-file', data: 'Resume Document' }
             ]
         },
         {
             key: '0-1',
             label: 'Home',
             data: 'Home Folder',
-            icon: 'pi pi-fw pi-home',
-            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'pi pi-fw pi-file', data: 'Invoices for this month' }]
+            icon: 'di di-fw di-home',
+            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'di di-fw di-file', data: 'Invoices for this month' }]
         }
     ]
 },
@@ -168,8 +168,8 @@ onMounted(() => {
   </DocSectionText>
   <div class="card">
     <div class="flex flex-wrap gap-2 mb-6">
-      <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-      <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+      <Button type="button" icon="di di-plus" label="Expand All" @click="expandAll" />
+      <Button type="button" icon="di di-minus" label="Collapse All" @click="collapseAll" />
     </div>
     <Tree v-model:expanded-keys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]" />
   </div>

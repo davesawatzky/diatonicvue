@@ -8,7 +8,7 @@ const code = ref({
   basic: `
 <FloatLabel>
     <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="over_label" v-model="value1" autocomplete="off" />
     </IconField>
     <label for="over_label">Over Label</label>
@@ -16,7 +16,7 @@ const code = ref({
 
 <FloatLabel variant="in">
     <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="in_label" v-model="value2" autocomplete="off" variant="filled" />
     </IconField>
     <label for="in_label">In Label</label>
@@ -24,7 +24,7 @@ const code = ref({
 
 <FloatLabel variant="on">
     <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="on_label" v-model="value3" autocomplete="off" />
     </IconField>
     <label for="on_label">On Label</label>
@@ -35,7 +35,7 @@ const code = ref({
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="over_label" v-model="value1" autocomplete="off" />
             </IconField>
             <label for="over_label">Over Label</label>
@@ -43,7 +43,7 @@ const code = ref({
 
         <FloatLabel variant="in">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="in_label" v-model="value2" autocomplete="off" variant="filled" />
             </IconField>
             <label for="in_label">In Label</label>
@@ -51,7 +51,7 @@ const code = ref({
 
         <FloatLabel variant="on">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="on_label" v-model="value3" autocomplete="off" />
             </IconField>
             <label for="on_label">On Label</label>
@@ -76,7 +76,7 @@ export default {
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="over_label" v-model="value1" autocomplete="off" />
             </IconField>
             <label for="over_label">Over Label</label>
@@ -84,7 +84,7 @@ export default {
 
         <FloatLabel variant="in">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="in_label" v-model="value2" autocomplete="off" variant="filled" />
             </IconField>
             <label for="in_label">In Label</label>
@@ -92,7 +92,7 @@ export default {
 
         <FloatLabel variant="on">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="on_label" v-model="value3" autocomplete="off" />
             </IconField>
             <label for="on_label">On Label</label>
@@ -122,7 +122,7 @@ const value3 = ref(null);
   <div class="card flex flex-wrap justify-center items-end gap-4">
     <FloatLabel>
       <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="over_label" v-model="value1" autocomplete="off" />
       </IconField>
       <label for="over_label">Over Label</label>
@@ -130,7 +130,7 @@ const value3 = ref(null);
 
     <FloatLabel variant="in">
       <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="in_label" v-model="value2" autocomplete="off" variant="filled" />
       </IconField>
       <label for="in_label">In Label</label>
@@ -138,7 +138,7 @@ const value3 = ref(null);
 
     <FloatLabel variant="on">
       <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="on_label" v-model="value3" autocomplete="off" />
       </IconField>
       <label for="on_label">On Label</label>

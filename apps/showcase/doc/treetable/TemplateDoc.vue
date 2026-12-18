@@ -15,14 +15,14 @@ const code = ref({
     <Column style="width: 10rem">
         <template #body>
             <div class="flex flex-wrap gap-2">
-                <Button type="button" icon="pi pi-search" rounded />
-                <Button type="button" icon="pi pi-pencil" rounded severity="success" />
+                <Button type="button" icon="di di-search" rounded />
+                <Button type="button" icon="di di-pencil" rounded severity="success" />
             </div>
         </template>
     </Column>
     <template #footer>
         <div class="flex justify-start">
-            <Button icon="pi pi-refresh" label="Reload" severity="warn" />
+            <Button icon="di di-refresh" label="Reload" severity="warn" />
         </div>
     </template>
 </TreeTable>
@@ -40,14 +40,14 @@ const code = ref({
             <Column style="width: 10rem">
                 <template #body>
                     <div class="flex flex-wrap gap-2">
-                        <Button type="button" icon="pi pi-search" rounded/>
-                        <Button type="button" icon="pi pi-pencil" rounded severity="success" />
+                        <Button type="button" icon="di di-search" rounded/>
+                        <Button type="button" icon="di di-pencil" rounded severity="success" />
                     </div>
                 </template>
             </Column>
             <template #footer>
                 <div class="flex justify-start">
-                    <Button icon="pi pi-refresh" label="Reload" severity="warn" />
+                    <Button icon="di di-refresh" label="Reload" severity="warn" />
                 </div>
             </template>
         </TreeTable>
@@ -82,14 +82,14 @@ export default {
             <Column style="width: 10rem">
                 <template #body>
                     <div class="flex flex-wrap gap-2">
-                        <Button type="button" icon="pi pi-search" rounded/>
-                        <Button type="button" icon="pi pi-pencil" rounded severity="success" />
+                        <Button type="button" icon="di di-search" rounded/>
+                        <Button type="button" icon="di di-pencil" rounded severity="success" />
                     </div>
                 </template>
             </Column>
             <template #footer>
                 <div class="flex justify-start">
-                    <Button icon="pi pi-refresh" label="Reload" severity="warn" />
+                    <Button icon="di di-refresh" label="Reload" severity="warn" />
                 </div>
             </template>
         </TreeTable>
@@ -112,24 +112,24 @@ const nodes = ref();
     key: '0',
     label: 'Documents',
     data: 'Documents Folder',
-    icon: 'pi pi-fw pi-inbox',
+    icon: 'di di-fw di-inbox',
     children: [
         {
             key: '0-0',
             label: 'Work',
             data: 'Work Folder',
-            icon: 'pi pi-fw pi-cog',
+            icon: 'di di-fw di-cog',
             children: [
-                { key: '0-0-0', label: 'Expenses.doc', icon: 'pi pi-fw pi-file', data: 'Expenses Document' },
-                { key: '0-0-1', label: 'Resume.doc', icon: 'pi pi-fw pi-file', data: 'Resume Document' }
+                { key: '0-0-0', label: 'Expenses.doc', icon: 'di di-fw di-file', data: 'Expenses Document' },
+                { key: '0-0-1', label: 'Resume.doc', icon: 'di di-fw di-file', data: 'Resume Document' }
             ]
         },
         {
             key: '0-1',
             label: 'Home',
             data: 'Home Folder',
-            icon: 'pi pi-fw pi-home',
-            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'pi pi-fw pi-file', data: 'Invoices for this month' }]
+            icon: 'di di-fw di-home',
+            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'di di-fw di-file', data: 'Invoices for this month' }]
         }
     ]
 },
@@ -160,14 +160,14 @@ function loadDemoData() {
         <Column style="width: 10rem">
           <template #body>
             <div class="flex flex-wrap gap-2">
-              <Button type="button" icon="pi pi-search" rounded />
-              <Button type="button" icon="pi pi-pencil" rounded severity="success" />
+              <Button type="button" icon="di di-search" rounded />
+              <Button type="button" icon="di di-pencil" rounded severity="success" />
             </div>
           </template>
         </Column>
         <template #footer>
           <div class="flex justify-start">
-            <Button icon="pi pi-refresh" label="Reload" severity="warn" />
+            <Button icon="di di-refresh" label="Reload" severity="warn" />
           </div>
         </template>
       </TreeTable>

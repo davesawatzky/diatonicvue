@@ -15,11 +15,11 @@ const timeOptions = ref(['Weekly', 'Monthly', 'Yearly'])
 const menuItems = ref([
   {
     label: 'Refresh',
-    icon: 'pi pi-refresh',
+    icon: 'di di-refresh',
   },
   {
     label: 'Export',
-    icon: 'pi pi-upload',
+    icon: 'di di-upload',
   },
 ])
 const sampleAppsTableDatas = ref([
@@ -593,7 +593,7 @@ onMounted(() => {
       </div>
       <div class="flex gap-2 whitespace-nowrap flex-nowrap">
         <IconField>
-          <InputIcon class="pi pi-search" />
+          <InputIcon class="di di-search" />
           <InputText placeholder="Search" />
         </IconField>
         <Button severity="secondary" variant="outlined">
@@ -607,7 +607,7 @@ onMounted(() => {
               },
             }"
           >
-            <i class="pi pi-bell" />
+            <i class="di di-bell" />
           </OverlayBadge>
         </Button>
       </div>
@@ -615,7 +615,7 @@ onMounted(() => {
     <div class="mt-4 flex flex-wrap gap-6 items-center justify-between p-1">
       <SelectButton v-model="selectedTime" :options="timeOptions" aria-labelledby="basic" :allow-empty="false" @change="changeSelect" />
       <div class="flex items-center gap-2">
-        <Button label="Download" icon="pi pi-download" icon-pos="right" />
+        <Button label="Download" icon="di di-download" icon-pos="right" />
         <DatePicker v-model="dates" selection-mode="range" :manual-input="false" show-icon icon-display="input" placeholder="06/11/2024 - 06/22/2024" />
       </div>
     </div>
@@ -640,7 +640,7 @@ onMounted(() => {
             <div class="flex-1 text-color font-semibold leading-6">
               Transactions
             </div>
-            <Button type="button" icon="pi pi-ellipsis-h" severity="secondary" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
+            <Button type="button" icon="di di-ellipsis-h" severity="secondary" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
             <Menu id="overlay_menu" ref="menu" :model="menuItems" :popup="true" />
           </div>
           <DataTable
@@ -687,8 +687,8 @@ onMounted(() => {
                   <i
                     :class="[
                       {
-                        'pi pi-bitcoin text-yellow-500 text-3xl!': slotProps.data.coin !== 'btc',
-                        'pi pi-ethereum bg-surface-950 text-surface-0 dark:bg-surface-0 dark:text-surface-950 w-7 h-7 rounded-full flex items-center justify-center': slotProps.data.coin !== 'eth',
+                        'di di-bitcoin text-yellow-500 text-3xl!': slotProps.data.coin !== 'btc',
+                        'di di-ethereum bg-surface-950 text-surface-0 dark:bg-surface-0 dark:text-surface-950 w-7 h-7 rounded-full flex items-center justify-center': slotProps.data.coin !== 'eth',
                       },
                     ]"
                   />
@@ -722,7 +722,7 @@ onMounted(() => {
               <div class="flex-1 text-color font-semibold leading-6">
                 My Wallet
               </div>
-              <Button type="button" icon="pi pi-ellipsis-h" severity="secondary" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
+              <Button type="button" icon="di di-ellipsis-h" severity="secondary" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
               <Menu id="overlay_menu" ref="menu" :model="menuItems" :popup="true" />
             </div>
             <MeterGroup :value="metersData" label-position="end">

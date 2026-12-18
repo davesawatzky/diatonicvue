@@ -13,10 +13,10 @@ const roles = ref(['Owner', 'Editor'])
 <template>
   <div class="p-6 shadow-lg border border-transparent dark:border-surface-800 bg-surface-0 dark:bg-surface-900">
     <div class="flex items-center gap-2 mb-3">
-      <i class="pi pi-users text-muted-color" />
+      <i class="di di-users text-muted-color" />
       <span class="font-medium text-surface-900 dark:text-surface-0">Invite Members</span>
     </div>
-    <Message severity="secondary" icon="pi pi-send" size="small">
+    <Message severity="secondary" icon="di di-send" size="small">
       Invitation sent.
     </Message>
     <div class="mt-4">
@@ -46,7 +46,7 @@ const roles = ref(['Owner', 'Editor'])
       <div class="flex items-stretch w-full">
         <InputText placeholder="https://volt.diatonicvue.org/share/t9423g9f349f234" pt:root="flex-1 rounded-s-md rounded-e-none" disabled fluid />
         <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-          <SecondaryButton icon="pi pi-copy" variant="text" pt:root="rounded-none" />
+          <SecondaryButton icon="di di-copy" variant="text" pt:root="rounded-none" />
         </span>
       </div>
     </div>

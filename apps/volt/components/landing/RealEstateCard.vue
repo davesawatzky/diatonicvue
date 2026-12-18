@@ -72,8 +72,8 @@ const criterias = ref(['Pool', 'Furnished', 'Central'])
     </div>
 
     <div class="flex gap-2 border-t border-surface pt-4">
-      <SecondaryButton label="Clear" outlined class="grow" icon="pi pi-refresh" />
-      <Button label="Search" class="grow" icon="pi pi-search" />
+      <SecondaryButton label="Clear" outlined class="grow" icon="di di-refresh" />
+      <Button label="Search" class="grow" icon="di di-search" />
     </div>
   </div>
 </template>

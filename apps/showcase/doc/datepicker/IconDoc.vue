@@ -10,7 +10,7 @@ const code = ref({
 <DatePicker v-model="icondisplay" showIcon fluid iconDisplay="input" />
 <DatePicker v-model="templatedisplay" showIcon fluid iconDisplay="input" timeOnly>
     <template #inputicon="slotProps">
-        <i class="pi pi-clock" @click="slotProps.clickCallback" />
+        <i class="di di-clock" @click="slotProps.clickCallback" />
     </template>
 </DatePicker>
 `,
@@ -29,7 +29,7 @@ const code = ref({
             <label for="templatedisplay" class="font-bold block mb-2"> Custom Icon </label>
             <DatePicker v-model="templatedisplay" showIcon fluid iconDisplay="input" timeOnly inputId="templatedisplay">
                 <template #inputicon="slotProps">
-                    <i class="pi pi-clock" @click="slotProps.clickCallback" />
+                    <i class="di di-clock" @click="slotProps.clickCallback" />
                 </template>
             </DatePicker>
         </div>
@@ -63,7 +63,7 @@ export default {
             <label for="templatedisplay" class="font-bold block mb-2"> Custom Icon </label>
             <DatePicker v-model="templatedisplay" showIcon fluid iconDisplay="input" timeOnly inputId="templatedisplay">
                 <template #inputicon="slotProps">
-                    <i class="pi pi-clock" @click="slotProps.clickCallback" />
+                    <i class="di di-clock" @click="slotProps.clickCallback" />
                 </template>
             </DatePicker>
         </div>
@@ -98,7 +98,7 @@ const templatedisplay = ref();
       <label for="templatedisplay" class="font-bold block mb-2"> Custom Icon </label>
       <DatePicker v-model="templatedisplay" show-icon fluid icon-display="input" time-only input-id="templatedisplay">
         <template #inputicon="slotProps">
-          <i class="pi pi-clock" @click="slotProps.clickCallback" />
+          <i class="di di-clock" @click="slotProps.clickCallback" />
         </template>
       </DatePicker>
     </div>

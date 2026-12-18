@@ -29,7 +29,7 @@ export default {
             this.$confirm.require({
                 message: 'Are you sure you want to proceed?',
                 header: 'Confirmation',
-                icon: 'pi pi-exclamation-triangle',
+                icon: 'di di-exclamation-triangle',
                 rejectProps: {
                     label: 'Cancel',
                     severity: 'secondary',
@@ -50,7 +50,7 @@ export default {
             this.$confirm.require({
                 message: 'Do you want to delete this record?',
                 header: 'Danger Zone',
-                icon: 'pi pi-info-circle',
+                icon: 'di di-info-circle',
                 rejectProps: {
                     label: 'Cancel',
                     severity: 'secondary',
@@ -93,7 +93,7 @@ const confirm1 = () => {
     confirm.require({
         message: 'Are you sure you want to proceed?',
         header: 'Confirmation',
-        icon: 'pi pi-exclamation-triangle',
+        icon: 'di di-exclamation-triangle',
         rejectProps: {
             label: 'Cancel',
             severity: 'secondary',
@@ -115,7 +115,7 @@ const confirm2 = () => {
     confirm.require({
         message: 'Do you want to delete this record?',
         header: 'Danger Zone',
-        icon: 'pi pi-info-circle',
+        icon: 'di di-info-circle',
         rejectLabel: 'Cancel',
         rejectProps: {
             label: 'Cancel',
@@ -142,7 +142,7 @@ function confirm1() {
   confirm.require({
     message: 'Are you sure you want to proceed?',
     header: 'Confirmation',
-    icon: 'pi pi-exclamation-triangle',
+    icon: 'di di-exclamation-triangle',
     rejectProps: {
       label: 'Cancel',
       severity: 'secondary',
@@ -173,7 +173,7 @@ function confirm2() {
   confirm.require({
     message: 'Do you want to delete this record?',
     header: 'Danger Zone',
-    icon: 'pi pi-info-circle',
+    icon: 'di di-info-circle',
     rejectProps: {
       label: 'Cancel',
       severity: 'secondary',

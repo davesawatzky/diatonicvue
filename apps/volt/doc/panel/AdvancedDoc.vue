@@ -17,14 +17,14 @@ const code = ref(`
             <template #footer>
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-2">
-                        <SecondaryButton icon="pi pi-user" rounded text />
-                        <SecondaryButton icon="pi pi-bookmark" severity="secondary" rounded text />
+                        <SecondaryButton icon="di di-user" rounded text />
+                        <SecondaryButton icon="di di-bookmark" severity="secondary" rounded text />
                     </div>
                     <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
                 </div>
             </template>
             <template #icons>
-                <SecondaryButton icon="pi pi-cog" severity="secondary" variant="text" rounded />
+                <SecondaryButton icon="di di-cog" severity="secondary" variant="text" rounded />
             </template>
             <p class="m-0!">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -57,14 +57,14 @@ import Panel from '@/volt/Panel.vue';
       <template #footer>
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-2">
-            <SecondaryButton icon="pi pi-user" rounded text />
-            <SecondaryButton icon="pi pi-bookmark" severity="secondary" rounded text />
+            <SecondaryButton icon="di di-user" rounded text />
+            <SecondaryButton icon="di di-bookmark" severity="secondary" rounded text />
           </div>
           <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
         </div>
       </template>
       <template #icons>
-        <SecondaryButton icon="pi pi-cog" severity="secondary" variant="text" rounded />
+        <SecondaryButton icon="di di-cog" severity="secondary" variant="text" rounded />
       </template>
       <p class="m-0!">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.

@@ -82,7 +82,7 @@ describe('clear checks', () => {
         },
       },
       props: {
-        clearIcon: 'pi pi-discord',
+        clearIcon: 'di di-discord',
         modelValue: { name: 'New York', code: 'NY' },
         showClear: true,
         options: [
@@ -99,7 +99,7 @@ describe('clear checks', () => {
   })
 
   it('should have correct icon', () => {
-    expect(wrapper.find('.p-select-clear-icon').classes()).toContain('pi-discord')
+    expect(wrapper.find('.p-select-clear-icon').classes()).toContain('di-discord')
   })
 })
 
@@ -292,7 +292,7 @@ describe('loader checks', () => {
       },
       props: {
         loading: true,
-        loadingIcon: 'pi pi-discord',
+        loadingIcon: 'di di-discord',
         options: [
           { name: 'New York', code: 'NY' },
           { name: 'Rome', code: 'RM' },
@@ -310,7 +310,7 @@ describe('loader checks', () => {
   })
 
   it('should show the loader', async () => {
-    expect(wrapper.find('.p-select-loading-icon').classes()).toContain('pi-discord')
+    expect(wrapper.find('.p-select-loading-icon').classes()).toContain('di-discord')
 
     await wrapper.setProps({ loading: false })
 
@@ -331,7 +331,7 @@ describe('filter checks', () => {
       },
       props: {
         filter: true,
-        filterIcon: 'pi pi-discord',
+        filterIcon: 'di di-discord',
         options: [
           { name: 'Australia', code: 'AU' },
           { name: 'Brazil', code: 'BR' },
@@ -356,7 +356,7 @@ describe('filter checks', () => {
     const filterIcon = wrapper.find('[data-pc-section="filtericon"]')
 
     expect(filterInput.exists()).toBe(true)
-    expect(filterIcon.classes()).toContain('pi-discord')
+    expect(filterIcon.classes()).toContain('di-discord')
 
     const event = {
       target: { value: 'c' },

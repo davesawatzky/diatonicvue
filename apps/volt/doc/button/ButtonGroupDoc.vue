@@ -7,15 +7,15 @@ const code = ref(`
 <template>
     <div class="card flex flex-col items-center gap-6">
         <ButtonGroup>
-            <Button label="Save" icon="pi pi-check" />
-            <Button label="Delete" icon="pi pi-trash" />
-            <Button label="Cancel" icon="pi pi-times" />
+            <Button label="Save" icon="di di-check" />
+            <Button label="Delete" icon="di di-trash" />
+            <Button label="Cancel" icon="di di-times" />
         </ButtonGroup>
 
         <ButtonGroup>
-            <Button label="Save" icon="pi pi-check" variant="outlined" />
-            <Button label="Delete" icon="pi pi-trash" variant="outlined" />
-            <Button label="Cancel" icon="pi pi-times" variant="outlined" />
+            <Button label="Save" icon="di di-check" variant="outlined" />
+            <Button label="Delete" icon="di di-trash" variant="outlined" />
+            <Button label="Cancel" icon="di di-times" variant="outlined" />
         </ButtonGroup>
     </div>
 </template>
@@ -33,15 +33,15 @@ import ButtonGroup from '@/volt/ButtonGroup.vue'
   </DocSectionText>
   <div class="card flex flex-col items-center gap-6">
     <ButtonGroup>
-      <Button label="Save" icon="pi pi-check" />
-      <Button label="Delete" icon="pi pi-trash" />
-      <Button label="Cancel" icon="pi pi-times" />
+      <Button label="Save" icon="di di-check" />
+      <Button label="Delete" icon="di di-trash" />
+      <Button label="Cancel" icon="di di-times" />
     </ButtonGroup>
 
     <ButtonGroup>
-      <Button label="Save" icon="pi pi-check" variant="outlined" />
-      <Button label="Delete" icon="pi pi-trash" variant="outlined" />
-      <Button label="Cancel" icon="pi pi-times" variant="outlined" />
+      <Button label="Save" icon="di di-check" variant="outlined" />
+      <Button label="Delete" icon="di di-trash" variant="outlined" />
+      <Button label="Cancel" icon="di di-times" variant="outlined" />
     </ButtonGroup>
   </div>
   <DocSectionCode :code="code" />

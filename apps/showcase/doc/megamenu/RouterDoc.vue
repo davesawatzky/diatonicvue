@@ -45,7 +45,7 @@ export default {
             items: [
                 {
                     label: 'Navigation',
-                    icon: 'pi pi-link',
+                    icon: 'di di-link',
                     items: [
                         [
                             {
@@ -121,7 +121,7 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Navigation',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         items: [
             [
                 {

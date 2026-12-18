@@ -5,7 +5,7 @@ const code = ref({
   basic: `
 {
     label: 'Log out',
-    icon: 'pi pi-signout',
+    icon: 'di di-signout',
     command: () => {
         // Callback to run
     }

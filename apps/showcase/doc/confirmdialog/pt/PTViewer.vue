@@ -21,7 +21,7 @@ onMounted(() => {
     modal: false,
     message: 'Are you sure you want to proceed?',
     header: 'Confirmation',
-    icon: 'pi pi-exclamation-triangle',
+    icon: 'di di-exclamation-triangle',
     rejectProps: {
       label: 'Cancel',
       severity: 'secondary',

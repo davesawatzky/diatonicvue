@@ -6,7 +6,7 @@
         Open the imported PrimeOne .fig file.
       </li>
       <li class="py-2">
-        Go to <b>Assets <i class="pi pi-arrow-right" /> Manage Libraries</b>
+        Go to <b>Assets <i class="di di-arrow-right" /> Manage Libraries</b>
       </li>
       <li class="py-2">
         Click <b>"Publish..."</b> to share PrimeOne with your team, then confirm by clicking the "Publish" button in the modal.

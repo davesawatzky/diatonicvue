@@ -16,7 +16,7 @@ import SecondaryButton from '@/volt/SecondaryButton.vue'
         <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" class="border-surface-0! dark:border-surface-900!" shape="circle" />
         <Avatar label="+2" shape="circle" class="text-xs" />
       </AvatarGroup>
-      <SecondaryButton icon="pi pi-arrow-right" size="small" rounded class="-translate-y-2" />
+      <SecondaryButton icon="di di-arrow-right" size="small" rounded class="-translate-y-2" />
     </div>
     <div class="text-xl font-medium text-surface-900 dark:text-surface-0 mb-3">
       Join the Meeting

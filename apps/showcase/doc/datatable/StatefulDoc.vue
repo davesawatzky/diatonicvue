@@ -64,7 +64,7 @@ const code = ref({
     <template #header>
         <IconField>
             <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
             </InputIcon>
             <InputText v-model="filters['global'].value" placeholder="Global Search" />
         </IconField>
@@ -127,7 +127,7 @@ const code = ref({
             <template #header>
                 <IconField>
                     <InputIcon>
-                        <i class="pi pi-search" />
+                        <i class="di di-search" />
                     </InputIcon>
                     <InputText v-model="filters['global'].value" placeholder="Global Search" />
                 </IconField>
@@ -255,7 +255,7 @@ export default {
             <template #header>
                 <IconField>
                 <InputIcon>
-                    <i class="pi pi-search" />
+                    <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters['global'].value" placeholder="Global Search" />
             </IconField>
@@ -476,7 +476,7 @@ initFilters()
         <template #header>
           <IconField>
             <InputIcon>
-              <i class="pi pi-search" />
+              <i class="di di-search" />
             </InputIcon>
             <InputText v-model="filters.global.value" placeholder="Global Search" />
           </IconField>

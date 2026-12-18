@@ -127,8 +127,8 @@ const genesisData = ref({
           },
           {
             id: 3,
-            title: 'PrimeIcons',
-            description: 'Genesis ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
+            title: 'DiatonicIcons',
+            description: 'Genesis ships with DiatonicIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {

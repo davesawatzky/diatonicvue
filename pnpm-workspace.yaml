@@ -44,12 +44,12 @@ catalog:
   '@primeuix/themes': ^2.0.3
   '@primeuix/utils': ^0.6.2
   '@stackblitz/sdk': ^1.11.1
-  primeicons: ^7.0.0
   tailwindcss-primeui: ^0.6.1
   tsup: ^9.0.0
 
 catalogs:
   app:
+    '@docsearch/css': ^3
     '@docsearch/js': ^3
     chart.js: 4.6.3
     nuxt: 4.7.1

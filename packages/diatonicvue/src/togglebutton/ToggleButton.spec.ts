@@ -13,21 +13,21 @@ describe('toggleButton', () => {
     wrapper = mount(ToggleButton, {
       props: {
         modelValue: false,
-        onIcon: 'pi pi-check',
-        offIcon: 'pi pi-times',
+        onIcon: 'di di-check',
+        offIcon: 'di di-times',
       },
     })
   })
 
   it('is ToggleButton exist', () => {
     expect(wrapper.find('.p-togglebutton.p-component').exists()).toBe(true)
-    expect(wrapper.find('span.pi-times.p-togglebutton-icon').exists()).toBe(true)
+    expect(wrapper.find('span.di-times.p-togglebutton-icon').exists()).toBe(true)
   })
 
   it('should have onIcon', async () => {
     await wrapper.setProps({ modelValue: true })
 
-    expect(wrapper.find('span.pi-check').exists()).toBe(true)
+    expect(wrapper.find('span.di-check').exists()).toBe(true)
   })
 
   it('should change works', async () => {

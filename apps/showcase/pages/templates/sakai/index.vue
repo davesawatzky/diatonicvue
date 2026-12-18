@@ -100,8 +100,8 @@ const sakaiData = ref({
           },
           {
             id: 3,
-            title: 'PrimeIcons',
-            description: 'Atlantis ships with PrimeIcons, Diatonic\'s modern icon library including a wide range of icons for your applications.',
+            title: 'DiatonicIcons',
+            description: 'Atlantis ships with DiatonicIcons, Diatonic\'s modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/sakai/features-animation-icons.png',
           },
         ],

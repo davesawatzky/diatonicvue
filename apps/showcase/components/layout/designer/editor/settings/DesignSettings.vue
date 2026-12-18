@@ -90,7 +90,7 @@ function confirmMigration() {
     group: 'designer',
     message: 'Are you sure you want to migrate?',
     header: 'Confirmation',
-    icon: 'pi pi-exclamation-triangle',
+    icon: 'di di-exclamation-triangle',
     acceptProps: {
       severity: 'contrast',
     },

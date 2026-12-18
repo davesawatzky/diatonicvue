@@ -3,24 +3,24 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<Tag icon="pi pi-user" value="Primary"></Tag>
-<Tag icon="pi pi-search" severity="secondary" value="Secondary"></Tag>
-<Tag icon="pi pi-check" severity="success" value="Success"></Tag>
-<Tag icon="pi pi-info-circle" severity="info" value="Info"></Tag>
-<Tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn"></Tag>
-<Tag icon="pi pi-times" severity="danger" value="Danger"></Tag>
-<Tag icon="pi pi-cog" severity="contrast" value="Contrast"></Tag>
+<Tag icon="di di-user" value="Primary"></Tag>
+<Tag icon="di di-search" severity="secondary" value="Secondary"></Tag>
+<Tag icon="di di-check" severity="success" value="Success"></Tag>
+<Tag icon="di di-info-circle" severity="info" value="Info"></Tag>
+<Tag icon="di di-exclamation-triangle" severity="warn" value="Warn"></Tag>
+<Tag icon="di di-times" severity="danger" value="Danger"></Tag>
+<Tag icon="di di-cog" severity="contrast" value="Contrast"></Tag>
 `,
   options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
-        <Tag icon="pi pi-user" value="Primary"></Tag>
-        <Tag icon="pi pi-search" severity="secondary" value="Secondary"></Tag>
-        <Tag icon="pi pi-check" severity="success" value="Success"></Tag>
-        <Tag icon="pi pi-info-circle" severity="info" value="Info"></Tag>
-        <Tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn"></Tag>
-        <Tag icon="pi pi-times" severity="danger" value="Danger"></Tag>
-        <Tag icon="pi pi-cog" severity="contrast" value="Contrast"></Tag>
+        <Tag icon="di di-user" value="Primary"></Tag>
+        <Tag icon="di di-search" severity="secondary" value="Secondary"></Tag>
+        <Tag icon="di di-check" severity="success" value="Success"></Tag>
+        <Tag icon="di di-info-circle" severity="info" value="Info"></Tag>
+        <Tag icon="di di-exclamation-triangle" severity="warn" value="Warn"></Tag>
+        <Tag icon="di di-times" severity="danger" value="Danger"></Tag>
+        <Tag icon="di di-cog" severity="contrast" value="Contrast"></Tag>
     </div>
 </template>
 
@@ -31,13 +31,13 @@ const code = ref({
   composition: `
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
-        <Tag icon="pi pi-user" value="Primary"></Tag>
-        <Tag icon="pi pi-check" severity="success" value="Success"></Tag>
-        <Tag icon="pi pi-search" severity="secondary" value="Secondary"></Tag>
-        <Tag icon="pi pi-info-circle" severity="info" value="Info"></Tag>
-        <Tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn"></Tag>
-        <Tag icon="pi pi-times" severity="danger" value="Danger"></Tag>
-        <Tag icon="pi pi-cog" severity="contrast" value="Contrast"></Tag>
+        <Tag icon="di di-user" value="Primary"></Tag>
+        <Tag icon="di di-check" severity="success" value="Success"></Tag>
+        <Tag icon="di di-search" severity="secondary" value="Secondary"></Tag>
+        <Tag icon="di di-info-circle" severity="info" value="Info"></Tag>
+        <Tag icon="di di-exclamation-triangle" severity="warn" value="Warn"></Tag>
+        <Tag icon="di di-times" severity="danger" value="Danger"></Tag>
+        <Tag icon="di di-cog" severity="contrast" value="Contrast"></Tag>
     </div>
 </template>
 
@@ -53,13 +53,13 @@ const code = ref({
     <p>A font icon next to the value can be displayed with the <i>icon</i> property.</p>
   </DocSectionText>
   <div class="card flex flex-wrap justify-center gap-2">
-    <Tag icon="pi pi-user" value="Primary" />
-    <Tag icon="pi pi-search" severity="secondary" value="Secondary" />
-    <Tag icon="pi pi-check" severity="success" value="Success" />
-    <Tag icon="pi pi-info-circle" severity="info" value="Info" />
-    <Tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn" />
-    <Tag icon="pi pi-times" severity="danger" value="Danger" />
-    <Tag icon="pi pi-cog" severity="contrast" value="Contrast" />
+    <Tag icon="di di-user" value="Primary" />
+    <Tag icon="di di-search" severity="secondary" value="Secondary" />
+    <Tag icon="di di-check" severity="success" value="Success" />
+    <Tag icon="di di-info-circle" severity="info" value="Info" />
+    <Tag icon="di di-exclamation-triangle" severity="warn" value="Warn" />
+    <Tag icon="di di-times" severity="danger" value="Danger" />
+    <Tag icon="di di-cog" severity="contrast" value="Contrast" />
   </div>
   <DocSectionCode :code="code" />
 </template>

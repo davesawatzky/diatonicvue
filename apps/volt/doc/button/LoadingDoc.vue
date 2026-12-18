@@ -14,7 +14,7 @@ function load() {
 const code = ref(`
 <template>
     <div class="card flex justify-center">
-        <Button type="button" label="Search" icon="pi pi-check" :loading="loading" @click="load" />
+        <Button type="button" label="Search" icon="di di-check" :loading="loading" @click="load" />
     </div>
 </template>
 
@@ -39,7 +39,7 @@ const load = () => {
     <p>Busy state is controlled with the <i>loading</i> property.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button type="button" label="Search" icon="pi pi-check" :loading="loading" @click="load" />
+    <Button type="button" label="Search" icon="di di-check" :loading="loading" @click="load" />
   </div>
   <DocSectionCode :code="code" />
 </template>

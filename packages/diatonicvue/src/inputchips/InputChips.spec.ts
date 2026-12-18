@@ -46,11 +46,11 @@ describe('inputChips.vue', () => {
   it('should have correct custom chip removal icon', async () => {
     await wrapper.setProps({
       modelValue: ['foo', 'bar'],
-      chipIcon: 'pi pi-discord',
+      chipIcon: 'di di-discord',
     })
 
     const icon = wrapper.find('[data-pc-section="removeicon"]')
 
-    expect(icon.classes()).toContain('pi-discord')
+    expect(icon.classes()).toContain('di-discord')
   })
 })

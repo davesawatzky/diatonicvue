@@ -7,7 +7,7 @@ const toast = useToast()
 const items = ref([
   {
     label: 'Update',
-    icon: 'pi pi-refresh',
+    icon: 'di di-refresh',
     command: () => {
       toast.add({
         severity: 'success',
@@ -19,7 +19,7 @@ const items = ref([
   },
   {
     label: 'Delete',
-    icon: 'pi pi-times',
+    icon: 'di di-times',
     command: () => {
       toast.add({
         severity: 'warn',
@@ -34,7 +34,7 @@ const items = ref([
   },
   {
     label: 'Quit',
-    icon: 'pi pi-power-off',
+    icon: 'di di-power-off',
     command: () => {
       window.location.href = 'https://vuejs.org/'
     },
@@ -42,13 +42,13 @@ const items = ref([
 ])
 const code = ref({
   basic: `
-<SplitButton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" @click="save" :model="items" />
+<SplitButton label="Save" icon="di di-check" dropdownIcon="di di-cog" @click="save" :model="items" />
 `,
   options: `
 <template>
     <div class="card flex justify-center">
         <Toast />
-        <SplitButton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" @click="save" :model="items" />
+        <SplitButton label="Save" icon="di di-check" dropdownIcon="di di-cog" @click="save" :model="items" />
     </div>
 </template>
 
@@ -59,14 +59,14 @@ export default {
             items: [
                 {
                     label: 'Update',
-                    icon: 'pi pi-refresh',
+                    icon: 'di di-refresh',
                     command: () => {
                         this.$toast.add({ severity: 'success', summary: 'Updated', detail: 'Data Updated', life: 3000 });
                     }
                 },
                 {
                     label: 'Delete',
-                    icon: 'pi pi-times',
+                    icon: 'di di-times',
                     command: () => {
                         this.$toast.add({ severity: 'warn', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
                     }
@@ -76,7 +76,7 @@ export default {
                 },
                 {
                     label: 'Quit',
-                    icon: 'pi pi-power-off',
+                    icon: 'di di-power-off',
                     command: () => {
                         window.location.href = 'https://vuejs.org/';
                     }
@@ -96,7 +96,7 @@ export default {
 <template>
     <div class="card flex justify-center">
         <Toast />
-        <SplitButton label="Save" icon="pi pi-check" dropdownIcon="pi pi-cog" @click="save" :model="items" />
+        <SplitButton label="Save" icon="di di-check" dropdownIcon="di di-cog" @click="save" :model="items" />
     </div>
 </template>
 
@@ -107,14 +107,14 @@ const toast = useToast();
 const items = [
     {
         label: 'Update',
-        icon: 'pi pi-refresh',
+        icon: 'di di-refresh',
         command: () => {
             toast.add({ severity: 'success', summary: 'Updated', detail: 'Data Updated', life: 3000 });
         }
     },
     {
         label: 'Delete',
-        icon: 'pi pi-times',
+        icon: 'di di-times',
         command: () => {
             toast.add({ severity: 'warn', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
         }
@@ -124,7 +124,7 @@ const items = [
     },
     {
         label: 'Quit',
-        icon: 'pi pi-power-off',
+        icon: 'di di-power-off',
         command: () => {
             window.location.href = 'https://vuejs.org/';
         }
@@ -153,7 +153,7 @@ function save() {
     <p>The buttons and menuitems have support to display icons.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <SplitButton label="Save" icon="pi pi-check" dropdown-icon="pi pi-cog" :model="items" @click="save" />
+    <SplitButton label="Save" icon="di di-check" dropdown-icon="di di-cog" :model="items" @click="save" />
   </div>
   <DocSectionCode :code="code" />
 </template>

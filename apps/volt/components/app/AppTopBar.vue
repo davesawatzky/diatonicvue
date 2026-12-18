@@ -97,17 +97,17 @@ onBeforeUnmount(() => {
         </li>
         <li>
           <a href="https://github.com/davesawatzky/diatonicvue/tree/master/apps/volt/volt" target="_blank" rel="noopener noreferrer" class="topbar-item">
-            <i class="pi pi-github" />
+            <i class="di di-github" />
           </a>
         </li>
         <li>
           <a href="https://github.com/davesawatzky/diatonicvue/discussions" target="_blank" rel="noopener noreferrer" class="topbar-item">
-            <i class="pi pi-comments" />
+            <i class="di di-comments" />
           </a>
         </li>
         <li>
           <button type="button" class="topbar-item" @click="toggleDarkMode">
-            <i class="pi" :class="[{ 'pi-moon': layoutState.darkTheme, 'pi-sun': !layoutState.darkTheme }]" />
+            <i class="di" :class="[{ 'di-moon': layoutState.darkTheme, 'di-sun': !layoutState.darkTheme }]" />
           </button>
         </li>
         <li class="relative">
@@ -116,13 +116,13 @@ onBeforeUnmount(() => {
             type="button"
             class="topbar-item config-item"
           >
-            <i class="pi pi-palette" />
+            <i class="di di-palette" />
           </button>
           <AppConfigurator />
         </li>
         <li v-if="showMenuButton" class="menu-button">
           <button type="button" class="topbar-item" aria-haspopup aria-label="Menu" @click="onMenuButtonClick">
-            <i class="pi pi-bars" />
+            <i class="di di-bars" />
           </button>
         </li>
       </ul>

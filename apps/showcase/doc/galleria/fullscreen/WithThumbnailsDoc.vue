@@ -33,7 +33,7 @@ const code = ref({
     </template>
 </Galleria>
 
-<Button label="Show" icon="pi pi-external-link" @click="displayBasic = true" />
+<Button label="Show" icon="di di-external-link" @click="displayBasic = true" />
 `,
   options: `
 <template>
@@ -47,7 +47,7 @@ const code = ref({
             </template>
         </Galleria>
 
-        <Button label="Show" icon="pi pi-external-link" @click="displayBasic = true" />
+        <Button label="Show" icon="di di-external-link" @click="displayBasic = true" />
     </div>
 </template>
 
@@ -97,7 +97,7 @@ export default {
             </template>
         </Galleria>
 
-        <Button label="Show" icon="pi pi-external-link" @click="displayBasic = true" />
+        <Button label="Show" icon="di di-external-link" @click="displayBasic = true" />
     </div>
 </template>
 
@@ -163,7 +163,7 @@ function loadDemoData() {
         </template>
       </Galleria>
 
-      <Button label="Show" icon="pi pi-external-link" @click="displayBasic = true" />
+      <Button label="Show" icon="di di-external-link" @click="displayBasic = true" />
     </div>
   </DeferredDemo>
   <DocSectionCode :code="code" :service="['PhotoService']" />

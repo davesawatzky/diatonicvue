@@ -105,7 +105,7 @@ Using Tailwind utilities for the responsive layout of a form with DiatonicVue co
 A headless DiatonicVue dialog with a custom UI.
 
 ```vue
-<Button label="Login" icon="pi pi-user" @click="visible = true" />
+<Button label="Login" icon="di di-user" @click="visible = true" />
 
 <Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
     <template #container="{ closeCallback }">

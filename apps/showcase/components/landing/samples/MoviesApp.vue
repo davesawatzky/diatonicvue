@@ -178,7 +178,7 @@ const popularMovies = ref([
       <SelectButton v-model="value" :options="options" aria-labelledby="basic" />
       <div class="flex gap-2.5 items-center">
         <IconField>
-          <InputIcon class="pi pi-search" />
+          <InputIcon class="di di-search" />
           <InputText v-model="search" placeholder="Search" />
         </IconField>
         <Button severity="secondary" variant="outlined">
@@ -193,7 +193,7 @@ const popularMovies = ref([
               },
             }"
           >
-            <i class="pi pi-bell" />
+            <i class="di di-bell" />
           </OverlayBadge>
         </Button>
         <Avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar11.jpg" shape="circle" class="w-9 h-9 cursor-pointer" />
@@ -205,12 +205,12 @@ const popularMovies = ref([
           Keep watching
         </div>
         <div class="xl:flex hidden items-center gap-2">
-          <Button :disabled="page === 0" icon="pi pi-chevron-left" severity="secondary" variant="outlined" @click="page -= 1" />
-          <Button :disabled="page === carouselData.length - page" icon="pi pi-chevron-right" severity="secondary" variant="outlined" @click="page += 1" />
+          <Button :disabled="page === 0" icon="di di-chevron-left" severity="secondary" variant="outlined" @click="page -= 1" />
+          <Button :disabled="page === carouselData.length - page" icon="di di-chevron-right" severity="secondary" variant="outlined" @click="page += 1" />
         </div>
         <div class="xl:hidden flex items-center gap-2">
-          <Button :disabled="page === 0" icon="pi pi-chevron-left" severity="secondary" variant="outlined" @click="page -= 1" />
-          <Button :disabled="page === carouselData.length - 3" icon="pi pi-chevron-right" severity="secondary" variant="outlined" @click="page += 1" />
+          <Button :disabled="page === 0" icon="di di-chevron-left" severity="secondary" variant="outlined" @click="page -= 1" />
+          <Button :disabled="page === carouselData.length - 3" icon="di di-chevron-right" severity="secondary" variant="outlined" @click="page += 1" />
         </div>
       </div>
       <Carousel :value="carouselData" :page="page" :num-visible="5" :num-scroll="1" :responsive-options="responsiveOptions" :show-indicators="false" :show-navigators="false">
@@ -245,7 +245,7 @@ const popularMovies = ref([
                   {{ slotProps.data.categories.join(', ') }}
                 </div>
               </div>
-              <Button v-if="slotProps.data.bookmarked" icon="pi pi-bookmark-fill" severity="contrast" text rounded />
+              <Button v-if="slotProps.data.bookmarked" icon="di di-bookmark-fill" severity="contrast" text rounded />
             </div>
           </div>
         </template>
@@ -278,7 +278,7 @@ const popularMovies = ref([
                 {{ movie.categories.join(', ') }}
               </div>
             </div>
-            <Button v-if="movie.bookmarked" icon="pi pi-bookmark-fill" severity="contrast" text rounded />
+            <Button v-if="movie.bookmarked" icon="di di-bookmark-fill" severity="contrast" text rounded />
           </div>
         </div>
       </div>

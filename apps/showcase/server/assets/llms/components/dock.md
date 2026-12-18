@@ -37,15 +37,15 @@ A mock desktop UI implemented with various components in addition to Dock.
 
             <Menubar :model="menubarItems">
                 <template #start>
-                    <i class="pi pi-apple px-2"></i>
+                    <i class="di di-apple px-2"></i>
                 </template>
                 <template #end>
-                    <i class="pi pi-video px-2" />
-                    <i class="pi pi-wifi px-2" />
-                    <i class="pi pi-volume-up px-2" />
+                    <i class="di di-video px-2" />
+                    <i class="di di-wifi px-2" />
+                    <i class="di di-volume-up px-2" />
                     <span class="px-2">Fri 13:07</span>
-                    <i class="pi pi-search px-2" />
-                    <i class="pi pi-bars px-2" />
+                    <i class="di di-search px-2" />
+                    <i class="di di-bars px-2" />
                 </template>
             </Menubar>
 
@@ -156,29 +156,29 @@ const menubarItems = ref([
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-fw pi-plus',
+                icon: 'di di-fw di-plus',
                 items: [
                     {
                         label: 'Bookmark',
-                        icon: 'pi pi-fw pi-bookmark'
+                        icon: 'di di-fw di-bookmark'
                     },
                     {
                         label: 'Video',
-                        icon: 'pi pi-fw pi-video'
+                        icon: 'di di-fw di-video'
                     },
 
                 ]
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-fw pi-trash'
+                icon: 'di di-fw di-trash'
             },
             {
                 separator: true
             },
             {
                 label: 'Export',
-                icon: 'pi pi-fw pi-external-link'
+                icon: 'di di-fw di-external-link'
             }
         ]
     },
@@ -187,19 +187,19 @@ const menubarItems = ref([
         items: [
             {
                 label: 'Left',
-                icon: 'pi pi-fw pi-align-left'
+                icon: 'di di-fw di-align-left'
             },
             {
                 label: 'Right',
-                icon: 'pi pi-fw pi-align-right'
+                icon: 'di di-fw di-align-right'
             },
             {
                 label: 'Center',
-                icon: 'pi pi-fw pi-align-center'
+                icon: 'di di-fw di-align-center'
             },
             {
                 label: 'Justify',
-                icon: 'pi pi-fw pi-align-justify'
+                icon: 'di di-fw di-align-justify'
             },
 
         ]
@@ -209,29 +209,29 @@ const menubarItems = ref([
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-fw pi-user-plus',
+                icon: 'di di-fw di-user-plus',
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-fw pi-user-minus',
+                icon: 'di di-fw di-user-minus',
 
             },
             {
                 label: 'Search',
-                icon: 'pi pi-fw pi-users',
+                icon: 'di di-fw di-users',
                 items: [
                     {
                         label: 'Filter',
-                        icon: 'pi pi-fw pi-filter',
+                        icon: 'di di-fw di-filter',
                         items: [
                             {
                                 label: 'Print',
-                                icon: 'pi pi-fw pi-print'
+                                icon: 'di di-fw di-print'
                             }
                         ]
                     },
                     {
-                        icon: 'pi pi-fw pi-bars',
+                        icon: 'di di-fw di-bars',
                         label: 'List'
                     }
                 ]
@@ -243,25 +243,25 @@ const menubarItems = ref([
         items: [
             {
                 label: 'Edit',
-                icon: 'pi pi-fw pi-pencil',
+                icon: 'di di-fw di-pencil',
                 items: [
                     {
                         label: 'Save',
-                        icon: 'pi pi-fw pi-calendar-plus'
+                        icon: 'di di-fw di-calendar-plus'
                     },
                     {
                         label: 'Delete',
-                        icon: 'pi pi-fw pi-calendar-minus'
+                        icon: 'di di-fw di-calendar-minus'
                     }
                 ]
             },
             {
                 label: 'Archive',
-                icon: 'pi pi-fw pi-calendar-times',
+                icon: 'di di-fw di-calendar-times',
                 items: [
                     {
                         label: 'Remove',
-                        icon: 'pi pi-fw pi-calendar-minus'
+                        icon: 'di di-fw di-calendar-minus'
                     }
                 ]
             }

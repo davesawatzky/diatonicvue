@@ -130,7 +130,7 @@ describe('toast.vue', () => {
 
   describe('custom icons', () => {
     it('should have custom close icon', async () => {
-      await wrapper.setProps({ closeIcon: 'pi pi-discord' })
+      await wrapper.setProps({ closeIcon: 'di di-discord' })
       await wrapper.setData({
         messages: [
           {
@@ -144,11 +144,11 @@ describe('toast.vue', () => {
 
       const icon = wrapper.find('.p-toast-close-icon')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom info severity icon', async () => {
-      await wrapper.setProps({ infoIcon: 'pi pi-discord' })
+      await wrapper.setProps({ infoIcon: 'di di-discord' })
       await wrapper.setData({
         messages: [
           {
@@ -162,11 +162,11 @@ describe('toast.vue', () => {
 
       const icon = wrapper.find('.p-toast-message-icon')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom warn severity icon', async () => {
-      await wrapper.setProps({ warnIcon: 'pi pi-discord' })
+      await wrapper.setProps({ warnIcon: 'di di-discord' })
       await wrapper.setData({
         messages: [
           {
@@ -180,11 +180,11 @@ describe('toast.vue', () => {
 
       const icon = wrapper.find('.p-toast-message-icon')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom error severity icon', async () => {
-      await wrapper.setProps({ errorIcon: 'pi pi-discord' })
+      await wrapper.setProps({ errorIcon: 'di di-discord' })
       await wrapper.setData({
         messages: [
           {
@@ -198,11 +198,11 @@ describe('toast.vue', () => {
 
       const icon = wrapper.find('.p-toast-message-icon')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom success severity icon', async () => {
-      await wrapper.setProps({ successIcon: 'pi pi-discord' })
+      await wrapper.setProps({ successIcon: 'di di-discord' })
       await wrapper.setData({
         messages: [
           {
@@ -216,7 +216,7 @@ describe('toast.vue', () => {
 
       const icon = wrapper.find('.p-toast-message-icon')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
   })
 })

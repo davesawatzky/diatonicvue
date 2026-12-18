@@ -2,23 +2,23 @@
 import { ref } from 'vue'
 
 const home = ref({
-  icon: 'pi pi-home',
+  icon: 'di di-home',
 })
 const items = ref([
   {
-    icon: 'pi pi-sitemap',
+    icon: 'di di-sitemap',
   },
   {
-    icon: 'pi pi-book',
+    icon: 'di di-book',
   },
   {
-    icon: 'pi pi-wallet',
+    icon: 'di di-wallet',
   },
   {
-    icon: 'pi pi-shopping-bag',
+    icon: 'di di-shopping-bag',
   },
   {
-    icon: 'pi pi-calculator',
+    icon: 'di di-calculator',
   },
 ])
 const code = ref({
@@ -50,8 +50,8 @@ const code = ref({
 export default {
     data() {
         return {
-            home: { icon: 'pi pi-home' },
-            items: [{ icon: 'pi pi-sitemap' }, { icon: 'pi pi-book' }, { icon: 'pi pi-wallet' }, { icon: 'pi pi-shopping-bag' }, { icon: 'pi pi-calculator' }]
+            home: { icon: 'di di-home' },
+            items: [{ icon: 'di di-sitemap' }, { icon: 'di di-book' }, { icon: 'di di-wallet' }, { icon: 'di di-shopping-bag' }, { icon: 'di di-calculator' }]
         }
     }
 }
@@ -74,8 +74,8 @@ export default {
 <script setup>
 import { ref } from "vue";
 
-const home = ref({ icon: 'pi pi-home' });
-const items = ref([{ icon: 'pi pi-sitemap' }, { icon: 'pi pi-book' }, { icon: 'pi pi-wallet' }, { icon: 'pi pi-shopping-bag' }, { icon: 'pi pi-calculator' }]);
+const home = ref({ icon: 'di di-home' });
+const items = ref([{ icon: 'di di-sitemap' }, { icon: 'di di-book' }, { icon: 'di di-wallet' }, { icon: 'di di-shopping-bag' }, { icon: 'di di-calculator' }]);
 <\/script>
 `,
 })

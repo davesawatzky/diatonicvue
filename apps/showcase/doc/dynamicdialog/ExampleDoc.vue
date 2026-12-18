@@ -10,14 +10,14 @@ const toast = useToast()
 
 const code = ref({
   basic: `
-<Button label="Select a Product" icon="pi pi-search" @click="showProducts" />
+<Button label="Select a Product" icon="di di-search" @click="showProducts" />
 
 <DynamicDialog />
 `,
   options: `
 <template>
     <div class="card flex justify-center">
-        <Button label="Select a Product" icon="pi pi-search" @click="showProducts" />
+        <Button label="Select a Product" icon="di di-search" @click="showProducts" />
         <Toast />
         <DynamicDialog />
     </div>
@@ -66,7 +66,7 @@ export default {
   composition: `
 <template>
     <div class="card flex justify-center">
-        <Button label="Select a Product" icon="pi pi-search" @click="showProducts" />
+        <Button label="Select a Product" icon="di di-search" @click="showProducts" />
         <Toast />
         <DynamicDialog />
     </div>
@@ -135,7 +135,7 @@ const extFiles = ref({
 <template>
 	<div>
         <div class="flex justify-end mt-1 mb-4">
-            <Button icon="pi pi-external-link" label="Nested Dialog" variant="outlined" severity="success" @click="showInfo" />
+            <Button icon="di di-external-link" label="Nested Dialog" variant="outlined" severity="success" @click="showInfo" />
         </div>
         <DataTable :value="products">
 			<Column field="code" header="Code"></Column>
@@ -149,7 +149,7 @@ const extFiles = ref({
 			<Column field="quantity" header="Quantity"></Column>
             <Column style="width:5rem">
                 <template #body="slotProps">
-                    <Button type="button" icon="pi pi-plus" text rounded @click="selectProduct(slotProps.data)"></Button>
+                    <Button type="button" icon="di di-plus" text rounded @click="selectProduct(slotProps.data)"></Button>
                 </template>
             </Column>
 		</DataTable>
@@ -226,7 +226,7 @@ export default {
     'src/components/FooterDemo.vue': {
       content: `
 <template>
-    <Button type="button" label="Cancel" icon="pi pi-times" @click="closeDialog({ buttonType: 'Cancel' })" autofocus></Button>
+    <Button type="button" label="Cancel" icon="di di-times" @click="closeDialog({ buttonType: 'Cancel' })" autofocus></Button>
 </template>
 
 <script>
@@ -248,7 +248,7 @@ export default {
 <template>
 	<div>
         <div class="flex justify-end mt-1 mb-4">
-            <Button icon="pi pi-external-link" label="Nested Dialog" variant="outlined" severity="success" @click="showInfo" />
+            <Button icon="di di-external-link" label="Nested Dialog" variant="outlined" severity="success" @click="showInfo" />
         </div>
         <DataTable :value="products">
 			<Column field="code" header="Code"></Column>
@@ -262,7 +262,7 @@ export default {
 			<Column field="quantity" header="Quantity"></Column>
             <Column style="width:5rem">
                 <template #body="slotProps">
-                    <Button type="button" icon="pi pi-plus" text rounded @click="selectProduct(slotProps.data)"></Button>
+                    <Button type="button" icon="di di-plus" text rounded @click="selectProduct(slotProps.data)"></Button>
                 </template>
             </Column>
 		</DataTable>
@@ -335,7 +335,7 @@ const closeDialog = () => {
     'src/components/FooterDemo.vue': {
       content: `
 <template>
-    <Button type="button" label="Cancel" icon="pi pi-times" @click="closeDialog({ buttonType: 'Cancel' })" autofocus></Button>
+    <Button type="button" label="Cancel" icon="di di-times" @click="closeDialog({ buttonType: 'Cancel' })" autofocus></Button>
 </template>
 
 <script setup>
@@ -397,7 +397,7 @@ function showProducts() {
     <p>A sample implementation to demonstrate loading components asynchronously, nested content and passing data.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button label="Select a Product" icon="pi pi-search" @click="showProducts" />
+    <Button label="Select a Product" icon="di di-search" @click="showProducts" />
 
     <DynamicDialog />
   </div>

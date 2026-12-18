@@ -27,7 +27,7 @@ The command property of a menuitem defines the callback to run when an item is a
 ```vue
 {
     label: 'Log out',
-    icon: 'pi pi-signout',
+    icon: 'di di-signout',
     command: () => {
         // Callback to run
     }
@@ -87,7 +87,7 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Navigation',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         items: [
             [
                 {
@@ -226,27 +226,27 @@ const items = ref([
             [
                 {
                     items: [
-                        { label: 'Features', icon: 'pi pi-list', subtext: 'Subtext of item' },
-                        { label: 'Customers', icon: 'pi pi-users', subtext: 'Subtext of item' },
-                        { label: 'Case Studies', icon: 'pi pi-file', subtext: 'Subtext of item' }
+                        { label: 'Features', icon: 'di di-list', subtext: 'Subtext of item' },
+                        { label: 'Customers', icon: 'di di-users', subtext: 'Subtext of item' },
+                        { label: 'Case Studies', icon: 'di di-file', subtext: 'Subtext of item' }
                     ]
                 }
             ],
             [
                 {
                     items: [
-                        { label: 'Solutions', icon: 'pi pi-shield', subtext: 'Subtext of item' },
-                        { label: 'Faq', icon: 'pi pi-question', subtext: 'Subtext of item' },
-                        { label: 'Library', icon: 'pi pi-search', subtext: 'Subtext of item' }
+                        { label: 'Solutions', icon: 'di di-shield', subtext: 'Subtext of item' },
+                        { label: 'Faq', icon: 'di di-question', subtext: 'Subtext of item' },
+                        { label: 'Library', icon: 'di di-search', subtext: 'Subtext of item' }
                     ]
                 }
             ],
             [
                 {
                     items: [
-                        { label: 'Community', icon: 'pi pi-comments', subtext: 'Subtext of item' },
-                        { label: 'Rewards', icon: 'pi pi-star', subtext: 'Subtext of item' },
-                        { label: 'Investors', icon: 'pi pi-globe', subtext: 'Subtext of item' }
+                        { label: 'Community', icon: 'di di-comments', subtext: 'Subtext of item' },
+                        { label: 'Rewards', icon: 'di di-star', subtext: 'Subtext of item' },
+                        { label: 'Investors', icon: 'di di-globe', subtext: 'Subtext of item' }
                     ]
                 }
             ],
@@ -294,7 +294,7 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Furniture',
-        icon: 'pi pi-box',
+        icon: 'di di-box',
         items: [
             [
                 {
@@ -328,7 +328,7 @@ const items = ref([
     },
     {
         label: 'Electronics',
-        icon: 'pi pi-mobile',
+        icon: 'di di-mobile',
         items: [
             [
                 {
@@ -358,7 +358,7 @@ const items = ref([
     },
     {
         label: 'Sports',
-        icon: 'pi pi-clock',
+        icon: 'di di-clock',
         items: [
             [
                 {

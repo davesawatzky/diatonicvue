@@ -40,14 +40,14 @@ Header, icons and footer sections of the panel are customizable via templating.
     <template #footer>
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-2">
-                <Button icon="pi pi-user" rounded text></Button>
-                <Button icon="pi pi-bookmark" severity="secondary" rounded text></Button>
+                <Button icon="di di-user" rounded text></Button>
+                <Button icon="di di-bookmark" severity="secondary" rounded text></Button>
             </div>
             <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
         </div>
     </template>
     <template #icons>
-        <Button icon="pi pi-cog" severity="secondary" rounded text @click="toggle" />
+        <Button icon="di di-cog" severity="secondary" rounded text @click="toggle" />
         <Menu ref="menu" id="config_menu" :model="items" popup />
     </template>
     <p class="m-0">
@@ -74,14 +74,14 @@ Header, icons and footer sections of the panel are customizable via templating.
             <template #footer>
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-2">
-                        <Button icon="pi pi-user" rounded text></Button>
-                        <Button icon="pi pi-bookmark" severity="secondary" rounded text></Button>
+                        <Button icon="di di-user" rounded text></Button>
+                        <Button icon="di di-bookmark" severity="secondary" rounded text></Button>
                     </div>
                     <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
                 </div>
             </template>
             <template #icons>
-                <Button icon="pi pi-cog" severity="secondary" rounded text @click="toggle" />
+                <Button icon="di di-cog" severity="secondary" rounded text @click="toggle" />
                 <Menu ref="menu" id="config_menu" :model="items" popup />
             </template>
             <p class="m-0">
@@ -105,18 +105,18 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Refresh',
-        icon: 'pi pi-refresh'
+        icon: 'di di-refresh'
     },
     {
         label: 'Search',
-        icon: 'pi pi-search'
+        icon: 'di di-search'
     },
     {
         separator: true
     },
     {
         label: 'Delete',
-        icon: 'pi pi-times'
+        icon: 'di di-times'
     }
 ]);
 

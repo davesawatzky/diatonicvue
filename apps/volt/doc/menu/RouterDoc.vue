@@ -7,19 +7,19 @@ const router = useRouter()
 const items = ref([
   {
     label: 'Router Link',
-    icon: 'pi pi-palette',
+    icon: 'di di-palette',
     route: '/overview',
   },
   {
     label: 'Programmatic',
-    icon: 'pi pi-link',
+    icon: 'di di-link',
     command: () => {
       router.push('/')
     },
   },
   {
     label: 'External',
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     url: 'https://diatonicvue.org/',
   },
 ])
@@ -53,19 +53,19 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Router Link',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         route: '/overview'
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         url: 'https://diatonicvue.org/'
     }
 ]);

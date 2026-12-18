@@ -12,6 +12,6 @@ const docs = ref([
 
 <template>
   <DocPTViewer :docs="docs">
-    <Tag icon="pi pi-user" value="Primary" />
+    <Tag icon="di di-user" value="Primary" />
   </DocPTViewer>
 </template>

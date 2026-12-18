@@ -9,7 +9,7 @@ const code = ref({
 <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
     <template #header>
         <div class="text-end pb-4">
-            <Button icon="pi pi-external-link" label="Export" @click="exportCSV($event)" />
+            <Button icon="di di-external-link" label="Export" @click="exportCSV($event)" />
         </div>
     </template>
     <Column field="code" header="Code" exportHeader="Product Code"></Column>
@@ -24,7 +24,7 @@ const code = ref({
         <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
             <template #header>
                 <div class="text-end pb-4">
-                    <Button icon="pi pi-external-link" label="Export" @click="exportCSV($event)" />
+                    <Button icon="di di-external-link" label="Export" @click="exportCSV($event)" />
                 </div>
             </template>
             <Column field="code" header="Code" exportHeader="Product Code"></Column>
@@ -62,7 +62,7 @@ export default {
         <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
             <template #header>
                 <div class="text-end pb-4">
-                    <Button icon="pi pi-external-link" label="Export" @click="exportCSV($event)" />
+                    <Button icon="di di-external-link" label="Export" @click="exportCSV($event)" />
                 </div>
             </template>
             <Column field="code" header="Code" exportHeader="Product Code"></Column>
@@ -123,7 +123,7 @@ function exportCSV(_event?: Event) {
       <DataTable ref="dt" :value="products" table-style="min-width: 50rem">
         <template #header>
           <div class="text-end pb-4">
-            <Button icon="pi pi-external-link" label="Export" @click="exportCSV($event)" />
+            <Button icon="di di-external-link" label="Export" @click="exportCSV($event)" />
           </div>
         </template>
         <Column field="code" header="Code" export-header="Product Code" />

@@ -23,18 +23,18 @@ const code = ref({
 <InputGroup>
     <InputText placeholder="Keyword" />
     <InputGroupAddon>
-        <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
+        <Button icon="di di-search" severity="secondary" variant="text" @click="toggle" />
     </InputGroupAddon>
 </InputGroup>
 <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
 <InputGroup>
     <InputGroupAddon>
-        <Button icon="pi pi-check" severity="secondary" />
+        <Button icon="di di-check" severity="secondary" />
     </InputGroupAddon>
     <InputText placeholder="Vote" />
     <InputGroupAddon>
-        <Button icon="pi pi-times" severity="secondary" />
+        <Button icon="di di-times" severity="secondary" />
     </InputGroupAddon>
 </InputGroup>
 `,
@@ -49,18 +49,18 @@ const code = ref({
         <InputGroup>
             <InputText placeholder="Keyword" />
             <InputGroupAddon>
-                <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
+                <Button icon="di di-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
         <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
-                <Button icon="pi pi-check" severity="secondary" />
+                <Button icon="di di-check" severity="secondary" />
             </InputGroupAddon>
             <InputText placeholder="Vote" />
             <InputGroupAddon>
-                <Button icon="pi pi-times" severity="secondary" />
+                <Button icon="di di-times" severity="secondary" />
             </InputGroupAddon>
         </InputGroup>
     </div>
@@ -92,18 +92,18 @@ export default {
         <InputGroup>
             <InputText placeholder="Keyword" />
             <InputGroupAddon>
-                <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
+                <Button icon="di di-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
         <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
-                <Button icon="pi pi-check" severity="secondary" />
+                <Button icon="di di-check" severity="secondary" />
             </InputGroupAddon>
             <InputText placeholder="Vote" />
             <InputGroupAddon>
-                <Button icon="pi pi-times" severity="secondary" />
+                <Button icon="di di-times" severity="secondary" />
             </InputGroupAddon>
         </InputGroup>
     </div>
@@ -141,18 +141,18 @@ function toggle(event: any) {
     <InputGroup>
       <InputText placeholder="Keyword" />
       <InputGroupAddon>
-        <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
+        <Button icon="di di-search" severity="secondary" variant="text" @click="toggle" />
       </InputGroupAddon>
     </InputGroup>
     <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
     <InputGroup>
       <InputGroupAddon>
-        <Button icon="pi pi-check" severity="secondary" />
+        <Button icon="di di-check" severity="secondary" />
       </InputGroupAddon>
       <InputText placeholder="Vote" />
       <InputGroupAddon>
-        <Button icon="pi pi-times" severity="secondary" />
+        <Button icon="di di-times" severity="secondary" />
       </InputGroupAddon>
     </InputGroup>
   </div>

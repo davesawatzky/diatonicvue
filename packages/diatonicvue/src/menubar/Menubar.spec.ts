@@ -15,38 +15,38 @@ describe('menubar.vue', () => {
         model: [
           {
             label: 'File',
-            icon: 'pi pi-fw pi-file',
+            icon: 'di di-fw di-file',
             items: [
               {
                 label: 'New',
-                icon: 'pi pi-fw pi-plus',
+                icon: 'di di-fw di-plus',
                 items: [
                   {
                     label: 'Bookmark',
-                    icon: 'pi pi-fw pi-bookmark',
+                    icon: 'di di-fw di-bookmark',
                   },
                   {
                     label: 'Video',
-                    icon: 'pi pi-fw pi-video',
+                    icon: 'di di-fw di-video',
                   },
                 ],
               },
               {
                 label: 'Delete',
-                icon: 'pi pi-fw pi-trash',
+                icon: 'di di-fw di-trash',
               },
               {
                 separator: true,
               },
               {
                 label: 'Export',
-                icon: 'pi pi-fw pi-external-link',
+                icon: 'di di-fw di-external-link',
               },
             ],
           },
           {
             label: 'Quit',
-            icon: 'pi pi-fw pi-power-off',
+            icon: 'di di-fw di-power-off',
           },
         ],
       },

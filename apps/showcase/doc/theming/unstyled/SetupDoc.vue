@@ -12,7 +12,7 @@ app.use(DiatonicVue, { unstyled: true });
 })
 const code2 = ref({
   basic: `
-<Button label="Check" icon="pi pi-check" unstyled></Button>
+<Button label="Check" icon="di di-check" unstyled></Button>
 `,
 })
 </script>
@@ -23,7 +23,7 @@ const code2 = ref({
     <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
     <p>Alternatively even in the default styled mode, a particular component can still be used as unstyled by adding the <i>unstyled</i> prop of the component.</p>
     <div class="card flex justify-center">
-      <Button label="Check" icon="pi pi-check" unstyled />
+      <Button label="Check" icon="di di-check" unstyled />
     </div>
     <DocSectionCode :code="code2" hide-toggle-code hide-stack-blitz />
   </DocSectionText>

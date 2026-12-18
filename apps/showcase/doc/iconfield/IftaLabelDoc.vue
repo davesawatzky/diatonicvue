@@ -6,7 +6,7 @@ const code = ref({
   basic: `
 <IftaLabel>
     <IconField>
-        <InputIcon class="pi pi-user" />
+        <InputIcon class="di di-user" />
         <InputText id="username" v-model="value" variant="filled" />
     </IconField>
     <label for="username">Username</label>
@@ -17,7 +17,7 @@ const code = ref({
     <div class="card flex justify-center">
         <IftaLabel>
             <IconField>
-                <InputIcon class="pi pi-user" />
+                <InputIcon class="di di-user" />
                 <InputText id="username" v-model="value" variant="filled" />
             </IconField>
             <label for="username">Username</label>
@@ -40,7 +40,7 @@ export default {
     <div class="card flex justify-center">
         <IftaLabel>
             <IconField>
-                <InputIcon class="pi pi-user" />
+                <InputIcon class="di di-user" />
                 <InputText id="username" v-model="value" variant="filled" />
             </IconField>
             <label for="username">Username</label>
@@ -68,7 +68,7 @@ const value = ref(null);
   <div class="card flex justify-center">
     <IftaLabel>
       <IconField>
-        <InputIcon class="pi pi-user" />
+        <InputIcon class="di di-user" />
         <InputText id="username" v-model="value" autocomplete="off" variant="filled" />
       </IconField>
       <label for="username">Username</label>

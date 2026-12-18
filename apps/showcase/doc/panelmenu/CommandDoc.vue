@@ -7,11 +7,11 @@ const toast = useToast()
 const items = ref([
   {
     label: 'Files',
-    icon: 'pi pi-file',
+    icon: 'di di-file',
     items: [
       {
         label: 'New',
-        icon: 'pi pi-plus',
+        icon: 'di di-plus',
         command: () => {
           toast.add({
             severity: 'success',
@@ -23,7 +23,7 @@ const items = ref([
       },
       {
         label: 'Search',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
         command: () => {
           toast.add({
             severity: 'warn',
@@ -35,7 +35,7 @@ const items = ref([
       },
       {
         label: 'Print',
-        icon: 'pi pi-print',
+        icon: 'di di-print',
         command: () => {
           toast.add({
             severity: 'error',
@@ -49,11 +49,11 @@ const items = ref([
   },
   {
     label: 'Sync',
-    icon: 'pi pi-cloud',
+    icon: 'di di-cloud',
     items: [
       {
         label: 'Import',
-        icon: 'pi pi-cloud-download',
+        icon: 'di di-cloud-download',
         command: () => {
           toast.add({
             severity: 'info',
@@ -65,7 +65,7 @@ const items = ref([
       },
       {
         label: 'Export',
-        icon: 'pi pi-cloud-upload',
+        icon: 'di di-cloud-upload',
         command: () => {
           toast.add({
             severity: 'info',
@@ -79,7 +79,7 @@ const items = ref([
   },
   {
     label: 'Sign Out',
-    icon: 'pi pi-sign-out',
+    icon: 'di di-sign-out',
     command: () => {
       toast.add({
         severity: 'info',
@@ -110,25 +110,25 @@ export default {
             items: [
                 {
                     label: 'Files',
-                    icon: 'pi pi-file',
+                    icon: 'di di-file',
                     items: [
                         {
                             label: 'New',
-                            icon: 'pi pi-plus',
+                            icon: 'di di-plus',
                             command: () => {
                                 this.$toast.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                             }
                         },
                         {
                             label: 'Search',
-                            icon: 'pi pi-search',
+                            icon: 'di di-search',
                             command: () => {
                                 this.$toast.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
                             }
                         },
                         {
                             label: 'Print',
-                            icon: 'pi pi-print',
+                            icon: 'di di-print',
                             command: () => {
                                 this.$toast.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                             }
@@ -137,18 +137,18 @@ export default {
                 },
                 {
                     label: 'Sync',
-                    icon: 'pi pi-cloud',
+                    icon: 'di di-cloud',
                     items: [
                         {
                             label: 'Import',
-                            icon: 'pi pi-cloud-download',
+                            icon: 'di di-cloud-download',
                             command: () => {
                                 this.$toast.add({ severity: 'info', summary: 'Downloads', detail: 'Downloaded from cloud', life: 3000 });
                             }
                         },
                         {
                             label: 'Export',
-                            icon: 'pi pi-cloud-upload',
+                            icon: 'di di-cloud-upload',
                             command: () => {
                                 this.$toast.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                             }
@@ -157,7 +157,7 @@ export default {
                 },
                 {
                     label: 'Sign Out',
-                    icon: 'pi pi-sign-out',
+                    icon: 'di di-sign-out',
                     command: () => {
                         this.$toast.add({ severity: 'info', summary: 'Signed out', detail: 'User logged out', life: 3000 });
                     }
@@ -185,25 +185,25 @@ const toast = useToast();
 const items = ref([
     {
         label: 'Files',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: 'di di-plus',
                 command: () => {
                     toast.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                 }
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: 'di di-search',
                 command: () => {
                     toast.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
                 }
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print',
+                icon: 'di di-print',
                 command: () => {
                     toast.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                 }
@@ -212,18 +212,18 @@ const items = ref([
     },
     {
         label: 'Sync',
-        icon: 'pi pi-cloud',
+        icon: 'di di-cloud',
         items: [
             {
                 label: 'Import',
-                icon: 'pi pi-cloud-download',
+                icon: 'di di-cloud-download',
                 command: () => {
                     toast.add({ severity: 'info', summary: 'Downloads', detail: 'Downloaded from cloud', life: 3000 });
                 }
             },
             {
                 label: 'Export',
-                icon: 'pi pi-cloud-upload',
+                icon: 'di di-cloud-upload',
                 command: () => {
                     toast.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                 }
@@ -232,7 +232,7 @@ const items = ref([
     },
     {
         label: 'Sign Out',
-        icon: 'pi pi-sign-out',
+        icon: 'di di-sign-out',
         command: () => {
             toast.add({ severity: 'info', summary: 'Signed out', detail: 'User logged out', life: 3000 });
         }

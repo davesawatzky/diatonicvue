@@ -694,14 +694,14 @@ Select offers multiple slots for customization through templating.
         </div>
     </template>
     <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
     </template>
     <template #header>
         <div class="font-medium p-3">Available Countries</div>
     </template>
     <template #footer>
         <div class="p-3">
-            <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+            <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
         </div>
     </template>
 </Select>
@@ -730,14 +730,14 @@ Select offers multiple slots for customization through templating.
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #header>
                 <div class="font-medium p-3">Available Countries</div>
             </template>
             <template #footer>
                 <div class="p-3">
-                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
                 </div>
             </template>
         </Select>

@@ -10,8 +10,8 @@ const code = ref(`
 <template>
     <div class="card flex justify-center">
         <div class="flex flex-col gap-4">
-            <Message v-if="!username || !email" severity="error" icon="pi pi-times-circle" class="mb-2">Validation error</Message>
-            <Message v-if="username && email" severity="success" icon="pi pi-times-circle" class="mb-2">Form is valid</Message>
+            <Message v-if="!username || !email" severity="error" icon="di di-times-circle" class="mb-2">Validation error</Message>
+            <Message v-if="username && email" severity="success" icon="di di-times-circle" class="mb-2">Form is valid</Message>
             <div class="flex flex-col gap-1">
                 <InputText v-model="username" placeholder="Username" aria-label="username" :invalid="!username" />
                 <Message v-if="!username" severity="error" variant="simple" size="small">Username is required</Message>
@@ -41,10 +41,10 @@ const email = ref(null);
   </DocSectionText>
   <div class="card flex justify-center">
     <div class="flex flex-col gap-4">
-      <Message v-if="!username || !email" severity="error" icon="pi pi-times-circle" class="mb-2">
+      <Message v-if="!username || !email" severity="error" icon="di di-times-circle" class="mb-2">
         Validation error
       </Message>
-      <Message v-if="username && email" severity="success" icon="pi pi-times-circle" class="mb-2">
+      <Message v-if="username && email" severity="success" icon="di di-times-circle" class="mb-2">
         Form is valid
       </Message>
       <div class="flex flex-col gap-1">

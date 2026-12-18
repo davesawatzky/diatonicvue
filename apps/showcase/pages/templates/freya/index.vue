@@ -136,8 +136,8 @@ const freyaData = ref({
           },
           {
             id: 3,
-            title: 'PrimeIcons',
-            description: 'Freya ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
+            title: 'DiatonicIcons',
+            description: 'Freya ships with DiatonicIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {

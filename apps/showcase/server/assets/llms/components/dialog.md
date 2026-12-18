@@ -13,7 +13,7 @@ import Dialog from 'diatonicvue/dialog';
 Screen Reader Dialog component uses dialog role along with aria-labelledby referring to the header element however any attribute is passed to the root element so you may use aria-labelledby to override this default behavior. In addition aria-modal is added since focus is kept within the popup. Trigger element also requires aria-expanded and aria-controls to be handled explicitly. Close element is a button with an aria-label that refers to the aria.close property of the locale API by default, you may use closeButtonProps to customize the element and override the default aria-label . Overlay Keyboard Support Key Function tab Moves focus to the next the focusable element within the dialog if modal is true. Otherwise, the focusable element in the page tab sequence. shift + tab Moves focus to the previous the focusable element within the dialog if modal is true. Otherwise, the focusable element in the page tab sequence. escape Closes the dialog if closeOnEscape is true. Close Button Keyboard Support Key Function enter Closes the dialog. space Closes the dialog.
 
 ```vue
-<Button label="Show" icon="pi pi-external-link" @click="visible = true" :aria-controls="visible ? 'dlg' : null" :aria-expanded="visible ? true : false" />
+<Button label="Show" icon="di di-external-link" @click="visible = true" :aria-controls="visible ? 'dlg' : null" :aria-expanded="visible ? true : false" />
 
 <Dialog id="dlg" header="Header" v-model:visible="visible" :style="{ width: '50vw' }">
     <p>Content</p>
@@ -49,7 +49,7 @@ Dialog is used as a container and visibility is controlled with a binding to vis
 Headless mode is enabled by defining a container slot that lets you implement entire UI instead of the default elements.
 
 ```vue
-<Button label="Login" icon="pi pi-user" @click="visible = true" />
+<Button label="Login" icon="di di-user" @click="visible = true" />
 
 <Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
     <template #container="{ closeCallback }">
@@ -87,7 +87,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
 ```vue
 <template>
     <div class="card flex justify-center">
-        <Button label="Login" icon="pi pi-user" @click="visible = true" />
+        <Button label="Login" icon="di di-user" @click="visible = true" />
 
         <Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
             <template #container="{ closeCallback }">
@@ -268,18 +268,18 @@ The position property defines the location of relative to the screen.
 
 ```vue
 <div class="flex flex-wrap justify-center gap-2 mb-2">
-    <Button label="Left" icon="pi pi-arrow-right" @click="openPosition('left')" severity="secondary" style="min-width: 10rem" />
-    <Button label="Right" icon="pi pi-arrow-left" @click="openPosition('right')" severity="secondary" style="min-width: 10rem" />
+    <Button label="Left" icon="di di-arrow-right" @click="openPosition('left')" severity="secondary" style="min-width: 10rem" />
+    <Button label="Right" icon="di di-arrow-left" @click="openPosition('right')" severity="secondary" style="min-width: 10rem" />
 </div>
 <div class="flex flex-wrap justify-center gap-2 mb-2">
-    <Button label="TopLeft" icon="pi pi-arrow-down-right" @click="openPosition('topleft')" severity="secondary" style="min-width: 10rem" />
-    <Button label="Top" icon="pi pi-arrow-down" @click="openPosition('top')" severity="secondary" style="min-width: 10rem" />
-    <Button label="TopRight" icon="pi pi-arrow-down-left" @click="openPosition('topright')" severity="secondary" style="min-width: 10rem" />
+    <Button label="TopLeft" icon="di di-arrow-down-right" @click="openPosition('topleft')" severity="secondary" style="min-width: 10rem" />
+    <Button label="Top" icon="di di-arrow-down" @click="openPosition('top')" severity="secondary" style="min-width: 10rem" />
+    <Button label="TopRight" icon="di di-arrow-down-left" @click="openPosition('topright')" severity="secondary" style="min-width: 10rem" />
 </div>
 <div class="flex flex-wrap justify-center gap-2">
-    <Button label="BottomLeft" icon="pi pi-arrow-up-right" @click="openPosition('bottomleft')" severity="secondary" style="min-width: 10rem" />
-    <Button label="Bottom" icon="pi pi-arrow-up" @click="openPosition('bottom')" severity="secondary" style="min-width: 10rem" />
-    <Button label="BottomRight" icon="pi pi-arrow-up-left" @click="openPosition('bottomright')" severity="secondary" style="min-width: 10rem" />
+    <Button label="BottomLeft" icon="di di-arrow-up-right" @click="openPosition('bottomleft')" severity="secondary" style="min-width: 10rem" />
+    <Button label="Bottom" icon="di di-arrow-up" @click="openPosition('bottom')" severity="secondary" style="min-width: 10rem" />
+    <Button label="BottomRight" icon="di di-arrow-up-left" @click="openPosition('bottomright')" severity="secondary" style="min-width: 10rem" />
 </div>
 
 <Dialog v-model:visible="visible" header="Edit Profile" :style="{ width: '25rem' }" :position="position" :modal="true" :draggable="false">
@@ -306,18 +306,18 @@ The position property defines the location of relative to the screen.
 <template>
     <div class="card">
         <div class="flex flex-wrap justify-center gap-2 mb-2">
-            <Button label="Left" icon="pi pi-arrow-right" @click="openPosition('left')" severity="secondary" style="min-width: 10rem" />
-            <Button label="Right" icon="pi pi-arrow-left" @click="openPosition('right')" severity="secondary" style="min-width: 10rem" />
+            <Button label="Left" icon="di di-arrow-right" @click="openPosition('left')" severity="secondary" style="min-width: 10rem" />
+            <Button label="Right" icon="di di-arrow-left" @click="openPosition('right')" severity="secondary" style="min-width: 10rem" />
         </div>
         <div class="flex flex-wrap justify-center gap-2 mb-2">
-            <Button label="TopLeft" icon="pi pi-arrow-down-right" @click="openPosition('topleft')" severity="secondary" style="min-width: 10rem" />
-            <Button label="Top" icon="pi pi-arrow-down" @click="openPosition('top')" severity="secondary" style="min-width: 10rem" />
-            <Button label="TopRight" icon="pi pi-arrow-down-left" @click="openPosition('topright')" severity="secondary" style="min-width: 10rem" />
+            <Button label="TopLeft" icon="di di-arrow-down-right" @click="openPosition('topleft')" severity="secondary" style="min-width: 10rem" />
+            <Button label="Top" icon="di di-arrow-down" @click="openPosition('top')" severity="secondary" style="min-width: 10rem" />
+            <Button label="TopRight" icon="di di-arrow-down-left" @click="openPosition('topright')" severity="secondary" style="min-width: 10rem" />
         </div>
         <div class="flex flex-wrap justify-center gap-2">
-            <Button label="BottomLeft" icon="pi pi-arrow-up-right" @click="openPosition('bottomleft')" severity="secondary" style="min-width: 10rem" />
-            <Button label="Bottom" icon="pi pi-arrow-up" @click="openPosition('bottom')" severity="secondary" style="min-width: 10rem" />
-            <Button label="BottomRight" icon="pi pi-arrow-up-left" @click="openPosition('bottomright')" severity="secondary" style="min-width: 10rem" />
+            <Button label="BottomLeft" icon="di di-arrow-up-right" @click="openPosition('bottomleft')" severity="secondary" style="min-width: 10rem" />
+            <Button label="Bottom" icon="di di-arrow-up" @click="openPosition('bottom')" severity="secondary" style="min-width: 10rem" />
+            <Button label="BottomRight" icon="di di-arrow-up-left" @click="openPosition('bottomright')" severity="secondary" style="min-width: 10rem" />
         </div>
 
         <Dialog v-model:visible="visible" header="Edit Profile" :style="{ width: '25rem' }" :position="position" :modal="true" :draggable="false">

@@ -51,7 +51,7 @@ Advanced Galleria implementation with a custom UI.
     <template #footer>
         <div class="flex items-stretch bg-surface-950 text-white h-10">
             <button type="button" @click="onThumbnailButtonClick" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3">
-                <i class="pi pi-th-large"></i>
+                <i class="di di-th-large"></i>
             </button>
             <button type="button" @click="toggleAutoSlide" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"><i :class="slideButtonIcon"></i></button>
             <span v-if="images" class="flex items-center gap-4 ml-3">
@@ -107,7 +107,7 @@ Advanced Galleria implementation with a custom UI.
             <template #footer>
                 <div class="flex items-stretch bg-surface-950 text-white h-10">
                     <button type="button" @click="onThumbnailButtonClick" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3">
-                        <i class="pi pi-th-large"></i>
+                        <i class="di di-th-large"></i>
                     </button>
                     <button type="button" @click="toggleAutoSlide" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"><i :class="slideButtonIcon"></i></button>
                     <span v-if="images" class="flex items-center gap-4 ml-3">
@@ -209,10 +209,10 @@ const unbindDocumentListeners = () => {
 };
 
 const fullScreenIcon = computed(() => {
-    return \`pi \${fullScreen.value ? 'pi-window-minimize' : 'pi-window-maximize'}\`;
+    return \`di \${fullScreen.value ? 'di-window-minimize' : 'di-window-maximize'}\`;
 });
 const slideButtonIcon = computed(() => {
-    return \`pi \${isAutoPlay.value ? 'pi-pause' : 'pi-play'}\`;
+    return \`di \${isAutoPlay.value ? 'di-pause' : 'di-play'}\`;
 });
 <\/script>
 ```
@@ -359,8 +359,8 @@ Galleria can be controlled programmatically using a binding to activeIndex .
 
 ```vue
 <div>
-    <Button icon="pi pi-minus" @click="prev" />
-    <Button icon="pi pi-plus" @click="next" severity="secondary" class="ml-2" />
+    <Button icon="di di-minus" @click="prev" />
+    <Button icon="di di-plus" @click="next" severity="secondary" class="ml-2" />
 </div>
 
 <Galleria v-model:activeIndex="activeIndex" :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px">
@@ -380,8 +380,8 @@ Galleria can be controlled programmatically using a binding to activeIndex .
 <template>
     <div class="card">
         <div class="mb-4">
-            <Button icon="pi pi-minus" @click="prev" />
-            <Button icon="pi pi-plus" @click="next" severity="secondary" class="ml-2" />
+            <Button icon="di di-minus" @click="prev" />
+            <Button icon="di di-plus" @click="next" severity="secondary" class="ml-2" />
         </div>
 
         <Galleria v-model:activeIndex="activeIndex" :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px">

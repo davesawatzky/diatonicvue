@@ -63,14 +63,14 @@ const code = ref({
         </div>
     </template>
     <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
     </template>
     <template #header>
         <div class="font-medium p-3">Available Countries</div>
     </template>
     <template #footer>
         <div class="p-3">
-            <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+            <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
         </div>
     </template>
 </Select>
@@ -95,14 +95,14 @@ const code = ref({
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #header>
                 <div class="font-medium p-3">Available Countries</div>
             </template>
             <template #footer>
                 <div class="p-3">
-                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
                 </div>
             </template>
         </Select>
@@ -151,14 +151,14 @@ export default {
                 </div>
             </template>
             <template #dropdownicon>
-                <i class="pi pi-map" />
+                <i class="di di-map" />
             </template>
             <template #header>
                 <div class="font-medium p-3">Available Countries</div>
             </template>
             <template #footer>
                 <div class="p-3">
-                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
                 </div>
             </template>
         </Select>
@@ -208,7 +208,7 @@ const countries = ref([
         </div>
       </template>
       <template #dropdownicon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
       </template>
       <template #header>
         <div class="font-medium p-3">
@@ -217,7 +217,7 @@ const countries = ref([
       </template>
       <template #footer>
         <div class="p-3">
-          <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="pi pi-plus" />
+          <Button label="Add New" fluid severity="secondary" variant="text" size="small" icon="di di-plus" />
         </div>
       </template>
     </Select>

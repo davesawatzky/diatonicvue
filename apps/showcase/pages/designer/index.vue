@@ -41,27 +41,27 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Intelligent Completion</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Entire Collections</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Custom Tokens</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Light and Dark Modes</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Real Time Preview</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Starter Kits</span>
               </li>
             </ul>
@@ -82,27 +82,27 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Automatic Mapping</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Eliminate Handoff</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">CI Pipeline</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Live Preview</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Maintain Perfect Fidelity</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Verify Synchorization</span>
               </li>
             </ul>
@@ -129,11 +129,11 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Automatic Updates</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Preview Changes</span>
               </li>
             </ul>
@@ -154,11 +154,11 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Access Anywhere</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Multiple Themes</span>
               </li>
             </ul>
@@ -198,31 +198,31 @@ const coverImage = computed(() => {
                 <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
                 <ul class="list-none p-0 m-0 grow text-lg">
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-times-circle text-red-500 mr-2" />
+                    <i class="di di-times-circle text-red-500 mr-2" />
                     <span class="font-bold">Figma to Theme Code</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Up to 2 Themes</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>1 Year Service</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Visual Editor</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Migration Assistant</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Cloud Storage</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Use on Unlimited Projects</span>
                   </li>
                 </ul>
@@ -249,31 +249,31 @@ const coverImage = computed(() => {
                 <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
                 <ul class="list-none p-0 m-0 grow text-lg">
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="font-bold">Figma to Theme Code</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Up to 10 Themes</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>1 Year Service</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Visual Editor</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Migration Assistant</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Cloud Storage</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Use on Unlimited Projects</span>
                   </li>
                 </ul>
@@ -299,31 +299,31 @@ const coverImage = computed(() => {
                 <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
                 <ul class="list-none p-0 m-0 grow text-lg">
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="font-bold">Figma to Theme Code</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Custom Theme Limit</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Multi Year Service</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Visual Editor</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Migration Assistant</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Cloud Storage</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Use on Unlimited Projects</span>
                   </li>
                 </ul>

@@ -4,60 +4,60 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'File',
-    icon: 'pi pi-file',
+    icon: 'di di-file',
     items: [
       {
         label: 'New',
-        icon: 'pi pi-plus',
+        icon: 'di di-plus',
         items: [
           {
             label: 'Document',
-            icon: 'pi pi-file',
+            icon: 'di di-file',
             shortcut: '⌘+N',
           },
           {
             label: 'Image',
-            icon: 'pi pi-image',
+            icon: 'di di-image',
             shortcut: '⌘+I',
           },
           {
             label: 'Video',
-            icon: 'pi pi-video',
+            icon: 'di di-video',
             shortcut: '⌘+L',
           },
         ],
       },
       {
         label: 'Open',
-        icon: 'pi pi-folder-open',
+        icon: 'di di-folder-open',
         shortcut: '⌘+O',
       },
       {
         label: 'Print',
-        icon: 'pi pi-print',
+        icon: 'di di-print',
         shortcut: '⌘+P',
       },
     ],
   },
   {
     label: 'Edit',
-    icon: 'pi pi-file-edit',
+    icon: 'di di-file-edit',
     items: [
       {
         label: 'Copy',
-        icon: 'pi pi-copy',
+        icon: 'di di-copy',
         shortcut: '⌘+C',
       },
       {
         label: 'Delete',
-        icon: 'pi pi-times',
+        icon: 'di di-times',
         shortcut: '⌘+D',
       },
     ],
   },
   {
     label: 'Search',
-    icon: 'pi pi-search',
+    icon: 'di di-search',
     shortcut: '⌘+S',
   },
   {
@@ -65,16 +65,16 @@ const items = ref([
   },
   {
     label: 'Share',
-    icon: 'pi pi-share-alt',
+    icon: 'di di-share-alt',
     items: [
       {
         label: 'Slack',
-        icon: 'pi pi-slack',
+        icon: 'di di-slack',
         badge: 2,
       },
       {
         label: 'Whatsapp',
-        icon: 'pi pi-whatsapp',
+        icon: 'di di-whatsapp',
         badge: 3,
       },
     ],
@@ -89,7 +89,7 @@ const code = ref({
             <span class="ml-2">{{ item.label }}</span>
             <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
             <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-            <i v-if="hasSubmenu" class="pi pi-angle-right ml-auto"></i>
+            <i v-if="hasSubmenu" class="di di-angle-right ml-auto"></i>
         </a>
     </template>
 </TieredMenu>
@@ -104,7 +104,7 @@ const code = ref({
                     <span class="ml-2">{{ item.label }}</span>
                     <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="hasSubmenu" class="pi pi-angle-right ml-auto"></i>
+                    <i v-if="hasSubmenu" class="di di-angle-right ml-auto"></i>
                 </a>
             </template>
         </TieredMenu>
@@ -118,60 +118,60 @@ export default {
             items: [
                 {
                     label: 'File',
-                    icon: 'pi pi-file',
+                    icon: 'di di-file',
                     items: [
                         {
                             label: 'New',
-                            icon: 'pi pi-plus',
+                            icon: 'di di-plus',
                             items: [
                                 {
                                     label: 'Document',
-                                    icon: 'pi pi-file',
+                                    icon: 'di di-file',
                                     shortcut: '⌘+N'
                                 },
                                 {
                                     label: 'Image',
-                                    icon: 'pi pi-image',
+                                    icon: 'di di-image',
                                     shortcut: '⌘+I'
                                 },
                                 {
                                     label: 'Video',
-                                    icon: 'pi pi-video',
+                                    icon: 'di di-video',
                                     shortcut: '⌘+L'
                                 }
                             ]
                         },
                         {
                             label: 'Open',
-                            icon: 'pi pi-folder-open',
+                            icon: 'di di-folder-open',
                             shortcut: '⌘+O'
                         },
                         {
                             label: 'Print',
-                            icon: 'pi pi-print',
+                            icon: 'di di-print',
                             shortcut: '⌘+P'
                         }
                     ]
                 },
                 {
                     label: 'Edit',
-                    icon: 'pi pi-file-edit',
+                    icon: 'di di-file-edit',
                     items: [
                         {
                             label: 'Copy',
-                            icon: 'pi pi-copy',
+                            icon: 'di di-copy',
                             shortcut: '⌘+C'
                         },
                         {
                             label: 'Delete',
-                            icon: 'pi pi-times',
+                            icon: 'di di-times',
                             shortcut: '⌘+D'
                         }
                     ]
                 },
                 {
                     label: 'Search',
-                    icon: 'pi pi-search',
+                    icon: 'di di-search',
                     shortcut: '⌘+S'
                 },
                 {
@@ -179,16 +179,16 @@ export default {
                 },
                 {
                     label: 'Share',
-                    icon: 'pi pi-share-alt',
+                    icon: 'di di-share-alt',
                     items: [
                         {
                             label: 'Slack',
-                            icon: 'pi pi-slack',
+                            icon: 'di di-slack',
                             badge: 2
                         },
                         {
                             label: 'Whatsapp',
-                            icon: 'pi pi-whatsapp',
+                            icon: 'di di-whatsapp',
                             badge: 3
                         }
                     ]
@@ -209,7 +209,7 @@ export default {
                     <span class="ml-2">{{ item.label }}</span>
                     <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="hasSubmenu" class="pi pi-angle-right ml-auto"></i>
+                    <i v-if="hasSubmenu" class="di di-angle-right ml-auto"></i>
                 </a>
             </template>
         </TieredMenu>
@@ -222,60 +222,60 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'File',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: 'di di-plus',
                 items: [
                     {
                         label: 'Document',
-                        icon: 'pi pi-file',
+                        icon: 'di di-file',
                         shortcut: '⌘+N'
                     },
                     {
                         label: 'Image',
-                        icon: 'pi pi-image',
+                        icon: 'di di-image',
                         shortcut: '⌘+I'
                     },
                     {
                         label: 'Video',
-                        icon: 'pi pi-video',
+                        icon: 'di di-video',
                         shortcut: '⌘+L'
                     }
                 ]
             },
             {
                 label: 'Open',
-                icon: 'pi pi-folder-open',
+                icon: 'di di-folder-open',
                 shortcut: '⌘+O'
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print',
+                icon: 'di di-print',
                 shortcut: '⌘+P'
             }
         ]
     },
     {
         label: 'Edit',
-        icon: 'pi pi-file-edit',
+        icon: 'di di-file-edit',
         items: [
             {
                 label: 'Copy',
-                icon: 'pi pi-copy',
+                icon: 'di di-copy',
                 shortcut: '⌘+C'
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-times',
+                icon: 'di di-times',
                 shortcut: '⌘+D'
             }
         ]
     },
     {
         label: 'Search',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
         shortcut: '⌘+S'
     },
     {
@@ -283,16 +283,16 @@ const items = ref([
     },
     {
         label: 'Share',
-        icon: 'pi pi-share-alt',
+        icon: 'di di-share-alt',
         items: [
             {
                 label: 'Slack',
-                icon: 'pi pi-slack',
+                icon: 'di di-slack',
                 badge: 2
             },
             {
                 label: 'Whatsapp',
-                icon: 'pi pi-whatsapp',
+                icon: 'di di-whatsapp',
                 badge: 3
             }
         ]
@@ -315,7 +315,7 @@ const items = ref([
           <span class="ml-2">{{ item.label }}</span>
           <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
           <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-          <i v-if="hasSubmenu" class="pi pi-angle-right ml-auto" />
+          <i v-if="hasSubmenu" class="di di-angle-right ml-auto" />
         </a>
       </template>
     </TieredMenu>

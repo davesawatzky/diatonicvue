@@ -5,23 +5,23 @@ import { getPTOptions } from '@/components/doc/helpers'
 const items = ref([
   {
     label: 'Add',
-    icon: 'pi pi-pencil',
+    icon: 'di di-pencil',
   },
   {
     label: 'Update',
-    icon: 'pi pi-refresh',
+    icon: 'di di-refresh',
   },
   {
     label: 'Delete',
-    icon: 'pi pi-trash',
+    icon: 'di di-trash',
   },
   {
     label: 'Upload',
-    icon: 'pi pi-upload',
+    icon: 'di di-upload',
   },
   {
     label: 'Vue Website',
-    icon: 'pi pi-external-link',
+    icon: 'di di-external-link',
   },
 ])
 const docs = ref([

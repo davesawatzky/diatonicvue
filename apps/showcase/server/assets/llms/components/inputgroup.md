@@ -20,7 +20,7 @@ A group is created by wrapping the input and add-ons with the InputGroup compone
 ```vue
 <InputGroup>
     <InputGroupAddon>
-        <i class="pi pi-user"></i>
+        <i class="di di-user"></i>
     </InputGroupAddon>
     <InputText v-model="text1" placeholder="Username" />
 </InputGroup>
@@ -38,7 +38,7 @@ A group is created by wrapping the input and add-ons with the InputGroup compone
 
 <InputGroup>
     <InputGroupAddon>
-        <i class="pi pi-map"></i>
+        <i class="di di-map"></i>
     </InputGroupAddon>
     <Select v-model="selectedCity" :options="cities" optionLabel="name" placeholder="City" />
 </InputGroup>
@@ -57,18 +57,18 @@ Buttons can be placed at either side of an input element.
 <InputGroup>
     <InputText placeholder="Keyword" />
     <InputGroupAddon>
-        <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
+        <Button icon="di di-search" severity="secondary" variant="text" @click="toggle" />
     </InputGroupAddon>
 </InputGroup>
 <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
 <InputGroup>
     <InputGroupAddon>
-        <Button icon="pi pi-check" severity="secondary" />
+        <Button icon="di di-check" severity="secondary" />
     </InputGroupAddon>
     <InputText placeholder="Vote" />
     <InputGroupAddon>
-        <Button icon="pi pi-times" severity="secondary" />
+        <Button icon="di di-times" severity="secondary" />
     </InputGroupAddon>
 </InputGroup>
 ```
@@ -87,18 +87,18 @@ Buttons can be placed at either side of an input element.
         <InputGroup>
             <InputText placeholder="Keyword" />
             <InputGroupAddon>
-                <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
+                <Button icon="di di-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
         <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
-                <Button icon="pi pi-check" severity="secondary" />
+                <Button icon="di di-check" severity="secondary" />
             </InputGroupAddon>
             <InputText placeholder="Vote" />
             <InputGroupAddon>
-                <Button icon="pi pi-times" severity="secondary" />
+                <Button icon="di di-times" severity="secondary" />
             </InputGroupAddon>
         </InputGroup>
     </div>
@@ -197,7 +197,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
 ```vue
 <InputGroup>
     <InputGroupAddon>
-        <i class="pi pi-user"></i>
+        <i class="di di-user"></i>
     </InputGroupAddon>
     <FloatLabel>
         <InputText id="over_label" v-model="value1" />
@@ -231,7 +231,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
     <div class="card flex flex-col md:items-end md:flex-row gap-4">
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-user"></i>
+                <i class="di di-user"></i>
             </InputGroupAddon>
             <FloatLabel>
                 <InputText id="over_label" v-model="value1" />
@@ -275,7 +275,7 @@ IftaLabel is used to create infield top aligned labels. Visit IftaLabel document
 ```vue
 <InputGroup class="md:w-80">
     <InputGroupAddon>
-        <i class="pi pi-shopping-cart"></i>
+        <i class="di di-shopping-cart"></i>
     </InputGroupAddon>
     <IftaLabel>
         <InputNumber v-model="value" inputId="price" mode="currency" currency="USD" locale="en-US" />
@@ -292,7 +292,7 @@ IftaLabel is used to create infield top aligned labels. Visit IftaLabel document
     <div class="card flex justify-center">
         <InputGroup class="md:w-80">
             <InputGroupAddon>
-                <i class="pi pi-shopping-cart"></i>
+                <i class="di di-shopping-cart"></i>
             </InputGroupAddon>
             <IftaLabel>
                 <InputNumber v-model="value" inputId="price" mode="currency" currency="USD" locale="en-US" />
@@ -317,10 +317,10 @@ Multiple add-ons can be placed inside the same group.
 ```vue
 <InputGroup class="sm:w-96!">
     <InputGroupAddon>
-        <i class="pi pi-clock"></i>
+        <i class="di di-clock"></i>
     </InputGroupAddon>
     <InputGroupAddon>
-        <i class="pi pi-star-fill"></i>
+        <i class="di di-star-fill"></i>
     </InputGroupAddon>
     <InputNumber placeholder="Price" />
     <InputGroupAddon>$</InputGroupAddon>
@@ -336,10 +336,10 @@ Multiple add-ons can be placed inside the same group.
     <div class="card flex justify-center">
         <InputGroup class="sm:w-96!">
             <InputGroupAddon>
-                <i class="pi pi-clock"></i>
+                <i class="di di-clock"></i>
             </InputGroupAddon>
             <InputGroupAddon>
-                <i class="pi pi-star-fill"></i>
+                <i class="di di-star-fill"></i>
             </InputGroupAddon>
             <InputNumber placeholder="Price" />
             <InputGroupAddon>$</InputGroupAddon>

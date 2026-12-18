@@ -17,8 +17,8 @@ const responsiveOptions = ref([
 const code = ref({
   basic: `
 <div>
-    <Button icon="pi pi-minus" @click="prev" />
-    <Button icon="pi pi-plus" @click="next" severity="secondary" class="ml-2" />
+    <Button icon="di di-minus" @click="prev" />
+    <Button icon="di di-plus" @click="next" severity="secondary" class="ml-2" />
 </div>
 
 <Galleria v-model:activeIndex="activeIndex" :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px">
@@ -34,8 +34,8 @@ const code = ref({
 <template>
     <div class="card">
         <div class="mb-4">
-            <Button icon="pi pi-minus" @click="prev" />
-            <Button icon="pi pi-plus" @click="next" severity="secondary" class="ml-2" />
+            <Button icon="di di-minus" @click="prev" />
+            <Button icon="di di-plus" @click="next" severity="secondary" class="ml-2" />
         </div>
 
         <Galleria v-model:activeIndex="activeIndex" :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px">
@@ -87,8 +87,8 @@ export default {
 <template>
     <div class="card">
         <div class="mb-4">
-            <Button icon="pi pi-minus" @click="prev" />
-            <Button icon="pi pi-plus" @click="next" severity="secondary" class="ml-2" />
+            <Button icon="di di-minus" @click="prev" />
+            <Button icon="di di-plus" @click="next" severity="secondary" class="ml-2" />
         </div>
 
         <Galleria v-model:activeIndex="activeIndex" :value="images" :responsiveOptions="responsiveOptions" :numVisible="5" containerStyle="max-width: 640px">
@@ -165,8 +165,8 @@ function prev() {
   <DeferredDemo @load="loadDemoData">
     <div class="card">
       <div class="mb-4">
-        <Button icon="pi pi-minus" @click="prev" />
-        <Button icon="pi pi-plus" severity="secondary" class="ml-2" @click="next" />
+        <Button icon="di di-minus" @click="prev" />
+        <Button icon="di di-plus" severity="secondary" class="ml-2" @click="next" />
       </div>
 
       <Galleria v-model:active-index="activeIndex" :value="images" :responsive-options="responsiveOptions" :num-visible="5" container-style="max-width: 640px">

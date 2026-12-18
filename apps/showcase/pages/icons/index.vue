@@ -64,7 +64,7 @@ const docs = ref([
   <div>
     <Head>
       <Title>Vue Icon Library - DiatonicVue</Title>
-      <Meta name="description" content="PrimeIcons is the default icon library of DiatonicVue with over 250 open source icons. PrimeIcons library is optional as DiatonicVue components can use any icon with templating." />
+      <Meta name="description" content="DiatonicIcons is the default icon library of DiatonicVue with over 250 open source icons. DiatonicIcons library is optional as DiatonicVue components can use any icon with templating." />
     </Head>
 
     <div class="doc">
@@ -74,8 +74,7 @@ const docs = ref([
             <div class="flex-1">
               <h1>Icons</h1>
               <p>
-                <a href="https://github.com/primefaces/primeicons"> PrimeIcons </a>
-                is the default icon library of DiatonicVue with over 250 open source icons. PrimeIcons library is optional as DiatonicVue components can use any icon with templating.
+                DiatonicIcons is the default icon library of DiatonicVue with over 250 open source icons, based on <a href="https://github.com/primefaces/primeicons">PrimeIcons</a>. DiatonicIcons library is optional as DiatonicVue components can use any icon with templating.
               </p>
             </div>
             <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />

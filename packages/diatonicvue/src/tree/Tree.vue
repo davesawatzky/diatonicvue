@@ -712,7 +712,7 @@ Object.assign(exposed, {
     <transition name="p-overlay-mask">
       <div v-if="loading && loadingMode === 'mask'" :class="base.cx('mask')" v-bind="base.ptm('mask')">
         <slot name="loadingicon" :class="base.cx('loadingIcon')">
-          <i v-if="loadingIcon" class="pi-spin" :class="[base.cx('loadingIcon'), loadingIcon]" v-bind="base.ptm('loadingIcon')" />
+          <i v-if="loadingIcon" class="di-spin" :class="[base.cx('loadingIcon'), loadingIcon]" v-bind="base.ptm('loadingIcon')" />
           <SpinnerIcon v-else spin :class="base.cx('loadingIcon')" v-bind="base.ptm('loadingIcon')" />
         </slot>
       </div>

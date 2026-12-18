@@ -47,7 +47,7 @@ An eye icon is displayed by default when the image is hovered in preview mode, u
 ```vue
 <Image alt="Image" preview>
     <template #previewicon>
-        <i class="pi pi-search"></i>
+        <i class="di di-search"></i>
     </template>
     <template #image>
         <img src="/thumbnail.jpg" alt="image" />
@@ -66,7 +66,7 @@ An eye icon is displayed by default when the image is hovered in preview mode, u
     <div class="card flex justify-center">
         <Image alt="Image" preview>
             <template #previewicon>
-                <i class="pi pi-search"></i>
+                <i class="di di-search"></i>
             </template>
             <template #image>
                 <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250" />

@@ -38,11 +38,11 @@ defineProps({
         </div>
         <div class="flex items-center gap-4 mt-6">
           <a class="flex items-center gap-2 text-primary-contrast lg:text-base text-sm" :href="templateHeroData.supportHref ?? 'https://github.com/davesawatzky/diatonicvue/discussions'" target="_blank">
-            <i class="pi pi-github" />
+            <i class="di di-github" />
             <span class="hover:underline">{{ templateHeroData.free ? 'Open Issues' : 'Community' }}</span>
           </a>
           <a v-if="templateHeroData.docHref" class="flex items-center gap-2 text-primary-contrast lg:text-base text-sm" :href="templateHeroData.docHref" target="_blank">
-            <i class="pi pi-book" />
+            <i class="di di-book" />
             <span class="hover:underline">Documentation</span>
           </a>
         </div>

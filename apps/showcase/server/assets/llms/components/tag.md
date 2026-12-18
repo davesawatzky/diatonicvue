@@ -25,13 +25,13 @@ Label of the tag is defined with the value property.
 A font icon next to the value can be displayed with the icon property.
 
 ```vue
-<Tag icon="pi pi-user" value="Primary"></Tag>
-<Tag icon="pi pi-search" severity="secondary" value="Secondary"></Tag>
-<Tag icon="pi pi-check" severity="success" value="Success"></Tag>
-<Tag icon="pi pi-info-circle" severity="info" value="Info"></Tag>
-<Tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn"></Tag>
-<Tag icon="pi pi-times" severity="danger" value="Danger"></Tag>
-<Tag icon="pi pi-cog" severity="contrast" value="Contrast"></Tag>
+<Tag icon="di di-user" value="Primary"></Tag>
+<Tag icon="di di-search" severity="secondary" value="Secondary"></Tag>
+<Tag icon="di di-check" severity="success" value="Success"></Tag>
+<Tag icon="di di-info-circle" severity="info" value="Info"></Tag>
+<Tag icon="di di-exclamation-triangle" severity="warn" value="Warn"></Tag>
+<Tag icon="di di-times" severity="danger" value="Danger"></Tag>
+<Tag icon="di di-cog" severity="contrast" value="Contrast"></Tag>
 ```
 
 <details>
@@ -40,13 +40,13 @@ A font icon next to the value can be displayed with the icon property.
 ```vue
 <template>
     <div class="card flex flex-wrap justify-center gap-2">
-        <Tag icon="pi pi-user" value="Primary"></Tag>
-        <Tag icon="pi pi-check" severity="success" value="Success"></Tag>
-        <Tag icon="pi pi-search" severity="secondary" value="Secondary"></Tag>
-        <Tag icon="pi pi-info-circle" severity="info" value="Info"></Tag>
-        <Tag icon="pi pi-exclamation-triangle" severity="warn" value="Warn"></Tag>
-        <Tag icon="pi pi-times" severity="danger" value="Danger"></Tag>
-        <Tag icon="pi pi-cog" severity="contrast" value="Contrast"></Tag>
+        <Tag icon="di di-user" value="Primary"></Tag>
+        <Tag icon="di di-check" severity="success" value="Success"></Tag>
+        <Tag icon="di di-search" severity="secondary" value="Secondary"></Tag>
+        <Tag icon="di di-info-circle" severity="info" value="Info"></Tag>
+        <Tag icon="di di-exclamation-triangle" severity="warn" value="Warn"></Tag>
+        <Tag icon="di di-times" severity="danger" value="Danger"></Tag>
+        <Tag icon="di di-cog" severity="contrast" value="Contrast"></Tag>
     </div>
 </template>
 

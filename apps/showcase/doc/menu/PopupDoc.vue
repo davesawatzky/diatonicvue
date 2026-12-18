@@ -8,24 +8,24 @@ const items = ref([
     items: [
       {
         label: 'Refresh',
-        icon: 'pi pi-refresh',
+        icon: 'di di-refresh',
       },
       {
         label: 'Export',
-        icon: 'pi pi-upload',
+        icon: 'di di-upload',
       },
     ],
   },
 ])
 const code = ref({
   basic: `
-<Button type="button" icon="pi pi-ellipsis-v" @click="toggle" aria-haspopup="true" aria-controls="overlay_menu" />
+<Button type="button" icon="di di-ellipsis-v" @click="toggle" aria-haspopup="true" aria-controls="overlay_menu" />
 <Menu ref="menu" id="overlay_menu" :model="items" :popup="true" />
 `,
   options: `
 <template>
     <div class="card flex justify-center">
-        <Button type="button" icon="pi pi-ellipsis-v" @click="toggle" aria-haspopup="true" aria-controls="overlay_menu" />
+        <Button type="button" icon="di di-ellipsis-v" @click="toggle" aria-haspopup="true" aria-controls="overlay_menu" />
         <Menu ref="menu" id="overlay_menu" :model="items" :popup="true" />
     </div>
 </template>
@@ -37,11 +37,11 @@ export default {
             items: [
                 {
                     label: 'Refresh',
-                    icon: 'pi pi-refresh'
+                    icon: 'di di-refresh'
                 },
                 {
                     label: 'Export',
-                    icon: 'pi pi-upload'
+                    icon: 'di di-upload'
                 }
             ]
         };
@@ -57,7 +57,7 @@ export default {
   composition: `
 <template>
     <div class="card flex justify-center">
-        <Button type="button" icon="pi pi-ellipsis-v" @click="toggle" aria-haspopup="true" aria-controls="overlay_menu" />
+        <Button type="button" icon="di di-ellipsis-v" @click="toggle" aria-haspopup="true" aria-controls="overlay_menu" />
         <Menu ref="menu" id="overlay_menu" :model="items" :popup="true" />
     </div>
 </template>
@@ -72,11 +72,11 @@ const items = ref([
         items: [
             {
                 label: 'Refresh',
-                icon: 'pi pi-refresh'
+                icon: 'di di-refresh'
             },
             {
                 label: 'Export',
-                icon: 'pi pi-upload'
+                icon: 'di di-upload'
             }
         ]
     }
@@ -100,7 +100,7 @@ function toggle(event: any) {
     <p>Overlay mode is enabled by adding <i>popup</i> property and calling <i>toggle</i> function of the menu ref with an event of the target.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button type="button" icon="pi pi-ellipsis-v" plain aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
+    <Button type="button" icon="di di-ellipsis-v" plain aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
     <Menu id="overlay_menu" ref="menu" :model="items" :popup="true" />
   </div>
   <DocSectionCode :code="code" />

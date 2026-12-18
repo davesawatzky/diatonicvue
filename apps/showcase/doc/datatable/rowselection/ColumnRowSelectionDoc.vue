@@ -15,7 +15,7 @@ const code = ref({
     <Column field="quantity" header="Quantity"></Column>
     <Column class="w-24 text-end!">
         <template #body="{ data }">
-            <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
+            <Button icon="di di-search" @click="selectRow(data)" severity="secondary" rounded></Button>
         </template>
     </Column>
 </DataTable>
@@ -30,7 +30,7 @@ const code = ref({
             <Column field="quantity" header="Quantity"></Column>
             <Column class="w-24 text-end!">
                 <template #body="{ data }">
-                    <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
+                    <Button icon="di di-search" @click="selectRow(data)" severity="secondary" rounded></Button>
                 </template>
             </Column>
         </DataTable>
@@ -68,7 +68,7 @@ export default {
             <Column field="quantity" header="Quantity"></Column>
             <Column class="w-24 text-end!">
                 <template #body="{ data }">
-                    <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
+                    <Button icon="di di-search" @click="selectRow(data)" severity="secondary" rounded></Button>
                 </template>
             </Column>
         </DataTable>
@@ -135,7 +135,7 @@ function selectRow(data: any) {
         <Column field="quantity" header="Quantity" />
         <Column class="w-24 text-end!">
           <template #body="{ data }">
-            <Button icon="pi pi-search" severity="secondary" rounded @click="selectRow(data)" />
+            <Button icon="di di-search" severity="secondary" rounded @click="selectRow(data)" />
           </template>
         </Column>
       </DataTable>

@@ -6,26 +6,26 @@ const value2 = ref(null)
 const code = ref({
   basic: `
 <IconField>
-    <InputIcon class="pi pi-search" />
+    <InputIcon class="di di-search" />
     <InputText v-model="value1" placeholder="Search" />
 </IconField>
 
 <IconField>
     <InputText v-model="value2" variant="filled" />
-    <InputIcon class="pi pi-spin pi-spinner" />
+    <InputIcon class="di di-spin di-spinner" />
 </IconField>
 `,
   options: `
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value1" placeholder="Search" />
         </IconField>
 
         <IconField>
             <InputText v-model="value2" variant="filled" />
-            <InputIcon class="pi pi-spin pi-spinner" />
+            <InputIcon class="di di-spin di-spinner" />
         </IconField>
     </div>
 </template>
@@ -45,13 +45,13 @@ export default {
 <template>
     <div class="card flex flex-wrap justify-center gap-4">
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value1" placeholder="Search" />
         </IconField>
 
         <IconField>
             <InputText v-model="value2" variant="filled" />
-            <InputIcon class="pi pi-spin pi-spinner" />
+            <InputIcon class="di di-spin di-spinner" />
         </IconField>
     </div>
 </template>
@@ -72,13 +72,13 @@ const value2 = ref(null);
   </DocSectionText>
   <div class="card flex flex-wrap justify-center gap-4">
     <IconField>
-      <InputIcon class="pi pi-search" />
+      <InputIcon class="di di-search" />
       <InputText v-model="value1" placeholder="Search" />
     </IconField>
 
     <IconField>
       <InputText v-model="value2" variant="filled" />
-      <InputIcon class="pi pi-spin pi-spinner" />
+      <InputIcon class="di di-spin di-spinner" />
     </IconField>
   </div>
   <DocSectionCode :code="code" />

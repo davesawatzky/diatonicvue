@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
             rel="noopener noreferrer"
             class="topbar-item"
           >
-            <i class="pi pi-github" />
+            <i class="di di-github" />
           </a>
         </li>
         <li>
@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
             rel="noopener noreferrer"
             class="topbar-item"
           >
-            <i class="pi pi-comments" />
+            <i class="di di-comments" />
           </a>
         </li>
         <li>
@@ -117,8 +117,8 @@ onBeforeUnmount(() => {
             @click="toggleDarkMode"
           >
             <i
-              class="pi"
-              :class="[{'pi-moon': $appState.darkTheme, 'pi-sun': !$appState.darkTheme}]"
+              class="di"
+              :class="[{'di-moon': $appState.darkTheme, 'di-sun': !$appState.darkTheme}]"
             />
           </button>
         </li>
@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
             type="button"
             class="topbar-item config-item"
           >
-            <i class="pi pi-palette" />
+            <i class="di di-palette" />
           </button>
           <AppConfigurator />
         </li>
@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
               style="inset: 1px; border-radius: 4px"
               class="absolute z-2 bg-surface-0 dark:bg-surface-900 transition-all"
             />
-            <i class="pi pi-cog z-10" />
+            <i class="di di-cog z-10" />
           </button>
         </li>
         <li>
@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
             class="topbar-item version-item"
           >
             <span class="version-text">{{ versions[0]?.name }}</span>
-            <span class="version-icon pi pi-angle-down" />
+            <span class="version-icon di di-angle-down" />
           </button> -->
 
           <!-- <div class="versions-panel hidden">
@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
             aria-label="Menu"
             @click="onMenuButtonClick"
           >
-            <i class="pi pi-bars" />
+            <i class="di di-bars" />
           </button>
         </li>
       </ul>

@@ -21,38 +21,38 @@ const code = ref(`
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" aria-label="Filter" :size="size" />
-            <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" />
-            <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" />
-            <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" />
+            <Button icon="di di-check" aria-label="Filter" :size="size" />
+            <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" />
+            <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" />
+            <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" aria-label="Filter" :size="size" rounded />
-            <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" rounded />
-            <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" rounded />
-            <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" rounded />
+            <Button icon="di di-check" aria-label="Filter" :size="size" rounded />
+            <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" rounded />
+            <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" rounded />
+            <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" rounded />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" aria-label="Filter" :size="size" variant="outlined" rounded />
-            <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="outlined" rounded />
-            <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" variant="outlined" rounded />
-            <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" variant="outlined" rounded />
+            <Button icon="di di-check" aria-label="Filter" :size="size" variant="outlined" rounded />
+            <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="outlined" rounded />
+            <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" variant="outlined" rounded />
+            <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" variant="outlined" rounded />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" aria-label="Filter" :size="size" variant="text" rounded />
-            <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" rounded />
-            <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" variant="text" rounded />
-            <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" variant="text" rounded />
+            <Button icon="di di-check" aria-label="Filter" :size="size" variant="text" rounded />
+            <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" rounded />
+            <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" variant="text" rounded />
+            <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" variant="text" rounded />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" aria-label="Filter" :size="size" variant="text" raised rounded />
-            <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" raised rounded />
-            <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" variant="text" raised rounded />
-            <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" variant="text" raised rounded />
+            <Button icon="di di-check" aria-label="Filter" :size="size" variant="text" raised rounded />
+            <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" raised rounded />
+            <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" variant="text" raised rounded />
+            <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" variant="text" raised rounded />
         </div>
     </div>
 </template>
@@ -85,38 +85,38 @@ const sizeOptions = ref([
     </div>
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
-      <Button icon="pi pi-check" aria-label="Filter" :size="size" />
-      <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" />
-      <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" />
-      <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" />
+      <Button icon="di di-check" aria-label="Filter" :size="size" />
+      <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" />
+      <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" />
+      <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" />
     </div>
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
-      <Button icon="pi pi-check" aria-label="Filter" :size="size" rounded />
-      <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" rounded />
-      <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" rounded />
-      <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" rounded />
+      <Button icon="di di-check" aria-label="Filter" :size="size" rounded />
+      <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" rounded />
+      <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" rounded />
+      <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" rounded />
     </div>
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
-      <Button icon="pi pi-check" aria-label="Filter" :size="size" variant="outlined" rounded />
-      <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="outlined" rounded />
-      <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" variant="outlined" rounded />
-      <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" variant="outlined" rounded />
+      <Button icon="di di-check" aria-label="Filter" :size="size" variant="outlined" rounded />
+      <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="outlined" rounded />
+      <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" variant="outlined" rounded />
+      <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" variant="outlined" rounded />
     </div>
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
-      <Button icon="pi pi-check" aria-label="Filter" :size="size" variant="text" rounded />
-      <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" rounded />
-      <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" variant="text" rounded />
-      <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" variant="text" rounded />
+      <Button icon="di di-check" aria-label="Filter" :size="size" variant="text" rounded />
+      <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" rounded />
+      <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" variant="text" rounded />
+      <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" variant="text" rounded />
     </div>
 
     <div class="flex flex-wrap justify-center gap-4 mb-6">
-      <Button icon="pi pi-check" aria-label="Filter" :size="size" variant="text" raised rounded />
-      <SecondaryButton icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" raised rounded />
-      <ContrastButton icon="pi pi-search" severity="success" aria-label="Search" :size="size" variant="text" raised rounded />
-      <DangerButton icon="pi pi-times" severity="info" aria-label="User" :size="size" variant="text" raised rounded />
+      <Button icon="di di-check" aria-label="Filter" :size="size" variant="text" raised rounded />
+      <SecondaryButton icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" variant="text" raised rounded />
+      <ContrastButton icon="di di-search" severity="success" aria-label="Search" :size="size" variant="text" raised rounded />
+      <DangerButton icon="di di-times" severity="info" aria-label="User" :size="size" variant="text" raised rounded />
     </div>
   </div>
   <DocSectionCode :code="code" />

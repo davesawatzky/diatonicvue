@@ -19,13 +19,13 @@ IconField wraps the InputIcon and the input field component.
 
 ```vue
 <IconField>
-    <InputIcon class="pi pi-search" />
+    <InputIcon class="di di-search" />
     <InputText v-model="value1" placeholder="Search" />
 </IconField>
 
 <IconField>
     <InputText v-model="value2" variant="filled" />
-    <InputIcon class="pi pi-spin pi-spinner" />
+    <InputIcon class="di di-spin di-spinner" />
 </IconField>
 ```
 
@@ -36,7 +36,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
 ```vue
 <FloatLabel>
     <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="over_label" v-model="value1" autocomplete="off" />
     </IconField>
     <label for="over_label">Over Label</label>
@@ -44,7 +44,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
 
 <FloatLabel variant="in">
     <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="in_label" v-model="value2" autocomplete="off" variant="filled" />
     </IconField>
     <label for="in_label">In Label</label>
@@ -52,7 +52,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
 
 <FloatLabel variant="on">
     <IconField>
-        <InputIcon class="pi pi-search" />
+        <InputIcon class="di di-search" />
         <InputText id="on_label" v-model="value3" autocomplete="off" />
     </IconField>
     <label for="on_label">On Label</label>
@@ -67,7 +67,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
     <div class="card flex flex-wrap justify-center items-end gap-4">
         <FloatLabel>
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="over_label" v-model="value1" autocomplete="off" />
             </IconField>
             <label for="over_label">Over Label</label>
@@ -75,7 +75,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
 
         <FloatLabel variant="in">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="in_label" v-model="value2" autocomplete="off" variant="filled" />
             </IconField>
             <label for="in_label">In Label</label>
@@ -83,7 +83,7 @@ FloatLabel visually integrates a label with its form element. Visit FloatLabel d
 
         <FloatLabel variant="on">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText id="on_label" v-model="value3" autocomplete="off" />
             </IconField>
             <label for="on_label">On Label</label>
@@ -108,7 +108,7 @@ IftaLabel is used to create infield top aligned labels. Visit IftaLabel document
 ```vue
 <IftaLabel>
     <IconField>
-        <InputIcon class="pi pi-user" />
+        <InputIcon class="di di-user" />
         <InputText id="username" v-model="value" variant="filled" />
     </IconField>
     <label for="username">Username</label>
@@ -123,7 +123,7 @@ IftaLabel is used to create infield top aligned labels. Visit IftaLabel document
     <div class="card flex justify-center">
         <IftaLabel>
             <IconField>
-                <InputIcon class="pi pi-user" />
+                <InputIcon class="di di-user" />
                 <InputText id="username" v-model="value" variant="filled" />
             </IconField>
             <label for="username">Username</label>
@@ -145,18 +145,18 @@ IconField is compatible with the size setting of the input field.
 
 ```vue
 <IconField>
-    <InputIcon class="pi pi-search" />
+    <InputIcon class="di di-search" />
     <InputText v-model="value1" placeholder="Small" size="small" />
 </IconField>
 
 <IconField>
-    <InputIcon class="pi pi-search" />
+    <InputIcon class="di di-search" />
     <InputText v-model="value2" placeholder="Normal" />
 </IconField>
 
 <IconField>
     <InputText v-model="value3" placeholder="Large" size="large" />
-    <InputIcon class="pi pi-spin pi-spinner" />
+    <InputIcon class="di di-spin di-spinner" />
 </IconField>
 ```
 
@@ -167,18 +167,18 @@ IconField is compatible with the size setting of the input field.
 <template>
     <div class="card flex flex-col items-center gap-4">
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value1" placeholder="Small" size="small" />
         </IconField>
 
         <IconField>
-            <InputIcon class="pi pi-search" />
+            <InputIcon class="di di-search" />
             <InputText v-model="value2" placeholder="Normal" />
         </IconField>
 
         <IconField>
             <InputText v-model="value3" placeholder="Large" size="large" />
-            <InputIcon class="pi pi-spin pi-spinner" />
+            <InputIcon class="di di-spin di-spinner" />
         </IconField>
     </div>
 </template>

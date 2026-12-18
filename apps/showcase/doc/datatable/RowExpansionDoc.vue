@@ -13,8 +13,8 @@ const code = ref({
         @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
     <template #header>
         <div class="flex flex-wrap justify-end gap-2">
-            <Button variant="text" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button variant="text" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button variant="text" icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button variant="text" icon="di di-minus" label="Collapse All" @click="collapseAll" />
         </div>
     </template>
     <Column expander style="width: 5rem" />
@@ -59,7 +59,7 @@ const code = ref({
                 </Column>
                 <Column headerStyle="width:4rem">
                     <template #body>
-                        <Button icon="pi pi-search" />
+                        <Button icon="di di-search" />
                     </template>
                 </Column>
             </DataTable>
@@ -74,8 +74,8 @@ const code = ref({
                 @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
             <template #header>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <Button variant="text" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-                    <Button variant="text" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+                    <Button variant="text" icon="di di-plus" label="Expand All" @click="expandAll" />
+                    <Button variant="text" icon="di di-minus" label="Collapse All" @click="collapseAll" />
                 </div>
             </template>
             <Column expander style="width: 5rem" />
@@ -120,7 +120,7 @@ const code = ref({
                         </Column>
                         <Column headerStyle="width:4rem">
                             <template #body>
-                                <Button icon="pi pi-search" />
+                                <Button icon="di di-search" />
                             </template>
                         </Column>
                     </DataTable>
@@ -204,8 +204,8 @@ export default {
                 @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
             <template #header>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <Button variant="text" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-                    <Button variant="text" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+                    <Button variant="text" icon="di di-plus" label="Expand All" @click="expandAll" />
+                    <Button variant="text" icon="di di-minus" label="Collapse All" @click="collapseAll" />
                 </div>
             </template>
             <Column expander style="width: 5rem" />
@@ -250,7 +250,7 @@ export default {
                         </Column>
                         <Column headerStyle="width:4rem">
                             <template #body>
-                                <Button icon="pi pi-search" />
+                                <Button icon="di di-search" />
                             </template>
                         </Column>
                     </DataTable>
@@ -429,8 +429,8 @@ function getOrderSeverity(order: any) {
       <DataTable v-model:expanded-rows="expandedRows" :value="products" data-key="id" table-style="min-width: 60rem" @row-expand="onRowExpand" @row-collapse="onRowCollapse">
         <template #header>
           <div class="flex flex-wrap justify-end gap-2">
-            <Button variant="text" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button variant="text" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button variant="text" icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button variant="text" icon="di di-minus" label="Collapse All" @click="collapseAll" />
           </div>
         </template>
         <Column expander style="width: 5rem" />
@@ -475,7 +475,7 @@ function getOrderSeverity(order: any) {
               </Column>
               <Column header-style="width:4rem">
                 <template #body>
-                  <Button icon="pi pi-search" />
+                  <Button icon="di di-search" />
                 </template>
               </Column>
             </DataTable>

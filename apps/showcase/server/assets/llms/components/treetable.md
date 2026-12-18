@@ -124,8 +124,8 @@ const nodes = ref();
 const selectedNode = ref();
 const menuModel = ref(
     [
-        { label: 'View', icon: 'pi pi-fw pi-search', command: () => this.viewNode(this.selectedNode) },
-        { label: 'Delete', icon: 'pi pi-fw pi-times', command: () => this.deleteNode(this.selectedNode) }
+        { label: 'View', icon: 'di di-fw di-search', command: () => this.viewNode(this.selectedNode) },
+        { label: 'Delete', icon: 'di di-fw di-times', command: () => this.deleteNode(this.selectedNode) }
     ]
 );
 
@@ -264,7 +264,7 @@ Filtering is enabled by adding the filter property to a Column. The filterMode s
     <template #header>
         <div class="flex justify-end">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText v-model="filters['global']" placeholder="Global Search" />
             </IconField>
         </div>
@@ -301,7 +301,7 @@ Filtering is enabled by adding the filter property to a Column. The filterMode s
             <template #header>
                 <div class="flex justify-end">
                     <IconField>
-                        <InputIcon class="pi pi-search" />
+                        <InputIcon class="di di-search" />
                         <InputText v-model="filters['global']" placeholder="Global Search" />
                     </IconField>
                 </div>
@@ -558,14 +558,14 @@ Custom content at header and footer slots are supported via templating.
     <Column style="width: 10rem">
         <template #body>
             <div class="flex flex-wrap gap-2">
-                <Button type="button" icon="pi pi-search" rounded />
-                <Button type="button" icon="pi pi-pencil" rounded severity="success" />
+                <Button type="button" icon="di di-search" rounded />
+                <Button type="button" icon="di di-pencil" rounded severity="success" />
             </div>
         </template>
     </Column>
     <template #footer>
         <div class="flex justify-start">
-            <Button icon="pi pi-refresh" label="Reload" severity="warn" />
+            <Button icon="di di-refresh" label="Reload" severity="warn" />
         </div>
     </template>
 </TreeTable>
@@ -587,14 +587,14 @@ Custom content at header and footer slots are supported via templating.
             <Column style="width: 10rem">
                 <template #body>
                     <div class="flex flex-wrap gap-2">
-                        <Button type="button" icon="pi pi-search" rounded/>
-                        <Button type="button" icon="pi pi-pencil" rounded severity="success" />
+                        <Button type="button" icon="di di-search" rounded/>
+                        <Button type="button" icon="di di-pencil" rounded severity="success" />
                     </div>
                 </template>
             </Column>
             <template #footer>
                 <div class="flex justify-start">
-                    <Button icon="pi pi-refresh" label="Reload" severity="warn" />
+                    <Button icon="di di-refresh" label="Reload" severity="warn" />
                 </div>
             </template>
         </TreeTable>

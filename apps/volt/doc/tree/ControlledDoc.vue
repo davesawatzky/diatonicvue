@@ -39,8 +39,8 @@ const code = ref(`
 <template>
     <div class="card">
         <div class="flex flex-wrap gap-2 mb-6">
-            <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button type="button" icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button type="button" icon="di di-minus" label="Collapse All" @click="collapseAll" />
         </div>
         <Tree v-model:expandedKeys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]"></Tree>
     </div>
@@ -93,8 +93,8 @@ const expandNode = (node) => {
   </DocSectionText>
   <div class="card">
     <div class="flex flex-wrap gap-2 mb-6">
-      <Button type="button" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-      <Button type="button" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+      <Button type="button" icon="di di-plus" label="Expand All" @click="expandAll" />
+      <Button type="button" icon="di di-minus" label="Collapse All" @click="collapseAll" />
     </div>
     <Tree v-model:expanded-keys="expandedKeys" :value="nodes" class="w-full md:w-[30rem]" />
   </div>

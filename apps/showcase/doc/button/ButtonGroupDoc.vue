@@ -4,18 +4,18 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 <ButtonGroup>
-    <Button label="Save" icon="pi pi-check" />
-    <Button label="Delete" icon="pi pi-trash" />
-    <Button label="Cancel" icon="pi pi-times" />
+    <Button label="Save" icon="di di-check" />
+    <Button label="Delete" icon="di di-trash" />
+    <Button label="Cancel" icon="di di-times" />
 </ButtonGroup>
 `,
   options: `
 <template>
     <div class="card flex justify-center">
         <ButtonGroup>
-            <Button label="Save" icon="pi pi-check" />
-            <Button label="Delete" icon="pi pi-trash" />
-            <Button label="Cancel" icon="pi pi-times" />
+            <Button label="Save" icon="di di-check" />
+            <Button label="Delete" icon="di di-trash" />
+            <Button label="Cancel" icon="di di-times" />
         </ButtonGroup>
     </div>
 </template>
@@ -27,9 +27,9 @@ const code = ref({
 <template>
     <div class="card flex justify-center">
         <ButtonGroup>
-            <Button label="Save" icon="pi pi-check" />
-            <Button label="Delete" icon="pi pi-trash" />
-            <Button label="Cancel" icon="pi pi-times" />
+            <Button label="Save" icon="di di-check" />
+            <Button label="Delete" icon="di di-trash" />
+            <Button label="Cancel" icon="di di-times" />
         </ButtonGroup>
     </div>
 </template>
@@ -46,9 +46,9 @@ const code = ref({
   </DocSectionText>
   <div class="card flex justify-center">
     <ButtonGroup>
-      <Button label="Save" icon="pi pi-check" />
-      <Button label="Delete" icon="pi pi-trash" />
-      <Button label="Cancel" icon="pi pi-times" />
+      <Button label="Save" icon="di di-check" />
+      <Button label="Delete" icon="di di-trash" />
+      <Button label="Cancel" icon="di di-times" />
     </ButtonGroup>
   </div>
   <DocSectionCode :code="code" />

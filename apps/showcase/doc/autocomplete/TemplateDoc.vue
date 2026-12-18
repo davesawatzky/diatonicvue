@@ -19,7 +19,7 @@ const code = ref({
     </template>
     <template #footer>
         <div class="px-3 py-3">
-            <Button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+            <Button label="Add New" fluid severity="secondary" text size="small" icon="di di-plus" />
         </div>
     </template>
 </AutoComplete>
@@ -39,7 +39,7 @@ const code = ref({
             </template>
             <template #footer>
                 <div class="px-3 py-3">
-                    <Button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" text size="small" icon="di di-plus" />
                 </div>
             </template>
         </AutoComplete>
@@ -91,7 +91,7 @@ export default {
             </template>
             <template #footer>
                 <div class="px-3 py-3">
-                    <Button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+                    <Button label="Add New" fluid severity="secondary" text size="small" icon="di di-plus" />
                 </div>
             </template>
         </AutoComplete>
@@ -163,7 +163,7 @@ onMounted(() => {
       </template>
       <template #footer>
         <div class="px-3 py-2">
-          <Button label="Add New" fluid severity="secondary" text size="small" icon="pi pi-plus" />
+          <Button label="Add New" fluid severity="secondary" text size="small" icon="di di-plus" />
         </div>
       </template>
     </AutoComplete>

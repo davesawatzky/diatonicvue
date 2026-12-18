@@ -46,12 +46,12 @@ describe('listbox.vue', () => {
     it('should have correct custom icon', async () => {
       await wrapper.setProps({
         filter: true,
-        filterIcon: 'pi pi-discord',
+        filterIcon: 'di di-discord',
       })
 
       const icon = wrapper.find('.p-inputicon [data-pc-section="filtericon"]')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should correctly filter', async () => {

@@ -165,8 +165,8 @@ const apolloData = ref({
           },
           {
             id: 3,
-            title: 'PrimeIcons',
-            description: 'Apollo ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
+            title: 'DiatonicIcons',
+            description: 'Apollo ships with DiatonicIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {

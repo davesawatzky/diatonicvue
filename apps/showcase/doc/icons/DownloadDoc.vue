@@ -3,14 +3,14 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-npm install primeicons
+npm install @diatonicvue/diatonicicons
 `,
 })
 </script>
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>PrimeIcons is available at npm, run the following command to download it to your project.</p>
+    <p>DiatonicIcons is available at npm, run the following command to download it to your project.</p>
   </DocSectionText>
   <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
 </template>

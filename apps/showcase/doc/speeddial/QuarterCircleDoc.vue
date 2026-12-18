@@ -9,7 +9,7 @@ const router = useRouter()
 const items = ref([
   {
     label: 'Add',
-    icon: 'pi pi-pencil',
+    icon: 'di di-pencil',
     command: () => {
       toast.add({
         severity: 'info',
@@ -21,7 +21,7 @@ const items = ref([
   },
   {
     label: 'Update',
-    icon: 'pi pi-refresh',
+    icon: 'di di-refresh',
     command: () => {
       toast.add({
         severity: 'success',
@@ -33,7 +33,7 @@ const items = ref([
   },
   {
     label: 'Delete',
-    icon: 'pi pi-trash',
+    icon: 'di di-trash',
     command: () => {
       toast.add({
         severity: 'error',
@@ -45,14 +45,14 @@ const items = ref([
   },
   {
     label: 'Upload',
-    icon: 'pi pi-upload',
+    icon: 'di di-upload',
     command: () => {
       router.push('/fileupload')
     },
   },
   {
     label: 'Vue Website',
-    icon: 'pi pi-external-link',
+    icon: 'di di-external-link',
     command: () => {
       window.location.href = 'https://vuejs.org/'
     },
@@ -85,35 +85,35 @@ data() {
         items: [
             {
                 label: 'Add',
-                icon: 'pi pi-pencil',
+                icon: 'di di-pencil',
                 command: () => {
                     this.$toast.add({ severity: 'info', summary: 'Add', detail: 'Data Added', life: 3000 });
                 }
             },
             {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: 'di di-refresh',
                 command: () => {
                     this.$toast.add({ severity: 'success', summary: 'Update', detail: 'Data Updated', life: 3000 });
                 }
             },
             {
                 label: 'Delete',
-                icon: 'pi pi-trash',
+                icon: 'di di-trash',
                 command: () => {
                     this.$toast.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
                 }
             },
             {
                 label: 'Upload',
-                icon: 'pi pi-upload',
+                icon: 'di di-upload',
                 command: () => {
                     this.$router.push('/fileupload');
                 }
             },
             {
                 label: 'Vue Website',
-                icon: 'pi pi-external-link',
+                icon: 'di di-external-link',
                 command: () => {
                     window.location.href = 'https://vuejs.org/';
                 }
@@ -148,35 +148,35 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Add',
-        icon: 'pi pi-pencil',
+        icon: 'di di-pencil',
         command: () => {
             toast.add({ severity: 'info', summary: 'Add', detail: 'Data Added', life: 3000 });
         }
     },
     {
         label: 'Update',
-        icon: 'pi pi-refresh',
+        icon: 'di di-refresh',
         command: () => {
             toast.add({ severity: 'success', summary: 'Update', detail: 'Data Updated', life: 3000 });
         }
     },
     {
         label: 'Delete',
-        icon: 'pi pi-trash',
+        icon: 'di di-trash',
         command: () => {
             toast.add({ severity: 'error', summary: 'Delete', detail: 'Data Deleted', life: 3000 });
         }
     },
     {
         label: 'Upload',
-        icon: 'pi pi-upload',
+        icon: 'di di-upload',
         command: () => {
             router.push('/fileupload');
         }
     },
     {
         label: 'Vue Website',
-        icon: 'pi pi-external-link',
+        icon: 'di di-external-link',
         command: () => {
             window.location.href = 'https://vuejs.org/'
         }

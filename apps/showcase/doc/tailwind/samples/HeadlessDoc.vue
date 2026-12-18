@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const visible = ref(false)
 const code = ref({
   basic: `
-<Button label="Login" icon="pi pi-user" @click="visible = true" />
+<Button label="Login" icon="di di-user" @click="visible = true" />
 
 <Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
     <template #container="{ closeCallback }">
@@ -43,7 +43,7 @@ const code = ref({
     <p>A headless DiatonicVue dialog with a custom UI.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button label="Login" icon="pi pi-user" @click="visible = true" />
+    <Button label="Login" icon="di di-user" @click="visible = true" />
 
     <Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
       <template #container="{ closeCallback }">

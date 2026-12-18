@@ -8,12 +8,12 @@ const selectedId = ref(null)
 const items = ref([
   {
     label: 'Favorite',
-    icon: 'pi pi-star',
+    icon: 'di di-star',
     shortcut: '⌘+D',
   },
   {
     label: 'Add',
-    icon: 'pi pi-shopping-cart',
+    icon: 'di di-shopping-cart',
     shortcut: '⌘+A',
   },
   {
@@ -21,16 +21,16 @@ const items = ref([
   },
   {
     label: 'Share',
-    icon: 'pi pi-share-alt',
+    icon: 'di di-share-alt',
     items: [
       {
         label: 'Whatsapp',
-        icon: 'pi pi-whatsapp',
+        icon: 'di di-whatsapp',
         badge: 2,
       },
       {
         label: 'Instagram',
-        icon: 'pi pi-instagram',
+        icon: 'di di-instagram',
         badge: 3,
       },
     ],
@@ -50,7 +50,7 @@ const code = ref({
             <div class="flex-1 flex flex-col gap-1">
                 <span class="font-bold">{{ product.name }}</span>
                 <div class="flex items-center gap-2">
-                    <i class="pi pi-tag text-sm"></i>
+                    <i class="di di-tag text-sm"></i>
                     <span>{{ product.category }}</span>
                 </div>
             </div>
@@ -65,7 +65,7 @@ const code = ref({
             <span class="ml-2">{{ item.label }}</span>
             <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
             <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-            <i v-if="item.items" class="pi pi-angle-right ml-auto"></i>
+            <i v-if="item.items" class="di di-angle-right ml-auto"></i>
         </a>
     </template>
 </ContextMenu>
@@ -85,7 +85,7 @@ const code = ref({
                     <div class="flex-1 flex flex-col gap-1">
                         <span class="font-bold">{{ product.name }}</span>
                         <div class="flex items-center gap-2">
-                            <i class="pi pi-tag text-sm"></i>
+                            <i class="di di-tag text-sm"></i>
                             <span>{{ product.category }}</span>
                         </div>
                     </div>
@@ -100,7 +100,7 @@ const code = ref({
                     <span class="ml-2">{{ item.label }}</span>
                     <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="item.items" class="pi pi-angle-right ml-auto"></i>
+                    <i v-if="item.items" class="di di-angle-right ml-auto"></i>
                 </a>
             </template>
         </ContextMenu>
@@ -118,12 +118,12 @@ export default {
             items: [
                 {
                     label: 'Favorite',
-                    icon: 'pi pi-star',
+                    icon: 'di di-star',
                     shortcut: '⌘+D'
                 },
                 {
                     label: 'Add',
-                    icon: 'pi pi-shopping-cart',
+                    icon: 'di di-shopping-cart',
                     shortcut: '⌘+A'
                 },
                 {
@@ -131,16 +131,16 @@ export default {
                 },
                 {
                     label: 'Share',
-                    icon: 'pi pi-share-alt',
+                    icon: 'di di-share-alt',
                     items: [
                         {
                             label: 'Whatsapp',
-                            icon: 'pi pi-whatsapp',
+                            icon: 'di di-whatsapp',
                             badge: 2
                         },
                         {
                             label: 'Instagram',
-                            icon: 'pi pi-instagram',
+                            icon: 'di di-instagram',
                             badge: 3
                         }
                     ]
@@ -175,7 +175,7 @@ export default {
                     <div class="flex-1 flex flex-col gap-1">
                         <span class="font-bold">{{ product.name }}</span>
                         <div class="flex items-center gap-2">
-                            <i class="pi pi-tag text-sm"></i>
+                            <i class="di di-tag text-sm"></i>
                             <span>{{ product.category }}</span>
                         </div>
                     </div>
@@ -190,7 +190,7 @@ export default {
                     <span class="ml-2">{{ item.label }}</span>
                     <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="item.items" class="pi pi-angle-right ml-auto"></i>
+                    <i v-if="item.items" class="di di-angle-right ml-auto"></i>
                 </a>
             </template>
         </ContextMenu>
@@ -205,12 +205,12 @@ const menu = ref();
 const items = ref([
     {
         label: 'Favorite',
-        icon: 'pi pi-star',
+        icon: 'di di-star',
         shortcut: '⌘+D'
     },
     {
         label: 'Add',
-        icon: 'pi pi-shopping-cart',
+        icon: 'di di-shopping-cart',
         shortcut: '⌘+A'
     },
     {
@@ -218,16 +218,16 @@ const items = ref([
     },
     {
         label: 'Share',
-        icon: 'pi pi-share-alt',
+        icon: 'di di-share-alt',
         items: [
             {
                 label: 'Whatsapp',
-                icon: 'pi pi-whatsapp',
+                icon: 'di di-whatsapp',
                 badge: 2
             },
             {
                 label: 'Instagram',
-                icon: 'pi pi-instagram',
+                icon: 'di di-instagram',
                 badge: 3
             }
         ]
@@ -278,7 +278,7 @@ onMounted(() => {
           <div class="flex-1 flex flex-col gap-1">
             <span class="font-bold">{{ product.name }}</span>
             <div class="flex items-center gap-2">
-              <i class="pi pi-tag text-sm" />
+              <i class="di di-tag text-sm" />
               <span>{{ product.category }}</span>
             </div>
           </div>
@@ -293,7 +293,7 @@ onMounted(() => {
           <span class="ml-2">{{ item.label }}</span>
           <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
           <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-          <i v-if="item.items" class="pi pi-angle-right ml-auto" />
+          <i v-if="item.items" class="di di-angle-right ml-auto" />
         </a>
       </template>
     </ContextMenu>

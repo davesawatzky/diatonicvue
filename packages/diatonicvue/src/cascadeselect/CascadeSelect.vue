@@ -1221,7 +1221,7 @@ export interface ProcessedOption {
     </slot>
     <div :class="base.cx('dropdown')" role="button" tabindex="-1" v-bind="base.ptm('dropdown')">
       <slot v-if="loading" name="loadingicon" :class="base.cx('loadingIcon')">
-        <span v-if="loadingIcon" class="pi-spin" :class="[base.cx('loadingIcon'), loadingIcon]" aria-hidden="true" v-bind="base.ptm('loadingIcon')" />
+        <span v-if="loadingIcon" class="di-spin" :class="[base.cx('loadingIcon'), loadingIcon]" aria-hidden="true" v-bind="base.ptm('loadingIcon')" />
         <SpinnerIcon v-else :class="base.cx('loadingIcon')" spin aria-hidden="true" v-bind="base.ptm('loadingIcon')" />
       </slot>
       <slot v-else name="dropdownicon" :class="base.cx('dropdownIcon')">

@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 const home = ref({
-  icon: 'pi pi-home',
+  icon: 'di di-home',
   route: '/introduction',
 })
 const items = ref([
@@ -57,7 +57,7 @@ export default {
     data() {
         return {
             home: {
-                icon: 'pi pi-home',
+                icon: 'di di-home',
                 route: '/introduction'
             },
             items: [
@@ -93,7 +93,7 @@ export default {
 import { ref } from "vue";
 
 const home = ref({
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     route: '/introduction'
 });
 const items = ref([

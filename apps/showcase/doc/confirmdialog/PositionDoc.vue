@@ -10,18 +10,18 @@ const code = ref({
   basic: `
 <ConfirmDialog group="positioned"></ConfirmDialog>
 <div class="flex flex-wrap justify-center gap-2 mb-4">
-    <Button @click="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('left')" icon="di di-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('right')" icon="di di-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 <div class="flex flex-wrap justify-center gap-2 mb-4">
-    <Button @click="confirmPosition('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('topleft')" icon="di di-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('top')" icon="di di-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('topright')" icon="di di-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 <div class="flex flex-wrap justify-center gap-2">
-    <Button @click="confirmPosition('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('bottomleft')" icon="di di-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('bottom')" icon="di di-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('bottomright')" icon="di di-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 `,
   options: `
@@ -30,18 +30,18 @@ const code = ref({
     <ConfirmDialog group="positioned"></ConfirmDialog>
     <div class="card">
         <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Button @click="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('left')" icon="di di-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('right')" icon="di di-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
         </div>
         <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Button @click="confirmPosition('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('topleft')" icon="di di-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('top')" icon="di di-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('topright')" icon="di di-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
-            <Button @click="confirmPosition('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottomleft')" icon="di di-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottom')" icon="di di-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottomright')" icon="di di-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
         </div>
     </div>
 </template>
@@ -54,7 +54,7 @@ export default {
                 group: 'positioned',
                 message: 'Are you sure you want to proceed?',
                 header: 'Confirmation',
-                icon: 'pi pi-info-circle',
+                icon: 'di di-info-circle',
                 position: position,
                 rejectClass: 'p-button-secondary p-button-text',
                 rejectProps: {
@@ -84,18 +84,18 @@ export default {
     <ConfirmDialog group="positioned"></ConfirmDialog>
     <div class="card">
         <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Button @click="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('left')" icon="di di-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('right')" icon="di di-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
         </div>
         <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Button @click="confirmPosition('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('topleft')" icon="di di-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('top')" icon="di di-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('topright')" icon="di di-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
-            <Button @click="confirmPosition('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottomleft')" icon="di di-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottom')" icon="di di-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottomright')" icon="di di-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
         </div>
     </div>
 </template>
@@ -112,7 +112,7 @@ const confirmPosition = (position) => {
         group: 'positioned',
         message: 'Are you sure you want to proceed?',
         header: 'Confirmation',
-        icon: 'pi pi-info-circle',
+        icon: 'di di-info-circle',
         position: position,
         rejectProps: {
             label: 'Cancel',
@@ -140,7 +140,7 @@ function confirmPosition(position: any) {
     group: 'positioned',
     message: 'Are you sure you want to proceed?',
     header: 'Confirmation',
-    icon: 'pi pi-info-circle',
+    icon: 'di di-info-circle',
     position,
     rejectProps: {
       label: 'Cancel',
@@ -178,18 +178,18 @@ function confirmPosition(position: any) {
   <ConfirmDialog group="positioned" />
   <div class="card">
     <div class="flex flex-wrap justify-center gap-2 mb-4">
-      <Button icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem" @click="confirmPosition('left')" />
-      <Button icon="pi pi-arrow-left" label="Right" severity="secondary" style="min-width: 10rem" @click="confirmPosition('right')" />
+      <Button icon="di di-arrow-right" label="Left" severity="secondary" style="min-width: 10rem" @click="confirmPosition('left')" />
+      <Button icon="di di-arrow-left" label="Right" severity="secondary" style="min-width: 10rem" @click="confirmPosition('right')" />
     </div>
     <div class="flex flex-wrap justify-center gap-2 mb-4">
-      <Button icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem" @click="confirmPosition('topleft')" />
-      <Button icon="pi pi-arrow-down" label="Top" severity="secondary" style="min-width: 10rem" @click="confirmPosition('top')" />
-      <Button icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem" @click="confirmPosition('topright')" />
+      <Button icon="di di-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem" @click="confirmPosition('topleft')" />
+      <Button icon="di di-arrow-down" label="Top" severity="secondary" style="min-width: 10rem" @click="confirmPosition('top')" />
+      <Button icon="di di-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem" @click="confirmPosition('topright')" />
     </div>
     <div class="flex flex-wrap justify-center gap-2">
-      <Button icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem" @click="confirmPosition('bottomleft')" />
-      <Button icon="pi pi-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem" @click="confirmPosition('bottom')" />
-      <Button icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem" @click="confirmPosition('bottomright')" />
+      <Button icon="di di-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem" @click="confirmPosition('bottomleft')" />
+      <Button icon="di di-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem" @click="confirmPosition('bottom')" />
+      <Button icon="di di-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem" @click="confirmPosition('bottomright')" />
     </div>
   </div>
   <DocSectionCode :code="code" />

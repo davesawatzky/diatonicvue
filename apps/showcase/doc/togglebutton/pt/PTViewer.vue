@@ -13,6 +13,6 @@ const docs = ref([
 
 <template>
   <DocPTViewer :docs="docs">
-    <ToggleButton v-model="checked" on-icon="pi pi-check" off-icon="pi pi-times" class="w-full sm:w-40" />
+    <ToggleButton v-model="checked" on-icon="di di-check" off-icon="di di-times" class="w-full sm:w-40" />
   </DocPTViewer>
 </template>

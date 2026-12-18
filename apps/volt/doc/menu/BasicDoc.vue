@@ -3,8 +3,8 @@ import { ref } from 'vue'
 import Menu from '@/volt/Menu.vue'
 
 const items = ref([
-  { label: 'New', icon: 'pi pi-plus' },
-  { label: 'Search', icon: 'pi pi-search' },
+  { label: 'New', icon: 'di di-plus' },
+  { label: 'Search', icon: 'di di-search' },
 ])
 
 const code = ref(`
@@ -19,8 +19,8 @@ import Menu from '@/volt/Menu.vue';
 import { ref } from 'vue';
 
 const items = ref([
-    { label: 'New', icon: 'pi pi-plus' },
-    { label: 'Search', icon: 'pi pi-search' }
+    { label: 'New', icon: 'di di-plus' },
+    { label: 'Search', icon: 'di di-search' }
 ]);
 <\/script>
 `)

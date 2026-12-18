@@ -19,7 +19,7 @@ const docs = ref([
     <div class="flex flex-wrap gap-8">
       <Badge value="2" />
       <OverlayBadge value="3">
-        <i class="pi pi-bell" style="font-size: 2rem" />
+        <i class="di di-bell" style="font-size: 2rem" />
       </OverlayBadge>
     </div>
   </DocPTViewer>

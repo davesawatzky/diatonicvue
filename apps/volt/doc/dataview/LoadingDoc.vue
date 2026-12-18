@@ -22,7 +22,7 @@ const code = ref(`
                 <div class="flex justify-end">
                     <SelectButton v-model="layout" :options="options" :allowEmpty="false">
                         <template #option="{ option }">
-                            <i :class="[option === 'list' ? 'pi pi-bars' : 'pi pi-table']" />
+                            <i :class="[option === 'list' ? 'di di-bars' : 'di di-table']" />
                         </template>
                     </SelectButton>
                 </div>
@@ -110,7 +110,7 @@ const options = ref(['list', 'grid']);
         <div class="flex justify-end">
           <SelectButton v-model="layout" :options="options" :allow-empty="false">
             <template #option="{ option }">
-              <i :class="[option === 'list' ? 'pi pi-bars' : 'pi pi-table']" />
+              <i :class="[option === 'list' ? 'di di-bars' : 'di di-table']" />
             </template>
           </SelectButton>
         </div>

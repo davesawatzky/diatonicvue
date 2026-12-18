@@ -12,35 +12,35 @@ const inboxNavs = ref([
     navs: [
       {
         name: 'Inbox',
-        icon: 'pi pi-inbox',
+        icon: 'di di-inbox',
       },
       {
         name: 'Starry',
-        icon: 'pi pi-star',
+        icon: 'di di-star',
       },
       {
         name: 'Drafts',
-        icon: 'pi pi-file-o',
+        icon: 'di di-file-o',
       },
       {
         name: 'Important',
-        icon: 'pi pi-file-import',
+        icon: 'di di-file-import',
       },
       {
         name: 'Sent',
-        icon: 'pi pi-send',
+        icon: 'di di-send',
       },
       {
         name: 'Archive',
-        icon: 'pi pi-inbox',
+        icon: 'di di-inbox',
       },
       {
         name: 'Spam',
-        icon: 'pi pi-info-circle',
+        icon: 'di di-info-circle',
       },
       {
         name: 'Trash',
-        icon: 'pi pi-trash',
+        icon: 'di di-trash',
       },
     ],
   },
@@ -49,19 +49,19 @@ const inboxNavs = ref([
     navs: [
       {
         name: 'Security',
-        icon: 'pi pi-tag',
+        icon: 'di di-tag',
       },
       {
         name: 'Update',
-        icon: 'pi pi-tag',
+        icon: 'di di-tag',
       },
       {
         name: 'Marketing',
-        icon: 'pi pi-tag',
+        icon: 'di di-tag',
       },
       {
         name: 'HR',
-        icon: 'pi pi-tag',
+        icon: 'di di-tag',
       },
     ],
   },
@@ -258,7 +258,7 @@ function onSelectionChange(checked: any) {
         <div class="text-xl font-medium leading-7 text-color">
           Mails
         </div>
-        <Button icon="pi pi-plus" class="w-8 h-8" />
+        <Button icon="di di-plus" class="w-8 h-8" />
       </div>
       <div class="flex-1 flex flex-col overflow-auto justify-between gap-4 pt-4 pb-4 px-4">
         <div class="flex-1 overflow-auto flex flex-col gap-2">
@@ -333,23 +333,23 @@ function onSelectionChange(checked: any) {
           <div class="flex xl:items-center justify-between gap-2 flex-col xl:flex-row">
             <div class="flex items-center gap-2">
               <Checkbox v-model="checked" :binary="true" class="mr-1" @update:model-value="onSelectionChange" />
-              <Button icon="pi pi-envelope" variant="outlined" severity="secondary" />
-              <Button icon="pi pi-exclamation-circle" variant="outlined" severity="secondary" />
-              <Button icon="pi pi-tag" variant="outlined" severity="secondary" />
-              <Button icon="pi pi-inbox" label="Archive" variant="outlined" severity="secondary" />
-              <Button icon="pi pi-trash" label="Trash" variant="outlined" severity="secondary" />
+              <Button icon="di di-envelope" variant="outlined" severity="secondary" />
+              <Button icon="di di-exclamation-circle" variant="outlined" severity="secondary" />
+              <Button icon="di di-tag" variant="outlined" severity="secondary" />
+              <Button icon="di di-inbox" label="Archive" variant="outlined" severity="secondary" />
+              <Button icon="di di-trash" label="Trash" variant="outlined" severity="secondary" />
             </div>
             <div class="flex items-center gap-2">
               <IconField class="w-6/12 xl:max-w-36">
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText v-model="search" placeholder="Search" class="w-full" />
               </IconField>
-              <Button icon="pi pi-filter" variant="outlined" severity="secondary" />
+              <Button icon="di di-filter" variant="outlined" severity="secondary" />
               <Divider layout="vertical" class="m-0" />
-              <Button icon="pi pi-refresh" variant="outlined" severity="secondary" />
+              <Button icon="di di-refresh" variant="outlined" severity="secondary" />
               <Button label="1 of 15" class="whitespace-nowrap!" variant="outlined" severity="secondary" />
-              <Button icon="pi pi-chevron-left" variant="outlined" severity="secondary" />
-              <Button icon="pi pi-chevron-right" variant="outlined" severity="secondary" />
+              <Button icon="di di-chevron-left" variant="outlined" severity="secondary" />
+              <Button icon="di di-chevron-right" variant="outlined" severity="secondary" />
             </div>
           </div>
         </template>
@@ -360,7 +360,7 @@ function onSelectionChange(checked: any) {
         <Column field="bookmarked" header-style="width: 1rem" style="width: 1rem; padding: 0.5rem">
           <template #body="{ data }">
             <div @click="data.bookmarked = !data.bookmarked" @click.stop>
-              <i :class="data.bookmarked ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'" />
+              <i :class="data.bookmarked ? 'di di-bookmark-fill' : 'di di-bookmark'" />
             </div>
           </template>
         </Column>

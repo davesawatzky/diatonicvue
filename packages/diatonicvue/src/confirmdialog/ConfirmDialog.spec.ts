@@ -23,7 +23,7 @@ describe('confirmDialog', () => {
           confirmation: {
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
           },
           visible: true,
         }
@@ -57,7 +57,7 @@ describe('confirmDialog', () => {
           confirmation: {
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
             accept: () => {},
             reject: () => {},
           },
@@ -90,7 +90,7 @@ describe('confirmDialog', () => {
           confirmation: {
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
             accept: () => {},
             reject: () => {},
           },
@@ -123,7 +123,7 @@ describe('confirmDialog', () => {
           confirmation: {
             message: 'Are you sure you want to proceed?',
             header: 'Confirmation',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
           },
           visible: true,
         }
@@ -154,7 +154,7 @@ describe('confirmDialog', () => {
             group: 'positionDialog',
             message: 'Do you want to delete this record?',
             header: 'Delete Confirmation',
-            icon: 'pi pi-info-circle',
+            icon: 'di di-info-circle',
             position: 'bottom',
           },
           visible: true,

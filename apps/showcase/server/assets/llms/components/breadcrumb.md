@@ -66,7 +66,7 @@ Items with navigation are defined with templating to be able to use a router lin
 import { ref } from "vue";
 
 const home = ref({
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     route: '/introduction'
 });
 const items = ref([
@@ -113,8 +113,8 @@ Custom content can be placed inside the items using the item template. The divid
 <script setup>
 import { ref } from "vue";
 
-const home = ref({ icon: 'pi pi-home' });
-const items = ref([{ icon: 'pi pi-sitemap' }, { icon: 'pi pi-book' }, { icon: 'pi pi-wallet' }, { icon: 'pi pi-shopping-bag' }, { icon: 'pi pi-calculator' }]);
+const home = ref({ icon: 'di di-home' });
+const items = ref([{ icon: 'di di-sitemap' }, { icon: 'di di-book' }, { icon: 'di di-wallet' }, { icon: 'di di-shopping-bag' }, { icon: 'di di-calculator' }]);
 <\/script>
 ```
 </details>

@@ -9,9 +9,9 @@ const code = ref(`
 <template>
     <Toolbar>
         <template #start>
-            <SecondaryButton icon="pi pi-plus" class="mr-2" text />
-            <SecondaryButton icon="pi pi-print" class="mr-2" text />
-            <SecondaryButton icon="pi pi-upload" severity="secondary" text />
+            <SecondaryButton icon="di di-plus" class="mr-2" text />
+            <SecondaryButton icon="di di-print" class="mr-2" text />
+            <SecondaryButton icon="di di-upload" severity="secondary" text />
         </template>
 
         <template #center>
@@ -19,7 +19,7 @@ const code = ref(`
         </template>
 
         <template #end>
-            <Button icon="pi pi-check" />
+            <Button icon="di di-check" />
         </template>
     </Toolbar>
 </template>
@@ -40,9 +40,9 @@ import Toolbar from '@/volt/Toolbar.vue';
   <div class="card">
     <Toolbar>
       <template #start>
-        <SecondaryButton icon="pi pi-plus" class="mr-2" text />
-        <SecondaryButton icon="pi pi-print" class="mr-2" text />
-        <SecondaryButton icon="pi pi-upload" severity="secondary" text />
+        <SecondaryButton icon="di di-plus" class="mr-2" text />
+        <SecondaryButton icon="di di-print" class="mr-2" text />
+        <SecondaryButton icon="di di-upload" severity="secondary" text />
       </template>
 
       <template #center>

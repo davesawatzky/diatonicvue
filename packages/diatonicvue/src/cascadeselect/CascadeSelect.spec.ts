@@ -124,16 +124,16 @@ describe('cascadeSelect.vue', () => {
 
   it('should accept custom icons', async () => {
     wrapper.setProps({
-      dropdownIcon: 'pi pi-discord',
-      optionGroupIcon: 'pi pi-bell',
+      dropdownIcon: 'di di-discord',
+      optionGroupIcon: 'di di-bell',
     })
 
     await nextTick()
 
-    expect(wrapper.find('.p-cascadeselect-dropdown-icon').classes()).toContain('pi-discord')
+    expect(wrapper.find('.p-cascadeselect-dropdown-icon').classes()).toContain('di-discord')
 
     await wrapper.trigger('click')
 
-    expect(wrapper.find('.p-cascadeselect-group-icon').classes()).toContain('pi-bell')
+    expect(wrapper.find('.p-cascadeselect-group-icon').classes()).toContain('di-bell')
   })
 })

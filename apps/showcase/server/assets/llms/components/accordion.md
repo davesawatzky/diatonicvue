@@ -358,7 +358,7 @@ Only one tab at a time can be active by default, enabling multiple property chan
 Custom content for a header is defined with the default slot. The optional as property controls the default container element of a header, for example setting it to a div renders a div for the header instead of a button. The asChild option enables the headless mode for further customization by passing callbacks and properties to implement your own header.
 
 ```vue
-<Accordion value="0" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+<Accordion value="0" expandIcon="di di-plus" collapseIcon="di di-minus">
     <AccordionPanel value="0">
         <AccordionHeader>
             <span class="flex items-center gap-2 w-full">
@@ -413,7 +413,7 @@ Custom content for a header is defined with the default slot. The optional as pr
 ```vue
 <template>
     <div class="card">
-        <Accordion value="0" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+        <Accordion value="0" expandIcon="di di-plus" collapseIcon="di di-minus">
             <AccordionPanel value="0">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">

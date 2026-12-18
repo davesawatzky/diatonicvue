@@ -3,10 +3,10 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<i class="pi pi-check" style="font-size: 1rem"></i>
-<i class="pi pi-times" style="font-size: 1.5rem"></i>
-<i class="pi pi-search" style="font-size: 2rem"></i>
-<i class="pi pi-user" style="font-size: 2.5rem"></i>
+<i class="di di-check" style="font-size: 1rem"></i>
+<i class="di di-times" style="font-size: 1.5rem"></i>
+<i class="di di-search" style="font-size: 2rem"></i>
+<i class="di di-user" style="font-size: 2.5rem"></i>
 `,
 })
 </script>
@@ -16,10 +16,10 @@ const code = ref({
     <p>Size of an icon is controlled with the font-size property of the element.</p>
   </DocSectionText>
   <div class="card flex justify-center items-center gap-4">
-    <i class="pi pi-check" style="font-size: 1rem" />
-    <i class="pi pi-times" style="font-size: 1.5rem" />
-    <i class="pi pi-search" style="font-size: 2rem" />
-    <i class="pi pi-user" style="font-size: 2.5rem" />
+    <i class="di di-check" style="font-size: 1rem" />
+    <i class="di di-times" style="font-size: 1.5rem" />
+    <i class="di di-search" style="font-size: 2rem" />
+    <i class="di di-user" style="font-size: 2.5rem" />
   </div>
   <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
 </template>

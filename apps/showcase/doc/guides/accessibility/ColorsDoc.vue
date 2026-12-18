@@ -28,11 +28,11 @@
     <div class="flex">
       <div class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900" style="border-radius: 10px">
         <span class="text-indigo-500">Indigo 500</span>
-        <i class="text-indigo-500 pi pi-times-circle mt-4 text-xl" />
+        <i class="text-indigo-500 di di-times-circle mt-4 text-xl" />
       </div>
       <div class="h-32 w-32 flex flex-col justify-center items-center mr-8 font-bold bg-gray-900" style="border-radius: 10px">
         <span class="text-indigo-200">Indigo 200</span>
-        <i class="text-indigo-200 pi pi-check-circle mt-4 text-xl" />
+        <i class="text-indigo-200 di di-check-circle mt-4 text-xl" />
       </div>
     </div>
   </DocSectionText>

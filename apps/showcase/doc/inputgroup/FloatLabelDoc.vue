@@ -8,7 +8,7 @@ const code = ref({
   basic: `
 <InputGroup>
     <InputGroupAddon>
-        <i class="pi pi-user"></i>
+        <i class="di di-user"></i>
     </InputGroupAddon>
     <FloatLabel>
         <InputText id="over_label" v-model="value1" />
@@ -38,7 +38,7 @@ const code = ref({
     <div class="card flex flex-col md:items-end md:flex-row gap-4">
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-user"></i>
+                <i class="di di-user"></i>
             </InputGroupAddon>
             <FloatLabel>
                 <InputText id="over_label" v-model="value1" />
@@ -82,7 +82,7 @@ export default {
     <div class="card flex flex-col md:items-end md:flex-row gap-4">
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-user"></i>
+                <i class="di di-user"></i>
             </InputGroupAddon>
             <FloatLabel>
                 <InputText id="over_label" v-model="value1" />
@@ -131,7 +131,7 @@ const value3 = ref(null);
   <div class="card flex flex-col md:items-end md:flex-row gap-4">
     <InputGroup>
       <InputGroupAddon>
-        <i class="pi pi-user" />
+        <i class="di di-user" />
       </InputGroupAddon>
       <FloatLabel>
         <InputText id="over_label" v-model="value1" />

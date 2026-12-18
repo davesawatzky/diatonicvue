@@ -33,13 +33,13 @@ const code = ref({
   basic: `
 <Toolbar class="mb-6">
     <template #start>
-        <Button label="New" icon="pi pi-plus" class="mr-2" @click="openNew" />
-        <Button label="Delete" icon="pi pi-trash" severity="danger" variant="outlined" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
+        <Button label="New" icon="di di-plus" class="mr-2" @click="openNew" />
+        <Button label="Delete" icon="di di-trash" severity="danger" variant="outlined" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
     </template>
 
     <template #end>
         <FileUpload mode="basic" accept="image/*" :maxFileSize="1000000" label="Import" customUpload chooseLabel="Import" class="mr-2" auto :chooseButtonProps="{ severity: 'secondary' }" />
-        <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
+        <Button label="Export" icon="di di-upload" severity="secondary" @click="exportCSV($event)" />
     </template>
 </Toolbar>
 
@@ -60,7 +60,7 @@ const code = ref({
             <h4 class="m-0">Manage Products</h4>
             <IconField>
                 <InputIcon>
-                    <i class="pi pi-search" />
+                    <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters['global'].value" placeholder="Search..." />
             </IconField>
@@ -93,8 +93,8 @@ const code = ref({
     </Column>
     <Column :exportable="false" style="min-width: 12rem">
         <template #body="slotProps">
-            <Button icon="pi pi-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
-            <Button icon="pi pi-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
+            <Button icon="di di-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
+            <Button icon="di di-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
         </template>
     </Column>
 </DataTable>
@@ -105,13 +105,13 @@ const code = ref({
         <div class="card">
             <Toolbar class="mb-6">
                 <template #start>
-                    <Button label="New" icon="pi pi-plus" class="mr-2" @click="openNew" />
-                    <Button label="Delete" icon="pi pi-trash" severity="danger" variant="outlined" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
+                    <Button label="New" icon="di di-plus" class="mr-2" @click="openNew" />
+                    <Button label="Delete" icon="di di-trash" severity="danger" variant="outlined" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
                 </template>
 
                 <template #end>
                     <FileUpload mode="basic" accept="image/*" :maxFileSize="1000000" label="Import" customUpload chooseLabel="Import" class="mr-2" auto :chooseButtonProps="{ severity: 'secondary' }" />
-                    <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
+                    <Button label="Export" icon="di di-upload" severity="secondary" @click="exportCSV($event)" />
                 </template>
             </Toolbar>
 
@@ -132,7 +132,7 @@ const code = ref({
                         <h4 class="m-0">Manage Products</h4>
                         <IconField>
                             <InputIcon>
-                                <i class="pi pi-search" />
+                                <i class="di di-search" />
                             </InputIcon>
                             <InputText v-model="filters['global'].value" placeholder="Search..." />
                         </IconField>
@@ -165,8 +165,8 @@ const code = ref({
                 </Column>
                 <Column :exportable="false" style="min-width: 12rem">
                     <template #body="slotProps">
-                        <Button icon="pi pi-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
-                        <Button icon="pi pi-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
+                        <Button icon="di di-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
+                        <Button icon="di di-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
                     </template>
                 </Column>
             </DataTable>
@@ -224,33 +224,33 @@ const code = ref({
             </div>
 
             <template #footer>
-                <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-                <Button label="Save" icon="pi pi-check" @click="saveProduct" />
+                <Button label="Cancel" icon="di di-times" text @click="hideDialog" />
+                <Button label="Save" icon="di di-check" @click="saveProduct" />
             </template>
         </Dialog>
 
         <Dialog v-model:visible="deleteProductDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
             <div class="flex items-center gap-4">
-                <i class="pi pi-exclamation-triangle text-3xl!" />
+                <i class="di di-exclamation-triangle text-3xl!" />
                 <span v-if="product"
                     >Are you sure you want to delete <b>{{ product.name }}</b
                     >?</span
                 >
             </div>
             <template #footer>
-                <Button label="No" icon="pi pi-times" text @click="deleteProductDialog = false" severity="secondary" variant="text" />
-                <Button label="Yes" icon="pi pi-check" @click="deleteProduct" severity="danger" />
+                <Button label="No" icon="di di-times" text @click="deleteProductDialog = false" severity="secondary" variant="text" />
+                <Button label="Yes" icon="di di-check" @click="deleteProduct" severity="danger" />
             </template>
         </Dialog>
 
         <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
             <div class="flex items-center gap-4">
-                <i class="pi pi-exclamation-triangle text-3xl!" />
+                <i class="di di-exclamation-triangle text-3xl!" />
                 <span v-if="product">Are you sure you want to delete the selected products?</span>
             </div>
             <template #footer>
-                <Button label="No" icon="pi pi-times" text @click="deleteProductsDialog = false" severity="secondary" variant="text" />
-                <Button label="Yes" icon="pi pi-check" text @click="deleteSelectedProducts" severity="danger" />
+                <Button label="No" icon="di di-times" text @click="deleteProductsDialog = false" severity="secondary" variant="text" />
+                <Button label="Yes" icon="di di-check" text @click="deleteSelectedProducts" severity="danger" />
             </template>
         </Dialog>
 	</div>
@@ -397,13 +397,13 @@ export default {
         <div class="card">
             <Toolbar class="mb-6">
                 <template #start>
-                    <Button label="New" icon="pi pi-plus" class="mr-2" @click="openNew" />
-                    <Button label="Delete" icon="pi pi-trash" severity="danger" variant="outlined" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
+                    <Button label="New" icon="di di-plus" class="mr-2" @click="openNew" />
+                    <Button label="Delete" icon="di di-trash" severity="danger" variant="outlined" @click="confirmDeleteSelected" :disabled="!selectedProducts || !selectedProducts.length" />
                 </template>
 
                 <template #end>
                     <FileUpload mode="basic" accept="image/*" :maxFileSize="1000000" label="Import" customUpload chooseLabel="Import" class="mr-2" auto :chooseButtonProps="{ severity: 'secondary' }" />
-                    <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
+                    <Button label="Export" icon="di di-upload" severity="secondary" @click="exportCSV($event)" />
                 </template>
             </Toolbar>
 
@@ -424,7 +424,7 @@ export default {
                         <h4 class="m-0">Manage Products</h4>
                         <IconField>
                             <InputIcon>
-                                <i class="pi pi-search" />
+                                <i class="di di-search" />
                             </InputIcon>
                             <InputText v-model="filters['global'].value" placeholder="Search..." />
                         </IconField>
@@ -457,8 +457,8 @@ export default {
                 </Column>
                 <Column :exportable="false" style="min-width: 12rem">
                     <template #body="slotProps">
-                        <Button icon="pi pi-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
-                        <Button icon="pi pi-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
+                        <Button icon="di di-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
+                        <Button icon="di di-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
                     </template>
                 </Column>
             </DataTable>
@@ -516,33 +516,33 @@ export default {
             </div>
 
             <template #footer>
-                <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-                <Button label="Save" icon="pi pi-check" @click="saveProduct" />
+                <Button label="Cancel" icon="di di-times" text @click="hideDialog" />
+                <Button label="Save" icon="di di-check" @click="saveProduct" />
             </template>
         </Dialog>
 
         <Dialog v-model:visible="deleteProductDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
             <div class="flex items-center gap-4">
-                <i class="pi pi-exclamation-triangle text-3xl!" />
+                <i class="di di-exclamation-triangle text-3xl!" />
                 <span v-if="product"
                     >Are you sure you want to delete <b>{{ product.name }}</b
                     >?</span
                 >
             </div>
             <template #footer>
-                <Button label="No" icon="pi pi-times" text @click="deleteProductDialog = false" severity="secondary" variant="text" />
-                <Button label="Yes" icon="pi pi-check" @click="deleteProduct" severity="danger" />
+                <Button label="No" icon="di di-times" text @click="deleteProductDialog = false" severity="secondary" variant="text" />
+                <Button label="Yes" icon="di di-check" @click="deleteProduct" severity="danger" />
             </template>
         </Dialog>
 
         <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
             <div class="flex items-center gap-4">
-                <i class="pi pi-exclamation-triangle text-3xl!" />
+                <i class="di di-exclamation-triangle text-3xl!" />
                 <span v-if="product">Are you sure you want to delete the selected products?</span>
             </div>
             <template #footer>
-                <Button label="No" icon="pi pi-times" text @click="deleteProductsDialog = false" severity="secondary" variant="text" />
-                <Button label="Yes" icon="pi pi-check" text @click="deleteSelectedProducts" severity="danger" />
+                <Button label="No" icon="di di-times" text @click="deleteProductsDialog = false" severity="secondary" variant="text" />
+                <Button label="Yes" icon="di di-check" text @click="deleteSelectedProducts" severity="danger" />
             </template>
         </Dialog>
 	</div>
@@ -831,13 +831,13 @@ initFilters()
     <div class="card">
       <Toolbar class="mb-6">
         <template #start>
-          <Button label="New" icon="pi pi-plus" class="mr-2" @click="openNew" />
-          <Button label="Delete" icon="pi pi-trash" severity="danger" variant="outlined" :disabled="!selectedProducts || !selectedProducts.length" @click="confirmDeleteSelected" />
+          <Button label="New" icon="di di-plus" class="mr-2" @click="openNew" />
+          <Button label="Delete" icon="di di-trash" severity="danger" variant="outlined" :disabled="!selectedProducts || !selectedProducts.length" @click="confirmDeleteSelected" />
         </template>
 
         <template #end>
           <FileUpload mode="basic" accept="image/*" :max-file-size="1000000" label="Import" custom-upload choose-label="Import" class="mr-2" auto :choose-button-props="{ severity: 'secondary' }" />
-          <Button label="Export" icon="pi pi-upload" severity="secondary" @click="exportCSV($event)" />
+          <Button label="Export" icon="di di-upload" severity="secondary" @click="exportCSV($event)" />
         </template>
       </Toolbar>
 
@@ -860,7 +860,7 @@ initFilters()
             </h4>
             <IconField>
               <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
               </InputIcon>
               <InputText v-model="filters.global.value" placeholder="Search..." />
             </IconField>
@@ -893,8 +893,8 @@ initFilters()
         </Column>
         <Column :exportable="false" style="min-width: 12rem">
           <template #body="slotProps">
-            <Button icon="pi pi-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
-            <Button icon="pi pi-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
+            <Button icon="di di-pencil" variant="outlined" rounded class="mr-2" @click="editProduct(slotProps.data)" />
+            <Button icon="di di-trash" variant="outlined" rounded severity="danger" @click="confirmDeleteProduct(slotProps.data)" />
           </template>
         </Column>
       </DataTable>
@@ -953,30 +953,30 @@ initFilters()
     </div>
 
     <template #footer>
-      <Button label="Cancel" icon="pi pi-times" text @click="hideDialog" />
-      <Button label="Save" icon="pi pi-check" @click="saveProduct" />
+      <Button label="Cancel" icon="di di-times" text @click="hideDialog" />
+      <Button label="Save" icon="di di-check" @click="saveProduct" />
     </template>
   </Dialog>
 
   <Dialog v-model:visible="deleteProductDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
     <div class="flex items-center gap-4">
-      <i class="pi pi-exclamation-triangle text-3xl!" />
+      <i class="di di-exclamation-triangle text-3xl!" />
       <span v-if="product">Are you sure you want to delete <b>{{ product.name }}</b>?</span>
     </div>
     <template #footer>
-      <Button label="No" icon="pi pi-times" text severity="secondary" variant="text" @click="deleteProductDialog = false" />
-      <Button label="Yes" icon="pi pi-check" severity="danger" @click="deleteProduct" />
+      <Button label="No" icon="di di-times" text severity="secondary" variant="text" @click="deleteProductDialog = false" />
+      <Button label="Yes" icon="di di-check" severity="danger" @click="deleteProduct" />
     </template>
   </Dialog>
 
   <Dialog v-model:visible="deleteProductsDialog" :style="{ width: '450px' }" header="Confirm" :modal="true">
     <div class="flex items-center gap-4">
-      <i class="pi pi-exclamation-triangle text-3xl!" />
+      <i class="di di-exclamation-triangle text-3xl!" />
       <span v-if="product">Are you sure you want to delete the selected products?</span>
     </div>
     <template #footer>
-      <Button label="No" icon="pi pi-times" text severity="secondary" variant="text" @click="deleteProductsDialog = false" />
-      <Button label="Yes" icon="pi pi-check" text severity="danger" @click="deleteSelectedProducts" />
+      <Button label="No" icon="di di-times" text severity="secondary" variant="text" @click="deleteProductsDialog = false" />
+      <Button label="Yes" icon="di di-check" text severity="danger" @click="deleteSelectedProducts" />
     </template>
   </Dialog>
 

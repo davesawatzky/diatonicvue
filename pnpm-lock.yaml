@@ -183,6 +183,9 @@ settings:
 
 catalogs:
   app:
+    '@docsearch/css':
+      specifier: ^3
+      version: 3.9.0
     '@docsearch/js':
       specifier: ^3
       version: 3.9.0
@@ -220,9 +223,6 @@ catalogs:
     '@stackblitz/sdk':
       specifier: ^1.11.1
       version: 1.11.1
-    primeicons:
-      specifier: ^7.0.0
-      version: 7.0.0
     tailwindcss-primeui:
       specifier: ^0.6.1
       version: 0.6.1
@@ -288,6 +288,9 @@ importers:
       '@diatonicvue/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@diatonicvue/diatonicicons':
+        specifier: workspace:*
+        version: link:../../packages/diatonicicons
       '@diatonicvue/forms':
         specifier: workspace:*
         version: link:../../packages/forms
@@ -297,6 +300,9 @@ importers:
       '@diatonicvue/nuxt-module':
         specifier: workspace:*
         version: link:../../packages/nuxt-module
+      '@docsearch/css':
+        specifier: catalog:app
+        version: 3.9.0
       '@docsearch/js':
         specifier: catalog:app
         version: 3.9.0(@algolia/client-search@5.65.1)(search-insights@2.17.3)
@@ -315,9 +321,6 @@ importers:
       diatonicvue:
         specifier: workspace:*
         version: link:../../packages/diatonicvue
-      primeicons:
-        specifier: 'catalog:'
-        version: 7.0.0
       quill:
         specifier: catalog:app
         version: 2.0.3
@@ -361,6 +364,9 @@ importers:
 
   apps/volt:
     dependencies:
+      '@diatonicvue/diatonicicons':
+        specifier: workspace:*
+        version: link:../../packages/diatonicicons
       '@docsearch/js':
         specifier: catalog:app
         version: 3.9.0(@algolia/client-search@5.65.1)(search-insights@2.17.3)
@@ -370,9 +376,6 @@ importers:
       diatonicvue:
         specifier: workspace:*
         version: link:../../packages/diatonicvue
-      primeicons:
-        specifier: 'catalog:'
-        version: 7.0.0
     devDependencies:
       '@stackblitz/sdk':
         specifier: 'catalog:'
@@ -437,6 +440,8 @@ importers:
         version: 'link:'
     linkDirectory: false
     publishDirectory: dist
+
+  packages/diatonicicons: {}
 
   packages/diatonicvue:
     dependencies:
@@ -5738,9 +5743,6 @@ packages:
   pretty-bytes@7.2.0:
     resolution: {integrity: sha512-T2kroepGB5DRVbkN/nOpW03+VRWqdtJhZNuCW3wYk3chdPjgi4GcTBOaxWfHq1MIM0ypidxsSWbQaAiRpxnXmg==}
     engines: {node: '>=20'}
-
-  primeicons@7.0.0:
-    resolution: {integrity: sha512-jK3Et9UzwzTsd6tzl2RmwrVY/b8raJ3QZLzoDACj+oTJ0oX7L9Hy+XnVwgo4QVKlKpnP/Ur13SXV/pVh4LzaDw==}
 
   process-nextick-args@2.0.1:
     resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
@@ -13818,8 +13820,6 @@ snapshots:
   prelude-ls@1.2.1: {}
 
   pretty-bytes@7.2.0: {}
-
-  primeicons@7.0.0: {}
 
   process-nextick-args@2.0.1: {}
 

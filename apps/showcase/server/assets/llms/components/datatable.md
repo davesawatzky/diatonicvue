@@ -350,8 +350,8 @@ const toast = useToast();
 const products = ref();
 const selectedProduct = ref();
 const menuModel = ref([
-    {label: 'View', icon: 'pi pi-fw pi-search', command: () => viewProduct(selectedProduct)},
-    {label: 'Delete', icon: 'pi pi-fw pi-times', command: () => deleteProduct(selectedProduct)}
+    {label: 'View', icon: 'di di-fw di-search', command: () => viewProduct(selectedProduct)},
+    {label: 'Delete', icon: 'di di-fw di-times', command: () => deleteProduct(selectedProduct)}
 ]);
 const onRowContextMenu = (event) => {
     cm.value.show(event.originalEvent);
@@ -422,7 +422,7 @@ DataTable can export its data to CSV format.
 <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
     <template #header>
         <div class="text-end pb-4">
-            <Button icon="pi pi-external-link" label="Export" @click="exportCSV($event)" />
+            <Button icon="di di-external-link" label="Export" @click="exportCSV($event)" />
         </div>
     </template>
     <Column field="code" header="Code" exportHeader="Product Code"></Column>
@@ -441,7 +441,7 @@ DataTable can export its data to CSV format.
         <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">
             <template #header>
                 <div class="text-end pb-4">
-                    <Button icon="pi pi-external-link" label="Export" @click="exportCSV($event)" />
+                    <Button icon="di di-external-link" label="Export" @click="exportCSV($event)" />
                 </div>
             </template>
             <Column field="code" header="Code" exportHeader="Product Code"></Column>
@@ -755,8 +755,8 @@ Row expansion is controlled with expandedRows property. The column that has the 
         @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
     <template #header>
         <div class="flex flex-wrap justify-end gap-2">
-            <Button variant="text" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button variant="text" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button variant="text" icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button variant="text" icon="di di-minus" label="Collapse All" @click="collapseAll" />
         </div>
     </template>
     <Column expander style="width: 5rem" />
@@ -801,7 +801,7 @@ Row expansion is controlled with expandedRows property. The column that has the 
                 </Column>
                 <Column headerStyle="width:4rem">
                     <template #body>
-                        <Button icon="pi pi-search" />
+                        <Button icon="di di-search" />
                     </template>
                 </Column>
             </DataTable>
@@ -820,8 +820,8 @@ Row expansion is controlled with expandedRows property. The column that has the 
                 @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
             <template #header>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <Button variant="text" icon="pi pi-plus" label="Expand All" @click="expandAll" />
-                    <Button variant="text" icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+                    <Button variant="text" icon="di di-plus" label="Expand All" @click="expandAll" />
+                    <Button variant="text" icon="di di-minus" label="Collapse All" @click="collapseAll" />
                 </div>
             </template>
             <Column expander style="width: 5rem" />
@@ -866,7 +866,7 @@ Row expansion is controlled with expandedRows property. The column that has the 
                         </Column>
                         <Column headerStyle="width:4rem">
                             <template #body>
-                                <Button icon="pi pi-search" />
+                                <Button icon="di di-search" />
                             </template>
                         </Column>
                     </DataTable>
@@ -1006,7 +1006,7 @@ Stateful table allows keeping the state such as page, sort and filtering either 
     <template #header>
         <IconField>
             <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
             </InputIcon>
             <InputText v-model="filters['global'].value" placeholder="Global Search" />
         </IconField>
@@ -1073,7 +1073,7 @@ Stateful table allows keeping the state such as page, sort and filtering either 
             <template #header>
                 <IconField>
                 <InputIcon>
-                    <i class="pi pi-search" />
+                    <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters['global'].value" placeholder="Global Search" />
             </IconField>
@@ -1237,7 +1237,7 @@ Custom content at header and footer sections are supported via templating.
     <template #header>
         <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xl font-bold">Products</span>
-            <Button icon="pi pi-refresh" rounded raised />
+            <Button icon="di di-refresh" rounded raised />
         </div>
     </template>
     <Column field="name" header="Name"></Column>
@@ -1276,7 +1276,7 @@ Custom content at header and footer sections are supported via templating.
             <template #header>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xl font-bold">Products</span>
-                    <Button icon="pi pi-refresh" rounded raised />
+                    <Button icon="di di-refresh" rounded raised />
                 </div>
             </template>
             <Column field="name" header="Name"></Column>

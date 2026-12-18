@@ -7,7 +7,7 @@ const checked = ref(false)
 const code = ref(`
 <template>
     <div class="card flex justify-center">
-        <ToggleButton v-model="checked" onLabel="Locked" offLabel="Unlocked" onIcon="pi pi-lock" offIcon="pi pi-lock-open" class="w-36" aria-label="Do you confirm" />
+        <ToggleButton v-model="checked" onLabel="Locked" offLabel="Unlocked" onIcon="di di-lock" offIcon="di di-lock-open" class="w-36" aria-label="Do you confirm" />
     </div>
 </template>
 
@@ -25,7 +25,7 @@ const checked = ref(false);
     <p>Icons and Labels can be customized using <i>onLabel</i>, <i>offLabel</i>, <i>onIcon</i> and <i>offIcon</i> properties.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <ToggleButton v-model="checked" on-label="Locked" off-label="Unlocked" on-icon="pi pi-lock" off-icon="pi pi-lock-open" class="w-36" aria-label="Do you confirm" />
+    <ToggleButton v-model="checked" on-label="Locked" off-label="Unlocked" on-icon="di di-lock" off-icon="di di-lock-open" class="w-36" aria-label="Do you confirm" />
   </div>
   <DocSectionCode :code="code" />
 </template>

@@ -21,7 +21,7 @@ describe('confirmPopup', () => {
         return {
           confirmation: {
             message: 'Are you sure you want to proceed?',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
           },
           visible: true,
         }
@@ -49,7 +49,7 @@ describe('confirmPopup', () => {
         return {
           confirmation: {
             message: 'Are you sure you want to proceed?',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
             accept: () => {},
             reject: () => {},
           },
@@ -81,7 +81,7 @@ describe('confirmPopup', () => {
         return {
           confirmation: {
             message: 'Are you sure you want to proceed?',
-            icon: 'pi pi-exclamation-triangle',
+            icon: 'di di-exclamation-triangle',
             accept: () => {},
             reject: () => {},
           },

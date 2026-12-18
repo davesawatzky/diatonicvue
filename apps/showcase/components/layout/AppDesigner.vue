@@ -261,16 +261,16 @@ function removeAlphaTransparency(color: string | undefined): string | undefined 
       <div class="flex items-center justify-between p-5">
         <div class="flex items-center gap-2">
           <button v-if="$appState.designer.activeView !== 'dashboard'" type="button" class="icon-btn" @click="openDashboard">
-            <i class="pi pi-chevron-left" />
+            <i class="di di-chevron-left" />
           </button>
           <span class="font-bold text-xl">{{ viewTitle }}</span>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" class="icon-btn" @click="toggleDarkMode">
-            <i class="pi" :class="[{ 'pi-moon': $appState.darkTheme, 'pi-sun': !$appState.darkTheme }]" />
+            <i class="di" :class="[{ 'di-moon': $appState.darkTheme, 'di-sun': !$appState.darkTheme }]" />
           </button>
           <button type="button" class="icon-btn" @click="closeCallback">
-            <i class="pi pi-times" />
+            <i class="di di-times" />
           </button>
         </div>
       </div>

@@ -102,7 +102,7 @@ describe('orderList.vue', () => {
                             </div>
                             <div class="product-list-detail">
                                 <h6 class="mb-2">{{slotProps.item.name}}</h6>
-                                <i class="pi pi-tag product-category-icon"></i>
+                                <i class="di di-tag product-category-icon"></i>
                                 <span class="product-category">{{slotProps.item.category}}</span>
                             </div>
                             <div class="product-list-action">

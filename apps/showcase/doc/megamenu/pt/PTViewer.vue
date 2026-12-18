@@ -5,7 +5,7 @@ import { getPTOptions } from '@/components/doc/helpers'
 const items = ref([
   {
     label: 'Furniture',
-    icon: 'pi pi-box',
+    icon: 'di di-box',
     items: [
       [
         {
@@ -57,7 +57,7 @@ const items = ref([
   },
   {
     label: 'Electronics',
-    icon: 'pi pi-mobile',
+    icon: 'di di-mobile',
     items: [
       [
         {
@@ -104,7 +104,7 @@ const items = ref([
   },
   {
     label: 'Sports',
-    icon: 'pi pi-clock',
+    icon: 'di di-clock',
     items: [
       [
         {

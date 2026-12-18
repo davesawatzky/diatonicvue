@@ -5,7 +5,7 @@ const code = ref({
   basic: `
 <Image alt="Image" preview>
     <template #previewicon>
-        <i class="pi pi-search"></i>
+        <i class="di di-search"></i>
     </template>
     <template #image>
         <img src="/thumbnail.jpg" alt="image" />
@@ -20,7 +20,7 @@ const code = ref({
     <div class="card flex justify-center">
         <Image alt="Image" preview>
             <template #previewicon>
-                <i class="pi pi-search"></i>
+                <i class="di di-search"></i>
             </template>
             <template #image>
                 <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250" />
@@ -37,7 +37,7 @@ const code = ref({
     <div class="card flex justify-center">
         <Image alt="Image" preview>
             <template #previewicon>
-                <i class="pi pi-search"></i>
+                <i class="di di-search"></i>
             </template>
             <template #image>
                 <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250" />
@@ -62,7 +62,7 @@ const code = ref({
   <div class="card flex justify-center">
     <Image alt="Image" preview>
       <template #previewicon>
-        <i class="pi pi-search" />
+        <i class="di di-search" />
       </template>
       <template #image>
         <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250">

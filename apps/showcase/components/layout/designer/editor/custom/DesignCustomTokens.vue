@@ -123,7 +123,7 @@ if (extend) {
           :disabled="$appState.designer.theme.origin !== 'web'"
           @click="removeToken(index)"
         >
-          <i class="pi pi-times" />
+          <i class="di di-times" />
         </button>
       </div>
     </li>

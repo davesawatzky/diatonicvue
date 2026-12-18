@@ -17,7 +17,7 @@ function onShow() {
 const code = ref(`
 <template>
     <div class="card flex justify-center">
-        <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+        <Button label="Show" icon="di di-external-link" @click="dialogVisible = true" />
 
         <Dialog v-model:visible="dialogVisible" header="Flex Scroll" class="md:w-2/4 w-9/10" maximizable modal pt:content:class="h-80" @show="onShow">
             <DataTable :value="customers" scrollable scrollHeight="flex" tableStyle="min-width: 50rem">
@@ -27,7 +27,7 @@ const code = ref(`
                 <Column field="company" header="Company"></Column>
             </DataTable>
             <template #footer>
-                <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+                <Button label="Ok" icon="di di-check" @click="dialogVisible = false" />
             </template>
         </Dialog>
     </div>
@@ -59,7 +59,7 @@ const onShow = () => {
     </p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button label="Show" icon="pi pi-external-link" @click="dialogVisible = true" />
+    <Button label="Show" icon="di di-external-link" @click="dialogVisible = true" />
 
     <Dialog v-model:visible="dialogVisible" header="Flex Scroll" class="md:w-2/4 w-9/10" maximizable modal pt:content:class="h-80" @show="onShow">
       <DataTable :value="customers" scrollable scroll-height="flex" table-style="min-width: 50rem">
@@ -69,7 +69,7 @@ const onShow = () => {
         <Column field="company" header="Company" />
       </DataTable>
       <template #footer>
-        <Button label="Ok" icon="pi pi-check" @click="dialogVisible = false" />
+        <Button label="Ok" icon="di di-check" @click="dialogVisible = false" />
       </template>
     </Dialog>
   </div>

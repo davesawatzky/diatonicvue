@@ -6,8 +6,8 @@ const code = ref({
   basic: `
 <Knob v-model="value" :size="150" readonly />
 <div class="flex gap-2">
-    <Button icon="pi pi-plus" @click="value++" :disabled="value >= 100" />
-    <Button icon="pi pi-minus" @click="value--" :disabled="value <= 0" />
+    <Button icon="di di-plus" @click="value++" :disabled="value >= 100" />
+    <Button icon="di di-minus" @click="value--" :disabled="value <= 0" />
 </div>
 `,
   options: `
@@ -15,8 +15,8 @@ const code = ref({
     <div class="card flex flex-col items-center gap-2">
         <Knob v-model="value" :size="150" readonly />
         <div class="flex gap-2">
-            <Button icon="pi pi-plus" @click="value++" :disabled="value >= 100" />
-            <Button icon="pi pi-minus" @click="value--" :disabled="value <= 0" />
+            <Button icon="di di-plus" @click="value++" :disabled="value >= 100" />
+            <Button icon="di di-minus" @click="value--" :disabled="value <= 0" />
         </div>
     </div>
 </template>
@@ -36,8 +36,8 @@ export default {
     <div class="card flex flex-col items-center gap-2">
         <Knob v-model="value" :size="150" readonly />
         <div class="flex gap-2">
-            <Button icon="pi pi-plus" @click="value++" :disabled="value >= 100" />
-            <Button icon="pi pi-minus" @click="value--" :disabled="value <= 0" />
+            <Button icon="di di-plus" @click="value++" :disabled="value >= 100" />
+            <Button icon="di di-minus" @click="value--" :disabled="value <= 0" />
         </div>
     </div>
 </template>
@@ -58,8 +58,8 @@ const value = ref(0);
   <div class="card flex flex-col items-center gap-2">
     <Knob v-model="value" :size="150" readonly />
     <div class="flex gap-2">
-      <Button icon="pi pi-plus" :disabled="value >= 100" @click="value++" />
-      <Button icon="pi pi-minus" :disabled="value <= 0" @click="value--" />
+      <Button icon="di di-plus" :disabled="value >= 100" @click="value++" />
+      <Button icon="di di-minus" :disabled="value <= 0" @click="value--" />
     </div>
   </div>
   <DocSectionCode :code="code" />

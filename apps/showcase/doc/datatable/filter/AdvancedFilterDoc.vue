@@ -62,10 +62,10 @@ const code = ref({
         filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
     <template #header>
         <div class="flex justify-between">
-            <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+            <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
             <IconField>
                 <InputIcon>
-                    <i class="pi pi-search" />
+                    <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
             </IconField>
@@ -92,10 +92,10 @@ const code = ref({
             <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
         </template>
         <template #filterclear="{ filterCallback }">
-            <Button type="button" icon="pi pi-times" @click="filterCallback()" severity="secondary"></Button>
+            <Button type="button" icon="di di-times" @click="filterCallback()" severity="secondary"></Button>
         </template>
         <template #filterapply="{ filterCallback }">
-            <Button type="button" icon="pi pi-check" @click="filterCallback()" severity="success"></Button>
+            <Button type="button" icon="di di-check" @click="filterCallback()" severity="success"></Button>
         </template>
         <template #filterfooter>
             <div class="px-4 pt-0 pb-4 text-center">Customized Buttons</div>
@@ -161,7 +161,7 @@ const code = ref({
     </Column>
     <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
         <template #body="{ data }">
-            <i class="pi" :class="{ 'pi-check-circle text-green-500 ': data.verified, 'pi-times-circle text-red-500': !data.verified }"></i>
+            <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }"></i>
         </template>
         <template #filter="{ filterModel }">
             <label for="verified-filter" class="font-bold"> Verified </label>
@@ -177,10 +177,10 @@ const code = ref({
                 filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
             <template #header>
                 <div class="flex justify-between">
-                    <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+                    <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
                     <IconField>
                         <InputIcon>
-                            <i class="pi pi-search" />
+                            <i class="di di-search" />
                         </InputIcon>
                         <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
                     </IconField>
@@ -207,10 +207,10 @@ const code = ref({
                     <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
                 </template>
                 <template #filterclear="{ filterCallback }">
-                    <Button type="button" icon="pi pi-times" @click="filterCallback()" severity="secondary"></Button>
+                    <Button type="button" icon="di di-times" @click="filterCallback()" severity="secondary"></Button>
                 </template>
                 <template #filterapply="{ filterCallback }">
-                    <Button type="button" icon="pi pi-check" @click="filterCallback()" severity="success"></Button>
+                    <Button type="button" icon="di di-check" @click="filterCallback()" severity="success"></Button>
                 </template>
                 <template #filterfooter>
                     <div class="px-4 pt-0 pb-4 text-center">Customized Buttons</div>
@@ -276,7 +276,7 @@ const code = ref({
             </Column>
             <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
                 <template #body="{ data }">
-                    <i class="pi" :class="{ 'pi-check-circle text-green-500 ': data.verified, 'pi-times-circle text-red-500': !data.verified }"></i>
+                    <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }"></i>
                 </template>
                 <template #filter="{ filterModel }">
                     <label for="verified-filter" class="font-bold"> Verified </label>
@@ -384,10 +384,10 @@ export default {
                 filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
             <template #header>
                 <div class="flex justify-between">
-                    <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+                    <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
                     <IconField>
                         <InputIcon>
-                            <i class="pi pi-search" />
+                            <i class="di di-search" />
                         </InputIcon>
                         <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
                     </IconField>
@@ -414,10 +414,10 @@ export default {
                     <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
                 </template>
                 <template #filterclear="{ filterCallback }">
-                    <Button type="button" icon="pi pi-times" @click="filterCallback()" severity="secondary"></Button>
+                    <Button type="button" icon="di di-times" @click="filterCallback()" severity="secondary"></Button>
                 </template>
                 <template #filterapply="{ filterCallback }">
-                    <Button type="button" icon="pi pi-check" @click="filterCallback()" severity="success"></Button>
+                    <Button type="button" icon="di di-check" @click="filterCallback()" severity="success"></Button>
                 </template>
                 <template #filterfooter>
                     <div class="px-4 pt-0 pb-4 text-center">Customized Buttons</div>
@@ -483,7 +483,7 @@ export default {
             </Column>
             <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
                 <template #body="{ data }">
-                    <i class="pi" :class="{ 'pi-check-circle text-green-500 ': data.verified, 'pi-times-circle text-red-500': !data.verified }"></i>
+                    <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }"></i>
                 </template>
                 <template #filter="{ filterModel }">
                     <label for="verified-filter" class="font-bold"> Verified </label>
@@ -724,10 +724,10 @@ initFilters()
       <DataTable v-model:filters="filters" :value="customers" paginator show-gridlines :rows="10" data-key="id" filter-display="menu" :loading="loading" :global-filter-fields="['name', 'country.name', 'representative.name', 'balance', 'status']">
         <template #header>
           <div class="flex justify-between">
-            <Button type="button" icon="pi pi-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+            <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
             <IconField>
               <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
               </InputIcon>
               <InputText v-model="filters.global.value" placeholder="Keyword Search" />
             </IconField>
@@ -758,10 +758,10 @@ initFilters()
             <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
           </template>
           <template #filterclear="{ filterCallback }">
-            <Button type="button" icon="pi pi-times" severity="secondary" @click="filterCallback()" />
+            <Button type="button" icon="di di-times" severity="secondary" @click="filterCallback()" />
           </template>
           <template #filterapply="{ filterCallback }">
-            <Button type="button" icon="pi pi-check" severity="success" @click="filterCallback()" />
+            <Button type="button" icon="di di-check" severity="success" @click="filterCallback()" />
           </template>
           <template #filterfooter>
             <div class="px-4 pt-0 pb-4 text-center">
@@ -829,7 +829,7 @@ initFilters()
         </Column>
         <Column field="verified" header="Verified" data-type="boolean" body-class="text-center" style="min-width: 8rem">
           <template #body="{ data }">
-            <i class="pi" :class="{ 'pi-check-circle text-green-500 ': data.verified, 'pi-times-circle text-red-500': !data.verified }" />
+            <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }" />
           </template>
           <template #filter="{ filterModel }">
             <label for="verified-filter" class="font-bold"> Verified </label>

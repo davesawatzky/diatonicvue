@@ -1468,7 +1468,7 @@ function findNearestSelectedOptionIndex(index: number, firstCheckUp = false) {
       </li>
     </ul>
     <slot v-if="searching || loading" :class="base.cx('loader')" :name="$slots.loader ? 'loader' : 'loadingicon'">
-      <i v-if="loader || loadingIcon" class="pi-spin" :class="[base.cx('loader'), loader, loadingIcon]" aria-hidden="true" :data-p-has-dropdown="dropdown" v-bind="base.ptm('loader')" />
+      <i v-if="loader || loadingIcon" class="di-spin" :class="[base.cx('loader'), loader, loadingIcon]" aria-hidden="true" :data-p-has-dropdown="dropdown" v-bind="base.ptm('loader')" />
       <SpinnerIcon v-else-if="loading" :class="base.cx('loader')" spin aria-hidden="true" :data-p-has-dropdown="dropdown" v-bind="base.ptm('loader')" />
     </slot>
     <slot :name="$slots.dropdown ? 'dropdown' : 'dropdownbutton'" :toggleCallback="(event: Event) => onDropdownClick(event)">

@@ -43,7 +43,7 @@ function onClose() {
         <a v-if="layoutState.announcement?.linkHref" class="layout-news-link" :href="layoutState.announcement?.linkHref">{{ layoutState.announcement?.linkText }}</a>
       </div>
       <a class="layout-news-close" @click="onClose">
-        <span class="pi pi-times" />
+        <span class="di di-times" />
       </a>
     </div>
   </div>

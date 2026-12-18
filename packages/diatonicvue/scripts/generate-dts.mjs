@@ -94,7 +94,7 @@ const INTERNAL_RUNTIME_HELPERS = new Set([
   // index.d.ts collapse to readdir order.
   'api/FilterMatchMode',
   'api/FilterOperator',
-  'api/PrimeIcons',
+  'api/DiatonicIcons',
   'api/ToastSeverity',
 ])
 

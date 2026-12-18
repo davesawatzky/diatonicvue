@@ -18,7 +18,7 @@ const code = ref(`
     <Paginator :rows="10" :totalRecords="120">
         <template #container="{ first, rows, page, pageCount, pageLinks, totalRecords, prevPageCallback, nextPageCallback, rowChangeCallback }">
             <div class="flex flex-col sm:flex-row gap-4 items-center border rounded-4xl border-surface py-2 px-4">
-                <Button icon="pi pi-search" rounded pt:root="hidden sm:inline-flex" />
+                <Button icon="di di-search" rounded pt:root="hidden sm:inline-flex" />
                 <div class="flex grow-1 justify-center items-center gap-2">
                     <SecondaryButton text rounded @click="prevPageCallback" :disabled="page === 0">
                         <template #icon>
@@ -67,7 +67,7 @@ const rowsPerPage = ref([
     <Paginator :rows="10" :total-records="120">
       <template #container="{ first, rows, page, pageCount, pageLinks, totalRecords, prevPageCallback, nextPageCallback, rowChangeCallback }">
         <div class="flex flex-col sm:flex-row gap-4 items-center border rounded-4xl border-surface py-2 px-4">
-          <Button icon="pi pi-search" rounded pt:root="hidden sm:inline-flex" />
+          <Button icon="di di-search" rounded pt:root="hidden sm:inline-flex" />
           <div class="flex grow-1 justify-center items-center gap-2">
             <SecondaryButton text rounded :disabled="page === 0" @click="prevPageCallback">
               <template #icon>

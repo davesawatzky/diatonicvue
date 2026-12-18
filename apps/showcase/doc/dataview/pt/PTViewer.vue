@@ -61,15 +61,15 @@ onMounted(() => {
                                             "
                     >
                       <span class="text-surface-900 font-medium text-sm">{{ item.rating }}</span>
-                      <i class="pi pi-star-fill text-yellow-500" />
+                      <i class="di di-star-fill text-yellow-500" />
                     </div>
                   </div>
                 </div>
                 <div class="flex flex-col md:items-end gap-8">
                   <span class="text-xl font-semibold">${{ item.price }}</span>
                   <div class="flex flex-row-reverse md:flex-row gap-2">
-                    <Button icon="pi pi-heart" variant="outlined" />
-                    <Button icon="pi pi-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap" />
+                    <Button icon="di di-heart" variant="outlined" />
+                    <Button icon="di di-shopping-cart" label="Buy Now" :disabled="item.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto md:flex-initial whitespace-nowrap" />
                   </div>
                 </div>
               </div>

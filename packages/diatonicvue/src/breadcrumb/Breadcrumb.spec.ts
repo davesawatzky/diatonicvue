@@ -21,7 +21,7 @@ describe('breadcrumb', () => {
         },
       },
       props: {
-        home: { icon: 'pi pi-home', to: '/' },
+        home: { icon: 'di di-home', to: '/' },
         model: [
           { label: 'Computer' },
           { label: 'Notebook' },

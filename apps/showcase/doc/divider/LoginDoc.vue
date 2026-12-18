@@ -14,7 +14,7 @@ const code = ref({
             <InputText id="password" type="password" />
         </div>
         <div class="flex">
-            <Button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem] mx-auto"></Button>
+            <Button label="Login" icon="di di-user" class="w-full max-w-[17.35rem] mx-auto"></Button>
         </div>
     </div>
     <div class="w-full md:w-2/12">
@@ -22,7 +22,7 @@ const code = ref({
         <Divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></Divider>
     </div>
     <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-        <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
+        <Button label="Sign Up" icon="di di-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
     </div>
 </div>
 `,
@@ -40,7 +40,7 @@ const code = ref({
                     <InputText id="password" type="password" />
                 </div>
                 <div class="flex">
-                    <Button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem] mx-auto"></Button>
+                    <Button label="Login" icon="di di-user" class="w-full max-w-[17.35rem] mx-auto"></Button>
                 </div>
             </div>
             <div class="w-full md:w-2/12">
@@ -48,7 +48,7 @@ const code = ref({
                 <Divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></Divider>
             </div>
             <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-                <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
+                <Button label="Sign Up" icon="di di-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@ const code = ref({
                     <InputText id="password" type="password" />
                 </div>
                 <div class="flex">
-                    <Button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem] mx-auto"></Button>
+                    <Button label="Login" icon="di di-user" class="w-full max-w-[17.35rem] mx-auto"></Button>
                 </div>
             </div>
             <div class="w-full md:w-2/12">
@@ -79,7 +79,7 @@ const code = ref({
                 <Divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></Divider>
             </div>
             <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-                <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
+                <Button label="Sign Up" icon="di di-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
             </div>
         </div>
     </div>
@@ -107,7 +107,7 @@ const code = ref({
           <InputText id="password" type="password" />
         </div>
         <div class="flex">
-          <Button label="Login" icon="pi pi-user" class="w-full max-w-[17.35rem] mx-auto" />
+          <Button label="Login" icon="di di-user" class="w-full max-w-[17.35rem] mx-auto" />
         </div>
       </div>
       <div class="w-full md:w-2/12">
@@ -119,7 +119,7 @@ const code = ref({
         </Divider>
       </div>
       <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-        <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto" />
+        <Button label="Sign Up" icon="di di-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto" />
       </div>
     </div>
   </div>

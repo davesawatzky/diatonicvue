@@ -13,7 +13,7 @@ const code = ref({
     <template #container="{ message, closeCallback }">
         <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
             <div class="flex items-center gap-5">
-                <i class="pi pi-cloud-upload text-white dark:text-black text-2xl"></i>
+                <i class="di di-cloud-upload text-white dark:text-black text-2xl"></i>
                 <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
             </div>
             <div class="flex flex-col gap-2">
@@ -36,7 +36,7 @@ const code = ref({
             <template #container="{ message, closeCallback }">
                 <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
                     <div class="flex items-center gap-5">
-                        <i class="pi pi-cloud-upload text-white dark:text-black text-2xl"></i>
+                        <i class="di di-cloud-upload text-white dark:text-black text-2xl"></i>
                         <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                     </div>
                     <div class="flex flex-col gap-2">
@@ -102,7 +102,7 @@ export default {
             <template #container="{ message, closeCallback }">
                 <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
                     <div class="flex items-center gap-5">
-                        <i class="pi pi-cloud-upload text-white dark:text-black text-2xl"></i>
+                        <i class="di di-cloud-upload text-white dark:text-black text-2xl"></i>
                         <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                     </div>
                     <div class="flex flex-col gap-2">
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
       <template #container="{ message, closeCallback }">
         <section class="flex flex-col p-4 gap-4 w-full bg-primary/70 rounded-xl">
           <div class="flex items-center gap-5">
-            <i class="pi pi-cloud-upload text-white dark:text-black text-2xl" />
+            <i class="di di-cloud-upload text-white dark:text-black text-2xl" />
             <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
           </div>
           <div class="flex flex-col gap-2">

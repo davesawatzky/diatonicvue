@@ -6,7 +6,7 @@ const customers = ref<any>(null)
 const balanceFrozen = ref(false)
 const code = ref({
   basic: `
-<ToggleButton v-model="balanceFrozen" onIcon="pi pi-lock" offIcon="pi pi-lock-open" onLabel="Balance" offLabel="Balance" />
+<ToggleButton v-model="balanceFrozen" onIcon="di di-lock" offIcon="di di-lock-open" onLabel="Balance" offLabel="Balance" />
 <DataTable :value="customers" scrollable scrollHeight="400px" class="mt-6">
     <Column field="name" header="Name" style="min-width: 200px" frozen class="font-bold"></Column>
     <Column field="id" header="Id" style="min-width: 100px"></Column>
@@ -27,7 +27,7 @@ const code = ref({
   options: `
 <template>
     <div class="card">
-        <ToggleButton v-model="balanceFrozen" onIcon="pi pi-lock" offIcon="pi pi-lock-open" onLabel="Balance" offLabel="Balance" />
+        <ToggleButton v-model="balanceFrozen" onIcon="di di-lock" offIcon="di di-lock-open" onLabel="Balance" offLabel="Balance" />
 
         <DataTable :value="customers" scrollable scrollHeight="400px" class="mt-6">
             <Column field="name" header="Name" style="min-width: 200px" frozen class="font-bold"></Column>
@@ -74,7 +74,7 @@ export default {
   composition: `
 <template>
     <div class="card">
-        <ToggleButton v-model="balanceFrozen" onIcon="pi pi-lock" offIcon="pi pi-lock-open" onLabel="Balance" offLabel="Balance" />
+        <ToggleButton v-model="balanceFrozen" onIcon="di di-lock" offIcon="di di-lock-open" onLabel="Balance" offLabel="Balance" />
 
         <DataTable :value="customers" scrollable scrollHeight="400px" class="mt-6">
             <Column field="name" header="Name" style="min-width: 200px" frozen class="font-bold"></Column>
@@ -154,7 +154,7 @@ function formatCurrency(value: number) {
   </DocSectionText>
   <DeferredDemo @load="loadDemoData">
     <div class="card">
-      <ToggleButton v-model="balanceFrozen" on-icon="pi pi-lock" off-icon="pi pi-lock-open" on-label="Balance" off-label="Balance" />
+      <ToggleButton v-model="balanceFrozen" on-icon="di di-lock" off-icon="di di-lock-open" on-label="Balance" off-label="Balance" />
 
       <DataTable :value="customers" scrollable scroll-height="400px" class="mt-6">
         <Column field="name" header="Name" style="min-width: 200px" frozen class="font-bold" />

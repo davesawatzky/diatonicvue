@@ -7,7 +7,7 @@
 - [Styled Mode](https://diatonicvue.org/styled): Choose from a variety of pre-styled themes or develop your own.
 - [Unstyled Mode](https://diatonicvue.org/unstyled): Theming DiatonicVue with alternative styling approaches.
 - [Pass Through](https://diatonicvue.org/passthrough): The Pass Through attributes is an API to access the internal DOM Structure of the components.
-- [Icons](https://diatonicvue.org/icons): PrimeIcons is the default icon library of DiatonicVue with over 250 open source icons. PrimeIcons library is optional as DiatonicVue components can use any icon with templating.
+- [Icons](https://diatonicvue.org/icons): DiatonicIcons is the default icon library of DiatonicVue with over 250 open source icons, based on PrimeIcons. DiatonicIcons library is optional as DiatonicVue components can use any icon with templating.
 - [Custom Icons](https://diatonicvue.org/customicons): DiatonicVue components can be used with any icon library using the templating features.
 - [Forms](https://diatonicvue.org/forms): The DiatonicVue Forms library provides comprehensive form state management with built-in validation support.
 - [Auto Import](https://diatonicvue.org/autoimport): On-demand DiatonicVue components with auto imports and tree-shaking.

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import Breadcrumb from '@/volt/Breadcrumb.vue'
 
 const home = ref({
-  icon: 'pi pi-home',
+  icon: 'di di-home',
 })
 const items = ref([
   { label: 'Electronics' },
@@ -25,7 +25,7 @@ import Breadcrumb from '@/volt/Breadcrumb.vue';
 import { ref } from 'vue';
 
 const home = ref({
-    icon: 'pi pi-home'
+    icon: 'di di-home'
 });
 const items = ref([{ label: 'Electronics' }, { label: 'Computer' }, { label: 'Accessories' }, { label: 'Keyboard' }, { label: 'Wireless' }]);
 <\/script>

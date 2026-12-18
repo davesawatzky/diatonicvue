@@ -28,7 +28,7 @@ function isActiveRootmenuItem(menuitem: any) {
       <span>{{ menuitem.name }}</span>
       <span class="menu-toggle">
         <Tag v-if="menuitem.badge" :value="menuitem.badge" />
-        <i class="menu-toggle-icon pi pi-angle-down" />
+        <i class="menu-toggle-icon di di-angle-down" />
       </span>
     </button>
 

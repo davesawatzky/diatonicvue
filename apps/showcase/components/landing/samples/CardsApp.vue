@@ -90,12 +90,12 @@ const selectedPermission = ref('Everyone')
 const permissions = ref([
   {
     name: 'Everyone',
-    icon: 'pi pi-globe',
+    icon: 'di di-globe',
     key: 'E',
   },
   {
     name: 'Admins only',
-    icon: 'pi pi-users',
+    icon: 'di di-users',
     key: 'A',
   },
 ])
@@ -241,29 +241,29 @@ function search() {}
                 hi@jacobjones.co
               </div>
             </div>
-            <Button icon="pi pi-bell" severity="contrast" text />
+            <Button icon="di di-bell" severity="contrast" text />
           </div>
           <div class="mt-4 flex flex-col gap-1">
             <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-              <i class="pi pi-envelope text-lg w-7 h-7 flex items-center justify-center" />
+              <i class="di di-envelope text-lg w-7 h-7 flex items-center justify-center" />
               <div class="font-medium leading-normal flex-1 text-left">
                 Messages
               </div>
             </button>
             <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-              <i class="pi pi-cog text-lg w-7 h-7 flex items-center justify-center" />
+              <i class="di di-cog text-lg w-7 h-7 flex items-center justify-center" />
               <div class="font-medium leading-normal flex-1 text-left">
                 Settings
               </div>
             </button>
             <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-              <i class="pi pi-sync text-lg w-7 h-7 flex items-center justify-center" />
+              <i class="di di-sync text-lg w-7 h-7 flex items-center justify-center" />
               <div class="font-medium leading-normal flex-1 text-left">
                 Switch Accounts
               </div>
             </button>
             <button class="w-full flex items-center gap-2 text-color p-2 bg-transparent hover:bg-emphasis active:bg-surface-200 dark:active:bg-surface-700 cursor-pointer rounded-lg transition-all select-none">
-              <i class="pi pi-sign-in text-lg w-7 h-7 flex items-center justify-center" />
+              <i class="di di-sign-in text-lg w-7 h-7 flex items-center justify-center" />
               <div class="font-medium leading-normal flex-1 text-left">
                 Log out
               </div>
@@ -272,10 +272,10 @@ function search() {}
           <Divider />
           <div class="w-full flex items-center gap-2 text-color p-2 bg-transparent cursor-pointer rounded-lg transition-all select-none">
             <i
-              class="pi text-lg w-7 h-7 flex items-center justify-center"
+              class="di text-lg w-7 h-7 flex items-center justify-center"
               :class="{
-                'pi-moon': !darkMode,
-                'pi-sun': darkMode,
+                'di-moon': !darkMode,
+                'di-sun': darkMode,
               }"
             />
             <div class="font-medium leading-normal flex-1 text-left">
@@ -295,23 +295,23 @@ function search() {}
                   Data Insights Ltd.
                 </div>
               </div>
-              <Button :icon="jobApplication ? 'pi pi-bookmark-fill' : 'pi pi-bookmark'" severity="secondary" variant="outlined" rounded @click="jobApplication = !jobApplication" />
+              <Button :icon="jobApplication ? 'di di-bookmark-fill' : 'di di-bookmark'" severity="secondary" variant="outlined" rounded @click="jobApplication = !jobApplication" />
             </div>
             <div class="flex flex-wrap gap-1 items-center justify-between">
               <div class="flex items-center gap-2 whitespace-nowrap text-muted-color">
-                <i class="pi pi-users text-xl" />
+                <i class="di di-users text-xl" />
                 <div class="font-medium leading-none">
                   Senior
                 </div>
               </div>
               <div class="flex items-center gap-2 whitespace-nowrap text-muted-color">
-                <i class="pi pi-stopwatch text-xl" />
+                <i class="di di-stopwatch text-xl" />
                 <div class="font-medium leading-none">
                   Full-Time
                 </div>
               </div>
               <div class="flex items-center gap-2 whitespace-nowrap text-muted-color">
-                <i class="pi pi-money-bill text-xl" />
+                <i class="di di-money-bill text-xl" />
                 <div class="font-medium leading-none">
                   $80,000
                 </div>
@@ -339,7 +339,7 @@ function search() {}
                 <div class="font-medium leading-6">
                   12 Applicants
                 </div>
-                <i class="pi pi-arrow-right" />
+                <i class="di di-arrow-right" />
               </div>
             </button>
           </div>
@@ -348,11 +348,11 @@ function search() {}
       <div class="flex-1 flex flex-col gap-6">
         <div class="border border-surface rounded-3xl p-6 flex flex-col gap-6">
           <div class="flex items-center gap-2 text-color">
-            <i class="pi pi-cloud-upload text-xl" />
+            <i class="di di-cloud-upload text-xl" />
             <div class="flex-1 font-medium leading-6">
               Upload Files
             </div>
-            <Button icon="pi pi-times" text rounded />
+            <Button icon="di di-times" text rounded />
           </div>
           <div>
             <label for="document-name" class="text-color font-medium leading-6">Document Name </label>
@@ -379,13 +379,13 @@ function search() {}
               <template #header="{ chooseCallback, uploadCallback, clearCallback, files, uploadedFiles }">
                 <div v-if="files.length > 0 || uploadedFiles.length > 0" class="flex w-full flex-wrap justify-between items-center flex-1 gap-4 border-b border-surface pb-4">
                   <div class="flex gap-2">
-                    <Button icon="pi pi-images" rounded variant="outlined" severity="secondary" @click="chooseCallback()" />
-                    <Button icon="pi pi-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0" @click="uploadEvent(uploadCallback)" />
-                    <Button icon="pi pi-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0" @click="clearCallback()" />
+                    <Button icon="di di-images" rounded variant="outlined" severity="secondary" @click="chooseCallback()" />
+                    <Button icon="di di-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0" @click="uploadEvent(uploadCallback)" />
+                    <Button icon="di di-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0" @click="clearCallback()" />
                   </div>
                 </div>
                 <div v-if="files.length <= 0 && uploadedFiles.length <= 0" class="flex flex-col items-center justify-center p-6 cursor-pointer" @click="chooseCallback()">
-                  <i class="pi pi-cloud-upload text-4xl text-color" />
+                  <i class="di di-cloud-upload text-4xl text-color" />
                   <div class="text-sm text-color font-medium mt-2">
                     Click to upload <span class="text-muted-color">or and drop</span>
                   </div>
@@ -408,7 +408,7 @@ function search() {}
                       <span class="text-sm text-muted-color">{{ formatSize(file.size) }}</span>
                       <div class="grow flex flex-col gap-2 justify-end">
                         <Badge value="Pending" severity="warning" />
-                        <Button icon="pi pi-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" />
+                        <Button icon="di di-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" />
                       </div>
                     </div>
                   </div>
@@ -427,7 +427,7 @@ function search() {}
                       <span class="text-sm text-muted-color">{{ formatSize(file.size) }}</span>
                       <div class="grow flex flex-col gap-2 justify-end">
                         <Badge value="Completed" class="mt-3" severity="success" />
-                        <Button icon="pi pi-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" @click="removeUploadedFileCallback(index)" />
+                        <Button icon="di di-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" @click="removeUploadedFileCallback(index)" />
                       </div>
                     </div>
                   </div>
@@ -466,7 +466,7 @@ function search() {}
               <Avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar10.jpg" size="small" shape="circle" />
               <Avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar12.jpg" size="small" shape="circle" />
             </div>
-            <Button icon="pi pi-arrow-up-right" rounded text />
+            <Button icon="di di-arrow-up-right" rounded text />
           </div>
           <div class="text-2xl font-medium text-color mt-6 leading-8">
             That's your avatar
@@ -480,7 +480,7 @@ function search() {}
             <div class="text-2xl font-medium leading-8 flex-1">
               Add Member
             </div>
-            <Button icon="pi pi-times" rounded text severity="secondary" />
+            <Button icon="di di-times" rounded text severity="secondary" />
           </div>
           <div>
             <div class="text-muted-color leading-6">
@@ -605,42 +605,42 @@ function search() {}
           />
           <div class="flex flex-col gap-4 mt-6">
             <div class="flex items-center gap-3">
-              <i class="pi pi-volume-down text-color text-xl" />
+              <i class="di di-volume-down text-color text-xl" />
               <div class="leading-6 text-color flex-1">
                 Sound
               </div>
               <ToggleSwitch v-model="userProfilesValues[0]" />
             </div>
             <div class="flex items-center gap-3">
-              <i class="pi pi-wifi text-color text-xl" />
+              <i class="di di-wifi text-color text-xl" />
               <div class="leading-6 text-color flex-1">
                 Wi-Fi
               </div>
               <ToggleSwitch v-model="userProfilesValues[1]" />
             </div>
             <div class="flex items-center gap-3">
-              <i class="pi pi-moon text-color text-xl" />
+              <i class="di di-moon text-color text-xl" />
               <div class="leading-6 text-color flex-1">
                 Dark Mode
               </div>
               <ToggleSwitch v-model="userProfilesValues[2]" />
             </div>
             <div class="flex items-center gap-3">
-              <i class="pi pi-map-marker text-color text-xl" />
+              <i class="di di-map-marker text-color text-xl" />
               <div class="leading-6 text-color flex-1">
                 Location Services
               </div>
               <ToggleSwitch v-model="userProfilesValues[3]" />
             </div>
             <div class="flex items-center gap-3">
-              <i class="pi pi-shield text-color text-xl" />
+              <i class="di di-shield text-color text-xl" />
               <div class="leading-6 text-color flex-1">
                 Privacy Settings
               </div>
               <ToggleSwitch v-model="userProfilesValues[4]" />
             </div>
             <div class="flex items-center gap-3">
-              <i class="pi pi-sync text-color text-xl" />
+              <i class="di di-sync text-color text-xl" />
               <div class="leading-6 text-color flex-1">
                 Auto Update
               </div>

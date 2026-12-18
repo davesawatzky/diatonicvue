@@ -20,12 +20,12 @@ const code = ref(`
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
             <template #footer>
                 <div class="flex items-center gap-2">
-                    <Button label="Account" icon="pi pi-user" class="flex-auto" outlined></Button>
-                    <Button label="Logout" icon="pi pi-sign-out" class="flex-auto" severity="danger" text></Button>
+                    <Button label="Account" icon="di di-user" class="flex-auto" outlined></Button>
+                    <Button label="Logout" icon="di di-sign-out" class="flex-auto" severity="danger" text></Button>
                 </div>
             </template>
         </Drawer>
-        <Button icon="pi pi-plus" @click="visible = true" />
+        <Button icon="di di-plus" @click="visible = true" />
     </div>
 </template>
 
@@ -55,12 +55,12 @@ const visible = ref(false);
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
       <template #footer>
         <div class="flex items-center gap-2">
-          <Button label="Account" icon="pi pi-user" class="flex-auto" outlined />
-          <DangerButton label="Logout" icon="pi pi-sign-out" class="flex-auto" severity="danger" text />
+          <Button label="Account" icon="di di-user" class="flex-auto" outlined />
+          <DangerButton label="Logout" icon="di di-sign-out" class="flex-auto" severity="danger" text />
         </div>
       </template>
     </Drawer>
-    <Button icon="pi pi-plus" @click="visible = true" />
+    <Button icon="di di-plus" @click="visible = true" />
   </div>
   <DocSectionCode :code="code" />
 </template>

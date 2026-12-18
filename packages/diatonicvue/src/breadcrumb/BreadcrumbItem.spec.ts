@@ -107,9 +107,9 @@ describe('breadcrumbItem', () => {
 
   it('when item prop has a icon, icon element class should contain item prop icon', async () => {
     await wrapper.setProps({
-      item: { icon: 'pi-discord' },
+      item: { icon: 'di-discord' },
     })
 
-    expect(wrapper.find('a > span').classes()).toContain('pi-discord')
+    expect(wrapper.find('a > span').classes()).toContain('di-discord')
   })
 })

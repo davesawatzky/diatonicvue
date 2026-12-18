@@ -3,11 +3,11 @@
     {
       "name": "Overview",
       "to": "/overview",
-      "icon": "pi pi-bolt"
+      "icon": "di di-bolt"
     },
     {
       "name": "Getting Started",
-      "icon": "pi pi-cloud-download",
+      "icon": "di di-cloud-download",
       "children": [
         {
           "name": "Vite",
@@ -21,7 +21,7 @@
     },
     {
       "name": "Components",
-      "icon": "pi pi-compass",
+      "icon": "di di-compass",
       "children": [
         {
           "name": "Accordion",
@@ -235,32 +235,32 @@
     },
     {
       "name": "Icons",
-      "icon": "pi pi-eye",
+      "icon": "di di-eye",
       "to": "/icons"
     },
     {
-      "icon": "pi pi-star",
+      "icon": "di di-star",
       "name": "Animations",
       "to": "/animations"
     },
     {
       "name": "Forms",
-      "icon": "pi pi-check",
+      "icon": "di di-check",
       "href": "https://diatonicvue.org/forms"
     },
     {
       "name": "Figma UI Kit",
-      "icon": "pi pi-pencil",
+      "icon": "di di-pencil",
       "href": "https://diatonicvue.org/uikit"
     },
     {
       "name": "Templates",
-      "icon": "pi pi-heart",
+      "icon": "di di-heart",
       "href": "https://diatonicvue.org/templates"
     },
     {
       "name": "Support",
-      "icon": "pi pi-question",
+      "icon": "di di-question",
       "children": [
         {
           "name": "Forum",
@@ -274,7 +274,7 @@
     },
     {
       "name": "Discover",
-      "icon": "pi pi-search",
+      "icon": "di di-search",
       "children": [
         {
           "name": "About Us",

@@ -16,7 +16,7 @@ const code = ref(`
             <template #content="{ closeCallback }">
                 <span class="inline-flex items-center gap-2">
                     <InputText v-model="text" autofocus />
-                    <DangerButton icon="pi pi-times" text severity="danger" @click="closeCallback" />
+                    <DangerButton icon="di di-times" text severity="danger" @click="closeCallback" />
                 </span>
             </template>
         </Inplace>
@@ -46,7 +46,7 @@ const text = ref(null);
       <template #content="{ closeCallback }">
         <span class="inline-flex items-center gap-2">
           <InputText v-model="text" autofocus />
-          <DangerButton icon="pi pi-times" text severity="danger" @click="closeCallback" />
+          <DangerButton icon="di di-times" text severity="danger" @click="closeCallback" />
         </span>
       </template>
     </Inplace>

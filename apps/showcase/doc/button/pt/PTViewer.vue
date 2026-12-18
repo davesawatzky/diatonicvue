@@ -12,6 +12,6 @@ const docs = ref([
 
 <template>
   <DocPTViewer :docs="docs">
-    <Button label="Profile" icon="pi pi-user" severity="secondary" badge="2" badge-severity="contrast" />
+    <Button label="Profile" icon="di di-user" severity="secondary" badge="2" badge-severity="contrast" />
   </DocPTViewer>
 </template>

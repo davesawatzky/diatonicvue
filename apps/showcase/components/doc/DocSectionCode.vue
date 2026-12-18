@@ -95,13 +95,13 @@ onMounted(() => {
 
       <template v-if="!hideToggleCode">
         <button v-tooltip.bottom="{ value: 'Toggle Full Code', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="toggleCodeMode('composition')">
-          <i class="pi pi-code" />
+          <i class="di di-code" />
         </button>
       </template>
 
       <template v-if="!hideToggleCode && code.data">
         <button v-tooltip.bottom="{ value: 'View Data', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="onToggleData">
-          <i class="pi pi-database" />
+          <i class="di di-database" />
         </button>
       </template>
 
@@ -114,7 +114,7 @@ onMounted(() => {
       </template>
 
       <button v-tooltip.bottom="{ value: 'Copy Code', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="copyCode">
-        <i class="pi pi-copy" />
+        <i class="di di-copy" />
       </button>
     </div>
 

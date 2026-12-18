@@ -6,7 +6,7 @@ const code = ref({
  <Button
     type="button"
     label="Messages"
-    icon="pi pi-inbox"
+    icon="di di-inbox"
     badge="2"
     variant="outlined"
     severity="secondary"
@@ -25,7 +25,7 @@ const code = ref({
      <Button
         type="button"
         label="Messages"
-        icon="pi pi-inbox"
+        icon="di di-inbox"
         badge="2"
         variant="outlined"
         severity="secondary"
@@ -45,7 +45,7 @@ const code = ref({
     <Button
         type="button"
         label="Messages"
-        icon="pi pi-inbox"
+        icon="di di-inbox"
         badge="2"
         variant="outlined"
         severity="secondary"
@@ -74,7 +74,7 @@ const code = ref({
     <Button
       type="button"
       label="Messages"
-      icon="pi pi-inbox"
+      icon="di di-inbox"
       badge="2"
       variant="outlined"
       severity="secondary"

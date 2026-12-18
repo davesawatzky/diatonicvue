@@ -11,32 +11,32 @@ const options = ref([
 const settings = ref([
   {
     label: 'Sound',
-    icon: 'pi pi-volume-down',
+    icon: 'di di-volume-down',
     value: [false, true],
   },
   {
     label: 'WiFi',
-    icon: 'pi pi-wifi',
+    icon: 'di di-wifi',
     value: [true, false],
   },
   {
     label: 'Dark Mode',
-    icon: 'pi pi-moon',
+    icon: 'di di-moon',
     value: [false, false],
   },
   {
     label: 'Location',
-    icon: 'pi pi-map-marker',
+    icon: 'di di-map-marker',
     value: [true, false],
   },
   {
     label: 'Privacy',
-    icon: 'pi pi-shield',
+    icon: 'di di-shield',
     value: [true, true],
   },
   {
     label: 'Auto Update',
-    icon: 'pi pi-refresh',
+    icon: 'di di-refresh',
     value: [false, true],
   },
 ])

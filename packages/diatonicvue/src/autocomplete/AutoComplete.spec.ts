@@ -90,7 +90,7 @@ describe('autoComplete.vue', () => {
   it('should have correct custom icon when dropdown', async () => {
     wrapper.setProps({
       dropdown: true,
-      dropdownIcon: 'pi pi-discord',
+      dropdownIcon: 'di di-discord',
     })
 
     await nextTick()
@@ -98,20 +98,20 @@ describe('autoComplete.vue', () => {
     // trigger is a plain <button class="p-autocomplete-dropdown"> (not a Button component)
     const token = wrapper.find('.p-autocomplete-dropdown').find('span')
 
-    expect(token.classes()).toContain('pi-discord')
+    expect(token.classes()).toContain('di-discord')
   })
 
   it('should have correct custom icon when multiple', async () => {
     wrapper.setProps({
       multiple: true,
-      removeTokenIcon: 'pi pi-discord',
+      removeTokenIcon: 'di di-discord',
       modelValue: ['foo', 'bar'],
     })
 
     await nextTick()
 
     wrapper.findAll('.p-autocomplete-token-icon').forEach((tokenIcon) => {
-      expect(tokenIcon.classes()).toContain('pi-discord')
+      expect(tokenIcon.classes()).toContain('di-discord')
     })
   })
 })

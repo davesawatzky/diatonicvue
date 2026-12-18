@@ -4,61 +4,61 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'Mail',
-    icon: 'pi pi-envelope',
+    icon: 'di di-envelope',
     badge: 5,
     items: [
       {
         label: 'Compose',
-        icon: 'pi pi-file-edit',
+        icon: 'di di-file-edit',
         shortcut: '⌘+N',
       },
       {
         label: 'Inbox',
-        icon: 'pi pi-inbox',
+        icon: 'di di-inbox',
         badge: 5,
       },
       {
         label: 'Sent',
-        icon: 'pi pi-send',
+        icon: 'di di-send',
         shortcut: '⌘+S',
       },
       {
         label: 'Trash',
-        icon: 'pi pi-trash',
+        icon: 'di di-trash',
         shortcut: '⌘+T',
       },
     ],
   },
   {
     label: 'Reports',
-    icon: 'pi pi-chart-bar',
+    icon: 'di di-chart-bar',
     shortcut: '⌘+R',
     items: [
       {
         label: 'Sales',
-        icon: 'pi pi-chart-line',
+        icon: 'di di-chart-line',
         badge: 3,
       },
       {
         label: 'Products',
-        icon: 'pi pi-list',
+        icon: 'di di-list',
         badge: 6,
       },
     ],
   },
   {
     label: 'Profile',
-    icon: 'pi pi-user',
+    icon: 'di di-user',
     shortcut: '⌘+W',
     items: [
       {
         label: 'Settings',
-        icon: 'pi pi-cog',
+        icon: 'di di-cog',
         shortcut: '⌘+O',
       },
       {
         label: 'Privacy',
-        icon: 'pi pi-shield',
+        icon: 'di di-shield',
         shortcut: '⌘+P',
       },
     ],
@@ -100,61 +100,61 @@ export default {
             items: [
                 {
                     label: 'Mail',
-                    icon: 'pi pi-envelope',
+                    icon: 'di di-envelope',
                     badge: 5,
                     items: [
                         {
                             label: 'Compose',
-                            icon: 'pi pi-file-edit',
+                            icon: 'di di-file-edit',
                             shortcut: '⌘+N'
                         },
                         {
                             label: 'Inbox',
-                            icon: 'pi pi-inbox',
+                            icon: 'di di-inbox',
                             badge: 5
                         },
                         {
                             label: 'Sent',
-                            icon: 'pi pi-send',
+                            icon: 'di di-send',
                             shortcut: '⌘+S'
                         },
                         {
                             label: 'Trash',
-                            icon: 'pi pi-trash',
+                            icon: 'di di-trash',
                             shortcut: '⌘+T'
                         }
                     ]
                 },
                 {
                     label: 'Reports',
-                    icon: 'pi pi-chart-bar',
+                    icon: 'di di-chart-bar',
                     shortcut: '⌘+R',
                     items: [
                         {
                             label: 'Sales',
-                            icon: 'pi pi-chart-line',
+                            icon: 'di di-chart-line',
                             badge: 3
                         },
                         {
                             label: 'Products',
-                            icon: 'pi pi-list',
+                            icon: 'di di-list',
                             badge: 6
                         }
                     ]
                 },
                 {
                     label: 'Profile',
-                    icon: 'pi pi-user',
+                    icon: 'di di-user',
                     shortcut: '⌘+W',
                     items: [
                         {
                             label: 'Settings',
-                            icon: 'pi pi-cog',
+                            icon: 'di di-cog',
                             shortcut: '⌘+O'
                         },
                         {
                             label: 'Privacy',
-                            icon: 'pi pi-shield',
+                            icon: 'di di-shield',
                             shortcut: '⌘+P'
                         }
                     ]
@@ -187,61 +187,61 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Mail',
-        icon: 'pi pi-envelope',
+        icon: 'di di-envelope',
         badge: 5,
         items: [
             {
                 label: 'Compose',
-                icon: 'pi pi-file-edit',
+                icon: 'di di-file-edit',
                 shortcut: '⌘+N'
             },
             {
                 label: 'Inbox',
-                icon: 'pi pi-inbox',
+                icon: 'di di-inbox',
                 badge: 5
             },
             {
                 label: 'Sent',
-                icon: 'pi pi-send',
+                icon: 'di di-send',
                 shortcut: '⌘+S'
             },
             {
                 label: 'Trash',
-                icon: 'pi pi-trash',
+                icon: 'di di-trash',
                 shortcut: '⌘+T'
             }
         ]
     },
     {
         label: 'Reports',
-        icon: 'pi pi-chart-bar',
+        icon: 'di di-chart-bar',
         shortcut: '⌘+R',
         items: [
             {
                 label: 'Sales',
-                icon: 'pi pi-chart-line',
+                icon: 'di di-chart-line',
                 badge: 3
             },
             {
                 label: 'Products',
-                icon: 'pi pi-list',
+                icon: 'di di-list',
                 badge: 6
             }
         ]
     },
     {
         label: 'Profile',
-        icon: 'pi pi-user',
+        icon: 'di di-user',
         shortcut: '⌘+W',
         items: [
             {
                 label: 'Settings',
-                icon: 'pi pi-cog',
+                icon: 'di di-cog',
                 shortcut: '⌘+O'
             },
             {
                 label: 'Privacy',
-                icon: 'pi pi-shield',
+                icon: 'di di-shield',
                 shortcut: '⌘+P'
             }
         ]

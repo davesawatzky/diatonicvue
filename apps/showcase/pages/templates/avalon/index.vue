@@ -159,8 +159,8 @@ const avalonData = ref({
           },
           {
             id: 3,
-            title: 'PrimeIcons',
-            description: 'Ships with PrimeIcons, Diatonic`s modern icon library including a wide range of icons for your applications.',
+            title: 'DiatonicIcons',
+            description: 'Ships with DiatonicIcons, Diatonic`s modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {

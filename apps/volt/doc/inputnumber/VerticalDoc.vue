@@ -9,10 +9,10 @@ const code = ref(`
     <div class="card flex justify-center">
         <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
             <template #incrementbuttonicon>
-                <span class="pi pi-plus" />
+                <span class="di di-plus" />
             </template>
             <template #decrementbuttonicon>
-                <span class="pi pi-minus" />
+                <span class="di di-minus" />
             </template>
         </InputNumber>
     </div>
@@ -34,10 +34,10 @@ const value = ref(50);
   <div class="card flex justify-center">
     <InputNumber v-model="value" show-buttons button-layout="vertical" style="width: 3rem" :min="0" :max="99">
       <template #incrementbuttonicon>
-        <span class="pi pi-plus" />
+        <span class="di di-plus" />
       </template>
       <template #decrementbuttonicon>
-        <span class="pi pi-minus" />
+        <span class="di di-minus" />
       </template>
     </InputNumber>
   </div>

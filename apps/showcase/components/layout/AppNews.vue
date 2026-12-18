@@ -42,7 +42,7 @@ onMounted(() => {
         <NuxtLink v-if="$appState.announcement?.to" :to="$appState.announcement?.to" class="layout-news-link">{{ $appState.announcement?.linkText }}</NuxtLink>
       </div>
       <a class="layout-news-close" :style="$appState.announcement?.textStyle" @click="onClose">
-        <span class="pi pi-times" />
+        <span class="di di-times" />
       </a>
     </div>
   </div>

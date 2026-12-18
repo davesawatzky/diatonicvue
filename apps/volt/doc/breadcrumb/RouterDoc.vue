@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import Breadcrumb from '@/volt/Breadcrumb.vue'
 
 const home = ref({
-  icon: 'pi pi-home',
+  icon: 'di di-home',
   route: '/overview',
 })
 const items = ref([
@@ -36,7 +36,7 @@ import Breadcrumb from '@/volt/Breadcrumb.vue';
 import { ref } from 'vue';
 
 const home = ref({
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     route: '/overview'
 });
 const items = ref([{ label: 'Components' }, { label: 'Form' }, { label: 'InputText', route: '/inputtext' }]);

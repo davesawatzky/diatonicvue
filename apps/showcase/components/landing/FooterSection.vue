@@ -111,13 +111,13 @@
         </span>
         <div class="flex items-center gap-2">
           <a href="https://twitter.com/diatonicvue" class="linkbox linkbox-icon">
-            <i class="pi pi-twitter" />
+            <i class="di di-twitter" />
           </a>
           <a href="https://github.com/davesawatzky/diatonicvue" class="linkbox linkbox-icon">
-            <i class="pi pi-github" />
+            <i class="di di-github" />
           </a>
           <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="linkbox linkbox-icon">
-            <i class="pi pi-comments" />
+            <i class="di di-comments" />
           </a>
         </div>
       </div>

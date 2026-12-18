@@ -10,7 +10,7 @@ const code = ref({
         Rows: {{ slotProps.state.rows }}
     </template>
     <template #end>
-        <Button type="button" icon="pi pi-search" />
+        <Button type="button" icon="di di-search" />
     </template>
 </Paginator>
 `,
@@ -24,7 +24,7 @@ const code = ref({
                 Rows: {{ slotProps.state.rows }}
             </template>
             <template #end>
-                <Button type="button" icon="pi pi-search" />
+                <Button type="button" icon="di di-search" />
             </template>
         </Paginator>
     </div>
@@ -43,7 +43,7 @@ const code = ref({
                 Rows: {{ slotProps.state.rows }}
             </template>
             <template #end>
-                <Button type="button" icon="pi pi-search" />
+                <Button type="button" icon="di di-search" />
             </template>
         </Paginator>
     </div>
@@ -65,7 +65,7 @@ const code = ref({
         Page: {{ slotProps.state.page }} First: {{ slotProps.state.first }} Rows: {{ slotProps.state.rows }}
       </template>
       <template #end>
-        <Button type="button" icon="pi pi-search" />
+        <Button type="button" icon="di di-search" />
       </template>
     </Paginator>
   </div>

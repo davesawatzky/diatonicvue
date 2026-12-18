@@ -135,7 +135,7 @@ onMounted(() => {
               <span class="text-xl font-bold">Customers</span>
               <IconField class="mt-4 sm:mt-0 w-full sm:w-auto">
                 <InputIcon>
-                  <i class="pi pi-search" />
+                  <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters.global.value" placeholder="Search" class="w-full" />
               </IconField>
@@ -191,7 +191,7 @@ onMounted(() => {
           </Column>
           <Column header-style="min-width: 4rem; text-align: center" body-style="text-align: center; overflow: visible">
             <template #body>
-              <Button type="button" icon="pi pi-cog" text />
+              <Button type="button" icon="di di-cog" text />
             </template>
           </Column>
         </DataTable>

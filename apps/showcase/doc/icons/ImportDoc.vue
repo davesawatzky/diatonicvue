@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 const code = ref({
-  basic: '\nimport \'primeicons/primeicons.css\'\n',
+  basic: '\nimport \'@diatonicvue/diatonicicons/diatonicicons.css\'\n',
 })
 </script>
 

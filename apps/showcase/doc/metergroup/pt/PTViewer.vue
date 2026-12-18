@@ -7,25 +7,25 @@ const value = ref([
     label: 'Apps',
     color: '#34d399',
     value: 16,
-    icon: 'pi pi-table',
+    icon: 'di di-table',
   },
   {
     label: 'Messages',
     color: '#fbbf24',
     value: 8,
-    icon: 'pi pi-inbox',
+    icon: 'di di-inbox',
   },
   {
     label: 'Media',
     color: '#60a5fa',
     value: 24,
-    icon: 'pi pi-image',
+    icon: 'di di-image',
   },
   {
     label: 'System',
     color: '#c084fc',
     value: 10,
-    icon: 'pi pi-cog',
+    icon: 'di di-cog',
   },
 ])
 const docs = ref([

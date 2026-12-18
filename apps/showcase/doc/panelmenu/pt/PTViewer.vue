@@ -5,39 +5,39 @@ import { getPTOptions } from '@/components/doc/helpers'
 const items = ref([
   {
     label: 'Files',
-    icon: 'pi pi-file',
+    icon: 'di di-file',
     items: [
       {
         label: 'Documents',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
           {
             label: 'Invoices',
-            icon: 'pi pi-file-pdf',
+            icon: 'di di-file-pdf',
             items: [
               {
                 label: 'Pending',
-                icon: 'pi pi-stop',
+                icon: 'di di-stop',
               },
               {
                 label: 'Paid',
-                icon: 'pi pi-check-circle',
+                icon: 'di di-check-circle',
               },
             ],
           },
           {
             label: 'Clients',
-            icon: 'pi pi-users',
+            icon: 'di di-users',
           },
         ],
       },
       {
         label: 'Images',
-        icon: 'pi pi-image',
+        icon: 'di di-image',
         items: [
           {
             label: 'Logos',
-            icon: 'pi pi-image',
+            icon: 'di di-image',
           },
         ],
       },
@@ -45,37 +45,37 @@ const items = ref([
   },
   {
     label: 'Cloud',
-    icon: 'pi pi-cloud',
+    icon: 'di di-cloud',
     items: [
       {
         label: 'Upload',
-        icon: 'pi pi-cloud-upload',
+        icon: 'di di-cloud-upload',
       },
       {
         label: 'Download',
-        icon: 'pi pi-cloud-download',
+        icon: 'di di-cloud-download',
       },
       {
         label: 'Sync',
-        icon: 'pi pi-refresh',
+        icon: 'di di-refresh',
       },
     ],
   },
   {
     label: 'Devices',
-    icon: 'pi pi-desktop',
+    icon: 'di di-desktop',
     items: [
       {
         label: 'Phone',
-        icon: 'pi pi-mobile',
+        icon: 'di di-mobile',
       },
       {
         label: 'Desktop',
-        icon: 'pi pi-desktop',
+        icon: 'di di-desktop',
       },
       {
         label: 'Tablet',
-        icon: 'pi pi-tablet',
+        icon: 'di di-tablet',
       },
     ],
   },

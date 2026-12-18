@@ -11,33 +11,33 @@ const chartData = ref({})
 const chartOptions = ref({})
 const sampleAppsSidebarNavs = ref([
   {
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     title: 'Overview',
   },
   {
-    icon: 'pi pi-comment',
+    icon: 'di di-comment',
     title: 'Chat',
   },
   {
-    icon: 'pi pi-inbox',
+    icon: 'di di-inbox',
     title: 'Inbox',
   },
   {
-    icon: 'pi pi-th-large',
+    icon: 'di di-th-large',
     title: 'Cards',
   },
   {
-    icon: 'pi pi-user',
+    icon: 'di di-user',
     title: 'Customers',
   },
   {
-    icon: 'pi pi-video',
+    icon: 'di di-video',
     title: 'Movies',
   },
 ])
 const sampleAppsSidebarNavsMore = ref([
   {
-    icon: 'pi pi-cog',
+    icon: 'di di-cog',
     title: 'Settings',
   },
 ])
@@ -46,38 +46,38 @@ const isSlimMenu = ref(true)
 const isSlimMenuSelected = ref(false)
 const sampleOptions = ref([
   {
-    icon: 'pi pi-home',
+    icon: 'di di-home',
     title: 'Overview',
     src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/overview',
   },
   {
-    icon: 'pi pi-comment',
+    icon: 'di di-comment',
     title: 'Chat',
     src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/chat',
   },
   {
-    icon: 'pi pi-inbox',
+    icon: 'di di-inbox',
     title: 'Inbox',
     src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/mail',
   },
   {
-    icon: 'pi pi-th-large',
+    icon: 'di di-th-large',
     title: 'Cards',
     src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/cards',
   },
   {
-    icon: 'pi pi-user',
+    icon: 'di di-user',
     title: 'Customers',
     src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/customers',
   },
   {
-    icon: 'pi pi-video',
+    icon: 'di di-video',
     title: 'Movies',
     src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/movies',
   },
 ])
 const selectedSampleOption = ref({
-  icon: 'pi pi-home',
+  icon: 'di di-home',
   title: 'Overview',
   src: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/sampleshots/overview',
 })
@@ -170,17 +170,17 @@ const preferences = ref([
     title: 'Email',
     prefs: [
       {
-        icon: 'pi pi-bell',
+        icon: 'di di-bell',
         title: 'Notification',
         checked: true,
       },
       {
-        icon: 'pi pi-inbox',
+        icon: 'di di-inbox',
         title: 'Newsletter',
         checked: false,
       },
       {
-        icon: 'pi pi-sync',
+        icon: 'di di-sync',
         title: 'Product Updates',
         checked: false,
       },
@@ -190,17 +190,17 @@ const preferences = ref([
     title: 'Telephone',
     prefs: [
       {
-        icon: 'pi pi-mobile',
+        icon: 'di di-mobile',
         title: 'Phone Call',
         checked: true,
       },
       {
-        icon: 'pi pi-volume-down',
+        icon: 'di di-volume-down',
         title: 'Voicemail',
         checked: false,
       },
       {
-        icon: 'pi pi-comments',
+        icon: 'di di-comments',
         title: 'SMS text',
         checked: false,
       },
@@ -210,12 +210,12 @@ const preferences = ref([
     title: 'Social Media',
     prefs: [
       {
-        icon: 'pi pi-clock',
+        icon: 'di di-clock',
         title: 'Automated Post',
         checked: true,
       },
       {
-        icon: 'pi pi-user',
+        icon: 'di di-user',
         title: 'Direct Message',
         checked: false,
       },
@@ -225,12 +225,12 @@ const preferences = ref([
     title: 'Data Privacy',
     prefs: [
       {
-        icon: 'pi pi-box',
+        icon: 'di di-box',
         title: 'Share Data with 3rd Parties',
         checked: true,
       },
       {
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         title: 'Cookies',
         checked: false,
       },
@@ -676,11 +676,11 @@ onMounted(() => {
       <div class="flex items-center gap-4">
         <DiatonicVueNuxtLink to="/setup" class="linkbox linkbox-primary" @click="onGetStartedClick">
           <span>Get Started </span>
-          <i class="pi pi-arrow-right ms-4" />
+          <i class="di di-arrow-right ms-4" />
         </DiatonicVueNuxtLink>
         <a href="https://github.com/davesawatzky/diatonicvue" target="_blank" rel="noopener noreferrer" class="linkbox">
           <span>Give a Star</span>
-          <i class="pi pi-star-fill ms-4 text-yellow-500" />
+          <i class="di di-star-fill ms-4 text-yellow-500" />
         </a>
       </div>
     </div>
@@ -761,7 +761,7 @@ onMounted(() => {
               ]"
             >
               <a class="cursor-pointer block p-0 m-0 leading-none" @click="toggleSlimMenu">
-                <i :class="isSlimMenu ? 'pi pi-window-maximize' : 'pi pi-window-minimize'" />
+                <i :class="isSlimMenu ? 'di di-window-maximize' : 'di di-window-minimize'" />
                 <span :class="isSlimMenu ? 'hidden' : 'font-medium leading-8'">・</span>
                 <span :class="isSlimMenu ? 'hidden' : 'font-medium leading-none'"> Slim Mode</span>
               </a>
@@ -811,7 +811,7 @@ onMounted(() => {
         :container-visible="true"
         header="Right Sidebar"
         position="right"
-        close-icon="pi pi-sign-out"
+        close-icon="di di-sign-out"
         :pt="{
           root: {
             class: 'max-w-2xl! w-full! h-screen! rounded-l-2xl',
@@ -837,7 +837,7 @@ onMounted(() => {
                     Sales Executive
                   </div>
                 </div>
-                <Button icon="pi pi-sign-out" text rounded severity="secondary" />
+                <Button icon="di di-sign-out" text rounded severity="secondary" />
               </div>
               <SelectButton
                 v-model="selectedSidebarOption"
@@ -863,7 +863,7 @@ onMounted(() => {
                   <div class="leading-6 font-medium text-color">
                     Call Logs
                   </div>
-                  <Button icon="pi pi-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
+                  <Button icon="di di-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
                 </div>
                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                   <div v-for="(data, index) of callLogs" :key="index" class="flex items-center gap-3 p-2">
@@ -879,7 +879,7 @@ onMounted(() => {
                         {{ data.time }}
                       </div>
                     </div>
-                    <Button icon="pi pi-phone text-sm" text class="bg-primary/10 dark:bg-primary/20 w-8 h-8" />
+                    <Button icon="di di-phone text-sm" text class="bg-primary/10 dark:bg-primary/20 w-8 h-8" />
                   </div>
                 </div>
               </div>
@@ -888,7 +888,7 @@ onMounted(() => {
                   <div class="leading-6 font-medium text-color">
                     Email Records
                   </div>
-                  <Button icon="pi pi-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
+                  <Button icon="di di-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
                 </div>
                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                   <div v-for="(data, index) of emailRecords" :key="index" class="flex items-center gap-3 p-2">
@@ -917,7 +917,7 @@ onMounted(() => {
                   <div class="leading-6 font-medium text-color">
                     Meeting Notes
                   </div>
-                  <Button icon="pi pi-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all leading-none" severity="secondary" text />
+                  <Button icon="di di-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all leading-none" severity="secondary" text />
                 </div>
                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 p-4 flex flex-col rounded-lg overflow-hidden">
                   <div class="flex items-start justify-between gap-1">

@@ -27,6 +27,6 @@ const docs = ref([
 
 <template>
   <DocPTViewer :docs="docs">
-    <SplitButton label="Save" icon="pi pi-check" dropdown-icon="pi pi-cog" :model="items" />
+    <SplitButton label="Save" icon="di di-check" dropdown-icon="di di-cog" :model="items" />
   </DocPTViewer>
 </template>

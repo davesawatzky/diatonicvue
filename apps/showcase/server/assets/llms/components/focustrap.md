@@ -18,14 +18,14 @@ FocusTrap is enabled by attaching the directive with the v- prefix.
 <div v-focustrap class="w-full sm:w-80 flex flex-col gap-6">
     <IconField>
         <InputIcon>
-            <i class="pi pi-user" />
+            <i class="di di-user" />
         </InputIcon>
         <InputText id="input" v-model="name" type="text" placeholder="Name" autofocus fluid />
     </IconField>
 
     <IconField>
         <InputIcon>
-            <i class="pi pi-envelope" />
+            <i class="di di-envelope" />
         </InputIcon>
         <InputText id="email" v-model="email" type="email" placeholder="Email" fluid />
     </IconField>

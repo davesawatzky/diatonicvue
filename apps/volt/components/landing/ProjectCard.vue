@@ -18,25 +18,25 @@ const events = ref([
   {
     status: 'Initialize',
     date: `${today} 10:30`,
-    icon: 'pi pi-shopping-cart',
+    icon: 'di di-shopping-cart',
     color: '#9C27B0',
   },
   {
     status: 'Migration',
     date: `${today} 14:00`,
-    icon: 'pi pi-cog',
+    icon: 'di di-cog',
     color: '#673AB7',
   },
   {
     status: 'Verified',
     date: `${today} 16:15`,
-    icon: 'pi pi-shopping-cart',
+    icon: 'di di-shopping-cart',
     color: '#FF9800',
   },
   {
     status: 'Deployment',
     date: `${today} 10:00`,
-    icon: 'pi pi-check',
+    icon: 'di di-check',
     color: '#607D8B',
   },
 ])
@@ -57,8 +57,8 @@ const events = ref([
         <TabPanel value="0">
           <span class="block font-medium text-surface-900 dark:text-surface-0 mb-3">Chatbot & Cloud Migration</span>
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <Chip label="In Progress" icon="pi pi-spinner" />
-            <Chip label="Q2" icon="pi pi-calendar" />
+            <Chip label="In Progress" icon="di di-spinner" />
+            <Chip label="Q2" icon="di di-calendar" />
           </div>
           <span class="block mb-3 text-muted-color">This project is currently in progress, with key milestones in design and development phases.</span>
           <MeterGroup :value="progress" class="mb-3" />

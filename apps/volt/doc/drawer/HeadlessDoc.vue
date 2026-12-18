@@ -40,7 +40,7 @@ const code = ref(`
                             </svg>
                         </span>
                         <span>
-                            <Button type="button" @click="closeCallback" icon="pi pi-times" rounded outlined></Button>
+                            <Button type="button" @click="closeCallback" icon="di di-times" rounded outlined></Button>
                         </span>
                     </div>
                     <div class="overflow-y-auto">
@@ -57,18 +57,18 @@ const code = ref(`
                                     class="p-4 flex items-center justify-between text-surface-500 dark:text-surface-400 cursor-pointer"
                                 >
                                     <span class="font-medium">FAVORITES</span>
-                                    <i class="pi pi-chevron-down"></i>
+                                    <i class="di di-chevron-down"></i>
                                 </div>
                                 <ul class="list-none p-0 m-0 overflow-hidden">
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-home mr-2"></i>
+                                            <i class="di di-home mr-2"></i>
                                             <span class="font-medium">Dashboard</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-bookmark mr-2"></i>
+                                            <i class="di di-bookmark mr-2"></i>
                                             <span class="font-medium">Bookmarks</span>
                                         </a>
                                     </li>
@@ -83,9 +83,9 @@ const code = ref(`
                                             }"
                                             class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors"
                                         >
-                                            <i class="pi pi-chart-line mr-2"></i>
+                                            <i class="di di-chart-line mr-2"></i>
                                             <span class="font-medium">Reports</span>
-                                            <i class="pi pi-chevron-down ml-auto"></i>
+                                            <i class="di di-chevron-down ml-auto"></i>
                                         </a>
                                         <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-[400ms] ease-in-out">
                                             <li>
@@ -99,20 +99,20 @@ const code = ref(`
                                                     }"
                                                     class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors"
                                                 >
-                                                    <i class="pi pi-chart-line mr-2"></i>
+                                                    <i class="di di-chart-line mr-2"></i>
                                                     <span class="font-medium">Revenue</span>
-                                                    <i class="pi pi-chevron-down ml-auto"></i>
+                                                    <i class="di di-chevron-down ml-auto"></i>
                                                 </a>
                                                 <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-[400ms] ease-in-out">
                                                     <li>
                                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                                            <i class="pi pi-table mr-2"></i>
+                                                            <i class="di di-table mr-2"></i>
                                                             <span class="font-medium">View</span>
                                                         </a>
                                                     </li>
                                                     <li>
                                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                                            <i class="pi pi-search mr-2"></i>
+                                                            <i class="di di-search mr-2"></i>
                                                             <span class="font-medium">Search</span>
                                                         </a>
                                                     </li>
@@ -120,7 +120,7 @@ const code = ref(`
                                             </li>
                                             <li>
                                                 <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                                    <i class="pi pi-chart-line mr-2"></i>
+                                                    <i class="di di-chart-line mr-2"></i>
                                                     <span class="font-medium">Expenses</span>
                                                 </a>
                                             </li>
@@ -128,26 +128,26 @@ const code = ref(`
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-users mr-2"></i>
+                                            <i class="di di-users mr-2"></i>
                                             <span class="font-medium">Team</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-comments mr-2"></i>
+                                            <i class="di di-comments mr-2"></i>
                                             <span class="font-medium">Messages</span>
                                             <span class="inline-flex items-center justify-center ml-auto bg-primary text-primary-contrast rounded-full" style="min-width: 1.5rem; height: 1.5rem">3</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-calendar mr-2"></i>
+                                            <i class="di di-calendar mr-2"></i>
                                             <span class="font-medium">Calendar</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-cog mr-2"></i>
+                                            <i class="di di-cog mr-2"></i>
                                             <span class="font-medium">Settings</span>
                                         </a>
                                     </li>
@@ -167,24 +167,24 @@ const code = ref(`
                                     class="p-4 flex items-center justify-between text-surface-500 dark:text-surface-400 cursor-pointer"
                                 >
                                     <span class="font-medium">APPLICATION</span>
-                                    <i class="pi pi-chevron-down"></i>
+                                    <i class="di di-chevron-down"></i>
                                 </div>
                                 <ul class="list-none p-0 m-0 overflow-hidden">
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-folder mr-2"></i>
+                                            <i class="di di-folder mr-2"></i>
                                             <span class="font-medium">Projects</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-chart-bar mr-2"></i>
+                                            <i class="di di-chart-bar mr-2"></i>
                                             <span class="font-medium">Performance</span>
                                         </a>
                                     </li>
                                     <li>
                                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                                            <i class="pi pi-cog mr-2"></i>
+                                            <i class="di di-cog mr-2"></i>
                                             <span class="font-medium">Settings</span>
                                         </a>
                                     </li>
@@ -202,7 +202,7 @@ const code = ref(`
                 </div>
             </template>
         </Drawer>
-        <Button icon="pi pi-bars" @click="visible = true" />
+        <Button icon="di di-bars" @click="visible = true" />
     </div>
 </template>
 
@@ -253,7 +253,7 @@ const visible = ref(false);
               </svg>
             </span>
             <span>
-              <Button type="button" icon="pi pi-times" rounded outlined @click="closeCallback" />
+              <Button type="button" icon="di di-times" rounded outlined @click="closeCallback" />
             </span>
           </div>
           <div class="overflow-y-auto">
@@ -270,18 +270,18 @@ const visible = ref(false);
                   class="p-4 flex items-center justify-between text-surface-500 dark:text-surface-400 cursor-pointer"
                 >
                   <span class="font-medium">FAVORITES</span>
-                  <i class="pi pi-chevron-down" />
+                  <i class="di di-chevron-down" />
                 </div>
                 <ul class="list-none p-0 m-0 overflow-hidden">
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-home mr-2" />
+                      <i class="di di-home mr-2" />
                       <span class="font-medium">Dashboard</span>
                     </a>
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-bookmark mr-2" />
+                      <i class="di di-bookmark mr-2" />
                       <span class="font-medium">Bookmarks</span>
                     </a>
                   </li>
@@ -296,9 +296,9 @@ const visible = ref(false);
                       }"
                       class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors"
                     >
-                      <i class="pi pi-chart-line mr-2" />
+                      <i class="di di-chart-line mr-2" />
                       <span class="font-medium">Reports</span>
-                      <i class="pi pi-chevron-down ml-auto" />
+                      <i class="di di-chevron-down ml-auto" />
                     </a>
                     <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-[400ms] ease-in-out">
                       <li>
@@ -312,20 +312,20 @@ const visible = ref(false);
                           }"
                           class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors"
                         >
-                          <i class="pi pi-chart-line mr-2" />
+                          <i class="di di-chart-line mr-2" />
                           <span class="font-medium">Revenue</span>
-                          <i class="pi pi-chevron-down ml-auto" />
+                          <i class="di di-chevron-down ml-auto" />
                         </a>
                         <ul class="list-none py-0 pl-4 pr-0 m-0 hidden overflow-y-hidden transition-all duration-[400ms] ease-in-out">
                           <li>
                             <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                              <i class="pi pi-table mr-2" />
+                              <i class="di di-table mr-2" />
                               <span class="font-medium">View</span>
                             </a>
                           </li>
                           <li>
                             <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                              <i class="pi pi-search mr-2" />
+                              <i class="di di-search mr-2" />
                               <span class="font-medium">Search</span>
                             </a>
                           </li>
@@ -333,7 +333,7 @@ const visible = ref(false);
                       </li>
                       <li>
                         <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                          <i class="pi pi-chart-line mr-2" />
+                          <i class="di di-chart-line mr-2" />
                           <span class="font-medium">Expenses</span>
                         </a>
                       </li>
@@ -341,26 +341,26 @@ const visible = ref(false);
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-users mr-2" />
+                      <i class="di di-users mr-2" />
                       <span class="font-medium">Team</span>
                     </a>
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-comments mr-2" />
+                      <i class="di di-comments mr-2" />
                       <span class="font-medium">Messages</span>
                       <span class="inline-flex items-center justify-center ml-auto bg-primary text-primary-contrast rounded-full" style="min-width: 1.5rem; height: 1.5rem">3</span>
                     </a>
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-calendar mr-2" />
+                      <i class="di di-calendar mr-2" />
                       <span class="font-medium">Calendar</span>
                     </a>
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-cog mr-2" />
+                      <i class="di di-cog mr-2" />
                       <span class="font-medium">Settings</span>
                     </a>
                   </li>
@@ -380,24 +380,24 @@ const visible = ref(false);
                   class="p-4 flex items-center justify-between text-surface-500 dark:text-surface-400 cursor-pointer"
                 >
                   <span class="font-medium">APPLICATION</span>
-                  <i class="pi pi-chevron-down" />
+                  <i class="di di-chevron-down" />
                 </div>
                 <ul class="list-none p-0 m-0 overflow-hidden">
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-folder mr-2" />
+                      <i class="di di-folder mr-2" />
                       <span class="font-medium">Projects</span>
                     </a>
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-chart-bar mr-2" />
+                      <i class="di di-chart-bar mr-2" />
                       <span class="font-medium">Performance</span>
                     </a>
                   </li>
                   <li>
                     <a class="flex items-center cursor-pointer p-4 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors">
-                      <i class="pi pi-cog mr-2" />
+                      <i class="di di-cog mr-2" />
                       <span class="font-medium">Settings</span>
                     </a>
                   </li>
@@ -415,7 +415,7 @@ const visible = ref(false);
         </div>
       </template>
     </Drawer>
-    <Button icon="pi pi-bars" @click="visible = true" />
+    <Button icon="di di-bars" @click="visible = true" />
   </div>
   <DocSectionCode :code="code" />
 </template>

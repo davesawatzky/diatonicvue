@@ -49,25 +49,25 @@ const toast = useToast();
 const items = ref([
     {
         label: 'Files',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus',
+                icon: 'di di-plus',
                 command: () => {
                     toast.add({ severity: 'success', summary: 'Success', detail: 'File created', life: 3000 });
                 }
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search',
+                icon: 'di di-search',
                 command: () => {
                     toast.add({ severity: 'warn', summary: 'Search Results', detail: 'No results found', life: 3000 });
                 }
             },
             {
                 label: 'Print',
-                icon: 'pi pi-print',
+                icon: 'di di-print',
                 command: () => {
                     toast.add({ severity: 'error', summary: 'Error', detail: 'No printer connected', life: 3000 });
                 }
@@ -76,18 +76,18 @@ const items = ref([
     },
     {
         label: 'Sync',
-        icon: 'pi pi-cloud',
+        icon: 'di di-cloud',
         items: [
             {
                 label: 'Import',
-                icon: 'pi pi-cloud-download',
+                icon: 'di di-cloud-download',
                 command: () => {
                     toast.add({ severity: 'info', summary: 'Downloads', detail: 'Downloaded from cloud', life: 3000 });
                 }
             },
             {
                 label: 'Export',
-                icon: 'pi pi-cloud-upload',
+                icon: 'di di-cloud-upload',
                 command: () => {
                     toast.add({ severity: 'info', summary: 'Shared', detail: 'Exported to cloud', life: 3000 });
                 }
@@ -96,7 +96,7 @@ const items = ref([
     },
     {
         label: 'Sign Out',
-        icon: 'pi pi-sign-out',
+        icon: 'di di-sign-out',
         command: () => {
             toast.add({ severity: 'info', summary: 'Signed out', detail: 'User logged out', life: 3000 });
         }
@@ -134,7 +134,7 @@ const items = ref([
     {
         key: '0',
         label: 'Users',
-        icon: 'pi pi-users',
+        icon: 'di di-users',
         items: [
             {
                 key: '0_1',
@@ -159,7 +159,7 @@ const items = ref([
     {
         key: '1',
         label: 'Tasks',
-        icon: 'pi pi-server',
+        icon: 'di di-server',
         items: [
             {
                 key: '1_0',
@@ -178,7 +178,7 @@ const items = ref([
     {
         key: '2',
         label: 'Calendar',
-        icon: 'pi pi-calendar',
+        icon: 'di di-calendar',
         items: [
             {
                 key: '2_0',
@@ -250,39 +250,39 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Files',
-        icon: 'pi pi-file',
+        icon: 'di di-file',
         items: [
             {
                 label: 'Documents',
-                icon: 'pi pi-file',
+                icon: 'di di-file',
                 items: [
                     {
                         label: 'Invoices',
-                        icon: 'pi pi-file-pdf',
+                        icon: 'di di-file-pdf',
                         items: [
                             {
                                 label: 'Pending',
-                                icon: 'pi pi-stop'
+                                icon: 'di di-stop'
                             },
                             {
                                 label: 'Paid',
-                                icon: 'pi pi-check-circle'
+                                icon: 'di di-check-circle'
                             }
                         ]
                     },
                     {
                         label: 'Clients',
-                        icon: 'pi pi-users'
+                        icon: 'di di-users'
                     }
                 ]
             },
             {
                 label: 'Images',
-                icon: 'pi pi-image',
+                icon: 'di di-image',
                 items: [
                     {
                         label: 'Logos',
-                        icon: 'pi pi-image'
+                        icon: 'di di-image'
                     }
                 ]
             }
@@ -290,37 +290,37 @@ const items = ref([
     },
     {
         label: 'Cloud',
-        icon: 'pi pi-cloud',
+        icon: 'di di-cloud',
         items: [
             {
                 label: 'Upload',
-                icon: 'pi pi-cloud-upload'
+                icon: 'di di-cloud-upload'
             },
             {
                 label: 'Download',
-                icon: 'pi pi-cloud-download'
+                icon: 'di di-cloud-download'
             },
             {
                 label: 'Sync',
-                icon: 'pi pi-refresh'
+                icon: 'di di-refresh'
             }
         ]
     },
     {
         label: 'Devices',
-        icon: 'pi pi-desktop',
+        icon: 'di di-desktop',
         items: [
             {
                 label: 'Phone',
-                icon: 'pi pi-mobile'
+                icon: 'di di-mobile'
             },
             {
                 label: 'Desktop',
-                icon: 'pi pi-desktop'
+                icon: 'di di-desktop'
             },
             {
                 label: 'Tablet',
-                icon: 'pi pi-tablet'
+                icon: 'di di-tablet'
             }
         ]
     }
@@ -345,7 +345,7 @@ Items with navigation are defined with templating to be able to use a router lin
         <a v-else v-ripple class="flex items-center cursor-pointer text-surface-700 dark:text-surface-0 px-4 py-2" :href="item.url" :target="item.target">
             <span :class="item.icon" />
             <span class="ml-2">{{ item.label }}</span>
-            <span v-if="item.items" class="pi pi-angle-down text-primary ml-auto" />
+            <span v-if="item.items" class="di di-angle-down text-primary ml-auto" />
         </a>
     </template>
 </PanelMenu>
@@ -368,7 +368,7 @@ Items with navigation are defined with templating to be able to use a router lin
                 <a v-else v-ripple class="flex items-center cursor-pointer text-surface-700 dark:text-surface-0 px-4 py-2" :href="item.url" :target="item.target">
                     <span :class="item.icon" />
                     <span class="ml-2">{{ item.label }}</span>
-                    <span v-if="item.items" class="pi pi-angle-down text-primary ml-auto" />
+                    <span v-if="item.items" class="di di-angle-down text-primary ml-auto" />
                 </a>
             </template>
         </PanelMenu>
@@ -384,39 +384,39 @@ const router = useRouter();
 const items = ref([
     {
         label: 'Router',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         items: [
             {
                 label: 'Styled',
-                icon: 'pi pi-eraser',
+                icon: 'di di-eraser',
                 route: '/theming/styled'
             },
             {
                 label: 'Unstyled',
-                icon: 'pi pi-heart',
+                icon: 'di di-heart',
                 route: '/theming/unstyled'
             }
         ]
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/introduction');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         items: [
             {
                 label: 'Vue.js',
-                icon: 'pi pi-star',
+                icon: 'di di-star',
                 url: 'https://vuejs.org/'
             },
             {
                 label: 'Vite.js',
-                icon: 'pi pi-bookmark',
+                icon: 'di di-bookmark',
                 url: 'https://vuejs.org/'
             }
         ]
@@ -468,61 +468,61 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Mail',
-        icon: 'pi pi-envelope',
+        icon: 'di di-envelope',
         badge: 5,
         items: [
             {
                 label: 'Compose',
-                icon: 'pi pi-file-edit',
+                icon: 'di di-file-edit',
                 shortcut: '⌘+N'
             },
             {
                 label: 'Inbox',
-                icon: 'pi pi-inbox',
+                icon: 'di di-inbox',
                 badge: 5
             },
             {
                 label: 'Sent',
-                icon: 'pi pi-send',
+                icon: 'di di-send',
                 shortcut: '⌘+S'
             },
             {
                 label: 'Trash',
-                icon: 'pi pi-trash',
+                icon: 'di di-trash',
                 shortcut: '⌘+T'
             }
         ]
     },
     {
         label: 'Reports',
-        icon: 'pi pi-chart-bar',
+        icon: 'di di-chart-bar',
         shortcut: '⌘+R',
         items: [
             {
                 label: 'Sales',
-                icon: 'pi pi-chart-line',
+                icon: 'di di-chart-line',
                 badge: 3
             },
             {
                 label: 'Products',
-                icon: 'pi pi-list',
+                icon: 'di di-list',
                 badge: 6
             }
         ]
     },
     {
         label: 'Profile',
-        icon: 'pi pi-user',
+        icon: 'di di-user',
         shortcut: '⌘+W',
         items: [
             {
                 label: 'Settings',
-                icon: 'pi pi-cog',
+                icon: 'di di-cog',
                 shortcut: '⌘+O'
             },
             {
                 label: 'Privacy',
-                icon: 'pi pi-shield',
+                icon: 'di di-shield',
                 shortcut: '⌘+P'
             }
         ]

@@ -21,7 +21,7 @@ const code = ref({
     </Column>
     <Column header="Details" class="w-1/6">
         <template #body="slotProps">
-            <Button type="button" @click="displayProduct($event, slotProps.data)" icon="pi pi-search" severity="secondary" rounded></Button>
+            <Button type="button" @click="displayProduct($event, slotProps.data)" icon="di di-search" severity="secondary" rounded></Button>
         </template>
     </Column>
 </DataTable>
@@ -43,13 +43,13 @@ const code = ref({
                 <div class="bg-surface-100 p-1" style="border-radius: 30px">
                     <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                         <span class="text-surface-900 font-medium text-sm">{{ selectedProduct.rating }}</span>
-                        <i class="pi pi-star-fill text-yellow-500"></i>
+                        <i class="di di-star-fill text-yellow-500"></i>
                     </div>
                 </div>
             </div>
             <div class="flex gap-2">
-                <Button icon="pi pi-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
-                <Button icon="pi pi-heart" variant="outlined" @click="hidePopover"></Button>
+                <Button icon="di di-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
+                <Button icon="di di-heart" variant="outlined" @click="hidePopover"></Button>
             </div>
         </div>
     </div>
@@ -72,7 +72,7 @@ const code = ref({
             </Column>
             <Column header="Details" class="w-1/6">
                 <template #body="slotProps">
-                    <Button type="button" @click="displayProduct($event, slotProps.data)" icon="pi pi-search" severity="secondary" rounded></Button>
+                    <Button type="button" @click="displayProduct($event, slotProps.data)" icon="di di-search" severity="secondary" rounded></Button>
                 </template>
             </Column>
         </DataTable>
@@ -94,13 +94,13 @@ const code = ref({
                         <div class="bg-surface-100 p-1" style="border-radius: 30px">
                             <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                 <span class="text-surface-900 font-medium text-sm">{{ selectedProduct.rating }}</span>
-                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                <i class="di di-star-fill text-yellow-500"></i>
                             </div>
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <Button icon="pi pi-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
-                        <Button icon="pi pi-heart" variant="outlined" @click="hidePopover"></Button>
+                        <Button icon="di di-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
+                        <Button icon="di di-heart" variant="outlined" @click="hidePopover"></Button>
                     </div>
                 </div>
             </div>
@@ -174,7 +174,7 @@ export default {
             </Column>
             <Column header="Details" class="w-1/6">
                 <template #body="slotProps">
-                    <Button type="button" @click="displayProduct($event, slotProps.data)" icon="pi pi-search" severity="secondary" rounded></Button>
+                    <Button type="button" @click="displayProduct($event, slotProps.data)" icon="di di-search" severity="secondary" rounded></Button>
                 </template>
             </Column>
         </DataTable>
@@ -196,13 +196,13 @@ export default {
                         <div class="bg-surface-100 p-1" style="border-radius: 30px">
                             <div class="bg-surface-0 flex items-center gap-2 justify-center py-1 px-2" style="border-radius: 30px; box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 0px 1px 2px 0px rgba(0, 0, 0, 0.06)">
                                 <span class="text-surface-900 font-medium text-sm">{{ selectedProduct.rating }}</span>
-                                <i class="pi pi-star-fill text-yellow-500"></i>
+                                <i class="di di-star-fill text-yellow-500"></i>
                             </div>
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <Button icon="pi pi-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
-                        <Button icon="pi pi-heart" variant="outlined" @click="hidePopover"></Button>
+                        <Button icon="di di-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
+                        <Button icon="di di-heart" variant="outlined" @click="hidePopover"></Button>
                     </div>
                 </div>
             </div>
@@ -332,7 +332,7 @@ onMounted(() => {
       </Column>
       <Column header="Details" class="w-1/6">
         <template #body="slotProps">
-          <Button type="button" icon="pi pi-search" severity="secondary" rounded @click="displayProduct($event, slotProps.data)" />
+          <Button type="button" icon="di di-search" severity="secondary" rounded @click="displayProduct($event, slotProps.data)" />
         </template>
       </Column>
     </DataTable>
@@ -364,13 +364,13 @@ onMounted(() => {
                                 "
               >
                 <span class="text-surface-900 font-medium text-sm">{{ selectedProduct.rating }}</span>
-                <i class="pi pi-star-fill text-yellow-500" />
+                <i class="di di-star-fill text-yellow-500" />
               </div>
             </div>
           </div>
           <div class="flex gap-2">
-            <Button icon="pi pi-shopping-cart" :label="`Buy Now | \$${selectedProduct.price}`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover" />
-            <Button icon="pi pi-heart" variant="outlined" @click="hidePopover" />
+            <Button icon="di di-shopping-cart" :label="`Buy Now | \$${selectedProduct.price}`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover" />
+            <Button icon="di di-heart" variant="outlined" @click="hidePopover" />
           </div>
         </div>
       </div>

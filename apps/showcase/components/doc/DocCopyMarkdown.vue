@@ -20,22 +20,22 @@ const markdownContent = ref('')
 const menuItems = ref([
   {
     label: 'Copy Markdown Link',
-    icon: 'pi pi-link',
+    icon: 'di di-link',
     command: () => copyMarkdownLink(),
   },
   {
     label: 'Open in GitHub',
-    icon: 'pi pi-github',
+    icon: 'di di-github',
     command: () => openGithub(),
   },
   {
     label: 'Open in ChatGPT',
-    icon: 'pi pi-comments',
+    icon: 'di di-comments',
     command: () => openChatGPT(),
   },
   {
     label: 'Open in Claude',
-    icon: 'pi pi-comment',
+    icon: 'di di-comment',
     command: () => openClaude(),
   },
 ])
@@ -163,7 +163,7 @@ onMounted(() => {
 
 <template>
   <div class="doc-copy-markdown">
-    <SplitButton label="Copy Markdown" icon="pi pi-copy" severity="secondary" outlined :model="menuItems" @click="copyMarkdown" />
+    <SplitButton label="Copy Markdown" icon="di di-copy" severity="secondary" outlined :model="menuItems" @click="copyMarkdown" />
   </div>
 </template>
 

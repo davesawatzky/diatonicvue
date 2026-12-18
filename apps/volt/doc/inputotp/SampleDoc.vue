@@ -20,7 +20,7 @@ const code = ref(`
                         class="w-12 h-12 text-2xl text-center border border-surface-200 :border-surface-700 focus:-outline-offset-2 focus:outline-2 focus:outline-primary border-r-0 text-surface-700 dark:text-surface-0 first:rounded-s-xl nth-5:rounded-s-xl last:rounded-e-xl nth-3:rounded-e-xl nth-3:border-r last:border-r"
                     />
                     <div v-if="index === 3" class="px-4">
-                        <i class="pi pi-minus" />
+                        <i class="di di-minus" />
                     </div>
                 </template>
             </InputOtp>
@@ -62,7 +62,7 @@ const value = ref(null);
             v-on="events"
           >
           <div v-if="index === 3" class="px-4">
-            <i class="pi pi-minus" />
+            <i class="di di-minus" />
           </div>
         </template>
       </InputOtp>

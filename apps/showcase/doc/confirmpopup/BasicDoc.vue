@@ -29,7 +29,7 @@ export default {
             this.$confirm.require({
                 target: event.currentTarget,
                 message: 'Are you sure you want to proceed?',
-                icon: 'pi pi-exclamation-triangle',
+                icon: 'di di-exclamation-triangle',
                 rejectProps: {
                     label: 'Cancel',
                     severity: 'secondary',
@@ -50,7 +50,7 @@ export default {
             this.$confirm.require({
                 target: event.currentTarget,
                 message: 'Do you want to delete this record?',
-                icon: 'pi pi-info-circle',
+                icon: 'di di-info-circle',
                 rejectProps: {
                     label: 'Cancel',
                     severity: 'secondary',
@@ -93,7 +93,7 @@ const confirm1 = (event) => {
     confirm.require({
         target: event.currentTarget,
         message: 'Are you sure you want to proceed?',
-        icon: 'pi pi-exclamation-triangle',
+        icon: 'di di-exclamation-triangle',
         rejectProps: {
             label: 'Cancel',
             severity: 'secondary',
@@ -115,7 +115,7 @@ const confirm2 = (event) => {
     confirm.require({
         target: event.currentTarget,
         message: 'Do you want to delete this record?',
-        icon: 'pi pi-info-circle',
+        icon: 'di di-info-circle',
         rejectProps: {
             label: 'Cancel',
             severity: 'secondary',
@@ -141,7 +141,7 @@ function confirm1(event: any) {
   confirm.require({
     target: event.currentTarget,
     message: 'Are you sure you want to proceed?',
-    icon: 'pi pi-exclamation-triangle',
+    icon: 'di di-exclamation-triangle',
     rejectProps: {
       label: 'Cancel',
       severity: 'secondary',
@@ -172,7 +172,7 @@ function confirm2(event: any) {
   confirm.require({
     target: event.currentTarget,
     message: 'Do you want to delete this record?',
-    icon: 'pi pi-info-circle',
+    icon: 'di di-info-circle',
     rejectProps: {
       label: 'Cancel',
       severity: 'secondary',

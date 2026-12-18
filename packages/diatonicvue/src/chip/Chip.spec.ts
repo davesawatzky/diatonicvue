@@ -13,7 +13,7 @@ describe('chip.vue', () => {
     wrapper = mount(Chip, {
       props: {
         label: 'DiatonicVue',
-        icon: 'pi pi-diatonicvue',
+        icon: 'di di-diatonicvue',
         removable: true,
       },
     })
@@ -25,7 +25,7 @@ describe('chip.vue', () => {
 
   it('should exists', () => {
     expect(wrapper.find('.p-chip.p-component').exists()).toBe(true)
-    expect(wrapper.find('.p-chip-icon').classes()).toContain('pi-diatonicvue')
+    expect(wrapper.find('.p-chip-icon').classes()).toContain('di-diatonicvue')
     expect(wrapper.find('.p-chip-label').text()).toBe('DiatonicVue')
     expect(wrapper.find('.p-chip-remove-icon').exists()).toBe(true)
   })

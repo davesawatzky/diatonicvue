@@ -4,11 +4,11 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'New',
-    icon: 'pi pi-plus',
+    icon: 'di di-plus',
   },
   {
     label: 'Search',
-    icon: 'pi pi-search',
+    icon: 'di di-search',
   },
 ])
 const code = ref({
@@ -27,8 +27,8 @@ export default {
     data() {
         return {
             items: [
-                { label: 'New', icon: 'pi pi-plus' },
-                { label: 'Search', icon: 'pi pi-search' }
+                { label: 'New', icon: 'di di-plus' },
+                { label: 'Search', icon: 'di di-search' }
             ]
         };
     }
@@ -46,8 +46,8 @@ export default {
 import { ref } from "vue";
 
 const items = ref([
-    { label: 'New', icon: 'pi pi-plus' },
-    { label: 'Search', icon: 'pi pi-search' }
+    { label: 'New', icon: 'di di-plus' },
+    { label: 'Search', icon: 'di di-search' }
 ]);
 <\/script>
 `,

@@ -33,7 +33,7 @@ onMounted(() => {
     <div class="flex justify-center mt-6 relative z-30">
       <a href="https://primeui.store/templates" class="linkbox linkbox-primary">
         <span>Explore All</span>
-        <i class="pi pi-arrow-right ms-2" />
+        <i class="di di-arrow-right ms-2" />
       </a>
     </div>
     <section class="templates flex justify-center items-center flex-col mt-7" :class="[{ 'templates-animation': setAnimation }]">

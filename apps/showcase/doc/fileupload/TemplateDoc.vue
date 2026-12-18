@@ -15,9 +15,9 @@ const code = ref({
     <template #header="{ chooseCallback, uploadCallback, clearCallback, files }">
         <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
             <div class="flex gap-2">
-                <Button @click="chooseCallback()" icon="pi pi-images" rounded variant="outlined" severity="secondary"></Button>
-                <Button @click="uploadEvent(uploadCallback)" icon="pi pi-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0"></Button>
-                <Button @click="clearCallback()" icon="pi pi-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0"></Button>
+                <Button @click="chooseCallback()" icon="di di-images" rounded variant="outlined" severity="secondary"></Button>
+                <Button @click="uploadEvent(uploadCallback)" icon="di di-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0"></Button>
+                <Button @click="clearCallback()" icon="di di-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0"></Button>
             </div>
             <ProgressBar :value="totalSizePercent" :showValue="false" class="md:w-20rem h-1 w-full md:ml-auto">
                 <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
@@ -40,7 +40,7 @@ const code = ref({
                         <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                         <div>{{ formatSize(file.size) }}</div>
                         <Badge value="Pending" severity="warn" />
-                        <Button icon="pi pi-times" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" variant="outlined" rounded severity="danger" />
+                        <Button icon="di di-times" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" variant="outlined" rounded severity="danger" />
                     </div>
                 </div>
             </div>
@@ -55,7 +55,7 @@ const code = ref({
                         <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                         <div>{{ formatSize(file.size) }}</div>
                         <Badge value="Completed" class="mt-4" severity="success" />
-                        <Button icon="pi pi-times" @click="removeUploadedFileCallback(index)" variant="outlined" rounded severity="danger" />
+                        <Button icon="di di-times" @click="removeUploadedFileCallback(index)" variant="outlined" rounded severity="danger" />
                     </div>
                 </div>
             </div>
@@ -63,7 +63,7 @@ const code = ref({
     </template>
     <template #empty>
         <div class="flex items-center justify-center flex-col">
-            <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
+            <i class="di di-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
             <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
         </div>
     </template>
@@ -77,9 +77,9 @@ const code = ref({
             <template #header="{ chooseCallback, uploadCallback, clearCallback, files }">
                 <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
                     <div class="flex gap-2">
-                        <Button @click="chooseCallback()" icon="pi pi-images" rounded variant="outlined" severity="secondary"></Button>
-                        <Button @click="uploadEvent(uploadCallback)" icon="pi pi-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0"></Button>
-                        <Button @click="clearCallback()" icon="pi pi-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0"></Button>
+                        <Button @click="chooseCallback()" icon="di di-images" rounded variant="outlined" severity="secondary"></Button>
+                        <Button @click="uploadEvent(uploadCallback)" icon="di di-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0"></Button>
+                        <Button @click="clearCallback()" icon="di di-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0"></Button>
                     </div>
                     <ProgressBar :value="totalSizePercent" :showValue="false" class="md:w-20rem h-1 w-full md:ml-auto">
                         <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
@@ -102,7 +102,7 @@ const code = ref({
                                 <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                                 <div>{{ formatSize(file.size) }}</div>
                                 <Badge value="Pending" severity="warn" />
-                                <Button icon="pi pi-times" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" variant="outlined" rounded severity="danger" />
+                                <Button icon="di di-times" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" variant="outlined" rounded severity="danger" />
                             </div>
                         </div>
                     </div>
@@ -117,7 +117,7 @@ const code = ref({
                                 <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                                 <div>{{ formatSize(file.size) }}</div>
                                 <Badge value="Completed" class="mt-4" severity="success" />
-                                <Button icon="pi pi-times" @click="removeUploadedFileCallback(index)" variant="outlined" rounded severity="danger" />
+                                <Button icon="di di-times" @click="removeUploadedFileCallback(index)" variant="outlined" rounded severity="danger" />
                             </div>
                         </div>
                     </div>
@@ -125,7 +125,7 @@ const code = ref({
             </template>
             <template #empty>
                 <div class="flex items-center justify-center flex-col">
-                    <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
+                    <i class="di di-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
                     <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
                 </div>
             </template>
@@ -192,9 +192,9 @@ export default {
             <template #header="{ chooseCallback, uploadCallback, clearCallback, files }">
                 <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
                     <div class="flex gap-2">
-                        <Button @click="chooseCallback()" icon="pi pi-images" rounded variant="outlined" severity="secondary"></Button>
-                        <Button @click="uploadEvent(uploadCallback)" icon="pi pi-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0"></Button>
-                        <Button @click="clearCallback()" icon="pi pi-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0"></Button>
+                        <Button @click="chooseCallback()" icon="di di-images" rounded variant="outlined" severity="secondary"></Button>
+                        <Button @click="uploadEvent(uploadCallback)" icon="di di-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0"></Button>
+                        <Button @click="clearCallback()" icon="di di-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0"></Button>
                     </div>
                     <ProgressBar :value="totalSizePercent" :showValue="false" class="md:w-20rem h-1 w-full md:ml-auto">
                         <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
@@ -213,7 +213,7 @@ export default {
                                 <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                                 <div>{{ formatSize(file.size) }}</div>
                                 <Badge value="Pending" severity="warn" />
-                                <Button icon="pi pi-times" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" variant="outlined" rounded severity="danger" />
+                                <Button icon="di di-times" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" variant="outlined" rounded severity="danger" />
                             </div>
                         </div>
                     </div>
@@ -228,7 +228,7 @@ export default {
                                 <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                                 <div>{{ formatSize(file.size) }}</div>
                                 <Badge value="Completed" class="mt-4" severity="success" />
-                                <Button icon="pi pi-times" @click="removeUploadedFileCallback(index)" variant="outlined" rounded severity="danger" />
+                                <Button icon="di di-times" @click="removeUploadedFileCallback(index)" variant="outlined" rounded severity="danger" />
                             </div>
                         </div>
                     </div>
@@ -236,7 +236,7 @@ export default {
             </template>
             <template #empty>
                 <div class="flex items-center justify-center flex-col">
-                    <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
+                    <i class="di di-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
                     <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
                 </div>
             </template>
@@ -347,9 +347,9 @@ function formatSize(bytes: any) {
       <template #header="{ chooseCallback, uploadCallback, clearCallback, files }">
         <div class="flex flex-wrap justify-between items-center flex-1 gap-4">
           <div class="flex gap-2">
-            <Button icon="pi pi-images" rounded variant="outlined" severity="secondary" @click="chooseCallback()" />
-            <Button icon="pi pi-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0" @click="uploadEvent(uploadCallback)" />
-            <Button icon="pi pi-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0" @click="clearCallback()" />
+            <Button icon="di di-images" rounded variant="outlined" severity="secondary" @click="chooseCallback()" />
+            <Button icon="di di-cloud-upload" rounded variant="outlined" severity="success" :disabled="!files || files.length === 0" @click="uploadEvent(uploadCallback)" />
+            <Button icon="di di-times" rounded variant="outlined" severity="danger" :disabled="!files || files.length === 0" @click="clearCallback()" />
           </div>
           <ProgressBar :value="totalSizePercent" :show-value="false" class="md:w-20rem h-1 w-full md:ml-auto">
             <span class="whitespace-nowrap">{{ totalSize }}B / 1Mb</span>
@@ -372,7 +372,7 @@ function formatSize(bytes: any) {
                 <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                 <div>{{ formatSize(file.size) }}</div>
                 <Badge value="Pending" severity="warn" />
-                <Button icon="pi pi-times" variant="outlined" rounded severity="danger" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" />
+                <Button icon="di di-times" variant="outlined" rounded severity="danger" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" />
               </div>
             </div>
           </div>
@@ -387,7 +387,7 @@ function formatSize(bytes: any) {
                 <span class="font-semibold text-ellipsis max-w-60 whitespace-nowrap overflow-hidden">{{ file.name }}</span>
                 <div>{{ formatSize(file.size) }}</div>
                 <Badge value="Completed" class="mt-4" severity="success" />
-                <Button icon="pi pi-times" variant="outlined" rounded severity="danger" @click="removeUploadedFileCallback(index)" />
+                <Button icon="di di-times" variant="outlined" rounded severity="danger" @click="removeUploadedFileCallback(index)" />
               </div>
             </div>
           </div>
@@ -395,7 +395,7 @@ function formatSize(bytes: any) {
       </template>
       <template #empty>
         <div class="flex items-center justify-center flex-col">
-          <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
+          <i class="di di-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
           <p class="mt-6 mb-0">
             Drag and drop files to here to upload.
           </p>

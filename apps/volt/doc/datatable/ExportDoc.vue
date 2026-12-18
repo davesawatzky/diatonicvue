@@ -22,7 +22,7 @@ const code = ref(`
         <DataTable ref="dt" :value="products" pt:table="min-w-200">
             <template #header>
                 <div class="text-end pb-4">
-                    <Button icon="pi pi-external-link" label="Export" @click="exportCSV()" />
+                    <Button icon="di di-external-link" label="Export" @click="exportCSV()" />
                 </div>
             </template>
             <Column field="code" header="Code" exportHeader="Product Code"></Column>
@@ -62,7 +62,7 @@ onMounted(() => {
       <DataTable ref="dt" :value="products" pt:table="min-w-200">
         <template #header>
           <div class="text-end pb-4">
-            <Button icon="pi pi-external-link" label="Export" @click="exportCSV()" />
+            <Button icon="di di-external-link" label="Export" @click="exportCSV()" />
           </div>
         </template>
         <Column field="code" header="Code" export-header="Product Code" />

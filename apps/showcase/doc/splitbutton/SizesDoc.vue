@@ -39,17 +39,17 @@ const items = ref([
 ])
 const code = ref({
   basic: `
-<SplitButton label="Save" :model="items" icon="pi pi-plus" size="small"></SplitButton>
-<SplitButton label="Save" :model="items" icon="pi pi-plus"></SplitButton>
-<SplitButton label="Save" :model="items" icon="pi pi-plus" size="large"></SplitButton>
+<SplitButton label="Save" :model="items" icon="di di-plus" size="small"></SplitButton>
+<SplitButton label="Save" :model="items" icon="di di-plus"></SplitButton>
+<SplitButton label="Save" :model="items" icon="di di-plus" size="large"></SplitButton>
 `,
   options: `
 <template>
     <div class="card flex items-center justify-center flex-wrap gap-4">
         <Toast />
-        <SplitButton label="Save" :model="items" icon="pi pi-plus" size="small"></SplitButton>
-        <SplitButton label="Save" :model="items" icon="pi pi-plus"></SplitButton>
-        <SplitButton label="Save" :model="items" icon="pi pi-plus" size="large"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus" size="small"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus" size="large"></SplitButton>
     </div>
 </template>
 
@@ -94,9 +94,9 @@ export default {
 <template>
     <div class="card flex items-center justify-center flex-wrap gap-4">
         <Toast />
-        <SplitButton label="Save" :model="items" icon="pi pi-plus" size="small"></SplitButton>
-        <SplitButton label="Save" :model="items" icon="pi pi-plus"></SplitButton>
-        <SplitButton label="Save" :model="items" icon="pi pi-plus" size="large"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus" size="small"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus"></SplitButton>
+        <SplitButton label="Save" :model="items" icon="di di-plus" size="large"></SplitButton>
     </div>
 </template>
 
@@ -141,9 +141,9 @@ const save = () => {
     <p>SplitButton provides <i>small</i> and <i>large</i> sizes as alternatives to the standard.</p>
   </DocSectionText>
   <div class="card flex items-center justify-center flex-wrap gap-4">
-    <SplitButton label="Save" :model="items" icon="pi pi-plus" size="small" />
-    <SplitButton label="Save" :model="items" icon="pi pi-plus" />
-    <SplitButton label="Save" :model="items" icon="pi pi-plus" size="large" />
+    <SplitButton label="Save" :model="items" icon="di di-plus" size="small" />
+    <SplitButton label="Save" :model="items" icon="di di-plus" />
+    <SplitButton label="Save" :model="items" icon="di di-plus" size="large" />
   </div>
   <DocSectionCode :code="code" />
 </template>

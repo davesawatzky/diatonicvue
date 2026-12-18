@@ -5,22 +5,22 @@ const items = ref([
   {
     route: '/dashboard',
     label: 'Dashboard',
-    icon: 'pi pi-home',
+    icon: 'di di-home',
   },
   {
     route: '/transactions',
     label: 'Transactions',
-    icon: 'pi pi-chart-line',
+    icon: 'di di-chart-line',
   },
   {
     route: '/products',
     label: 'Products',
-    icon: 'pi pi-list',
+    icon: 'di di-list',
   },
   {
     route: '/messages',
     label: 'Messages',
-    icon: 'pi pi-inbox',
+    icon: 'di di-inbox',
   },
 ])
 const code = ref({
@@ -61,10 +61,10 @@ export default {
     data() {
         return {
             items: [
-                { route: '/dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-                { route: '/transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-                { route: '/products', label: 'Products', icon: 'pi pi-list' },
-                { route: '/messages', label: 'Messages', icon: 'pi pi-inbox' }
+                { route: '/dashboard', label: 'Dashboard', icon: 'di di-home' },
+                { route: '/transactions', label: 'Transactions', icon: 'di di-chart-line' },
+                { route: '/products', label: 'Products', icon: 'di di-list' },
+                { route: '/messages', label: 'Messages', icon: 'di di-inbox' }
             ]
         }
     }
@@ -93,10 +93,10 @@ export default {
 import { ref } from "vue";
 
 const items = ref([
-    { route: '/dashboard', label: 'Dashboard', icon: 'pi pi-home' },
-    { route: '/transactions', label: 'Transactions', icon: 'pi pi-chart-line' },
-    { route: '/products', label: 'Products', icon: 'pi pi-list' },
-    { route: '/messages', label: 'Messages', icon: 'pi pi-inbox' }
+    { route: '/dashboard', label: 'Dashboard', icon: 'di di-home' },
+    { route: '/transactions', label: 'Transactions', icon: 'di di-chart-line' },
+    { route: '/products', label: 'Products', icon: 'di di-list' },
+    { route: '/messages', label: 'Messages', icon: 'di di-inbox' }
 ]);
 <\/script>
 `,

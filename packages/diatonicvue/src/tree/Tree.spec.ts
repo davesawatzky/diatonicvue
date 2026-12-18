@@ -12,7 +12,7 @@ describe('tree.vue', () => {
             key: '0',
             label: 'Documents',
             data: 'Documents Folder',
-            icon: 'pi pi-fw pi-inbox',
+            icon: 'di di-fw di-inbox',
             children: [],
           },
         ],
@@ -102,8 +102,8 @@ describe('tree.vue', () => {
   })
 
   it('should render icon', ({ expect }) => {
-    expect(wrapper.find('span.pi-inbox').exists()).toBeTruthy()
-    expect(wrapper.find('span.pi-inbox').classes('p-tree-node-icon')).toBeTruthy()
+    expect(wrapper.find('span.di-inbox').exists()).toBeTruthy()
+    expect(wrapper.find('span.di-inbox').classes('p-tree-node-icon')).toBeTruthy()
   })
 
   it('should render icon slot', ({ expect }) => {

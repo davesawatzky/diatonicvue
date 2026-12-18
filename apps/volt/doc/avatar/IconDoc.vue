@@ -9,22 +9,22 @@ const code = ref(`
         <div class="flex flex-wrap gap-8">
             <div class="flex-auto">
                 <h5>Icon</h5>
-                <Avatar icon="pi pi-user" class="mr-2" size="xlarge" />
-                <Avatar icon="pi pi-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" />
-                <Avatar icon="pi pi-user" style="background-color: #dee9fc; color: #1a2551" />
+                <Avatar icon="di di-user" class="mr-2" size="xlarge" />
+                <Avatar icon="di di-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" />
+                <Avatar icon="di di-user" style="background-color: #dee9fc; color: #1a2551" />
             </div>
 
             <div class="flex-auto">
                 <h5>Circle</h5>
-                <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle" />
-                <Avatar icon="pi pi-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" shape="circle" />
-                <Avatar icon="pi pi-user" style="background-color: #dee9fc; color: #1a2551" shape="circle" />
+                <Avatar icon="di di-user" class="mr-2" size="xlarge" shape="circle" />
+                <Avatar icon="di di-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" shape="circle" />
+                <Avatar icon="di di-user" style="background-color: #dee9fc; color: #1a2551" shape="circle" />
             </div>
 
             <div class="flex-auto">
                 <h5>Badge</h5>
                 <OverlayBadge value="4" severity="danger">
-                    <Avatar icon="pi pi-user" size="xlarge" />
+                    <Avatar icon="di di-user" size="xlarge" />
                 </OverlayBadge>
             </div>
         </div>
@@ -46,22 +46,22 @@ import OverlayBadge from '@/volt/OverlayBadge.vue';
     <div class="flex flex-wrap gap-8">
       <div class="flex-auto">
         <h5>Icon</h5>
-        <Avatar icon="pi pi-user" class="mr-2" size="xlarge" />
-        <Avatar icon="pi pi-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" />
-        <Avatar icon="pi pi-user" style="background-color: #dee9fc; color: #1a2551" />
+        <Avatar icon="di di-user" class="mr-2" size="xlarge" />
+        <Avatar icon="di di-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" />
+        <Avatar icon="di di-user" style="background-color: #dee9fc; color: #1a2551" />
       </div>
 
       <div class="flex-auto">
         <h5>Circle</h5>
-        <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle" />
-        <Avatar icon="pi pi-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" shape="circle" />
-        <Avatar icon="pi pi-user" style="background-color: #dee9fc; color: #1a2551" shape="circle" />
+        <Avatar icon="di di-user" class="mr-2" size="xlarge" shape="circle" />
+        <Avatar icon="di di-user" class="mr-2" size="large" style="background-color: #ece9fc; color: #2a1261" shape="circle" />
+        <Avatar icon="di di-user" style="background-color: #dee9fc; color: #1a2551" shape="circle" />
       </div>
 
       <div class="flex-auto">
         <h5>Badge</h5>
         <OverlayBadge value="4" severity="danger">
-          <Avatar icon="pi pi-user" size="xlarge" />
+          <Avatar icon="di di-user" size="xlarge" />
         </OverlayBadge>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { equals, removeAccents, resolveFieldData } from '@primeuix/utils/object'
+import DiatonicIconsImpl from './DiatonicIcons'
 import FilterMatchModeImpl from './FilterMatchMode'
 import FilterOperatorImpl from './FilterOperator'
-import PrimeIconsImpl from './PrimeIcons'
 import ToastSeverityImpl from './ToastSeverity'
 
 // Filter
@@ -338,7 +338,7 @@ export namespace FilterService {
 }
 
 // Icons
-export interface PrimeIconsOptions {
+export interface DiatonicIconsOptions {
   readonly ADDRESS_BOOK: string
   readonly ALIGN_CENTER: string
   readonly ALIGN_JUSTIFY: string
@@ -647,7 +647,7 @@ export interface PrimeIconsOptions {
   readonly YOUTUBE: string
 }
 
-export const PrimeIcons: PrimeIconsOptions = PrimeIconsImpl
+export const DiatonicIcons: DiatonicIconsOptions = DiatonicIconsImpl
 
 // Severity
 export interface ToastSeverityOptions {

@@ -15,11 +15,11 @@ const activeChat = ref('Diatonic Team')
 const menuItems = ref([
   {
     label: 'Group Info',
-    icon: 'pi pi-info-circle',
+    icon: 'di di-info-circle',
   },
   {
     label: 'Leave group',
-    icon: 'pi pi-sign-out',
+    icon: 'di di-sign-out',
   },
 ])
 const chats = ref([
@@ -300,12 +300,12 @@ function toggle(event: any) {
           <div class="text-2xl font-medium lead">
             Chats
           </div>
-          <Button icon="pi pi-plus" text />
+          <Button icon="di di-plus" text />
         </div>
       </div>
       <div class="px-5">
         <IconField>
-          <InputIcon class="pi pi-search" />
+          <InputIcon class="di di-search" />
           <InputText v-model="search" placeholder="Search" class="w-full" />
         </IconField>
       </div>
@@ -382,9 +382,9 @@ function toggle(event: any) {
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <Button icon="pi pi-phone" text />
-          <Button icon="pi pi-search" text />
-          <Button type="button" icon="pi pi-ellipsis-h" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
+          <Button icon="di di-phone" text />
+          <Button icon="di di-search" text />
+          <Button type="button" icon="di di-ellipsis-h" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
           <Menu id="overlay_menu" ref="menu" :model="menuItems" :popup="true" />
         </div>
       </div>
@@ -422,11 +422,11 @@ function toggle(event: any) {
       </div>
       <div class="p-4 border-t border-surface flex items-end justify-between gap-2">
         <div class="flex items-end gap-1 flex-1">
-          <Button icon="pi pi-face-smile" text />
-          <Button icon="pi pi-paperclip" text />
+          <Button icon="di di-face-smile" text />
+          <Button icon="di di-paperclip" text />
           <Textarea class="ml-1 flex-1 border-0 shadow-none max-h-32 min-h-9 bg-emphasis overflow-auto" auto-resize rows="1" placeholder="Write your message..." />
         </div>
-        <Button icon="pi pi-send" />
+        <Button icon="di di-send" />
       </div>
     </div>
     <div class="w-3/12 xl:block hidden min-w-40 py-6 px-3 overflow-auto">
@@ -439,31 +439,31 @@ function toggle(event: any) {
           @diatonicvue
         </div>
         <div class="flex items-center justify-center flex-wrap gap-1 mt-4">
-          <Button icon="pi pi-phone text-muted-color" severity="secondary" text />
-          <Button icon="pi pi-video text-muted-color" severity="secondary" text />
-          <Button icon="pi pi-sign-in text-muted-color" severity="secondary" text />
-          <Button icon="pi pi-info-circle text-muted-color" severity="secondary" text />
-          <Button type="button" icon="pi pi-ellipsis-v text-muted-color" severity="secondary" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
+          <Button icon="di di-phone text-muted-color" severity="secondary" text />
+          <Button icon="di di-video text-muted-color" severity="secondary" text />
+          <Button icon="di di-sign-in text-muted-color" severity="secondary" text />
+          <Button icon="di di-info-circle text-muted-color" severity="secondary" text />
+          <Button type="button" icon="di di-ellipsis-v text-muted-color" severity="secondary" text aria-haspopup="true" aria-controls="overlay_menu" @click="toggle" />
           <Menu id="overlay_menu" ref="menu" :model="menuItems" :popup="true" />
         </div>
       </div>
       <div class="flex flex-col gap-4 mt-4">
         <div class="flex items-center gap-2">
-          <i class="pi pi-bell text-color" />
+          <i class="di di-bell text-color" />
           <div class="leading-6 font-medium text-color flex-1">
             Notification
           </div>
           <ToggleSwitch v-model="notification" />
         </div>
         <div class="flex items-center gap-2">
-          <i class="pi pi-volume-down text-color" />
+          <i class="di di-volume-down text-color" />
           <div class="leading-6 font-medium text-color flex-1">
             Sound
           </div>
           <ToggleSwitch v-model="sound" />
         </div>
         <div class="flex items-center gap-2">
-          <i class="pi pi-download text-color" />
+          <i class="di di-download text-color" />
           <div class="leading-6 font-medium text-color flex-1">
             Save to downloads
           </div>
@@ -490,7 +490,7 @@ function toggle(event: any) {
             <div class="text-sm text-color hover:text-muted-color-emphasis transition-colors font-medium leading-5 flex-1">
               {{ member.name }}
             </div>
-            <i class="pi pi-chevron-right text-xs text-muted-color" />
+            <i class="di di-chevron-right text-xs text-muted-color" />
           </div>
         </div>
       </div>
@@ -519,7 +519,7 @@ function toggle(event: any) {
         </div>
         <Button
           label="Show more"
-          icon="pi pi-arrow-right"
+          icon="di di-arrow-right"
           icon-pos="right"
           variant="outlined"
           class="w-full text-left"

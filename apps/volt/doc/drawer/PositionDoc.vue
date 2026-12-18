@@ -12,10 +12,10 @@ const code = ref(`
 <template>
     <div class="card">
         <div class="flex gap-2 justify-center">
-            <Button icon="pi pi-arrow-right" @click="visibleLeft = true" />
-            <Button icon="pi pi-arrow-left" @click="visibleRight = true" />
-            <Button icon="pi pi-arrow-down" @click="visibleTop = true" />
-            <Button icon="pi pi-arrow-up" @click="visibleBottom = true" />
+            <Button icon="di di-arrow-right" @click="visibleLeft = true" />
+            <Button icon="di di-arrow-left" @click="visibleRight = true" />
+            <Button icon="di di-arrow-down" @click="visibleTop = true" />
+            <Button icon="di di-arrow-up" @click="visibleBottom = true" />
         </div>
 
         <Drawer v-model:visible="visibleLeft" header="Left Drawer">
@@ -55,10 +55,10 @@ const visibleBottom = ref(false);
   </DocSectionText>
   <div class="card">
     <div class="flex gap-2 justify-center">
-      <Button icon="pi pi-arrow-right" @click="visibleLeft = true" />
-      <Button icon="pi pi-arrow-left" @click="visibleRight = true" />
-      <Button icon="pi pi-arrow-down" @click="visibleTop = true" />
-      <Button icon="pi pi-arrow-up" @click="visibleBottom = true" />
+      <Button icon="di di-arrow-right" @click="visibleLeft = true" />
+      <Button icon="di di-arrow-left" @click="visibleRight = true" />
+      <Button icon="di di-arrow-down" @click="visibleTop = true" />
+      <Button icon="di di-arrow-up" @click="visibleBottom = true" />
     </div>
 
     <Drawer v-model:visible="visibleLeft" header="Left Drawer">

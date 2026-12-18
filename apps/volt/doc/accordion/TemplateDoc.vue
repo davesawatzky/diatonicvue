@@ -10,7 +10,7 @@ import Badge from '@/volt/Badge.vue'
 const code = ref(`
 <template>
     <div class="card">
-        <Accordion value="0" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+        <Accordion value="0" expandIcon="di di-plus" collapseIcon="di di-minus">
             <AccordionPanel value="0">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
@@ -76,7 +76,7 @@ import AccordionContent from '@/volt/AccordionContent.vue';
     <p>Custom content for a header is defined with the default slot.</p>
   </DocSectionText>
   <div class="card">
-    <Accordion value="0" expand-icon="pi pi-plus" collapse-icon="pi pi-minus">
+    <Accordion value="0" expand-icon="di di-plus" collapse-icon="di di-minus">
       <AccordionPanel value="0">
         <AccordionHeader>
           <span class="flex items-center gap-2 w-full">

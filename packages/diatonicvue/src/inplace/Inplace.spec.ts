@@ -24,7 +24,7 @@ describe('inplace.vue', () => {
       },
       slots: {
         display: `
-                    <span class="pi pi-search" style="vertical-align: middle"></span>
+                    <span class="di di-search" style="vertical-align: middle"></span>
                     <span style="margin-left:.5rem; vertical-align: middle">View Picture</span>
                 `,
         content: `<img src="/images/nature/nature1.jpg" />`,

@@ -38,10 +38,10 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@diatonicvue/diatonicicons": "workspace:*",
     "@docsearch/js": "catalog:app",
     "@primeuix/utils": "catalog:",
-    "diatonicvue": "workspace:*",
-    "primeicons": "catalog:"
+    "diatonicvue": "workspace:*"
   },
   "devDependencies": {
     "@stackblitz/sdk": "catalog:",

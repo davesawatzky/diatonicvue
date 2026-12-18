@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import AddingPrimeIconsDoc from '@/doc/uikit/common/AddingPrimeIconsDoc.vue'
+import AddingDiatonicIconsDoc from '@/doc/uikit/common/AddingDiatonicIconsDoc.vue'
 import RoadmapDoc from '@/doc/uikit/common/faq/RoadmapDoc.vue'
 import EnablingDoc from '@/doc/uikit/common/installation/EnablingDoc.vue'
 import ImportingDoc from '@/doc/uikit/common/installation/ImportingDoc.vue'
@@ -70,9 +70,9 @@ const docs = ref([
     component: UpdatePrimeOneDoc,
   },
   {
-    id: 'adding-primeicons',
-    label: 'Adding PrimeIcons',
-    component: AddingPrimeIconsDoc,
+    id: 'adding-diatonicicons',
+    label: 'Adding DiatonicIcons',
+    component: AddingDiatonicIconsDoc,
   },
   {
     id: 'faq',

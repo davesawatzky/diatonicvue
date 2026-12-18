@@ -32,8 +32,8 @@ ToggleButton is used with the v-model property for two-way value binding.
 Icons and Labels can be customized using onLabel , offLabel , onIcon and offIcon properties.
 
 ```vue
-<ToggleButton v-model="checked" onLabel="Locked" offLabel="Unlocked" onIcon="pi pi-lock" 
-    offIcon="pi pi-lock-open" class="w-36" aria-label="Do you confirm" />
+<ToggleButton v-model="checked" onLabel="Locked" offLabel="Unlocked" onIcon="di di-lock" 
+    offIcon="di di-lock-open" class="w-36" aria-label="Do you confirm" />
 ```
 
 <details>
@@ -42,8 +42,8 @@ Icons and Labels can be customized using onLabel , offLabel , onIcon and offIcon
 ```vue
 <template>
     <div class="card flex justify-center">
-        <ToggleButton v-model="checked" onLabel="Locked" offLabel="Unlocked" onIcon="pi pi-lock" 
-            offIcon="pi pi-lock-open" class="w-36" aria-label="Do you confirm" />
+        <ToggleButton v-model="checked" onLabel="Locked" offLabel="Unlocked" onIcon="di di-lock" 
+            offIcon="di di-lock-open" class="w-36" aria-label="Do you confirm" />
     </div>
 </template>
 
@@ -60,7 +60,7 @@ const checked = ref(false);
 When disabled is present, the element cannot be edited and focused.
 
 ```vue
-<ToggleButton v-model="checked" disabled onIcon="pi pi-check" offIcon="pi pi-times"
+<ToggleButton v-model="checked" disabled onIcon="di di-check" offIcon="di di-times"
     class="w-full sm:w-40" aria-label="Confirmation" />
 ```
 
@@ -70,7 +70,7 @@ When disabled is present, the element cannot be edited and focused.
 ```vue
 <template>
     <div class="card flex justify-center">
-        <ToggleButton v-model="checked" disabled onIcon="pi pi-check" offIcon="pi pi-times"
+        <ToggleButton v-model="checked" disabled onIcon="di di-check" offIcon="di di-times"
             class="w-full sm:w-40" aria-label="Confirmation" />
     </div>
 </template>
@@ -170,7 +170,7 @@ const onFormSubmit = ({ valid }) => {
 Invalid state is displayed using the invalid prop to indicate a failed validation. You can use this style when integrating with form validation libraries.
 
 ```vue
-<ToggleButton v-model="checked" onIcon="pi pi-check" offIcon="pi pi-times" :invalid="!checked" class="w-full sm:w-40" aria-label="Confirmation" />
+<ToggleButton v-model="checked" onIcon="di di-check" offIcon="di di-times" :invalid="!checked" class="w-full sm:w-40" aria-label="Confirmation" />
 ```
 
 <details>
@@ -179,7 +179,7 @@ Invalid state is displayed using the invalid prop to indicate a failed validatio
 ```vue
 <template>
     <div class="card flex justify-center">
-        <ToggleButton v-model="checked" onIcon="pi pi-check" offIcon="pi pi-times" :invalid="!checked" class="w-full sm:w-40" aria-label="Confirmation" />
+        <ToggleButton v-model="checked" onIcon="di di-check" offIcon="di di-times" :invalid="!checked" class="w-full sm:w-40" aria-label="Confirmation" />
     </div>
 </template>
 

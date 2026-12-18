@@ -11,7 +11,7 @@ const code = ref({
         <template #default="{ attrs, events, index }">
             <input type="text" v-bind="attrs" v-on="events" class="custom-otp-input" />
             <div v-if="index === 3" class="px-4">
-                <i class="pi pi-minus" />
+                <i class="di di-minus" />
             </div>
         </template>
     </InputOtp>
@@ -31,7 +31,7 @@ const code = ref({
                 <template #default="{ attrs, events, index }">
                     <input type="text" v-bind="attrs" v-on="events" class="custom-otp-input" />
                     <div v-if="index === 3" class="px-4">
-                        <i class="pi pi-minus" />
+                        <i class="di di-minus" />
                     </div>
                 </template>
             </InputOtp>
@@ -101,7 +101,7 @@ export default {
                 <template #default="{ attrs, events, index }">
                     <input type="text" v-bind="attrs" v-on="events" class="custom-otp-input" />
                     <div v-if="index === 3" class="px-4">
-                        <i class="pi pi-minus" />
+                        <i class="di di-minus" />
                     </div>
                 </template>
             </InputOtp>
@@ -176,7 +176,7 @@ const value = ref(null);
         <template #default="{ attrs, events, index }">
           <input type="text" v-bind="attrs" class="custom-otp-input" v-on="events">
           <div v-if="index === 3" class="px-4">
-            <i class="pi pi-minus" />
+            <i class="di di-minus" />
           </div>
         </template>
       </InputOtp>

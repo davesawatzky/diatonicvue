@@ -3,12 +3,12 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<Button icon="pi pi-check" aria-label="Submit" />
+<Button icon="di di-check" aria-label="Submit" />
 
-<Button icon="pi pi-check" label="Submit" />
+<Button icon="di di-check" label="Submit" />
 
 <Button class="youtube p-0" aria-label="Youtube">
-    <i class="pi pi-youtube px-2"></i>
+    <i class="di di-youtube px-2"></i>
     <span class="px-4">Youtube</span>
 </Button>
 `,

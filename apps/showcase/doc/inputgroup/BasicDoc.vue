@@ -31,7 +31,7 @@ const code = ref({
   basic: `
 <InputGroup>
     <InputGroupAddon>
-        <i class="pi pi-user"></i>
+        <i class="di di-user"></i>
     </InputGroupAddon>
     <InputText v-model="text1" placeholder="Username" />
 </InputGroup>
@@ -49,7 +49,7 @@ const code = ref({
 
 <InputGroup>
     <InputGroupAddon>
-        <i class="pi pi-map"></i>
+        <i class="di di-map"></i>
     </InputGroupAddon>
     <Select v-model="selectedCity" :options="cities" optionLabel="name" placeholder="City" />
 </InputGroup>
@@ -59,7 +59,7 @@ const code = ref({
     <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-user"></i>
+                <i class="di di-user"></i>
             </InputGroupAddon>
             <InputText v-model="text1" placeholder="Username" />
         </InputGroup>
@@ -77,7 +77,7 @@ const code = ref({
 
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-map"></i>
+                <i class="di di-map"></i>
             </InputGroupAddon>
             <Select v-model="selectedCity" :options="cities" optionLabel="name" placeholder="City" />
         </InputGroup>
@@ -109,7 +109,7 @@ export default {
     <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-user"></i>
+                <i class="di di-user"></i>
             </InputGroupAddon>
             <InputText v-model="text1" placeholder="Username" />
         </InputGroup>
@@ -127,7 +127,7 @@ export default {
 
         <InputGroup>
             <InputGroupAddon>
-                <i class="pi pi-map"></i>
+                <i class="di di-map"></i>
             </InputGroupAddon>
             <Select v-model="selectedCity" :options="cities" optionLabel="name" placeholder="City" />
         </InputGroup>
@@ -160,7 +160,7 @@ const cities = ref([
   <div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
     <InputGroup>
       <InputGroupAddon>
-        <i class="pi pi-user" />
+        <i class="di di-user" />
       </InputGroupAddon>
       <InputText v-model="text1" placeholder="Username" />
     </InputGroup>
@@ -178,7 +178,7 @@ const cities = ref([
 
     <InputGroup>
       <InputGroupAddon>
-        <i class="pi pi-map" />
+        <i class="di di-map" />
       </InputGroupAddon>
       <Select v-model="selectedCity" :options="cities" option-label="name" placeholder="City" />
     </InputGroup>

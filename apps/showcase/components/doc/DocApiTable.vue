@@ -132,7 +132,7 @@ function findRelatedProps(value: string) {
           <td v-for="[k, v] in entries(prop)" :key="k" :style="{ 'max-width': k === 'default' || k === 'returnType' ? '200px' : undefined }">
             <template v-if="k !== 'readonly' && k !== 'optional' && k !== 'deprecated'">
               <span v-if="k === 'name'" :id="`${id}.${v}`" class="doc-option-name" :class="{ 'line-through cursor-pointer': !!prop.deprecated }" :title="prop.deprecated">
-                {{ v }}<NuxtLink :to="`/${String($router.currentRoute.value.name)}/#${id}.${v}`" class="doc-option-link"> <i class="pi pi-link" /> </NuxtLink>
+                {{ v }}<NuxtLink :to="`/${String($router.currentRoute.value.name)}/#${id}.${v}`" class="doc-option-link"> <i class="di di-link" /> </NuxtLink>
               </span>
 
               <template v-else-if="k === 'type'">

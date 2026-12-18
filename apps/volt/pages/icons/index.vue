@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import DiatonicIconsDoc from '@/doc/icons/DiatonicIconsDoc.vue'
 import FontAwesomeDoc from '@/doc/icons/FontAwesomeDoc.vue'
 import ImageDoc from '@/doc/icons/ImageDoc.vue'
 import MaterialDoc from '@/doc/icons/MaterialDoc.vue'
-import PrimeIconsDoc from '@/doc/icons/PrimeIconsDoc.vue'
 import SVGDoc from '@/doc/icons/SVGDoc.vue'
 
 const docs = ref([
   {
-    id: 'primeicons',
-    label: 'PrimeIcons',
-    component: PrimeIconsDoc,
+    id: 'diatonicicons',
+    label: 'DiatonicIcons',
+    component: DiatonicIconsDoc,
   },
   {
     id: 'material',

@@ -25,7 +25,7 @@ const code = ref({
     <template #header>
         <div class="flex justify-end">
             <IconField>
-                <InputIcon class="pi pi-search" />
+                <InputIcon class="di di-search" />
                 <InputText v-model="filters['global']" placeholder="Global Search" />
             </IconField>
         </div>
@@ -58,7 +58,7 @@ const code = ref({
             <template #header>
                 <div class="flex justify-end">
                     <IconField>
-                        <InputIcon class="pi pi-search" />
+                        <InputIcon class="di di-search" />
                         <InputText v-model="filters['global']" placeholder="Global Search" />
                     </IconField>
                 </div>
@@ -114,7 +114,7 @@ export default {
             <template #header>
                 <div class="flex justify-end">
                     <IconField>
-                        <InputIcon class="pi pi-search" />
+                        <InputIcon class="di di-search" />
                         <InputText v-model="filters['global']" placeholder="Global Search" />
                     </IconField>
                 </div>
@@ -161,24 +161,24 @@ const filterOptions = ref([
     key: '0',
     label: 'Documents',
     data: 'Documents Folder',
-    icon: 'pi pi-fw pi-inbox',
+    icon: 'di di-fw di-inbox',
     children: [
         {
             key: '0-0',
             label: 'Work',
             data: 'Work Folder',
-            icon: 'pi pi-fw pi-cog',
+            icon: 'di di-fw di-cog',
             children: [
-                { key: '0-0-0', label: 'Expenses.doc', icon: 'pi pi-fw pi-file', data: 'Expenses Document' },
-                { key: '0-0-1', label: 'Resume.doc', icon: 'pi pi-fw pi-file', data: 'Resume Document' }
+                { key: '0-0-0', label: 'Expenses.doc', icon: 'di di-fw di-file', data: 'Expenses Document' },
+                { key: '0-0-1', label: 'Resume.doc', icon: 'di di-fw di-file', data: 'Resume Document' }
             ]
         },
         {
             key: '0-1',
             label: 'Home',
             data: 'Home Folder',
-            icon: 'pi pi-fw pi-home',
-            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'pi pi-fw pi-file', data: 'Invoices for this month' }]
+            icon: 'di di-fw di-home',
+            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'di di-fw di-file', data: 'Invoices for this month' }]
         }
     ]
 },
@@ -208,7 +208,7 @@ function loadDemoData() {
         <template #header>
           <div class="flex justify-end">
             <IconField>
-              <InputIcon class="pi pi-search" />
+              <InputIcon class="di di-search" />
               <InputText v-model="filters.global" placeholder="Global Search" />
             </IconField>
           </div>

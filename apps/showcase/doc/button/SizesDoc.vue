@@ -3,16 +3,16 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<Button label="Small" icon="pi pi-check" size="small" />
-<Button label="Normal" icon="pi pi-check" />
-<Button label="Large" icon="pi pi-check" size="large" />
+<Button label="Small" icon="di di-check" size="small" />
+<Button label="Normal" icon="di di-check" />
+<Button label="Large" icon="di di-check" size="large" />
 `,
   options: `
 <template>
     <div class="card flex flex-wrap items-center justify-center gap-4">
-        <Button label="Small" icon="pi pi-check" size="small" />
-        <Button label="Normal" icon="pi pi-check" />
-        <Button label="Large" icon="pi pi-check" size="large" />
+        <Button label="Small" icon="di di-check" size="small" />
+        <Button label="Normal" icon="di di-check" />
+        <Button label="Large" icon="di di-check" size="large" />
     </div>
 </template>
 
@@ -22,9 +22,9 @@ const code = ref({
   composition: `
 <template>
     <div class="card flex flex-wrap items-center justify-center gap-4">
-        <Button label="Small" icon="pi pi-check" size="small" />
-        <Button label="Normal" icon="pi pi-check" />
-        <Button label="Large" icon="pi pi-check" size="large" />
+        <Button label="Small" icon="di di-check" size="small" />
+        <Button label="Normal" icon="di di-check" />
+        <Button label="Large" icon="di di-check" size="large" />
     </div>
 </template>
 
@@ -39,9 +39,9 @@ const code = ref({
     <p>Button provides <i>small</i> and <i>large</i> sizes as alternatives to the base.</p>
   </DocSectionText>
   <div class="card flex flex-wrap items-center justify-center gap-4">
-    <Button label="Small" icon="pi pi-check" size="small" />
-    <Button label="Normal" icon="pi pi-check" />
-    <Button label="Large" icon="pi pi-check" size="large" />
+    <Button label="Small" icon="di di-check" size="small" />
+    <Button label="Normal" icon="di di-check" />
+    <Button label="Large" icon="di di-check" size="large" />
   </div>
   <DocSectionCode :code="code" />
 </template>

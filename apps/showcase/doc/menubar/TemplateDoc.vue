@@ -4,21 +4,21 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'Home',
-    icon: 'pi pi-home',
+    icon: 'di di-home',
   },
   {
     label: 'Projects',
-    icon: 'pi pi-search',
+    icon: 'di di-search',
     badge: 3,
     items: [
       {
         label: 'Core',
-        icon: 'pi pi-bolt',
+        icon: 'di di-bolt',
         shortcut: '⌘+S',
       },
       {
         label: 'Blocks',
-        icon: 'pi pi-server',
+        icon: 'di di-server',
         shortcut: '⌘+B',
       },
       {
@@ -26,7 +26,7 @@ const items = ref([
       },
       {
         label: 'UI Kit',
-        icon: 'pi pi-pencil',
+        icon: 'di di-pencil',
         shortcut: '⌘+U',
       },
     ],
@@ -46,7 +46,7 @@ const code = ref({
             <span>{{ item.label }}</span>
             <Badge v-if="item.badge" :class="{ 'ml-auto': !root, 'ml-2': root }" :value="item.badge" />
             <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-            <i v-if="hasSubmenu" :class="['pi pi-angle-down ml-auto', { 'pi-angle-down': root, 'pi-angle-right': !root }]"></i>
+            <i v-if="hasSubmenu" :class="['di di-angle-down ml-auto', { 'di-angle-down': root, 'di-angle-right': !root }]"></i>
         </a>
     </template>
     <template #end>
@@ -78,7 +78,7 @@ const code = ref({
                     <span>{{ item.label }}</span>
                     <Badge v-if="item.badge" :class="{ 'ml-auto': !root, 'ml-2': root }" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="hasSubmenu" :class="['pi pi-angle-down ml-auto', { 'pi-angle-down': root, 'pi-angle-right': !root }]"></i>
+                    <i v-if="hasSubmenu" :class="['di di-angle-down ml-auto', { 'di-angle-down': root, 'di-angle-right': !root }]"></i>
                 </a>
             </template>
             <template #end>
@@ -98,21 +98,21 @@ export default {
             items: [
                 {
                     label: 'Home',
-                    icon: 'pi pi-home'
+                    icon: 'di di-home'
                 },
                 {
                     label: 'Projects',
-                    icon: 'pi pi-search',
+                    icon: 'di di-search',
                     badge: 3,
                     items: [
                         {
                             label: 'Core',
-                            icon: 'pi pi-bolt',
+                            icon: 'di di-bolt',
                             shortcut: '⌘+S'
                         },
                         {
                             label: 'Blocks',
-                            icon: 'pi pi-server',
+                            icon: 'di di-server',
                             shortcut: '⌘+B'
                         },
                         {
@@ -120,7 +120,7 @@ export default {
                         },
                         {
                             label: 'UI Kit',
-                            icon: 'pi pi-pencil',
+                            icon: 'di di-pencil',
                             shortcut: '⌘+U'
                         }
                     ]
@@ -152,7 +152,7 @@ export default {
                     <span>{{ item.label }}</span>
                     <Badge v-if="item.badge" :class="{ 'ml-auto': !root, 'ml-2': root }" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="hasSubmenu" :class="['pi pi-angle-down ml-auto', { 'pi-angle-down': root, 'pi-angle-right': !root }]"></i>
+                    <i v-if="hasSubmenu" :class="['di di-angle-down ml-auto', { 'di-angle-down': root, 'di-angle-right': !root }]"></i>
                 </a>
             </template>
             <template #end>
@@ -171,21 +171,21 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Home',
-        icon: 'pi pi-home'
+        icon: 'di di-home'
     },
     {
         label: 'Projects',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
         badge: 3,
         items: [
             {
                 label: 'Core',
-                icon: 'pi pi-bolt',
+                icon: 'di di-bolt',
                 shortcut: '⌘+S'
             },
             {
                 label: 'Blocks',
-                icon: 'pi pi-server',
+                icon: 'di di-server',
                 shortcut: '⌘+B'
             },
             {
@@ -193,7 +193,7 @@ const items = ref([
             },
             {
                 label: 'UI Kit',
-                icon: 'pi pi-pencil',
+                icon: 'di di-pencil',
                 shortcut: '⌘+U'
             }
         ]
@@ -229,7 +229,7 @@ const items = ref([
           <span>{{ item.label }}</span>
           <Badge v-if="item.badge" :class="{ 'ml-auto': !root, 'ml-2': root }" :value="item.badge" />
           <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-          <i v-if="hasSubmenu" class="pi pi-angle-down ml-auto" :class="[{ 'pi-angle-down': root, 'pi-angle-right': !root }]" />
+          <i v-if="hasSubmenu" class="di di-angle-down ml-auto" :class="[{ 'di-angle-down': root, 'di-angle-right': !root }]" />
         </a>
       </template>
       <template #end>

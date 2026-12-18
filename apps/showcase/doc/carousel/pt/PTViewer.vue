@@ -70,8 +70,8 @@ onMounted(() => {
               ${{ slotProps.data.price }}
             </div>
             <span>
-              <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-              <Button icon="pi pi-shopping-cart" class="ml-2" />
+              <Button icon="di di-heart" severity="secondary" variant="outlined" />
+              <Button icon="di di-shopping-cart" class="ml-2" />
             </span>
           </div>
         </div>

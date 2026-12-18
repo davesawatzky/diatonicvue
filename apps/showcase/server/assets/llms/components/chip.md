@@ -28,13 +28,13 @@ A basic chip with a text is created with the label property. In addition when re
 A font icon next to the label can be displayed with the icon property.
 
 ```vue
-<Chip label="Apple" icon="pi pi-apple" />
-<Chip label="Facebook" icon="pi pi-facebook" />
-<Chip label="Google" icon="pi pi-google" />
-<Chip label="Microsoft" icon="pi pi-microsoft" removable />
-<Chip label="GitHub" icon="pi pi-github" removable>
+<Chip label="Apple" icon="di di-apple" />
+<Chip label="Facebook" icon="di di-facebook" />
+<Chip label="Google" icon="di di-google" />
+<Chip label="Microsoft" icon="di di-microsoft" removable />
+<Chip label="GitHub" icon="di di-github" removable>
     <template #removeicon="{ removeCallback, keydownCallback }">
-        <i class="pi pi-minus-circle" @click="removeCallback" @keydown="keydownCallback" />
+        <i class="di di-minus-circle" @click="removeCallback" @keydown="keydownCallback" />
     </template>
 </Chip>
 ```
@@ -45,13 +45,13 @@ A font icon next to the label can be displayed with the icon property.
 ```vue
 <template>
     <div class="card flex flex-wrap gap-2">
-        <Chip label="Apple" icon="pi pi-apple" />
-        <Chip label="Facebook" icon="pi pi-facebook" />
-        <Chip label="Google" icon="pi pi-google" />
-        <Chip label="Microsoft" icon="pi pi-microsoft" removable />
-        <Chip label="GitHub" icon="pi pi-github" removable>
+        <Chip label="Apple" icon="di di-apple" />
+        <Chip label="Facebook" icon="di di-facebook" />
+        <Chip label="Google" icon="di di-google" />
+        <Chip label="Microsoft" icon="di di-microsoft" removable />
+        <Chip label="GitHub" icon="di di-github" removable>
             <template #removeicon="{ removeCallback, keydownCallback }">
-                <i class="pi pi-minus-circle" @click="removeCallback" @keydown="keydownCallback" />
+                <i class="di di-minus-circle" @click="removeCallback" @keydown="keydownCallback" />
             </template>
         </Chip>
     </div>

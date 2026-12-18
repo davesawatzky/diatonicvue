@@ -19,7 +19,7 @@ async function copyCode() {
   <div class="doc-section-code">
     <div class="doc-section-code-buttons">
       <button type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="copyCode">
-        <i class="pi pi-copy" />
+        <i class="di di-copy" />
       </button>
     </div>
 

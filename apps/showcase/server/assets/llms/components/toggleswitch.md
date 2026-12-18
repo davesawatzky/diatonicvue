@@ -164,7 +164,7 @@ The handle slot is available to display custom content.
 ```vue
 <ToggleSwitch v-model="checked">
     <template #handle="{ checked }">
-        <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+        <i :class="['text-xs! di', { 'di-check': checked, 'di-times': !checked }]" />
     </template>
 </ToggleSwitch>
 ```
@@ -177,7 +177,7 @@ The handle slot is available to display custom content.
     <div class="card flex justify-center">
         <ToggleSwitch v-model="checked">
             <template #handle="{ checked }">
-                <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+                <i :class="['text-xs! di', { 'di-check': checked, 'di-times': !checked }]" />
             </template>
         </ToggleSwitch>
     </div>

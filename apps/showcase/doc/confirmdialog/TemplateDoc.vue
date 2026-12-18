@@ -42,16 +42,16 @@ export default {
                 group: 'templating',
                 header: 'Confirmation',
                 message: 'Please confirm to proceed moving forward.',
-                icon: 'pi pi-exclamation-circle',
+                icon: 'di di-exclamation-circle',
                 rejectProps: {
                     label: 'Cancel',
-                    icon: 'pi pi-times',
+                    icon: 'di di-times',
                     outlined: true,
                     size: 'small'
                 },
                 acceptProps: {
                     label: 'Save',
-                    icon: 'pi pi-check',
+                    icon: 'di di-check',
                     size: 'small'
                 },
                 accept: () => {
@@ -94,16 +94,16 @@ const showTemplate = () => {
         group: 'templating',
         header: 'Confirmation',
         message: 'Please confirm to proceed moving forward.',
-        icon: 'pi pi-exclamation-circle',
+        icon: 'di di-exclamation-circle',
         rejectProps: {
             label: 'Cancel',
-            icon: 'pi pi-times',
+            icon: 'di di-times',
             outlined: true,
             size: 'small'
         },
         acceptProps: {
             label: 'Save',
-            icon: 'pi pi-check',
+            icon: 'di di-check',
             size: 'small'
         },
         accept: () => {
@@ -123,16 +123,16 @@ function showTemplate() {
     group: 'templating',
     header: 'Confirmation',
     message: 'Please confirm to proceed moving forward.',
-    icon: 'pi pi-exclamation-circle',
+    icon: 'di di-exclamation-circle',
     rejectProps: {
       label: 'Cancel',
-      icon: 'pi pi-times',
+      icon: 'di di-times',
       outlined: true,
       size: 'small',
     },
     acceptProps: {
       label: 'Save',
-      icon: 'pi pi-check',
+      icon: 'di di-check',
       size: 'small',
     },
     accept: () => {

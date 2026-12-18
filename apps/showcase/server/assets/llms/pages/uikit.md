@@ -2,9 +2,9 @@
 
 Design files for DiatonicVue Components.
 
-## Adding Prime Icons
+## Adding Diatonic Icons
 
-PrimeOne uses PrimeIcons, the default icon library. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps: Open the PrimeIcons file in Figma and move it to your team project. Publish the PrimeIcons file and enable it for all team files in your Team Settings. Return to your PrimeOne file. In the Libraries panel, click on the banner that says “Includes X missing libraries.” From the dropdown, select “ PrimeIcons (Community) ” and click the Swap Library button.
+PrimeOne uses DiatonicIcons, the default icon library. To use it effectively within your design system, you need to add DiatonicIcons to your Figma environment by following these steps: Open the DiatonicIcons file in Figma and move it to your team project. Publish the DiatonicIcons file and enable it for all team files in your Team Settings. Return to your PrimeOne file. In the Libraries panel, click on the banner that says “Includes X missing libraries.” From the dropdown, select “ DiatonicIcons (Community) ” and click the Swap Library button.
 
 ## Overview
 

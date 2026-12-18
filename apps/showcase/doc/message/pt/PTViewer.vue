@@ -12,7 +12,7 @@ const docs = ref([
 
 <template>
   <DocPTViewer :docs="docs">
-    <Message closable severity="info" icon="pi pi-send">
+    <Message closable severity="info" icon="di di-send">
       Info Message
     </Message>
   </DocPTViewer>

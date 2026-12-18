@@ -2672,7 +2672,7 @@ Object.assign(exposed, {
         <slot v-if="$slots.loading" name="loading" />
         <template v-else>
           <component :is="$slots.loadingicon" v-if="$slots.loadingicon" :class="base.cx('loadingIcon')" />
-          <i v-else-if="loadingIcon" class="pi-spin" :class="[base.cx('loadingIcon'), loadingIcon]" v-bind="base.ptm('loadingIcon')" />
+          <i v-else-if="loadingIcon" class="di-spin" :class="[base.cx('loadingIcon'), loadingIcon]" v-bind="base.ptm('loadingIcon')" />
           <SpinnerIcon v-else spin :class="base.cx('loadingIcon')" v-bind="base.ptm('loadingIcon')" />
         </template>
       </div>

@@ -4,19 +4,19 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'Translate',
-    icon: 'pi pi-language',
+    icon: 'di di-language',
   },
   {
     label: 'Speech',
-    icon: 'pi pi-volume-up',
+    icon: 'di di-volume-up',
     items: [
       {
         label: 'Start',
-        icon: 'pi pi-caret-right',
+        icon: 'di di-caret-right',
       },
       {
         label: 'Stop',
-        icon: 'pi pi-pause',
+        icon: 'di di-pause',
       },
     ],
   },
@@ -25,7 +25,7 @@ const items = ref([
   },
   {
     label: 'Print',
-    icon: 'pi pi-print',
+    icon: 'di di-print',
   },
 ])
 const code = ref({
@@ -47,19 +47,19 @@ export default {
             items: [
                 {
                     label: 'Translate',
-                    icon: 'pi pi-language'
+                    icon: 'di di-language'
                 },
                 {
                     label: 'Speech',
-                    icon: 'pi pi-volume-up',
+                    icon: 'di di-volume-up',
                     items: [
                         {
                             label: 'Start',
-                            icon: 'pi pi-caret-right'
+                            icon: 'di di-caret-right'
                         },
                         {
                             label: 'Stop',
-                            icon: 'pi pi-pause'
+                            icon: 'di di-pause'
                         }
                     ]
                 },
@@ -68,7 +68,7 @@ export default {
                 },
                 {
                     label: 'Print',
-                    icon: 'pi pi-print'
+                    icon: 'di di-print'
                 }
             ]
         };
@@ -90,19 +90,19 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Translate',
-        icon: 'pi pi-language'
+        icon: 'di di-language'
     },
     {
         label: 'Speech',
-        icon: 'pi pi-volume-up',
+        icon: 'di di-volume-up',
         items: [
             {
                 label: 'Start',
-                icon: 'pi pi-caret-right'
+                icon: 'di di-caret-right'
             },
             {
                 label: 'Stop',
-                icon: 'pi pi-pause'
+                icon: 'di di-pause'
             }
         ]
     },
@@ -111,7 +111,7 @@ const items = ref([
     },
     {
         label: 'Print',
-        icon: 'pi pi-print'
+        icon: 'di di-print'
     }
 ]);
 <\/script>

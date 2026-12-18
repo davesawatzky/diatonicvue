@@ -38,7 +38,7 @@ function toggle(event: any) {
 
 <template>
   <DocPTViewer :docs="docs">
-    <Button ref="btn" type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+    <Button ref="btn" type="button" icon="di di-share-alt" label="Share" @click="toggle" />
     <Popover ref="op" append-to="self">
       <div class="flex flex-col gap-4 w-[25rem]">
         <div>
@@ -46,7 +46,7 @@ function toggle(event: any) {
           <InputGroup>
             <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]" />
             <InputGroupAddon>
-              <i class="pi pi-copy" />
+              <i class="di di-copy" />
             </InputGroupAddon>
           </InputGroup>
         </div>
@@ -54,7 +54,7 @@ function toggle(event: any) {
           <span class="font-medium block mb-2">Invite Member</span>
           <InputGroup>
             <InputText disabled />
-            <Button label="Invite" icon="pi pi-users" />
+            <Button label="Invite" icon="di di-users" />
           </InputGroup>
         </div>
         <div>
@@ -70,7 +70,7 @@ function toggle(event: any) {
               </div>
               <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                 <span>{{ member.role }}</span>
-                <i class="pi pi-angle-down" />
+                <i class="di di-angle-down" />
               </div>
             </li>
           </ul>

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
 const home = ref({
-  icon: 'pi pi-home',
+  icon: 'di di-home',
 })
 const items = ref([
   {
@@ -11,7 +11,7 @@ const items = ref([
   },
   {
     label: 'Computer',
-    icon: 'pi pi-desktop',
+    icon: 'di di-desktop',
   },
   {
     label: 'Accessories',

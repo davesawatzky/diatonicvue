@@ -34,7 +34,7 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
             </div>
             <div class="flex pt-6 justify-end">
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('2')" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback('2')" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" value="2">
@@ -42,8 +42,8 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
             </div>
             <div class="flex pt-6 justify-between">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('1')" />
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('3')" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('1')" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback('3')" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" value="3">
@@ -51,7 +51,7 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
             </div>
             <div class="pt-6">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('2')" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('2')" />
             </div>
         </StepPanel>
     </StepPanels>
@@ -76,7 +76,7 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
                         <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
                     </div>
                     <div class="flex pt-6 justify-end">
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('2')" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback('2')" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" value="2">
@@ -84,8 +84,8 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
                         <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
                     </div>
                     <div class="flex pt-6 justify-between">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('1')" />
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('3')" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('1')" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback('3')" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" value="3">
@@ -93,7 +93,7 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
                         <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
                     </div>
                     <div class="pt-6">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('2')" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('2')" />
                     </div>
                 </StepPanel>
             </StepPanels>
@@ -120,7 +120,7 @@ When linear property is present, current step must be completed in order to move
                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
             </div>
             <div class="flex pt-6 justify-end">
-                <Button label="Next" icon="pi pi-arrow-right" @click="activateCallback('2')" />
+                <Button label="Next" icon="di di-arrow-right" @click="activateCallback('2')" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" value="2">
@@ -128,8 +128,8 @@ When linear property is present, current step must be completed in order to move
                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
             </div>
             <div class="flex pt-6 justify-between">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('1')" />
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('3')" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('1')" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback('3')" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" value="3">
@@ -137,7 +137,7 @@ When linear property is present, current step must be completed in order to move
                 <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
             </div>
             <div class="pt-6">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('2')" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('2')" />
             </div>
         </StepPanel>
     </StepPanels>
@@ -162,7 +162,7 @@ When linear property is present, current step must be completed in order to move
                         <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content I</div>
                     </div>
                     <div class="flex pt-6 justify-end">
-                        <Button label="Next" icon="pi pi-arrow-right" @click="activateCallback('2')" />
+                        <Button label="Next" icon="di di-arrow-right" @click="activateCallback('2')" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" value="2">
@@ -170,8 +170,8 @@ When linear property is present, current step must be completed in order to move
                         <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content II</div>
                     </div>
                     <div class="flex pt-6 justify-between">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('1')" />
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback('3')" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('1')" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback('3')" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" value="3">
@@ -179,7 +179,7 @@ When linear property is present, current step must be completed in order to move
                         <div class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded bg-surface-50 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium">Content III</div>
                     </div>
                     <div class="pt-6">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback('2')" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback('2')" />
                     </div>
                 </StepPanel>
             </StepPanels>
@@ -237,7 +237,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                             { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                         ]"
                     >
-                        <i class="pi pi-user" />
+                        <i class="di di-user" />
                     </span>
                 </button>
                 <Divider />
@@ -252,7 +252,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                             { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                         ]"
                     >
-                        <i class="pi pi-star" />
+                        <i class="di di-star" />
                     </span>
                 </button>
                 <Divider />
@@ -267,7 +267,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                             { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                         ]"
                     >
-                        <i class="pi pi-id-card" />
+                        <i class="di di-id-card" />
                     </span>
                 </button>
             </div>
@@ -288,7 +288,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                 </div>
             </div>
             <div class="flex pt-6 justify-end">
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(2)" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(2)" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" :value="2">
@@ -308,8 +308,8 @@ Custom content for a step is defined with the default slot. The optional as prop
                 </div>
             </div>
             <div class="flex pt-6 justify-between">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(1)" />
-                <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(3)" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(1)" />
+                <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(3)" />
             </div>
         </StepPanel>
         <StepPanel v-slot="{ activateCallback }" :value="3">
@@ -320,7 +320,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                 </div>
             </div>
             <div class="flex pt-6 justify-start">
-                <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(2)" />
+                <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(2)" />
             </div>
         </StepPanel>
     </StepPanels>
@@ -344,7 +344,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-user" />
+                                <i class="di di-user" />
                             </span>
                         </button>
                         <Divider />
@@ -359,7 +359,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-star" />
+                                <i class="di di-star" />
                             </span>
                         </button>
                         <Divider />
@@ -374,7 +374,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                                     { 'bg-primary text-primary-contrast border-primary': value <= activeStep, 'border-surface-200 dark:border-surface-700': value > activeStep }
                                 ]"
                             >
-                                <i class="pi pi-id-card" />
+                                <i class="di di-id-card" />
                             </span>
                         </button>
                     </div>
@@ -395,7 +395,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                         </div>
                     </div>
                     <div class="flex pt-6 justify-end">
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(2)" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(2)" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" :value="2">
@@ -415,8 +415,8 @@ Custom content for a step is defined with the default slot. The optional as prop
                         </div>
                     </div>
                     <div class="flex pt-6 justify-between">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(1)" />
-                        <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="activateCallback(3)" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(1)" />
+                        <Button label="Next" icon="di di-arrow-right" iconPos="right" @click="activateCallback(3)" />
                     </div>
                 </StepPanel>
                 <StepPanel v-slot="{ activateCallback }" :value="3">
@@ -427,7 +427,7 @@ Custom content for a step is defined with the default slot. The optional as prop
                         </div>
                     </div>
                     <div class="flex pt-6 justify-start">
-                        <Button label="Back" severity="secondary" icon="pi pi-arrow-left" @click="activateCallback(2)" />
+                        <Button label="Back" severity="secondary" icon="di di-arrow-left" @click="activateCallback(2)" />
                     </div>
                 </StepPanel>
             </StepPanels>

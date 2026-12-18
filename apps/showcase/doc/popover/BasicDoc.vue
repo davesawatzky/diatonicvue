@@ -24,7 +24,7 @@ const members = ref([
 ])
 const code = ref({
   basic: `
-<Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+<Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
 
 <Popover ref="op">
     <div class="flex flex-col gap-4 w-[25rem]">
@@ -33,7 +33,7 @@ const code = ref({
             <InputGroup>
                 <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                 <InputGroupAddon>
-                    <i class="pi pi-copy"></i>
+                    <i class="di di-copy"></i>
                 </InputGroupAddon>
             </InputGroup>
         </div>
@@ -41,7 +41,7 @@ const code = ref({
             <span class="font-medium block mb-2">Invite Member</span>
             <InputGroup>
                 <InputText disabled />
-                <Button label="Invite" icon="pi pi-users"></Button>
+                <Button label="Invite" icon="di di-users"></Button>
             </InputGroup>
         </div>
         <div>
@@ -55,7 +55,7 @@ const code = ref({
                     </div>
                     <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                         <span>{{ member.role }}</span>
-                        <i class="pi pi-angle-down"></i>
+                        <i class="di di-angle-down"></i>
                     </div>
                 </li>
             </ul>
@@ -66,7 +66,7 @@ const code = ref({
   options: `
 <template>
     <div class="card flex justify-center">
-        <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+        <Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
 
         <Popover ref="op">
             <div class="flex flex-col gap-4 w-[25rem]">
@@ -75,7 +75,7 @@ const code = ref({
                     <InputGroup>
                         <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                         <InputGroupAddon>
-                            <i class="pi pi-copy"></i>
+                            <i class="di di-copy"></i>
                         </InputGroupAddon>
                     </InputGroup>
                 </div>
@@ -83,7 +83,7 @@ const code = ref({
                     <span class="font-medium block mb-2">Invite Member</span>
                     <InputGroup>
                         <InputText disabled />
-                        <Button label="Invite" icon="pi pi-users"></Button>
+                        <Button label="Invite" icon="di di-users"></Button>
                     </InputGroup>
                 </div>
                 <div>
@@ -97,7 +97,7 @@ const code = ref({
                             </div>
                             <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                                 <span>{{ member.role }}</span>
-                                <i class="pi pi-angle-down"></i>
+                                <i class="di di-angle-down"></i>
                             </div>
                         </li>
                     </ul>
@@ -129,7 +129,7 @@ export default {
   composition: `
 <template>
     <div class="card flex justify-center">
-        <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+        <Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
 
         <Popover ref="op">
             <div class="flex flex-col gap-4 w-[25rem]">
@@ -138,7 +138,7 @@ export default {
                     <InputGroup>
                         <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                         <InputGroupAddon>
-                            <i class="pi pi-copy"></i>
+                            <i class="di di-copy"></i>
                         </InputGroupAddon>
                     </InputGroup>
                 </div>
@@ -146,7 +146,7 @@ export default {
                     <span class="font-medium block mb-2">Invite Member</span>
                     <InputGroup>
                         <InputText disabled />
-                        <Button label="Invite" icon="pi pi-users"></Button>
+                        <Button label="Invite" icon="di di-users"></Button>
                     </InputGroup>
                 </div>
                 <div>
@@ -160,7 +160,7 @@ export default {
                             </div>
                             <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                                 <span>{{ member.role }}</span>
-                                <i class="pi pi-angle-down"></i>
+                                <i class="di di-angle-down"></i>
                             </div>
                         </li>
                     </ul>
@@ -198,7 +198,7 @@ function toggle(event: any) {
     <p>Popover is accessed via its ref and visibility is controlled using <i>toggle</i>, <i>show</i> and <i>hide</i> functions with an event of the target.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button type="button" icon="pi pi-share-alt" label="Share" @click="toggle" />
+    <Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
 
     <Popover ref="op">
       <div class="flex flex-col gap-4 w-[25rem]">
@@ -207,7 +207,7 @@ function toggle(event: any) {
           <InputGroup>
             <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]" />
             <InputGroupAddon>
-              <i class="pi pi-copy" />
+              <i class="di di-copy" />
             </InputGroupAddon>
           </InputGroup>
         </div>
@@ -215,7 +215,7 @@ function toggle(event: any) {
           <span class="font-medium block mb-2">Invite Member</span>
           <InputGroup>
             <InputText disabled />
-            <Button label="Invite" icon="pi pi-users" />
+            <Button label="Invite" icon="di di-users" />
           </InputGroup>
         </div>
         <div>
@@ -231,7 +231,7 @@ function toggle(event: any) {
               </div>
               <div class="flex items-center gap-2 text-surface-500 dark:text-surface-400 ml-auto text-sm">
                 <span>{{ member.role }}</span>
-                <i class="pi pi-angle-down" />
+                <i class="di di-angle-down" />
               </div>
             </li>
           </ul>

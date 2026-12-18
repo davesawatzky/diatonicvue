@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<Message severity="info" icon="pi pi-send">Info Message</Message>
+<Message severity="info" icon="di di-send">Info Message</Message>
 <Message severity="success">
     <template #icon>
         <Avatar image="/images/avatar/amyelsner.png" shape="circle" />
@@ -14,7 +14,7 @@ const code = ref({
   options: `
 <template>
     <div class="card flex justify-center gap-4">
-        <Message severity="info" icon="pi pi-send">Info Message</Message>
+        <Message severity="info" icon="di di-send">Info Message</Message>
         <Message severity="success">
             <template #icon>
                 <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
@@ -30,7 +30,7 @@ const code = ref({
   composition: `
 <template>
     <div class="card flex justify-center gap-4">
-        <Message severity="info" icon="pi pi-send">Info Message</Message>
+        <Message severity="info" icon="di di-send">Info Message</Message>
         <Message severity="success">
             <template #icon>
                 <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
@@ -51,7 +51,7 @@ const code = ref({
     <p>Icon property and the <i>icon</i> slots are available to customize the icon of the message.</p>
   </DocSectionText>
   <div class="card flex justify-center items-center gap-4">
-    <Message severity="info" icon="pi pi-send">
+    <Message severity="info" icon="di di-send">
       Info Message
     </Message>
     <Message severity="success">

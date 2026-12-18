@@ -88,8 +88,8 @@ const code = ref(`
         <DataTable v-model:expandedRows="expandedRows" :value="products" dataKey="id" @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
             <template #header>
                 <div class="flex flex-wrap justify-end gap-2">
-                    <Button text icon="pi pi-plus" label="Expand All" @click="expandAll" />
-                    <Button text icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+                    <Button text icon="di di-plus" label="Expand All" @click="expandAll" />
+                    <Button text icon="di di-minus" label="Collapse All" @click="collapseAll" />
                 </div>
             </template>
             <Column expander style="width: 5rem" />
@@ -134,7 +134,7 @@ const code = ref(`
                         </Column>
                         <Column headerStyle="width:4rem">
                             <template #body>
-                                <Button icon="pi pi-search" />
+                                <Button icon="di di-search" />
                             </template>
                         </Column>
                     </DataTable>
@@ -235,8 +235,8 @@ onMounted(() => {
       <DataTable v-model:expanded-rows="expandedRows" :value="products" data-key="id" table-style="min-width: 60rem" @row-expand="onRowExpand" @row-collapse="onRowCollapse">
         <template #header>
           <div class="flex flex-wrap justify-end gap-2">
-            <Button text icon="pi pi-plus" label="Expand All" @click="expandAll" />
-            <Button text icon="pi pi-minus" label="Collapse All" @click="collapseAll" />
+            <Button text icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button text icon="di di-minus" label="Collapse All" @click="collapseAll" />
           </div>
         </template>
         <Column expander style="width: 5rem" />
@@ -281,7 +281,7 @@ onMounted(() => {
               </Column>
               <Column header-style="width:4rem">
                 <template #body>
-                  <Button icon="pi pi-search" />
+                  <Button icon="di di-search" />
                 </template>
               </Column>
             </DataTable>

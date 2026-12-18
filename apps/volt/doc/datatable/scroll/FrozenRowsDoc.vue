@@ -56,7 +56,7 @@ const code = ref(`
             <Column style="flex: 0 0 4rem">
                 <template #body="{ data, frozenRow, index }">
                     <button type="button" :disabled="frozenRow ? null : lockedCustomers.length >= 2" @click="toggleLock(data, frozenRow, index)" class="disabled:opacity-50 enabled:cursor-pointer">
-                        <i :class="frozenRow ? 'pi pi-lock-open' : 'pi pi-lock'" />
+                        <i :class="frozenRow ? 'di di-lock-open' : 'di di-lock'" />
                     </button>
                 </template>
             </Column>
@@ -125,7 +125,7 @@ onMounted(() => {
         <Column style="flex: 0 0 4rem">
           <template #body="{ data, frozenRow, index }">
             <button type="button" :disabled="frozenRow ? undefined : lockedCustomers.length >= 2" class="disabled:opacity-50 enabled:cursor-pointer" @click="toggleLock(data, frozenRow, index)">
-              <i :class="frozenRow ? 'pi pi-lock-open' : 'pi pi-lock'" />
+              <i :class="frozenRow ? 'di di-lock-open' : 'di di-lock'" />
             </button>
           </template>
         </Column>

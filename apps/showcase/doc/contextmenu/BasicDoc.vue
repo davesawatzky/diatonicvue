@@ -5,11 +5,11 @@ import { ref, useTemplateRef } from 'vue'
 const items = ref([
   {
     label: 'Copy',
-    icon: 'pi pi-copy',
+    icon: 'di di-copy',
   },
   {
     label: 'Rename',
-    icon: 'pi pi-file-edit',
+    icon: 'di di-file-edit',
   },
 ])
 const code = ref({
@@ -30,8 +30,8 @@ export default {
     data() {
         return {
             items: [
-                { label: 'Copy', icon: 'pi pi-copy' },
-                { label: 'Rename', icon: 'pi pi-file-edit' }
+                { label: 'Copy', icon: 'di di-copy' },
+                { label: 'Rename', icon: 'di di-file-edit' }
             ]
         };
     },
@@ -56,8 +56,8 @@ import { ref } from 'vue';
 
 const menu = ref();
 const items = ref([
-    { label: 'Copy', icon: 'pi pi-copy' },
-    { label: 'Rename', icon: 'pi pi-file-edit' }
+    { label: 'Copy', icon: 'di di-copy' },
+    { label: 'Rename', icon: 'di di-file-edit' }
 ]);
 
 const onImageRightClick = (event) => {

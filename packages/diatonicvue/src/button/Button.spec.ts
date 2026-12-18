@@ -13,7 +13,7 @@ describe('button.vue', () => {
     expect(wrapper.find('.p-button-label').exists()).toBe(true)
   })
   it('is icon exist and right position', () => {
-    const icon = 'pi pi-discord'
+    const icon = 'di di-discord'
     const iconPos = 'right'
     const label = 'Save'
     const props = { icon, iconPos }
@@ -42,7 +42,7 @@ describe('button.vue', () => {
     expect(wrapper.find(`.${badgeClass}`).exists()).toBe(true)
   })
   it('is loading working', async () => {
-    const loadingIcon = 'pi pi-discord'
+    const loadingIcon = 'di di-discord'
     const wrapper = mount(Button, {
       props: {
         loading: false,

@@ -47,7 +47,7 @@ export declare namespace FilterService {
   }
   function register(rule: string, fn: (...arg: any[]) => boolean): void
 }
-export interface PrimeIconsOptions {
+export interface DiatonicIconsOptions {
   readonly ADDRESS_BOOK: string
   readonly ALIGN_CENTER: string
   readonly ALIGN_JUSTIFY: string
@@ -355,7 +355,7 @@ export interface PrimeIconsOptions {
   readonly WRENCH: string
   readonly YOUTUBE: string
 }
-export declare const PrimeIcons: PrimeIconsOptions
+export declare const DiatonicIcons: DiatonicIconsOptions
 export interface ToastSeverityOptions {
   readonly SUCCESS: string
   readonly INFO: string

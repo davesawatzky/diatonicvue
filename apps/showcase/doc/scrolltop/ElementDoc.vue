@@ -11,7 +11,7 @@ const code = ref({
         dictum sit amet. Tristique senectus et netus et malesuada fames ac turpis egestas. Et tortor consequat id porta nibh venenatis cras sed. Diam maecenas ultricies mi eget mauris. Eget egestas purus viverra accumsan in nisl nisi.
         Suscipit adipiscing bibendum est ultricies integer. Mattis aliquam faucibus purus in massa tempor nec.
     </p>
-    <ScrollTop target="parent" :threshold="100" icon="pi pi-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
+    <ScrollTop target="parent" :threshold="100" icon="di di-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
 </ScrollPanel>
 `,
   options: `
@@ -25,7 +25,7 @@ const code = ref({
                 dictum sit amet. Tristique senectus et netus et malesuada fames ac turpis egestas. Et tortor consequat id porta nibh venenatis cras sed. Diam maecenas ultricies mi eget mauris. Eget egestas purus viverra accumsan in nisl nisi.
                 Suscipit adipiscing bibendum est ultricies integer. Mattis aliquam faucibus purus in massa tempor nec.
             </p>
-            <ScrollTop target="parent" :threshold="100" icon="pi pi-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
+            <ScrollTop target="parent" :threshold="100" icon="di di-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
         </ScrollPanel>
     </div>
 </template>
@@ -41,7 +41,7 @@ const code = ref({
                 dictum sit amet. Tristique senectus et netus et malesuada fames ac turpis egestas. Et tortor consequat id porta nibh venenatis cras sed. Diam maecenas ultricies mi eget mauris. Eget egestas purus viverra accumsan in nisl nisi.
                 Suscipit adipiscing bibendum est ultricies integer. Mattis aliquam faucibus purus in massa tempor nec.
             </p>
-            <ScrollTop target="parent" :threshold="100" icon="pi pi-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
+            <ScrollTop target="parent" :threshold="100" icon="di di-arrow-up" :buttonProps="{ severity: 'contrast', raised: true, rounded: true }" />
         </ScrollPanel>
     </div>
 </template>
@@ -62,7 +62,7 @@ const code = ref({
         dictum sit amet. Tristique senectus et netus et malesuada fames ac turpis egestas. Et tortor consequat id porta nibh venenatis cras sed. Diam maecenas ultricies mi eget mauris. Eget egestas purus viverra accumsan in nisl nisi.
         Suscipit adipiscing bibendum est ultricies integer. Mattis aliquam faucibus purus in massa tempor nec.
       </p>
-      <ScrollTop target="parent" :threshold="100" icon="pi pi-arrow-up" :button-props="{ severity: 'contrast', raised: true, rounded: true }" />
+      <ScrollTop target="parent" :threshold="100" icon="di di-arrow-up" :button-props="{ severity: 'contrast', raised: true, rounded: true }" />
     </ScrollPanel>
   </div>
   <DocSectionCode :code="code" />

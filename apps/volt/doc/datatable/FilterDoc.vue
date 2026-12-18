@@ -43,7 +43,7 @@ const code = ref(`
             <template #header>
                 <div class="flex justify-end">
                     <div class="relative">
-                        <i class="pi pi-search absolute top-1/2 -mt-2 text-surface-400 leading-none end-3 z-1" />
+                        <i class="di di-search absolute top-1/2 -mt-2 text-surface-400 leading-none end-3 z-1" />
                         <InputText v-model="filters['global'].value" placeholder="Search" />
                     </div>
                 </div>
@@ -79,7 +79,7 @@ const code = ref(`
             </Column>
             <Column field="verified" header="Verified" dataType="boolean" style="min-width: 6rem">
                 <template #body="{ data }">
-                    <i class="pi" :class="{ 'pi-check-circle text-green-500': data.verified, 'pi-times-circle text-red-400': !data.verified }"></i>
+                    <i class="di" :class="{ 'di-check-circle text-green-500': data.verified, 'di-times-circle text-red-400': !data.verified }"></i>
                 </template>
             </Column>
         </DataTable>
@@ -136,7 +136,7 @@ onMounted(() => {
         <template #header>
           <div class="flex justify-end">
             <div class="relative">
-              <i class="pi pi-search absolute top-1/2 -mt-2 text-surface-400 leading-none end-3 z-1" />
+              <i class="di di-search absolute top-1/2 -mt-2 text-surface-400 leading-none end-3 z-1" />
               <InputText v-model="filters.global.value" placeholder="Search" />
             </div>
           </div>
@@ -174,7 +174,7 @@ onMounted(() => {
         </Column>
         <Column field="verified" header="Verified" data-type="boolean" style="min-width: 6rem">
           <template #body="{ data }">
-            <i class="pi" :class="{ 'pi-check-circle text-green-500': data.verified, 'pi-times-circle text-red-400': !data.verified }" />
+            <i class="di" :class="{ 'di-check-circle text-green-500': data.verified, 'di-times-circle text-red-400': !data.verified }" />
           </template>
         </Column>
       </DataTable>

@@ -472,7 +472,7 @@ const props = defineProps({
     },
     icon: {
         type: String,
-        default: 'pi pi-key'
+        default: 'di di-key'
     }
 });
 
@@ -659,7 +659,7 @@ const props = defineProps({
     },
     icon: {
         type: String,
-        default: 'pi pi-key'
+        default: 'di di-key'
     }
 });
 

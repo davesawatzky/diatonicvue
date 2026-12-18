@@ -218,7 +218,7 @@ function loadThemeEditor(t_key: string, preset: any) {
     <div class="flex flex-col">
       <div class="flex flex-col gap-4 border border-surface-200 dark:border-surface-700 rounded-md p-4">
         <div class="flex items-center gap-2">
-          <i class="pi pi-prime" style="font-size: 20px" />
+          <i class="di di-prime" style="font-size: 20px" />
           <span class="font-semibold">Base Theme</span>
         </div>
         <span class="text-muted-color">Variety of built-in themes with distinct characteristics.</span>

@@ -45,7 +45,7 @@ When showButtonBar is present, today and clear buttons are displayed at the foot
             </div>
             <div class="flex gap-2">
                 <Button size="small" label="Today" @click="todayCallback" variant="outlined" />
-                <Button size="small" icon="pi pi-times" severity="danger" variant="outlined" @click="clearCallback" />
+                <Button size="small" icon="di di-times" severity="danger" variant="outlined" @click="clearCallback" />
             </div>
         </div>
     </template>
@@ -68,7 +68,7 @@ When showButtonBar is present, today and clear buttons are displayed at the foot
                     </div>
                     <div class="flex gap-2">
                         <Button size="small" label="Today" @click="todayCallback" variant="outlined" />
-                        <Button size="small" icon="pi pi-times" severity="danger" variant="outlined" @click="clearCallback" />
+                        <Button size="small" icon="di di-times" severity="danger" variant="outlined" @click="clearCallback" />
                     </div>
                 </div>
             </template>
@@ -379,7 +379,7 @@ An additional icon is displayed next to the input field when showIcon is present
 <DatePicker v-model="icondisplay" showIcon fluid iconDisplay="input" />
 <DatePicker v-model="templatedisplay" showIcon fluid iconDisplay="input" timeOnly>
     <template #inputicon="slotProps">
-        <i class="pi pi-clock" @click="slotProps.clickCallback" />
+        <i class="di di-clock" @click="slotProps.clickCallback" />
     </template>
 </DatePicker>
 ```
@@ -402,7 +402,7 @@ An additional icon is displayed next to the input field when showIcon is present
             <label for="templatedisplay" class="font-bold block mb-2"> Custom Icon </label>
             <DatePicker v-model="templatedisplay" showIcon fluid iconDisplay="input" timeOnly inputId="templatedisplay">
                 <template #inputicon="slotProps">
-                    <i class="pi pi-clock" @click="slotProps.clickCallback" />
+                    <i class="di di-clock" @click="slotProps.clickCallback" />
                 </template>
             </DatePicker>
         </div>

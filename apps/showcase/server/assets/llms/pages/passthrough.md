@@ -169,7 +169,7 @@ Section names prefixed with pc denote DiatonicVue components, distinguishing the
 <Button
     type="button"
     label="Messages"
-    icon="pi pi-inbox"
+    icon="di di-inbox"
     badge="2"
     variant="outlined"
     severity="secondary"
@@ -192,7 +192,7 @@ Section names prefixed with pc denote DiatonicVue components, distinguishing the
     <Button
         type="button"
         label="Messages"
-        icon="pi pi-inbox"
+        icon="di di-inbox"
         badge="2"
         variant="outlined"
         severity="secondary"

@@ -5,68 +5,68 @@ import { getPTOptions } from '@/components/doc/helpers'
 const items = ref([
   {
     label: 'File',
-    icon: 'pi pi-file',
+    icon: 'di di-file',
     items: [
       {
         label: 'New',
-        icon: 'pi pi-plus',
+        icon: 'di di-plus',
         items: [
           {
             label: 'Document',
-            icon: 'pi pi-file',
+            icon: 'di di-file',
           },
           {
             label: 'Image',
-            icon: 'pi pi-image',
+            icon: 'di di-image',
           },
           {
             label: 'Video',
-            icon: 'pi pi-video',
+            icon: 'di di-video',
           },
         ],
       },
       {
         label: 'Open',
-        icon: 'pi pi-folder-open',
+        icon: 'di di-folder-open',
       },
       {
         label: 'Print',
-        icon: 'pi pi-print',
+        icon: 'di di-print',
       },
     ],
   },
   {
     label: 'Edit',
-    icon: 'pi pi-file-edit',
+    icon: 'di di-file-edit',
     items: [
       {
         label: 'Copy',
-        icon: 'pi pi-copy',
+        icon: 'di di-copy',
       },
       {
         label: 'Delete',
-        icon: 'pi pi-times',
+        icon: 'di di-times',
       },
     ],
   },
   {
     label: 'Search',
-    icon: 'pi pi-search',
+    icon: 'di di-search',
   },
   {
     separator: true,
   },
   {
     label: 'Share',
-    icon: 'pi pi-share-alt',
+    icon: 'di di-share-alt',
     items: [
       {
         label: 'Slack',
-        icon: 'pi pi-slack',
+        icon: 'di di-slack',
       },
       {
         label: 'Whatsapp',
-        icon: 'pi pi-whatsapp',
+        icon: 'di di-whatsapp',
       },
     ],
   },

@@ -13,7 +13,7 @@ const docs = ref([
 <template>
   <DocPTViewer :docs="docs">
     <div class="flex flex-wrap gap-8">
-      <Chip label="Microsoft" icon="pi pi-microsoft" removable />
+      <Chip label="Microsoft" icon="di di-microsoft" removable />
       <Chip label="Xuxue Feng" image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" removable />
     </div>
   </DocPTViewer>

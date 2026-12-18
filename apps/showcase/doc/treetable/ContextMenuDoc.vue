@@ -11,12 +11,12 @@ const selectedNode = ref(null)
 const menuModel = ref([
   {
     label: 'View',
-    icon: 'pi pi-fw pi-search',
+    icon: 'di di-fw di-search',
     command: () => viewNode(selectedNode.value),
   },
   {
     label: 'Delete',
-    icon: 'pi pi-fw pi-times',
+    icon: 'di di-fw di-times',
     command: () => deleteNode(selectedNode.value),
   },
 ])
@@ -51,8 +51,8 @@ export default {
             nodes: null,
             selectedNode: null,
             menuModel: [
-                { label: 'View', icon: 'pi pi-fw pi-search', command: () => this.viewNode(this.selectedNode) },
-                { label: 'Delete', icon: 'pi pi-fw pi-times', command: () => this.deleteNode(this.selectedNode) }
+                { label: 'View', icon: 'di di-fw di-search', command: () => this.viewNode(this.selectedNode) },
+                { label: 'Delete', icon: 'di di-fw di-times', command: () => this.deleteNode(this.selectedNode) }
             ]
         }
     },
@@ -120,8 +120,8 @@ const nodes = ref();
 const selectedNode = ref();
 const menuModel = ref(
     [
-        { label: 'View', icon: 'pi pi-fw pi-search', command: () => this.viewNode(this.selectedNode) },
-        { label: 'Delete', icon: 'pi pi-fw pi-times', command: () => this.deleteNode(this.selectedNode) }
+        { label: 'View', icon: 'di di-fw di-search', command: () => this.viewNode(this.selectedNode) },
+        { label: 'Delete', icon: 'di di-fw di-times', command: () => this.deleteNode(this.selectedNode) }
     ]
 );
 
@@ -163,24 +163,24 @@ const filterNodes = (nodeList, keyToRemove) => {
     key: '0',
     label: 'Documents',
     data: 'Documents Folder',
-    icon: 'pi pi-fw pi-inbox',
+    icon: 'di di-fw di-inbox',
     children: [
         {
             key: '0-0',
             label: 'Work',
             data: 'Work Folder',
-            icon: 'pi pi-fw pi-cog',
+            icon: 'di di-fw di-cog',
             children: [
-                { key: '0-0-0', label: 'Expenses.doc', icon: 'pi pi-fw pi-file', data: 'Expenses Document' },
-                { key: '0-0-1', label: 'Resume.doc', icon: 'pi pi-fw pi-file', data: 'Resume Document' }
+                { key: '0-0-0', label: 'Expenses.doc', icon: 'di di-fw di-file', data: 'Expenses Document' },
+                { key: '0-0-1', label: 'Resume.doc', icon: 'di di-fw di-file', data: 'Resume Document' }
             ]
         },
         {
             key: '0-1',
             label: 'Home',
             data: 'Home Folder',
-            icon: 'pi pi-fw pi-home',
-            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'pi pi-fw pi-file', data: 'Invoices for this month' }]
+            icon: 'di di-fw di-home',
+            children: [{ key: '0-1-0', label: 'Invoices.txt', icon: 'di di-fw di-file', data: 'Invoices for this month' }]
         }
     ]
 },

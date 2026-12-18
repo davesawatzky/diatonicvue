@@ -9,7 +9,7 @@ const code = ref({
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-user text-2xl!"></i>
+            <i class="di di-user text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Individual</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -19,7 +19,7 @@ const code = ref({
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-users text-2xl!"></i>
+            <i class="di di-users text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Team</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -29,7 +29,7 @@ const code = ref({
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-building text-2xl!"></i>
+            <i class="di di-building text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Enterprise</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -84,21 +84,21 @@ const code = ref({
 <div class="flex flex-wrap justify-center gap-8">
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-wifi text-2xl!"></i>
+            <i class="di di-wifi text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Bandwidth</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-75 animate-duration-1000' }" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-database text-2xl!"></i>
+            <i class="di di-database text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Storage</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-arrows-v text-2xl!"></i>
+            <i class="di di-arrows-v text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Requests</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -111,7 +111,7 @@ const code = ref({
         <div class="flex flex-col items-center gap-2">
             <span class="text-xl font-medium">Scroll Down</span>
             <span class="animate-bounce h-8 w-8 bg-primary text-primary-contrast rounded-full inline-flex items-center justify-center">
-                <i class="pi pi-arrow-down" />
+                <i class="di di-arrow-down" />
             </span>
         </div>
         <div class="h-[30rem]"></div>
@@ -121,7 +121,7 @@ const code = ref({
                 class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-user text-2xl!"></i>
+                    <i class="di di-user text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Individual</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -131,7 +131,7 @@ const code = ref({
                 class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-users text-2xl!"></i>
+                    <i class="di di-users text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Team</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -141,7 +141,7 @@ const code = ref({
                 class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-building text-2xl!"></i>
+                    <i class="di di-building text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Enterprise</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -196,21 +196,21 @@ const code = ref({
         <div class="flex flex-wrap justify-center gap-8">
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                 <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-wifi text-2xl!"></i>
+                    <i class="di di-wifi text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Bandwidth</span>
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-75 animate-duration-1000' }" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                 <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-database text-2xl!"></i>
+                    <i class="di di-database text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Storage</span>
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                 <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-arrows-v text-2xl!"></i>
+                    <i class="di di-arrows-v text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Requests</span>
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -225,7 +225,7 @@ const code = ref({
         <div class="flex flex-col items-center gap-2">
             <span class="text-xl font-medium">Scroll Down</span>
             <span class="animate-bounce h-8 w-8 bg-primary text-primary-contrast rounded-full inline-flex items-center justify-center">
-                <i class="pi pi-arrow-down" />
+                <i class="di di-arrow-down" />
             </span>
         </div>
         <div class="h-[30rem]"></div>
@@ -235,7 +235,7 @@ const code = ref({
                 class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-user text-2xl!"></i>
+                    <i class="di di-user text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Individual</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -245,7 +245,7 @@ const code = ref({
                 class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-users text-2xl!"></i>
+                    <i class="di di-users text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Team</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -255,7 +255,7 @@ const code = ref({
                 class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
             >
                 <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-building text-2xl!"></i>
+                    <i class="di di-building text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Enterprise</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -310,21 +310,21 @@ const code = ref({
         <div class="flex flex-wrap justify-center gap-8">
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                 <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-wifi text-2xl!"></i>
+                    <i class="di di-wifi text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Bandwidth</span>
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-75 animate-duration-1000' }" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                 <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-database text-2xl!"></i>
+                    <i class="di di-database text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Storage</span>
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
                 <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-                    <i class="pi pi-arrows-v text-2xl!"></i>
+                    <i class="di di-arrows-v text-2xl!"></i>
                 </div>
                 <span class="text-2xl font-bold">Requests</span>
                 <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -344,7 +344,7 @@ const code = ref({
     <div class="flex flex-col items-center gap-2">
       <span class="text-xl font-medium">Scroll Down</span>
       <span class="animate-bounce h-8 w-8 bg-primary text-primary-contrast rounded-full inline-flex items-center justify-center">
-        <i class="pi pi-arrow-down" />
+        <i class="di di-arrow-down" />
       </span>
     </div>
     <div class="h-[30rem]" />
@@ -354,7 +354,7 @@ const code = ref({
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
       >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-          <i class="pi pi-user text-2xl!" />
+          <i class="di di-user text-2xl!" />
         </div>
         <span class="text-2xl font-bold">Individual</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -364,7 +364,7 @@ const code = ref({
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
       >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-          <i class="pi pi-users text-2xl!" />
+          <i class="di di-users text-2xl!" />
         </div>
         <span class="text-2xl font-bold">Team</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -374,7 +374,7 @@ const code = ref({
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
       >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-          <i class="pi pi-building text-2xl!" />
+          <i class="di di-building text-2xl!" />
         </div>
         <span class="text-2xl font-bold">Enterprise</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -429,21 +429,21 @@ const code = ref({
     <div class="flex flex-wrap justify-center gap-8">
       <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-          <i class="pi pi-wifi text-2xl!" />
+          <i class="di di-wifi text-2xl!" />
         </div>
         <span class="text-2xl font-bold">Bandwidth</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
       </div>
       <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-75 animate-duration-1000' }" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-          <i class="pi pi-database text-2xl!" />
+          <i class="di di-database text-2xl!" />
         </div>
         <span class="text-2xl font-bold">Storage</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
       </div>
       <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-          <i class="pi pi-arrows-v text-2xl!" />
+          <i class="di di-arrows-v text-2xl!" />
         </div>
         <span class="text-2xl font-bold">Requests</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>

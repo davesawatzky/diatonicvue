@@ -15,7 +15,7 @@ describe('megaMenu.vue', () => {
         model: [
           {
             label: 'Videos',
-            icon: 'pi pi-fw pi-video',
+            icon: 'di di-fw di-video',
             items: [
               [
                 {
@@ -37,7 +37,7 @@ describe('megaMenu.vue', () => {
           },
           {
             label: 'Users',
-            icon: 'pi pi-fw pi-users',
+            icon: 'di di-fw di-users',
             items: [
               [
                 {

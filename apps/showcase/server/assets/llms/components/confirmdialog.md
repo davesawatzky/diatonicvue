@@ -35,7 +35,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
     <template #container="{ message, acceptCallback, rejectCallback }">
         <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded">
             <div class="rounded-full bg-primary text-primary-contrast inline-flex justify-center items-center h-24 w-24 -mt-20">
-                <i class="pi pi-question text-4xl!"></i>
+                <i class="di di-question text-4xl!"></i>
             </div>
             <span class="font-bold text-2xl block mb-2 mt-6">{{ message.header }}</span>
             <p class="mb-0">{{ message.message }}</p>
@@ -58,7 +58,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
         <template #container="{ message, acceptCallback, rejectCallback }">
             <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded">
                 <div class="rounded-full bg-primary text-primary-contrast inline-flex justify-center items-center h-24 w-24 -mt-20">
-                    <i class="pi pi-question text-4xl!"></i>
+                    <i class="di di-question text-4xl!"></i>
                 </div>
                 <span class="font-bold text-2xl block mb-2 mt-6">{{ message.header }}</span>
                 <p class="mb-0">{{ message.message }}</p>
@@ -106,18 +106,18 @@ The position property of the confirm options specifies the location of the Dialo
 ```vue
 <ConfirmDialog group="positioned"></ConfirmDialog>
 <div class="flex flex-wrap justify-center gap-2 mb-4">
-    <Button @click="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('left')" icon="di di-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('right')" icon="di di-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 <div class="flex flex-wrap justify-center gap-2 mb-4">
-    <Button @click="confirmPosition('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('topleft')" icon="di di-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('top')" icon="di di-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('topright')" icon="di di-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 <div class="flex flex-wrap justify-center gap-2">
-    <Button @click="confirmPosition('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
-    <Button @click="confirmPosition('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('bottomleft')" icon="di di-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('bottom')" icon="di di-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
+    <Button @click="confirmPosition('bottomright')" icon="di di-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
 </div>
 ```
 
@@ -130,18 +130,18 @@ The position property of the confirm options specifies the location of the Dialo
     <ConfirmDialog group="positioned"></ConfirmDialog>
     <div class="card">
         <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Button @click="confirmPosition('left')" icon="pi pi-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('right')" icon="pi pi-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('left')" icon="di di-arrow-right" label="Left" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('right')" icon="di di-arrow-left" label="Right" severity="secondary" style="min-width: 10rem"></Button>
         </div>
         <div class="flex flex-wrap justify-center gap-2 mb-4">
-            <Button @click="confirmPosition('topleft')" icon="pi pi-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('top')" icon="pi pi-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('topright')" icon="pi pi-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('topleft')" icon="di di-arrow-down-right" label="TopLeft" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('top')" icon="di di-arrow-down" label="Top" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('topright')" icon="di di-arrow-down-left" label="TopRight" severity="secondary" style="min-width: 10rem"></Button>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
-            <Button @click="confirmPosition('bottomleft')" icon="pi pi-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('bottom')" icon="pi pi-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
-            <Button @click="confirmPosition('bottomright')" icon="pi pi-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottomleft')" icon="di di-arrow-up-right" label="BottomLeft" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottom')" icon="di di-arrow-up" label="Bottom" severity="secondary" style="min-width: 10rem"></Button>
+            <Button @click="confirmPosition('bottomright')" icon="di di-arrow-up-left" label="BottomRight" severity="secondary" style="min-width: 10rem"></Button>
         </div>
     </div>
 </template>
@@ -158,7 +158,7 @@ const confirmPosition = (position) => {
         group: 'positioned',
         message: 'Are you sure you want to proceed?',
         header: 'Confirmation',
-        icon: 'pi pi-info-circle',
+        icon: 'di di-info-circle',
         position: position,
         rejectProps: {
             label: 'Cancel',
@@ -228,16 +228,16 @@ const showTemplate = () => {
         group: 'templating',
         header: 'Confirmation',
         message: 'Please confirm to proceed moving forward.',
-        icon: 'pi pi-exclamation-circle',
+        icon: 'di di-exclamation-circle',
         rejectProps: {
             label: 'Cancel',
-            icon: 'pi pi-times',
+            icon: 'di di-times',
             outlined: true,
             size: 'small'
         },
         acceptProps: {
             label: 'Save',
-            icon: 'pi pi-check',
+            icon: 'di di-check',
             size: 'small'
         },
         accept: () => {

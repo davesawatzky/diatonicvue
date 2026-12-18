@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const items = ref([
   {
     label: 'Furniture',
-    icon: 'pi pi-box',
+    icon: 'di di-box',
     items: [
       [
         {
@@ -100,7 +100,7 @@ const items = ref([
   },
   {
     label: 'Electronics',
-    icon: 'pi pi-mobile',
+    icon: 'di di-mobile',
     items: [
       [
         {
@@ -188,7 +188,7 @@ const items = ref([
   },
   {
     label: 'Sports',
-    icon: 'pi pi-clock',
+    icon: 'di di-clock',
     items: [
       [
         {
@@ -287,7 +287,7 @@ export default {
             items: [
                 {
                     label: 'Furniture',
-                    icon: 'pi pi-box',
+                    icon: 'di di-box',
                     items: [
                         [
                             {
@@ -321,7 +321,7 @@ export default {
                 },
                 {
                     label: 'Electronics',
-                    icon: 'pi pi-mobile',
+                    icon: 'di di-mobile',
                     items: [
                         [
                             {
@@ -351,7 +351,7 @@ export default {
                 },
                 {
                     label: 'Sports',
-                    icon: 'pi pi-clock',
+                    icon: 'di di-clock',
                     items: [
                         [
                             {
@@ -398,7 +398,7 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Furniture',
-        icon: 'pi pi-box',
+        icon: 'di di-box',
         items: [
             [
                 {
@@ -432,7 +432,7 @@ const items = ref([
     },
     {
         label: 'Electronics',
-        icon: 'pi pi-mobile',
+        icon: 'di di-mobile',
         items: [
             [
                 {
@@ -462,7 +462,7 @@ const items = ref([
     },
     {
         label: 'Sports',
-        icon: 'pi pi-clock',
+        icon: 'di di-clock',
         items: [
             [
                 {

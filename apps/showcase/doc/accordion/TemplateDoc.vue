@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<Accordion value="0" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+<Accordion value="0" expandIcon="di di-plus" collapseIcon="di di-minus">
     <AccordionPanel value="0">
         <AccordionHeader>
             <span class="flex items-center gap-2 w-full">
@@ -54,7 +54,7 @@ const code = ref({
   options: `
 <template>
     <div class="card">
-        <Accordion value="0" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+        <Accordion value="0" expandIcon="di di-plus" collapseIcon="di di-minus">
             <AccordionPanel value="0">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
@@ -110,7 +110,7 @@ const code = ref({
   composition: `
 <template>
     <div class="card">
-        <Accordion value="0" expandIcon="pi pi-plus" collapseIcon="pi pi-minus">
+        <Accordion value="0" expandIcon="di di-plus" collapseIcon="di di-minus">
             <AccordionPanel value="0">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
@@ -174,7 +174,7 @@ const code = ref({
     </p>
   </DocSectionText>
   <div class="card">
-    <Accordion value="0" expand-icon="pi pi-plus" collapse-icon="pi pi-minus">
+    <Accordion value="0" expand-icon="di di-plus" collapse-icon="di di-minus">
       <AccordionPanel value="0">
         <AccordionHeader>
           <span class="flex items-center gap-2 w-full">

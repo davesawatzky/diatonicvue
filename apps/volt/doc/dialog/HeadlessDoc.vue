@@ -9,7 +9,7 @@ const visible = ref(false)
 const code = ref(`
 <template>
     <div class="card flex justify-center">
-        <Button label="Login" icon="pi pi-user" @click="visible = true" />
+        <Button label="Login" icon="di di-user" @click="visible = true" />
 
         <Dialog v-model:visible="visible" pt:root="border-0 bg-transparent" pt:mask="backdrop-blur-sm">
             <template #container="{ closeCallback }">
@@ -58,7 +58,7 @@ const visible = ref(false);
     <p>Headless mode is enabled by defining a <i>container</i> slot that lets you implement entire UI instead of the default elements.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Button label="Login" icon="pi pi-user" @click="visible = true" />
+    <Button label="Login" icon="di di-user" @click="visible = true" />
 
     <Dialog v-model:visible="visible" pt:root="border-0 bg-transparent" pt:mask="backdrop-blur-sm">
       <template #container="{ closeCallback }">

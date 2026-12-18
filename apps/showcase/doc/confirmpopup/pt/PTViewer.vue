@@ -18,7 +18,7 @@ function confirm1(event: any) {
   confirm.require({
     target: event.currentTarget,
     message: 'Are you sure you want to proceed?',
-    icon: 'pi pi-exclamation-triangle',
+    icon: 'di di-exclamation-triangle',
     rejectProps: {
       label: 'Cancel',
       severity: 'secondary',

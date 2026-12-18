@@ -42,10 +42,10 @@ Icons can be displayed next to the labels instead of the default marker.
 import { ref } from "vue";
 
 const value = ref([
-    { label: 'Apps', color: '#34d399', value: 16, icon: 'pi pi-table' },
-    { label: 'Messages', color: '#fbbf24', value: 8, icon: 'pi pi-inbox' },
-    { label: 'Media', color: '#60a5fa', value: 24, icon: 'pi pi-image' },
-    { label: 'System', color: '#c084fc', value: 10, icon: 'pi pi-cog' }
+    { label: 'Apps', color: '#34d399', value: 16, icon: 'di di-table' },
+    { label: 'Messages', color: '#fbbf24', value: 8, icon: 'di di-inbox' },
+    { label: 'Media', color: '#60a5fa', value: 24, icon: 'di di-image' },
+    { label: 'System', color: '#c084fc', value: 10, icon: 'di di-cog' }
 ]);
 <\/script>
 ```
@@ -238,10 +238,10 @@ MeterGroup provides templating support for labels, meter items, and content arou
 import { ref } from "vue";
 
 const value = ref([
-    { label: 'Apps', color1: '#34d399', color2: '#fbbf24', value: 25, icon: 'pi pi-table' },
-    { label: 'Messages', color1: '#fbbf24', color2: '#60a5fa', value: 15, icon: 'pi pi-inbox' },
-    { label: 'Media', color1: '#60a5fa', color2: '#c084fc', value: 20, icon: 'pi pi-image' },
-    { label: 'System', color1: '#c084fc', color2: '#c084fc', value: 10, icon: 'pi pi-cog' }
+    { label: 'Apps', color1: '#34d399', color2: '#fbbf24', value: 25, icon: 'di di-table' },
+    { label: 'Messages', color1: '#fbbf24', color2: '#60a5fa', value: 15, icon: 'di di-inbox' },
+    { label: 'Media', color1: '#60a5fa', color2: '#c084fc', value: 20, icon: 'di di-image' },
+    { label: 'System', color1: '#c084fc', color2: '#c084fc', value: 10, icon: 'di di-cog' }
 ]);
 <\/script>
 ```

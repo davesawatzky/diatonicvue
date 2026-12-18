@@ -15,26 +15,26 @@ describe('speedDial.vue', () => {
         model: [
           {
             label: 'Add',
-            icon: 'pi pi-pencil',
+            icon: 'di di-pencil',
           },
           {
             label: 'Update',
-            icon: 'pi pi-refresh',
+            icon: 'di di-refresh',
           },
           {
             label: 'Delete',
-            icon: 'pi pi-trash',
+            icon: 'di di-trash',
           },
           {
             label: 'Upload',
-            icon: 'pi pi-upload',
+            icon: 'di di-upload',
             command: () => {
               window.location.hash = '/fileupload'
             },
           },
           {
             label: 'Vue Website',
-            icon: 'pi pi-external-link',
+            icon: 'di di-external-link',
             command: () => {
               window.location.href = 'https://vuejs.org/'
             },
@@ -83,13 +83,13 @@ describe('speedDial.vue', () => {
   })
 
   it('should have hide icon', async () => {
-    await wrapper.setProps({ showIcon: 'pi pi-bars', hideIcon: 'pi pi-times' })
+    await wrapper.setProps({ showIcon: 'di di-bars', hideIcon: 'di di-times' })
 
     const button = wrapper.find('.p-speeddial-button')
 
-    expect(button.find('span').classes()).toContain('pi-bars')
+    expect(button.find('span').classes()).toContain('di-bars')
 
-    expect(button.find('span').classes()).not.toContain('pi-times')
+    expect(button.find('span').classes()).not.toContain('di-times')
   })
 
   it('should have mask', async () => {

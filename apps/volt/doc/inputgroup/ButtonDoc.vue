@@ -15,17 +15,17 @@ const code = ref(`
        <div class="flex items-stretch flex-auto">
             <InputText placeholder="Keyword" pt:root="flex-1 rounded-s-md rounded-e-none" />
             <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-                <SecondaryButton icon="pi pi-search" variant="text" pt:root="rounded-none" />
+                <SecondaryButton icon="di di-search" variant="text" pt:root="rounded-none" />
             </span>
         </div>
 
         <div class="flex items-stretch flex-auto">
             <span class="flex items-center justify-center border-y border-s border-surface-300 dark:border-surface-700 rounded-s-md overflow-hidden">
-                <SecondaryButton icon="pi pi-check" severity="secondary" pt:root="rounded-none" />
+                <SecondaryButton icon="di di-check" severity="secondary" pt:root="rounded-none" />
             </span>
             <InputText placeholder="Vote" pt:root="flex-1 rounded-none" />
             <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-                <SecondaryButton icon="pi pi-times" severity="secondary" pt:root="rounded-none" />
+                <SecondaryButton icon="di di-times" severity="secondary" pt:root="rounded-none" />
             </span>
         </div>
     </div>
@@ -52,17 +52,17 @@ import InputText from '@/volt/InputText.vue';
     <div class="flex items-stretch flex-auto">
       <InputText placeholder="Keyword" pt:root="flex-1 rounded-s-md rounded-e-none" />
       <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-        <SecondaryButton icon="pi pi-search" variant="text" pt:root="rounded-none" />
+        <SecondaryButton icon="di di-search" variant="text" pt:root="rounded-none" />
       </span>
     </div>
 
     <div class="flex items-stretch flex-auto">
       <span class="flex items-center justify-center border-y border-s border-surface-300 dark:border-surface-700 rounded-s-md overflow-hidden">
-        <SecondaryButton icon="pi pi-check" severity="secondary" pt:root="rounded-none" />
+        <SecondaryButton icon="di di-check" severity="secondary" pt:root="rounded-none" />
       </span>
       <InputText placeholder="Vote" pt:root="flex-1 rounded-none" />
       <span class="flex items-center justify-center border-y border-e border-surface-300 dark:border-surface-700 rounded-e-md overflow-hidden">
-        <SecondaryButton icon="pi pi-times" severity="secondary" pt:root="rounded-none" />
+        <SecondaryButton icon="di di-times" severity="secondary" pt:root="rounded-none" />
       </span>
     </div>
   </div>

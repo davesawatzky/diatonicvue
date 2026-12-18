@@ -86,7 +86,7 @@ const users = ref([
 const items = ref([
     {
         label: 'Roles',
-        icon: 'pi pi-users',
+        icon: 'di di-users',
         items: [
             {
                 label: 'Admin',
@@ -110,7 +110,7 @@ const items = ref([
     },
     {
         label: 'Invite',
-        icon: 'pi pi-user-plus',
+        icon: 'di di-user-plus',
         command: () => {
             toast.add({ severity: 'success', summary: 'Success', detail: 'Invitation sent!', life: 3000 });
         }
@@ -160,19 +160,19 @@ import { ref } from "vue";
 const items = ref([
     {
         label: 'Translate',
-        icon: 'pi pi-language'
+        icon: 'di di-language'
     },
     {
         label: 'Speech',
-        icon: 'pi pi-volume-up',
+        icon: 'di di-volume-up',
         items: [
             {
                 label: 'Start',
-                icon: 'pi pi-caret-right'
+                icon: 'di di-caret-right'
             },
             {
                 label: 'Stop',
-                icon: 'pi pi-pause'
+                icon: 'di di-pause'
             }
         ]
     },
@@ -181,7 +181,7 @@ const items = ref([
     },
     {
         label: 'Print',
-        icon: 'pi pi-print'
+        icon: 'di di-print'
     }
 ]);
 <\/script>
@@ -260,19 +260,19 @@ const routemenu = ref();
 const items = ref([
     {
         label: 'Router Link',
-        icon: 'pi pi-palette',
+        icon: 'di di-palette',
         route: '/theming/unstyled'
     },
     {
         label: 'Programmatic',
-        icon: 'pi pi-link',
+        icon: 'di di-link',
         command: () => {
             router.push('/introduction');
         }
     },
     {
         label: 'External',
-        icon: 'pi pi-home',
+        icon: 'di di-home',
         url: 'https://vuejs.org/'
     }
 ]);
@@ -301,7 +301,7 @@ ContextMenu offers item customization with the item template that receives the m
             <div class="flex-1 flex flex-col gap-1">
                 <span class="font-bold">{{ product.name }}</span>
                 <div class="flex items-center gap-2">
-                    <i class="pi pi-tag text-sm"></i>
+                    <i class="di di-tag text-sm"></i>
                     <span>{{ product.category }}</span>
                 </div>
             </div>
@@ -316,7 +316,7 @@ ContextMenu offers item customization with the item template that receives the m
             <span class="ml-2">{{ item.label }}</span>
             <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
             <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-            <i v-if="item.items" class="pi pi-angle-right ml-auto"></i>
+            <i v-if="item.items" class="di di-angle-right ml-auto"></i>
         </a>
     </template>
 </ContextMenu>
@@ -340,7 +340,7 @@ ContextMenu offers item customization with the item template that receives the m
                     <div class="flex-1 flex flex-col gap-1">
                         <span class="font-bold">{{ product.name }}</span>
                         <div class="flex items-center gap-2">
-                            <i class="pi pi-tag text-sm"></i>
+                            <i class="di di-tag text-sm"></i>
                             <span>{{ product.category }}</span>
                         </div>
                     </div>
@@ -355,7 +355,7 @@ ContextMenu offers item customization with the item template that receives the m
                     <span class="ml-2">{{ item.label }}</span>
                     <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
                     <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
-                    <i v-if="item.items" class="pi pi-angle-right ml-auto"></i>
+                    <i v-if="item.items" class="di di-angle-right ml-auto"></i>
                 </a>
             </template>
         </ContextMenu>
@@ -370,12 +370,12 @@ const menu = ref();
 const items = ref([
     {
         label: 'Favorite',
-        icon: 'pi pi-star',
+        icon: 'di di-star',
         shortcut: '⌘+D'
     },
     {
         label: 'Add',
-        icon: 'pi pi-shopping-cart',
+        icon: 'di di-shopping-cart',
         shortcut: '⌘+A'
     },
     {
@@ -383,16 +383,16 @@ const items = ref([
     },
     {
         label: 'Share',
-        icon: 'pi pi-share-alt',
+        icon: 'di di-share-alt',
         items: [
             {
                 label: 'Whatsapp',
-                icon: 'pi pi-whatsapp',
+                icon: 'di di-whatsapp',
                 badge: 2
             },
             {
                 label: 'Instagram',
-                icon: 'pi pi-instagram',
+                icon: 'di di-instagram',
                 badge: 3
             }
         ]

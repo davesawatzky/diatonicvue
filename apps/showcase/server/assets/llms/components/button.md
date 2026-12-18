@@ -13,12 +13,12 @@ import Button from 'diatonicvue/button';
 Screen Reader Button component renders a native button element that implicitly includes any passed prop. Text to describe the button is defined with the aria-label prop, if not present label prop is used as the value. If the button is icon only or custom templating is used, it is recommended to use aria-label so that screen readers would be able to read the element properly. Keyboard Support Key Function tab Moves focus to the button. enter Activates the button. space Activates the button.
 
 ```vue
-<Button icon="pi pi-check" aria-label="Submit" />
+<Button icon="di di-check" aria-label="Submit" />
 
-<Button icon="pi pi-check" label="Submit" />
+<Button icon="di di-check" label="Submit" />
 
 <Button class="youtube p-0" aria-label="Youtube">
-    <i class="pi pi-youtube px-2"></i>
+    <i class="di di-youtube px-2"></i>
     <span class="px-4">Youtube</span>
 </Button>
 ```
@@ -29,7 +29,7 @@ Buttons have built-in badge support with badge and badgeSeverity properties.
 
 ```vue
 <Button type="button" label="Emails" badge="2" />
-<Button type="button" label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
+<Button type="button" label="Messages" icon="di di-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
 ```
 
 <details>
@@ -39,7 +39,7 @@ Buttons have built-in badge support with badge and badgeSeverity properties.
 <template>
     <div class="card flex justify-center flex-wrap gap-4">
         <Button type="button" label="Emails" badge="2" />
-        <Button type="button" label="Messages" icon="pi pi-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
+        <Button type="button" label="Messages" icon="di di-users" badge="2" badgeSeverity="contrast" variant="outlined"  />
     </div>
 </template>
 
@@ -62,9 +62,9 @@ Multiple buttons are grouped when wrapped inside an element with ButtonGroup com
 
 ```vue
 <ButtonGroup>
-    <Button label="Save" icon="pi pi-check" />
-    <Button label="Delete" icon="pi pi-trash" />
-    <Button label="Cancel" icon="pi pi-times" />
+    <Button label="Save" icon="di di-check" />
+    <Button label="Delete" icon="di di-trash" />
+    <Button label="Cancel" icon="di di-times" />
 </ButtonGroup>
 ```
 
@@ -75,9 +75,9 @@ Multiple buttons are grouped when wrapped inside an element with ButtonGroup com
 <template>
     <div class="card flex justify-center">
         <ButtonGroup>
-            <Button label="Save" icon="pi pi-check" />
-            <Button label="Delete" icon="pi pi-trash" />
-            <Button label="Cancel" icon="pi pi-times" />
+            <Button label="Save" icon="di di-check" />
+            <Button label="Delete" icon="di di-trash" />
+            <Button label="Cancel" icon="di di-times" />
         </ButtonGroup>
     </div>
 </template>
@@ -152,50 +152,50 @@ Headless mode is enabled by adding the asChild property and defining your own UI
 Buttons can have icons without labels.
 
 ```vue
-<Button icon="pi pi-check" aria-label="Filter" />
-<Button icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" />
-<Button icon="pi pi-search" severity="success" aria-label="Search" />
-<Button icon="pi pi-user" severity="info" aria-label="User" />
-<Button icon="pi pi-bell" severity="warn" aria-label="Notification" />
-<Button icon="pi pi-heart" severity="help" aria-label="Favorite" />
-<Button icon="pi pi-times" severity="danger" aria-label="Cancel" />
-<Button icon="pi pi-star" severity="contrast" aria-label="Star" />
+<Button icon="di di-check" aria-label="Filter" />
+<Button icon="di di-bookmark" severity="secondary" aria-label="Bookmark" />
+<Button icon="di di-search" severity="success" aria-label="Search" />
+<Button icon="di di-user" severity="info" aria-label="User" />
+<Button icon="di di-bell" severity="warn" aria-label="Notification" />
+<Button icon="di di-heart" severity="help" aria-label="Favorite" />
+<Button icon="di di-times" severity="danger" aria-label="Cancel" />
+<Button icon="di di-star" severity="contrast" aria-label="Star" />
 
-<Button icon="pi pi-check" rounded aria-label="Filter" />
-<Button icon="pi pi-bookmark" severity="secondary" rounded aria-label="Bookmark" />
-<Button icon="pi pi-search" severity="success" rounded aria-label="Search" />
-<Button icon="pi pi-user" severity="info" rounded aria-label="User" />
-<Button icon="pi pi-bell" severity="warn" rounded aria-label="Notification" />
-<Button icon="pi pi-heart" severity="help" rounded aria-label="Favorite" />
-<Button icon="pi pi-times" severity="danger" rounded aria-label="Cancel" />
-<Button icon="pi pi-star" severity="contrast" rounded aria-label="Star" />
+<Button icon="di di-check" rounded aria-label="Filter" />
+<Button icon="di di-bookmark" severity="secondary" rounded aria-label="Bookmark" />
+<Button icon="di di-search" severity="success" rounded aria-label="Search" />
+<Button icon="di di-user" severity="info" rounded aria-label="User" />
+<Button icon="di di-bell" severity="warn" rounded aria-label="Notification" />
+<Button icon="di di-heart" severity="help" rounded aria-label="Favorite" />
+<Button icon="di di-times" severity="danger" rounded aria-label="Cancel" />
+<Button icon="di di-star" severity="contrast" rounded aria-label="Star" />
 
-<Button icon="pi pi-check" rounded variant="outlined" aria-label="Filter" />
-<Button icon="pi pi-bookmark" severity="secondary" rounded variant="outlined" aria-label="Bookmark" />
-<Button icon="pi pi-search" severity="success" rounded variant="outlined" aria-label="Search" />
-<Button icon="pi pi-user" severity="info" rounded variant="outlined" aria-label="User" />
-<Button icon="pi pi-bell" severity="warn" rounded variant="outlined" aria-label="Notification" />
-<Button icon="pi pi-heart" severity="help" rounded variant="outlined" aria-label="Favorite" />
-<Button icon="pi pi-times" severity="danger" rounded variant="outlined" aria-label="Cancel" />
-<Button icon="pi pi-star" severity="contrast" rounded variant="outlined" aria-label="Star" />
+<Button icon="di di-check" rounded variant="outlined" aria-label="Filter" />
+<Button icon="di di-bookmark" severity="secondary" rounded variant="outlined" aria-label="Bookmark" />
+<Button icon="di di-search" severity="success" rounded variant="outlined" aria-label="Search" />
+<Button icon="di di-user" severity="info" rounded variant="outlined" aria-label="User" />
+<Button icon="di di-bell" severity="warn" rounded variant="outlined" aria-label="Notification" />
+<Button icon="di di-heart" severity="help" rounded variant="outlined" aria-label="Favorite" />
+<Button icon="di di-times" severity="danger" rounded variant="outlined" aria-label="Cancel" />
+<Button icon="di di-star" severity="contrast" rounded variant="outlined" aria-label="Star" />
 
-<Button icon="pi pi-check" variant="text" raised rounded aria-label="Filter" />
-<Button icon="pi pi-bookmark" severity="secondary" variant="text" raised rounded aria-label="Bookmark" />
-<Button icon="pi pi-search" severity="success" variant="text" raised rounded aria-label="Search" />
-<Button icon="pi pi-user" severity="info" variant="text" raised rounded aria-label="User" />
-<Button icon="pi pi-bell" severity="warn" variant="text" raised rounded aria-label="Notification" />
-<Button icon="pi pi-heart" severity="help" variant="text" raised rounded aria-label="Favorite" />
-<Button icon="pi pi-times" severity="danger" variant="text" raised rounded aria-label="Cancel" />
-<Button icon="pi pi-star" severity="contrast" variant="text" raised rounded aria-label="Star" />
+<Button icon="di di-check" variant="text" raised rounded aria-label="Filter" />
+<Button icon="di di-bookmark" severity="secondary" variant="text" raised rounded aria-label="Bookmark" />
+<Button icon="di di-search" severity="success" variant="text" raised rounded aria-label="Search" />
+<Button icon="di di-user" severity="info" variant="text" raised rounded aria-label="User" />
+<Button icon="di di-bell" severity="warn" variant="text" raised rounded aria-label="Notification" />
+<Button icon="di di-heart" severity="help" variant="text" raised rounded aria-label="Favorite" />
+<Button icon="di di-times" severity="danger" variant="text" raised rounded aria-label="Cancel" />
+<Button icon="di di-star" severity="contrast" variant="text" raised rounded aria-label="Star" />
 
-<Button icon="pi pi-check" variant="text" rounded aria-label="Filter" />
-<Button icon="pi pi-bookmark" severity="secondary" variant="text" rounded aria-label="Bookmark" />
-<Button icon="pi pi-search" severity="success" variant="text" rounded aria-label="Search" />
-<Button icon="pi pi-user" severity="info" variant="text" rounded aria-label="User" />
-<Button icon="pi pi-bell" severity="warn" variant="text" rounded aria-label="Notification" />
-<Button icon="pi pi-heart" severity="help" variant="text" rounded aria-label="Favorite" />
-<Button icon="pi pi-times" severity="danger" variant="text" rounded aria-label="Cancel" />
-<Button icon="pi pi-star" severity="contrast" variant="text" rounded aria-label="Star" />
+<Button icon="di di-check" variant="text" rounded aria-label="Filter" />
+<Button icon="di di-bookmark" severity="secondary" variant="text" rounded aria-label="Bookmark" />
+<Button icon="di di-search" severity="success" variant="text" rounded aria-label="Search" />
+<Button icon="di di-user" severity="info" variant="text" rounded aria-label="User" />
+<Button icon="di di-bell" severity="warn" variant="text" rounded aria-label="Notification" />
+<Button icon="di di-heart" severity="help" variant="text" rounded aria-label="Favorite" />
+<Button icon="di di-times" severity="danger" variant="text" rounded aria-label="Cancel" />
+<Button icon="di di-star" severity="contrast" variant="text" rounded aria-label="Star" />
 ```
 
 <details>
@@ -209,57 +209,57 @@ Buttons can have icons without labels.
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" aria-label="Filter" :size="size" />
-            <Button icon="pi pi-bookmark" severity="secondary" aria-label="Bookmark" :size="size" />
-            <Button icon="pi pi-search" severity="success" aria-label="Search" :size="size" />
-            <Button icon="pi pi-user" severity="info" aria-label="User" :size="size" />
-            <Button icon="pi pi-bell" severity="warn" aria-label="Notification" :size="size" />
-            <Button icon="pi pi-heart" severity="help" aria-label="Favorite" :size="size" />
-            <Button icon="pi pi-times" severity="danger" aria-label="Cancel" :size="size" />
-            <Button icon="pi pi-star" severity="contrast" aria-label="Star" :size="size" />
+            <Button icon="di di-check" aria-label="Filter" :size="size" />
+            <Button icon="di di-bookmark" severity="secondary" aria-label="Bookmark" :size="size" />
+            <Button icon="di di-search" severity="success" aria-label="Search" :size="size" />
+            <Button icon="di di-user" severity="info" aria-label="User" :size="size" />
+            <Button icon="di di-bell" severity="warn" aria-label="Notification" :size="size" />
+            <Button icon="di di-heart" severity="help" aria-label="Favorite" :size="size" />
+            <Button icon="di di-times" severity="danger" aria-label="Cancel" :size="size" />
+            <Button icon="di di-star" severity="contrast" aria-label="Star" :size="size" />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" rounded aria-label="Filter" :size="size" />
-            <Button icon="pi pi-bookmark" severity="secondary" rounded aria-label="Bookmark" :size="size" />
-            <Button icon="pi pi-search" severity="success" rounded aria-label="Search" :size="size" />
-            <Button icon="pi pi-user" severity="info" rounded aria-label="User" :size="size" />
-            <Button icon="pi pi-bell" severity="warn" rounded aria-label="Notification" :size="size" />
-            <Button icon="pi pi-heart" severity="help" rounded aria-label="Favorite" :size="size" />
-            <Button icon="pi pi-times" severity="danger" rounded aria-label="Cancel" :size="size" />
-            <Button icon="pi pi-star" severity="contrast" rounded aria-label="Star" :size="size" />
+            <Button icon="di di-check" rounded aria-label="Filter" :size="size" />
+            <Button icon="di di-bookmark" severity="secondary" rounded aria-label="Bookmark" :size="size" />
+            <Button icon="di di-search" severity="success" rounded aria-label="Search" :size="size" />
+            <Button icon="di di-user" severity="info" rounded aria-label="User" :size="size" />
+            <Button icon="di di-bell" severity="warn" rounded aria-label="Notification" :size="size" />
+            <Button icon="di di-heart" severity="help" rounded aria-label="Favorite" :size="size" />
+            <Button icon="di di-times" severity="danger" rounded aria-label="Cancel" :size="size" />
+            <Button icon="di di-star" severity="contrast" rounded aria-label="Star" :size="size" />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" rounded variant="outlined" aria-label="Filter" :size="size" /> <Button icon="pi pi-bookmark" severity="secondary" rounded variant="outlined" aria-label="Bookmark" :size="size" />
-            <Button icon="pi pi-search" severity="success" rounded variant="outlined" aria-label="Search" :size="size" />
-            <Button icon="pi pi-user" severity="info" rounded variant="outlined" aria-label="User" :size="size" />
-            <Button icon="pi pi-bell" severity="warn" rounded variant="outlined" aria-label="Notification" :size="size" />
-            <Button icon="pi pi-heart" severity="help" rounded variant="outlined" aria-label="Favorite" :size="size" />
-            <Button icon="pi pi-times" severity="danger" rounded variant="outlined" aria-label="Cancel" :size="size" />
-            <Button icon="pi pi-star" severity="contrast" rounded variant="outlined" aria-label="Star" :size="size" />
+            <Button icon="di di-check" rounded variant="outlined" aria-label="Filter" :size="size" /> <Button icon="di di-bookmark" severity="secondary" rounded variant="outlined" aria-label="Bookmark" :size="size" />
+            <Button icon="di di-search" severity="success" rounded variant="outlined" aria-label="Search" :size="size" />
+            <Button icon="di di-user" severity="info" rounded variant="outlined" aria-label="User" :size="size" />
+            <Button icon="di di-bell" severity="warn" rounded variant="outlined" aria-label="Notification" :size="size" />
+            <Button icon="di di-heart" severity="help" rounded variant="outlined" aria-label="Favorite" :size="size" />
+            <Button icon="di di-times" severity="danger" rounded variant="outlined" aria-label="Cancel" :size="size" />
+            <Button icon="di di-star" severity="contrast" rounded variant="outlined" aria-label="Star" :size="size" />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4 mb-6">
-            <Button icon="pi pi-check" variant="text" raised rounded aria-label="Filter" :size="size" />
-            <Button icon="pi pi-bookmark" severity="secondary" variant="text" raised rounded aria-label="Bookmark" :size="size" />
-            <Button icon="pi pi-search" severity="success" variant="text" raised rounded aria-label="Search" :size="size" />
-            <Button icon="pi pi-user" severity="info" variant="text" raised rounded aria-label="User" :size="size" />
-            <Button icon="pi pi-bell" severity="warn" variant="text" raised rounded aria-label="Notification" :size="size" />
-            <Button icon="pi pi-heart" severity="help" variant="text" raised rounded aria-label="Favorite" :size="size" />
-            <Button icon="pi pi-times" severity="danger" variant="text" raised rounded aria-label="Cancel" :size="size" />
-            <Button icon="pi pi-star" severity="contrast" variant="text" raised rounded aria-label="Star" :size="size" />
+            <Button icon="di di-check" variant="text" raised rounded aria-label="Filter" :size="size" />
+            <Button icon="di di-bookmark" severity="secondary" variant="text" raised rounded aria-label="Bookmark" :size="size" />
+            <Button icon="di di-search" severity="success" variant="text" raised rounded aria-label="Search" :size="size" />
+            <Button icon="di di-user" severity="info" variant="text" raised rounded aria-label="User" :size="size" />
+            <Button icon="di di-bell" severity="warn" variant="text" raised rounded aria-label="Notification" :size="size" />
+            <Button icon="di di-heart" severity="help" variant="text" raised rounded aria-label="Favorite" :size="size" />
+            <Button icon="di di-times" severity="danger" variant="text" raised rounded aria-label="Cancel" :size="size" />
+            <Button icon="di di-star" severity="contrast" variant="text" raised rounded aria-label="Star" :size="size" />
         </div>
 
         <div class="flex flex-wrap justify-center gap-4">
-            <Button icon="pi pi-check" variant="text" rounded aria-label="Filter" :size="size" />
-            <Button icon="pi pi-bookmark" severity="secondary" variant="text" rounded aria-label="Bookmark" :size="size" />
-            <Button icon="pi pi-search" severity="success" variant="text" rounded aria-label="Search" :size="size" />
-            <Button icon="pi pi-user" severity="info" variant="text" rounded aria-label="User" :size="size" />
-            <Button icon="pi pi-bell" severity="warn" variant="text" rounded aria-label="Notification" :size="size" />
-            <Button icon="pi pi-heart" severity="help" variant="text" rounded aria-label="Favorite" :size="size" />
-            <Button icon="pi pi-times" severity="danger" variant="text" rounded aria-label="Cancel" :size="size" />
-            <Button icon="pi pi-star" severity="contrast" variant="text" rounded aria-label="Star" :size="size" />
+            <Button icon="di di-check" variant="text" rounded aria-label="Filter" :size="size" />
+            <Button icon="di di-bookmark" severity="secondary" variant="text" rounded aria-label="Bookmark" :size="size" />
+            <Button icon="di di-search" severity="success" variant="text" rounded aria-label="Search" :size="size" />
+            <Button icon="di di-user" severity="info" variant="text" rounded aria-label="User" :size="size" />
+            <Button icon="di di-bell" severity="warn" variant="text" rounded aria-label="Notification" :size="size" />
+            <Button icon="di di-heart" severity="help" variant="text" rounded aria-label="Favorite" :size="size" />
+            <Button icon="di di-times" severity="danger" variant="text" rounded aria-label="Cancel" :size="size" />
+            <Button icon="di di-star" severity="contrast" variant="text" rounded aria-label="Star" :size="size" />
         </div>
     </div>
 </template>
@@ -282,11 +282,11 @@ const sizeOptions = ref([
 Icon of a button is specified with icon property and position is configured using iconPos attribute.
 
 ```vue
-<Button icon="pi pi-home" aria-label="Save" />
-<Button label="Profile" icon="pi pi-user" />
-<Button label="Save" icon="pi pi-check" iconPos="right" />
-<Button label="Search" icon="pi pi-search" iconPos="top" />
-<Button label="Update" icon="pi pi-refresh" iconPos="bottom" />
+<Button icon="di di-home" aria-label="Save" />
+<Button label="Profile" icon="di di-user" />
+<Button label="Save" icon="di di-check" iconPos="right" />
+<Button label="Search" icon="di di-search" iconPos="top" />
+<Button label="Update" icon="di di-refresh" iconPos="bottom" />
 ```
 
 <details>
@@ -296,13 +296,13 @@ Icon of a button is specified with icon property and position is configured usin
 <template>
     <div class="card flex flex-col items-center gap-4">
         <div class="flex flex-wrap gap-4 justify-center">
-            <Button icon="pi pi-home" aria-label="Save" />
-            <Button label="Profile" icon="pi pi-user" />
-            <Button label="Save" icon="pi pi-check" iconPos="right" />
+            <Button icon="di di-home" aria-label="Save" />
+            <Button label="Profile" icon="di di-user" />
+            <Button label="Save" icon="di di-check" iconPos="right" />
         </div>
         <div class="flex flex-wrap gap-4 justify-center">
-            <Button label="Search" icon="pi pi-search" iconPos="top" />
-            <Button label="Update" icon="pi pi-refresh" iconPos="bottom" />
+            <Button label="Search" icon="di di-search" iconPos="top" />
+            <Button label="Update" icon="di di-refresh" iconPos="bottom" />
         </div>
     </div>
 </template>
@@ -348,7 +348,7 @@ The button element can be displayed as a link element visually when the link pro
 Busy state is controlled with the loading property.
 
 ```vue
-<Button type="button" label="Search" icon="pi pi-search" :loading="loading" @click="load" />
+<Button type="button" label="Search" icon="di di-search" :loading="loading" @click="load" />
 ```
 
 <details>
@@ -357,7 +357,7 @@ Busy state is controlled with the loading property.
 ```vue
 <template>
     <div class="card flex justify-center">
-        <Button type="button" label="Search" icon="pi pi-search" :loading="loading" @click="load" />
+        <Button type="button" label="Search" icon="di di-search" :loading="loading" @click="load" />
     </div>
 </template>
 
@@ -566,9 +566,9 @@ The severity property defines the variant of a button.
 Button provides small and large sizes as alternatives to the base.
 
 ```vue
-<Button label="Small" icon="pi pi-check" size="small" />
-<Button label="Normal" icon="pi pi-check" />
-<Button label="Large" icon="pi pi-check" size="large" />
+<Button label="Small" icon="di di-check" size="small" />
+<Button label="Normal" icon="di di-check" />
+<Button label="Large" icon="di di-check" size="large" />
 ```
 
 <details>
@@ -577,9 +577,9 @@ Button provides small and large sizes as alternatives to the base.
 ```vue
 <template>
     <div class="card flex flex-wrap items-center justify-center gap-4">
-        <Button label="Small" icon="pi pi-check" size="small" />
-        <Button label="Normal" icon="pi pi-check" />
-        <Button label="Large" icon="pi pi-check" size="large" />
+        <Button label="Small" icon="di di-check" size="small" />
+        <Button label="Normal" icon="di di-check" />
+        <Button label="Large" icon="di di-check" size="large" />
     </div>
 </template>
 

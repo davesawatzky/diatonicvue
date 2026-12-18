@@ -39,27 +39,27 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Auto Layout</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Variants</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Variables and Styles</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Interactive Components</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Boolean, Instance Swap and Text Properties</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Nested Instances</span>
               </li>
             </ul>
@@ -79,19 +79,19 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Numerous Components</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Icon Library</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Easy Customization</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Atomic Approach</span>
               </li>
             </ul>
@@ -117,11 +117,11 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Aura Light</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Aura Dark</span>
               </li>
             </ul>
@@ -141,19 +141,19 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Countless Variables</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Light and Dark Modes</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Well Documented</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Primitive, Semantic and Component Collections</span>
               </li>
             </ul>
@@ -182,27 +182,27 @@ const coverImage = computed(() => {
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Automatic Mapping</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Eliminate Handoff</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">CI Pipeline</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Live Preview</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Maintain Perfect Fidelity</span>
               </li>
               <li class="flex items-center w-6/12 p-4">
-                <i class="pi pi-check-circle text-green-600 mr-2" />
+                <i class="di di-check-circle text-green-600 mr-2" />
                 <span class="font-bold">Verify Synchorization</span>
               </li>
             </ul>
@@ -258,27 +258,27 @@ const coverImage = computed(() => {
                 <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
                 <ul class="list-none p-0 m-0 grow text-lg">
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="font-bold">1 Designer</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Auto Layout & Variants</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Interactive Components</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Variables Support</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="inline-flex items-center gap-2">1 Year Free Updates <Badge v-tooltip="'$99 for + 1 Year'" value="?" severity="secondary" /></span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Use on Unlimited Projects</span>
                   </li>
                 </ul>
@@ -304,27 +304,27 @@ const coverImage = computed(() => {
                 <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
                 <ul class="list-none p-0 m-0 grow text-lg">
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="font-bold">Up to 5 Designers</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Auto Layout & Variants</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Interactive Components</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Variables Support</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="inline-flex items-center gap-2">1 Year Free Updates <Badge v-tooltip="'$249 for + 1 Year'" value="?" severity="secondary" /></span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Use on Unlimited Projects</span>
                   </li>
                 </ul>
@@ -350,27 +350,27 @@ const coverImage = computed(() => {
                 <hr class="my-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
                 <ul class="list-none p-0 m-0 grow text-lg">
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="font-bold">Custom Team Size</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Auto Layout & Variants</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Interactive Components</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Variables Support</span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span class="inline-flex items-center gap-2">1 Year Free Updates <Badge v-tooltip="'Contact Us'" value="?" severity="secondary" /></span>
                   </li>
                   <li class="flex items-center mb-4">
-                    <i class="pi pi-check-circle text-green-500 mr-2" />
+                    <i class="di di-check-circle text-green-500 mr-2" />
                     <span>Use on Unlimited Projects</span>
                   </li>
                 </ul>

@@ -41,7 +41,7 @@ const code = ref(`
             </template>
             <template #footer>
                 <div class="px-3 py-2">
-                    <SecondaryButton label="Add New" fluid text size="small" icon="pi pi-plus" />
+                    <SecondaryButton label="Add New" fluid text size="small" icon="di di-plus" />
                 </div>
             </template>
         </AutoComplete>
@@ -96,7 +96,7 @@ const search = (event) => {
       </template>
       <template #footer>
         <div class="px-3 py-2">
-          <SecondaryButton label="Add New" fluid text size="small" icon="pi pi-plus" />
+          <SecondaryButton label="Add New" fluid text size="small" icon="di di-plus" />
         </div>
       </template>
     </AutoComplete>

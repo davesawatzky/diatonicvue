@@ -110,51 +110,51 @@ describe('multiSelect.vue', () => {
       await wrapper.setProps({
         display: 'chip',
         modelValue: [(wrapper.vm as unknown as MultiSelectVM).options[0]],
-        removeTokenIcon: 'pi pi-discord',
+        removeTokenIcon: 'di di-discord',
       })
 
       const icon = wrapper.find('.p-chip-remove-icon')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom dropdown icon', async () => {
       await wrapper.setProps({
-        dropdownIcon: 'pi pi-discord',
+        dropdownIcon: 'di di-discord',
       })
 
       const icon = wrapper.find('.p-multiselect-dropdown [data-pc-section="dropdownicon"]')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom filter icon', async () => {
       await wrapper.setProps({
         filter: true,
-        filterIcon: 'pi pi-discord',
+        filterIcon: 'di di-discord',
       })
 
       await (wrapper.vm as unknown as MultiSelectVM).$refs.container.click()
 
       const icon = wrapper.find('.p-multiselect-filter-container [data-pc-section="filtericon"]')
 
-      expect(icon.classes()).toContain('pi-discord')
+      expect(icon.classes()).toContain('di-discord')
     })
 
     it('should have custom checkbox icons', async () => {
       await wrapper.setProps({
-        checkboxIcon: 'pi pi-discord',
+        checkboxIcon: 'di di-discord',
       })
 
       await wrapper.setProps({
-        checkboxIcon: 'pi pi-discord',
+        checkboxIcon: 'di di-discord',
         modelValue: (wrapper.vm as unknown as MultiSelectVM).options,
       })
 
       await (wrapper.vm as unknown as MultiSelectVM).$refs.container.click()
 
       wrapper.findAll('.p-checkbox-icon').forEach((icon) => {
-        expect(icon.classes()).toContain('pi-discord')
+        expect(icon.classes()).toContain('di-discord')
       })
     })
   })

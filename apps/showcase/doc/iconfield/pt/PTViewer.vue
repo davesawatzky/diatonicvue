@@ -18,7 +18,7 @@ const docs = ref([
 <template>
   <DocPTViewer :docs="docs">
     <IconField>
-      <InputIcon class="pi pi-search" />
+      <InputIcon class="di di-search" />
       <InputText v-model="value" placeholder="Search" />
     </IconField>
   </DocPTViewer>

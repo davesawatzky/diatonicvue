@@ -66,7 +66,7 @@ describe('closable', () => {
       },
       props: {
         closable: true,
-        closeIcon: 'pi pi-discord',
+        closeIcon: 'di di-discord',
         showHeader: true,
         visible: false,
       },
@@ -81,7 +81,7 @@ describe('closable', () => {
 
     const icon = wrapper.find('.p-dialog-close-button .p-button-icon')
 
-    expect(icon.classes()).toContain('pi-discord')
+    expect(icon.classes()).toContain('di-discord')
   })
 })
 
@@ -96,8 +96,8 @@ describe('maximizable', () => {
       },
       props: {
         maximizable: true,
-        maximizeIcon: 'pi pi-discord',
-        minimizeIcon: 'pi pi-facebook',
+        maximizeIcon: 'di di-discord',
+        minimizeIcon: 'di di-facebook',
         showHeader: true,
         visible: false,
       },
@@ -113,12 +113,12 @@ describe('maximizable', () => {
 
     let icon = wrapper.find('.p-dialog-maximize-button .p-button-icon')
 
-    expect(icon.classes()).toContain('pi-discord')
+    expect(icon.classes()).toContain('di-discord')
 
     await wrapper.setData({ maximized: true })
 
     icon = wrapper.find('.p-dialog-maximize-button .p-button-icon')
 
-    expect(icon.classes()).toContain('pi-facebook')
+    expect(icon.classes()).toContain('di-facebook')
   })
 })

@@ -7,11 +7,11 @@ const items = ref([
     items: [
       {
         label: 'New',
-        icon: 'pi pi-plus',
+        icon: 'di di-plus',
       },
       {
         label: 'Search',
-        icon: 'pi pi-search',
+        icon: 'di di-search',
       },
     ],
   },
@@ -20,11 +20,11 @@ const items = ref([
     items: [
       {
         label: 'Settings',
-        icon: 'pi pi-cog',
+        icon: 'di di-cog',
       },
       {
         label: 'Logout',
-        icon: 'pi pi-sign-out',
+        icon: 'di di-sign-out',
       },
     ],
   },
@@ -50,11 +50,11 @@ export default {
                     items: [
                         {
                             label: 'New',
-                            icon: 'pi pi-plus'
+                            icon: 'di di-plus'
                         },
                         {
                             label: 'Search',
-                            icon: 'pi pi-search'
+                            icon: 'di di-search'
                         }
                     ]
                 },
@@ -63,11 +63,11 @@ export default {
                     items: [
                         {
                             label: 'Settings',
-                            icon: 'pi pi-cog'
+                            icon: 'di di-cog'
                         },
                         {
                             label: 'Logout',
-                            icon: 'pi pi-sign-out'
+                            icon: 'di di-sign-out'
                         }
                     ]
                 }
@@ -93,11 +93,11 @@ const items = ref([
         items: [
             {
                 label: 'New',
-                icon: 'pi pi-plus'
+                icon: 'di di-plus'
             },
             {
                 label: 'Search',
-                icon: 'pi pi-search'
+                icon: 'di di-search'
             }
         ]
     },
@@ -106,11 +106,11 @@ const items = ref([
         items: [
             {
                 label: 'Settings',
-                icon: 'pi pi-cog'
+                icon: 'di di-cog'
             },
             {
                 label: 'Logout',
-                icon: 'pi pi-sign-out'
+                icon: 'di di-sign-out'
             }
         ]
     }

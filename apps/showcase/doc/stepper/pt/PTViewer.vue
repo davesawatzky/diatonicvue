@@ -48,7 +48,7 @@ const docs = ref([
             </div>
           </div>
           <div class="flex pt-6 justify-end">
-            <Button label="Next" icon="pi pi-arrow-right" icon-pos="right" />
+            <Button label="Next" icon="di di-arrow-right" icon-pos="right" />
           </div>
         </StepPanel>
         <StepPanel value="2">
@@ -58,8 +58,8 @@ const docs = ref([
             </div>
           </div>
           <div class="flex pt-6 justify-between">
-            <Button label="Back" severity="secondary" icon="pi pi-arrow-left" />
-            <Button label="Next" icon="pi pi-arrow-right" icon-pos="right" />
+            <Button label="Back" severity="secondary" icon="di di-arrow-left" />
+            <Button label="Next" icon="di di-arrow-right" icon-pos="right" />
           </div>
         </StepPanel>
         <StepPanel value="3">
@@ -69,7 +69,7 @@ const docs = ref([
             </div>
           </div>
           <div class="pt-6">
-            <Button label="Back" severity="secondary" icon="pi pi-arrow-left" />
+            <Button label="Back" severity="secondary" icon="di di-arrow-left" />
           </div>
         </StepPanel>
       </StepPanels>

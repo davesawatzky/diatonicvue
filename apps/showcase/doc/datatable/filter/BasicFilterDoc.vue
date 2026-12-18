@@ -89,7 +89,7 @@ const code = ref({
         <div class="flex justify-end">
             <IconField>
                 <InputIcon>
-                    <i class="pi pi-search" />
+                    <i class="di di-search" />
                 </InputIcon>
                 <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
             </IconField>
@@ -148,7 +148,7 @@ const code = ref({
     </Column>
     <Column field="verified" header="Verified" dataType="boolean" style="min-width: 6rem">
         <template #body="{ data }">
-            <i class="pi" :class="{ 'pi-check-circle text-green-500': data.verified, 'pi-times-circle text-red-400': !data.verified }"></i>
+            <i class="di" :class="{ 'di-check-circle text-green-500': data.verified, 'di-times-circle text-red-400': !data.verified }"></i>
         </template>
         <template #filter="{ filterModel, filterCallback }">
             <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary @change="filterCallback()" />
@@ -165,7 +165,7 @@ const code = ref({
                 <div class="flex justify-end">
                     <IconField>
                         <InputIcon>
-                            <i class="pi pi-search" />
+                            <i class="di di-search" />
                         </InputIcon>
                         <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
                     </IconField>
@@ -224,7 +224,7 @@ const code = ref({
             </Column>
             <Column field="verified" header="Verified" dataType="boolean" style="min-width: 6rem">
                 <template #body="{ data }">
-                    <i class="pi" :class="{ 'pi-check-circle text-green-500': data.verified, 'pi-times-circle text-red-400': !data.verified }"></i>
+                    <i class="di" :class="{ 'di-check-circle text-green-500': data.verified, 'di-times-circle text-red-400': !data.verified }"></i>
                 </template>
                 <template #filter="{ filterModel, filterCallback }">
                     <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary @change="filterCallback()" />
@@ -311,7 +311,7 @@ export default {
                 <div class="flex justify-end">
                     <IconField>
                         <InputIcon>
-                            <i class="pi pi-search" />
+                            <i class="di di-search" />
                         </InputIcon>
                         <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
                     </IconField>
@@ -370,7 +370,7 @@ export default {
             </Column>
             <Column field="verified" header="Verified" dataType="boolean" style="min-width: 6rem">
                 <template #body="{ data }">
-                    <i class="pi" :class="{ 'pi-check-circle text-green-500': data.verified, 'pi-times-circle text-red-400': !data.verified }"></i>
+                    <i class="di" :class="{ 'di-check-circle text-green-500': data.verified, 'di-times-circle text-red-400': !data.verified }"></i>
                 </template>
                 <template #filter="{ filterModel, filterCallback }">
                     <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary @change="filterCallback()" />
@@ -511,7 +511,7 @@ function getSeverity(status: string) {
           <div class="flex justify-end">
             <IconField>
               <InputIcon>
-                <i class="pi pi-search" />
+                <i class="di di-search" />
               </InputIcon>
               <InputText v-model="filters.global.value" placeholder="Keyword Search" />
             </IconField>
@@ -574,7 +574,7 @@ function getSeverity(status: string) {
         </Column>
         <Column field="verified" header="Verified" data-type="boolean" style="min-width: 6rem">
           <template #body="{ data }">
-            <i class="pi" :class="{ 'pi-check-circle text-green-500': data.verified, 'pi-times-circle text-red-400': !data.verified }" />
+            <i class="di" :class="{ 'di-check-circle text-green-500': data.verified, 'di-times-circle text-red-400': !data.verified }" />
           </template>
           <template #filter="{ filterModel, filterCallback }">
             <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary @change="filterCallback()" />

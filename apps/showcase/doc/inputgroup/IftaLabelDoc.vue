@@ -6,7 +6,7 @@ const code = ref({
   basic: `
 <InputGroup class="md:w-80">
     <InputGroupAddon>
-        <i class="pi pi-shopping-cart"></i>
+        <i class="di di-shopping-cart"></i>
     </InputGroupAddon>
     <IftaLabel>
         <InputNumber v-model="value" inputId="price" mode="currency" currency="USD" locale="en-US" />
@@ -19,7 +19,7 @@ const code = ref({
     <div class="card flex justify-center">
         <InputGroup class="md:w-80">
             <InputGroupAddon>
-                <i class="pi pi-shopping-cart"></i>
+                <i class="di di-shopping-cart"></i>
             </InputGroupAddon>
             <IftaLabel>
                 <InputNumber v-model="value" inputId="price" mode="currency" currency="USD" locale="en-US" />
@@ -44,7 +44,7 @@ export default {
     <div class="card flex justify-center">
         <InputGroup class="md:w-80">
             <InputGroupAddon>
-                <i class="pi pi-shopping-cart"></i>
+                <i class="di di-shopping-cart"></i>
             </InputGroupAddon>
             <IftaLabel>
                 <InputNumber v-model="value" inputId="price" mode="currency" currency="USD" locale="en-US" />
@@ -74,7 +74,7 @@ const value = ref(10);
   <div class="card flex justify-center">
     <InputGroup class="md:w-80">
       <InputGroupAddon>
-        <i class="pi pi-shopping-cart" />
+        <i class="di di-shopping-cart" />
       </InputGroupAddon>
       <IftaLabel>
         <InputNumber v-model="value" input-id="price" mode="currency" currency="USD" locale="en-US" />

@@ -197,7 +197,7 @@ id.value = uuid('dt_field_')
     <div class="flex justify-between justify-items-center">
       <label :for="inputId" class="text-xs text-zinc-700 dark:text-white/70 block capitalize text-ellipsis overflow-hidden w-full whitespace-nowrap mb-px" :title="label">{{ label }}</label>
       <button v-if="switchable" type="button" tabindex="-1" @click="transfer">
-        <i class="pi pi-sort-alt text-xs! text-zinc-500 dark:text-white/50 hidden group-hover:block animate-fadein" title="Transfer between color scheme and common" />
+        <i class="di di-sort-alt text-xs! text-zinc-500 dark:text-white/50 hidden group-hover:block animate-fadein" title="Transfer between color scheme and common" />
       </button>
     </div>
     <div :id="id" class="relative">

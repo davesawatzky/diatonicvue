@@ -30,7 +30,7 @@ function isActiveRootmenuItem(menuitem: { children?: Array<{ to?: string, item?:
         <i :class="menuitem.icon" />
       </span>
       <span>{{ menuitem.name }}</span>
-      <i class="menu-toggle-icon pi pi-angle-down" />
+      <i class="menu-toggle-icon di di-angle-down" />
     </button>
 
     <a v-if="menuitem.href" :href="menuitem.href" target="_blank" rel="noopener noreferrer">

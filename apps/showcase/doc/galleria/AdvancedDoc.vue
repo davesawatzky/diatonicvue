@@ -55,7 +55,7 @@ const code = ref({
     <template #footer>
         <div class="flex items-stretch bg-surface-950 text-white h-10">
             <button type="button" @click="onThumbnailButtonClick" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3">
-                <i class="pi pi-th-large"></i>
+                <i class="di di-th-large"></i>
             </button>
             <button type="button" @click="toggleAutoSlide" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"><i :class="slideButtonIcon"></i></button>
             <span v-if="images" class="flex items-center gap-4 ml-3">
@@ -107,7 +107,7 @@ const code = ref({
             <template #footer>
                 <div class="flex items-stretch bg-surface-950 text-white h-10">
                     <button type="button" @click="onThumbnailButtonClick" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3">
-                        <i class="pi pi-th-large"></i>
+                        <i class="di di-th-large"></i>
                     </button>
                     <button type="button" @click="toggleAutoSlide" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"><i :class="slideButtonIcon"></i></button>
                     <span v-if="images" class="flex items-center gap-4 ml-3">
@@ -210,10 +210,10 @@ export default {
     },
     computed: {
         slideButtonIcon() {
-            return this.isAutoPlay ? 'pi pi-pause' : 'pi pi-play';
+            return this.isAutoPlay ? 'di di-pause' : 'di di-play';
         },
         fullScreenIcon() {
-            return \`pi \${this.fullScreen ? 'pi-window-minimize' : 'pi-window-maximize'}\`;
+            return \`di \${this.fullScreen ? 'di-window-minimize' : 'di-window-maximize'}\`;
         }
     }
 };
@@ -256,7 +256,7 @@ export default {
             <template #footer>
                 <div class="flex items-stretch bg-surface-950 text-white h-10">
                     <button type="button" @click="onThumbnailButtonClick" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3">
-                        <i class="pi pi-th-large"></i>
+                        <i class="di di-th-large"></i>
                     </button>
                     <button type="button" @click="toggleAutoSlide" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3"><i :class="slideButtonIcon"></i></button>
                     <span v-if="images" class="flex items-center gap-4 ml-3">
@@ -358,10 +358,10 @@ const unbindDocumentListeners = () => {
 };
 
 const fullScreenIcon = computed(() => {
-    return \`pi \${fullScreen.value ? 'pi-window-minimize' : 'pi-window-maximize'}\`;
+    return \`di \${fullScreen.value ? 'di-window-minimize' : 'di-window-maximize'}\`;
 });
 const slideButtonIcon = computed(() => {
-    return \`pi \${isAutoPlay.value ? 'pi-pause' : 'pi-play'}\`;
+    return \`di \${isAutoPlay.value ? 'di-pause' : 'di-play'}\`;
 });
 <\/script>
 
@@ -378,8 +378,8 @@ const slideButtonIcon = computed(() => {
         `,
 })
 
-const slideButtonIcon = computed(() => (isAutoPlay.value ? 'pi pi-pause' : 'pi pi-play'))
-const fullScreenIcon = computed(() => `pi ${fullScreen.value ? 'pi-window-minimize' : 'pi-window-maximize'}`)
+const slideButtonIcon = computed(() => (isAutoPlay.value ? 'di di-pause' : 'di di-play'))
+const fullScreenIcon = computed(() => `di ${fullScreen.value ? 'di-window-minimize' : 'di-window-maximize'}`)
 
 function loadDemoData() {
   PhotoService.getImages().then(data => (images.value = data))
@@ -490,7 +490,7 @@ function bindDocumentListeners() {
         <template #footer>
           <div class="flex items-stretch bg-surface-950 text-white h-10">
             <button type="button" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3" @click="onThumbnailButtonClick">
-              <i class="pi pi-th-large" />
+              <i class="di di-th-large" />
             </button>
             <button type="button" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3" @click="toggleAutoSlide">
               <i :class="slideButtonIcon" />

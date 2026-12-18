@@ -11,7 +11,7 @@ const code = ref(`
         <Drawer v-model:visible="visible" header="Drawer" class="w-full! md:w-80! lg:w-[30rem]!">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
         </Drawer>
-        <Button icon="pi pi-arrow-right" @click="visible = true" />
+        <Button icon="di di-arrow-right" @click="visible = true" />
     </div>
 </template>
 
@@ -33,7 +33,7 @@ const visible = ref(false);
     <Drawer v-model:visible="visible" header="Drawer" class="w-full! md:w-80! lg:w-[30rem]!">
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
     </Drawer>
-    <Button icon="pi pi-arrow-right" @click="visible = true" />
+    <Button icon="di di-arrow-right" @click="visible = true" />
   </div>
   <DocSectionCode :code="code" />
 </template>

@@ -1,15 +1,15 @@
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>PrimeOne uses PrimeIcons, the default icon library. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps:</p>
+    <p>PrimeOne uses DiatonicIcons, the default icon library. To use it effectively within your design system, you need to add DiatonicIcons to your Figma environment by following these steps:</p>
     <ul class="leading-normal px-10 mb-2 list-disc">
       <li>
-        <p>Open the <a href="https://www.figma.com/community/file/1354343849355792252/primeicons" target="_blank" rel="noopener noreferrer">PrimeIcons</a> file in Figma and move it to your team project.</p>
+        <p>Open the <a href="https://www.figma.com/community/file/1354343849355792252/primeicons" target="_blank" rel="noopener noreferrer">DiatonicIcons</a> file in Figma and move it to your team project.</p>
         <div class="p-8 bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface" style="max-width: 48rem">
           <img src="https://primefaces.org/cdn/uikit/primeicons-1.png" alt="primeicons-1" class="w-full">
         </div>
       </li>
       <li class="py-4">
-        <p>Publish the PrimeIcons file and enable it for all team files in your Team Settings.</p>
+        <p>Publish the DiatonicIcons file and enable it for all team files in your Team Settings.</p>
         <div class="p-8 bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface" style="max-width: 48rem">
           <img src="https://primefaces.org/cdn/uikit/primeicons-2.png" alt="primeicons-2" class="w-full">
         </div>
@@ -21,7 +21,7 @@
         </div>
       </li>
       <li class="py-4">
-        <p>From the dropdown, select “<b>PrimeIcons (Community)</b>” and click the <b>Swap Library</b> button.</p>
+        <p>From the dropdown, select “<b>DiatonicIcons (Community)</b>” and click the <b>Swap Library</b> button.</p>
         <div class="p-8 bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface" style="max-width: 48rem">
           <img src="https://primefaces.org/cdn/uikit/primeicons-4.png" alt="primeicons-4" class="w-full">
         </div>

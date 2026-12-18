@@ -6,7 +6,7 @@
         Navigate to <b>All Projects</b> from the Teams section.
       </li>
       <li class="py-2">
-        Go to <b>View Settings <i class="pi pi-arrow-right" /> View Team Libraries</b>. You can find this option in the dropdown menu next to your team name.
+        Go to <b>View Settings <i class="di di-arrow-right" /> View Team Libraries</b>. You can find this option in the dropdown menu next to your team name.
       </li>
       <li class="py-2">
         Toggle PrimeOne "On" to make it available globally.

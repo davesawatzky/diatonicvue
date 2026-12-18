@@ -38,7 +38,7 @@ describe('menu.vue', () => {
             items: [
               {
                 label: 'Update',
-                icon: 'pi pi-refresh',
+                icon: 'di di-refresh',
                 command: () => {
                   (this as unknown as MenuToastHost).$toast.add({
                     severity: 'success',
@@ -50,7 +50,7 @@ describe('menu.vue', () => {
               },
               {
                 label: 'Delete',
-                icon: 'pi pi-times',
+                icon: 'di di-times',
                 command: () => {
                   (this as unknown as MenuToastHost).$toast.add({
                     severity: 'warn',
@@ -67,12 +67,12 @@ describe('menu.vue', () => {
             items: [
               {
                 label: 'Vue Website',
-                icon: 'pi pi-external-link',
+                icon: 'di di-external-link',
                 url: 'https://vuejs.org/',
               },
               {
                 label: 'Router',
-                icon: 'pi pi-upload',
+                icon: 'di di-upload',
                 to: '/fileupload',
               },
             ],

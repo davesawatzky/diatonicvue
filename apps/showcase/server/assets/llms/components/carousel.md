@@ -30,8 +30,8 @@ Carousel requires a collection of items as its value along with a template to re
             <div class="flex justify-between items-center">
                 <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                 <span>
-                    <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                    <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                    <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                    <Button icon="di di-shopping-cart" class="ml-2"/>
                 </span>
             </div>
         </div>
@@ -57,8 +57,8 @@ When autoplayInterval is defined in milliseconds, items are scrolled automatical
             <div class="flex justify-between items-center">
                 <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                 <span>
-                    <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                    <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                    <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                    <Button icon="di di-shopping-cart" class="ml-2"/>
                 </span>
             </div>
         </div>
@@ -85,8 +85,8 @@ When autoplayInterval is defined in milliseconds, items are scrolled automatical
                     <div class="flex justify-between items-center">
                         <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                         <span>
-                            <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                            <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                            <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                            <Button icon="di di-shopping-cart" class="ml-2"/>
                         </span>
                     </div>
                 </div>
@@ -165,8 +165,8 @@ Carousel supports specific configuration per screen size with the responsiveOpti
             <div class="flex justify-between items-center">
                 <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                 <span>
-                    <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                    <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                    <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                    <Button icon="di di-shopping-cart" class="ml-2"/>
                 </span>
             </div>
         </div>
@@ -193,8 +193,8 @@ Carousel supports specific configuration per screen size with the responsiveOpti
                     <div class="flex justify-between items-center">
                         <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                         <span>
-                            <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                            <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                            <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                            <Button icon="di di-shopping-cart" class="ml-2"/>
                         </span>
                     </div>
                 </div>
@@ -272,8 +272,8 @@ To create a vertical Carousel, orientation needs to be set to vertical along wit
             <div class="flex justify-between items-center">
                 <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                 <span>
-                    <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                    <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                    <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                    <Button icon="di di-shopping-cart" class="ml-2"/>
                 </span>
             </div>
         </div>
@@ -300,8 +300,8 @@ To create a vertical Carousel, orientation needs to be set to vertical along wit
                     <div class="flex justify-between items-center">
                         <div class="mt-0 font-semibold text-xl">\${{ slotProps.data.price }}</div>
                         <span>
-                            <Button icon="pi pi-heart" severity="secondary" variant="outlined" />
-                            <Button icon="pi pi-shopping-cart" class="ml-2"/>
+                            <Button icon="di di-heart" severity="secondary" variant="outlined" />
+                            <Button icon="di di-shopping-cart" class="ml-2"/>
                         </span>
                     </div>
                 </div>

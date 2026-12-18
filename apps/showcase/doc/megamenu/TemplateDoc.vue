@@ -11,17 +11,17 @@ const items = ref([
           items: [
             {
               label: 'Features',
-              icon: 'pi pi-list',
+              icon: 'di di-list',
               subtext: 'Subtext of item',
             },
             {
               label: 'Customers',
-              icon: 'pi pi-users',
+              icon: 'di di-users',
               subtext: 'Subtext of item',
             },
             {
               label: 'Case Studies',
-              icon: 'pi pi-file',
+              icon: 'di di-file',
               subtext: 'Subtext of item',
             },
           ],
@@ -32,17 +32,17 @@ const items = ref([
           items: [
             {
               label: 'Solutions',
-              icon: 'pi pi-shield',
+              icon: 'di di-shield',
               subtext: 'Subtext of item',
             },
             {
               label: 'Faq',
-              icon: 'pi pi-question',
+              icon: 'di di-question',
               subtext: 'Subtext of item',
             },
             {
               label: 'Library',
-              icon: 'pi pi-search',
+              icon: 'di di-search',
               subtext: 'Subtext of item',
             },
           ],
@@ -53,17 +53,17 @@ const items = ref([
           items: [
             {
               label: 'Community',
-              icon: 'pi pi-comments',
+              icon: 'di di-comments',
               subtext: 'Subtext of item',
             },
             {
               label: 'Rewards',
-              icon: 'pi pi-star',
+              icon: 'di di-star',
               subtext: 'Subtext of item',
             },
             {
               label: 'Investors',
-              icon: 'pi pi-globe',
+              icon: 'di di-globe',
               subtext: 'Subtext of item',
             },
           ],
@@ -178,27 +178,27 @@ export default {
                         [
                             {
                                 items: [
-                                    { label: 'Features', icon: 'pi pi-list', subtext: 'Subtext of item' },
-                                    { label: 'Customers', icon: 'pi pi-users', subtext: 'Subtext of item' },
-                                    { label: 'Case Studies', icon: 'pi pi-file', subtext: 'Subtext of item' }
+                                    { label: 'Features', icon: 'di di-list', subtext: 'Subtext of item' },
+                                    { label: 'Customers', icon: 'di di-users', subtext: 'Subtext of item' },
+                                    { label: 'Case Studies', icon: 'di di-file', subtext: 'Subtext of item' }
                                 ]
                             }
                         ],
                         [
                             {
                                 items: [
-                                    { label: 'Solutions', icon: 'pi pi-shield', subtext: 'Subtext of item' },
-                                    { label: 'Faq', icon: 'pi pi-question', subtext: 'Subtext of item' },
-                                    { label: 'Library', icon: 'pi pi-search', subtext: 'Subtext of item' }
+                                    { label: 'Solutions', icon: 'di di-shield', subtext: 'Subtext of item' },
+                                    { label: 'Faq', icon: 'di di-question', subtext: 'Subtext of item' },
+                                    { label: 'Library', icon: 'di di-search', subtext: 'Subtext of item' }
                                 ]
                             }
                         ],
                         [
                             {
                                 items: [
-                                    { label: 'Community', icon: 'pi pi-comments', subtext: 'Subtext of item' },
-                                    { label: 'Rewards', icon: 'pi pi-star', subtext: 'Subtext of item' },
-                                    { label: 'Investors', icon: 'pi pi-globe', subtext: 'Subtext of item' }
+                                    { label: 'Community', icon: 'di di-comments', subtext: 'Subtext of item' },
+                                    { label: 'Rewards', icon: 'di di-star', subtext: 'Subtext of item' },
+                                    { label: 'Investors', icon: 'di di-globe', subtext: 'Subtext of item' }
                                 ]
                             }
                         ],
@@ -276,27 +276,27 @@ const items = ref([
             [
                 {
                     items: [
-                        { label: 'Features', icon: 'pi pi-list', subtext: 'Subtext of item' },
-                        { label: 'Customers', icon: 'pi pi-users', subtext: 'Subtext of item' },
-                        { label: 'Case Studies', icon: 'pi pi-file', subtext: 'Subtext of item' }
+                        { label: 'Features', icon: 'di di-list', subtext: 'Subtext of item' },
+                        { label: 'Customers', icon: 'di di-users', subtext: 'Subtext of item' },
+                        { label: 'Case Studies', icon: 'di di-file', subtext: 'Subtext of item' }
                     ]
                 }
             ],
             [
                 {
                     items: [
-                        { label: 'Solutions', icon: 'pi pi-shield', subtext: 'Subtext of item' },
-                        { label: 'Faq', icon: 'pi pi-question', subtext: 'Subtext of item' },
-                        { label: 'Library', icon: 'pi pi-search', subtext: 'Subtext of item' }
+                        { label: 'Solutions', icon: 'di di-shield', subtext: 'Subtext of item' },
+                        { label: 'Faq', icon: 'di di-question', subtext: 'Subtext of item' },
+                        { label: 'Library', icon: 'di di-search', subtext: 'Subtext of item' }
                     ]
                 }
             ],
             [
                 {
                     items: [
-                        { label: 'Community', icon: 'pi pi-comments', subtext: 'Subtext of item' },
-                        { label: 'Rewards', icon: 'pi pi-star', subtext: 'Subtext of item' },
-                        { label: 'Investors', icon: 'pi pi-globe', subtext: 'Subtext of item' }
+                        { label: 'Community', icon: 'di di-comments', subtext: 'Subtext of item' },
+                        { label: 'Rewards', icon: 'di di-star', subtext: 'Subtext of item' },
+                        { label: 'Investors', icon: 'di di-globe', subtext: 'Subtext of item' }
                     ]
                 }
             ],

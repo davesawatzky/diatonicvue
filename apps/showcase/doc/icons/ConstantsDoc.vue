@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PrimeIcons } from '@diatonicvue/core/api'
+import { DiatonicIcons } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 
 const items = ref([
@@ -8,11 +8,11 @@ const items = ref([
     items: [
       {
         label: 'New',
-        icon: PrimeIcons.PLUS,
+        icon: DiatonicIcons.PLUS,
       },
       {
         label: 'Open',
-        icon: PrimeIcons.DOWNLOAD,
+        icon: DiatonicIcons.DOWNLOAD,
       },
     ],
   },
@@ -26,7 +26,7 @@ const code = ref({
 </template>
 
 <script>
-import { PrimeIcons } from '@diatonicvue/core/api';
+import { DiatonicIcons } from '@diatonicvue/core/api';
 
 export default {
     data() {
@@ -35,8 +35,8 @@ export default {
                 {
                     label: 'File',
                     items: [
-                        { label: 'New', icon: PrimeIcons.PLUS },
-                        { label: 'Open', icon: PrimeIcons.DOWNLOAD }
+                        { label: 'New', icon: DiatonicIcons.PLUS },
+                        { label: 'Open', icon: DiatonicIcons.DOWNLOAD }
                     ]
                 }
             ]

@@ -5,10 +5,10 @@ const code = ref({
   basic: `
 <InputGroup class="sm:w-96!">
     <InputGroupAddon>
-        <i class="pi pi-clock"></i>
+        <i class="di di-clock"></i>
     </InputGroupAddon>
     <InputGroupAddon>
-        <i class="pi pi-star-fill"></i>
+        <i class="di di-star-fill"></i>
     </InputGroupAddon>
     <InputNumber placeholder="Price" />
     <InputGroupAddon>$</InputGroupAddon>
@@ -20,10 +20,10 @@ const code = ref({
     <div class="card flex justify-center">
         <InputGroup class="sm:w-96!">
             <InputGroupAddon>
-                <i class="pi pi-clock"></i>
+                <i class="di di-clock"></i>
             </InputGroupAddon>
             <InputGroupAddon>
-                <i class="pi pi-star-fill"></i>
+                <i class="di di-star-fill"></i>
             </InputGroupAddon>
             <InputNumber placeholder="Price" />
             <InputGroupAddon>$</InputGroupAddon>
@@ -37,10 +37,10 @@ const code = ref({
     <div class="card flex justify-center">
         <InputGroup class="sm:w-96!">
             <InputGroupAddon>
-                <i class="pi pi-clock"></i>
+                <i class="di di-clock"></i>
             </InputGroupAddon>
             <InputGroupAddon>
-                <i class="pi pi-star-fill"></i>
+                <i class="di di-star-fill"></i>
             </InputGroupAddon>
             <InputNumber placeholder="Price" />
             <InputGroupAddon>$</InputGroupAddon>
@@ -59,10 +59,10 @@ const code = ref({
   <div class="card flex justify-center">
     <InputGroup class="sm:w-96!">
       <InputGroupAddon>
-        <i class="pi pi-clock" />
+        <i class="di di-clock" />
       </InputGroupAddon>
       <InputGroupAddon>
-        <i class="pi pi-star-fill" />
+        <i class="di di-star-fill" />
       </InputGroupAddon>
       <InputNumber placeholder="Price" />
       <InputGroupAddon>$</InputGroupAddon>

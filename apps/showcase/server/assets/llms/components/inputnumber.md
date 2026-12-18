@@ -31,10 +31,10 @@ Spinner buttons are enabled using the showButtons property and layout is defined
 <InputNumber v-model="value2" inputId="minmax-buttons" mode="decimal" showButtons :min="0" :max="100" fluid />
 <InputNumber v-model="value3" inputId="horizontal-buttons" showButtons buttonLayout="horizontal" :step="0.25" mode="currency" currency="EUR" fluid>
     <template #incrementbuttonicon>
-        <span class="pi pi-plus" />
+        <span class="di di-plus" />
     </template>
     <template #decrementbuttonicon>
-        <span class="pi pi-minus" />
+        <span class="di di-minus" />
     </template>
 </InputNumber>
 ```
@@ -58,10 +58,10 @@ Spinner buttons are enabled using the showButtons property and layout is defined
             <label for="horizontal-buttons" class="font-bold block mb-2"> Horizontal with Step </label>
             <InputNumber v-model="value3" inputId="horizontal-buttons" showButtons buttonLayout="horizontal" :step="0.25" mode="currency" currency="EUR" fluid >
                 <template #incrementbuttonicon>
-                    <span class="pi pi-plus" />
+                    <span class="di di-plus" />
                 </template>
                 <template #decrementbuttonicon>
-                    <span class="pi pi-minus" />
+                    <span class="di di-minus" />
                 </template>
             </InputNumber>
         </div>
@@ -579,10 +579,10 @@ Buttons can also placed vertically by setting buttonLayout as vertical .
 ```vue
 <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
     <template #incrementbuttonicon>
-        <span class="pi pi-plus" />
+        <span class="di di-plus" />
     </template>
     <template #decrementbuttonicon>
-        <span class="pi pi-minus" />
+        <span class="di di-minus" />
     </template>
 </InputNumber>
 ```
@@ -595,10 +595,10 @@ Buttons can also placed vertically by setting buttonLayout as vertical .
     <div class="card flex justify-center">
         <InputNumber v-model="value" showButtons buttonLayout="vertical" style="width: 3rem" :min="0" :max="99">
             <template #incrementbuttonicon>
-                <span class="pi pi-plus" />
+                <span class="di di-plus" />
             </template>
             <template #decrementbuttonicon>
-                <span class="pi pi-minus" />
+                <span class="di di-minus" />
             </template>
         </InputNumber>
     </div>

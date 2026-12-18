@@ -41,7 +41,7 @@ const users = ref([
 const items = ref([
   {
     label: 'Roles',
-    icon: 'pi pi-users',
+    icon: 'di di-users',
     items: [
       {
         label: 'Admin',
@@ -65,7 +65,7 @@ const items = ref([
   },
   {
     label: 'Invite',
-    icon: 'pi pi-user-plus',
+    icon: 'di di-user-plus',
     command: () => {
       toast.add({
         severity: 'success',
@@ -132,7 +132,7 @@ export default {
             items: [
                 {
                     label: 'Roles',
-                    icon: 'pi pi-users',
+                    icon: 'di di-users',
                     items: [
                         {
                             label: 'Admin',
@@ -156,7 +156,7 @@ export default {
                 },
                 {
                     label: 'Invite',
-                    icon: 'pi pi-user-plus',
+                    icon: 'di di-user-plus',
                     command: () => {
                         this.$toast.add({ severity: 'success', summary: 'Success', detail: 'Invitation sent!', life: 3000 });
                     }
@@ -217,7 +217,7 @@ const users = ref([
 const items = ref([
     {
         label: 'Roles',
-        icon: 'pi pi-users',
+        icon: 'di di-users',
         items: [
             {
                 label: 'Admin',
@@ -241,7 +241,7 @@ const items = ref([
     },
     {
         label: 'Invite',
-        icon: 'pi pi-user-plus',
+        icon: 'di di-user-plus',
         command: () => {
             toast.add({ severity: 'success', summary: 'Success', detail: 'Invitation sent!', life: 3000 });
         }

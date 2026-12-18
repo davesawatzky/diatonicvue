@@ -14,13 +14,13 @@ const code = ref({
     tableStyle="min-width: 50rem"
 >
     <template #paginatorstart>
-        <Button type="button" icon="pi pi-refresh" text />
+        <Button type="button" icon="di di-refresh" text />
     </template>
     <Column field="name" header="Name" expander style="width: 34%"></Column>
     <Column field="size" header="Size" style="width: 33%"></Column>
     <Column field="type" header="Type" style="width: 33%"></Column>
     <template #paginatorend>
-        <Button type="button" icon="pi pi-download" text />
+        <Button type="button" icon="di di-download" text />
     </template>
 </TreeTable>
 `,
@@ -37,13 +37,13 @@ const code = ref({
             tableStyle="min-width: 50rem"
         >
             <template #paginatorstart>
-                <Button type="button" icon="pi pi-refresh" text />
+                <Button type="button" icon="di di-refresh" text />
             </template>
             <Column field="name" header="Name" expander style="width: 34%"></Column>
             <Column field="size" header="Size" style="width: 33%"></Column>
             <Column field="type" header="Type" style="width: 33%"></Column>
             <template #paginatorend>
-                <Button type="button" icon="pi pi-download" text />
+                <Button type="button" icon="di di-download" text />
             </template>
         </TreeTable>
     </div>
@@ -100,13 +100,13 @@ export default {
             tableStyle="min-width: 50rem"
         >
             <template #paginatorstart>
-                <Button type="button" icon="pi pi-refresh" text />
+                <Button type="button" icon="di di-refresh" text />
             </template>
             <Column field="name" header="Name" expander style="width: 34%"></Column>
             <Column field="size" header="Size" style="width: 33%"></Column>
             <Column field="type" header="Type" style="width: 33%"></Column>
             <template #paginatorend>
-                <Button type="button" icon="pi pi-download" text />
+                <Button type="button" icon="di di-download" text />
             </template>
         </TreeTable>
     </div>
@@ -195,13 +195,13 @@ function loadDemoData() {
         table-style="min-width: 50rem"
       >
         <template #paginatorstart>
-          <Button type="button" icon="pi pi-refresh" text />
+          <Button type="button" icon="di di-refresh" text />
         </template>
         <Column field="name" header="Name" expander style="width: 34%" />
         <Column field="size" header="Size" style="width: 33%" />
         <Column field="type" header="Type" style="width: 33%" />
         <template #paginatorend>
-          <Button type="button" icon="pi pi-download" text />
+          <Button type="button" icon="di di-download" text />
         </template>
       </TreeTable>
     </div>
