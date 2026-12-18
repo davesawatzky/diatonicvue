@@ -1,7 +1,8 @@
 # Implementation Plan: `any` eradication — typing everything
 
-Date: 2026-12-15 · Branch: `master` · Status: **APPROVED** (user 2026-12-15:
-"I approve. Let's start") — Phase 0 starting
+Date: 2026-12-15 · Branch: `master` · Status: **COMPLETE** (approved user 2026-12-15:
+"I approve. Let's start") — closed 2026-12-17 (Phase 4 close-out 4.1; final ratchet
+primevue 1720 · core 351 · icons 5 · forms 131; record in `tasks/todo-any-eradication.md`)
 Task tracking: `tasks/todo-any-eradication.md` (new files per standing
 convention; `tasks/todo.md` / `tasks/plan.md` untouched).
 

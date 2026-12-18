@@ -1,6 +1,6 @@
 # Implementation Plan: icons style runtime JS→TS (BaseIconStyle)
 
-Status: CLOSED (pending push review) · Opened 2026-12-18 · Ledger:
+Status: CLOSED — pushed (`5f85e309d` + `9b813a08c` on `origin/master`, verified 2026-12-18) · Opened 2026-12-18 · Ledger:
 `tasks/todo-icons-js-to-ts.md`
 
 ## Objective

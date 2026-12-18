@@ -1,8 +1,9 @@
 # Implementation Plan: .d.ts retirement — types into source
 
-Date: 2026-12-14 · Branch: `master` · Status: **APPROVED** (user 2026-12-14:
+Date: 2026-12-14 · Branch: `master` · Status: **COMPLETE** (approved user 2026-12-14:
 "I approve the plan. For #4, we'll ratchet here and work on the eradication
-later.") — Phase 0 in progress
+later.") — 52 commits; full record + commit hashes in `tasks/todo-dts-retirement.md`;
+the deferred full-`any` eradication ran as `plan-any-eradication.md` (itself complete)
 Task tracking: `tasks/todo-dts-retirement.md` (new files per standing
 convention; `tasks/todo.md` / `tasks/plan.md` untouched).
 

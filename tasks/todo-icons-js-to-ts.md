@@ -76,8 +76,9 @@ re-measured, never quoted from memory.
   `/icondisplay` 404 — those routes do not exist; page-dir misread, not a
   regression.)
 - Stash intact and untouched: `stash@{0}: On master: 1.2j-splitbutton`.
-- Campaign state: **closed pending push** — presented for user review;
-  origin/master remains at `982b9ca75` until the user decides. This is
+- Campaign state: **CLOSED — pushed** (`5f85e309d` + `9b813a08c` on
+  `origin/master`, verified 2026-12-18; this line originally read
+  "closed pending push" — superseded). This is
   the last hand-written runtime `.js` in the repo: the runtime sweep is
   complete. Remaining `.js` = AD-6 deferrals only (81 primevue spec
   files, generated barrels, core root `src/index.js`).

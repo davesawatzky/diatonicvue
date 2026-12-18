@@ -3,7 +3,7 @@
 Companion to `tasks/plan-strict-typescript.md`. Baselines: lint 0E/303W ·
 primevue unit suite 3F/434P of 437 · `pnpm run build:packages` exit 0.
 
-## Phase 0: make typechecking real — COMPLETE (pending commit)
+## Phase 0: make typechecking real — COMPLETE (committed — hashes recorded in this file)
 
 - [x] T0.1 Modernized 7 tsconfigs (dropped `baseUrl`, `moduleResolution` →
       `bundler`): themes, icons, forms, primevue, metadata,

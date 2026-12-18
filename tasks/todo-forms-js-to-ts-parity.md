@@ -272,4 +272,4 @@ the plan's flag list; counts are re-measured, never quoted from memory.
 
 ### Checkpoint: campaign complete
 - [x] All gates green · zero forms `.js` runtimes · `.d.ts` drift-free
-- [ ] Review with user before merging to master
+- [x] Review with user before merging to master — resolved: campaign merged on `master` and pushed (close-out `fb314c615` is on `origin/master`; verified 2026-12-18)

@@ -115,7 +115,7 @@ baselines re-measured live, never quoted from memory.
       real within the same file)
 - [x] Ledger complete · working tree clean after build:packages ·
       `stash@{0}: 1.2j-splitbutton` untouched (verified)
-- [ ] Review with user before merging — **pending** (the only open step)
+- [x] Review with user before merging — resolved: campaign merged on `master` and pushed (`982b9ca75` is on `origin/master`; verified 2026-12-18)
 
 ### Checkpoint: campaign complete
 

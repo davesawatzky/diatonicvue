@@ -81,9 +81,9 @@ resolution artifacts.
   baseline 0E/303W (post-`b739ceb39`).
 
 ### Checkpoint: Phase 0
-- [ ] every gate runs and reports (red is expected — backlog, decision 3)
-- [ ] per-package true counts recorded in the todo file
-- [ ] build:packages exit 0 · lint 0E/303W · tree contains only intended changes
+- [x] every gate runs and reports (red is expected — backlog, decision 3)
+- [x] per-package true counts recorded in the todo file
+- [x] build:packages exit 0 · lint 0E/303W · tree contains only intended changes
 
 ### Phase 1: strict coverage for the loose packages
 

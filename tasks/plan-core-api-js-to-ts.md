@@ -1,6 +1,6 @@
 # Plan — core/api JS→TS parity: `Api.js` + `FilterService.js`
 
-Status: ACTIVE · Opened 2026-12-18 · Ledger: `tasks/todo-core-api-js-to-ts.md`
+Status: CLOSED — complete, merged + pushed (close-out `982b9ca75` on `origin/master`, verified 2026-12-18) · Opened 2026-12-18 · Ledger: `tasks/todo-core-api-js-to-ts.md`
 
 ## Objective
 

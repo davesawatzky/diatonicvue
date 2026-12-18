@@ -1,6 +1,6 @@
 # Task Tracker: ES2022 Target + Babel Removal
 
-Plan: `tasks/plan-babel-removal.md` · Branch: `master` · Date: 2026-12-12 · Status: complete, uncommitted, pending review
+Plan: `tasks/plan-babel-removal.md` · Branch: `master` · Date: 2026-12-12 · Status: complete — committed (`7dddb62cc`, 2026-12-12) and pushed
 
 User request (2026-12-12): "Upgrade all tsconfig files to use JS target `es2022`, and remove Babel from the project if possible (user believes Babel is no longer needed)." Fulfils the approach anticipated in `tasks/todo.md` T10a (2026-12-11): "a small local transform plugin on `ts.transpileModule` (TS 6.0.3 already in repo, works on virtual ids, zero new deps)". Records created as NEW files per user directive — `tasks/todo.md` / `tasks/plan.md` untouched.
 
@@ -46,4 +46,7 @@ User request (2026-12-12): "Upgrade all tsconfig files to use JS target `es2022`
 
 ## Status
 
-Complete, uncommitted on `master` (HEAD 2ad15b103), pending user review. Ready to commit if approved.
+Complete — committed as `7dddb62cc` ("build: replace Babel with local
+ts.transpileModule rollup plugin, target es2022", 2026-12-12) on `master`
+and pushed. (This line originally read "uncommitted, pending review" at
+HEAD `2ad15b103`; bookkeeping corrected 2026-12-18.)

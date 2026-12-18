@@ -1,6 +1,6 @@
 # Implementation Plan: JS→TS parity migration (primevue)
 
-Date: 2026-12-17 · Branch: `master` · Status: **APPROVED** (user 2026-12-17,
+Date: 2026-12-17 · Branch: `master` · Status: **COMPLETE** (closed — batches 1–10 + Core A–E + close-out; ledger `tasks/todo-js-to-ts-parity.md`; approved user 2026-12-17,
 scope question: "Directives + services (Recommended)" then revised in the
 same session: "I would like to change my mind. Do everything in PrimeVue" —
 full primevue scope, styles included. **Amended 2026-12-17 post batch 1:**

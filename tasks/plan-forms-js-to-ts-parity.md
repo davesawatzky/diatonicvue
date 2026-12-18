@@ -1,6 +1,6 @@
 # Plan: forms JS→TS parity migration
 
-Companion task list: `tasks/todo-forms-js-to-ts-parity.md`. **Started 2026-12-18.**
+Companion task list: `tasks/todo-forms-js-to-ts-parity.md`. **Started 2026-12-18 · COMPLETE 2026-12-18** (9/9 `.js` runtimes eliminated; close-out `fb314c615`, pushed).
 
 Clears the one recorded follow-up left by the primevue JS→TS parity campaign
 (`tasks/todo-js-to-ts-parity.md` close-out, follow-up #1): the nine `.js`
