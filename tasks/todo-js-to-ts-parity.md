@@ -81,9 +81,14 @@ retired, user decision; see the Core C batch log).
       datepicker if/for body verbatim; mixed inlineStyles maps →
       per-callback annotation; inputchips forces structural props;
       verbatim typo preservation; see the batch log).
-- [ ] Batches 9+ — remaining 63 style runtimes (alphabetical ~30 each;
-      gates = drift + typecheck + unit + build; style d.ts are outside the
-      apidoc baseline). megamenu is the other if/for-bearing file.
+- [x] Batch 9 — 30 style runtimes listbox→slider (867 lines; 'plain'
+      inlineStyles mode for plain-object-only maps; block-level census
+      check; megamenu if/for body with the `let columnClass: string`
+      annotation; truncated-recon lesson — vue-tsc is the authoritative
+      callback-surface check; see the batch log).
+- [ ] Batches 10+ — remaining 33 style runtimes (alphabetical
+      speeddial→virtualscroller; gates = drift + typecheck + unit + build;
+      style d.ts are outside the apidoc baseline).
 
 ## Final
 
@@ -101,6 +106,7 @@ retired, user decision; see the Core C batch log).
 | `@primevue/core/config` | d.ts gains `setup` / `clearConfig` / `setupConfig` declarations (the 3 runtime functions the old types module never stubbed) + the widened vue import (`App` added); the stubbed `defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically (reordered to the runtime export order); `UseStyle.d.ts` zero-diff | core D `a36b58434` — PrimeVue.d.ts diff: +14/−7, additive-only (the −7 are reorder moves that reappear as adds); apidoc semantic diff = 3 ADDED paths under `primevue/src/config/Config.functions`, zero REMOVED | d.ts gap corrected: `setup`/`clearConfig`/`setupConfig` were always `export function` in the old PrimeVue.js (L247/263/270) but the old types module never stubbed them, so the generated d.ts never declared them — `@primevue/core/config` consumers had no types for the 3 functions. The merge pulls the runtime into the types module, closing the gap. Additive — no declaration removed, no signature change; hiding them from the d.ts would require not exporting them in the `.ts` (an AD-7 runtime violation). |
 | 30 style modules `primevue/<dir>/style` (accordion→dataview) | each d.ts gains `declare const <x>Style: BaseStyle` + `export default <x>Style` (the enums/interfaces stay verbatim); the enums with real members gain their first real runtime export | batch 7 `a9f682885` — 30 style d.ts diffs, each +2/−0 additive-only | Merge artifact: the runtime's default export must be declared — the checked-in d.ts declared NO default export at all (consumer default-imports resolved through the .js/.d.ts pairing under allowJs). Additive — `export *` consumers unaffected; the enum members (d.ts-declared but runtime-absent all along) now exist at runtime (Core E phantom-enum precedent, additive). Class-level row: one flag covers all 30, identical shape. |
 | 30 style modules `primevue/<dir>/style` (datepicker→knob) | same additive pair per module | batch 8 `5dcf9d2f4` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
+| 30 style modules `primevue/<dir>/style` (listbox→slider) | same additive pair per module | batch 9 `d705e407f` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
 
 ## Batch logs
 
@@ -1352,3 +1358,88 @@ zero-diff (post-commit) · stale-reference sweep: zero references to the
 30 deleted `.js` paths.
 
 Commits: `5dcf9d2f4` (merge, 121 files, +1612/−915) + ledger backfill (this file).
+
+### Batch 9 — style modules: 30 runtimes listbox→slider (implemented, gates green, 2026-12-17)
+
+Merged the next 30 of 123 style runtimes (867 runtime lines, re-measured
+from the HEAD blobs). Recon re-confirmed the uniform shape: 30/30 carry
+exactly one `export default BaseStyle.extend({`, zero named value exports,
+imports restricted to `@primeuix/styles/*` + BaseStyle (portal/row import
+BaseStyle only — name-only extends). 20 callbacks-bearing files (listbox,
+megamenu, menu, menubar, message, metergroup, multiselect,
+organizationchart, paginator, panel, panelmenu, password, progressbar,
+radiobutton, rating, scrolltop, select, selectbutton, skeleton, slider),
+6 inlineStyles-bearing (megamenu, menubar, multiselect, password — all
+callback-only; skeleton, slider — plain-object-only), 1 if/for file
+(megamenu).
+
+Generator preflight (extends the batch-8 census):
+
+- Bidirectional file-level arrow census (unchanged from batch 8), plus
+  two new checks: DIRS↔FILES key set-equality, and a block-level
+  inlineStyles mode check — the declared mode must match the inlineStyles
+  block's actual arrow content ('const' requires `=>` in the block,
+  'plain' forbids it), extracted with a column-anchored block regex.
+  Any divergence aborts before a single byte is written. 30/30 passed.
+
+New merge decisions:
+
+- 'plain' inlineStyles mode (skeleton, slider): inlineStyles consts with
+  plain-object entries only and zero callbacks — no annotation; the
+  inferred object type flows into `extend()`'s permissive `any` param
+  (the batch-8 mixed-map lesson does not apply: there is no callback to
+  lose contextual typing). The block-level census check makes the mode
+  machine-verified rather than eyeballed.
+- megamenu (if/for file): `let columnClass` gets an explicit `: string`
+  annotation — the if/else + switch-with-default assigns on every path,
+  so definite-assignment analysis holds either way, but the annotation
+  makes it trivial and erases (AD-7 harness confirms byte-identical
+  output). `processedItem: { items: { length: number } }` for the
+  group-length ternary (`isItemGroup(processedItem) ?
+  processedItem.items.length : 0`); nested `$parentInstance.queryMatches`.
+- Truncated-recon lesson (typecheck-caught): the first-run vue-tsc pass
+  flagged exactly two files, both missed by `grep -A` recon dumps —
+  menu's `instance.disabled()` is a method call (truthy-key typing gives
+  TS18046 on the call), and radiobutton's root callback carries a nested
+  `instance.$pcRadioButtonGroup ? …$invalid : instance.$invalid` ternary
+  plus `$variant` beyond the grep window. Fix path: restore the 30 `.ts`
+  from git, correct the generator's FILES map, regenerate — the generator
+  stays the source of truth, no hand-edits to merged output.
+- Structural ClassParams where `Record<string, unknown>` fails:
+  paginator `pageLink: number` (`pageLink - 1` arithmetic);
+  organizationchart `props: { node: { children: { length: number } } }`
+  (`.length - 1`); rating `value: number` / `d_value: number` (the `<=`
+  operator rejects unknown on either side); select `label?: string`
+  (`?.length` on unknown errors) + `$slots: { value: unknown }`;
+  password `meter: { strength: unknown }` (truthy-guarded deref);
+  panelmenu `item: { items: unknown }` (`!!item.items` deref).
+- Comparisons that stay permissive: `unknown === 'literal'` and
+  `unknown !== 'window'` compile as-is (every type is assignable to
+  unknown, so the comparability check passes) — message's severity
+  template, metergroup/scrolltop/select size comparisons all need no
+  structural typing.
+
+AD-7 evidence (machine check): transpile harness, allow-list regex over
+diff lines — 30/30 within the three documented classes (import rename,
+enum-IIFE addition, default→const conversion). megamenu's if/for body
+with the `let columnClass: string` annotation erases cleanly.
+
+Gates (re-measured): vue-tsc 0E · typecheck 0E ×11 · unit 439P/0F (80
+files, run post-flip per the batch-7 protocol) · lint 0E/3685W (zero new
+vs baseline) · any:ratchet primevue 1720 / core 351 / icons 5 / forms 131
+all at baseline · 30 style d.ts each +2/−0 additive · dts:drift
+zero-diff (post-commit) · stale-reference sweep: zero references to the
+30 deleted `.js` paths in hand-maintained sources. Generated barrels
+excluded, with the state recorded: `src/umd/primevue.js` is
+auto-generated and rewritten by `scripts/prebuild.mjs` at build time
+(`build:package` runs prebuild before rollup), so its checked-in copy —
+last regenerated before batch 7 — still carries `.js` paths for every
+style module merged in batches 1-9; prebuild resolves style files
+dynamically and auto-switches to `.ts`, so regenerated output is correct
+for all 90 merged dirs. Exception: prebuild's UMD template hardcodes
+`editor`/`chart` style `.js` entries (both in `ignoredFolders`, so the
+dynamic resolver never touches them) — pre-existing barrel debt from
+batches 7/8, to fix at close-out with the other generated barrels
+(plan AD-6).
+
+Commits: `d705e407f` (merge, 121 files, +1675/−957) + ledger backfill (this file).
