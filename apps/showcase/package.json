@@ -61,10 +61,8 @@
   "devDependencies": {
     "@stackblitz/sdk": "catalog:",
     "@tailwindcss/vite": "^4",
-    "autoprefixer": "catalog:",
     "jsdom": "^31.2.0",
     "nuxt": "catalog:app",
-    "postcss": "catalog:",
     "tailwindcss": "^4",
     "tailwindcss-primeui": "catalog:",
     "typedoc": "0.28.20",
