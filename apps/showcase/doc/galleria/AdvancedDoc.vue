@@ -1,27 +1,26 @@
-<script>
+<script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-export default {
-  data() {
-    return {
-      images: null,
-      activeIndex: 0,
-      showThumbnails: false,
-      isAutoPlayActive: true,
-      fullScreen: false,
-      isAutoPlay: true,
-      responsiveOptions: [
-        {
-          breakpoint: '1300px',
-          numVisible: 4,
-        },
-        {
-          breakpoint: '575px',
-          numVisible: 1,
-        },
-      ],
-      code: {
-        basic: `
+const galleria = useTemplateRef<ComponentPublicInstance>('galleria')
+const images = ref<any>(null)
+const activeIndex = ref(0)
+const showThumbnails = ref(false)
+const fullScreen = ref(false)
+const isAutoPlay = ref(true)
+const responsiveOptions = ref([
+  {
+    breakpoint: '1300px',
+    numVisible: 4,
+  },
+  {
+    breakpoint: '575px',
+    numVisible: 1,
+  },
+])
+const code = ref({
+  basic: `
 <Galleria
     ref="galleria"
     v-model:activeIndex="activeIndex"
@@ -71,7 +70,7 @@ export default {
     </template>
 </Galleria>
 `,
-        options: `
+  options: `
 <template>
     <div class="card">
         <Galleria
@@ -214,13 +213,13 @@ export default {
             return this.isAutoPlay ? 'pi pi-pause' : 'pi pi-play';
         },
         fullScreenIcon() {
-            return \`pi ${this.fullScreen ? 'pi-window-minimize' : 'pi-window-maximize'}\`;
+            return \`pi \${this.fullScreen ? 'pi-window-minimize' : 'pi-window-maximize'}\`;
         }
     }
 };
 <\/script>
 `,
-        composition: `
+  composition: `
 <template>
     <div class="card">
         <Galleria
@@ -275,7 +274,7 @@ export default {
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted } from 'vue';
 import { PhotoService } from '@/service/PhotoService';
 
 onMounted(() => {
@@ -291,10 +290,10 @@ const fullScreen = ref(false);
 const isAutoPlay = ref(true);
 
 const toggleAutoSlide = () => {
-    isAutoPlay.value  = !isAutoPlay.value ;
+    isAutoPlay.value = !isAutoPlay.value;
 };
 const onThumbnailButtonClick = () => {
-    showThumbnails.value  = !showThumbnails.value ;
+    showThumbnails.value = !showThumbnails.value;
 };
 
 const responsiveOptions = ref([
@@ -309,16 +308,16 @@ const responsiveOptions = ref([
 ]);
 
 const toggleFullScreen = () => {
-    if (fullScreen.value ) {
+    if (fullScreen.value) {
         closeFullScreen();
     } else {
         openFullScreen();
     }
 };
 const onFullScreenChange = () => {
-    fullScreen.value  = !fullScreen.value ;
+    fullScreen.value = !fullScreen.value;
 };
-const openFullScreen = () =>{
+const openFullScreen = () => {
     let elem = galleria.value.$el;
 
     if (elem.requestFullscreen) {
@@ -367,7 +366,7 @@ const slideButtonIcon = computed(() => {
 <\/script>
 
 `,
-        data: `
+  data: `
 /* PhotoService */
 {
     itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
@@ -377,85 +376,77 @@ const slideButtonIcon = computed(() => {
 },
 ...
         `,
-      },
-    }
-  },
-  computed: {
-    slideButtonIcon() {
-      return this.isAutoPlay ? 'pi pi-pause' : 'pi pi-play'
-    },
-    fullScreenIcon() {
-      return `pi ${this.fullScreen ? 'pi-window-minimize' : 'pi-window-maximize'}`
-    },
-  },
-  methods: {
-    loadDemoData() {
-      PhotoService.getImages().then(data => (this.images = data))
-      this.bindDocumentListeners()
-    },
-    toggleAutoSlide() {
-      this.isAutoPlay = !this.isAutoPlay
-    },
-    onThumbnailButtonClick() {
-      this.showThumbnails = !this.showThumbnails
-    },
-    toggleFullScreen() {
-      if (this.fullScreen) {
-        this.closeFullScreen()
-      }
-      else {
-        this.openFullScreen()
-      }
-    },
-    onFullScreenChange() {
-      this.fullScreen = !this.fullScreen
-    },
-    openFullScreen() {
-      const elem = this.$refs.galleria.$el
+})
 
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen()
-      }
-      else if (elem.mozRequestFullScreen) {
-        /* Firefox */
-        elem.mozRequestFullScreen()
-      }
-      else if (elem.webkitRequestFullscreen) {
-        /* Chrome, Safari & Opera */
-        elem.webkitRequestFullscreen()
-      }
-      else if (elem.msRequestFullscreen) {
-        /* IE/Edge */
-        elem.msRequestFullscreen()
-      }
-    },
-    closeFullScreen() {
-      if (document.exitFullscreen) {
-        document.exitFullscreen()
-      }
-      else if (document.mozCancelFullScreen) {
-        document.mozCancelFullScreen()
-      }
-      else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen()
-      }
-      else if (document.msExitFullscreen) {
-        document.msExitFullscreen()
-      }
-    },
-    bindDocumentListeners() {
-      document.addEventListener('fullscreenchange', this.onFullScreenChange)
-      document.addEventListener('mozfullscreenchange', this.onFullScreenChange)
-      document.addEventListener('webkitfullscreenchange', this.onFullScreenChange)
-      document.addEventListener('msfullscreenchange', this.onFullScreenChange)
-    },
-    unbindDocumentListeners() {
-      document.removeEventListener('fullscreenchange', this.onFullScreenChange)
-      document.removeEventListener('mozfullscreenchange', this.onFullScreenChange)
-      document.removeEventListener('webkitfullscreenchange', this.onFullScreenChange)
-      document.removeEventListener('msfullscreenchange', this.onFullScreenChange)
-    },
-  },
+const slideButtonIcon = computed(() => (isAutoPlay.value ? 'pi pi-pause' : 'pi pi-play'))
+const fullScreenIcon = computed(() => `pi ${fullScreen.value ? 'pi-window-minimize' : 'pi-window-maximize'}`)
+
+function loadDemoData() {
+  PhotoService.getImages().then(data => (images.value = data))
+  bindDocumentListeners()
+}
+function toggleAutoSlide() {
+  isAutoPlay.value = !isAutoPlay.value
+}
+function onThumbnailButtonClick() {
+  showThumbnails.value = !showThumbnails.value
+}
+function toggleFullScreen() {
+  if (fullScreen.value) {
+    closeFullScreen()
+  }
+  else {
+    openFullScreen()
+  }
+}
+function onFullScreenChange() {
+  fullScreen.value = !fullScreen.value
+}
+function openFullScreen() {
+  const elem = galleria.value?.$el
+
+  if (elem.requestFullscreen) {
+    elem.requestFullscreen()
+  }
+  else if (elem.mozRequestFullScreen) {
+    /* Firefox */
+    elem.mozRequestFullScreen()
+  }
+  else if (elem.webkitRequestFullscreen) {
+    /* Chrome, Safari & Opera */
+    elem.webkitRequestFullscreen()
+  }
+  else if (elem.msRequestFullscreen) {
+    /* IE/Edge */
+    elem.msRequestFullscreen()
+  }
+}
+function closeFullScreen() {
+  // Vendor-prefixed fullscreen APIs are absent from lib.dom.
+  const doc = document as Document & {
+    mozCancelFullScreen?: () => boolean
+    webkitExitFullscreen?: () => boolean
+    msExitFullscreen?: () => boolean
+  }
+
+  if (doc.exitFullscreen) {
+    doc.exitFullscreen()
+  }
+  else if (doc.mozCancelFullScreen) {
+    doc.mozCancelFullScreen()
+  }
+  else if (doc.webkitExitFullscreen) {
+    doc.webkitExitFullscreen()
+  }
+  else if (doc.msExitFullscreen) {
+    doc.msExitFullscreen()
+  }
+}
+function bindDocumentListeners() {
+  document.addEventListener('fullscreenchange', onFullScreenChange)
+  document.addEventListener('mozfullscreenchange', onFullScreenChange)
+  document.addEventListener('webkitfullscreenchange', onFullScreenChange)
+  document.addEventListener('msfullscreenchange', onFullScreenChange)
 }
 </script>
 

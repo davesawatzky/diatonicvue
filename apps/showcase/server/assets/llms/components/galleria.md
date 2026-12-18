@@ -125,7 +125,7 @@ Advanced Galleria implementation with a custom UI.
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted } from 'vue';
 import { PhotoService } from '@/service/PhotoService';
 
 onMounted(() => {
@@ -141,10 +141,10 @@ const fullScreen = ref(false);
 const isAutoPlay = ref(true);
 
 const toggleAutoSlide = () => {
-    isAutoPlay.value  = !isAutoPlay.value ;
+    isAutoPlay.value = !isAutoPlay.value;
 };
 const onThumbnailButtonClick = () => {
-    showThumbnails.value  = !showThumbnails.value ;
+    showThumbnails.value = !showThumbnails.value;
 };
 
 const responsiveOptions = ref([
@@ -159,16 +159,16 @@ const responsiveOptions = ref([
 ]);
 
 const toggleFullScreen = () => {
-    if (fullScreen.value ) {
+    if (fullScreen.value) {
         closeFullScreen();
     } else {
         openFullScreen();
     }
 };
 const onFullScreenChange = () => {
-    fullScreen.value  = !fullScreen.value ;
+    fullScreen.value = !fullScreen.value;
 };
-const openFullScreen = () =>{
+const openFullScreen = () => {
     let elem = galleria.value.$el;
 
     if (elem.requestFullscreen) {
