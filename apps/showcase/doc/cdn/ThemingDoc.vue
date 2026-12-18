@@ -15,7 +15,7 @@ const code = ref({
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Include the theme preset via a script element after adding PrimeVue, valid options are Aura, Lara, Nora and Material.</p>
+    <p>Include the theme preset via a script element after adding DiatonicVue, valid options are Aura, Lara, Nora and Material.</p>
   </DocSectionText>
   <DocSectionCode :code="code" hide-toggle-code hide-stack-blitz />
 </template>

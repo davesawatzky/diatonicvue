@@ -4,19 +4,19 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 # Using the CLI
-codex mcp add primevue -- npx -y @primevue/mcp
+codex mcp add diatonicvue -- npx -y @diatonicvue/mcp
 
 # Or edit ~/.codex/config.toml
-[mcp_servers.primevue]
+[mcp_servers.diatonicvue]
 command = "npx"
-args = ["-y", "@primevue/mcp"]
+args = ["-y", "@diatonicvue/mcp"]
 `,
 })
 </script>
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Add the PrimeVue MCP server using the CLI or edit <i>~/.codex/config.toml</i> directly.</p>
+    <p>Add the DiatonicVue MCP server using the CLI or edit <i>~/.codex/config.toml</i> directly.</p>
   </DocSectionText>
   <DocSectionCode :code="code" hide-toggle />
   <p class="doc-section-description">

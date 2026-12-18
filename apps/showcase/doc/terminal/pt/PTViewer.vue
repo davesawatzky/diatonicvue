@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import TerminalService from 'primevue/terminalservice'
+import TerminalService from 'diatonicvue/terminalservice'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
   <DocPTViewer :docs="docs">
     <div>
       <p>Enter "<strong>date</strong>" to display the current date, "<strong>greet {0}</strong>" for a message and "<strong>random</strong>" to get a random number.</p>
-      <Terminal welcome-message="Welcome to PrimeVue" prompt="primevue $" aria-label="PrimeVue Terminal Service" />
+      <Terminal welcome-message="Welcome to DiatonicVue" prompt="diatonicvue $" aria-label="DiatonicVue Terminal Service" />
     </div>
   </DocPTViewer>
 </template>

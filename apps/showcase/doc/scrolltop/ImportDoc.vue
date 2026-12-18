@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ScrollTop from 'primevue/scrolltop';
+import ScrollTop from 'diatonicvue/scrolltop';
 `,
 })
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type ContextMenu from 'primevue/contextmenu'
-import { useToast } from 'primevue/usetoast'
+import type ContextMenu from 'diatonicvue/contextmenu'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref, useTemplateRef } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
@@ -107,7 +107,7 @@ export default {
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { NodeService } from '@/service/NodeService';
 
 onMounted(() => {

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Divider from 'primevue/divider';
+import Divider from 'diatonicvue/divider';
 `,
 })
 </script>

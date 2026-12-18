@@ -43,7 +43,7 @@ import Tag from '@/volt/Tag.vue'
                 </div>
               </div>
               <p class="text-muted-color text-base sm:text-xl max-w-2xl text-left leading-relaxed m-0!">
-                Explore a suite of fully customizable, accessible components powered by the Unstyled PrimeVue Core and
+                Explore a suite of fully customizable, accessible components powered by the Unstyled DiatonicVue Core and
                 Tailwind CSS v4.
               </p>
             </div>

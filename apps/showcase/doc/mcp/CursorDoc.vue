@@ -5,9 +5,9 @@ const code = ref({
   basic: `
 {
     "mcpServers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }

@@ -2,12 +2,11 @@
  *
  * FormField is a helper component that provides validation and tracking for form fields.
  *
- * [Live Demo](https://www.primevue.org/forms/)
  *
  * @module formfield
  */
-import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
-import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
 import type { Component, VNode } from 'vue'
 import type { PassThroughOptions } from '../types'
 import type { useFormFieldProps } from '../useform'
@@ -205,13 +204,12 @@ export interface FormFieldEmitsOptions {
 export type FormFieldEmits = EmitFn<FormFieldEmitsOptions>
 
 /**
- * **PrimeVue - FormField**
+ * **DiatonicVue - FormField**
  *
  * _FormField is a helper component that provides validation and tracking for form fields._
  *
- * [Live Demo](https://www.primevue.org/forms/)
  * --- ---
- * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
+ * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

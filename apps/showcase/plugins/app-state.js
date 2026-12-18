@@ -1,4 +1,4 @@
-import PrimeVue from 'primevue/config'
+import DiatonicVue from 'diatonicvue/config'
 import { reactive } from 'vue'
 import AppTheme from '@/themes/app-theme'
 
@@ -13,7 +13,7 @@ const $appState = {
       sourceType: 'options-api',
       newsActive: false,
       announcement: null,
-      storageKey: 'primevue',
+      storageKey: 'diatonicvue',
       designer: {
         verified: false,
         csrfToken: null,
@@ -40,7 +40,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   nuxtApp.vueApp.use($appState)
 
   if (runtimeConfig.public.DEV_ENV === 'hot') {
-    nuxtApp.vueApp.use(PrimeVue, {
+    nuxtApp.vueApp.use(DiatonicVue, {
       theme: AppTheme,
     })
   }

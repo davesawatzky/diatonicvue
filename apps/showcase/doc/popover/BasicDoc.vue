@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type Popover from 'primevue/popover'
+import type Popover from 'diatonicvue/popover'
 import { ref, useTemplateRef } from 'vue'
 
 const members = ref([
@@ -31,7 +31,7 @@ const code = ref({
         <div>
             <span class="font-medium block mb-2">Share this document</span>
             <InputGroup>
-                <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
+                <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                 <InputGroupAddon>
                     <i class="pi pi-copy"></i>
                 </InputGroupAddon>
@@ -73,7 +73,7 @@ const code = ref({
                 <div>
                     <span class="font-medium block mb-2">Share this document</span>
                     <InputGroup>
-                        <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
+                        <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                         <InputGroupAddon>
                             <i class="pi pi-copy"></i>
                         </InputGroupAddon>
@@ -136,7 +136,7 @@ export default {
                 <div>
                     <span class="font-medium block mb-2">Share this document</span>
                     <InputGroup>
-                        <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
+                        <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                         <InputGroupAddon>
                             <i class="pi pi-copy"></i>
                         </InputGroupAddon>
@@ -205,7 +205,7 @@ function toggle(event: any) {
         <div>
           <span class="font-medium block mb-2">Share this document</span>
           <InputGroup>
-            <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]" />
+            <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]" />
             <InputGroupAddon>
               <i class="pi pi-copy" />
             </InputGroupAddon>

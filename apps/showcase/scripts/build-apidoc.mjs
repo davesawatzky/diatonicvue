@@ -820,8 +820,8 @@ async function getTypeDoc(typeDocOptions) {
 }
 
 const inlineDocs = await getTypeDoc({
-  name: 'PrimeVue',
-  entryPoints: ['../../packages/primevue', '../../packages/forms'],
+  name: 'DiatonicVue',
+  entryPoints: ['../../packages/diatonicvue', '../../packages/forms'],
 })
 
 !fs.existsSync(outputPath) && fs.mkdirSync(outputPath)

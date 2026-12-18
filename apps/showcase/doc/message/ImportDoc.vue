@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Message from 'primevue/message';
+import Message from 'diatonicvue/message';
 `,
 })
 </script>

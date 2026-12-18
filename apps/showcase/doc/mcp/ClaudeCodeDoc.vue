@@ -4,17 +4,17 @@ import { ref } from 'vue'
 const cliCode = ref({
   basic: `
 # Add to user config (available in all projects)
-claude mcp add primevue -s user -- npx -y @primevue/mcp
+claude mcp add diatonicvue -s user -- npx -y @diatonicvue/mcp
 
 # Or add to current project only
-claude mcp add primevue -- npx -y @primevue/mcp
+claude mcp add diatonicvue -- npx -y @diatonicvue/mcp
 `,
 })
 </script>
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Add the PrimeVue MCP server using the CLI. After adding, start a new session and use <i>/mcp</i> to verify the connection.</p>
+    <p>Add the DiatonicVue MCP server using the CLI. After adding, start a new session and use <i>/mcp</i> to verify the connection.</p>
   </DocSectionText>
   <DocSectionCode :code="cliCode" hide-toggle />
   <p class="doc-section-description">

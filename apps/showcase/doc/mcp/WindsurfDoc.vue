@@ -5,9 +5,9 @@ const code = ref({
   basic: `
 {
     "mcpServers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -17,7 +17,7 @@ const code = ref({
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Edit <i>~/.codeium/windsurf/mcp_config.json</i> to add the PrimeVue MCP server.</p>
+    <p>Edit <i>~/.codeium/windsurf/mcp_config.json</i> to add the DiatonicVue MCP server.</p>
   </DocSectionText>
   <DocSectionCode :code="code" hide-toggle />
   <p class="doc-section-description">

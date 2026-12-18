@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DesignerThemeSummary } from '@/composables/useAppState'
-import { useConfirm } from 'primevue/useconfirm'
-import { useToast } from 'primevue/usetoast'
+import { useConfirm } from 'diatonicvue/useconfirm'
+import { useToast } from 'diatonicvue/usetoast'
 import { computed, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
 import { useDesignerService } from '@/composables/useDesignerService'

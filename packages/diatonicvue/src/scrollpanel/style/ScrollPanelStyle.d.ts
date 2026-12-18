@@ -1,0 +1,36 @@
+/**
+ *
+ * ScrollPanel is a cross browser, lightweight and themable alternative to native browser scrollbar.
+ *
+ *
+ * @module scrollpanelstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum ScrollPanelClasses {
+  /**
+   * Class name of the root element
+   */
+  root = 'p-scrollpanel',
+  /**
+   * Class name of the content container element
+   */
+  contentContainer = 'p-scrollpanel-content-container',
+  /**
+   * Class name of the content element
+   */
+  content = 'p-scrollpanel-content',
+  /**
+   * Class name of the bar x element
+   */
+  barX = 'p-scrollpanel-bar-x',
+  /**
+   * Class name of the bar y element
+   */
+  barY = 'p-scrollpanel-bar-y',
+}
+export interface ScrollPanelStyle extends BaseStyle {
+}
+declare const scrollPanelStyle: BaseStyle
+export default scrollPanelStyle

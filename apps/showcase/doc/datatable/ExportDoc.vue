@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type DataTable from 'primevue/datatable'
+import type DataTable from 'diatonicvue/datatable'
 import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 

@@ -20,7 +20,7 @@ const GLOBALS = {
 
 // externals
 const GLOBAL_EXTERNALS = ['vue']
-const INLINE_EXTERNALS = [/@primevue\/core\/.*/, /@primeuix\/.*/]
+const INLINE_EXTERNALS = [/@diatonicvue\/core\/.*/, /@primeuix\/.*/]
 const EXTERNALS = [
   ...GLOBAL_EXTERNALS,
   ...INLINE_EXTERNALS,
@@ -38,7 +38,7 @@ function resolveComponentFile(files, name) {
 // alias
 const ALIAS_ENTRIES = [
   {
-    find: /^@primevue\/forms\/(.*)$/,
+    find: /^@diatonicvue\/forms\/(.*)$/,
     replacement: path.resolve(__dirname, './src/$1'),
     customResolver(source, importer) {
       const basedir = path.dirname(importer)
@@ -57,7 +57,7 @@ const ALIAS_ENTRIES = [
     },
   },
   {
-    find: '@primevue/forms/useform',
+    find: '@diatonicvue/forms/useform',
     replacement: path.resolve(__dirname, './src/useform/index.ts'),
   },
 ]
@@ -160,7 +160,7 @@ const ENTRY = {
         output: [
           {
             format: 'umd',
-            name: name ?? 'PrimeVue',
+            name: name ?? 'DiatonicVue',
             file: `${output}${minify ? '.min' : ''}.js`,
             globals: GLOBALS,
             exports: 'auto',

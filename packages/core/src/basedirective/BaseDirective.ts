@@ -1,18 +1,17 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module basedirective
  *
  */
 import type { DirectiveBinding, ObjectDirective, VNode } from 'vue'
-import type { PrimeVueConfiguration } from '../config'
+import type { DiatonicVueConfiguration } from '../config'
+import Base from '@diatonicvue/core/base'
+import BaseStyle from '@diatonicvue/core/base/style'
+import DiatonicVueService from '@diatonicvue/core/service'
 import { Theme, ThemeService } from '@primeuix/styled'
 import { getKeyValue, isArray, isEmpty, isFunction, isObject, isString, resolve, toCapitalCase, toFlatCase } from '@primeuix/utils/object'
 import { uuid } from '@primeuix/utils/uuid'
-import Base from '@primevue/core/base'
-import BaseStyle from '@primevue/core/base/style'
-import PrimeVueService from '@primevue/core/service'
 import { mergeProps } from 'vue'
 
 export interface DirectiveInstance<T = any, V = any> {
@@ -73,7 +72,7 @@ interface BaseDirectiveVNodeLike {
     appContext?: {
       config?: {
         globalProperties?: {
-          $primevue?: { config?: PrimeVueConfiguration }
+          $diatonicvue?: { config?: DiatonicVueConfiguration }
         }
       }
     }
@@ -106,7 +105,7 @@ interface BaseDirectiveRuntimeInstance {
   $value?: unknown
   $el?: unknown
   $style?: BaseDirectiveRuntimeStyle
-  $primevueConfig?: PrimeVueConfiguration
+  $primevueConfig?: DiatonicVueConfiguration
   $attrSelector?: string
   defaultPT?: () => Record<string, unknown>
   isUnstyled?: () => unknown
@@ -169,7 +168,7 @@ type BaseDirectiveWatchHandler = (...args: unknown[]) => unknown
 /** The merged `BaseDirective` singleton surface (default export). */
 interface BaseDirectiveApi {
   _getMeta: (...args: unknown[]) => [unknown, BaseDirectiveExtendOptions]
-  _getConfig: (binding?: DirectiveBinding, vnode?: VNode) => PrimeVueConfiguration | undefined
+  _getConfig: (binding?: DirectiveBinding, vnode?: VNode) => DiatonicVueConfiguration | undefined
   _getOptionValue: BaseDirectiveOptionResolver
   _getPTValue: (instance?: BaseDirectiveRuntimeInstance, obj?: unknown, key?: string, params?: Record<string, unknown>, searchInDefaultPT?: boolean) => unknown
   _getPTDatasets: (instance?: BaseDirectiveRuntimeInstance, key?: string) => Record<string, string>
@@ -197,7 +196,7 @@ const BaseDirective: BaseDirectiveApi = {
       ? args[0]
       : args[1]) as BaseDirectiveExtendOptions,
   ],
-  _getConfig: (binding, vnode) => (binding?.instance?.$primevue || (vnode as BaseDirectiveVNodeLike | undefined)?.ctx?.appContext?.config?.globalProperties?.$primevue)?.config,
+  _getConfig: (binding, vnode) => (binding?.instance?.$diatonicvue || (vnode as BaseDirectiveVNodeLike | undefined)?.ctx?.appContext?.config?.globalProperties?.$diatonicvue)?.config,
   _getOptionValue: getKeyValue as BaseDirectiveOptionResolver,
   _getPTValue: (instance = {} as BaseDirectiveRuntimeInstance, obj = {}, key = '', params = {}, searchInDefaultPT = true) => {
     const getValue = (...args: unknown[]) => {
@@ -450,19 +449,19 @@ const BaseDirective: BaseDirectiveApi = {
 
       // for 'config'
       watchers?.config?.call(instance, instance?.$primevueConfig)
-      PrimeVueService.on('config:change', handleWatchConfig as (evt: unknown) => void)
+      DiatonicVueService.on('config:change', handleWatchConfig as (evt: unknown) => void)
 
       // for 'config.ripple'
       watchers?.['config.ripple']?.call(instance, instance?.$primevueConfig?.ripple)
-      PrimeVueService.on('config:ripple:change', handleWatchConfigRipple as (evt: unknown) => void)
+      DiatonicVueService.on('config:ripple:change', handleWatchConfigRipple as (evt: unknown) => void)
     }
 
     const stopWatchers = (el: BaseDirectiveHostElement) => {
       const watchers = el._$instances[name].$watchersCallback
 
       if (watchers) {
-        PrimeVueService.off('config:change', watchers.config as (evt: unknown) => void)
-        PrimeVueService.off('config:ripple:change', watchers['config.ripple'] as (evt: unknown) => void)
+        DiatonicVueService.off('config:change', watchers.config as (evt: unknown) => void)
+        DiatonicVueService.off('config:ripple:change', watchers['config.ripple'] as (evt: unknown) => void)
         el._$instances[name].$watchersCallback = undefined
       }
     }

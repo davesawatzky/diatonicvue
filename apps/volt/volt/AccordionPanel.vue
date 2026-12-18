@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AccordionPanelPassThroughOptions, AccordionPanelProps } from 'primevue/accordionpanel'
-import AccordionPanel from 'primevue/accordionpanel'
+import type { AccordionPanelPassThroughOptions, AccordionPanelProps } from 'diatonicvue/accordionpanel'
+import AccordionPanel from 'diatonicvue/accordionpanel'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

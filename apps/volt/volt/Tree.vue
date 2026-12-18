@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { TreePassThroughOptions, TreeProps } from 'primevue/tree'
-import ChevronDownIcon from '@primevue/icons/chevrondown'
-import ChevronRightIcon from '@primevue/icons/chevronright'
-import SearchIcon from '@primevue/icons/search'
-import Tree from 'primevue/tree'
+import type { TreePassThroughOptions, TreeProps } from 'diatonicvue/tree'
+import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
+import ChevronRightIcon from '@diatonicvue/icons/chevronright'
+import SearchIcon from '@diatonicvue/icons/search'
+import Tree from 'diatonicvue/tree'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

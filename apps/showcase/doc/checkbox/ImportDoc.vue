@@ -3,8 +3,8 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Checkbox from 'primevue/checkbox';
-import CheckboxGroup from 'primevue/checkboxgroup';
+import Checkbox from 'diatonicvue/checkbox';
+import CheckboxGroup from 'diatonicvue/checkboxgroup';
 `,
 })
 </script>

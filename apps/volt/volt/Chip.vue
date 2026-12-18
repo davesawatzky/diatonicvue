@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ChipPassThroughOptions, ChipProps } from 'primevue/chip'
-import TimesCircleIcon from '@primevue/icons/timescircle'
-import Chip from 'primevue/chip'
+import type { ChipPassThroughOptions, ChipProps } from 'diatonicvue/chip'
+import TimesCircleIcon from '@diatonicvue/icons/timescircle'
+import Chip from 'diatonicvue/chip'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

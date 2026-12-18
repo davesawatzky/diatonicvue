@@ -4,10 +4,10 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     pt: {
         panel: {
             header: {

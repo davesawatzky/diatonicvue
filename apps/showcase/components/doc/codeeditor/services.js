@@ -9726,7 +9726,7 @@ const services = {
                         {
                             key: '7-1',
                             data: {
-                                name: 'primevue.png',
+                                name: 'diatonicvue.png',
                                 size: '30kb',
                                 type: 'Picture'
                             }

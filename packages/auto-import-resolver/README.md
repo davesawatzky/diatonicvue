@@ -1,1 +1,1 @@
-# PrimeVue AutoImportResolver
+# DiatonicVue AutoImportResolver

@@ -1,12 +1,11 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module baseiconstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style'
-import BaseStyleRuntime from '@primevue/core/base/style'
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+import BaseStyleRuntime from '@diatonicvue/core/base/style'
 
 export enum BaseIconClasses {
   root = 'p-icon',

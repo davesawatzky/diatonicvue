@@ -24,7 +24,7 @@ The theming api is open and source freely available with an extensive documentat
 
 ## Designer Api
 
-Theme Designer public endpoint is hosted at PrimeUI Store. Get a Secret Key Visit the PrimeUI Store . Purchase an Extended License of Theme Designer. Navigate to your account settings . Generate a secret key for CI/CD integration. Authentication Define a Authentication: Bearer request header to configure your secret key. Parameters The request type must be POST . Name Type Required Description name string yes Name of the theme to be generated. tokens json yes Content of the json file exported from Figma. project string yes Name of the project, possible values are "primeng" or "primevue". config.font_size string no Font size for theme preview in visual editor at website, defaults to "14px". config.font_family string no Font family for theme preview in visual editor at website, defaults to "Inter Var" Example Response A successful response returns a zip file containing the source code of the generated theme preset. The content-type header of this type of response is application/zip . Error Handling When theme generation fails, a json response is returned with application/json content-type header. The response contains an error object with code and message .
+Theme Designer public endpoint is hosted at PrimeUI Store. Get a Secret Key Visit the PrimeUI Store . Purchase an Extended License of Theme Designer. Navigate to your account settings . Generate a secret key for CI/CD integration. Authentication Define a Authentication: Bearer request header to configure your secret key. Parameters The request type must be POST . Name Type Required Description name string yes Name of the theme to be generated. tokens json yes Content of the json file exported from Figma. project string yes Name of the project, possible values are "primeng" or "diatonicvue". config.font_size string no Font size for theme preview in visual editor at website, defaults to "14px". config.font_family string no Font family for theme preview in visual editor at website, defaults to "Inter Var" Example Response A successful response returns a zip file containing the source code of the generated theme preset. The content-type header of this type of response is application/zip . Error Handling When theme generation fails, a json response is returned with application/json content-type header. The response contains an error object with code and message .
 
 ## Figma
 
@@ -44,7 +44,7 @@ Before diving into the implementation details, if you would like to understand t
 
 ## Bitbucket
 
-The BitBucket integration is implemented by executing a custom pipe whenever the tokens file changes. 1. Add Secret Key to Repository Secrets Go to your BitBucket repository. Navigate to Repository Settings > Repository Variables . Give a name such as: THEME_DESIGNER_SECRET_KEY . Value: Your API key from Prime Theme Designer. Click Add . 2. Add the pipe configuration to your bitbucket-pipelines.yml Define the configuration parameters for the Designer API and add the pipe as a runnable script to the action. Notice that, the referenced pipe is executed as a script rather than a pipe from the BitBucket pipe registry as PrimeTek currently has no intentions to maintain an official pipe for BitBucket. You may further improve this example by building a dockerized pipe that is accessible in the BitBucket Registry to refer it with the pipe config in yml. 3. Test Integration Edit a token in Tokens Studio in Figma and click Push to BitBucket button to update the tokens file in your Git repository, triggering the configured BitBucket Pipe. The pipe then sends the updated file content to the Theme Designer API, receives the generated theme code, and commits the resulting changes back to your repository. An example repository is available at BitBucket that you may use as a starter.
+The BitBucket integration is implemented by executing a custom pipe whenever the tokens file changes. 1. Add Secret Key to Repository Secrets Go to your BitBucket repository. Navigate to Repository Settings > Repository Variables . Give a name such as: THEME_DESIGNER_SECRET_KEY . Value: Your API key from Prime Theme Designer. Click Add . 2. Add the pipe configuration to your bitbucket-pipelines.yml Define the configuration parameters for the Designer API and add the pipe as a runnable script to the action. Notice that, the referenced pipe is executed as a script rather than a pipe from the BitBucket pipe registry as Diatonic currently has no intentions to maintain an official pipe for BitBucket. You may further improve this example by building a dockerized pipe that is accessible in the BitBucket Registry to refer it with the pipe config in yml. 3. Test Integration Edit a token in Tokens Studio in Figma and click Push to BitBucket button to update the tokens file in your Git repository, triggering the configured BitBucket Pipe. The pipe then sends the updated file content to the Theme Designer API, receives the generated theme code, and commits the resulting changes back to your repository. An example repository is available at BitBucket that you may use as a starter.
 
 ```vue
 image: atlassian/default-image:4
@@ -64,7 +64,7 @@ pipelines:
                   - chmod +x pipe.sh
                   - export DESIGNER_SECRET="\${THEME_DESIGNER_SECRET_KEY}"
                   - export THEME_NAME="acme-theme"
-                  - export PROJECT="primevue"
+                  - export PROJECT="diatonicvue"
                   - export FONT_SIZE="14px"
                   - export FONT_FAMILY="Inter Var"
                   - export TOKENS_PATH="./tokens.json"
@@ -100,7 +100,7 @@ jobs:
               with:
                   designer-secret: \${{ secrets.THEME_DESIGNER_SECRET_KEY }}
                   theme-name: "acme"
-                  project: "primevue"
+                  project: "diatonicvue"
                   font-size: "14px"
                   font-family: "Inter Var"
                   tokens-path: "tokens.json"
@@ -116,7 +116,7 @@ variables:
     # Set these as GitLab CI/CD variables for security
     DESIGNER_SECRET: \${THEME_DESIGNER_SECRET_KEY}
     THEME_NAME: "my-custom-theme"
-    PROJECT: "primevue" # or your target project
+    PROJECT: "diatonicvue" # or your target project
     TOKENS_PATH: "./tokens.json"
     OUTPUT_DIR: "./my-custom-theme"
     # Optional configuration

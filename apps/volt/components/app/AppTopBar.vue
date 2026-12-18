@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
   <div ref="container" class="layout-topbar">
     <div class="layout-topbar-inner">
       <div class="layout-topbar-logo-container">
-        <PrimeVueNuxtLink to="/" class="layout-topbar-logo" aria-label="PrimeVue logo">
+        <DiatonicVueNuxtLink to="/" class="layout-topbar-logo" aria-label="DiatonicVue logo">
           <svg width="109" height="40" viewBox="0 0 109 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-22">
             <path
               d="M102.304 16.4701C102.304 16.6034 102.25 16.7234 102.144 16.8301C102.064 16.9101 101.957 16.9501 101.824 16.9501H97.9837C97.8503 16.9501 97.7837 17.0168 97.7837 17.1501V25.6301C97.7837 26.5101 97.957 27.1634 98.3037 27.5901C98.677 28.0168 99.2637 28.2301 100.064 28.2301H101.384C101.517 28.2301 101.624 28.2834 101.704 28.3901C101.81 28.4701 101.864 28.5768 101.864 28.7101V32.5101C101.864 32.8034 101.704 32.9768 101.384 33.0301C100.264 33.0834 99.4637 33.1101 98.9837 33.1101C96.7703 33.1101 95.117 32.7501 94.0237 32.0301C92.9303 31.2834 92.3703 29.8968 92.3437 27.8701V17.1501C92.3437 17.0168 92.277 16.9501 92.1437 16.9501H89.8637C89.7303 16.9501 89.6103 16.9101 89.5037 16.8301C89.4237 16.7234 89.3837 16.6034 89.3837 16.4701V12.9101C89.3837 12.7768 89.4237 12.6701 89.5037 12.5901C89.6103 12.4834 89.7303 12.4301 89.8637 12.4301H92.1437C92.277 12.4301 92.3437 12.3634 92.3437 12.2301V7.47011C92.3437 7.33678 92.3837 7.23011 92.4637 7.15011C92.5703 7.04345 92.6903 6.99011 92.8237 6.99011H97.3037C97.437 6.99011 97.5437 7.04345 97.6237 7.15011C97.7303 7.23011 97.7837 7.33678 97.7837 7.47011V12.2301C97.7837 12.3634 97.8503 12.4301 97.9837 12.4301H101.824C101.957 12.4301 102.064 12.4834 102.144 12.5901C102.25 12.6701 102.304 12.7768 102.304 12.9101V16.4701Z"
@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
               fill="var(--p-primary-color)"
             />
           </svg>
-        </PrimeVueNuxtLink>
+        </DiatonicVueNuxtLink>
       </div>
 
       <ul class="topbar-items">
@@ -96,17 +96,12 @@ onBeforeUnmount(() => {
           <div id="docsearch" />
         </li>
         <li>
-          <a href="https://github.com/primefaces/primevue/tree/master/apps/volt/volt" target="_blank" rel="noopener noreferrer" class="topbar-item">
+          <a href="https://github.com/davesawatzky/diatonicvue/tree/master/apps/volt/volt" target="_blank" rel="noopener noreferrer" class="topbar-item">
             <i class="pi pi-github" />
           </a>
         </li>
         <li>
-          <a href="https://discord.gg/gzKFYnpmCY" target="_blank" rel="noopener noreferrer" class="topbar-item">
-            <i class="pi pi-discord" />
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/orgs/primefaces/discussions" target="_blank" rel="noopener noreferrer" class="topbar-item">
+          <a href="https://github.com/davesawatzky/diatonicvue/discussions" target="_blank" rel="noopener noreferrer" class="topbar-item">
             <i class="pi pi-comments" />
           </a>
         </li>

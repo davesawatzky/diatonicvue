@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { usePrimeVue } from 'primevue/config'
-import { useToast } from 'primevue/usetoast'
+import { useDiatonicVue } from 'diatonicvue/config'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
 defineOptions({ name: 'Cards' })
 const toast = useToast()
-const $primevue = usePrimeVue()
+const $diatonicvue = useDiatonicVue()
 
 const files = ref<any[]>([])
 const totalSize = ref(0)
@@ -126,7 +126,7 @@ function onTemplatedUpload(_event?: any) {
 function formatSize(bytes: any) {
   const k = 1024
   const dm = 3
-  const sizes = $primevue.config.locale.fileSizeTypes
+  const sizes = $diatonicvue.config.locale.fileSizeTypes
   if (bytes === 0) {
     return `0 ${sizes[0]}`
   }
@@ -503,7 +503,7 @@ function search() {}
                     Brook Simmons
                   </div>
                   <div class="text-sm text-muted-color leading-5 line-clamp-4">
-                    brook.sim42@primevue.org
+                    brook.sim42@diatonicvue.org
                   </div>
                 </div>
                 <Select
@@ -528,7 +528,7 @@ function search() {}
                     Dianne Russell
                   </div>
                   <div class="text-sm text-muted-color leading-5 line-clamp-4">
-                    di.russ23@primevue.org
+                    di.russ23@diatonicvue.org
                   </div>
                 </div>
                 <Select
@@ -553,7 +553,7 @@ function search() {}
                     Jacob Jones
                   </div>
                   <div class="text-sm text-muted-color leading-5 line-clamp-4">
-                    jac.jon87@primevue.org
+                    jac.jon87@diatonicvue.org
                   </div>
                 </div>
                 <Select

@@ -123,9 +123,9 @@ const value3 = ref(null);
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      FloatLabel visually integrates a label with its form element. Visit <PrimeVueNuxtLink to="/floatlabel">
+      FloatLabel visually integrates a label with its form element. Visit <DiatonicVueNuxtLink to="/floatlabel">
         FloatLabel
-      </PrimeVueNuxtLink> documentation for more information.
+      </DiatonicVueNuxtLink> documentation for more information.
     </p>
   </DocSectionText>
   <div class="card flex flex-col md:items-end md:flex-row gap-4">

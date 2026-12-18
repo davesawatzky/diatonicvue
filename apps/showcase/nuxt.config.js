@@ -6,28 +6,28 @@ import tailwindcss from '@tailwindcss/vite'
 const baseUrl = '/'
 
 const alias = {
-  'primevue': path.resolve(__dirname, '../../packages/primevue/src'),
-  '@primevue/core': path.resolve(__dirname, '../../packages/core/src'),
-  '@primevue/icons': path.resolve(__dirname, '../../packages/icons/src'),
+  'diatonicvue': path.resolve(__dirname, '../../packages/diatonicvue/src'),
+  '@diatonicvue/core': path.resolve(__dirname, '../../packages/core/src'),
+  '@diatonicvue/icons': path.resolve(__dirname, '../../packages/icons/src'),
 }
 
 // Nuxt validates auto-import sources with exsolve, which — like Node ESM —
-// refuses to resolve directories (ERR_UNSUPPORTED_DIR_IMPORT). The `primevue`
+// refuses to resolve directories (ERR_UNSUPPORTED_DIR_IMPORT). The `diatonicvue`
 // alias above points at package src dirs whose entry is declared in each
-// dir's package.json, so directory-level sources like `primevue/usestyle`
+// dir's package.json, so directory-level sources like `diatonicvue/usestyle`
 // fail that validation (NUXT_B6005) even though Vite/nitro/TS resolve them
 // fine. Expanding composable sources to the concrete entry file — read from
 // the dir's package.json, no naming-convention guessing — keeps every
 // resolver happy: Vite/nitro hit the file via the alias, Nuxt's validator
 // is satisfied, and types/imports.d.ts gets a direct declaration path.
-function primeVueEntryPath(from) {
-  if (!from.startsWith('primevue/'))
+function diatonicVueEntryPath(from) {
+  if (!from.startsWith('diatonicvue/'))
     return from
-  const sub = from.slice('primevue/'.length)
+  const sub = from.slice('diatonicvue/'.length)
   if (!sub || sub.includes('/'))
     return from
   try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(alias.primevue, sub, 'package.json'), 'utf8'))
+    const pkg = JSON.parse(fs.readFileSync(path.join(alias.diatonicvue, sub, 'package.json'), 'utf8'))
     const entry = pkg.module || pkg.main
     return entry
       ? `${from}/${entry.replace(/^\.\//, '')}`
@@ -105,7 +105,7 @@ export default defineNuxtConfig({
     app: 'app',
   },
   devtools: { enabled: false },
-  modules: ['@primevue/nuxt-module'],
+  modules: ['@diatonicvue/nuxt-module'],
   components: [
     {
       path: '~/components',
@@ -146,34 +146,34 @@ export default defineNuxtConfig({
     },
     ...markdownRedirects,
   },
-  primevue: {
-    usePrimeVue: process.env.DEV_ENV !== 'hot',
-    autoImport: true, // When enabled, the module automatically imports PrimeVue components and directives used throughout the application.
+  diatonicvue: {
+    useDiatonicVue: process.env.DEV_ENV !== 'hot',
+    autoImport: true, // When enabled, the module automatically imports DiatonicVue components and directives used throughout the application.
     importTheme: { from: '@/themes/app-theme.js' },
     // Composable auto-import sources are directory-level specifiers
-    // (`primevue/usestyle`); point them at their concrete entry file so
+    // (`diatonicvue/usestyle`); point them at their concrete entry file so
     // Nuxt's exsolve-based source validation can resolve them (see
-    // primeVueEntryPath above).
+    // diatonicVueEntryPath above).
     resolvePath: ({ from, type }) => (type === 'composable'
-      ? primeVueEntryPath(from)
+      ? diatonicVueEntryPath(from)
       : from),
   },
   app: {
     baseURL: baseUrl,
     head: {
-      title: 'PrimeVue - Vue UI Component Library',
+      title: 'DiatonicVue - Vue UI Component Library',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
         { name: 'robots', content: 'index,follow' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:site', content: '@primevue' },
-        { name: 'twitter:title', content: 'PrimeVue | Vue UI Component Library' },
+        { name: 'twitter:site', content: '@diatonicvue' },
+        { name: 'twitter:title', content: 'DiatonicVue | Vue UI Component Library' },
         { name: 'twitter:description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'PrimeVue | Vue UI Component Library' },
-        { property: 'og:url', content: 'https://primevue.org/' },
+        { property: 'og:title', content: 'DiatonicVue | Vue UI Component Library' },
+        { property: 'og:url', content: 'https://diatonicvue.org/' },
         { property: 'og:description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
         { property: 'og:image', content: 'https://www.primefaces.org/static/social/primevue-preview.jpg' },
         { property: 'og:ttl', content: '604800' },

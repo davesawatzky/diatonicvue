@@ -33,8 +33,8 @@ abort. Scopes marked "ts-only" had NOT covered their `.vue` files.
 | themes | 1 | `@primeuix` subpath resolution artifact (node10) |
 | icons | 10 | ts-only — 48 `.vue` files unchecked |
 | forms | 14 | ts-only — 2 `.vue` files unchecked |
-| primevue | 1450 | 160 `.vue` files, 126 with errors; ~193 are TS2307/TS2305 resolution artifacts (`@primeuix/utils/dom` etc. — build resolves them, node10 configs can't see them); concentrated: DatePicker 285, DataTable 121, InputNumber 46, MultiSelect 43, PickList 42, Listbox 42 |
-| showcase | 2678 | 1597 app/doc code + 1081 in pulled-in primevue sources |
+| diatonicvue | 1450 | 160 `.vue` files, 126 with errors; ~193 are TS2307/TS2305 resolution artifacts (`@primeuix/utils/dom` etc. — build resolves them, node10 configs can't see them); concentrated: DatePicker 285, DataTable 121, InputNumber 46, MultiSelect 43, PickList 42, Listbox 42 |
+| showcase | 2678 | 1597 app/doc code + 1081 in pulled-in diatonicvue sources |
 | volt | 186 | existing gate (`pnpm --filter volt typecheck`); strict via Nuxt default |
 | metadata | 17 | non-strict config |
 | auto-import-resolver | 179 | non-strict config |
@@ -66,11 +66,11 @@ resolution artifacts.
 
 - T0.1 Modernize the 7 stale tsconfigs: drop `baseUrl`,
   `moduleResolution` → `bundler` (core + Nuxt-generated configs already
-  prove the pattern); add `**/*.vue` to `include` for primevue/icons/forms
+  prove the pattern); add `**/*.vue` to `include` for diatonicvue/icons/forms
   (plain tsc ignores `.vue`; vue-tsc checks it).
 - T0.2 `vue-tsc@^3.4.1` into root devDeps (shared-build-deps pattern, cf.
   `e0ad81d27` catalog consolidation); `pnpm install` lockfile refresh.
-- T0.3 Gates: per-package `typecheck` scripts (vue-tsc for primevue/icons/
+- T0.3 Gates: per-package `typecheck` scripts (vue-tsc for diatonicvue/icons/
   forms + apps; tsc elsewhere), new `apps/showcase/tsconfig.typecheck.json`
   (showcase's main tsconfig intentionally overrides `include` to `.d.ts`-only
   for global types — the gate config extends `.nuxt/tsconfig.json` instead),
@@ -93,9 +93,9 @@ after bundler resolution). One package per commit, gate green per package.
 
 ### Phase 2: fix the mountain, dependency order
 
-primevue (batches by component cluster; DatePicker+DataTable ≈ 28% of its
+diatonicvue (batches by component cluster; DatePicker+DataTable ≈ 28% of its
 errors) → icons/forms `.vue` layers → volt (186) → showcase (library-side
-count shrinks as primevue lands; app-side ~1597 is doc-page implicit-any +
+count shrinks as diatonicvue lands; app-side ~1597 is doc-page implicit-any +
 null-safety work). Per-error-class strategies: TS7006 → param types (slot
 scopes, emit handlers); TS2339 → triage real API gap vs artifact;
 TS18046/7/8 → narrowing. Public-API flag list maintained (decision 2).
@@ -110,7 +110,7 @@ baseline) + lint gates green; final record.
 | Risk | Impact | Mitigation |
 |---|---|---|
 | bundler-resolution change shifts module resolution | Med | core already runs it with 0 errors; full build chain verified in Phase 0; no build tooling reads these configs (grep-verified) |
-| `skipLibCheck: false` (primevue/themes/icons/forms) surfaces third-party `.d.ts` noise | Med | measure at gate time; if noise floods, revisit per-package and flag to user |
+| `skipLibCheck: false` (diatonicvue/themes/icons/forms) surfaces third-party `.d.ts` noise | Med | measure at gate time; if noise floods, revisit per-package and flag to user |
 | Public API drift while fixing errors | High | flag list + user review (decision 2) |
 | Gate red for a long time (large backlog) | Low | separate script until green (decision 3); counts recorded per phase |
 

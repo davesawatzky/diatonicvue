@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 import ProductListDemo from './ProductListDemo';
-import { useDialog } from 'primevue/usedialog';
+import { useDialog } from 'diatonicvue/usedialog';
 
 const dialog = useDialog();
 

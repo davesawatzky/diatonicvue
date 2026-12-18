@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -139,7 +139,7 @@ data() {
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();

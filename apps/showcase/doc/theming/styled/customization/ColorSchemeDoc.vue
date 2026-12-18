@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
@@ -20,7 +20,7 @@ const MyPreset = definePreset(Aura, {
     }
 });
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: MyPreset
     }

@@ -5,7 +5,7 @@ Popover is a container component that can overlay other components on page.
 ## Import
 
 ```javascript
-import Popover from 'primevue/popover';
+import Popover from 'diatonicvue/popover';
 ```
 
 ## Accessibility
@@ -24,7 +24,7 @@ Popover is accessed via its ref and visibility is controlled using toggle , show
         <div>
             <span class="font-medium block mb-2">Share this document</span>
             <InputGroup>
-                <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
+                <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                 <InputGroupAddon>
                     <i class="pi pi-copy"></i>
                 </InputGroupAddon>
@@ -169,7 +169,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
 
 <script setup>
 import { ref, onMounted, nextTick } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {

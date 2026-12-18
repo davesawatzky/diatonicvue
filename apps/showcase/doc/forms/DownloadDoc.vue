@@ -4,13 +4,13 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 # Using npm
-npm install @primevue/forms
+npm install @diatonicvue/forms
 
 # Using yarn
-yarn add @primevue/forms
+yarn add @diatonicvue/forms
 
 # Using pnpm
-pnpm add @primevue/forms
+pnpm add @diatonicvue/forms
 `,
 })
 </script>

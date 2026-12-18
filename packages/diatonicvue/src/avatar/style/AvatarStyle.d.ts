@@ -1,0 +1,28 @@
+/**
+ *
+ * Avatar represents people using icons, labels and images.
+ *
+ *
+ * @module avatarstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum AvatarClasses {
+  /**
+   * Class name of the root element
+   */
+  root = 'p-avatar',
+  /**
+   * Class name of the label element
+   */
+  label = 'p-avatar-label',
+  /**
+   * Class name of the icon element
+   */
+  icon = 'p-avatar-icon',
+}
+export interface AvatarStyle extends BaseStyle {
+}
+declare const avatarStyle: BaseStyle
+export default avatarStyle

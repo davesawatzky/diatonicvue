@@ -3,11 +3,11 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Tabs from 'primevue/tabs';
-import TabList from 'primevue/tablist';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
+import Tabs from 'diatonicvue/tabs';
+import TabList from 'diatonicvue/tablist';
+import Tab from 'diatonicvue/tab';
+import TabPanels from 'diatonicvue/tabpanels';
+import TabPanel from 'diatonicvue/tabpanel';
 `,
 })
 </script>

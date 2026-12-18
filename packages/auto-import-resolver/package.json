@@ -1,18 +1,18 @@
 {
-  "name": "@primevue/auto-import-resolver",
+  "name": "@diatonicvue/auto-import-resolver",
   "type": "module",
-  "version": "4.5.5",
+  "version": "1.0.0",
   "description": "",
-  "author": "PrimeTek Informatics",
+  "author": "Diatonic Web Designa and Development",
   "license": "MIT",
-  "homepage": "https://primevue.org/",
+  "homepage": "https://diatonic.io/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/primefaces/primevue.git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
     "directory": "packages/auto-import-resolver"
   },
   "bugs": {
-    "url": "https://github.com/primefaces/primevue/issues"
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
   },
   "main": "./index.ts",
   "module": "./index.ts",
@@ -44,7 +44,7 @@
     "dev:link": "pnpm link --global && npm link"
   },
   "dependencies": {
-    "@primevue/metadata": "workspace:*"
+    "@diatonicvue/metadata": "workspace:*"
   },
   "devDependencies": {
     "tsup": "catalog:",

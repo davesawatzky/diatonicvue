@@ -1,5 +1,5 @@
-import type { DefineComponent } from '@primevue/core'
-import type { Icon } from '@primevue/icons/baseicon'
+import type { DefineComponent } from '@diatonicvue/core'
+import type { Icon } from '@diatonicvue/icons/baseicon'
 
 declare class CheckIcon extends Icon {
 }

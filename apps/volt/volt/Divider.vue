@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DividerPassThroughOptions, DividerProps } from 'primevue/divider'
-import Divider from 'primevue/divider'
+import type { DividerPassThroughOptions, DividerProps } from 'diatonicvue/divider'
+import Divider from 'diatonicvue/divider'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import { Form } from '@primevue/forms';
+import { Form } from '@diatonicvue/forms';
 `,
 })
 </script>

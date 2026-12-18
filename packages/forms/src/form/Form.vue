@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { useFormFieldOptions, useFormFieldProps, useFormOptions, useFormReturn } from '@primevue/forms/useform'
+import type { useFormFieldOptions, useFormFieldProps, useFormOptions, useFormReturn } from '@diatonicvue/forms/useform'
 import type { PropType } from 'vue'
+import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
+import FormStyle from '@diatonicvue/forms/form/style'
+import { useForm } from '@diatonicvue/forms/useform'
 import { omit } from '@primeuix/utils'
-import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
-import FormStyle from '@primevue/forms/form/style'
-import { useForm } from '@primevue/forms/useform'
 import { provide, ref } from 'vue'
 
 defineOptions({

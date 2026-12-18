@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CardPassThroughOptions, CardProps } from 'primevue/card'
-import Card from 'primevue/card'
+import type { CardPassThroughOptions, CardProps } from 'diatonicvue/card'
+import Card from 'diatonicvue/card'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

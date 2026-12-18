@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import MultiSelect from 'primevue/multiselect';
+import MultiSelect from 'diatonicvue/multiselect';
 `,
 })
 </script>

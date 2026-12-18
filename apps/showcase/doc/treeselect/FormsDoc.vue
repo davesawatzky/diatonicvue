@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { TreeNode } from 'primevue/treenode'
-import { zodResolver } from '@primevue/forms/resolvers/zod'
-import { useToast } from 'primevue/usetoast'
+import type { TreeNode } from 'diatonicvue/treenode'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
 import { onMounted, ref } from 'vue'
 import { z } from 'zod'
 import { NodeService } from '@/service/NodeService'
@@ -44,7 +44,7 @@ const code = ref({
 </template>
 
 <script>
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
 import { NodeService } from '/service/NodeService';
 
@@ -88,8 +88,8 @@ export default {
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 import { NodeService } from '/service/NodeService';
 

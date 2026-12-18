@@ -7,9 +7,9 @@ import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
-        '@primevue/nuxt-module'
+        '@diatonicvue/nuxt-module'
     ],
-    primevue: {
+    diatonicvue: {
         options: {
             theme: {
                 preset: Aura

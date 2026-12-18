@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
-import { FilterMatchMode, FilterService } from '@primevue/core/api'
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
+import { FilterMatchMode, FilterService } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 
@@ -72,7 +72,7 @@ const code = ref(`
 
 <script setup lang="ts">
 import AutoComplete from '@/volt/AutoComplete.vue';
-import { FilterMatchMode, FilterService } from '@primevue/core/api';
+import { FilterMatchMode, FilterService } from '@diatonicvue/core/api';
 import { ref } from 'vue';
 
 const selectedCity = ref(null);

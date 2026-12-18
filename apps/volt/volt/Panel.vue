@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { PanelPassThroughOptions, PanelProps } from 'primevue/panel'
-import MinusIcon from '@primevue/icons/minus'
-import PlusIcon from '@primevue/icons/plus'
-import Panel from 'primevue/panel'
+import type { PanelPassThroughOptions, PanelProps } from 'diatonicvue/panel'
+import MinusIcon from '@diatonicvue/icons/minus'
+import PlusIcon from '@diatonicvue/icons/plus'
+import Panel from 'diatonicvue/panel'
 import { ref } from 'vue'
 import SecondaryButton from './SecondaryButton.vue'
 import { ptViewMerge } from './utils'

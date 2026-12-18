@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import DeferredContent from 'primevue/deferredcontent';
+import DeferredContent from 'diatonicvue/deferredcontent';
 `,
 })
 </script>

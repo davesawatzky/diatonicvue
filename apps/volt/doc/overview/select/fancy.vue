@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import ChevronDownIcon from '@primevue/icons/chevrondown'
-import Select from 'primevue/select'
+import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
+import Select from 'diatonicvue/select'
 import { ref } from 'vue'
 
 const theme = ref({

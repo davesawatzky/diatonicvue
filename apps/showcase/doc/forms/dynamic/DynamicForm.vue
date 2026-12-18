@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ZodTypeAny } from 'zod'
 import type { DynamicFormContext } from './types'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
 import { isNotEmpty } from '@primeuix/utils'
-import { zodResolver } from '@primevue/forms/resolvers/zod'
 import { z } from 'zod'
 import DynamicFormControl from './DynamicFormControl.vue'
 import DynamicFormField from './DynamicFormField.vue'

@@ -4,15 +4,15 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 const app = createApp(App);
 
-app.use(PrimeVue, { ripple: true });
+app.use(DiatonicVue, { ripple: true });
 `,
 })
 const code2 = ref({
   basic: `
-import Ripple from 'primevue/ripple';
+import Ripple from 'diatonicvue/ripple';
 
 app.directive('ripple', Ripple);
 `,
@@ -21,7 +21,7 @@ app.directive('ripple', Ripple);
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the PrimeVue setup.</p>
+    <p>Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the DiatonicVue setup.</p>
 
     <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
 

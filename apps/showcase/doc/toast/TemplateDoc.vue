@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
 const toast = useToast()
@@ -85,7 +85,7 @@ export default {
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { ref } from 'vue';
 const toast = useToast();
 const visible = ref(false);

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
-import FormFieldStyle from '@primevue/forms/formfield/style'
+import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
+import FormFieldStyle from '@diatonicvue/forms/formfield/style'
 import { computed, inject, provide, watch } from 'vue'
 
 defineOptions({

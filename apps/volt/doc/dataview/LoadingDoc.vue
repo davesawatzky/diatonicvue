@@ -99,9 +99,9 @@ const options = ref(['list', 'grid']);
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      While data is being loaded, <PrimeVueNuxtLink to="/skeleton">
+      While data is being loaded, <DiatonicVueNuxtLink to="/skeleton">
         Skeleton
-      </PrimeVueNuxtLink> component may be used to indicate the busy state.
+      </DiatonicVueNuxtLink> component may be used to indicate the busy state.
     </p>
   </DocSectionText>
   <div class="card">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
 const toast = useToast()
@@ -42,7 +42,7 @@ const code = ref({
 <SplitButton :model="items" @click="save" severity="contrast">
     <span class="flex items-center font-bold">
         <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-        <span>PrimeVue</span>
+        <span>DiatonicVue</span>
     </span>
 </SplitButton>
 `,
@@ -53,7 +53,7 @@ const code = ref({
         <SplitButton :model="items" @click="save" severity="contrast">
             <span class="flex items-center font-bold">
                 <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-                <span>PrimeVue</span>
+                <span>DiatonicVue</span>
             </span>
         </SplitButton>
     </div>
@@ -103,14 +103,14 @@ export default {
         <SplitButton :model="items" @click="save" severity="contrast">
             <span class="flex items-center font-bold">
                 <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-                <span>PrimeVue</span>
+                <span>DiatonicVue</span>
             </span>
         </SplitButton>
     </div>
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -162,7 +162,7 @@ function save() {
     <SplitButton :model="items" severity="contrast" @click="save">
       <span class="flex items-center font-bold">
         <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem">
-        <span>PrimeVue</span>
+        <span>DiatonicVue</span>
       </span>
     </SplitButton>
   </div>

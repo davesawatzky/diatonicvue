@@ -15,7 +15,7 @@
     "url": "https://github.com/davesawatzky/diatonicvue/issues"
   },
   "keywords": [
-    "primevue",
+    "diatonicvue",
     "vue",
     "vue.js",
     "vue2",
@@ -44,17 +44,17 @@
     "build:llmdocs": "node ./scripts/build-llm-docs.mjs"
   },
   "dependencies": {
+    "@diatonicvue/core": "workspace:*",
+    "@diatonicvue/forms": "workspace:*",
+    "@diatonicvue/icons": "workspace:*",
+    "@diatonicvue/nuxt-module": "workspace:*",
     "@docsearch/js": "catalog:app",
     "@primeuix/styles": "catalog:",
     "@primeuix/themes": "catalog:",
     "@primeuix/utils": "catalog:",
-    "@primevue/core": "workspace:*",
-    "@primevue/forms": "workspace:*",
-    "@primevue/icons": "workspace:*",
-    "@primevue/nuxt-module": "workspace:*",
     "chart.js": "catalog:app",
+    "diatonicvue": "workspace:*",
     "primeicons": "catalog:",
-    "primevue": "workspace:*",
     "quill": "catalog:app",
     "superstruct": "^2.0.2",
     "valibot": "^1.2.0",

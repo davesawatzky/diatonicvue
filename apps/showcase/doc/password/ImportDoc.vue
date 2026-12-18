@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Password from 'primevue/password';
+import Password from 'diatonicvue/password';
 `,
 })
 </script>

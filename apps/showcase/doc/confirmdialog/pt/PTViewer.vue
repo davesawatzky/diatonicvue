@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useConfirm } from 'primevue/useconfirm'
-import { useToast } from 'primevue/usetoast'
+import { useConfirm } from 'diatonicvue/useconfirm'
+import { useToast } from 'diatonicvue/usetoast'
 import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 

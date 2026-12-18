@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import FileUpload from 'primevue/fileupload';
+import FileUpload from 'diatonicvue/fileupload';
 `,
 })
 </script>

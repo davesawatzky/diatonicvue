@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ToastPassThroughOptions, ToastProps } from 'primevue/toast'
-import TimesIcon from '@primevue/icons/times'
-import Toast from 'primevue/toast'
+import type { ToastPassThroughOptions, ToastProps } from 'diatonicvue/toast'
+import TimesIcon from '@diatonicvue/icons/times'
+import Toast from 'diatonicvue/toast'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -3,8 +3,8 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import TreeTable from 'primevue/treetable';
-import Column from 'primevue/column';
+import TreeTable from 'diatonicvue/treetable';
+import Column from 'diatonicvue/column';
 `,
 })
 </script>

@@ -17,8 +17,8 @@ const apolloData = ref({
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-hero-dashboard1.png',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-hero-dashboard2.png',
           description: 'A spectacular application template for Vue based on Vite featuring light-dark modes with 8 surface colors, 7 menu layouts, various menu themes, sample apps, ready to use template pages and 3 presets.',
-          liveHref: 'https://apollo.primevue.org',
-          docHref: 'https://apollo.primevue.org/documentation',
+          liveHref: 'https://apollo.diatonicvue.org',
+          docHref: 'https://apollo.diatonicvue.org/documentation',
           storeHref: 'https://primeui.store/templates/vue/apollo',
           pattern: {
             className: 'select-none absolute md:bottom-0 bottom-80 left-0 z-[6] md:w-[95rem] h-auto w-[90rem] opacity-60',
@@ -31,7 +31,7 @@ const apolloData = ref({
       name: markRaw(TemplateLicense),
       props: {
         license: {
-          documentLink: 'https://apollo.primevue.org/documentation/',
+          documentLink: 'https://apollo.diatonicvue.org/documentation/',
           description: 'The download package is a Vite-based project containing all application source codes deployed at the live demo. The project code is written in JavaScript.',
           showDiscount: false,
           licenseDetails: [
@@ -133,7 +133,7 @@ const apolloData = ref({
           {
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features1-feature2.png',
             title: 'E-Commerce Pages',
-            description: 'Apollo offers E-commerce pages to kickstart your e-commerce project powered by PrimeBlocks.',
+            description: 'Apollo offers E-commerce pages to kickstart your e-commerce project.',
           },
           {
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features1-feature3.png',
@@ -164,15 +164,9 @@ const apolloData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Apollo ships with PrimeIcons, PrimeTek’s modern icon library including a wide range of icons for your applications.',
+            description: 'Apollo ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {
@@ -184,14 +178,11 @@ const apolloData = ref({
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                    template and requires a separate purchase.`,
         description4: `
                     Apollo uses Figma as the design tool. It will be possible to download the Figma file after your purchase. You can
                     <a href="https://www.figma.com/design/p2G3F7XAaZZrlbfLY30P8s/Preview-%7C-Apollo-%7C%C2%A02.0.0?node-id=138-5712&t=aL4nSTPYv133sC0f-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a>
-                    before the purchase. Note that PrimeVue UI components are excluded from the Apollo Figma file as they are available in
-                    <PrimeVueNuxtLink to="/uikit">PrimeOne for Figma</PrimeVueNuxtLink> only.`,
+                    before the purchase. Note that DiatonicVue UI components are excluded from the Apollo Figma file as they are available in
+                    <DiatonicVueNuxtLink to="/uikit">the Figma UI Kit</DiatonicVueNuxtLink> only.`,
       },
     },
     {
@@ -205,9 +196,8 @@ const apolloData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

@@ -240,37 +240,31 @@ const preferences = ref([
 const opportunities = ref([
   {
     title: 'Apollo',
-    link: 'https://primevue.org/templates/apollo/',
     image: 'https://primefaces.org/cdn/primevue/images/layouts/apollo-vue.jpg',
     text: 'Keep your application fresh with Apollo, the newest and most modern template available.',
   },
   {
     title: 'Ultima',
-    link: 'https://primevue.org/templates/ultima/',
     image: 'https://primefaces.org/cdn/primevue/images/layouts/ultima-vue.jpg',
     text: 'Elevate your application\'s intuitiveness with Ultima\'s premium Material Design interface.',
   },
   {
     title: 'Diamond',
-    link: 'https://primevue.org/templates/diamond/',
     image: 'https://primefaces.org/cdn/primevue/images/layouts/diamond-remastered-vue.jpg',
     text: 'Handle complex operations with elegance with Diamond\'s robust and powerful premium design.',
   },
   {
     title: 'Atlantis',
-    link: 'https://primevue.org/templates/atlantis/',
     image: 'https://primefaces.org/cdn/primevue/images/layouts/atlantis-vue.jpg',
     text: 'Boost your application\'s capabilities, customization with the Atlantis template.',
   },
   {
     title: 'Verona',
-    link: 'https://primevue.org/templates/verona/',
     image: 'https://primefaces.org/cdn/primevue/images/layouts/verona-vue.jpg',
     text: 'Achieve sophistication and subtlety with Verona\'s minimalistic, content-focused design.',
   },
   {
     title: 'Freya',
-    link: 'https://primevue.org/templates/freya/',
     image: 'https://primefaces.org/cdn/primevue/images/layouts/freya-vue.png',
     text: 'Give your application a sleek, updated look with Freya\'s chic and modern premium template.',
   },
@@ -677,14 +671,14 @@ onMounted(() => {
         The Next-Gen UI Suite for <span class="font-bold text-primary">Vue.js</span>
       </h1>
       <p class="text-center mt-0 mb-8 text-surface-500 dark:text-surface-400 font-medium text-xl leading-relaxed lg:px-56">
-        Enhance your web applications with PrimeVue's comprehensive suite of customizable, feature-rich UI components. With PrimeVue, turning your development vision into reality has never been easier.
+        Enhance your web applications with DiatonicVue's comprehensive suite of customizable, feature-rich UI components. With DiatonicVue, turning your development vision into reality has never been easier.
       </p>
       <div class="flex items-center gap-4">
-        <PrimeVueNuxtLink to="/setup" class="linkbox linkbox-primary" @click="onGetStartedClick">
+        <DiatonicVueNuxtLink to="/setup" class="linkbox linkbox-primary" @click="onGetStartedClick">
           <span>Get Started </span>
           <i class="pi pi-arrow-right ms-4" />
-        </PrimeVueNuxtLink>
-        <a href="https://github.com/primefaces/primevue" target="_blank" rel="noopener noreferrer" class="linkbox">
+        </DiatonicVueNuxtLink>
+        <a href="https://github.com/davesawatzky/diatonicvue" target="_blank" rel="noopener noreferrer" class="linkbox">
           <span>Give a Star</span>
           <i class="pi pi-star-fill ms-4 text-yellow-500" />
         </a>
@@ -973,9 +967,6 @@ onMounted(() => {
                   <div class="font-medium text-color mt-0.5">
                     {{ data.title }}
                   </div>
-                  <NuxtLink :to="data.link" target="_blank" rel="noopener">
-                    <Button icon="pi pi-arrow-up-right text-sm leading-none!" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900!" severity="secondary" text />
-                  </NuxtLink>
                 </div>
                 <img class="w-full rounded-lg mt-2 block" :src="data.image" alt="Opportunutiy Image">
                 <div class="flex-1 mt-2 p-2 rounded-lg bg-surface-0 dark:bg-surface-900 text-xs text-color">

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import VirtualScroller from 'primevue/virtualscroller';
+import VirtualScroller from 'diatonicvue/virtualscroller';
 `,
 })
 </script>

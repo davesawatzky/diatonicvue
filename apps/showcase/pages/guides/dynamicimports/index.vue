@@ -14,7 +14,7 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>PrimeVue - Dynamic Imports</Title>
+    <Title>DiatonicVue - Dynamic Imports</Title>
     <Meta name="description" content="Dynamic imports enable the loading of multiple items as needed, streamlining the import process." />
   </Head>
   <div class="doc">

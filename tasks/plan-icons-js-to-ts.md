@@ -14,7 +14,7 @@ have since been converted as their own campaigns (forms closed
 one runtime file, finishing the runtime sweep.
 
 Out of scope (recorded, AD-6): generated barrels (icons `src/index.js`,
-primevue `src/index.js` + `src/umd/primevue.js` — prebuild outputs whose
+diatonicvue `src/index.js` + `src/umd/diatonicvue.js` — prebuild outputs whose
 content auto-follows the converted modules), spec files.
 
 ## Design — forms batch-1 precedent (locked)
@@ -23,7 +23,7 @@ Merge the runtime into the existing types module `BaseIconStyle.ts`
 (AD-1: merge, don't parallel-file):
 
 - `import type { BaseStyle }` stays (the interface extends it); a value
-  import `import BaseStyleRuntime from '@primevue/core/base/style'` joins
+  import `import BaseStyleRuntime from '@diatonicvue/core/base/style'` joins
   it (forms shape — the rename avoids colliding with the `BaseIconStyle`
   interface name).
 - The `BaseIconClasses` enum + `BaseIconStyle` interface stay verbatim.
@@ -38,8 +38,8 @@ Pointers (4 flips, all forms convention):
 
 1. folder pkg `src/baseicon/style/package.json` main/module → `./BaseIconStyle.ts`
 2. icons pkg exports `"./baseicon/style"` → `./src/baseicon/style/BaseIconStyle.ts`
-3. icons rollup alias `@primevue/icons/baseicon/style` → `.ts`
-4. primevue rollup alias `@primevue/icons/baseicon/style` → `.ts`
+3. icons rollup alias `@diatonicvue/icons/baseicon/style` → `.ts`
+4. diatonicvue rollup alias `@diatonicvue/icons/baseicon/style` → `.ts`
 
 The rollup `resolveComponentFile` stem-pick (`.vue > .js > .ts`) resolves
 to `.ts` automatically once the `.js` is gone — `BaseIconStyle.d.ts` never
@@ -53,7 +53,7 @@ fresh build).
 
 - **P1 — the d.ts never declared the default export.**
   `BaseIconStyle.d.ts` declares only the enum + interface. A probe file
-  (`import BaseIconStyle from '@primevue/icons/baseicon/style'` with a
+  (`import BaseIconStyle from '@diatonicvue/icons/baseicon/style'` with a
   deliberately-wrong assignment) errored TS2322 revealing the default
   import resolves to `typeof import(...)` — a synthetic module namespace
   (esModuleInterop synthesizes a default where none is declared).
@@ -93,7 +93,7 @@ fresh build).
       regenerate the d.ts. Gates: icons typecheck 0E · showcase typecheck
       0E (NUIA) · eslint icons 0E/5W (= baseline) · ratchet icons 5
       (flat) · d.ts diff = +2 lines only · icons build exit 0 + dist diff
-      + barrel idempotency · transpile parity · behavior smoke · primevue
+      + barrel idempotency · transpile parity · behavior smoke · diatonicvue
       build exit 0. Commit (plan + ledger ship with it — forms convention).
 
 ### Phase 2 — close-out

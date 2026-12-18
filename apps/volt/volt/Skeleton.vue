@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { SkeletonPassThroughOptions, SkeletonProps } from 'primevue/skeleton'
-import Skeleton from 'primevue/skeleton'
+import type { SkeletonPassThroughOptions, SkeletonProps } from 'diatonicvue/skeleton'
+import Skeleton from 'diatonicvue/skeleton'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

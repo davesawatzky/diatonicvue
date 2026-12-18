@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TreeExpandedKeys } from 'primevue/tree'
-import type { TreeNode } from 'primevue/treenode'
+import type { TreeExpandedKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import Tree from '@/volt/Tree.vue'

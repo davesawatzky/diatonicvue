@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ConfirmPopup from 'primevue/confirmpopup';
+import ConfirmPopup from 'diatonicvue/confirmpopup';
 `,
 })
 </script>

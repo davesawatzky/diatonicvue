@@ -8,8 +8,7 @@ const version = ref(pkg.version)
 <template>
   <div class="layout-footer">
     <div>
-      <span>PrimeVue {{ version }} on Vue 3 by </span>
-      <a href="https://www.primetek.com.tr" target="_blank" rel="noopener noreferrer">PrimeTek</a>
+      <span>DiatonicVue {{ version }} on Vue 3</span>
     </div>
   </div>
 </template>

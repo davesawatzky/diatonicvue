@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import Menu from '@/volt/Menu.vue'
 
@@ -43,7 +43,7 @@ const code = ref(`
 import Menu from '@/volt/Menu.vue';
 import Toast from '@/volt/Toast.vue';
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 const items = ref([

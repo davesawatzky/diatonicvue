@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { AutoCompletePassThroughOptions, AutoCompleteProps } from 'primevue/autocomplete'
-import ChevronDownIcon from '@primevue/icons/chevrondown'
-import AutoComplete from 'primevue/autocomplete'
+import type { AutoCompletePassThroughOptions, AutoCompleteProps } from 'diatonicvue/autocomplete'
+import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
+import AutoComplete from 'diatonicvue/autocomplete'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

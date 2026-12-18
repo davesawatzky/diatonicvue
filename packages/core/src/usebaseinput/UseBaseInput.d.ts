@@ -1,4 +1,4 @@
-import type { UseBaseEditableHolderOptions, UseBaseEditableHolderReturn } from '@primevue/core/usebaseeditableholder'
+import type { UseBaseEditableHolderOptions, UseBaseEditableHolderReturn } from '@diatonicvue/core/usebaseeditableholder'
 import type { Ref } from 'vue'
 
 /**

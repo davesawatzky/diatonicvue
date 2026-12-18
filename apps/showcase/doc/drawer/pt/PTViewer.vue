@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import TimesIcon from '@primevue/icons/times'
+import TimesIcon from '@diatonicvue/icons/times'
 import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 

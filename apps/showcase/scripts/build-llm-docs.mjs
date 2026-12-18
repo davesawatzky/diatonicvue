@@ -404,7 +404,6 @@ function getAllComponents() {
     'autoimport',
     'cdn',
     'configuration',
-    'contribution',
     'customicons',
     'designer',
     'icons',
@@ -820,7 +819,7 @@ function generateJsonOutput(components, apiDocs, guidePages = []) {
  * Generate Markdown output for AI context
  */
 function generateMarkdownOutput(components, apiDocs, guidePages = []) {
-  let markdown = '# PrimeVue Documentation\n\n'
+  let markdown = '# DiatonicVue Documentation\n\n'
 
   markdown += `Generated: ${new Date().toISOString().split('T')[0]}\n\n`
   markdown += '---\n\n'
@@ -1004,7 +1003,6 @@ const GUIDE_PAGES = [
   'designer',
   'tailwind',
   'uikit',
-  'contribution',
   'setup',
   'llms',
   'mcp',
@@ -1084,7 +1082,7 @@ function getPageMetadata(pageName) {
     title = headerPropMatch[1]
   }
   else if (titleTagMatch) {
-    title = (titleTagMatch[1] || '').replace(' - PrimeVue', '').trim()
+    title = (titleTagMatch[1] || '').replace(' - DiatonicVue', '').trim()
   }
 
   // Prefer intro paragraph, then meta description, then description prop
@@ -1263,7 +1261,7 @@ function generateGuideMarkdownFiles(pages) {
  * Update llms.txt to include guide pages
  */
 function generateLlmsTxtWithGuides(components, guidePages) {
-  let content = '# PrimeVue\n\n'
+  let content = '# DiatonicVue\n\n'
 
   // Guides section
   content += '## Guides\n\n'
@@ -1273,10 +1271,10 @@ function generateLlmsTxtWithGuides(components, guidePages) {
     const urlPath = page.fullPath || page.name
 
     if (page.description) {
-      content += `- [${page.title}](https://primevue.org/${urlPath}): ${page.description}\n`
+      content += `- [${page.title}](https://diatonicvue.org/${urlPath}): ${page.description}\n`
     }
     else {
-      content += `- [${page.title}](https://primevue.org/${urlPath})\n`
+      content += `- [${page.title}](https://diatonicvue.org/${urlPath})\n`
     }
   }
 
@@ -1287,7 +1285,7 @@ function generateLlmsTxtWithGuides(components, guidePages) {
   const sorted = [...components].sort((a, b) => a.title.localeCompare(b.title))
 
   for (const comp of sorted) {
-    content += `- [${comp.title}](https://primevue.org/${comp.name}): ${comp.description}\n`
+    content += `- [${comp.title}](https://diatonicvue.org/${comp.name}): ${comp.description}\n`
   }
 
   const outputPath = path.join(OUTPUT_DIR, 'llms.txt')
@@ -1300,7 +1298,7 @@ function generateLlmsTxtWithGuides(components, guidePages) {
  * Main execution
  */
 function main() {
-  console.log('🚀 Building PrimeVue LLM Documentation (Enhanced)...\n')
+  console.log('🚀 Building DiatonicVue LLM Documentation (Enhanced)...\n')
 
   console.log('📖 Parsing component documentation...')
   const components = getAllComponents()

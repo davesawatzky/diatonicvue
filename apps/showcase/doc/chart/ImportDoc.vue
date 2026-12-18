@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Chart from 'primevue/chart';
+import Chart from 'diatonicvue/chart';
 `,
 })
 </script>

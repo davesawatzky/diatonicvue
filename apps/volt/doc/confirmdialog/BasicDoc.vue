@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useConfirm } from 'primevue/useconfirm'
-import { useToast } from 'primevue/usetoast'
+import { useConfirm } from 'diatonicvue/useconfirm'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
 
@@ -47,8 +47,8 @@ const code = ref(`
 
 <script setup lang="ts">
 import Button from '@/volt/Button.vue';
-import { useConfirm } from 'primevue/useconfirm';
-import { useToast } from 'primevue/usetoast';
+import { useConfirm } from 'diatonicvue/useconfirm';
+import { useToast } from 'diatonicvue/usetoast';
 
 const confirm = useConfirm();
 const toast = useToast();

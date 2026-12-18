@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AvatarGroupPassThroughOptions, AvatarGroupProps } from 'primevue/avatargroup'
-import AvatarGroup from 'primevue/avatargroup'
+import type { AvatarGroupPassThroughOptions, AvatarGroupProps } from 'diatonicvue/avatargroup'
+import AvatarGroup from 'diatonicvue/avatargroup'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

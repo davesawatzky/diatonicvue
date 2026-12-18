@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { FieldsetPassThroughOptions, FieldsetProps } from 'primevue/fieldset'
-import MinusIcon from '@primevue/icons/minus'
-import PlusIcon from '@primevue/icons/plus'
-import Fieldset from 'primevue/fieldset'
+import type { FieldsetPassThroughOptions, FieldsetProps } from 'diatonicvue/fieldset'
+import MinusIcon from '@diatonicvue/icons/minus'
+import PlusIcon from '@diatonicvue/icons/plus'
+import Fieldset from 'diatonicvue/fieldset'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

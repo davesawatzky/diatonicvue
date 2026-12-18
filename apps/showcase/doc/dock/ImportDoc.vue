@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Dock from 'primevue/dock';
+import Dock from 'diatonicvue/dock';
 `,
 })
 </script>

@@ -5,7 +5,7 @@ const code = ref({
   basic: `
 <Button
     v-tooltip.bottom="{
-        value: 'PrimeVue Rocks',
+        value: 'DiatonicVue Rocks',
         pt: {
             arrow: {
                 style: {
@@ -23,7 +23,7 @@ const code = ref({
     <div class="card flex flex-wrap justify-center">
         <Button
             v-tooltip.bottom="{
-                value: 'PrimeVue Rocks',
+                value: 'DiatonicVue Rocks',
                 pt: {
                     arrow: {
                         style: {
@@ -44,7 +44,7 @@ const code = ref({
     <div class="card flex flex-wrap justify-center">
         <Button
             v-tooltip.bottom="{
-                value: 'PrimeVue Rocks',
+                value: 'DiatonicVue Rocks',
                 pt: {
                     arrow: {
                         style: {
@@ -70,7 +70,7 @@ const code = ref({
   <div class="card flex flex-wrap justify-center">
     <Button
       v-tooltip.bottom="{
-        value: 'PrimeVue Rocks',
+        value: 'DiatonicVue Rocks',
         pt: {
           arrow: {
             style: {

@@ -17,7 +17,7 @@ const genesisData = ref({
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/genesis/dashboard-2.png',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/genesis/dashboard-1.png',
           description: 'Genesis, crafted by Prime, is the ultimate multi-purpose website template built with Vue. It offers unmatched versatility and performance with a suite of example pages to elevate your projects.',
-          liveHref: 'https://genesis.primevue.org',
+          liveHref: 'https://genesis.diatonicvue.org',
           storeHref: 'https://primeui.store/templates/vue/genesis',
           pattern: {
             className: 'select-none absolute z-[6] w-[58rem] md:w-[50rem] h-auto top-12 md:top-32 -left-24 md:-left-12 opacity-75',
@@ -126,15 +126,9 @@ const genesisData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/genesis/animation-tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Genesis ships with PrimeIcons, PrimeTek’s modern icon library including a wide range of icons for your applications.',
+            description: 'Genesis ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {
@@ -146,13 +140,10 @@ const genesisData = ref({
         ],
       },
       slots: {
-        description2: `
-                                Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that
-                                <a href="https://primeblocks.org/">PrimeBlocks</a> is not included in the template and requires a separate purchase.`,
         description4: `
                                 Genesis uses Figma as the design tool. It will be possible to download the Figma file after your purchase. You can
-                                <a href="https://www.figma.com/design/bGujrJyznnSatJFMtkXbTN/Preview-%7C-Genesis?node-id=0-1&t=etuXAwkUAEuhJ3p0-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> before the purchase. Note that PrimeVue UI components are
-                                excluded from the Genesis Figma file as they are available in <PrimeVueNuxtLink to="/uikit">PrimeOne for Figma</PrimeVueNuxtLink> only.`,
+                                <a href="https://www.figma.com/design/bGujrJyznnSatJFMtkXbTN/Preview-%7C-Genesis?node-id=0-1&t=etuXAwkUAEuhJ3p0-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> before the purchase. Note that DiatonicVue UI components are
+                                excluded from the Genesis Figma file as they are available in <DiatonicVueNuxtLink to="/uikit">the Figma UI Kit</DiatonicVueNuxtLink> only.`,
       },
     },
     {
@@ -166,9 +157,8 @@ const genesisData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TimelinePassThroughOptions, TimelineProps } from 'primevue/timeline'
-import Timeline from 'primevue/timeline'
+import type { TimelinePassThroughOptions, TimelineProps } from 'diatonicvue/timeline'
+import Timeline from 'diatonicvue/timeline'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

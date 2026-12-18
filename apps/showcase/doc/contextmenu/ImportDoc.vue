@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ContextMenu from 'primevue/contextmenu';
+import ContextMenu from 'diatonicvue/contextmenu';
 `,
 })
 </script>

@@ -12,19 +12,19 @@ const coverImage = computed(() => {
 <template>
   <div>
     <Head>
-      <Title>UI Kit - PrimeVue</Title>
-      <Meta name="description" content="Design files for PrimeVue Components." />
+      <Title>UI Kit - DiatonicVue</Title>
+      <Meta name="description" content="Design files for DiatonicVue Components." />
     </Head>
 
     <div>
       <div style="border-radius: 50px" class="overflow-hidden mb-8 flex items-center">
-        <img alt="PrimeVue Figma UI Kit" :src="coverImage" class="w-full">
+        <img alt="DiatonicVue Figma UI Kit" :src="coverImage" class="w-full">
       </div>
 
       <div class="card mb-8!" style="border-radius: 50px">
         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="PrimeVue UI Kit" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-figma.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="DiatonicVue UI Kit" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-figma.png" class="w-full">
           </div>
           <div v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" class="w-full md:w-6/12">
             <div class="text-primary font-bold mb-2">
@@ -97,12 +97,12 @@ const coverImage = computed(() => {
             </ul>
           </div>
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" alt="PrimeVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-system.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" alt="DiatonicVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-system.png" class="w-full">
           </div>
         </div>
         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="PrimeVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-themes.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="DiatonicVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-themes.png" class="w-full">
           </div>
           <div v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" class="w-full md:w-6/12">
             <div class="text-primary font-bold mb-2">
@@ -164,7 +164,7 @@ const coverImage = computed(() => {
         </div>
         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="PrimeVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-2.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="DiatonicVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-2.png" class="w-full">
           </div>
           <div v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" class="w-full md:w-6/12">
             <div class="text-primary font-bold mb-2">
@@ -239,9 +239,6 @@ const coverImage = computed(() => {
         </div>
         <div class="mb-2 text-center leading-normal text-lg">
           Choose the right plan for your business. Whether you are an individual or a member of a team, UI Kit is available for affordable prices.
-        </div>
-        <div class="text-center mb-8">
-          <a href="https://www.primefaces.org/uikit/licenses" class="doc-link">View License Details</a>
         </div>
 
         <div class="grid grid-cols-12 gap-4">
@@ -378,7 +375,7 @@ const coverImage = computed(() => {
                   </li>
                 </ul>
                 <hr class="mb-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
-                <a v-ripple href="mailto:contact@primetek.com.tr" class="bg-gray-500 text-white hover:bg-gray-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Contact Us</a>
+                <a v-ripple href="https://github.com/davesawatzky/diatonicvue/discussions" class="bg-gray-500 text-white hover:bg-gray-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Contact Us</a>
               </div>
             </div>
           </div>
@@ -437,9 +434,8 @@ const coverImage = computed(() => {
               How can I get support?
             </div>
             <p class="mt-0 mb-12 p-0 leading-normal">
-              PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-              can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY" class="doc-link">Discord</a> and
-              <a href="https://github.com/orgs/primefaces/discussions/categories/figma-ui-kit" class="doc-link">Forum</a>.
+              Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+              can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.
             </p>
           </div>
           <div class="col-span-12 lg:col-span-4 px-2 lg:px-8">
@@ -468,7 +464,7 @@ const coverImage = computed(() => {
               We're a reseller, are we able to purchase a license on behalf of our client?
             </div>
             <p class="mt-0 mb-12 p-0 leading-normal">
-              Yes, after the purchase, please <a href="mailto:contact@primetek.com.tr" class="doc-link">contact us</a> so we can transfer the license to your client.
+              Yes, after the purchase, please <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">contact us</a> so we can transfer the license to your client.
             </p>
           </div>
         </div>

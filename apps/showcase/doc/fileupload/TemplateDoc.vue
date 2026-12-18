@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { usePrimeVue } from 'primevue/config'
-import { useToast } from 'primevue/usetoast'
+import { useDiatonicVue } from 'diatonicvue/config'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
 const toast = useToast()
-const $primevue = usePrimeVue()
+const $diatonicvue = useDiatonicVue()
 
 const files = ref<any[]>([])
 const totalSize = ref(0)
@@ -169,7 +169,7 @@ export default {
         formatSize(bytes) {
             const k = 1024;
             const dm = 3;
-            const sizes = this.$primevue.config.locale.fileSizeTypes;
+            const sizes = this.$diatonicvue.config.locale.fileSizeTypes;
 
             if (bytes === 0) {
                 return \`0 \${sizes[0]}\`;
@@ -246,10 +246,10 @@ export default {
 
 <script setup>
 import { ref } from 'vue';
-import { usePrimeVue } from 'primevue/config';
-import { useToast } from "primevue/usetoast";
+import { useDiatonicVue } from 'diatonicvue/config';
+import { useToast } from "diatonicvue/usetoast";
 
-const $primevue = usePrimeVue();
+const $diatonicvue = useDiatonicVue();
 const toast = useToast();
 
 const totalSize = ref(0);
@@ -287,7 +287,7 @@ const onTemplatedUpload = () => {
 const formatSize = (bytes) => {
     const k = 1024;
     const dm = 3;
-    const sizes = $primevue.config.locale.fileSizeTypes;
+    const sizes = $diatonicvue.config.locale.fileSizeTypes;
 
     if (bytes === 0) {
         return \`0 \${sizes[0]}\`;
@@ -328,7 +328,7 @@ function onTemplatedUpload(_event?: any) {
 function formatSize(bytes: any) {
   const k = 1024
   const dm = 3
-  const sizes = $primevue.config.locale.fileSizeTypes
+  const sizes = $diatonicvue.config.locale.fileSizeTypes
   if (bytes === 0) {
     return `0 ${sizes[0]}`
   }

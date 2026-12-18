@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProgressBarPassThroughOptions, ProgressBarProps } from 'primevue/progressbar'
-import ProgressBar from 'primevue/progressbar'
+import type { ProgressBarPassThroughOptions, ProgressBarProps } from 'diatonicvue/progressbar'
+import ProgressBar from 'diatonicvue/progressbar'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

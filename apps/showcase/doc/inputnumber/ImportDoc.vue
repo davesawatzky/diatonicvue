@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import InputNumber from 'primevue/inputnumber';
+import InputNumber from 'diatonicvue/inputnumber';
 `,
 })
 </script>

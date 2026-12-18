@@ -50,16 +50,16 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>Install PrimeVue with Vite</Title>
-    <Meta name="description" content="Setting up PrimeVue in a Vite project" />
+    <Title>Install DiatonicVue with Vite</Title>
+    <Meta name="description" content="Setting up DiatonicVue in a Vite project" />
   </Head>
   <div class="doc">
     <div class="doc-main">
       <div class="doc-intro">
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
-            <h1>Install PrimeVue with Vite</h1>
-            <p>Setting up PrimeVue in a Vite project.</p>
+            <h1>Install DiatonicVue with Vite</h1>
+            <p>Setting up DiatonicVue in a Vite project.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

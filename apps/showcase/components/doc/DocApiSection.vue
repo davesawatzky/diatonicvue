@@ -21,7 +21,7 @@ const docs = ref<any[] | undefined>([])
 
 const description = computed(() => {
   return props.doc && props.doc.length > 0
-    ? `API defines helper props, events and others for the PrimeVue ${props.header} module.`
+    ? `API defines helper props, events and others for the DiatonicVue ${props.header} module.`
     : `${props.header} is a CSS feature so does not provide a Javascript API`
 })
 

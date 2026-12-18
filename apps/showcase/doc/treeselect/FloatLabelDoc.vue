@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TreeNode } from 'primevue/treenode'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
@@ -133,9 +133,9 @@ onMounted(() => {
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      A floating label appears on top of the input field when focused. Visit <PrimeVueNuxtLink to="/floatlabel">
+      A floating label appears on top of the input field when focused. Visit <DiatonicVueNuxtLink to="/floatlabel">
         FloatLabel
-      </PrimeVueNuxtLink> documentation for more information.
+      </DiatonicVueNuxtLink> documentation for more information.
     </p>
   </DocSectionText>
   <div class="card flex flex-wrap justify-center items-end gap-4">

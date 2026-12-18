@@ -4,11 +4,11 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura
     }
@@ -19,7 +19,7 @@ app.use(PrimeVue, {
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Configure PrimeVue to use a theme like Aura.</p>
+    <p>Configure DiatonicVue to use a theme like Aura.</p>
     <DocSectionCode :code="code" import-code hide-toggle-code hide-stack-blitz />
   </DocSectionText>
 </template>

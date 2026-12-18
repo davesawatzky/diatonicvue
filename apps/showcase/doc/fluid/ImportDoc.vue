@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Fluid from 'primevue/fluid';
+import Fluid from 'diatonicvue/fluid';
 `,
 })
 </script>

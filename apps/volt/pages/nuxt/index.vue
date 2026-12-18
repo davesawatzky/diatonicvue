@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import CSSVariablesDoc from '@/doc/nuxt/CSSVariablesDoc.vue'
+import DiatonicVueDoc from '@/doc/nuxt/DiatonicVueDoc.vue'
 import ExampleDoc from '@/doc/nuxt/ExampleDoc.vue'
-import PrimeVueDoc from '@/doc/nuxt/PrimeVueDoc.vue'
 import RegisterDoc from '@/doc/nuxt/RegisterDoc.vue'
 import TailwindDoc from '@/doc/nuxt/TailwindDoc.vue'
 import DownloadDoc from '@/doc/vite/DownloadDoc.vue'
@@ -14,9 +14,9 @@ const docs = ref([
     component: TailwindDoc,
   },
   {
-    id: 'primevue',
-    label: 'PrimeVue',
-    component: PrimeVueDoc,
+    id: 'diatonicvue',
+    label: 'DiatonicVue',
+    component: DiatonicVueDoc,
   },
   {
     id: 'css-variables',
@@ -43,14 +43,14 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>Setting up Volt in a Nuxt project with PrimeVue and Tailwind.</Title>
-    <Meta name="description" content="Setting up Volt in a Nuxt project with PrimeVue and Tailwind." />
+    <Title>Setting up Volt in a Nuxt project with DiatonicVue and Tailwind.</Title>
+    <Meta name="description" content="Setting up Volt in a Nuxt project with DiatonicVue and Tailwind." />
   </Head>
   <div class="doc">
     <div class="doc-main">
       <div class="doc-intro">
         <h1>Installation with Nuxt</h1>
-        <p>Setting up Volt in a Nuxt project with PrimeVue and Tailwind.</p>
+        <p>Setting up Volt in a Nuxt project with DiatonicVue and Tailwind.</p>
       </div>
       <DocSections :docs="docs" />
     </div>

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ColorPicker from 'primevue/colorpicker';
+import ColorPicker from 'diatonicvue/colorpicker';
 `,
 })
 </script>

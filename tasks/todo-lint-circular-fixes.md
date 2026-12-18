@@ -32,7 +32,7 @@ Any colon-containing camelCase attribute on a custom component hits this. In thi
 
 - Uses the rule's own sanctioned `ignore` option (schema-checked: non-empty, not `:exit`-suffixed; matching is substring `value.includes(attr)`).
 - Severity/options preserved from antfu's default (`[1]` = warn, "always") — only the ignore list added.
-- **Semantically correct, not just a workaround**: `pt:*` attributes are PrimeVue PassThrough system attributes; their inner segments are PrimeVue internal names (`pcListbox`) where camelCase is meaningful — hyphenating them could change PT matching. The config comment documents both reasons + the upstream bug so the override survives plugin updates.
+- **Semantically correct, not just a workaround**: `pt:*` attributes are DiatonicVue PassThrough system attributes; their inner segments are DiatonicVue internal names (`pcListbox`) where camelCase is meaningful — hyphenating them could change PT matching. The config comment documents both reasons + the upstream bug so the override survives plugin updates.
 - Future-proof: any new doc using `pt:pcXxx:yyy` won't trigger it.
 - Upstream: the report/fix mismatch is an eslint-plugin-vue bug; if a future plugin release fixes it, this override can be dropped.
 

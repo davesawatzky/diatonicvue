@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import BlockUI from 'primevue/blockui';
+import BlockUI from 'diatonicvue/blockui';
 `,
 })
 </script>

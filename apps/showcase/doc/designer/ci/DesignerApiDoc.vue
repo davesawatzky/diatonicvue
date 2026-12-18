@@ -17,7 +17,7 @@ const response = await fetch(https://primeui.store/api/designer/integration/them
       },
       body: JSON.stringify({
         name: 'acme-theme',
-        project: 'primevue,
+        project: 'diatonicvue,
         tokens: //JSON data
       })
 });
@@ -85,7 +85,7 @@ const code3 = ref({
             </td>
             <td>string</td>
             <td>yes</td>
-            <td>Name of the project, possible values are "primeng" or "primevue".</td>
+            <td>Name of the project, possible values are "primeng" or "diatonicvue".</td>
           </tr>
           <tr>
             <td>

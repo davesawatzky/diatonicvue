@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Customer } from '~/service/CustomerService'
-import Column from 'primevue/column'
+import Column from 'diatonicvue/column'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import DataTable from '@/volt/DataTable.vue'
@@ -38,7 +38,7 @@ import { CustomerService } from '@/service/CustomerService';
 import Button from '@/volt/Button.vue';
 import DataTable from '@/volt/DataTable.vue';
 import Dialog from '@/volt/Dialog.vue';
-import Column from 'primevue/column';
+import Column from 'diatonicvue/column';
 import { ref } from 'vue';
 
 const customers = ref(null);

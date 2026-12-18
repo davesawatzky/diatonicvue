@@ -56,7 +56,7 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>PrimeVue - Pass Through</Title>
+    <Title>DiatonicVue - Pass Through</Title>
     <Meta name="description" content="The Pass Through attributes is an API to access the internal DOM Structure of the components." />
   </Head>
   <div class="doc">

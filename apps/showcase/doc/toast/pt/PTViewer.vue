@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import InfoCircleIcon from '@primevue/icons/infocircle'
-import TimesIcon from '@primevue/icons/times'
+import InfoCircleIcon from '@diatonicvue/icons/infocircle'
+import TimesIcon from '@diatonicvue/icons/times'
 import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
 const toast = useToast()
@@ -80,7 +80,7 @@ export default {
 
 <script setup>
 import { reactive } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 
 const toast = useToast();
 
@@ -147,7 +147,7 @@ function onFormSubmit({
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      All PrimeVue form components are designed for seamless integration with the forms library. Instead of using the standard <i>v-model</i>, the <i>name</i> property is used to link a state object that tracks values, errors, and actions. The
+      All DiatonicVue form components are designed for seamless integration with the forms library. Instead of using the standard <i>v-model</i>, the <i>name</i> property is used to link a state object that tracks values, errors, and actions. The
       form component provides four key properties for state management.
     </p>
   </DocSectionText>

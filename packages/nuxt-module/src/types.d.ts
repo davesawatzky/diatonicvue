@@ -1,4 +1,4 @@
-import type { PrimeVueConfiguration } from 'primevue/config'
+import type { DiatonicVueConfiguration } from 'diatonicvue/config'
 
 export interface ConstructsType {
   prefix?: string | undefined
@@ -8,20 +8,20 @@ export interface ConstructsType {
 }
 
 export interface ModuleOptions {
-  usePrimeVue?: boolean
+  useDiatonicVue?: boolean
   autoImport?: boolean
   resolvePath?: any
   /* cssLayerOrder?: string; */
   importPT?: ImportOptions
   importTheme?: ImportOptions
   loadStyles?: boolean
-  options?: PrimeVueOptions
+  options?: DiatonicVueOptions
   components?: ConstructsType
   directives?: ConstructsType
   composables?: Omit<ConstructsType, 'prefix'>
 }
 
-export interface PrimeVueOptions extends PrimeVueConfiguration {}
+export interface DiatonicVueOptions extends DiatonicVueConfiguration {}
 
 export interface ImportOptions {
   as?: string
@@ -37,9 +37,9 @@ export interface ResolvePathOptions {
 
 declare module '@nuxt/schema' {
   interface NuxtConfig {
-    primevue?: ModuleOptions
+    diatonicvue?: ModuleOptions
   }
   interface NuxtOptions {
-    primevue?: ModuleOptions
+    diatonicvue?: ModuleOptions
   }
 }

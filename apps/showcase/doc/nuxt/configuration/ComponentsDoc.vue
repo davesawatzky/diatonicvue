@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     components: {
         include: ['Button', 'DataTable']
     }
@@ -12,7 +12,7 @@ primevue: {
 })
 const code2 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     components: {
         include: '*',
         exclude: ['Galleria', 'Carousel']
@@ -22,7 +22,7 @@ primevue: {
 })
 const code3 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     components: {
         exclude: []
     }
@@ -31,7 +31,7 @@ primevue: {
 })
 const code4 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     components: {
         prefix: 'Prime'
         include: ['Button', 'DataTable']    /* Used as <PrimeButton /> and <PrimeDataTable /> */
@@ -41,7 +41,7 @@ primevue: {
 })
 const code5 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     components: {
         name: ({ name, as, from }) => {
             return name === 'Button' ? \`My\${name}\` : name;

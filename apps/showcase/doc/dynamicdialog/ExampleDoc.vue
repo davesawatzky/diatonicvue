@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useDialog } from 'primevue/usedialog'
-import { useToast } from 'primevue/usetoast'
+import { useDialog } from 'diatonicvue/usedialog'
+import { useToast } from 'diatonicvue/usetoast'
 import { markRaw, ref } from 'vue'
 import FooterDemo from './demo/FooterDemo.vue'
 import ProductListDemo from './demo/ProductListDemo.vue'
@@ -24,7 +24,7 @@ const code = ref({
 </template>
 
 <script>
-import Button from 'primevue/button';
+import Button from 'diatonicvue/button';
 import { markRaw, defineAsyncComponent } from 'vue';
 const ProductListDemo = defineAsyncComponent(() => import('./components/ProductListDemo.vue'));
 const FooterDemo = defineAsyncComponent(() => import('./components/FooterDemo.vue'));
@@ -74,9 +74,9 @@ export default {
 
 <script setup>
 import { markRaw, defineAsyncComponent } from 'vue';
-import { useDialog } from 'primevue/usedialog';
-import { useToast } from 'primevue/usetoast';
-import Button from 'primevue/button';
+import { useDialog } from 'diatonicvue/usedialog';
+import { useToast } from 'diatonicvue/usetoast';
+import Button from 'diatonicvue/button';
 const ProductListDemo = defineAsyncComponent(() => import('./components/ProductListDemo.vue'));
 const FooterDemo = defineAsyncComponent(() => import('./components/FooterDemo.vue'));
 
@@ -272,7 +272,7 @@ export default {
 
 <script setup>
 import { ref, onMounted, inject } from "vue";
-import { useDialog } from "primevue/usedialog";
+import { useDialog } from "diatonicvue/usedialog";
 import { ProductService } from "@/service/ProductService";
 import InfoDemo from "./InfoDemo.vue";
 

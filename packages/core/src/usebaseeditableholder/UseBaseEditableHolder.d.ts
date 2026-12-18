@@ -1,4 +1,4 @@
-import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@primevue/core/usebase'
+import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@diatonicvue/core/usebase'
 import type { Ref } from 'vue'
 
 /**

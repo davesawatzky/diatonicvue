@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { MeterGroupPassThroughOptions, MeterGroupProps } from 'primevue/metergroup'
-import MeterGroup from 'primevue/metergroup'
+import type { MeterGroupPassThroughOptions, MeterGroupProps } from 'diatonicvue/metergroup'
+import MeterGroup from 'diatonicvue/metergroup'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

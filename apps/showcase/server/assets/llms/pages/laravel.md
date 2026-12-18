@@ -1,53 +1,53 @@
-# Install PrimeVue with Laravel
+# Install DiatonicVue with Laravel
 
-Setting up PrimeVue in a Laravel project.
+Setting up DiatonicVue in a Laravel project.
 
 ## Download
 
-PrimeVue is available for download on npm registry .
+DiatonicVue is available for download on npm registry .
 
 ```vue
 # Using npm
-npm install primevue @primeuix/themes
+npm install diatonicvue @primeuix/themes
 
 # Using yarn
-yarn add primevue @primeuix/themes
+yarn add diatonicvue @primeuix/themes
 
 # Using pnpm
-pnpm add primevue @primeuix/themes
+pnpm add diatonicvue @primeuix/themes
 ```
 
 ## Examples
 
-We've created various samples for the popular options in the Vue ecosystem. Visit the primevue-examples repository for more samples including laravel-quickstart and inertia-quickstart .
+We've created various samples for the popular options in the Vue ecosystem. Visit the diatonicvue-examples repository for more samples including laravel-quickstart and inertia-quickstart .
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
+Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
 
 ## Plugin
 
-PrimeVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
+DiatonicVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 
 const app = createApp(App);
-app.use(PrimeVue);
+app.use(DiatonicVue);
 ```
 
 ## Plugin
 
-Configure PrimeVue to use a theme like Aura.
+Configure DiatonicVue to use a theme like Aura.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura
     }
@@ -59,7 +59,7 @@ app.use(PrimeVue, {
 Verify your setup by adding a component such as Button . Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available in the documentation of the corresponding component.
 
 ```vue
-import Button from "primevue/button"
+import Button from "diatonicvue/button"
 
 const app = createApp(App);
 app.component('Button', Button);

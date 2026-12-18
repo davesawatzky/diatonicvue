@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { TreeSelectionKeys } from 'primevue/tree'
-import type { TreeNode } from 'primevue/treenode'
-import { useToast } from 'primevue/usetoast'
+import type { TreeSelectionKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
+import { useToast } from 'diatonicvue/usetoast'
 import { onMounted, ref } from 'vue'
 import Tree from '@/volt/Tree.vue'
 import { NodeService } from '~/service/NodeService'
@@ -70,7 +70,7 @@ const code = ref(`
 <script setup lang="ts">
 import { NodeService } from '@/service/NodeService';
 import Tree from '@/volt/Tree.vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { onMounted, ref } from 'vue';
 
 const nodes = ref(null);

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type ContextMenu from 'primevue/contextmenu'
+import type ContextMenu from 'diatonicvue/contextmenu'
 import { ref, useTemplateRef } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 

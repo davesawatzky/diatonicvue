@@ -4,7 +4,7 @@ import Aura from '@primeuix/themes/aura'
 import Lara from '@primeuix/themes/lara'
 import Material from '@primeuix/themes/material'
 import Nora from '@primeuix/themes/nora'
-import { usePrimeVue } from 'primevue/config'
+import { useDiatonicVue } from 'diatonicvue/config'
 import { computed, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
@@ -16,7 +16,7 @@ const presets: Record<string, any> = {
   Nora,
 }
 
-const $primevue = usePrimeVue()
+const $diatonicvue = useDiatonicVue()
 const appState = useAppState()
 
 const presetOptions = ref([
@@ -178,7 +178,7 @@ const surfaces = ref([
 const isRTL = ref(false)
 
 const rippleActive = computed(() => {
-  return $primevue.config.ripple
+  return $diatonicvue.config.ripple
 })
 const selectedPrimaryColor = computed(() => {
   return appState.primary
@@ -407,7 +407,7 @@ function applyTheme(type: any, color: any) {
   EventBus.emit('theme-palette-change')
 }
 function onRippleChange(value: any) {
-  $primevue.config.ripple = value
+  $diatonicvue.config.ripple = value
 }
 function onPresetChange(value: any) {
   appState.preset = value

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { AccordionHeaderPassThroughOptions, AccordionHeaderProps } from 'primevue/accordionheader'
-import ChevronUpIcon from '@primevue/icons/chevrondown'
-import ChevronDownIcon from '@primevue/icons/chevronup'
-import AccordionHeader from 'primevue/accordionheader'
+import type { AccordionHeaderPassThroughOptions, AccordionHeaderProps } from 'diatonicvue/accordionheader'
+import ChevronUpIcon from '@diatonicvue/icons/chevrondown'
+import ChevronDownIcon from '@diatonicvue/icons/chevronup'
+import AccordionHeader from 'diatonicvue/accordionheader'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -25,7 +25,7 @@ defineProps({
                 </p>
               </template>
             </div>
-            <a href="https://www.primefaces.org/layouts/licenses" target="_blank">
+            <a href="https://github.com/davesawatzky/diatonicvue/blob/master/LICENSE.md" target="_blank">
               <Button label="License Details" severity="contrast" class="w-full" />
             </a>
           </div>

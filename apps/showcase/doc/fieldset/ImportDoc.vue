@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Fieldset from 'primevue/fieldset';
+import Fieldset from 'diatonicvue/fieldset';
 `,
 })
 </script>

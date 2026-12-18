@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -44,7 +44,7 @@ const baseUrl = computed(() => {
   if (typeof window !== 'undefined') {
     return window.location.origin
   }
-  return 'https://primevue.org'
+  return 'https://diatonic.io'
 })
 const pageName = computed(() => {
   const segments = route.path.split('/').filter(Boolean)
@@ -62,11 +62,11 @@ const githubLink = computed(() => {
   if (name) {
     if (props.docType === 'page') {
       const fullPath = route.path.split('/').filter(Boolean).join('/')
-      return `https://github.com/primefaces/primevue/tree/master/apps/showcase/pages/${fullPath}/`
+      return `https://github.com/davesawatzky/diatonicvue/tree/master/apps/showcase/pages/${fullPath}/`
     }
-    return `https://github.com/primefaces/primevue/tree/master/apps/showcase/doc/${name}/`
+    return `https://github.com/davesawatzky/diatonicvue/tree/master/apps/showcase/doc/${name}/`
   }
-  return 'https://github.com/primefaces/primevue/tree/master/apps/showcase/'
+  return 'https://github.com/davesawatzky/diatonicvue/tree/master/apps/showcase/'
 })
 const chatGPTLink = computed(() => {
   const urlMessage = `Read ${markdownLink.value}, I want to ask questions about it.`

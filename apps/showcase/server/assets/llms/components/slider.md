@@ -5,7 +5,7 @@ Slider is a component to provide input with a drag handle.
 ## Import
 
 ```javascript
-import Slider from 'primevue/slider';
+import Slider from 'diatonicvue/slider';
 ```
 
 ## Accessibility
@@ -70,7 +70,7 @@ const filterStyle = computed(() => {
 
 ## Forms
 
-Slider integrates seamlessly with the PrimeVue Forms library.
+Slider integrates seamlessly with the DiatonicVue Forms library.
 
 ```vue
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -100,8 +100,8 @@ Slider integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

@@ -14,19 +14,19 @@ const coverImage = computed(() => {
 <template>
   <div>
     <Head>
-      <Title>Theme Designer - PrimeVue</Title>
+      <Title>Theme Designer - DiatonicVue</Title>
       <Meta name="description" content="Theme Designer is the ultimate tool to customize and design your own themes featuring a visual editor, Figma to theme code, cloud storage, and migration assistant." />
     </Head>
 
     <div>
       <div style="border-radius: 50px; max-height: 500px" class="overflow-hidden mb-8 flex items-center">
-        <img alt="PrimeVue Designer" :src="coverImage" class="w-full">
+        <img alt="DiatonicVue Designer" :src="coverImage" class="w-full">
       </div>
 
       <div class="card mb-8!" style="border-radius: 50px">
         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="PrimeVue UI Kit" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-1.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="DiatonicVue UI Kit" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-1.png" class="w-full">
           </div>
           <div v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" class="w-full md:w-6/12">
             <div class="text-primary font-bold mb-2">
@@ -36,7 +36,7 @@ const coverImage = computed(() => {
               Visual Editor
             </div>
             <p class="mb-4 text-lg">
-              Transform your PrimeVue components with our advanced visual editor. Design, customize, and preview changes in real-time, all within an intuitive interface.
+              Transform your DiatonicVue components with our advanced visual editor. Design, customize, and preview changes in real-time, all within an intuitive interface.
             </p>
 
             <ul class="flex flex-wrap m-0 p-0 text-lg">
@@ -108,13 +108,13 @@ const coverImage = computed(() => {
             </ul>
           </div>
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" alt="PrimeVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-2.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" alt="DiatonicVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-2.png" class="w-full">
           </div>
         </div>
 
         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
           <div class="w-full md:w-6/12">
-            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="PrimeVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-3.png" class="w-full">
+            <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="DiatonicVue Designer" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/designer/feature-3.png" class="w-full">
           </div>
           <div v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-r-4 animate-duration-1000' }" class="w-full md:w-6/12">
             <div class="text-primary font-bold mb-2">
@@ -328,7 +328,7 @@ const coverImage = computed(() => {
                   </li>
                 </ul>
                 <hr class="mb-4 mx-0 border-t border-0 border-surface-200 dark:border-surface-700">
-                <a v-ripple href="mailto:contact@primetek.com.tr" class="bg-gray-500 text-white hover:bg-gray-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Contact Us</a>
+                <a v-ripple href="https://github.com/davesawatzky/diatonicvue/discussions" class="bg-gray-500 text-white hover:bg-gray-400 p-4 w-full rounded text-center transition-colors duration-300 font-bold p-ripple">Contact Us</a>
               </div>
             </div>
           </div>
@@ -393,9 +393,8 @@ const coverImage = computed(() => {
               How can I get support?
             </div>
             <p class="mt-0 mb-12 p-0 leading-normal">
-              PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-              can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY" class="doc-link">Discord</a> and
-              <a href="https://github.com/orgs/primefaces/discussions/categories/theme-designer" class="doc-link">Forum</a>.
+              Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+              can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.
             </p>
           </div>
           <div class="col-span-12 lg:col-span-4 px-2 lg:px-8">
@@ -424,7 +423,7 @@ const coverImage = computed(() => {
               We're a reseller, are we able to purchase a license on behalf of our client?
             </div>
             <p class="mt-0 mb-12 p-0 leading-normal">
-              Yes, please <a href="mailto:contact@primetek.com.tr" class="doc-link">contact us</a> to initiate the procurement process.
+              Yes, please <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">contact us</a> to initiate the procurement process.
             </p>
           </div>
         </div>
@@ -435,19 +434,19 @@ const coverImage = computed(() => {
       <div class="font-bold mb-4">
         Effective Date: April 7, 2025
       </div>
-      <p>Welcome to PrimeVue Theme Designer. By accessing or using our services, you agree to comply with and be bound by the following terms and conditions. Please read them carefully.</p>
+      <p>Welcome to DiatonicVue Theme Designer. By accessing or using our services, you agree to comply with and be bound by the following terms and conditions. Please read them carefully.</p>
       <ol>
         <li>
           <div class="font-bold mb-4">
             1. Acceptance of Terms
           </div>
-          <p>By purchasing, and using the PrimeVue Theme Designer, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</p>
+          <p>By purchasing, and using the DiatonicVue Theme Designer, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</p>
         </li>
         <li>
           <div class="font-bold mb-4">
             2. Subscription Plans
           </div>
-          <p>Upon purchase, PrimeTek grants you a non-exclusive, non-transferable access to use the Theme Designer in accordance with the selected plan:</p>
+          <p>Upon purchase, Diatonic grants you a non-exclusive, non-transferable access to use the Theme Designer in accordance with the selected plan:</p>
           <ul class="leading-normal list-disc list-inside mb-4">
             <li><b>Basic Plan</b>: Allows for up to 2 themes, suitable for small teams.</li>
             <li><b>Extended Plan</b>: Permits up to 10 themes, ideal for teams with UI/UX designers.</li>
@@ -472,8 +471,8 @@ const coverImage = computed(() => {
             4. Intellectual Property
           </div>
           <p>
-            All intellectual property rights in the Theme Designer service, including but not limited to design, code, and trademarks, are owned by PrimeTek. This agreement does not grant you any rights to use PrimeTek's trademarks or
-            other intellectual property beyond the scope of the license. The ownership of intellectual property rights for the generated themes shall vest in the Client. PrimeTek shall not hold any ownership rights to themes that are
+            All intellectual property rights in the Theme Designer service, including but not limited to design, code, and trademarks, are owned by Diatonic. This agreement does not grant you any rights to use Diatonic's trademarks or
+            other intellectual property beyond the scope of the license. The ownership of intellectual property rights for the generated themes shall vest in the Client. Diatonic shall not hold any ownership rights to themes that are
             stored, managed, generated and downloaded.
           </p>
         </li>
@@ -482,7 +481,7 @@ const coverImage = computed(() => {
             5. Support and Updates
           </div>
           <p>
-            PrimeTek offers assistance with account management and licensing issues. Technical support or consulting is not provided. Users can seek assistance via our public Discord and Forum. Updates are provided at PrimeTek's
+            Diatonic offers assistance with account management and licensing issues. Technical support or consulting is not provided. Users can seek assistance via our public Forum. Updates are provided at Diatonic's
             discretion and may include bug fixes, new features, or enhancements.
           </p>
         </li>
@@ -496,13 +495,13 @@ const coverImage = computed(() => {
           <div class="font-bold mb-2">
             7. Limitation of Liability
           </div>
-          <p>To the maximum extent permitted by law, PrimeTek shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues.</p>
+          <p>To the maximum extent permitted by law, Diatonic shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues.</p>
         </li>
         <li>
           <div class="font-bold mb-4">
             8. Amendments
           </div>
-          <p>PrimeTek reserves the right to modify these Terms and Conditions at any time. Continued use of the Theme Designer after any such changes shall constitute your consent to such changes.</p>
+          <p>Diatonic reserves the right to modify these Terms and Conditions at any time. Continued use of the Theme Designer after any such changes shall constitute your consent to such changes.</p>
         </li>
         <li>
           <div class="font-bold mb-4">
@@ -515,7 +514,7 @@ const coverImage = computed(() => {
             10. Contact Information
           </div>
           <p>
-            For any questions regarding these Terms and Conditions, please contact us through our official channels as listed on our website. By using the PrimeVue Theme Designer, you acknowledge that you have read and agree to these
+            For any questions regarding these Terms and Conditions, please contact us through our official channels as listed on our website. By using the DiatonicVue Theme Designer, you acknowledge that you have read and agree to these
             Terms and Conditions.
           </p>
         </li>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type ContextMenu from 'primevue/contextmenu'
+import type ContextMenu from 'diatonicvue/contextmenu'
 import { onMounted, ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 

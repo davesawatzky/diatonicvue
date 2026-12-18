@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DrawerPassThroughOptions, DrawerProps } from 'primevue/drawer'
-import TimesIcon from '@primevue/icons/times'
-import Drawer from 'primevue/drawer'
+import type { DrawerPassThroughOptions, DrawerProps } from 'diatonicvue/drawer'
+import TimesIcon from '@diatonicvue/icons/times'
+import Drawer from 'diatonicvue/drawer'
 import { ref } from 'vue'
 import SecondaryButton from './SecondaryButton.vue'
 import { ptViewMerge } from './utils'

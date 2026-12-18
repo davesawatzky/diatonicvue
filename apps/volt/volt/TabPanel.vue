@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TabPanelPassThroughOptions, TabPanelProps } from 'primevue/tabpanel'
-import TabPanel from 'primevue/tabpanel'
+import type { TabPanelPassThroughOptions, TabPanelProps } from 'diatonicvue/tabpanel'
+import TabPanel from 'diatonicvue/tabpanel'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

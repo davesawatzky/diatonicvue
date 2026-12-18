@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type Menu from 'primevue/menu'
+import type Menu from 'diatonicvue/menu'
 import { ref, useTemplateRef } from 'vue'
 
 const items = ref([

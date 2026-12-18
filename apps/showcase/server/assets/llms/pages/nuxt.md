@@ -1,6 +1,6 @@
-# Install PrimeVue with Nuxt
+# Install DiatonicVue with Nuxt
 
-Setting up PrimeVue in a Nuxt project.
+Setting up DiatonicVue in a Nuxt project.
 
 ## autoImport
 
@@ -8,37 +8,37 @@ The auto import feature registers components automatically with tree shaking sup
 
 ## Download
 
-PrimeVue is available for download on npm registry along with the official @primevue/nuxt-module .
+DiatonicVue is available for download on npm registry along with the official @diatonicvue/nuxt-module .
 
 ```vue
 # Using npm
-npm install primevue @primeuix/themes
-npm install --save-dev @primevue/nuxt-module
+npm install diatonicvue @primeuix/themes
+npm install --save-dev @diatonicvue/nuxt-module
 
 # Using yarn
-yarn add primevue @primeuix/themes
-yarn add --dev @primevue/nuxt-module
+yarn add diatonicvue @primeuix/themes
+yarn add --dev @diatonicvue/nuxt-module
 
 # Using pnpm
-pnpm add primevue @primeuix/themes
-pnpm add -D @primevue/nuxt-module
+pnpm add diatonicvue @primeuix/themes
+pnpm add -D @diatonicvue/nuxt-module
 ```
 
 ## Examples
 
-Nuxt based samples with different options are available at PrimeVue examples repository.
+Nuxt based samples with different options are available at DiatonicVue examples repository.
 
 ## Module
 
-In nuxt.config file, add the @primevue/nuxt-module to the modules section and define primevue object for the configuration of the module.
+In nuxt.config file, add the @diatonicvue/nuxt-module to the modules section and define diatonicvue object for the configuration of the module.
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Customization of styles Pass through attributes
+Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Customization of styles Pass through attributes
 
 ## Styled Mode
 
-Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the @primeuix/themes add-on package as the themes are not included in PrimeVue by default. Configure the module to use a theme like Aura.
+Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the @primeuix/themes add-on package as the themes are not included in DiatonicVue by default. Configure the module to use a theme like Aura.
 
 ## Theme
 
@@ -49,9 +49,9 @@ import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
-        '@primevue/nuxt-module'
+        '@diatonicvue/nuxt-module'
     ],
-    primevue: {
+    diatonicvue: {
         options: {
             theme: {
                 preset: Aura
@@ -63,11 +63,11 @@ export default defineNuxtConfig({
 
 ## Unstyled Mode
 
-In unstyled mode, the components do not include any CSS so you'd need to style the components on your end, this is especially useful when building your own UI library on top of PrimeVue. Visit the Unstyled mode documentation for more information and examples.
+In unstyled mode, the components do not include any CSS so you'd need to style the components on your end, this is especially useful when building your own UI library on top of DiatonicVue. Visit the Unstyled mode documentation for more information and examples.
 
 ## Verify
 
-The nuxt-primevue module registers the components automatically with tree-shaking support so you may start using them instantly.
+The nuxt-diatonicvue module registers the components automatically with tree-shaking support so you may start using them instantly.
 
 ```vue
 <Button label="Verify" />
@@ -75,7 +75,7 @@ The nuxt-primevue module registers the components automatically with tree-shakin
 
 ## Video
 
-A video tutorial that goes through steps of setting up PrimeVue with the nuxt-primevue module.
+A video tutorial that goes through steps of setting up DiatonicVue with the nuxt-diatonicvue module.
 
 ## components
 
@@ -99,16 +99,16 @@ Configures the theme configuration path for the customizations of a theme in sty
 
 ## options
 
-Main configuration settings of PrimeVue, refer to the configuration documentation for details.
+Main configuration settings of DiatonicVue, refer to the configuration documentation for details.
 
 ```vue
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
-        '@primevue/nuxt-module'
+        '@diatonicvue/nuxt-module'
     ],
-    primevue: {
+    diatonicvue: {
         options: {
             ripple: true,
             inputVariant: 'filled',
@@ -125,13 +125,13 @@ export default defineNuxtConfig({
 })
 ```
 
-## usePrimeVue
+## Use Diatonic Vue
 
-The module installs the PrimeVue plugin by default. Disable this option if you prefer to configure PrimeVue manually e.g. with a Nuxt plugin.
+The module installs the DiatonicVue plugin by default. Disable this option if you prefer to configure DiatonicVue manually e.g. with a Nuxt plugin.
 
 ```vue
-primevue: {
-    usePrimeVue: true | false
+diatonicvue: {
+    useDiatonicVue: true | false
 }
 ```
 

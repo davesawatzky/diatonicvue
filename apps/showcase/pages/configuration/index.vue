@@ -92,8 +92,8 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>Configuration - PrimeVue</Title>
-    <Meta name="description" content="Application wide configuration for PrimeVue." />
+    <Title>Configuration - DiatonicVue</Title>
+    <Meta name="description" content="Application wide configuration for DiatonicVue." />
   </Head>
   <div class="doc">
     <div class="doc-main">
@@ -101,7 +101,7 @@ const docs = ref([
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
             <h1>Configuration</h1>
-            <p>Application wide configuration for PrimeVue.</p>
+            <p>Application wide configuration for DiatonicVue.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

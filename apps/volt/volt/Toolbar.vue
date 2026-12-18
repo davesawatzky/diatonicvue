@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ToolbarPassThroughOptions, ToolbarProps } from 'primevue/toolbar'
-import Toolbar from 'primevue/toolbar'
+import type { ToolbarPassThroughOptions, ToolbarProps } from 'diatonicvue/toolbar'
+import Toolbar from 'diatonicvue/toolbar'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

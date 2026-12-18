@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { SplitterPassThroughOptions, SplitterProps } from 'primevue/splitter'
-import Splitter from 'primevue/splitter'
+import type { SplitterPassThroughOptions, SplitterProps } from 'diatonicvue/splitter'
+import Splitter from 'diatonicvue/splitter'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

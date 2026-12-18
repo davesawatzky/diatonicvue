@@ -4,20 +4,20 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$diatonicvue.config.ripple = true;
 }
 `,
   options: `
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$diatonicvue.config.ripple = true;
 }
 `,
   composition: `
-import { usePrimeVue } from 'primevue/config';
+import { useDiatonicVue } from 'diatonicvue/config';
 
-const PrimeVue = usePrimeVue();
+const DiatonicVue = useDiatonicVue();
 
-PrimeVue.config.ripple = true;
+DiatonicVue.config.ripple = true;
 `,
 })
 </script>

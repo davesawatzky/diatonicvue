@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Paginator from 'primevue/paginator';
+import Paginator from 'diatonicvue/paginator';
 `,
 })
 </script>

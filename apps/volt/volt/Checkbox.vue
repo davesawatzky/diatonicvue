@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { CheckboxPassThroughOptions, CheckboxProps } from 'primevue/checkbox'
-import CheckIcon from '@primevue/icons/check'
-import MinusIcon from '@primevue/icons/minus'
-import Checkbox from 'primevue/checkbox'
+import type { CheckboxPassThroughOptions, CheckboxProps } from 'diatonicvue/checkbox'
+import CheckIcon from '@diatonicvue/icons/check'
+import MinusIcon from '@diatonicvue/icons/minus'
+import Checkbox from 'diatonicvue/checkbox'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

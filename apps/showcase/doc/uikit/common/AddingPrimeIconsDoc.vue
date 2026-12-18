@@ -1,6 +1,6 @@
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>PrimeOne uses PrimeIcons, the official icon library by PrimeTek. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps:</p>
+    <p>PrimeOne uses PrimeIcons, the default icon library. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps:</p>
     <ul class="leading-normal px-10 mb-2 list-disc">
       <li>
         <p>Open the <a href="https://www.figma.com/community/file/1354343849355792252/primeicons" target="_blank" rel="noopener noreferrer">PrimeIcons</a> file in Figma and move it to your team project.</p>

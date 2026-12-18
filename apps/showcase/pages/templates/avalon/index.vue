@@ -17,9 +17,9 @@ const avalonData = ref({
           rectangle: false,
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/avalon/nextgen/avalon-hero-dashboard1.jpg',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/avalon/nextgen/avalon-hero-dashboard2.jpg',
-          description: 'A sleek, user-friendly premium app template featuring a highly customizable layout. Built with Tailwind CSS, it`s fully responsive, touch-optimized, and developed with PrimeVue.',
-          liveHref: 'https://avalon.primevue.org/',
-          docHref: 'https://avalon.primevue.org/documentation',
+          description: 'A sleek, user-friendly premium app template featuring a highly customizable layout. Built with Tailwind CSS, it`s fully responsive, touch-optimized, and developed with DiatonicVue.',
+          liveHref: 'https://avalon.diatonicvue.org/',
+          docHref: 'https://avalon.diatonicvue.org/documentation',
           storeHref: 'https://primeui.store/templates/vue/avalon',
           pattern: {
             className: 'select-none absolute md:w-[60rem] h-auto md:bottom-0 bottom-40 -left-32 xl:-left-12 md:-left-32 z-[6] opacity-75',
@@ -32,7 +32,7 @@ const avalonData = ref({
       name: markRaw(TemplateLicense),
       props: {
         license: {
-          documentLink: 'https://avalon.primevue.org/documentation',
+          documentLink: 'https://avalon.diatonicvue.org/documentation',
           description: 'The download package is a Vite-based project containing all application source codes deployed at the live demo. The project code is written in JavaScript.',
           showDiscount: false,
           licenseDetails: [
@@ -136,7 +136,7 @@ const avalonData = ref({
           {
             src: 'https://primefaces.org/cdn/primevue/images/templates/avalon/nextgen/avalon-features1-feature2.png',
             title: 'E-Commerce Pages',
-            description: 'Avalon offers E-commerce pages to kickstart your e-commerce project powered by PrimeBlocks.',
+            description: 'Avalon offers E-commerce pages to kickstart your e-commerce project.',
           },
           {
             src: 'https://primefaces.org/cdn/primevue/images/templates/avalon/nextgen/avalon-features1-feature3.png',
@@ -158,15 +158,9 @@ const avalonData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Ships with PrimeIcons, PrimeTek`s modern icon library including a wide range of icons for your applications.',
+            description: 'Ships with PrimeIcons, Diatonic`s modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {
@@ -178,13 +172,10 @@ const avalonData = ref({
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/" target="_blank" rel="noopener noreferrer">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                template and requires a separate purchase.`,
         description4: `
                     Avalon uses Figma as the design tool. It will be possible to download the Figma file after your purchase. You can
-                <a href="https://www.figma.com/design/kOSpIMmOxQ3vWq7md9ZIqZ/Preview-%7C-Avalon-%7C-2.0.0?node-id=6184-14861&t=2WN09Iqp8HcYlKkE-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> before the purchase. Note that PrimeVue UI components are excluded from the
-                Avalon Figma file as they are available in <PrimeVueNuxtLink to="/uikit">PrimeOne for Figma</PrimeVueNuxtLink> only.`,
+                <a href="https://www.figma.com/design/kOSpIMmOxQ3vWq7md9ZIqZ/Preview-%7C-Avalon-%7C-2.0.0?node-id=6184-14861&t=2WN09Iqp8HcYlKkE-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> before the purchase. Note that DiatonicVue UI components are excluded from the
+                Avalon Figma file as they are available in <DiatonicVueNuxtLink to="/uikit">the Figma UI Kit</DiatonicVueNuxtLink> only.`,
       },
     },
     {
@@ -204,9 +195,8 @@ const avalonData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const importCode = ref(`import AnimateOnScroll from 'primevue/animateonscroll';
+const importCode = ref(`import AnimateOnScroll from 'diatonicvue/animateonscroll';
 
 app.directive('animateonscroll', AnimateOnScroll);
 `)
@@ -127,7 +127,7 @@ const code = ref(`
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>This example combines <i>tailwindcss-primeui</i> plugin animations with the <i>v-animateonscroll</i> directive of PrimeVue. Since Volt utilizes PrimeVue under the hood, you may take advantage of this directive as well.</p>
+    <p>This example combines <i>tailwindcss-primeui</i> plugin animations with the <i>v-animateonscroll</i> directive of DiatonicVue. Since Volt utilizes DiatonicVue under the hood, you may take advantage of this directive as well.</p>
   </DocSectionText>
   <DocSectionCode :code="importCode" lang="script" />
   <div class="card flex flex-col items-center overflow-hidden">

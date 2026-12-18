@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { valibotResolver } from '@primevue/forms/resolvers/valibot'
-import { yupResolver } from '@primevue/forms/resolvers/yup'
-import { zodResolver } from '@primevue/forms/resolvers/zod'
-import { useToast } from 'primevue/usetoast'
+import { valibotResolver } from '@diatonicvue/forms/resolvers/valibot'
+import { yupResolver } from '@diatonicvue/forms/resolvers/yup'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
 import * as v from 'valibot'
 import { ref } from 'vue'
 import * as yup from 'yup'
@@ -81,9 +81,9 @@ const code = ref({
 </template>
 
 <script>
-import { valibotResolver } from '@primevue/forms/resolvers/valibot';
-import { yupResolver } from '@primevue/forms/resolvers/yup';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { valibotResolver } from '@diatonicvue/forms/resolvers/valibot';
+import { yupResolver } from '@diatonicvue/forms/resolvers/yup';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import * as v from 'valibot';
 import * as yup from 'yup';
 import { z } from 'zod';
@@ -156,13 +156,13 @@ export default {
 
 <script setup>
 import { reactive } from 'vue';
-import { valibotResolver } from '@primevue/forms/resolvers/valibot';
-import { yupResolver } from '@primevue/forms/resolvers/yup';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { valibotResolver } from '@diatonicvue/forms/resolvers/valibot';
+import { yupResolver } from '@diatonicvue/forms/resolvers/yup';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import * as v from 'valibot';
 import * as yup from 'yup';
 import { z } from 'zod';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 
 const toast = useToast();
 

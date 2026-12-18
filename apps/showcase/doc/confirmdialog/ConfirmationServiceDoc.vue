@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import {createApp} from 'vue';
-import ConfirmationService from 'primevue/confirmationservice';
+import ConfirmationService from 'diatonicvue/confirmationservice';
 
 const app = createApp(App);
 app.use(ConfirmationService);
@@ -12,7 +12,7 @@ app.use(ConfirmationService);
 })
 const code2 = ref({
   basic: `
-import { useConfirm } from "primevue/useconfirm";
+import { useConfirm } from "diatonicvue/useconfirm";
 
 const confirm = useConfirm();
 `,

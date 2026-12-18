@@ -1,10 +1,10 @@
 import pkg from '../../../package.json'
 import { services } from './services'
 
-const PrimeVue = {
+const DiatonicVue = {
   version: '^4.0.0',
   description:
-        'PrimeVue is an open source UI library for Vue featuring a rich set of 80+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 500+ ready to use UI blocks to build spectacular applications in no time.',
+        'DiatonicVue is an open source UI library for Vue featuring a rich set of 80+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 500+ ready to use UI blocks to build spectacular applications in no time.',
 }
 
 const app_dependencies = pkg
@@ -15,10 +15,10 @@ const core_dependencies = {
   'vue': '^3.2.45',
   '@vitejs/plugin-vue': '^4.0.0',
   'vite': '^4.0.0',
-  'primevue': pkg.version || PrimeVue.version || 'latest',
+  'diatonicvue': pkg.version || DiatonicVue.version || 'latest',
   '@primeuix/themes': 'latest',
-  '@primevue/auto-import-resolver': pkg.version || PrimeVue.version || 'latest',
-  '@primevue/forms': pkg.version || PrimeVue.version || 'latest',
+  '@diatonicvue/auto-import-resolver': pkg.version || DiatonicVue.version || 'latest',
+  '@diatonicvue/forms': pkg.version || DiatonicVue.version || 'latest',
   'primeicons': app_dependencies.primeicons || 'latest',
   'tailwindcss': app_dependencies.tailwindcss || 'latest',
   'autoprefixer': app_dependencies.autoprefixer || 'latest',
@@ -46,7 +46,7 @@ function getVueApp(props = {}, sourceType) {
   let imports = ''
 
   if (deps !== null && component !== null) {
-    imports += `import ${component} from 'primevue/${component.toLowerCase()}';
+    imports += `import ${component} from 'diatonicvue/${component.toLowerCase()}';
 `
     element += `app.component('${component}', ${component});
 `
@@ -63,7 +63,7 @@ function getVueApp(props = {}, sourceType) {
     'package.json': {
       content: {
         name: title.toLowerCase().replaceAll(' ', '_'),
-        description: `**${description}** ${PrimeVue.description}`,
+        description: `**${description}** ${DiatonicVue.description}`,
         keywords: [],
         scripts: {
           dev: 'vite',
@@ -79,7 +79,7 @@ function getVueApp(props = {}, sourceType) {
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
-import {PrimeVueResolver} from '@primevue/auto-import-resolver';
+import {DiatonicVueResolver} from '@diatonicvue/auto-import-resolver';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -87,7 +87,7 @@ export default defineConfig({
         vue(),
         Components({
             resolvers: [
-                PrimeVueResolver()
+                DiatonicVueResolver()
             ]
         })
     ],
@@ -105,10 +105,10 @@ export default defineConfig({
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
-        <meta name="description" content="**${description}** ${PrimeVue.description}" />
+        <meta name="description" content="**${description}** ${DiatonicVue.description}" />
         <!-- Added to show icons in the editor -->
         <link rel="stylesheet" href="https://unpkg.com/primeicons@${dependencies.primeicons.replace(/[\^|~]/g, '')}/primeicons.css">
-        <title>PrimeVue App</title>
+        <title>DiatonicVue App</title>
     </head>
     <body>
         <div id="app"></div>
@@ -141,10 +141,10 @@ import "./style.css";
 import "./flags.css";
 
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-import ConfirmationService from 'primevue/confirmationservice'
-import DialogService from 'primevue/dialogservice'
-import ToastService from 'primevue/toastservice';
+import DiatonicVue from "diatonicvue/config";
+import ConfirmationService from 'diatonicvue/confirmationservice'
+import DialogService from 'diatonicvue/dialogservice'
+import ToastService from 'diatonicvue/toastservice';
 
 import App from "./App.vue";
 import AppState from './plugins/appState.js';
@@ -154,7 +154,7 @@ ${imports}
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Noir,
         options: {
@@ -811,7 +811,7 @@ export default {
             }
         },
         onRippleChange(value) {
-            this.$primevue.config.ripple = value;
+            this.$diatonicvue.config.ripple = value;
         },
         onPresetChange(value) {
             this.$appState.theme = value;
@@ -829,7 +829,7 @@ export default {
     },
     computed: {
         rippleActive() {
-            return this.$primevue.config.ripple;
+            return this.$diatonicvue.config.ripple;
         }
     }
 };

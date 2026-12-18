@@ -1,31 +1,31 @@
 // Api
-export * from '@primevue/core/api'
+export * from '@diatonicvue/core/api'
 
 // Base
-export { default as Base } from '@primevue/core/base'
-export { default as BaseStyle } from '@primevue/core/base/style'
+export { default as Base } from '@diatonicvue/core/base'
+export { default as BaseStyle } from '@diatonicvue/core/base/style'
 
 // BaseComponent
-export { default as BaseComponentStyle } from '@primevue/core/basecomponent/style'
+export { default as BaseComponentStyle } from '@diatonicvue/core/basecomponent/style'
 
 // BaseDirective
-export { default as BaseDirective } from '@primevue/core/basedirective'
+export { default as BaseDirective } from '@diatonicvue/core/basedirective'
 
-// PrimeVue
-export * from '@primevue/core/config'
-export { default as PrimeVue } from '@primevue/core/config'
+// DiatonicVue
+export * from '@diatonicvue/core/config'
+export { default as DiatonicVue } from '@diatonicvue/core/config'
 
-// PrimeVueService
-export { default as PrimeVueService } from '@primevue/core/service'
+// DiatonicVueService
+export { default as DiatonicVueService } from '@diatonicvue/core/service'
 
 // UseAttrSelector
-export * from '@primevue/core/useattrselector'
+export * from '@diatonicvue/core/useattrselector'
 
 // UseId
-export * from '@primevue/core/useid'
+export * from '@diatonicvue/core/useid'
 
 // UseStyle
-export * from '@primevue/core/usestyle'
+export * from '@diatonicvue/core/usestyle'
 
 // Utils
-export * from '@primevue/core/utils'
+export * from '@diatonicvue/core/utils'

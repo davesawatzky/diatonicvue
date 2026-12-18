@@ -12,9 +12,9 @@ export default antfu(
       // Build-regenerated entry points: prebuild/rollup rewrite these in generated style
       // (4-space + semicolons) on every `pnpm build`, byte-identical to the committed state.
       // Linting them would fight the build; they are tracked as generated artifacts.
-      'packages/primevue/src/index.js',
-      'packages/primevue/src/index.d.ts',
-      'packages/primevue/src/umd/**',
+      'packages/diatonicvue/src/index.js',
+      'packages/diatonicvue/src/index.d.ts',
+      'packages/diatonicvue/src/umd/**',
       'packages/icons/src/index.js',
       'packages/icons/src/index.d.ts',
     ],
@@ -55,7 +55,7 @@ export default antfu(
     },
   },
   {
-    // Public API constraints — these "violations" are the PrimeVue contract:
+    // Public API constraints — these "violations" are the DiatonicVue contract:
     // - kebab-case custom events (@row-click, @value-change, ...) are documented
     //   public API; renaming them to camelCase would be a breaking change.
     // - component names (Button, Form, Carousel, InputSwitch, ...) are public
@@ -67,9 +67,9 @@ export default antfu(
     },
   },
   {
-    // PrimeVue PassThrough (PT) system attributes — pt:component:part syntax
+    // DiatonicVue PassThrough (PT) system attributes — pt:component:part syntax
     // (e.g. pt:pcListbox:root in the orderlist docs). The inner segments are
-    // PrimeVue internal names whose camelCase is meaningful; hyphenating them
+    // DiatonicVue internal names whose camelCase is meaningful; hyphenating them
     // could change PT matching. This also works around an eslint-plugin-vue
     // bug (10.13.0): attribute-hyphenation FLAGS colon-containing camelCase
     // attributes, but its kebab-case fixer refuses them — isKebabCase rejects
@@ -89,7 +89,7 @@ export default antfu(
   },
   {
     // Library templates: camelCase attribute bindings on <component :is> and
-    // <slot> tags ARE the PrimeVue public slot-props API. The values bound
+    // <slot> tags ARE the DiatonicVue public slot-props API. The values bound
     // there are slot/template FUNCTIONS (filterElement, filterHeaderTemplate,
     // paginator callbacks, ...); when invoked via <component :is> they are
     // functional components WITHOUT declared props, so Vue hands them the raw
@@ -99,8 +99,8 @@ export default antfu(
     // undefined (#filter="slotProps => slotProps.filterModel",
     // #clearicon="clearCallback", :pageCount, :a11yAttrs, ...) — this was the
     // DataTable filter-row regression (filterModel undefined in #filter
-    // slots). Upstream PrimeVue keeps these camelCase; keep them here too.
-    files: ['packages/primevue/src/**/*.vue'],
+    // slots). Upstream DiatonicVue keeps these camelCase; keep them here too.
+    files: ['packages/diatonicvue/src/**/*.vue'],
     rules: {
       'vue/attribute-hyphenation': 'off',
     },

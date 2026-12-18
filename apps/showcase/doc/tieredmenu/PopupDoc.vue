@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type TieredMenu from 'primevue/tieredmenu'
+import type TieredMenu from 'diatonicvue/tieredmenu'
 import { ref, useTemplateRef } from 'vue'
 
 const items = ref([

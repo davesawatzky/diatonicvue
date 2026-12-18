@@ -158,11 +158,11 @@ export const misc: MetaType[] = toMeta([
 ])
 
 export const extensions: MetaType[] = toMeta([
-  { name: 'Form', from: '@primevue/forms/form' },
-  { name: 'FormField', from: '@primevue/forms/formfield' },
+  { name: 'Form', from: '@diatonicvue/forms/form' },
+  { name: 'FormField', from: '@diatonicvue/forms/formfield' },
 ])
 
-// All PrimeVue Components
+// All DiatonicVue Components
 export const components: MetaType[] = [
   ...form,
   ...button,

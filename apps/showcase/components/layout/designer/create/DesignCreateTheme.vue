@@ -4,7 +4,7 @@ import Aura from '@primeuix/themes/aura'
 import Lara from '@primeuix/themes/lara'
 import Material from '@primeuix/themes/material'
 import Nora from '@primeuix/themes/nora'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
 import { useDesignerService } from '@/composables/useDesignerService'
@@ -70,7 +70,7 @@ async function createThemeFromPreset() {
         body: {
           name: themeName.value,
           preset: newPreset,
-          project: 'primevue',
+          project: 'diatonicvue',
           base: basePreset.value,
           config: {
             font_size: '14px',
@@ -119,7 +119,7 @@ async function createThemeFromFigma() {
           body: {
             name: themeName.value,
             figma_tokens: figmaData.value,
-            project: 'primevue',
+            project: 'diatonicvue',
             base: 'Figma',
             config: {
               font_size: '14px',

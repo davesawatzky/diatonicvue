@@ -4,8 +4,8 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-import { usePassThrough } from "primevue/passthrough";
+import DiatonicVue from "diatonicvue/config";
+import { usePassThrough } from "diatonicvue/passthrough";
 import BasePreset from "./basepreset";
 
 const app = createApp(App);
@@ -25,7 +25,7 @@ const CustomPreset = usePassThrough(
     }
 );
 
-app.use(PrimeVue, { unstyled: true, pt: CustomPreset });
+app.use(DiatonicVue, { unstyled: true, pt: CustomPreset });
 `,
 })
 const code2 = ref({

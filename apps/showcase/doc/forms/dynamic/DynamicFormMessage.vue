@@ -4,8 +4,8 @@ import { isNotEmpty } from '@primeuix/utils'
 import { computed, inject } from 'vue'
 
 // Structural subset of the Form host instance read by this component. The
-// library does not re-export FormInstance: '@primevue/forms' resolves
-// '@primevue/forms/form' to the script-setup-only SFC, so Form.d.ts's type
+// library does not re-export FormInstance: '@diatonicvue/forms' resolves
+// '@diatonicvue/forms/form' to the script-setup-only SFC, so Form.d.ts's type
 // surface is unreachable from the app.
 interface PcFormState {
   invalid?: boolean
@@ -35,7 +35,7 @@ const props = defineProps({
   },
 })
 
-const $pcForm = inject<PcFormInstance | undefined>('$pcForm', undefined) // Inject PrimeVue Form component
+const $pcForm = inject<PcFormInstance | undefined>('$pcForm', undefined) // Inject DiatonicVue Form component
 const $fcDynamicFormField = inject<DynamicFormFieldContext | undefined>('$fcDynamicFormField', undefined)
 
 const fieldName = computed(() => $fcDynamicFormField?.name)

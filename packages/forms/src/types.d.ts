@@ -1,5 +1,5 @@
 /**
- * From primevue/passthrough/index.d.ts
+ * From diatonicvue/passthrough/index.d.ts
  */
 export type PassThroughMergePropsType = ((...args: any) => object | undefined) | boolean | undefined
 export interface PassThroughOptions {

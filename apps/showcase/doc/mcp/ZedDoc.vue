@@ -5,10 +5,10 @@ const code = ref({
   basic: `
 {
     "context_servers": {
-        "primevue": {
+        "diatonicvue": {
             "command": {
                 "path": "npx",
-                "args": ["-y", "@primevue/mcp"]
+                "args": ["-y", "@diatonicvue/mcp"]
             }
         }
     }

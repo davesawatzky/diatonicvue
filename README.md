@@ -1,32 +1,42 @@
-# PrimeVue
+# DiatonicVue
 
-> [!WARNING]
-> **This repository is no longer under active development and receives security fixes only.** PrimeVue continues as part of [PrimeUI](https://primeui.dev/nextchapter).
-> Issues here are read-only. Bug reports and feature requests belong at PrimeUI; for security vulnerabilities, see [SECURITY.md](./SECURITY.md).
+DiatonicVue is an open source UI component library for Vue.js, featuring a rich set of 80+ components, a theme designer, and multiple built-in theme presets. It is released under the MIT license.
 
-## The next chapter has begun.
+## Installation
 
-After years as an open source library, PrimeVue enters its next chapter as part of **PrimeUI**, a sustainable foundation for the libraries you rely on.
+```sh
+npm install diatonicvue
+```
 
-## What this means
+## Documentation
 
-**Existing MIT versions remain MIT, forever.**
-Every release published under the MIT license stays exactly as it is. Your existing projects are unaffected. Nothing is taken away.
+Browse the component demos and the theme designer by running the [showcase](https://github.com/davesawatzky/diatonicvue/tree/master/apps/showcase) locally:
 
-**Security updates continue here.**
-We keep publishing security fixes for the MIT-licensed releases. How to report one is in [SECURITY.md](./SECURITY.md).
+```sh
+pnpm install
+pnpm run dev
+```
 
-**Development continues at a new home.**
-Active development, new releases, and everything ahead now live under PrimeUI.
+- [Changelog](./CHANGELOG.md)
+- [Security policy](./SECURITY.md)
 
-➡️ **Read the announcement:** [primeui.dev/nextchapter](https://primeui.dev/nextchapter)
+## Repository layout
 
-➡️ **The journey continues at:** [primevue.dev](https://primevue.dev)
+| Path | Package |
+| ---- | ------- |
+| `packages/diatonicvue` | `diatonicvue` — the component library |
+| `packages/core` | `@diatonicvue/core` — base component runtime |
+| `packages/themes` | `@diatonicvue/themes` — theme presets |
+| `packages/icons` | `@diatonicvue/icons` — icon components |
+| `packages/forms` | `@diatonicvue/forms` — form components |
+| `packages/nuxt-module` | `@diatonicvue/nuxt-module` — Nuxt module |
+| `apps/showcase` | documentation and demo site |
+| `apps/volt` | Volt — unstyled UI library built with Tailwind CSS |
 
-## Thank you
+## Contributing
 
-To everyone who used PrimeVue, filed an issue, opened a pull request, answered a question, or simply built something with it, thank you. This library reached hundreds of millions of downloads because of you.
+Issues and pull requests are welcome at [github.com/davesawatzky/diatonicvue](https://github.com/davesawatzky/diatonicvue).
 
-The next chapter is just beginning, and we hope you'll be part of it.
+## License
 
-The PrimeTek Team
+DiatonicVue is released under the MIT license. See [LICENSE.md](./LICENSE.md) for details.

@@ -8,8 +8,8 @@ const version = ref(pkg.version)
 <template>
   <div class="layout-footer">
     <div>
-      <span>PrimeVue {{ version }} by </span>
-      <a href="https://www.primetek.com.tr" target="_blank" rel="noopener noreferrer">PrimeTek</a>
+      <span>DiatonicVue {{ version }} by </span>
+      <a href="https://diatonic.io" target="_blank" rel="noopener noreferrer">Diatonic</a>
     </div>
   </div>
 </template>

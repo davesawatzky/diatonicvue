@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Tree from 'primevue/tree';
+import Tree from 'diatonicvue/tree';
 `,
 })
 </script>

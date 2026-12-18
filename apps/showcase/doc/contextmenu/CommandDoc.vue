@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type ContextMenu from 'primevue/contextmenu'
-import { useToast } from 'primevue/usetoast'
+import type ContextMenu from 'diatonicvue/contextmenu'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref, useTemplateRef } from 'vue'
 
 const toast = useToast()
@@ -202,7 +202,7 @@ export default {
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 const selectedUser = ref();

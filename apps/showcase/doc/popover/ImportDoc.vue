@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Popover from 'primevue/popover';
+import Popover from 'diatonicvue/popover';
 `,
 })
 </script>

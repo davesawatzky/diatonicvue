@@ -44,16 +44,16 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>Install PrimeVue with Laravel</Title>
-    <Meta name="description" content="Setting up PrimeVue in a Laravel project" />
+    <Title>Install DiatonicVue with Laravel</Title>
+    <Meta name="description" content="Setting up DiatonicVue in a Laravel project" />
   </Head>
   <div class="doc">
     <div class="doc-main">
       <div class="doc-intro">
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
-            <h1>Install PrimeVue with Laravel</h1>
-            <p>Setting up PrimeVue in a Laravel project.</p>
+            <h1>Install DiatonicVue with Laravel</h1>
+            <p>Setting up DiatonicVue in a Laravel project.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

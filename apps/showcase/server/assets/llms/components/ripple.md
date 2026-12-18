@@ -12,7 +12,7 @@ To start with, Ripple needs to be enabled globally. See the Configuration API fo
 
 ```vue
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$diatonicvue.config.ripple = true;
 }
 ```
 
@@ -20,11 +20,11 @@ mounted() {
 <summary>Composition API Example</summary>
 
 ```vue
-import { usePrimeVue } from 'primevue/config';
+import { useDiatonicVue } from 'diatonicvue/config';
 
-const PrimeVue = usePrimeVue();
+const DiatonicVue = useDiatonicVue();
 
-PrimeVue.config.ripple = true;
+DiatonicVue.config.ripple = true;
 ```
 </details>
 

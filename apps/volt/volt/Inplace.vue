@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { InplacePassThroughOptions, InplaceProps } from 'primevue/inplace'
-import Inplace from 'primevue/inplace'
+import type { InplacePassThroughOptions, InplaceProps } from 'diatonicvue/inplace'
+import Inplace from 'diatonicvue/inplace'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -5,8 +5,8 @@ RadioButton is an extension to standard radio button element with theming.
 ## Import
 
 ```javascript
-import RadioButton from 'primevue/radiobutton';
-import RadioButtonGroup from 'primevue/radiobuttongroup';
+import RadioButton from 'diatonicvue/radiobutton';
+import RadioButtonGroup from 'diatonicvue/radiobuttongroup';
 ```
 
 ## Accessibility
@@ -119,7 +119,7 @@ const value = ref(null);
 
 ## Forms
 
-RadioButton integrates seamlessly with the PrimeVue Forms library.
+RadioButton integrates seamlessly with the DiatonicVue Forms library.
 
 ```vue
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
@@ -183,8 +183,8 @@ RadioButton integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

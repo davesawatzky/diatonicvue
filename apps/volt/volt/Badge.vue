@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { BadgePassThroughOptions, BadgeProps } from 'primevue/badge'
-import Badge from 'primevue/badge'
+import type { BadgePassThroughOptions, BadgeProps } from 'diatonicvue/badge'
+import Badge from 'diatonicvue/badge'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

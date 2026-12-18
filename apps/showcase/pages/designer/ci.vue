@@ -33,7 +33,7 @@ const docs = ref([
   {
     id: 'integration',
     label: '3) Integration',
-    description: `Once the Tokens Studio Sync Provider is running and you have obtained a Secret Key for the Designer API, you can connect your repository to the Theme Designer API to automatically generate themes whenever the tokens file changes via your CI pipeline. For GitHub, PrimeTek provides an official GitHub Action available on the GitHub Marketplace, while for GitLab and Bitbucket, sample implementations are provided as references for building your own integration.`,
+    description: `Once the Tokens Studio Sync Provider is running and you have obtained a Secret Key for the Designer API, you can connect your repository to the Theme Designer API to automatically generate themes whenever the tokens file changes via your CI pipeline. For GitHub, an official GitHub Action is available on the GitHub Marketplace, while for GitLab and Bitbucket, sample implementations are provided as references for building your own integration.`,
     children: [
       {
         id: 'github',
@@ -63,7 +63,7 @@ const docs = ref([
 <template>
   <div>
     <Head>
-      <Title>Theme Designer CI - PrimeVue</Title>
+      <Title>Theme Designer CI - DiatonicVue</Title>
       <Meta name="description" content="Automate the conversion of Figma design tokens to theme code using CI pipelines and the theme designer API." />
     </Head>
 

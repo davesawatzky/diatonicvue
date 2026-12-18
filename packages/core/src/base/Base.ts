@@ -1,13 +1,12 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module base
  *
  */
 /* js-to-ts-parity (core E): runtime ported from Base.js (AD-7: zero runtime
  * delta — every annotation is compile-time only). The `base` dir is
- * deliberately absent from the generate:dts module list, so `@primevue/core/base`
+ * deliberately absent from the generate:dts module list, so `@diatonicvue/core/base`
  * keeps shipping without a type surface (AD-3: no public surface before, none
  * after). The Set + method signatures mirror the loaded-style-name registry of
  * Theme in @primeuix/styled (`_loadedStyleNames: Set<unknown>`), which this

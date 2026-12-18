@@ -2,13 +2,12 @@
  *
  * Form provides validation functionality and manages form state.
  *
- * [Live Demo](https://www.primevue.org/forms/)
  *
  * @module form
  *
  */
-import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@primevue/core'
-import type { ComponentHooks } from '@primevue/core/basecomponent'
+import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
 import type { VNode } from 'vue'
 import type { PassThroughOptions } from '../types'
 import type { useFormFieldOptions, useFormFieldProps, useFormFieldState } from '../useform'
@@ -306,13 +305,12 @@ export interface FormInstance {
 }
 
 /**
- * **PrimeVue - Form**
+ * **DiatonicVue - Form**
  *
  * _Form provides validation functionality and manages form state._
  *
- * [Live Demo](https://www.primevue.org/forms/)
  * --- ---
- * ![PrimeVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
+ * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

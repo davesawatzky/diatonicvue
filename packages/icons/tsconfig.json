@@ -7,8 +7,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "@primevue/icons/*": ["./src/*"],
-      "@primevue/core/*": ["../../packages/core/src/*"]
+      "@diatonicvue/icons/*": ["./src/*"],
+      "@diatonicvue/core/*": ["../../packages/core/src/*"]
     },
     "resolveJsonModule": true,
     "allowJs": true,

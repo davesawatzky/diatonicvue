@@ -87,9 +87,9 @@ const value3 = ref('');
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      A floating label appears on top of the input field when focused. Visit <PrimeVueNuxtLink to="/floatlabel">
+      A floating label appears on top of the input field when focused. Visit <DiatonicVueNuxtLink to="/floatlabel">
         FloatLabel
-      </PrimeVueNuxtLink> documentation for more information.
+      </DiatonicVueNuxtLink> documentation for more information.
     </p>
   </DocSectionText>
   <div class="card flex flex-wrap justify-center items-stretch gap-4">

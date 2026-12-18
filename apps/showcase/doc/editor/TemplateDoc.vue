@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref('<div>Hello World!</div><div>PrimeVue <b>Editor</b> Rocks</div><div><br></div>')
+const value = ref('<div>Hello World!</div><div>DiatonicVue <b>Editor</b> Rocks</div><div><br></div>')
 const code = ref({
   basic: `
 <Editor v-model="value" editorStyle="height: 320px">
@@ -33,7 +33,7 @@ const code = ref({
 export default {
     data() {
         return {
-            value: '<div>Hello World!</div><div>PrimeVue <b>Editor</b> Rocks</div><div><br></div>'
+            value: '<div>Hello World!</div><div>DiatonicVue <b>Editor</b> Rocks</div><div><br></div>'
         }
     }
 }
@@ -57,7 +57,7 @@ export default {
 <script setup>
 import { ref } from "vue";
 
-const value = ref('<div>Hello World!</div><div>PrimeVue <b>Editor</b> Rocks</div><div><br></div>');
+const value = ref('<div>Hello World!</div><div>DiatonicVue <b>Editor</b> Rocks</div><div><br></div>');
 <\/script>
 `,
 })

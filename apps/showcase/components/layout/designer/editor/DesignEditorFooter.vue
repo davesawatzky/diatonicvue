@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { useAppState } from '@/composables/useAppState'
 import { useDesignerService } from '@/composables/useDesignerService'
 

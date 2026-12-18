@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { DataTableRowSelectEvent, DataTableRowUnselectEvent } from 'primevue/datatable'
+import type { DataTableRowSelectEvent, DataTableRowUnselectEvent } from 'diatonicvue/datatable'
 import type { Product } from '~/service/ProductService'
-import Column from 'primevue/column'
-import { useToast } from 'primevue/usetoast'
+import Column from 'diatonicvue/column'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { ProductService } from '~/service/ProductService'
@@ -48,8 +48,8 @@ const code = ref(`
 <script setup lang="ts">
 import { ProductService } from '@/service/ProductService';
 import DataTable from '@/volt/DataTable.vue';
-import Column from 'primevue/column';
-import { useToast } from 'primevue/usetoast';
+import Column from 'diatonicvue/column';
+import { useToast } from 'diatonicvue/usetoast';
 import { ref, onMounted } from 'vue';
 
 const products = ref(null);

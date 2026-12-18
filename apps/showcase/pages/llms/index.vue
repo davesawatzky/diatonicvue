@@ -26,8 +26,8 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>LLMs.txt - PrimeVue</Title>
-    <Meta name="description" content="LLM-optimized documentation endpoints for PrimeVue components." />
+    <Title>LLMs.txt - DiatonicVue</Title>
+    <Meta name="description" content="LLM-optimized documentation endpoints for DiatonicVue components." />
   </Head>
   <div class="doc">
     <div class="doc-main">
@@ -35,7 +35,7 @@ const docs = ref([
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
             <h1>LLMs.txt</h1>
-            <p>LLM-optimized documentation endpoints for PrimeVue components.</p>
+            <p>LLM-optimized documentation endpoints for DiatonicVue components.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

@@ -588,7 +588,7 @@ onMounted(() => {
           Overview
         </div>
         <div class="text-color text-3xl font-semibold leading-normal">
-          Welcome to PrimeVue
+          Welcome to DiatonicVue
         </div>
       </div>
       <div class="flex gap-2 whitespace-nowrap flex-nowrap">

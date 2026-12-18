@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDialog } from 'primevue/usedialog'
+import { useDialog } from 'diatonicvue/usedialog'
 import { inject, onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 import InfoDemo from './InfoDemo.vue'

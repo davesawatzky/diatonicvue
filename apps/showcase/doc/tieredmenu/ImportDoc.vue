@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import TieredMenu from 'primevue/tieredmenu';
+import TieredMenu from 'diatonicvue/tieredmenu';
 `,
 })
 </script>

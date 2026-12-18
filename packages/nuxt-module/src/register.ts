@@ -1,9 +1,9 @@
-import type { MetaType } from '@primevue/metadata'
-import type { PrimeVueConfiguration } from 'primevue/config'
+import type { MetaType } from '@diatonicvue/metadata'
+import type { DiatonicVueConfiguration } from 'diatonicvue/config'
 import type { ConstructsType, ModuleOptions, ResolvePathOptions } from './types'
+import { components, composables, directives } from '@diatonicvue/metadata'
 import { addComponent, addImports } from '@nuxt/kit'
 import { isNotEmpty, isString, resolve } from '@primeuix/utils/object'
-import { components, composables, directives } from '@primevue/metadata'
 import { Utils } from './utils'
 
 function registerItems(items: any[] = [], options: ConstructsType = {}, params: any) {
@@ -35,12 +35,12 @@ function registerItems(items: any[] = [], options: ConstructsType = {}, params: 
 function registerConfig(resolvePath: any) {
   return [
     {
-      name: 'PrimeVue',
-      as: 'PrimeVue',
+      name: 'DiatonicVue',
+      as: 'DiatonicVue',
       from: resolvePath({
-        name: 'PrimeVue',
-        as: 'PrimeVue',
-        from: `primevue/config`,
+        name: 'DiatonicVue',
+        as: 'DiatonicVue',
+        from: `diatonicvue/config`,
         type: 'config',
       }),
     },
@@ -149,14 +149,14 @@ function registerServices(resolvePath: any, registered: any) {
     from: resolvePath({
       name: service,
       as: service,
-      from: `primevue/${service.toLowerCase()}`,
+      from: `diatonicvue/${service.toLowerCase()}`,
       type: 'service',
     }),
   }))
 }
 
 function registerStyles(resolvePath: any, registered: any, moduleOptions: ModuleOptions) {
-  const options: PrimeVueConfiguration = moduleOptions.options || {}
+  const options: DiatonicVueConfiguration = moduleOptions.options || {}
 
   const styles: MetaType[] = [
     {
@@ -165,7 +165,7 @@ function registerStyles(resolvePath: any, registered: any, moduleOptions: Module
       from: resolvePath({
         name: 'BaseStyle',
         as: 'BaseStyle',
-        from: '@primevue/core/base/style',
+        from: '@diatonicvue/core/base/style',
         type: 'style',
       }),
     },
@@ -180,7 +180,7 @@ function registerStyles(resolvePath: any, registered: any, moduleOptions: Module
         from: resolvePath({
           name: 'BaseComponentStyle',
           as: 'BaseComponentStyle',
-          from: '@primevue/core/basecomponent/style',
+          from: '@diatonicvue/core/basecomponent/style',
           type: 'style',
         }),
       })

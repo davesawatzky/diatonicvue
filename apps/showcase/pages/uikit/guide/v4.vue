@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import AddingPrimeIconsDoc from '@/doc/uikit/common/AddingPrimeIconsDoc.vue'
-import LicenceDoc from '@/doc/uikit/common/faq/LicenceDoc.vue'
 import RoadmapDoc from '@/doc/uikit/common/faq/RoadmapDoc.vue'
 import EnablingDoc from '@/doc/uikit/common/installation/EnablingDoc.vue'
 import ImportingDoc from '@/doc/uikit/common/installation/ImportingDoc.vue'
@@ -99,11 +98,6 @@ const docs = ref([
         label: 'Roadmap',
         component: RoadmapDoc,
       },
-      {
-        id: 'licence',
-        label: 'Licence',
-        component: LicenceDoc,
-      },
     ],
   },
   {
@@ -122,15 +116,15 @@ const docs = ref([
 <template>
   <div>
     <Head>
-      <Title>PrimeOne Guide - PrimeVue</Title>
-      <Meta name="description" content="PrimeOne is a strong UI component library gets even better with a great Figma UI Kit. That's what PrimeOne is PrimeTek's official Figma UI Kit, built to work seamlessly with the Prime UI Suites." />
+      <Title>PrimeOne Guide - DiatonicVue</Title>
+      <Meta name="description" content="PrimeOne is a strong UI component library gets even better with a great Figma UI Kit. That's what PrimeOne is the official Figma UI Kit, built to work seamlessly with the Prime UI Suites." />
     </Head>
 
     <div class="doc">
       <div class="doc-main">
         <div class="doc-intro">
           <h1>PrimeOne Guide | 4.0</h1>
-          <p>PrimeOne is a strong UI component library gets even better with a great Figma UI Kit. That's what PrimeOne is PrimeTek's official Figma UI Kit, built to work seamlessly with the Prime UI Suites.</p>
+          <p>PrimeOne is a strong UI component library gets even better with a great Figma UI Kit. That's what PrimeOne is the official Figma UI Kit, built to work seamlessly with the Prime UI Suites.</p>
         </div>
         <DocSections :docs="docs" />
       </div>

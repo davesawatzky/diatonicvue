@@ -17,8 +17,8 @@ const diamondData = ref({
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/diamond/diamond-remastered-hero-dashboard-1.png',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/diamond/diamond-remastered-hero-dashboard-2.png',
           description: 'An amazing application template for Vue based on Vite with light-dark modes with 8 surface colors, seven menu layouts, various menu themes, sample apps, ready to use template pages and 3 presets.',
-          liveHref: 'https://diamond.primevue.org',
-          docHref: 'https://diamond.primevue.org/documentation',
+          liveHref: 'https://diamond.diatonicvue.org',
+          docHref: 'https://diamond.diatonicvue.org/documentation',
           storeHref: 'https://primeui.store/templates/vue/diamond',
           pattern: {
             className: 'select-none absolute z-[6] w-[62rem] h-[44rem] -top-8 -left-36 md:-left-12',
@@ -31,7 +31,7 @@ const diamondData = ref({
       name: markRaw(TemplateLicense),
       props: {
         license: {
-          documentLink: 'https://diamond.primevue.org/documentation/',
+          documentLink: 'https://diamond.diatonicvue.org/documentation/',
           description: 'The download package is a Vite-based project containing all application source codes deployed at the live demo. The project code is written in JavaScript.',
           showDiscount: false,
           licenseDetails: [
@@ -141,15 +141,9 @@ const diamondData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Diamond ships with PrimeIcons, PrimeTek’s modern icon library including a wide range of icons for your applications.',
+            description: 'Diamond ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {
@@ -161,13 +155,10 @@ const diamondData = ref({
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                template and requires a separate purchase.`,
         description4: `
                     Diamond uses Figma as the design tool. It will be possible to download the Figma file after your purchase. You can
-                <a href="https://www.figma.com/design/PUKCTdB0YbqY2NVRGRgdEB/Preview-%7C%C2%A0Diamond-%7C%C2%A03.0.0?node-id=0-1&t=4iPjWVN9cs4g6XTA-1 target="_blank" rel="noopener noreferrer"">preview the Figma file</a> before the purchase. Note that PrimeVue UI components are excluded from the Diamond Figma file as they
-                are available in <PrimeVueNuxtLink to="/uikit">PrimeOne for Figma</PrimeVueNuxtLink> only.`,
+                <a href="https://www.figma.com/design/PUKCTdB0YbqY2NVRGRgdEB/Preview-%7C%C2%A0Diamond-%7C%C2%A03.0.0?node-id=0-1&t=4iPjWVN9cs4g6XTA-1 target="_blank" rel="noopener noreferrer"">preview the Figma file</a> before the purchase. Note that DiatonicVue UI components are excluded from the Diamond Figma file as they
+                are available in <DiatonicVueNuxtLink to="/uikit">the Figma UI Kit</DiatonicVueNuxtLink> only.`,
       },
     },
     {
@@ -187,9 +178,8 @@ const diamondData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

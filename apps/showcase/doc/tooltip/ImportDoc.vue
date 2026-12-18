@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Tooltip from 'primevue/tooltip';
+import Tooltip from 'diatonicvue/tooltip';
 
 app.directive('tooltip', Tooltip);
 `,

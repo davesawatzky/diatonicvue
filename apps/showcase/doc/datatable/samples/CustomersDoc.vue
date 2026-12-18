@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
@@ -263,7 +263,7 @@ const code = ref({
 
 <script>
 import { CustomerService } from '@/service/CustomerService';
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api';
 
 export default {
     data() {
@@ -457,7 +457,7 @@ export default {
 <script setup>
 import { ref, onMounted } from 'vue';
 import { CustomerService } from '@/service/CustomerService';
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api';
 
 const customers = ref();
 const selectedCustomers = ref();

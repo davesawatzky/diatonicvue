@@ -1,7 +1,7 @@
-import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@primevue/core/usebase'
+import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@diatonicvue/core/usebase'
+import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
+import BaseIconStyle from '@diatonicvue/icons/baseicon/style'
 import { isEmpty } from '@primeuix/utils/object'
-import { baseComponentProps, useBaseComponent } from '@primevue/core/usebase'
-import BaseIconStyle from '@primevue/icons/baseicon/style'
 import { provide } from 'vue'
 
 /**
@@ -34,7 +34,7 @@ export interface UseBaseIconReturn extends UseBaseComponentReturn {
  * (label/spin props, `$pcIcon`/`$parentInstance` provide topology, `pti()`).
  * Must be called synchronously inside `setup()`.
  *
- * Unlike the converted primevue families (which provide their component-specific
+ * Unlike the converted diatonicvue families (which provide their component-specific
  * keys manually after `useBaseComponent`), this composable provides
  * `$pcIcon` + `$parentInstance` itself via the host facade — every consumer is
  * an icon needing exactly this topology — so an icon component only needs:

@@ -5,7 +5,7 @@ InputNumber is an input component to provide numerical input.
 ## Import
 
 ```javascript
-import InputNumber from 'primevue/inputnumber';
+import InputNumber from 'diatonicvue/inputnumber';
 ```
 
 ## Accessibility
@@ -285,7 +285,7 @@ const value = ref();
 
 ## Forms
 
-InputNumber integrates seamlessly with the PrimeVue Forms library.
+InputNumber integrates seamlessly with the DiatonicVue Forms library.
 
 ```vue
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -315,8 +315,8 @@ InputNumber integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

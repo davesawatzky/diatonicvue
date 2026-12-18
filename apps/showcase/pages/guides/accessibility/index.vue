@@ -45,7 +45,7 @@ const docs = ref([
 <template>
   <div>
     <Head>
-      <Title>Accessibility - PrimeVue</Title>
+      <Title>Accessibility - DiatonicVue</Title>
       <Meta name="description" content="Accessible Vue UI Components." />
     </Head>
 
@@ -55,7 +55,7 @@ const docs = ref([
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
             <div class="flex-1">
               <h1>Accessibility</h1>
-              <p>PrimeVue has WCAG 2.1 AA level compliance, refer to the accessibility documentation of each component for detailed information.</p>
+              <p>DiatonicVue has WCAG 2.1 AA level compliance, refer to the accessibility documentation of each component for detailed information.</p>
             </div>
             <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
           </div>

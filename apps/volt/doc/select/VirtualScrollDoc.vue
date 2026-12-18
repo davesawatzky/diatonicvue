@@ -26,7 +26,7 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
   <DocSectionText v-bind="$attrs">
     <p>
       VirtualScroller is used to render a long list of options efficiently like 100K records in this demo. The configuration is done with <i>virtualScrollerOptions</i> property, refer to the
-      <a href="https://primevue.org/virtualscroller" target="_blank" rel="noopener noreferrer">VirtualScroller</a> for more information about the available options as it is used internally by Select.
+      <a href="https://diatonicvue.org/virtualscroller" target="_blank" rel="noopener noreferrer">VirtualScroller</a> for more information about the available options as it is used internally by Select.
     </p>
   </DocSectionText>
   <div class="card flex justify-center">

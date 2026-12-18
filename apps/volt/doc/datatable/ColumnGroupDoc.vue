@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Column from 'primevue/column'
-import ColumnGroup from 'primevue/columngroup'
-import Row from 'primevue/row'
+import Column from 'diatonicvue/column'
+import ColumnGroup from 'diatonicvue/columngroup'
+import Row from 'diatonicvue/row'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 
@@ -154,9 +154,9 @@ const code = ref(`
 
 <script setup lang="ts">
 import DataTable from '@/volt/DataTable.vue';
-import Column from 'primevue/column';
-import ColumnGroup from 'primevue/columngroup';
-import Row from 'primevue/row';
+import Column from 'diatonicvue/column';
+import ColumnGroup from 'diatonicvue/columngroup';
+import Row from 'diatonicvue/row';
 import { ref } from 'vue';
 
 const sales = ref([

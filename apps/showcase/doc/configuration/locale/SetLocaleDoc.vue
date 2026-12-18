@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     locale: {
         accept: 'Aceptar',
         reject: 'Rechazar',
@@ -15,14 +15,14 @@ app.use(PrimeVue, {
 const code2 = ref({
   basic: `
 import { defineComponent, onMounted } from "vue";
-import { usePrimeVue } from "primevue/config";
+import { useDiatonicVue } from "diatonicvue/config";
 
 export default defineComponent({
     setup() {
         const changeToSpanish = () => {
-            const primevue = usePrimeVue();
-            primevue.config.locale.accept = "Aceptar";
-            primevue.config.locale.reject = "Rechazar";
+            const diatonicvue = useDiatonicVue();
+            diatonicvue.config.locale.accept = "Aceptar";
+            diatonicvue.config.locale.reject = "Rechazar";
         }
 
         onMounted(() => {
@@ -36,7 +36,7 @@ export default defineComponent({
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Second parameter of the use function can be used to initiate the locale during PrimeVue installation.</p>
+    <p>Second parameter of the use function can be used to initiate the locale during DiatonicVue installation.</p>
 
     <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
 

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     importPT: { from: '@/passthrough/mycustompt.js' }
 }
 `,

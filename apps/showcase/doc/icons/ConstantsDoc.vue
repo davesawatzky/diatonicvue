@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PrimeIcons } from '@primevue/core/api'
+import { PrimeIcons } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 
 const items = ref([
@@ -26,7 +26,7 @@ const code = ref({
 </template>
 
 <script>
-import { PrimeIcons } from '@primevue/core/api';
+import { PrimeIcons } from '@diatonicvue/core/api';
 
 export default {
     data() {

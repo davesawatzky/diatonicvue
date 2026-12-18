@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { StepListPassThroughOptions, StepListProps } from 'primevue/steplist'
-import StepList from 'primevue/steplist'
+import type { StepListPassThroughOptions, StepListProps } from 'diatonicvue/steplist'
+import StepList from 'diatonicvue/steplist'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

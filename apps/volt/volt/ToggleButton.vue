@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ToggleButtonPassThroughOptions, ToggleButtonProps } from 'primevue/togglebutton'
-import ToggleButton from 'primevue/togglebutton'
+import type { ToggleButtonPassThroughOptions, ToggleButtonProps } from 'diatonicvue/togglebutton'
+import ToggleButton from 'diatonicvue/togglebutton'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

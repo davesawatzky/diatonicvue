@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { DataTableRowCollapseEvent, DataTableRowExpandEvent } from 'primevue/datatable'
+import type { DataTableRowCollapseEvent, DataTableRowExpandEvent } from 'diatonicvue/datatable'
 import type { ProductWithOrder } from '~/service/ProductService'
-import Column from 'primevue/column'
-import { useToast } from 'primevue/usetoast'
+import Column from 'diatonicvue/column'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import DataTable from '@/volt/DataTable.vue'
@@ -150,8 +150,8 @@ import Button from '@/volt/Button.vue';
 import DataTable from '@/volt/DataTable.vue';
 import Rating from '@/volt/Rating.vue';
 import Tag from '@/volt/Tag.vue';
-import Column from 'primevue/column';
-import { useToast } from 'primevue/usetoast';
+import Column from 'diatonicvue/column';
+import { useToast } from 'diatonicvue/usetoast';
 import { ref, onMounted } from 'vue';
 
 const products = ref(null);

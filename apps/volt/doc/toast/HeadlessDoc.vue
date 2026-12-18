@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import ProgressBar from '@/volt/ProgressBar.vue'
@@ -73,7 +73,7 @@ const code = ref(`
 import Toast from '@/volt/Toast.vue';
 import Button from '@/volt/Button.vue';
 import ProgressBar from '@/volt/ProgressBar.vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 
 const toast = useToast();
 const visible = ref(false);

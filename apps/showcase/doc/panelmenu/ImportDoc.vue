@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import PanelMenu from 'primevue/panelmenu';
+import PanelMenu from 'diatonicvue/panelmenu';
 `,
 })
 </script>

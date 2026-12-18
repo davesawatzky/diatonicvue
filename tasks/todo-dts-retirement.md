@@ -3,7 +3,7 @@
 Companion to `tasks/plan-dts-retirement.md`. **Approved 2026-12-14**
 (decision 4 confirmed: ratchet here, eradication later). Baselines
 (2026-12-14):
-hand-written d.ts 342 (primevue 262 · icons 51 · forms 12 · core 17) ·
+hand-written d.ts 342 (diatonicvue 262 · icons 51 · forms 12 · core 17) ·
 public-surface `any` 1,400 · internal `.vue` `any` 2,652/128 files ·
 typecheck chain 11/11 EXIT 0 · unit suite 3F/435P of 438 · lint 0E/302W ·
 `pnpm build:check` = lint && typecheck && security:check.
@@ -18,7 +18,7 @@ below; counts are re-measured, never quoted from memory.
       **Finding**: the committed `index.json` is stale legacy data (285
       modules, `forms/src/...` path-style names, forms + style modules) and
       is NOT reproducible from current source: the typedoc-0.28 pipeline
-      regenerates 133 modules (primevue components incl. badge/dataview;
+      regenerates 133 modules (diatonicvue components incl. badge/dataview;
       **no forms, no style modules** despite `@module form`/`@module
       formfield` tags in the forms d.ts and `entryPoints` including
       `packages/forms` — pre-existing pipeline gap on master, not
@@ -61,7 +61,7 @@ below; counts are re-measured, never quoted from memory.
 - [x] T0.4 `scripts/generate-dts.mjs` (+ `generate:dts` package script):
       TS API program (extends package tsconfig, `include: []` override so
       base `include` cannot leak, `emitDeclarationOnly`) → per-module emit →
-      merge `DefineComponent` into the `@primevue/core` import → assemble
+      merge `DefineComponent` into the `@diatonicvue/core` import → assemble
       wrapper (module JSDoc parsed from the emitted `@module` header:
       description + Live Demo URL; optional 4th generic when `<X>Methods`
       exported; `GlobalComponents` augmentation) → `eslint --fix` house
@@ -71,14 +71,14 @@ below; counts are re-measured, never quoted from memory.
       style (cosmetic), wrapper byte-identical; one transcription fix
       (JSDoc "elements", restored). prebuild.mjs scanner: unaffected
       (entry shapes unchanged).
-- [x] T0.5 verify — gates: primevue typecheck EXIT 0 · showcase typecheck
+- [x] T0.5 verify — gates: diatonicvue typecheck EXIT 0 · showcase typecheck
       EXIT 0 · Badge spec 3/3 · full suite 3F/435P of 438 (exact baseline
       match) · eslint clean (Badge trio + generator + rollup config) ·
       apidoc: structural diff vs pristine baseline = **exactly 1 path** —
       `badge…BadgeProps.props.0.type: "string | number" → "string | number |
       null"` (the intended truth-fix; all 132 other modules identical) ·
       showcase build EXIT 0 (33s).
-      **Two library-build blockers found + fixed** (`pnpm --filter primevue
+      **Two library-build blockers found + fixed** (`pnpm --filter diatonicvue
       build` was broken by the migration — and would have been worse if
       silent):
       (1) rollup-plugin-vue@6 calls `compileScript()` without fs →
@@ -89,8 +89,8 @@ below; counts are re-measured, never quoted from memory.
       split-regex emitted it as a rollup entry (empty module writing
       `dist/badge/index.mjs`, overwritten by Badge.vue only via directory
       order — luck), and the alias `customResolver` iterated files
-      alphabetically → `primevue/badge` resolved to `Badge.ts`, so the
-      barrel's `export * from 'primevue/badge'` (src/index.js:73) would
+      alphabetically → `diatonicvue/badge` resolved to `Badge.ts`, so the
+      barrel's `export * from 'diatonicvue/badge'` (src/index.js:73) would
       have **silently dropped Badge from dist/index.mjs + UMD**. Fixed:
       shared `resolveComponentFile()` with `.vue > .js > .ts` priority used
       by both customResolver and addFile. Same latent pattern in core +
@@ -108,7 +108,7 @@ below; counts are re-measured, never quoted from memory.
       dense-emit cosmetics, array-form emits all accepted). Commits:
       `25d77020c` (rollup build fixes) + `2d1853c92` (Badge spike).
 
-## Phase 1: primevue components + styles
+## Phase 1: diatonicvue components + styles
 
 - [x] Batch plan recorded (clusters — **menuitem + treenode first**:
       heaviest cross-component data-shape types, validate the shared-type
@@ -136,7 +136,7 @@ below; counts are re-measured, never quoted from memory.
         keep shipping d.ts-only (no empty `index.mjs`, no spurious `main`).
         `customResolver` untouched: its `.ts` tier serves future style
         modules, and type-only dirs are never runtime-imported (all 5
-        `primevue/menuitem|treenode` imports in src are `import type`,
+        `diatonicvue/menuitem|treenode` imports in src are `import type`,
         erased pre-resolution; barrel/UMD never mention them).
       - **prebuild.mjs**: top-level scan (`.vue|.js`) already skips the types
         modules (exports map + barrel unchanged). Style scan (line ~120) is
@@ -149,7 +149,7 @@ below; counts are re-measured, never quoted from memory.
         runtime — `label()/visible()/disabled()` are invoked with zero args
         (Menu.vue, Menuitem.vue), so the type is permissive, not lying
         (contrast Badge `value`). No public change; no flag-list row.
-      - Gates: primevue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
+      - Gates: diatonicvue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
         showcase build EXIT 0 · library build EXIT 0 (`dist/menuitem`,
         `dist/treenode` = `index.d.ts` byte-identical to generated src;
         barrel intact) · unit suite 3F/435P of 438 (baseline) · eslint 0E
@@ -210,7 +210,7 @@ below; counts are re-measured, never quoted from memory.
         reorder attribution: the 22 reorder diffs are environmental — a
         pristine worktree at the same commit does not reproduce them; the
         exclude itself stands, duplicate declarations being real.)*
-      - Gates: primevue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
+      - Gates: diatonicvue typecheck EXIT 0 · showcase typecheck EXIT 0 ·
         library build EXIT 0 (`dist/datatable/index.d.ts` byte-identical to
         generated src; `index.mjs` 339 KB with the component intact —
         `.vue` still wins `resolveComponentFile` priority over the types
@@ -270,7 +270,7 @@ below; counts are re-measured, never quoted from memory.
       - **d.ts diff** (generated vs hand-written): exactly the 14 nulls +
         the emit payload + the URL + cosmetics (`export type`, blank-line
         density) — no other surface change.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide (370
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors repo-wide (370
         warnings, all pre-existing; the batch's files lint clean) · unit
         suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
         library build EXIT 0 (5 menu `dist/<dir>/index.d.ts` carry the 1.3
@@ -318,7 +318,7 @@ below; counts are re-measured, never quoted from memory.
       - **d.ts diff** (generated vs hand-written): exactly the 26 nulls +
         the 2 tightenings + cosmetics (`export type`, blank-line density)
         — no other surface change; wrappers untouched.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors repo-wide
         (396 warnings = 370 baseline + 26 verbatim JSDoc carry-overs in the
         new types modules — Tree.ts 23 + TreeTable.ts 3, all
         jsdoc/check-param-names on slot-scope signatures, the category the
@@ -368,7 +368,7 @@ below; counts are re-measured, never quoted from memory.
         double-period artifact normalized (`Accordion.._` → `Accordion._`,
         generator as-is convention). Zero surface change; wrappers
         otherwise byte-identical (@deprecated preserved).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors repo-wide
         (398 warnings = 396 + 2 verbatim JSDoc carry-overs in
         AccordionTab.ts — slot-scope signatures, same category as 1.4) ·
         unit suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
@@ -430,7 +430,7 @@ below; counts are re-measured, never quoted from memory.
         the tabindex correction + the ariaLabel addition + cosmetics
         (`export type`, blank-line density, tsc multi-line empty
         interfaces) — wrappers byte-identical.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors repo-wide
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors repo-wide
         (411 warnings = 398 baseline + 13 verbatim JSDoc carry-overs —
         Button.ts 2, SplitButton.ts 9, ToggleButton.ts 2, all
         jsdoc/check-param-names on slot-scope signatures, the category the
@@ -499,7 +499,7 @@ below; counts are re-measured, never quoted from memory.
         the ButtonProps import removal + the Drawer/Popover wrapper
         normalization + cosmetics; Dialog/ConfirmDialog/Toast wrappers
         byte-identical.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 34
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 34
         warnings = 28 verbatim JSDoc carry-overs — Dialog 9, ConfirmDialog
         7, Drawer 4, Toast 6, Popover 2 — + 6 ts/no-unsafe-function-type
         on Toast's `Function` props, 3 pre-existing in the hand-written
@@ -574,7 +574,7 @@ below; counts are re-measured, never quoted from memory.
         + cosmetics (`export type`, multi-line empty interfaces incl.
         `TabViewClickEvent extends TabViewChangeEvent`); the other 6
         wrappers byte-identical.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 12
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 12
         warnings = 12 verbatim JSDoc carry-overs — Tab.ts 5, TabMenu.ts 7;
         .d.ts files clean) · unit suite 3F/435P of 438 (baseline; same 3
         orderlist/picklist) · library build EXIT 0 (7 tabs-family dist
@@ -622,7 +622,7 @@ below; counts are re-measured, never quoted from memory.
         (zero normalization churn — the only comment diffs are the
         intended JSDoc changes); no extends headers; no shorthand props
         in the 7 SFCs (TabPanel blind spot absent here).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 5
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 5
         warnings = 5 verbatim JSDoc carry-overs, Steps.ts; .d.ts files
         clean) · unit suite 3F/435P of 438 (baseline; same 3
         orderlist/picklist) · library build EXIT 0 (7 stepper-family dist
@@ -680,7 +680,7 @@ below; counts are re-measured, never quoted from memory.
         (runtime any-type shorthand mirror); Rating/Knob `formControl`
         `Record<string, any>` + Knob `defaultValue` any (baseEditableHolder
         mirrors). All non-core imports standard (PassThroughOptions/VNode).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 17W =
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 17W =
         8 new carry-overs — Chip.ts 2, Rating.ts 6 verbatim JSDoc — + 9
         pre-existing in-dir: spec files + Knob.vue no-fallthrough) · unit
         suite 3F/435P of 438 (baseline; same 3 orderlist/picklist) ·
@@ -701,7 +701,7 @@ below; counts are re-measured, never quoted from memory.
         runtime `default: null` (InputNumber x12, InputMask x4, InputOtp
         tabindex, InputChips x11 — separator SKIPPED: published `string |
         any` collapses, `any | null` no-op per convention) + 7
-        spread-inherited (baseInputProps in @primevue/core/usebaseinput:
+        spread-inherited (baseInputProps in @diatonicvue/core/usebaseinput:
         size/fluid/variant all `default: null` — audit blind spot,
         verified by hand): Textarea size+fluid, InputNumber size+fluid,
         InputMask size+fluid, InputOtp size. InputText already
@@ -753,7 +753,7 @@ below; counts are re-measured, never quoted from memory.
         update:modelValue `(value: any[]) => void`; InputMask
         modelValue/defaultValue `string | undefined | null` (upstream
         permissive, runtime type null); formControl Record<string, any>.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 12W =
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 12W =
         8 new carry-overs — InputChips.ts 7, InputNumber.ts 1 verbatim
         JSDoc — + 4 pre-existing InputNumber.vue regex warnings; .d.ts
         files clean) · unit suite 3F/435P of 438 (baseline; same 3
@@ -839,7 +839,7 @@ below; counts are re-measured, never quoted from memory.
         SelectButton.d.ts commented-out ToggleButtonPassThroughOptions
         import stays in the .ts (faithful lift; generator drops it
         from the .d.ts).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 14W
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 14W
         = 12 new carry-overs — Checkbox.ts 4, Password.ts 5,
         SelectButton.ts 2, ToggleSwitch.ts 1 verbatim JSDoc — + 2
         pre-existing Checkbox.spec.js/SelectButton.vue warnings; .d.ts
@@ -911,7 +911,7 @@ below; counts are re-measured, never quoted from memory.
         follow-up campaign); Select/MultiSelect virtualScrollerOptions
         `VirtualScrollerProps` (gains `| null` only);
         CascadeSelectGroupChangeEvent empty-extends cosmetic.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 77W
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 77W
         = 73 new carry-overs — MultiSelect.ts 32, Select.ts 20,
         TreeSelect.ts 18, CascadeSelect.ts 3 verbatim JSDoc — + 4
         pre-existing SFC warnings: CascadeSelect.vue eqeqeq +
@@ -985,13 +985,13 @@ below; counts are re-measured, never quoted from memory.
       - **Wrapper Live Demo URL normalization** (generator contract, 1.11
         IftaLabel correction: wrapper URL = header URL verbatim +
         trailing slash, NO www handling): PickList/OrderList headers
-        carry upstream non-www URLs (`https://primevue.org/picklist`,
+        carry upstream non-www URLs (`https://diatonicvue.org/picklist`,
         `.../orderlist` — an upstream inconsistency shared by ~20
         un-migrated headers; faithful lift, NOT corrected), so the
         regenerated wrappers drop www. Not apidoc-indexed (components.
         default carries description only) — zero apidoc impact.
       - **Dead import removal**: OrderList's hand-written d.ts imported
-        `ButtonProps` from 'primevue/button' but never used it as a type
+        `ButtonProps` from 'diatonicvue/button' but never used it as a type
         (JSDoc text only); the generator typecheck drops unused imports
         (published .d.ts identical either way) — the .ts drops it too to
         keep the source lint-clean (no-unused-vars).
@@ -1005,7 +1005,7 @@ below; counts are re-measured, never quoted from memory.
         selection published `any[]` (gains `| null` only — narrowing is
         the follow-up campaign); empty-extends cosmetics
         (PickListMove*Event, ColorPickerSlots — generator shape).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 35W
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 35W
         = 31 new carry-overs — Listbox.ts 15, PickList.ts 10, OrderList.
         ts 6 verbatim JSDoc — + 4 pre-existing SFC warnings: Listbox.vue
         1 no-template-shadow, PickList.vue 3 eqeqeq; .d.ts files clean)
@@ -1061,7 +1061,7 @@ below; counts are re-measured, never quoted from memory.
         a helper component for DataTable." → header "Columns can be
         grouped at header and footer sections by defining a ColumnGroup
         component."; Paginator wrapper "...generic widget..." → header
-        "...generic component..." (header matches the PrimeVue 4 docs
+        "...generic component..." (header matches the DiatonicVue 4 docs
         wording; the CURRENT official page text "displays data in paged
         format and provides navigation between pages" is a post-v4 docs
         rewrite — out of scope; the wrapper "widget" variant is the
@@ -1072,7 +1072,7 @@ below; counts are re-measured, never quoted from memory.
       - **Wrapper Live Demo URL normalization** (generator contract, 1.11
         IftaLabel correction: wrapper URL = header URL verbatim +
         trailing slash, NO www handling): Paginator + Timeline headers
-        carry upstream non-www URLs (`https://primevue.org/paginator`,
+        carry upstream non-www URLs (`https://diatonicvue.org/paginator`,
         `.../timeline` — same upstream inconsistency as PickList/OrderList
         1.14; faithful lift, NOT corrected) so the regenerated wrappers
         drop www. Not apidoc-indexed — zero apidoc impact.
@@ -1099,7 +1099,7 @@ below; counts are re-measured, never quoted from memory.
         DesignToken<any> + generic PT <T = any>; DataView generic
         DataViewProps<T = any> + value `T[] | null | undefined`;
         empty-extends/interface cosmetics (generator shape).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 92W
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 92W
         = 90 new carry-overs — Column.ts 56, Paginator.ts 25, Timeline.ts
         6, DataView.ts 3 verbatim JSDoc — + 2 pre-existing SFC warnings:
         paginator/Paginator.vue + paginator/JumpToPageInput.vue 1
@@ -1142,7 +1142,7 @@ below; counts are re-measured, never quoted from memory.
         → containerClass computed → root span :class; style → root span
         :style; previewButtonProps → v-bind on the preview button),
         none published. **Upstream npm 4.5.5 ALSO omits all three**
-        (verified against the published primevue-4.5.5.tgz) — an
+        (verified against the published diatonicvue-4.5.5.tgz) — an
         upstream gap, not fork drift; the campaign fixes root causes in
         this repo's sources. Published type `any` (faithful to
         `type: null`; mirrors the published imageStyle/imageClass
@@ -1184,7 +1184,7 @@ below; counts are re-measured, never quoted from memory.
       - **Wrapper Live Demo URL normalization** (generator contract, 1.11
         IftaLabel correction: wrapper URL = header URL verbatim +
         trailing slash, NO www handling): OrganizationChart's header
-        carries an upstream non-www URL (`https://primevue.org/
+        carries an upstream non-www URL (`https://diatonicvue.org/
         organizationchart` — same inconsistency as PickList/OrderList
         1.14 / Paginator+Timeline 1.15; faithful lift, NOT corrected) so
         the regenerated wrapper drops www. ImageCompare's header is www
@@ -1200,7 +1200,7 @@ below; counts are re-measured, never quoted from memory.
       - **Kept as-is**: PT instance/attrs/parent + index signatures +
         DesignToken<any> + generic PT <T = any>; OrgChart's dead
         'node-collapsed' emit entry (kept — never narrow; flagged).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 21W
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 21W
         = 19 new carry-overs — Image.ts 9, Galleria.ts 6, Carousel.ts 2,
         OrganizationChart.ts 2 verbatim JSDoc — + 2 pre-existing
         galleria/GalleriaContent.vue warnings, file untouched; .d.ts
@@ -1246,7 +1246,7 @@ below; counts are re-measured, never quoted from memory.
         regenerated wrapper aligns to the header → 1 apidoc description
         path (.scrollpanel.components.default.description); module
         description unchanged. SplitterPanel wrapper Live Demo URL — the
-        hand-written wrapper points at `https://www.primevue.org/
+        hand-written wrapper points at `https://www.diatonicvue.org/
         splitterpanel/` but the header points at `.../splitter/`
         (SplitterPanel is a helper component for Splitter with no
         standalone docs page — same pattern as Column/ColumnGroup →
@@ -1269,7 +1269,7 @@ below; counts are re-measured, never quoted from memory.
       - **Kept as-is**: PT instance/attrs/parent + index signatures +
         DesignToken<any> + generic PT <T = any>; Panel toggleButtonProps
         factory default (published type unchanged).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 15W
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 15W
         = 13 new carry-overs — Panel.ts 8, Fieldset.ts 5 verbatim JSDoc —
         + 2 pre-existing scrollpanel/ScrollPanel.vue no-fallthrough
         warnings, file untouched; .d.ts files clean) · unit suite 3F/435P
@@ -1355,7 +1355,7 @@ below; counts are re-measured, never quoted from memory.
         DesignToken<any> + generic PT <T = any>; ScrollTop buttonProps
         factory default (published type unchanged); Message `sticky`
         (dead drift — kept, flagged).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 3W =
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 3W =
         3 new carry-overs — Message.ts verbatim JSDoc; .d.ts files clean)
         · unit suite 3F/435P of 438 (baseline; same 3 orderlist/picklist)
         · library build EXIT 0 (5 dist index.d.ts byte-identical to src) ·
@@ -1387,7 +1387,7 @@ below; counts are re-measured, never quoted from memory.
         emits the DefineComponent wrapper). Both lifted near-verbatim from
         the hand-written d.ts (cp + targeted edits): `export declare type` →
         `export type` (×3, ConfirmDialog.ts precedent); dropped
-        `DefineComponent` from ConfirmPopup's `@primevue/core` import (the
+        `DefineComponent` from ConfirmPopup's `@diatonicvue/core` import (the
         generator's `ensureDefineComponentImport` re-adds it; the .ts never
         references it); stripped the ConfirmPopup.ts wrapper block (the
         generator re-adds it — the regenerated wrapper is byte-identical to
@@ -1433,7 +1433,7 @@ below; counts are re-measured, never quoted from memory.
         icon-slot `class: any` + container-slot `message: any` (the
         container-slot `message` is NOT tightened to ConfirmationOptions —
         matches ConfirmDialog.ts, which keeps it `any` too).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 5W = 5
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 5W = 5
         new carry-overs ConfirmPopup.ts; ConfirmationOptions.ts clean; .d.ts
         clean) · unit suite 3F/435P of 438 (baseline; same 3 orderlist/
         picklist) · library build EXIT 0 (2 dist index.d.ts byte-identical to
@@ -1449,7 +1449,7 @@ below; counts are re-measured, never quoted from memory.
       - **Derivation**: both lifted near-verbatim from the hand-written
         d.ts (cp + targeted edits): `export declare type` → `export type`
         (×2 each, ConfirmDialog.ts precedent); dropped `DefineComponent`
-        from the `@primevue/core` import (the generator re-adds it);
+        from the `@diatonicvue/core` import (the generator re-adds it);
         wrapper block stripped (the regenerated wrappers are byte-identical
         to the hand-written ones).
       - **6 truth-fixes**: Breadcrumb model + home, Menubar model +
@@ -1503,7 +1503,7 @@ below; counts are re-measured, never quoted from memory.
       - **20 new lint carry-overs** (Breadcrumb.ts 5 + Menubar.ts 15
         jsdoc/check-param-names — verbatim slot-scope JSDoc; established
         class, 1.18/1.19 precedent).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 20W =
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 20W =
         carry-overs; both .d.ts clean) · unit suite 3F/435P of 438 (baseline)
         · library build EXIT 0 (2 dist index.d.ts byte-identical to src) ·
         showcase build EXIT 0 · apidoc parity (semantic): **408 paths =
@@ -1517,7 +1517,7 @@ below; counts are re-measured, never quoted from memory.
       conversion skipped (1.2–1.20 precedent). Findings:
       - **Derivation**: lifted near-verbatim from the hand-written d.ts
         (cp + targeted edits): `export declare type` → `export type` (×3);
-        dropped `DefineComponent` from the `@primevue/core` import (the
+        dropped `DefineComponent` from the `@diatonicvue/core` import (the
         generator re-adds it); dropped the dead `ButtonProps` import
         (ConfirmationOptions 1.19 / ScrollTop 1.18 / OrderList 1.14
         precedent — referenced only in `@type {ButtonProps}` JSDoc tags,
@@ -1567,7 +1567,7 @@ below; counts are re-measured, never quoted from memory.
       - **29 new lint carry-overs** (DatePicker.ts jsdoc/check-param-names
         — verbatim slot-scope JSDoc; established class, 1.18–1.20
         precedent).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 29W =
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 29W =
         carry-overs; .d.ts clean) · unit suite 3F/435P of 438 (baseline;
         same 3 orderlist/picklist) · library build EXIT 0 (dist index.d.ts
         byte-identical to src) · showcase build EXIT 0 · apidoc parity
@@ -1583,7 +1583,7 @@ below; counts are re-measured, never quoted from memory.
       precedent). Findings:
       - **Derivation**: lifted near-verbatim (cp + targeted edits):
         `export declare type` → `export type` (AutoComplete ×3, FileUpload
-        ×2); dropped `DefineComponent` from the `@primevue/core` import in
+        ×2); dropped `DefineComponent` from the `@diatonicvue/core` import in
         both (the generator's ensureDefineComponentImport re-adds it —
         DatePicker 1.21 precedent); wrapper blocks stripped (the generator
         re-derives them from the headers). FileUpload's wrapper keeps its
@@ -1649,7 +1649,7 @@ below; counts are re-measured, never quoted from memory.
       - **37 new lint carry-overs** (AutoComplete.ts + FileUpload.ts
         jsdoc/check-param-names — verbatim slot-scope JSDoc; established
         class, 1.18–1.21 precedent).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors (cluster 37W =
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors (cluster 37W =
         carry-overs; both .d.ts clean) · unit suite 3F/435P of 438
         (baseline; same 3 orderlist/picklist) · library build EXIT 0 (both
         dist index.d.ts byte-identical to src) · showcase build EXIT 0 ·
@@ -1703,7 +1703,7 @@ below; counts are re-measured, never quoted from memory.
         wrapper diverged from its own module header — `www.` URL vs the
         header's no-www (Drawer/Popover 1.7, DatePicker 1.21 precedent);
         the generator takes the header as single source of truth, so the
-        wrapper URL is now `primevue.org/tooltip/` (no-www; the header has
+        wrapper URL is now `diatonicvue.org/tooltip/` (no-www; the header has
         no trailing slash, the generator appends one). Directive wrappers
         are NOT apidoc-indexed (directive nodes have no `components` key —
         only description/interfaces/tokens/types), so zero parity impact.
@@ -1715,7 +1715,7 @@ below; counts are re-measured, never quoted from memory.
         (`console.warn('Deprecated since v4. Use OverlayBadge component
         instead.')`) — an upstream deprecation notice, out of scope per
         plan; its header carries no `@deprecated` tag.
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors 0 warnings
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors 0 warnings
         (cluster; .d.ts + generator clean) · unit suite 3F/435P of 438
         (baseline; same 3 orderlist/picklist) · library build EXIT 0 (dist
         index.d.ts byte-identical to src) · showcase build EXIT 0 ·
@@ -1789,7 +1789,7 @@ below; counts are re-measured, never quoted from memory.
         the runtime destructuring default is `0.5` (a number;
         IntersectionObserver accepts number | number[]) — union widening
         has no precedent → keep + flag. No dt/pt in Options (no
-        @primevue/core import — clean, no dead imports).
+        @diatonicvue/core import — clean, no dead imports).
       - **FocusTrap — 6 prop additions + 1 metadata fix**: runtime reads
         `autoFocusSelector`/`firstFocusableSelector`/`lastFocusableSelector`
         (destructured default `''`), `tabIndex` (default `0`), and
@@ -1809,7 +1809,7 @@ below; counts are re-measured, never quoted from memory.
         URLs (header = source of truth; 1.23 tooltip precedent); plus the
         two copy-paste fixes + styleclass case (above). Directive wrappers
         remain apidoc-invisible (no `components` key).
-      - Gates: primevue typecheck EXIT 0 · eslint 0 errors 0 warnings
+      - Gates: diatonicvue typecheck EXIT 0 · eslint 0 errors 0 warnings
         (cluster; no carry-overs — directive JSDoc has no slot-scope
         signatures) · unit suite 3F/435P of 438 (baseline; same 3
         orderlist/picklist) · library build EXIT 0 (ALL 6 dist index.d.ts
@@ -1836,8 +1836,8 @@ below; counts are re-measured, never quoted from memory.
         diff = exactly +4 `.ts` / −4 `.d.ts`): `apps/showcase/.nuxt/
         imports.d.ts` (Nuxt-generated, gitignored) re-exports them with
         EXPLICIT `.js` specifiers (`export { useConfirm } from
-        'primevue/useconfirm/UseConfirm.js'` etc., lines 40–43 — driven by
-        nuxt.config.js `primeVueEntryPath`, which intentionally expands
+        'diatonicvue/useconfirm/UseConfirm.js'` etc., lines 40–43 — driven by
+        nuxt.config.js `diatonicVueEntryPath`, which intentionally expands
         composable auto-import sources to concrete `.js` files; the exsolve
         validator NUXT_B6005 rejects directory imports). When a same-stem
         `.ts` exists, TS substitutes `.js`→`.ts`, pulling `UseConfirm.ts`
@@ -1846,7 +1846,7 @@ below; counts are re-measured, never quoted from memory.
         `program.getSourceFile(check)`, so the `.d.ts` entry fails the
         membership check (`entry_point_0_not_in_program`) and the module
         dies. **Config SURVIVES** only because a directory-specifier importer
-        (`plugins/app-state.js → 'primevue/config'`) pulls `Config.d.ts` in
+        (`plugins/app-state.js → 'diatonicvue/config'`) pulls `Config.d.ts` in
         independently (config is the only cluster dir with 2 files in
         program); the 4 composables have NO directory-specifier importer (the
         only hits are `.output/` build artifacts). **Pinning the `.ts` as
@@ -1909,7 +1909,7 @@ below; counts are re-measured, never quoted from memory.
         interfaces), toastservice-usetoast, dynamicdialogoptions (4), usestyle
         (2), useconfirm/usedialog/usetoast. NOT indexed (parity silent):
         confirmationservice/dialogservice/terminalservice/utils.
-      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (ALL 6 dist
+      - Gates: diatonicvue typecheck EXIT 0 · library build EXIT 0 (ALL 6 dist
         index.d.ts byte-identical to src) · apidoc build EXIT 0 · apidoc
         parity (semantic): **463 paths = 1.24 count unchanged (net +0** — the
         7 `.ts` are type-only and the 6 `.d.ts` regenerations are blank-line
@@ -1926,7 +1926,7 @@ below; counts are re-measured, never quoted from memory.
         0 real (its 2 "any" grep hits are the word in a description) — no
         component-specific `any` to tighten; SFCs untouched.
       - Derivation: `.ts` = `.d.ts` minus the wrapper block, minus
-        `DefineComponent` from the `@primevue/core` import, `export
+        `DefineComponent` from the `@diatonicvue/core` import, `export
         declare type` → `export type` (0 migrated `.ts` modules use
         `declare`; the generator re-adds `DefineComponent` + wrapper via
         tsc emit).
@@ -1934,7 +1934,7 @@ below; counts are re-measured, never quoted from memory.
         `export type`, blank-line normalization, empty-interface brace
         splits (`{}` → `{\n}`); DynamicDialog wrapper normalizations
         (www→no-www Live Demo URL per its no-www header + logo alt
-        "Primevue"→"PrimeVue" typo fix) — flag row below.
+        "Primevue"→"DiatonicVue" typo fix) — flag row below.
       - Portal EXCLUDED from the campaign (recorded, flag row): its
         `.d.ts` has NO `@module` header (line 1 is the import) so
         `parseHeaderInfo` throws — generation would require inventing a
@@ -1952,7 +1952,7 @@ below; counts are re-measured, never quoted from memory.
         established class, 1.18–1.20 / 1.25 precedent: the eslint config
         disables the rule for `**/*.d.ts` but not `.ts`, so the warning
         surfaces now the JSDoc lives in a .ts).
-      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (ALL 7
+      - Gates: diatonicvue typecheck EXIT 0 · library build EXIT 0 (ALL 7
         dist index.d.ts byte-identical to src) · apidoc build EXIT 0 ·
         apidoc parity (semantic): **463 paths = 1.24/1.25 count unchanged
         (net +0**; 0 REMOVED, 0 unintended) · unit suite 3F/435P of 438
@@ -1991,10 +1991,10 @@ below; counts are re-measured, never quoted from memory.
         defineEmits and binds no listeners) — no-narrow rule (Select
         Button precedent) → flag row.
       - Dead import: SpeedDial.ts drops `ButtonProps` from the
-        primevue/button import (referenced only in `@type {ButtonProps}`
+        diatonicvue/button import (referenced only in `@type {ButtonProps}`
         JSDoc tags; tsc emit elides it regardless) — OrderList/ScrollTop/
         ConfirmationOptions precedent; the `@type` tags stay verbatim;
-        nothing imports ButtonProps from primevue/speeddial (verified).
+        nothing imports ButtonProps from diatonicvue/speeddial (verified).
       - d.ts diff (generated vs hand-written): the 5 truth-fix nulls +
         `export declare type` → `export type` + blank-line
         normalization + the SpeedDial ButtonProps import elision;
@@ -2013,7 +2013,7 @@ below; counts are re-measured, never quoted from memory.
         false positives (PT-options-interface matches; wrong-SFC picks
         in multi-.vue dirs like fileupload/treetable/datatable) — fixed
         via exact `<Name>.vue` matching + string-aware block scanning.
-      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (BOTH
+      - Gates: diatonicvue typecheck EXIT 0 · library build EXIT 0 (BOTH
         dist index.d.ts byte-identical to src) · apidoc build EXIT 0 ·
         apidoc parity (semantic): **468 paths = 463 + exactly the 5
         intended truth-fix paths (net +5**; 0 REMOVED) · unit suite
@@ -2046,7 +2046,7 @@ below; counts are re-measured, never quoted from memory.
         3=3 (open/close/update:active).
       - d.ts diff (generated vs hand-written): EXACTLY the 7 truth-fix
         nulls, nothing else (verified line-category census).
-      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (ALL 4
+      - Gates: diatonicvue typecheck EXIT 0 · library build EXIT 0 (ALL 4
         dist index.d.ts byte-identical to src) · apidoc build EXIT 0 ·
         apidoc parity (semantic): **475 paths = 468 + exactly the 7
         intended truth-fix paths (net +7**; 0 REMOVED; the
@@ -2115,7 +2115,7 @@ below; counts are re-measured, never quoted from memory.
         base); TextArea VERIFIED false-positive (references
         baseEditableHolderProps but does NOT spread it). Out of 1.29
         scope (separate components, already migrated) -> Follow-ups.
-      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (BOTH
+      - Gates: diatonicvue typecheck EXIT 0 · library build EXIT 0 (BOTH
         dist index.d.ts byte-identical to src; re-run after the
         disabled addition) · apidoc build EXIT 0 · apidoc parity
         (semantic): **477 paths = 475 + exactly the 2 intended paths
@@ -2148,7 +2148,7 @@ below; counts are re-measured, never quoted from memory.
         an addition): runtime `{type: Array, default: null}` (present in
         the original BaseVirtualScroller since the monorepo conversion,
         git-verified) BUT the official upstream API docs' props table
-        OMITS columns (verified via primevue.dev LLM markdown — the
+        OMITS columns (verified via diatonicvue.dev LLM markdown — the
         published surface = the official surface discipline; contrast
         PickList/OrderList/Editor `disabled` additions, which upstream
         documents). No JSDoc source exists to mirror verbatim; a
@@ -2189,7 +2189,7 @@ below; counts are re-measured, never quoted from memory.
         "Current loading state as a boolean") — a genuine published type
         mismatch, but State-surface correction is not a null-truth-fix or
         evidenced prop-addition -> Follow-ups.
-      - Gates: primevue typecheck EXIT 0 · library build EXIT 0 (dist
+      - Gates: diatonicvue typecheck EXIT 0 · library build EXIT 0 (dist
         index.d.ts byte-identical to src) · apidoc build EXIT 0 · apidoc
         parity (semantic): **479 paths = 477 + exactly the 2 intended
         paths** (`props[id].type` + `props[numToleratedItems].type` gain
@@ -2227,7 +2227,7 @@ below; counts are re-measured, never quoted from memory.
           hand-written: `export enum` → `export declare enum` (tsc std
           emit; matches upstream's published shape) + empty interface `{}`
           → multi-line (tsc cosmetic). Semantics identical.
-        - Resolution mechanics re-verified: `primevue/button/style` → TS
+        - Resolution mechanics re-verified: `diatonicvue/button/style` → TS
           resolves the style-dir package.json `types` → d.ts (the `.ts`
           companion is program-member only; same-stem coexistence proven in
           the component batches); rollup alias customResolver prefers `.js`;
@@ -2238,7 +2238,7 @@ below; counts are re-measured, never quoted from memory.
           were never indexed (baseline has no style keys) — parity **479 =
           479, 0 new paths** (the `*Style` prop-path matches in the diff are
           pre-existing truth-fixes: inputStyle/panelStyle/etc.).
-        - Gates: primevue typecheck EXIT 0 · build EXIT 0 (dist byte-
+        - Gates: diatonicvue typecheck EXIT 0 · build EXIT 0 (dist byte-
           identical) · parity 479 = 479 (0 new) · unit 3F/435P · showcase
           build EXIT 0 · lint **0E/836W** (baseline held; ButtonStyle.ts
           clean after the eslint block).
@@ -2296,7 +2296,7 @@ below; counts are re-measured, never quoted from memory.
         - Gates: typecheck 0 · build 0 · parity 479 = 479 (0 new) ·
           unit 3F/435P · showcase 0 · lint 0E/836W.
 - [x] Batch 1.35 — Styles cluster 4/4: 31 modules (splitter →
-        virtualscroller). **primevue styles COMPLETE: 123/123** (1.31
+        virtualscroller). **diatonicvue styles COMPLETE: 123/123** (1.31
         Button probe + 1.32–1.35 = 1 + 30 + 30 + 31 + 31).
         - Derivation verbatim; drift = same 3 tsc cosmetics (94+/93-, 31
           files); 0 enum-member-line changes. styleclass = the LAST empty
@@ -2319,7 +2319,7 @@ below; counts are re-measured, never quoted from memory.
         - Runtime untouched: index.js has no in-src runtime importer of
           usePassThrough; rollup addPassThrough hardcodes index.js; the
           alias resolver finds no 'passthrough' basename -> package.json
-          main. Component types import via `primevue/passthrough` ->
+          main. Component types import via `diatonicvue/passthrough` ->
           style-dir mechanics (package.json `types` -> d.ts).
         - apidoc: index.ts is LOWERCASE -> not covered by
           `**/[A-Z]*[!d].ts` -> targeted exclusion `**/passthrough/index.ts`
@@ -2374,16 +2374,16 @@ below; counts are re-measured, never quoted from memory.
 
 - [x] T3.1 drift check (`generate && git diff --exit-code`) wired into
       `build:check` (placement per plan decision 5) — `scripts/check-dts-
-      drift.mjs` (4 packages: core/forms/icons/primevue, 14 declarations,
+      drift.mjs` (4 packages: core/forms/icons/diatonicvue, 14 declarations,
       zero diff), placed between `typecheck` and `security:check`.
 - [x] T3.2 `any` ratchet script (per-package baselines; fails on increase) —
-      `scripts/check-any-ratchet.mjs` + `scripts/any-ratchet.json` (primevue
+      `scripts/check-any-ratchet.mjs` + `scripts/any-ratchet.json` (diatonicvue
       4955 · core 439 · icons 5 · forms 142); fails on any increase, never
       on a decrease (ratchet-down allowed).
 - [x] T3.3 full verification: `build:check` **GREEN** (lint 0E/866W ·
       typecheck all 11 packages · dts:drift 0 · any:ratchet at baseline ·
       audit exit 0) · `build:packages` exit 0 + dist md5 parity (core 64 /
-      primevue 1214 byte-exact; forms = the intended `dist/package.json`
+      diatonicvue 1214 byte-exact; forms = the intended `dist/package.json`
       exports fix only; icons src untouched, stale-snapshot artifact) ·
       apidoc diff **479 paths / 133 keys / 0 REMOVED / 0 LOST** (436 `| null`
       widenings + 43 truth-additions) · suite 3F/435P (baseline) · lint
@@ -2451,20 +2451,20 @@ below; counts are re-measured, never quoted from memory.
 | OrderList | new emits `'focus'`/`'blur'` (`(event: Event) => void`) added to published EmitsOptions | **sixth emit addition** — runtime defineEmits declares 6, published had 4; Checkbox canonical JSDoc | apidoc-verified (2 ADDED paths); pending checkpoint |
 | ColorPicker | header description fixed: "ColorPicker groups a collection of contents in tabs." → "ColorPicker is an input component to select a color." | **metadata correction** — Tabs copy-paste error in the header AND wrapper; official docs page + showcase DocComponent description agree verbatim with the fix | apidoc-verified (2 description paths); pending checkpoint |
 | OrderList | header description fixed: "OrderList is used to managed the order of a collection." → "OrderList is used to sort a collection." | **metadata correction** — header diverges from wrapper + showcase + official docs (all carry "sort a collection"); the wrapper text stays identical after the fix | apidoc-verified (1 module description path); pending checkpoint |
-| PickList, OrderList | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://primevue.org/picklist/`, `https://primevue.org/orderlist/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
+| PickList, OrderList | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://diatonicvue.org/picklist/`, `https://diatonicvue.org/orderlist/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
 | OrderList | dead `ButtonProps` import dropped from the types module | **cosmetic** — the hand-written d.ts imported it but never used it as a type (JSDoc text only); the generator drops unused imports so the published .d.ts is identical either way; keeps the source lint-clean | zero apidoc impact; recorded |
 | Column, ColumnGroup, DataView, Paginator | 17 props gain `\| null` (Column x13 incl. `filterMatchModeOptions` published `ColumnFilterMatchModeOptions[]`; ColumnGroup x1 `type`; DataView x2 rowsPerPageOptions + dataKey; Paginator x1 rowsPerPageOptions; Timeline x0) | runtime default null (established precedent, plan-approved truth-fix category); Column's 12 style/class props published `any` skipped (`any \| null` no-op); DataView `value` already carries null (generic) | apidoc-verified (17 diff paths); pending checkpoint |
 | Paginator | new prop added to published types: `unstyled?: boolean` | **prop addition** (1.6/1.11/1.12/1.13/1.14 precedent) — baseComponentProps spread; published gap (Paginator publishes dt/pt/ptOptions but not unstyled; sibling DataView publishes it); DataView sibling JSDoc verbatim + `@defaultValue false`; inserted at the interface tail mirroring DataView's order | apidoc-verified (1 ADDED path); pending checkpoint |
 | Column, ColumnGroup, Paginator | wrapper descriptions aligned to the (already-correct) header texts | **doc-only** — generator contract (wrapper aligns to header); headers verified component-specific and correct, kept faithful; module-level descriptions unchanged (they come from the headers) | apidoc-verified (3 description paths); pending checkpoint |
-| Paginator, Timeline | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://primevue.org/paginator/`, `https://primevue.org/timeline/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
+| Paginator, Timeline | wrapper Live Demo URLs normalized to the header URLs verbatim + trailing slash (www dropped: `https://diatonicvue.org/paginator/`, `https://diatonicvue.org/timeline/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the headers' non-www URLs are an upstream inconsistency shared by ~20 un-migrated headers (faithful lift, not corrected); both URLs resolve | not apidoc-indexed; recorded |
 | Column | post-wrapper `ColumnNode` named export preserved via the new TAIL_EXPORTS mechanism | **mechanism** — the hand-written d.ts places it after the wrapper `declare const` (appended-later drift) with 7 in-file references; the lift would drop it (full named-export surface is a hard contract); the derive script now asserts the post-wrapper named-export inventory of every batch component | zero apidoc impact (shape identical); recorded |
 | Galleria, ImageCompare, OrganizationChart | 15 props gain `\| null` (Galleria x9 id/value/responsiveOptions/maskClass/containerProps/prev+nextButtonProps/ariaLabel/ariaRoledescription; ImageCompare x2 ariaLabelledby/ariaLabel; OrganizationChart x4 value/selectionKeys/selectionMode/collapsedKeys; Carousel x0 — no null defaults) | runtime default null (established precedent, plan-approved truth-fix category); Galleria containerStyle/containerClass + Image imageStyle/imageClass skipped (`any \| null` no-op) | apidoc-verified (15 diff paths); pending checkpoint |
 | Image | new props added to published types: `class?: any`, `style?: any`, `previewButtonProps?: any` (all `@defaultValue null`) | **prop addition** (1.6–1.15 precedent) — runtime `{type: null, default: null}` true null defaults with real usage (class → root containerClass; style → root :style; previewButtonProps → v-bind on the preview button); upstream npm 4.5.5 ALSO omits them (upstream gap, not fork drift); type `any` mirrors the published imageStyle/imageClass siblings; JSDoc grounded in repo precedent (style-d.ts root-element phrasing + Toast/Galleria buttonProps pattern); inserted at runtime-adjacent positions | apidoc-verified (3 ADDED paths); pending checkpoint |
 | OrganizationChart | new emit `'node-collapse'` added to published EmitsOptions; the dead `'node-collapsed'` entry KEPT | **seventh emit addition** — runtime defineEmits declares node-collapse with a real emit site; the published 'node-collapsed' is dead (no emit site; not a DOM event — cannot fire via attrs fallthrough, unlike the SelectButton focus/blur 1.12 precedent); kept per the never-narrow rule — removal is a follow-up pending approval | apidoc-verified (1 ADDED path); pending checkpoint |
-| OrganizationChart | wrapper Live Demo URL normalized to the header URL verbatim + trailing slash (www dropped: `https://primevue.org/organizationchart/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the header's non-www URL is an upstream inconsistency (faithful lift, not corrected); ImageCompare's header (www, no slash) leaves its wrapper unchanged | not apidoc-indexed; recorded |
+| OrganizationChart | wrapper Live Demo URL normalized to the header URL verbatim + trailing slash (www dropped: `https://diatonicvue.org/organizationchart/`) | **doc-only** — generator contract (1.11 IftaLabel correction: no www handling); the header's non-www URL is an upstream inconsistency (faithful lift, not corrected); ImageCompare's header (www, no slash) leaves its wrapper unchanged | not apidoc-indexed; recorded |
 | Fieldset, Splitter, SplitterPanel | 4 props gain `\| null` (Fieldset toggleButtonProps — `AnchorHTMLAttributes`; Splitter stateKey — `string`; SplitterPanel size + minSize — `number`) | runtime default null (established precedent, plan-approved truth-fix category); no `any`-published null-default props to skip in this batch | apidoc-verified (4 diff paths); pending checkpoint |
 | ScrollPanel | wrapper description typo fixed: "...native browser scrollbar.." (double period) → "...scrollbar." (single, header-aligned) | **doc-only** — generator contract (wrapper aligns to header); the header text is official-docs-aligned; module description unchanged | apidoc-verified (1 description path); pending checkpoint |
-| SplitterPanel | wrapper Live Demo URL normalized from `https://www.primevue.org/splitterpanel/` to the header URL `https://www.primevue.org/splitter/` | **doc-only** — generator contract (wrapper URL = header URL verbatim + trailing slash); SplitterPanel is a helper component for Splitter with no standalone docs page (Column/ColumnGroup → datatable/ 1.15, RadioButtonGroup → radiobutton/ 1.12 pattern); header source of truth, kept faithful | not apidoc-indexed; recorded |
+| SplitterPanel | wrapper Live Demo URL normalized from `https://www.diatonicvue.org/splitterpanel/` to the header URL `https://www.diatonicvue.org/splitter/` | **doc-only** — generator contract (wrapper URL = header URL verbatim + trailing slash); SplitterPanel is a helper component for Splitter with no standalone docs page (Column/ColumnGroup → datatable/ 1.15, RadioButtonGroup → radiobutton/ 1.12 pattern); header source of truth, kept faithful | not apidoc-indexed; recorded |
 | Message, OverlayBadge | 5 props gain `\| null` (Message: life, closeButtonProps, size, variant; OverlayBadge: value) | runtime default null (established precedent, plan-approved truth-fix category); OverlayBadge severity/size already published `\| null` (runtime default null — correctly not re-flagged) | apidoc-verified (5 diff paths); pending checkpoint |
 | Message | header description fixed: "Message groups a collection of contents in tabs." → "Messages is used to display inline messages with various severities." | **metadata correction** — Tabs copy-paste error in the header; the wrapper text was correct (canonical); module apidoc description now correct | apidoc-verified (1 description path); pending checkpoint |
 | InlineMessage | `@deprecated since v4` notice moved from wrapper-only into the header (AccordionTab/TabView pattern); module apidoc description text → "" | **generator contract** — the wrapper is derived from the header, so preserving the deprecation notice requires it in the header; component.description stays ""; module.description="" matches the AccordionTab/TabView deprecated-component baselines; the v4 deprecation itself is an upstream notice (recorded, not acted on) | apidoc-verified (1 module description path); pending checkpoint |
@@ -2479,24 +2479,24 @@ below; counts are re-measured, never quoted from memory.
 | autocomplete, fileupload | 34 props gain `\| null` (AC 25: suggestions, placeholder, dataKey, inputId, inputStyle, inputClass, panelStyle, panelClass, overlayStyle, overlayClass, dropdownIcon, dropdownClass, loader, loadingIcon, removeTokenIcon, chipIcon, virtualScrollerOptions, searchMessage, selectionMessage, emptySelectionMessage, emptySearchMessage, ariaLabel, ariaLabelledby, size, fluid; FU 9: name, url, accept, maxFileSize, fileLimit, chooseLabel, uploadLabel, cancelLabel, chooseButtonProps) | runtime `default: null` on each (AC: 23 explicit + size/fluid via spread-inherited baseInputProps; FU: 8 explicit + chooseButtonProps valid `{ type: null, default: null }`); published types were lying (Badge/DataTable/DatePicker precedent). FU chooseIcon/uploadIcon/cancelIcon (default undefined), style/class (`type: null` quirk + `any` collapse), uploadButtonProps/cancelButtonProps (factory defaults) correctly not re-flagged | apidoc-verified (34 diff paths = 25 AC + 9 FU null types; 0 lost); pending checkpoint |
 | autocomplete | dead published slot `content` KEPT (no runtime site) | **no-narrow rule** — published `content` slot (items/class scope, legacy shape) with no `<slot name="content">` in AutoComplete.vue (Message 'sticky' 1.19 precedent); removal is a follow-up pending approval | no apidoc change (baseline parity); recorded decision |
 | fileupload | emit naming-form mismatch `remove-uploaded-file` (runtime kebab) vs `removeUploadedFile` (published camel) KEPT as published | **never-widen rule** — published camelCase is the upstream-documented form indexed in the baseline; Vue's camelize emit matching makes both listener forms work; adding a duplicate kebab key would change the apidoc surface without adding user-facing truth; first kebab/camel case in the campaign | no apidoc change (10 = 10 emit parity); recorded decision |
-| tooltip | wrapper Live Demo URL normalization (`www.primevue.org/tooltip/` → `primevue.org/tooltip/`) | **doc-only** — the hand-written wrapper diverged from its own module header (www vs the header's no-www); the generator takes the header as single source of truth (Drawer/Popover 1.7, DatePicker 1.21 precedent); the header has no trailing slash, the generator appends one; directive wrappers are not apidoc-indexed (directive nodes have no `components` key) | apidoc-invisible (455 paths unchanged); pending checkpoint |
+| tooltip | wrapper Live Demo URL normalization (`www.diatonicvue.org/tooltip/` → `diatonicvue.org/tooltip/`) | **doc-only** — the hand-written wrapper diverged from its own module header (www vs the header's no-www); the generator takes the header as single source of truth (Drawer/Popover 1.7, DatePicker 1.21 precedent); the header has no trailing slash, the generator appends one; directive wrappers are not apidoc-indexed (directive nodes have no `components` key) | apidoc-invisible (455 paths unchanged); pending checkpoint |
 | focustrap | 6 FocusTrapOptions props ADDED (autoFocusSelector, firstFocusableSelector, lastFocusableSelector, tabIndex, onFocusIn, onFocusOut) + `autoFocus` default fix (`@defaultValue true` → `false`) | runtime reads all 6 from binding.value (destructured defaults `''`/`''`/`''`/`0`; callbacks invoked as `onFocusIn(event)` — FocusEvent) but none were published — a real TS gap on documented capability; addition category (InputNumber `required` 1.11 precedent, honest `@defaultValue` per InputNumber/Checkbox). autoFocus: runtime destructuring default is `false` (the imperative `autoFocus()` method forces true, but the declarative default is false) — Stepper 1.9 metadata-fix precedent | apidoc-verified (8 diff paths = 6 ADDED + 2 default fields; 0 lost); pending checkpoint |
 | animateonscroll | `once` modifier default fix (`@defaultValue true` → `false`) + `threshold` type quirk KEPT + flagged | `once`: runtime absence = keep observing (effective false) vs published true — Stepper 1.9 precedent; apidoc default field "true"→"false". `threshold`: published `ReadonlyArray<number>` but the runtime destructuring default is `0.5` (a number; IntersectionObserver accepts number \| number[]) — union widening has no precedent → keep + flag | apidoc-verified (1 diff path); threshold kept as published; pending checkpoint |
 | badgedirective | object-form value gap KEPT + flagged: runtime `typeof binding.value === 'object'` reads `binding.value.value`, but BadgeDirectiveOptions = dt/pt/ptOptions/unstyled only (no `value` field) | **no-narrow + deprecated context** — the `{ value: … }` binding form is a type error today; the directive is runtime-deprecated (console.warn since v4, upstream notice out of scope) and the spec exercises only the string form; adding to a deprecated directive's value union has no precedent → record, removal/addition is a follow-up pending approval. Modifiers: published info/success/warn/danger subset kept although the runtime iterates arbitrary modifiers (`p-badge-${modifier}`) — never narrow | no apidoc change (interfaces parity); recorded decision |
 | badgedirective, keyfilter, styleclass, ripple, animateonscroll, focustrap | wrapper normalizations: all 6 www→no-www Live Demo URLs; badgedirective title "Badge"→"BadgeDirective" + description tooltip-copy-paste → header canonical; focustrap description tooltip-copy-paste → header canonical; styleclass "css"→"CSS" | **doc-only** — the generator takes the module header as single source of truth (1.23 tooltip precedent); the two copy-paste wrappers diverged from their own headers (fixed to canonical per the copy-paste-error decision); directive wrappers are not apidoc-indexed | apidoc-invisible (only the 8 focustrap/animateonscroll paths above); pending checkpoint |
-| useconfirm, usedialog, usetoast | runtime `PrimeVueConfirmSymbol`/`PrimeVueDialogSymbol`/`PrimeVueToastSymbol` exports (imported by the confirmationservice/dialogservice/toastservice `.js` files) omitted from the published d.ts — KEPT as published + flagged | **observed gap, dirs OUT of campaign** — the 4 use* composables are excluded from retirement (their `.ts` shadow breaks typedoc via the `.nuxt/imports.d.ts` `.js`-specifier → `.ts` substitution that evicts the `.d.ts` from the program; see batch 1.25), so their d.ts is NOT regenerated and the symbol-export gap stays; recorded for a possible future d.ts fix | no apidoc change (dirs keep hand-written d.ts); recorded decision |
+| useconfirm, usedialog, usetoast | runtime `DiatonicVueConfirmSymbol`/`DiatonicVueDialogSymbol`/`DiatonicVueToastSymbol` exports (imported by the confirmationservice/dialogservice/toastservice `.js` files) omitted from the published d.ts — KEPT as published + flagged | **observed gap, dirs OUT of campaign** — the 4 use* composables are excluded from retirement (their `.ts` shadow breaks typedoc via the `.nuxt/imports.d.ts` `.js`-specifier → `.ts` substitution that evicts the `.d.ts` from the program; see batch 1.25), so their d.ts is NOT regenerated and the symbol-export gap stays; recorded for a possible future d.ts fix | no apidoc change (dirs keep hand-written d.ts); recorded decision |
 | terminalservice | `TerminalServiceOptions` publishes an EventBus subset (`on`/`off`/`emit`) while the runtime object also carries `clear` (from `@primeuix/utils` eventbus) — KEPT as published + flagged | **never-widen rule** — the published type is a deliberate subset with no `clear` site; the d.ts is regenerated verbatim from the `.ts` (blank-line normalization only), surface unchanged | no apidoc change (terminalservice not apidoc-indexed); recorded decision |
-| DynamicDialog | wrapper Live Demo URL normalized (`https://www.primevue.org/dynamicdialog/` → `https://primevue.org/dynamicdialog/`) + logo alt typo "Primevue"→"PrimeVue" | **doc-only** — the hand-written wrapper diverged from its own module header (wrapper www vs the header's no-www); the generator takes the header as single source of truth (tooltip 1.24, Drawer/Popover 1.7 precedents); the header has no trailing slash, the generator appends one; the apidoc `description` renders the header JSDoc, not the wrapper | apidoc-invisible (none of the 7 batch components appear in the 463 paths); recorded |
+| DynamicDialog | wrapper Live Demo URL normalized (`https://www.diatonicvue.org/dynamicdialog/` → `https://diatonicvue.org/dynamicdialog/`) + logo alt typo "Primevue"→"DiatonicVue" | **doc-only** — the hand-written wrapper diverged from its own module header (wrapper www vs the header's no-www); the generator takes the header as single source of truth (tooltip 1.24, Drawer/Popover 1.7 precedents); the header has no trailing slash, the generator appends one; the apidoc `description` renders the header JSDoc, not the wrapper | apidoc-invisible (none of the 7 batch components appear in the 463 paths); recorded |
 | portal | EXCLUDED from the retirement campaign — keeps hand-written `.d.ts` | `Portal.d.ts` has NO `@module` header (line 1 is the import) so the generator's `parseHeaderInfo` throws — generation would require inventing a header; Portal is not apidoc-indexed (no `portal` key in the 133-key baseline); use*-composables exclusion precedent (1.25); also carries a non-exported `declare interface PortalEmitsOptions {}` quirk | no change (hand-written `.d.ts` kept); recorded decision |
 | SpeedDial, Dock | 5 props gain `\| null` (SpeedDial ariaLabel/ariaLabelledby; Dock menuId/ariaLabel/ariaLabelledby) | runtime explicit `default: null` (established precedent, plan-approved truth-fix category); found by the 1.27 audit + the retroactive repo-wide sweep | apidoc-verified (5 diff paths); pending checkpoint |
 | Dock | published `focus`/`blur` emits KEPT despite no forwarding runtime emit site (DockSub.vue emits them; Dock.vue declares no emits and binds no listeners, so they never surface on Dock) | **no-narrow rule** — campaign only adds truth, never narrows (SelectButton precedent); the runtime quirk (events die in the Dock/DockSub split) is recorded, not fixed | no apidoc change (baseline parity); recorded decision |
-| SpeedDial | dead `ButtonProps` import dropped from the types module (and from the regenerated .d.ts import line) | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `object \| undefined`); tsc emit elides unused imports, keeping the source lint-clean; nothing imports ButtonProps from primevue/speeddial (verified) | zero apidoc impact (typedoc does not render import lines); recorded |
+| SpeedDial | dead `ButtonProps` import dropped from the types module (and from the regenerated .d.ts import line) | **cosmetic** — OrderList 1.14 / ScrollTop 1.18 / ConfirmationOptions 1.19 precedent; the hand-written d.ts imported it but referenced it only in `@type {ButtonProps}` JSDoc tags (actual types `object \| undefined`); tsc emit elides unused imports, keeping the source lint-clean; nothing imports ButtonProps from diatonicvue/speeddial (verified) | zero apidoc impact (typedoc does not render import lines); recorded |
 | inplace, tabmenu, terminal, toolbar | 7 props gain `\| null` — **retroactive truth-fixes** in already-migrated components (batch 1.28): Inplace displayProps; TabMenu model/ariaLabel/ariaLabelledby; Terminal welcomeMessage/prompt; Toolbar ariaLabelledby | runtime explicit `default: null` (established precedent, plan-approved truth-fix category); these were the gaps the 1.27 repo-wide audit found in ALREADY-migrated components — TabMenu was a batch-1.8 miss, Terminal/Toolbar/Inplace were batch-1.26 pure-derivation audits that skipped the truth-fix category; found + fixed retroactively, NOT during their original batches | apidoc-verified (7 diff paths, 475 = 468 + 7); pending checkpoint |
 | chart | new prop gains `\| null`: `canvasProps?: CanvasHTMLAttributes \| undefined \| null` | runtime explicit `{type: null, default: null}` (the only explicit `default: null` in the 1.29 scope; spread into the canvas v-bind); published type was missing null (Badge precedent, plan-approved truth-fix category) | apidoc-verified (1 diff path, 477 = 475 + 2); pending checkpoint |
 | editor | new prop added to published types: `disabled?: boolean \| undefined` | **prop addition** (PickList/OrderList 1.x precedent) — baseEditableHolderProps spread includes `disabled: {type: Boolean, default: false}` but published EditorProps omitted it while all migrated siblings publish it; AutoComplete sibling JSDoc verbatim + `@defaultValue false`; inserted after `invalid` mirroring AutoComplete adjacency | apidoc-verified (1 ADDED path); pending checkpoint |
 | editor, chart | ~17 + ~11 `any` sites ALL KEPT (pure-derivation mode, 1.26/1.27 precedent; eradication deferred) | Editor: PT boilerplate + defaultValue/formats/editorStyle/modules shorthands (extension points) + formControl `Record<string, any>` (shared base, 9-sibling identical) + Quill emit payloads (quill ships NO .d.ts — untypeable; textValue `string` at runtime recorded as clearest eradication candidate). Chart: PT boilerplate + chart.js-related element/dataset/plugins/loaded/getChart/generateLegend (chart.js HAS .d.ts — ActiveElement/Plugin/Chart knowable — but external-library typing deferred to eradication as an architectural decision) | no apidoc change (any-sites unchanged); recorded decision |
 | virtualscroller | 2 props gain `\| null` — `id` + `numToleratedItems` | runtime explicit `{type: String/Number, default: null}` (established precedent, 1.28); `items` already had null (verified against official docs' `null \| any[] \| any[][]`); numToleratedItems' existing `@defaultValue half the number...` JSDoc kept verbatim (no new tag) | apidoc-verified (2 diff paths, 479 = 477 + 2); pending checkpoint |
-| virtualscroller | `columns` runtime prop (`{type: Array, default: null}`) NOT published — gap KEPT, no addition | official upstream API docs omit columns from the props table (primevue.dev LLM markdown verified); runtime has it since the monorepo conversion (original BaseVirtualScroller, git-verified); published = official surface discipline — contrast PickList/OrderList/Editor `disabled` (upstream-documented copy gaps); no verbatim JSDoc source + type ambiguous (`any[]` vs `number[]` — used as `.slice()`d array whose `.length` = column count) -> would be invented | no apidoc change; recorded decision + Follow-up |
+| virtualscroller | `columns` runtime prop (`{type: Array, default: null}`) NOT published — gap KEPT, no addition | official upstream API docs omit columns from the props table (diatonicvue.dev LLM markdown verified); runtime has it since the monorepo conversion (original BaseVirtualScroller, git-verified); published = official surface discipline — contrast PickList/OrderList/Editor `disabled` (upstream-documented copy gaps); no verbatim JSDoc source + type ambiguous (`any[]` vs `number[]` — used as `.slice()`d array whose `.length` = column count) -> would be invented | no apidoc change; recorded decision + Follow-up |
 | virtualscroller | 21 `any` sites ALL KEPT (pure-derivation mode, 1.26-1.29 precedent; eradication deferred) | PT boilerplate x5 + State internals x3 + Props extension points x4 (style/class/items/dt) + slot-scope x9 | no apidoc change (any-sites unchanged); recorded decision |
 
 **Flag list closed at Phase 3 (2026-12-15).** Every entry above is apidoc-verified against the pristine-master baseline (479 differing paths / 133 keys / 0 REMOVED / 0 LOST — the hard "0 lost paths" gate holds). Entries are either (a) landed truth-fixes / prop-additions / doc-normalizations inside the approved envelope, or (b) recorded keep / no-narrow decisions. Items needing code changes beyond that envelope are handed to the follow-up campaign (any-eradication, dead usebase* shadows, virtualscroller `columns` gap, mcp styles restoration) — see Follow-ups + the Phase 3 record.
@@ -2555,7 +2555,7 @@ below; counts are re-measured, never quoted from memory.
   `<X>.ts`, update the pattern.
 - `scripts/components/*.js` web-types/vetur metadata generation (third
   hand-written copy).
-- forms `types.d.ts` duplicates primevue/passthrough's
+- forms `types.d.ts` duplicates diatonicvue/passthrough's
   `PassThroughMergePropsType`/`PassThroughOptions` — future dedupe; Phase 2
   must not widen it.
 - themes `types/**` + nuxt-module virtual stubs (declaration-first, out of
@@ -2599,15 +2599,15 @@ below; counts are re-measured, never quoted from memory.
 
 ### Changes
 
-- **`packages/primevue/scripts/generate-dts.mjs`** — `--package <name>` flag:
+- **`packages/diatonicvue/scripts/generate-dts.mjs`** — `--package <name>` flag:
   regenerates another monorepo package (icons/forms/core) against its own
   `src` + `tsconfig`; default remains the script's package. Usage requires
   explicit dirs for packages whose src contains RUNTIME `.ts` modules
   (icons `usebaseicon`, core `usebase*`) — their hand-written d.ts mirrors
   are deliberately NOT generated (see decisions below).
 - **package.json** — `generate:dts` script added to icons/forms/core
-  (`node ../primevue/scripts/generate-dts.mjs --package <name>`).
-- **icons/forms/core `rollup.config.mjs`** — primevue's proven priority
+  (`node ../diatonicvue/scripts/generate-dts.mjs --package <name>`).
+- **icons/forms/core `rollup.config.mjs`** — diatonicvue's proven priority
   resolver (`resolveComponentFile`, `.vue > .js > .ts`) ported into all three
   customResolvers (replacing nondeterministic bare `files.find()` — readdir
   order) and all directory scans:
@@ -2619,7 +2619,7 @@ below; counts are re-measured, never quoted from memory.
     composables) still bundled via the folder entry; `addCore` hardcoded
     usebase entries untouched.
   - `addStyle` (icons/forms/core): type-only `.ts` companions of a runtime
-    `.js` never bundle (the primevue addStyle fix).
+    `.js` never bundle (the diatonicvue addStyle fix).
 - **`packages/icons/scripts/prebuild.mjs`** — exports scan skips a `.ts`
   module when the folder holds a same-stem `.vue`/`.js` (runtime owns the
   exports entry + barrel; prebuild runs in src so it sees the companions).
@@ -2643,7 +2643,7 @@ below; counts are re-measured, never quoted from memory.
   forms but typedoc indexes none today) → parity gate = 0 NEW keys only;
   forms `.d.ts` changes are gated by typecheck + build instead.
 - **icons index.d.ts barrel** is prebuild-generated — out of scope (same as
-  primevue's).
+  diatonicvue's).
 - **useform HAS runtime index.js** (useForm implementation) — contrary to
   the earlier d.ts-only investigation; it follows the `.js`-shadow
   companion pattern (useFormOptions.ts + generated d.ts), NOT "no runtime".
@@ -2691,7 +2691,7 @@ below; counts are re-measured, never quoted from memory.
 
 ### Gates
 
-- icons typecheck ✓ · primevue typecheck ✓ (icons is its biggest consumer)
+- icons typecheck ✓ · diatonicvue typecheck ✓ (icons is its biggest consumer)
 - icons build ✓ — dist sweep: exactly 47 `index.d.ts` changed, 0 runtime
   `.mjs` changed, path sets identical
 - prebuild-regenerated `src/package.json`/`src/index.js`/`src/index.d.ts`
@@ -2719,7 +2719,7 @@ below; counts are re-measured, never quoted from memory.
   convention: `.ts` keeps `export enum`, regenerated d.ts gets
   `export declare enum` — BadgeStyle-identical deltas).
 - `src/baseicon/BaseIcon.ts` — plain copy with the standard declare-strip
-  (`export declare type IconEmits` → `export type IconEmits`, primevue
+  (`export declare type IconEmits` → `export type IconEmits`, diatonicvue
   precedent); `export declare const Icon: DefineComponent<…>` kept (no
   wrapper shape — icons are not globally registered as `Icon`; the
   generator's isComponentModule check correctly does not fire: the triple
@@ -2730,7 +2730,7 @@ below; counts are re-measured, never quoted from memory.
 
 ### Gates
 
-- icons typecheck ✓ · primevue typecheck ✓ · root lint 0E/836W ✓
+- icons typecheck ✓ · diatonicvue typecheck ✓ · root lint 0E/836W ✓
 - icons build ✓ — dist sweep: exactly 2 `index.d.ts` changed (baseicon,
   baseicon/style), 0 runtime `.mjs`; prebuild outputs byte-identical
 
@@ -2761,10 +2761,10 @@ below; counts are re-measured, never quoted from memory.
   verbatim copies (declare-strip on types.ts).
 - Generator: `findTypesModules` rewritten as a recursive walk with `dir`
   as the src-relative path — reaches root-level (`src/*.ts`) and nested
-  (`src/resolvers/<name>/`) modules. Safe for all packages: primevue's
+  (`src/resolvers/<name>/`) modules. Safe for all packages: diatonicvue's
   tree is exactly component dirs + style subdirs (verified: zero non-style
   depth-2 dirs).
-- Generator-change regression proof: full primevue regen (`generate-dts.mjs`,
+- Generator-change regression proof: full diatonicvue regen (`generate-dts.mjs`,
   no-args) → 256 d.ts, **zero diff**.
 
 ### Deliberate keeps / notes
@@ -2780,13 +2780,13 @@ below; counts are re-measured, never quoted from memory.
 
 ### Gates
 
-- forms typecheck ✓ · primevue + core typecheck ✓
+- forms typecheck ✓ · diatonicvue + core typecheck ✓
 - forms build ✓ — dist sweep: exactly 7 d.ts changed, 0 runtime `.mjs`;
   postbuild `types.d.ts` copy flow intact (dist/types.d.ts in sync)
 - root lint 0E/845W ✓ (+9 `jsdoc/check-param-names` carry-over warnings on
   Form.ts slot-scope signature — documented pattern, d.ts rule off but .ts
   on; fixing would flow into regenerated d.ts → apidoc drift)
-- apidoc: 0 new keys ✓ (forms + primevue)
+- apidoc: 0 new keys ✓ (forms + diatonicvue)
 - showcase build ✓
 
 ---
@@ -2825,7 +2825,7 @@ below; counts are re-measured, never quoted from memory.
   `endsWith('.d.ts')` — the missing dot matched ANY `.ts` ending in `d`,
   copying type-only modules into dist: `UseId.ts`, `FormField.ts` (2.4!),
   `Card.ts`, `FileUpload.ts`, `Fluid.ts`, `IconField.ts`, `Password.ts`
-  (phase-1 primevue). All three packages rebuilt: contamination removed
+  (phase-1 diatonicvue). All three packages rebuilt: contamination removed
   from dist, 0 runtime changes.
 - **core rollup addFile**: a `.ts` priority-pick becomes an entry only
   when the folder's package.json declares it runtime (main/module → .ts,
@@ -2844,9 +2844,9 @@ below; counts are re-measured, never quoted from memory.
 
 ### Gates
 
-- core typecheck ✓ · primevue typecheck ✓ · root lint 0E/866W ✓
+- core typecheck ✓ · diatonicvue typecheck ✓ · root lint 0E/866W ✓
 - core build ✓ — dist: 12 d.ts changed, 0 runtime, path set stable;
-  forms/primevue rebuilds: contamination removals only, 0 other changes
+  forms/diatonicvue rebuilds: contamination removals only, 0 other changes
 - apidoc: 133 keys, 0 added/removed, 479 paths = campaign budget ✓
 - showcase build ✓ · usebase* mirrors byte-identical ✓
 
@@ -2863,11 +2863,11 @@ below; counts are re-measured, never quoted from memory.
 - `scripts/check-dts-drift.mjs` (new): runs each package's `generate:dts`
   and fails on ANY working-tree diff (`git diff --exit-code` semantics) —
   the "generated checked-in d.ts are reproducible" invariant. Covers 4
-  packages (core / forms / icons / primevue), 14 declaration files. Wired
+  packages (core / forms / icons / diatonicvue), 14 declaration files. Wired
   as `dts:drift`.
 - `scripts/check-any-ratchet.mjs` + `scripts/any-ratchet.json` (new):
   per-package public-surface `any` counts with committed baselines —
-  primevue 4955 · core 439 · icons 5 · forms 142. Fails on any INCREASE
+  diatonicvue 4955 · core 439 · icons 5 · forms 142. Fails on any INCREASE
   (ratchet); a decrease is allowed and prompts a baseline update. This is
   the enforcement half of plan decision 4 (internal `any` ratcheted now,
   eradication a follow-up campaign). Wired as `any:ratchet`.
@@ -2890,7 +2890,7 @@ below; counts are re-measured, never quoted from memory.
   default, and is not default-only. `canHaveSyntheticDefault` returns
   **true** for `.d.ts` declaration files (synthetic default allowed) but
   for non-JS `.ts` **source** files it requires an `export =` assignment —
-  a named-only module fails. Pre-campaign, `@primevue/forms/form/style`
+  a named-only module fails. Pre-campaign, `@diatonicvue/forms/form/style`
   resolved via the exports map (`FormStyle.js` → extension substitution) to
   `FormStyle.d.ts` → synthetic default → clean. Batch 2.4's derived
   `FormStyle.ts` / `FormFieldStyle.ts` siblings now win resolution (TS
@@ -2899,13 +2899,13 @@ below; counts are re-measured, never quoted from memory.
   `FormStyle.js` HAS a default export (`BaseStyle.extend(...)`), consumed by
   `Form.vue` L6 — a pre-existing type/runtime mismatch the `.ts` shadow
   merely exposed.
-- **Why primevue/core/icons were unaffected**: `apps/showcase/nuxt.config.js`
-  aliases (`primevue`, `@primevue/core`, `@primevue/icons`) route those
+- **Why diatonicvue/core/icons were unaffected**: `apps/showcase/nuxt.config.js`
+  aliases (`diatonicvue`, `@diatonicvue/core`, `@diatonicvue/icons`) route those
   specifiers through the directory → its `package.json` `types` → a `.d.ts`
-  (synthetic default OK). `@primevue/forms` is NOT aliased, and Volt does
+  (synthetic default OK). `@diatonicvue/forms` is NOT aliased, and Volt does
   not import forms at all — blast radius limited to showcase.
-- **Fix options**: (A) alias `@primevue/forms` in nuxt.config — REJECTED:
-  it would also redirect `@primevue/forms/form` off `Form.vue` (the exports
+- **Fix options**: (A) alias `@diatonicvue/forms` in nuxt.config — REJECTED:
+  it would also redirect `@diatonicvue/forms/form` off `Form.vue` (the exports
   map points at the `.vue`), silently dropping Form.vue from the typecheck
   program (coverage loss) + exsolve/NUXT_B6005 directory-validation risk.
   (B) a `"types"` condition on the two forms style exports entries —
@@ -2927,12 +2927,12 @@ below; counts are re-measured, never quoted from memory.
 
 - `build:check` **GREEN (exit 0)**: lint 0E/866W (845 + 21 documented core
   Api.ts/index.d.ts duplication) · typecheck all 11 packages · dts:drift
-  "passed (4 packages, zero diff)" · any:ratchet at baseline (primevue
+  "passed (4 packages, zero diff)" · any:ratchet at baseline (diatonicvue
   4955 / core 439 / icons 5 / forms 142) · `security:check`
   (`pnpm audit --prod --audit-level high`) exit 0 (4 vulns: 1 low + 3
   moderate, below the `high` threshold).
 - `build:packages` exit 0; dist md5 parity vs post-fix snapshots: **core
-  64 files byte-exact · primevue 1214 byte-exact**; **forms** — only
+  64 files byte-exact · diatonicvue 1214 byte-exact**; **forms** — only
   `dist/package.json` differs (the intended exports fix propagating through
   postbuild; dist is gitignored; all 48 real artifacts identical);
   **icons** — src untouched, the 100-file snapshot was a stale partial
@@ -2949,7 +2949,7 @@ below; counts are re-measured, never quoted from memory.
 
 ### Hand-off (follow-up campaign)
 
-- Internal `any` eradication (primevue 2,652 + core 160 ratcheted sites) —
+- Internal `any` eradication (diatonicvue 2,652 + core 160 ratcheted sites) —
   plan decision 4; the ratchet now prevents regression while this is pending.
 - Dead `usebase*` shadow d.ts NOT deleted (2.1 decision — load-bearing
   shapes / RUNTIME_TS_PACKAGES guard).
@@ -2962,7 +2962,7 @@ below; counts are re-measured, never quoted from memory.
 
 - build:check GREEN (lint 0E/866W · typecheck 11/11 · dts:drift 0 ·
   any:ratchet at baseline · audit exit 0) ✓
-- build:packages exit 0 · dist parity core/primevue exact, forms = intended
+- build:packages exit 0 · dist parity core/diatonicvue exact, forms = intended
   package.json fix only, icons src untouched ✓
 - apidoc 133 keys / 0 REMOVED / 0 LOST / 479 paths = budget ✓
 - unit 3F/435P (baseline) ✓ · showcase typecheck 0 · root typecheck 0 ✓

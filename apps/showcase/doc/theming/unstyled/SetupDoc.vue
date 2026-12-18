@@ -4,10 +4,10 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, { unstyled: true });
+app.use(DiatonicVue, { unstyled: true });
 `,
 })
 const code2 = ref({
@@ -19,7 +19,7 @@ const code2 = ref({
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Unstyled mode is enabled for the whole suite by enabling <i>unstyled</i> option during PrimeVue installation.</p>
+    <p>Unstyled mode is enabled for the whole suite by enabling <i>unstyled</i> option during DiatonicVue installation.</p>
     <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
     <p>Alternatively even in the default styled mode, a particular component can still be used as unstyled by adding the <i>unstyled</i> prop of the component.</p>
     <div class="card flex justify-center">

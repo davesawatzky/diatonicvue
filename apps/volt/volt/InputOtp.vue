@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { InputOtpPassThroughOptions, InputOtpProps } from 'primevue/inputotp'
-import InputOtp from 'primevue/inputotp'
+import type { InputOtpPassThroughOptions, InputOtpProps } from 'diatonicvue/inputotp'
+import InputOtp from 'diatonicvue/inputotp'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

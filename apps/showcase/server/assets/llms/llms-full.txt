@@ -1,4 +1,4 @@
-# PrimeVue Documentation
+# DiatonicVue Documentation
 
 Generated: 2026-12-18
 
@@ -12,15 +12,15 @@ Next-generation UI Component suite for Vue.
 
 ## Accessibility
 
-PrimeVue has WCAG 2.1 AA level compliance; each component has a dedicated accessibility section to document several aspects, including keyboard and screen reader support. Through communication channels such as GitHub or Discord, numerous accessibility experts worldwide continue to provide constant feedback to improve the accessibility features further. View the accessibility guide to learn more.
+DiatonicVue has WCAG 2.1 AA level compliance; each component has a dedicated accessibility section to document several aspects, including keyboard and screen reader support. Through communication channels such as GitHub, numerous accessibility experts worldwide continue to provide constant feedback to improve the accessibility features further. View the accessibility guide to learn more.
 
 ## Add Ons
 
-PrimeVue does not require financial sponsorships from its community; instead, to be backed by a solid financial foundation, optional add-ons are offered. These include a Figma UI Kit, premium application templates, and reusable UI blocks called PrimeBlocks. The add-ons are optional and there is no paywall when using PrimeVue.
+DiatonicVue does not require financial sponsorships from its community; instead, to be backed by a solid financial foundation, optional add-ons are offered. These include a Figma UI Kit and premium application templates. The add-ons are optional and there is no paywall when using DiatonicVue.
 
 ## Overview
 
-PrimeVue is a complete UI suite for Vue.js consisting of a rich set of UI components, icons, blocks, and application templates. The project's primary goal is to boost developer productivity by offering reusable solutions that are easy to tune and customize as an in-house library. The project has been created by PrimeTek a world-renowned vendor of popular UI Component suites, including PrimeFaces , PrimeNG , and PrimeReact. All the members in our team are full time employees of PrimeTek who share the same passion and vision for open source to create awesome UI libraries. Depending on a 3rd party library may introduce risks if the library maintainers decide not to work on the project, however, this is not the case with PrimeVue as the track record of PrimeTek shows. For example, PrimeFaces has been maintained actively since 2008.
+DiatonicVue is a complete UI suite for Vue.js consisting of a rich set of UI components, icons, blocks, and application templates. The project's primary goal is to boost developer productivity by offering reusable solutions that are easy to tune and customize as an in-house library. DiatonicVue is released under the MIT license and the complete source code is available in the repository . Contributions, issues, and discussions are welcome.
 
 ## Pass Through
 
@@ -28,35 +28,35 @@ PassThrough is an innovative API to provide access to the internal DOM elements 
 
 ## Theming
 
-PrimeVue can be styled in two modes; styled or unstyled. Styled mode is based on pre-skinned components with opinionated theme variants of PrimeOne design like Aura, Lara or Nora presets. Unstyled mode on the other hand, leaves the styling to you while implementing the functionality and accessibility. Unstyled mode provides full control over the styling with no boundaries by implementing a pluggable architecture to utilize CSS libraries like Tailwind CSS, Bootstrap, Bulma or your own custom CSS. We've even further built the Volt UI library that styles the components with utility classes of Tailwind. This design is future proof as PrimeVue can be styled with any CSS library without actually depending on it in its core.
+DiatonicVue can be styled in two modes; styled or unstyled. Styled mode is based on pre-skinned components with opinionated theme variants of PrimeOne design like Aura, Lara or Nora presets. Unstyled mode on the other hand, leaves the styling to you while implementing the functionality and accessibility. Unstyled mode provides full control over the styling with no boundaries by implementing a pluggable architecture to utilize CSS libraries like Tailwind CSS, Bootstrap, Bulma or your own custom CSS. We've even further built the Volt UI library that styles the components with utility classes of Tailwind. This design is future proof as DiatonicVue can be styled with any CSS library without actually depending on it in its core.
 
 ---
 
 # Configuration
 
-Application wide configuration for PrimeVue.
+Application wide configuration for DiatonicVue.
 
 ## Import
 
-Configuration is managed by the PrimeVue instance imported from primevue/config .
+Configuration is managed by the DiatonicVue instance imported from diatonicvue/config .
 
 ```vue
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 const app = createApp(App);
 
-app.use(PrimeVue, { /* options */ });
+app.use(DiatonicVue, { /* options */ });
 ```
 
 ## InputVariant
 
-Input fields come in two styles, default is outlined with borders around the field whereas filled alternative adds a background color to the field. Applying p-variant-filled to an ancestor of an input enables the filled style. If you prefer to use filled inputs in the entire application, use a global container such as the document body or the application element to apply the style class. Note that in case you add it to the application element, components that are teleported to the document body such as Dialog will not be able to display filled inputs as they are not a descendant of the application root element in the DOM tree, to resolve this case set inputVariant to filled at PrimeVue configuration as well.
+Input fields come in two styles, default is outlined with borders around the field whereas filled alternative adds a background color to the field. Applying p-variant-filled to an ancestor of an input enables the filled style. If you prefer to use filled inputs in the entire application, use a global container such as the document body or the application element to apply the style class. Note that in case you add it to the application element, components that are teleported to the document body such as Dialog will not be able to display filled inputs as they are not a descendant of the application root element in the DOM tree, to resolve this case set inputVariant to filled at DiatonicVue configuration as well.
 
 ```vue
 import {createApp} from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, { inputVariant: "filled" });
+app.use(DiatonicVue, { inputVariant: "filled" });
 ```
 
 ## Pass Through
@@ -65,10 +65,10 @@ Defines the shared pass through properties per component type. Visit the Pass Th
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     pt: {
         slider: {
             handle: { class: 'bg-primary text-primary-contrast' }
@@ -83,10 +83,10 @@ Used to configure the ptOptions properties of components and the usePassThrough 
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     ptOptions: {
         mergeSections: true,
         mergeProps: false
@@ -96,14 +96,14 @@ app.use(PrimeVue, {
 
 ## Ripple
 
-Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the PrimeVue setup.
+Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the DiatonicVue setup.
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, { ripple: true });
+app.use(DiatonicVue, { ripple: true });
 ```
 
 ## Theme
@@ -111,12 +111,12 @@ app.use(PrimeVue, { ripple: true });
 Style mode offers theming based on a design token based architecture. See the styled mode documentation for details such as building your own theme.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura,
         options: {
@@ -134,22 +134,22 @@ Unstyled mode instructs the components not to add any built-in style classes so 
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, { unstyled: true });
+app.use(DiatonicVue, { unstyled: true });
 ```
 
 ## ZIndex
 
-ZIndexes are managed automatically to make sure layering of overlay components work seamlessly when combining multiple components. Still there may be cases where you'd like to configure the configure default values such as a custom layout where header section is fixed. In a case like this, dropdown needs to be displayed below the application header but a modal dialog should be displayed above. PrimeVue configuration offers the zIndex property to customize the default values for components categories. Default values are described below and can be customized when setting up PrimeVue.
+ZIndexes are managed automatically to make sure layering of overlay components work seamlessly when combining multiple components. Still there may be cases where you'd like to configure the configure default values such as a custom layout where header section is fixed. In a case like this, dropdown needs to be displayed below the application header but a modal dialog should be displayed above. DiatonicVue configuration offers the zIndex property to customize the default values for components categories. Default values are described below and can be customized when setting up DiatonicVue.
 
 ```vue
 import {createApp} from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     zIndex: {
         modal: 1100,        //dialog, drawer
         overlay: 1000,      //select, popover
@@ -165,18 +165,18 @@ The nonce value to use on dynamically generated style elements in core.
 
 ## Import
 
-Locale values are stored in the global configuration that becomes accessible after installing the PrimeVue.
+Locale values are stored in the global configuration that becomes accessible after installing the DiatonicVue.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 const app = createApp(App);
 
-app.use(PrimeVue);
+app.use(DiatonicVue);
 ```
 
 ## Locale Api
 
-Configuration is managed by the Locale API imported from primevue/config . Locale Options Key Value startsWith Starts with contains Contains notContains Not contains endsWith Ends with equals Equals notEquals Not equals noFilter No Filter lt Less than lte Less than or equal to gt Greater than gte Greater than or equal to dateIs Date is dateIsNot Date is not dateBefore Date is before dateAfter Date is after clear Clear apply Apply matchAll Match All matchAny Match Any addRule Add Rule removeRule Remove Rule accept Yes reject No choose Choose upload Upload cancel Cancel completed Completed pending Pending fileSizeTypes ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'] dayNames ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' dayNamesShort ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' dayNamesMin ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa' monthNames ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' monthNamesShort ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' chooseYear Choose Year chooseMonth Choose Month chooseDate Choose Date prevDecade Previous Decade nextDecade Next Decade prevYear Previous Year nextYear Next Year prevMonth Previous Month nextMonth Next Month prevHour Previous Hour nextHour Next Hour prevMinute Previous Minute nextMinute Next Minute prevSecond Previous Second nextSecond Next Second am am pm pm today Today weekHeader Wk firstDayOfWeek 0 showMonthAfterYear false dateFormat mm/dd/yy weak Weak medium Medium strong Strong passwordPrompt Enter a password searchMessage {0} results are available selectionMessage {0} items selected emptySelectionMessage No selected item emptySearchMessage No results found fileChosenMessage {0} files noFileChosenMessage No file chosen emptyMessage No available options aria.trueLabel True aria.falseLabel False aria.nullLabel Not Selected aria.star 1 star aria.stars {star} stars aria.selectAll All items selected aria.unselectAll All items unselected aria.close Close aria.previous Previous aria.next Next aria.navigation Navigation aria.scrollTop Scroll Top aria.moveTop Move Top aria.moveUp Move Up aria.moveDown Move Down aria.moveBottom Move Bottom aria.moveToTarget Move to Target aria.moveToSource Move to Source aria.moveAllToTarget Move All to Target aria.moveAllToSource Move All to Source aria.pageLabel Page {page} aria.firstPageLabel First Page aria.lastPageLabel Last Page aria.nextPageLabel Next Page aria.prevPageLabel Previous Page aria.rowsPerPageLabel Rows per page aria.jumpToPageDropdownLabel Jump to Page Dropdown aria.jumpToPageInputLabel Jump to Page Input aria.selectRow Row Selected aria.unselectRow Row Unselected aria.expandRow Row Expanded aria.collapseRow Row Collapsed aria.showFilterMenu Show Filter Menu aria.hideFilterMenu Hide Filter Menu aria.filterOperator Filter Operator aria.filterConstraint Filter Constraint aria.editRow Row Edit aria.saveEdit Save Edit aria.cancelEdit Cancel Edit aria.listView List View aria.gridView Grid View aria.slide Slide aria.slideNumber {slideNumber} aria.zoomImage Zoom Image aria.zoomIn Zoom In aria.zoomOut Zoom Out aria.rotateRight Rotate Right aria.rotateLeft Rotate Left
+Configuration is managed by the Locale API imported from diatonicvue/config . Locale Options Key Value startsWith Starts with contains Contains notContains Not contains endsWith Ends with equals Equals notEquals Not equals noFilter No Filter lt Less than lte Less than or equal to gt Greater than gte Greater than or equal to dateIs Date is dateIsNot Date is not dateBefore Date is before dateAfter Date is after clear Clear apply Apply matchAll Match All matchAny Match Any addRule Add Rule removeRule Remove Rule accept Yes reject No choose Choose upload Upload cancel Cancel completed Completed pending Pending fileSizeTypes ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'] dayNames ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' dayNamesShort ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' dayNamesMin ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa' monthNames ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' monthNamesShort ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' chooseYear Choose Year chooseMonth Choose Month chooseDate Choose Date prevDecade Previous Decade nextDecade Next Decade prevYear Previous Year nextYear Next Year prevMonth Previous Month nextMonth Next Month prevHour Previous Hour nextHour Next Hour prevMinute Previous Minute nextMinute Next Minute prevSecond Previous Second nextSecond Next Second am am pm pm today Today weekHeader Wk firstDayOfWeek 0 showMonthAfterYear false dateFormat mm/dd/yy weak Weak medium Medium strong Strong passwordPrompt Enter a password searchMessage {0} results are available selectionMessage {0} items selected emptySelectionMessage No selected item emptySearchMessage No results found fileChosenMessage {0} files noFileChosenMessage No file chosen emptyMessage No available options aria.trueLabel True aria.falseLabel False aria.nullLabel Not Selected aria.star 1 star aria.stars {star} stars aria.selectAll All items selected aria.unselectAll All items unselected aria.close Close aria.previous Previous aria.next Next aria.navigation Navigation aria.scrollTop Scroll Top aria.moveTop Move Top aria.moveUp Move Up aria.moveDown Move Down aria.moveBottom Move Bottom aria.moveToTarget Move to Target aria.moveToSource Move to Source aria.moveAllToTarget Move All to Target aria.moveAllToSource Move All to Source aria.pageLabel Page {page} aria.firstPageLabel First Page aria.lastPageLabel Last Page aria.nextPageLabel Next Page aria.prevPageLabel Previous Page aria.rowsPerPageLabel Rows per page aria.jumpToPageDropdownLabel Jump to Page Dropdown aria.jumpToPageInputLabel Jump to Page Input aria.selectRow Row Selected aria.unselectRow Row Unselected aria.expandRow Row Expanded aria.collapseRow Row Collapsed aria.showFilterMenu Show Filter Menu aria.hideFilterMenu Hide Filter Menu aria.filterOperator Filter Operator aria.filterConstraint Filter Constraint aria.editRow Row Edit aria.saveEdit Save Edit aria.cancelEdit Cancel Edit aria.listView List View aria.gridView Grid View aria.slide Slide aria.slideNumber {slideNumber} aria.zoomImage Zoom Image aria.zoomIn Zoom In aria.zoomOut Zoom Out aria.rotateRight Rotate Right aria.rotateLeft Rotate Left
 
 ## Repository
 
@@ -184,7 +184,7 @@ Ready to use settings for locales are available at the community supported Prime
 
 ## Set Locale
 
-Second parameter of the use function can be used to initiate the locale during PrimeVue installation. The locale configuration is reactive so that any changes are instantly reflected in the UI. Suppose you are doing a multi language application and need to change the language dynamically.
+Second parameter of the use function can be used to initiate the locale during DiatonicVue installation. The locale configuration is reactive so that any changes are instantly reflected in the UI. Suppose you are doing a multi language application and need to change the language dynamically.
 
 ---
 
@@ -194,11 +194,11 @@ Choose from a variety of pre-styled themes or develop your own.
 
 ## Architecture
 
-PrimeVue is a design agnostic library so unlike some other UI libraries it does not enforce a certain styling such as material design. Styling is decoupled from the components using the themes instead. A theme consists of two parts; base and preset . The base is the style rules with CSS variables as placeholders whereas the preset is a set of design tokens to feed a base by mapping the tokens to CSS variables. A base may be configured with different presets, currently Aura, Material, Lara and Nora are the available built-in options. The core of the styled mode architecture is based on a concept named design token , a preset defines the token configuration in 3 tiers; primitive , semantic and component . Primitive Tokens Primitive tokens have no context, a color palette is a good example for a primitive token such as blue-50 to blue-900 . A token named blue-500 may be used as the primary color, the background of a message however on its own, the name of the token does not indicate context. Usually they are utilized by the semantic tokens. Semantic Tokens Semantic tokens define content and their names indicate where they are utilized, a well known example of a semantic token is the primary.color . Semantic tokens map to primitive tokens or other semantic tokens. The colorScheme token group is a special variable to define tokens based on the color scheme active in the application, this allows defining different tokens based on the color scheme like dark mode. Component Tokens Component tokens are isolated tokens per component such as inputtext.background or button.color that map to the semantic tokens. As an example, button.background component token maps to the primary.color semantic token which maps to the green.500 primitive token. Best Practices Use primitive tokens when defining the core color palette and semantic tokens to specify the common design elements such as focus ring, primary colors and surfaces. Components tokens should only be used when customizing a specific component. By defining your own design tokens as a custom preset, you'll be able to define your own style without touching CSS. Overriding the PrimeVue components using style classes is not a best practice and should be the last resort, design tokens are the suggested approach. Video Tutorial Watch the PrimeVue Theming Demystified series to learn more about the architecture with examples.
+DiatonicVue is a design agnostic library so unlike some other UI libraries it does not enforce a certain styling such as material design. Styling is decoupled from the components using the themes instead. A theme consists of two parts; base and preset . The base is the style rules with CSS variables as placeholders whereas the preset is a set of design tokens to feed a base by mapping the tokens to CSS variables. A base may be configured with different presets, currently Aura, Material, Lara and Nora are the available built-in options. The core of the styled mode architecture is based on a concept named design token , a preset defines the token configuration in 3 tiers; primitive , semantic and component . Primitive Tokens Primitive tokens have no context, a color palette is a good example for a primitive token such as blue-50 to blue-900 . A token named blue-500 may be used as the primary color, the background of a message however on its own, the name of the token does not indicate context. Usually they are utilized by the semantic tokens. Semantic Tokens Semantic tokens define content and their names indicate where they are utilized, a well known example of a semantic token is the primary.color . Semantic tokens map to primitive tokens or other semantic tokens. The colorScheme token group is a special variable to define tokens based on the color scheme active in the application, this allows defining different tokens based on the color scheme like dark mode. Component Tokens Component tokens are isolated tokens per component such as inputtext.background or button.color that map to the semantic tokens. As an example, button.background component token maps to the primary.color semantic token which maps to the green.500 primitive token. Best Practices Use primitive tokens when defining the core color palette and semantic tokens to specify the common design elements such as focus ring, primary colors and surfaces. Components tokens should only be used when customizing a specific component. By defining your own design tokens as a custom preset, you'll be able to define your own style without touching CSS. Overriding the DiatonicVue components using style classes is not a best practice and should be the last resort, design tokens are the suggested approach. Video Tutorial Watch the DiatonicVue Theming Demystified series to learn more about the architecture with examples.
 
 ## C S S Modules
 
-CSS modules are supported by enabling the module property on a style element within your SFC. Use the $style keyword to apply classes to a PrimeVue component. It is recommend to enable cssLayer when using CSS modules so that the PrimeVue styles have low CSS specificity.
+CSS modules are supported by enabling the module property on a style element within your SFC. Use the $style keyword to apply classes to a DiatonicVue component. It is recommend to enable cssLayer when using CSS modules so that the DiatonicVue styles have low CSS specificity.
 
 ## Colors
 
@@ -206,11 +206,11 @@ Color palette of a preset is defined by the primitive design token group. You ca
 
 ## Dark Mode
 
-PrimeVue uses the system as the default darkModeSelector in theme configuration. If you have a dark mode switch in your application, set the darkModeSelector to the selector you utilize such as .my-app-dark so that PrimeVue can fit in seamlessly with your color scheme. Following is a very basic example implementation of a dark mode switch, you may extend it further by involving prefers-color-scheme to retrieve it from the system initially and use localStorage to make it stateful. See this article for more information. In case you prefer to use dark mode all the time, apply the darkModeSelector initially and never change it. It is also possible to disable dark mode completely using false or none as the value of the selector.
+DiatonicVue uses the system as the default darkModeSelector in theme configuration. If you have a dark mode switch in your application, set the darkModeSelector to the selector you utilize such as .my-app-dark so that DiatonicVue can fit in seamlessly with your color scheme. Following is a very basic example implementation of a dark mode switch, you may extend it further by involving prefers-color-scheme to retrieve it from the system initially and use localStorage to make it stateful. See this article for more information. In case you prefer to use dark mode all the time, apply the darkModeSelector initially and never change it. It is also possible to disable dark mode completely using false or none as the value of the selector.
 
 ## Presets
 
-Aura, Material, Lara and Nora are the available built-in options, created to demonstrate the power of the design-agnostic theming. Aura is PrimeTek's own vision, Material follows Google Material Design v2, Lara is based on Bootstrap and Nora is inspired by enterprise applications. Visit the source code to learn more about the structure of presets. You may use them out of the box with modifications or utilize them as reference in case you need to build your own presets from scratch.
+Aura, Material, Lara and Nora are the available built-in options, created to demonstrate the power of the design-agnostic theming. Aura is Diatonic's own vision, Material follows Google Material Design v2, Lara is based on Bootstrap and Nora is inspired by enterprise applications. Visit the source code to learn more about the structure of presets. You may use them out of the box with modifications or utilize them as reference in case you need to build your own presets from scratch.
 
 ## Reserved Keys
 
@@ -218,7 +218,7 @@ Following keys are reserved in the preset scheme and cannot be used as a token n
 
 ## Scale
 
-PrimeVue UI component use rem units, 1rem equals to the font size of the html element which is 16px by default. Use the root font-size to adjust the size of the components globally. This website uses 14px as the base so it may differ from your application if your base font size is different.
+DiatonicVue UI component use rem units, 1rem equals to the font size of the html element which is 16px by default. Use the root font-size to adjust the size of the components globally. This website uses 14px as the base so it may differ from your application if your base font size is different.
 
 ```vue
 html {
@@ -239,12 +239,12 @@ The options property defines the how the CSS would be generated from the design 
 The theme property is used to customize the initial theme.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     // Default theme configuration
     theme: {
         preset: Aura,
@@ -263,11 +263,11 @@ Example layer configuration for the popular CSS libraries.
 
 ## Reset
 
-In case PrimeVue components have visual issues in your application, a Reset CSS may be the culprit. CSS layers would be an efficient solution that involves enabling the PrimeVue layer, wrapping the Reset CSS in another layer and defining the layer order. This way, your Reset CSS does not get in the way of PrimeVue components.
+In case DiatonicVue components have visual issues in your application, a Reset CSS may be the culprit. CSS layers would be an efficient solution that involves enabling the DiatonicVue layer, wrapping the Reset CSS in another layer and defining the layer order. This way, your Reset CSS does not get in the way of DiatonicVue components.
 
 ```vue
 /* Order */
-@layer reset, primevue;
+@layer reset, diatonicvue;
 
 /* Reset CSS */
 @layer reset {
@@ -280,7 +280,7 @@ In case PrimeVue components have visual issues in your application, a Reset CSS 
 
 ## Specificity
 
-The &#64;layer is a standard CSS feature to define cascade layers for a customizable order of precedence. If you need to become more familiar with layers, visit the documentation at MDN to begin with. The cssLayer is disabled by default, when it is enabled at theme configuration, PrimeVue wraps the built-in style classes under the primevue cascade layer to make the library styles easy to override. CSS in your app without a layer has the highest CSS specificity, so you'll be able to override styles regardless of the location or how strong a class is written. Layers also make it easier to use CSS Modules, view the CSS Modules guide for examples.
+The &#64;layer is a standard CSS feature to define cascade layers for a customizable order of precedence. If you need to become more familiar with layers, visit the documentation at MDN to begin with. The cssLayer is disabled by default, when it is enabled at theme configuration, DiatonicVue wraps the built-in style classes under the diatonicvue cascade layer to make the library styles easy to override. CSS in your app without a layer has the highest CSS specificity, so you'll be able to override styles regardless of the location or how strong a class is written. Layers also make it easier to use CSS Modules, view the CSS Modules guide for examples.
 
 ## Color Scheme
 
@@ -321,10 +321,10 @@ const MyPreset = definePreset(Aura, {
 
 ## Define Preset
 
-The definePreset utility is used to customize an existing preset during the PrimeVue setup. The first parameter is the preset to customize and the second is the design tokens to override.
+The definePreset utility is used to customize an existing preset during the DiatonicVue setup. The first parameter is the preset to customize and the second is the design tokens to override.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
@@ -332,7 +332,7 @@ const MyPreset = definePreset(Aura, {
     //Your customizations, see the following sections for examples
 });
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: MyPreset
     }
@@ -716,7 +716,7 @@ const onButtonClick() {
 
 # Unstyled Mode
 
-Theming PrimeVue with alternative styling approaches.
+Theming DiatonicVue with alternative styling approaches.
 
 ## Architecture
 
@@ -743,10 +743,10 @@ A global configuration can be created at application level to avoid repetition v
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     unstyled: true,
     pt: {
         button: {
@@ -768,11 +768,11 @@ app.use(PrimeVue, {
 
 ## Setup
 
-Unstyled mode is enabled for the whole suite by enabling unstyled option during PrimeVue installation. Alternatively even in the default styled mode, a particular component can still be used as unstyled by adding the unstyled prop of the component.
+Unstyled mode is enabled for the whole suite by enabling unstyled option during DiatonicVue installation. Alternatively even in the default styled mode, a particular component can still be used as unstyled by adding the unstyled prop of the component.
 
 ## Volt
 
-Tailwind CSS is perfect fit for the unstyled mode, PrimeTek has initiated a new UI library called Volt based on the unstyled PrimeVue and Tailwind CSS v4. Volt follows the code ownership model where the components are located in the application codebase rather than node_modules. All components within Volt are essentially wrapped versions of the unstyled PrimeVue equivalents, with an added layer of theming through Tailwind CSS v4. This approach, along with the templating features, offers complete control over the theming and presentation.
+Tailwind CSS is perfect fit for the unstyled mode, Diatonic has initiated a new UI library called Volt based on the unstyled DiatonicVue and Tailwind CSS v4. Volt follows the code ownership model where the components are located in the application codebase rather than node_modules. All components within Volt are essentially wrapped versions of the unstyled DiatonicVue equivalents, with an added layer of theming through Tailwind CSS v4. This approach, along with the templating features, offers complete control over the theming and presentation.
 
 ---
 
@@ -812,10 +812,10 @@ The global property has a css option to define custom css that belongs to a glob
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     pt: {
         global: {
             css: \`
@@ -841,10 +841,10 @@ Defines the shared pass through properties per component type. For example, with
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import DiatonicVue from "diatonicvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     pt: {
         panel: {
             header: {
@@ -862,7 +862,7 @@ app.use(PrimeVue, {
 
 ## Introduction
 
-In traditional 3rd party UI libraries, users are limited to the API provided by component author. This API commonly consists of props, events and slots. Whenever a requirement emerges for a new customization option in the API, the component author needs to develop and publish it with a new release. Vision of PrimeTek is Your components, not ours . The pass through feature is a key element to implement this vision by exposing the component internals in order to apply arbitrary attributes and listeners to the DOM elements. The primary advantage of this approach is that it frees you from being restricted by the main component API. We recommend considering the pass-through feature whenever you need to tailor a component that lacks a built-in feature for your specific requirement. Two videos are available at PrimeTV youtube channel, first one is an introduction and second one covers a unique case that is solved by the pass-through.
+In traditional 3rd party UI libraries, users are limited to the API provided by component author. This API commonly consists of props, events and slots. Whenever a requirement emerges for a new customization option in the API, the component author needs to develop and publish it with a new release. Vision of Diatonic is Your components, not ours . The pass through feature is a key element to implement this vision by exposing the component internals in order to apply arbitrary attributes and listeners to the DOM elements. The primary advantage of this approach is that it frees you from being restricted by the main component API. We recommend considering the pass-through feature whenever you need to tailor a component that lacks a built-in feature for your specific requirement.
 
 ## Lifecycle
 
@@ -876,7 +876,7 @@ Lifecycle hooks of components are exposed as pass through using the hooks proper
 
 ## PC Prefix
 
-Section names prefixed with pc denote PrimeVue components, distinguishing them from standard DOM elements and indicating the necessity for a nested structure. For example, the "badge" section is identified as pcBadge because the button component incorporates the badge component internally.
+Section names prefixed with pc denote DiatonicVue components, distinguishing them from standard DOM elements and indicating the necessity for a nested structure. For example, the "badge" section is identified as pcBadge because the button component incorporates the badge component internally.
 
 ```vue
 <Button
@@ -905,7 +905,7 @@ An existing pass through configuration is customized with the usePassThrough uti
 
 # Icons
 
-PrimeIcons is the default icon library of PrimeVue with over 250 open source icons developed by PrimeTek. PrimeIcons library is optional as PrimeVue components can use any icon with templating.
+PrimeIcons is the default icon library of DiatonicVue with over 250 open source icons. PrimeIcons library is optional as DiatonicVue components can use any icon with templating.
 
 ## Basic
 
@@ -941,7 +941,7 @@ Constants API is available to reference icons easily when used programmatically.
 </template>
 
 <script>
-import { PrimeIcons } from '@primevue/core/api';
+import { PrimeIcons } from '@diatonicvue/core/api';
 
 export default {
     data() {
@@ -1005,7 +1005,7 @@ Special pi-spin class applies infinite rotation to an icon.
 
 # Custom Icons
 
-PrimeVue components can be used with any icon library using the templating features.
+DiatonicVue components can be used with any icon library using the templating features.
 
 ## FontAwesome
 
@@ -1067,7 +1067,7 @@ A video tutorial to demonstrate how to customize icons.
 
 # Forms
 
-The PrimeVue Forms library provides comprehensive form state management with built-in validation support.
+The DiatonicVue Forms library provides comprehensive form state management with built-in validation support.
 
 ## Accessibility
 
@@ -1075,7 +1075,7 @@ Screen Reader Form does not require any roles and attributes. Keyboard Support C
 
 ## Basic
 
-All PrimeVue form components are designed for seamless integration with the forms library. Instead of using the standard v-model , the name property is used to link a state object that tracks values, errors, and actions. The form component provides four key properties for state management.
+All DiatonicVue form components are designed for seamless integration with the forms library. Instead of using the standard v-model , the name property is used to link a state object that tracks values, errors, and actions. The form component provides four key properties for state management.
 
 ```vue
 <Form v-slot="$form" :initialValues :resolver @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -1093,13 +1093,13 @@ Forms add-on is available for download on npm registry.
 
 ```vue
 # Using npm
-npm install @primevue/forms
+npm install @diatonicvue/forms
 
 # Using yarn
-yarn add @primevue/forms
+yarn add @diatonicvue/forms
 
 # Using pnpm
-pnpm add @primevue/forms
+pnpm add @diatonicvue/forms
 ```
 
 ## Dynamic
@@ -1111,7 +1111,7 @@ This section demonstrates how to create a dynamic form using a custom Form compo
     <DynamicForm @submit="onFormSubmit('Form 1', $event)">
         <DynamicFormField groupId="userId_1" name="username">
             <DynamicFormLabel>Username</DynamicFormLabel>
-            <DynamicFormControl defaultValue="PrimeVue" fluid :schema="userNameSchema" />
+            <DynamicFormControl defaultValue="DiatonicVue" fluid :schema="userNameSchema" />
             <DynamicFormMessage />
         </DynamicFormField>
         <DynamicFormField groupId="passId_1" name="password">
@@ -1137,12 +1137,12 @@ This section demonstrates how to create a dynamic form using a custom Form compo
 The form component is responsible for managing the form state and must encapsulate the form fields.
 
 ```vue
-import { Form } from '@primevue/forms';
+import { Form } from '@diatonicvue/forms';
 ```
 
 ## Resolvers
 
-Validations are implemented with the resolver property. A custom resolver is responsible for handling the validation and returning an errors object with key-value pairs where key is the form field name and value is an array of error object data. For productivity, we recommend using a schema validation library instead of building your own custom validation logic. The forms library provide built-in resolvers for popular options including Zod , Yup , Joi , Valibot , and Superstruct that can be imported from @primevue/forms/resolvers path.
+Validations are implemented with the resolver property. A custom resolver is responsible for handling the validation and returning an errors object with key-value pairs where key is the form field name and value is an array of error object data. For productivity, we recommend using a schema validation library instead of building your own custom validation logic. The forms library provide built-in resolvers for popular options including Zod , Yup , Joi , Valibot , and Superstruct that can be imported from @diatonicvue/forms/resolvers path.
 
 ```vue
 <Form v-slot="$form" :initialValues :resolver="resolver" @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -1216,7 +1216,7 @@ Form component supports flexible validation triggers, allowing validation on val
 
 ## Built In
 
-Although PrimeVue components have built-in support for the Form API, you may still prefer to utilize the components as wrapped with the FormField. This is a matter of preference, for example in case you are also using FormField for other 3rd party components, your own custom components, and native elements, for consistency it may be an option.
+Although DiatonicVue components have built-in support for the Form API, you may still prefer to utilize the components as wrapped with the FormField. This is a matter of preference, for example in case you are also using FormField for other 3rd party components, your own custom components, and native elements, for consistency it may be an option.
 
 ```vue
 <Form :resolver @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -1230,15 +1230,15 @@ Although PrimeVue components have built-in support for the Form API, you may sti
 
 ## FormField
 
-The FormField is a helper component that provides validation and tracking for input elements, offering a more flexible structure to bind PrimeVue, non-PrimeVue components or native HTML elements to Form API. Additionally, with props like validateOn* , initialValue , resolver , and name , behaviors can be controlled directly from this component.
+The FormField is a helper component that provides validation and tracking for input elements, offering a more flexible structure to bind DiatonicVue, non-DiatonicVue components or native HTML elements to Form API. Additionally, with props like validateOn* , initialValue , resolver , and name , behaviors can be controlled directly from this component.
 
 ```vue
-import { FormField } from '@primevue/forms';
+import { FormField } from '@diatonicvue/forms';
 ```
 
-## Non Prime Vue
+## Non Diatonic Vue
 
-Form API is not strictly tied to PrimeVue components, providing a flexible way to manage validation and state for any native HTML elements, your own custom components or third-party libraries.
+Form API is not strictly tied to DiatonicVue components, providing a flexible way to manage validation and state for any native HTML elements, your own custom components or third-party libraries.
 
 ```vue
 <Form :resolver @submit="onFormSubmit" class="flex flex-col gap-4 w-full sm:w-56">
@@ -1246,7 +1246,7 @@ Form API is not strictly tied to PrimeVue components, providing a flexible way t
         <input type="text" placeholder="Username" :class="[{ error: $field?.invalid }]" v-bind="$field.props" />
         <Message v-if="$field?.invalid" severity="error" size="small" variant="simple">{{ $field.error?.message }}</Message>
     </FormField>
-    <FormField v-slot="$field" name="password" initialValue="PrimeVue" class="flex flex-col gap-1">
+    <FormField v-slot="$field" name="password" initialValue="DiatonicVue" class="flex flex-col gap-1">
         <input v-model="$field.value" type="password" placeholder="Password" :class="[{ error: $field?.invalid }]" @input="$field.onInput" @blur="$field.onBlur" @change="$field.onChange" />
         <Message v-if="$field?.invalid" severity="error" size="small" variant="simple">{{ $field.error?.message }}</Message>
     </FormField>
@@ -1312,34 +1312,34 @@ Component does not apply any styling.
 
 # Auto Import
 
-On-demand PrimeVue components with auto imports and tree-shaking.
+On-demand DiatonicVue components with auto imports and tree-shaking.
 
 ## Overview
 
-PrimeVue components need to be imported and configured individually. In the next section, we'll cleanup the code using auto imports.
+DiatonicVue components need to be imported and configured individually. In the next section, we'll cleanup the code using auto imports.
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-import InputText from 'primevue/inputtext';
-import Button from 'primevue/button';
+import DiatonicVue from "diatonicvue/config";
+import InputText from 'diatonicvue/inputtext';
+import Button from 'diatonicvue/button';
 import App from './App.vue'
 const app = createApp(App);
 
-app.use(PrimeVue);
+app.use(DiatonicVue);
 app.component('InputText', InputText);
 app.component('Button', Button);
 ```
 
 ## Unplugin
 
-The unplugin-vue-components library can automatically import and register PrimeVue components with the help of @primevue/auto-import-resolver . Begin with installing the packages as dev dependencies. Next step would be adding the PrimeVueResolver at vite.config using the Components plugin. That's it, now the initialization code can be refactored as the following. For configuration like namespacing, visit the official documentation .
+The unplugin-vue-components library can automatically import and register DiatonicVue components with the help of @diatonicvue/auto-import-resolver . Begin with installing the packages as dev dependencies. Next step would be adding the DiatonicVueResolver at vite.config using the Components plugin. That's it, now the initialization code can be refactored as the following. For configuration like namespacing, visit the official documentation .
 
 ---
 
-# Install PrimeVue with CDN
+# Install DiatonicVue with CDN
 
-Setting up PrimeVue in a project using CDN.
+Setting up DiatonicVue in a project using CDN.
 
 ## CreateApp
 
@@ -1368,19 +1368,19 @@ Create an app container element and setup the application using createApp .
 
 ## Example
 
-A complete example using a PrimeVue DatePicker. You can also view this sample live at Stackblitz .
+A complete example using a DiatonicVue DatePicker. You can also view this sample live at Stackblitz .
 
 ```vue
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>PrimeVue + CDN</title>
+        <title>DiatonicVue + CDN</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
     </head>
     <body>
         <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
-        <script src="https://unpkg.com/primevue/umd/primevue.min.js"><\/script>
+        <script src="https://unpkg.com/diatonicvue/umd/diatonicvue.min.js"><\/script>
         <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
 
         <div id="app">
@@ -1402,13 +1402,13 @@ A complete example using a PrimeVue DatePicker. You can also view this sample li
                 },
             });
 
-            app.use(PrimeVue.Config, {
+            app.use(DiatonicVue.Config, {
                 theme: {
                     preset: PrimeUIX.Themes.Aura
                 }
             });
 
-            app.component('p-datepicker', PrimeVue.DatePicker);
+            app.component('p-datepicker', DiatonicVue.DatePicker);
 
             app.mount('#app');
         <\/script>
@@ -1418,25 +1418,25 @@ A complete example using a PrimeVue DatePicker. You can also view this sample li
 
 ## Plugin
 
-PrimeVue plugin is required to be installed as an application plugin to set up the default configuration .
+DiatonicVue plugin is required to be installed as an application plugin to set up the default configuration .
 
 ```vue
-app.use(PrimeVue.Config);
+app.use(DiatonicVue.Config);
 ```
 
 ## Script
 
-You can use PrimeVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used.
+You can use DiatonicVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used.
 
 ```vue
 https://unpkg.com/vue@3/dist/vue.global.js
-https://unpkg.com/primevue/umd/primevue.min.js
+https://unpkg.com/diatonicvue/umd/diatonicvue.min.js
 https://unpkg.com/@primeuix/themes/umd/aura.js  // see theming for alternatives
 ```
 
 ## Theming
 
-Include the theme preset via a script element after adding PrimeVue, valid options are Aura, Lara, Nora and Material.
+Include the theme preset via a script element after adding DiatonicVue, valid options are Aura, Lara, Nora and Material.
 
 ```vue
 <!-- <script src="https://unpkg.com/@primeuix/themes/umd/{preset}.js"><\/script> -->
@@ -1449,56 +1449,56 @@ Include the theme preset via a script element after adding PrimeVue, valid optio
 
 ---
 
-# Install PrimeVue with Laravel
+# Install DiatonicVue with Laravel
 
-Setting up PrimeVue in a Laravel project.
+Setting up DiatonicVue in a Laravel project.
 
 ## Download
 
-PrimeVue is available for download on npm registry .
+DiatonicVue is available for download on npm registry .
 
 ```vue
 # Using npm
-npm install primevue @primeuix/themes
+npm install diatonicvue @primeuix/themes
 
 # Using yarn
-yarn add primevue @primeuix/themes
+yarn add diatonicvue @primeuix/themes
 
 # Using pnpm
-pnpm add primevue @primeuix/themes
+pnpm add diatonicvue @primeuix/themes
 ```
 
 ## Examples
 
-We've created various samples for the popular options in the Vue ecosystem. Visit the primevue-examples repository for more samples including laravel-quickstart and inertia-quickstart .
+We've created various samples for the popular options in the Vue ecosystem. Visit the diatonicvue-examples repository for more samples including laravel-quickstart and inertia-quickstart .
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
+Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
 
 ## Plugin
 
-PrimeVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
+DiatonicVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 
 const app = createApp(App);
-app.use(PrimeVue);
+app.use(DiatonicVue);
 ```
 
 ## Plugin
 
-Configure PrimeVue to use a theme like Aura.
+Configure DiatonicVue to use a theme like Aura.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura
     }
@@ -1510,7 +1510,7 @@ app.use(PrimeVue, {
 Verify your setup by adding a component such as Button . Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available in the documentation of the corresponding component.
 
 ```vue
-import Button from "primevue/button"
+import Button from "diatonicvue/button"
 
 const app = createApp(App);
 app.component('Button', Button);
@@ -1518,9 +1518,9 @@ app.component('Button', Button);
 
 ---
 
-# Install PrimeVue with Nuxt
+# Install DiatonicVue with Nuxt
 
-Setting up PrimeVue in a Nuxt project.
+Setting up DiatonicVue in a Nuxt project.
 
 ## autoImport
 
@@ -1528,37 +1528,37 @@ The auto import feature registers components automatically with tree shaking sup
 
 ## Download
 
-PrimeVue is available for download on npm registry along with the official @primevue/nuxt-module .
+DiatonicVue is available for download on npm registry along with the official @diatonicvue/nuxt-module .
 
 ```vue
 # Using npm
-npm install primevue @primeuix/themes
-npm install --save-dev @primevue/nuxt-module
+npm install diatonicvue @primeuix/themes
+npm install --save-dev @diatonicvue/nuxt-module
 
 # Using yarn
-yarn add primevue @primeuix/themes
-yarn add --dev @primevue/nuxt-module
+yarn add diatonicvue @primeuix/themes
+yarn add --dev @diatonicvue/nuxt-module
 
 # Using pnpm
-pnpm add primevue @primeuix/themes
-pnpm add -D @primevue/nuxt-module
+pnpm add diatonicvue @primeuix/themes
+pnpm add -D @diatonicvue/nuxt-module
 ```
 
 ## Examples
 
-Nuxt based samples with different options are available at PrimeVue examples repository.
+Nuxt based samples with different options are available at DiatonicVue examples repository.
 
 ## Module
 
-In nuxt.config file, add the @primevue/nuxt-module to the modules section and define primevue object for the configuration of the module.
+In nuxt.config file, add the @diatonicvue/nuxt-module to the modules section and define diatonicvue object for the configuration of the module.
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Customization of styles Pass through attributes
+Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Customization of styles Pass through attributes
 
 ## Styled Mode
 
-Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the @primeuix/themes add-on package as the themes are not included in PrimeVue by default. Configure the module to use a theme like Aura.
+Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the @primeuix/themes add-on package as the themes are not included in DiatonicVue by default. Configure the module to use a theme like Aura.
 
 ## Theme
 
@@ -1569,9 +1569,9 @@ import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
-        '@primevue/nuxt-module'
+        '@diatonicvue/nuxt-module'
     ],
-    primevue: {
+    diatonicvue: {
         options: {
             theme: {
                 preset: Aura
@@ -1583,11 +1583,11 @@ export default defineNuxtConfig({
 
 ## Unstyled Mode
 
-In unstyled mode, the components do not include any CSS so you'd need to style the components on your end, this is especially useful when building your own UI library on top of PrimeVue. Visit the Unstyled mode documentation for more information and examples.
+In unstyled mode, the components do not include any CSS so you'd need to style the components on your end, this is especially useful when building your own UI library on top of DiatonicVue. Visit the Unstyled mode documentation for more information and examples.
 
 ## Verify
 
-The nuxt-primevue module registers the components automatically with tree-shaking support so you may start using them instantly.
+The nuxt-diatonicvue module registers the components automatically with tree-shaking support so you may start using them instantly.
 
 ```vue
 <Button label="Verify" />
@@ -1595,7 +1595,7 @@ The nuxt-primevue module registers the components automatically with tree-shakin
 
 ## Video
 
-A video tutorial that goes through steps of setting up PrimeVue with the nuxt-primevue module.
+A video tutorial that goes through steps of setting up DiatonicVue with the nuxt-diatonicvue module.
 
 ## components
 
@@ -1619,16 +1619,16 @@ Configures the theme configuration path for the customizations of a theme in sty
 
 ## options
 
-Main configuration settings of PrimeVue, refer to the configuration documentation for details.
+Main configuration settings of DiatonicVue, refer to the configuration documentation for details.
 
 ```vue
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
-        '@primevue/nuxt-module'
+        '@diatonicvue/nuxt-module'
     ],
-    primevue: {
+    diatonicvue: {
         options: {
             ripple: true,
             inputVariant: 'filled',
@@ -1645,68 +1645,68 @@ export default defineNuxtConfig({
 })
 ```
 
-## usePrimeVue
+## Use Diatonic Vue
 
-The module installs the PrimeVue plugin by default. Disable this option if you prefer to configure PrimeVue manually e.g. with a Nuxt plugin.
+The module installs the DiatonicVue plugin by default. Disable this option if you prefer to configure DiatonicVue manually e.g. with a Nuxt plugin.
 
 ```vue
-primevue: {
-    usePrimeVue: true | false
+diatonicvue: {
+    useDiatonicVue: true | false
 }
 ```
 
 ---
 
-# Install PrimeVue with Vite
+# Install DiatonicVue with Vite
 
-Setting up PrimeVue in a Vite project.
+Setting up DiatonicVue in a Vite project.
 
 ## Download
 
-PrimeVue is available for download on npm registry .
+DiatonicVue is available for download on npm registry .
 
 ```vue
 # Using npm
-npm install primevue @primeuix/themes
+npm install diatonicvue @primeuix/themes
 
 # Using yarn
-yarn add primevue @primeuix/themes
+yarn add diatonicvue @primeuix/themes
 
 # Using pnpm
-pnpm add primevue @primeuix/themes
+pnpm add diatonicvue @primeuix/themes
 ```
 
 ## Examples
 
-We've created various samples for the popular options in the Vue ecosystem. Visit the primevue-examples repository for more samples including vite-quickstart and vite-ts-quickstart .
+We've created various samples for the popular options in the Vue ecosystem. Visit the diatonicvue-examples repository for more samples including vite-quickstart and vite-ts-quickstart .
 
 ## Next Steps
 
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
+Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes
 
 ## Plugin
 
-PrimeVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
+DiatonicVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 
 const app = createApp(App);
-app.use(PrimeVue);
+app.use(DiatonicVue);
 ```
 
 ## Plugin
 
-Configure PrimeVue to use a theme like Aura.
+Configure DiatonicVue to use a theme like Aura.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura
     }
@@ -1718,7 +1718,7 @@ app.use(PrimeVue, {
 Verify your setup by adding a component such as Button . Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available in the documentation of the corresponding component.
 
 ```vue
-import Button from "primevue/button"
+import Button from "diatonicvue/button"
 
 const app = createApp(App);
 app.component('Button', Button);
@@ -1726,7 +1726,7 @@ app.component('Button', Button);
 
 ## Video
 
-Watch the short video tutorial from Çağatay Çivici to setup PrimeVue in styled mode with Create-Vue .
+Watch the short video tutorial from Çağatay Çivici to setup DiatonicVue in styled mode with Create-Vue .
 
 ---
 
@@ -1756,7 +1756,7 @@ The theming api is open and source freely available with an extensive documentat
 
 ## Designer Api
 
-Theme Designer public endpoint is hosted at PrimeUI Store. Get a Secret Key Visit the PrimeUI Store . Purchase an Extended License of Theme Designer. Navigate to your account settings . Generate a secret key for CI/CD integration. Authentication Define a Authentication: Bearer request header to configure your secret key. Parameters The request type must be POST . Name Type Required Description name string yes Name of the theme to be generated. tokens json yes Content of the json file exported from Figma. project string yes Name of the project, possible values are "primeng" or "primevue". config.font_size string no Font size for theme preview in visual editor at website, defaults to "14px". config.font_family string no Font family for theme preview in visual editor at website, defaults to "Inter Var" Example Response A successful response returns a zip file containing the source code of the generated theme preset. The content-type header of this type of response is application/zip . Error Handling When theme generation fails, a json response is returned with application/json content-type header. The response contains an error object with code and message .
+Theme Designer public endpoint is hosted at PrimeUI Store. Get a Secret Key Visit the PrimeUI Store . Purchase an Extended License of Theme Designer. Navigate to your account settings . Generate a secret key for CI/CD integration. Authentication Define a Authentication: Bearer request header to configure your secret key. Parameters The request type must be POST . Name Type Required Description name string yes Name of the theme to be generated. tokens json yes Content of the json file exported from Figma. project string yes Name of the project, possible values are "primeng" or "diatonicvue". config.font_size string no Font size for theme preview in visual editor at website, defaults to "14px". config.font_family string no Font family for theme preview in visual editor at website, defaults to "Inter Var" Example Response A successful response returns a zip file containing the source code of the generated theme preset. The content-type header of this type of response is application/zip . Error Handling When theme generation fails, a json response is returned with application/json content-type header. The response contains an error object with code and message .
 
 ## Figma
 
@@ -1776,7 +1776,7 @@ Before diving into the implementation details, if you would like to understand t
 
 ## Bitbucket
 
-The BitBucket integration is implemented by executing a custom pipe whenever the tokens file changes. 1. Add Secret Key to Repository Secrets Go to your BitBucket repository. Navigate to Repository Settings > Repository Variables . Give a name such as: THEME_DESIGNER_SECRET_KEY . Value: Your API key from Prime Theme Designer. Click Add . 2. Add the pipe configuration to your bitbucket-pipelines.yml Define the configuration parameters for the Designer API and add the pipe as a runnable script to the action. Notice that, the referenced pipe is executed as a script rather than a pipe from the BitBucket pipe registry as PrimeTek currently has no intentions to maintain an official pipe for BitBucket. You may further improve this example by building a dockerized pipe that is accessible in the BitBucket Registry to refer it with the pipe config in yml. 3. Test Integration Edit a token in Tokens Studio in Figma and click Push to BitBucket button to update the tokens file in your Git repository, triggering the configured BitBucket Pipe. The pipe then sends the updated file content to the Theme Designer API, receives the generated theme code, and commits the resulting changes back to your repository. An example repository is available at BitBucket that you may use as a starter.
+The BitBucket integration is implemented by executing a custom pipe whenever the tokens file changes. 1. Add Secret Key to Repository Secrets Go to your BitBucket repository. Navigate to Repository Settings > Repository Variables . Give a name such as: THEME_DESIGNER_SECRET_KEY . Value: Your API key from Prime Theme Designer. Click Add . 2. Add the pipe configuration to your bitbucket-pipelines.yml Define the configuration parameters for the Designer API and add the pipe as a runnable script to the action. Notice that, the referenced pipe is executed as a script rather than a pipe from the BitBucket pipe registry as Diatonic currently has no intentions to maintain an official pipe for BitBucket. You may further improve this example by building a dockerized pipe that is accessible in the BitBucket Registry to refer it with the pipe config in yml. 3. Test Integration Edit a token in Tokens Studio in Figma and click Push to BitBucket button to update the tokens file in your Git repository, triggering the configured BitBucket Pipe. The pipe then sends the updated file content to the Theme Designer API, receives the generated theme code, and commits the resulting changes back to your repository. An example repository is available at BitBucket that you may use as a starter.
 
 ```vue
 image: atlassian/default-image:4
@@ -1796,7 +1796,7 @@ pipelines:
                   - chmod +x pipe.sh
                   - export DESIGNER_SECRET="\${THEME_DESIGNER_SECRET_KEY}"
                   - export THEME_NAME="acme-theme"
-                  - export PROJECT="primevue"
+                  - export PROJECT="diatonicvue"
                   - export FONT_SIZE="14px"
                   - export FONT_FAMILY="Inter Var"
                   - export TOKENS_PATH="./tokens.json"
@@ -1832,7 +1832,7 @@ jobs:
               with:
                   designer-secret: \${{ secrets.THEME_DESIGNER_SECRET_KEY }}
                   theme-name: "acme"
-                  project: "primevue"
+                  project: "diatonicvue"
                   font-size: "14px"
                   font-family: "Inter Var"
                   tokens-path: "tokens.json"
@@ -1848,7 +1848,7 @@ variables:
     # Set these as GitLab CI/CD variables for security
     DESIGNER_SECRET: \${THEME_DESIGNER_SECRET_KEY}
     THEME_NAME: "my-custom-theme"
-    PROJECT: "primevue" # or your target project
+    PROJECT: "diatonicvue" # or your target project
     TOKENS_PATH: "./tokens.json"
     OUTPUT_DIR: "./my-custom-theme"
     # Optional configuration
@@ -1918,7 +1918,7 @@ The components are not opinionated about the typography. Important properties su
 
 # Tailwind CSS
 
-Integration between PrimeVue and Tailwind CSS both in styled and unstyled modes.
+Integration between DiatonicVue and Tailwind CSS both in styled and unstyled modes.
 
 ## Animations
 
@@ -1933,31 +1933,31 @@ The plugin also adds extended animation utilities that can be used with the styl
 
 ## Dark Mode
 
-In styled mode, PrimeVue uses the system as the default darkModeSelector in theme configuration. If you have a dark mode switch in your application, ensure that darkModeSelector is aligned with the Tailwind dark variant for seamless integration. Note that, this particular configuration isn't required if you're utilizing the default system color scheme. Suppose that, the darkModeSelector is set as my-app-dark in PrimeVue. Tailwind v4 Add a custom variant for dark with a custom selector. Tailwind v3 Use the plugins option in your Tailwind config file to configure the plugin.
+In styled mode, DiatonicVue uses the system as the default darkModeSelector in theme configuration. If you have a dark mode switch in your application, ensure that darkModeSelector is aligned with the Tailwind dark variant for seamless integration. Note that, this particular configuration isn't required if you're utilizing the default system color scheme. Suppose that, the darkModeSelector is set as my-app-dark in DiatonicVue. Tailwind v4 Add a custom variant for dark with a custom selector. Tailwind v3 Use the plugins option in your Tailwind config file to configure the plugin.
 
 ## Extensions
 
-The plugin extends the default configuration with a new set of utilities whose values are derived from the PrimeVue theme in use. All variants and breakpoints are supported e.g. dark:sm:hover:bg-primary . Color Palette Class Property primary-[50-950] Primary color palette. surface-[0-950] Surface color palette. primary Default primary color. primary-contrast Default primary contrast color. primary-emphasis Default primary emphasis color. border-surface Content border color. bg-emphasis Emphasis background e.g. hovered element. bg-highlight Highlight background. bg-highlight-emphasis Highlight background with emphasis. rounded-border Border radius. text-color Text color with emphasis. text-color-emphasis Default primary emphasis color. text-muted-color Secondary text color. text-muted-color-emphasis Secondary text color with emphasis.
+The plugin extends the default configuration with a new set of utilities whose values are derived from the DiatonicVue theme in use. All variants and breakpoints are supported e.g. dark:sm:hover:bg-primary . Color Palette Class Property primary-[50-950] Primary color palette. surface-[0-950] Surface color palette. primary Default primary color. primary-contrast Default primary contrast color. primary-emphasis Default primary emphasis color. border-surface Content border color. bg-emphasis Emphasis background e.g. hovered element. bg-highlight Highlight background. bg-highlight-emphasis Highlight background with emphasis. rounded-border Border radius. text-color Text color with emphasis. text-color-emphasis Default primary emphasis color. text-muted-color Secondary text color. text-muted-color-emphasis Secondary text color with emphasis.
 
 ## Override
 
-Tailwind utilities may not be able to override the default styling of components due to css specificity, there are two possible solutions; Important and CSS Layer. Important Use the ! as a prefix to enforce the styling. This is not the recommend approach, and should be used as last resort to avoid adding unnecessary style classes to your bundle. Tailwind v4 Tailwind v3 CSS Layer CSS Layer provides control over the css specificity so that Tailwind utilities can safely override components. Tailwind v4 Ensure primevue layer is after theme and base , but before the other Tailwind layers such as utilities . No change in the CSS configuration is required. Tailwind v3 The primevue layer should be between base and utilities. Tailwind v3 does not use native layer so needs to be defined with CSS.
+Tailwind utilities may not be able to override the default styling of components due to css specificity, there are two possible solutions; Important and CSS Layer. Important Use the ! as a prefix to enforce the styling. This is not the recommend approach, and should be used as last resort to avoid adding unnecessary style classes to your bundle. Tailwind v4 Tailwind v3 CSS Layer CSS Layer provides control over the css specificity so that Tailwind utilities can safely override components. Tailwind v4 Ensure diatonicvue layer is after theme and base , but before the other Tailwind layers such as utilities . No change in the CSS configuration is required. Tailwind v3 The diatonicvue layer should be between base and utilities. Tailwind v3 does not use native layer so needs to be defined with CSS.
 
 ## Overview
 
-Tailwind CSS is a popular CSS framework based on a utility-first design. The core provides flexible CSS classes with predefined CSS rules to build your own UI elements. For example, instead of an opinionated btn class as in Bootstrap, Tailwind offers primitive classes like bg-blue-500 , rounded and p-4 to apply a button. Tailwind is an outstanding CSS library, however it lacks a true comprehensive UI suite when combined with Vue.js, this is where PrimeVue comes in by providing a wide range of highly accessible and feature rich UI component library. The core of PrimeVue does not depend on Tailwind CSS, instead we provide the necessary integration points such as the primeui tailwind plugin or a spin-off UI library called Volt based on unstyled PrimeVue. Tailwind CSS and PrimeVue can be used together via two main approaches to choose from. First approach is using Tailwind CSS around the styled PrimeVue components as demonstrated in the samples section below. The second alternative approach takes the integration a step further by replacing the default design token based styled mode with the unstyled mode and utilizing Tailwind CSS within the component internals via pass-through feature. A spin-off library from the PrimeTek UI ecosystem has been created based on this advanced integration called VOLT .
+Tailwind CSS is a popular CSS framework based on a utility-first design. The core provides flexible CSS classes with predefined CSS rules to build your own UI elements. For example, instead of an opinionated btn class as in Bootstrap, Tailwind offers primitive classes like bg-blue-500 , rounded and p-4 to apply a button. Tailwind is an outstanding CSS library, however it lacks a true comprehensive UI suite when combined with Vue.js, this is where DiatonicVue comes in by providing a wide range of highly accessible and feature rich UI component library. The core of DiatonicVue does not depend on Tailwind CSS, instead we provide the necessary integration points such as the primeui tailwind plugin or a spin-off UI library called Volt based on unstyled DiatonicVue. Tailwind CSS and DiatonicVue can be used together via two main approaches to choose from. First approach is using Tailwind CSS around the styled DiatonicVue components as demonstrated in the samples section below. The second alternative approach takes the integration a step further by replacing the default design token based styled mode with the unstyled mode and utilizing Tailwind CSS within the component internals via pass-through feature. A spin-off library from the Diatonic UI ecosystem has been created based on this advanced integration called VOLT .
 
 ## Plugin
 
-The tailwindcss-primeui is an official plugin by PrimeTek to provide first class integration between a Prime UI library like PrimeVue and Tailwind CSS. It is designed to work both in styled and unstyled modes. In styled mode, for instance the semantic colors such as primary and surfaces are provided as Tailwind utilities e.g. bg-primary , text-surface-500 , text-muted-color . If you haven't already done so, start by integrating Tailwind into your project. Detailed steps for this process can be found in the Tailwind documentation . After successfully installing Tailwind, proceed with the installation of the PrimeUI plugin. This single npm package comes with two libraries: the CSS version is compatible with Tailwind v4, while the JS version is designed for Tailwind v3. Tailwind v4 In the CSS file that contains the tailwindcss import, add the tailwindcss-primeui import as well. Tailwind v3 Use the plugins option in your Tailwind config file to configure the plugin.
+The tailwindcss-primeui is an official plugin by Diatonic to provide first class integration between DiatonicVue and Tailwind CSS. It is designed to work both in styled and unstyled modes. In styled mode, for instance the semantic colors such as primary and surfaces are provided as Tailwind utilities e.g. bg-primary , text-surface-500 , text-muted-color . If you haven't already done so, start by integrating Tailwind into your project. Detailed steps for this process can be found in the Tailwind documentation . After successfully installing Tailwind, proceed with the installation of the tailwindcss-primeui plugin. This single npm package comes with two libraries: the CSS version is compatible with Tailwind v4, while the JS version is designed for Tailwind v3. Tailwind v4 In the CSS file that contains the tailwindcss import, add the tailwindcss-primeui import as well. Tailwind v3 Use the plugins option in your Tailwind config file to configure the plugin.
 
 ## Volt UI
 
-Volt is ideal for developers who prefer customizing component styles using Tailwind CSS rather than the default design token-based styling. If you do not have this use case and prefer the default styled mode for PrimeVue, while using Tailwind CSS only for other requirements such as layout, you can proceed to the next section. Volt is an open source UI component library implemented with the Unstyled PrimeVue components and Tailwind CSS. Volt follows the Code Ownership model where the components live in your application code base as your own UI library rather than imported from node_modules as a 3rd party. Main benefit of this approach is full control over styling and ease of customization. Internally a Volt component wraps its PrimeVue counterpart, removes the default design token based theming and applies Tailwind utility classes via the pass through attributes feature. Volt components are designed to be customized with Tailwind CSS and do not require separate updates. They serve as wrappers around PrimeVue components, so maintenance is handled simply by updating the PrimeVue version.
+Volt is ideal for developers who prefer customizing component styles using Tailwind CSS rather than the default design token-based styling. If you do not have this use case and prefer the default styled mode for DiatonicVue, while using Tailwind CSS only for other requirements such as layout, you can proceed to the next section. Volt is an open source UI component library implemented with the Unstyled DiatonicVue components and Tailwind CSS. Volt follows the Code Ownership model where the components live in your application code base as your own UI library rather than imported from node_modules as a 3rd party. Main benefit of this approach is full control over styling and ease of customization. Internally a Volt component wraps its DiatonicVue counterpart, removes the default design token based theming and applies Tailwind utility classes via the pass through attributes feature. Volt components are designed to be customized with Tailwind CSS and do not require separate updates. They serve as wrappers around DiatonicVue components, so maintenance is handled simply by updating the DiatonicVue version.
 
 ## Color Palette
 
-PrimeVue color palette as utility classes.
+DiatonicVue color palette as utility classes.
 
 ```vue
 <div class="flex flex-col gap-12">
@@ -1971,7 +1971,7 @@ PrimeVue color palette as utility classes.
 
 ## Form
 
-Using Tailwind utilities for the responsive layout of a form with PrimeVue components.
+Using Tailwind utilities for the responsive layout of a form with DiatonicVue components.
 
 ```vue
 <div class="flex flex-col gap-6 w-full sm:w-auto">
@@ -2020,7 +2020,7 @@ Using Tailwind utilities for the responsive layout of a form with PrimeVue compo
 
 ## Headless
 
-A headless PrimeVue dialog with a custom UI.
+A headless DiatonicVue dialog with a custom UI.
 
 ```vue
 <Button label="Login" icon="pi pi-user" @click="visible = true" />
@@ -2057,17 +2057,17 @@ A headless PrimeVue dialog with a custom UI.
 
 ## Starter
 
-The Tailwind v4 and PrimeVue starter example is available to demonstrate the integration setup with an example dashboard.
+The Tailwind v4 and DiatonicVue starter example is available to demonstrate the integration setup with an example dashboard.
 
 ---
 
 # UI Kit
 
-Design files for PrimeVue Components.
+Design files for DiatonicVue Components.
 
 ## Adding Prime Icons
 
-PrimeOne uses PrimeIcons, the official icon library by PrimeTek. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps: Open the PrimeIcons file in Figma and move it to your team project. Publish the PrimeIcons file and enable it for all team files in your Team Settings. Return to your PrimeOne file. In the Libraries panel, click on the banner that says “Includes X missing libraries.” From the dropdown, select “ PrimeIcons (Community) ” and click the Swap Library button.
+PrimeOne uses PrimeIcons, the default icon library. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps: Open the PrimeIcons file in Figma and move it to your team project. Publish the PrimeIcons file and enable it for all team files in your Team Settings. Return to your PrimeOne file. In the Libraries panel, click on the banner that says “Includes X missing libraries.” From the dropdown, select “ PrimeIcons (Community) ” and click the Swap Library button.
 
 ## Overview
 
@@ -2075,15 +2075,11 @@ PrimeOne is the official Figma library of UI components designed to match the im
 
 ## Support
 
-The community gathers on GitHub Discussions and Discord to ask questions, share ideas, and discuss the technology. For direct inquiries or suggestions, feel free to contact us at contact@primetek.com.tr .
+The community gathers on GitHub Discussions to ask questions, share ideas, and discuss the technology.
 
 ## Update Prime One
 
 When a new version of PrimeOne is released, follow the steps below to update your files: Download the latest version of PrimeOne from PrimeStore. Unzip the file and upload it to your Figma workspace. Publish the newly uploaded file as a library. In all consumer files, use Swap Library to point to the new version. Once the transition is complete, you can safely unpublish the old PrimeOne library Before each update, it's a good idea to review the Changelog on the Get Started page of the PrimeOne Figma file. Keep in mind that while Swap Library will update most components, any customized components may require manual review and adjustment.
-
-## Licence
-
-Will purchasing a PrimeBlocks license include access to PrimeOne components? No. The PrimeBlocks license does not grant access to the PrimeOne UI Kit. They are separate products with individual licenses.
 
 ## Roadmap
 
@@ -2151,7 +2147,7 @@ Current known technical limitations are listed at this section. Multiple-value v
 
 ## Prime U I Figma Plugin
 
-PrimeUI Theme Generator Figma plugin is the official tool developed by PrimeTek that provides built-in synchronization capabilities to automate the theme code generation process. Visit the plugin website to learn more about this workflow.
+PrimeUI Theme Generator Figma plugin is the official tool that provides built-in synchronization capabilities to automate the theme code generation process. Visit the plugin website to learn more about this workflow.
 
 ## Resources
 
@@ -2179,15 +2175,15 @@ Installation guides for popular development environments.
 
 # LLMs.txt
 
-LLM-optimized documentation endpoints for PrimeVue components.
+LLM-optimized documentation endpoints for DiatonicVue components.
 
 ## /llms-full.txt
 
-The llms-full.txt file is a complete list of all the pages in the PrimeVue documentation. It is used to help AI models understand the entire documentation set. Open llms-full.txt
+The llms-full.txt file is a complete list of all the pages in the DiatonicVue documentation. It is used to help AI models understand the entire documentation set. Open llms-full.txt
 
 ## /llms.txt
 
-The llms.txt file is an industry standard that helps AI models better understand and navigate the PrimeVue documentation. It lists key pages in a structured format, making it easier for LLMs to retrieve relevant information. Open llms.txt
+The llms.txt file is an industry standard that helps AI models better understand and navigate the DiatonicVue documentation. It lists key pages in a structured format, making it easier for LLMs to retrieve relevant information. Open llms.txt
 
 ## Markdown Extension
 
@@ -2195,17 +2191,17 @@ Add a .md to a page's URL to display a Markdown version of that page. Open /butt
 
 ## Overview
 
-LLMs.txt is a file that contains the LLMs for the PrimeVue documentation.
+LLMs.txt is a file that contains the LLMs for the DiatonicVue documentation.
 
 ---
 
 # MCP Server
 
-Model Context Protocol (MCP) server for PrimeVue component library. Provides AI assistants with comprehensive access to PrimeVue component documentation.
+Model Context Protocol (MCP) server for DiatonicVue component library. Provides AI assistants with comprehensive access to DiatonicVue component documentation.
 
 ## Claude Code
 
-Add the PrimeVue MCP server using the CLI. After adding, start a new session and use /mcp to verify the connection.
+Add the DiatonicVue MCP server using the CLI. After adding, start a new session and use /mcp to verify the connection.
 
 ## Cursor
 
@@ -2214,9 +2210,9 @@ Create .cursor/mcp.json in your project or ~/.cursor/mcp.json for global configu
 ```vue
 {
     "mcpServers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -2237,25 +2233,25 @@ Once installed, try asking your AI assistant:
 
 ## Introduction
 
-Model Context Protocol (MCP) is an open standard that enables AI models to connect with external tools and data sources . The PrimeVue MCP server provides AI assistants with comprehensive access to: Component documentation including props , events , slots , and methods Theming and styling with Pass Through and design tokens Code examples and usage patterns Accessibility information Installation and configuration guides
+Model Context Protocol (MCP) is an open standard that enables AI models to connect with external tools and data sources . The DiatonicVue MCP server provides AI assistants with comprehensive access to: Component documentation including props , events , slots , and methods Theming and styling with Pass Through and design tokens Code examples and usage patterns Accessibility information Installation and configuration guides
 
 ## OpenAI Codex
 
-Add the PrimeVue MCP server using the CLI or edit ~/.codex/config.toml directly.
+Add the DiatonicVue MCP server using the CLI or edit ~/.codex/config.toml directly.
 
 ```vue
 # Using the CLI
-codex mcp add primevue -- npx -y @primevue/mcp
+codex mcp add diatonicvue -- npx -y @diatonicvue/mcp
 
 # Or edit ~/.codex/config.toml
-[mcp_servers.primevue]
+[mcp_servers.diatonicvue]
 command = "npx"
-args = ["-y", "@primevue/mcp"]
+args = ["-y", "@diatonicvue/mcp"]
 ```
 
 ## Tools
 
-Component Information Tools for exploring and understanding PrimeVue components. list_components : List all PrimeVue components with categories get_component : Get detailed info about a specific component search_components : Search components by name or description get_component_props : Get all props for a component get_component_events : Get all events for a component get_component_methods : Get all methods for a component get_component_slots : Get all slots for a component compare_components : Compare two components side by side Code Examples Tools for retrieving code samples and generating templates. get_usage_example : Get code examples for a component list_examples : List all available code examples get_example : Get a specific example by component and section generate_component_template : Generate a basic component template Theming & Styling Tools for customizing component appearance and styling. get_component_pt : Get Pass Through options for DOM customization get_component_tokens : Get design tokens (CSS variables) get_component_styles : Get CSS class names get_theming_guide : Get detailed theming guide get_passthrough_guide : Get Pass Through customization guide get_tailwind_guide : Get Tailwind CSS integration guide Documentation & Guides Tools for accessing PrimeVue documentation and guides. list_guides : List all guides and documentation pages get_guide : Get a specific guide by name get_configuration : Get PrimeVue configuration options get_installation : Get installation instructions get_accessibility_guide : Get accessibility guide get_accessibility_info : Get accessibility info for a component Search & Discovery Tools for finding components based on various criteria. search_all : Search across components, guides, and props suggest_component : Suggest components based on use case find_by_prop : Find components with a specific prop find_by_event : Find components that emit a specific event find_components_with_feature : Find components supporting a feature get_related_components : Find related components
+Component Information Tools for exploring and understanding DiatonicVue components. list_components : List all DiatonicVue components with categories get_component : Get detailed info about a specific component search_components : Search components by name or description get_component_props : Get all props for a component get_component_events : Get all events for a component get_component_methods : Get all methods for a component get_component_slots : Get all slots for a component compare_components : Compare two components side by side Code Examples Tools for retrieving code samples and generating templates. get_usage_example : Get code examples for a component list_examples : List all available code examples get_example : Get a specific example by component and section generate_component_template : Generate a basic component template Theming & Styling Tools for customizing component appearance and styling. get_component_pt : Get Pass Through options for DOM customization get_component_tokens : Get design tokens (CSS variables) get_component_styles : Get CSS class names get_theming_guide : Get detailed theming guide get_passthrough_guide : Get Pass Through customization guide get_tailwind_guide : Get Tailwind CSS integration guide Documentation & Guides Tools for accessing DiatonicVue documentation and guides. list_guides : List all guides and documentation pages get_guide : Get a specific guide by name get_configuration : Get DiatonicVue configuration options get_installation : Get installation instructions get_accessibility_guide : Get accessibility guide get_accessibility_info : Get accessibility info for a component Search & Discovery Tools for finding components based on various criteria. search_all : Search across components, guides, and props suggest_component : Suggest components based on use case find_by_prop : Find components with a specific prop find_by_event : Find components that emit a specific event find_components_with_feature : Find components supporting a feature get_related_components : Find related components
 
 ## VS Code
 
@@ -2264,9 +2260,9 @@ Create .vscode/mcp.json in your project or ~/Library/Application Support/Code/Us
 ```vue
 {
     "servers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -2274,14 +2270,14 @@ Create .vscode/mcp.json in your project or ~/Library/Application Support/Code/Us
 
 ## Windsurf
 
-Edit ~/.codeium/windsurf/mcp_config.json to add the PrimeVue MCP server.
+Edit ~/.codeium/windsurf/mcp_config.json to add the DiatonicVue MCP server.
 
 ```vue
 {
     "mcpServers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -2294,10 +2290,10 @@ Add to your Zed settings at ~/.config/zed/settings.json (Linux) or ~/Library/App
 ```vue
 {
     "context_servers": {
-        "primevue": {
+        "diatonicvue": {
             "command": {
                 "path": "npx",
-                "args": ["-y", "@primevue/mcp"]
+                "args": ["-y", "@diatonicvue/mcp"]
             }
         }
     }
@@ -2308,7 +2304,7 @@ Add to your Zed settings at ~/.config/zed/settings.json (Linux) or ~/Library/App
 
 # Accessibility
 
-PrimeVue has WCAG 2.1 AA level compliance, refer to the accessibility documentation of each component for detailed information.
+DiatonicVue has WCAG 2.1 AA level compliance, refer to the accessibility documentation of each component for detailed information.
 
 ## Colors
 
@@ -2373,7 +2369,7 @@ HTML offers various element to organize content on a web page that screen reader
 
 ## WAI ARIA
 
-ARIA refers to "Accessible Rich Internet Applications" is a suite to fill the gap where semantic HTML is inadequate. These cases are mainly related to rich UI components/widgets. Although browser support for rich UI components such as a datepicker or colorpicker has been improved over the past years many web developers still utilize UI components derived from standard HTML elements created by them or by other projects like PrimeVue. These types of components must provide keyboard and screen reader support, the latter case is where the WAI-ARIA is utilized. ARIA consists of roles, properties and attributes. Roles define what the element is mainly used for e.g. checkbox , dialog , tablist whereas States and Properties define the metadata of the element like aria-checked , aria-disabled . Consider the following case of a native checkbox. It has built-in keyboard and screen reader support.
+ARIA refers to "Accessible Rich Internet Applications" is a suite to fill the gap where semantic HTML is inadequate. These cases are mainly related to rich UI components/widgets. Although browser support for rich UI components such as a datepicker or colorpicker has been improved over the past years many web developers still utilize UI components derived from standard HTML elements created by them or by other projects like DiatonicVue. These types of components must provide keyboard and screen reader support, the latter case is where the WAI-ARIA is utilized. ARIA consists of roles, properties and attributes. Roles define what the element is mainly used for e.g. checkbox , dialog , tablist whereas States and Properties define the metadata of the element like aria-checked , aria-disabled . Consider the following case of a native checkbox. It has built-in keyboard and screen reader support.
 
 ```vue
 <input type="checkbox" value="Prime" name="ui" checked>
@@ -2398,13 +2394,13 @@ ARIA refers to "Accessible Rich Internet Applications" is a suite to fill the ga
 
 ## WCAG
 
-Correct page structure with the aid of assistive technologies are the core ingridients for an accessible web content. HTML is based on an accessible foundation, form controls can be used by keyboard by default and semantic HTML is easier to be processed by a screen reader. WCAG refers to Web Content Accessibility Guideline , a standard managed by the WAI (Web Accessibility Initiative) of W3C (World Wide Web Consortium). WCAG consists of recommendations for making the web content more accessible. PrimeVue components aim high level of WCAG compliancy in the near future. Various countries around the globe have governmental policies regarding web accessibility as well. Most well known of these are Section 508 in the US and Web Accessibility Directive of the European Union.
+Correct page structure with the aid of assistive technologies are the core ingridients for an accessible web content. HTML is based on an accessible foundation, form controls can be used by keyboard by default and semantic HTML is easier to be processed by a screen reader. WCAG refers to Web Content Accessibility Guideline , a standard managed by the WAI (Web Accessibility Initiative) of W3C (World Wide Web Consortium). WCAG consists of recommendations for making the web content more accessible. DiatonicVue components aim high level of WCAG compliancy in the near future. Various countries around the globe have governmental policies regarding web accessibility as well. Most well known of these are Section 508 in the US and Web Accessibility Directive of the European Union.
 
 ---
 
 # Animations
 
-Various PrimeVue Components utilize native CSS animations to provide an enhanced user experience. The default animations are based on the best practices recommended by the usability experts. In case you need to customize the default animations, this documentation covers the entire set of built-in animations.
+Various DiatonicVue Components utilize native CSS animations to provide an enhanced user experience. The default animations are based on the best practices recommended by the usability experts. In case you need to customize the default animations, this documentation covers the entire set of built-in animations.
 
 ## Anchored Overlays
 
@@ -2516,7 +2512,7 @@ Individual animations can be reduced and even disabled completely using the anim
 
 ## Introduction
 
-Various PrimeVue Components utilize native CSS animations to provide an enhanced user experience. The default animations are based on the best practices recommended by the usability experts. In case you need to customize the default animations, this documentation covers the entire set of built-in animations. Animations are defined using a combination of style classes and keyframes. The ⁠ .{classname}-enter-active and ⁠ .{classname}-leave-active classes specify the animation name, duration, and easing function. You can customize animations globally by overriding the default animation classes, affecting all components. Alternatively, you can apply scoped classes to individual components to modify their animations independently. For demo purposes, this second approach is used throughout the next sections.
+Various DiatonicVue Components utilize native CSS animations to provide an enhanced user experience. The default animations are based on the best practices recommended by the usability experts. In case you need to customize the default animations, this documentation covers the entire set of built-in animations. Animations are defined using a combination of style classes and keyframes. The ⁠ .{classname}-enter-active and ⁠ .{classname}-leave-active classes specify the animation name, duration, and easing function. You can customize animations globally by overriding the default animation classes, affecting all components. Alternatively, you can apply scoped classes to individual components to modify their animations independently. For demo purposes, this second approach is used throughout the next sections.
 
 ## Reference
 
@@ -2530,14 +2526,14 @@ Dynamic imports enable the loading of multiple items as needed, streamlining the
 
 ## Overview
 
-With @primevue/icons for icons and primevue for components (except Editor and Chart), multiple items can be imported together.
+With @diatonicvue/icons for icons and diatonicvue for components (except Editor and Chart), multiple items can be imported together.
 
 ```vue
-import { Button, InputText } from 'primevue';
-import { SearchIcon, BellIcon } from '@primevue/icons';
+import { Button, InputText } from 'diatonicvue';
+import { SearchIcon, BellIcon } from '@diatonicvue/icons';
 
 <script setup>
-import * as PrimeVue from 'primevue';
+import * as DiatonicVue from 'diatonicvue';
 
 const items = [
     { as: 'Button', class: 'my-button-class' },
@@ -2546,7 +2542,7 @@ const items = [
 </script>
 
 <template>
-    <component v-for="item of items" :is="PrimeVue[item.as]" :class="item.class" />
+    <component v-for="item of items" :is="DiatonicVue[item.as]" :class="item.class" />
 </template>
 ```
 
@@ -2554,29 +2550,29 @@ const items = [
 
 # Migration
 
-Migration guide to PrimeVue v4.
+Migration guide to DiatonicVue v4.
 
 ## Overview
 
-At PrimeTek, we have been developing UI component libraries since 2008. The web continues to undergo technological advancements, and as a result, we have to modernize and update our libraries to stay relevant. PrimeVue v4 is the next-generation version that fully embraces modern Web APIs and removes technical debt like the legacy-styled mode. Every component has been reviewed and enhanced. As part of our commitment to our products and the community, PrimeVue v3 will continue to be maintained until the end of 2024. The most notable feature is the new styled mode implementation. Previous iterations use SASS at an external repo called primevue-sass-theme which requires compilation of a theme.css a file. This file had to be included in the application and need to be swapped at runtime for basic tasks like dark mode or primary color changes. In v4, styled mode is now part of the core, SASS is not used at all, and a new design token based architecture that fully utilizes CSS variables has been created. The new API is modern and superior to the legacy styled mode. Names of some of the components have been changed to more common alternatives for example, Popover replaced OverlayPanel and InputSwitch is now called ToggleSwitch . Each component has been reviewed for a consistent naming between CSS class names and PT sections. An example would be the option element of a Select component that uses p-select-option for the class name. Components have been utilized more within other components, for instance Dialog close button is not actually a PrimeVue button so that closeButtonProps can be used to enable the features of button like outlined, raised and more. Whenever a component is using another component, in v3 the pt sections were causing confusion, to prevent this pc prefix is added to indicate that the PT section is actually a PrimeVue component, not a simple DOM element. This is especially useful because PT allows passing arbitrary attributes to DOM elements whereas if the element is actually a PrimeVue component, props can also be passed.
+We have been developing UI component libraries since 2008. The web continues to undergo technological advancements, and as a result, we have to modernize and update our libraries to stay relevant. DiatonicVue v4 is the next-generation version that fully embraces modern Web APIs and removes technical debt like the legacy-styled mode. Every component has been reviewed and enhanced. As part of our commitment to our products and the community, DiatonicVue v3 will continue to be maintained until the end of 2024. The most notable feature is the new styled mode implementation. Previous iterations use SASS at an external repo called diatonicvue-sass-theme which requires compilation of a theme.css a file. This file had to be included in the application and need to be swapped at runtime for basic tasks like dark mode or primary color changes. In v4, styled mode is now part of the core, SASS is not used at all, and a new design token based architecture that fully utilizes CSS variables has been created. The new API is modern and superior to the legacy styled mode. Names of some of the components have been changed to more common alternatives for example, Popover replaced OverlayPanel and InputSwitch is now called ToggleSwitch . Each component has been reviewed for a consistent naming between CSS class names and PT sections. An example would be the option element of a Select component that uses p-select-option for the class name. Components have been utilized more within other components, for instance Dialog close button is not actually a DiatonicVue button so that closeButtonProps can be used to enable the features of button like outlined, raised and more. Whenever a component is using another component, in v3 the pt sections were causing confusion, to prevent this pc prefix is added to indicate that the PT section is actually a DiatonicVue component, not a simple DOM element. This is especially useful because PT allows passing arbitrary attributes to DOM elements whereas if the element is actually a DiatonicVue component, props can also be passed.
 
 ## Breaking
 
-SASS Themes The styled mode theming has been reimplemented from scratch based on an all-new architecture. The theme.css and the primevue/resources do not exist anymore, so any imports of these assets needs to be removed. If you had a custom theme for v3, the theme needs to be recreated using the new APIs. See the customization section at styled mode for details. Removed Components TriStateCheckbox | Use Checkbox with indeterminate option. DataViewLayoutOptions | Use SelectButton instead. Removed APIs switchTheme function, use the new APIs like usePreset instead to dynamic theme switching. Relocated APIs Imports from primevue/api have been relocated to @primevue/core/api . Removed Files Themes under the primevue/resources path, migration to new styled mode is necessary. The legacy Tailwind preset at primevue/passthrough/tailwind , migrate to the Volt project if you'd like to style PrimeVue with Tailwind CSS. Message and InlineMessage InlineMessage is deprecated due to overlap with the Message . The spacing, closable and life properties of the Message have breaking changes to provide InlineMessage functionality. Default margin is removed, closable is false by default and messages do not disappear automatically. PT Section Names The experimental PassThrough feature is not production ready, there are changes on the PT section names due to alignment with CSS classes for certain components. If when component element is another PrimeVue component pc prefix is added for indication. Review the Pass Through section of a component for the new API. The Tailwind CSS presets for the unstyled mode are not updated to v4 yet. Removed Features Sidebar/Drawer size property is removed, use a responsive class utilty as replacement, demos have new examples. Rating cancel prop is removed as toggling the selected star value clears it. Inplace closable is removed in favor of templating and closeCallback prop. Removed Style Classes .p-link , use a button in link mode. .p-highlight , each component have its own class such as .p-select-option-selected . .p-fluid , use the new built-in fluid property of the supported components or the Fluid component. Nuxt Module The nuxt-primevue module has been replaced with the new @primevue/nuxt-module . The old module is still maintained for v3 users. PrimeFlex CSS In case you are using PrimeFlex CSS library, upgrade to PrimeFlex v4 since PrimeFlex v3 is not compatible with PrimeVue v4+.
+SASS Themes The styled mode theming has been reimplemented from scratch based on an all-new architecture. The theme.css and the diatonicvue/resources do not exist anymore, so any imports of these assets needs to be removed. If you had a custom theme for v3, the theme needs to be recreated using the new APIs. See the customization section at styled mode for details. Removed Components TriStateCheckbox | Use Checkbox with indeterminate option. DataViewLayoutOptions | Use SelectButton instead. Removed APIs switchTheme function, use the new APIs like usePreset instead to dynamic theme switching. Relocated APIs Imports from diatonicvue/api have been relocated to @diatonicvue/core/api . Removed Files Themes under the diatonicvue/resources path, migration to new styled mode is necessary. The legacy Tailwind preset at diatonicvue/passthrough/tailwind , migrate to the Volt project if you'd like to style DiatonicVue with Tailwind CSS. Message and InlineMessage InlineMessage is deprecated due to overlap with the Message . The spacing, closable and life properties of the Message have breaking changes to provide InlineMessage functionality. Default margin is removed, closable is false by default and messages do not disappear automatically. PT Section Names The experimental PassThrough feature is not production ready, there are changes on the PT section names due to alignment with CSS classes for certain components. If when component element is another DiatonicVue component pc prefix is added for indication. Review the Pass Through section of a component for the new API. The Tailwind CSS presets for the unstyled mode are not updated to v4 yet. Removed Features Sidebar/Drawer size property is removed, use a responsive class utilty as replacement, demos have new examples. Rating cancel prop is removed as toggling the selected star value clears it. Inplace closable is removed in favor of templating and closeCallback prop. Removed Style Classes .p-link , use a button in link mode. .p-highlight , each component have its own class such as .p-select-option-selected . .p-fluid , use the new built-in fluid property of the supported components or the Fluid component. Nuxt Module The nuxt-diatonicvue module has been replaced with the new @diatonicvue/nuxt-module . The old module is still maintained for v3 users.
 
 ## Compatible
 
-Renamed Components Old names are deprecated and have been removed, migrate to new import paths instead e.g. primevue/calendar becomes primevue/datepicker . Calendar -> DatePicker . Dropdown -> Select . InputSwitch -> ToggleSwitch . OverlayPanel -> Popover . Sidebar -> Drawer . Deprecated Components Components that are deprecated since their functionality is provided by other components. Chips | Use AutoComplete with multiple enabled and typeahead disabled. TabMenu | Use Tabs without panels. Steps | Use Stepper without panels. InlineMessage | Use Message component. BadgeDirective | Use OverlayBadge instead. TabView | Use the new Tabs components. Accordion | Use with the new AccordionHeader and AccordionContent components. Important Tickets Issue tickets with detailed information about component internal changes. #5426 #5437
+Renamed Components Old names are deprecated and have been removed, migrate to new import paths instead e.g. diatonicvue/calendar becomes diatonicvue/datepicker . Calendar -> DatePicker . Dropdown -> Select . InputSwitch -> ToggleSwitch . OverlayPanel -> Popover . Sidebar -> Drawer . Deprecated Components Components that are deprecated since their functionality is provided by other components. Chips | Use AutoComplete with multiple enabled and typeahead disabled. TabMenu | Use Tabs without panels. Steps | Use Stepper without panels. InlineMessage | Use Message component. BadgeDirective | Use OverlayBadge instead. TabView | Use the new Tabs components. Accordion | Use with the new AccordionHeader and AccordionContent components. Important Tickets Issue tickets with detailed information about component internal changes. #5426 #5437
 
 ---
 
 # RTL Support
 
-Right-to-left direction support of PrimeVue.
+Right-to-left direction support of DiatonicVue.
 
 ## Configuration
 
-The PrimeVue components natively support Right-to-Left (RTL) text direction through a modern CSS implementation utilizing FlexBox and classes like *-inline-start and *-block-end . Consequently, no JavaScript configuration is necessary; setting the document's text direction to RTL is sufficient to enable this feature. The RTL setting can either be set using the dir attribute or with the direction style property.
+The DiatonicVue components natively support Right-to-Left (RTL) text direction through a modern CSS implementation utilizing FlexBox and classes like *-inline-start and *-block-end . Consequently, no JavaScript configuration is necessary; setting the document's text direction to RTL is sufficient to enable this feature. The RTL setting can either be set using the dir attribute or with the direction style property.
 
 ```vue
 <html dir="rtl">
@@ -2874,10 +2870,10 @@ const tabs = ref([
 **Basic Usage:**
 
 ```vue
-import Accordion from 'primevue/accordion';
-import AccordionPanel from 'primevue/accordionpanel';
-import AccordionHeader from 'primevue/accordionheader';
-import AccordionContent from 'primevue/accordioncontent';
+import Accordion from 'diatonicvue/accordion';
+import AccordionPanel from 'diatonicvue/accordionpanel';
+import AccordionHeader from 'diatonicvue/accordionheader';
+import AccordionContent from 'diatonicvue/accordioncontent';
 ```
 
 ## Multiple
@@ -3284,7 +3280,7 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
 **Basic Usage:**
 
 ```vue
-import AnimateOnScroll from 'primevue/animateonscroll';
+import AnimateOnScroll from 'diatonicvue/animateonscroll';
 
 app.directive('animateonscroll', AnimateOnScroll);
 ```
@@ -3594,7 +3590,7 @@ const search = (event) => {
 
 ## Forms
 
-AutoComplete integrates seamlessly with the PrimeVue Forms library.
+AutoComplete integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -3627,8 +3623,8 @@ AutoComplete integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref, onMounted } from "vue";
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 import { CountryService } from "@/service/CountryService";
 
@@ -3711,7 +3707,7 @@ Option groups are specified with the optionGroupLabel and optionGroupChildren pr
 
 <script setup>
 import { ref } from "vue";
-import { FilterMatchMode, FilterService } from '@primevue/core/api';
+import { FilterMatchMode, FilterService } from '@diatonicvue/core/api';
 
 const selectedCity = ref();
 const filteredCities = ref();
@@ -3810,7 +3806,7 @@ const search = (event) => {
 **Basic Usage:**
 
 ```vue
-import AutoComplete from 'primevue/autocomplete';
+import AutoComplete from 'diatonicvue/autocomplete';
 ```
 
 ## Invalid
@@ -4152,10 +4148,10 @@ const searchItems = (event) => {
 | selectOnFocus | boolean | false | When enabled, the focused option is selected. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | searchLocale | string | - | Locale to use in searching. The default locale is the host environment's current locale. |
-| searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
+| searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
 | showEmptyMessage | boolean | true | When enabled, empty search message will be visible. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
@@ -4453,8 +4449,8 @@ Use the image property to display an image as an Avatar.
 **Basic Usage:**
 
 ```vue
-import Avatar from 'primevue/avatar';
-import AvatarGroup from 'primevue/avatargroup';   //Optional for grouping
+import Avatar from 'diatonicvue/avatar';
+import AvatarGroup from 'diatonicvue/avatargroup';   //Optional for grouping
 ```
 
 ## Label
@@ -4630,8 +4626,8 @@ Buttons have built-in support for badges to display a badge inline.
 
 ```vue
 // import as component
-import Badge from 'primevue/badge';
-import OverlayBadge from 'primevue/overlaybadge';
+import Badge from 'diatonicvue/badge';
+import OverlayBadge from 'diatonicvue/overlaybadge';
 ```
 
 ## Overlay
@@ -4884,7 +4880,7 @@ const blockDocument = () => {
 **Basic Usage:**
 
 ```vue
-import BlockUI from 'primevue/blockui';
+import BlockUI from 'diatonicvue/blockui';
 ```
 
 ## Block U I
@@ -4949,7 +4945,7 @@ Breadcrumb requires a collection of menuitems as its model , the root item is de
 **Basic Usage:**
 
 ```vue
-import Breadcrumb from 'primevue/breadcrumb';
+import Breadcrumb from 'diatonicvue/breadcrumb';
 ```
 
 ## Router
@@ -5386,7 +5382,7 @@ Icon of a button is specified with icon property and position is configured usin
 **Basic Usage:**
 
 ```vue
-import Button from 'primevue/button';
+import Button from 'diatonicvue/button';
 ```
 
 ## Link
@@ -6297,7 +6293,7 @@ A simple Card is created with a title property along with the content as childre
 **Basic Usage:**
 
 ```vue
-import Card from 'primevue/card';
+import Card from 'diatonicvue/card';
 ```
 
 ## Card
@@ -6547,7 +6543,7 @@ const getSeverity = (status) => {
 **Basic Usage:**
 
 ```vue
-import Carousel from 'primevue/carousel';
+import Carousel from 'diatonicvue/carousel';
 ```
 
 ## Responsive
@@ -7373,7 +7369,7 @@ const countries = ref([
 
 ## Forms
 
-CascadeSelect integrates seamlessly with the PrimeVue Forms library.
+CascadeSelect integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -7406,8 +7402,8 @@ CascadeSelect integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from "vue";
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -7623,7 +7619,7 @@ const countries = ref([
 **Basic Usage:**
 
 ```vue
-import CascadeSelect from 'primevue/cascadeselect';
+import CascadeSelect from 'diatonicvue/cascadeselect';
 ```
 
 ## Invalid
@@ -8064,11 +8060,11 @@ const countries = ref([
 | selectOnFocus | boolean | false | When enabled, the focused option is selected/opened. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | searchLocale | string | - | Locale to use in searching. The default locale is the host environment's current locale. |
-| searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string \| null | No available options | Text to be displayed when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
+| emptyMessage | string \| null | No available options | Text to be displayed when there are no options available. Defaults to value from DiatonicVue locale configuration. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
@@ -8491,7 +8487,7 @@ const setChartOptions = () => {
 **Basic Usage:**
 
 ```vue
-import Chart from 'primevue/chart';
+import Chart from 'diatonicvue/chart';
 ```
 
 ## Line
@@ -9400,7 +9396,7 @@ const checked = ref(false);
 
 ## Forms
 
-Checkbox integrates seamlessly with the PrimeVue Forms library.
+Checkbox integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -9467,8 +9463,8 @@ Checkbox integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -9555,8 +9551,8 @@ const pizza = ref();
 **Basic Usage:**
 
 ```vue
-import Checkbox from 'primevue/checkbox';
-import CheckboxGroup from 'primevue/checkboxgroup';
+import Checkbox from 'diatonicvue/checkbox';
+import CheckboxGroup from 'diatonicvue/checkboxgroup';
 ```
 
 ## Indeterminate
@@ -9863,7 +9859,7 @@ The image property is used to display an image like an avatar.
 **Basic Usage:**
 
 ```vue
-import Chip from 'primevue/chip';
+import Chip from 'diatonicvue/chip';
 ```
 
 ## StyleDoc
@@ -10060,7 +10056,7 @@ const colorHSB = ref({ h: 239, s: 59, b: 95 });
 
 ## Forms
 
-ColorPicker integrates seamlessly with the PrimeVue Forms library.
+ColorPicker integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -10092,8 +10088,8 @@ ColorPicker integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -10120,7 +10116,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import ColorPicker from 'primevue/colorpicker';
+import ColorPicker from 'diatonicvue/colorpicker';
 ```
 
 ## Inline
@@ -10306,8 +10302,8 @@ Headless mode is enabled by defining a container slot that lets you implement en
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "diatonicvue/useconfirm";
+import { useToast } from "diatonicvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10334,7 +10330,7 @@ const requireConfirmation = () => {
 **Basic Usage:**
 
 ```vue
-import ConfirmDialog from 'primevue/confirmdialog';
+import ConfirmDialog from 'diatonicvue/confirmdialog';
 ```
 
 ## Position
@@ -10387,8 +10383,8 @@ The position property of the confirm options specifies the location of the Dialo
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "diatonicvue/useconfirm";
+import { useToast } from "diatonicvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10459,8 +10455,8 @@ Templating allows customizing the message content.
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "diatonicvue/useconfirm";
+import { useToast } from "diatonicvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10617,8 +10613,8 @@ Headless mode is enabled by defining a container slot that lets you implement en
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "diatonicvue/useconfirm";
+import { useToast } from "diatonicvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10645,7 +10641,7 @@ const requireConfirmation = (event) => {
 **Basic Usage:**
 
 ```vue
-import ConfirmPopup from 'primevue/confirmpopup';
+import ConfirmPopup from 'diatonicvue/confirmpopup';
 ```
 
 ## Template
@@ -10686,8 +10682,8 @@ Templating allows customizing the message content.
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "diatonicvue/useconfirm";
+import { useToast } from "diatonicvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10850,7 +10846,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 const selectedUser = ref();
@@ -10974,7 +10970,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import ContextMenu from 'primevue/contextmenu';
+import ContextMenu from 'diatonicvue/contextmenu';
 ```
 
 ## Router
@@ -11605,7 +11601,7 @@ DataTable has exclusive integration with ContextMenu using the contextMenu event
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -11863,10 +11859,10 @@ const products = ref();
 **Basic Usage:**
 
 ```vue
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import ColumnGroup from 'primevue/columngroup';   // optional
-import Row from 'primevue/row';                   // optional
+import DataTable from 'diatonicvue/datatable';
+import Column from 'diatonicvue/column';
+import ColumnGroup from 'diatonicvue/columngroup';   // optional
+import Row from 'diatonicvue/row';                   // optional
 ```
 
 ## LazyLoadDoc
@@ -12104,7 +12100,7 @@ Order of the columns and rows can be changed using drag and drop. Column reorder
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -12285,7 +12281,7 @@ Row expansion is controlled with expandedRows property. The column that has the 
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 const products = ref();
@@ -12590,7 +12586,7 @@ Stateful table allows keeping the state such as page, sort and filtering either 
 <script setup>
 import { ref, onMounted } from 'vue';
 import { CustomerService } from '@/service/CustomerService';
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api';
 
 const customers = ref();
 const selectedCustomer = ref();
@@ -13240,7 +13236,7 @@ DataView requires a value to display along with a list slot for item content.
 **Basic Usage:**
 
 ```vue
-import DataView from 'primevue/dataview';
+import DataView from 'diatonicvue/dataview';
 ```
 
 ## Layout
@@ -14385,7 +14381,7 @@ const date = ref();
 
 ## Forms
 
-DatePicker integrates seamlessly with the PrimeVue Forms library.
+DatePicker integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -14417,8 +14413,8 @@ DatePicker integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -14536,7 +14532,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import DatePicker from 'primevue/datepicker';
+import DatePicker from 'diatonicvue/datepicker';
 ```
 
 ## Inline
@@ -14600,7 +14596,7 @@ const date2 = ref(null);
 
 ## Locale
 
-Locale for different languages and formats is defined globally, refer to the PrimeVue Locale configuration for more information.
+Locale for different languages and formats is defined globally, refer to the DiatonicVue Locale configuration for more information.
 
 ## Min / Max
 
@@ -14909,7 +14905,7 @@ const date = ref();
 | defaultValue | Date \| Date[] \| (Date \| null)[] \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | selectionMode | HintedString<"multiple" \| "single" \| "range"> | single | Defines the quantity of the selection. |
-| dateFormat | string \| null | - | Format of the date. Defaults to PrimeVue Locale configuration. |
+| dateFormat | string \| null | - | Format of the date. Defaults to DiatonicVue Locale configuration. |
 | updateModelType | HintedString<"string" \| "date"> | date | Type of the value to write back to modelValue. |
 | inline | boolean | false | When enabled, displays the datepicker as inline instead of an overlay. |
 | showOtherMonths | boolean | true | Whether to display dates in other months (non-selectable) at the start or end of the current month. To make these days selectable use the selectOtherMonths option. |
@@ -15250,7 +15246,7 @@ const onDataLoad = () => {
 **Basic Usage:**
 
 ```vue
-import DeferredContent from 'primevue/deferredcontent';
+import DeferredContent from 'diatonicvue/deferredcontent';
 ```
 
 ## Deferred Content
@@ -15408,7 +15404,7 @@ const visible = ref(false);
 **Basic Usage:**
 
 ```vue
-import Dialog from 'primevue/dialog';
+import Dialog from 'diatonicvue/dialog';
 ```
 
 ## Long Content
@@ -16036,7 +16032,7 @@ Children are rendered within the boundaries of the divider where location of the
 **Basic Usage:**
 
 ```vue
-import Divider from 'primevue/divider';
+import Divider from 'diatonicvue/divider';
 ```
 
 ## Login
@@ -16342,7 +16338,7 @@ A mock desktop UI implemented with various components in addition to Dock.
                 </Dock>
 
                 <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                    <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                    <Terminal welcomeMessage="Welcome to DiatonicVue(cmd: 'date', 'greet {0}' and 'random')" prompt="diatonicvue $" />
                 </Dialog>
 
                 <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -16361,8 +16357,8 @@ A mock desktop UI implemented with various components in addition to Dock.
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useToast } from 'primevue/usetoast';
-import TerminalService from 'primevue/terminalservice';
+import { useToast } from 'diatonicvue/usetoast';
+import TerminalService from 'diatonicvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 
@@ -16419,7 +16415,7 @@ const items = ref([
     {
         label: 'GitHub',
         icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-        url: 'https://github.com/primefaces/primevue'
+        url: 'https://github.com/davesawatzky/diatonicvue'
     },
     {
         label: 'Trash',
@@ -16641,7 +16637,7 @@ Dock requires a collection of menuitems as its model and an icon template. Defau
 **Basic Usage:**
 
 ```vue
-import Dock from 'primevue/dock';
+import Dock from 'diatonicvue/dock';
 ```
 
 ---
@@ -17110,7 +17106,7 @@ const visible = ref(false);
 **Basic Usage:**
 
 ```vue
-import Drawer from 'primevue/drawer';
+import Drawer from 'diatonicvue/drawer';
 ```
 
 ## Position
@@ -17378,7 +17374,7 @@ DynamicDialog uses the Dialog component internally, visit dialog for more inform
 
 ```vue
 import ProductListDemo from './ProductListDemo';
-import { useDialog } from 'primevue/usedialog';
+import { useDialog } from 'diatonicvue/usedialog';
 
 const dialog = useDialog();
 
@@ -17433,9 +17429,9 @@ A sample implementation to demonstrate loading components asynchronously, nested
 
 <script setup>
 import { markRaw, defineAsyncComponent } from 'vue';
-import { useDialog } from 'primevue/usedialog';
-import { useToast } from 'primevue/usetoast';
-import Button from 'primevue/button';
+import { useDialog } from 'diatonicvue/usedialog';
+import { useToast } from 'diatonicvue/usetoast';
+import Button from 'diatonicvue/button';
 const ProductListDemo = defineAsyncComponent(() => import('./components/ProductListDemo.vue'));
 const FooterDemo = defineAsyncComponent(() => import('./components/FooterDemo.vue'));
 
@@ -17497,7 +17493,7 @@ const showProducts = () => {
 **Basic Usage:**
 
 ```vue
-import DynamicDialog from 'primevue/dynamicdialog';
+import DynamicDialog from 'diatonicvue/dynamicdialog';
 ```
 
 ## OpenDialogDoc
@@ -17540,7 +17536,7 @@ Editor is used with the v-model property for two-way value binding.
 
 ## Forms
 
-Editor integrates seamlessly with the PrimeVue Forms library.
+Editor integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -17572,8 +17568,8 @@ Editor integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -17600,7 +17596,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Editor from 'primevue/editor';
+import Editor from 'diatonicvue/editor';
 ```
 
 ## Quill
@@ -17680,7 +17676,7 @@ Editor provides a default toolbar with common options, to customize it define yo
 <script setup>
 import { ref } from "vue";
 
-const value = ref('<div>Hello World!</div><div>PrimeVue <b>Editor</b> Rocks</div><div><br></div>');
+const value = ref('<div>Hello World!</div><div>DiatonicVue <b>Editor</b> Rocks</div><div><br></div>');
 <\/script>
 ```
 </details>
@@ -17797,7 +17793,7 @@ A simple Fieldset is created with a legend property along with the content as ch
 **Basic Usage:**
 
 ```vue
-import Fieldset from 'primevue/fieldset';
+import Fieldset from 'diatonicvue/fieldset';
 ```
 
 ## Template
@@ -17994,7 +17990,7 @@ Advanced uploader provides dragdrop support, multi file uploads, auto uploading,
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const onAdvancedUpload = () => {
@@ -18026,7 +18022,7 @@ When auto property is enabled, a file gets uploaded instantly after selection.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const onUpload = () => {
@@ -18093,7 +18089,7 @@ function onFileSelect(event) {
 **Basic Usage:**
 
 ```vue
-import FileUpload from 'primevue/fileupload';
+import FileUpload from 'diatonicvue/fileupload';
 ```
 
 ## Template
@@ -18227,10 +18223,10 @@ Uploader UI can be customized with templating.
 
 <script setup>
 import { ref } from 'vue';
-import { usePrimeVue } from 'primevue/config';
-import { useToast } from "primevue/usetoast";
+import { useDiatonicVue } from 'diatonicvue/config';
+import { useToast } from "diatonicvue/usetoast";
 
-const $primevue = usePrimeVue();
+const $diatonicvue = useDiatonicVue();
 const toast = useToast();
 
 const totalSize = ref(0);
@@ -18268,7 +18264,7 @@ const onTemplatedUpload = () => {
 const formatSize = (bytes) => {
     const k = 1024;
     const dm = 3;
-    const sizes = $primevue.config.locale.fileSizeTypes;
+    const sizes = $diatonicvue.config.locale.fileSizeTypes;
 
     if (bytes === 0) {
         return \`0 \${sizes[0]}\`;
@@ -18303,10 +18299,10 @@ const formatSize = (bytes) => {
 | fileLimit | number \| null | - | Maximum number of files that can be uploaded. |
 | withCredentials | boolean | false | Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates. |
 | previewWidth | number | 50 | Width of the image thumbnail in pixels. |
-| chooseLabel | string \| null | - | Label of the choose button. Defaults to PrimeVue Locale configuration. |
-| uploadLabel | string \| null | - | Label of the upload button. Defaults to PrimeVue Locale configuration. |
-| cancelLabel | string \| null | Cancel | Label of the cancel button. Defaults to PrimeVue Locale configuration. |
-| customUpload | boolean | - | Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to PrimeVue Locale configuration. |
+| chooseLabel | string \| null | - | Label of the choose button. Defaults to DiatonicVue Locale configuration. |
+| uploadLabel | string \| null | - | Label of the upload button. Defaults to DiatonicVue Locale configuration. |
+| cancelLabel | string \| null | Cancel | Label of the cancel button. Defaults to DiatonicVue Locale configuration. |
+| customUpload | boolean | - | Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to DiatonicVue Locale configuration. |
 | showUploadButton | boolean | true | Whether to show the upload button. |
 | showCancelButton | boolean | true | Whether to show the cancel button. |
 | chooseIcon | string | - | Icon of the choose button. |
@@ -18425,7 +18421,7 @@ FloatLabel is used by wrapping the input and its label.
 **Basic Usage:**
 
 ```vue
-import FloatLabel from 'primevue/floatlabel';
+import FloatLabel from 'diatonicvue/floatlabel';
 ```
 
 ## Invalid
@@ -18621,7 +18617,7 @@ Components with the fluid option like InputText have the ability to span the ful
 **Basic Usage:**
 
 ```vue
-import Fluid from 'primevue/fluid';
+import Fluid from 'diatonicvue/fluid';
 ```
 
 ## Fluid
@@ -18692,7 +18688,7 @@ FocusTrap is enabled by attaching the directive with the v- prefix.
 **Basic Usage:**
 
 ```vue
-import FocusTrap from 'primevue/focustrap';
+import FocusTrap from 'diatonicvue/focustrap';
 
 app.directive('focustrap', FocusTrap);
 ```
@@ -19203,7 +19199,7 @@ const prev = () => {
 **Basic Usage:**
 
 ```vue
-import Galleria from 'primevue/galleria';
+import Galleria from 'diatonicvue/galleria';
 ```
 
 ## ResponsiveDoc
@@ -19702,8 +19698,8 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
+import IconField from 'diatonicvue/iconfield';
+import InputIcon from 'diatonicvue/inputicon';
 ```
 
 ## Sizes
@@ -19866,7 +19862,7 @@ IftaLabel is used by wrapping the input and its label.
 **Basic Usage:**
 
 ```vue
-import IftaLabel from 'primevue/iftalabel';
+import IftaLabel from 'diatonicvue/iftalabel';
 ```
 
 ## Invalid
@@ -19969,7 +19965,7 @@ Image is used similar to the standard img element.
 **Basic Usage:**
 
 ```vue
-import Image from 'primevue/image';
+import Image from 'diatonicvue/image';
 ```
 
 ## Preview
@@ -20179,7 +20175,7 @@ Images are defined using templating with left and right slots. Use the style or 
 **Basic Usage:**
 
 ```vue
-import ImageCompare from 'primevue/imagecompare';
+import ImageCompare from 'diatonicvue/imagecompare';
 ```
 
 ## Responsive
@@ -20347,7 +20343,7 @@ Any content such as an image can be placed inside an Inplace.
 **Basic Usage:**
 
 ```vue
-import Inplace from 'primevue/inplace';
+import Inplace from 'diatonicvue/inplace';
 ```
 
 ## Input
@@ -20821,8 +20817,8 @@ const value = ref(10);
 **Basic Usage:**
 
 ```vue
-import InputGroup from 'primevue/inputgroup';
-import InputGroupAddon from 'primevue/inputgroupaddon';
+import InputGroup from 'diatonicvue/inputgroup';
+import InputGroupAddon from 'diatonicvue/inputgroupaddon';
 ```
 
 ## Multiple
@@ -21086,7 +21082,7 @@ const value = ref(null);
 
 ## Forms
 
-InputMask integrates seamlessly with the PrimeVue Forms library.
+InputMask integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -21118,8 +21114,8 @@ InputMask integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -21181,7 +21177,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import InputMask from 'primevue/inputmask';
+import InputMask from 'diatonicvue/inputmask';
 ```
 
 ## Invalid
@@ -21704,7 +21700,7 @@ const value = ref();
 
 ## Forms
 
-InputNumber integrates seamlessly with the PrimeVue Forms library.
+InputNumber integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -21736,8 +21732,8 @@ InputNumber integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -21798,7 +21794,7 @@ const value = ref(1);
 **Basic Usage:**
 
 ```vue
-import InputNumber from 'primevue/inputnumber';
+import InputNumber from 'diatonicvue/inputnumber';
 ```
 
 ## Invalid
@@ -22203,7 +22199,7 @@ const value = ref(null);
 
 ## Forms
 
-InputOtp integrates seamlessly with the PrimeVue Forms library.
+InputOtp integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -22235,8 +22231,8 @@ InputOtp integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -22263,7 +22259,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import InputOtp from 'primevue/inputotp';
+import InputOtp from 'diatonicvue/inputotp';
 ```
 
 ## Integer Only
@@ -22731,7 +22727,7 @@ const value = ref(null);
 
 ## Forms
 
-InputText integrates seamlessly with the PrimeVue Forms library.
+InputText integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -22771,8 +22767,8 @@ InputText integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -22872,7 +22868,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import InputText from 'primevue/inputtext';
+import InputText from 'diatonicvue/inputtext';
 ```
 
 ## Invalid
@@ -23243,7 +23239,7 @@ KeyFilter is a directive and do not require any accessibility features.
 **Basic Usage:**
 
 ```vue
-import KeyFilter from 'primevue/keyfilter';
+import KeyFilter from 'diatonicvue/keyfilter';
 
 app.directive('keyfilter', KeyFilter);
 ```
@@ -23470,7 +23466,7 @@ const value = ref(50);
 
 ## Forms
 
-Knob integrates seamlessly with the PrimeVue Forms library.
+Knob integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -23503,8 +23499,8 @@ Knob integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 
@@ -23532,7 +23528,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Knob from 'primevue/knob';
+import Knob from 'diatonicvue/knob';
 ```
 
 ## Min/Max
@@ -23942,7 +23938,7 @@ const cities = ref([
 
 ## Forms
 
-Listbox integrates seamlessly with the PrimeVue Forms library.
+Listbox integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -23974,8 +23970,8 @@ Listbox integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -24081,7 +24077,7 @@ const groupedCities = ref([
 **Basic Usage:**
 
 ```vue
-import Listbox from 'primevue/listbox';
+import Listbox from 'diatonicvue/listbox';
 ```
 
 ## Invalid
@@ -24273,11 +24269,11 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | highlightOnSelect | boolean | true | Whether the selected option will be add highlight class. |
 | checkmark | boolean | false | Whether the selected option will be shown with a check mark. |
-| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
+| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
+| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
 | striped | boolean | false | Whether to displays rows with alternating colors. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | filterIcon | string | - | Icon to display in filter input. |
@@ -24373,7 +24369,7 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 
 ## Claude Code
 
-Add the PrimeVue MCP server using the CLI. After adding, start a new session and use /mcp to verify the connection.
+Add the DiatonicVue MCP server using the CLI. After adding, start a new session and use /mcp to verify the connection.
 
 ## Cursor
 
@@ -24384,9 +24380,9 @@ Create .cursor/mcp.json in your project or ~/.cursor/mcp.json for global configu
 ```vue
 {
     "mcpServers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -24409,27 +24405,27 @@ Once installed, try asking your AI assistant:
 
 ## Introduction
 
-Model Context Protocol (MCP) is an open standard that enables AI models to connect with external tools and data sources . The PrimeVue MCP server provides AI assistants with comprehensive access to: Component documentation including props , events , slots , and methods Theming and styling with Pass Through and design tokens Code examples and usage patterns Accessibility information Installation and configuration guides
+Model Context Protocol (MCP) is an open standard that enables AI models to connect with external tools and data sources . The DiatonicVue MCP server provides AI assistants with comprehensive access to: Component documentation including props , events , slots , and methods Theming and styling with Pass Through and design tokens Code examples and usage patterns Accessibility information Installation and configuration guides
 
 ## OpenAI Codex
 
-Add the PrimeVue MCP server using the CLI or edit ~/.codex/config.toml directly.
+Add the DiatonicVue MCP server using the CLI or edit ~/.codex/config.toml directly.
 
 **Basic Usage:**
 
 ```vue
 # Using the CLI
-codex mcp add primevue -- npx -y @primevue/mcp
+codex mcp add diatonicvue -- npx -y @diatonicvue/mcp
 
 # Or edit ~/.codex/config.toml
-[mcp_servers.primevue]
+[mcp_servers.diatonicvue]
 command = "npx"
-args = ["-y", "@primevue/mcp"]
+args = ["-y", "@diatonicvue/mcp"]
 ```
 
 ## ToolsDoc
 
-Component Information Tools for exploring and understanding PrimeVue components. list_components : List all PrimeVue components with categories get_component : Get detailed info about a specific component search_components : Search components by name or description get_component_props : Get all props for a component get_component_events : Get all events for a component get_component_methods : Get all methods for a component get_component_slots : Get all slots for a component compare_components : Compare two components side by side Code Examples Tools for retrieving code samples and generating templates. get_usage_example : Get code examples for a component list_examples : List all available code examples get_example : Get a specific example by component and section generate_component_template : Generate a basic component template Theming & Styling Tools for customizing component appearance and styling. get_component_pt : Get Pass Through options for DOM customization get_component_tokens : Get design tokens (CSS variables) get_component_styles : Get CSS class names get_theming_guide : Get detailed theming guide get_passthrough_guide : Get Pass Through customization guide get_tailwind_guide : Get Tailwind CSS integration guide Documentation & Guides Tools for accessing PrimeVue documentation and guides. list_guides : List all guides and documentation pages get_guide : Get a specific guide by name get_configuration : Get PrimeVue configuration options get_installation : Get installation instructions get_accessibility_guide : Get accessibility guide get_accessibility_info : Get accessibility info for a component Search & Discovery Tools for finding components based on various criteria. search_all : Search across components, guides, and props suggest_component : Suggest components based on use case find_by_prop : Find components with a specific prop find_by_event : Find components that emit a specific event find_components_with_feature : Find components supporting a feature get_related_components : Find related components
+Component Information Tools for exploring and understanding DiatonicVue components. list_components : List all DiatonicVue components with categories get_component : Get detailed info about a specific component search_components : Search components by name or description get_component_props : Get all props for a component get_component_events : Get all events for a component get_component_methods : Get all methods for a component get_component_slots : Get all slots for a component compare_components : Compare two components side by side Code Examples Tools for retrieving code samples and generating templates. get_usage_example : Get code examples for a component list_examples : List all available code examples get_example : Get a specific example by component and section generate_component_template : Generate a basic component template Theming & Styling Tools for customizing component appearance and styling. get_component_pt : Get Pass Through options for DOM customization get_component_tokens : Get design tokens (CSS variables) get_component_styles : Get CSS class names get_theming_guide : Get detailed theming guide get_passthrough_guide : Get Pass Through customization guide get_tailwind_guide : Get Tailwind CSS integration guide Documentation & Guides Tools for accessing DiatonicVue documentation and guides. list_guides : List all guides and documentation pages get_guide : Get a specific guide by name get_configuration : Get DiatonicVue configuration options get_installation : Get installation instructions get_accessibility_guide : Get accessibility guide get_accessibility_info : Get accessibility info for a component Search & Discovery Tools for finding components based on various criteria. search_all : Search across components, guides, and props suggest_component : Suggest components based on use case find_by_prop : Find components with a specific prop find_by_event : Find components that emit a specific event find_components_with_feature : Find components supporting a feature get_related_components : Find related components
 
 ## VS Code
 
@@ -24440,9 +24436,9 @@ Create .vscode/mcp.json in your project or ~/Library/Application Support/Code/Us
 ```vue
 {
     "servers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -24450,16 +24446,16 @@ Create .vscode/mcp.json in your project or ~/Library/Application Support/Code/Us
 
 ## Windsurf
 
-Edit ~/.codeium/windsurf/mcp_config.json to add the PrimeVue MCP server.
+Edit ~/.codeium/windsurf/mcp_config.json to add the DiatonicVue MCP server.
 
 **Basic Usage:**
 
 ```vue
 {
     "mcpServers": {
-        "primevue": {
+        "diatonicvue": {
             "command": "npx",
-            "args": ["-y", "@primevue/mcp"]
+            "args": ["-y", "@diatonicvue/mcp"]
         }
     }
 }
@@ -24474,10 +24470,10 @@ Add to your Zed settings at ~/.config/zed/settings.json (Linux) or ~/Library/App
 ```vue
 {
     "context_servers": {
-        "primevue": {
+        "diatonicvue": {
             "command": {
                 "path": "npx",
-                "args": ["-y", "@primevue/mcp"]
+                "args": ["-y", "@diatonicvue/mcp"]
             }
         }
     }
@@ -24525,7 +24521,7 @@ The command property of a menuitem defines the callback to run when an item is a
 **Basic Usage:**
 
 ```vue
-import MegaMenu from 'primevue/megamenu';
+import MegaMenu from 'diatonicvue/megamenu';
 ```
 
 ## Router
@@ -24935,7 +24931,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 
@@ -25019,7 +25015,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import Menu from 'primevue/menu';
+import Menu from 'diatonicvue/menu';
 ```
 
 ## Popup
@@ -25312,7 +25308,7 @@ Screen Reader Menubar component uses the menubar role and the value to describe 
 
 ## Advanced
 
-Menubar is a simple horizontal navigation component, for advanced use cases consider Marketing and Application NavBars in PrimeBlocks or templates with horizontal menus in application templates.
+Menubar is a simple horizontal navigation component, for advanced use cases consider templates with horizontal menus in application templates.
 
 ## Basic
 
@@ -25348,7 +25344,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 
@@ -25413,7 +25409,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import Menubar from 'primevue/menubar';
+import Menubar from 'diatonicvue/menubar';
 ```
 
 ## Router
@@ -25802,7 +25798,7 @@ Icon property and the icon slots are available to customize the icon of the mess
 **Basic Usage:**
 
 ```vue
-import Message from 'primevue/message';
+import Message from 'diatonicvue/message';
 ```
 
 ## Life
@@ -26172,7 +26168,7 @@ const value = ref([
 **Basic Usage:**
 
 ```vue
-import MeterGroup from 'primevue/metergroup';
+import MeterGroup from 'diatonicvue/metergroup';
 ```
 
 ## Label
@@ -26768,8 +26764,8 @@ const cities = ref([
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -26924,7 +26920,7 @@ const cities = ref([
 **Basic Usage:**
 
 ```vue
-import MultiSelect from 'primevue/multiselect';
+import MultiSelect from 'diatonicvue/multiselect';
 ```
 
 ## Invalid
@@ -27217,11 +27213,11 @@ const onChange = (event) => {
 | autoFilterFocus | boolean | false | Whether to focus on the filter element when the overlay panel is shown. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | highlightOnSelect | boolean | false | Highlights automatically the first item. |
-| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string \| null | null | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string \| null | No available options' | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
+| selectionMessage | string \| null | null | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
+| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
+| emptyMessage | string \| null | No available options' | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
 | ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
@@ -27412,7 +27408,7 @@ OrderList requires an array as its value bound with the v-model directive and op
 **Basic Usage:**
 
 ```vue
-import OrderList from 'primevue/orderlist';
+import OrderList from 'diatonicvue/orderlist';
 ```
 
 ## Template
@@ -27684,7 +27680,7 @@ const data = ref({
 **Basic Usage:**
 
 ```vue
-import OrganizationChart from 'primevue/organizationchart';
+import OrganizationChart from 'diatonicvue/organizationchart';
 ```
 
 ## Selection
@@ -28121,7 +28117,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
 **Basic Usage:**
 
 ```vue
-import Paginator from 'primevue/paginator';
+import Paginator from 'diatonicvue/paginator';
 ```
 
 ## Responsive
@@ -28328,7 +28324,7 @@ A simple Panel is created with a header property along with the content as child
 **Basic Usage:**
 
 ```vue
-import Panel from 'primevue/panel';
+import Panel from 'diatonicvue/panel';
 ```
 
 ## Template
@@ -28402,9 +28398,9 @@ Header, icons and footer sections of the panel are customizable via templating.
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { useRouter } from 'vue-router';
-import Menu from 'primevue/menu';
+import Menu from 'diatonicvue/menu';
 
 const menu = ref(null);
 const toast = useToast();
@@ -28585,7 +28581,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 
@@ -28776,7 +28772,7 @@ const expandNode = (node) => {
 **Basic Usage:**
 
 ```vue
-import PanelMenu from 'primevue/panelmenu';
+import PanelMenu from 'diatonicvue/panelmenu';
 ```
 
 ## Multiple
@@ -29326,8 +29322,8 @@ InputText is used with the v-model property.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -29400,7 +29396,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import Password from 'primevue/password';
+import Password from 'diatonicvue/password';
 ```
 
 ## Invalid
@@ -29833,12 +29829,12 @@ const value = ref(null);
 | modelValue | Nullable<string> | - | Value of the component. |
 | defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| promptLabel | string \| null | - | Text to prompt password entry. Defaults to PrimeVue Locale configuration. |
+| promptLabel | string \| null | - | Text to prompt password entry. Defaults to DiatonicVue Locale configuration. |
 | mediumRegex | string \| RegExp | ^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}) | Regex for a medium level password. |
 | strongRegex | string \| RegExp | ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,}) | Regex for a strong level password. |
-| weakLabel | string \| null | - | Text for a weak password. Defaults to PrimeVue Locale configuration. |
-| mediumLabel | string \| null | - | Text for a medium password. Defaults to PrimeVue Locale configuration. |
-| strongLabel | string \| null | - | Text for a strong password. Defaults to PrimeVue Locale configuration. |
+| weakLabel | string \| null | - | Text for a weak password. Defaults to DiatonicVue Locale configuration. |
+| mediumLabel | string \| null | - | Text for a medium password. Defaults to DiatonicVue Locale configuration. |
+| strongLabel | string \| null | - | Text for a strong password. Defaults to DiatonicVue Locale configuration. |
 | feedback | boolean | true | Whether to show the strength indicator or not. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | toggleMask | boolean | false | Whether to show an icon to display the password as plain text. |
@@ -29985,7 +29981,7 @@ PickList requires a multidimensional array as its value bound with the v-model d
 **Basic Usage:**
 
 ```vue
-import PickList from 'primevue/picklist';
+import PickList from 'diatonicvue/picklist';
 ```
 
 ## Template
@@ -30167,7 +30163,7 @@ Popover is accessed via its ref and visibility is controlled using toggle , show
         <div>
             <span class="font-medium block mb-2">Share this document</span>
             <InputGroup>
-                <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
+                <InputText value="https://diatonicvue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                 <InputGroupAddon>
                     <i class="pi pi-copy"></i>
                 </InputGroupAddon>
@@ -30314,7 +30310,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
 
 <script setup>
 import { ref, onMounted, nextTick } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -30386,7 +30382,7 @@ const getSeverity = (product) => {
 **Basic Usage:**
 
 ```vue
-import Popover from 'primevue/popover';
+import Popover from 'diatonicvue/popover';
 ```
 
 ## Select Data
@@ -30566,7 +30562,7 @@ Value is reactive so updating it dynamically changes the bar as well.
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 onMounted(() => {
     startProgress();
@@ -30602,7 +30598,7 @@ const endProgress = () => {
 **Basic Usage:**
 
 ```vue
-import ProgressBar from 'primevue/progressbar';
+import ProgressBar from 'diatonicvue/progressbar';
 ```
 
 ## Indeterminate
@@ -30762,7 +30758,7 @@ ProgressSpinner can be customized with styling property like style , strokeWidth
 **Basic Usage:**
 
 ```vue
-import ProgressSpinner from 'primevue/progressspinner';
+import ProgressSpinner from 'diatonicvue/progressspinner';
 ```
 
 ## Progress Spinner
@@ -30931,7 +30927,7 @@ const value = ref(null);
 
 ## Forms
 
-RadioButton integrates seamlessly with the PrimeVue Forms library.
+RadioButton integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -30997,8 +30993,8 @@ RadioButton integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -31087,8 +31083,8 @@ const ingredient = ref('');
 **Basic Usage:**
 
 ```vue
-import RadioButton from 'primevue/radiobutton';
-import RadioButtonGroup from 'primevue/radiobuttongroup';
+import RadioButton from 'diatonicvue/radiobutton';
+import RadioButtonGroup from 'diatonicvue/radiobuttongroup';
 ```
 
 ## Invalid
@@ -31312,7 +31308,7 @@ const value = ref(5);
 
 ## Forms
 
-Rating integrates seamlessly with the PrimeVue Forms library.
+Rating integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -31344,8 +31340,8 @@ Rating integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -31372,7 +31368,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Rating from 'primevue/rating';
+import Rating from 'diatonicvue/rating';
 ```
 
 ## Number of Stars
@@ -31551,7 +31547,7 @@ To start with, Ripple needs to be enabled globally. See the Configuration API fo
 
 ```vue
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$diatonicvue.config.ripple = true;
 }
 ```
 
@@ -31559,11 +31555,11 @@ mounted() {
 <summary>Composition API Example</summary>
 
 ```vue
-import { usePrimeVue } from 'primevue/config';
+import { useDiatonicVue } from 'diatonicvue/config';
 
-const PrimeVue = usePrimeVue();
+const DiatonicVue = useDiatonicVue();
 
-PrimeVue.config.ripple = true;
+DiatonicVue.config.ripple = true;
 ```
 </details>
 
@@ -31643,7 +31639,7 @@ Ripple is enabled by adding add p-ripple class to the target and attach the dire
 
 ## Import
 
-Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the PrimeVue setup. Ripple describes how to use it with your own components and standard elements that needs to be imported and configured with a name of your choice. Global configuration is done with the app.directive function.
+Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the DiatonicVue setup. Ripple describes how to use it with your own components and standard elements that needs to be imported and configured with a name of your choice. Global configuration is done with the app.directive function.
 
 ## Ripple
 
@@ -31740,7 +31736,7 @@ Scrollbar visuals can be styled for a unified look across different platforms.
 **Basic Usage:**
 
 ```vue
-import ScrollPanel from 'primevue/scrollpanel';
+import ScrollPanel from 'diatonicvue/scrollpanel';
 ```
 
 ## Scroll Panel
@@ -31857,7 +31853,7 @@ Setting the target property to parent binds ScrollTop to its parent element that
 **Basic Usage:**
 
 ```vue
-import ScrollTop from 'primevue/scrolltop';
+import ScrollTop from 'diatonicvue/scrolltop';
 ```
 
 ## Scroll Top
@@ -32290,8 +32286,8 @@ const cities = ref([
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -32445,7 +32441,7 @@ const cities = ref([
 **Basic Usage:**
 
 ```vue
-import Select from 'primevue/select';
+import Select from 'diatonicvue/select';
 ```
 
 ## Invalid
@@ -32785,11 +32781,11 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | highlightOnSelect | boolean | true | Whether the selected option will be add highlight class. |
 | checkmark | boolean | false | Whether the selected option will be shown with a check mark. |
-| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
+| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
+| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
 | ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
@@ -33018,7 +33014,7 @@ const options = ref(['One-Way', 'Return']);
 
 ## Forms
 
-SelectButton integrates seamlessly with the PrimeVue Forms library.
+SelectButton integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -33050,8 +33046,8 @@ SelectButton integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -33078,7 +33074,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import SelectButton from 'primevue/selectbutton';
+import SelectButton from 'diatonicvue/selectbutton';
 ```
 
 ## Invalid
@@ -33408,7 +33404,7 @@ const products = ref(new Array(4));
 **Basic Usage:**
 
 ```vue
-import Skeleton from 'primevue/skeleton';
+import Skeleton from 'diatonicvue/skeleton';
 ```
 
 ## List
@@ -33710,7 +33706,7 @@ const filterStyle = computed(() => {
 
 ## Forms
 
-Slider integrates seamlessly with the PrimeVue Forms library.
+Slider integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -33742,8 +33738,8 @@ Slider integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -33770,7 +33766,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Slider from 'primevue/slider';
+import Slider from 'diatonicvue/slider';
 ```
 
 ## Input
@@ -34002,7 +33998,7 @@ Items can be displayed around the button when type is set to circle . Additional
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34054,7 +34050,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import SpeedDial from 'primevue/speeddial';
+import SpeedDial from 'diatonicvue/speeddial';
 ```
 
 ## Linear
@@ -34088,7 +34084,7 @@ SpeedDial items are defined with the model property based on MenuModel API. Defa
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34159,7 +34155,7 @@ Adding mask property displays a modal layer behind the popup items.
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34237,7 +34233,7 @@ Setting type as quarter-circle displays the items at one of four corners of a bu
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34313,7 +34309,7 @@ When type is defined as semi-circle , items are displayed in a half-circle aroun
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34419,7 +34415,7 @@ SpeedDial offers item customization with the item template that receives the men
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34493,7 +34489,7 @@ Items display a tooltip on hover when a standalone Tooltip is present with a tar
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34655,7 +34651,7 @@ When disabled is present, the element cannot be edited and focused.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34711,7 +34707,7 @@ The buttons and menuitems have support to display icons.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34753,7 +34749,7 @@ const save = () => {
 **Basic Usage:**
 
 ```vue
-import SplitButton from 'primevue/splitbutton';
+import SplitButton from 'diatonicvue/splitbutton';
 ```
 
 ## Nested
@@ -34890,7 +34886,7 @@ Outlined buttons display a border without a background initially.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34960,7 +34956,7 @@ Raised buttons display a shadow to indicate elevation.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35028,7 +35024,7 @@ Text buttons can be displayed as raised as well for elevation.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35098,7 +35094,7 @@ Rounded buttons have a circular border radius.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35168,7 +35164,7 @@ The severity property defines the variant of a button.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35228,7 +35224,7 @@ SplitButton provides small and large sizes as alternatives to the standard.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35272,7 +35268,7 @@ Custom content inside a button is defined as children.
 <SplitButton :model="items" @click="save" severity="contrast">
     <span class="flex items-center font-bold">
         <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-        <span>PrimeVue</span>
+        <span>DiatonicVue</span>
     </span>
 </SplitButton>
 ```
@@ -35287,14 +35283,14 @@ Custom content inside a button is defined as children.
         <SplitButton :model="items" @click="save" severity="contrast">
             <span class="flex items-center font-bold">
                 <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-                <span>PrimeVue</span>
+                <span>DiatonicVue</span>
             </span>
         </SplitButton>
     </div>
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35362,7 +35358,7 @@ Text buttons are displayed as textual elements.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35502,8 +35498,8 @@ Splitter requires two SplitterPanel components as children which are displayed h
 **Basic Usage:**
 
 ```vue
-import Splitter from 'primevue/splitter';
-import SplitterPanel from 'primevue/splitterpanel';
+import Splitter from 'diatonicvue/splitter';
+import SplitterPanel from 'diatonicvue/splitterpanel';
 ```
 
 ## Nested
@@ -35777,12 +35773,12 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
 **Basic Usage:**
 
 ```vue
-import Stepper from 'primevue/stepper';
-import StepList from 'primevue/steplist';
-import StepPanels from 'primevue/steppanels';
-import StepItem from 'primevue/stepitem';
-import Step from 'primevue/step';
-import StepPanel from 'primevue/steppanel';
+import Stepper from 'diatonicvue/stepper';
+import StepList from 'diatonicvue/steplist';
+import StepPanels from 'diatonicvue/steppanels';
+import StepItem from 'diatonicvue/stepitem';
+import Step from 'diatonicvue/step';
+import StepPanel from 'diatonicvue/steppanel';
 ```
 
 ## Linear
@@ -36509,7 +36505,7 @@ When hideOnResize is enabled, the leave animation is triggered automatically whe
 **Basic Usage:**
 
 ```vue
-import StyleClass from 'primevue/styleclass';
+import StyleClass from 'diatonicvue/styleclass';
 
 app.directive('styleclass', StyleClass);
 ```
@@ -36815,11 +36811,11 @@ const tabs = ref([
 **Basic Usage:**
 
 ```vue
-import Tabs from 'primevue/tabs';
-import TabList from 'primevue/tablist';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
+import Tabs from 'diatonicvue/tabs';
+import TabList from 'diatonicvue/tablist';
+import Tab from 'diatonicvue/tab';
+import TabPanels from 'diatonicvue/tabpanels';
+import TabPanel from 'diatonicvue/tabpanel';
 ```
 
 ## Scrollable
@@ -37168,7 +37164,7 @@ A font icon next to the value can be displayed with the icon property.
 **Basic Usage:**
 
 ```vue
-import Tag from 'primevue/tag';
+import Tag from 'diatonicvue/tag';
 ```
 
 ## Pill
@@ -37360,9 +37356,9 @@ Commands are processed using an EventBus implementation called TerminalService .
 
 ```vue
 <Terminal
-    welcomeMessage="Welcome to PrimeVue"
-    prompt="primevue $"
-    aria-label="PrimeVue Terminal Service"
+    welcomeMessage="Welcome to DiatonicVue"
+    prompt="diatonicvue $"
+    aria-label="DiatonicVue Terminal Service"
 />
 ```
 
@@ -37371,8 +37367,8 @@ Commands are processed using an EventBus implementation called TerminalService .
 **Basic Usage:**
 
 ```vue
-import Terminal from 'primevue/terminal';
-import TerminalService from 'primevue/terminalservice'
+import Terminal from 'diatonicvue/terminal';
+import TerminalService from 'diatonicvue/terminalservice'
 ```
 
 ## Terminal
@@ -37636,7 +37632,7 @@ const value = ref('');
 
 ## Forms
 
-Textarea integrates seamlessly with the PrimeVue Forms library.
+Textarea integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -37668,8 +37664,8 @@ Textarea integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -37730,7 +37726,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import Textarea from 'primevue/textarea';
+import Textarea from 'diatonicvue/textarea';
 ```
 
 ## Invalid
@@ -38110,7 +38106,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const toast = useToast();
 
@@ -38175,7 +38171,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import TieredMenu from 'primevue/tieredmenu';
+import TieredMenu from 'diatonicvue/tieredmenu';
 ```
 
 ## Popup
@@ -38659,7 +38655,7 @@ const events = ref(['2020', '2021', '2022', '2023']);
 **Basic Usage:**
 
 ```vue
-import Timeline from 'primevue/timeline';
+import Timeline from 'diatonicvue/timeline';
 ```
 
 ## Opposite
@@ -38949,7 +38945,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { ref, onUnmounted } from 'vue';
 const toast = useToast();
 const visible = ref(false);
@@ -38993,7 +38989,7 @@ const show = () => {
 **Basic Usage:**
 
 ```vue
-import Toast from 'primevue/toast';
+import Toast from 'diatonicvue/toast';
 ```
 
 ## Multiple
@@ -39019,7 +39015,7 @@ Multiple messages are displayed by passing an array to the show method.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const showMultiple = () => {
@@ -39067,7 +39063,7 @@ A message can be targeted to a certain Toast component by matching the group key
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const showTopLeft = () => {
@@ -39120,7 +39116,7 @@ The severity option specifies the type of the message.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const showSuccess = () => {
@@ -39177,7 +39173,7 @@ A message disappears after the number of milliseconds defined in the life option
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 const toast = useToast();
 
 const showSticky = () => {
@@ -39236,7 +39232,7 @@ Custom content inside a message is defined with the message template.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { ref } from 'vue';
 const toast = useToast();
 const visible = ref(false);
@@ -39517,7 +39513,7 @@ const checked = ref(false);
 
 ## Forms
 
-ToggleButton integrates seamlessly with the PrimeVue Forms library.
+ToggleButton integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -39549,8 +39545,8 @@ ToggleButton integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -39578,7 +39574,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import ToggleButton from 'primevue/togglebutton';
+import ToggleButton from 'diatonicvue/togglebutton';
 ```
 
 ## Invalid
@@ -39793,7 +39789,7 @@ const checked = ref(false);
 
 ## Forms
 
-ToggleSwitch integrates seamlessly with the PrimeVue Forms library.
+ToggleSwitch integrates seamlessly with the DiatonicVue Forms library.
 
 **Basic Usage:**
 
@@ -39825,8 +39821,8 @@ ToggleSwitch integrates seamlessly with the PrimeVue Forms library.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -39847,7 +39843,7 @@ const resolver = ref(zodResolver(
 **Basic Usage:**
 
 ```vue
-import ToggleSwitch from 'primevue/toggleswitch';
+import ToggleSwitch from 'diatonicvue/toggleswitch';
 ```
 
 ## Invalid
@@ -40139,7 +40135,7 @@ A customized toolbar with navigation bar functionality.
 **Basic Usage:**
 
 ```vue
-import Toolbar from 'primevue/toolbar';
+import Toolbar from 'diatonicvue/toolbar';
 ```
 
 ## Toolbar
@@ -40229,7 +40225,7 @@ A tooltip sample with a custom style and content.
 ```vue
 <Button
     v-tooltip.bottom="{
-        value: 'PrimeVue Rocks',
+        value: 'DiatonicVue Rocks',
         pt: {
             arrow: {
                 style: {
@@ -40251,7 +40247,7 @@ A tooltip sample with a custom style and content.
     <div class="card flex flex-wrap justify-center">
         <Button
             v-tooltip.bottom="{
-                value: 'PrimeVue Rocks',
+                value: 'DiatonicVue Rocks',
                 pt: {
                     arrow: {
                         style: {
@@ -40318,7 +40314,7 @@ Event to display the tooltip is defined as a modifier, default event is hover.
 **Basic Usage:**
 
 ```vue
-import Tooltip from 'primevue/tooltip';
+import Tooltip from 'diatonicvue/tooltip';
 
 app.directive('tooltip', Tooltip);
 ```
@@ -40556,7 +40552,7 @@ An event is provided for each type of user interaction such as expand, collapse 
 <script setup>
 import { ref, onMounted } from 'vue';
 import { NodeService } from '@/service/NodeService';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const nodes = ref(null);
 const selectedKey = ref(null);
@@ -40687,7 +40683,7 @@ onMounted(() => {
 **Basic Usage:**
 
 ```vue
-import Tree from 'primevue/tree';
+import Tree from 'diatonicvue/tree';
 ```
 
 ## LazyDoc
@@ -41576,8 +41572,8 @@ TreeSelect is used with the v-model property.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 import { NodeService } from '/service/NodeService';
 
@@ -41676,7 +41672,7 @@ onMounted(() => {
 **Basic Usage:**
 
 ```vue
-import TreeSelect from 'primevue/treeselect';
+import TreeSelect from 'diatonicvue/treeselect';
 ```
 
 ## Invalid
@@ -42084,7 +42080,7 @@ onMounted(() => {
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
 | filterPlaceholder | string \| null | - | Placeholder text to show when filter input is empty. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
-| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
 | placeholder | string \| null | - | Label to display when there are no selections. |
 | size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
@@ -42365,7 +42361,7 @@ TreeTable has exclusive integration with ContextMenu using the contextMenu event
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { NodeService } from '@/service/NodeService';
 
 onMounted(() => {
@@ -42806,8 +42802,8 @@ const nodes = ref();
 **Basic Usage:**
 
 ```vue
-import TreeTable from 'primevue/treetable';
-import Column from 'primevue/column';
+import TreeTable from 'diatonicvue/treetable';
+import Column from 'diatonicvue/column';
 ```
 
 ## LazyLoadDoc
@@ -43466,7 +43462,7 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 **Basic Usage:**
 
 ```vue
-import VirtualScroller from 'primevue/virtualscroller';
+import VirtualScroller from 'diatonicvue/virtualscroller';
 ```
 
 ## Lazy

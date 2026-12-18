@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Skeleton from 'primevue/skeleton';
+import Skeleton from 'diatonicvue/skeleton';
 `,
 })
 </script>

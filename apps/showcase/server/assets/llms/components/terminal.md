@@ -5,8 +5,8 @@ Terminal is a text based user interface.
 ## Import
 
 ```javascript
-import Terminal from 'primevue/terminal';
-import TerminalService from 'primevue/terminalservice'
+import Terminal from 'diatonicvue/terminal';
+import TerminalService from 'diatonicvue/terminalservice'
 ```
 
 ## Accessibility
@@ -19,9 +19,9 @@ Commands are processed using an EventBus implementation called TerminalService .
 
 ```vue
 <Terminal
-    welcomeMessage="Welcome to PrimeVue"
-    prompt="primevue $"
-    aria-label="PrimeVue Terminal Service"
+    welcomeMessage="Welcome to DiatonicVue"
+    prompt="diatonicvue $"
+    aria-label="DiatonicVue Terminal Service"
 />
 ```
 

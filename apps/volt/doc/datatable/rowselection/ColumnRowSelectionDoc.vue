@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Product } from '~/service/ProductService'
-import Column from 'primevue/column'
-import { useToast } from 'primevue/usetoast'
+import Column from 'diatonicvue/column'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import Button from '@/volt/Button.vue'
 import DataTable from '@/volt/DataTable.vue'
@@ -43,8 +43,8 @@ const code = ref(`
 import { ProductService } from '@/service/ProductService';
 import DataTable from '@/volt/DataTable.vue';
 import Button from '@/volt/Button.vue';
-import Column from 'primevue/column';
-import { useToast } from 'primevue/usetoast';
+import Column from 'diatonicvue/column';
+import { useToast } from 'diatonicvue/usetoast';
 import { ref, onMounted } from 'vue';
 
 const products = ref(null);

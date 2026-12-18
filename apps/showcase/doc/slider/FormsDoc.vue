@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { zodResolver } from '@primevue/forms/resolvers/zod'
-import { useToast } from 'primevue/usetoast'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { z } from 'zod'
 
@@ -40,7 +40,7 @@ const code = ref({
 </template>
 
 <script>
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 export default {
@@ -82,8 +82,8 @@ export default {
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -120,7 +120,7 @@ function onFormSubmit({
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>Slider integrates seamlessly with the <NuxtLink to="/forms">PrimeVue Forms</NuxtLink> library.</p>
+    <p>Slider integrates seamlessly with the <NuxtLink to="/forms">DiatonicVue Forms</NuxtLink> library.</p>
   </DocSectionText>
   <div class="card flex justify-center">
     <Form v-slot="$form" :resolver="resolver" :initial-values="initialValues" class="flex flex-col gap-4 w-full sm:w-56" @submit="onFormSubmit">

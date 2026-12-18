@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AvatarPassThroughOptions, AvatarProps } from 'primevue/avatar'
-import Avatar from 'primevue/avatar'
+import type { AvatarPassThroughOptions, AvatarProps } from 'diatonicvue/avatar'
+import Avatar from 'diatonicvue/avatar'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -8,14 +8,14 @@ User request (2026-12-12): "Upgrade all tsconfig files to use JS target `es2022`
 
 - Repo eslint: 0 errors / 305 warnings · `pnpm run build:packages`: green (9 packages + showcase + volt) · suite (last recorded): 3F/434P of 437.
 - Current dist: ES5 with inlined Babel helpers (`_typeof`/`_objectSpread`/`_defineProperty`/`_slicedToArray`, `var`) — `@babel/preset-env` with NO targets; `@babel/runtime` never installed (`babelHelpers: 'runtime'` masked by `skipPreflightCheck: true`).
-- Babel consumers: exactly 5 rollup configs (core/primevue/icons/forms/themes — identical `BABEL_PLUGIN_OPTIONS` blocks) + 4 root devDeps. Nothing else (tsup/nuxt-module-build/vite Babel-free; `.nuxt` grep hits are pnpm path hashes).
+- Babel consumers: exactly 5 rollup configs (core/diatonicvue/icons/forms/themes — identical `BABEL_PLUGIN_OPTIONS` blocks) + 4 root devDeps. Nothing else (tsup/nuxt-module-build/vite Babel-free; `.nuxt` grep hits are pnpm path hashes).
 - Source: no decorators, no `const enum`, no `.tsx`/`.jsx`; 210 `.vue` files with `lang="ts"`.
 - TS 6.0.3 + rollup 4.70.2 are root devDeps (pnpm-workspace `shamefullyHoist: true` → package configs consume them via hoisting).
 
 ## Changes (16 files: 15 modified + 1 new; 892+/2009−, lockfile dominates)
 
 - [x] T1 tsconfig targets (8 files) — DONE 2026-12-12:
-  - `es5` → `es2022`: `packages/{icons,forms,themes,primevue}/tsconfig.json`, `apps/showcase/tsconfig.json`.
+  - `es5` → `es2022`: `packages/{icons,forms,themes,diatonicvue}/tsconfig.json`, `apps/showcase/tsconfig.json`.
   - Added explicit `"target": "es2022"` (was absent → TS default ES5): `packages/{nuxt-module,metadata,auto-import-resolver}/tsconfig.json`.
   - Already es2022 (untouched): `packages/core`, `packages/mcp`.
   - Left as-is (pure `extends`, inherit generated `ESNext`): `apps/volt`, `packages/nuxt-module/playground{,/server}`.
@@ -27,7 +27,7 @@ User request (2026-12-12): "Upgrade all tsconfig files to use JS target `es2022`
 
 ## Verification gates (T5)
 
-- Full `pnpm run build:packages` chain **EXIT 0** — all 9 packages + showcase + volt built; all 5 rewired configs exercised; UMD (`primevue.min.js`) built.
+- Full `pnpm run build:packages` chain **EXIT 0** — all 9 packages + showcase + volt built; all 5 rewired configs exercised; UMD (`diatonicvue.min.js`) built.
 - Dist scans across ALL package dists: zero `_typeof`/`_objectSpread`/`_defineProperty`/`_slicedToArray`/`_classCallCheck`/`_createClass`/`@babel/helpers`/`_inheritsLoose`/`_unsupportedIterableToArray`; zero TS-syntax remnants (`interface`/`type X =`/`: string`/`as any`); plain `.ts` entries correctly transpiled (type-only imports elided, JSDoc preserved); native ES2022 spread (no helper calls).
 - Sourcemaps: valid v3, `sources` → original files (e.g. `../../src/angleup/AngleUpIcon.vue`), `sourcesContent` included.
 - Repo eslint: **0 errors / 305 warnings — exact HEAD baseline match**.

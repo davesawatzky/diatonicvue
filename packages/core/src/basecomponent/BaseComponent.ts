@@ -1,6 +1,5 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module basecomponent
  *

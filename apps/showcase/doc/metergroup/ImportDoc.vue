@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import MeterGroup from 'primevue/metergroup';
+import MeterGroup from 'diatonicvue/metergroup';
 `,
 })
 </script>

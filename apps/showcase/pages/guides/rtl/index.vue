@@ -20,8 +20,8 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>RTL - PrimeVue</Title>
-    <Meta name="description" content="Right-to-Left direction support of PrimeVue." />
+    <Title>RTL - DiatonicVue</Title>
+    <Meta name="description" content="Right-to-Left direction support of DiatonicVue." />
   </Head>
   <div class="doc">
     <div class="doc-main">
@@ -29,7 +29,7 @@ const docs = ref([
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
             <h1>RTL Support</h1>
-            <p>Right-to-left direction support of PrimeVue.</p>
+            <p>Right-to-left direction support of DiatonicVue.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ConfirmDialogPassThroughOptions, ConfirmDialogProps } from 'primevue/confirmdialog'
-import ExclamationTriangeIcon from '@primevue/icons/exclamationtriangle'
-import TimesIcon from '@primevue/icons/times'
-import ConfirmDialog from 'primevue/confirmdialog'
+import type { ConfirmDialogPassThroughOptions, ConfirmDialogProps } from 'diatonicvue/confirmdialog'
+import ExclamationTriangeIcon from '@diatonicvue/icons/exclamationtriangle'
+import TimesIcon from '@diatonicvue/icons/times'
+import ConfirmDialog from 'diatonicvue/confirmdialog'
 import { ref } from 'vue'
 import Button from './Button.vue'
 import SecondaryButton from './SecondaryButton.vue'

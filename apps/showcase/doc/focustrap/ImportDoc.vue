@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import FocusTrap from 'primevue/focustrap';
+import FocusTrap from 'diatonicvue/focustrap';
 
 app.directive('focustrap', FocusTrap);
 `,

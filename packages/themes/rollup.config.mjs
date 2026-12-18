@@ -23,7 +23,7 @@ const EXTERNALS = []
 // alias
 const ALIAS_ENTRIES = [
   {
-    find: /^@primevue\/themes\/(.*)$/,
+    find: /^@diatonicvue\/themes\/(.*)$/,
     replacement: path.resolve(__dirname, './src/presets/$1/index.js'),
   },
 ]
@@ -123,7 +123,7 @@ const ENTRY = {
         output: [
           {
             format: 'umd',
-            name: name ?? 'PrimeVue',
+            name: name ?? 'DiatonicVue',
             file: `${output}${minify ? '.min' : ''}.js`,
             globals: GLOBALS,
             exports: 'auto',
@@ -203,7 +203,7 @@ function addLibrary() {
     .filter(dir => dir.isDirectory())
     .forEach(({ name: folderName }) => {
       ENTRY.format.umd({
-        name: `PrimeVue.Themes.${folderName[0].toUpperCase() + folderName.slice(1)}`,
+        name: `DiatonicVue.Themes.${folderName[0].toUpperCase() + folderName.slice(1)}`,
         input: `${process.env.INPUT_DIR}presets/${folderName}/index.js`,
         output: `${process.env.OUTPUT_DIR}umd/${folderName}`,
         minify: true,

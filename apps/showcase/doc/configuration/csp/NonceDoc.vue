@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     csp: {
         nonce: '...'
     }

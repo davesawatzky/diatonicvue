@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import InputMask from 'primevue/inputmask';
+import InputMask from 'diatonicvue/inputmask';
 `,
 })
 </script>

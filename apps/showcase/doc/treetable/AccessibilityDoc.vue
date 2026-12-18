@@ -14,9 +14,9 @@
     <p>Editable cells use custom templating so you need to manage aria roles and attributes manually if required.</p>
 
     <p>
-      Paginator is a standalone component used inside the DataTable, refer to the <PrimeVueNuxtLink to="/paginator">
+      Paginator is a standalone component used inside the DataTable, refer to the <DiatonicVueNuxtLink to="/paginator">
         paginator
-      </PrimeVueNuxtLink> for more information about the accessibility features.
+      </DiatonicVueNuxtLink> for more information about the accessibility features.
     </p>
 
     <h3>Sortable Headers Keyboard Support</h3>

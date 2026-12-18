@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { InputMaskPassThroughOptions, InputMaskProps } from 'primevue/inputmask'
-import InputMask from 'primevue/inputmask'
+import type { InputMaskPassThroughOptions, InputMaskProps } from 'diatonicvue/inputmask'
+import InputMask from 'diatonicvue/inputmask'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

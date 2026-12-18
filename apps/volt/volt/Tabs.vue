@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TabsPassThroughOptions, TabsProps } from 'primevue/tabs'
-import Tabs from 'primevue/tabs'
+import type { TabsPassThroughOptions, TabsProps } from 'diatonicvue/tabs'
+import Tabs from 'diatonicvue/tabs'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

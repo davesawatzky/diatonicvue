@@ -1,10 +1,10 @@
 # UI Kit
 
-Design files for PrimeVue Components.
+Design files for DiatonicVue Components.
 
 ## Adding Prime Icons
 
-PrimeOne uses PrimeIcons, the official icon library by PrimeTek. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps: Open the PrimeIcons file in Figma and move it to your team project. Publish the PrimeIcons file and enable it for all team files in your Team Settings. Return to your PrimeOne file. In the Libraries panel, click on the banner that says “Includes X missing libraries.” From the dropdown, select “ PrimeIcons (Community) ” and click the Swap Library button.
+PrimeOne uses PrimeIcons, the default icon library. To use it effectively within your design system, you need to add PrimeIcons to your Figma environment by following these steps: Open the PrimeIcons file in Figma and move it to your team project. Publish the PrimeIcons file and enable it for all team files in your Team Settings. Return to your PrimeOne file. In the Libraries panel, click on the banner that says “Includes X missing libraries.” From the dropdown, select “ PrimeIcons (Community) ” and click the Swap Library button.
 
 ## Overview
 
@@ -12,15 +12,11 @@ PrimeOne is the official Figma library of UI components designed to match the im
 
 ## Support
 
-The community gathers on GitHub Discussions and Discord to ask questions, share ideas, and discuss the technology. For direct inquiries or suggestions, feel free to contact us at contact@primetek.com.tr .
+The community gathers on GitHub Discussions to ask questions, share ideas, and discuss the technology.
 
 ## Update Prime One
 
 When a new version of PrimeOne is released, follow the steps below to update your files: Download the latest version of PrimeOne from PrimeStore. Unzip the file and upload it to your Figma workspace. Publish the newly uploaded file as a library. In all consumer files, use Swap Library to point to the new version. Once the transition is complete, you can safely unpublish the old PrimeOne library Before each update, it's a good idea to review the Changelog on the Get Started page of the PrimeOne Figma file. Keep in mind that while Swap Library will update most components, any customized components may require manual review and adjustment.
-
-## Licence
-
-Will purchasing a PrimeBlocks license include access to PrimeOne components? No. The PrimeBlocks license does not grant access to the PrimeOne UI Kit. They are separate products with individual licenses.
 
 ## Roadmap
 
@@ -88,7 +84,7 @@ Current known technical limitations are listed at this section. Multiple-value v
 
 ## Prime U I Figma Plugin
 
-PrimeUI Theme Generator Figma plugin is the official tool developed by PrimeTek that provides built-in synchronization capabilities to automate the theme code generation process. Visit the plugin website to learn more about this workflow.
+PrimeUI Theme Generator Figma plugin is the official tool that provides built-in synchronization capabilities to automate the theme code generation process. Visit the plugin website to learn more about this workflow.
 
 ## Resources
 

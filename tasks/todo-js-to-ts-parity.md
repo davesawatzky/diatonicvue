@@ -1,14 +1,14 @@
-# Task List: JS→TS parity migration (primevue)
+# Task List: JS→TS parity migration (diatonicvue)
 
 Companion to `tasks/plan-js-to-ts-parity.md`. **Approved 2026-12-17**
 (scope: user first picked "Directives + services", then revised same
-session: "Do everything in PrimeVue" — styles included). Baselines
+session: "Do everything in DiatonicVue" — styles included). Baselines
 (2026-12-17, at campaign base `b16916d5d`):
-155 non-spec `.js` in primevue/src (123 style runtimes · 7 directive
+155 non-spec `.js` in diatonicvue/src (123 style runtimes · 7 directive
 runtimes · 7 Base\* classes · 7 service dirs/100 lines · 4 event buses ·
 4 composables · TreeDragDropService · 2 generated barrels) · 80 spec files
 (out of scope) · typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) ·
-lint 0E/866W · ratchet primevue 1720 / core 351 / icons 5 / forms 131 ·
+lint 0E/866W · ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 ·
 dts:drift zero-diff · apidoc committed index.json stale legacy (parity vs
 fresh regenerated baselines only).
 
@@ -51,8 +51,8 @@ retired, user decision; see the Core C batch log).
 
 ## Phase 4.5: core (scope amendment 2026-12-17)
 
-- [x] Core A — PrimeVueService · UseAttrSelector · UseId (pilot + full
-      core chain: folder pkg → exports map → primevue alias → core rollup
+- [x] Core A — DiatonicVueService · UseAttrSelector · UseId (pilot + full
+      core chain: folder pkg → exports map → diatonicvue alias → core rollup
       → generate:dts → drift).
 - [x] Core B — utils full merge · api 4 simple siblings → .ts (Api.js
       barrel + FilterService deferred — rationale in the batch log),
@@ -61,7 +61,7 @@ retired, user decision; see the Core C batch log).
       default export; additive flag row) + cast-retirement decision point
       (resolved: retired — 7 bridges → direct default import,
       `3ba72c9e1`; see the batch log).
-- [x] Core D — config/PrimeVue (357) + usestyle/UseStyle (113); addCore
+- [x] Core D — config/DiatonicVue (357) + usestyle/UseStyle (113); addCore
       hardcoded paths follow; d.ts additive flag row + the consumed-declare
       AD-1 exception (see the batch log).
 - [x] Core E — base/Base (new .ts, no d.ts) + BaseStyle +
@@ -103,14 +103,14 @@ retired, user decision; see the Core C batch log).
 
 | Module | Surface | Evidence | Decision |
 |---|---|---|---|
-| `primevue/passthrough` | `usePassThrough` d.ts: `pt1: object, pt2: object` → `pt1?: object, pt2?: object`; third param `options?` → `ptOptions?`; JSDoc added | batch-5 `git diff src/passthrough/index.d.ts` — one hunk, the batch's only non-whitespace declaration diff | **Verbatim wins:** `= {}` defaults kept in the runtime body (dropping them is an observable runtime change; the emitted optionality mirrors them), `ptOptions` identifier kept (the AD-7 normalized check strips param types but preserves identifiers). TS calls are positional — the rename breaks nothing. Zero `usePassThrough` callers in src. |
-| `@primevue/core/service` | d.ts gains `declare const PrimeVueServiceInstance: EventBusOptions` + `export default PrimeVueServiceInstance` (the interface stays verbatim) | core A `git diff src/service/PrimeVueService.d.ts` — +2 lines, additive-only | Merge artifact: the runtime's default export must be declared; the ambient stub never declared it. Additive — existing named-type consumers unaffected (`export *` doesn't carry defaults); the default-import consumers are untyped `.js`. Const named `…Instance`, not `PrimeVueService`: ts/no-redeclare rejects the interface+const same-name pair (probe-verified). |
-| `@primevue/core/basedirective` | d.ts gains `declare const BaseDirective: BaseDirectiveApi` + `export default BaseDirective` + the 9 non-exported local interfaces/types they reference (7 interfaces + 2 type aliases); the types block stays verbatim; the only non-additive line is the widened vue import (`ObjectDirective` added) | core C `712e2726d` — BaseDirective.d.ts diff: +119/-1, additive-only | Merge artifact: the runtime's default export must be declared — the old types module had NO default export, which is exactly why the AD-5 bridges existed. Additive — `export *` consumers unaffected; the 7 primevue bridge consumers move to the direct default import in the retirement follow-up (`3ba72c9e1`). |
-| `@primevue/core/config` | d.ts gains `setup` / `clearConfig` / `setupConfig` declarations (the 3 runtime functions the old types module never stubbed) + the widened vue import (`App` added); the stubbed `defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically (reordered to the runtime export order); `UseStyle.d.ts` zero-diff | core D `a36b58434` — PrimeVue.d.ts diff: +14/−7, additive-only (the −7 are reorder moves that reappear as adds); apidoc semantic diff = 3 ADDED paths under `primevue/src/config/Config.functions`, zero REMOVED | d.ts gap corrected: `setup`/`clearConfig`/`setupConfig` were always `export function` in the old PrimeVue.js (L247/263/270) but the old types module never stubbed them, so the generated d.ts never declared them — `@primevue/core/config` consumers had no types for the 3 functions. The merge pulls the runtime into the types module, closing the gap. Additive — no declaration removed, no signature change; hiding them from the d.ts would require not exporting them in the `.ts` (an AD-7 runtime violation). |
-| 30 style modules `primevue/<dir>/style` (accordion→dataview) | each d.ts gains `declare const <x>Style: BaseStyle` + `export default <x>Style` (the enums/interfaces stay verbatim); the enums with real members gain their first real runtime export | batch 7 `a9f682885` — 30 style d.ts diffs, each +2/−0 additive-only | Merge artifact: the runtime's default export must be declared — the checked-in d.ts declared NO default export at all (consumer default-imports resolved through the .js/.d.ts pairing under allowJs). Additive — `export *` consumers unaffected; the enum members (d.ts-declared but runtime-absent all along) now exist at runtime (Core E phantom-enum precedent, additive). Class-level row: one flag covers all 30, identical shape. |
-| 30 style modules `primevue/<dir>/style` (datepicker→knob) | same additive pair per module | batch 8 `5dcf9d2f4` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
-| 30 style modules `primevue/<dir>/style` (listbox→slider) | same additive pair per module | batch 9 `d705e407f` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
-| 33 style modules `primevue/<dir>/style` (speeddial→virtualscroller) | same additive pair per module | batch 10 `5b64c7d63` — 33 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
+| `diatonicvue/passthrough` | `usePassThrough` d.ts: `pt1: object, pt2: object` → `pt1?: object, pt2?: object`; third param `options?` → `ptOptions?`; JSDoc added | batch-5 `git diff src/passthrough/index.d.ts` — one hunk, the batch's only non-whitespace declaration diff | **Verbatim wins:** `= {}` defaults kept in the runtime body (dropping them is an observable runtime change; the emitted optionality mirrors them), `ptOptions` identifier kept (the AD-7 normalized check strips param types but preserves identifiers). TS calls are positional — the rename breaks nothing. Zero `usePassThrough` callers in src. |
+| `@diatonicvue/core/service` | d.ts gains `declare const DiatonicVueServiceInstance: EventBusOptions` + `export default DiatonicVueServiceInstance` (the interface stays verbatim) | core A `git diff src/service/DiatonicVueService.d.ts` — +2 lines, additive-only | Merge artifact: the runtime's default export must be declared; the ambient stub never declared it. Additive — existing named-type consumers unaffected (`export *` doesn't carry defaults); the default-import consumers are untyped `.js`. Const named `…Instance`, not `DiatonicVueService`: ts/no-redeclare rejects the interface+const same-name pair (probe-verified). |
+| `@diatonicvue/core/basedirective` | d.ts gains `declare const BaseDirective: BaseDirectiveApi` + `export default BaseDirective` + the 9 non-exported local interfaces/types they reference (7 interfaces + 2 type aliases); the types block stays verbatim; the only non-additive line is the widened vue import (`ObjectDirective` added) | core C `712e2726d` — BaseDirective.d.ts diff: +119/-1, additive-only | Merge artifact: the runtime's default export must be declared — the old types module had NO default export, which is exactly why the AD-5 bridges existed. Additive — `export *` consumers unaffected; the 7 diatonicvue bridge consumers move to the direct default import in the retirement follow-up (`3ba72c9e1`). |
+| `@diatonicvue/core/config` | d.ts gains `setup` / `clearConfig` / `setupConfig` declarations (the 3 runtime functions the old types module never stubbed) + the widened vue import (`App` added); the stubbed `defaultOptions`/`useDiatonicVue`/`plugin` declarations regenerate identically (reordered to the runtime export order); `UseStyle.d.ts` zero-diff | core D `a36b58434` — DiatonicVue.d.ts diff: +14/−7, additive-only (the −7 are reorder moves that reappear as adds); apidoc semantic diff = 3 ADDED paths under `diatonicvue/src/config/Config.functions`, zero REMOVED | d.ts gap corrected: `setup`/`clearConfig`/`setupConfig` were always `export function` in the old DiatonicVue.js (L247/263/270) but the old types module never stubbed them, so the generated d.ts never declared them — `@diatonicvue/core/config` consumers had no types for the 3 functions. The merge pulls the runtime into the types module, closing the gap. Additive — no declaration removed, no signature change; hiding them from the d.ts would require not exporting them in the `.ts` (an AD-7 runtime violation). |
+| 30 style modules `diatonicvue/<dir>/style` (accordion→dataview) | each d.ts gains `declare const <x>Style: BaseStyle` + `export default <x>Style` (the enums/interfaces stay verbatim); the enums with real members gain their first real runtime export | batch 7 `a9f682885` — 30 style d.ts diffs, each +2/−0 additive-only | Merge artifact: the runtime's default export must be declared — the checked-in d.ts declared NO default export at all (consumer default-imports resolved through the .js/.d.ts pairing under allowJs). Additive — `export *` consumers unaffected; the enum members (d.ts-declared but runtime-absent all along) now exist at runtime (Core E phantom-enum precedent, additive). Class-level row: one flag covers all 30, identical shape. |
+| 30 style modules `diatonicvue/<dir>/style` (datepicker→knob) | same additive pair per module | batch 8 `5dcf9d2f4` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
+| 30 style modules `diatonicvue/<dir>/style` (listbox→slider) | same additive pair per module | batch 9 `d705e407f` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
+| 33 style modules `diatonicvue/<dir>/style` (speeddial→virtualscroller) | same additive pair per module | batch 10 `5b64c7d63` — 33 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
 
 ## Batch logs
 
@@ -124,7 +124,7 @@ the public API; AD-1's new-file rule applies only to modules without a
 sibling runtime types module (buses, composables, TreeDragDropService).
 **AD-5 option 1 confirmed:** namespace-cast bridge
 `(BaseDirectiveModule as unknown as { default: … }).default` on
-`@primevue/core/basedirective` — zero `any`, zero core churn; the core
+`@diatonicvue/core/basedirective` — zero `any`, zero core churn; the core
 types module is type-only (no default export), verified by probe.
 
 Infra (AD-4):
@@ -157,7 +157,7 @@ does not preserve source blank lines). Surface identical (AD-3); drift
 check consistent (committed file = generator output).
 
 Gates (re-measured 2026-12-17): typecheck 0E ×11 pkgs · unit 439P/0F ·
-lint 0E/3687W · ratchet primevue 1720 / core 351 / icons 5 / forms 131 ·
+lint 0E/3687W · ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 ·
 apidoc index.json byte-identical to pristine baseline · `build:package`
 green — dist/keyfilter verified: index.mjs entry (same external set as
 the old build), index.d.ts, folder pkg main `./index.mjs`, UMD exports
@@ -173,7 +173,7 @@ Findings:
 - `dts:drift` is a post-commit gate by design: it flags any dirty src
   (porcelain over `packages/*/src`), so a mid-batch tree always fails.
   Re-run after the batch commit; zero-diff expected.
-- Showcase resolves `primevue/*` via nuxt alias → src (not the exports
+- Showcase resolves `diatonicvue/*` via nuxt alias → src (not the exports
   map); its folder resolver reads `pkg.module || pkg.main`
   extension-agnostically, so the `.ts` main flows through (core
   `usebase/` precedent). Keyfilter is the first `.ts` entry in the root
@@ -223,14 +223,14 @@ the keyfilter precedent). Types blocks verified verbatim against HEAD —
 four deviations found and fixed before commit (see findings).
 
 Gates (re-measured 2026-12-17, post-commit): typecheck 0E ×11 pkgs ·
-unit 439P/0F of 439 (80 files) · lint 0E/3687W · ratchet primevue 1720 /
+unit 439P/0F of 439 (80 files) · lint 0E/3687W · ratchet diatonicvue 1720 /
 core 351 / icons 5 / forms 131 · apidoc index.json byte-identical to
 pristine baseline · dts:drift zero-diff post-commit.
 
 Findings:
 
 - **d.ts const-title convention:** the generator synthesizes the
-  `**PrimeVue - X**` title from the runtime filename base (PascalCase);
+  `**DiatonicVue - X**` title from the runtime filename base (PascalCase);
   the hand-written const JSDoc must match it or the d.ts surface shifts.
   First badge attempt said `Badge` — caught by the verbatim-diff pass,
   fixed to `BadgeDirective`.
@@ -244,13 +244,13 @@ Findings:
   whitespace-only after the fixes (d.ts regenerated post-fix).
 - Ratchet: the merged files' `any` tokens (ripple 2, badge 4) are all in
   verbatim types blocks already counted in the 1720 baseline; the
-  runtime code introduces none (`unknown`/casts instead) — primevue
+  runtime code introduces none (`unknown`/casts instead) — diatonicvue
   stays exactly at baseline.
 - Specs import extensionless → resolve to `.ts` automatically (ripple +
   badge specs: 4 passed). animateonscroll has **no spec** — its AD-7
   evidence is the manual original-vs-merged review (every diff a
   type-only assertion/cast that compiles away).
-- Ripple's blast radius is ~30 components importing `primevue/ripple`;
+- Ripple's blast radius is ~30 components importing `diatonicvue/ripple`;
   the full 439-test suite + vue-tsc cover it (zero delta).
 
 Commits: `8b79020cb` (code + generated) + ledger backfill (this file).
@@ -294,8 +294,8 @@ Batch-specific decisions:
   active-class guards), `enterActiveClass` inside the enterlistener
   closure (TS narrowing does not cross closures; the original throws on
   undefined there), FocusTrap `parentElement!`/`this.$el!`.
-- Const JSDoc titles: `**PrimeVue - FocusTrap**` (capital T —
-  filename-based, batch-2 convention) and `**PrimeVue - StyleClass**`
+- Const JSDoc titles: `**DiatonicVue - FocusTrap**` (capital T —
+  filename-based, batch-2 convention) and `**DiatonicVue - StyleClass**`
   (keeping the original "declaratively to during" wording) — both
   reproduce the generator synthesis exactly.
 
@@ -305,10 +305,10 @@ batch-2 precedent). Types blocks verified verbatim against HEAD: each
 file's diff is exactly two hunks — the import section + a pure EOF
 append, zero removals outside imports.
 
-Gates (re-measured 2026-12-17, post-commit): vue-tsc primevue 0E ·
+Gates (re-measured 2026-12-17, post-commit): vue-tsc diatonicvue 0E ·
 typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) — StyleClass spec
 **2/2** passed (recon notes said 1 test; re-measured) · lint 0E/3687W ·
-ratchet primevue 1720 / core 351 / icons 5 / forms 131 · apidoc
+ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 · apidoc
 index.json byte-identical to pristine baseline (2616968 bytes) · full
 `build` green — merged runtimes present in `dist/focustrap/index.mjs` +
 the UMD bundle, zero rollup warnings · dts:drift zero-diff post-commit.
@@ -326,14 +326,14 @@ Findings:
   non-null at that point).
 - Ratchet: the merged runtime code introduces zero `any` tokens — the
   `DesignToken<any>` in the types blocks is already counted in the 1720
-  baseline; primevue stays exactly at baseline.
+  baseline; diatonicvue stays exactly at baseline.
 - Blast radius (measured 2026-12-17): 8 styleclass + 13 focustrap
   component importers (non-spec); the full 439-test suite + vue-tsc
   cover them (zero delta).
 - StyleClass.spec.js imports extensionless → resolves to the merged
   `.ts` automatically (same as the batch-2 ripple/badge specs).
 - `prebuild.mjs` run standalone needs the build script's env
-  (`INPUT_DIR=src/ OUTPUT_DIR=dist/` from packages/primevue):
+  (`INPUT_DIR=src/ OUTPUT_DIR=dist/` from packages/diatonicvue):
   `removeBuild` resolves `OUTPUT_DIR` against the CWD and throws on
   undefined; running it that way matches the `build:prebuild` flow
   (dist removal included — dist is untracked and regenerated by
@@ -354,9 +354,9 @@ Batch-specific decisions:
 - `TooltipRuntimeBinding { value?: string | TooltipOptions, arg?,
   modifiers?, instance? }`: the runtime branches on `typeof options.value`
   (string vs object form) in both `beforeMount` and `updated`; `instance`
-  is read unguarded (`options.instance!.$primevue?.config?.zIndex?.tooltip`)
+  is read unguarded (`options.instance!.$diatonicvue?.config?.zIndex?.tooltip`)
   — Vue's `DirectiveBinding.instance` carries an index signature, so
-  `.$primevue` resolves without the core module augmentation.
+  `.$diatonicvue` resolves without the core module augmentation.
 - `TooltipElement` interface: every `$_ptooltip*` bookkeeping field plus
   `$_pWindowResizeEvent` kept **verbatim** (the original's `$_p*` prefix
   quirk — not `$_ptooltip*`, not a typo to normalize); listener fields
@@ -387,7 +387,7 @@ Batch-specific decisions:
   `getModifiers`: `reduce<Record<string, boolean>>` + `acc[val as string]`
   (the object branch narrows to `never` under the string-arg binding
   type; the cast preserves the runtime's implicit string-key coercion).
-- Const JSDoc title `**PrimeVue - Tooltip**` reproduces the generator
+- Const JSDoc title `**DiatonicVue - Tooltip**` reproduces the generator
   synthesis exactly (filename-based PascalCase, batch-2 convention).
 
 Declaration surface: `.d.ts` diff is **whitespace-only** (two blank
@@ -396,9 +396,9 @@ batch-3 precedent). Types block verified verbatim against HEAD: the diff
 is exactly two hunks — the import section (line 13) + a pure EOF append
 (+731 lines), zero removals outside imports.
 
-Gates (re-measured 2026-12-17, post-code-commit): vue-tsc primevue 0E ·
+Gates (re-measured 2026-12-17, post-code-commit): vue-tsc diatonicvue 0E ·
 typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) · lint 0E/3687W ·
-ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at baseline)
+ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 (all at baseline)
 · apidoc index.json byte-identical to pristine baseline (2616968 bytes) ·
 full `build` green — merged runtime present in `dist/tooltip/index.mjs`
 (7 marker hits) + the UMD bundle, zero rollup warnings, no stale
@@ -425,7 +425,7 @@ Findings:
   byte-identical (AD-7 verbatim invariant) and stays inside the batch
   file list. The alternative (downgrading the rule in eslint.config.mjs)
   would shift the repo-wide lint baseline (3687W → 3688W) and widen the
-  blast radius. Zero `eslint-disable` existed in primevue src before this
+  blast radius. Zero `eslint-disable` existed in diatonicvue src before this
   batch — flagged here for review; one-line revert if objected.
 - Recon correction: batch-3 recon suggested tooltip would be the first
   directive using core-injected `cx`/`ptm`/`isUnstyled`/`$attrSelector` —
@@ -433,7 +433,7 @@ Findings:
   declaration was aligned to Ripple's shipped shape instead of inventing
   a new one (the initial optional-`$attrSelector` + `as string` cast
   variant was dropped).
-- Blast radius (measured 2026-12-17): 16 non-spec `primevue/tooltip`
+- Blast radius (measured 2026-12-17): 16 non-spec `diatonicvue/tooltip`
   importers; the full 439-test suite + vue-tsc cover them (zero delta).
 - No tooltip spec (0 files under `src/tooltip`) — AD-7 evidence is the
   normalized-identical machine check + manual review above.
@@ -482,7 +482,7 @@ Batch-specific decisions:
   stop interface. Extensionless imports resolve to `.ts` automatically.
 - Mirror symbol exports (additive): the useconfirm/usedialog/usetoast
   hand-written `.d.ts` mirrors gained `export declare const
-  PrimeVue{Confirm,Dialog,Toast}Symbol: symbol` — the merged services
+  DiatonicVue{Confirm,Dialog,Toast}Symbol: symbol` — the merged services
   import the symbols and the folder package.json `types` resolves to
   the mirrors. Mirrors are not drift-regenerated (only `.ts` files are
   walked), so the additions are hand-maintained.
@@ -491,7 +491,7 @@ Batch-specific decisions:
   and `export function|const|let|var|class|enum`; excludes `export
   declare`/`export type`) — used by prebuild `resolveRuntimeFile` and
   rollup `addFile` `isRuntimeEntry`; Config.ts's
-  `export { default } from '@primevue/core/config'` re-export is the
+  `export { default } from '@diatonicvue/core/config'` re-export is the
   regex motivator. False-positive scan across pure-types modules: empty.
 - tsPlugin resolveId hook (scripts/rollup-plugin-ts.mjs): rollup's
   built-in resolver extension-guesses `.js`/`.mjs` only — Tree.vue's
@@ -513,10 +513,10 @@ imports in TerminalService.ts/Utils.ts brought their d.ts to true
 zero-diff (tsc emit preserves comment position; the originals had the
 comment first, import after).
 
-Gates (re-measured 2026-12-17, post-code-commit): vue-tsc primevue 0E ·
+Gates (re-measured 2026-12-17, post-code-commit): vue-tsc diatonicvue 0E ·
 typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) — Tree.spec.js +
 ConfirmDialog.spec.js green · lint 0E/3687W (zero new eslint-disable) ·
-ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at baseline)
+ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 (all at baseline)
 · apidoc index.json byte-identical to pristine baseline (2616968 bytes)
 · full `build` green — dist verified: config/4 services/utils/
 passthrough ship index.mjs + index.d.ts + folder pkg main `./index.mjs`;
@@ -542,17 +542,17 @@ Findings:
   ternaries); fixed pre-commit, lint back to 0E/3687W.
 - UMD structural facts (verified; pre-existing, provably unchanged):
   `usePassThrough` was never in the UMD barrel (no passthrough section
-  in src/umd/primevue.js); `blockBodyScroll`/`unblockBodyScroll` are
+  in src/umd/diatonicvue.js); `blockBodyScroll`/`unblockBodyScroll` are
   excluded by ES star-export ambiguity — the barrel `export *`s from
-  both `@primevue/core` (-> core Utils -> `@primeuix/utils`, which
+  both `@diatonicvue/core` (-> core Utils -> `@primeuix/utils`, which
   exports the same names) and `../utils/Utils.ts`. The Utils export set
   is byte-identical pre/post (AD-7) and the barrel structure unchanged
   apart from the extension, so the bundle export set is unchanged.
 - Ratchet: the merged files introduce zero new `any` tokens (the
   passthrough `args: any` was already counted verbatim in the baseline)
-  — primevue stays exactly 1720.
-- Spec deps: 24 specs import `primevue/config` + 1 imports
-  `primevue/terminalservice` — both resolve via the prebuild-regenerated
+  — diatonicvue stays exactly 1720.
+- Spec deps: 24 specs import `diatonicvue/config` + 1 imports
+  `diatonicvue/terminalservice` — both resolve via the prebuild-regenerated
   exports map; vite handles `.ts`. Full 439-test suite green.
 - Stale-reference sweep: zero `.js` references to the eight converted
   modules remain; the only `Utils.js` hit is the rollup **core** utils
@@ -565,12 +565,12 @@ Commits: `42614ef83` (code + generated, 33 files) + ledger backfill (this file).
 
 ### Batch 6 — event buses · composables (implemented, gates green, post-commit drift clean)
 
-Converted eight primevue runtimes (AD-1; no merges — every module kept its
+Converted eight diatonicvue runtimes (AD-1; no merges — every module kept its
 own folder): four identical 2-line event bus runtimes (ConfirmationEventBus
 · ToastEventBus · DynamicDialogEventBus · OverlayEventBus — first-ever
 generated types, no mirror existed), the three inject-pattern composables
 (UseConfirm · UseDialog · UseToast — shadow d.ts mirrors -> generated) and
-UseStyle (pure `export * from '@primevue/core/usestyle'`, byte-identical to
+UseStyle (pure `export * from '@diatonicvue/core/usestyle'`, byte-identical to
 its mirror). The eight `.js` runtimes are deleted; folder package.json
 main/module -> `.ts` (8 folders; the four bus folders gain the `types`
 field); root exports map + UMD barrel regenerated (prebuild) — ESM barrel
@@ -608,12 +608,12 @@ Batch-specific decisions:
   identical.
 - Gate regex extension: `TS_VALUE_EXPORT_RE` gains `\bexport\s+\*` —
   UseStyle.ts is a converted pure re-export runtime and would otherwise
-  lose the `primevue/usestyle` entry (the gate never matched `export *`).
+  lose the `diatonicvue/usestyle` entry (the gate never matched `export *`).
   `export type *` stays type-only (the `type` keyword precedes the star).
-  False-positive scan: within primevue/src only Config.ts already carries
+  False-positive scan: within diatonicvue/src only Config.ts already carries
   `export *` (accepted via its default re-export); core's index.ts/utils
   and forms' index.ts are accepted the same way; `.d.ts` mirrors are never
-  gated. Blast radius: primevue prebuild + rollup only (the sole
+  gated. Blast radius: diatonicvue prebuild + rollup only (the sole
   `isTsRuntimeModule` consumers).
 - prebuild: UMD template's four hardcoded composable paths flip `.js` ->
   `.ts` (the batch-1 note "composable paths follow files per-directory");
@@ -627,15 +627,15 @@ Declaration surface: composables mirror-parity (whitespace-only); buses
 carry clean first-ever types; generator run stable — 264 declarations,
 batch 1–5 outputs zero-churn.
 
-Gates (re-measured 2026-12-17, post-code-commit): vue-tsc primevue 0E ·
+Gates (re-measured 2026-12-17, post-code-commit): vue-tsc diatonicvue 0E ·
 typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) · lint 0E/3687W
 (zero new; the two consistent-type-definitions errors fixed pre-commit) ·
-ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at baseline —
+ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 (all at baseline —
 zero new `any` tokens) · apidoc index.json byte-identical to pristine
-baseline (2616968 bytes) · full primevue `build` green — dist verified:
+baseline (2616968 bytes) · full diatonicvue `build` green — dist verified:
 the 8 folders ship index.mjs + index.d.ts + folder pkg (types ->
 ./index.d.ts); UMD bundles all four buses + three composables (the three
-"No PrimeVue … provided!" error strings intact, `@primeuix/utils/eventbus`
+"No DiatonicVue … provided!" error strings intact, `@primeuix/utils/eventbus`
 inlined, no `.ts` source leakage); `dist/tree/index.d.ts` still Tree's
 (batch-5 exclusion intact) · dts:drift zero-diff post-commit (4 packages).
 
@@ -666,12 +666,12 @@ Findings:
 
 Commits: `848c20295` (code + generated, 34 files) + ledger backfill (this file).
 
-### Core A — PrimeVueService · UseAttrSelector · UseId (implemented, gates green, post-commit drift clean)
+### Core A — DiatonicVueService · UseAttrSelector · UseId (implemented, gates green, post-commit drift clean)
 
 First core batch (scope amendment 2026-12-17) — opens the core chain:
-folder pkg -> exports map -> primevue alias -> core rollup ->
+folder pkg -> exports map -> diatonicvue alias -> core rollup ->
 generate:dts -> drift. Core's pre-existing pattern differs from
-primevue's: each module had a `.js` runtime + an ambient
+diatonicvue's: each module had a `.js` runtime + an ambient
 `export declare …` stub `.ts` + a line-identical `.d.ts` mirror. AD-1
 merge replaces the stub with the runtime; the two composable mirrors
 regenerate **byte-identical** (inference matches the stub signatures
@@ -680,11 +680,11 @@ exactly — UseAttrSelector needs zero annotations, UseId the single
 
 Batch-specific decisions:
 
-- PrimeVueService merge: ambient interface stub + bus runtime
+- DiatonicVueService merge: ambient interface stub + bus runtime
   (`export default EventBus()` — the batch-6 bus shape) into one module.
-  Named const (`const PrimeVueServiceInstance: EventBusOptions =
+  Named const (`const DiatonicVueServiceInstance: EventBusOptions =
   EventBus()`) per the bus precedent; the const is **not** named
-  `PrimeVueService` because ts/no-redeclare rejects the interface+const
+  `DiatonicVueService` because ts/no-redeclare rejects the interface+const
   same-name pair — tsc allows the merge (probe-verified: emit is clean)
   but the antfu rule flags it, and the generator's eslint --fix step
   hard-fails on errors (first generate:dts run crashed exactly here).
@@ -692,20 +692,20 @@ Batch-specific decisions:
   generated d.ts gains the default declaration — additive, AD-3 flag
   row above.
 - Core rollup entry discovery: `service` is NOT addFile-discoverable
-  (stem `PrimeVueService` != folder `service`) — addCore hardcodes it,
+  (stem `DiatonicVueService` != folder `service`) — addCore hardcodes it,
   and that line flips to `.ts`. useattrselector/useid ARE
   addFile-discoverable (case-insensitive stem match) and pass the
   `.ts`-runtime gate (folder pkg main/module ends `.ts` — the usebase*
-  shape) via the folder pkg flip. addCore's `config/PrimeVue.js` stays
+  shape) via the folder pkg flip. addCore's `config/DiatonicVue.js` stays
   `.js` (core D).
-- primevue aliases: the three `@primevue/core/{service,useattrselector,
+- diatonicvue aliases: the three `@diatonicvue/core/{service,useattrselector,
   useid}` replacements flip to `.ts`, matching the existing usebase*
-  `.ts` aliases — primevue's tsPlugin already transforms core `.ts`
-  (Badge.vue et al. import `@primevue/core/usebase`; green builds prove
+  `.ts` aliases — diatonicvue's tsPlugin already transforms core `.ts`
+  (Badge.vue et al. import `@diatonicvue/core/usebase`; green builds prove
   the mechanism). `config`/`usestyle`/`utils` aliases stay `.js`
   (cores B/D).
 - Core exports map is hand-carried (core prebuild only syncs metadata —
-  no exports regeneration like primevue's): three entries flipped by
+  no exports regeneration like diatonicvue's): three entries flipped by
   hand.
 - generate:dts guard untouched: core still requires explicit dirs
   (`RUNTIME_TS_PACKAGES`); the package script's dir list already
@@ -713,19 +713,19 @@ Batch-specific decisions:
 
 Declaration surface: UseAttrSelector.d.ts + UseId.d.ts regenerate
 byte-identical (better than batch 6 — the one-line stubs have no import
-blocks to drift); PrimeVueService.d.ts +2 additive lines (flag row).
+blocks to drift); DiatonicVueService.d.ts +2 additive lines (flag row).
 index.d.ts regenerates zero-churn (the star re-export carries named
 exports only — the new default doesn't ripple).
 
 Gates (re-measured 2026-12-17, post-code-commit): core tsc 0E ·
-primevue vue-tsc 0E · typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80
+diatonicvue vue-tsc 0E · typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80
 files) · lint 0E/3687W (zero new; the no-redeclare error fixed
-pre-commit by the const rename) · ratchet primevue 1720 / core 351 /
+pre-commit by the const rename) · ratchet diatonicvue 1720 / core 351 /
 icons 5 / forms 131 (all at baseline — zero new `any` tokens) · apidoc
 index.json byte-identical to pristine baseline (2616968 bytes) · core
 build green — dist/service, dist/useattrselector, dist/useid ship
 index.mjs + index.d.ts + folder pkg; annotations stripped in dist
-(`function useId(initialValue)`) · primevue build green — UMD bundles
+(`function useId(initialValue)`) · diatonicvue build green — UMD bundles
 the merged core runtimes (`pv_id` marker, `replaceAll(/v-|-/g` intact),
 no `.ts` leakage, batch-6 entries intact · dts:drift zero-diff
 post-commit (4 packages).
@@ -735,8 +735,8 @@ AD-7 evidence (machine check, all 3 pairs): both sides transpiled with
 + `--allowJs`) and diffed — 2/3 **byte-identical** (UseAttrSelector:
 pure rename; UseId: the single param annotation erases) + 1/3 differing
 **only** in the documented non-observable binding conversion
-(`export default EventBus();` -> `const PrimeVueServiceInstance =
-EventBus(); export default PrimeVueServiceInstance;` — the batch 5/6
+(`export default EventBus();` -> `const DiatonicVueServiceInstance =
+EventBus(); export default DiatonicVueServiceInstance;` — the batch 5/6
 category). Nothing else differs.
 
 Findings:
@@ -746,7 +746,7 @@ Findings:
   eslint step turns it into a hard failure. Rule of thumb for later core
   batches: never name a runtime const after a sibling interface in the
   same module.
-- Core's d.ts story differs from primevue's: mirrors were hand-written
+- Core's d.ts story differs from diatonicvue's: mirrors were hand-written
   line-identical copies of the ambient stubs; after the merge the
   generator owns them (drift-checked). The remaining core runtime-`.ts`
   folders (usebase*) keep their hand-maintained mirrors — the
@@ -781,7 +781,7 @@ Batch-specific decisions:
   HelperSet's `helpers`/`type` stay plain `@internal private` (the old
   JS had bare `helpers;`/`type;` fields → the native-field emit
   matches the old output). First repo use of stripInternal — scoped
-  to the core tsconfig (primevue untouched); no other core module
+  to the core tsconfig (diatonicvue untouched); no other core module
   carries `@internal` markers, so the emit effect is confined to
   Utils.ts.
 - HelperSet ctor: the published d.ts pins `constructor(options:
@@ -808,10 +808,10 @@ Batch-specific decisions:
   modules without a standalone d.ts must be excluded — their published
   types live in Api.ts (`export declare const …`).
 - Pointers: utils folder pkg main/module → `./Utils.ts`; core exports
-  `./utils` → `./src/utils/Utils.ts`; primevue rollup
-  `@primevue/core/utils` alias → Utils.ts (retiring the batch-5 note
+  `./utils` → `./src/utils/Utils.ts`; diatonicvue rollup
+  `@diatonicvue/core/utils` alias → Utils.ts (retiring the batch-5 note
   at rollup.config.mjs:132). The `./api` exports entry, the api folder
-  pkg, and the primevue api alias stay Api.js (barrel deferred).
+  pkg, and the diatonicvue api alias stay Api.js (barrel deferred).
 - tsconfig key order: jsonc/sort-keys (antfu default) is not
   alphabetical — eslint --fix placed `stripInternal` after `noEmit`
   (before `esModuleInterop`).
@@ -842,11 +842,11 @@ Declaration surface: Utils.d.ts + Api.d.ts regenerate BYTE-IDENTICAL
 Gates (re-measured 2026-12-17, post-code-commit): core tsc 0E ·
 typecheck 0E ×11 pkgs · unit 439P/0F of 439 (80 files) · lint
 0E/3687W (the single jsonc/sort-keys error fixed pre-commit by
---fix) · ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all
+--fix) · ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 (all
 at baseline — zero new `any` tokens) · core build green — dist/utils
 ships the merged runtime (named exports + star re-export intact,
 `pv_id_` marker present), dist/api keeps `ToastSeverities as
-ToastSeverity`, no `.ts` leakage · primevue build green (UMD + ESM) ·
+ToastSeverity`, no `.ts` leakage · diatonicvue build green (UMD + ESM) ·
 dts:drift zero-diff post-commit (4 packages, 14 d.ts regenerated) ·
 apidoc: semantic parity vs the HEAD build = 0 paths (see findings —
 the fixed-baseline byte gate is stale vs HEAD).
@@ -895,7 +895,7 @@ Third core batch, the AD-5 enabler: the 342-line `BaseDirective.js`
 runtime merges into the existing `BaseDirective.ts` types module (AD-1).
 First core merge whose generated d.ts carries the runtime's own default
 export — the enabler AD-5 always waited for — so the close-out decision
-point (retire the 7 primevue namespace-cast bridges?) went to the user:
+point (retire the 7 diatonicvue namespace-cast bridges?) went to the user:
 **retire now**, landed as a follow-up fix-forward commit so the merge
 stays pure core.
 
@@ -928,9 +928,9 @@ Batch-specific decisions:
 - nuxt-module tsconfig gains `allowJs: true`: the `.js` → `.ts` exports
   flip pulls the merged module into nuxt-module's typecheck program (the
   core `index.d.ts` barrel + the directive d.ts mirrors import
-  `@primevue/core/basedirective`), where its `@primevue/core/base`
+  `@diatonicvue/core/basedirective`), where its `@diatonicvue/core/base`
   import resolves to `Base.js` — no d.ts until core E. Matches the
-  showcase/volt/mcp/primevue/core precedent; nuxt-module was the only
+  showcase/volt/mcp/diatonicvue/core precedent; nuxt-module was the only
   core-source-checking program without allowJs and passed before only
   because basedirective resolved to `.js` + adjacent `.d.ts`.
 - Cast retirement (user decision at close-out): the 7 consumers (Tooltip
@@ -938,7 +938,7 @@ Batch-specific decisions:
   StyleClass) drop `import * as BaseDirectiveModule` + the
   `as unknown as {default:...}` bridge + the bridge-only
   `<X>DirectiveDefinition` interfaces for a direct `import BaseDirective
-  from '@primevue/core/basedirective'` (-194 lines net). Typing
+  from '@diatonicvue/core/basedirective'` (-194 lines net). Typing
   trade-off accepted and recorded: the core `extend: (...args: unknown[])`
   no longer contextualizes the definition literals (the
   `methods`-presence check is gone); every definition hook keeps its
@@ -954,20 +954,20 @@ Declaration surface: BaseDirective.d.ts regenerates with the types block
 verbatim + the ADDITIVE default export (flag row above) + the 9
 non-exported local interfaces/types they reference; the other 13 core
 d.ts are byte-identical no-ops (zero drift confirmed). The retirement
-changes NO primevue mirrors — all 264 regenerate byte-identical (the
+changes NO diatonicvue mirrors — all 264 regenerate byte-identical (the
 definition interfaces and the bridge const were module-local).
 
 Gates (re-measured 2026-12-17). Merge state: core tsc 0E · typecheck 0E
 ×11 pkgs · unit 439P/0F of 439 (80 files) · lint 0E/3687W (exact
-baseline) · ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all
+baseline) · ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 (all
 at baseline — the merged file carries exactly the 12 types-block
 tokens) · core build green (dist/basedirective ships the merged runtime;
-the published d.ts carries the default export) · primevue build green
+the published d.ts carries the default export) · diatonicvue build green
 (UMD inlines the runtime via the rollup alias; ESM kept the external
-bridge import until the retirement). Retirement state: primevue tsc 0E ·
+bridge import until the retirement). Retirement state: diatonicvue tsc 0E ·
 typecheck 0E ×11 · unit 439P/0F · lint 0E/3687W · ratchet at baseline ·
-primevue build green (ESM chunks ship `import BaseDirective from
-'@primevue/core/basedirective'`; UMD still inlines) · apidoc semantic
+diatonicvue build green (ESM chunks ship `import BaseDirective from
+'@diatonicvue/core/basedirective'`; UMD still inlines) · apidoc semantic
 parity = 0 paths (IDENTICAL) vs the Core A-era HEAD reference — one diff
 covers the Core B + Core C slices; the Core B slice was already measured
 0 against that same reference, and the surface excludes basedirective
@@ -1002,32 +1002,32 @@ Findings:
 Commits: `712e2726d` (merge, 7 files, +604/-348) + `3ba72c9e1`
 (bridge retirement, 7 files, +7/-201) + ledger backfill (this file).
 
-### Core D — config/PrimeVue + usestyle/UseStyle (implemented, gates green, post-commit drift clean)
+### Core D — config/DiatonicVue + usestyle/UseStyle (implemented, gates green, post-commit drift clean)
 
-Fourth core batch: the 357-line `PrimeVue.js` runtime merges into the
-existing `PrimeVue.ts` types module, and the 113-line `UseStyle.js` runtime
+Fourth core batch: the 357-line `DiatonicVue.js` runtime merges into the
+existing `DiatonicVue.ts` types module, and the 113-line `UseStyle.js` runtime
 merges into the existing `UseStyle.ts` types module (AD-1). This is the
-batch that flips both `@primevue/core/config` and `@primevue/core/usestyle`
+batch that flips both `@diatonicvue/core/config` and `@diatonicvue/core/usestyle`
 entry points to their typed modules — the core exports map, both folder
-package.json main/module, the core rollup addCore input, and the primevue
+package.json main/module, the core rollup addCore input, and the diatonicvue
 rollup aliases — deleting both runtime `.js` files.
 
 Batch-specific decisions:
 
 - Consumed declares (AD-1's recorded exception): the old types modules were
   not interfaces-only — they carried `declare` stubs for the runtime's own
-  exports (`PrimeVue.ts`: `export declare const defaultOptions`,
-  `export declare function usePrimeVue`, `declare const plugin`;
+  exports (`DiatonicVue.ts`: `export declare const defaultOptions`,
+  `export declare function useDiatonicVue`, `declare const plugin`;
   `UseStyle.ts`: `export declare function useStyle`). The merge consumed
   those stubs — the real runtime now supplies the values — so the stub lines
   are removed; the interfaces themselves stay verbatim. `export default
   plugin` moves to follow the new `const plugin: Plugin = {...}`.
-- PrimeVue typing design (zero new `any` tokens): `defaultOptions:
-  PrimeVueConfiguration = {...} as unknown as PrimeVueConfiguration`;
-  `usePrimeVue(): { config: PrimeVueConfiguration }` returns `PrimeVue as
-  { config: PrimeVueConfiguration }`; the double call-site casts
+- DiatonicVue typing design (zero new `any` tokens): `defaultOptions:
+  DiatonicVueConfiguration = {...} as unknown as DiatonicVueConfiguration`;
+  `useDiatonicVue(): { config: DiatonicVueConfiguration }` returns `DiatonicVue as
+  { config: DiatonicVueConfiguration }`; the double call-site casts
   `mergeKeys(defaultOptions as unknown as Record<string, unknown>, options)`
-  and `setup(app, configOptions as unknown as PrimeVueConfiguration)` are
+  and `setup(app, configOptions as unknown as DiatonicVueConfiguration)` are
   required because the required `locale` member breaks direct comparability
   (TS2352 on a single cast); `newTheme as string` on the globalProperties
   assignment; `const plugin: Plugin` + `export default plugin`.
@@ -1042,13 +1042,13 @@ Batch-specific decisions:
   AnimateOnScroll); return `} as unknown as Style` — the object carries an
   extra `el` member and `readonly(isLoaded)` (a Readonly<Ref>, not boolean),
   neither of which survives a single cast.
-- The plugin-const shape is the batch's only PrimeVue transpile delta (2
+- The plugin-const shape is the batch's only DiatonicVue transpile delta (2
   lines, below). The alternative — an inline `export default {...}` — would
   keep the diff at zero but degrade the generated d.ts to `declare const
   _default`, losing the named `Plugin` type on the public surface.
   Named-const wins for d.ts clarity.
 - The merged files carry exactly the 4 existing types-block `any` tokens
-  (PrimeVue.ts:21-22, UseStyle.ts:18,26); the old runtime `.js` files had 0;
+  (DiatonicVue.ts:21-22, UseStyle.ts:18,26); the old runtime `.js` files had 0;
   zero new (core ratchet unchanged at 351 — the 4 tokens are the same ones
   the pre-merge types modules already carried).
 
@@ -1056,8 +1056,8 @@ Declaration surface: `UseStyle.d.ts` regenerates BYTE-IDENTICAL — the real
 `useStyle(css, options: StyleOptions = {})` emits the same
 `useStyle(css, options?: StyleOptions)` declaration the consumed stub
 produced (TS normalizes a defaulted param to optional in d.ts emit).
-`PrimeVue.d.ts` is additive-only (flag row above): the stubbed
-`defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically
+`DiatonicVue.d.ts` is additive-only (flag row above): the stubbed
+`defaultOptions`/`useDiatonicVue`/`plugin` declarations regenerate identically
 (reordered to the runtime export order), and `setup`/`clearConfig`/
 `setupConfig` are newly declared — the d.ts gap the runtime's exports always
 had but the types module never stubbed. Every other regenerated declaration
@@ -1066,16 +1066,16 @@ across all 4 packages.
 
 Gates (re-measured 2026-12-17). core tsc 0E · typecheck 0E ×11 pkgs · unit
 439P/0F of 439 (80 files) · lint 0E/3685W (net −2 vs the 3687 baseline: the
-old `PrimeVue.js` carried two `ts/no-use-before-define` warnings —
+old `DiatonicVue.js` carried two `ts/no-use-before-define` warnings —
 `clearConfig`/`setupConfig` referenced in `setup` before their declarations
 — and the merged `.ts` does not; probe-verified the TS rule does not flag
 the hoisted-function pattern in `.ts`, and function hoisting makes
-declaration order runtime-non-observable) · ratchet primevue 1720 / core 351
+declaration order runtime-non-observable) · ratchet diatonicvue 1720 / core 351
 / icons 5 / forms 131 (all at baseline) · core build green (dist/config +
 dist/usestyle ship the merged runtime; the published config d.ts carries the
-additive surface) · primevue build green (UMD inlines the runtime via the
+additive surface) · diatonicvue build green (UMD inlines the runtime via the
 rollup alias) · apidoc semantic vs the baseline = 3 ADDED paths (setup /
-clearConfig / setupConfig under `primevue/src/config/Config.functions`),
+clearConfig / setupConfig under `diatonicvue/src/config/Config.functions`),
 zero REMOVED — the typedoc star re-export resolves into core's declarations
 · dts:drift zero-diff post-commit (4 packages, zero diff; 14 declaration
 files regenerated idempotently).
@@ -1083,14 +1083,14 @@ files regenerated idempotently).
 AD-7 evidence (machine check): merge — old vs merged, both transpiled with
 `tsc --removeComments` (target es2022, module esnext, `--noResolve`;
 `--allowJs` for the .js side) and diffed: `UseStyle` **BYTE-IDENTICAL**;
-`PrimeVue` differs in exactly the 2 documented lines — `export default {`
+`DiatonicVue` differs in exactly the 2 documented lines — `export default {`
 becomes `const plugin = {`, plus an appended `export default plugin;` (the
 named-const shape above). No statement splits/merges, no added guards; every
 annotation/assertion/cast erases.
 
 Findings:
 
-- Consumed declares: config/PrimeVue + usestyle/UseStyle shipped `declare`
+- Consumed declares: config/DiatonicVue + usestyle/UseStyle shipped `declare`
   stubs for their runtime exports in the old types modules; the merge
   consumes them (AD-1 exception). The public d.ts surface is unchanged for
   the stubbed members and additive for the 3 never-stubbed functions.
@@ -1098,7 +1098,7 @@ Findings:
   (`options: StyleOptions = {}`) emits the same optional-param declaration
   (`options?`) the old `declare` stub carried — which is why UseStyle.d.ts
   is zero-diff despite the `.ts` stub→runtime swap.
-- Stale-reference sweep: zero references to the deleted `config/PrimeVue.js`
+- Stale-reference sweep: zero references to the deleted `config/DiatonicVue.js`
   or `usestyle/UseStyle.js` paths remain in sources (the only hits are
   provenance comments naming the old `.js` — intentional historical prose,
   per the batch-6 convention).
@@ -1110,12 +1110,12 @@ Commits: `a36b58434` (merge, 10 files, +547/-497) + ledger backfill (this file).
 Fifth core batch: the 18-line `Base.js` runtime becomes the new `Base.ts`
 (no types module existed), and the 113-line `BaseStyle.js` / 5-line
 `BaseComponentStyle.js` runtimes merge into their existing typed modules
-(AD-1). This is the batch that flips the `@primevue/core/base/style`,
-`@primevue/core/base`, and `@primevue/core/basecomponent/style` entry
+(AD-1). This is the batch that flips the `@diatonicvue/core/base/style`,
+`@diatonicvue/core/base`, and `@diatonicvue/core/basecomponent/style` entry
 points to their typed modules — the core exports map, the three folder
-package.json main/module, and the three primevue rollup aliases — deleting
+package.json main/module, and the three diatonicvue rollup aliases — deleting
 all three runtime `.js` files. It establishes the merge pattern phase 5
-reuses for all 123 primevue style modules.
+reuses for all 123 diatonicvue style modules.
 
 Batch-specific decisions:
 
@@ -1170,13 +1170,13 @@ Batch-specific decisions:
 
 Gates (re-measured 2026-12-17). core tsc 0E · typecheck 0E ×11 pkgs · unit
 439P/0F of 439 (80 files) · lint 0E/3685W (identical to baseline, zero
-delta) · ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at
+delta) · ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 (all at
 baseline — the merged files carry exactly the types-block `any` tokens;
 the additions are casts/`!` only) · d.ts regen: `BaseStyle.d.ts` +
 `BaseComponentStyle.d.ts` BYTE-IDENTICAL, 14 declarations regenerated, no
 `Base.d.ts` emitted · dts:drift zero-diff post-commit (4 packages, zero
 diff) · core build green (dist/base/style exports `BaseClasses` + default,
-dist/base/ has no index.d.ts, both style d.ts copied unchanged) · primevue
+dist/base/ has no index.d.ts, both style d.ts copied unchanged) · diatonicvue
 build green (the merged css is inlined into component bundles via the
 flipped aliases — `p-hidden-accessible` present in dist).
 
@@ -1222,7 +1222,7 @@ Per-module shape (all 30 identical):
 
 - types block verbatim; runtime section appended under the provenance
   comment: value imports (original order) + `import BaseStyleRuntime from
-  '@primevue/core/base/style'` (Core E rename precedent — the verbatim
+  '@diatonicvue/core/base/style'` (Core E rename precedent — the verbatim
   block binds the name `BaseStyle` to the same-module interface),
   `const <x>Style: BaseStyle = BaseStyleRuntime.extend({...})`,
   `export default <x>Style`. The annotation is load-bearing: unannotated,
@@ -1288,7 +1288,7 @@ typecheck):
   pointer flip, run the component specs that consume the flipped style.
 
 Gates (re-measured): vue-tsc 0E · typecheck 0E ×11 · unit 439P/0F (80
-files) · lint 0E/3685W (zero new vs baseline) · any:ratchet primevue 1720
+files) · lint 0E/3685W (zero new vs baseline) · any:ratchet diatonicvue 1720
 / core 351 / icons 5 / forms 131 all at baseline (zero new tokens across
 30 merges) · AD-7 harness 30/30 · 30 style d.ts each +2/−0 additive ·
 dts:drift zero-diff (post-commit) · stale-reference sweep: zero references
@@ -1338,7 +1338,7 @@ New merge decisions:
 - inputchips: first file where `Record<string, unknown>` props cannot
   work — `props.modelValue.length` and `instance.inputValue.length`
   force a structural props/instance (`modelValue: { length: unknown } |
-  null`, nested `$primevue.config`). Structural props is the established
+  null`, nested `$diatonicvue.config`). Structural props is the established
   escape (batch-7 carousel/cascadeselect precedents).
 - Verbatim typo preservation: galleria's `firstItemAciveIndex` and
   inputnumber's `maxBoundry`/`minBoundry` are the upstream spellings; the
@@ -1356,7 +1356,7 @@ interpolations all erase cleanly.
 
 Gates (re-measured): vue-tsc 0E · typecheck 0E ×11 · unit 439P/0F (80
 files, run post-flip per the batch-7 protocol) · lint 0E/3685W (zero new
-vs baseline) · any:ratchet primevue 1720 / core 351 / icons 5 / forms 131
+vs baseline) · any:ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131
 all at baseline · 30 style d.ts each +2/−0 additive · dts:drift
 zero-diff (post-commit) · stale-reference sweep: zero references to the
 30 deleted `.js` paths.
@@ -1430,11 +1430,11 @@ with the `let columnClass: string` annotation erases cleanly.
 
 Gates (re-measured): vue-tsc 0E · typecheck 0E ×11 · unit 439P/0F (80
 files, run post-flip per the batch-7 protocol) · lint 0E/3685W (zero new
-vs baseline) · any:ratchet primevue 1720 / core 351 / icons 5 / forms 131
+vs baseline) · any:ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131
 all at baseline · 30 style d.ts each +2/−0 additive · dts:drift
 zero-diff (post-commit) · stale-reference sweep: zero references to the
 30 deleted `.js` paths in hand-maintained sources. Generated barrels
-excluded, with the state recorded: `src/umd/primevue.js` is
+excluded, with the state recorded: `src/umd/diatonicvue.js` is
 auto-generated and rewritten by `scripts/prebuild.mjs` at build time
 (`build:package` runs prebuild before rollup), so its checked-in copy —
 last regenerated before batch 7 — still carries `.js` paths for every
@@ -1512,16 +1512,16 @@ enum-IIFE addition, default→const conversion).
 
 Gates (re-measured): vue-tsc 0E (first run) · typecheck 0E ×11 · unit
 439P/0F (80 files, run post-flip per the batch-7 protocol) · lint
-0E/3685W (zero new vs baseline) · any:ratchet primevue 1720 / core 351 /
+0E/3685W (zero new vs baseline) · any:ratchet diatonicvue 1720 / core 351 /
 icons 5 / forms 131 all at baseline · 33 style d.ts each +2/−0 additive ·
 dts:drift zero-diff (post-commit) · stale-reference sweep: zero
 references to the 33 deleted `.js` paths in hand-maintained sources
 (generated barrels excluded; the prebuild UMD-template editor/chart
 hardcoded `.js` entries remain queued for close-out per AD-6).
 
-Phase close-out evidence: `find packages/primevue/src -name '*Style.js'
+Phase close-out evidence: `find packages/diatonicvue/src -name '*Style.js'
 ! -path '*/umd/*'` → 0 files; 123 style dirs / 123 tracked merged `.ts`
-modules — every primevue style runtime is now a typed module (batches
+modules — every diatonicvue style runtime is now a typed module (batches
 7-10: 30 + 30 + 30 + 33 = 123). Remaining phase work is the Final
 section: close-out (build:check · build:packages dist parity · barrels
 revisit per AD-6).
@@ -1530,7 +1530,7 @@ Commits: `5b64c7d63` (merge, 133 files, +1766/−1001) + ledger backfill (this f
 
 ### Close-out — campaign complete (2026-12-17)
 
-All in-scope runtimes are typed modules: primevue batches 1-10 + Core
+All in-scope runtimes are typed modules: diatonicvue batches 1-10 + Core
 A-E; styles phase closed at batch 10 (123/123). Final evidence, all
 re-measured on HEAD `260e0643d` + this ledger:
 
@@ -1538,19 +1538,19 @@ Gates:
 
 - `build:check` exit 0: lint 0E/3685W (root `eslint .`; note — the
   dts:drift script runs its own informational eslint over the generated
-  d.ts files and prints per-package warning summaries (845W primevue /
+  d.ts files and prints per-package warning summaries (845W diatonicvue /
   93W forms this run) — pre-existing, warnings-only, not the baseline
   number) · typecheck 0E ×11 · dts:drift zero-diff (4 packages) ·
-  any:ratchet primevue 1720 / core 351 / icons 5 / forms 131 all at
+  any:ratchet diatonicvue 1720 / core 351 / icons 5 / forms 131 all at
   baseline · security:check exit 0 (`pnpm audit --prod --audit-level
   high`: 4 vulns, 1 low + 3 moderate — under the high gate).
 - `build:packages` exit 0 (all 10 steps: metadata · resolver · core ·
   lib · module · themes · icons · mcp · forms · apps). First full build
   since the migration: zero "Could not resolve" errors; the UMD build
-  (`dist/umd/primevue.min.js`) validates the barrel fix — the stale
+  (`dist/umd/diatonicvue.min.js`) validates the barrel fix — the stale
   editor/chart `.js` template entries would have broken it.
 - Unit re-run post-build: 439P/0F (80 files).
-- Preview smoke: showcase preview HTTP 200, title "PrimeVue - Vue UI
+- Preview smoke: showcase preview HTTP 200, title "DiatonicVue - Vue UI
   Component Library".
 - Tree integrity: the full build leaves zero tracked-file diff —
   prebuild inside `build:package` is idempotent against the checked-in
@@ -1572,9 +1572,9 @@ Barrels (AD-6 revisit — done, `260e0643d`):
 
 - prebuild UMD template: editor/chart style `.js` → `.ts` (4 lines; the
   debt batches 7/8 left when those two style runtimes merged).
-- src/umd/primevue.js regenerated (diff exactly 246/246 = 123 modules ×
+- src/umd/diatonicvue.js regenerated (diff exactly 246/246 = 123 modules ×
   2 export lines); src/index.js + src/index.d.ts regenerate zero-diff.
-- Core's barrel needs no change: hand-maintained, `@primevue/core/*`
+- Core's barrel needs no change: hand-maintained, `@diatonicvue/core/*`
   package-style imports, core prebuild writes nothing.
 - The barrels themselves stay generated artifacts (AD-6) — only their
   stale references were retired.

@@ -3,8 +3,8 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Splitter from 'primevue/splitter';
-import SplitterPanel from 'primevue/splitterpanel';
+import Splitter from 'diatonicvue/splitter';
+import SplitterPanel from 'diatonicvue/splitterpanel';
 `,
 })
 </script>

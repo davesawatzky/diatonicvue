@@ -68,8 +68,8 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>MCP Server - PrimeVue</Title>
-    <Meta name="description" content="Model Context Protocol (MCP) server for PrimeVue component library." />
+    <Title>MCP Server - DiatonicVue</Title>
+    <Meta name="description" content="Model Context Protocol (MCP) server for DiatonicVue component library." />
   </Head>
   <div class="doc">
     <div class="doc-main">
@@ -77,7 +77,7 @@ const docs = ref([
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
             <h1>MCP Server</h1>
-            <p>Model Context Protocol (MCP) server for PrimeVue component library. Provides AI assistants with comprehensive access to PrimeVue component documentation.</p>
+            <p>Model Context Protocol (MCP) server for DiatonicVue component library. Provides AI assistants with comprehensive access to DiatonicVue component documentation.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

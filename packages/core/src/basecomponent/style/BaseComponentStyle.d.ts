@@ -1,11 +1,10 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module basecomponentstyle
  *
  */
-import type { BaseStyle, BaseStyleModule } from '@primevue/core/base/style'
+import type { BaseStyle, BaseStyleModule } from '@diatonicvue/core/base/style'
 
 export declare enum BaseComponentClasses {
 }

@@ -1,7 +1,7 @@
 # Task List: forms JS→TS parity migration
 
 Companion to `tasks/plan-forms-js-to-ts-parity.md`. **Started 2026-12-18**
-(HEAD `78c17c2ec`). Clears follow-up #1 of the primevue parity campaign
+(HEAD `78c17c2ec`). Clears follow-up #1 of the diatonicvue parity campaign
 close-out: the nine `.js` runtimes in `packages/forms`.
 
 Baselines (re-measured live 2026-12-18): forms typecheck 0E · eslint 0E/148W ·
@@ -18,7 +18,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
 
 - [x] **Batch 1 — FormStyle + FormFieldStyle.** Merge each style runtime into
       its `.ts` types module (ButtonStyle.ts pattern: `import BaseStyleRuntime
-      from '@primevue/core/base/style'` value import + `BaseStyleRuntime.extend`
+      from '@diatonicvue/core/base/style'` value import + `BaseStyleRuntime.extend`
       + const-ified default export; the `FormClasses` enum + `FormStyle`
       interface stay). Delete both `.js`. Regenerate both `.d.ts`. Verify
       rollup `addStyle` picks `.ts` (the `.js`-wins skip no longer triggers).
@@ -77,7 +77,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
   does not block. `zod/index.d.ts` regenerates byte-identical.
 - **`"./*"` wildcard repoint DEFERRED to batch 3** (plan adjustment): useform's
   `.ts` twin is still type-only, so a premature `"./*" → index.ts` repoint
-  would break runtime resolution of `@primevue/forms/useform`. Batch 2 uses
+  would break runtime resolution of `@diatonicvue/forms/useform`. Batch 2 uses
   explicit `./resolvers/*` entries → `.ts` instead (widest tooling
   compatibility); the wildcard repoint lands in batch 3 with the last
   index.js runtime folder.
@@ -85,7 +85,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
   `./index.ts` (core usestyle's converted convention). The rollup
   `update.packageJson` hook rewrites dist copies to `./index.mjs` regardless,
   so dist is unaffected by the source shim value.
-- No runtime consumers of `@primevue/forms/useform` or `/resolvers/*` exist
+- No runtime consumers of `@diatonicvue/forms/useform` or `/resolvers/*` exist
   outside the package in this repo (docs live elsewhere) — the exports map
   exists for the published package; kept correct regardless.
 - AD-7: all five dist resolver modules **BYTE-IDENTICAL** to baseline
@@ -103,7 +103,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
       useForm`. Type the body from the existing permissive interfaces + `as`
       casts — **zero new `any` literals** (ratchet ≤ 131). Delete `index.js`.
       Regenerate `index.d.ts` (gains the `useForm` function declaration — AD-3
-      additive). Repoint rollup `addUseForm()` + the `@primevue/forms/useform`
+      additive). Repoint rollup `addUseForm()` + the `@diatonicvue/forms/useform`
       alias + package.json (`./*` / useform) at `index.ts`. Gates: typecheck ·
       eslint · dts:drift · **any:ratchet (hard gate)** · build + **dist/useform
       diff** · showcase preview smoke (forms docs exercise `useForm`). Commit.
@@ -169,7 +169,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
   explicit entry. Node `import.meta.resolve` verified: `useform`→`.ts`,
   `.`→`.js` (barrel — batch 4), resolvers→`.ts`, styles→`.ts`.
 - The barrel does NOT export `useform` (only form/formfield/styles) — the
-  real `@primevue/forms/useform` consumer is `Form.vue` (value import),
+  real `@diatonicvue/forms/useform` consumer is `Form.vue` (value import),
   covered by the forms rollup build (alias path, dist proven identical) +
   node resolution (exports path). Showcase docs import no `useForm`
   directly (105 resolver imports + 2 barrel imports).
@@ -207,15 +207,15 @@ the plan's flag list; counts are re-measured, never quoted from memory.
   only affects source consumers (the showcase workspace).
 - Typecheck inclusion probe: `src/index.ts` was already inside the tsconfig
   (`include: **/*.ts`) and already passing — the self-referential
-  `export * from '@primevue/forms/form'` resolves via the tsconfig `paths`
+  `export * from '@diatonicvue/forms/form'` resolves via the tsconfig `paths`
   mapping. Probe: an intentional type error in the barrel was caught by
-  `pnpm --filter @primevue/forms typecheck`, then reverted.
+  `pnpm --filter @diatonicvue/forms typecheck`, then reverted.
 - Regenerated `index.d.ts` **byte-identical** (zero surface delta — the
   barrel re-exports only form/formfield/styles; it does not export useform).
 - **AD-7 strongest form:** `dist/index.mjs` **byte-identical** to the
   `.js`-built baseline (diff exit 0).
-- Node resolution post-repoint: `@primevue/forms` → `src/index.ts`,
-  `@primevue/forms/useform` → merged `.ts`.
+- Node resolution post-repoint: `@diatonicvue/forms` → `src/index.ts`,
+  `@diatonicvue/forms/useform` → merged `.ts`.
 - Showcase build (root-entry swap, the docs' 2 barrel imports + every
   workspace consumer): exit 0, zero errors (24.9s), zero tracked delta.
 - Gate results: typecheck 0E · eslint 0E/148W (exactly baseline) · ratchet
@@ -255,7 +255,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
       security audit passed at `--audit-level high` (1 low / 3 moderate
       pre-existing advisories, below the gate).
 - **`build:packages`: exit 0, zero errors** — metadata, resolver, core,
-      primevue, nuxt-module, themes, icons, mcp, forms, showcase, volt.
+      diatonicvue, nuxt-module, themes, icons, mcp, forms, showcase, volt.
 - **Preview smoke:** `nuxt preview` on the fresh build; `curl /forms` →
       HTTP 200, 603KB SSR'd HTML, 469 × `p-form`, zero errors in the
       server log. Forms docs render end-to-end from the converted sources.

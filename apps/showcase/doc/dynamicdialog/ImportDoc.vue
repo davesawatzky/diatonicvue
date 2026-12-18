@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import DynamicDialog from 'primevue/dynamicdialog';
+import DynamicDialog from 'diatonicvue/dynamicdialog';
 `,
 })
 </script>

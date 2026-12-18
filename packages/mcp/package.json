@@ -1,21 +1,21 @@
 {
-  "name": "@primevue/mcp",
+  "name": "@diatonicvue/mcp",
   "type": "module",
-  "version": "4.5.5",
-  "description": "Model Context Protocol (MCP) server for PrimeVue component library",
-  "author": "PrimeTek Informatics",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for DiatonicVue component library",
+  "author": "Diatonic Web Designa and Development",
   "license": "MIT",
-  "homepage": "https://primevue.org/",
+  "homepage": "https://diatonic.io/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/primefaces/primevue.git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
     "directory": "packages/mcp"
   },
   "bugs": {
-    "url": "https://github.com/primefaces/primevue/issues"
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
   },
   "keywords": [
-    "primevue",
+    "diatonicvue",
     "mcp",
     "model-context-protocol",
     "ai",
@@ -34,7 +34,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "primevue-mcp": "./dist/index.js"
+    "diatonicvue-mcp": "./dist/index.js"
   },
   "publishConfig": {
     "access": "public"

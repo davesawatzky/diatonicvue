@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const toast = useToast()
@@ -63,7 +63,7 @@ export default {
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 onMounted(() => {
     startProgress();

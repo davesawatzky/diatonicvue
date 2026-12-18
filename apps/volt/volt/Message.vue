@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { MessagePassThroughOptions, MessageProps } from 'primevue/message'
-import TimesIcon from '@primevue/icons/times'
-import Message from 'primevue/message'
+import type { MessagePassThroughOptions, MessageProps } from 'diatonicvue/message'
+import TimesIcon from '@diatonicvue/icons/times'
+import Message from 'diatonicvue/message'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

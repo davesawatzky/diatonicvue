@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Chip from 'primevue/chip';
+import Chip from 'diatonicvue/chip';
 `,
 })
 </script>

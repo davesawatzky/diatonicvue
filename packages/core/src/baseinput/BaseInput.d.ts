@@ -1,11 +1,10 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module baseinput
  *
  */
-import type { BaseEditableHolderEmitsOptions, BaseEditableHolderProps } from '@primevue/core/baseeditableholder'
+import type { BaseEditableHolderEmitsOptions, BaseEditableHolderProps } from '@diatonicvue/core/baseeditableholder'
 
 export interface BaseInputProps extends BaseEditableHolderProps {
   /**

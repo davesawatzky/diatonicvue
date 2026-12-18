@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SelectChangeEvent } from 'primevue/select'
+import type { SelectChangeEvent } from 'diatonicvue/select'
 import type { Product } from '~/service/ProductService'
 import { onMounted, ref } from 'vue'
 import Button from '@/volt/Button.vue'

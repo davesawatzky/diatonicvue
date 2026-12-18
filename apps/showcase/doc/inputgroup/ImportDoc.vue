@@ -3,8 +3,8 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import InputGroup from 'primevue/inputgroup';
-import InputGroupAddon from 'primevue/inputgroupaddon';
+import InputGroup from 'diatonicvue/inputgroup';
+import InputGroupAddon from 'diatonicvue/inputgroupaddon';
 `,
 })
 </script>

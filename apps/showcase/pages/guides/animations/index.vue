@@ -45,8 +45,8 @@ const docs = ref([
 <template>
   <div>
     <Head>
-      <Title>Animations - PrimeVue</Title>
-      <Meta name="description" content="PrimeVue animations guide." />
+      <Title>Animations - DiatonicVue</Title>
+      <Meta name="description" content="DiatonicVue animations guide." />
     </Head>
 
     <div class="doc">
@@ -56,7 +56,7 @@ const docs = ref([
             <div class="flex-1">
               <h1>Animations</h1>
               <p>
-                Various PrimeVue Components utilize native CSS animations to provide an enhanced user experience. The default animations are based on the best practices recommended by the usability experts. In case you need to
+                Various DiatonicVue Components utilize native CSS animations to provide an enhanced user experience. The default animations are based on the best practices recommended by the usability experts. In case you need to
                 customize the default animations, this documentation covers the entire set of built-in animations.
               </p>
             </div>

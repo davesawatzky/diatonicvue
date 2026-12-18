@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TreeNode } from 'primevue/treenode'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
@@ -97,9 +97,9 @@ onMounted(() => {
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      IftaLabel is used to create infield top aligned labels. Visit <PrimeVueNuxtLink to="/iftalabel">
+      IftaLabel is used to create infield top aligned labels. Visit <DiatonicVueNuxtLink to="/iftalabel">
         IftaLabel
-      </PrimeVueNuxtLink> documentation for more information.
+      </DiatonicVueNuxtLink> documentation for more information.
     </p>
   </DocSectionText>
   <div class="card flex justify-center">

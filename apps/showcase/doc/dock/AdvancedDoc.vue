@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import TerminalService from 'primevue/terminalservice'
-import { useToast } from 'primevue/usetoast'
+import TerminalService from 'diatonicvue/terminalservice'
+import { useToast } from 'diatonicvue/usetoast'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 import { PhotoService } from '@/service/PhotoService'
@@ -54,7 +54,7 @@ const items = ref([
   {
     label: 'GitHub',
     icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-    url: 'https://github.com/primefaces/primevue',
+    url: 'https://github.com/davesawatzky/diatonicvue',
   },
   {
     label: 'Trash',
@@ -242,7 +242,7 @@ const code = ref({
             </Dock>
 
             <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                <Terminal welcomeMessage="Welcome to DiatonicVue(cmd: 'date', 'greet {0}' and 'random')" prompt="diatonicvue $" />
             </Dialog>
 
             <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -259,7 +259,7 @@ const code = ref({
 </template>
 
 <script>
-import TerminalService from 'primevue/terminalservice';
+import TerminalService from 'diatonicvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 
@@ -308,7 +308,7 @@ export default {
                 {
                     label: 'GitHub',
                     icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-                    url: 'https://github.com/primefaces/primevue'
+                    url: 'https://github.com/davesawatzky/diatonicvue'
                 },
                 {
                     label: 'Trash',
@@ -546,7 +546,7 @@ export default {
                 </Dock>
 
                 <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                    <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                    <Terminal welcomeMessage="Welcome to DiatonicVue(cmd: 'date', 'greet {0}' and 'random')" prompt="diatonicvue $" />
                 </Dialog>
 
                 <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -565,8 +565,8 @@ export default {
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useToast } from 'primevue/usetoast';
-import TerminalService from 'primevue/terminalservice';
+import { useToast } from 'diatonicvue/usetoast';
+import TerminalService from 'diatonicvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 
@@ -623,7 +623,7 @@ const items = ref([
     {
         label: 'GitHub',
         icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-        url: 'https://github.com/primefaces/primevue'
+        url: 'https://github.com/davesawatzky/diatonicvue'
     },
     {
         label: 'Trash',
@@ -894,7 +894,7 @@ onBeforeUnmount(() => {
       </Dock>
 
       <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-        <Terminal welcome-message="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+        <Terminal welcome-message="Welcome to DiatonicVue(cmd: 'date', 'greet {0}' and 'random')" prompt="diatonicvue $" />
       </Dialog>
 
       <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">

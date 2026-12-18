@@ -1,1 +1,1 @@
-# PrimeVue Icons
+# DiatonicVue Icons

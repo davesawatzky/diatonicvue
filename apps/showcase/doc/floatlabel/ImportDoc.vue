@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import FloatLabel from 'primevue/floatlabel';
+import FloatLabel from 'diatonicvue/floatlabel';
 `,
 })
 </script>

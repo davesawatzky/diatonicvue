@@ -4,8 +4,8 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 // import as component
-import Badge from 'primevue/badge';
-import OverlayBadge from 'primevue/overlaybadge';
+import Badge from 'diatonicvue/badge';
+import OverlayBadge from 'diatonicvue/overlaybadge';
 `,
 })
 </script>

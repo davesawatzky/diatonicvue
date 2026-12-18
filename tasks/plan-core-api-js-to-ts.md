@@ -6,7 +6,7 @@ Status: CLOSED — complete, merged + pushed (close-out `982b9ca75` on `origin/m
 
 Eliminate the last two non-spec `.js` runtimes in `packages/core/src/api/`:
 
-- `Api.js` (7 lines) — the pure re-export barrel (`@primevue/core/api` entry)
+- `Api.js` (7 lines) — the pure re-export barrel (`@diatonicvue/core/api` entry)
 - `FilterService.js` (275 lines) — the `FilterService` runtime object (17
   matchers + `filter` + `register`)
 
@@ -17,7 +17,7 @@ bodies, AD-7 runtime-parity proofs, AD-3 surface pins, zero-new-`any` ratchet.
 
 Out of scope: core root `src/index.js` barrel (AD-6, Core E deferred it to
 close-out — separate concern), `stash@{0}: 1.2j-splitbutton` (never touch),
-primevue/icons/forms trees.
+diatonicvue/icons/forms trees.
 
 ## Prior records (why these two were deferred, and why now)
 
@@ -41,7 +41,7 @@ siblings and deferred exactly these two files with a documented rationale:
 The eradication venue has since run and **decided to keep** the surface
 `any`s (tasks/todo-any-eradication.md rows 36/37, 38/55 — consumer
 boundary; a generic `filter<T>` broke Listbox overload resolution, 19
-primevue typecheck errors, reverted). So the surface stays exactly as
+diatonicvue typecheck errors, reverted). So the surface stays exactly as
 published; what remains is the structural conversion + honest internal
 typing with **zero new `any` tokens**. The user explicitly re-opened this
 work on 2026-12-18 ("work on the Api.js and FilterService.js … refactor
@@ -54,8 +54,8 @@ these files as well").
 - `Api.ts` (378 lines) — types-only module: 4 `*Options` interfaces + 4
   ambient `export declare const` + `export declare namespace FilterService`
   (the pinned public surface). Generates `Api.d.ts` via
-  `pnpm --filter @primevue/core generate:dts`
-  (`packages/primevue/scripts/generate-dts.mjs --package core '' api …`).
+  `pnpm --filter @diatonicvue/core generate:dts`
+  (`packages/diatonicvue/scripts/generate-dts.mjs --package core '' api …`).
 - Generator: walks `src/` collecting every non-`.d.ts` `.ts` (minus
   `INTERNAL_RUNTIME_HELPERS`), emits via the package tsconfig with
   `declaration: true, emitDeclarationOnly: true`; own-file diagnostics are
@@ -65,17 +65,17 @@ these files as well").
   A `.ts` target only becomes an entry when the folder package.json declares
   main/module ending in `.ts` (the `isRuntime` gate; usebase* shape).
   Type-only stems are never entries (would write an empty dist bundle).
-- Primevue rollup: hardcoded alias `@primevue/core/api` →
+- Primevue rollup: hardcoded alias `@diatonicvue/core/api` →
   `../core/src/api/Api.js` (repoint, Core-B precedent).
 - Root exports: `"./api": "./src/api/Api.js"`; api folder pkg:
   main/module `./Api.js`, types `./Api.d.ts`.
-- Consumers: 5 primevue components (`DataTable`, `Select`, `Listbox`,
+- Consumers: 5 diatonicvue components (`DataTable`, `Select`, `Listbox`,
   `MultiSelect`, `TreeTable`) + 2 showcase docs — **all value-space**
   (`FilterService.filter(...)`, `FilterService.filters[mode](...)`,
   `.filters.contains`). **Zero type-space uses** of the namespace (grep
   verified: no `: FilterService`, no `import type`, no `FilterService.X` in
   type position). Core itself imports `{ FilterMatchMode }` from the barrel
-  (`config/PrimeVue.ts:6`).
+  (`config/DiatonicVue.ts:6`).
 - Core tsconfig: `strict: true`, **no** `noUncheckedIndexedAccess` — but the
   showcase typecheck (Nuxt-generated tsconfig) **does** enable it and
   compiles core sources (forms close-out lesson, `82eab843a`): the batch
@@ -100,7 +100,7 @@ export declare namespace FilterService {
 
 ## Design decision — merged `Api.ts` with a REAL (implemented) namespace
 
-`Api.ts` becomes the merged folder module (config/`PrimeVue.ts`,
+`Api.ts` becomes the merged folder module (config/`DiatonicVue.ts`,
 usestyle/`UseStyle.ts`, utils/`Utils.ts` precedent): the 4 ambient consts
 become **typed re-exports** and the ambient namespace becomes a **real
 namespace carrying the runtime**:
@@ -135,7 +135,7 @@ export namespace FilterService {
    function register(…): void }` — identical structure/member order
    (formatting normalized by the generator's eslint pass). Typed re-export
    emits `export declare const FilterMatchMode: FilterMatchModeOptions`
-   (PrimeVue.ts `defaultOptions` is the in-repo precedent).
+   (DiatonicVue.ts `defaultOptions` is the in-repo precedent).
 2. **JS emit = namespace IIFE**: `export var FilterService;
    (function (FilterService) { … FilterService.filter = filter; … })
    (FilterService || (FilterService = {}))` — the documented AD-7 delta
@@ -206,7 +206,7 @@ export namespace FilterService {
    view types per the rules below; zero new `any`.
 2. Delete `Api.js` + `FilterService.js`.
 3. Pointers: api folder pkg main/module → `./Api.ts`; root exports `./api`
-   → `./src/api/Api.ts`; primevue rollup alias → `Api.ts`.
+   → `./src/api/Api.ts`; diatonicvue rollup alias → `Api.ts`.
 4. `generate:dts api` → `Api.d.ts` byte-diff vs pinned (must be empty).
 5. Commit (conventional, root-cause body) → post-commit `dts:drift` +
    ratchet sanity.
@@ -229,14 +229,14 @@ export namespace FilterService {
 
 **Batch 1 gates (all re-measured live):**
 
-- `pnpm --filter @primevue/core typecheck` 0E
+- `pnpm --filter @diatonicvue/core typecheck` 0E
 - `pnpm --filter showcase typecheck` 0E (NUIA — forms close-out lesson)
 - `pnpm eslint packages/core` 0E (warnings ≤ baseline, measured)
 - `pnpm run any:ratchet` core ≤ 351 (target: exactly 351)
 - `generate:dts api` → `Api.d.ts` byte-identical
 - core build exit 0 + behavior smoke (baseline vs new dist, deep-equal)
 - transpile parity proof (matcher bodies modulo erasure)
-- primevue build green (alias consumer) + showcase build green
+- diatonicvue build green (alias consumer) + showcase build green
 - post-commit: `pnpm run dts:drift` green
 
 ### Close-out

@@ -1,23 +1,23 @@
-import type { MetaType } from '@primevue/metadata'
+import type { MetaType } from '@diatonicvue/metadata'
 import type { NitroConfig } from 'nitropack/types'
 import type { ModuleOptions } from './types'
+import { DiatonicVueResolver } from '@diatonicvue/auto-import-resolver'
 import { addPlugin, addPluginTemplate, addTemplate, createResolver, defineNuxtModule } from '@nuxt/kit'
 import { isNotEmpty } from '@primeuix/utils'
-import { PrimeVueResolver } from '@primevue/auto-import-resolver'
 import { normalize } from 'pathe'
 import Components from 'unplugin-vue-components/nuxt'
 import { register } from './register'
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: '@primevue/nuxt-module',
-    configKey: 'primevue',
+    name: '@diatonicvue/nuxt-module',
+    configKey: 'diatonicvue',
     compatibility: {
       nuxt: '>=3.0.0',
     },
   },
   defaults: {
-    usePrimeVue: true,
+    useDiatonicVue: true,
     autoImport: true,
     resolvePath: undefined,
     // cssLayerOrder: undefined,
@@ -58,14 +58,14 @@ export default defineNuxtModule<ModuleOptions>({
     // by `register()` above; the runtime plugins never read it, and functions
     // cannot be serialized into the public runtime config payload.
     const { resolvePath, ...serializableOptions } = moduleOptions
-    nuxt.options.runtimeConfig.public.primevue = {
+    nuxt.options.runtimeConfig.public.diatonicvue = {
       ...serializableOptions,
       ...registered,
     }
 
     // nuxt.options.build.transpile.push('nuxt');
-    nuxt.options.build.transpile.push('primevue')
-    hasTheme && nuxt.options.build.transpile.push('@primevue/themes')
+    nuxt.options.build.transpile.push('diatonicvue')
+    hasTheme && nuxt.options.build.transpile.push('@diatonicvue/themes')
     hasTheme && nuxt.options.build.transpile.push('@primeuix/themes')
 
     const registeredStyles: MetaType[] = registered.styles
@@ -77,7 +77,7 @@ export default defineNuxtModule<ModuleOptions>({
         {
           dts,
           resolvers: [
-            PrimeVueResolver({
+            DiatonicVueResolver({
               components: moduleOptions.components,
               directives: moduleOptions.directives,
             }),
@@ -106,7 +106,7 @@ ${importTheme
 }
 
 const runtimeConfig = useRuntimeConfig();
-const config = runtimeConfig?.public?.primevue ?? {};
+const config = runtimeConfig?.public?.diatonicvue ?? {};
 const { options = {} } = config;
 
 const stylesToTop = [${registered.injectStylesAsStringToTop.join('')}].join('');
@@ -138,15 +138,15 @@ export { styles, stylesToTop, themes };
 `
     }
 
-    nuxt.options.alias['#primevue-style'] = addTemplate({
-      filename: 'primevue-style.mjs',
+    nuxt.options.alias['#diatonicvue-style'] = addTemplate({
+      filename: 'diatonicvue-style.mjs',
       getContents: styleContent,
     }).dst
 
     addPlugin(resolver.resolve('./runtime/plugin.client'))
 
     addPluginTemplate({
-      filename: 'primevue-plugin.mjs',
+      filename: 'diatonicvue-plugin.mjs',
       getContents() {
         return `
 import { defineNuxtPlugin, useRuntimeConfig } from '#imports';
@@ -162,8 +162,8 @@ ${hasTheme && importTheme
 
 export default defineNuxtPlugin(({ vueApp }) => {
   const runtimeConfig = useRuntimeConfig();
-  const config = runtimeConfig?.public?.primevue ?? {};
-  const { usePrimeVue = true, options = {} } = config;
+  const config = runtimeConfig?.public?.diatonicvue ?? {};
+  const { useDiatonicVue = true, options = {} } = config;
   const pt = ${importPT
     ? `{ pt: ${importPT.as} }`
     : `{}`};
@@ -171,7 +171,7 @@ export default defineNuxtPlugin(({ vueApp }) => {
     ? `{ theme: ${importTheme?.as} || options?.theme }`
     : `{}`};
 
-  usePrimeVue && vueApp.use(PrimeVue, { ...options, ...pt, ...theme });
+  useDiatonicVue && vueApp.use(DiatonicVue, { ...options, ...pt, ...theme });
   ${registered.services.map((service: MetaType) => `vueApp.use(${service.as});`).join('\n')}
   ${!autoImport && registered.directives.map((directive: MetaType) => `vueApp.directive('${directive.name}', ${directive.as});`).join('\n')}
 });
@@ -189,7 +189,7 @@ export default defineNuxtPlugin(({ vueApp }) => {
       nitroConfig.externals.inline = nitroConfig.externals.inline || []
       nitroConfig.externals.inline.push(resolver.resolve('./runtime/plugin.server'))
       nitroConfig.virtual = nitroConfig.virtual || {}
-      nitroConfig.virtual['#primevue-style'] = styleContent
+      nitroConfig.virtual['#diatonicvue-style'] = styleContent
       nitroConfig.plugins = nitroConfig.plugins || []
       nitroConfig.plugins.push(resolver.resolve('./runtime/plugin.server'))
     })

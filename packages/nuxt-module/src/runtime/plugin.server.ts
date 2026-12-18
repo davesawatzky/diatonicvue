@@ -1,6 +1,6 @@
 import type { NitroApp } from 'nitropack/types'
-// @ts-expect-error virtual style module injected by the PrimeVue Nuxt module at build time
-import { styles, stylesToTop, themes } from '#primevue-style'
+// @ts-expect-error virtual style module injected by the DiatonicVue Nuxt module at build time
+import { styles, stylesToTop, themes } from '#diatonicvue-style'
 // import { useRuntimeConfig } from '#imports';
 
 type NitroAppPlugin = (nitro: NitroApp) => void

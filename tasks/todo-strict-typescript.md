@@ -1,17 +1,17 @@
 # Task List: Repo-wide TypeScript strict
 
 Companion to `tasks/plan-strict-typescript.md`. Baselines: lint 0E/303W ·
-primevue unit suite 3F/434P of 437 · `pnpm run build:packages` exit 0.
+diatonicvue unit suite 3F/434P of 437 · `pnpm run build:packages` exit 0.
 
 ## Phase 0: make typechecking real — COMPLETE (committed — hashes recorded in this file)
 
 - [x] T0.1 Modernized 7 tsconfigs (dropped `baseUrl`, `moduleResolution` →
-      `bundler`): themes, icons, forms, primevue, metadata,
+      `bundler`): themes, icons, forms, diatonicvue, metadata,
       auto-import-resolver, nuxt-module. Added `**/*.vue` to `include` for
-      primevue/icons/forms.
+      diatonicvue/icons/forms.
 - [x] T0.2 Root devDep `vue-tsc@^3.4.1` + lockfile refresh.
 - [x] T0.3 Gates: `typecheck` scripts in 10 packages (vue-tsc for
-      primevue/icons/forms/showcase; tsc for the rest); new
+      diatonicvue/icons/forms/showcase; tsc for the rest); new
       `apps/showcase/tsconfig.typecheck.json`; root `typecheck` fail-fast
       chain (verified: exits 1 at first red package).
 - [x] T0.4 Verified: counts below · full build:packages exit 0 (manifests
@@ -20,16 +20,16 @@ primevue unit suite 3F/434P of 437 · `pnpm run build:packages` exit 0.
 ### Phase 0 findings & extra fixes (beyond T0.1-T0.4)
 
 1. **core `package.json` exports was missing `"."`** — root cause of all
-   217 `TS2307: Cannot find module '@primevue/core'` errors (48 icons + 169
-   primevue, from bare-specifier type imports in icons/forms `.d.ts` files).
+   217 `TS2307: Cannot find module '@diatonicvue/core'` errors (48 icons + 169
+   diatonicvue, from bare-specifier type imports in icons/forms `.d.ts` files).
    node10 ignored `exports`; bundler resolution honors it and the map only
    had subpaths. Added a types-first `"."` entry mirroring `publishConfig`
    (which already had one). Additive: bare specifier went from failing to
-   resolving; no previously-working path changes. icons 48→0, primevue
+   resolving; no previously-working path changes. icons 48→0, diatonicvue
    TS2307/2305 → 0.
 2. **`skipLibCheck: true` added to metadata / auto-import-resolver /
    nuxt-module configs** (repo standard — core/mcp/showcase/volt all true;
-   the 4 legacy strict configs keep `false`, primevue proven zero-noise
+   the 4 legacy strict configs keep `false`, diatonicvue proven zero-noise
    there). Removed ~176 third-party optional-peer d.ts errors
    (`@swc/core`, `@farmfe/core`, `@rsbuild/core`, …): nuxt-module 224→32,
    resolver 25→18, metadata 17→14.
@@ -50,7 +50,7 @@ primevue unit suite 3F/434P of 437 · `pnpm run build:packages` exit 0.
 | themes | tsc | **0 ✓** | 1 → 0 (bundler) |
 | icons | vue-tsc | **0 ✓** | 48 → 0 (core exports `.`) |
 | forms | vue-tsc | 14 | 16 → 14 (core exports `.`) |
-| primevue | vue-tsc | 1426 | 1550 → 1426 (exports `.`; all artifacts gone, 100% real) |
+| diatonicvue | vue-tsc | 1426 | 1550 → 1426 (exports `.`; all artifacts gone, 100% real) |
 | mcp | tsc | **0 ✓** | — |
 | nuxt-module | tsc | 32 | 273 → 32 (bundler + skipLibCheck) |
 | showcase | vue-tsc | 2678 | unchanged (already bundler via .nuxt) |
@@ -89,7 +89,7 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
       match the underlying @primeuix/utils signature (register.ts already
       passes undefined). plugin.client.ts: `#imports` is a Nuxt virtual module
       typed only in the consuming app's context — `@ts-expect-error` with a
-      comment, mirroring plugin.server.ts's `#primevue-style` precedent;
+      comment, mirroring plugin.server.ts's `#diatonicvue-style` precedent;
       unused `vueApp` binding annotated. tsconfig: `test/` excluded — fixture
       configs are only type-aware inside the fixture's generated (untracked)
       `.nuxt` context, same rationale as the existing playground exclusion.
@@ -99,7 +99,7 @@ Backlog total: 4368 errors across 7 red packages; 4 packages green.
 ### Phase 1 verification sweep (post-commit, 2026-12-12)
 
 Full gate suite: metadata 0 · resolver 0 · core 0 · themes 0 · icons 0 ·
-mcp 0 · nuxt-module 0 · **forms 14 · primevue 1426 · volt 186 · showcase
+mcp 0 · nuxt-module 0 · **forms 14 · diatonicvue 1426 · volt 186 · showcase
 2549** (unchanged packages hold; Phase 2 backlog = 4175).
 
 Showcase 2678 → 2549: NOT a source improvement — the Phase-0 full
@@ -122,7 +122,7 @@ side-effect restore.
 
 ## Phase 2: fix the mountain (dependency order)
 
-- [x] T2.1 primevue (1426 → 0 after batches 2.1-2.6; batches below)
+- [x] T2.1 diatonicvue (1426 → 0 after batches 2.1-2.6; batches below)
   - [x] **Batch 2.1 — core base-props `.d.ts` mirrors** (−436, 1426 → 990):
         `baseComponentProps` / `baseEditableHolderProps` / `baseInputProps`
         were declared `Record<string, any>` in the hand-written mirrors under
@@ -238,7 +238,7 @@ side-effect restore.
         under one gate; TS18046 86→0, TS18047 15→0, TS18048 57→0,
         TS18049 15→0, TS2531 6→0, TS2488 14→2, cascades TS2345 −6,
         TS2571 −7, TS7053 −1 (the deferred DatePicker modelVal),
-        TS2363/TS2493/TS2698 −1 each). 38 files (37 primevue + core
+        TS2363/TS2493/TS2698 −1 each). 38 files (37 diatonicvue + core
         d.ts). Root fixes first:
     - Bare `type: Array` props inferred `unknown[]` and broke every
       iteration/index site. `PropType<...>` mirrors the component's
@@ -252,7 +252,7 @@ side-effect restore.
       CascadeSelectSub options/activeOptionPath/level. Vue 3.5
       absorbs `default: null` (type stays non-optional); PropType
       alone does NOT remove `| undefined` without a default.
-    - Core PrimeVue.d.ts `locale?: ` → required: install() always
+    - Core DiatonicVue.d.ts `locale?: ` → required: install() always
       mergeKeys(defaultOptions, options), so a full locale is
       guaranteed — kills 25 TS18048s repo-wide (DatePicker 23,
       MegaMenu/Menubar cascades). Dock.vue `model` is `type: null`
@@ -312,7 +312,7 @@ side-effect restore.
       under eslint 10). Keep the 2.5/2.6 records in this nested form.
   - [x] **Batch 2.5 — assignability family** (−120, 251 → 131 clean;
         TS2345 79→0, TS2322 38→0, TS2488 2→0, incidental TS2367 −1
-        SpeedDial 331). 57 files (56 primevue + core Utils.d.ts),
+        SpeedDial 331). 57 files (56 diatonicvue + core Utils.d.ts),
         four rounds under one gate (1a appendTo mirrors, 1b `??
         undefined` use-sites, the 119-site main apply, straggler
         casts).
@@ -349,8 +349,8 @@ side-effect restore.
       handled — call-site `!` rejected), core
       ConnectedOverlayScrollHandler listener → (event?: any)
       => void (TieredMenu passes an event-taking listener; core
-      d.ts change — flagged; single declaration, primevue tsconfig
-      paths map @primevue/core/* → packages/core/src).
+      d.ts change — flagged; single declaration, diatonicvue tsconfig
+      paths map @diatonicvue/core/* → packages/core/src).
     - Runtime-identical coercions: Number(i) at v-for index
       receiver sites (BodyRow/TableHeader ×2/TreeTableRow/TreeTable
       1231 + ColumnFilter ×2 — downstream arithmetic/.splice make
@@ -413,11 +413,11 @@ side-effect restore.
       per-file warning counts identical to HEAD (75W all
       pre-existing); suite 3F/434P of 437 = baseline (same 3 known
       failures).
-  - [x] **Batch 2.6 — remainder** (−131, 131 → 0 clean; primevue's
+  - [x] **Batch 2.6 — remainder** (−131, 131 → 0 clean; diatonicvue's
         final batch: TS2554 51→0, TS2769/TS2362/TS2363 13 each→0,
         TS2365 11→0, TS2551 7→0, TS2367 6→0, TS2698 5→0, TS7015
         4→0, TS2464/TS2722/TS2774 2 each→0, TS2571/TS2630 1→0).
-        41 files (40 primevue .vue + core's Api.d.ts); one
+        41 files (40 diatonicvue .vue + core's Api.d.ts); one
         apply round with per-replacement count assertions (97
         entries / 111 replacements, check-all-then-write-all) +
         3 lint follow-ups.
@@ -508,11 +508,11 @@ side-effect restore.
       known failures: OrderList change-order, PickList
       dblclick/move-up).
 - [x] T2.2 icons/forms `.vue` layers — re-verified after the
-      primevue/core cross-package changes; forms' residual 14 fixed
+      diatonicvue/core cross-package changes; forms' residual 14 fixed
       to 0 (one commit).
   - icons: gate re-run post-batches — still 0 (exit 0). icons
-    imports only @primevue/core (root/base/usebase); the batch
-    changes (base-props mirrors, FilterService d.ts, PrimeVue
+    imports only @diatonicvue/core (root/base/usebase); the batch
+    changes (base-props mirrors, FilterService d.ts, DiatonicVue
     locale) don't touch it.
   - forms: 14 → 0 (Form.vue ×12, FormField.vue ×1, third-party
     zod d.mts ×1). No commit had touched packages/forms — all 14
@@ -556,14 +556,14 @@ side-effect restore.
   - Lint: `perfectionist/sort-imports` is active for the forms scope
     (same-module type-import must precede the value-import) —
     imports moved to the top; the earlier "no import-sort rule"
-    note was primevue-scope.
+    note was diatonicvue-scope.
   - Gates: forms typecheck 14 → 0 (exit 0) · icons 0 (exit 0) ·
     eslint 0E on the 4 modified files with warning counts identical
-    to HEAD (0W) · forms has no test script and primevue never
+    to HEAD (0W) · forms has no test script and diatonicvue never
     imports forms, so the suite baseline is untouched · tsconfig is
     consumed only by the typecheck script (grep) — build unaffected.
 - [x] T2.3 volt (186) — 82 files: 80 volt (68 docs + 12 app-layer) +
-      2 published primevue d.ts mirrors. Measured baseline 184 errors
+      2 published diatonicvue d.ts mirrors. Measured baseline 184 errors
       / 81 files → 0 clean, in gate-checked passes:
     - Phase A (data + published types): ProductService/
       CustomerService/CarService export `Product`/`ProductWithOrder`/
@@ -619,7 +619,7 @@ side-effect restore.
       null → undefined attrs (Vue omits both identically), inputotp
       '' init, AppTopBar null-listener guard, paginator $event
       refactor, direct splice. No DOM/behavior-affecting changes.
-- [x] T2.4 showcase (2678; library-side shrinks as primevue lands) —
+- [x] T2.4 showcase (2678; library-side shrinks as diatonicvue lands) —
       complete 2026-12-14: 26 batches, gate run38 = 0 (fully green).
     - Batch 1 (library-side + appState): gate run4 baseline 1595
       errors / 0 library errors → run6 1398 (-197); the `$appState`
@@ -645,7 +645,7 @@ side-effect restore.
       ["dist"]`); nuxt-module gate EXIT 0, eslint 0E + 1 warning
       == HEAD.
     - showcase `nuxt.config.js`: top-level `alias,` — Nuxt emits the
-      workspace `primevue`/`@primevue/core`/`@primevue/icons` paths
+      workspace `diatonicvue`/`@diatonicvue/core`/`@diatonicvue/icons` paths
       into the generated tsconfig only from the top-level alias (the
       vite/nitro aliases affect bundling only); app imports now
       resolve against the workspace sources. Gate-scope alignment,
@@ -708,7 +708,7 @@ side-effect restore.
       files shed 59 errors purely from the augmentation (reductions
       only). eslint gate: all modified files 0E, per-file warning
       counts identical to HEAD (W=5). nuxt-module gate EXIT 0.
-      primevue suite 3F/434P of 437 = baseline (no primevue files
+      diatonicvue suite 3F/434P of 437 = baseline (no diatonicvue files
       touched). Code deltas: TS18046 -184, TS2339 -10, TS2322 -2,
       TS7006 -1.
     - Behavior: type-level everywhere except the two flagged
@@ -742,7 +742,7 @@ side-effect restore.
       - Root fix (DesignTokenField precedent): 15 treeselect-
         family files `const nodes = ref(null)` →
         `ref<TreeNode[]>([])` + `import type { TreeNode } from
-        'primevue/treenode'` (the canonical source — TreeSelect.
+        'diatonicvue/treenode'` (the canonical source — TreeSelect.
         d.ts imports from the same path; TreeNode requires only
         `key`, the service data shape is assignable). DataTableDoc
         `ref<any[]>([])` — DataTable's `value?: readonly T[] |
@@ -767,7 +767,7 @@ side-effect restore.
         ~97 errors, future batch); ExampleDoc keeps its
         pre-existing TS18048 (in-place edit, no shift). eslint
         gate: 0E, per-file warnings identical to HEAD (W=16).
-        primevue suite 3F/434P of 437 = baseline (no primevue
+        diatonicvue suite 3F/434P of 437 = baseline (no diatonicvue
         files touched).
       - Behavior: type-level except the 16 ref inits null → []
         (proven neutral above). Flagged.
@@ -777,7 +777,7 @@ side-effect restore.
       the two unmasking fixes.
       - Method: mirror volt's T2.3 typed pattern, data preserved
         exactly (volt↔showcase diffs are branding only, e.g.
-        `primevue.png` vs `primeng.png`; volt files NOT copied).
+        `diatonicvue.png` vs `primeng.png`; volt files NOT copied).
         Three exported interfaces extracted verbatim from volt
         (Product/ProductWithOrder, Customer, Car) and prepended;
         annotations: `getProductsData(): Product[]`,
@@ -809,8 +809,8 @@ side-effect restore.
       - Gates: run9→run10 comm-diff = 0 new, exactly the 4 fixes;
         vs run8 net 0 (the 52 rewordings). eslint gate: 8 renamed
         files 0E/W=0 (HEAD baselines empty for the new paths —
-        the `.js` originals were 0E/0W). primevue suite 3F/434P
-        of 437 = baseline (no primevue files touched).
+        the `.js` originals were 0E/0W). diatonicvue suite 3F/434P
+        of 437 = baseline (no diatonicvue files touched).
       - Behavior: type-level everywhere; the optional param and
         the `any[]` annotation are both type-only.
     - Batch 4 (forms-docs family): 34 files / 128 errors scoped
@@ -876,7 +876,7 @@ side-effect restore.
         set; per-file NEW=0; non-family error sets byte-identical
         including line numbers). eslint: 37 files 0E, per-file
         warning parity with HEAD (4=4, all pre-existing unused-`val`
-        warnings). primevue suite 3F/434P of 437 = baseline (known
+        warnings). diatonicvue suite 3F/434P of 437 = baseline (known
         OrderList/PickList). forms package typecheck exit 0.
       - Behavior: the DynamicFormMessage matcher line is the only
         runtime-affecting change (restores the intended demo
@@ -943,8 +943,8 @@ side-effect restore.
         the two `find` argument sites (find takes a non-null
         Element); helper params annotated;
         `Object.keys(defaultOptions.locale.aria!)` — `aria`
-        is optional in PrimeVueLocaleOptions (core
-        config/PrimeVue.d.ts:154) while `locale` is required
+        is optional in DiatonicVueLocaleOptions (core
+        config/DiatonicVue.d.ts:154) while `locale` is required
         (:10); `!` erases to nothing.
       - DocSectionText (4): `onClick(event: Event)` +
         `(event.currentTarget as HTMLElement).parentElement!`;
@@ -965,8 +965,8 @@ side-effect restore.
         including line/col (the prop-type changes ripple only
         through family-internal call sites). eslint: 8 files
         0E, per-file warning parity with HEAD (DocCopyMarkdown
-        5=5 pre-existing no-alert/unused; rest 0=0). primevue
-        suite 3F/434P of 437 = baseline (no primevue files
+        5=5 pre-existing no-alert/unused; rest 0=0). diatonicvue
+        suite 3F/434P of 437 = baseline (no diatonicvue files
         touched).
       - Behavior: type-level everywhere except the two flagged
         runtime-adjacent items (removeEventListener options,
@@ -1078,8 +1078,8 @@ side-effect restore.
         including line/col (no cross-file ripple). eslint: 15
         files 0E, per-file warning parity with HEAD (AppDesigner
         2=2, DesignCreateTheme 1=1 pre-existing unused vars;
-        other 13 files 0=0). primevue suite 3F/434P of 437 =
-        baseline (no primevue files touched).
+        other 13 files 0=0). diatonicvue suite 3F/434P of 437 =
+        baseline (no diatonicvue files touched).
       - Behavior: type-level everywhere except the flagged
         runtime items (SEMANTIC_ORDER restoration,
         downloadTheme dead-branch removal, activate() template
@@ -1104,7 +1104,7 @@ side-effect restore.
       - Gates: run16 829 vs run15 933 (−104 = exactly the fixed
         set); family ALL CLEAR; non-family byte-identical
         including line/col. eslint: 13 files 0E/0W with HEAD
-        parity 0=0. primevue suite 3F/434P of 437 = baseline.
+        parity 0=0. diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: fully type-level; no runtime delta (null init
         kept; `!` erases at compile time).
     - Batch 8 (showcase doc/datatable cluster): 49 files / 221
@@ -1170,7 +1170,7 @@ side-effect restore.
         line/col (608 lines). eslint: 49 files 0E/19W with
         per-file parity vs HEAD (tabs/template-shadow/unused-
         ref classes pre-existing: LazyLoadDoc 5, ReorderDoc 4,
-        RowExpansionDoc 2, ProductsDoc 8). primevue suite
+        RowExpansionDoc 2, ProductsDoc 8). diatonicvue suite
         3F/434P of 437 = baseline.
       - Behavior: type-level everywhere except the flagged
         runtime-adjacent items (getSeverity undefined returns,
@@ -1208,7 +1208,7 @@ side-effect restore.
         family; family remainder 0; non-family byte-identical
         including line/col — 477 lines). eslint --fix: 0E/0W
         on all 39 files with per-file HEAD parity (PARITY-OK).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: type-level except the flagged template line,
         verified behaviorally identical above.
     - Batch 10 (showcase landing cluster + FileUpload slot
@@ -1277,7 +1277,7 @@ side-effect restore.
         identical except those 2 explained removals, zero new
         entries); package typecheck green (tsbuildinfo
         cleared); eslint 0E/18W on the 10 files with per-file
-        HEAD parity; primevue suite 3F/434P of 437 = baseline.
+        HEAD parity; diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: type-level everywhere except the getSeverity
         undefined return (verified rendering-identical) — the
         d.ts change erases at compile time.
@@ -1321,7 +1321,7 @@ side-effect restore.
       - Gates: run20 362 vs run19 411 (−49 = exactly the
         family; remainder 0; non-family byte-identical — 362
         lines). eslint 0E/0W on all 4 files with per-file HEAD
-        parity. primevue suite 3F/434P of 437 = baseline.
+        parity. diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: type-level except the two flagged AppMenuItem/
         AppTopBar items above.
     - Batch 12 (showcase template-features animation pair): 2
@@ -1351,7 +1351,7 @@ side-effect restore.
       - Gates: run21 317 vs run20 362 (−45 = exactly the family;
         remainder 0; non-family byte-identical — 317 lines).
         eslint 0E/4W on both files with per-file HEAD parity.
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: type-level except the preserved setTimeout
         options quirk above (unchanged from the shipped form).
     - Batch 13 (showcase popover + contextmenu docs): 9
@@ -1385,7 +1385,7 @@ side-effect restore.
         273 lines). eslint 0E with per-file HEAD parity
         except contextmenu/pt/PTViewer where the fix
         resolves the pre-existing warning (positive
-        deviation). primevue suite 3F/434P of 437 =
+        deviation). diatonicvue suite 3F/434P of 437 =
         baseline.
       - Behavior: type-level except the contextmenu PTViewer
         wiring fix above (flagged).
@@ -1406,7 +1406,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         234 lines). eslint 0E/0W on all 18 files with per-file
         HEAD parity; no fix drift (diff = exactly the 19
-        intended lines). primevue suite 3F/434P of 437 =
+        intended lines). diatonicvue suite 3F/434P of 437 =
         baseline.
       - Behavior: purely type-level.
     - Batch 15 (showcase autocomplete docs): 15 files / 48
@@ -1438,7 +1438,7 @@ side-effect restore.
         186 lines). eslint 0E/2W with per-file HEAD parity
         (2 pre-existing prefer-separate-static-class); no
         fix drift (diff = exactly the 37 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 16 (showcase carousel + dataview docs): 11 files /
       35 errors scoped from run24; all resolved (run25 = 151).
@@ -1462,7 +1462,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         151 lines). eslint 0E/0W with per-file HEAD parity;
         no fix drift (diff = exactly the 33 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 17 (showcase dock + fileupload + inputotp docs):
       15 files / 33 errors scoped from run25; all resolved
@@ -1497,7 +1497,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         118 lines). eslint 0E/2W with per-file HEAD parity
         (2 pre-existing template-shadow warnings); no fix
-        drift. primevue suite 3F/434P of 437 = baseline.
+        drift. diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: type-level; the String(item.label) alt
         edits are behavior-identical for the shipped data.
     - Batch 18 (showcase datepicker + dynamicdialog +
@@ -1523,7 +1523,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         90 lines). eslint 0E/16W with per-file HEAD parity;
         no fix drift (diff = exactly the 18 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 19 (showcase icons + confirmpopup + message +
       stepper docs): 7 files / 24 errors scoped from run28;
@@ -1552,7 +1552,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         66 lines). eslint 0E/1W with per-file HEAD parity
         (pre-existing unused-btn warning); no fix drift
-        (diff = exactly the 15 intended lines). primevue
+        (diff = exactly the 15 intended lines). diatonicvue
         suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 20 (showcase orderlist + picklist + inplace +
@@ -1572,7 +1572,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         50 lines). eslint 0E/0W with per-file HEAD parity;
         no fix drift (diff = exactly the 10 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 21 (showcase menu-toggle + timer families): 7
       files / 15 errors scoped from run30; all resolved
@@ -1595,7 +1595,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         35 lines). eslint 0E/0W with per-file HEAD parity;
         no fix drift (diff = exactly the 12 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 22 (showcase rating + slider docs): 6 files /
       6 errors scoped from run31; all resolved (run32 =
@@ -1613,7 +1613,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         29 lines). eslint 0E/0W with per-file HEAD parity;
         no fix drift (diff = exactly the 6 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 23 (showcase app.vue + confirmdialog + dialog +
       terminal docs): 5 files / 6 errors scoped from run32;
@@ -1630,7 +1630,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         23 lines). eslint 0E/0W with per-file HEAD parity;
         no fix drift (diff = exactly the 6 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: purely type-level.
     - Batch 24 (showcase image + splitbutton +
       organizationchart + paginator + megamenu + editor +
@@ -1676,7 +1676,7 @@ side-effect restore.
         family; remainder 0; non-family byte-identical —
         12 lines). eslint 0E/0W with per-file HEAD parity;
         no fix drift (diff = exactly the 13 intended lines).
-        primevue suite 3F/434P of 437 = baseline.
+        diatonicvue suite 3F/434P of 437 = baseline.
       - Behavior: two flagged demo-side bug fixes (image
         preview callback, splitbutton toast); everything else
         purely type-level.
@@ -1722,8 +1722,8 @@ side-effect restore.
         demo — proving camelCase consumption — fixed same
         batch), run36 = 4, run37 = 4 identical after the
         'data-p' -> dataP consistency rename. eslint 0E with
-        HEAD parity on TemplateContainer; primevue package
-        typecheck EXIT 0 on the d.ts changes; primevue suite
+        HEAD parity on TemplateContainer; diatonicvue package
+        typecheck EXIT 0 on the d.ts changes; diatonicvue suite
         3F/434P of 437 = baseline.
       - Behavior: purely type-level (d.ts + template Number()).
     - Batch 26 (showcase — final 4 backlog remainders:
@@ -1774,8 +1774,8 @@ side-effect restore.
         remainder 0; ALL CLEAR — the first fully-green showcase
         run of the campaign). eslint 0E/0W on all 4 files with
         HEAD parity (both sides clean); no fix drift (diff =
-        exactly the 4 intended lines). primevue suite 3F/434P of
-        437 = baseline. primevue package typecheck not re-run
+        exactly the 4 intended lines). diatonicvue suite 3F/434P of
+        437 = baseline. diatonicvue package typecheck not re-run
         (batch touches showcase only; package gate EXIT 0 at
         batch 25, no package file changed since).
       - Behavior: purely type-level (param annotations + cast are
@@ -1845,8 +1845,8 @@ side-effect restore.
   hand-written `.d.ts` mirrors (shipped, but only reachable via in-repo
   `paths` mappings — external consumers resolve the concrete `.ts` through
   core's `exports`). Strictly more precise than the placeholder; can only
-  surface latent gaps (5 did, in primevue), never break a working consumer.
-- Phase 2 batch 2.2 (primevue):
+  surface latent gaps (5 did, in diatonicvue), never break a working consumer.
+- Phase 2 batch 2.2 (diatonicvue):
   - `createLazyLoadEvent()` in DataTable/TreeTable annotated `: any` —
     the facade exposes it and callers extend the returned payload with
     `pageCount`/`page`/`filteredValue`; the declared shape was too narrow.
@@ -1862,8 +1862,8 @@ side-effect restore.
     runtime; strictly more accurate. Consumers destructuring only
     styleClass/items/getItemOptions/contentStyle/itemSize (Select,
     Listbox, MultiSelect, AutoComplete) unaffected.
-- Phase 2 batch 2.4 (primevue/core):
-  - Core PrimeVue.d.ts: `locale?: PrimeVueLocaleOptions` → required.
+- Phase 2 batch 2.4 (diatonicvue/core):
+  - Core DiatonicVue.d.ts: `locale?: DiatonicVueLocaleOptions` → required.
     install() always runs mergeKeys(defaultOptions, options), so
     config.locale is never undefined at runtime; every `?.`-guarded
     access was dead defense. Stricter for external type-checkers
@@ -1899,7 +1899,7 @@ side-effect restore.
   `FilterService.filters[mode](...)` at runtime but the mirror
   only typed the interface, so bracket-indexed calls were errors.
   Additive — no existing consumer type changes.
-- Phase 2 batch 25 (primevue):
+- Phase 2 batch 25 (diatonicvue):
   - Tab.d.ts: `TabSlots.default` `() => VNode[]` ->
     `(scope: { dataP: any; class: any; active: boolean;
     a11yAttrs: any; onClick: () => void }) => VNode[]`.
@@ -1938,7 +1938,7 @@ side-effect restore.
   zod 4.6.7 — TS2614 inside unpatchable third-party types.
   Published files unchanged; revisit when @primeuix/forms ships
   zod-4-compatible resolver types.
-- Phase 2 T2.3 (volt): two published primevue d.ts mirrors changed
+- Phase 2 T2.3 (volt): two published diatonicvue d.ts mirrors changed
   while typing volt against the library:
   - Checkbox.d.ts: `CheckboxSlots.icon` scope gains required
     `dataP: string` — Checkbox.vue:219 binds `:data-p="dataP"` on
@@ -1953,7 +1953,7 @@ side-effect restore.
 - Phase 2 T2.4 batch 1 (showcase — no published-type changes; app
   and dev-only items flagged):
   - Gate scope: showcase `nuxt.config.js` gained a top-level
-    `alias,` entry. Nuxt only emits workspace `primevue`/`core`/
+    `alias,` entry. Nuxt only emits workspace `diatonicvue`/`core`/
     `icons` path mappings into the generated tsconfig from the
     top-level alias (the existing vite/nitro aliases affect
     bundling only), so this aligns what vue-tsc resolves with what
@@ -2135,7 +2135,7 @@ side-effect restore.
     flagged (same shape as the batch-8 datatable entry).
 - Phase 2 T2.4 batch 10 (landing cluster + package d.ts —
   one published-type change):
-  - packages/primevue/src/fileupload/FileUpload.d.ts: new
+  - packages/diatonicvue/src/fileupload/FileUpload.d.ts: new
     exported `FileUploadFile extends File { objectURL?:
     string }`; header/content slot scopes (files/uploadedFiles),
     fileremoveicon.file and filelabel.files now use it. The

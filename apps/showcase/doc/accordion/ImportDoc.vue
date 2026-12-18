@@ -3,10 +3,10 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Accordion from 'primevue/accordion';
-import AccordionPanel from 'primevue/accordionpanel';
-import AccordionHeader from 'primevue/accordionheader';
-import AccordionContent from 'primevue/accordioncontent';
+import Accordion from 'diatonicvue/accordion';
+import AccordionPanel from 'diatonicvue/accordionpanel';
+import AccordionHeader from 'diatonicvue/accordionheader';
+import AccordionContent from 'diatonicvue/accordioncontent';
 `,
 })
 </script>

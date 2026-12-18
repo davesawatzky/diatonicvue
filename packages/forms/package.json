@@ -1,17 +1,17 @@
 {
-  "name": "@primevue/forms",
-  "version": "4.5.5",
+  "name": "@diatonicvue/forms",
+  "version": "1.0.0",
   "description": "",
-  "author": "PrimeTek Informatics",
+  "author": "Diatonic Web Designa and Development",
   "license": "MIT",
-  "homepage": "https://primevue.org/",
+  "homepage": "https://diatonic.io/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/primefaces/primevue.git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
     "directory": "packages/forms"
   },
   "bugs": {
-    "url": "https://github.com/primefaces/primevue/issues"
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -55,7 +55,7 @@
   "scripts": {
     "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
-    "generate:dts": "node ../primevue/scripts/generate-dts.mjs --package forms",
+    "generate:dts": "node ../diatonicvue/scripts/generate-dts.mjs --package forms",
     "build:package": "pnpm run build:prebuild && rollup -c && pnpm run build:postbuild",
     "build:prebuild": "node ./scripts/prebuild.mjs",
     "build:postbuild": "node ./scripts/postbuild.mjs",
@@ -65,11 +65,11 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
+    "@diatonicvue/core": "workspace:*",
     "@primeuix/forms": "catalog:",
-    "@primeuix/utils": "catalog:",
-    "@primevue/core": "workspace:*"
+    "@primeuix/utils": "catalog:"
   },
   "devDependencies": {
-    "@primevue/forms": "workspace:*"
+    "@diatonicvue/forms": "workspace:*"
   }
 }

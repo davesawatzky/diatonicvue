@@ -5,7 +5,7 @@ Password displays strength indicator for password fields.
 ## Import
 
 ```javascript
-import Password from 'primevue/password';
+import Password from 'diatonicvue/password';
 ```
 
 ## Accessibility
@@ -221,8 +221,8 @@ InputText is used with the v-model property.
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -706,12 +706,12 @@ const value = ref(null);
 | modelValue | Nullable<string> | - | Value of the component. |
 | defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| promptLabel | string \| null | - | Text to prompt password entry. Defaults to PrimeVue Locale configuration. |
+| promptLabel | string \| null | - | Text to prompt password entry. Defaults to DiatonicVue Locale configuration. |
 | mediumRegex | string \| RegExp | ^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}) | Regex for a medium level password. |
 | strongRegex | string \| RegExp | ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,}) | Regex for a strong level password. |
-| weakLabel | string \| null | - | Text for a weak password. Defaults to PrimeVue Locale configuration. |
-| mediumLabel | string \| null | - | Text for a medium password. Defaults to PrimeVue Locale configuration. |
-| strongLabel | string \| null | - | Text for a strong password. Defaults to PrimeVue Locale configuration. |
+| weakLabel | string \| null | - | Text for a weak password. Defaults to DiatonicVue Locale configuration. |
+| mediumLabel | string \| null | - | Text for a medium password. Defaults to DiatonicVue Locale configuration. |
+| strongLabel | string \| null | - | Text for a strong password. Defaults to DiatonicVue Locale configuration. |
 | feedback | boolean | true | Whether to show the strength indicator or not. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | toggleMask | boolean | false | Whether to show an icon to display the password as plain text. |

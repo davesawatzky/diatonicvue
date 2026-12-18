@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import IftaLabel from 'primevue/iftalabel';
+import IftaLabel from 'diatonicvue/iftalabel';
 `,
 })
 </script>

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     importTheme: { from: '@/themes/mytheme.js' },
 }
 `,

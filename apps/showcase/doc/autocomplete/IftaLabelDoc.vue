@@ -69,9 +69,9 @@ function search(event: any) {
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      IftaLabel is used to create infield top aligned labels. Visit <PrimeVueNuxtLink to="/iftalabel">
+      IftaLabel is used to create infield top aligned labels. Visit <DiatonicVueNuxtLink to="/iftalabel">
         IftaLabel
-      </PrimeVueNuxtLink> documentation for more information.
+      </DiatonicVueNuxtLink> documentation for more information.
     </p>
   </DocSectionText>
   <div class="card flex justify-center">

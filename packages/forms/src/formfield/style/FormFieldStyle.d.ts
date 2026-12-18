@@ -1,11 +1,10 @@
 /**
  *
- * [Live Demo](https://www.primevue.org/forms/)
  *
  * @module formfieldstyle
  *
  */
-import type { BaseStyle } from '@primevue/core/base/style'
+import type { BaseStyle } from '@diatonicvue/core/base/style'
 
 export declare enum FormFieldClasses {
   /**

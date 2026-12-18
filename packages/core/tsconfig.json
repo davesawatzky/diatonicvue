@@ -7,7 +7,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "@primevue/core/*": ["./src/*"]
+      "@diatonicvue/core/*": ["./src/*"]
     },
     "resolveJsonModule": true,
     "allowJs": true,

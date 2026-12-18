@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Button from "primevue/button"
+import Button from "diatonicvue/button"
 
 const app = createApp(App);
 app.component('Button', Button);

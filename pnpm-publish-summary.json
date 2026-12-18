@@ -1,35 +1,35 @@
 {
 	"publishedPackages": [
 		{
-			"name": "@primevue/core",
+			"name": "@diatonicvue/core",
 			"version": "4.5.5"
 		},
 		{
-			"name": "@primevue/mcp",
+			"name": "@diatonicvue/mcp",
 			"version": "4.5.5"
 		},
 		{
-			"name": "@primevue/metadata",
+			"name": "@diatonicvue/metadata",
 			"version": "4.5.5"
 		},
 		{
-			"name": "@primevue/auto-import-resolver",
+			"name": "@diatonicvue/auto-import-resolver",
 			"version": "4.5.5"
 		},
 		{
-			"name": "@primevue/forms",
+			"name": "@diatonicvue/forms",
 			"version": "4.5.5"
 		},
 		{
-			"name": "@primevue/icons",
+			"name": "@diatonicvue/icons",
 			"version": "4.5.5"
 		},
 		{
-			"name": "primevue",
+			"name": "diatonicvue",
 			"version": "4.5.5"
 		},
 		{
-			"name": "@primevue/nuxt-module",
+			"name": "@diatonicvue/nuxt-module",
 			"version": "4.5.5"
 		}
 	]

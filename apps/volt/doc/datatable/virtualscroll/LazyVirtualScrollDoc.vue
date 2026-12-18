@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { VirtualScrollerLazyEvent } from 'primevue/virtualscroller'
+import type { VirtualScrollerLazyEvent } from 'diatonicvue/virtualscroller'
 import type { Car } from '~/service/CarService'
-import Column from 'primevue/column'
+import Column from 'diatonicvue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import Skeleton from '@/volt/Skeleton.vue'
@@ -95,7 +95,7 @@ const code = ref(`
 import { CarService } from '@/service/CarService';
 import DataTable from '@/volt/DataTable.vue';
 import Skeleton from '@/volt/Skeleton.vue';
-import Column from 'primevue/column';
+import Column from 'diatonicvue/column';
 import { ref } from 'vue';
 
 const cars = ref(null);

@@ -1,0 +1,28 @@
+/**
+ *
+ * SplitButton groups a set of commands in an overlay with a default command.
+ *
+ *
+ * @module splitbuttonstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum SplitButtonClasses {
+  /**
+   * Class name of the root element
+   */
+  root = 'p-splitbutton',
+  /**
+   * Class name of the button element
+   */
+  pcButton = 'p-splitbutton-button',
+  /**
+   * Class name of the dropdown element
+   */
+  pcDropdown = 'p-splitbutton-dropdown',
+}
+export interface SplitButtonStyle extends BaseStyle {
+}
+declare const splitButtonStyle: BaseStyle
+export default splitButtonStyle

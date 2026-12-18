@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import type { DynamicFormContext, DynamicFormFieldContext } from './types'
-import * as PrimeVue from 'primevue'
+import * as DiatonicVue from 'diatonicvue'
 import { computed, inject } from 'vue'
 
 const props = defineProps({
@@ -20,7 +20,7 @@ const $fcDynamicFormField = inject<DynamicFormFieldContext | undefined>('$fcDyna
 
 const id = computed(() => $fcDynamicFormField?.groupId)
 const name = computed(() => $fcDynamicFormField?.name)
-const component = computed(() => (PrimeVue as unknown as Record<string, Component>)[props.as] ?? props.as)
+const component = computed(() => (DiatonicVue as unknown as Record<string, Component>)[props.as] ?? props.as)
 
 $fcDynamicForm?.addField(name.value!, props.schema, props.defaultValue)
 </script>

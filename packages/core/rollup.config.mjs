@@ -36,8 +36,8 @@ function resolveComponentFile(files, name) {
     .find(Boolean)
 }
 
-// alias — self-reference entries: the legacy unscoped `primevue/core/*` and
-// the published scoped `@primevue/core/*` both resolve to src. The scoped
+// alias — self-reference entries: the legacy unscoped `diatonicvue/core/*` and
+// the published scoped `@diatonicvue/core/*` both resolve to src. The scoped
 // entry became load-bearing with the shamefullyHoist removal — without the
 // root workspace symlink there is no node_modules fallback for in-package
 // self-imports, so the alias is the resolver.
@@ -59,12 +59,12 @@ function resolveCoreEntry(source, importer) {
 
 const ALIAS_ENTRIES = [
   {
-    find: /^primevue\/core\/(.*)$/,
+    find: /^diatonicvue\/core\/(.*)$/,
     replacement: path.resolve(__dirname, './src/$1'),
     customResolver: resolveCoreEntry,
   },
   {
-    find: /^@primevue\/core\/(.*)$/,
+    find: /^@diatonicvue\/core\/(.*)$/,
     replacement: path.resolve(__dirname, './src/$1'),
     customResolver: resolveCoreEntry,
   },
@@ -168,7 +168,7 @@ const ENTRY = {
         output: [
           {
             format: 'umd',
-            name: name ?? 'PrimeVue',
+            name: name ?? 'DiatonicVue',
             file: `${output}${minify ? '.min' : ''}.js`,
             globals: GLOBALS,
             exports: 'auto',
@@ -207,8 +207,8 @@ const ENTRY = {
 
 function addCore() {
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}index.js`, output: `${process.env.OUTPUT_DIR}index` })
-  ENTRY.format.es({ input: `${process.env.INPUT_DIR}config/PrimeVue.ts`, output: `${process.env.OUTPUT_DIR}config/index` })
-  ENTRY.format.es({ input: `${process.env.INPUT_DIR}service/PrimeVueService.ts`, output: `${process.env.OUTPUT_DIR}service/index` })
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}config/DiatonicVue.ts`, output: `${process.env.OUTPUT_DIR}config/index` })
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}service/DiatonicVueService.ts`, output: `${process.env.OUTPUT_DIR}service/index` })
   // @todo - Remove once every component folder is addFile-discoverable; `usebase/UseBaseComponent.ts` basename does not match its folder name
   ENTRY.format.es({ input: `${process.env.INPUT_DIR}usebase/UseBaseComponent.ts`, output: `${process.env.OUTPUT_DIR}usebase/index` })
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { BreadcrumbPassThroughOptions, BreadcrumbProps } from 'primevue/breadcrumb'
-import Breadcrumb from 'primevue/breadcrumb'
+import type { BreadcrumbPassThroughOptions, BreadcrumbProps } from 'diatonicvue/breadcrumb'
+import Breadcrumb from 'diatonicvue/breadcrumb'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { baseIconProps, useBaseIcon } from '@primevue/icons/usebaseicon'
+import { baseIconProps, useBaseIcon } from '@diatonicvue/icons/usebaseicon'
 
 defineOptions({
   name: 'ChevronRightIcon',

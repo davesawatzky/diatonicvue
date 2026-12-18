@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type Popover from 'primevue/popover'
+import type Popover from 'diatonicvue/popover'
 import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
@@ -212,7 +212,7 @@ export default {
 
 <script setup>
 import { ref, onMounted, nextTick } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {

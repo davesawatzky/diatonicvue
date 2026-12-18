@@ -14,11 +14,11 @@ const veronaData = ref({
       props: {
         templateHeroData: {
           logo: markRaw(VeronaLogo),
-          description: 'Prepare to be amazed by the remastered Verona for PrimeVue featuring a new gorgeous dark mode for the entire layout, 4 menu modes, reusable css widgets, utilities, modern icons and many more.',
+          description: 'Prepare to be amazed by the remastered Verona for DiatonicVue featuring a new gorgeous dark mode for the entire layout, 4 menu modes, reusable css widgets, utilities, modern icons and many more.',
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/verona/verona-hero-dashboard1.png',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/verona/verona-hero-dashboard2.png',
-          liveHref: 'https://verona.primevue.org/',
-          docHref: 'https://verona.primevue.org/documentation',
+          liveHref: 'https://verona.diatonicvue.org/',
+          docHref: 'https://verona.diatonicvue.org/documentation',
           storeHref: 'https://primeui.store/templates/vue/verona',
           pattern: {
             className: 'select-none absolute z-[6] opacity-90 w-[110rem] h-auto bottom-80 left-0 md:-bottom-8 md:-left-4',
@@ -31,7 +31,7 @@ const veronaData = ref({
       name: markRaw(TemplateLicense),
       props: {
         license: {
-          documentLink: 'https://verona.primevue.org/documentation',
+          documentLink: 'https://verona.diatonicvue.org/documentation',
           description: 'The download package is a Vite-based project containing all application source codes deployed at the live demo. The project code is written in JavaScript.',
           showDiscount: false,
           licenseDetails: [
@@ -126,15 +126,9 @@ const veronaData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Verona ships with PrimeIcons, PrimeTek’s modern icon library including a wide range of icons for your applications.',
+            description: 'Verona ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {
@@ -146,12 +140,9 @@ const veronaData = ref({
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                template and requires a separate purchase.`,
         description4: `Verona uses Figma as the design tool. It will be possible to download the Figma file after your purchase. You can
-                <a href="https://www.figma.com/design/9V43wXgKud8vXF9ZkbF83s/Preview-%7C-Verona-%7C%C2%A02.0.0?node-id=1303-749&t=0tlndOYlFeA9OaVc-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> before the purchase. Note that PrimeVue UI components are excluded from the Verona Figma file as they
-                are available in <PrimeVueNuxtLink to="/uikit">PrimeOne for Figma</PrimeVueNuxtLink> only.`,
+                <a href="https://www.figma.com/design/9V43wXgKud8vXF9ZkbF83s/Preview-%7C-Verona-%7C%C2%A02.0.0?node-id=1303-749&t=0tlndOYlFeA9OaVc-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> before the purchase. Note that DiatonicVue UI components are excluded from the Verona Figma file as they
+                are available in <DiatonicVueNuxtLink to="/uikit">the Figma UI Kit</DiatonicVueNuxtLink> only.`,
       },
     },
     {
@@ -171,9 +162,8 @@ const veronaData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

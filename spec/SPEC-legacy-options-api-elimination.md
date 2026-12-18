@@ -13,7 +13,7 @@ Three workstreams (capability map below):
 
 | Module id | Responsibility | Depends on |
 |---|---|---|
-| `dead-hosts` | Delete the 115 unreferenced `Base*.vue` hosts (113 primevue + 2 forms) | — |
+| `dead-hosts` | Delete the 115 unreferenced `Base*.vue` hosts (113 diatonicvue + 2 forms) | — |
 | `baseicon-composable` | `useBaseIcon` TS composable; migrate 47 icons; `BaseIcon.vue` becomes a thin script-setup component | — |
 | `core-bases-retirement` | Retire the 3 core Options bases; rewrite the 2 parity specs as pure-composable tests; fix exports/aliases/barrels | `dead-hosts`, `baseicon-composable` |
 
@@ -25,18 +25,18 @@ fails, we can simply revert to a previous commit later.")
 
 - 119 Options API `.vue` files remain: core 3 (`BaseComponent.vue`, `BaseEditableHolder.vue`,
   `BaseInput.vue`), forms 2 (`BaseForm.vue`, `BaseFormField.vue`), icons 1 (`BaseIcon.vue`),
-  primevue 113 (all `Base*.vue` hosts).
-- The 113 primevue hosts + 2 forms hosts are **dead**: zero runtime references anywhere in
+  diatonicvue 113 (all `Base*.vue` hosts).
+- The 113 diatonicvue hosts + 2 forms hosts are **dead**: zero runtime references anywhere in
   `packages/*/src`, showcase, or volt (verified repo-wide — only comments mention them).
   They are not in any `package.json` exports map, and rollup's `addFile()` entry discovery
   (basename must match folder name) never bundles them.
 - `BaseIcon.vue` is **live**: all 47 icons use `defineOptions({ name, extends: BaseIcon })`
   and call its `pti()` method in templates.
 - The 3 core bases are **live only for**: (a) the 2 parity specs
-  (`packages/primevue/src/usebase/UseBaseComponent.spec.js`,
-  `packages/primevue/src/usebaseeditableholder/UseBaseEditableHolder.spec.js`) which mount
+  (`packages/diatonicvue/src/usebase/UseBaseComponent.spec.js`,
+  `packages/diatonicvue/src/usebaseeditableholder/UseBaseEditableHolder.spec.js`) which mount
   `LegacyComp { extends: BaseComponent }` side-by-side with the composables; (b) the hosts
-  above (being deleted/migrated); (c) public `@primevue/core/*` exports.
+  above (being deleted/migrated); (c) public `@diatonicvue/core/*` exports.
 - The composables have **zero runtime dependency** on the `.vue` bases (comment references
   only).
 - `Editor.vue` / `Toast.vue` plain `<script>` blocks are module-scope helpers (Quill
@@ -46,8 +46,8 @@ fails, we can simply revert to a previous commit later.")
 
 Delete, without replacement:
 
-- `packages/primevue/src/*/Base*.vue` — 113 files (full list in the exploration record;
-  every primevue host folder keeps its real `X.vue`, `X.d.ts`, `X.spec.js`, `package.json`,
+- `packages/diatonicvue/src/*/Base*.vue` — 113 files (full list in the exploration record;
+  every diatonicvue host folder keeps its real `X.vue`, `X.d.ts`, `X.spec.js`, `package.json`,
   `style/`).
 - `packages/forms/src/form/BaseForm.vue`, `packages/forms/src/formfield/BaseFormField.vue`.
 
@@ -74,10 +74,10 @@ exported or bundled).
 2. **Rollup entry**: `usebaseicon/UseBaseIcon.ts` basename matches its folder, so the
    icons `addFile()` discovery picks it up; add `./usebaseicon` to
    `packages/icons/package.json` exports (pointing at the `.ts` source, like core's
-   `./usebase`). `@primevue/core/*` is already a dependency and an EXTERNAL in the icons
+   `./usebase`). `@diatonicvue/core/*` is already a dependency and an EXTERNAL in the icons
    rollup config — no config change expected beyond verification.
 3. **`BaseIcon.vue`** → thin `<script setup lang="ts">` component using `useBaseIcon`; the
-   public `@primevue/icons/baseicon` export keeps working with identical behavior and DOM.
+   public `@diatonicvue/icons/baseicon` export keeps working with identical behavior and DOM.
 4. **47 icons migrated**: replace `defineOptions({ name, extends: BaseIcon })` with
    `defineOptions({ name })` + explicit props (spread `baseIconProps`-style props verbatim —
    the established "script setup has no props inheritance" precedent) + `useBaseIcon(props)`;
@@ -109,16 +109,16 @@ Two commits, in order:
   `baseeditableholder/BaseEditableHolder.vue`, `baseinput/BaseInput.vue`.
 - **Keep** `BaseComponent.d.ts`, `BaseEditableHolder.d.ts`, `BaseInput.d.ts` — types-only,
   referenced by ~250 `.d.ts` files (`import type { ComponentHooks } from
-  '@primevue/core/basecomponent'`) and by the core barrel. Public **type** surface unchanged.
+  '@diatonicvue/core/basecomponent'`) and by the core barrel. Public **type** surface unchanged.
 - `packages/core/package.json` exports: repoint `./basecomponent` to its `.d.ts` (see Open
   Questions for the alternative); delete `./baseeditableholder` + `./baseinput` entries
   (no runtime value remains; type imports migrate per the Open Question decision).
 - `packages/core/src/index.js`: remove the `BaseComponent` / `BaseEditableHolder` /
   `BaseInput` value re-exports (keep `BaseComponentStyle`).
 - `packages/core/src/index.d.ts`: unchanged where the `.d.ts` files remain.
-- Rollup alias cleanup: remove the now-dangling `@primevue/core/basecomponent` →
+- Rollup alias cleanup: remove the now-dangling `@diatonicvue/core/basecomponent` →
   `BaseComponent.vue`, `baseeditableholder` → `.vue`, `baseinput` → `.vue` entries from
-  `packages/primevue/rollup.config.mjs` (and icons config if present).
+  `packages/diatonicvue/rollup.config.mjs` (and icons config if present).
 - `basecomponent/style/`, `base/`, `basedirective/` untouched (live, independent).
 
 **Acceptance:** `git grep "extends: BaseComponent\|extends: BaseEditableHolder\|extends:
@@ -129,7 +129,7 @@ core `tsc --noEmit` exit 0; build exit 0.
 
 ```
 Build:        pnpm build                          (repo root; exit 0)
-Tests:        cd packages/primevue && npx vitest run
+Tests:        cd packages/diatonicvue && npx vitest run
 Lint:         npx eslint .                        (root; 0 errors baseline)
 Core types:   cd packages/core && npx tsc --noEmit
 Volt types:   cd apps/volt && npx vue-tsc --noEmit (186-error baseline)
@@ -156,7 +156,7 @@ new files; hand-maintained `.d.ts` mirrors where the established pattern has the
 
 ## Testing Strategy
 
-- Vitest suite in `packages/primevue` is the behavior contract: **3 known failures**
+- Vitest suite in `packages/diatonicvue` is the behavior contract: **3 known failures**
   (OrderList "should change order" + PickList dblclick/move-up) tolerated; everything else
   green at every commit.
 - M3a's rewritten specs carry the legacy-parity coverage forward (template-ref channel, PT
@@ -201,7 +201,7 @@ new files; hand-maintained `.d.ts` mirrors where the established pattern has the
   (existing backlog).
 - Content-cleanup backlog items (demo-string staleness, brace imbalances, dead code) —
   existing backlog; do not fix opportunistically.
-- `@primevue/core/basecomponent` runtime value for external downstream consumers — this
+- `@diatonicvue/core/basecomponent` runtime value for external downstream consumers — this
   fork's public surface is what the specs verify; revert path exists.
 - Showcase/volt app changes.
 

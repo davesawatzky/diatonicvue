@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ButtonPassThroughOptions, ButtonProps } from 'primevue/button'
-import Button from 'primevue/button'
+import type { ButtonPassThroughOptions, ButtonProps } from 'diatonicvue/button'
+import Button from 'diatonicvue/button'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

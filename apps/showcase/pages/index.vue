@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import BlockSection from '@/components/landing/BlockSection.vue'
+import { computed } from 'vue'
 import FeaturesSection from '@/components/landing/FeaturesSection.vue'
 import FooterSection from '@/components/landing/FooterSection.vue'
 import HeroSection from '@/components/landing/HeroSection.vue'
@@ -22,7 +20,6 @@ definePageMeta({
 })
 
 const appState = useAppState()
-const route = useRoute()
 
 const containerClass = computed(() => {
   return [
@@ -34,16 +31,6 @@ const containerClass = computed(() => {
 })
 
 appState.designer.active = false
-
-onMounted(() => {
-  const afId = route.query.af_id
-  if (afId) {
-    const today = new Date()
-    const expire = new Date()
-    expire.setTime(today.getTime() + 3600000 * 24 * 7)
-    document.cookie = `primeaffiliateid=${afId};expires=${expire.toUTCString()};path=/; domain:primefaces.org`
-  }
-})
 </script>
 
 <template>
@@ -54,7 +41,6 @@ onMounted(() => {
     <FeaturesSection />
     <UsersSection />
     <ThemeSection />
-    <BlockSection />
     <TemplateSection />
     <FooterSection />
     <Toast />

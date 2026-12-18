@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AccordionPassThroughOptions, AccordionProps } from 'primevue/accordion'
-import Accordion from 'primevue/accordion'
+import type { AccordionPassThroughOptions, AccordionProps } from 'diatonicvue/accordion'
+import Accordion from 'diatonicvue/accordion'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

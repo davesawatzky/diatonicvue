@@ -17,8 +17,8 @@ const ultimaData = ref({
           description: 'A highly customizable premium application template featuring 7 menu modes, various themes, light and dark modes based on Material Design.',
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/ultima/ultima-hero-dashboard1.png',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/ultima/ultima-hero-dashboard2.png',
-          liveHref: 'https://ultima.primevue.org',
-          docHref: 'https://ultima.primevue.org/documentation',
+          liveHref: 'https://ultima.diatonicvue.org',
+          docHref: 'https://ultima.diatonicvue.org/documentation',
           storeHref: 'https://primeui.store/templates/vue/ultima',
           pattern: {
             className: 'select-none absolute z-[6] opacity-75 w-[80rem] h-auto bottom-8 -left-64 md:-bottom-[26rem] md:-left-[22rem]',
@@ -31,7 +31,7 @@ const ultimaData = ref({
       name: markRaw(TemplateLicense),
       props: {
         license: {
-          documentLink: 'https://ultima.primevue.org/documentation/',
+          documentLink: 'https://ultima.diatonicvue.org/documentation/',
           description: 'The download package is a Vite-based project containing all application source codes deployed at the live demo. The project code is written in JavaScript.',
           showDiscount: false,
           licenseDetails: [
@@ -135,15 +135,9 @@ const ultimaData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Ultima ships with PrimeIcons, PrimeTek’s modern icon library including a wide range of icons for your applications.',
+            description: 'Ultima ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/features-animation-icons.png',
           },
           {
@@ -155,13 +149,10 @@ const ultimaData = ref({
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                template and requires a separate purchase.`,
         description4: `
                                                     Ultima uses Figma as the design tool. It will be possible to download the Figma file after your purchase. You can
-                <a href="https://www.figma.com/design/5eUk7EYGAjTFCIOSVpJxgS/Preview-%7C%C2%A0Ultima-%7C%C2%A03.0.0?node-id=0-1&t=WtPNbQrpbf9V2eTz-1">preview the Figma file</a> before the purchase. Note that PrimeVue UI components are excluded from the Ultima
-                Figma file as they are available in <PrimeVueNuxtLink to="/uikit">PrimeOne for Figma</PrimeVueNuxtLink> only.`,
+                <a href="https://www.figma.com/design/5eUk7EYGAjTFCIOSVpJxgS/Preview-%7C%C2%A0Ultima-%7C%C2%A03.0.0?node-id=0-1&t=WtPNbQrpbf9V2eTz-1">preview the Figma file</a> before the purchase. Note that DiatonicVue UI components are excluded from the Ultima
+                Figma file as they are available in <DiatonicVueNuxtLink to="/uikit">the Figma UI Kit</DiatonicVueNuxtLink> only.`,
       },
     },
     {
@@ -181,9 +172,8 @@ const ultimaData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

@@ -24,7 +24,12 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptDir, '..')
 const BASELINE_PATH = path.join(scriptDir, 'any-ratchet.json')
 
-const PACKAGES = ['primevue', 'core', 'icons', 'forms']
+const PACKAGES = [
+  'diatonicvue',
+  'core',
+  'icons',
+  'forms',
+]
 const EXTS = new Set(['.ts', '.vue', '.js']) // `.d.ts` included via `.ts`
 const ANY_RE = /\bany\b/g
 

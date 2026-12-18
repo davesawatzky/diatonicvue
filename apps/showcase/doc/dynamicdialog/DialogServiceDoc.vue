@@ -9,7 +9,7 @@ const code1 = ref({
 const code2 = ref({
   basic: `
 import {createApp} from 'vue';
-import DialogService from 'primevue/dialogservice';
+import DialogService from 'diatonicvue/dialogservice';
 
 const app = createApp(App);
 app.use(DialogService);
@@ -18,7 +18,7 @@ app.use(DialogService);
 const code3 = ref({
   basic: `
 /* Composition API */
-import { useDialog } from 'primevue/usedialog';
+import { useDialog } from 'diatonicvue/usedialog';
 
 const dialog = useDialog();
 

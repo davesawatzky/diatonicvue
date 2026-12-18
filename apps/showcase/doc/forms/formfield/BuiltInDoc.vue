@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { zodResolver } from '@primevue/forms/resolvers/zod'
-import { useToast } from 'primevue/usetoast'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { z } from 'zod'
 
@@ -37,7 +37,7 @@ const code = ref({
 </template>
 
 <script>
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 export default {
@@ -75,9 +75,9 @@ export default {
 
 <script setup>
 import { reactive } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 
 const toast = useToast();
 
@@ -112,7 +112,7 @@ function onFormSubmit({
 <template>
   <DocSectionText label="Built-in" :level="2" v-bind="$attrs">
     <p>
-      Although PrimeVue components have built-in support for the Form API, you may still prefer to utilize the components as wrapped with the FormField. This is a matter of preference, for example in case you are also using FormField for other
+      Although DiatonicVue components have built-in support for the Form API, you may still prefer to utilize the components as wrapped with the FormField. This is a matter of preference, for example in case you are also using FormField for other
       3rd party components, your own custom components, and native elements, for consistency it may be an option.
     </p>
   </DocSectionText>

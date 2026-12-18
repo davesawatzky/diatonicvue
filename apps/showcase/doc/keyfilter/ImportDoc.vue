@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import KeyFilter from 'primevue/keyfilter';
+import KeyFilter from 'diatonicvue/keyfilter';
 
 app.directive('keyfilter', KeyFilter);
 `,

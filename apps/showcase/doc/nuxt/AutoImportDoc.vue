@@ -3,14 +3,14 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     autoImport: true|false
 }
 `,
 })
 const code2 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     autoImport: true|false,
     components: {
         prefix: 'org'

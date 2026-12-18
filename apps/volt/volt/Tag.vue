@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TagPassThroughOptions, TagProps } from 'primevue/tag'
-import Tag from 'primevue/tag'
+import type { TagPassThroughOptions, TagProps } from 'diatonicvue/tag'
+import Tag from 'diatonicvue/tag'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

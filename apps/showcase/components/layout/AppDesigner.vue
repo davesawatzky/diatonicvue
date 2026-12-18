@@ -2,7 +2,7 @@
 import type { DesignerTheme, DesignerThemeSummary } from '@/composables/useAppState'
 import type { DesignerService } from '@/composables/useDesignerService'
 import { $dt, usePreset } from '@primeuix/themes'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { computed, provide, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
@@ -81,7 +81,7 @@ async function downloadTheme(theme: { t_key?: string | null, t_name?: string | n
           'X-CSRF-Token': appState.designer.csrfToken!,
         },
         query: {
-          library: 'primevue',
+          library: 'diatonicvue',
         },
       })
       const blobUrl = window.URL.createObjectURL(response)

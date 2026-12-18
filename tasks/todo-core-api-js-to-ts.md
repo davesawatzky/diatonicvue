@@ -30,7 +30,7 @@ baselines re-measured live, never quoted from memory.
       new `any`); `filteredItems: unknown[]`; 2-site `this.filters` →
       `FilterService.filters` rewrite. Deleted `Api.js` + `FilterService.js`.
       Pointers: folder pkg main/module → `./Api.ts`; root exports `./api`
-      → `./src/api/Api.ts`; primevue rollup alias → `Api.ts`. All gates
+      → `./src/api/Api.ts`; diatonicvue rollup alias → `Api.ts`. All gates
       green (results + findings below).
 
 ### Checkpoint: after Batch 1
@@ -47,7 +47,7 @@ baselines re-measured live, never quoted from memory.
       ES2022/ESNext/noImplicitUseStrict per scripts/rollup-plugin-ts.mjs)
 - [x] zero `.js` remains under `packages/core/src/api` (find-verified: 0)
 - [x] core build exit 0 — dist/api/index.mjs regenerated (20943 B, namespace
-      IIFE shape, all 5 named exports intact, 0 `this.filters`); primevue
+      IIFE shape, all 5 named exports intact, 0 `this.filters`); diatonicvue
       build exit 0 (alias consumer); showcase build exit 0
 
 **Batch 1 findings:**

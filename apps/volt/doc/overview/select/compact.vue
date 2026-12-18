@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import AngleDown from '@primevue/icons/search'
-import Select from 'primevue/select'
+import AngleDown from '@diatonicvue/icons/search'
+import Select from 'diatonicvue/select'
 import { ref } from 'vue'
 
 const theme = ref({

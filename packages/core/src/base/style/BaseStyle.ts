@@ -1,16 +1,15 @@
+import type { Style, StyleOptions } from '@diatonicvue/core/usestyle'
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module basestyle
  *
  */
 import type { StyleType } from '@primeuix/styled'
-import type { Style, StyleOptions } from '@primevue/core/usestyle'
+import { useStyle } from '@diatonicvue/core/usestyle'
 import { css as Css, dt, Theme } from '@primeuix/styled'
 import { style } from '@primeuix/styles/base'
 import { isNotEmpty, minifyCSS, resolve } from '@primeuix/utils/object'
-import { useStyle } from '@primevue/core/usestyle'
 
 export enum BaseClasses {}
 
@@ -131,7 +130,7 @@ const baseStyle: BaseStyleModule = {
         .join(' ')
 
       return isNotEmpty(_style)
-        ? `<style type="text/css" data-primevue-style-id="${this.name}" ${_props}>${_style}</style>`
+        ? `<style type="text/css" data-diatonicvue-style-id="${this.name}" ${_props}>${_style}</style>`
         : ''
     }
 
@@ -155,7 +154,7 @@ const baseStyle: BaseStyleModule = {
         .reduce((acc, [k, v]) => (acc.push(`${k}="${v}"`) && acc) as string[], [] as string[])
         .join(' ')
 
-      isNotEmpty(_style) && css.push(`<style type="text/css" data-primevue-style-id="${name}" ${_props}>${_style}</style>`)
+      isNotEmpty(_style) && css.push(`<style type="text/css" data-diatonicvue-style-id="${name}" ${_props}>${_style}</style>`)
     }
 
     return css.join('')

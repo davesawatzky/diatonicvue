@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { SelectPassThroughOptions, SelectProps } from 'primevue/select'
-import ChevronDownIcon from '@primevue/icons/chevrondown'
-import SearchIcon from '@primevue/icons/search'
-import SpinnerIcon from '@primevue/icons/spinner'
-import TimesIcon from '@primevue/icons/times'
-import Select from 'primevue/select'
+import type { SelectPassThroughOptions, SelectProps } from 'diatonicvue/select'
+import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
+import SearchIcon from '@diatonicvue/icons/search'
+import SpinnerIcon from '@diatonicvue/icons/spinner'
+import TimesIcon from '@diatonicvue/icons/times'
+import Select from 'diatonicvue/select'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -113,7 +113,7 @@ export function useStyle(css: string, options: StyleOptions = {}): Style {
     }
     const [_name, _id, _nonce] = [_styleProps.name || name, _styleProps.id || id, _styleProps.nonce || nonce]
 
-    styleRef.value = document.querySelector(`style[data-primevue-style-id="${_name}"]`) as HTMLElement || document.getElementById(_id as string) as HTMLElement || document.createElement('style')
+    styleRef.value = document.querySelector(`style[data-diatonicvue-style-id="${_name}"]`) as HTMLElement || document.getElementById(_id as string) as HTMLElement || document.createElement('style')
 
     if (!styleRef.value.isConnected) {
       cssRef.value = _css || css
@@ -127,7 +127,7 @@ export function useStyle(css: string, options: StyleOptions = {}): Style {
       first
         ? document.head.prepend(styleRef.value)
         : document.head.appendChild(styleRef.value)
-      setAttribute(styleRef.value, 'data-primevue-style-id', _name)
+      setAttribute(styleRef.value, 'data-diatonicvue-style-id', _name)
       setAttributes(styleRef.value, _styleProps)
       styleRef.value.onload = event => onStyleLoaded?.(event, { name: _name })
       onStyleMounted?.(_name)

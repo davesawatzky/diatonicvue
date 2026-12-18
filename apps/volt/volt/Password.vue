@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { PasswordPassThroughOptions, PasswordProps } from 'primevue/password'
-import EyeIcon from '@primevue/icons/eye'
-import EyeSlashIcon from '@primevue/icons/eyeslash'
-import Password from 'primevue/password'
+import type { PasswordPassThroughOptions, PasswordProps } from 'diatonicvue/password'
+import EyeIcon from '@diatonicvue/icons/eye'
+import EyeSlashIcon from '@diatonicvue/icons/eyeslash'
+import Password from 'diatonicvue/password'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

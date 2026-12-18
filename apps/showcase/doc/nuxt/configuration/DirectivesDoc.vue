@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     directives: {
         include: ['Ripple', 'Tooltip']
     }
@@ -12,7 +12,7 @@ primevue: {
 })
 const code2 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     directives: {
         include: '*',
         exclude: ['Ripple']
@@ -22,7 +22,7 @@ primevue: {
 })
 const code3 = ref({
   basic: `
-primevue: {
+diatonicvue: {
     directives: {
         prefix: 'p'
         include: ['Ripple', 'Tooltip']    /* Used as v-pripple and v-ptooltip */

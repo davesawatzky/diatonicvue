@@ -39,8 +39,8 @@ const docs = ref([
 <template>
   <div>
     <Head>
-      <Title>Unstyled - PrimeVue</Title>
-      <Meta name="description" content="Theming PrimeVue with alternative styling approaches." />
+      <Title>Unstyled - DiatonicVue</Title>
+      <Meta name="description" content="Theming DiatonicVue with alternative styling approaches." />
     </Head>
 
     <div class="doc">
@@ -49,7 +49,7 @@ const docs = ref([
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
             <div class="flex-1">
               <h1>Unstyled Mode</h1>
-              <p>Theming PrimeVue with alternative styling approaches.</p>
+              <p>Theming DiatonicVue with alternative styling approaches.</p>
             </div>
             <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
           </div>

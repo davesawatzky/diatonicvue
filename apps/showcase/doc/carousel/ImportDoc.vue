@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Carousel from 'primevue/carousel';
+import Carousel from 'diatonicvue/carousel';
 `,
 })
 </script>

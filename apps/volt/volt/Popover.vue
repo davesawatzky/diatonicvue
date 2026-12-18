@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { PopoverPassThroughOptions, PopoverProps } from 'primevue/popover'
-import Popover from 'primevue/popover'
+import type { PopoverPassThroughOptions, PopoverProps } from 'diatonicvue/popover'
+import Popover from 'diatonicvue/popover'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

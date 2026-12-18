@@ -1,1 +1,1 @@
-# PrimeVue Core
+# DiatonicVue Core

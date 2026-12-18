@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { RatingPassThroughOptions, RatingProps } from 'primevue/rating'
-import StarIcon from '@primevue/icons/star'
-import StarFillIcon from '@primevue/icons/starfill'
-import Rating from 'primevue/rating'
+import type { RatingPassThroughOptions, RatingProps } from 'diatonicvue/rating'
+import StarIcon from '@diatonicvue/icons/star'
+import StarFillIcon from '@diatonicvue/icons/starfill'
+import Rating from 'diatonicvue/rating'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

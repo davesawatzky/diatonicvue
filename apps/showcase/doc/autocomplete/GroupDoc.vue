@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FilterMatchMode, FilterService } from '@primevue/core/api'
+import { FilterMatchMode, FilterService } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 
 const selectedCity = ref(null)
@@ -98,7 +98,7 @@ const code = ref({
 </template>
 
 <script>
-import { FilterMatchMode, FilterService } from '@primevue/core/api';
+import { FilterMatchMode, FilterService } from '@diatonicvue/core/api';
 
 export default {
     data() {
@@ -174,7 +174,7 @@ export default {
 
 <script setup>
 import { ref } from "vue";
-import { FilterMatchMode, FilterService } from '@primevue/core/api';
+import { FilterMatchMode, FilterService } from '@diatonicvue/core/api';
 
 const selectedCity = ref();
 const filteredCities = ref();

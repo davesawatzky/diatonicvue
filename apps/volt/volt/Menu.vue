@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { MenuPassThroughOptions, MenuProps } from 'primevue/menu'
-import Menu from 'primevue/menu'
+import type { MenuPassThroughOptions, MenuProps } from 'diatonicvue/menu'
+import Menu from 'diatonicvue/menu'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

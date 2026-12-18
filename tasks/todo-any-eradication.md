@@ -2,7 +2,7 @@
 
 Companion to `tasks/plan-any-eradication.md`. **Approved 2026-12-15**
 ("I approve. Let's start"). Baselines (2026-12-15, HEAD `1e723c514`):
-ratchet primevue 4955 · core 439 · icons 5 · forms 142 · typecheck 11/11 ·
+ratchet diatonicvue 4955 · core 439 · icons 5 · forms 142 · typecheck 11/11 ·
 lint 0E/866W · unit 3F/435P of 438. apidoc parity baseline:
 **CORRECTED during spike T0.5** — the originally recorded file
 (`9643d499c5a5a16e…`, claimed pristine @ `1e723c514`) was stale (predates
@@ -26,14 +26,14 @@ from memory.
 | TreeSelect (then 238 sites repo-wide; + forms Form.ts:201/FormField.ts:125 — 2.1) | `dt?: DesignToken<any>` | `DesignToken<T> = T \| object \| undefined` — `<any>` absorbs to `any`; cross-cutting | design-token/core phase; single-component change inconsistent |
 | ALL (PT attrs) | `[key: string]: any` attribute bags | architectural | keep (plan known-blocker) |
 | MenuItem (menu family) | `[key: string]: any` ×2 — `MenuItemCommandEvent` + `MenuItem` model | intentional extension points: custom command-event props; custom model fields (url/badge/…) | keep |
-| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class); Column adds (4 sites: Props.field L376 · Props.sortField L380 · Props.filterField L384 · body slot scope field L676 — resolveFieldData-style, same class; 1.7k); forms/types.ts:4 `PassThroughMergePropsType` `(...args: any)` (forms copy of the primevue passthrough/index.ts signature — 2.1) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
+| 16 files, 23 sites (menu family first) | getter signatures `((...args: any) => T)` — label/disabled/visible etc.; DataTable adds `(item: any) => string` sortField getters (3 sites: SortMeta.field · SortEvent.sortField · State.d_sortField — invoked WITH the row item, consumer reads domain fields off it); TreeTable adds (4 sites: SortEvent.sortField · State.d_sortField · Props.dataKey · Props.sortField); DataView adds (1 site: Props.sortField — resolveFieldData-style, same class); Column adds (4 sites: Props.field L376 · Props.sortField L380 · Props.filterField L384 · body slot scope field L676 — resolveFieldData-style, same class; 1.7k); forms/types.ts:4 `PassThroughMergePropsType` `(...args: any)` (forms copy of the diatonicvue passthrough/index.ts signature — 2.1) | repo-wide convention (Dock, Breadcrumb, TieredMenu, TabMenu, Steps, SplitButton, passthrough/index.ts ...); menu getters run zero-arg, DataTable getters run resolveFieldData-style | dedicated cross-cutting pass — narrowing only menu would be inconsistent |
 | 12 files + Galleria (MenuItem first) | model `style?: any` / `class?: any` (Dock, VirtualScroller, Image, Button, SpeedDial, TreeNode, FileUpload, Column, Dialog, SplitButton, InputIcon …) + Galleria `containerStyle?`/`containerClass?: any` (runtime `type: null`) + prop variants (1.7k recount): Toast `styleClass` · Image `imageStyle`/`imageClass` · SpeedDial `maskStyle` · Column `footerStyle`/`footerClass`/`filterHeaderStyle`/`filterHeaderClass`/`filterMenuStyle`/`filterMenuClass` · SplitButton `style?: any \| undefined` (L162) — same style/class binding convention | repo-wide convention; consumed via Vue style/class bindings (Galleria: GalleriaContent `:style`/`:class` L150-151) | dedicated cross-cutting pass |
 | Menu family (Menu, ContextMenu, TieredMenu, …) — 1.7d: 20 components, 30 sites (not an `any` retention) | slot-scope `class` (itemicon/headericon/closeicon/filtericon/dropdownicon/…): `any` → `string` | mirrors `base.cx()` (string at runtime); prior "slot can't be tighter than its producer (`UseBaseComponent.ts:96` types cx `any`)" rationale voided — repo-wide slot dormancy (only Badge.vue uses defineSlots, BadgeSlots has no class field) + 8-file `class: string` precedent (Button/DataTable/Rating/Checkbox/Step/CascadeSelect/VirtualScroller/MegaMenu) | converted → `string` in 1.7d — see batch log |
 | TieredMenu (then any generic PT family) | PT generic defaults `T = any` ×3 (`PassThroughOptionType`/`PassThroughTransitionType`/`PassThroughOptions`) + 18 component-level `*PassThroughOptions<T = any>` defaults (Badge/TieredMenu/IconField/Row/Button/Select/ProgressBar/Paginator/Tree/ToggleButton/OverlayBadge/Listbox/Message/InputIcon/Chip/Dialog/InputText/InputNumber) + explicit `PassThrough<*PassThroughOptions<any>>` instantiations (Button.ts:199 · Row.ts:81 — 1.7i); 1.7k recount: 48 `T = any` sites across 18 files (per-component ×3 pattern: OptionType/TransitionType/Options aliases — the 18 listed above; DataTable's 14 data-generics are row 39, DynamicDialogCloseOptions row 48) | `T` instantiates the parent-facade lineage — same phase-3 block as `instance`/`parent`; Menu.ts carries no generic (1.1a) so the pattern is TieredMenu-first; Select (1.2a) / Listbox (1.2c) keeps are per-component instances; Button.ts:199 / Row.ts:81 explicit `<any>`: dropping to rely on the `T = any` default is token-cosmetic (ratchet-gaming without a type win), kept here | phase 3 (core) |
 | VirtualScroller | content slot `items: any` | consumer boundary: Listbox/Select/MultiSelect/AutoComplete `v-for of items` and pass elements to `ListboxOption`-typed helpers (`getOptionRenderKey`/`isOptionGroup`/…) — `unknown[]` breaks all 4 in-package consumers | keep until the selection-family helpers are typed (phase 2) |
 | VirtualScroller (Select/MultiSelect/Listbox/AutoComplete same family; Tab default-slot dataP — 1.7e revert) | content slot `contentRef: (el: any) => void` + `itemSize: any`; TabSlots.default scope `dataP: any` | apidoc builder defect: slot-scope function-param/scope types render via `type.name` → unions render `undefined` (1.2a decision); 1.7c: generic type arguments drop the same way (`Record<string, unknown>` renders as bare `Record`); 1.7e revert record: dataP converted `any` → `string \| undefined` (producer `cn()` declared `string \| undefined` — Tab.vue:110 computed bound at :255) then REVERTED pre-commit — slot-scope union rendered as bare `undefined` (last member), actively misleading, not 1.7c-style degradation; itemSize runtime is `number \| unknown[]` (prop `type: [Number, Array]`) so `number \| number[]` would overstate | keep until the builder defect is fixed |
 | DataTable (follow-up — NOT an `any` retention) | `findIndexInList(selection[i], data)` selection-identity lookups (L1211-1219) | same reactive-proxy-vs-raw class as the OrderList/PickList fix (see fix record) — latent with plain non-reactive parent data | fix when a batch touches DataTable selection |
-| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView (then Select family — 1.7f) | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) + Select family value/option/optiongroup slot scope `value: any` / `option: any` (12 sites: Select.ts L588/630/648 · MultiSelect.ts L616/674/692 · Listbox.ts L500/518 · CascadeSelect.ts L506/520 · AutoComplete.ts L644/658 — 1.7f revert record) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus; 1.7f Select family: FormDoc/FilterDoc #value read `slotProps.value.label/.name/.code` + #option `.label/.name`, GroupDoc/PTViewer #optiongroup `.label/.code`) and showcase typecheck resolves`primevue/*` → `src/*` — `unknown` would break the demos. 1.7f mechanism confirmation: paths map → component dir `package.json` `types` → `<Component>.d.ts` mirror whose `DefineComponent<Props, Slots, Emits, Methods>` (Select.d.ts:811) binds the published *Slots — demo slotProps typed from there; the 12-site `unknown` conversion failed showcase typecheck (TS18046) and was reverted; voids the 1.7c dormancy finding — see 1.7f batch log | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
+| PickList/OrderList/SelectButton/Galleria/Carousel/Timeline/DataView (then Select family — 1.7f) | item/option slot scope `item: any` / `option: any` (5 sites: PickList.ts L442/460 · OrderList.ts L303/321 · SelectButton.ts L226) + Galleria.ts item/caption/thumbnail slot scopes `item: any` (3 sites: L449/459/487) + Carousel.ts item-slot scope `data: any` (L361) + Timeline.ts item-slot scope `item: any` (4 sites: L163/177/191/204 — content/opposite/marker/connector slots) + DataView.ts list/grid slot scope `items: any` (2 sites: L360/370) + Select family value/option/optiongroup slot scope `value: any` / `option: any` (12 sites: Select.ts L588/630/648 · MultiSelect.ts L616/674/692 · Listbox.ts L500/518 · CascadeSelect.ts L506/520 · AutoComplete.ts L644/658 — 1.7f revert record) | consumer boundary: showcase TemplateDocs read domain fields off the slot props (option.image/name/category/price; SelectButton `slotProps.option.icon`; Galleria `slotProps.item.itemImageSrc`/`alt`/`thumbnailImageSrc`; Carousel `slotProps.data.image`/`name`/`price`/`inventoryStatus`; Timeline `slotProps.item.color`/`icon`/`status`/`date`/`image`/`name`; DataView `slotProps.items` v-for + `item.image`/`name`/`category`/`rating`/inventoryStatus; 1.7f Select family: FormDoc/FilterDoc #value read `slotProps.value.label/.name/.code` + #option `.label/.name`, GroupDoc/PTViewer #optiongroup `.label/.code`) and showcase typecheck resolves`diatonicvue/*` → `src/*` — `unknown` would break the demos. 1.7f mechanism confirmation: paths map → component dir `package.json` `types` → `<Component>.d.ts` mirror whose `DefineComponent<Props, Slots, Emits, Methods>` (Select.d.ts:811) binds the published *Slots — demo slotProps typed from there; the 12-site `unknown` conversion failed showcase typecheck (TS18046) and was reverted; voids the 1.7c dormancy finding — see 1.7f batch log | keep until the demos get typed item models or the slots gain a generic layer (phase 2) |
 | Select family (Select/MultiSelect/Listbox/CascadeSelect/AutoComplete/SelectButton — 1.2a/b/c/d/e/h records) | option-field callbacks `optionLabel?/optionValue?/optionDisabled?/optionGroupLabel?/optionGroupChildren?: string \| ((data: any) => T)` — 6 files, 27 sites | resolveFieldData boundary: consumer-supplied getters read domain fields off `data` — `(data: unknown)` would break them; runtime props are untyped (`[String, Function]` or `null` → `any`) | keep (consumer boundary — same class as slot scope; revisit with typed item models) |
 | MenuItem/TieredMenu/SplitButton | menu-item label getter `label?: string \| ((...args: any) => string) \| undefined` (MenuItem.ts L35 · TieredMenu.ts L303 · SplitButton.ts L302 item slot) | consumer-supplied getter: consumers write `(item) => item.field` into `MenuItem.label` with their own param shapes; the SplitButton item slot re-exports that same value — narrowing the param (`unknown[]`) would diverge from MenuItem's public surface and break typed consumer getters by contravariance in the prop direction | keep until menu-family conversion |
 | DataTable family | data-generic defaults `<T = any>` ×14 (ExportFunctionOptions · RowClick/RowSelect/RowSelectAll/RowExpand/CellEditInit/CellEditComplete/RowEditInit/RowEditSave/RowEditCancel/State events · Props · Slots · EmitsOptions) | three sub-classes: (1) `keyof T` fields (Props dataKey/sortField/globalFilterFields · StateEvent.sortField) — `keyof any` = string\|number\|symbol is permissive, `keyof unknown` = never, so conversion makes the bare default strictly worse; (2) ExportFunctionOptions.data — consumer-supplied `exportFunction` param (contravariance, resolveFieldData class); (3) event/surface generics — unparameterized consumer annotations read `.data` domain fields (`unknown` would break `e.data.name`); zero in-repo usage, no runtime evidence for a tighter default | keep (phase-3 generics pass; PT-family generic-defaults precedent — TieredMenu/Select/Listbox records) |
@@ -43,22 +43,22 @@ from memory.
 | Checkbox/RadioButton/CheckboxGroup/RadioButtonGroup (1.7a) | value-family emits `update:modelValue`/`value-change` `(value: any) => void` (8 sites: Checkbox.ts L273/283 · RadioButton.ts L221/226 · CheckboxGroup.ts L130/135 · RadioButtonGroup.ts L130/135) | consumer boundary (OUT direction): the emit payload reaches consumer handlers with arbitrary param shapes — showcase `doc/forms/ResolversDoc.vue` binds RadioButtonGroup `@update:model-value` to `changeResolver: (schema: string) => void`, and under strictFunctionTypes an `unknown` payload is not assignable to a string-param handler (contravariance); showcase is out of scope (plan decision 6), and external consumers write typed-param handlers that `any` accepts and `unknown` rejects. Props (IN) converted to `unknown` per 1.2a — contrast Select 1.2a emits → `unknown` (its in-repo consumers happened to be compatible) | keep (consumer boundary — same class as the slot-scope / option-field-callback rows) |
 | Stepper (1.7b) | `'update:value': (value: any) => void` + its `@param {any}` JSDoc (Stepper.ts L146/148) | consumer boundary (OUT direction): the payload is the concrete union `string \| number \| undefined` (updateValue signature — Stepper.vue:38), but the showcase binds `v-model:value` to `ref(1)` (number, TemplateDoc.vue:4/20): neither the concrete union nor `unknown` is assignable to a number-typed v-model target; external consumers write typed-param handlers | keep (consumer boundary — same class as the 1.7a value-family emits row) |
 | DataTable filter slot (1.7i) | `ColumnFilterModelType.value: any` (Column.ts:76) — the #filter slot scope `filterModel.value` | consumer boundary: the compiled AdvancedFilterDoc template v-models it against InputText (string) · MultiSelect (array) · DatePicker (Date) · InputNumber (number) — no single type satisfies all four and `unknown` fails v-model in both directions (row 36 class); same pattern across LazyLoad/Customers/Stateful/BasicFilter docs | keep |
-| Chart (1.7i) | `ChartSelectEvent.element: HTMLElement \| any` (Chart.ts:82) · `.dataset: any` (L86) · `plugins?: any[]` (L108) · `loaded: (chart: any)` (L159) · `generateLegend: () => string \| any` (L182) · `getChart: () => any` (L188 — 1.7k) | chart.js is not a primevue dependency — no typed shim available in-repo; element/dataset/plugin shapes are chart.js-internal (plan-known blocker); a typed shim would be speculative | keep |
+| Chart (1.7i) | `ChartSelectEvent.element: HTMLElement \| any` (Chart.ts:82) · `.dataset: any` (L86) · `plugins?: any[]` (L108) · `loaded: (chart: any)` (L159) · `generateLegend: () => string \| any` (L182) · `getChart: () => any` (L188 — 1.7k) | chart.js is not a diatonicvue dependency — no typed shim available in-repo; element/dataset/plugin shapes are chart.js-internal (plan-known blocker); a typed shim would be speculative | keep |
 | Toast (1.7i) | `ToastMessageOptions.detail?: any \| undefined` (Toast.ts:128) | opaque polymorphic user-content bag rendered via `{{ message.detail }}` interpolation (string/number/object/VNode all valid); zero compiled consumers read it in-repo; `unknown` would be a consumer-breaking last resort with no evidence of need (plan decision 2) | keep |
 | DynamicDialogOptions (1.7j) | `DynamicDialogCloseOptions<T = any>` generic default (DynamicDialogOptions.ts:31) + unparameterized `onClose?: (options?: DynamicDialogCloseOptions) => void` | consumer boundary: onClose consumers read `options.data.<field>` off the close payload (compiled ExampleDoc onClose reads data.buttonType/data.name; runtime forwards close params via the event bus); `T = unknown` breaks those property reads; row-39 data-generic class (consumer-supplied payload, no in-repo evidence for a tighter default) | keep |
 | DynamicDialogOptions (1.7j) | `DynamicDialogOptions.data?: any` (:59) + `[key: string]: any` extension (:67) + `DynamicDialogInstance.data: any` (:87) + `close: (params?: any) => void` (:92) | row-40 class: consumer-supplied domain payload — demos only write `data: {...}` at open (compiled ProductListDemo/InfoDemo calls) and read back via `inject<any>('dialogRef')`; close params flow to onClose untyped; zero typed reads in-repo; `unknown` = consumer-breaking last resort without evidence (plan decision 2); index signature = intentional options extension point ("Optional" JSDoc) | keep |
-| Config (1.7j) | `PrimeVuePTOptions.global.css` callback param `(options: any)` (Config.ts:284 — `((options: any) => string \| undefined) \| string \| undefined`) | getter/callback-param class (rows 29/37 — contravariant consumer-written function); runtime `BaseStyle.load(global?.css, ...)` accepts string-or-function; core mirror (core/src/config/PrimeVue.ts) carries the same callback any — phase-3 coordination (unify both interfaces before converting; the PrimeVueConfiguration siblings filterMatchModeOptions/theme converted in 1.7j via local-interface-wins precedence) | keep (phase 3 — core coordination) |
+| Config (1.7j) | `DiatonicVuePTOptions.global.css` callback param `(options: any)` (Config.ts:284 — `((options: any) => string \| undefined) \| string \| undefined`) | getter/callback-param class (rows 29/37 — contravariant consumer-written function); runtime `BaseStyle.load(global?.css, ...)` accepts string-or-function; core mirror (core/src/config/DiatonicVue.ts) carries the same callback any — phase-3 coordination (unify both interfaces before converting; the DiatonicVueConfiguration siblings filterMatchModeOptions/theme converted in 1.7j via local-interface-wins precedence) | keep (phase 3 — core coordination) |
 | DataTable/TreeTable (1.7k) | ColumnSlots row slot scope: body/node/editor/loading scope `data: any` ×4 (Column.ts:664/704/764/899) + `node: any` ×2 (:668/:708) | consumer boundary: DataTable BodyCell binds `rowData`/`editingRowData` (runtime prop `PropType<unknown>` — BodyCell.vue:37/150); TreeTable BodyCell binds `:node` (domain tree node — treetable/BodyCell.vue:279); demos read domain fields off the slot props; ColumnSlots.node itself is never rendered (TreeTable renders `children.body`) — phantom declaration, removal blocked by the 0-lost-paths parity gate; same class as rows 36/40 (`unknown` breaks property reads — plan decision 2) | keep |
 | Dock/SpeedDial/Toast/VirtualScroller/MeterGroup (1.7k) | trailing `[key: string]: any` extension signature ×5: DockTooltipOptions (Dock.ts:159) · SpeedDialTooltipOptions (SpeedDial.ts:179) · ToastBreakpointsType (Toast.ts:164) · VirtualScrollerItemOptions (VirtualScroller.ts:126) · MeterItem (MeterGroup.ts:129) | intentional extension points on public options/model types — the Toast breakpoints JSDoc shows the consumer media-query map (`{'960px': { width: '75vw', ... }}`); tooltip options, item options, and MeterItem carry consumer-supplied extra fields; no in-repo evidence for a tighter shape; `unknown` value = consumer-breaking last resort (plan decision 2) | keep |
 | ConfirmDialog (1.7k) | container slot scope `message: any` (ConfirmDialog.ts:252) — binds the `confirmation` prop, typed `ConfirmationOptions \| null` (:148) at ConfirmDialog.vue:201 | ConfirmPopup sibling converted in 1.7k (non-null prop :130 → scope `message: ConfirmationOptions`); ConfirmDialog keeps: HeadlessDoc reads `message.header`/`message.message` — `ConfirmationOptions \| null` breaks those reads (TS18047 possibly-null) and non-null would be a type lie against the nullable prop | keep |
 | forms (useform/Form/FormField) (2.1) | domain values/errors/resolver cluster: `useFormFieldState.value/error/errors` + `FormFieldState` mirror + FormFieldSlots scope value/error/errors + `setFieldValue` value + `FormFieldResolverOptions.value` + `initialValue` ×2 + resolver signatures (option values + `Record<string, any>` returns across useform/Form/FormField) + `FormResolverOptions.values` + `FormSubmitEvent<T>` constraint/values/errors + `useFormOptions.initialValues`/`useFormResolverOptions.values`/`setValues` values + `FormInstance.validate` return values/errors | resolver-dependent domain boundary (zod issues / yup errors / custom strings); showcase reads `.message` off errors (BasicDoc `error?.message`, SubmitDoc `errors` v-for `error.message`) — `unknown` breaks property reads (plan decision 2); value-shape genericization is architectural. NOTE (discovery, not fixed): `FormSubmitEvent.errors: any[]` + `FormInstance.validate` errors — runtime produces a RECORD (`groupKeys` — index.js:37/250; SubmitDoc comment "An object that holds ... errors"); published array is a type lie; container-shape fix is a separate change class; no in-repo `e.errors` consumers | keep |
 | forms useform (2.1) | `onInput`/`onChange` `Event \| any` ×4 (index.ts:19/20/28/29) | runtime handles DOM Event OR a custom object with own `value` (`Object.hasOwn(event, 'value')` branch — index.js:134-145) — heterogeneous emitter boundary; `any` is load-bearing; `unknown` breaks handler bodies | keep |
-| forms Form/FormField (2.1) | PT method-options `instance`/`attrs`/`parent` ×6 (Form.ts:25/33/37 · FormField.ts:23/31/35) | same core host-facade Proxy class as rows 23/24 (primevue PT families) | phase 3 (core) — coordinate with rows 23/24 |
+| forms Form/FormField (2.1) | PT method-options `instance`/`attrs`/`parent` ×6 (Form.ts:25/33/37 · FormField.ts:23/31/35) | same core host-facade Proxy class as rows 23/24 (diatonicvue PT families) | phase 3 (core) — coordinate with rows 23/24 |
 | forms (2.1) | `[key: string]: any` ×5 — Form.ts:64 PT attrs · Form.ts:251 slot catch-all (JSDoc rationale: "field names are runtime strings") · FormField.ts:62 PT attrs · useform index.ts:22/31 options/props extension — + `props?: Record<string, any> \| ((state) => Record<string, any>)` ×2 (index.ts:14) | same class as rows 27/52 (attribute/extension bags; the slot catch-all is the dynamic field-name tree) | keep |
 | forms (2.1) | `handleSubmit`/`handleReset` `(event: any) => any` + `validate` `=> any` (useform index.ts:49/50/51) + Form.vue internal `(e: any)` ×2 (:87/:91) + FormField.vue `inject<any>('$pcForm')` (:55) | handleSubmit payload spreads the resolver result (`...results` — open record; index.js:182-188/250) — precise typing needs an open-record intersection (speculative); validate return same class; injected `$pcForm` is the core host facade Proxy (rows 23/24 class) | keep (payload/inject — phase 3 core coordination) |
 | icons UseBaseIcon (2.1) | `pti: () => Record<string, any>` (:29) + `useBaseIcon(props: Record<string, any>, ...)` (:46) + 3 mirror sites (UseBaseIcon.d.ts) | pti returns a PT-attrs bag (class/role/aria-label/aria-hidden — row 27 class); props bag feeds core `useBaseComponent` (host facade — phase 3); every icon spreads `baseIconProps` into defineProps — single-component narrowing inconsistent | keep (props bag — phase 3 coordination) |
 | core UseBaseComponent (3.2a) | `uid: any` + `$id: Ref<any>` (interface :77/:81; impl :201/:223 — `attrs.id \|\| $attrSelector.replace('pc','pv_id_')` / `attrs.id \|\| uid`) | fallthrough id — value domain open: vue `Attrs = Data & AllowedAttrs` types the fallthrough `id` as `unknown` (a `:id="number"` binding is possible); the generated fallback is a string but the attrs branch wins; `string` would lie against the unknown domain (spike criterion); zero in-repo `uid` reads; `$id` consumers are string-context (DockSub:102, TieredMenu:818/894/899/909 — template ids) but do not prove the domain | keep |
-| core UseBaseComponent (3.2a) | style/config surface: `style?: any` (options :42) · `$theme`/`$style`/`$primevueConfig` Refs (:83/:84/:86) · `sx` return `[any, any]` (:98) · `state?: any` (:56) · internals `scopedStyleEl`/`_themeScopedListener` lets (:207/:208) + dt watcher callback (:645) | producer types still carry the any — BaseStyleModule `load: (...) => any` (BaseStyle.ts:29) + PrimeVueConfiguration `theme?: any` (PrimeVue.ts:13); `scopedStyleEl` = the `load(...)` result's `.el` (any producer); `_themeScopedListener` = the ThemeService listener handle (service typing is remainder); `state` = row-23-class producer side (per-component arbitrary bag → `$params.state`); dt watcher: `props.dt` is any (row 26/27 class) — inference yields any anyway (annotation removal = token-cosmetic, 1.7i precedent) | keep (phase 3 — 3.3 coordination; rows 23/26) |
+| core UseBaseComponent (3.2a) | style/config surface: `style?: any` (options :42) · `$theme`/`$style`/`$primevueConfig` Refs (:83/:84/:86) · `sx` return `[any, any]` (:98) · `state?: any` (:56) · internals `scopedStyleEl`/`_themeScopedListener` lets (:207/:208) + dt watcher callback (:645) | producer types still carry the any — BaseStyleModule `load: (...) => any` (BaseStyle.ts:29) + DiatonicVueConfiguration `theme?: any` (DiatonicVue.ts:13); `scopedStyleEl` = the `load(...)` result's `.el` (any producer); `_themeScopedListener` = the ThemeService listener handle (service typing is remainder); `state` = row-23-class producer side (per-component arbitrary bag → `$params.state`); dt watcher: `props.dt` is any (row 26/27 class) — inference yields any anyway (annotation removal = token-cosmetic, 1.7i precedent) | keep (phase 3 — 3.3 coordination; rows 23/26) |
 | core UseBaseComponent (3.2a) | PT plumbing + facade return surface: `$params`/`globalPT`/`defaultPT` (:88-90) · `ptm`/`ptmo` returns (:94/:96) · `_mergeProps` (:108) · `_getHostInstance`/`_getPropValue`/`_getOptionValue`/`_getPTValue`/`_getPTSelf`/`_getPTClassValue`/`_getPT`/`_usePT`/`_useGlobalPT`/`_useDefaultPT` (:118-128) · `hostInstance` (:135 + let :212) · impl chains (:237/:365-525/:706-723) · `datasets` local annotation (:476) | rows 23/24 class — open PT plumbing on the host facade (3.1 probe: the get trap answers arbitrary keys); @primeuix/utils `getKeyValue`/`resolve` conservatively typed (unknown return — the cx conversion needed the proven `as string \| undefined` assertion); `datasets` = the `_getPTDatasets` result (now `Record<string, string> \| false`) flowing into `_mergeProps(...args: any[])` — annotation removal deferred to the 3.3 remainder sweep | keep (rows 23/24 class — 3.3 micro-site) |
 | core UseBaseComponent (3.2a) | attribute/extension bags + facade inject + escape-hatch casts: `exposed?: Record<string, any>` (:65) · `$inProps`/`$styleOptions`/`$_attrsPT`/`$_attrsWithoutPT` (:82/:85/:91/:92) · `props: Record<string, any>` (:157) · `$trackedAttrs` (:176) · `inject<any>('$parentInstance')` (:177) · casts: `(instance.type as any)` name/hostName/style (:179/:202/:203) · `(instance.proxy as any).$parent` (:262) + dynamic key (:337) · `(target as any)[key]` (:324) · `(rootEl.value as any).$pc` (:676) · isUnstyled watcher callback annotation (:636) | rows 27/58 class (attribute bags; `$parentInstance` = the Options-API-or-facade union — 3.1 probe) + escape-hatch cast class: `instance.type` is `ConcreteComponent` — the custom name/hostName/style options are undeclared (removal → TS2538/TS2345 — load-bearing); the facade get trap answers arbitrary dynamic keys; the `$pc` attach is a runtime injection point; isUnstyled watcher arg is convertible (inference `boolean \| undefined`) — deferred to the 3.3 remainder sweep | keep (rows 27/58 class) |
 | core UseBaseEditableHolder (3.2b) | form-value domain cluster: `d_value: any` (:42) · `$formDefaultValue`/`$formValue` computeds (:49/:50) · `writeValue` value param (:57) | row 54 class — open form-value domain: the `modelValue`/`defaultValue` props are `type: null` (any type — baseEditableHolderProps :12-18); the computeds are `findNonEmpty` results over the facade-injected initial values; components read domain fields off them | keep |
@@ -66,7 +66,7 @@ from memory.
 | core UseBaseEditableHolder (3.2b) | emitter boundary + bags + watcher annotations: `writeValue` event param (:57) · `props: Record<string, any>` (:76) · 6 watcher `(newValue: any)` annotations (:106/:109/:112/:115/:118/:121) | row 55 class — the event forwards to any-typed `onChange` (`formField.value.onChange?.({ originalEvent: event, value })`); all in-repo callers pass DOM events but external consumers write their own handlers (public surface); props bag row 27; watcher sources are any via the injects/props bag — inference yields any, removal = token-cosmetic (1.7i precedent) | keep |
 | core Utils (3.3) | `getVNodeProp(vnode: any, prop: string): any` (Utils.ts:19) | polymorphic arguments — Splitter passes `SplitterPanelNode` (Splitter.vue:94 local interface; :149/:159 call sites), the 1.3c `columnProp(col: unknown, ...)` wrappers pass `unknown` (DataTable:639 · TableHeader:150 · TreeTable:390 · TreeTableRow:177), column-definition bags pass `props.column` (BodyCell:140 · FooterCell:37 · FilterHeaderCell:86 · HeaderCell:135 · treetable HeaderCell:136); the narrowed `VNode \| undefined` form failed 15+ call sites (TS2345) — no single concrete type fits; return stays any (arbitrary vnode prop values — Splitter reads `minSize`) | keep (consumer boundary) |
 | core Utils (3.3) | `HelperSet` cluster: constructor `init?: any` (:11) · `add(instance: any)` (:12) · `delete(instance: any)` (:14) · `get(parentInstance?: any, slots?: any): any[] \| null \| undefined` (:16) | instance params row 23/61 class (column-group/row bags — sole in-repo construction TableHeader.vue:139 passes no init; `_get` reads `slots \|\| parentInstance?.$slots`); `add`/`delete`/`init` have zero in-repo consumers; `get`'s `any[]` is load-bearing — the DataTable `columns` computed collapses over it (the 1.7 `draggedColumn`/`orderedColumns` conversions cited "HelperSet.get → any[]", todo:2423/2437); a shape-true `VNode[]` return would lie about the column-definition reads | keep |
-| core Api (3.3) | `FilterService.filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]` (Api.ts:35) | row 36/37 class — consumer boundary: Listbox.vue:198 passes optional `props.options` (`unknown[] \| undefined` — a generic `filter<T>` fails overload resolution), Select.vue:309 returns the result from `computed<SelectOption[]>` (the `any[]` return collapses; an element-preserving `<T>` generic breaks that annotation), GroupDoc flows untyped (`filteredCities = ref<any>(null)`); the generic form was tried and reverted after 19 primevue typecheck errors (fallback policy) | keep (consumer boundary) |
+| core Api (3.3) | `FilterService.filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]` (Api.ts:35) | row 36/37 class — consumer boundary: Listbox.vue:198 passes optional `props.options` (`unknown[] \| undefined` — a generic `filter<T>` fails overload resolution), Select.vue:309 returns the result from `computed<SelectOption[]>` (the `any[]` return collapses; an element-preserving `<T>` generic breaks that annotation), GroupDoc flows untyped (`filteredCities = ref<any>(null)`); the generic form was tried and reverted after 19 diatonicvue typecheck errors (fallback policy) | keep (consumer boundary) |
 | core Api (3.3) | `FilterService.register(rule: string, fn: (...arg: any[]) => boolean)` (Api.ts:55) | row 38/55 class — `register` receives consumer-provided filter functions (runtime `this.filters[rule] = fn`); the contravariant parameter position must stay open — a typed `fn` would reject external custom matchers; the `filters` interface matchers convert to `value: unknown` safely (parameter-position contravariance; TreeTable 1.3a matcher contract) | keep |
 | core BaseDirective (3.3) | `DirectiveInstance`/`DirectiveOptions`/`DirectiveHooks` generic defaults (BaseDirective.ts:10/:26/:33 — `T = any` · `V = any` · `Prev = VNode<any, T> \| null`) · `defaultPT: any` (:20) · `[key: string]: any` (:22) · `VNode<any, T>` at :29/:37/:38 — 12 tokens | row 32 class — zero in-repo explicit instantiations (Ripple.ts:55 · BadgeDirective consume the default generics); `defaultPT` is a PT bag (row 23/24); the index signature is an open instance bag — the runtime spreads arbitrary consumer methods onto directive instances; `VNode<any, T>` mirrors vue's own VNode type | keep (row 32 class) |
 | core BaseComponent (3.3) | `BaseComponentPassThroughMethodOptions<I = any, P = any, S = any>` (BaseComponent.ts:26) — 3 tokens | row 32 class — PT generic defaults with zero in-repo explicit instantiations (consumers rely on the defaults; partial instantiation depends on them); no shape-true finite type for the PT options triple | keep (row 32 class) |
@@ -128,7 +128,7 @@ verified in @primeuix/utils 0.6.4 d.mts) · `focusInput` →
 74 non-null-assertion precedents in Slider.vue, no eslint ban; ref is
 always mounted when hide runs) · `tree` →
 `ref<{ $el: HTMLElement } | null>` — **NOT** `InstanceType<typeof TSTree>`:
-the published `primevue/tree` type is the core `DefineComponent` shim
+the published `diatonicvue/tree` type is the core `DefineComponent` shim
 (`{ $props, $slots, $emit }`, no `$el` — verified via typecheck probe with
 a scratch file + `tsc`), so the ref is typed by its actual use surface;
 vue-tsc does not police string template refs against component refs
@@ -150,7 +150,7 @@ casts for ZIndex/addStyle — existing precedent at the old line 541) ·
 TreeSelectionKeys)` + two `path!` (path non-null iff node non-null — call
 structure proof in comment) · `expandPath(path: string[])`.
 
-- [x] T0.4 Regenerate + drift (2026-12-15): primevue `generate:dts` → 256
+- [x] T0.4 Regenerate + drift (2026-12-15): diatonicvue `generate:dts` → 256
        declarations, 0 errors (5 pre-existing warnings). `TreeSelect.d.ts`
        diff = exactly the intended source surface (attrs/modelValue/
        defaultValue/panelClass/slots/emits + TreeSelectionKeys import); no
@@ -167,7 +167,7 @@ structure proof in comment) · `expandPath(path: string[])`.
        0 ADDED / 0 LOST**. Hard gate passed. Flag list unchanged (all
        kept-`any` sites — instance/parent/formControl/dt/attrs-bags —
        produced NO apidoc change, as expected for no-ops).
-- [x] T0.6 Ratchet + commit (2026-12-15): primevue 4955 → **4890** (−65:
+- [x] T0.6 Ratchet + commit (2026-12-15): diatonicvue 4955 → **4890** (−65:
        .vue ≈42 tokens incl. one reworded comment · .ts 11 · .d.ts 12 —
        breakdown consistent with the judgment tables). Baseline lowered
        in the same commit. Commit: `types(any-eradication): batch 0.1 —
@@ -176,7 +176,7 @@ structure proof in comment) · `expandPath(path: string[])`.
 - [x] **Checkpoint** (2026-12-15): user approved — "Approve — start batch
       1.1". Judgment calls + calibration accepted as-is.
 
-## Phase 1: primevue — clusters
+## Phase 1: diatonicvue — clusters
 
 - [x] 1.1 menu family — delivered as gated sub-batches (census: ~549
       internal `.vue` + 80 published `.ts` + 80 generated `.d.ts`; the
@@ -876,7 +876,7 @@ structure proof in comment) · `expandPath(path: string[])`.
       Proxy — get trap answers arbitrary keys; parent = Options-API-or-
       facade union; no shape-true finite type; zero in-repo member
       reads); attrs portion landed: `attrs: any` → `Record<string,
-      any>` ×89 (87 primevue + 2 forms; class complete 104/104; spike
+      any>` ×89 (87 diatonicvue + 2 forms; class complete 104/104; spike
       precedent). Ratchet-neutral (Record keeps the any token — all
       four baselines unchanged); apidoc 87 CHANGED / LOST 0 / ADDED 0
 - [x] 3.2 `UseBaseComponent.ts` (78) + `UseBaseEditableHolder.ts` (25)
@@ -901,7 +901,7 @@ structure proof in comment) · `expandPath(path: string[])`.
         micro-sites (watcher annotations · datasets local ·
         `_themeScopedListener` let) → 3.3 remainder sweep; apidoc parity
         IDENTICAL 0 differing (core is not an apidoc entryPoint — the
-        2.1-class parity gap); gates green: core/primevue/forms/showcase
+        2.1-class parity gap); gates green: core/diatonicvue/forms/showcase
         typecheck 0E · unit 439P/0F · lint 0E/866W solo · dts:drift
         green · preview :3000 HTTP 200 + teardown
   - [x] 3.2b UseBaseEditableHolder.ts — boolean + generic conversions
@@ -919,7 +919,7 @@ structure proof in comment) · `expandPath(path: string[])`.
         `$form*` chain + injects row 58 — provide sites confirmed
         facade `base.hostInstance` · `formField` registration record
         row 57 class · `writeValue` value/event rows 54/55 · watcher
-        annotations token-cosmetic); gates green: core/primevue/forms/
+        annotations token-cosmetic); gates green: core/diatonicvue/forms/
         showcase typecheck 0E · unit 439P/0F · lint 0E/866W solo (the
         3.2a backfill emphasis-marker error fixed in `5cebbd2bc`) ·
         apidoc parity IDENTICAL (core not an entryPoint) · dts:drift
@@ -937,12 +937,12 @@ structure proof in comment) · `expandPath(path: string[])`.
       `getLayerOrderThemeCSS: () => string` + `getStyleSheet` props →
       `Record<string, any>` (propagates to all style modules —
       showcase typecheck arbiter green) · UseStyle props →
-      `Record<string, any>` + `Style.css` → `Ref<string>` · PrimeVue
+      `Record<string, any>` + `Style.css` → `Ref<string>` · DiatonicVue
       row-50 sync (`filterMatchModeOptions?: Record<string, string[]>`
       + `theme?: string`; hand-synced mirror + regenerate resolved the
-      TS2717 `$primevue` redeclaration clash) · UseBaseComponent
+      TS2717 `$diatonicvue` redeclaration clash) · UseBaseComponent
       row-61 cascade (`$theme` → `Ref<string | undefined>` ·
-      `$primevueConfig` → `Ref<PrimeVueConfiguration | undefined>`) +
+      `$primevueConfig` → `Ref<DiatonicVueConfiguration | undefined>`) +
       `_themeScopedListener` → `(() => void) | undefined` (`!` at the
       two `ThemeService.off` sites — EventBus.off runtime no-ops on an
       unassigned handle; resolves the 3.2a deferral) + micro-sites
@@ -954,11 +954,11 @@ structure proof in comment) · `expandPath(path: string[])`.
       `Ref<string | undefined>` · keeps → flag rows 67–72
       (`getVNodeProp` polymorphic args · `HelperSet` instance params +
       load-bearing `any[]` · `FilterService.filter` consumer boundary
-      — generic form tried, 19 primevue errors, reverted per fallback
+      — generic form tried, 19 diatonicvue errors, reverted per fallback
       policy · `register` fn contravariance · BaseDirective/BaseComponent
       row 32 class) · in-batch lint fixes: arrow-parens + perfectionist
       import order (both UseBaseInput files) · gates green:
-      core/primevue/forms/showcase typecheck 0E · unit 439P/0F · lint
+      core/diatonicvue/forms/showcase typecheck 0E · unit 439P/0F · lint
       0E/866W solo · apidoc parity IDENTICAL (core not an entryPoint) ·
       dts:drift green · preview :3000 HTTP 200 + teardown
 
@@ -976,9 +976,9 @@ structure proof in comment) · `expandPath(path: string[])`.
       `MultiSelectChangeEvent.value` → `unknown`) broke the volt strict
       gate (zeroed in `d9c9c28f4`) invisibly — restored in `3a076bca3`
       (consumer-boundary narrowing, runtime identical). Final ratchet
-      record: primevue 1720 · core 351 · icons 5 · forms 131 — campaign
+      record: diatonicvue 1720 · core 351 · icons 5 · forms 131 — campaign
       total −3334 `any` tokens from the phase-0 baseline 4955/439/5/142
-      (primevue −3235 · core −88 · forms −11 · icons 0). Todo closed:
+      (diatonicvue −3235 · core −88 · forms −11 · icons 0). Todo closed:
       every phase checkbox `[x]`. Flag list finalized at 72 rows (the
       contract above — public-surface `any` kept deliberately, each row
       evidence-backed). eslint `no-explicit-any` option recorded for the
@@ -997,7 +997,7 @@ structure proof in comment) · `expandPath(path: string[])`.
 - Files: `TreeSelect.vue` (Track 1, 39 internal sites), `TreeSelect.ts`
   (Track 2, 17 published sites), regenerated `TreeSelect.d.ts`,
   `scripts/any-ratchet.json` (4955 → 4890), plan/todo records.
-- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+- Gates: diatonicvue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
   unchanged) · apidoc parity 13 intended paths / 0 REMOVED / 0 LOST vs
   rebuilt pristine baseline · ratchet −65.
 - Calibration findings for ALL later batches:
@@ -1051,7 +1051,7 @@ structure proof in comment) · `expandPath(path: string[])`.
     target!)` / `container!.style` — popup mode always has a target before
     show; refs mounted when these run. One `event.target as Node | null`
     narrowing in the outside-click closure (clicked targets are nodes).
-- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+- Gates: diatonicvue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
   same 3 known) · apidoc parity 17 paths (4 new `.menu.*` + 13 spike
   `.treeselect.*`), all intended type-string changes, 0 ADDED / 0 REMOVED /
   0 LOST · lint at baseline · ratchet −45.
@@ -1156,7 +1156,7 @@ structure proof in comment) · `expandPath(path: string[])`.
     payload typechecks (`onOverlayClick(event: Event)`);
     `ConnectedOverlayScrollHandler` registers its listener as a NATIVE scroll
     listener — the event param is always an `Event`.
-- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+- Gates: diatonicvue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
   same 3 known OrderList/PickList) · apidoc parity 21 paths (4 new
   `.contextmenu.*`/`.tieredmenu.*` + 4 from 1.1a `.menu.*` + 13 spike
   `.treeselect.*` — all intended type-string changes), 0 ADDED / 0 REMOVED /
@@ -1234,7 +1234,7 @@ structure proof in comment) · `expandPath(path: string[])`.
      `label: string | ((...args: any) => string)` (matches MenuItem.d.ts:33),
      itemicon slot `class: any`.
 - Commit: `e53a19dc6` `types(any-eradication): batch 1.1c — menubar + megamenu`
-- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+- Gates: diatonicvue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
   same 3 known OrderList/PickList) · apidoc parity 0 ADDED / 0 REMOVED /
   0 LOST (4 new intended type-string paths) · lint 0E/866W · ratchet
   4644 → 4446 (−198) · dts:drift + ratchet green post-commit.
@@ -1296,12 +1296,12 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   scope, no import statement, rule never fires. Each parent's comment
   records this.
 - Ratchet note: the counter is `/\bany\b/g` over comments/strings too — a
-  comment reading "flags any import" added +4 to the primevue count.
+  comment reading "flags any import" added +4 to the diatonicvue count.
   Wording in counted sources must avoid the literal token.
 - apidoc/dts: N/A by design — `.vue`-only change; typedoc and generate-dts
   both ignore `.vue` files (zero surface impact). Regenerated `.d.ts` came
   out byte-identical to HEAD.
-- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline) ·
+- Gates: diatonicvue + showcase typecheck 0E · unit 3F/435P of 438 (baseline) ·
   lint 0E/866W · ratchet 4446 unchanged · apidoc skipped (.vue-only) ·
   dts:drift green post-commit.
 - Commit: `582e5a195` `types(any-eradication): batch 1.1c follow-up — dedup
@@ -1384,7 +1384,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
       `parent: any` (phase-3 PT), PTA `[key: string]: any`,
       `DesignToken<any>`, slot `label: string | ((...args: any) => string)`
       union, itemicon slot `class: any`.
-- Gates: primevue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
+- Gates: diatonicvue + showcase typecheck 0E · unit 3F/435P of 438 (baseline,
   same 3 known OrderList/PickList) · apidoc parity 7829 = 7829 paths, 0
   ADDED / 0 REMOVED / 0 LOST · lint 0E/866W · ratchet 4446 → 4319 (−127 =
   −119 `.vue` · −4 `.ts` · −4 `.d.ts`) · dts:drift + ratchet green
@@ -1417,12 +1417,12 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
      consistency only.
   5. CORRECTED (was: "resolves via exports to Select.vue — showcase
      typecheck checks the SFC's inferred types, Track-2 cannot break the
-     showcase gate"): TS resolves `primevue/select` via the .nuxt tsconfig
-     paths mapping (`primevue/*` → `packages/primevue/src/*`) to the
+     showcase gate"): TS resolves `diatonicvue/select` via the .nuxt tsconfig
+     paths mapping (`diatonicvue/*` → `packages/diatonicvue/src/*`) to the
      component dir's package.json `"types"` field → `Select.d.ts`. The
      generated d.ts (GlobalComponents augmentation + DefineComponent types)
-     IS the showcase type contract (node_modules/primevue symlinks to
-     packages/primevue); the exports map (`"./select": Select.vue`) governs
+     IS the showcase type contract (node_modules/diatonicvue symlinks to
+     packages/diatonicvue); the exports map (`"./select": Select.vue`) governs
      runtime bundling (Vite), not TS. Track-2 d.ts changes are gated by the
      showcase typecheck (green — no demo consumes the narrowed slot scopes
      in a type-breaking way) and by apidoc (built from d.ts).
@@ -1519,13 +1519,13 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - apidoc builder findings (record): (1) the union-rendering defect above;
   (2) `…Slots.methods` is a LIST of `{name, parameters, returnType,
   description}` — navigate by `name`, not by key.
-- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit
+- Gate loop: diatonicvue typecheck 0E · showcase typecheck 0E · unit
   3F/435P of 438 (failures = OrderList "should change order" + PickList
   ×2, known/unrelated — exact campaign baseline) · apidoc semantic diff
   vs pristine baseline: 44 changed paths (12 select — all intended, incl.
   the content slot `items` path · 32 verified carryovers: treeselect 13,
   panelmenu 5, menu 4, tieredmenu 2, tabmenu 2, menubar 2, megamenu 2,
-  contextmenu 2), 0 ADDED/REMOVED/LOST · ratchet primevue 4319 → 4195
+  contextmenu 2), 0 ADDED/REMOVED/LOST · ratchet diatonicvue 4319 → 4195
   (−124) · lint 0E/866W.
 - Lint notes: the temporary Menu template-ref probe spec (untracked, from
   the templateRef investigation) was deleted pre-commit — its 17 style
@@ -1549,7 +1549,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `queryMatches`), so `toggle/show/hide` — declared in MenuMethods/
   ContextMenuMethods/PopoverMethods (d.ts `DefineComponent<…, M>`) —
   were unreachable from production refs. The type contract looked right
-  because showcase typecheck resolves `primevue/x` via the .nuxt tsconfig
+  because showcase typecheck resolves `diatonicvue/x` via the .nuxt tsconfig
   paths → component dir package.json `types` → d.ts, the demos used
   `ref<any>` (unchecked), and specs passed because VTU `wrapper.vm`
   reaches setupState through a different path than production refs.
@@ -1574,7 +1574,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   channel too (same function object via the facade).
 - Showcase conversion (17 files: `ref<any>(null)` →
   `useTemplateRef<InstanceType<typeof X>>('name')` + `?.` call sites +
-  `import type X from 'primevue/x'`, type-import-first convention):
+  `import type X from 'diatonicvue/x'`, type-import-first convention):
   Menu ×3 (menu/PopupDoc, inputgroup/ButtonDoc, panel/TemplateDoc) ·
   ContextMenu ×7 (contextmenu/{BasicDoc,TemplateDoc,CommandDoc,RouterDoc,
   pt/PTViewer}, datatable/ContextMenuDoc, treetable/ContextMenuDoc) ·
@@ -1583,10 +1583,10 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   datatable/samples/ProductsDoc → exportCSV). The displayed code-sample
   strings are upstream doc content — left alone; data refs (products,
   selectedUser, …) are not component refs — excluded.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit 3F/436P of
   439 (baseline + the regression test) · lint 0E/866W · ratchet 4195
   unchanged.
-- Commits: `7268df29c` `fix(primevue): expose Menu/ContextMenu/Popover
+- Commits: `7268df29c` `fix(diatonicvue): expose Menu/ContextMenu/Popover
   public methods on the component ref` · `84bf01947`
   `docs(showcase): convert component refs to typed template refs`
 
@@ -1673,9 +1673,9 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   a pre-session run. Both files' templateRef work was already committed
   (`7268df29c`/`84bf01947`), so restored to HEAD; lint back to 0E/866W.
   No source impact; never `eslint --fix` SFCs.
-- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+- Gate loop: diatonicvue typecheck 0E · showcase typecheck 0E · unit 3F/436P
   of 439 (exact baseline; MultiSelect spec 19/19) · lint 0E/866W · ratchet
-  primevue 4195 → 4052 (−143 tokens = 163 → 20 in the two files) · apidoc
+  diatonicvue 4195 → 4052 (−143 tokens = 163 → 20 in the two files) · apidoc
   parity 0 lost · generate:dts diff = exactly the 16 narrowings.
 - Commit: `3bcaef9b0` `types(any-eradication): batch 1.2b — multiselect`
 
@@ -1780,7 +1780,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   1.2a match their baselines exactly, 1.2b does not). Lesson: ratchet
   measurement must run strictly AFTER generate:dts and count the whole
   tree, never per-file source deltas.
-- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+- Gate loop: diatonicvue typecheck 0E · showcase typecheck 0E · unit 3F/436P
   of 439 (exact baseline; failures = known OrderList+PickList×2; Listbox
   spec green) · lint 0E/866W (after Menu.vue restore) · apidoc parity 0
   lost · generate:dts diff = exactly the 14 narrowings · ratchet 4052 →
@@ -1917,7 +1917,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Ratchet accounting: 3904 → 3811 (−93) = vue −71 + ts −11 + d.ts −11
   (token-based via the ratchet's own `/\bany\b/` method; HEAD tree verified
   at exactly 3904 before the edit — no baseline gap this time).
-- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+- Gate loop: diatonicvue typecheck 0E · showcase typecheck 0E · unit 3F/436P
   of 439 (exact baseline; failures = known OrderList+PickList×2; CascadeSelect
   spec green) · lint 0E/866W · apidoc parity 0 lost · generate:dts diff =
   exactly the 11 narrowings · ratchet 3904 → 3811.
@@ -2024,7 +2024,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   autocomplete.
 - Ratchet accounting: 3811 → 3673 (−138) = vue −110 + ts −14 + d.ts −14
   (token-based via the ratchet's own `/\bany\b/` method).
-- Gate loop: primevue typecheck 0E · showcase typecheck 0E · unit 3F/436P
+- Gate loop: diatonicvue typecheck 0E · showcase typecheck 0E · unit 3F/436P
   of 439 (exact baseline; failures = known OrderList+PickList×2;
   AutoComplete spec 6/6 green) · lint 0E/866W · apidoc parity 0 lost ·
   generate:dts diff = exactly the 14 narrowings · ratchet 3811 → 3673.
@@ -2117,7 +2117,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   precedent).
 - Ratchet accounting: 3673 → 3518 (−155) = vue −131 + ts −12 + d.ts −12
   (token-based via the ratchet's own `/\bany\b/` method).
-- Gate loop: primevue typecheck 0E (first run 4E: parentElement-null ×2 +
+- Gate loop: diatonicvue typecheck 0E (first run 4E: parentElement-null ×2 +
   rangeChanged-undefined ×2 — fixed above) · showcase typecheck 0E pre- and
   post-dts (GridDoc `v-for of item` over `unknown` falls to renderList's
   generic object overload) · unit 3F/436P of 439 (exact baseline) · lint 0E/
@@ -2175,7 +2175,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Tests unchanged (they assert correct behavior; upstream-identical).
 - Gates: unit **439P/0F of 439 — NEW baseline** (was 3F/436P; the 3 known
   failures fixed, zero regressions — future batches gate against 0F) ·
-  primevue typecheck 0E · showcase typecheck 0E · lint 0E/866W (exact
+  diatonicvue typecheck 0E · showcase typecheck 0E · lint 0E/866W (exact
   baseline — helper adds no warnings) · ratchet 3518 unchanged ·
   generate:dts zero-diff (runtime-only change, no .ts touched) · apidoc: no
   public .ts change → parity gate not applicable.
@@ -2188,9 +2188,9 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   tokens → 7, all KEEP+flag), `orderlist/OrderList.ts` (15 → 7, all
   KEEP+flag). 88 → 14 tokens, every remainder flagged.
 - Payload imports from the generated d.ts surface: `import type {
-  ListboxChangeEvent, ListboxOptionDblClickEvent } from 'primevue/listbox'`
+  ListboxChangeEvent, ListboxOptionDblClickEvent } from 'diatonicvue/listbox'`
   — resolves via `src/listbox/package.json` (`types: ./Listbox.d.ts`) to the
-  1.2c-committed strict component type; Menu.vue `primevue/menuitem`
+  1.2c-committed strict component type; Menu.vue `diatonicvue/menuitem`
   type-import precedent (type-only, elided at runtime).
 - `onChangeSelection(params: ListboxChangeEvent & { event?: Event })`:
   Listbox.ts types `value` as `unknown` (polymorphic modelValue); for a
@@ -2239,8 +2239,8 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `[key: string]: any` attr bag, `dt?: DesignToken<any>`, item/option slot
   scopes ×4 (PickList.ts L442/460 · OrderList.ts L303/321 — NEW flag row:
   consumer boundary, showcase TemplateDocs read option.image/name/category/
-  price and showcase typecheck resolves `primevue/*` → `src/*`).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+  price and showcase typecheck resolves `diatonicvue/*` → `src/*`).
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet 3518 →
   **3427 (−91 = 74 source tokens + 17 regenerated .d.ts tokens)** ·
   generate:dts 17-line diff = exactly the 17 narrowings · apidoc parity:
@@ -2285,7 +2285,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (TreeSelect row) · dt `DesignToken<any>` (row) · option slot scope L226
   (slot-scope row extended — demo evidence: TemplateDoc reads
   `slotProps.option.icon`).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet 3427 →
   **3404 (−23 = 17 source + 6 regenerated .d.ts tokens)** · generate:dts
   6-line diff = exactly the 6 narrowings · apidoc parity: 6 new paths vs
@@ -2339,7 +2339,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - KEEP+flag (5): PT instance/attrs (ALL rows) · parent (row extended to
   InputChips) · PassThroughAttributes `[key: string]: any` (ALL row) ·
   dt (row).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet
   3404 → **3373 (−31 = 26 source + 5 regenerated .d.ts tokens)** ·
   generate:dts 5-line diff = exactly the 5 narrowings · apidoc parity:
@@ -2390,7 +2390,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Flag-row changes: parent row extended to SplitButton · "12 files, 15
   sites" model class/style row corrected (was 10) · NEW row:
   MenuItem/TieredMenu/SplitButton label getter keep-until-menu-family.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (exact baseline) · lint 0E/866W (exact baseline) · ratchet
   3373 → **3366 (−7 = 6 source + 1 regenerated .d.ts token)** ·
   generate:dts 1-line diff = exactly the menuitemicon narrowing · apidoc
@@ -2453,7 +2453,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   files / 15→18 sites (DataTable sortField getters ×3) · NEW rows:
   DataTable `<T = any>` ×14 generic-default keep · Paginator/DataTable
   `template`/`paginatorTemplate` keep-until-1.5.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** · lint 0E/866W · generate:dts diff = exactly the 16 narrowings
   · apidoc parity: 152 = 136 + 16 datatable paths, 0
   ADDED/REMOVED/LOST · ratchet 3366 → **3332 (−34 = 17 source + 17
@@ -2499,7 +2499,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     `state` → `Record<string, unknown>` (all write-sites; emit array-form
     unchecked) · reviver `value: any` → `unknown` (JSON.parse reviver
     accepts; typeof-narrowed body).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** · lint 0E/866W · generate:dts no drift (no .ts change — apidoc
   parity N/A) · ratchet 3332 → **3311 (−21, no .d.ts mirror)** · dts:drift
   green · preview 200.
@@ -2559,7 +2559,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Bridge toolkit applied (probe-verified): `!` for nullable arithmetic;
   whole-literal `as DataTableSortMeta[]`; `as unknown[]` selection unions;
   leading-`;` cast-assignment house style.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** · lint 0E/**866W** (held exactly — Function-type warnings
   eliminated via accessor types, not eslint-disable) · generate:dts no drift
   (generator consumes `.ts` modules only — no `.ts` change; apidoc parity
@@ -2635,7 +2635,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     type: 'outside' | 'enter' | 'tab')`; FooterCell/FilterHeaderCell/
     RowCheckbox/HeaderCheckbox/RowRadioButton exposed → `Record<string,
     unknown>`, styleObject → `Record<string, string>`.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** · lint 0E/**866W** (held exactly) · generate:dts no drift
   (generator consumes `.ts` modules only — no `.ts` change; apidoc parity
   N/A) · ratchet 3180 → **3041 (−139)** · dts:drift green · preview 200.
@@ -2686,7 +2686,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - apidoc parity: pre/post build attribution (stash-rebuild) = exactly
   the 10 intended paths, 0 lost/added; vs pristine baseline: 162
   changed = 152 carryover + 10 treetable, 0 ADDED/REMOVED/LOST.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** · lint 0E/**866W** (held exactly) · generate:dts diff =
   exactly the 10 narrowings · ratchet 3041 → **3021 (−20 = 10 source +
   10 regenerated .d.ts tokens)** · preview 200.
@@ -2750,7 +2750,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `resizeColumn`, undefined-initializer closure lets.
 - apidoc parity: N/A (no public .ts changes; generate:dts regeneration
   zero-diff — porcelain under src = the 5 source .vue only).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** · lint 0E/**866W** (held exactly; 4 self-inflicted errors —
   sort-named-imports R-before-S order + 3 style/arrow-parens — fixed
   pre-commit) · ratchet 3021 → **2918 (−103)** · preview 200.
@@ -2772,7 +2772,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   - `delta` (TextChangeEvent), `range`/`oldRange` (SelectionChangeEvent),
     `instance` ×3 (all three events), `modules` prop → `unknown` — quill
     is showcase-only (`catalog:app` in apps/showcase/package.json),
-    NOT a primevue dependency; quill@2.0.3 ships `.d.ts` but importing
+    NOT a diatonicvue dependency; quill@2.0.3 ships `.d.ts` but importing
     it into the published `.ts` would cross the dependency boundary
     (Editor.vue L109-111 comment documents "quill ships no type
     declarations" for the published surface). No showcase consumer reads
@@ -2829,7 +2829,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   source edit sites (builder normalizes `| undefined` out of rendered
   unions; TreeSelect precedent) · master-baseline diff: 191 changed
   (162 carryover + 29 this batch).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit
   **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
   ratchet 2918 → **2866 (−52)** lowered in the same commit · preview
   :3000 HTTP 200.
@@ -2868,7 +2868,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   L287) pushed after validate() (L289-299). The `file.objectURL =
   createObjectURL(file)` image quirk (L294) is internal — the refs stay
   `ref<any[]>([])` until 1.4h; the public surface types the DOM reality.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit
   **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
   ratchet 2866 → **2856 (−10)** lowered in the same commit · apidoc
   parity vs 1.4a snapshot: **LOST 0 · ADDED 0 · CHANGED 9** (fileupload
@@ -2909,7 +2909,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   crash preserved verbatim.
 - Lint: first pass 2 errors (style/arrow-parens on the new filter/every
   callbacks) → fixed to as-needed; second pass held exactly.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit
   **439P/0F of 439** · lint 0E/**866W** (held exactly) · generate:dts
   no drift (SFC-only batch, no public .ts change → apidoc parity N/A) ·
   ratchet 2856 → **2797 (−59)** lowered in the same commit · preview
@@ -2959,7 +2959,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   naturally narrowed; `lastValue!` read gated by isSpecialChar (assigned
   immediately before).
 - Runtime behavior unchanged: casts/`!` only.
-- Gates: primevue typecheck 0E (one iteration: TS2345 parseValue(valueStr))
+- Gates: diatonicvue typecheck 0E (one iteration: TS2345 parseValue(valueStr))
   · showcase typecheck 0E · unit **439P/0F of 439** · lint 0E/**866W**
   (held exactly, first pass) · generate:dts no drift (SFC-only → apidoc
   parity N/A) · ratchet 2797 → **2747 (−50)** lowered in the same commit ·
@@ -3010,7 +3010,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   null` + `as HTMLElement | null` (DatePicker L3267 precedent;
   ComponentPublicInstance type import added).
 - Runtime behavior unchanged: casts/`!` only.
-- Gates: primevue typecheck 0E (one iteration: TS2345 ×2 at updateModel's
+- Gates: diatonicvue typecheck 0E (one iteration: TS2345 ×2 at updateModel's
   HSBtoHEX/HSBtoRGB call sites) · showcase typecheck 0E · unit
   **439P/0F of 439** · lint 0E/**866W** (held exactly, first pass) ·
   generate:dts no drift (SFC-only → apidoc parity N/A) · ratchet 2747 →
@@ -3059,7 +3059,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   undefined`; `meterDataP` computed key `[meter.value?.strength as string]`
   (probe TS2464 rejects `string | undefined` keys).
 - Runtime behavior unchanged: casts/`!`/annotations only.
-- Gates: primevue typecheck 0E (one iteration: TS2774 ×3 always-defined
+- Gates: diatonicvue typecheck 0E (one iteration: TS2774 ×3 always-defined
   probes + TS2531 ×2 `tests[i]!` + template contravariance on
   `@compositionend` → union param) · showcase typecheck 0E · unit
   **439P/0F of 439** · lint 0E/**866W** (r1: 872W — 6×
@@ -3106,7 +3106,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (`handleIndex = index` must not coerce it); the four `value.value[index]`
   reads get `!` (same shape as the existing `value.value[handleIndex!]`).
 - Runtime behavior unchanged: casts/`!`/annotations only (+52/−52 symmetric).
-- Gates: primevue typecheck 0E (one iteration: TS18047 clipboardData +
+- Gates: diatonicvue typecheck 0E (one iteration: TS18047 clipboardData +
   TS2345 isNaN string + TS2538 ×4 undefined index) · showcase typecheck
   0E · unit **439P/0F of 439** · lint 0E/**866W** (backgrounded lint r1
   raced the concurrent dts regen and transiently reported 8327E on
@@ -3165,7 +3165,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - FileContent: `files` prop → `PropType<FileUploadFile[]>`;
   `formatSize(bytes: number)`.
 - Runtime behavior unchanged: casts/`!`/annotations only (+75/−58).
-- Gates: primevue typecheck 0E (iterations: TS2345 `formats` unknown[] vs
+- Gates: diatonicvue typecheck 0E (iterations: TS2345 `formats` unknown[] vs
   QuillOptions string[] ×3 `new` sites → PropType; TS18047 `eventFiles`
   nullable → `!`; TS2304 cross-block type scope → declaration back in the
   plain block) · showcase typecheck 0E · unit **439P/0F of 439** · lint
@@ -3211,7 +3211,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   rest: instance (row 23), PT generics ×3 (row 32), PT attrs bag (row 27),
   `dt?: DesignToken<any>` (row 26).
 - Runtime behavior unchanged: casts/annotations only (+12/−9).
-- Gates: primevue typecheck 0E (first pass) · showcase typecheck 0E (first
+- Gates: diatonicvue typecheck 0E (first pass) · showcase typecheck 0E (first
   pass) · unit **439P/0F of 439** · lint 0E/**866W** (held exactly, first
   pass — run strictly after generate:dts completed, no overlap per the
   1.4g/1.4h race rule) · generate:dts exit 0, 256 declarations, only
@@ -3239,7 +3239,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   filter object threaded through findFilteredNodes/isFilterMatched); inline
   types for the checkbox-change (`{node, check, selectionKeys}`),
   node-dragenter/leave (`{node}`) and value-change (`{nodes}`) payloads.
-  Node/handler params → public `TreeNode` from `primevue/treenode`;
+  Node/handler params → public `TreeNode` from `diatonicvue/treenode`;
   `TreeExpandedKeys`/`TreeNodeDropEvent`/`TreeSelectionKeys` from `./Tree`
   (self-module relative type import — Badge/DataTable house style).
 - **TreeNode alias** (`import type { TreeNode as TreeNodeType }`): the file
@@ -3268,7 +3268,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   attrs fallthrough; typed handlers on it typecheck (Listbox keydown
   precedent).
 - Cast removals (all decorative — the operands were already `any`):
-  `(base.hostInstance as any).$primevue...` → direct read (hostInstance is
+  `(base.hostInstance as any).$diatonicvue...` → direct read (hostInstance is
   `any` in UseBaseComponentReturn; Carousel.vue L147 direct-access
   precedent), `props.value as any[]` → direct for-of,
   `(valueToRender.value as any[])` → direct `.length` (union collapses to
@@ -3292,7 +3292,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   published `TreeNodeDropEvent` (`dropNode: TreeNode`). Out of 1.5b scope;
   carries no `any` token, so no ratchet/flag impact.
 - Runtime behavior unchanged: type-only (+80/−55).
-- Gates: primevue typecheck 0E (iterations: TS2300 TreeNode duplicate →
+- Gates: diatonicvue typecheck 0E (iterations: TS2300 TreeNode duplicate →
   alias; TS2454 WithMetaKey → evolving let kept; TS18047 dataTransfer
   else-branch → `!`; TS2345 parseInt(number) ×4 → String(); TS2345
   processTreeDrop args ×2 → `!`; TS2724 a blanket re.sub corrupted the
@@ -3318,7 +3318,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   exposed facade, TreeDragDropService.js shapes, DataTable.vue
   focusRowChange precedent) — nothing kept, no new flag rows. 49 scripted
   edits, each matched exactly once.
-- Import resolution: `TreeNode as TreeNodeType` from `primevue/treenode`
+- Import resolution: `TreeNode as TreeNodeType` from `diatonicvue/treenode`
   (the component-collision alias pattern 1.5b established — this file
   imports the TreeNode component as a value for the recursive template),
   `TreeSelectionKeys` from `./Tree` (the three checkbox-propagation
@@ -3372,7 +3372,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   SFCs (house rule — the `--fix` experiment was reverted from backup and
   the diff re-verified).
 - Runtime behavior unchanged: type-only (+98/−75).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit
   **439P/0F of 439** (80 files) · lint 0E/**866W** (866W held exactly;
   the 1E curly error root-caused via AST probe, fixed by the no-`;`
   change, full re-run green) · generate:dts exit 0, 256 declarations,
@@ -3411,7 +3411,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   break showcase typecheck).
 - Runtime behavior unchanged: one type-string edit (+3/−3 across .ts/.d.ts/
   ratchet).
-- Gates: primevue typecheck 0E (first pass) · showcase typecheck 0E (first
+- Gates: diatonicvue typecheck 0E (first pass) · showcase typecheck 0E (first
   pass) · unit **439P/0F of 439** (80 files) · lint 0E/**866W** (held
   exactly, first pass; run after the apidoc build + generate:dts
   completed, no overlap per the race rule) · generate:dts exit 0, 256
@@ -3436,7 +3436,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   setInterval>` form for `interval` (Carousel L91); transition hooks
   `el: Element` + inline `as HTMLElement` casts for ZIndex (DatePicker
   L1098/L1120); ref callbacks `Element | ComponentPublicInstance | null` +
-  narrowing casts (DatePicker L3267); direct `base.hostInstance.$primevue`
+  narrowing casts (DatePicker L3267); direct `base.hostInstance.$diatonicvue`
   reads (the 9 `as any` hostInstance casts were decorative); exact
   `MouseEvent`/`KeyboardEvent` handler types; `exposed: Record<string,
   unknown>` (FileUpload L200); `state.target: Element | null` +
@@ -3475,7 +3475,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   the mechanism and ruled out every other context factor.
 - Runtime behavior unchanged: type-only edits + one convergent
   `?? undefined`.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly after the interface
   fix) · ratchet 2492 → **2456 (−36)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000
@@ -3520,7 +3520,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (`{ x: number, y: number }`, the BodyRow L578 / ColumnFilter L306 /
   DataTable L642 precedent). Fixed → 0E/866W.
 - Runtime behavior unchanged: type-only edits.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly after the delimiter
   fix) · ratchet 2456 → **2417 (−39)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000
@@ -3556,7 +3556,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `price`/`inventoryStatus`, `unknown` would break showcase typecheck).
 - Runtime behavior unchanged: four type-string edits (+9/−9 across .ts/.d.ts/
   ratchet).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly; re-certified after
   the apidoc build, no overlap per the race rule) · generate:dts exit 0,
   256 declarations, only Carousel.d.ts mirror changed (1:1 with the edit
@@ -3623,7 +3623,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   over an array always yields numeric indices). The `.replace` receiver is
   `any` (base.hostInstance is any in UseBaseComponentReturn) so no String()
   coercion is needed.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2409 →
   **2391 (−18)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -3665,7 +3665,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   "PaginatorPassThroughOptionType<T>"`, 1:1 with the edit sites.
 - Runtime behavior unchanged: three type-string edits (+7/−7 across .ts/.d.ts/
   ratchet).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly; certified after the
   apidoc build, no overlap per the race rule) · generate:dts exit 0, 256
   declarations, mirrors 1:1 (Paginator.d.ts −2 + DataTable.d.ts −1) ·
@@ -3713,7 +3713,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   reference directly, so no cast needed.
 - Runtime behavior unchanged: type-only edits + casts (+25/−25 across the
   5 .vue files + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2385 →
   **2367 (−18)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -3749,7 +3749,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `image`/`name`, `unknown` would break the demo — Carousel 1.5g precedent).
 - Runtime behavior unchanged: two type-string edits (+4/−4 across .ts/
   .vue/.d.ts/ratchet).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly; re-certified after
   the apidoc build, no overlap per the race rule) · generate:dts exit 0,
   256 declarations, only Timeline.d.ts mirror changed (1:1 with the edit
@@ -3785,7 +3785,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   as `unknown` at template call sites (1.5j Select finding); the `$event as T`
   cast is the ColumnFilter.vue L807/L822 precedent. A direct handler-reference
   binding would also pass, but the cast keeps the file's existing binding form.
-- Import: `import type { PageState } from 'primevue/paginator'` placed
+- Import: `import type { PageState } from 'diatonicvue/paginator'` placed
   before `import type { PropType } from 'vue'` — perfectionist/sort-imports
   probe-verified; import/no-duplicates does not fire for a type import
   alongside the existing value import from the same module (probe).
@@ -3799,7 +3799,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `inventoryStatus`, `unknown` would break the demos).
 - Runtime behavior unchanged: type-only edits + casts (+6/−5 across the
   SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2364 →
   **2362 (−2)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -3831,7 +3831,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 28 converted, no flag-row coverage needed.
 - Runtime behavior unchanged: type-only edits (+29/−29 across 28
   SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2362 →
   **2334 (−28)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -3847,7 +3847,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   apidoc parity skipped).
 - Contracts: Button `$pcFluid` → `unknown` (SplitButton.vue:113 —
   identical key/default/`!!`-read precedent); Column/ColumnGroup/Row →
-  `HelperSet | undefined` type-imported from '@primevue/core/utils' (the
+  `HelperSet | undefined` type-imported from '@diatonicvue/core/utils' (the
   concrete class the DataTable/TableHeader/TableFooter/TreeTable providers
   hold; `.add`/`.delete` reads only); local shape interfaces (TableHeader
   `ParentInstanceShape` / TreeNode `TreeHostFacade` precedent) for
@@ -3876,7 +3876,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   TieredMenu.vue precedent (type imports above all value imports).
 - Runtime behavior unchanged: type-only edits (+96/−18 across 13 SFCs +
   ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2334 →
   **2317 (−17)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -3920,7 +3920,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 17 converted, no flag-row coverage needed.
 - Runtime behavior unchanged: type-only edits (+29/−25 across 10 SFCs +
   ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2317 →
   **2300 (−17)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -3935,7 +3935,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   skipped). All 5 files are now fully `any`-free.
 - Contracts: Breadcrumb `model` → `PropType<MenuItem[]>` (Breadcrumb.d.ts
   `model?: MenuItem[] | undefined | null`; `import type { MenuItem } from
-  'primevue/menuitem'` per TieredMenu/TabMenu/MegaMenu/ContextMenu — type-
+  'diatonicvue/menuitem'` per TieredMenu/TabMenu/MegaMenu/ContextMenu — type-
   import group, external paths alphabetical). MeterGroup `value` →
   `PropType<MeterItem[]>` + `meterCalculatedStyles(val)` /
   `getPTOptions(value)` params → `MeterItem` (MeterGroup.d.ts `value?:
@@ -3963,7 +3963,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 9 converted, no flag-row coverage needed.
 - Runtime behavior unchanged: type-only edits (+12/−9 across 5 SFCs +
   ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2300 →
   **2291 (−9)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -4010,7 +4010,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 13 converted, no flag-row coverage needed.
 - Runtime behavior unchanged: type-only edits (+14/−14 across 6 SFCs +
   ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2291 →
   **2278 (−13)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean `lsof -ti:3000`
@@ -4073,7 +4073,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Public .ts: ConfirmationOptions.ts `acceptProps`/`rejectProps` `object`
   → `ButtonProps` (JSDoc already declared `@type {ButtonProps}`; template
   `rejectProps?.text` cannot be cast through `object` — TS2339; Carousel.d.ts
-  `primevue/button` type-import precedent) + `closeOnEscape?: boolean |
+  `diatonicvue/button` type-import precedent) + `closeOnEscape?: boolean |
   undefined` (the ConfirmDialog computed consumes it → Dialog
   `close-on-escape`; absent from the interface despite the runtime read —
   honest typing of the consumed contract). Flag-list row added (consumer
@@ -4083,7 +4083,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   deviation, not a retained `any`.
 - Runtime behavior unchanged: type-only edits (+64/−50 across 10 files —
   7 SFCs + ConfirmationOptions .ts/.d.ts + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly — after fixing the
   batch's own `member-delimiter-style` error + `method-signature-style`
   warning to house style and re-certifying typecheck/unit) · ratchet
@@ -4118,7 +4118,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 5 converted.
 - Runtime behavior unchanged: type-only edits (+8/−6 across 3 files —
   2 SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2264 → **2259 (−5)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000
@@ -4173,7 +4173,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 16 converted.
 - Runtime behavior unchanged: type-only edits (+33/−25 across 3 files —
   2 SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2259 → **2243 (−16)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000
@@ -4237,7 +4237,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (actual 10).
 - Runtime behavior unchanged: type-only edits (+81/−50 across 5 files —
   4 SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2243 → **2208 (−35)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000
@@ -4312,7 +4312,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 27 converted.
 - Runtime behavior unchanged: type-only edits (+77/−44 across 3 files —
   2 SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2208 → **2181 (−27)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
@@ -4381,7 +4381,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 31 converted.
 - Runtime behavior unchanged: type-only edits (+80/−43 across 3 files —
   2 SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2181 → **2150 (−31)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
@@ -4431,7 +4431,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 12 converted.
 - Runtime behavior unchanged: type-only edits (+28/−21 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2150 → **2138 (−12)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
@@ -4473,7 +4473,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   already uses numeric 0).
 - Contracts: model prop `PropType<MenuItem[]>` (realigned to the public
   `Steps.ts` `MenuItem[] | undefined | null` — the SFC was out of sync);
-  `import type { MenuItem } from 'primevue/menuitem'` (TabMenu:2 form,
+  `import type { MenuItem } from 'diatonicvue/menuitem'` (TabMenu:2 form,
   ordered before the vue type import); disabled/isItemDisabled/visible/
   label/getPTOptions/getMenuItemProps → `MenuItem`; onItemClick →
   `(event: MouseEvent | KeyboardEvent, item: MenuItem, index?: number)`
@@ -4488,7 +4488,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Keeps: none — all 22 converted.
 - Runtime behavior unchanged: type-only edits (+40/−33 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2138 → **2116 (−22)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
@@ -4540,7 +4540,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   FocusEvent; onListKeyDown → KeyboardEvent; find*OptionIndex →
   `string | number | null` (the sole call sites pass the
   focusedOptionIndex value); `import type { MenuItem } from
-  'primevue/menuitem'` (TabMenu:2 form, before the vue type import).
+  'diatonicvue/menuitem'` (TabMenu:2 form, before the vue type import).
 - Keeps: none — all 16 converted (15 code tokens + the 1 comment mention
   "→ `any`" rewritten to document the new domain).
 - Lint repair (docs): the 1.6m backfill introduced a markdown md037
@@ -4551,7 +4551,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   back to 0E/866W before the gates closed.
 - Runtime behavior unchanged: type-only edits (+26/−18 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F
   of 439** (80 files) · lint 0E/**866W** (held exactly after the ledger
   repair above) · ratchet 2116 → **2100 (−16)** lowered in the same
   commit · post-commit dts:drift green (4 packages, zero diff) · preview
@@ -4607,7 +4607,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   handlers + 2 array props + containerRef).
 - Runtime behavior unchanged: type-only edits (+53/−38 across 3 files —
   2 SFCs + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly — zero style fixes
   needed) · ratchet 2100 → **2079 (−21)** lowered in the same commit ·
   post-commit dts:drift green (4 packages, zero diff) · preview :3000 HTTP
@@ -4685,7 +4685,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   helper params + 2 find* return types + 12 remaining param/prop tokens).
 - Runtime behavior unchanged: type-only edits (+67/−53 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2079 →
   **2044 (−35)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -4742,7 +4742,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   listener + 3 predicates + 2 ref signatures).
 - Runtime behavior unchanged: type-only edits (+51/−46 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2044 →
   **2010 (−34)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -4807,7 +4807,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   + 7 ref signatures + 2 listener arrows + 2 template lambdas).
 - Runtime behavior unchanged: type-only edits (+73/−64 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 2010 →
   **1976 (−34)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -4879,7 +4879,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   + 1 _panelSizes + 10 handler params + 4 listener arrows).
 - Runtime behavior unchanged: type-only edits (+60/−49 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1976 →
   **1947 (−29)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -4959,7 +4959,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   10 handler/arrow params + the 1 template arrow param).
 - Runtime behavior unchanged: type-only edits (+48/−42 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1947 →
   **1922 (−25)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -5041,7 +5041,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   param + 6 handler params + the template/icon computed seams).
 - Runtime behavior unchanged: type-only edits (+73/−66 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1922 →
   **1902 (−20)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -5053,7 +5053,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 ### Batch 1.6v — drawer refs, listener contracts, handler signatures (19 tokens → 0)
 - Scope: 1 SFC (Drawer), 19 `any` tokens (ratchet 1902 → **1883, −19**).
   The file is now fully `any`-free — and with it the **last SFC carrying
-  `any` in primevue** (the post-1.6u census was ConfirmPopup 20 + Drawer 19;
+  `any` in diatonicvue** (the post-1.6u census was ConfirmPopup 20 + Drawer 19;
   both now cleared). SFC-only batch — no public .ts change (drawer/Drawer.d.ts
   untouched) → generate:dts + apidoc parity skipped; post-commit dts:drift
   green.
@@ -5105,7 +5105,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   isOutsideClicked — + 6 ref-callback params).
 - Runtime behavior unchanged: type-only edits (+42/−31 across 2 files —
   1 SFC + ratchet baseline).
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit **439P/0F of
   439** (80 files) · lint 0E/**866W** (held exactly) · ratchet 1902 →
   **1883 (−19)** lowered in the same commit · post-commit dts:drift green
   (4 packages, zero diff) · preview :3000 HTTP 200, clean
@@ -5158,7 +5158,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `any` tokens across the 6 `.ts` files are all flag-covered (PT
   instance/attrs/parent + `[key: string]: any` option bags, formControl,
   `dt?: DesignToken<any>`, the emits above).
-- Gates: primevue + showcase typecheck 0E (showcase re-run after the
+- Gates: diatonicvue + showcase typecheck 0E (showcase re-run after the
   emit revert) · unit 439P/0F of 439 · lint 0E/866W · generate:dts 6
   `.d.ts` mirrors 17/17 · apidoc parity 17 intended `.type` changes
   (15 → `unknown`/`number | undefined` + 2 formControl →
@@ -5198,7 +5198,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   remaining `any` in the two files are all flag-covered (PT
   instance/attrs/parent + `[key: string]: any` attribute bags +
   `dt?: DesignToken<any>`).
-- Gates: primevue + showcase typecheck 0E · unit 439P/0F of 439 · lint
+- Gates: diatonicvue + showcase typecheck 0E · unit 439P/0F of 439 · lint
   0E/866W · generate:dts 256 files generated, 2 mirrors verified · apidoc
   parity 2 intended `.type` changes (StepperState.d_value + TagProps.value),
   0 REMOVED/ADDED/LOST (parity-17b.txt; snapshot apidoc-17b-before.json) ·
@@ -5238,7 +5238,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   apidoc-17c-before.json). Builder renders `Record<string, unknown>` as
   bare `Record` (type.name defect class — flag row 34 reason extended);
   rendering loss recorded, source of truth correct.
-- Gates: primevue + showcase typecheck 0E · unit 439P/0F of 439 · lint
+- Gates: diatonicvue + showcase typecheck 0E · unit 439P/0F of 439 · lint
   0E/866W (first run failed transiently under the vitest-parallel load —
   clean solo re-run, no file changes between runs) · generate:dts 256
   files, 4 mirrors verified · ratchet recount green at 1841, baseline
@@ -5283,7 +5283,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   All other residue sites in the 20 files remain flag-covered (PT
   instance/attrs/parent · `[key: string]: any` bags · option-field callbacks ·
   getters · item/option slot scope — rows 23-44).
-- Gates: primevue + showcase typecheck 0E · unit 439P/0F of 439 · lint
+- Gates: diatonicvue + showcase typecheck 0E · unit 439P/0F of 439 · lint
   0E/866W · generate:dts 256 files, mirrors verified (Menu.d.ts:285 ·
   Image.d.ts:281/300/318) · apidoc parity 30 intended `.type` changes, 0
   REMOVED/ADDED/LOST (parity-17d.txt; snapshot apidoc-17d-before.json) ·
@@ -5320,7 +5320,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   misleading, not 1.7c-style bare-`Record` degradation). Reverted to `any`
   before commit; ratchet −6 not −8; flag row 34 extended with the revert
   record.
-- Gates: primevue + showcase typecheck 0E (re-run after the revert) · unit
+- Gates: diatonicvue + showcase typecheck 0E (re-run after the revert) · unit
   439P/0F of 439 · lint 0E/866W · generate:dts 256 files, mirrors verified
   (Tab.d.ts manual revert byte-exact — post-commit dts:drift green) ·
   apidoc parity 3 intended `.type` changes, 0 REMOVED/ADDED/LOST
@@ -5350,7 +5350,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   tail-truncated; the #value reads at :121-122 are typed the same way and
   very likely errored above the cut).
 - Root cause (mechanism, now precise): showcase tsconfig.typecheck extends
-  .nuxt/tsconfig which paths-maps `primevue/*` → `packages/primevue/src/*`;
+  .nuxt/tsconfig which paths-maps `diatonicvue/*` → `packages/diatonicvue/src/*`;
   TS directory resolution reads the component dir `package.json`
   (`select/package.json`: `"types": "./Select.d.ts"`) → the showcase
   resolves component TYPES from the generated `.d.ts` mirror, whose
@@ -5369,14 +5369,14 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `value: unknown`/`options: unknown[]` — TemplateDoc uses `<template
   #header>`/`#footer>` with NO slotProps binding), not because the
   interfaces were inert; (3) row 36's original mechanism claim ("showcase
-  typecheck resolves `primevue/*` → `src/*` — unknown would break the demos")
+  typecheck resolves `diatonicvue/*` → `src/*` — unknown would break the demos")
   is CONFIRMED, now with the exact resolution chain.
 - Demos read (evidence): FilterDoc #value (`slotProps.value` truthiness +
   `.label`/`.name`/`.code`) + #option (`.label`/`.name`); FormDoc same;
   GroupDoc/PTViewer #optiongroup (`.label`/`.code`). The other four
   family components share the slot-scope shape.
 - Gates: source tree restored byte-exact (`git status` clean for
-  packages/primevue/src + scripts/; ratchet recount 1775 at baseline) —
+  packages/diatonicvue/src + scripts/; ratchet recount 1775 at baseline) —
   the batch's gates are the committed 1.7e state's (all green at
   cd9aded55) plus the probe record above.
 - Lesson for remaining slot-scope work (1.7g+, phases 2-4): EVERY published
@@ -5450,7 +5450,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   conversions produce no apidoc delta. Baseline snapshot:
   /tmp/opencode/apidoc-17f-before.json (verified byte-identical to the
   working-tree index.json before the rebuild).
-- Gates: primevue typecheck 0E (pre-mirror-regen and post-regen) ·
+- Gates: diatonicvue typecheck 0E (pre-mirror-regen and post-regen) ·
   showcase typecheck 0E on regenerated mirrors (1.7f lesson applied) ·
   unit 439P/0F of 439 · lint 0E/866W held solo · generate:dts 256 files,
   `git status` shows exactly the 5 components (.ts + .d.ts each) — no
@@ -5498,7 +5498,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   slot scope style → CSSProperties (3 sites: image/preview/original);
   AutoCompleteContext.option → unknown (1 site).
 - Keeps/deferrals for 1.7i+: Config filterMatchModeOptions/theme/css
-  (runtime defaults live in core PrimeVueConfiguration, which carries
+  (runtime defaults live in core DiatonicVueConfiguration, which carries
   the same anys — phase-3 coordination needed); DynamicDialogOptions
   family (header/footer templates, data, DynamicDialogInstance.content,
   DialogService.open content — demos pass markRaw(Component) as footer,
@@ -5519,7 +5519,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   ImageSlots.methods[7]/[8]/[9] parameters[0] scope style any →
   CSSProperties (member types render cleanly — no row-34 class
   degradation). Baseline snapshot: /tmp/opencode/apidoc-17g-before.json.
-- Gates: primevue typecheck 0E (pre-mirror-regen) · showcase typecheck 0E
+- Gates: diatonicvue typecheck 0E (pre-mirror-regen) · showcase typecheck 0E
   on regenerated mirrors · unit 439P/0F of 439 · lint 0E/866W held solo ·
   generate:dts 256 files, drift surface exactly the 2 components (.ts +
   .d.ts each; Image.d.ts mirrors verified at 200/285/304/322,
@@ -5566,7 +5566,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     Stateful/BasicFilter docs.
   - NEW row: Chart `ChartSelectEvent.element: HTMLElement | any` (L82) ·
     `.dataset: any` (L86) · `plugins?: any[]` (L108) — chart.js is NOT a
-    primevue dependency (package.json grep: zero hits), so no typed shim
+    diatonicvue dependency (package.json grep: zero hits), so no typed shim
     is available in-repo; plan-known blocker confirmed.
   - NEW row: Toast `ToastMessageOptions.detail?: any | undefined`
     (Toast.ts:128) — opaque polymorphic content bag rendered via
@@ -5589,7 +5589,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     signature; key converted this batch on the TreeNode.key precedent).
 - Deferred to 1.7j: Config.ts filterMatchModeOptions:143 / theme:145 /
   css:284 — the runtime defaults and the mirror type live in core
-  PrimeVueConfiguration (core/src/config/PrimeVue.ts, same anys; phase-3
+  DiatonicVueConfiguration (core/src/config/DiatonicVue.ts, same anys; phase-3
   coordination); DynamicDialogOptions family (header/footer templates,
   data, DynamicDialogInstance.content, DialogService.open content —
   demos pass markRaw(Component) as footer, probe needed).
@@ -5599,7 +5599,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   row-34 class degradation). Baseline snapshot:
   /tmp/opencode/apidoc-17h-before.json (verified byte-identical to the
   working-tree index.json before the rebuild).
-- Gates: primevue typecheck 0E (pre-mirror-regen) · showcase typecheck 0E
+- Gates: diatonicvue typecheck 0E (pre-mirror-regen) · showcase typecheck 0E
   on regenerated mirrors · unit 439P/0F of 439 · lint 0E/866W held solo ·
   generate:dts 256 files, drift surface exactly the 2 components (.ts +
   .d.ts each; mirrors verified OrganizationChart.d.ts:56 ·
@@ -5633,13 +5633,13 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     markRaw(content)` (DialogService.js:10) then `<component
     :is="instance.content">` (DynamicDialog.vue:108); compiled demos
     pass SFC components (ProductListDemo `dialog.open(InfoDemo, ...)` —
-    showcase typecheck resolves primevue/usedialog → the hand-written
+    showcase typecheck resolves diatonicvue/usedialog → the hand-written
     UseDialog.d.ts).
   - OrganizationChartSelectionKeys/CollapsedKeys `[key: string]: any`:
     runtime writes only `true` (`_selectionKeys[key] = true` /
     `d_collapsedKeys.value[key] = true`, OrganizationChart.vue
     onNodeClick/onNodeToggle) and truthy-checks/deletes; demos v-model
-    `ref({})` which stays assignable — primevue's own typecheck
+    `ref({})` which stays assignable — diatonicvue's own typecheck
     verifies `ref<...>(props.collapsedKeys || {})` in the SFC.
   - 'update:selectionKeys' emit value: any: runtime emits the record
     (`emit('update:selectionKeys', _selectionKeys)`); sibling emits
@@ -5652,13 +5652,13 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     row-36 `unknown` conversions that broke demos (TS18046).
   - Config filterMatchModeOptions: any: core `defaultOptions` carries
     text/numeric/date keys of FilterMatchMode string constants
-    (PrimeVue.js:193-218); ColumnFilter.vue:198 indexes `[props.type]`
-    and `.map((key: string) =>`. theme: any: `PrimeVue.config?.theme
-    === 'none'` sentinel comparison (PrimeVue.js:275) + ThemeService
-    assigns theme-name strings (PrimeVue.js:294). The local
-    `PrimeVueConfiguration` in Config.ts wins over `export * from
-    '@primevue/core/config'` (explicit local declaration shadows the
-    star re-export) and has zero in-repo importers — primevue-side
+    (DiatonicVue.js:193-218); ColumnFilter.vue:198 indexes `[props.type]`
+    and `.map((key: string) =>`. theme: any: `DiatonicVue.config?.theme
+    === 'none'` sentinel comparison (DiatonicVue.js:275) + ThemeService
+    assigns theme-name strings (DiatonicVue.js:294). The local
+    `DiatonicVueConfiguration` in Config.ts wins over `export * from
+    '@diatonicvue/core/config'` (explicit local declaration shadows the
+    star re-export) and has zero in-repo importers — diatonicvue-side
     conversion only; the core mirror keeps the same anys for phase-3
     unification.
 - Conversions: 11 sites (see Scope).
@@ -5670,7 +5670,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     (:59) · `[key: string]: any` (:67) · instance `data: any` (:87) ·
     `close: (params?: any)` (:92) — row-40 class (demos write only;
     InfoDemo reads back via `inject<any>`; zero typed reads in-repo).
-  - NEW row: Config `PrimeVuePTOptions.global.css` callback param
+  - NEW row: Config `DiatonicVuePTOptions.global.css` callback param
     `(options: any)` (:284) — rows 29/37 class (contravariant
     consumer-written function; `BaseStyle.load` accepts string-or-
     function); phase-3 core coordination (core mirror carries the same
@@ -5686,7 +5686,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   *.d.ts lacking a same-name .ts, grep any) found exactly this 1 site;
   usestyle/useconfirm/index/portal/usetoast .d.ts are clean. The 1.7
   close-out sweep must include this class.
-- Gates: primevue typecheck 0E post-mirror-regen — pre-regen showed the
+- Gates: diatonicvue typecheck 0E post-mirror-regen — pre-regen showed the
   expected TS2717 `$dialog` augmentation conflict (DialogService.ts vs
   stale DialogService.d.ts mirror), gone after generate:dts · showcase
   typecheck 0E on regenerated mirrors · unit 439P/0F of 439 · lint
@@ -5763,7 +5763,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   row-30 extension initially carried an unescaped `|` inside
   `style?: any | undefined` → markdown/table-column-count lint error
   (1E/866W); fixed to `\|` before commit, lint held 0E/866W.
-- Gates: primevue typecheck 0E · showcase typecheck 0E · unit 439P/0F
+- Gates: diatonicvue typecheck 0E · showcase typecheck 0E · unit 439P/0F
   of 439 · lint 0E/866W held solo · generate:dts 256 files, drift
   surface exactly ConfirmPopup .ts + .d.ts · apidoc parity CHANGED 1 ·
   LOST 0 · ADDED 0 (ConfirmPopupSlots.methods[4] container scope renders
@@ -5787,7 +5787,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     `useFormFieldOptions`); returns the defineField fieldProps (second
     tuple member — typed `useFormFieldProps`) or `{}` (novalidate
     branch). No showcase `register` consumers (demos use FormField name
-    props); NonPrimeVueDoc `v-bind="$field.props"` unaffected.
+    props); NonDiatonicVueDoc `v-bind="$field.props"` unaffected.
   - Form.vue formRef: template binds `<form ref="formRef">`; only usage
     is `formRef.value?.requestSubmit()` — HTMLFormElement.
   - FormField.ts slot scope props: runtime binds `:props="field.props"`
@@ -5818,7 +5818,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   separate class; no in-repo `e.errors` consumers). (3) Transient:
   perfectionist import-sort error on the new Form.vue named imports
   (1E/866W) — reordered pre-commit, lint held 0E/866W.
-- Gates: forms typecheck 0E · primevue typecheck 0E · showcase typecheck
+- Gates: forms typecheck 0E · diatonicvue typecheck 0E · showcase typecheck
   0E · unit 439P/0F of 439 · lint 0E/866W held solo · generate:dts
   (forms) 11 files, drift surface exactly the 5 forms files (useform
   mirror regenerated identical) · apidoc parity IDENTICAL (0 differing) ·
@@ -5830,11 +5830,11 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 
 ### Batch 3.1 — phase 3 opener: PT attrs shape-true pass + instance/parent probe verdict (ratchet-neutral, 89 conversions)
 
-- Scope: PT method-options family across primevue (87) + forms (2):
+- Scope: PT method-options family across diatonicvue (87) + forms (2):
   `attrs: any` → `attrs: Record<string, any>`; decision-5 probe on
   `instance`/`parent`/`state`-`context` → FINAL keep+flag verdict.
   Ratchet-neutral by design (Record retains the single any token per
-  site): primevue 1720 / core 439 / icons 5 / forms 131 — all at
+  site): diatonicvue 1720 / core 439 / icons 5 / forms 131 — all at
   baseline, no baseline change.
 - Evidence (probe):
   - Facade: PT options carry the core host-facade Proxy
@@ -5849,7 +5849,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   - `state`/`context` bags: per-component arbitrary (`options.state ??
     {}`).
   - Consumers: zero member reads of PT options instance in-repo —
-    showcase demos prose-only; primevue internals construct/pass-through
+    showcase demos prose-only; diatonicvue internals construct/pass-through
     only (HeaderCheckbox/RowCheckbox/RowRadioButton assign
     `parent.instance = base.hostInstance`); `resolve(value, {instance})`
     opaque pass-through (@primeuix/utils).
@@ -5863,16 +5863,16 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     (core basecomponent, `@todo Update all d.ts`): zero consumers;
     converting defaults = token-cosmetic (1.7i precedent) — untouched.
 - Conversion (shape-true, class-completing): `attrs: any` →
-  `Record<string, any>` ×89 (87 primevue + Form/FormField PT) — all
+  `Record<string, any>` ×89 (87 diatonicvue + Form/FormField PT) — all
   full-line fields inside `*PassThroughMethodOptions` (verified: zero
   other `attrs:<any>` variants, zero .vue sites, core clean); basis
   `$params.attrs = $trackedAttrs()` = exactly `Record<string, any>`
   (UseBaseComponent.ts:175); spike precedent (T0.3 attrs row) + the 17
   components already carrying the Record variant (row 23) → 104/104
-  consistent. Mirrors regenerated (primevue 256 + forms 11 files).
+  consistent. Mirrors regenerated (diatonicvue 256 + forms 11 files).
 - Keeps: rows 23/24 finalized — instance/parent/state/context keep+flag
   with the definitive 3.1 probe verdict (decision cells updated).
-- Gates: primevue typecheck 0E · forms typecheck 0E · showcase typecheck
+- Gates: diatonicvue typecheck 0E · forms typecheck 0E · showcase typecheck
   0E · unit 439P/0F of 439 · lint 0E/866W held solo · generate:dts
   drift surface exactly 89 source + 89 mirror files · apidoc parity 87
   differing — all exactly `PassThroughMethodOptions.props[N].type "any"
@@ -5894,7 +5894,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 - Evidence:
   - `isUnstyled`: the only consumer of the computed — `props.unstyled`
     is `Boolean | undefined` (:26-29) + config `unstyled?: boolean`
-    (PrimeVue.ts:14).
+    (DiatonicVue.ts:14).
   - `$name`: `hostName || componentName` — the name is required by the
     PT-resolution invariant (interface comment :13-15).
   - `cx`: `_getOptionValue($style.value.classes, ...)` → string or
@@ -5923,14 +5923,14 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `id` unknown; a `:id="number"` binding is possible; zero uid
   consumers) · style/config family (style option/$theme/$style/
   $primevueConfig/sx/state — producer-side any; BaseStyle.ts +
-  PrimeVue.ts are 3.3) · PT plumbing + facade return surface (rows
+  DiatonicVue.ts are 3.3) · PT plumbing + facade return surface (rows
   23/24 class) · attribute bags + `$parentInstance` inject + escape-
   hatch casts (rows 27/58 class; the `ConcreteComponent` custom-option
   casts are load-bearing). Deferred micro-sites → 3.3 remainder sweep:
   isUnstyled/dt watcher callback annotations · `datasets` local
   annotation · `_themeScopedListener` let.
 - Gates: core typecheck 0E (`tsc -p tsconfig.json` — the arbiter for
-  the cast removals) · primevue 0E · forms 0E · showcase 0E · unit
+  the cast removals) · diatonicvue 0E · forms 0E · showcase 0E · unit
   439P/0F of 439 · lint 0E/866W held solo · apidoc parity IDENTICAL 0
   differing (core is not an apidoc entryPoint — the 2.1-class parity
   gap; parity vacuous, LOST 0) · ratchet recounted 423, baseline
@@ -5986,7 +5986,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   `Ref<Record<string, any> | undefined>` (Ref-wrapper documentation
   conversions — ratchet-neutral churn without a class-consistency
   mandate; the 3.1 attrs precedent required a 104-site class).
-- Gates: core typecheck 0E (`tsc -p tsconfig.json`) · primevue 0E ·
+- Gates: core typecheck 0E (`tsc -p tsconfig.json`) · diatonicvue 0E ·
   forms 0E · showcase 0E · unit 439P/0F of 439 · lint 0E/866W held
   solo (the 3.2a backfill carried a `markdown/no-space-in-emphasis`
   error — bare underscore identifiers paired as emphasis across lines;
@@ -6002,7 +6002,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
 ### Batch 3.3 — core remainder: FilterService matchers + style/config/composable cascade (ratchet core 412 → 351; closes 3.3)
 
 - Scope: the core remainder sweep — `Api.ts` FilterService namespace,
-  `BaseStyle.ts`, `UseStyle.ts`, `PrimeVue.ts` (row-50 sync),
+  `BaseStyle.ts`, `UseStyle.ts`, `DiatonicVue.ts` (row-50 sync),
   `UseBaseComponent.ts` (row-61 cascade + the 3.2a-deferred
   micro-sites), `UseBaseInput.ts` (hand-written pair), `Utils.ts`
   (`ConnectedOverlayScrollHandler` only). `BaseDirective.ts` +
@@ -6021,7 +6021,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
     optional `props.options` (`unknown[] | undefined` — overload
     resolution fails), Select.vue:309 returns the result from
     `computed<SelectOption[]>` (the `any[]` return is load-bearing per
-    the 1.3c collapse note), GroupDoc flows untyped — 19 primevue
+    the 1.3c collapse note), GroupDoc flows untyped — 19 diatonicvue
     typecheck errors total across the attempt → fallback policy
     (revert + flag row 69).
   - `ConnectedOverlayScrollHandler`: Popover.vue:282/ConfirmPopup.vue:270
@@ -6069,17 +6069,17 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   - UseStyle.ts: `StyleOptions.props`/`Style.load` props →
     `Record<string, any>` (net 0) · `Style.css` → `Ref<string>` (−1
     ×2) + type-only `Ref` import.
-  - PrimeVue.ts (+ hand-synced mirror): `filterMatchModeOptions?:
+  - DiatonicVue.ts (+ hand-synced mirror): `filterMatchModeOptions?:
     Record<string, string[]>` · `theme?: string` (−2 ×2 — row 50
-    runtime + primevue-side 1.7j evidence; the primevue-side
-    `PrimeVuePTOptions.global.css` callback stays a primevue-package
+    runtime + diatonicvue-side 1.7j evidence; the diatonicvue-side
+    `DiatonicVuePTOptions.global.css` callback stays a diatonicvue-package
     item — separate ratchet 1720). The stale mirror (`theme?: any`)
-    had caused the TS2717 `$primevue` redeclaration clash —
+    had caused the TS2717 `$diatonicvue` redeclaration clash —
     sync-then-regenerate resolved it (the generator refuses on type
     errors — "Refusing to generate").
   - UseBaseComponent.ts (−5) + hand mirror (−2): `$theme` →
     `Ref<string | undefined>` · `$primevueConfig` →
-    `Ref<PrimeVueConfiguration | undefined>` (type-only import from
+    `Ref<DiatonicVueConfiguration | undefined>` (type-only import from
     `../config`) · `_themeScopedListener` → `(() => void) | undefined`
     + `!` at the two `ThemeService.off` sites (:619/:652) · `const
     datasets: any` annotation removed (`_getPTDatasets` returns
@@ -6100,7 +6100,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   72 — row 32 class). Also kept without new rows (covered): BaseStyle
   Theme-returning methods (row 26 — upstream shapes carry
   `tokens: any`; inlining would RAISE the ratchet above 351) ·
-  PrimeVue `pt`/`ptOptions` (rows 23/24 — core cannot import primevue
+  DiatonicVue `pt`/`ptOptions` (rows 23/24 — core cannot import diatonicvue
   Config types, circular) · UseBaseComponent `$style` +
   `options.style` (row 61 — the producer `(instance.type as any).style`
   cast; converting would drag ~80 style-module assignability checks
@@ -6108,7 +6108,7 @@ contextmenu, tieredmenu) — consolidate instead of keeping them local.
   (rows 27/58) · `index.ts` `UnionToIntersection`/`NoInfer`/`EmitFn`
   stdlib idioms (row 55) · BaseEditableHolder (row 54 values +
   `formControl` row 61).
-- Gates: core typecheck 0E (`tsc -p tsconfig.json`) · primevue 0E ·
+- Gates: core typecheck 0E (`tsc -p tsconfig.json`) · diatonicvue 0E ·
   forms 0E · showcase 0E · unit 439P/0F of 439 (80 files) · lint
   0E/866W held exactly (solo; three in-batch errors fixed before the
   recount — arrow-parens on the isUnstyled watcher + perfectionist

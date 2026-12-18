@@ -3,8 +3,8 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Terminal from 'primevue/terminal';
-import TerminalService from 'primevue/terminalservice'
+import Terminal from 'diatonicvue/terminal';
+import TerminalService from 'diatonicvue/terminalservice'
 `,
 })
 </script>

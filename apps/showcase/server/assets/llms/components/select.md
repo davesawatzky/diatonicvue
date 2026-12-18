@@ -5,7 +5,7 @@ Select is used to choose an item from a collection of options.
 ## Import
 
 ```javascript
-import Select from 'primevue/select';
+import Select from 'diatonicvue/select';
 ```
 
 ## Accessibility
@@ -377,8 +377,8 @@ const cities = ref([
 
 <script setup>
 import { ref } from 'vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -848,11 +848,11 @@ const items = ref(Array.from({ length: 100000 }, (_, i) => ({ label: \`Item #\${
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | highlightOnSelect | boolean | true | Whether the selected option will be add highlight class. |
 | checkmark | boolean | false | Whether the selected option will be shown with a check mark. |
-| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
+| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
+| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
 | ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
 | ariaLabelledby | string \| null | - | Identifier of the underlying input element. |

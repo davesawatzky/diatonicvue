@@ -1,5 +1,5 @@
 import type { ComponentInternalInstance, Ref } from 'vue'
-import type { PrimeVueConfiguration } from '../config'
+import type { DiatonicVueConfiguration } from '../config'
 import type { DesignToken } from '../index'
 
 /**
@@ -70,7 +70,7 @@ export interface UseBaseComponentReturn {
   $theme: Ref<string | undefined>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
-  $primevueConfig: Ref<PrimeVueConfiguration | undefined>
+  $primevueConfig: Ref<DiatonicVueConfiguration | undefined>
   $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>

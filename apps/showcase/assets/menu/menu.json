@@ -538,14 +538,6 @@
           "to": "/passthrough"
         },
         {
-          "name": "PrimeFlex",
-          "to": "/guides/primeflex"
-        },
-        {
-          "name": "PrimeTV",
-          "href": "https://www.youtube.com/channel/UCTgmp69aBOlLnPEqlUyetWw"
-        },
-        {
           "name": "RTL",
           "to": "/guides/rtl"
         }
@@ -571,76 +563,12 @@
       ]
     },
     {
-      "name": "Volt UI",
-      "icon": "pi pi-bolt",
-      "href": "https://volt.primevue.org"
-    },
-    {
-      "name": "Figma UI Kit",
-      "icon": "pi pi-pencil",
-      "children": [
-        {
-          "name": "Overview",
-          "href": "https://primeui.store/uikit"
-        },
-        {
-          "name": "Guide v4",
-          "to": "/uikit/guide/v4"
-        },
-        {
-          "name": "Guide v3",
-          "to": "/uikit/guide/v3"
-        }
-      ]
-    },
-    {
-      "name": "Theme Designer",
-      "icon": "pi pi-sparkles",
-      "children": [
-        {
-          "name": "Overview",
-          "href": "https://primeui.store/designer"
-        },
-        {
-          "name": "Guide",
-          "to": "/designer/guide"
-        },
-        {
-          "name": "Figma Plugin",
-          "href": "https://www.figma.com/community/plugin/1592914021886732603"
-        },
-        {
-          "name": "CI Pipeline",
-          "to": "/designer/ci"
-        }
-      ]
-    },
-    {
-      "name": "Templates",
-      "icon": "pi pi-heart",
-      "to": "/templates"
-    },
-    {
-      "name": "PrimeBlocks",
-      "icon": "pi pi-server",
-      "href": "https://primeblocks.dev"
-    },
-    {
-      "name": "Store",
-      "href": "https://primeui.store",
-      "icon": "pi pi-shopping-bag"
-    },
-    {
       "name": "Support",
       "icon": "pi pi-question",
       "children": [
         {
-          "name": "Discord",
-          "href": "https://discord.gg/gzKFYnpmCY"
-        },
-        {
           "name": "Forum",
-          "href": "https://github.com/orgs/primefaces/discussions"
+          "href": "https://github.com/davesawatzky/diatonicvue/discussions"
         }
       ]
     },
@@ -650,19 +578,19 @@
       "children": [
         {
           "name": "About Us",
-          "href": "https://primeui.dev/company"
+          "href": "https://diatonic.io/"
         },
         {
           "name": "Source Code",
-          "href": "https://github.com/primefaces/primevue"
+          "href": "https://github.com/davesawatzky/diatonicvue"
         },
         {
           "name": "Changelog",
-          "href": "https://github.com/primefaces/primevue/blob/master/CHANGELOG.md"
+          "href": "https://github.com/davesawatzky/diatonicvue/blob/master/CHANGELOG.md"
         },
         {
           "name": "Twitter",
-          "href": "https://twitter.com/primevue"
+          "href": "https://twitter.com/diatonicvue"
         }
       ]
     }

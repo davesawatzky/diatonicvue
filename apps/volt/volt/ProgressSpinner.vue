@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProgressSpinnerPassThroughOptions, ProgressSpinnerProps } from 'primevue/progressspinner'
-import ProgressSpinner from 'primevue/progressspinner'
+import type { ProgressSpinnerPassThroughOptions, ProgressSpinnerProps } from 'diatonicvue/progressspinner'
+import ProgressSpinner from 'diatonicvue/progressspinner'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

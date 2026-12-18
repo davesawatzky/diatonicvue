@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import CascadeSelect from 'primevue/cascadeselect';
+import CascadeSelect from 'diatonicvue/cascadeselect';
 `,
 })
 </script>

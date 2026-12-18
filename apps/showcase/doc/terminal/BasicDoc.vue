@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import TerminalService from 'primevue/terminalservice'
+import TerminalService from 'diatonicvue/terminalservice'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const code = ref({
   basic: `
 <Terminal
-    welcomeMessage="Welcome to PrimeVue"
-    prompt="primevue $"
-    aria-label="PrimeVue Terminal Service"
+    welcomeMessage="Welcome to DiatonicVue"
+    prompt="diatonicvue $"
+    aria-label="DiatonicVue Terminal Service"
 />
 `,
   options: `
@@ -15,15 +15,15 @@ const code = ref({
     <div>
         <p>Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
         <Terminal
-            welcomeMessage="Welcome to PrimeVue"
-            prompt="primevue $"
-            aria-label="PrimeVue Terminal Service"
+            welcomeMessage="Welcome to DiatonicVue"
+            prompt="diatonicvue $"
+            aria-label="DiatonicVue Terminal Service"
         />
     </div>
 </template>
 
 <script>
-import TerminalService from "primevue/terminalservice";
+import TerminalService from "diatonicvue/terminalservice";
 
 export default {
     methods: {
@@ -66,16 +66,16 @@ export default {
     <div>
         <p>Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
         <Terminal
-            welcomeMessage="Welcome to PrimeVue"
-            prompt="primevue $"
-            aria-label="PrimeVue Terminal Service"
+            welcomeMessage="Welcome to DiatonicVue"
+            prompt="diatonicvue $"
+            aria-label="DiatonicVue Terminal Service"
         />
     </div>
 </template>
 
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue';
-import TerminalService from "primevue/terminalservice";
+import TerminalService from "diatonicvue/terminalservice";
 
 onMounted(() => {
     TerminalService.on('command', commandHandler);
@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
   </DocSectionText>
   <div class="card">
     <p>Enter "<strong>date</strong>" to display the current date, "<strong>greet {0}</strong>" for a message and "<strong>random</strong>" to get a random number.</p>
-    <Terminal welcome-message="Welcome to PrimeVue" prompt="primevue $" aria-label="PrimeVue Terminal Service" />
+    <Terminal welcome-message="Welcome to DiatonicVue" prompt="diatonicvue $" aria-label="DiatonicVue Terminal Service" />
   </div>
   <DocSectionCode :code="code" />
 </template>

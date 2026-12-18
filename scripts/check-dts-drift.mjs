@@ -27,10 +27,10 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 
 // pnpm filter names of the migrated packages (all carry a generate:dts script)
 const PACKAGES = [
-  { name: 'primevue', dir: 'packages/primevue' },
-  { name: '@primevue/icons', dir: 'packages/icons' },
-  { name: '@primevue/forms', dir: 'packages/forms' },
-  { name: '@primevue/core', dir: 'packages/core' },
+  { name: 'diatonicvue', dir: 'packages/diatonicvue' },
+  { name: '@diatonicvue/icons', dir: 'packages/icons' },
+  { name: '@diatonicvue/forms', dir: 'packages/forms' },
+  { name: '@diatonicvue/core', dir: 'packages/core' },
 ]
 
 let failed = false

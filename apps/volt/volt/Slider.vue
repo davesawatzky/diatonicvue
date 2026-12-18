@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { SliderPassThroughOptions, SliderProps } from 'primevue/slider'
-import Slider from 'primevue/slider'
+import type { SliderPassThroughOptions, SliderProps } from 'diatonicvue/slider'
+import Slider from 'diatonicvue/slider'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

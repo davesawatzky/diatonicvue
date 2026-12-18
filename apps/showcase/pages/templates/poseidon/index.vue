@@ -17,8 +17,8 @@ const poseidonData = ref({
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/poseidon/nextgen/poseidon-hero-1.jpg',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/poseidon/nextgen/poseidon-hero-2.jpg',
           description: 'Experience a modern, user-friendly premium application template featuring a variety of color schemes. Based on flat design principles, it is fully responsive and touch-optimized, built with SASS, CSS3, and HTML5.',
-          liveHref: 'https://poseidon.primevue.org',
-          docHref: 'https://poseidon.primevue.org/documentation',
+          liveHref: 'https://poseidon.diatonicvue.org',
+          docHref: 'https://poseidon.diatonicvue.org/documentation',
           storeHref: 'https://primeui.store/templates/vue/poseidon',
           pattern: {
             className: 'select-none absolute z-[6] w-[72rem] md:w-[100rem] h-auto bottom-[25rem] -left-40 md:-bottom-12 xl:bottom-0 md:-left-48 xl:-left-28 opacity-90',
@@ -31,7 +31,7 @@ const poseidonData = ref({
       name: markRaw(TemplateLicense),
       props: {
         license: {
-          documentLink: 'https://poseidon.primevue.org/documentation/',
+          documentLink: 'https://poseidon.diatonicvue.org/documentation/',
           description: 'The download package is a Vite-based project containing all application source codes deployed at the live demo. The project code is written in JavaScript.',
           showDiscount: false,
           licenseDetails: [
@@ -141,15 +141,9 @@ const poseidonData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/poseidon/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Poseidon ships with PrimeIcons, PrimeTek’s modern icon library including a wide range of icons for your applications.',
+            description: 'Poseidon ships with PrimeIcons, a modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/poseidon/features-animation-icons.png',
           },
           {
@@ -161,13 +155,10 @@ const poseidonData = ref({
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                    template and requires a separate purchase.`,
         description4: `
                     Poseidon uses Figma as the design tool. It will be possible to download the Figma file after your purchase.
                     You can <a href="https://www.figma.com/design/lRgoOE0jsHoL20okFMM5xT/Preview-%7C-Poseidon-%7C%C2%A02.0.0?node-id=0-1&t=Co2AkDgjOnN425Tz-1" target="_blank" rel="noopener noreferrer">preview the Figma file</a> the Figma file before the purchase.
-                    Note that PrimeVue UI components are excluded from the Poseidon Figma file as they are available in PrimeOne for Figma only.`,
+                    Note that DiatonicVue UI components are excluded from the Poseidon Figma file as they are available in the Figma UI Kit only.`,
       },
     },
     {
@@ -181,9 +172,8 @@ const poseidonData = ref({
           },
           {
             title: 'Support',
-            description: `PrimeTek offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
-                                        can seek assistance in our community via our public <a href="https://discord.com/invite/gzKFYnpmCY">Discord</a> and
-                                        <a href="https://github.com/orgs/primefaces/discussions/categories/primevue-templates" class="doc-link">Forum</a>.`,
+            description: `Diatonic offers assistance with account management and licensing issues, with the expectation that users have the necessary technical knowledge to use our products, as we do not offer technical support or consulting. Users
+                                        can seek assistance in our community via our public <a href="https://github.com/davesawatzky/diatonicvue/discussions" class="doc-link">Forum</a>.`,
             src: 'https://primefaces.org/cdn/primevue/images/templates/apollo/apollo-features2-lifetime.png',
           },
           {

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ProgressBar from 'primevue/progressbar';
+import ProgressBar from 'diatonicvue/progressbar';
 `,
 })
 </script>

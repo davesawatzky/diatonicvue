@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Product } from '~/service/ProductService'
-import Column from 'primevue/column'
+import Column from 'diatonicvue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import MultiSelect from '@/volt/MultiSelect.vue'
@@ -40,7 +40,7 @@ const code = ref(`
 import { ProductService } from '@/service/ProductService';
 import DataTable from '@/volt/DataTable.vue';
 import MultiSelect from '@/volt/MultiSelect.vue';
-import Column from 'primevue/column';
+import Column from 'diatonicvue/column';
 import { ref, onMounted } from 'vue';
 
 const columns = ref([

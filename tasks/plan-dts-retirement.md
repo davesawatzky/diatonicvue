@@ -36,7 +36,7 @@ Typedoc, and dist keep working unchanged), and drift-checked in CI.
 Why not delete outright (measured, not assumed):
 - Typedoc 0.28.20 — the apidoc pipeline — has **no `.vue` support** (zero
   `.vue` handling in its bundle) and reads packages through their declaration
-  surface (`entryPointStrategy: 'expand'` over `packages/primevue` +
+  surface (`entryPointStrategy: 'expand'` over `packages/diatonicvue` +
   `packages/forms`).
 - The dist pipeline (`copyDependencies` + `renameDTSFile`) and every
   per-directory `package.json` `types` field assume `.d.ts` files.
@@ -47,29 +47,29 @@ re-plumbing all four for no upside.
 ## Measured baseline (2026-12-14)
 
 Hand-written `.d.ts` (git-tracked, `src/` trees of the 4 library packages):
-**342** — primevue 262 · icons 51 · forms 12 · core 17.
+**342** — diatonicvue 262 · icons 51 · forms 12 · core 17.
 Out of scope (verified different pattern): themes `types/**` design-token
 declarations (~60, declaration-first, no impl shadow) + presets/src barrels;
 nuxt-module virtual-module stubs.
 
 | Package | d.ts | breakdown | impl | `any` in d.ts |
 |---|---|---|---|---|
-| primevue | 262 | 138 component-level (≈116 SFC shadows + ≈21 JS-module + passthrough) + 123 style + 1 auto-gen barrel | 160 `.vue` (all `lang="ts"`) + 155 `.js` | 1,149 in 130 files (129/138 component-level contain `any`) |
+| diatonicvue | 262 | 138 component-level (≈116 SFC shadows + ≈21 JS-module + passthrough) + 123 style + 1 auto-gen barrel | 160 `.vue` (all `lang="ts"`) + 155 `.js` | 1,149 in 130 files (129/138 component-level contain `any`) |
 | icons | 51 | 48 icon SFC shadows + baseicon + 1 auto-gen barrel + 1 | 48 `.vue` | 3 |
 | forms | 12 | Form/FormField + 2 style + 5 resolver + index + types + useform | 2 `.vue` + `.js` resolvers | 65 in 4 files |
 | core | 17 | 10 `.js` shadows + 3 type-only (no runtime: BaseComponent/BaseEditableHolder/BaseInput) + 3 `.ts` shadows (dead to compiler, **shipped to dist — drift live today**) + 1 hand-written barrel (`EmitFn`/`PublicProps` foundation) | 13 `.js` + 3 `.ts` | 183 in 12 files |
 
-Component macros (primevue src): 0/160 type-based `defineProps`, 160 runtime
+Component macros (diatonicvue src): 0/160 type-based `defineProps`, 160 runtime
 `defineProps`, 0 type-based + 98 runtime `defineEmits`, 0 `defineSlots`
 either form, 0 `defineModel`, exactly **1** runtime prop `validator`
 (InputNumber.vue). No `.vue` file exports a `*Props` interface yet. 44
 internal SFCs (DataTable `FooterCell`/`BodyRow`, paginator links, `TreeNode`,
 `*Sub` menus…) have no d.ts shadow — untyped by design, nothing to retire.
 
-`any` census — public surface: **1,400** occurrences (primevue 1,149 + core
+`any` census — public surface: **1,400** occurrences (diatonicvue 1,149 + core
 183 + forms 65 + icons 3); recurring patterns: `instance: any` in PT method
 options, `[key: string]: any` PT attribute bags, `DesignToken<any>`,
-`(...args: any)` in `PassThroughMergePropsType`. Internal: primevue `.vue`
+`(...args: any)` in `PassThroughMergePropsType`. Internal: diatonicvue `.vue`
 **2,652** occurrences in 128 files (mostly strict-campaign implicit-any
 annotations: `ref<any>`, `(tab: any)`), core `.ts` 160 (3 files). eslint has
 no `no-explicit-any` rule → nothing gates `any` today.
@@ -78,10 +78,10 @@ Shared types (measured 2026-12-14) — three layers:
 1. **core foundation**: every component d.ts imports `BaseStyle` (123
    importers), `PassThrough` (121), `DesignToken` (119), `EmitFn` (116),
    `DefineComponent` (116), `ComponentHooks` (112), `HintedString` (57) from
-   `@primevue/core` — all hand-written core d.ts (Phase 2). Ordering is
-   safe: generated primevue d.ts keep their `@primevue/core/...` imports
+   `@diatonicvue/core` — all hand-written core d.ts (Phase 2). Ordering is
+   safe: generated diatonicvue d.ts keep their `@diatonicvue/core/...` imports
    until core is retired.
-2. **shared modules / cross-component types**: `primevue/passthrough` (120
+2. **shared modules / cross-component types**: `diatonicvue/passthrough` (120
    d.ts importers); cross-component PT families (`button` 19 importers,
    `inputtext` 13, `menuitem` 12, `virtualscroller` 9, `chip`/`inputicon`/
    `iconfield` 7 each, `paginator` 6 — parents type embedded children's PT
@@ -91,13 +91,13 @@ Shared types (measured 2026-12-14) — three layers:
    showcase type-imports), `PaginatorState`, `VirtualScrollerProps`/
    `ItemOptions`/`LoaderOptions` (9 d.ts + 5 `.vue`),
    `AutoCompleteCompleteEvent` (showcase).
-3. **named-export surface**: 1,452 named type exports across primevue d.ts;
+3. **named-export surface**: 1,452 named type exports across diatonicvue d.ts;
    showcase imports prove named types are a hard public contract — the
    generator must preserve the full export surface, not just the default
    `DefineComponent`.
 
 Resolution contract (what must keep working):
-- Monorepo: tsconfig paths `primevue/*` → `packages/primevue/src/*` →
+- Monorepo: tsconfig paths `diatonicvue/*` → `packages/diatonicvue/src/*` →
   directory `package.json` `types: ./X.d.ts` (verified: generated `.nuxt`
   tsconfig + `badge/package.json`).
 - Published: `publishConfig.exports['./*'].types = ./*/index.d.ts`; dist
@@ -113,7 +113,7 @@ Resolution contract (what must keep working):
   `<Badge>`-style templates. Must survive generation.
 
 Build-pipeline coupling (lockstep edits required):
-- `primevue/scripts/prebuild.mjs` scanner matches `(.vue)$|(.js)$`
+- `diatonicvue/scripts/prebuild.mjs` scanner matches `(.vue)$|(.js)$`
   (components) and `(.js)$` (styles) and generates the export barrels +
   `index.d.ts`; icons' prebuild likewise (and already skips `.d.ts` in its
   exports scan — precedent).
@@ -137,7 +137,7 @@ Build-pipeline coupling (lockstep edits required):
    (`<X>PassThroughOptions/MethodOptions/Attributes/OptionType`),
    `<X>Props/Slots/EmitsOptions` interfaces, JSDoc (`@module`,
    `@group Component`, per-member), **and every named export** (1,452 in
-   primevue — cross-component + showcase imports make named types part of
+   diatonicvue — cross-component + showcase imports make named types part of
    the contract, e.g. `MenuItem`, `TreeNode`, `PaginatorState`,
    `VirtualScrollerProps`, `AutoCompleteCompleteEvent`). Verification:
    per-component review + tracked apidoc `index.json` diff (only intended
@@ -167,7 +167,7 @@ Build-pipeline coupling (lockstep edits required):
    `defineProps`/`defineSlots`/`defineEmits` (since 3.3). Spike must
    confirm: `./Badge` resolution order when `<Component>.ts` sits beside
    `<Component>.vue` (or adopt a collision-free name like `types.ts` —
-   primevue has zero `.ts` in src today, no precedent); the generator
+   diatonicvue has zero `.ts` in src today, no precedent); the generator
    inlines declarations into the generated d.ts (re-exports break — dist
    ships neither the `.ts`); the types module stays pure-type (erasable) or
    prebuild-scanner lockstep applies.
@@ -198,20 +198,20 @@ Build-pipeline coupling (lockstep edits required):
   `Badge.d.ts` shape from source (header/@module, PT template,
   GlobalComponents block, DefineComponent wrapper); hand-written Badge.d.ts
   replaced by its generated output; diff reviewed.
-- T0.5 verify: primevue + showcase typecheck green · Badge unit specs pass ·
+- T0.5 verify: diatonicvue + showcase typecheck green · Badge unit specs pass ·
   apidoc regenerate → `index.json` diff empty (or intended-only) ·
   `build:lib` → `dist/badge/index.d.ts` parity vs pre-change dist.
 - **Checkpoint**: user reviews the Badge d.ts diff, apidoc parity, and the
   any-tightening calls before the remaining components are batched.
 
-### Phase 1: primevue — 137 component shadows + 123 styles
+### Phase 1: diatonicvue — 137 component shadows + 123 styles
 
 - Batches by component cluster — **`menuitem` + `treenode` first** (the
   heaviest cross-component data-shape types; they validate the shared-type
   path — source home for the interface + named-export preservation — before
   volume), then DataTable family (largest surface), mirroring the strict-TS
   batch pattern. Per batch: types into the types module → public-`any`
-  tightening → regenerate → gates (primevue + showcase typecheck, unit
+  tightening → regenerate → gates (diatonicvue + showcase typecheck, unit
   suite) → apidoc parity → flag list update.
 - Styles (123): **RESOLVED at the Phase 0 emit probe (batch 1.31) — Option B
   (keep the pair, generate)**. The plan's premise failed the probe: ZERO
@@ -254,7 +254,7 @@ plan (2026-12-15, recorded in the todo):
   `declare const Icon: DefineComponent<…>` triple (no `@module` header) —
   NOT a wrapper; stays hand-written. `BaseIconStyle.d.ts` = style pattern.
   Prebuild's auto-generated `index.d.ts` barrel = out of scope.
-- forms: Form/FormField are wrapper-shaped (primevue derivation applies);
+- forms: Form/FormField are wrapper-shaped (diatonicvue derivation applies);
   5 resolver stubs (`export * from '@primeuix/forms/resolvers/<x>'`, zod
   stays gate-excluded); `types.d.ts` → `.ts` directly. **Correction**:
   `useform/` HAS a runtime `index.js` (the `useForm` implementation) — it
@@ -303,7 +303,7 @@ plan (2026-12-15, recorded in the todo):
 
 ## Out of scope / open items
 
-- Internal `any` eradication (2,652 primevue + 160 core) — follow-up
+- Internal `any` eradication (2,652 diatonicvue + 160 core) — follow-up
   campaign plan (decision 4); ratchet lands here.
 - `scripts/components/*.js` (web-types/vetur metadata — third hand-written
   copy) → generate from the same source in a future campaign. **(Resolved
@@ -311,7 +311,7 @@ plan (2026-12-15, recorded in the todo):
   in-repo consumers, Vetur is dead tooling, and the metadata had drifted
   (Button missing variant/fluid/badgeSeverity/as/asChild). See
   tasks/todo.md.)**
-- forms `types.d.ts` duplicates primevue/passthrough's
+- forms `types.d.ts` duplicates diatonicvue/passthrough's
   `PassThroughMergePropsType`/`PassThroughOptions` (same drift disease) —
   flag for a future dedupe; forms Phase 2 migration must not widen it.
 - themes `types/**` design-token declarations + nuxt-module virtual stubs —
@@ -324,8 +324,8 @@ plan (2026-12-15, recorded in the todo):
 
 ## Verification commands
 
-- `pnpm --filter primevue typecheck` · `pnpm --filter showcase typecheck` (per batch)
-- `pnpm --filter primevue test:unit` (baseline 3F/435P of 438)
+- `pnpm --filter diatonicvue typecheck` · `pnpm --filter showcase typecheck` (per batch)
+- `pnpm --filter diatonicvue test:unit` (baseline 3F/435P of 438)
 - `pnpm build:apidoc` + `git diff apps/showcase/doc/common/apidoc/index.json` (parity)
 - `pnpm run build:packages` (exit 0 + dist type-surface parity)
 - `npx eslint <changed files>` from repo root (0 errors baseline)

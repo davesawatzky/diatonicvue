@@ -3,12 +3,12 @@ import { ref } from 'vue'
 
 const code1 = ref({
   basic: `
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     // Default theme configuration
     theme: {
         preset: Aura,
@@ -51,8 +51,8 @@ theme: {
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      PrimeVue uses the <i>system</i> as the default <i>darkModeSelector</i> in theme configuration. If you have a dark mode switch in your application, set the <i>darkModeSelector</i> to the selector you utilize such as <i>.my-app-dark</i> so
-      that PrimeVue can fit in seamlessly with your color scheme.
+      DiatonicVue uses the <i>system</i> as the default <i>darkModeSelector</i> in theme configuration. If you have a dark mode switch in your application, set the <i>darkModeSelector</i> to the selector you utilize such as <i>.my-app-dark</i> so
+      that DiatonicVue can fit in seamlessly with your color scheme.
     </p>
     <DocSectionCode :code="code1" hide-toggle-code import-code hide-stack-blitz />
     <p>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Customer } from '~/service/CustomerService'
-import Column from 'primevue/column'
+import Column from 'diatonicvue/column'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 import { CustomerService } from '~/service/CustomerService'
@@ -40,7 +40,7 @@ const code = ref(`
 <script setup lang="ts">
 import { CustomerService } from '@/service/CustomerService';
 import DataTable from '@/volt/DataTable.vue';
-import Column from 'primevue/column';
+import Column from 'diatonicvue/column';
 import { ref, onMounted } from 'vue';
 
 const customers = ref(null);
@@ -55,9 +55,9 @@ onMounted(() => {
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      Pagination is enabled by adding <i>paginator</i> property and defining <i>rows</i> per page. Refer to the <PrimeVueNuxtLink to="/paginator">
+      Pagination is enabled by adding <i>paginator</i> property and defining <i>rows</i> per page. Refer to the <DiatonicVueNuxtLink to="/paginator">
         Paginator
-      </PrimeVueNuxtLink> for more information about customizing the paginator.
+      </DiatonicVueNuxtLink> for more information about customizing the paginator.
     </p>
   </DocSectionText>
   <DeferredDemo @load="loadDemoData">

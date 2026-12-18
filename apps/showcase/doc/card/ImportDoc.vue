@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Card from 'primevue/card';
+import Card from 'diatonicvue/card';
 `,
 })
 </script>

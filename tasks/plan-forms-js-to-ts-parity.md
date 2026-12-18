@@ -2,10 +2,10 @@
 
 Companion task list: `tasks/todo-forms-js-to-ts-parity.md`. **Started 2026-12-18 · COMPLETE 2026-12-18** (9/9 `.js` runtimes eliminated; close-out `fb314c615`, pushed).
 
-Clears the one recorded follow-up left by the primevue JS→TS parity campaign
+Clears the one recorded follow-up left by the diatonicvue JS→TS parity campaign
 (`tasks/todo-js-to-ts-parity.md` close-out, follow-up #1): the nine `.js`
 runtimes in `packages/forms`. Scope was withheld from that campaign by the
-AD-6 amendment ("do everything in PrimeVue" + the Core A–E scope amendment);
+AD-6 amendment ("do everything in DiatonicVue" + the Core A–E scope amendment);
 forms was explicitly deferred, not forgotten.
 
 ## Scope (re-measured 2026-12-18, HEAD `78c17c2ec`)
@@ -39,7 +39,7 @@ Every forms module is a **triple**:
   (`9c2827869` "retire forms d.ts into .ts types modules"). This is the
   **source of truth** for the public API shape.
 - **declaration** — `.d.ts`, a **generated artifact** (AD-2), emitted from the
-  types module by `packages/primevue/scripts/generate-dts.mjs --package forms`
+  types module by `packages/diatonicvue/scripts/generate-dts.mjs --package forms`
   and gated by `pnpm run dts:drift` (zero-diff or fail).
 
 So forms differs from core: core retired its `.d.ts` into runtime `.ts`
@@ -48,7 +48,7 @@ This campaign keeps that — `.d.ts` stays generated + drift-checked (AD-2).
 
 ## Conversion pattern (AD-7 typed-module merge)
 
-Reference end-state: `packages/primevue/src/button/style/ButtonStyle.ts`
+Reference end-state: `packages/diatonicvue/src/button/style/ButtonStyle.ts`
 (parity batch 7) — runtime merged into the types module, one typed `.ts`:
 
 1. Merge the `.js` runtime body into the sibling `.ts` types module. Types
@@ -57,10 +57,10 @@ Reference end-state: `packages/primevue/src/button/style/ButtonStyle.ts`
 2. Delete the `.js`.
 3. Regenerate the `.d.ts` (`generate:dts`); commit it (drift gate). The
    generated `.d.ts` gains the runtime's default/function export declaration
-   (the AD-3 additive class already flagged for the 123 primevue styles).
+   (the AD-3 additive class already flagged for the 123 diatonicvue styles).
 4. Update wiring so the runtime entry resolves to `.ts`:
    - `rollup.config.mjs`: `addUseForm()` + `addLibrary()` hardcode
-     `index.js` → `index.ts`; the `@primevue/forms/useform` alias (L60-62) →
+     `index.js` → `index.ts`; the `@diatonicvue/forms/useform` alias (L60-62) →
      `index.ts`. `addStyle()` / `addResolvers()` / `resolveComponentFile`
      already fall through `.vue > .js > .ts`, so they pick `.ts` once `.js` is
      gone — verify, don't assume.
@@ -73,14 +73,14 @@ Reference end-state: `packages/primevue/src/button/style/ButtonStyle.ts`
 forms has **no unit tests** (0 spec files), so verification is: build-output
 diff (baseline `dist/` captured), `typecheck`, `dts:drift`, `build:packages`,
 lint, any-ratchet, plus a showcase preview smoke (showcase imports
-`@primevue/forms` from source in its forms docs — exercises `useForm` end to end).
+`@diatonicvue/forms` from source in its forms docs — exercises `useForm` end to end).
 
 ## Constraints honored
 
 - **AD-2** — `.d.ts` stays a generated artifact; regenerate + commit each batch.
 - **AD-3** — public-API surface parity; the generated `.d.ts` gaining the
   runtime default/function export is the same additive class flagged for the
-  123 primevue styles. Record any deviation on the flag list.
+  123 diatonicvue styles. Record any deviation on the flag list.
 - **AD-7** — zero runtime delta (above).
 - **any-ratchet** — `scripts/check-any-ratchet.mjs`: `\bany\b` count over
   `packages/forms/src` (`.ts`+`.d.ts`+`.vue`+`.js`) must stay **≤ 131**
@@ -104,11 +104,11 @@ lint, any-ratchet, plus a showcase preview smoke (showcase imports
 
 ## Baselines (re-measured live 2026-12-18, HEAD `78c17c2ec`)
 
-- `pnpm --filter @primevue/forms typecheck` → exit 0 (zod excluded)
+- `pnpm --filter @diatonicvue/forms typecheck` → exit 0 (zod excluded)
 - `pnpm eslint packages/forms` → 0 errors / 148 warnings (exit 0)
 - `pnpm run dts:drift` → zero diff, 4 packages (exit 0)
 - `pnpm run any:ratchet` → forms 131 (at baseline)
-- `pnpm --filter @primevue/forms build` → exit 0, **idempotent** (zero tracked
+- `pnpm --filter @diatonicvue/forms build` → exit 0, **idempotent** (zero tracked
   diff after build; `dist/` untracked). Baseline `dist/` captured for AD-7 diff.
 
 ## Batches (ordered: prove the wiring on a known-good reference first, hardest last)

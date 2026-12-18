@@ -1,0 +1,20 @@
+/**
+ *
+ * SelectButton is used to choose single or multiple items from a list using buttons.
+ *
+ *
+ * @module selectbuttonstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum SelectButtonClasses {
+  /**
+   * Class name of the root element
+   */
+  root = 'p-selectbutton',
+}
+export interface SelectButtonStyle extends BaseStyle {
+}
+declare const selectButtonStyle: BaseStyle
+export default selectButtonStyle

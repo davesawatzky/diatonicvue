@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TreeSelectionKeys } from 'primevue/tree'
-import type { TreeNode } from 'primevue/treenode'
+import type { TreeSelectionKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import Tree from '@/volt/Tree.vue'
 import { NodeService } from '~/service/NodeService'

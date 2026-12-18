@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { InputNumberPassThroughOptions, InputNumberProps } from 'primevue/inputnumber'
-import AngleDownIcon from '@primevue/icons/angledown'
-import AngleUpIcon from '@primevue/icons/angleup'
-import InputNumber from 'primevue/inputnumber'
+import type { InputNumberPassThroughOptions, InputNumberProps } from 'diatonicvue/inputnumber'
+import AngleDownIcon from '@diatonicvue/icons/angledown'
+import AngleUpIcon from '@diatonicvue/icons/angleup'
+import InputNumber from 'diatonicvue/inputnumber'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Textarea from 'primevue/textarea';
+import Textarea from 'diatonicvue/textarea';
 `,
 })
 </script>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
@@ -62,7 +62,7 @@ export default {
 <script setup>
 import { ref, onMounted } from 'vue';
 import { NodeService } from '@/service/NodeService';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "diatonicvue/usetoast";
 
 const nodes = ref(null);
 const selectedKey = ref(null);

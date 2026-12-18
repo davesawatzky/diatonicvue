@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import AutoComplete from 'primevue/autocomplete';
+import AutoComplete from 'diatonicvue/autocomplete';
 `,
 })
 </script>

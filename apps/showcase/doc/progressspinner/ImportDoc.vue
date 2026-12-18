@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ProgressSpinner from 'primevue/progressspinner';
+import ProgressSpinner from 'diatonicvue/progressspinner';
 `,
 })
 </script>

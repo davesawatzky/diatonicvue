@@ -1,8 +1,8 @@
-import type { MetaType } from '@primevue/metadata'
+import type { MetaType } from '@diatonicvue/metadata'
 import type { ComponentResolver, ComponentResolveResult } from 'unplugin-vue-components/types'
-import { components, directives } from '@primevue/metadata'
+import { components, directives } from '@diatonicvue/metadata'
 
-export interface PrimeVueResolverOptions {
+export interface DiatonicVueResolverOptions {
   components?: {
     prefix?: string
   }
@@ -12,7 +12,7 @@ export interface PrimeVueResolverOptions {
   resolve?: (meta: MetaType, type: string) => ComponentResolveResult
 }
 
-export function PrimeVueResolver(options: PrimeVueResolverOptions = {}): ComponentResolver[] {
+export function DiatonicVueResolver(options: DiatonicVueResolverOptions = {}): ComponentResolver[] {
   const getName = (name: string, prefix?: string) => {
     if (prefix) {
       if (!name.startsWith(prefix))

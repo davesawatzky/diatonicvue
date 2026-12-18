@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
 import { onMounted, ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 import SecondaryButton from '@/volt/SecondaryButton.vue'

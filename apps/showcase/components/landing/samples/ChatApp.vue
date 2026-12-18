@@ -11,7 +11,7 @@ const value = ref('Chat')
 const options = ref(['Chat', 'Call'])
 const media = ref('Media')
 const mediaOptions = ref(['Media', 'Link', 'Docs'])
-const activeChat = ref('PrimeTek Team')
+const activeChat = ref('Diatonic Team')
 const menuItems = ref([
   {
     label: 'Group Info',
@@ -30,16 +30,16 @@ const chats = ref([
     active: true,
     unreadMessageCount: 8,
     time: '12.30',
-    lastMessage: 'Hey there! I\'ve heard about PrimeVue. Any cool tips for getting started?',
+    lastMessage: 'Hey there! I\'ve heard about DiatonicVue. Any cool tips for getting started?',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png',
-    name: 'PrimeTek Team',
+    name: 'Diatonic Team',
     capName: 'PT',
     active: undefined,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'Let\'s implement PrimeVue. Elevating our UI game! 🚀',
+    lastMessage: 'Let\'s implement DiatonicVue. Elevating our UI game! 🚀',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar2.png',
@@ -48,7 +48,7 @@ const chats = ref([
     active: true,
     unreadMessageCount: 4,
     time: '11.15',
-    lastMessage: 'Absolutely! PrimeVue\'s documentation is gold—simplifies our UI work.',
+    lastMessage: 'Absolutely! DiatonicVue\'s documentation is gold—simplifies our UI work.',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar12.jpg',
@@ -57,7 +57,7 @@ const chats = ref([
     active: false,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'Interesting! PrimeVue sounds amazing. What\'s your favorite feature?',
+    lastMessage: 'Interesting! DiatonicVue sounds amazing. What\'s your favorite feature?',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar13.jpg',
@@ -66,7 +66,7 @@ const chats = ref([
     active: true,
     unreadMessageCount: 9,
     time: '11.15',
-    lastMessage: 'Quick one, team! Anyone using PrimeVue for mobile app development?',
+    lastMessage: 'Quick one, team! Anyone using DiatonicVue for mobile app development?',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar9.jpg',
@@ -75,7 +75,7 @@ const chats = ref([
     active: false,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'Just explored PrimeVue\'s themes. Can we talk about those stunning designs? 😍',
+    lastMessage: 'Just explored DiatonicVue\'s themes. Can we talk about those stunning designs? 😍',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar6.png',
@@ -84,7 +84,7 @@ const chats = ref([
     active: false,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'PrimeVue is a game-changer, right? What are your thoughts, folks?',
+    lastMessage: 'DiatonicVue is a game-changer, right? What are your thoughts, folks?',
   },
   {
     image: '',
@@ -93,7 +93,7 @@ const chats = ref([
     active: false,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'Jumping in! PrimeVue\'s community forum is buzzing. Any engaging discussions?',
+    lastMessage: 'Jumping in! DiatonicVue\'s community forum is buzzing. Any engaging discussions?',
   },
   {
     image: '',
@@ -102,7 +102,7 @@ const chats = ref([
     active: false,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'Sharing a quick win-PrimeVue tutorials are leveling up my UI skills. 👩‍💻',
+    lastMessage: 'Sharing a quick win-DiatonicVue tutorials are leveling up my UI skills. 👩‍💻',
   },
   {
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar7.png',
@@ -111,7 +111,7 @@ const chats = ref([
     active: false,
     unreadMessageCount: 0,
     time: '11.15',
-    lastMessage: 'Reflecting on PrimeVue\'s impact on our workflow. What\'s your take?',
+    lastMessage: 'Reflecting on DiatonicVue\'s impact on our workflow. What\'s your take?',
   },
 ])
 const chatMessages = ref([
@@ -131,7 +131,7 @@ const chatMessages = ref([
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar8.png',
     capName: 'A',
     type: 'received',
-    message: 'PrimeVue rocks! Simplifies UI dev with versatile components.',
+    message: 'DiatonicVue rocks! Simplifies UI dev with versatile components.',
   },
   {
     id: 3,
@@ -248,7 +248,7 @@ const chatMessages = ref([
     image: 'https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar5.png',
     capName: 'H',
     type: 'sent',
-    message: 'That\'s great advice. It\'s amazing how much detail and thought has gone into making PrimeVue such a powerful tool for developers.',
+    message: 'That\'s great advice. It\'s amazing how much detail and thought has gone into making DiatonicVue such a powerful tool for developers.',
   },
 ])
 const chatMedia = ref([
@@ -374,7 +374,7 @@ function toggle(event: any) {
           <Avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png" class="mr-2 av" size="large" shape="circle" />
           <div class="flex-1">
             <div class="text-color leading-6 cursor-pointer hover:text-muted-color-emphasis transition-colors">
-              PrimeTek
+              Diatonic
             </div>
             <div class="text-muted-color leading-5 line-clamp-1 mt-1">
               Cody Fisher, Esther Howard, Jerome Bell, Kristin Watson, Ronald Richards, Darrell Steward
@@ -433,10 +433,10 @@ function toggle(event: any) {
       <div class="flex flex-col items-center justify-center">
         <Avatar image="https://www.primefaces.org/cdn/primevue/images/landing/apps/avatar-primetek.png" class="w-32 h-32" size="xlarge" shape="circle" />
         <div class="leading-6 font-medium text-color mt-4 w-full text-center">
-          PrimeTek
+          Diatonic
         </div>
         <div class="leading-5 text-sm text-muted-color mt-1 w-full text-center">
-          @primetek
+          @diatonicvue
         </div>
         <div class="flex items-center justify-center flex-wrap gap-1 mt-4">
           <Button icon="pi pi-phone text-muted-color" severity="secondary" text />

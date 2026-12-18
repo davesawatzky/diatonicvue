@@ -1,5 +1,5 @@
 {
-  "main": "./PrimeVueService.ts",
-  "module": "./PrimeVueService.ts",
-  "types": "./PrimeVueService.d.ts"
+  "main": "./DiatonicVueService.ts",
+  "module": "./DiatonicVueService.ts",
+  "types": "./DiatonicVueService.d.ts"
 }

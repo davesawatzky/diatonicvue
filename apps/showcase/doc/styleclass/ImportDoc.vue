@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import StyleClass from 'primevue/styleclass';
+import StyleClass from 'diatonicvue/styleclass';
 
 app.directive('styleclass', StyleClass);
 `,

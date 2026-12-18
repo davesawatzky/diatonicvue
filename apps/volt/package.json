@@ -15,7 +15,7 @@
     "url": "https://github.com/davesawatzky/diatonicvue/issues"
   },
   "keywords": [
-    "primevue",
+    "diatonicvue",
     "vue",
     "vue.js",
     "vue3",
@@ -40,8 +40,8 @@
   "dependencies": {
     "@docsearch/js": "catalog:app",
     "@primeuix/utils": "catalog:",
-    "primeicons": "catalog:",
-    "primevue": "workspace:*"
+    "diatonicvue": "workspace:*",
+    "primeicons": "catalog:"
   },
   "devDependencies": {
     "@stackblitz/sdk": "catalog:",

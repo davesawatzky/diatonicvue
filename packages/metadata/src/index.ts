@@ -14,7 +14,7 @@ export function toMeta(arr: any[]): MetaType[] {
       : item
 
     it.as ??= it?.name
-    it.from ??= `primevue/${it?.name?.toLowerCase()}`
+    it.from ??= `diatonicvue/${it?.name?.toLowerCase()}`
 
     return it
   })

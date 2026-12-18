@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -133,7 +133,7 @@ export default {
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -184,9 +184,9 @@ const items = ref([
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      Items display a tooltip on hover when a standalone <PrimeVueNuxtLink to="/tooltip">
+      Items display a tooltip on hover when a standalone <DiatonicVueNuxtLink to="/tooltip">
         Tooltip
-      </PrimeVueNuxtLink> is present with a target that matches the items.
+      </DiatonicVueNuxtLink> is present with a target that matches the items.
     </p>
   </DocSectionText>
   <div class="card">

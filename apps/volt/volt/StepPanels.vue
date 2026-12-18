@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { StepPanelsPassThroughOptions, StepPanelsProps } from 'primevue/steppanels'
-import StepPanels from 'primevue/steppanels'
+import type { StepPanelsPassThroughOptions, StepPanelsProps } from 'diatonicvue/steppanels'
+import StepPanels from 'diatonicvue/steppanels'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import ToggleButton from 'primevue/togglebutton';
+import ToggleButton from 'diatonicvue/togglebutton';
 `,
 })
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TabListPassThroughOptions, TabListProps } from 'primevue/tablist'
-import TabList from 'primevue/tablist'
+import type { TabListPassThroughOptions, TabListProps } from 'diatonicvue/tablist'
+import TabList from 'diatonicvue/tablist'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

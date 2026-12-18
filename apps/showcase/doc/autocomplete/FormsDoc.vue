@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { AutoCompleteCompleteEvent } from 'primevue/autocomplete'
-import { zodResolver } from '@primevue/forms/resolvers/zod'
-import { useToast } from 'primevue/usetoast'
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
 import { onMounted, ref } from 'vue'
 import { z } from 'zod'
 import { CountryService } from '@/service/CountryService'
@@ -51,7 +51,7 @@ const code = ref({
 
 <script>
 import { CountryService } from '@/service/CountryService';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 export default {
@@ -115,8 +115,8 @@ export default {
 
 <script setup>
 import { ref, onMounted } from "vue";
-import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
 import { z } from 'zod';
 import { CountryService } from "@/service/CountryService";
 
@@ -194,7 +194,7 @@ onMounted(() => {
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>AutoComplete integrates seamlessly with the <NuxtLink to="/forms">PrimeVue Forms</NuxtLink> library.</p>
+    <p>AutoComplete integrates seamlessly with the <NuxtLink to="/forms">DiatonicVue Forms</NuxtLink> library.</p>
   </DocSectionText>
   <div class="card flex justify-center">
     <Form v-slot="$form" :resolver="resolver" :initial-values="initialValues" class="flex justify-center flex-col gap-4 w-full md:w-56" @submit="onFormSubmit">

@@ -3,8 +3,8 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import RadioButton from 'primevue/radiobutton';
-import RadioButtonGroup from 'primevue/radiobuttongroup';
+import RadioButton from 'diatonicvue/radiobutton';
+import RadioButtonGroup from 'diatonicvue/radiobuttongroup';
 `,
 })
 </script>

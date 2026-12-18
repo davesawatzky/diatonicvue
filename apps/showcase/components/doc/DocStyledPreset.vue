@@ -7,7 +7,7 @@ const presets = ref(['Aura', 'Lara', 'Nora', 'Material'])
 
 <template>
   <DocSectionText>
-    <p>PrimeVue offers various preset options that allow you to customize the component's styling to match your application's design system. Below you'll find links to the implementation and type definitions for each preset.</p>
+    <p>DiatonicVue offers various preset options that allow you to customize the component's styling to match your application's design system. Below you'll find links to the implementation and type definitions for each preset.</p>
     <div class="doc-tablewrapper mt-4">
       <table class="doc-preset-table">
         <thead>

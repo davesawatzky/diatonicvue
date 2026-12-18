@@ -9,7 +9,7 @@ Companion record: `tasks/todo-babel-removal.md` (gates, findings, verification d
 Two workstreams, one changeset (16 files: 15 modified + 1 new):
 
 1. **tsconfig targets** — every hand-maintained tsconfig resolves to `target: es2022`: 5 upgraded from `es5`, 3 gained an explicit target (previously absent → TS default ES5), 2 already es2022 (core, mcp), 3 pure-`extends` Nuxt configs left inheriting the generated `ESNext`.
-2. **Babel removal** — the build pipeline's only Babel consumers were 5 rollup configs (core/primevue/icons/forms/themes) running `preset-env` with NO targets (⇒ ES5 output with inlined helpers) + `plugin-transform-typescript`, plus 4 root devDeps. Replaced by a 60-line local rollup plugin on `ts.transpileModule` — zero new dependencies (TypeScript 6.0.3 is already a root devDep). All 4 Babel devDeps dropped.
+2. **Babel removal** — the build pipeline's only Babel consumers were 5 rollup configs (core/diatonicvue/icons/forms/themes) running `preset-env` with NO targets (⇒ ES5 output with inlined helpers) + `plugin-transform-typescript`, plus 4 root devDeps. Replaced by a 60-line local rollup plugin on `ts.transpileModule` — zero new dependencies (TypeScript 6.0.3 is already a root devDep). All 4 Babel devDeps dropped.
 
 **Published-artifact consequence (surfaced to user as an assumption before proceeding; the es2022 ask implies acceptance):** dist goes from ES5-with-inlined-helpers (`_typeof`/`_objectSpread`/`var`) to native ES2022 — smaller files, no runtime helpers, browsers before ~mid-2021 out of scope. Vue 3 itself requires a modern baseline, so the ES5 output was never a deliberate support target.
 
@@ -53,4 +53,4 @@ Two workstreams, one changeset (16 files: 15 modified + 1 new):
 
 - Repo eslint: **0 errors / 305 warnings** (matched exactly).
 - Build: `pnpm run build:packages` **exit 0** (9 packages + showcase + volt).
-- primevue vitest suite: **not re-run** — this change touches the rollup build pipeline only; vitest transpiles `src` through its own pipeline and never touches the rollup configs or Babel. Latest recorded baseline: 3F/434P of 437 (`tasks/todo.md` T6 sweep).
+- diatonicvue vitest suite: **not re-run** — this change touches the rollup build pipeline only; vitest transpiles `src` through its own pipeline and never touches the rollup configs or Babel. Latest recorded baseline: 3F/434P of 437 (`tasks/todo.md` T6 sweep).

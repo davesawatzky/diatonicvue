@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TreeNode } from 'primevue/treenode'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 import Tree from '@/volt/Tree.vue'
 

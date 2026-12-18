@@ -1,4 +1,4 @@
-import type { MetaType } from '@primevue/metadata'
+import type { MetaType } from '@diatonicvue/metadata'
 import type { ConstructsType, ResolvePathOptions } from './types'
 import { createStyleAsString } from '@primeuix/utils/dom'
 import { isFunction } from '@primeuix/utils/object'
@@ -18,7 +18,7 @@ export const Utils = {
     createStyleAsString(css?: string, options = { name: '' }) {
       const { name, ...rest } = options
 
-      return createStyleAsString(css, { 'data-primevue-style-id': name, ...rest })
+      return createStyleAsString(css, { 'data-diatonicvue-style-id': name, ...rest })
     },
   },
 }

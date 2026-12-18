@@ -3,12 +3,12 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Stepper from 'primevue/stepper';
-import StepList from 'primevue/steplist';
-import StepPanels from 'primevue/steppanels';
-import StepItem from 'primevue/stepitem';
-import Step from 'primevue/step';
-import StepPanel from 'primevue/steppanel';
+import Stepper from 'diatonicvue/stepper';
+import StepList from 'diatonicvue/steplist';
+import StepPanels from 'diatonicvue/steppanels';
+import StepItem from 'diatonicvue/stepitem';
+import Step from 'diatonicvue/step';
+import StepPanel from 'diatonicvue/steppanel';
 `,
 })
 </script>

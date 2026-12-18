@@ -1,7 +1,7 @@
 # Task List: icons style runtime JS→TS (BaseIconStyle)
 
 Companion to `tasks/plan-icons-js-to-ts.md`. Baselines (2026-12-18, at
-`982b9ca75` == origin/master, clean tree): ratchet primevue 1720 / core
+`982b9ca75` == origin/master, clean tree): ratchet diatonicvue 1720 / core
 351 / icons 5 / forms 131 (all at baseline) · eslint icons 0E/5W (all 5:
 ts/no-explicit-any in UseBaseIcon.ts ×2 + UseBaseIcon.d.ts ×3 — none in
 BaseIconStyle) · icons typecheck 0E (incremental + non-incremental) ·
@@ -18,7 +18,7 @@ re-measured, never quoted from memory.
 - [x] **Batch 1 — merged `BaseIconStyle.ts`.** Value import joins the type
       import; css string + const-ified `BaseStyle.extend` default export
       join the types module; `.js` deleted; 4 pointer flips (folder pkg
-      main/module, icons pkg exports, icons rollup alias, primevue rollup
+      main/module, icons pkg exports, icons rollup alias, diatonicvue rollup
       alias); d.ts regenerated (+2 lines: the default-export declaration).
       All gates green (results + findings below).
 
@@ -28,7 +28,7 @@ re-measured, never quoted from memory.
       0E/5W (= baseline) · ratchet icons 5 (= baseline)
 - [x] d.ts diff = +2 lines only; every other icons d.ts byte-identical
 - [x] transpile parity · behavior smoke (name + css byte-equal) · dist
-      diff = baseicon output only · barrel idempotent · primevue build 0E
+      diff = baseicon output only · barrel idempotent · diatonicvue build 0E
 
 **Batch 1 findings:**
 
@@ -46,7 +46,7 @@ re-measured, never quoted from memory.
   entry + both barrel re-export lines on fresh prebuild. Fixed the scan to
   mirror the main-folder ownership rules. Post-fix: src barrels
   byte-identical, package.json exports diff = the `.js`→`.ts` flip only.
-- icons build exit 0 ×2 (idempotent) · primevue build exit 0 · dist diff
+- icons build exit 0 ×2 (idempotent) · diatonicvue build exit 0 · dist diff
   = style chunk (`index.{d.ts,mjs,mjs.map}`) + `dist/package.json` only —
   root dist barrel byte-identical.
 - Parity proof (`/tmp/opencode/icons-style-baseline/parity-smoke.mjs`):
@@ -80,5 +80,5 @@ re-measured, never quoted from memory.
   `origin/master`, verified 2026-12-18; this line originally read
   "closed pending push" — superseded). This is
   the last hand-written runtime `.js` in the repo: the runtime sweep is
-  complete. Remaining `.js` = AD-6 deferrals only (81 primevue spec
+  complete. Remaining `.js` = AD-6 deferrals only (81 diatonicvue spec
   files, generated barrels, core root `src/index.js`).

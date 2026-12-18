@@ -1,1 +1,1 @@
-# PrimeVue Themes
+# DiatonicVue Themes

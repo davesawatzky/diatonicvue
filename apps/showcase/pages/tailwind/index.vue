@@ -47,7 +47,7 @@ const docs = ref([
   {
     id: 'samples',
     label: 'Samples',
-    description: 'Example uses cases with PrimeVue and Tailwind CSS.',
+    description: 'Example uses cases with DiatonicVue and Tailwind CSS.',
     children: [
       {
         id: 'colorpalette',
@@ -81,8 +81,8 @@ const docs = ref([
 
 <template>
   <Head>
-    <Title>Tailwind CSS - PrimeVue</Title>
-    <Meta name="description" content="Integration between PrimeVue and Tailwind CSS both in styled and unstyled modes" />
+    <Title>Tailwind CSS - DiatonicVue</Title>
+    <Meta name="description" content="Integration between DiatonicVue and Tailwind CSS both in styled and unstyled modes" />
   </Head>
   <div class="doc">
     <div class="doc-main">
@@ -90,7 +90,7 @@ const docs = ref([
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">
             <h1>Tailwind CSS</h1>
-            <p>Integration between PrimeVue and Tailwind CSS both in styled and unstyled modes.</p>
+            <p>Integration between DiatonicVue and Tailwind CSS both in styled and unstyled modes.</p>
           </div>
           <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
         </div>

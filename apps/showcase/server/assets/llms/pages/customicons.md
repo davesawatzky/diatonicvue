@@ -1,6 +1,6 @@
 # Custom Icons
 
-PrimeVue components can be used with any icon library using the templating features.
+DiatonicVue components can be used with any icon library using the templating features.
 
 ## FontAwesome
 

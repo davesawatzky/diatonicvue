@@ -3,10 +3,10 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import ColumnGroup from 'primevue/columngroup';   // optional
-import Row from 'primevue/row';                   // optional
+import DataTable from 'diatonicvue/datatable';
+import Column from 'diatonicvue/column';
+import ColumnGroup from 'diatonicvue/columngroup';   // optional
+import Row from 'diatonicvue/row';                   // optional
 `,
 })
 </script>

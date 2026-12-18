@@ -48,15 +48,15 @@ const introMobileImg = computed(() => {
 
 <template>
   <Head>
-    <Title>Introduction - PrimeVue</Title>
+    <Title>Introduction - DiatonicVue</Title>
     <Meta name="description" content="Next-generation UI Component suite for Vue." />
   </Head>
   <div class="doc">
     <div class="doc-main">
       <div class="doc-intro">
         <div style="border-radius: 20px; max-height: 640px" class="overflow-hidden mb-8 flex items-center">
-          <img alt="PrimeVue Designer" :src="introDesktopImg" class="w-full hidden md:block">
-          <img alt="PrimeVue Designer" :src="introMobileImg" class="w-full md:hidden">
+          <img alt="DiatonicVue Designer" :src="introDesktopImg" class="w-full hidden md:block">
+          <img alt="DiatonicVue Designer" :src="introMobileImg" class="w-full md:hidden">
         </div>
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div class="flex-1">

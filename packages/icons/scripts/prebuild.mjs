@@ -17,7 +17,7 @@ const modules = {
   // but stays out of the barrel, mirroring core's usebase* composables.
   ignoredFolders: ['usebaseicon'],
   esm: [
-    `/***************** PrimeVue Icons (Auto-Generated) *****************/
+    `/***************** DiatonicVue Icons (Auto-Generated) *****************/
 `,
   ],
 }
@@ -58,8 +58,8 @@ fs.readdirSync(path.resolve(__root, INPUT_DIR), { withFileTypes: true })
           modules.esm.push(
             `
 // ${fileName}
-export * from '@primevue/icons/${folderName}';
-export { default as ${fileName} } from '@primevue/icons/${folderName}';
+export * from '@diatonicvue/icons/${folderName}';
+export { default as ${fileName} } from '@diatonicvue/icons/${folderName}';
 `,
           )
         }
@@ -89,8 +89,8 @@ export { default as ${fileName} } from '@primevue/icons/${folderName}';
 
               if (validModuleFolder) {
                 modules.esm.push(
-                  `export * from '@primevue/icons/${folderName}/style';
-export { default as ${subFileName} } from '@primevue/icons/${folderName}/style';
+                  `export * from '@diatonicvue/icons/${folderName}/style';
+export { default as ${subFileName} } from '@diatonicvue/icons/${folderName}/style';
 `,
                 )
               }

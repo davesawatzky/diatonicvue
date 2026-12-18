@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { zodResolver } from '@primevue/forms/resolvers/zod'
-import { useToast } from 'primevue/usetoast'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { z } from 'zod'
 import { getPTOptions } from '@/components/doc/helpers'

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import AnimateOnScroll from 'primevue/animateonscroll';
+import AnimateOnScroll from 'diatonicvue/animateonscroll';
 
 app.directive('animateonscroll', AnimateOnScroll);
 `,

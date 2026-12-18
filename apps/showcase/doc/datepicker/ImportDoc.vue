@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import DatePicker from 'primevue/datepicker';
+import DatePicker from 'diatonicvue/datepicker';
 `,
 })
 </script>

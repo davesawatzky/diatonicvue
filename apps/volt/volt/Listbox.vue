@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ListboxPassThroughOptions, ListboxProps } from 'primevue/listbox'
-import SearchIcon from '@primevue/icons/search'
-import Listbox from 'primevue/listbox'
+import type { ListboxPassThroughOptions, ListboxProps } from 'diatonicvue/listbox'
+import SearchIcon from '@diatonicvue/icons/search'
+import Listbox from 'diatonicvue/listbox'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

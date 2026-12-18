@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TextareaPassThroughOptions, TextareaProps } from 'primevue/textarea'
-import Textarea from 'primevue/textarea'
+import type { TextareaPassThroughOptions, TextareaProps } from 'diatonicvue/textarea'
+import Textarea from 'diatonicvue/textarea'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

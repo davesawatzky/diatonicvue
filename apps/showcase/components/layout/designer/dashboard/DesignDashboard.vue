@@ -2,8 +2,8 @@
 import type { DesignerThemeSummary } from '@/composables/useAppState'
 import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
-import { useConfirm } from 'primevue/useconfirm'
-import { useToast } from 'primevue/usetoast'
+import { useConfirm } from 'diatonicvue/useconfirm'
+import { useToast } from 'diatonicvue/usetoast'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
 import { useDesignerService } from '@/composables/useDesignerService'
@@ -336,7 +336,7 @@ onBeforeUnmount(() => {
       class="block"
     >
       <img
-        alt="PrimeVue Designer"
+        alt="DiatonicVue Designer"
         :src="coverImage"
         class="w-full"
       >

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { blockBodyScroll, unblockBodyScroll } from '@primeuix/utils/dom'
-import { useToast } from 'primevue/usetoast'
+import { useToast } from 'diatonicvue/usetoast'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAppState } from '@/composables/useAppState'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type Popover from 'primevue/popover'
+import type Popover from 'diatonicvue/popover'
 import { ref, useTemplateRef } from 'vue'
 
 const selectedMember = ref<any>(null)

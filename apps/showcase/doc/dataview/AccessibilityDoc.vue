@@ -7,9 +7,9 @@
     </p>
 
     <p>
-      Refer to <PrimeVueNuxtLink to="/paginator">
+      Refer to <DiatonicVueNuxtLink to="/paginator">
         paginator
-      </PrimeVueNuxtLink> accessibility documentation for the paginator of the component.
+      </DiatonicVueNuxtLink> accessibility documentation for the paginator of the component.
     </p>
 
     <h3>Keyboard Support</h3>

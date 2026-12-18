@@ -1,9 +1,9 @@
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      For more information visit <PrimeVueNuxtLink to="/dialog/#pt.viewer">
+      For more information visit <DiatonicVueNuxtLink to="/dialog/#pt.viewer">
         Dialog PT
-      </PrimeVueNuxtLink>.
+      </DiatonicVueNuxtLink>.
     </p>
   </DocSectionText>
 </template>

@@ -15,24 +15,17 @@ const topbarHeight = ref(0)
 const ad = ref<(typeof ads.value)[number] | null>(null)
 const ads = ref([
   {
-    lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/primeblocks-menu-light.jpg',
-    darkImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/primeblocks-menu-dark.jpg',
-    title: 'PrimeBlocks',
-    details: '490+ ready to use UI blocks crafted with PrimeVue and Tailwind CSS.',
-    href: 'https://primeblocks.org',
-  },
-  {
     lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/primeone-menu-light.jpg',
     darkImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/primeone-menu-dark.jpg',
     title: 'Figma UI Kit',
-    details: 'The official Figma UI Kit for Prime UI libraries, the essential resource for designing with PrimeOne components.',
+    details: 'The official Figma UI Kit for DiatonicVue, the essential resource for designing with DiatonicVue components.',
     to: '/uikit',
   },
   {
     lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/templates-menu-light.jpg',
     darkImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/templates-menu-dark.jpg',
     title: 'Templates',
-    details: 'Highly customizable application templates to get started in no time with style. Designed and implemented by PrimeTek.',
+    details: 'Highly customizable application templates to get started in no time with style. Designed and implemented by Diatonic.',
     to: '/templates',
   },
   {
@@ -41,13 +34,6 @@ const ads = ref([
     title: 'Theme Designer',
     details: 'Theme Designer is the ultimate tool to customize and design your own themes featuring a visual editor, figma to theme code, cloud storage, and migration assistant.',
     to: '/designer',
-  },
-  {
-    lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/volt-menu-light.jpg',
-    darkImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/ads/volt-menu-dark.jpg',
-    title: 'Volt UI',
-    details: 'Craft your own UI component library with Unstyled PrimeVue and Tailwind CSS',
-    href: 'https://volt.primevue.org',
   },
 ])
 const nav = ref<HTMLElement | null>(null)
@@ -132,14 +118,7 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, {
     passive: true,
   })
-  ad.value = ads.value[Math.floor(Math.random() * 5)]!
-  /* this.ad = {
-          lightImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/store.images/discount/apr26/primestore-spring-2026-sm.jpg',
-          darkImage: 'https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/store.images/discount/apr26/primestore-spring-2026-sm.jpg',
-          title: 'Spring Sale',
-          details: 'Spring Sale is here. 50% OFF everything at PrimeStore and PrimeBlocks.',
-          href: 'https://primeui.store/'
-      }; */
+  ad.value = ads.value[Math.floor(Math.random() * ads.value.length)]!
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
@@ -180,24 +159,9 @@ onBeforeUnmount(() => {
         {{ ad.details }}
       </div>
       <span class="flex justify-center mt-4">
-        <Button v-if="ad.href" as="a" label="Learn More" :href="ad.href" target="_blank" rel="noopener" rounded size="small" />
         <Button v-if="ad.to" v-slot="slotProps" as-child rounded size="small">
           <RouterLink :to="ad.to" :class="slotProps.class">Learn More</RouterLink>
         </Button>
-      </span>
-    </div>
-
-    <div v-if="false" class="mt-8 p-4 rounded-lg border border-surface-200 dark:border-surface-800 bg-surface-0 dark:bg-surface-900 w-full">
-      <img src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/store.images/discount/dec25/showcase/primestore-endofyear-2025-sm.jpg" class="w-full rounded-lg" alt="November Sale 2025">
-      <div v-if="false" class="text-xl font-semibold flex flex-col gap-2 text-center mt-4">
-        <span class="leading-none">END OF YEAR SALE</span>
-        <span class="leading-none text-primary">2025</span>
-      </div>
-      <div class="text-center text-sm mt-4">
-        Apply coupon code <b>ENDOFYEAR25</b> at checkout to enjoy 25% off your order.
-      </div>
-      <span class="flex justify-center">
-        <Button as="a" label="Buy Now" size="small" href="https://primeui.store" target="_blank" rel="noopener" class="mt-4 inline-flex" rounded />
       </span>
     </div>
   </div>

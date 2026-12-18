@@ -6,7 +6,7 @@ import DownloadDoc from '@/doc/forms/DownloadDoc.vue'
 import DynamicDoc from '@/doc/forms/DynamicDoc.vue'
 import BuiltInDoc from '@/doc/forms/formfield/BuiltInDoc.vue'
 import FormFieldDoc from '@/doc/forms/formfield/FormFieldDoc.vue'
-import NonPrimeVueDoc from '@/doc/forms/formfield/NonPrimeVueDoc.vue'
+import NonDiatonicVueDoc from '@/doc/forms/formfield/NonDiatonicVueDoc.vue'
 import ResolverDoc from '@/doc/forms/formfield/ResolverDoc.vue'
 import TemplateDoc from '@/doc/forms/formfield/TemplateDoc.vue'
 import ImportDoc from '@/doc/forms/ImportDoc.vue'
@@ -63,9 +63,9 @@ const docs = ref([
         component: BuiltInDoc,
       },
       {
-        id: 'formfield-non-primevue',
-        label: 'Non PrimeVue',
-        component: NonPrimeVueDoc,
+        id: 'formfield-non-diatonicvue',
+        label: 'Non DiatonicVue',
+        component: NonDiatonicVueDoc,
       },
       {
         id: 'formfield-resolver',
@@ -103,7 +103,7 @@ const themingDoc = ref(ThemingDoc)
   <DocComponent
     title="Vue Form Library"
     header="Forms"
-    description="The PrimeVue Forms library provides comprehensive form state management with built-in validation support."
+    description="The DiatonicVue Forms library provides comprehensive form state management with built-in validation support."
     :component-docs="docs"
     :api-docs="['Form', 'FormField']"
     :pt-tab-component="ptComponent"

@@ -13,18 +13,18 @@ const code2 = ref({
 })
 const code3 = ref({
   basic: `
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura,
         options: {
             cssLayer: {
-                name: 'primevue',
-                order: 'theme, base, primevue'
+                name: 'diatonicvue',
+                order: 'theme, base, diatonicvue'
             }
         }
     }
@@ -39,18 +39,18 @@ const code4 = ref({
 })
 const code5 = ref({
   basic: `
-import PrimeVue from 'primevue/config';
+import DiatonicVue from 'diatonicvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(DiatonicVue, {
     theme: {
         preset: Aura,
         options: {
             cssLayer: {
-                name: 'primevue',
-                order: 'tailwind-base, primevue, tailwind-utilities'
+                name: 'diatonicvue',
+                order: 'tailwind-base, diatonicvue, tailwind-utilities'
             }
         }
     }
@@ -59,7 +59,7 @@ app.use(PrimeVue, {
 })
 const code6 = ref({
   basic: `
-@layer tailwind-base, primevue, tailwind-utilities;
+@layer tailwind-base, diatonicvue, tailwind-utilities;
 
 @layer tailwind-base {
   @tailwind base;
@@ -89,13 +89,13 @@ const code6 = ref({
     <p>CSS Layer provides control over the css specificity so that Tailwind utilities can safely override components.</p>
 
     <h5>Tailwind v4</h5>
-    <p>Ensure <i>primevue</i> layer is after <i>theme</i> and <i>base</i>, but before the other Tailwind layers such as <i>utilities</i>.</p>
+    <p>Ensure <i>diatonicvue</i> layer is after <i>theme</i> and <i>base</i>, but before the other Tailwind layers such as <i>utilities</i>.</p>
     <DocSectionCode :code="code3" import-code hide-toggle-code hide-stack-blitz />
     <p>No change in the CSS configuration is required.</p>
     <DocSectionCode :code="code4" import-code hide-toggle-code hide-stack-blitz />
 
     <h5>Tailwind v3</h5>
-    <p>The <i>primevue</i> layer should be between base and utilities.</p>
+    <p>The <i>diatonicvue</i> layer should be between base and utilities.</p>
     <DocSectionCode :code="code5" import-code hide-toggle-code hide-stack-blitz />
     <p>Tailwind v3 does not use native <i>layer</i> so needs to be defined with CSS.</p>
     <DocSectionCode :code="code6" import-code hide-toggle-code hide-stack-blitz />

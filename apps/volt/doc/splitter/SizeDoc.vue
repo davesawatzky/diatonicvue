@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SplitterPanel from 'primevue/splitterpanel'
+import SplitterPanel from 'diatonicvue/splitterpanel'
 import { ref } from 'vue'
 import Splitter from '@/volt/Splitter.vue'
 
@@ -15,7 +15,7 @@ const code = ref(`
 
 <script setup lang="ts">
 import Splitter from '@/volt/Splitter.vue';
-import SplitterPanel from 'primevue/splitterpanel';
+import SplitterPanel from 'diatonicvue/splitterpanel';
 <\/script>
 `)
 </script>

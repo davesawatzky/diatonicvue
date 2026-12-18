@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import Drawer from 'primevue/drawer';
+import Drawer from 'diatonicvue/drawer';
 `,
 })
 </script>

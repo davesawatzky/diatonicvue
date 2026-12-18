@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api'
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api'
 import { onMounted, ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 

@@ -16,8 +16,8 @@ const sakaiData = ref({
           dashboard1: 'https://primefaces.org/cdn/primevue/images/templates/sakai/sakai-hero-dashboard1.png',
           dashboard2: 'https://primefaces.org/cdn/primevue/images/templates/sakai/sakai-hero-dashboard2.png',
           description: 'Sakai is a free application template for Vue based on Vite.',
-          liveHref: 'https://sakai.primevue.org/',
-          docHref: 'https://sakai.primevue.org/documentation',
+          liveHref: 'https://sakai.diatonicvue.org/',
+          docHref: 'https://sakai.diatonicvue.org/documentation',
           free: true,
           storeHref: 'https://github.com/primefaces/sakai-vue',
           supportHref: 'https://github.com/primefaces/sakai-vue/issues',
@@ -99,23 +99,14 @@ const sakaiData = ref({
             src: 'https://primefaces.org/cdn/primevue/images/templates/common/tailwind.png',
           },
           {
-            id: 2,
-            title: 'PrimeBlocks',
-            slotType: 'description2',
-            src: 'https://primefaces.org/cdn/primevue/images/templates/sakai/features-animation-blocks.png',
-          },
-          {
             id: 3,
             title: 'PrimeIcons',
-            description: 'Atlantis ships with PrimeIcons, PrimeTek\'s modern icon library including a wide range of icons for your applications.',
+            description: 'Atlantis ships with PrimeIcons, Diatonic\'s modern icon library including a wide range of icons for your applications.',
             src: 'https://primefaces.org/cdn/primevue/images/templates/sakai/features-animation-icons.png',
           },
         ],
       },
       slots: {
-        description2: `
-                    Fully compatible with <a href="https://primeblocks.org/">PrimeBlocks</a>, choose from the wide range of blocks and customize the way you like. Note that PrimeBlocks is not included in the
-                template and requires a separate purchase.`,
       },
     },
     {

@@ -2,7 +2,7 @@
 
 Date: 2026-12-15 · Branch: `master` · Status: **COMPLETE** (approved user 2026-12-15:
 "I approve. Let's start") — closed 2026-12-17 (Phase 4 close-out 4.1; final ratchet
-primevue 1720 · core 351 · icons 5 · forms 131; record in `tasks/todo-any-eradication.md`)
+diatonicvue 1720 · core 351 · icons 5 · forms 131; record in `tasks/todo-any-eradication.md`)
 Task tracking: `tasks/todo-any-eradication.md` (new files per standing
 convention; `tasks/todo.md` / `tasks/plan.md` untouched).
 
@@ -27,16 +27,16 @@ Position in the campaign series:
 
 Ratchet baselines (`scripts/any-ratchet.json`, coarse `/\bany\b/` token count
 over `packages/*/src`, `.ts` incl. `.d.ts` + `.vue` + `.js`):
-**primevue 4955 · core 439 · icons 5 · forms 142**.
+**diatonicvue 4955 · core 439 · icons 5 · forms 142**.
 
-primevue breakdown (per-extension, verified): internal `.vue` **2,652** ·
+diatonicvue breakdown (per-extension, verified): internal `.vue` **2,652** ·
 internal `.ts` **1,150** · `.d.ts` **1,152** (generated — follows automatically
 when the source `.ts` tightens + `generate:dts` reruns) · `.js` 1.
 forms: `.ts` 65 + `.vue` 12 + `.d.ts` 65. core: `.ts` 439 (of which
 `UseBaseComponent.ts` 78, `UseBaseEditableHolder.ts` 25, `Api.ts` 19,
 `BaseStyle.ts` 14). icons: 5.
 
-primevue per-component concentration (`.vue` + `.ts` excl. `.d.ts`, top):
+diatonicvue per-component concentration (`.vue` + `.ts` excl. `.d.ts`, top):
 datatable 298 · multiselect 146 · autocomplete 123 · select 122 · listbox
 114 · cascadeselect 112 · virtualscroller 110 · treetable 105 · contextmenu /
 tieredmenu / menubar 103 each · megamenu 97 · panelmenu 93 · tree 87 ·
@@ -83,12 +83,12 @@ provenance only; do NOT diff against it.
 3. **Public-surface discipline**: published `.ts` changes go through the flag
    list + apidoc parity gate — 0 removed keys / 0 lost paths is a hard gate;
    prop-type string changes in `index.json` must be intended and recorded.
-4. **Ordering**: per-component, **both tracks in each batch**; primevue by
+4. **Ordering**: per-component, **both tracks in each batch**; diatonicvue by
    cluster, then forms + icons, then core (decision 5).
 5. **Core base types: dedicated late phase** with extra scrutiny — they are
    load-bearing and propagate to all four packages. The spike may touch one
    (e.g. PT `instance`) to test the riskiest case early.
-6. **Scope**: primevue + core + forms + icons (the four ratcheted packages).
+6. **Scope**: diatonicvue + core + forms + icons (the four ratcheted packages).
    Out: themes `types/**` (declaration-first), nuxt-module stubs, showcase /
    demo code, vendored `.js`.
 
@@ -102,7 +102,7 @@ provenance only; do NOT diff against it.
   lower the baseline in `scripts/any-ratchet.json` **in the same commit**
   (baselines update only on decrease — enforced by review).
 - **Per-batch gate loop**:
-  1. `pnpm --filter primevue typecheck` + `pnpm --filter showcase typecheck`
+  1. `pnpm --filter diatonicvue typecheck` + `pnpm --filter showcase typecheck`
      (full 11-package chain at checkpoints/commits that touch core/forms)
   2. `pnpm test:unit` — baseline 3F/435P; any new failure is a stop
   3. published-`.ts` batches: `pnpm build:apidoc` + parity diff vs the
@@ -136,16 +136,16 @@ shape (validated in dts-retirement batch 1.x).
   flag-list entry; each call recorded (this is the calibration evidence for
   all later batches). Decide the `DesignToken<any>` and PT-`instance`
   treatments here (decision 5 probe).
-- T0.4 Regenerate + drift: `generate:dts` (primevue), review the `TreeSelect.
-  d.ts` diff, `dts:drift` green, dist parity (`pnpm --filter primevue build`
+- T0.4 Regenerate + drift: `generate:dts` (diatonicvue), review the `TreeSelect.
+  d.ts` diff, `dts:drift` green, dist parity (`pnpm --filter diatonicvue build`
   → diff `dist/treeselect/` vs pre-change dist).
 - T0.5 apidoc parity: expect **intended** prop-type string changes only;
   0 REMOVED / 0 LOST hard; flag list updated.
-- T0.6 Lower ratchet baseline (primevue), full `build:check` green, commit.
+- T0.6 Lower ratchet baseline (diatonicvue), full `build:check` green, commit.
 - **Checkpoint**: user reviews the TreeSelect diff + every judgment call
   before the remaining components are batched.
 
-### Phase 1: primevue — clusters (batches 1.1 … 1.N)
+### Phase 1: diatonicvue — clusters (batches 1.1 … 1.N)
 
 Cluster order groups shared type surfaces together (a MenuItem/TreeNode
 tightening pays off across the family, mirroring dts-retirement's

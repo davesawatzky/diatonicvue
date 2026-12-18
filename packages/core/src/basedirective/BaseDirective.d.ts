@@ -1,12 +1,11 @@
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module basedirective
  *
  */
 import type { DirectiveBinding, ObjectDirective, VNode } from 'vue'
-import type { PrimeVueConfiguration } from '../config'
+import type { DiatonicVueConfiguration } from '../config'
 
 export interface DirectiveInstance<T = any, V = any> {
   $name: string | undefined
@@ -63,7 +62,7 @@ interface BaseDirectiveRuntimeInstance {
   $value?: unknown
   $el?: unknown
   $style?: BaseDirectiveRuntimeStyle
-  $primevueConfig?: PrimeVueConfiguration
+  $primevueConfig?: DiatonicVueConfiguration
   $attrSelector?: string
   defaultPT?: () => Record<string, unknown>
   isUnstyled?: () => unknown
@@ -137,7 +136,7 @@ type BaseDirectiveWatchHandler = (...args: unknown[]) => unknown
 /** The merged `BaseDirective` singleton surface (default export). */
 interface BaseDirectiveApi {
   _getMeta: (...args: unknown[]) => [unknown, BaseDirectiveExtendOptions]
-  _getConfig: (binding?: DirectiveBinding, vnode?: VNode) => PrimeVueConfiguration | undefined
+  _getConfig: (binding?: DirectiveBinding, vnode?: VNode) => DiatonicVueConfiguration | undefined
   _getOptionValue: BaseDirectiveOptionResolver
   _getPTValue: (instance?: BaseDirectiveRuntimeInstance, obj?: unknown, key?: string, params?: Record<string, unknown>, searchInDefaultPT?: boolean) => unknown
   _getPTDatasets: (instance?: BaseDirectiveRuntimeInstance, key?: string) => Record<string, string>

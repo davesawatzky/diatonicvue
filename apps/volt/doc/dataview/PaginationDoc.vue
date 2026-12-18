@@ -114,9 +114,9 @@ const getSeverity = (product) => {
 <template>
   <DocSectionText v-bind="$attrs">
     <p>
-      Pagination is enabled with the <i>paginator</i> and <i>rows</i> properties. Refer to the <PrimeVueNuxtLink to="/paginator">
+      Pagination is enabled with the <i>paginator</i> and <i>rows</i> properties. Refer to the <DiatonicVueNuxtLink to="/paginator">
         Paginator
-      </PrimeVueNuxtLink> for more information about customizing the paginator.
+      </DiatonicVueNuxtLink> for more information about customizing the paginator.
     </p>
   </DocSectionText>
   <div class="card">

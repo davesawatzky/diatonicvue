@@ -1,13 +1,13 @@
 import type { ComponentInternalInstance, Ref } from 'vue'
-import type { PrimeVueConfiguration } from '../config'
+import type { DiatonicVueConfiguration } from '../config'
 import type { DesignToken } from '../index'
+import Base from '@diatonicvue/core/base'
+import BaseStyle from '@diatonicvue/core/base/style'
+import BaseComponentStyle from '@diatonicvue/core/basecomponent/style'
+import { useAttrSelector } from '@diatonicvue/core/useattrselector'
 import { Theme, ThemeService } from '@primeuix/styled'
 import { findSingle, isElement } from '@primeuix/utils/dom'
 import { getKeyValue, isArray, isFunction, isNotEmpty, isString, resolve, toCamelCase, toFlatCase } from '@primeuix/utils/object'
-import Base from '@primevue/core/base'
-import BaseStyle from '@primevue/core/base/style'
-import BaseComponentStyle from '@primevue/core/basecomponent/style'
-import { useAttrSelector } from '@primevue/core/useattrselector'
 import { computed, getCurrentInstance, inject, mergeProps, onBeforeMount, onBeforeUnmount, onBeforeUpdate, onMounted, onUnmounted, onUpdated, shallowRef, unref, useAttrs, watch } from 'vue'
 
 /**
@@ -84,7 +84,7 @@ export interface UseBaseComponentReturn {
   $theme: Ref<string | undefined>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
-  $primevueConfig: Ref<PrimeVueConfiguration | undefined>
+  $primevueConfig: Ref<DiatonicVueConfiguration | undefined>
   $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>
@@ -159,7 +159,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   const instance = getCurrentInstance()
 
   if (!instance)
-    throw new Error('[PrimeVue] useBaseComponent() must be called inside setup().')
+    throw new Error('[DiatonicVue] useBaseComponent() must be called inside setup().')
 
   const attrs = useAttrs()
   // Attrs reads go through the PUBLIC INSTANCE PROXY, mirroring the Options
@@ -178,7 +178,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   const parentInstance = inject<any>('$parentInstance', undefined)
   const globalProperties = instance.appContext.config.globalProperties
   const componentName = (instance.type as any).name
-  const $primevueConfig = computed(() => globalProperties.$primevue?.config)
+  const $primevueConfig = computed(() => globalProperties.$diatonicvue?.config)
 
   // beforeCreate equivalent — runs first, before the immediate watchers and
   // `_hook('onCreated')`, mirroring the Options API order (beforeCreate ->
@@ -191,8 +191,8 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     ;(value || originalValue)?.hooks?.onBeforeCreate?.()
 
     const _useptInConfig = $primevueConfig.value?.pt?._usept
-    const originalValueInConfig = _useptInConfig ? globalProperties.$primevue?.config?.pt?.originalValue : undefined
-    const valueInConfig = _useptInConfig ? globalProperties.$primevue?.config?.pt?.value : globalProperties.$primevue?.config?.pt
+    const originalValueInConfig = _useptInConfig ? globalProperties.$diatonicvue?.config?.pt?.originalValue : undefined
+    const valueInConfig = _useptInConfig ? globalProperties.$diatonicvue?.config?.pt?.value : globalProperties.$diatonicvue?.config?.pt
 
     ;(valueInConfig || originalValueInConfig)?.[componentName]?.hooks?.onBeforeCreate?.()
   }

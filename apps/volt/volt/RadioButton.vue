@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { RadioButtonPassThroughOptions, RadioButtonProps } from 'primevue/radiobutton'
-import RadioButton from 'primevue/radiobutton'
+import type { RadioButtonPassThroughOptions, RadioButtonProps } from 'diatonicvue/radiobutton'
+import RadioButton from 'diatonicvue/radiobutton'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

@@ -1,4 +1,4 @@
-# Review Summary — PrimeVue Monorepo Modernization
+# Review Summary — DiatonicVue Monorepo Modernization
 
 Branch `master` — **157 commits**, fast-forward merged to `origin/master` (davesawatzky/diatonicvue) on 2026-12-12. Review baseline: `4543b3484`.
 Overall diff: **4,645 files changed, +346,753 / −329,615**
@@ -27,7 +27,7 @@ Post-merge follow-through (Phase 8, see §10): legacy Options API elimination �
 - **Tooling** (`ae8c0d9f9`, `60e5dddf9`, `c6553914d`): Prettier config/deps/scripts deleted; `eslint.config.mjs` rewritten (antfu defaults + justified rule triage); `.prettierrc.json`/`.prettierignore` deleted; repo-wide `eslint --fix` reformat as isolated commits.
 - **Dependencies** (15 chore commits): pnpm 12.29.0 · Node engines ≥22.18.0 · vue 3.5.47 · vue-router 5.6.1 · nuxt 4.7.1 · vite 8.4.2 · vitest 5.1.2 (from 0.29) · eslint 10.16.0 · typescript 6.0.3 · tailwind 4 · zod 4 (override `0f753e458` for audit gate) · chart.js 4.6.3 · quill 2.0.3 · typedoc 0.28.20 · sass `@import`→`@use` with byte-identical CSS.
 - **Core** (`95ee44d7f`, `3090bd39c`, fixes `848505ab0`/`1c349c8d6`): new `useBaseComponent()` + `useBaseEditableHolder`/`useBaseInput` composables; `instance.exposed` facade for template-ref parity; attrs tracking via public-instance proxy; `getVNodeProp` repaired for script-setup components (also fixes a latent Splitter minSize crash).
-- **primevue lib**: 166 component wrappers → `<script setup lang="ts">` (batches 1a–16), 47 icons (batch 17), 2 forms (batch 18). Facade pattern + zero-diff probes (16 probe rounds, byte-identical HTML + warnings).
+- **diatonicvue lib**: 166 component wrappers → `<script setup lang="ts">` (batches 1a–16), 47 icons (batch 17), 2 forms (batch 18). Facade pattern + zero-diff probes (16 probe rounds, byte-identical HTML + warnings).
 - **volt** (batch 19): 9/9 converted; its typecheck baseline improved 207 → 186 errors.
 - **showcase** (batches 20–47): 1,380+ doc/demo/page components converted via an AST-based Babel converter (dry-run-verified; demo-string safe), manual buckets handled shape-by-shape (service globals → composables, inject, watch, provide/setup-return, $refs, $el, $appState, dynamic refs).
 
@@ -71,7 +71,7 @@ Every conversion batch is paired with a `docs(tasks)` record commit (full gate m
 
 | Remainder | Count | Why |
 |---|---|---|
-| ~~`Base*` hosts (primevue 119, core 3, forms 2, icons 1)~~ | ~~125~~ | **Eliminated in Phase 8** (§10): 115 dead hosts deleted (T1), 47 icons migrated to `useBaseIcon` + `BaseIcon.vue` → thin script-setup (T3), 3 core Options bases deleted with exports repointed to their `.d.ts` (T5). The "plan rule" (Options API hosts needed for the `extends:` topology) died with the topology itself. |
+| ~~`Base*` hosts (diatonicvue 119, core 3, forms 2, icons 1)~~ | ~~125~~ | **Eliminated in Phase 8** (§10): 115 dead hosts deleted (T1), 47 icons migrated to `useBaseIcon` + `BaseIcon.vue` → thin script-setup (T3), 3 core Options bases deleted with exports repointed to their `.d.ts` (T5). The "plan rule" (Options API hosts needed for the `extends:` topology) died with the topology itself. |
 | ~~Deprecated aliases: Chips, Dropdown, OverlayPanel, Sidebar, Calendar, InputSwitch~~ | ~~6~~ | **Removed post-merge** (user-approved cleanup): zero usages verified repo-wide → source folders, build-registry entries, exports, metadata + type references deleted. Suite baseline 436 → 434 (alias spec + its setupFile smoke-marker copy). This table originally listed 5 — InputSwitch was missing from it. |
 | Editor.vue, Toast.vue | 2 | Two-script shape: `<script setup>` + plain `<script lang="ts">` for module-load-time side effects (QuillJS IIFE / Toast service) — intentional |
 | showcase/selectbutton/AccessibilityDoc.vue | 1 | Reverted batch 21: dead `code` object IS published in LLM artifacts → conversion would break neutrality |
@@ -99,9 +99,9 @@ Spec: `spec/SPEC-legacy-options-api-elimination.md` (user-approved). 8 commits (
 
 | Step | Content | Key commit |
 |---|---|---|
-| T1 | Deleted **115 dead hosts** (113 primevue `Base*.vue` + forms `BaseForm.vue`/`BaseFormField.vue`) — zero importers repo-wide, proven before delete | `23abfad30` |
+| T1 | Deleted **115 dead hosts** (113 diatonicvue `Base*.vue` + forms `BaseForm.vue`/`BaseFormField.vue`) — zero importers repo-wide, proven before delete | `23abfad30` |
 | T2 | `useBaseIcon` composable infrastructure (inert — no consumers yet) | `22ab5a3d5` |
-| T3 | Atomic icon migration: 47 icons off `defineOptions({ extends: BaseIcon })` onto `useBaseIcon`; `BaseIcon.vue` → renderless thin `<script setup>` (kept for the `@primevue/icons/baseicon` surface). SSR DOM **byte-identical** (47 icons × 6 variants) | `c0d49f9d0` |
+| T3 | Atomic icon migration: 47 icons off `defineOptions({ extends: BaseIcon })` onto `useBaseIcon`; `BaseIcon.vue` → renderless thin `<script setup>` (kept for the `@diatonicvue/icons/baseicon` surface). SSR DOM **byte-identical** (47 icons × 6 variants) | `c0d49f9d0` |
 | T4 | The 2 base parity specs rewritten as **pure-composable tests** (legacy side-by-side mounts dropped); suite baseline 434 → 437 (−1 legacy-only anchor, +4 new contract tests closing the coverage checklist: global⊕self⊕datasets PT resolution · `ptOptions` mergeProps/mergeSections · `$id`/`isUnstyled`/`$style` · style load/unload) | `2bb80acc9` |
 | T5 | **Retired the 3 core Options bases** (`BaseComponent.vue`/`BaseEditableHolder.vue`/`BaseInput.vue` deleted); exports entries repointed to their `.d.ts` (type surface frozen — ~250 `import type` consumers keep resolving); value re-exports stripped from core `index.js` (`BaseComponentStyle` kept); dangling rollup aliases removed | `a6ddee7a2` |
 
@@ -109,4 +109,4 @@ Spec: `spec/SPEC-legacy-options-api-elimination.md` (user-approved). 8 commits (
 
 **Gate baselines after Phase 8** (vs Phase 7): suite **3F/434P of 437** (the 3 = OrderList + PickList ×2 pre-existing, unchanged; count delta fully explained in `tasks/todo.md`) · repo eslint **0E/305W** (308 → 306 → 305: dead-symbol and legacy-mount warnings died with the removed code, no new warnings) · volt typecheck **186** (unchanged) · core `tsc --noEmit` **0** · `pnpm build` **exit 0** · `pnpm audit --prod --audit-level high` **exit 0**.
 
-**Public-surface deltas** (user-approved): `@primevue/core` no longer value-exports `BaseComponent`/`BaseEditableHolder`/`BaseInput` (type exports unchanged); `@primevue/icons` `BaseIcon` default export survives (thin component). No DOM/props/events/PT/theming/provide-topology changes — all verified by the spec suite.
+**Public-surface deltas** (user-approved): `@diatonicvue/core` no longer value-exports `BaseComponent`/`BaseEditableHolder`/`BaseInput` (type exports unchanged); `@diatonicvue/icons` `BaseIcon` default export survives (thin component). No DOM/props/events/PT/theming/provide-topology changes — all verified by the spec suite.

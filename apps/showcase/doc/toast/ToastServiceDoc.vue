@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import {createApp} from 'vue';
-import ToastService from 'primevue/toastservice';
+import ToastService from 'diatonicvue/toastservice';
 
 const app = createApp(App);
 app.use(ToastService);
@@ -12,7 +12,7 @@ app.use(ToastService);
 })
 const code2 = ref({
   basic: `
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'diatonicvue/usetoast';
 
 const toast = useToast();
 `,

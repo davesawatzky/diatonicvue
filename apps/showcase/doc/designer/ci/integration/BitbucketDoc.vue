@@ -20,7 +20,7 @@ pipelines:
                   - chmod +x pipe.sh
                   - export DESIGNER_SECRET="\${THEME_DESIGNER_SECRET_KEY}"
                   - export THEME_NAME="acme-theme"
-                  - export PROJECT="primevue"
+                  - export PROJECT="diatonicvue"
                   - export FONT_SIZE="14px"
                   - export FONT_FAMILY="Inter Var"
                   - export TOKENS_PATH="./tokens.json"
@@ -45,7 +45,7 @@ pipelines:
     <h4>2. Add the pipe configuration to your <i>bitbucket-pipelines.yml</i></h4>
     <p>
       Define the configuration parameters for the Designer API and add the pipe as a runnable script to the action. Notice that, the referenced <a href="https://bitbucket.org/cagataycivici/figma-to-theme-code-generator/src/main/">pipe</a> is
-      executed as a script rather than a pipe from the BitBucket pipe registry as PrimeTek currently has no intentions to maintain an official pipe for BitBucket. You may further improve this example by building a dockerized pipe that is
+      executed as a script rather than a pipe from the BitBucket pipe registry as Diatonic currently has no intentions to maintain an official pipe for BitBucket. You may further improve this example by building a dockerized pipe that is
       accessible in the BitBucket Registry to refer it with the <i>pipe</i> config in yml.
     </p>
     <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />

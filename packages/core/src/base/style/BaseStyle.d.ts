@@ -1,12 +1,11 @@
+import type { Style, StyleOptions } from '@diatonicvue/core/usestyle'
 /**
  *
- * [Live Demo](https://primevue.org/)
  *
  * @module basestyle
  *
  */
 import type { StyleType } from '@primeuix/styled'
-import type { Style, StyleOptions } from '@primevue/core/usestyle'
 
 export declare enum BaseClasses {
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ToggleSwitchPassThroughOptions, ToggleSwitchProps } from 'primevue/toggleswitch'
-import ToggleSwitch from 'primevue/toggleswitch'
+import type { ToggleSwitchPassThroughOptions, ToggleSwitchProps } from 'diatonicvue/toggleswitch'
+import ToggleSwitch from 'diatonicvue/toggleswitch'
 import { ref } from 'vue'
 import { ptViewMerge } from './utils'
 

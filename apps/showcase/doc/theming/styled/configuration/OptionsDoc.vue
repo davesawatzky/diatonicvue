@@ -19,8 +19,8 @@ const code3 = ref({
   basic: `
 options: {
     cssLayer: {
-        name: 'primevue',
-        order: 'app-styles, primevue, another-css-library'
+        name: 'diatonicvue',
+        order: 'app-styles, diatonicvue, another-css-library'
     }
 }
 `,

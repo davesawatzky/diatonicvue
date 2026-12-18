@@ -2,7 +2,7 @@
   <DocSectionText v-bind="$attrs">
     <h4>SASS Themes</h4>
     <p>
-      The styled mode theming has been reimplemented from scratch based on an all-new architecture. The <i>theme.css</i> and the <i>primevue/resources</i> do not exist anymore, so any imports of these assets needs to be removed. If you had a
+      The styled mode theming has been reimplemented from scratch based on an all-new architecture. The <i>theme.css</i> and the <i>diatonicvue/resources</i> do not exist anymore, so any imports of these assets needs to be removed. If you had a
       custom theme for v3, the theme needs to be recreated using the new APIs. See the customization section at <NuxtLink to="/theming/styled">styled mode</NuxtLink> for details.
     </p>
 
@@ -19,15 +19,15 @@
 
     <h4>Relocated APIs</h4>
     <ul class="flex flex-col gap-2 leading-normal">
-      <li>Imports from <i class="mark">primevue/api</i> have been relocated to <i class="mark">@primevue/core/api</i>.</li>
+      <li>Imports from <i class="mark">diatonicvue/api</i> have been relocated to <i class="mark">@diatonicvue/core/api</i>.</li>
     </ul>
 
     <h4>Removed Files</h4>
     <ul class="flex flex-col gap-2 leading-normal">
-      <li>Themes under the <i class="mark">primevue/resources</i> path, migration to new styled mode is necessary.</li>
+      <li>Themes under the <i class="mark">diatonicvue/resources</i> path, migration to new styled mode is necessary.</li>
       <li>
-        The legacy Tailwind preset at <i class="mark">primevue/passthrough/tailwind</i>, migrate to the <a href="https://volt.primevue.org" target="_blank" rel="noopener noreferrer" class="doc-link">Volt</a> project if you'd like to style
-        PrimeVue with Tailwind CSS.
+        The legacy Tailwind preset at <i class="mark">diatonicvue/passthrough/tailwind</i>, migrate to the <a href="https://volt.diatonicvue.org" target="_blank" rel="noopener noreferrer" class="doc-link">Volt</a> project if you'd like to style
+        DiatonicVue with Tailwind CSS.
       </li>
     </ul>
 
@@ -39,7 +39,7 @@
 
     <h4>PT Section Names</h4>
     <p>
-      The experimental PassThrough feature is not production ready, there are changes on the PT section names due to alignment with CSS classes for certain components. If when component element is another PrimeVue component <i>pc</i> prefix is
+      The experimental PassThrough feature is not production ready, there are changes on the PT section names due to alignment with CSS classes for certain components. If when component element is another DiatonicVue component <i>pc</i> prefix is
       added for indication. Review the <i>Pass Through</i> section of a component for the new API. The Tailwind CSS presets for the unstyled mode are not updated to v4 yet.
     </p>
 
@@ -59,11 +59,8 @@
 
     <h4>Nuxt Module</h4>
     <p>
-      The <a href="https://www.npmjs.com/package/nuxt-primevue" target="_blank" rel="noopener noreferrer" class="doc-link">nuxt-primevue</a> module has been replaced with the new
-      <a href="https://www.npmjs.com/package/@primevue/nuxt-module" target="_blank" rel="noopener noreferrer" class="doc-link">@primevue/nuxt-module</a>. The old module is still maintained for v3 users.
+      The <a href="https://www.npmjs.com/package/nuxt-diatonicvue" target="_blank" rel="noopener noreferrer" class="doc-link">nuxt-diatonicvue</a> module has been replaced with the new
+      <a href="https://www.npmjs.com/package/@diatonicvue/nuxt-module" target="_blank" rel="noopener noreferrer" class="doc-link">@diatonicvue/nuxt-module</a>. The old module is still maintained for v3 users.
     </p>
-
-    <h4>PrimeFlex CSS</h4>
-    <p>In case you are using PrimeFlex CSS library, upgrade to PrimeFlex v4 since PrimeFlex v3 is not compatible with PrimeVue v4+.</p>
   </DocSectionText>
 </template>
