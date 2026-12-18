@@ -58,4 +58,34 @@ describe('knob.vue', () => {
 
     expect(wrapper.find('.p-knob-text').text()).toBe('200')
   })
+
+  it('should render the value arc at the correct circle position', async () => {
+    // Regression guard for the batch-2b (9b1f4fe6d) sign flip: valueY used
+    // `midY + Math.sin(...)` while min/max/zero use `midY - Math.sin(...)`,
+    // mirroring the arc endpoint off the knob circle (value=50 sank into the
+    // bottom gap; value=0 drew a half-arc). The endpoint must sit on the knob
+    // circle at the value angle, with the same y-convention as the other points.
+    const Math_PI = 3.14159265358979
+    const radius = 40
+    const midX = 50
+    const midY = 50
+    const minRadians = (4 * Math_PI) / 3
+    const maxRadians = -Math_PI / 3
+
+    for (const v of [0, 25, 50, 75, 100]) {
+      await wrapper.setProps({ modelValue: v })
+
+      const d = wrapper.findAll('path')[1].attributes('d')
+      const nums = d.match(/-?\d+(\.\d+)?/g).map(Number)
+      const endX = nums[nums.length - 2]
+      const endY = nums[nums.length - 1]
+
+      const theta = ((v - 0) * (maxRadians - minRadians)) / (100 - 0) + minRadians
+      const expectedX = midX + Math.cos(theta) * radius
+      const expectedY = midY - Math.sin(theta) * radius
+
+      expect(endX).toBeCloseTo(expectedX, 6)
+      expect(endY).toBeCloseTo(expectedY, 6)
+    }
+  })
 })

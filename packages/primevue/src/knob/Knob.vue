@@ -152,7 +152,7 @@ const valueX = computed(() => {
 })
 
 const valueY = computed(() => {
-  return midY + Math.sin(valueRadians.value) * radius
+  return midY - Math.sin(valueRadians.value) * radius
 })
 
 const largeArc = computed(() => {
