@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./DeferredContentStyle.js",
-  "module": "./DeferredContentStyle.js",
+  "main": "./DeferredContentStyle.ts",
+  "module": "./DeferredContentStyle.ts",
   "types": "./DeferredContentStyle.d.ts"
 }

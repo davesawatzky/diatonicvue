@@ -41,3 +41,5 @@ export declare enum DockClasses {
 }
 export interface DockStyle extends BaseStyle {
 }
+declare const dockStyle: BaseStyle
+export default dockStyle

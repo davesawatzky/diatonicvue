@@ -17,3 +17,5 @@ export declare enum InputGroupAddonClasses {
 }
 export interface InputGroupAddonStyle extends BaseStyle {
 }
+declare const inputGroupAddonStyle: BaseStyle
+export default inputGroupAddonStyle

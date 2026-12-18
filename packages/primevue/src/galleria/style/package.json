@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./GalleriaStyle.js",
-  "module": "./GalleriaStyle.js",
+  "main": "./GalleriaStyle.ts",
+  "module": "./GalleriaStyle.ts",
   "types": "./GalleriaStyle.d.ts"
 }

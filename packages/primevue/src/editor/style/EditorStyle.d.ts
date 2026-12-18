@@ -25,3 +25,5 @@ export declare enum EditorClasses {
 }
 export interface EditorStyle extends BaseStyle {
 }
+declare const editorStyle: BaseStyle
+export default editorStyle

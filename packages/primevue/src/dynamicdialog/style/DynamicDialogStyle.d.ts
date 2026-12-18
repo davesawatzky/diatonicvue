@@ -13,3 +13,5 @@ export declare enum DynamicDialogClasses {
 }
 export interface DynamicDialogStyle extends BaseStyle {
 }
+declare const dynamicDialogStyle: BaseStyle
+export default dynamicDialogStyle

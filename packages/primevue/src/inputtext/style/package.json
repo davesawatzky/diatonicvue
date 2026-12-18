@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./InputTextStyle.js",
-  "module": "./InputTextStyle.js",
+  "main": "./InputTextStyle.ts",
+  "module": "./InputTextStyle.ts",
   "types": "./InputTextStyle.d.ts"
 }

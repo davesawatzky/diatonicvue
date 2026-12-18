@@ -13,3 +13,5 @@ export declare enum DeferredContentClasses {
 }
 export interface DeferredContentStyle extends BaseStyle {
 }
+declare const deferredContentStyle: BaseStyle
+export default deferredContentStyle

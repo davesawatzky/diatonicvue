@@ -57,3 +57,5 @@ export declare enum ImageClasses {
 }
 export interface ImageStyle extends BaseStyle {
 }
+declare const imageStyle: BaseStyle
+export default imageStyle

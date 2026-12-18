@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./InputChipsStyle.js",
-  "module": "./InputChipsStyle.js",
+  "main": "./InputChipsStyle.ts",
+  "module": "./InputChipsStyle.ts",
   "types": "./InputChipsStyle.d.ts"
 }

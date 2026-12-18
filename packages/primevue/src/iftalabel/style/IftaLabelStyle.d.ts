@@ -17,3 +17,5 @@ export declare enum IftaLabelClasses {
 }
 export interface IftaLabelStyle extends BaseStyle {
 }
+declare const iftaLabelStyle: BaseStyle
+export default iftaLabelStyle

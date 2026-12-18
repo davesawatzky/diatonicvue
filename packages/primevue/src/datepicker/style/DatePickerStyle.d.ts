@@ -169,3 +169,5 @@ export declare enum DatePickerClasses {
 }
 export interface DatePickerStyle extends BaseStyle {
 }
+declare const datePickerStyle: BaseStyle
+export default datePickerStyle

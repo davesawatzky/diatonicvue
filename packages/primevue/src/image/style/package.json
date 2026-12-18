@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ImageStyle.js",
-  "module": "./ImageStyle.js",
+  "main": "./ImageStyle.ts",
+  "module": "./ImageStyle.ts",
   "types": "./ImageStyle.d.ts"
 }

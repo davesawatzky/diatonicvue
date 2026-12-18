@@ -37,3 +37,5 @@ export declare enum FieldsetClasses {
 }
 export interface FieldsetStyle extends BaseStyle {
 }
+declare const fieldsetStyle: BaseStyle
+export default fieldsetStyle

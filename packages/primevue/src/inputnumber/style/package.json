@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./InputNumberStyle.js",
-  "module": "./InputNumberStyle.js",
+  "main": "./InputNumberStyle.ts",
+  "module": "./InputNumberStyle.ts",
   "types": "./InputNumberStyle.d.ts"
 }

@@ -21,3 +21,5 @@ export declare enum DividerClasses {
 }
 export interface DividerStyle extends BaseStyle {
 }
+declare const dividerStyle: BaseStyle
+export default dividerStyle

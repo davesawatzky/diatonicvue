@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./InputGroupStyle.js",
-  "module": "./InputGroupStyle.js",
+  "main": "./InputGroupStyle.ts",
+  "module": "./InputGroupStyle.ts",
   "types": "./InputGroupStyle.d.ts"
 }

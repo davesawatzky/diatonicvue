@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./DynamicDialogStyle.js",
-  "module": "./DynamicDialogStyle.js",
+  "main": "./DynamicDialogStyle.ts",
+  "module": "./DynamicDialogStyle.ts",
   "types": "./DynamicDialogStyle.d.ts"
 }

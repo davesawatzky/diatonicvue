@@ -37,3 +37,5 @@ export declare enum DrawerClasses {
 }
 export interface DrawerStyle extends BaseStyle {
 }
+declare const drawerStyle: BaseStyle
+export default drawerStyle

@@ -125,3 +125,5 @@ export declare enum GalleriaClasses {
 }
 export interface GalleriaStyle extends BaseStyle {
 }
+declare const galleriaStyle: BaseStyle
+export default galleriaStyle

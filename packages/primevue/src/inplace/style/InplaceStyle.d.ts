@@ -25,3 +25,5 @@ export declare enum InplaceClasses {
 }
 export interface InplaceStyle extends BaseStyle {
 }
+declare const inplaceStyle: BaseStyle
+export default inplaceStyle

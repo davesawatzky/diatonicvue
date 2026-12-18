@@ -8,6 +8,8 @@
  *
  */
 import type { BaseStyle } from '@primevue/core/base/style'
+import { style } from '@primeuix/styles/image'
+import BaseStyleRuntime from '@primevue/core/base/style'
 
 export enum ImageClasses {
   /**
@@ -57,3 +59,61 @@ export enum ImageClasses {
 }
 
 export interface ImageStyle extends BaseStyle {}
+
+/* ------------------------------------------------------------------ *
+ * js-to-ts-parity (batch 8): runtime merged from ImageStyle.js.
+ * AD-7: zero runtime delta — every annotation/assertion is compile-time
+ * only; the transpile diff is the documented style-module classes (the
+ * checked-in d.ts always declared the classes enum, the runtime now
+ * provides it; the const-ified default export; the BaseStyle import
+ * rename — the verbatim types block binds the name `BaseStyle` to the
+ * interface from the same module). The local `ClassParams` interface
+ * gives the class-map callbacks a permissive view of the style-pipeline
+ * params bag (house pattern: `Record<string, unknown>`); it is not
+ * referenced by the public surface and does not emit.
+ * ------------------------------------------------------------------ */
+
+interface ClassParams {
+  props: Record<string, unknown>
+  instance: {
+    isZoomOutDisabled: unknown
+    isZoomInDisabled: unknown
+  }
+}
+
+const classes: Record<string, string | ((params: ClassParams) => unknown)> = {
+  root: ({ props }) => [
+    'p-image p-component',
+    {
+      'p-image-preview': props.preview,
+    },
+  ],
+  previewMask: 'p-image-preview-mask',
+  previewIcon: 'p-image-preview-icon',
+  mask: 'p-image-mask p-overlay-mask p-overlay-mask-enter-active',
+  toolbar: 'p-image-toolbar',
+  rotateRightButton: 'p-image-action p-image-rotate-right-button',
+  rotateLeftButton: 'p-image-action p-image-rotate-left-button',
+  zoomOutButton: ({ instance }) => [
+    'p-image-action p-image-zoom-out-button',
+    {
+      'p-disabled': instance.isZoomOutDisabled,
+    },
+  ],
+  zoomInButton: ({ instance }) => [
+    'p-image-action p-image-zoom-in-button',
+    {
+      'p-disabled': instance.isZoomInDisabled,
+    },
+  ],
+  closeButton: 'p-image-action p-image-close-button',
+  original: 'p-image-original',
+}
+
+const imageStyle: BaseStyle = BaseStyleRuntime.extend({
+  name: 'image',
+  style,
+  classes,
+})
+
+export default imageStyle

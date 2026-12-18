@@ -17,3 +17,5 @@ export declare enum InputMaskClasses {
 }
 export interface InputMaskStyle extends BaseStyle {
 }
+declare const inputMaskStyle: BaseStyle
+export default inputMaskStyle

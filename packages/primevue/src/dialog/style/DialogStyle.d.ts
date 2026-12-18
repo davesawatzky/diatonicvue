@@ -49,3 +49,5 @@ export declare enum DialogClasses {
 }
 export interface DialogStyle extends BaseStyle {
 }
+declare const dialogStyle: BaseStyle
+export default dialogStyle

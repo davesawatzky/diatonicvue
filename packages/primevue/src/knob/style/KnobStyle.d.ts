@@ -29,3 +29,5 @@ export declare enum KnobClasses {
 }
 export interface KnobStyle extends BaseStyle {
 }
+declare const knobStyle: BaseStyle
+export default knobStyle

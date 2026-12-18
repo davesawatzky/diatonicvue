@@ -21,3 +21,5 @@ export declare enum ImageCompareClasses {
 }
 export interface ImageCompareStyle extends BaseStyle {
 }
+declare const imageCompareStyle: BaseStyle
+export default imageCompareStyle

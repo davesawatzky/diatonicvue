@@ -17,3 +17,5 @@ export declare enum FloatLabelClasses {
 }
 export interface FloatLabelStyle extends BaseStyle {
 }
+declare const floatLabelStyle: BaseStyle
+export default floatLabelStyle

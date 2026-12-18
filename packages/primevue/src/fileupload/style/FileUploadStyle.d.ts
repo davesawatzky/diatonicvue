@@ -77,3 +77,5 @@ export declare enum FileUploadClasses {
 }
 export interface FileUploadStyle extends BaseStyle {
 }
+declare const fileUploadStyle: BaseStyle
+export default fileUploadStyle

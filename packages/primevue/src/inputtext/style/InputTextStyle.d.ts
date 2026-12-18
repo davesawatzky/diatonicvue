@@ -17,3 +17,5 @@ export declare enum InputTextClasses {
 }
 export interface InputTextStyle extends BaseStyle {
 }
+declare const inputTextStyle: BaseStyle
+export default inputTextStyle

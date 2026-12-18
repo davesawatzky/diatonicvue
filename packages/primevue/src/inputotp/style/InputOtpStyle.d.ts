@@ -21,3 +21,5 @@ export declare enum InputOtpClasses {
 }
 export interface InputOtpStyle extends BaseStyle {
 }
+declare const inputOtpStyle: BaseStyle
+export default inputOtpStyle

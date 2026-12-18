@@ -13,3 +13,5 @@ export declare enum FocusTrapClasses {
 }
 export interface FocusTrapStyle extends BaseStyle {
 }
+declare const focusTrapStyle: BaseStyle
+export default focusTrapStyle

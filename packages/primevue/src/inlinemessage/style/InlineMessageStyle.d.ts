@@ -25,3 +25,5 @@ export declare enum InlineMessageClasses {
 }
 export interface InlineMessageStyle extends BaseStyle {
 }
+declare const inlineMessageStyle: BaseStyle
+export default inlineMessageStyle

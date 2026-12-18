@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./FocusTrapStyle.js",
-  "module": "./FocusTrapStyle.js",
+  "main": "./FocusTrapStyle.ts",
+  "module": "./FocusTrapStyle.ts",
   "types": "./FocusTrapStyle.d.ts"
 }

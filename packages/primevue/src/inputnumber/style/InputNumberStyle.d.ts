@@ -33,3 +33,5 @@ export declare enum InputNumberClasses {
 }
 export interface InputNumberStyle extends BaseStyle {
 }
+declare const inputNumberStyle: BaseStyle
+export default inputNumberStyle

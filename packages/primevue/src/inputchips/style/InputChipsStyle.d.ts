@@ -37,3 +37,5 @@ export declare enum InputChipsClasses {
 }
 export interface InputChipsStyle extends BaseStyle {
 }
+declare const inputChipsStyle: BaseStyle
+export default inputChipsStyle

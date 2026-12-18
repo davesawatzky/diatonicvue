@@ -17,3 +17,5 @@ export declare enum IconFieldClasses {
 }
 export interface IconFieldStyle extends BaseStyle {
 }
+declare const iconFieldStyle: BaseStyle
+export default iconFieldStyle

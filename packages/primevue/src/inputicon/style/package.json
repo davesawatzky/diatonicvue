@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./InputIconStyle.js",
-  "module": "./InputIconStyle.js",
+  "main": "./InputIconStyle.ts",
+  "module": "./InputIconStyle.ts",
   "types": "./InputIconStyle.d.ts"
 }

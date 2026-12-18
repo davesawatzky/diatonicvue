@@ -17,3 +17,5 @@ export declare enum FluidClasses {
 }
 export interface FluidStyle extends BaseStyle {
 }
+declare const fluidStyle: BaseStyle
+export default fluidStyle
