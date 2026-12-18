@@ -15,3 +15,5 @@ export declare enum FormClasses {
 }
 export interface FormStyle extends BaseStyle {
 }
+declare const formStyle: BaseStyle
+export default formStyle
