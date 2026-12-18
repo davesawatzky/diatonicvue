@@ -77,7 +77,7 @@ const ALIAS_ENTRIES = [
   // @todo - Remove
   {
     find: '@primevue/core/api',
-    replacement: path.resolve(__dirname, '../core/src/api/Api.js'),
+    replacement: path.resolve(__dirname, '../core/src/api/Api.ts'),
   },
   {
     find: '@primevue/core/base/style',

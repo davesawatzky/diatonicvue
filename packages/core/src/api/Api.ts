@@ -1,3 +1,9 @@
+import { equals, removeAccents, resolveFieldData } from '@primeuix/utils/object'
+import FilterMatchModeImpl from './FilterMatchMode'
+import FilterOperatorImpl from './FilterOperator'
+import PrimeIconsImpl from './PrimeIcons'
+import ToastSeverityImpl from './ToastSeverity'
+
 // Filter
 export interface FilterMatchModeOptions {
   readonly STARTS_WITH: string
@@ -18,21 +24,58 @@ export interface FilterMatchModeOptions {
   readonly DATE_AFTER: string
 }
 
-export declare const FilterMatchMode: FilterMatchModeOptions
+export const FilterMatchMode: FilterMatchModeOptions = FilterMatchModeImpl
 
 export interface FilterOperatorOptions {
   readonly AND: string
   readonly OR: string
 }
 
-export declare const FilterOperator: FilterOperatorOptions
+export const FilterOperator: FilterOperatorOptions = FilterOperatorImpl
 
-// The FilterService namespace is the published runtime shape (FilterService.js
-// attaches filter/filters/register); the declaration mirrors it 1:1
-// (dts-retirement: shapes are never changed).
+// Body-wall view for the published `unknown` parameters: the runtime calls
+// string/date members on them. Cast target only — not exported, so it never
+// reaches the emitted surface.
+interface MatcherView {
+  toString: () => string
+  getTime: () => number
+  toDateString: () => string
+}
+
+// The FilterService namespace carries the published runtime itself (merged from
+// the former FilterService.js module — core/api JS→TS parity campaign); the
+// declaration mirrors the published surface 1:1 (dts-retirement: shapes are
+// never changed).
 // eslint-disable-next-line ts/no-namespace
-export declare namespace FilterService {
-  export function filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[]
+export namespace FilterService {
+  export function filter(value: any, fields: string[], filterValue: any, filterMatchMode: string, filterLocale?: string): any[] {
+    const filteredItems: unknown[] = []
+
+    if (!value) {
+      return filteredItems
+    }
+
+    for (const item of value) {
+      if (typeof item === 'string') {
+        if (FilterService.filters[filterMatchMode]!(item, filterValue, filterLocale)) {
+          filteredItems.push(item)
+          continue
+        }
+      }
+      else {
+        for (const field of fields) {
+          const fieldValue = resolveFieldData(item, field)
+
+          if (FilterService.filters[filterMatchMode]!(fieldValue, filterValue, filterLocale)) {
+            filteredItems.push(item)
+            break
+          }
+        }
+      }
+    }
+
+    return filteredItems
+  }
   export interface filters {
     startsWith(value: unknown, filter: string, filterLocale?: string): boolean
     contains(value: unknown, filter: string, filterLocale?: string): boolean
@@ -51,8 +94,247 @@ export declare namespace FilterService {
     dateBefore(value: unknown, filter: string): boolean
     dateAfter(value: unknown, filter: string): boolean
   }
-  export const filters: { [matchMode: string]: (value: unknown, filter: string, filterLocale?: string) => boolean }
-  export function register(rule: string, fn: (...arg: any[]) => boolean): void
+  export const filters: { [matchMode: string]: (value: unknown, filter: string, filterLocale?: string) => boolean } = {
+    startsWith(value, filter, filterLocale) {
+      if (filter === undefined || filter === null || filter === '') {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      const filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale)
+      const stringValue = removeAccents((value as MatcherView).toString()).toLocaleLowerCase(filterLocale)
+
+      return stringValue.slice(0, filterValue.length) === filterValue
+    },
+    contains(value, filter, filterLocale) {
+      if (filter === undefined || filter === null || filter === '') {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      const filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale)
+      const stringValue = removeAccents((value as MatcherView).toString()).toLocaleLowerCase(filterLocale)
+
+      return stringValue.includes(filterValue)
+    },
+    notContains(value, filter, filterLocale) {
+      if (filter === undefined || filter === null || filter === '') {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      const filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale)
+      const stringValue = removeAccents((value as MatcherView).toString()).toLocaleLowerCase(filterLocale)
+
+      return !stringValue.includes(filterValue)
+    },
+    endsWith(value, filter, filterLocale) {
+      if (filter === undefined || filter === null || filter === '') {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      const filterValue = removeAccents(filter.toString()).toLocaleLowerCase(filterLocale)
+      const stringValue = removeAccents((value as MatcherView).toString()).toLocaleLowerCase(filterLocale)
+
+      return stringValue.includes(filterValue, stringValue.length - filterValue.length)
+    },
+    equals(value, filter, filterLocale) {
+      if (filter === undefined || filter === null || filter === '') {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if ((value as MatcherView).getTime && (filter as unknown as MatcherView).getTime)
+        return (value as MatcherView).getTime() === (filter as unknown as MatcherView).getTime()
+      else return removeAccents((value as MatcherView).toString()).toLocaleLowerCase(filterLocale) == removeAccents(filter.toString()).toLocaleLowerCase(filterLocale)
+    },
+    notEquals(value, filter, filterLocale) {
+      if (filter === undefined || filter === null || filter === '') {
+        return false
+      }
+
+      if (value === undefined || value === null) {
+        return true
+      }
+
+      if ((value as MatcherView).getTime && (filter as unknown as MatcherView).getTime)
+        return (value as MatcherView).getTime() !== (filter as unknown as MatcherView).getTime()
+      else return removeAccents((value as MatcherView).toString()).toLocaleLowerCase(filterLocale) != removeAccents(filter.toString()).toLocaleLowerCase(filterLocale)
+    },
+    in(value, filter) {
+      if (filter === undefined || filter === null || filter.length === 0) {
+        return true
+      }
+
+      for (let i = 0; i < filter.length; i++) {
+        if (equals(value, filter[i])) {
+          return true
+        }
+      }
+
+      return false
+    },
+    between(value, filter) {
+      if (filter == null || filter[0] == null || filter[1] == null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if ((value as MatcherView).getTime)
+        return (filter[0] as unknown as MatcherView).getTime() <= (value as MatcherView).getTime() && (value as MatcherView).getTime() <= (filter[1] as unknown as MatcherView).getTime()
+      else return (filter[0] as string) <= (value as string) && (value as string) <= (filter[1] as string)
+    },
+    lt(value, filter) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if ((value as MatcherView).getTime && (filter as unknown as MatcherView).getTime)
+        return (value as MatcherView).getTime() < (filter as unknown as MatcherView).getTime()
+      else return (value as string) < filter
+    },
+    lte(value, filter) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if ((value as MatcherView).getTime && (filter as unknown as MatcherView).getTime)
+        return (value as MatcherView).getTime() <= (filter as unknown as MatcherView).getTime()
+      else return (value as string) <= filter
+    },
+    gt(value, filter) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if ((value as MatcherView).getTime && (filter as unknown as MatcherView).getTime)
+        return (value as MatcherView).getTime() > (filter as unknown as MatcherView).getTime()
+      else return (value as string) > filter
+    },
+    gte(value, filter) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if ((value as MatcherView).getTime && (filter as unknown as MatcherView).getTime)
+        return (value as MatcherView).getTime() >= (filter as unknown as MatcherView).getTime()
+      else return (value as string) >= filter
+    },
+    dateIs(value, filter: string | Date) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if (typeof value === 'string') {
+        value = new Date(value)
+      }
+
+      if (typeof filter === 'string') {
+        filter = new Date(filter)
+      }
+
+      return (value as MatcherView).toDateString() === (filter as MatcherView).toDateString()
+    },
+    dateIsNot(value, filter: string | Date) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if (typeof value === 'string') {
+        value = new Date(value)
+      }
+
+      if (typeof filter === 'string') {
+        filter = new Date(filter)
+      }
+
+      return (value as MatcherView).toDateString() !== (filter as MatcherView).toDateString()
+    },
+    dateBefore(value, filter: string | Date) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if (typeof value === 'string') {
+        value = new Date(value)
+      }
+
+      if (typeof filter === 'string') {
+        filter = new Date(filter)
+      }
+
+      return (value as MatcherView).getTime() < (filter as MatcherView).getTime()
+    },
+    dateAfter(value, filter: string | Date) {
+      if (filter === undefined || filter === null) {
+        return true
+      }
+
+      if (value === undefined || value === null) {
+        return false
+      }
+
+      if (typeof value === 'string') {
+        value = new Date(value)
+      }
+
+      if (typeof filter === 'string') {
+        filter = new Date(filter)
+      }
+
+      return (value as MatcherView).getTime() > (filter as MatcherView).getTime()
+    },
+  }
+  export function register(rule: string, fn: (...arg: any[]) => boolean): void {
+    FilterService.filters[rule] = fn
+  }
 }
 
 // Icons
@@ -365,7 +647,7 @@ export interface PrimeIconsOptions {
   readonly YOUTUBE: string
 }
 
-export declare const PrimeIcons: PrimeIconsOptions
+export const PrimeIcons: PrimeIconsOptions = PrimeIconsImpl
 
 // Severity
 export interface ToastSeverityOptions {
@@ -375,4 +657,4 @@ export interface ToastSeverityOptions {
   readonly ERROR: string
 }
 
-export declare const ToastSeverity: ToastSeverityOptions
+export const ToastSeverity: ToastSeverityOptions = ToastSeverityImpl

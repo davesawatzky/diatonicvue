@@ -19,7 +19,7 @@
       "import": "./src/index.js",
       "default": "./src/index.js"
     },
-    "./api": "./src/api/Api.js",
+    "./api": "./src/api/Api.ts",
     "./useid": "./src/useid/UseId.ts",
     "./base/style": "./src/base/style/BaseStyle.ts",
     "./base": "./src/base/Base.ts",
