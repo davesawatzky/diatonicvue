@@ -14,7 +14,7 @@
     "url": "https://github.com/primefaces/primevue/issues"
   },
   "exports": {
-    ".": "./src/index.js",
+    ".": "./src/index.ts",
     "./form": "./src/form/Form.vue",
     "./form/style": "./src/form/style/FormStyle.ts",
     "./formfield": "./src/formfield/FormField.vue",
@@ -26,8 +26,8 @@
     "./resolvers/zod": "./src/resolvers/zod/index.ts",
     "./*": "./src/*/index.ts"
   },
-  "main": "./src/index.js",
-  "module": "./src/index.js",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
   "types": "./src/index.d.ts",
   "publishConfig": {
     "main": "./index.mjs",

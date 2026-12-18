@@ -108,7 +108,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
       eslint · dts:drift · **any:ratchet (hard gate)** · build + **dist/useform
       diff** · showcase preview smoke (forms docs exercise `useForm`). Commit.
 
-### Checkpoint: after Batch 3
+### Checkpoint: after Batch 3 — DONE, commit `abcdd631a`
 - [x] any:ratchet forms ≤ 131 — **131, flat** (merged runtime adds zero tokens)
 - [x] dist/useform/index.mjs functionally identical to baseline (AD-7) —
       byte-identical modulo comments after printer normalization (strongest
@@ -187,14 +187,40 @@ the plan's flag list; counts are re-measured, never quoted from memory.
 
 ## Phase 4: barrel
 
-- [ ] **Batch 4 — src/index.js → index.ts.** The `.ts` twin is identical; the
+- [x] **Batch 4 — src/index.js → index.ts.** The `.ts` twin is identical; the
       barrel becomes the runtime entry. Delete `index.js`. Regenerate
       `index.d.ts`. Repoint rollup `addLibrary()` + package.json `.` / `main` /
       `module` (mirror core's root-entry convention). Gates: typecheck · eslint
       · dts:drift · any:ratchet · build + dist diff. Commit.
 
 ### Checkpoint: after Batch 4
-- [ ] Zero `.js` remains under `packages/forms/src` (find-verified)
+- [x] Zero `.js` remains under `packages/forms/src` (find-verified: 0)
+
+**Batch 4 findings (2026-12-18):**
+- The `.ts` twin was **byte-identical** to the `.js` (diff-verified) — pure
+  delete + rewire, no merge work.
+- Repoint: rollup `addLibrary()` input → `index.ts`; package.json `.` /
+  `main` / `module` → `./src/index.ts` (exactly 3 lines; `types` stays
+  `./src/index.d.ts`). The barrel keeps the plain-string exports shape
+  (batch 1 convention); `publishConfig.main → ./index.mjs` means the
+  published runtime entry is dist-based — the source `main`/`module` repoint
+  only affects source consumers (the showcase workspace).
+- Typecheck inclusion probe: `src/index.ts` was already inside the tsconfig
+  (`include: **/*.ts`) and already passing — the self-referential
+  `export * from '@primevue/forms/form'` resolves via the tsconfig `paths`
+  mapping. Probe: an intentional type error in the barrel was caught by
+  `pnpm --filter @primevue/forms typecheck`, then reverted.
+- Regenerated `index.d.ts` **byte-identical** (zero surface delta — the
+  barrel re-exports only form/formfield/styles; it does not export useform).
+- **AD-7 strongest form:** `dist/index.mjs` **byte-identical** to the
+  `.js`-built baseline (diff exit 0).
+- Node resolution post-repoint: `@primevue/forms` → `src/index.ts`,
+  `@primevue/forms/useform` → merged `.ts`.
+- Showcase build (root-entry swap, the docs' 2 barrel imports + every
+  workspace consumer): exit 0, zero errors (24.9s), zero tracked delta.
+- Gate results: typecheck 0E · eslint 0E/148W (exactly baseline) · ratchet
+  forms 131 (flat) · build exit 0 + dist byte-identical · showcase exit 0 ·
+  dts:drift green post-commit.
 
 ## Phase 5: close-out
 

@@ -266,7 +266,7 @@ function addUseForm() {
 }
 
 function addLibrary() {
-  ENTRY.format.es({ input: `${process.env.INPUT_DIR}index.js`, output: `${process.env.OUTPUT_DIR}index` })
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}index.ts`, output: `${process.env.OUTPUT_DIR}index` })
 }
 
 addFile()
