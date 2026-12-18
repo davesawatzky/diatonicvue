@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./AccordionStyle.js",
-  "module": "./AccordionStyle.js",
+  "main": "./AccordionStyle.ts",
+  "module": "./AccordionStyle.ts",
   "types": "./AccordionStyle.d.ts"
 }

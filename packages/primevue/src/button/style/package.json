@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ButtonStyle.js",
-  "module": "./ButtonStyle.js",
+  "main": "./ButtonStyle.ts",
+  "module": "./ButtonStyle.ts",
   "types": "./ButtonStyle.d.ts"
 }

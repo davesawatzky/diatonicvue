@@ -17,3 +17,5 @@ export declare enum BlockUIClasses {
 }
 export interface BlockUIStyle extends BaseStyle {
 }
+declare const blockUIStyle: BaseStyle
+export default blockUIStyle

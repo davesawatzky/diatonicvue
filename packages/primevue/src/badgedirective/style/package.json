@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./BadgeDirectiveStyle.js",
-  "module": "./BadgeDirectiveStyle.js",
+  "main": "./BadgeDirectiveStyle.ts",
+  "module": "./BadgeDirectiveStyle.ts",
   "types": "./BadgeDirectiveStyle.d.ts"
 }

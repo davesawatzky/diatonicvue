@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./BreadcrumbStyle.js",
-  "module": "./BreadcrumbStyle.js",
+  "main": "./BreadcrumbStyle.ts",
+  "module": "./BreadcrumbStyle.ts",
   "types": "./BreadcrumbStyle.d.ts"
 }

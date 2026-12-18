@@ -41,3 +41,5 @@ export declare enum ConfirmPopupClasses {
 }
 export interface ConfirmPopupStyle extends BaseStyle {
 }
+declare const confirmPopupStyle: BaseStyle
+export default confirmPopupStyle

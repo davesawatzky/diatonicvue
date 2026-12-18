@@ -21,3 +21,5 @@ export declare enum AccordionHeaderClasses {
 }
 export interface AccordionHeaderStyle extends BaseStyle {
 }
+declare const accordionHeaderStyle: BaseStyle
+export default accordionHeaderStyle

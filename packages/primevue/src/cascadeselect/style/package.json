@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./CascadeSelectStyle.js",
-  "module": "./CascadeSelectStyle.js",
+  "main": "./CascadeSelectStyle.ts",
+  "module": "./CascadeSelectStyle.ts",
   "types": "./CascadeSelectStyle.d.ts"
 }

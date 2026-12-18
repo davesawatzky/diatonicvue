@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ColorPickerStyle.js",
-  "module": "./ColorPickerStyle.js",
+  "main": "./ColorPickerStyle.ts",
+  "module": "./ColorPickerStyle.ts",
   "types": "./ColorPickerStyle.d.ts"
 }

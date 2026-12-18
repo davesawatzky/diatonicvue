@@ -45,3 +45,5 @@ export declare enum CardClasses {
 }
 export interface CardStyle extends BaseStyle {
 }
+declare const cardStyle: BaseStyle
+export default cardStyle

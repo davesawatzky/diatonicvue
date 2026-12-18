@@ -17,3 +17,5 @@ export declare enum ButtonGroupClasses {
 }
 export interface ButtonGroupStyle extends BaseStyle {
 }
+declare const buttonGroupStyle: BaseStyle
+export default buttonGroupStyle

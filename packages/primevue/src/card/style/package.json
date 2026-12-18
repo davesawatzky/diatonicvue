@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./CardStyle.js",
-  "module": "./CardStyle.js",
+  "main": "./CardStyle.ts",
+  "module": "./CardStyle.ts",
   "types": "./CardStyle.d.ts"
 }

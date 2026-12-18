@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./AvatarGroupStyle.js",
-  "module": "./AvatarGroupStyle.js",
+  "main": "./AvatarGroupStyle.ts",
+  "module": "./AvatarGroupStyle.ts",
   "types": "./AvatarGroupStyle.d.ts"
 }

@@ -33,3 +33,5 @@ export declare enum ChipClasses {
 }
 export interface ChipStyle extends BaseStyle {
 }
+declare const chipStyle: BaseStyle
+export default chipStyle

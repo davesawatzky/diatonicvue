@@ -33,3 +33,5 @@ export declare enum ConfirmDialogClasses {
 }
 export interface ConfirmDialogStyle extends BaseStyle {
 }
+declare const confirmDialogStyle: BaseStyle
+export default confirmDialogStyle

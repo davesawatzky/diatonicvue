@@ -77,3 +77,5 @@ export declare enum AutoCompleteClasses {
 }
 export interface AutoCompleteStyle extends BaseStyle {
 }
+declare const autoCompleteStyle: BaseStyle
+export default autoCompleteStyle

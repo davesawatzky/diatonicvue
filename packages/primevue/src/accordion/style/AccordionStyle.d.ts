@@ -17,3 +17,5 @@ export declare enum AccordionClasses {
 }
 export interface AccordionStyle extends BaseStyle {
 }
+declare const accordionStyle: BaseStyle
+export default accordionStyle

@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./AutoCompleteStyle.js",
-  "module": "./AutoCompleteStyle.js",
+  "main": "./AutoCompleteStyle.ts",
+  "module": "./AutoCompleteStyle.ts",
   "types": "./AutoCompleteStyle.d.ts"
 }

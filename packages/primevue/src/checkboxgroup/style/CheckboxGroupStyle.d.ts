@@ -17,3 +17,5 @@ export declare enum CheckboxGroupClasses {
 }
 export interface CheckboxGroupStyle extends BaseStyle {
 }
+declare const checkboxGroupStyle: BaseStyle
+export default checkboxGroupStyle

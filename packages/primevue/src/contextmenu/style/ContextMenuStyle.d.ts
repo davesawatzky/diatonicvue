@@ -54,3 +54,5 @@ export declare enum ContextMenuClasses {
 }
 export interface ContextMenuStyle extends BaseStyle {
 }
+declare const contextMenuStyle: BaseStyle
+export default contextMenuStyle

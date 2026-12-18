@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./DataViewStyle.js",
-  "module": "./DataViewStyle.js",
+  "main": "./DataViewStyle.ts",
+  "module": "./DataViewStyle.ts",
   "types": "./DataViewStyle.d.ts"
 }

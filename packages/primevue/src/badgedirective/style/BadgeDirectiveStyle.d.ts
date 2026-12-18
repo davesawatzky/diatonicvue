@@ -14,3 +14,5 @@ export declare enum BadgeDirectiveClasses {
 }
 export interface BadgeDirectiveStyle extends BaseStyle {
 }
+declare const badgeDirectiveStyle: BaseStyle
+export default badgeDirectiveStyle

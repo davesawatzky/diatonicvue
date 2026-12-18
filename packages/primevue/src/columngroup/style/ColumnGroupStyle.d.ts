@@ -14,3 +14,5 @@ export declare enum ColumnGroupClasses {
 }
 export interface ColumnGroupStyle extends BaseStyle {
 }
+declare const columnGroupStyle: BaseStyle
+export default columnGroupStyle

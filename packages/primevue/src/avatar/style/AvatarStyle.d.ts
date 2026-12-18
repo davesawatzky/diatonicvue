@@ -25,3 +25,5 @@ export declare enum AvatarClasses {
 }
 export interface AvatarStyle extends BaseStyle {
 }
+declare const avatarStyle: BaseStyle
+export default avatarStyle

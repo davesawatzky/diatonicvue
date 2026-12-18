@@ -69,3 +69,5 @@ export declare enum CarouselClasses {
 }
 export interface CarouselStyle extends BaseStyle {
 }
+declare const carouselStyle: BaseStyle
+export default carouselStyle

@@ -17,3 +17,5 @@ export declare enum AccordionPanelClasses {
 }
 export interface AccordionPanelStyle extends BaseStyle {
 }
+declare const accordionPanelStyle: BaseStyle
+export default accordionPanelStyle

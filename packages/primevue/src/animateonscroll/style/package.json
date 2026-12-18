@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./AnimateOnScrollStyle.js",
-  "module": "./AnimateOnScrollStyle.js",
+  "main": "./AnimateOnScrollStyle.ts",
+  "module": "./AnimateOnScrollStyle.ts",
   "types": "./AnimateOnScrollStyle.d.ts"
 }

@@ -13,3 +13,5 @@ export declare enum AnimateOnScrollClasses {
 }
 export interface AnimateOnScrollStyle extends BaseStyle {
 }
+declare const animateOnScrollStyle: BaseStyle
+export default animateOnScrollStyle

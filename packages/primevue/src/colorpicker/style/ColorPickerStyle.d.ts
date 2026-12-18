@@ -45,3 +45,5 @@ export declare enum ColorPickerClasses {
 }
 export interface ColorPickerStyle extends BaseStyle {
 }
+declare const colorPickerStyle: BaseStyle
+export default colorPickerStyle

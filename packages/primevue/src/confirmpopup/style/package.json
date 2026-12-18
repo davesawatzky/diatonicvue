@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ConfirmPopupStyle.js",
-  "module": "./ConfirmPopupStyle.js",
+  "main": "./ConfirmPopupStyle.ts",
+  "module": "./ConfirmPopupStyle.ts",
   "types": "./ConfirmPopupStyle.d.ts"
 }

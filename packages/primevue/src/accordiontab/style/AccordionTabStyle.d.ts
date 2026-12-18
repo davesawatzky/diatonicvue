@@ -14,3 +14,5 @@ export declare enum AccordionTabClasses {
 }
 export interface AccordionTabStyle extends BaseStyle {
 }
+declare const accordionTabStyle: BaseStyle
+export default accordionTabStyle

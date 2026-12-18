@@ -17,3 +17,5 @@ export declare enum ChartClasses {
 }
 export interface ChartStyle extends BaseStyle {
 }
+declare const chartStyle: BaseStyle
+export default chartStyle

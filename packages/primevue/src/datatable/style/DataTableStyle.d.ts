@@ -205,3 +205,5 @@ export declare enum DataTableClasses {
 }
 export interface DataTableStyle extends BaseStyle {
 }
+declare const dataTableStyle: BaseStyle
+export default dataTableStyle

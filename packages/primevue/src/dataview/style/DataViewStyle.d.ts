@@ -37,3 +37,5 @@ export declare enum DataViewClasses {
 }
 export interface DataViewStyle extends BaseStyle {
 }
+declare const dataViewStyle: BaseStyle
+export default dataViewStyle

@@ -21,3 +21,5 @@ export declare enum AccordionContentClasses {
 }
 export interface AccordionContentStyle extends BaseStyle {
 }
+declare const accordionContentStyle: BaseStyle
+export default accordionContentStyle

@@ -69,3 +69,5 @@ export declare enum CascadeSelectClasses {
 }
 export interface CascadeSelectStyle extends BaseStyle {
 }
+declare const cascadeSelectStyle: BaseStyle
+export default cascadeSelectStyle

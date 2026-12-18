@@ -49,3 +49,5 @@ export declare enum BreadcrumbClasses {
 }
 export interface BreadcrumbStyle extends BaseStyle {
 }
+declare const breadcrumbStyle: BaseStyle
+export default breadcrumbStyle

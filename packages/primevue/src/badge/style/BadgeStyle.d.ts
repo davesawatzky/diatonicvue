@@ -17,3 +17,5 @@ export declare enum BadgeClasses {
 }
 export interface BadgeStyle extends BaseStyle {
 }
+declare const badgeStyle: BaseStyle
+export default badgeStyle

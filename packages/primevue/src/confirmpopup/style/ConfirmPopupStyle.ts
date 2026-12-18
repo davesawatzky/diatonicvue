@@ -8,6 +8,8 @@
  *
  */
 import type { BaseStyle } from '@primevue/core/base/style'
+import { style } from '@primeuix/styles/confirmpopup'
+import BaseStyleRuntime from '@primevue/core/base/style'
 
 export enum ConfirmPopupClasses {
   /**
@@ -41,3 +43,31 @@ export enum ConfirmPopupClasses {
 }
 
 export interface ConfirmPopupStyle extends BaseStyle {}
+
+/* ------------------------------------------------------------------ *
+ * js-to-ts-parity (batch 7): runtime merged from ConfirmPopupStyle.js.
+ * AD-7: zero runtime delta — every annotation/assertion is compile-time
+ * only; the transpile diff is the documented style-module classes (the
+ * checked-in d.ts always declared the classes enum, the runtime now
+ * provides it; the const-ified default export; the BaseStyle import
+ * rename — the verbatim types block binds the name `BaseStyle` to the
+ * interface from the same module).
+ * ------------------------------------------------------------------ */
+
+const classes = {
+  root: 'p-confirmpopup p-component',
+  content: 'p-confirmpopup-content',
+  icon: 'p-confirmpopup-icon',
+  message: 'p-confirmpopup-message',
+  footer: 'p-confirmpopup-footer',
+  pcRejectButton: 'p-confirmpopup-reject-button',
+  pcAcceptButton: 'p-confirmpopup-accept-button',
+}
+
+const confirmPopupStyle: BaseStyle = BaseStyleRuntime.extend({
+  name: 'confirmpopup',
+  style,
+  classes,
+})
+
+export default confirmPopupStyle

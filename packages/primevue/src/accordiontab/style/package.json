@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./AccordionTabStyle.js",
-  "module": "./AccordionTabStyle.js",
+  "main": "./AccordionTabStyle.ts",
+  "module": "./AccordionTabStyle.ts",
   "types": "./AccordionTabStyle.d.ts"
 }
