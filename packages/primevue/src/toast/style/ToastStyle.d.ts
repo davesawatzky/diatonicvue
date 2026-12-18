@@ -49,3 +49,5 @@ export declare enum ToastClasses {
 }
 export interface ToastStyle extends BaseStyle {
 }
+declare const toastStyle: BaseStyle
+export default toastStyle

@@ -13,3 +13,5 @@ export declare enum StyleClassClasses {
 }
 export interface StyleClassStyle extends BaseStyle {
 }
+declare const styleClassStyle: BaseStyle
+export default styleClassStyle

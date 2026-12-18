@@ -17,3 +17,5 @@ export declare enum TabClasses {
 }
 export interface TabStyle extends BaseStyle {
 }
+declare const tabStyle: BaseStyle
+export default tabStyle

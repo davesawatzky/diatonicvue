@@ -25,3 +25,5 @@ export declare enum SplitButtonClasses {
 }
 export interface SplitButtonStyle extends BaseStyle {
 }
+declare const splitButtonStyle: BaseStyle
+export default splitButtonStyle

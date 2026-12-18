@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./SplitterPanelStyle.js",
-  "module": "./SplitterPanelStyle.js",
+  "main": "./SplitterPanelStyle.ts",
+  "module": "./SplitterPanelStyle.ts",
   "types": "./SplitterPanelStyle.d.ts"
 }

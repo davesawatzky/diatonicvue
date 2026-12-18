@@ -29,3 +29,5 @@ export declare enum ToolbarClasses {
 }
 export interface ToolbarStyle extends BaseStyle {
 }
+declare const toolbarStyle: BaseStyle
+export default toolbarStyle

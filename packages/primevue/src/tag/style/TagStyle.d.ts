@@ -25,3 +25,5 @@ export declare enum TagClasses {
 }
 export interface TagStyle extends BaseStyle {
 }
+declare const tagStyle: BaseStyle
+export default tagStyle

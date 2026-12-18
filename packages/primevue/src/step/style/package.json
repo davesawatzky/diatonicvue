@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./StepStyle.js",
-  "module": "./StepStyle.js",
+  "main": "./StepStyle.ts",
+  "module": "./StepStyle.ts",
   "types": "./StepStyle.d.ts"
 }

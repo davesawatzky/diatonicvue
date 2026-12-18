@@ -8,6 +8,8 @@
  *
  */
 import type { BaseStyle } from '@primevue/core/base/style'
+import { style } from '@primeuix/styles/terminal'
+import BaseStyleRuntime from '@primevue/core/base/style'
 
 export enum TerminalClasses {
   /**
@@ -49,3 +51,36 @@ export enum TerminalClasses {
 }
 
 export interface TerminalStyle extends BaseStyle {}
+
+/* ------------------------------------------------------------------ *
+ * js-to-ts-parity (batch 10): runtime merged from TerminalStyle.js.
+ * AD-7: zero runtime delta — every annotation/assertion is compile-time
+ * only; the transpile diff is the documented style-module classes (the
+ * checked-in d.ts always declared the classes enum, the runtime now
+ * provides it; the const-ified default export; the BaseStyle import
+ * rename — the verbatim types block binds the name `BaseStyle` to the
+ * interface from the same module). The local `ClassParams` interface
+ * gives the class-map callbacks a permissive view of the style-pipeline
+ * params bag (house pattern: `Record<string, unknown>`); it is not
+ * referenced by the public surface and does not emit.
+ * ------------------------------------------------------------------ */
+
+const classes = {
+  root: 'p-terminal p-component',
+  welcomeMessage: 'p-terminal-welcome-message',
+  commandList: 'p-terminal-command-list',
+  command: 'p-terminal-command',
+  commandValue: 'p-terminal-command-value',
+  commandResponse: 'p-terminal-command-response',
+  prompt: 'p-terminal-prompt',
+  promptLabel: 'p-terminal-prompt-label',
+  promptValue: 'p-terminal-prompt-value',
+}
+
+const terminalStyle: BaseStyle = BaseStyleRuntime.extend({
+  name: 'terminal',
+  style,
+  classes,
+})
+
+export default terminalStyle

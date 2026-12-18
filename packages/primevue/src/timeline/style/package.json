@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./TimelineStyle.js",
-  "module": "./TimelineStyle.js",
+  "main": "./TimelineStyle.ts",
+  "module": "./TimelineStyle.ts",
   "types": "./TimelineStyle.d.ts"
 }

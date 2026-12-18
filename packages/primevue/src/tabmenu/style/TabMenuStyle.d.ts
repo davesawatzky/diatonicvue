@@ -41,3 +41,5 @@ export declare enum TabMenuClasses {
 }
 export interface TabMenuStyle extends BaseStyle {
 }
+declare const tabMenuStyle: BaseStyle
+export default tabMenuStyle

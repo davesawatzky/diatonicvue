@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./TooltipStyle.js",
-  "module": "./TooltipStyle.js",
+  "main": "./TooltipStyle.ts",
+  "module": "./TooltipStyle.ts",
   "types": "./TooltipStyle.d.ts"
 }

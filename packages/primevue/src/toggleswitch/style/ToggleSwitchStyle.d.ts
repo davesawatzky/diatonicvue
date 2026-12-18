@@ -29,3 +29,5 @@ export declare enum ToggleSwitchClasses {
 }
 export interface ToggleSwitchStyle extends BaseStyle {
 }
+declare const toggleSwitchStyle: BaseStyle
+export default toggleSwitchStyle

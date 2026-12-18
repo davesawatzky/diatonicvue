@@ -29,3 +29,5 @@ export declare enum StepClasses {
 }
 export interface StepStyle extends BaseStyle {
 }
+declare const stepStyle: BaseStyle
+export default stepStyle

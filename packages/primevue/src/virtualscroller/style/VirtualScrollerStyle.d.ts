@@ -33,3 +33,5 @@ export declare enum VirtualScrollerClasses {
 }
 export interface VirtualScrollerStyle extends BaseStyle {
 }
+declare const virtualScrollerStyle: BaseStyle
+export default virtualScrollerStyle

@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ToolbarStyle.js",
-  "module": "./ToolbarStyle.js",
+  "main": "./ToolbarStyle.ts",
+  "module": "./ToolbarStyle.ts",
   "types": "./ToolbarStyle.d.ts"
 }

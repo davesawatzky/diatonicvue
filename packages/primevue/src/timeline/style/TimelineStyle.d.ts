@@ -41,3 +41,5 @@ export declare enum TimelineClasses {
 }
 export interface TimelineStyle extends BaseStyle {
 }
+declare const timelineStyle: BaseStyle
+export default timelineStyle

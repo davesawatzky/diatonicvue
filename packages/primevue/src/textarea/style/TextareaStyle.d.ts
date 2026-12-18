@@ -17,3 +17,5 @@ export declare enum TextareaClasses {
 }
 export interface TextareaStyle extends BaseStyle {
 }
+declare const textareaStyle: BaseStyle
+export default textareaStyle

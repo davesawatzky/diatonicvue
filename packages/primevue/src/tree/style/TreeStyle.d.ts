@@ -69,3 +69,5 @@ export declare enum TreeClasses {
 }
 export interface TreeStyle extends BaseStyle {
 }
+declare const treeStyle: BaseStyle
+export default treeStyle

@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./TagStyle.js",
-  "module": "./TagStyle.js",
+  "main": "./TagStyle.ts",
+  "module": "./TagStyle.ts",
   "types": "./TagStyle.d.ts"
 }

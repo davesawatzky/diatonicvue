@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./StepListStyle.js",
-  "module": "./StepListStyle.js",
+  "main": "./StepListStyle.ts",
+  "module": "./StepListStyle.ts",
   "types": "./StepListStyle.d.ts"
 }

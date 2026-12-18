@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./VirtualScrollerStyle.js",
-  "module": "./VirtualScrollerStyle.js",
+  "main": "./VirtualScrollerStyle.ts",
+  "module": "./VirtualScrollerStyle.ts",
   "types": "./VirtualScrollerStyle.d.ts"
 }

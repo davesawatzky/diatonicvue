@@ -17,3 +17,5 @@ export declare enum SplitterPanelClasses {
 }
 export interface SplitterPanelStyle extends BaseStyle {
 }
+declare const splitterPanelStyle: BaseStyle
+export default splitterPanelStyle

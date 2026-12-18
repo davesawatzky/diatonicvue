@@ -25,3 +25,5 @@ export declare enum SplitterClasses {
 }
 export interface SplitterStyle extends BaseStyle {
 }
+declare const splitterStyle: BaseStyle
+export default splitterStyle

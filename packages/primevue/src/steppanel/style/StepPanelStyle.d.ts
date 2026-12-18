@@ -17,3 +17,5 @@ export declare enum StepPanelClasses {
 }
 export interface StepPanelStyle extends BaseStyle {
 }
+declare const stepPanelStyle: BaseStyle
+export default stepPanelStyle

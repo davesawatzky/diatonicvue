@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./TabViewStyle.js",
-  "module": "./TabViewStyle.js",
+  "main": "./TabViewStyle.ts",
+  "module": "./TabViewStyle.ts",
   "types": "./TabViewStyle.d.ts"
 }

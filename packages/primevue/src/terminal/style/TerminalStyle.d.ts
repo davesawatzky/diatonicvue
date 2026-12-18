@@ -49,3 +49,5 @@ export declare enum TerminalClasses {
 }
 export interface TerminalStyle extends BaseStyle {
 }
+declare const terminalStyle: BaseStyle
+export default terminalStyle

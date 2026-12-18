@@ -41,3 +41,5 @@ export declare enum SpeedDialClasses {
 }
 export interface SpeedDialStyle extends BaseStyle {
 }
+declare const speedDialStyle: BaseStyle
+export default speedDialStyle

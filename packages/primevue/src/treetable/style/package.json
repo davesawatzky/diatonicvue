@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./TreeTableStyle.js",
-  "module": "./TreeTableStyle.js",
+  "main": "./TreeTableStyle.ts",
+  "module": "./TreeTableStyle.ts",
   "types": "./TreeTableStyle.d.ts"
 }

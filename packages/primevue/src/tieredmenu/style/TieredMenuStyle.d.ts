@@ -61,3 +61,5 @@ export declare enum TieredMenuClasses {
 }
 export interface TieredMenuStyle extends BaseStyle {
 }
+declare const tieredMenuStyle: BaseStyle
+export default tieredMenuStyle

@@ -21,3 +21,5 @@ export declare enum StepperClasses {
 }
 export interface StepperStyle extends BaseStyle {
 }
+declare const stepperStyle: BaseStyle
+export default stepperStyle

@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./TieredMenuStyle.js",
-  "module": "./TieredMenuStyle.js",
+  "main": "./TieredMenuStyle.ts",
+  "module": "./TieredMenuStyle.ts",
   "types": "./TieredMenuStyle.d.ts"
 }

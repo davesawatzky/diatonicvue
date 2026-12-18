@@ -25,3 +25,5 @@ export declare enum TooltipClasses {
 }
 export interface TooltipStyle extends BaseStyle {
 }
+declare const tooltipStyle: BaseStyle
+export default tooltipStyle

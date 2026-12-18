@@ -25,3 +25,5 @@ export declare enum ToggleButtonClasses {
 }
 export interface ToggleButtonStyle extends BaseStyle {
 }
+declare const toggleButtonStyle: BaseStyle
+export default toggleButtonStyle
