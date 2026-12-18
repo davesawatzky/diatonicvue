@@ -67,4 +67,4 @@ export interface useFormOptions {
   validateOnMount?: boolean | string[]
   validateOnSubmit?: boolean | string[]
 }
-export declare function useForm(options: useFormOptions): useFormReturn
+export declare function useForm(options?: useFormOptions): useFormReturn

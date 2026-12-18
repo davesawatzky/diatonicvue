@@ -144,4 +144,4 @@ the delta is declaration-only) → ledger backfill. Do NOT touch `stash@{0}`.
 
 | Module | Surface | Decision |
 |--------|---------|----------|
-| (populated per batch — expect each merged module's `.d.ts` to gain its runtime default/function export, the additive class already flagged for the 123 primevue styles) | | |
+| useform (batch 3) | regenerated `index.d.ts`: `useForm(options: useFormOptions)` → `useForm(options?: useFormOptions)` | AD-3 additive. The runtime default `= {}` was always in the `.js` (L75); the checked-in declaration omitted it — the regenerated declaration is now faithful to the runtime. Batches 1–2: zero d.ts delta (drift gate verified). |

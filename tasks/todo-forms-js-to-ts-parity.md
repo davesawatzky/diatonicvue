@@ -56,7 +56,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
 
 ## Phase 2: resolvers (trivial runtimes + the zod edge case)
 
-- [ ] **Batch 2 — joi, yup, superstruct, valibot, zod.** The four clean ones:
+- [x] **Batch 2 — joi, yup, superstruct, valibot, zod.** The four clean ones:
       delete the `.js` (the identical `.ts` twin already re-exports); verify
       rollup `addResolvers` picks `.ts`; regenerate `.d.ts`. **zod**: create
       `index.ts` (1-line re-export), delete `index.js`; **verify empirically**
@@ -65,13 +65,39 @@ the plan's flag list; counts are re-measured, never quoted from memory.
       package.json `./*` resolution as needed. Gates: typecheck (zod still
       excluded) · eslint · dts:drift · any:ratchet · build + dist diff. Commit.
 
-### Checkpoint: after Batch 2
-- [ ] No resolver `.js` remains (or zod deferred with rationale recorded)
-- [ ] dts:drift green for forms
+### Checkpoint: after Batch 2 — DONE, commit `580423169`
+- [x] No resolver `.js` remains (or zod deferred with rationale recorded)
+- [x] dts:drift green for forms
+
+**Batch 2 findings (2026-12-18):**
+- zod edge case **resolved empirically — no deferral**: generate-dts builds
+  its program from explicit rootNames and its `ownDiagnostics` filter only
+  rejects on errors in the module files themselves; the third-party zod-3
+  TS2614 (in `@primeuix/forms`' d.mts — why the folder is tsconfig-excluded)
+  does not block. `zod/index.d.ts` regenerates byte-identical.
+- **`"./*"` wildcard repoint DEFERRED to batch 3** (plan adjustment): useform's
+  `.ts` twin is still type-only, so a premature `"./*" → index.ts` repoint
+  would break runtime resolution of `@primevue/forms/useform`. Batch 2 uses
+  explicit `./resolvers/*` entries → `.ts` instead (widest tooling
+  compatibility); the wildcard repoint lands in batch 3 with the last
+  index.js runtime folder.
+- Resolver folder-level `package.json` shims repointed `main`/`module` →
+  `./index.ts` (core usestyle's converted convention). The rollup
+  `update.packageJson` hook rewrites dist copies to `./index.mjs` regardless,
+  so dist is unaffected by the source shim value.
+- No runtime consumers of `@primevue/forms/useform` or `/resolvers/*` exist
+  outside the package in this repo (docs live elsewhere) — the exports map
+  exists for the published package; kept correct regardless.
+- AD-7: all five dist resolver modules **BYTE-IDENTICAL** to baseline
+  (strongest zero-delta form). git recorded zod as a 100% rename.
+- Gate results: typecheck 0E · eslint 0E/148W · ratchet forms 131 (flat) ·
+  build exit 0 (rollup `addResolvers` picked all five from `.ts` via the
+  `.vue > .js > .ts` fall-through, no rollup change needed) · dts:drift
+  green post-commit.
 
 ## Phase 3: useform (the substantive runtime)
 
-- [ ] **Batch 3 — useform/index.js → index.ts.** Merge the 297-line runtime
+- [x] **Batch 3 — useform/index.js → index.ts.** Merge the 297-line runtime
       (`useForm` + tryOnMounted/watchPausable/groupKeys/getValueByPath) into the
       types module; `export declare function useForm` → `export function
       useForm`. Type the body from the existing permissive interfaces + `as`
@@ -83,9 +109,81 @@ the plan's flag list; counts are re-measured, never quoted from memory.
       diff** · showcase preview smoke (forms docs exercise `useForm`). Commit.
 
 ### Checkpoint: after Batch 3
-- [ ] any:ratchet forms ≤ 131 (record the exact count)
-- [ ] dist/useform/index.mjs functionally identical to baseline (AD-7)
-- [ ] showcase forms docs render + validate (runtime smoke)
+- [x] any:ratchet forms ≤ 131 — **131, flat** (merged runtime adds zero tokens)
+- [x] dist/useform/index.mjs functionally identical to baseline (AD-7) —
+      byte-identical modulo comments after printer normalization (strongest
+      form achieved for a substantive runtime; batch 2's byte-identity was
+      trivial re-export shims)
+- [x] showcase forms docs render + validate (runtime smoke) —
+      `pnpm --filter showcase build` exit 0, zero errors (client + SSR +
+      nitro, 35.5s): the forms docs graph (105 resolver imports + barrel)
+      and `Form.vue`'s `useForm` value import bundled from source through
+      the repointed exports map. Build left zero tracked delta.
+
+**Batch 3 findings (2026-12-18):**
+- **Parity proof (AD-7):** transpiled the merged `.ts` and the original `.js`
+  through the build's exact printer (`ts.transpileModule`, ES2022/ESNext/
+  noImplicitUseStrict — `scripts/rollup-plugin-ts.mjs`); output is a strict
+  comment superset of the original (**+20/−0 lines** — the provenance block
+  and the groupKeys comment). Every cast (`as useFormFieldProps`,
+  `as unknown as number`, `reduce<unknown>`, event intersection types,
+  `UseFormRuntimeResult` annotations) erases byte-identically.
+- **Dist gate:** the TS-derived dist is re-printed by the tsc printer
+  (4-space, semicolons, `return;`) unlike the `.js` pass-through baseline;
+  proved identical by running both dists through the same printer with
+  `removeComments` → **byte-identical**. The `return`+newline → `return;`
+  delta is a printer artifact (a newline after `return` is already ASI
+  `return;` — both parse identically).
+- **Zero new `any` tokens** typing the 297-line runtime (ratchet 131 flat;
+  the file keeps the same 29, all in the permissive interfaces). The 8
+  initial typecheck errors and fixes:
+  - `watchPausable`: local `UseFormWatcher` interface (structurally = the
+    published `_watcher` shape → restores the verbatim `_watcher,`);
+    callback as plain 2-param type with `oldValue: T | undefined` — Vue's
+    `MaybeUndefined` is honest about the first `undefined` call with
+    `immediate: true` (TS2554/TS2322/TS2345).
+  - `groupKeys`: `isNaN(arr[idx + 1] as unknown as number)` — keeps the
+    eslint-disable and the intentional `undefined`→`true` end-of-path quirk
+    (TS2345).
+  - `getValueByPath`: `reduce<unknown>` (TS2769).
+  - `mergeProps`: cast both `resolve(...)` results to `useFormFieldProps` —
+    its `[key: string]: any` index satisfies vue's `Data & VNodeProps` with
+    zero new any (TS2339/TS2345).
+  - Event handlers: `(event as Event & { value: unknown }).value` — the DOM
+    `InputEvent` has no `.value` (2× TS2339).
+  - `validate()`: no bag variables — annotated `let result: UseFormRuntimeResult`
+    / `const fieldResult: UseFormRuntimeResult` directly (local `unknown`-based
+    runtime-view interface), keeping original statement text → no new runtime
+    variables in dist.
+- Regenerated d.ts diff = **exactly one line**: `useForm(options:
+  useFormOptions)` → `useForm(options?: useFormOptions)` (AD-3 additive —
+  the runtime default `= {}` was always in the `.js` at L75; the checked-in
+  declaration omitted it). Recorded on the plan's flag list.
+- **Stale folder `package.json` shims fixed (batch 1 oversight):**
+  `src/form/style` + `src/formfield/style` still pointed at the deleted
+  `./FormStyle.js`/`./FormFieldStyle.js` → repointed `.ts`; useform shim →
+  `./index.ts`. (Rollup's `update.packageJson` hook rewrites the dist copies
+  to `.mjs` regardless — batch 2 rationale applies.)
+- Exports map: `"./*"` → `./src/*/index.ts` safe — useform is the only folder
+  with a runtime `index.*` left; every other wildcard candidate has an
+  explicit entry. Node `import.meta.resolve` verified: `useform`→`.ts`,
+  `.`→`.js` (barrel — batch 4), resolvers→`.ts`, styles→`.ts`.
+- The barrel does NOT export `useform` (only form/formfield/styles) — the
+  real `@primevue/forms/useform` consumer is `Form.vue` (value import),
+  covered by the forms rollup build (alias path, dist proven identical) +
+  node resolution (exports path). Showcase docs import no `useForm`
+  directly (105 resolver imports + 2 barrel imports).
+- **Ratchet trap:** the counter counts tokens in comments ("deliberately
+  coarse") — the first-draft provenance comment contained three literal
+  `any` tokens (would have been 134 > 131); reworded to hold the ceiling.
+- eslint: **0E/148W — exactly baseline**. `--fix` resolved 5 self-introduced
+  formatting errors (ternary indents ×2, onChange indent, eol-last) +
+  type-import order (type imports erase → output order unchanged; parity
+  re-verified post-fix). `ts/no-use-before-define` (`reset` — .ts-only rule,
+  same structure in the original `.js`) nets out against the 148.
+- Gate results: typecheck 0E · eslint 0E/148W · ratchet forms 131 (flat) ·
+  build exit 0 · dist parity byte-identical · dts:drift green post-commit ·
+  showcase smoke: see checkpoint above.
 
 ## Phase 4: barrel
 

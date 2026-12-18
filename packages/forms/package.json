@@ -24,7 +24,7 @@
     "./resolvers/valibot": "./src/resolvers/valibot/index.ts",
     "./resolvers/yup": "./src/resolvers/yup/index.ts",
     "./resolvers/zod": "./src/resolvers/zod/index.ts",
-    "./*": "./src/*/index.js"
+    "./*": "./src/*/index.ts"
   },
   "main": "./src/index.js",
   "module": "./src/index.js",

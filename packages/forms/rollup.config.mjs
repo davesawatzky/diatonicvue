@@ -58,7 +58,7 @@ const ALIAS_ENTRIES = [
   },
   {
     find: '@primevue/forms/useform',
-    replacement: path.resolve(__dirname, './src/useform/index.js'),
+    replacement: path.resolve(__dirname, './src/useform/index.ts'),
   },
 ]
 
@@ -262,7 +262,7 @@ function addResolvers() {
 }
 
 function addUseForm() {
-  ENTRY.format.es({ input: `${process.env.INPUT_DIR}useform/index.js`, output: `${process.env.OUTPUT_DIR}useform/index` })
+  ENTRY.format.es({ input: `${process.env.INPUT_DIR}useform/index.ts`, output: `${process.env.OUTPUT_DIR}useform/index` })
 }
 
 function addLibrary() {

@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./FormFieldStyle.js",
-  "module": "./FormFieldStyle.js",
+  "main": "./FormFieldStyle.ts",
+  "module": "./FormFieldStyle.ts",
   "types": "./FormFieldStyle.d.ts"
 }

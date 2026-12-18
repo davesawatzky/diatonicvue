@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./FormStyle.js",
-  "module": "./FormStyle.js",
+  "main": "./FormStyle.ts",
+  "module": "./FormStyle.ts",
   "types": "./FormStyle.d.ts"
 }
