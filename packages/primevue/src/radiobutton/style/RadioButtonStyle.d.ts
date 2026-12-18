@@ -29,3 +29,5 @@ export declare enum RadioButtonClasses {
 }
 export interface RadioButtonStyle extends BaseStyle {
 }
+declare const radioButtonStyle: BaseStyle
+export default radioButtonStyle

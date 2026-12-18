@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./RadioButtonStyle.js",
-  "module": "./RadioButtonStyle.js",
+  "main": "./RadioButtonStyle.ts",
+  "module": "./RadioButtonStyle.ts",
   "types": "./RadioButtonStyle.d.ts"
 }

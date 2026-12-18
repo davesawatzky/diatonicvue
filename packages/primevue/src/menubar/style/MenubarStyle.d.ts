@@ -65,3 +65,5 @@ export declare enum MenubarClasses {
 }
 export interface MenubarStyle extends BaseStyle {
 }
+declare const menubarStyle: BaseStyle
+export default menubarStyle

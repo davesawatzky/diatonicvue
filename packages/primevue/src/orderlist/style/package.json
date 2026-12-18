@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./OrderListStyle.js",
-  "module": "./OrderListStyle.js",
+  "main": "./OrderListStyle.ts",
+  "module": "./OrderListStyle.ts",
   "types": "./OrderListStyle.d.ts"
 }

@@ -21,3 +21,5 @@ export declare enum ScrollTopClasses {
 }
 export interface ScrollTopStyle extends BaseStyle {
 }
+declare const scrollTopStyle: BaseStyle
+export default scrollTopStyle

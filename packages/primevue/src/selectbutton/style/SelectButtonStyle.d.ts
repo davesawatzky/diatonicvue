@@ -17,3 +17,5 @@ export declare enum SelectButtonClasses {
 }
 export interface SelectButtonStyle extends BaseStyle {
 }
+declare const selectButtonStyle: BaseStyle
+export default selectButtonStyle

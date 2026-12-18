@@ -17,3 +17,5 @@ export declare enum SkeletonClasses {
 }
 export interface SkeletonStyle extends BaseStyle {
 }
+declare const skeletonStyle: BaseStyle
+export default skeletonStyle

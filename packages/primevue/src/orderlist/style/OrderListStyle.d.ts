@@ -21,3 +21,5 @@ export declare enum OrderListClasses {
 }
 export interface OrderListStyle extends BaseStyle {
 }
+declare const orderListStyle: BaseStyle
+export default orderListStyle

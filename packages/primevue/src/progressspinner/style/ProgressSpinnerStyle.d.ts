@@ -25,3 +25,5 @@ export declare enum ProgressSpinnerClasses {
 }
 export interface ProgressSpinnerStyle extends BaseStyle {
 }
+declare const progressSpinnerStyle: BaseStyle
+export default progressSpinnerStyle

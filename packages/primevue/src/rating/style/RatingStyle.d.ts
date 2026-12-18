@@ -29,3 +29,5 @@ export declare enum RatingClasses {
 }
 export interface RatingStyle extends BaseStyle {
 }
+declare const ratingStyle: BaseStyle
+export default ratingStyle

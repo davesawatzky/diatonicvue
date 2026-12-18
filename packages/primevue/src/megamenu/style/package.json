@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./MegaMenuStyle.js",
-  "module": "./MegaMenuStyle.js",
+  "main": "./MegaMenuStyle.ts",
+  "module": "./MegaMenuStyle.ts",
   "types": "./MegaMenuStyle.d.ts"
 }

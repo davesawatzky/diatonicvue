@@ -57,3 +57,5 @@ export declare enum MenuClasses {
 }
 export interface MenuStyle extends BaseStyle {
 }
+declare const menuStyle: BaseStyle
+export default menuStyle

@@ -81,3 +81,5 @@ export declare enum PaginatorClasses {
 }
 export interface PaginatorStyle extends BaseStyle {
 }
+declare const paginatorStyle: BaseStyle
+export default paginatorStyle

@@ -17,3 +17,5 @@ export declare enum OverlayBadgeClasses {
 }
 export interface OverlayBadgeStyle extends BaseStyle {
 }
+declare const overlayBadgeStyle: BaseStyle
+export default overlayBadgeStyle

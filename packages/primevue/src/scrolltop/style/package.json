@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ScrollTopStyle.js",
-  "module": "./ScrollTopStyle.js",
+  "main": "./ScrollTopStyle.ts",
+  "module": "./ScrollTopStyle.ts",
   "types": "./ScrollTopStyle.d.ts"
 }

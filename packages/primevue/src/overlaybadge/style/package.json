@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./OverlayBadgeStyle.js",
-  "module": "./OverlayBadgeStyle.js",
+  "main": "./OverlayBadgeStyle.ts",
+  "module": "./OverlayBadgeStyle.ts",
   "types": "./OverlayBadgeStyle.d.ts"
 }

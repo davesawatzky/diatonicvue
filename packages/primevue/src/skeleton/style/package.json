@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./SkeletonStyle.js",
-  "module": "./SkeletonStyle.js",
+  "main": "./SkeletonStyle.ts",
+  "module": "./SkeletonStyle.ts",
   "types": "./SkeletonStyle.d.ts"
 }

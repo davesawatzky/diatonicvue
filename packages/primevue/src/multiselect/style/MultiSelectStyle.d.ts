@@ -89,3 +89,5 @@ export declare enum MultiSelectClasses {
 }
 export interface MultiSelectStyle extends BaseStyle {
 }
+declare const multiSelectStyle: BaseStyle
+export default multiSelectStyle

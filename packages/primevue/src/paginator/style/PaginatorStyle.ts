@@ -8,6 +8,8 @@
  *
  */
 import type { BaseStyle } from '@primevue/core/base/style'
+import { style } from '@primeuix/styles/paginator'
+import BaseStyleRuntime from '@primevue/core/base/style'
 
 export enum PaginatorClasses {
   /**
@@ -81,3 +83,88 @@ export enum PaginatorClasses {
 }
 
 export interface PaginatorStyle extends BaseStyle {}
+
+/* ------------------------------------------------------------------ *
+ * js-to-ts-parity (batch 9): runtime merged from PaginatorStyle.js.
+ * AD-7: zero runtime delta — every annotation/assertion is compile-time
+ * only; the transpile diff is the documented style-module classes (the
+ * checked-in d.ts always declared the classes enum, the runtime now
+ * provides it; the const-ified default export; the BaseStyle import
+ * rename — the verbatim types block binds the name `BaseStyle` to the
+ * interface from the same module). The local `ClassParams` interface
+ * gives the class-map callbacks a permissive view of the style-pipeline
+ * params bag (house pattern: `Record<string, unknown>`); it is not
+ * referenced by the public surface and does not emit.
+ * ------------------------------------------------------------------ */
+
+interface ClassParams {
+  props: Record<string, unknown>
+  instance: {
+    hasBreakpoints: (...args: unknown[]) => unknown
+    $attrs: {
+      disabled: unknown
+    }
+  }
+  key: unknown
+  pageLink: number
+}
+
+const classes: Record<string, string | ((params: ClassParams) => unknown)> = {
+  paginator: ({ instance, key }) => [
+    'p-paginator p-component',
+    {
+      'p-paginator-default': !instance.hasBreakpoints(),
+      [`p-paginator-${key}`]: instance.hasBreakpoints(),
+    },
+  ],
+  content: 'p-paginator-content',
+  contentStart: 'p-paginator-content-start',
+  contentEnd: 'p-paginator-content-end',
+  first: ({ instance }) => [
+    'p-paginator-first',
+    {
+      'p-disabled': instance.$attrs.disabled,
+    },
+  ],
+  firstIcon: 'p-paginator-first-icon',
+  prev: ({ instance }) => [
+    'p-paginator-prev',
+    {
+      'p-disabled': instance.$attrs.disabled,
+    },
+  ],
+  prevIcon: 'p-paginator-prev-icon',
+  next: ({ instance }) => [
+    'p-paginator-next',
+    {
+      'p-disabled': instance.$attrs.disabled,
+    },
+  ],
+  nextIcon: 'p-paginator-next-icon',
+  last: ({ instance }) => [
+    'p-paginator-last',
+    {
+      'p-disabled': instance.$attrs.disabled,
+    },
+  ],
+  lastIcon: 'p-paginator-last-icon',
+  pages: 'p-paginator-pages',
+  page: ({ props, pageLink }) => [
+    'p-paginator-page',
+    {
+      'p-paginator-page-selected': pageLink - 1 === props.page,
+    },
+  ],
+  current: 'p-paginator-current',
+  pcRowPerPageDropdown: 'p-paginator-rpp-dropdown',
+  pcJumpToPageDropdown: 'p-paginator-jtp-dropdown',
+  pcJumpToPageInputText: 'p-paginator-jtp-input',
+}
+
+const paginatorStyle: BaseStyle = BaseStyleRuntime.extend({
+  name: 'paginator',
+  style,
+  classes,
+})
+
+export default paginatorStyle

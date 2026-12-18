@@ -81,3 +81,5 @@ export declare enum MegaMenuClasses {
 }
 export interface MegaMenuStyle extends BaseStyle {
 }
+declare const megaMenuStyle: BaseStyle
+export default megaMenuStyle

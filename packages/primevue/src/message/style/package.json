@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./MessageStyle.js",
-  "module": "./MessageStyle.js",
+  "main": "./MessageStyle.ts",
+  "module": "./MessageStyle.ts",
   "types": "./MessageStyle.d.ts"
 }

@@ -85,3 +85,5 @@ export declare enum SelectClasses {
 }
 export interface SelectStyle extends BaseStyle {
 }
+declare const selectStyle: BaseStyle
+export default selectStyle

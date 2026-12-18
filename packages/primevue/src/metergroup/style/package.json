@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./MeterGroupStyle.js",
-  "module": "./MeterGroupStyle.js",
+  "main": "./MeterGroupStyle.ts",
+  "module": "./MeterGroupStyle.ts",
   "types": "./MeterGroupStyle.d.ts"
 }

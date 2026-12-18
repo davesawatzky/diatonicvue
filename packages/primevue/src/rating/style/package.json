@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./RatingStyle.js",
-  "module": "./RatingStyle.js",
+  "main": "./RatingStyle.ts",
+  "module": "./RatingStyle.ts",
   "types": "./RatingStyle.d.ts"
 }

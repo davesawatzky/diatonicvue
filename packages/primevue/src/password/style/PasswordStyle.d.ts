@@ -49,3 +49,5 @@ export declare enum PasswordClasses {
 }
 export interface PasswordStyle extends BaseStyle {
 }
+declare const passwordStyle: BaseStyle
+export default passwordStyle

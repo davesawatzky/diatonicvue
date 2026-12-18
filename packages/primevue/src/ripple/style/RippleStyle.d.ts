@@ -17,3 +17,5 @@ export declare enum RippleClasses {
 }
 export interface RippleStyle extends BaseStyle {
 }
+declare const rippleStyle: BaseStyle
+export default rippleStyle

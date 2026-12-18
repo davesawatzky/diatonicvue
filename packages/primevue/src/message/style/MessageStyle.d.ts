@@ -37,3 +37,5 @@ export declare enum MessageClasses {
 }
 export interface MessageStyle extends BaseStyle {
 }
+declare const messageStyle: BaseStyle
+export default messageStyle

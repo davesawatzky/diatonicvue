@@ -53,3 +53,5 @@ export declare enum OrganizationChartClasses {
 }
 export interface OrganizationChartStyle extends BaseStyle {
 }
+declare const organizationChartStyle: BaseStyle
+export default organizationChartStyle

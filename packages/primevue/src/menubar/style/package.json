@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./MenubarStyle.js",
-  "module": "./MenubarStyle.js",
+  "main": "./MenubarStyle.ts",
+  "module": "./MenubarStyle.ts",
   "types": "./MenubarStyle.d.ts"
 }

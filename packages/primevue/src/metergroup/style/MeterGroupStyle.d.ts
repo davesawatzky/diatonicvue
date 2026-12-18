@@ -45,3 +45,5 @@ export declare enum MeterGroupClasses {
 }
 export interface MeterGroupStyle extends BaseStyle {
 }
+declare const meterGroupStyle: BaseStyle
+export default meterGroupStyle

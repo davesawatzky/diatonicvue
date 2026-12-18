@@ -21,3 +21,5 @@ export declare enum PopoverClasses {
 }
 export interface PopoverStyle extends BaseStyle {
 }
+declare const popoverStyle: BaseStyle
+export default popoverStyle

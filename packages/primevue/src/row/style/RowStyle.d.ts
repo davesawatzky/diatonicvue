@@ -13,3 +13,5 @@ export declare enum RowClasses {
 }
 export interface RowStyle extends BaseStyle {
 }
+declare const rowStyle: BaseStyle
+export default rowStyle

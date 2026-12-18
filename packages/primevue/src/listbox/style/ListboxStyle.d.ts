@@ -53,3 +53,5 @@ export declare enum ListboxClasses {
 }
 export interface ListboxStyle extends BaseStyle {
 }
+declare const listboxStyle: BaseStyle
+export default listboxStyle

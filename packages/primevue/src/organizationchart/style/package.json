@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./OrganizationChartStyle.js",
-  "module": "./OrganizationChartStyle.js",
+  "main": "./OrganizationChartStyle.ts",
+  "module": "./OrganizationChartStyle.ts",
   "types": "./OrganizationChartStyle.d.ts"
 }

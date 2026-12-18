@@ -25,3 +25,5 @@ export declare enum ProgressBarClasses {
 }
 export interface ProgressBarStyle extends BaseStyle {
 }
+declare const progressBarStyle: BaseStyle
+export default progressBarStyle

@@ -82,3 +82,5 @@ export declare enum PanelMenuClasses {
 }
 export interface PanelMenuStyle extends BaseStyle {
 }
+declare const panelMenuStyle: BaseStyle
+export default panelMenuStyle

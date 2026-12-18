@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "main": "./ListboxStyle.js",
-  "module": "./ListboxStyle.js",
+  "main": "./ListboxStyle.ts",
+  "module": "./ListboxStyle.ts",
   "types": "./ListboxStyle.d.ts"
 }

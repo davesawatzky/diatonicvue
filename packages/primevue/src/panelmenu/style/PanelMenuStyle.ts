@@ -8,6 +8,8 @@
  *
  */
 import type { BaseStyle } from '@primevue/core/base/style'
+import { style } from '@primeuix/styles/panelmenu'
+import BaseStyleRuntime from '@primevue/core/base/style'
 
 export enum PanelMenuClasses {
   /**
@@ -82,3 +84,70 @@ export enum PanelMenuClasses {
 }
 
 export interface PanelMenuStyle extends BaseStyle {}
+
+/* ------------------------------------------------------------------ *
+ * js-to-ts-parity (batch 9): runtime merged from PanelMenuStyle.js.
+ * AD-7: zero runtime delta — every annotation/assertion is compile-time
+ * only; the transpile diff is the documented style-module classes (the
+ * checked-in d.ts always declared the classes enum, the runtime now
+ * provides it; the const-ified default export; the BaseStyle import
+ * rename — the verbatim types block binds the name `BaseStyle` to the
+ * interface from the same module). The local `ClassParams` interface
+ * gives the class-map callbacks a permissive view of the style-pipeline
+ * params bag (house pattern: `Record<string, unknown>`); it is not
+ * referenced by the public surface and does not emit.
+ * ------------------------------------------------------------------ */
+
+interface ClassParams {
+  instance: {
+    isItemActive: (...args: unknown[]) => unknown
+    isItemDisabled: (...args: unknown[]) => unknown
+    isItemFocused: (...args: unknown[]) => unknown
+  }
+  item: {
+    items: unknown
+  }
+  processedItem: unknown
+}
+
+const classes: Record<string, string | ((params: ClassParams) => unknown)> = {
+  root: 'p-panelmenu p-component',
+  panel: 'p-panelmenu-panel',
+  header: ({ instance, item }) => [
+    'p-panelmenu-header',
+    {
+      'p-panelmenu-header-active': instance.isItemActive(item) && !!item.items,
+      'p-disabled': instance.isItemDisabled(item),
+    },
+  ],
+  headerContent: 'p-panelmenu-header-content',
+  headerLink: 'p-panelmenu-header-link',
+  headerIcon: 'p-panelmenu-header-icon',
+  headerLabel: 'p-panelmenu-header-label',
+  contentContainer: 'p-panelmenu-content-container',
+  contentWrapper: 'p-panelmenu-content-wrapper',
+  content: 'p-panelmenu-content',
+  rootList: 'p-panelmenu-root-list',
+  item: ({ instance, processedItem }) => [
+    'p-panelmenu-item',
+    {
+      'p-focus': instance.isItemFocused(processedItem),
+      'p-disabled': instance.isItemDisabled(processedItem),
+    },
+  ],
+  itemContent: 'p-panelmenu-item-content',
+  itemLink: 'p-panelmenu-item-link',
+  itemIcon: 'p-panelmenu-item-icon',
+  itemLabel: 'p-panelmenu-item-label',
+  submenuIcon: 'p-panelmenu-submenu-icon',
+  submenu: 'p-panelmenu-submenu',
+  separator: 'p-menuitem-separator',
+}
+
+const panelMenuStyle: BaseStyle = BaseStyleRuntime.extend({
+  name: 'panelmenu',
+  style,
+  classes,
+})
+
+export default panelMenuStyle

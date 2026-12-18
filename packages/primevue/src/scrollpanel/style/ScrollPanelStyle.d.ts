@@ -33,3 +33,5 @@ export declare enum ScrollPanelClasses {
 }
 export interface ScrollPanelStyle extends BaseStyle {
 }
+declare const scrollPanelStyle: BaseStyle
+export default scrollPanelStyle

@@ -25,3 +25,5 @@ export declare enum SliderClasses {
 }
 export interface SliderStyle extends BaseStyle {
 }
+declare const sliderStyle: BaseStyle
+export default sliderStyle

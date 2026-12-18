@@ -37,3 +37,5 @@ export declare enum PickListClasses {
 }
 export interface PickListStyle extends BaseStyle {
 }
+declare const pickListStyle: BaseStyle
+export default pickListStyle
