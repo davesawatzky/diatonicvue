@@ -1,0 +1,5 @@
+@import './app/_light.css';
+@import './app/_dark.css';
+@import './primevue/_common.css';
+@import './primevue/_light.css';
+@import './primevue/_dark.css';

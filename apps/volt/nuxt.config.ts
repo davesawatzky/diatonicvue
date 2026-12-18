@@ -31,13 +31,6 @@ export default defineNuxtConfig({
       noDiscovery: true,
       include: [],
     },
-    css: {
-      preprocessorOptions: {
-        scss: {
-          silenceDeprecations: ['legacy-js-api'], // @todo
-        },
-      },
-    },
     plugins: [
       tailwindcss(),
     ],
@@ -81,7 +74,7 @@ export default defineNuxtConfig({
   },
   css: [
     '@/assets/styles/tailwind.css',
-    '@/assets/styles/app/app.scss',
+    '@/assets/styles/app/app.css',
     '@/assets/styles/demo/flags.css',
     'primeicons/primeicons.css',
   ],
