@@ -100,6 +100,10 @@ interface UseFormRuntimeResult {
  * looser than the public type. The regenerated d.ts marks `useForm`'s
  * `options` parameter optional — the runtime default `= {}` was always
  * in the .js but the checked-in declaration omitted it (AD-3 additive).
+ * Index-access member reads carry `!` assertions: the consumer gate
+ * (showcase typecheck) enables noUncheckedIndexedAccess, and the keys are
+ * guaranteed by defineField's registration before handlers or watchers
+ * close over them. Assertions erase at runtime (AD-7).
  * ------------------------------------------------------------------ */
 
 function tryOnMounted(fn: () => void, sync = true) {
@@ -239,37 +243,37 @@ export function useForm(options: useFormOptions = {}): useFormReturn {
     const props = mergeProps((resolve(fieldOptions, _states[field]) as useFormFieldOptions | undefined)?.props as useFormFieldProps, resolve(fieldOptions?.props, _states[field]) as useFormFieldProps, {
       name: field,
       onBlur: () => {
-        _states[field].touched = true
+        _states[field]!.touched = true
         validateFieldOn(field, fieldOptions, 'validateOnBlur')
       },
       onInput: (event: Event) => {
-        _states[field].value = event && Object.hasOwn(event, 'value')
+        _states[field]!.value = event && Object.hasOwn(event, 'value')
           ? (event as Event & { value: unknown }).value
           : (event as Event & { target: { value: unknown } }).target.value
       },
       onChange: (event: Event) => {
-        _states[field].value = event && Object.hasOwn(event, 'value')
+        _states[field]!.value = event && Object.hasOwn(event, 'value')
           ? (event as Event & { value: unknown }).value
           : (event as Event & { target: { type: string, checked: boolean, value: unknown } }).target.type === 'checkbox' || (event as Event & { target: { type: string } }).target.type === 'radio'
               ? (event as Event & { target: { checked: boolean } }).target.checked
               : (event as Event & { target: { value: unknown } }).target.value
       },
       onInvalid: (errors: unknown[]) => {
-        _states[field].invalid = true
-        _states[field].errors = errors
-        _states[field].error = errors?.[0] ?? null
+        _states[field]!.invalid = true
+        _states[field]!.errors = errors
+        _states[field]!.error = errors?.[0] ?? null
       },
     }) as useFormFieldProps
 
     const _watcher = watchPausable(
-      () => _states[field].value,
+      () => _states[field]!.value,
       (newValue, oldValue) => {
-        if (_states[field].pristine) {
-          _states[field].pristine = false
+        if (_states[field]!.pristine) {
+          _states[field]!.pristine = false
         }
 
         if (newValue !== oldValue) {
-          _states[field].dirty = true
+          _states[field]!.dirty = true
         }
 
         validateFieldOn(field, fieldOptions, 'validateOnValueUpdate', true)
@@ -348,10 +352,10 @@ export function useForm(options: useFormOptions = {}): useFormReturn {
         const errors = getValueByPath(result.errors, fieldName) as unknown[] ?? []
 
         // const value = result.values?.[fieldName] ?? _states[sField].value;
-        _states[fieldName].invalid = errors.length > 0
-        _states[fieldName].valid = !_states[fieldName].invalid
-        _states[fieldName].errors = errors
-        _states[fieldName].error = errors?.[0] ?? null
+        _states[fieldName]!.invalid = errors.length > 0
+        _states[fieldName]!.valid = !_states[fieldName]!.invalid
+        _states[fieldName]!.errors = errors
+        _states[fieldName]!.error = errors?.[0] ?? null
         // states[fieldName].value = value;
       }
     }
@@ -364,10 +368,10 @@ export function useForm(options: useFormOptions = {}): useFormReturn {
 
   const reset = () => {
     Object.keys(_states).forEach(async (field) => {
-      const watcher = fields[field]._watcher
+      const watcher = fields[field]!._watcher
 
       watcher.pause()
-      fields[field].states = _states[field] = getInitialState(field, fields[field]?.options?.initialValue)
+      fields[field]!.states = _states[field] = getInitialState(field, fields[field]?.options?.initialValue)
       await nextTick()
       watcher.resume()
     })
