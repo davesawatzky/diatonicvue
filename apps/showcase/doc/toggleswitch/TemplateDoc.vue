@@ -6,7 +6,7 @@ const code = ref({
   basic: `
 <ToggleSwitch v-model="checked">
     <template #handle="{ checked }">
-        <i :class="['!text-xs pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+        <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
     </template>
 </ToggleSwitch>
 `,
@@ -15,7 +15,7 @@ const code = ref({
     <div class="card flex justify-center">
         <ToggleSwitch v-model="checked">
             <template #handle="{ checked }">
-                <i :class="['!text-xs pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+                <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
             </template>
         </ToggleSwitch>
     </div>
@@ -36,7 +36,7 @@ export default {
     <div class="card flex justify-center">
         <ToggleSwitch v-model="checked">
             <template #handle="{ checked }">
-                <i :class="['!text-xs pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+                <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
             </template>
         </ToggleSwitch>
     </div>
@@ -58,7 +58,7 @@ const checked = ref(false);
   <div class="card flex justify-center">
     <ToggleSwitch v-model="checked">
       <template #handle="{ checked }">
-        <i class="!text-xs pi" :class="[{ 'pi-check': checked, 'pi-times': !checked }]" />
+        <i class="text-xs! pi" :class="[{ 'pi-check': checked, 'pi-times': !checked }]" />
       </template>
     </ToggleSwitch>
   </div>

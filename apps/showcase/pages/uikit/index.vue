@@ -21,7 +21,7 @@ const coverImage = computed(() => {
         <img alt="PrimeVue Figma UI Kit" :src="coverImage" class="w-full">
       </div>
 
-      <div class="card !mb-8" style="border-radius: 50px">
+      <div class="card mb-8!" style="border-radius: 50px">
         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-20 mb-20">
           <div class="w-full md:w-6/12">
             <img v-animateonscroll.once="{ enterClass: 'animate-enter fade-in-10 slide-in-from-l-4 animate-duration-1000' }" alt="PrimeVue UI Kit" src="https://fqjltiegiezfetthbags.supabase.co/storage/v1/object/public/common.images/uikit/uikit-figma.png" class="w-full">
@@ -233,7 +233,7 @@ const coverImage = computed(() => {
         </div>
       </a>
 
-      <div class="card !mb-8" style="border-radius: 50px">
+      <div class="card mb-8!" style="border-radius: 50px">
         <div class="font-bold text-5xl mb-6 text-center">
           Pricing
         </div>

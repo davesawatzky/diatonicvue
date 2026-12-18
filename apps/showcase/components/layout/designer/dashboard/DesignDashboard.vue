@@ -399,12 +399,12 @@ onBeforeUnmount(() => {
             @keydown.enter="onThemeNameEnterKey($event)"
             @keydown.escape="onThemeNameEscape($event)"
           >
-          <i v-if="theme.t_origin === 'web'" class="hidden group-hover:block pi pi-pencil !text-xs absolute top-50 text-muted-color" style="right: 2px" />
+          <i v-if="theme.t_origin === 'web'" class="hidden group-hover:block pi pi-pencil text-xs! absolute top-50 text-muted-color" style="right: 2px" />
         </div>
         <span class="text-muted-color text-xs">{{ formatTimestamp(theme.t_last_updated) }}</span>
       </div>
       <button type="button" class="hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-500 dark:text-surface-400 flex absolute top-1 right-1 w-8 h-8 rounded-lg items-center justify-center" @click="toggleMenuOptions($event, theme)">
-        <i class="pi pi-ellipsis-h !text-xs" />
+        <i class="pi pi-ellipsis-h text-xs!" />
       </button>
     </div>
     <Menu ref="themeMenu" :model="themeOptions" :popup="true" @show="onMenuShow" @hide="onMenuHide" />

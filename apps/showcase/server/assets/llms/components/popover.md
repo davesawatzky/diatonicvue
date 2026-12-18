@@ -86,7 +86,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
         <div class="flex justify-center rounded">
             <div class="relative mx-auto">
                 <img class="rounded w-44 sm:w-64" :src="\`https://primefaces.org/cdn/primevue/images/product/\${selectedProduct.image}\`" :alt="selectedProduct.name" />
-                <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:!bg-surface-900" style="left: 4px; top: 4px"></Tag>
+                <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:bg-surface-900!" style="left: 4px; top: 4px"></Tag>
             </div>
         </div>
         <div class="pt-4">
@@ -141,7 +141,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
                 <div class="flex justify-center rounded">
                     <div class="relative mx-auto">
                         <img class="rounded w-44 sm:w-64" :src="\`https://primefaces.org/cdn/primevue/images/product/\${selectedProduct.image}\`" :alt="selectedProduct.name" />
-                        <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:!bg-surface-900" style="left: 4px; top: 4px"></Tag>
+                        <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:bg-surface-900!" style="left: 4px; top: 4px"></Tag>
                     </div>
                 </div>
                 <div class="pt-4">

@@ -278,7 +278,7 @@ onMounted(() => {
 const products = ref();
 
 const rowClass = (data) => {
-    return [{ '!bg-primary !text-primary-contrast': data.category === 'Fitness' }];
+    return [{ 'bg-primary! text-primary-contrast!': data.category === 'Fitness' }];
 };
 const rowStyle = (data) => {
     if (data.quantity === 0) {

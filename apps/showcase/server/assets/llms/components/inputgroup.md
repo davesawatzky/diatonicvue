@@ -60,7 +60,7 @@ Buttons can be placed at either side of an input element.
         <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
     </InputGroupAddon>
 </InputGroup>
-<Menu ref="menu" :model="items" popup class="!min-w-fit" />
+<Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
 <InputGroup>
     <InputGroupAddon>
@@ -90,7 +90,7 @@ Buttons can be placed at either side of an input element.
                 <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
-        <Menu ref="menu" :model="items" popup class="!min-w-fit" />
+        <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
@@ -315,7 +315,7 @@ const value = ref(10);
 Multiple add-ons can be placed inside the same group.
 
 ```vue
-<InputGroup class="sm:!w-96">
+<InputGroup class="sm:w-96!">
     <InputGroupAddon>
         <i class="pi pi-clock"></i>
     </InputGroupAddon>
@@ -334,7 +334,7 @@ Multiple add-ons can be placed inside the same group.
 ```vue
 <template>
     <div class="card flex justify-center">
-        <InputGroup class="sm:!w-96">
+        <InputGroup class="sm:w-96!">
             <InputGroupAddon>
                 <i class="pi pi-clock"></i>
             </InputGroupAddon>

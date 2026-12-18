@@ -49,7 +49,7 @@ function onKeyDown(event: KeyboardEvent) {
       <Tab value="3">
         Custom
       </Tab>
-      <Tab value="4" class="!ml-auto">
+      <Tab value="4" class="ml-auto!">
         Settings
       </Tab>
     </TabList>

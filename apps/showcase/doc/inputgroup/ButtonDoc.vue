@@ -26,7 +26,7 @@ const code = ref({
         <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
     </InputGroupAddon>
 </InputGroup>
-<Menu ref="menu" :model="items" popup class="!min-w-fit" />
+<Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
 <InputGroup>
     <InputGroupAddon>
@@ -52,7 +52,7 @@ const code = ref({
                 <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
-        <Menu ref="menu" :model="items" popup class="!min-w-fit" />
+        <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
@@ -95,7 +95,7 @@ export default {
                 <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
-        <Menu ref="menu" :model="items" popup class="!min-w-fit" />
+        <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
@@ -144,7 +144,7 @@ function toggle(event: any) {
         <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
       </InputGroupAddon>
     </InputGroup>
-    <Menu ref="menu" :model="items" popup class="!min-w-fit" />
+    <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
     <InputGroup>
       <InputGroupAddon>

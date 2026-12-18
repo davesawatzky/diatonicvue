@@ -25,7 +25,7 @@ function onBlur() {
             :value="designerService.resolveColor($appState.designer.theme.preset?.primitive[key]['500'])"
             type="color"
             :disabled="$appState.designer.theme.origin !== 'web'"
-            :class="{ '!cursor-not-allowed': $appState.designer.theme.origin !== 'web' }"
+            :class="{ 'cursor-not-allowed!': $appState.designer.theme.origin !== 'web' }"
             @input="onColorChange($event, key)"
             @blur="onBlur"
           >

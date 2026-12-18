@@ -342,7 +342,7 @@ function toggle(event: any) {
             <Avatar
               v-bind="chat.image ? { image: chat.image } : { label: chat.capName }"
               :class="{
-                '!bg-primary-100 !text-primary-950': !chat.image,
+                'bg-primary-100! text-primary-950!': !chat.image,
               }"
               class="text-base font-medium flex"
               size="large"

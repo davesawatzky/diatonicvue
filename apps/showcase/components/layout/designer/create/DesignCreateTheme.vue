@@ -259,7 +259,7 @@ function loadThemeEditor(t_key: string, preset: any) {
         </div>
         <span class="text-muted-color leading-6">Export the token.json file using the <a href="https://www.figma.com/community/plugin/1592914021886732603/primeui-theme-generator" target="_blank" rel="noopener noreferrer" class="hover:underline font-medium">PrimeUI Theme Generator</a> Figma plugin and import the exported file to the Visual Editor.</span>
         <div class="flex justify-between">
-          <FileUpload mode="basic" pt:root:class="!justify-start" @select="onFileSelect($event)" />
+          <FileUpload mode="basic" pt:root:class="justify-start!" @select="onFileSelect($event)" />
           <button type="button" class="btn-design" @click="createThemeFromFigma">
             Create
           </button>

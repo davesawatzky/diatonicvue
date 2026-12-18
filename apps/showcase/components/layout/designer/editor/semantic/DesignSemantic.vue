@@ -164,7 +164,7 @@ function getObjects(obj: any) {
                 Dark
               </Tab>
             </TabList>
-            <TabPanels class="!px-0">
+            <TabPanels class="px-0!">
               <TabPanel value="cs-0">
                 <form class="flex flex-col gap-3" @keydown="onKeyDown">
                   <Fieldset v-if="hasLightPrimitives" legend="General" :toggleable="true">

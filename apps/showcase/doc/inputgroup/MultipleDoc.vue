@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-<InputGroup class="sm:!w-96">
+<InputGroup class="sm:w-96!">
     <InputGroupAddon>
         <i class="pi pi-clock"></i>
     </InputGroupAddon>
@@ -18,7 +18,7 @@ const code = ref({
   options: `
 <template>
     <div class="card flex justify-center">
-        <InputGroup class="sm:!w-96">
+        <InputGroup class="sm:w-96!">
             <InputGroupAddon>
                 <i class="pi pi-clock"></i>
             </InputGroupAddon>
@@ -35,7 +35,7 @@ const code = ref({
   composition: `
 <template>
     <div class="card flex justify-center">
-        <InputGroup class="sm:!w-96">
+        <InputGroup class="sm:w-96!">
             <InputGroupAddon>
                 <i class="pi pi-clock"></i>
             </InputGroupAddon>
@@ -57,7 +57,7 @@ const code = ref({
     <p>Multiple add-ons can be placed inside the same group.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <InputGroup class="sm:!w-96">
+    <InputGroup class="sm:w-96!">
       <InputGroupAddon>
         <i class="pi pi-clock" />
       </InputGroupAddon>

@@ -80,12 +80,12 @@ function enterSection(item: any, componentName: string) {
     hoveredElements.value = find(document.querySelector('body')!, selector) // TODO:
 
   hoveredElements.value?.forEach((el) => {
-    addClass(el, '!ring !ring-blue-500 !z-10')
+    addClass(el, 'ring! ring-blue-500! z-10!')
   })
 }
 function leaveSection() {
   hoveredElements.value.forEach((el) => {
-    removeClass(el, '!ring !ring-blue-500 !z-10')
+    removeClass(el, 'ring! ring-blue-500! z-10!')
   })
   hoveredElements.value = []
 }

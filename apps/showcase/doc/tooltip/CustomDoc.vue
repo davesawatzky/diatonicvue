@@ -12,7 +12,7 @@ const code = ref({
                     borderBottomColor: 'var(--p-primary-color)'
                 }
             },
-            text: '!bg-primary !text-primary-contrast !font-medium'
+            text: 'bg-primary! text-primary-contrast! font-medium!'
         }
     }"
     label="Button"
@@ -30,7 +30,7 @@ const code = ref({
                             borderBottomColor: 'var(--p-primary-color)'
                         }
                     },
-                    text: '!bg-primary !text-primary-contrast !font-medium'
+                    text: 'bg-primary! text-primary-contrast! font-medium!'
                 }
             }"
             severity="secondary"
@@ -51,7 +51,7 @@ const code = ref({
                             borderBottomColor: 'var(--p-primary-color)'
                         }
                     },
-                    text: '!bg-primary !text-primary-contrast !font-medium'
+                    text: 'bg-primary! text-primary-contrast! font-medium!'
                 }
             }"
             severity="secondary"
@@ -77,7 +77,7 @@ const code = ref({
               borderBottomColor: 'var(--p-primary-color)',
             },
           },
-          text: '!bg-primary !text-primary-contrast !font-medium',
+          text: 'bg-primary! text-primary-contrast! font-medium!',
         },
       }"
       severity="secondary"

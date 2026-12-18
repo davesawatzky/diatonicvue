@@ -17,7 +17,7 @@ const code = ref({
                 <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
             </div>
             <div class="flex flex-col gap-2">
-                <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="!bg-primary-50 dark:!bg-primary-900" class="!bg-primary/80"></ProgressBar>
+                <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="bg-primary-50! dark:bg-primary-900!" class="bg-primary/80!"></ProgressBar>
                 <label class="text-sm font-bold text-white dark:text-black">{{ progress }}% uploaded</label>
             </div>
             <div class="flex gap-4 mb-4 justify-end">
@@ -40,7 +40,7 @@ const code = ref({
                         <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                     </div>
                     <div class="flex flex-col gap-2">
-                        <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="!bg-primary-50 dark:!bg-primary-900" class="!bg-primary/80"></ProgressBar>
+                        <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="bg-primary-50! dark:bg-primary-900!" class="bg-primary/80!"></ProgressBar>
                         <label class="text-sm font-bold text-white dark:text-black">{{ progress }}% uploaded</label>
                     </div>
                     <div class="flex gap-4 mb-4 justify-end">
@@ -106,7 +106,7 @@ export default {
                         <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                     </div>
                     <div class="flex flex-col gap-2">
-                        <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="!bg-primary-50 dark:!bg-primary-900" class="!bg-primary/80"></ProgressBar>
+                        <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="bg-primary-50! dark:bg-primary-900!" class="bg-primary/80!"></ProgressBar>
                         <label class="text-sm font-bold text-white dark:text-black">{{ progress }}% uploaded</label>
                     </div>
                     <div class="flex gap-4 mb-4 justify-end">
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
             <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
           </div>
           <div class="flex flex-col gap-2">
-            <ProgressBar :value="progress" :show-value="false" :style="{ height: '4px' }" pt:value:class="!bg-primary-50 dark:!bg-primary-900" class="!bg-primary/80" />
+            <ProgressBar :value="progress" :show-value="false" :style="{ height: '4px' }" pt:value:class="bg-primary-50! dark:bg-primary-900!" class="bg-primary/80!" />
             <label class="text-sm font-bold text-white dark:text-black">{{ progress }}% uploaded</label>
           </div>
           <div class="flex gap-4 mb-4 justify-end">

@@ -820,7 +820,7 @@ onMounted(() => {
         close-icon="pi pi-sign-out"
         :pt="{
           root: {
-            class: '!max-w-2xl !w-full !h-screen rounded-l-2xl',
+            class: 'max-w-2xl! w-full! h-screen! rounded-l-2xl',
           },
           footer: {
             class: 'hidden',
@@ -869,7 +869,7 @@ onMounted(() => {
                   <div class="leading-6 font-medium text-color">
                     Call Logs
                   </div>
-                  <Button icon="pi pi-download text-sm" class="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all" severity="secondary" text />
+                  <Button icon="pi pi-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
                 </div>
                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                   <div v-for="(data, index) of callLogs" :key="index" class="flex items-center gap-3 p-2">
@@ -894,7 +894,7 @@ onMounted(() => {
                   <div class="leading-6 font-medium text-color">
                     Email Records
                   </div>
-                  <Button icon="pi pi-download text-sm" class="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all" severity="secondary" text />
+                  <Button icon="pi pi-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all" severity="secondary" text />
                 </div>
                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 flex flex-col rounded-lg overflow-hidden divide-y divide-surface-200 dark:divide-surface-800">
                   <div v-for="(data, index) of emailRecords" :key="index" class="flex items-center gap-3 p-2">
@@ -923,7 +923,7 @@ onMounted(() => {
                   <div class="leading-6 font-medium text-color">
                     Meeting Notes
                   </div>
-                  <Button icon="pi pi-download text-sm" class="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900 hover:opacity-75 transition-all leading-none" severity="secondary" text />
+                  <Button icon="pi pi-download text-sm" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900! hover:opacity-75 transition-all leading-none" severity="secondary" text />
                 </div>
                 <div class="overflow-y-auto flex-1 bg-surface-0 dark:bg-surface-900 mt-2 p-4 flex flex-col rounded-lg overflow-hidden">
                   <div class="flex items-start justify-between gap-1">
@@ -974,7 +974,7 @@ onMounted(() => {
                     {{ data.title }}
                   </div>
                   <NuxtLink :to="data.link" target="_blank" rel="noopener">
-                    <Button icon="pi pi-arrow-up-right text-sm !leading-none" class="w-8 h-8 !border-surface !bg-surface-0 dark:!bg-surface-900" severity="secondary" text />
+                    <Button icon="pi pi-arrow-up-right text-sm leading-none!" class="w-8 h-8 border-surface! bg-surface-0! dark:bg-surface-900!" severity="secondary" text />
                   </NuxtLink>
                 </div>
                 <img class="w-full rounded-lg mt-2 block" :src="data.image" alt="Opportunutiy Image">

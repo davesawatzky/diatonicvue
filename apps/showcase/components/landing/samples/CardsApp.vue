@@ -400,7 +400,7 @@ function search() {}
                     Pending
                   </h5>
                   <div class="flex flex-wrap gap-2 grow overflow-auto max-h-[210px]">
-                    <div v-for="(file, index) of files" :key="file.name + file.type + file.size" class="card max-w-[120px] !p-2 m-0 flex flex-col border-1 surface-border items-center gap-2 text-center">
+                    <div v-for="(file, index) of files" :key="file.name + file.type + file.size" class="card max-w-[120px] p-2! m-0 flex flex-col border-1 surface-border items-center gap-2 text-center">
                       <div>
                         <img role="presentation" :alt="file.name" :src="file.objectURL" width="100" height="50">
                       </div>
@@ -408,7 +408,7 @@ function search() {}
                       <span class="text-sm text-muted-color">{{ formatSize(file.size) }}</span>
                       <div class="grow flex flex-col gap-2 justify-end">
                         <Badge value="Pending" severity="warning" />
-                        <Button icon="pi pi-times text-sm leading-none" class="!text-sm !leading-none" label="Cancel" text severity="danger" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" />
+                        <Button icon="pi pi-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" @click="onRemoveTemplatingFile(file, removeFileCallback, index)" />
                       </div>
                     </div>
                   </div>
@@ -419,7 +419,7 @@ function search() {}
                     Completed
                   </h5>
                   <div class="flex flex-wrap gap-2">
-                    <div v-for="(file, index) of uploadedFiles" :key="file.name + file.type + file.size" class="card max-w-[120px] !p-2 m-0 flex flex-col border-1 surface-border items-center gap-2 text-center">
+                    <div v-for="(file, index) of uploadedFiles" :key="file.name + file.type + file.size" class="card max-w-[120px] p-2! m-0 flex flex-col border-1 surface-border items-center gap-2 text-center">
                       <div>
                         <img role="presentation" :alt="file.name" :src="file.objectURL" width="100" height="50">
                       </div>
@@ -427,7 +427,7 @@ function search() {}
                       <span class="text-sm text-muted-color">{{ formatSize(file.size) }}</span>
                       <div class="grow flex flex-col gap-2 justify-end">
                         <Badge value="Completed" class="mt-3" severity="success" />
-                        <Button icon="pi pi-times text-sm leading-none" class="!text-sm !leading-none" label="Cancel" text severity="danger" @click="removeUploadedFileCallback(index)" />
+                        <Button icon="pi pi-times text-sm leading-none" class="text-sm! leading-none!" label="Cancel" text severity="danger" @click="removeUploadedFileCallback(index)" />
                       </div>
                     </div>
                   </div>
@@ -511,13 +511,13 @@ function search() {}
                   :options="memberTypes"
                   option-label="name"
                   placeholder="Select"
-                  class="!w-16"
+                  class="w-16!"
                   :pt="{
-                    root: { class: '!border-0 !shadow-none' },
-                    label: { class: '!p-0 !text-muted-color !text-sm' },
-                    dropdown: { class: '!p-0 !w-auto' },
-                    dropdownicon: { class: '!w-3 !h-3' },
-                    option: { class: '!text-sm !px-2 !py-1' },
+                    root: { class: 'border-0! shadow-none!' },
+                    label: { class: 'p-0! text-muted-color! text-sm!' },
+                    dropdown: { class: 'p-0! w-auto!' },
+                    dropdownicon: { class: 'w-3! h-3!' },
+                    option: { class: 'text-sm! px-2! py-1!' },
                   }"
                 />
               </div>
@@ -536,13 +536,13 @@ function search() {}
                   :options="memberTypes"
                   option-label="name"
                   placeholder="Select"
-                  class="!w-16"
+                  class="w-16!"
                   :pt="{
-                    root: { class: '!border-0 !shadow-none' },
-                    label: { class: '!p-0 !text-muted-color !text-sm' },
-                    dropdown: { class: '!p-0 !w-auto' },
-                    dropdownicon: { class: '!w-3 !h-3' },
-                    option: { class: '!text-sm !px-2 !py-1' },
+                    root: { class: 'border-0! shadow-none!' },
+                    label: { class: 'p-0! text-muted-color! text-sm!' },
+                    dropdown: { class: 'p-0! w-auto!' },
+                    dropdownicon: { class: 'w-3! h-3!' },
+                    option: { class: 'text-sm! px-2! py-1!' },
                   }"
                 />
               </div>
@@ -561,13 +561,13 @@ function search() {}
                   :options="memberTypes"
                   option-label="name"
                   placeholder="Select"
-                  class="!w-16"
+                  class="w-16!"
                   :pt="{
-                    root: { class: '!border-0 !shadow-none' },
-                    label: { class: '!p-0 !text-muted-color !text-sm' },
-                    dropdown: { class: '!p-0 !w-auto' },
-                    dropdownicon: { class: '!w-3 !h-3' },
-                    option: { class: '!text-sm !px-2 !py-1' },
+                    root: { class: 'border-0! shadow-none!' },
+                    label: { class: 'p-0! text-muted-color! text-sm!' },
+                    dropdown: { class: 'p-0! w-auto!' },
+                    dropdownicon: { class: 'w-3! h-3!' },
+                    option: { class: 'text-sm! px-2! py-1!' },
                   }"
                 />
               </div>

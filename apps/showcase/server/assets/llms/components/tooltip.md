@@ -50,7 +50,7 @@ A tooltip sample with a custom style and content.
                     borderBottomColor: 'var(--p-primary-color)'
                 }
             },
-            text: '!bg-primary !text-primary-contrast !font-medium'
+            text: 'bg-primary! text-primary-contrast! font-medium!'
         }
     }"
     label="Button"
@@ -72,7 +72,7 @@ A tooltip sample with a custom style and content.
                             borderBottomColor: 'var(--p-primary-color)'
                         }
                     },
-                    text: '!bg-primary !text-primary-contrast !font-medium'
+                    text: 'bg-primary! text-primary-contrast! font-medium!'
                 }
             }"
             severity="secondary"

@@ -53,7 +53,7 @@ onMounted(() => {
 
 <template>
   <DocPTViewer :docs="docs">
-    <Carousel :value="products" :num-visible="1" :num-scroll="1" :responsive-options="responsiveOptions" class="!w-3/4 !p-2">
+    <Carousel :value="products" :num-visible="1" :num-scroll="1" :responsive-options="responsiveOptions" class="w-3/4! p-2!">
       <template #item="slotProps">
         <div class="border border-surface-200 dark:border-surface-700 rounded m-2 p-4">
           <div class="mb-4">

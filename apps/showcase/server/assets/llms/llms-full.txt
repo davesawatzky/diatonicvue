@@ -887,11 +887,11 @@ Section names prefixed with pc denote PrimeVue components, distinguishing them f
     variant="outlined"
     severity="secondary"
     :pt="{
-        root: '!px-4 !py-3',
-        icon: '!text-xl !text-violet-500 dark:!text-violet-400',
-        label: '!text-lg !text-violet-500 dark:!text-violet-400',
+        root: 'px-4! py-3!',
+        icon: 'text-xl! text-violet-500! dark:text-violet-400!',
+        label: 'text-lg! text-violet-500! dark:text-violet-400!',
         pcBadge: {
-            root: '!bg-violet-500 dark:!bg-violet-400 !text-white dark:!text-black'
+            root: 'bg-violet-500! dark:bg-violet-400! text-white! dark:text-black!'
         }
     }"
 />
@@ -2025,7 +2025,7 @@ A headless PrimeVue dialog with a custom UI.
 ```vue
 <Button label="Login" icon="pi pi-user" @click="visible = true" />
 
-<Dialog v-model:visible="visible" pt:root:class="!border-0 !bg-transparent" pt:mask:class="backdrop-blur-sm">
+<Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
     <template #container="{ closeCallback }">
         <div class="flex flex-col px-8 py-8 gap-6 rounded-2xl" style="background-image: radial-gradient(circle at left top, var(--p-primary-400), var(--p-primary-700))">
             <svg width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="block mx-auto">
@@ -2040,15 +2040,15 @@ A headless PrimeVue dialog with a custom UI.
             </svg>
             <div class="inline-flex flex-col gap-2">
                 <label for="username" class="text-primary-50 font-semibold">Username</label>
-                <InputText id="username" class="!bg-white/20 !border-0 !p-4 !text-primary-50 w-80"></InputText>
+                <InputText id="username" class="bg-white/20! border-0! p-4! text-primary-50! w-80"></InputText>
             </div>
             <div class="inline-flex flex-col gap-2">
                 <label for="password" class="text-primary-50 font-semibold">Password</label>
-                <InputText id="password" class="!bg-white/20 !border-0 !p-4 !text-primary-50 w-80" type="password"></InputText>
+                <InputText id="password" class="bg-white/20! border-0! p-4! text-primary-50! w-80" type="password"></InputText>
             </div>
             <div class="flex items-center gap-4">
-                <Button label="Cancel" @click="closeCallback" text class="!p-4 w-full !text-primary-50 !border !border-white/30 hover:!bg-white/10"></Button>
-                <Button label="Sign-In" @click="closeCallback" text class="!p-4 w-full !text-primary-50 !border !border-white/30 hover:!bg-white/10"></Button>
+                <Button label="Cancel" @click="closeCallback" text class="p-4! w-full text-primary-50! border! border-white/30! hover:bg-white/10!"></Button>
+                <Button label="Sign-In" @click="closeCallback" text class="p-4! w-full text-primary-50! border! border-white/30! hover:bg-white/10!"></Button>
             </div>
         </div>
     </template>
@@ -3182,7 +3182,7 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-user !text-2xl"></i>
+            <i class="pi pi-user text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Individual</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -3192,7 +3192,7 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-users !text-2xl"></i>
+            <i class="pi pi-users text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Team</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -3202,7 +3202,7 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
         class="flex flex-col border border-surface shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4"
     >
         <div class="rounded-full bg-primary text-primary-contrast w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-building !text-2xl"></i>
+            <i class="pi pi-building text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Enterprise</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -3257,21 +3257,21 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
 <div class="flex flex-wrap justify-center gap-8">
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-purple-500 text-white border-purple-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-wifi !text-2xl"></i>
+            <i class="pi pi-wifi text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Bandwidth</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-75 animate-duration-1000' }" class="flex flex-col bg-teal-500 text-white border-teal-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-database !text-2xl"></i>
+            <i class="pi pi-database text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Storage</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 zoom-in-50 animate-duration-1000' }" class="flex flex-col bg-indigo-500 text-white border-indigo-500 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
         <div class="rounded-full border-2 border-white w-12 h-12 flex items-center justify-center">
-            <i class="pi pi-arrows-v !text-2xl"></i>
+            <i class="pi pi-arrows-v text-2xl!"></i>
         </div>
         <span class="text-2xl font-bold">Requests</span>
         <span class="text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
@@ -5688,7 +5688,7 @@ Custom content inside a button is defined as children.
 **Basic Usage:**
 
 ```vue
-<Button variant="outlined" class="!border-2">
+<Button variant="outlined" class="border-2!">
     <svg width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="..." fill="var(--p-primary-color)" />
         <path d="..." fill="var(--p-text-color)" />
@@ -5702,7 +5702,7 @@ Custom content inside a button is defined as children.
 ```vue
 <template>
     <div class="card flex justify-center">
-        <Button variant="outlined" class="!border-2">
+        <Button variant="outlined" class="border-2!">
             <svg width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M25.87 18.05L23.16 17.45L25.27 20.46V29.78L32.49 23.76V13.53L29.18 14.73L25.87 18.04V18.05ZM25.27 35.49L29.18 31.58V27.67L25.27 30.98V35.49ZM20.16 17.14H20.03H20.17H20.16ZM30.1 5.19L34.89 4.81L33.08 12.33L24.1 15.67L30.08 5.2L30.1 5.19ZM5.72 14.74L2.41 13.54V23.77L9.63 29.79V20.47L11.74 17.46L9.03 18.06L5.72 14.75V14.74ZM9.63 30.98L5.72 27.67V31.58L9.63 35.49V30.98ZM4.8 5.2L10.78 15.67L1.81 12.33L0 4.81L4.79 5.19L4.8 5.2ZM24.37 21.05V34.59L22.56 37.29L20.46 39.4H14.44L12.34 37.29L10.53 34.59V21.05L12.42 18.23L17.45 26.8L22.48 18.23L24.37 21.05ZM22.85 0L22.57 0.69L17.45 13.08L12.33 0.69L12.05 0H22.85Z"
@@ -10265,7 +10265,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
     <template #container="{ message, acceptCallback, rejectCallback }">
         <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded">
             <div class="rounded-full bg-primary text-primary-contrast inline-flex justify-center items-center h-24 w-24 -mt-20">
-                <i class="pi pi-question !text-4xl"></i>
+                <i class="pi pi-question text-4xl!"></i>
             </div>
             <span class="font-bold text-2xl block mb-2 mt-6">{{ message.header }}</span>
             <p class="mb-0">{{ message.message }}</p>
@@ -10288,7 +10288,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
         <template #container="{ message, acceptCallback, rejectCallback }">
             <div class="flex flex-col items-center p-8 bg-surface-0 dark:bg-surface-900 rounded">
                 <div class="rounded-full bg-primary text-primary-contrast inline-flex justify-center items-center h-24 w-24 -mt-20">
-                    <i class="pi pi-question !text-4xl"></i>
+                    <i class="pi pi-question text-4xl!"></i>
                 </div>
                 <span class="font-bold text-2xl block mb-2 mt-6">{{ message.header }}</span>
                 <p class="mb-0">{{ message.message }}</p>
@@ -10431,7 +10431,7 @@ Templating allows customizing the message content.
 <ConfirmDialog group="templating">
     <template #message="slotProps">
         <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700">
-            <i :class="slotProps.message.icon" class="!text-6xl text-primary-500"></i>
+            <i :class="slotProps.message.icon" class="text-6xl! text-primary-500"></i>
             <p>{{ slotProps.message.message }}</p>
         </div>
     </template>
@@ -10447,7 +10447,7 @@ Templating allows customizing the message content.
     <ConfirmDialog group="templating">
         <template #message="slotProps">
             <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700">
-                <i :class="slotProps.message.icon" class="!text-6xl text-primary-500"></i>
+                <i :class="slotProps.message.icon" class="text-6xl! text-primary-500"></i>
                 <p>{{ slotProps.message.message }}</p>
             </div>
         </template>
@@ -10658,7 +10658,7 @@ Templating allows customizing the message content.
 <ConfirmPopup group="templating">
     <template #message="slotProps">
         <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700 p-4 mb-4 pb-0">
-            <i :class="slotProps.message.icon" class="!text-6xl text-primary-500"></i>
+            <i :class="slotProps.message.icon" class="text-6xl! text-primary-500"></i>
             <p>{{ slotProps.message.message }}</p>
         </div>
     </template>
@@ -10675,7 +10675,7 @@ Templating allows customizing the message content.
     <ConfirmPopup group="templating">
         <template #message="slotProps">
             <div class="flex flex-col items-center w-full gap-4 border-b border-surface-200 dark:border-surface-700 p-4 mb-4 pb-0">
-                <i :class="slotProps.message.icon" class="!text-6xl text-primary-500"></i>
+                <i :class="slotProps.message.icon" class="text-6xl! text-primary-500"></i>
                 <p>{{ slotProps.message.message }}</p>
             </div>
         </template>
@@ -11525,7 +11525,7 @@ onMounted(() => {
 const products = ref();
 
 const rowClass = (data) => {
-    return [{ '!bg-primary !text-primary-contrast': data.category === 'Fitness' }];
+    return [{ 'bg-primary! text-primary-contrast!': data.category === 'Fitness' }];
 };
 const rowStyle = (data) => {
     if (data.quantity === 0) {
@@ -13504,7 +13504,7 @@ While data is being loaded, Skeleton component may be used to indicate the busy 
         <div class="flex flex-col">
             <div v-for="i in 6" :key="i">
                 <div class="flex flex-col xl:flex-row xl:items-start p-6 gap-6" :class="{ 'border-t border-surface-200 dark:border-surface-700': i !== 0 }">
-                    <Skeleton class="!w-9/12 sm:!w-64 xl:!w-40 !h-24 mx-auto" />
+                    <Skeleton class="w-9/12! sm:w-64! xl:w-40! h-24! mx-auto" />
                     <div class="flex flex-col sm:flex-row justify-between items-center xl:items-start flex-1 gap-6">
                         <div class="flex flex-col items-center sm:items-start gap-4">
                             <Skeleton width="8rem" height="2rem" />
@@ -13570,7 +13570,7 @@ While data is being loaded, Skeleton component may be used to indicate the busy 
                 <div class="flex flex-col">
                     <div v-for="i in 6" :key="i">
                         <div class="flex flex-col xl:flex-row xl:items-start p-6 gap-6" :class="{ 'border-t border-surface-200 dark:border-surface-700': i !== 0 }">
-                            <Skeleton class="!w-9/12 sm:!w-64 xl:!w-40 !h-24 mx-auto" />
+                            <Skeleton class="w-9/12! sm:w-64! xl:w-40! h-24! mx-auto" />
                             <div class="flex flex-col sm:flex-row justify-between items-center xl:items-start flex-1 gap-6">
                                 <div class="flex flex-col items-center sm:items-start gap-4">
                                     <Skeleton width="8rem" height="2rem" />
@@ -15326,7 +15326,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
 ```vue
 <Button label="Login" icon="pi pi-user" @click="visible = true" />
 
-<Dialog v-model:visible="visible" pt:root:class="!border-0 !bg-transparent" pt:mask:class="backdrop-blur-sm">
+<Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
     <template #container="{ closeCallback }">
         <div class="flex flex-col px-8 py-8 gap-6 rounded-2xl" style="background-image: radial-gradient(circle at left top, var(--p-primary-400), var(--p-primary-700))">
             <svg width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="block mx-auto">
@@ -15341,15 +15341,15 @@ Headless mode is enabled by defining a container slot that lets you implement en
             </svg>
             <div class="inline-flex flex-col gap-2">
                 <label for="username" class="text-primary-50 font-semibold">Username</label>
-                <InputText id="username" class="!bg-white/20 !border-0 !p-4 !text-primary-50 w-80"></InputText>
+                <InputText id="username" class="bg-white/20! border-0! p-4! text-primary-50! w-80"></InputText>
             </div>
             <div class="inline-flex flex-col gap-2">
                 <label for="password" class="text-primary-50 font-semibold">Password</label>
-                <InputText id="password" class="!bg-white/20 !border-0 !p-4 !text-primary-50 w-80" type="password"></InputText>
+                <InputText id="password" class="bg-white/20! border-0! p-4! text-primary-50! w-80" type="password"></InputText>
             </div>
             <div class="flex items-center gap-4">
-                <Button label="Cancel" @click="closeCallback" variant="text" class="!p-4 w-full !text-primary-50 !border !border-white/30 hover:!bg-white/10"></Button>
-                <Button label="Sign-In" @click="closeCallback" variant="text" class="!p-4 w-full !text-primary-50 !border !border-white/30 hover:!bg-white/10"></Button>
+                <Button label="Cancel" @click="closeCallback" variant="text" class="p-4! w-full text-primary-50! border! border-white/30! hover:bg-white/10!"></Button>
+                <Button label="Sign-In" @click="closeCallback" variant="text" class="p-4! w-full text-primary-50! border! border-white/30! hover:bg-white/10!"></Button>
             </div>
         </div>
     </template>
@@ -15364,7 +15364,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
     <div class="card flex justify-center">
         <Button label="Login" icon="pi pi-user" @click="visible = true" />
 
-        <Dialog v-model:visible="visible" pt:root:class="!border-0 !bg-transparent" pt:mask:class="backdrop-blur-sm">
+        <Dialog v-model:visible="visible" pt:root:class="border-0! bg-transparent!" pt:mask:class="backdrop-blur-sm">
             <template #container="{ closeCallback }">
                 <div class="flex flex-col px-8 py-8 gap-6 rounded-2xl" style="background-image: radial-gradient(circle at left top, var(--p-primary-400), var(--p-primary-700))">
                     <svg width="35" height="40" viewBox="0 0 35 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="block mx-auto">
@@ -15379,15 +15379,15 @@ Headless mode is enabled by defining a container slot that lets you implement en
                     </svg>
                     <div class="inline-flex flex-col gap-2">
                         <label for="username" class="text-primary-50 font-semibold">Username</label>
-                        <InputText id="username" class="!bg-white/20 !border-0 !p-4 !text-primary-50 w-80"></InputText>
+                        <InputText id="username" class="bg-white/20! border-0! p-4! text-primary-50! w-80"></InputText>
                     </div>
                     <div class="inline-flex flex-col gap-2">
                         <label for="password" class="text-primary-50 font-semibold">Password</label>
-                        <InputText id="password" class="!bg-white/20 !border-0 !p-4 !text-primary-50 w-80" type="password"></InputText>
+                        <InputText id="password" class="bg-white/20! border-0! p-4! text-primary-50! w-80" type="password"></InputText>
                     </div>
                     <div class="flex items-center gap-4">
-                        <Button label="Cancel" @click="closeCallback" variant="text" class="!p-4 w-full !text-primary-50 !border !border-white/30 hover:!bg-white/10"></Button>
-                        <Button label="Sign-In" @click="closeCallback" variant="text" class="!p-4 w-full !text-primary-50 !border !border-white/30 hover:!bg-white/10"></Button>
+                        <Button label="Cancel" @click="closeCallback" variant="text" class="p-4! w-full text-primary-50! border! border-white/30! hover:bg-white/10!"></Button>
+                        <Button label="Sign-In" @click="closeCallback" variant="text" class="p-4! w-full text-primary-50! border! border-white/30! hover:bg-white/10!"></Button>
                     </div>
                 </div>
             </template>
@@ -16061,8 +16061,8 @@ Sample implementation of a login form using a divider with content.
         </div>
     </div>
     <div class="w-full md:w-2/12">
-        <Divider layout="vertical" class="!hidden md:!flex"><b>OR</b></Divider>
-        <Divider layout="horizontal" class="!flex md:!hidden" align="center"><b>OR</b></Divider>
+        <Divider layout="vertical" class="hidden! md:flex!"><b>OR</b></Divider>
+        <Divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></Divider>
     </div>
     <div class="w-full md:w-5/12 flex items-center justify-center py-5">
         <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
@@ -16091,8 +16091,8 @@ Sample implementation of a login form using a divider with content.
                 </div>
             </div>
             <div class="w-full md:w-2/12">
-                <Divider layout="vertical" class="!hidden md:!flex"><b>OR</b></Divider>
-                <Divider layout="horizontal" class="!flex md:!hidden" align="center"><b>OR</b></Divider>
+                <Divider layout="vertical" class="hidden! md:flex!"><b>OR</b></Divider>
+                <Divider layout="horizontal" class="flex! md:hidden!" align="center"><b>OR</b></Divider>
             </div>
             <div class="w-full md:w-5/12 flex items-center justify-center py-5">
                 <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
@@ -17194,7 +17194,7 @@ Drawer dimension can be defined with style or class properties, this responsive 
 
 ```vue
 <div class="card flex justify-center">
-    <Drawer v-model:visible="visible" header="Drawer" class="!w-full md:!w-80 lg:!w-[30rem]">
+    <Drawer v-model:visible="visible" header="Drawer" class="w-full! md:w-80! lg:w-[30rem]!">
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
     </Drawer>
     <Button icon="pi pi-arrow-right" @click="visible = true" />
@@ -17207,7 +17207,7 @@ Drawer dimension can be defined with style or class properties, this responsive 
 ```vue
 <template>
     <div class="card flex justify-center">
-        <Drawer v-model:visible="visible" header="Drawer" class="!w-full md:!w-80 lg:!w-[30rem]">
+        <Drawer v-model:visible="visible" header="Drawer" class="w-full! md:w-80! lg:w-[30rem]!">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
         </Drawer>
         <Button icon="pi pi-arrow-right" @click="visible = true" />
@@ -18155,7 +18155,7 @@ Uploader UI can be customized with templating.
     </template>
     <template #empty>
         <div class="flex items-center justify-center flex-col">
-            <i class="pi pi-cloud-upload !border-2 !rounded-full !p-8 !text-4xl !text-muted-color" />
+            <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
             <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
         </div>
     </template>
@@ -18217,7 +18217,7 @@ Uploader UI can be customized with templating.
             </template>
             <template #empty>
                 <div class="flex items-center justify-center flex-col">
-                    <i class="pi pi-cloud-upload !border-2 !rounded-full !p-8 !text-4xl !text-muted-color" />
+                    <i class="pi pi-cloud-upload border-2! rounded-full! p-8! text-4xl! text-muted-color!" />
                     <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
                 </div>
             </template>
@@ -20189,7 +20189,7 @@ Apply responsive styles to the container element to optimize display per screen 
 **Basic Usage:**
 
 ```vue
-<ImageCompare class="sm:!w-96 shadow-lg rounded-2xl">
+<ImageCompare class="sm:w-96! shadow-lg rounded-2xl">
     <template #left>
         <img src="~/assets/images/island1.jpg" />
     </template>
@@ -20205,7 +20205,7 @@ Apply responsive styles to the container element to optimize display per screen 
 ```vue
 <template>
     <div class="card flex justify-center">
-        <ImageCompare class="sm:!w-96 shadow-lg">
+        <ImageCompare class="sm:w-96! shadow-lg">
             <template #left>
                 <img src="https://primefaces.org/cdn/primevue/images/compare/island1.jpg" />
             </template>
@@ -20560,7 +20560,7 @@ Buttons can be placed at either side of an input element.
         <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
     </InputGroupAddon>
 </InputGroup>
-<Menu ref="menu" :model="items" popup class="!min-w-fit" />
+<Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
 <InputGroup>
     <InputGroupAddon>
@@ -20590,7 +20590,7 @@ Buttons can be placed at either side of an input element.
                 <Button icon="pi pi-search" severity="secondary" variant="text" @click="toggle" />
             </InputGroupAddon>
         </InputGroup>
-        <Menu ref="menu" :model="items" popup class="!min-w-fit" />
+        <Menu ref="menu" :model="items" popup class="min-w-fit!" />
 
         <InputGroup>
             <InputGroupAddon>
@@ -20832,7 +20832,7 @@ Multiple add-ons can be placed inside the same group.
 **Basic Usage:**
 
 ```vue
-<InputGroup class="sm:!w-96">
+<InputGroup class="sm:w-96!">
     <InputGroupAddon>
         <i class="pi pi-clock"></i>
     </InputGroupAddon>
@@ -20851,7 +20851,7 @@ Multiple add-ons can be placed inside the same group.
 ```vue
 <template>
     <div class="card flex justify-center">
-        <InputGroup class="sm:!w-96">
+        <InputGroup class="sm:w-96!">
             <InputGroupAddon>
                 <i class="pi pi-clock"></i>
             </InputGroupAddon>
@@ -27626,7 +27626,7 @@ import { ref } from "vue";
 const data = ref({
     key: '0',
     type: 'person',
-    styleClass: '!bg-indigo-100 text-white rounded-xl',
+    styleClass: 'bg-indigo-100! text-white rounded-xl',
     data: {
         image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
         name: 'Amy Elsner',
@@ -27636,7 +27636,7 @@ const data = ref({
         {
             key: '0_0',
             type: 'person',
-            styleClass: '!bg-purple-100 text-white rounded-xl',
+            styleClass: 'bg-purple-100! text-white rounded-xl',
             data: {
                 image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
                 name: 'Anna Fali',
@@ -27645,18 +27645,18 @@ const data = ref({
             children: [
                 {
                     label: 'Sales',
-                    styleClass: '!bg-purple-100 text-white rounded-xl'
+                    styleClass: 'bg-purple-100! text-white rounded-xl'
                 },
                 {
                     label: 'Marketing',
-                    styleClass: '!bg-purple-100 text-white rounded-xl'
+                    styleClass: 'bg-purple-100! text-white rounded-xl'
                 }
             ]
         },
         {
             key: '0_1',
             type: 'person',
-            styleClass: '!bg-teal-100 text-white rounded-xl',
+            styleClass: 'bg-teal-100! text-white rounded-xl',
             data: {
                 image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
                 name: 'Stephen Shaw',
@@ -27665,11 +27665,11 @@ const data = ref({
             children: [
                 {
                     label: 'Development',
-                    styleClass: '!bg-teal-100 text-white rounded-xl'
+                    styleClass: 'bg-teal-100! text-white rounded-xl'
                 },
                 {
                     label: 'UI/UX Design',
-                    styleClass: '!bg-teal-100 text-white rounded-xl'
+                    styleClass: 'bg-teal-100! text-white rounded-xl'
                 }
             ]
         }
@@ -30231,7 +30231,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
         <div class="flex justify-center rounded">
             <div class="relative mx-auto">
                 <img class="rounded w-44 sm:w-64" :src="\`https://primefaces.org/cdn/primevue/images/product/\${selectedProduct.image}\`" :alt="selectedProduct.name" />
-                <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:!bg-surface-900" style="left: 4px; top: 4px"></Tag>
+                <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:bg-surface-900!" style="left: 4px; top: 4px"></Tag>
             </div>
         </div>
         <div class="pt-4">
@@ -30286,7 +30286,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
                 <div class="flex justify-center rounded">
                     <div class="relative mx-auto">
                         <img class="rounded w-44 sm:w-64" :src="\`https://primefaces.org/cdn/primevue/images/product/\${selectedProduct.image}\`" :alt="selectedProduct.name" />
-                        <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:!bg-surface-900" style="left: 4px; top: 4px"></Tag>
+                        <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:bg-surface-900!" style="left: 4px; top: 4px"></Tag>
                     </div>
                 </div>
                 <div class="pt-4">
@@ -38907,7 +38907,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
                 <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
             </div>
             <div class="flex flex-col gap-2">
-                <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="!bg-primary-50 dark:!bg-primary-900" class="!bg-primary/80"></ProgressBar>
+                <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="bg-primary-50! dark:bg-primary-900!" class="bg-primary/80!"></ProgressBar>
                 <label class="text-sm font-bold text-white dark:text-black">{{ progress }}% uploaded</label>
             </div>
             <div class="flex gap-4 mb-4 justify-end">
@@ -38934,7 +38934,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
                         <span class="font-bold text-base text-white dark:text-black">{{ message.summary }}</span>
                     </div>
                     <div class="flex flex-col gap-2">
-                        <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="!bg-primary-50 dark:!bg-primary-900" class="!bg-primary/80"></ProgressBar>
+                        <ProgressBar :value="progress" :showValue="false" :style="{ height: '4px' }" pt:value:class="bg-primary-50! dark:bg-primary-900!" class="bg-primary/80!"></ProgressBar>
                         <label class="text-sm font-bold text-white dark:text-black">{{ progress }}% uploaded</label>
                     </div>
                     <div class="flex gap-4 mb-4 justify-end">
@@ -39915,7 +39915,7 @@ The handle slot is available to display custom content.
 ```vue
 <ToggleSwitch v-model="checked">
     <template #handle="{ checked }">
-        <i :class="['!text-xs pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+        <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
     </template>
 </ToggleSwitch>
 ```
@@ -39928,7 +39928,7 @@ The handle slot is available to display custom content.
     <div class="card flex justify-center">
         <ToggleSwitch v-model="checked">
             <template #handle="{ checked }">
-                <i :class="['!text-xs pi', { 'pi-check': checked, 'pi-times': !checked }]" />
+                <i :class="['text-xs! pi', { 'pi-check': checked, 'pi-times': !checked }]" />
             </template>
         </ToggleSwitch>
     </div>
@@ -40236,7 +40236,7 @@ A tooltip sample with a custom style and content.
                     borderBottomColor: 'var(--p-primary-color)'
                 }
             },
-            text: '!bg-primary !text-primary-contrast !font-medium'
+            text: 'bg-primary! text-primary-contrast! font-medium!'
         }
     }"
     label="Button"
@@ -40258,7 +40258,7 @@ A tooltip sample with a custom style and content.
                             borderBottomColor: 'var(--p-primary-color)'
                         }
                     },
-                    text: '!bg-primary !text-primary-contrast !font-medium'
+                    text: 'bg-primary! text-primary-contrast! font-medium!'
                 }
             }"
             severity="secondary"

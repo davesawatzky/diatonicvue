@@ -8,7 +8,7 @@ const code1 = ref({
 })
 const code2 = ref({
   basic: `
-<InputText placeholder="Overridden" class="!p-8" />
+<InputText placeholder="Overridden" class="p-8!" />
 `,
 })
 const code3 = ref({

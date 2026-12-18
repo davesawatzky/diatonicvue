@@ -52,6 +52,6 @@ onMounted(() => {
 
 <template>
   <DocPTViewer :docs="docs">
-    <ConfirmDialog group="ptviewer" pt:mask="!relative" class="!my-auto" />
+    <ConfirmDialog group="ptviewer" pt:mask="relative!" class="my-auto!" />
   </DocPTViewer>
 </template>

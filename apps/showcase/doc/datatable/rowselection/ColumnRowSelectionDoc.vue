@@ -13,7 +13,7 @@ const code = ref({
     <Column field="name" header="Name"></Column>
     <Column field="category" header="Category"></Column>
     <Column field="quantity" header="Quantity"></Column>
-    <Column class="w-24 !text-end">
+    <Column class="w-24 text-end!">
         <template #body="{ data }">
             <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
         </template>
@@ -28,7 +28,7 @@ const code = ref({
             <Column field="name" header="Name"></Column>
             <Column field="category" header="Category"></Column>
             <Column field="quantity" header="Quantity"></Column>
-            <Column class="w-24 !text-end">
+            <Column class="w-24 text-end!">
                 <template #body="{ data }">
                     <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
                 </template>
@@ -66,7 +66,7 @@ export default {
             <Column field="name" header="Name"></Column>
             <Column field="category" header="Category"></Column>
             <Column field="quantity" header="Quantity"></Column>
-            <Column class="w-24 !text-end">
+            <Column class="w-24 text-end!">
                 <template #body="{ data }">
                     <Button icon="pi pi-search" @click="selectRow(data)" severity="secondary" rounded></Button>
                 </template>
@@ -133,7 +133,7 @@ function selectRow(data: any) {
         <Column field="name" header="Name" />
         <Column field="category" header="Category" />
         <Column field="quantity" header="Quantity" />
-        <Column class="w-24 !text-end">
+        <Column class="w-24 text-end!">
           <template #body="{ data }">
             <Button icon="pi pi-search" severity="secondary" rounded @click="selectRow(data)" />
           </template>

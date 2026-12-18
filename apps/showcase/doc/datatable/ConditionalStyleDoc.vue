@@ -46,7 +46,7 @@ export default {
     },
     methods: {
         rowClass(data) {
-            return [{ '!bg-primary !text-primary-contrast': data.category === 'Fitness' }];
+            return [{ 'bg-primary! text-primary-contrast!': data.category === 'Fitness' }];
         },
         rowStyle(data) {
             if (data.quantity === 0) {
@@ -89,7 +89,7 @@ onMounted(() => {
 const products = ref();
 
 const rowClass = (data) => {
-    return [{ '!bg-primary !text-primary-contrast': data.category === 'Fitness' }];
+    return [{ 'bg-primary! text-primary-contrast!': data.category === 'Fitness' }];
 };
 const rowStyle = (data) => {
     if (data.quantity === 0) {
@@ -126,7 +126,7 @@ function loadDemoData() {
 function rowClass(data: any) {
   return [
     {
-      '!bg-primary !text-primary-contrast': data.category === 'Fitness',
+      'bg-primary! text-primary-contrast!': data.category === 'Fitness',
     },
   ]
 }

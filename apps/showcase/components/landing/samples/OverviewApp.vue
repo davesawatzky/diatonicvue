@@ -602,7 +602,7 @@ onMounted(() => {
             :pt="{
               pcbadge: {
                 root: {
-                  class: '!min-w-0 !w-2.5 !h-2.5',
+                  class: 'min-w-0! w-2.5! h-2.5!',
                 },
               },
             }"
@@ -651,7 +651,7 @@ onMounted(() => {
             table-class="overflow-x-auto dark:bg-surface-950"
             paginator-template="PrevPageLink PageLinks NextPageLink  CurrentPageReport RowsPerPageDropdown"
             current-page-report-template="Showing {first} to {last} of {totalRecords} entries"
-            pt:pcpaginator:root="!bg-transparent"
+            pt:pcpaginator:root="bg-transparent!"
             :dt="{
               header: {
                 background: 'transparent',
@@ -687,7 +687,7 @@ onMounted(() => {
                   <i
                     :class="[
                       {
-                        'pi pi-bitcoin text-yellow-500 !text-3xl': slotProps.data.coin !== 'btc',
+                        'pi pi-bitcoin text-yellow-500 text-3xl!': slotProps.data.coin !== 'btc',
                         'pi pi-ethereum bg-surface-950 text-surface-0 dark:bg-surface-0 dark:text-surface-950 w-7 h-7 rounded-full flex items-center justify-center': slotProps.data.coin !== 'eth',
                       },
                     ]"
