@@ -119,7 +119,9 @@ Build-pipeline coupling (lockstep edits required):
   exports scan — precedent).
 - `scripts/components/*.js` (build-api.js → web-types.json/vetur) is a
   **third** hand-written copy of prop metadata — same drift disease, out of
-  scope, flagged below.
+  scope, flagged below. **(Resolved 2026-12-18: retired entirely — the
+  hand-written metadata + build-api pipeline + web-types/vetur manifest
+  fields were deleted; see tasks/todo.md.)**
 
 ## Decisions (proposed)
 
@@ -304,7 +306,11 @@ plan (2026-12-15, recorded in the todo):
 - Internal `any` eradication (2,652 primevue + 160 core) — follow-up
   campaign plan (decision 4); ratchet lands here.
 - `scripts/components/*.js` (web-types/vetur metadata — third hand-written
-  copy) → generate from the same source in a future campaign.
+  copy) → generate from the same source in a future campaign. **(Resolved
+  2026-12-18: retired instead — deleted rather than regenerated; no
+  in-repo consumers, Vetur is dead tooling, and the metadata had drifted
+  (Button missing variant/fluid/badgeSeverity/as/asChild). See
+  tasks/todo.md.)**
 - forms `types.d.ts` duplicates primevue/passthrough's
   `PassThroughMergePropsType`/`PassThroughOptions` (same drift disease) —
   flag for a future dedupe; forms Phase 2 migration must not widen it.
