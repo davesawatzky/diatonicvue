@@ -64,9 +64,10 @@ retired, user decision; see the Core C batch log).
 - [x] Core D — config/PrimeVue (357) + usestyle/UseStyle (113); addCore
       hardcoded paths follow; d.ts additive flag row + the consumed-declare
       AD-1 exception (see the batch log).
-- [ ] Core E — base/Base (new .ts, no d.ts) + BaseStyle +
-      BaseComponentStyle (mechanical style pattern). index.js barrel:
-      leave (AD-6 logic), revisit at close-out.
+- [x] Core E — base/Base (new .ts, no d.ts) + BaseStyle +
+      BaseComponentStyle (mechanical style pattern); import-rename
+      precedent + phantom-enum deviation (see the batch log). index.js
+      barrel: leave (AD-6 logic), revisit at close-out.
 
 ## Phase 5: styles
 
@@ -1081,3 +1082,107 @@ Findings:
   per the batch-6 convention).
 
 Commits: `a36b58434` (merge, 10 files, +547/-497) + ledger backfill (this file).
+
+### Core E — base/Base + BaseStyle + BaseComponentStyle (implemented, gates green, post-commit drift clean)
+
+Fifth core batch: the 18-line `Base.js` runtime becomes the new `Base.ts`
+(no types module existed), and the 113-line `BaseStyle.js` / 5-line
+`BaseComponentStyle.js` runtimes merge into their existing typed modules
+(AD-1). This is the batch that flips the `@primevue/core/base/style`,
+`@primevue/core/base`, and `@primevue/core/basecomponent/style` entry
+points to their typed modules — the core exports map, the three folder
+package.json main/module, and the three primevue rollup aliases — deleting
+all three runtime `.js` files. It establishes the merge pattern phase 5
+reuses for all 123 primevue style modules.
+
+Batch-specific decisions:
+
+- `Base.ts` (new file, no d.ts): keeps the `export default { ... }` shape
+  verbatim (byte-identical transpile); the loaded-style-name registry is
+  typed `Set<unknown>` with `name: unknown` params, mirroring
+  @primeuix/styled's own Theme internal (`_loadedStyleNames:
+  Set<unknown>`). That accepts both strict callers with zero casts:
+  BaseDirective.ts:304 passes `string | undefined` uncast, UseBaseComponent
+  passes `any`. The `base` dir stays deliberately absent from the
+  generate:dts module list — no d.ts before, none after (AD-3), and that
+  holds end-to-end: dist/base/ ships no index.d.ts after postbuild.
+- `BaseStyle.ts`: types block verbatim (header, two type imports, the
+  phantom `BaseClasses` enum, the `BaseStyle` interface); the consumed
+  `declare const baseStyle` becomes `const baseStyle: BaseStyleModule =
+  {...}` (the annotation guarantees the d.ts emits `declare const
+  baseStyle: BaseStyleModule` — AD-2/AD-3); a new local `BaseStyleModule`
+  interface (extends the verbatim `BaseStyle`) types the runtime's
+  permissive members; runtime value imports appended after the type
+  imports in original .js order; provenance comment in `/* */` style — a
+  `/** */` block would attach to the emitted declare (the core D
+  UseStyle.ts precedent).
+- The import-rename precedent: `BaseComponentStyle.ts` renames the
+  runtime's default import `BaseStyle` → `BaseStyleRuntime` because the
+  verbatim types block already binds the name `BaseStyle` to the
+  *interface* imported from the same module — a hard duplicate-identifier
+  collision otherwise. The rename is compile-time only (same binding, same
+  module); it is the recorded precedent for every phase-5 style merge with
+  the same collision (batch-5 `ptOptions` rename precedent).
+- Phantom enums: `BaseClasses` / `BaseComponentClasses` have zero
+  consumers — becoming real runtime enums is purely additive, and it
+  closes a real gap: the checked-in d.ts had been declaring the enums all
+  along while the runtime never provided them. The empty-enum IIFEs show
+  in the AD-7 diffs as a documented deviation class.
+- Erasure-only friction fixes in `BaseStyle.ts` (all compile-time):
+  `css as unknown as string` (the member is a function at runtime while
+  the verbatim interface types it `string`); `!` on `Css`/`minifyCSS`
+  returns where @primeuix call sites take `string`; `[] as string[]` +
+  `(acc.push(...) && acc) as string[]` on both reduce accumulators (strict
+  inference types the `&&` as `0 | string[]`; the parens survive into the
+  transpile — same paren-survival class as core D's per-operand casts);
+  and `resolve(this.style as unknown, { dt })` — @primeuix's own `dt`
+  signatures differ between the value import and the `StyleOptions` type,
+  so the `StyleType` union's function branch fails to infer; the widening
+  erases completely.
+- The local `css({ dt })` param carries a structural annotation
+  (`{ dt: (key: string) => unknown }`, zero new tokens) rather than a
+  second type import: `import type { dt as dtType } from '@primeuix/styled'`
+  trips `import/no-duplicates` against the locked verbatim line — and the
+  first attempt, `{ dt: typeof dt }`, is circular (TS7022: the destructured
+  param shadows the imported binding inside its own annotation).
+
+Gates (re-measured 2026-12-17). core tsc 0E · typecheck 0E ×11 pkgs · unit
+439P/0F of 439 (80 files) · lint 0E/3685W (identical to baseline, zero
+delta) · ratchet primevue 1720 / core 351 / icons 5 / forms 131 (all at
+baseline — the merged files carry exactly the types-block `any` tokens;
+the additions are casts/`!` only) · d.ts regen: `BaseStyle.d.ts` +
+`BaseComponentStyle.d.ts` BYTE-IDENTICAL, 14 declarations regenerated, no
+`Base.d.ts` emitted · dts:drift zero-diff post-commit (4 packages, zero
+diff) · core build green (dist/base/style exports `BaseClasses` + default,
+dist/base/ has no index.d.ts, both style d.ts copied unchanged) · primevue
+build green (the merged css is inlined into component bundles via the
+flipped aliases — `p-hidden-accessible` present in dist).
+
+AD-7 evidence (machine check): merge — old vs merged, both transpiled with
+`tsc --removeComments` (target es2022, module esnext, `--noResolve`;
+`--allowJs` for the .js side) and diffed: `Base` **BYTE-IDENTICAL**;
+`BaseStyle` differs in exactly four documented classes — the phantom-enum
+IIFE (additive), `export default {` → `const baseStyle = {` plus an
+appended `export default baseStyle;` (the const-ify, core D precedent),
+`css,` → `css: css,` (erasure of the member cast), and paren-survival on
+the two reduce accumulators; `BaseComponentStyle` differs in the import
+rename plus the same enum/const classes. No statement splits/merges, no
+added guards; every annotation/assertion/cast erases.
+
+Findings:
+
+- dts:drift's porcelain spans ALL files under each package's `src`, not
+  just declarations — the batch's own uncommitted source changes make the
+  gate fail even when the regenerated .d.ts are zero-diff. It is only
+  meaningful post-commit (the run recorded above is post-commit).
+- `import/no-duplicates` passes type+value pairs from one module (the
+  UseStyle.ts vue precedent) but rejects two TYPE imports from one module.
+  Locked-verbatim import lines therefore constrain how the runtime section
+  can reference types; structural annotations are the escape hatch.
+- The phantom enums were d.ts-ahead-of-runtime all along — the merge makes
+  declaration and runtime agree (an additive export, not a surface change).
+- Stale-reference sweep: zero references to the three deleted `.js` paths
+  remain in sources/configs (the only `.js` mentions are the provenance
+  comments naming them — intentional historical prose, batch-6 convention).
+
+Commits: `ce3f15731` (merge, 11 files, +189/-150) + ledger backfill (this file).
