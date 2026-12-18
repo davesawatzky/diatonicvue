@@ -10,7 +10,7 @@ describe('divider.vue', () => {
     expect(wrapper.find('.p-divider.p-component').classes()).toContain('p-divider-left')
   })
 
-  it('should exist', () => {
+  it('should render vertical divider', () => {
     const wrapper = mount(Divider, {
       props: {
         layout: 'vertical',

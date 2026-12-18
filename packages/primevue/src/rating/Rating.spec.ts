@@ -66,7 +66,7 @@ describe('rating.vue', () => {
     ])
   })
 
-  it('when input changed, onOptionSelect method should triggered', async () => {
+  it('when onIcon is set, the icon should render', async () => {
     await wrapper.setProps({ onIcon: 'test-icon' })
     await wrapper.setProps({ modelValue: 5 })
 

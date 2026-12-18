@@ -29,7 +29,7 @@ describe('avatar.vue', () => {
     expect(wrapper.find('.p-avatar-label').text()).toBe('T')
   })
 
-  it('should exist', async () => {
+  it('should render image and handle error', async () => {
     await wrapper.setProps({ image: 'imageTest' })
     const image = wrapper.find('.p-avatar-image')
 

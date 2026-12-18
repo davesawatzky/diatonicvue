@@ -7,9 +7,6 @@ describe('tag.vue', () => {
 
     expect(wrapper.find('.p-tag.p-component').exists()).toBe(true)
   })
-})
-
-describe('tag.vue', () => {
   it('renders props severity when passed', () => {
     const severity = 'info'
     const wrapper = mount(Tag, {
@@ -18,9 +15,6 @@ describe('tag.vue', () => {
 
     expect(wrapper.find(`.p-tag-${severity}`).exists()).toBe(true)
   })
-})
-
-describe('tag.vue', () => {
   it('renders props value when passed', () => {
     const value = 'submit'
     const wrapper = mount(Tag, {
@@ -29,9 +23,6 @@ describe('tag.vue', () => {
 
     expect(wrapper.find('span').text()).toBe(value)
   })
-})
-
-describe('tag.vue', () => {
   it('renders props icon when passed', () => {
     const icon = 'pi pi-discord'
     const wrapper = mount(Tag, {
@@ -43,9 +34,6 @@ describe('tag.vue', () => {
     expect(wrapper.find('.p-tag-icon').isVisible()).toBe(true)
     expect(wrapper.find(`.p-tag-icon${lastIcon}`).exists()).toBe(true)
   })
-})
-
-describe('tag.vue', () => {
   it('should be rounded', () => {
     const wrapper = mount(Tag, {
       props: { rounded: true },

@@ -12,9 +12,6 @@ describe('button.vue', () => {
     expect(wrapper.find('.p-button.p-component').exists()).toBe(true)
     expect(wrapper.find('.p-button-label').exists()).toBe(true)
   })
-})
-
-describe('button.vue', () => {
   it('is icon exist and right position', () => {
     const icon = 'pi pi-discord'
     const iconPos = 'right'
@@ -34,9 +31,6 @@ describe('button.vue', () => {
 
     expect(wrapper.find(`.p-button-icon.p-button-icon-${iconPos}`).exists()).toBe(true)
   })
-})
-
-describe('button.vue', () => {
   it('is badge working', () => {
     const badge = '5'
     const badgeClass = 'p-badge-danger'
@@ -47,9 +41,6 @@ describe('button.vue', () => {
     expect(wrapper.find('.p-badge').text()).toEqual(badge)
     expect(wrapper.find(`.${badgeClass}`).exists()).toBe(true)
   })
-})
-
-describe('button.vue', () => {
   it('is loading working', async () => {
     const loadingIcon = 'pi pi-discord'
     const wrapper = mount(Button, {

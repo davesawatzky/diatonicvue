@@ -18,7 +18,7 @@ describe('checkbox.vue', () => {
     expect(wrapper.find('.p-checkbox-icon.pi.pi-check').exists()).toBe(false)
   })
 
-  it('should exist', async () => {
+  it('should render checked state', async () => {
     await wrapper.setProps({ modelValue: true })
 
     expect(wrapper.find('.p-checkbox.p-checkbox-checked').exists()).toBe(true)

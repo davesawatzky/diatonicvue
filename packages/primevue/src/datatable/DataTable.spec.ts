@@ -252,7 +252,7 @@ describe('dataTable.vue', () => {
   })
 
   // column grouping
-  it('should exist', () => {
+  it('should exist with column grouping', () => {
     const groupWrapper = mount(defineComponent({
       components: {
         DataTable,
@@ -772,9 +772,7 @@ describe('dataTable.vue', () => {
             `,
       },
       methods: {
-        buttonClicked() {
-          console.log('button clicked')
-        },
+        buttonClicked: vi.fn(),
       },
     })
 
@@ -1189,7 +1187,7 @@ describe('dataTable.vue', () => {
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none;')
   })
 
-  it('should fit mode resize', async () => {
+  it('should expand mode resize', async () => {
     wrapper = mount(DataTable, {
       global: {
         plugins: [PrimeVue],
@@ -1215,7 +1213,7 @@ describe('dataTable.vue', () => {
     expect(wrapper.find('.p-datatable-column-resize-indicator').attributes().style).toContain('display: none; height: 0px; top: 0px;')
   })
 
-  it('should fit mode column resize end', async () => {
+  it('should expand mode column resize end', async () => {
     wrapper = mount(DataTable, {
       global: {
         plugins: [PrimeVue],
@@ -1254,7 +1252,7 @@ describe('dataTable.vue', () => {
   })
 
   // row reorder
-  it('should exist', () => {
+  it('should exist with row reorder', () => {
     wrapper = mount(DataTable, {
       global: {
         plugins: [PrimeVue],
@@ -1279,7 +1277,7 @@ describe('dataTable.vue', () => {
 
   // row group
   // subheader grouping
-  it('should exist', () => {
+  it('should exist with row group subheader', () => {
     wrapper = mount(DataTable, {
       global: {
         plugins: [PrimeVue],
@@ -1588,23 +1586,25 @@ describe('dataTable.vue', () => {
   })
 
   it('should save session storage', async () => {
-    vi.spyOn(window.sessionStorage.__proto__, 'setItem')
-    window.sessionStorage.__proto__.setItem = vi.fn()
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem')
 
     await (wrapper.vm as unknown as DataTableVM).saveState()
 
-    expect(sessionStorage.setItem).toHaveBeenCalled()
+    expect(setItemSpy).toHaveBeenCalled()
     expect(wrapper.emitted('state-save')![0]).not.toBeNull()
+
+    setItemSpy.mockRestore()
   })
 
   it('should save local storage', async () => {
-    vi.spyOn(window.localStorage.__proto__, 'setItem')
-    window.localStorage.__proto__.setItem = vi.fn()
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem')
 
     await (wrapper.vm as unknown as DataTableVM).saveState()
 
-    expect(localStorage.setItem).toHaveBeenCalled()
+    expect(setItemSpy).toHaveBeenCalled()
     expect(wrapper.emitted('state-save')![0]).not.toBeNull()
+
+    setItemSpy.mockRestore()
   })
 
   // contextmenu

@@ -106,7 +106,7 @@ describe('drawer.vue', () => {
     expect(wrapper.emitted()['update:visible'].length).toBe(1)
   })
 
-  it('when keydown is triggered , hide method should be triggered', async () => {
+  it('when close button is clicked , hide method should be triggered', async () => {
     const closeBtn = wrapper.find('.p-drawer-close-button')
 
     await closeBtn.trigger('click')

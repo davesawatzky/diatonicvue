@@ -185,14 +185,15 @@ export default antfu(
     },
   },
   {
-    // Test files: legacy vitest patterns (prototype spying, console fixtures,
-    // duplicate titles across describe blocks) — rewritten in the testing phase.
-    // Phase 10 converted all specs to TS; the .js glob is gone with them.
+    // Test files: the legacy vitest patterns this block used to exempt
+    // (__proto__ prototype spying, console.log fixtures, duplicate titles)
+    // were cleaned up in the testing phase — all specs are TS and
+    // pattern-free, so the exemptions are gone and those rules apply at
+    // their default severity. The identical-title guard stays explicit
+    // (antfu does not enable it by default) so duplicates regress as
+    // warnings, not silently.
     files: ['**/*.spec.ts'],
     rules: {
-      'no-console': 'off',
-      'no-proto': 'off',
-      'no-restricted-properties': 'off',
       'test/no-identical-title': 'warn',
     },
   },
