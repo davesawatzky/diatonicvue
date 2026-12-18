@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-18",
   "components": [
     {
       "name": "accordion",
@@ -146,7 +146,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -167,7 +167,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -586,13 +586,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -604,7 +604,7 @@
           },
           {
             "name": "suggestions",
-            "type": "any[]",
+            "type": "unknown[] | null",
             "default": "-",
             "description": "An array of suggestions to display."
           },
@@ -670,7 +670,7 @@
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Default text to display when no option is selected."
           },
@@ -682,7 +682,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -706,7 +706,7 @@
           },
           {
             "name": "dataKey",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "A property to uniquely identify an option."
           },
@@ -742,85 +742,85 @@
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "panelStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay."
           },
           {
             "name": "panelClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay."
           },
           {
             "name": "overlayStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay overlay."
           },
           {
             "name": "overlayClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay overlay."
           },
           {
             "name": "dropdownIcon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Icon to display in the dropdown."
           },
           {
             "name": "dropdownClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the dropdown button."
           },
           {
             "name": "loadingIcon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Icon to display in loading state."
           },
           {
             "name": "loader",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Icon to display in loading state."
           },
           {
             "name": "removeTokenIcon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Icon to display in chip remove action."
           },
           {
             "name": "chipIcon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Icon to display in chip remove action."
           },
           {
             "name": "virtualScrollerOptions",
-            "type": "any",
+            "type": "VirtualScrollerProps | null",
             "default": "-",
             "description": "Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it."
           },
@@ -850,25 +850,25 @@
           },
           {
             "name": "searchMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} results are available'",
             "description": "Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "selectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} items selected'",
             "description": "Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySelectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No selected item",
             "description": "Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySearchMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No results found",
             "description": "Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration."
           },
@@ -886,19 +886,19 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
@@ -922,7 +922,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -943,7 +943,7 @@
           },
           {
             "name": "pcInputText",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<AutoCompleteSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
@@ -958,7 +958,7 @@
           },
           {
             "name": "pcChip",
-            "type": "any",
+            "type": "ChipPassThroughOptions<AutoCompleteSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Chip."
           },
           {
@@ -1003,7 +1003,7 @@
           },
           {
             "name": "virtualScroller",
-            "type": "any",
+            "type": "VirtualScrollerPassThroughOptionType",
             "description": "Used to pass attributes to the VirtualScroller component."
           },
           {
@@ -1043,7 +1043,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -1511,19 +1511,19 @@
         "props": [
           {
             "name": "label",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines the text to display."
           },
           {
             "name": "icon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines the icon to display."
           },
           {
             "name": "image",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines the image to display."
           },
@@ -1541,13 +1541,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
@@ -1565,7 +1565,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -1601,7 +1601,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -1792,7 +1792,7 @@
         "props": [
           {
             "name": "value",
-            "type": "string | number",
+            "type": "string | number | null",
             "default": "-",
             "description": "Value to display inside the badge."
           },
@@ -1822,7 +1822,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -1843,7 +1843,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -2087,7 +2087,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -2113,7 +2113,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -2418,7 +2418,7 @@
           },
           {
             "name": "aria-autocomplete",
-            "type": "\"none\" | \"inline\" | \"list\" | \"both\"",
+            "type": "\"list\" | \"none\" | \"inline\" | \"both\"",
             "default": "-",
             "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
           },
@@ -2460,7 +2460,7 @@
           },
           {
             "name": "aria-current",
-            "type": "Booleanish | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+            "type": "\"step\" | Booleanish | \"page\" | \"location\" | \"date\" | \"time\"",
             "default": "-",
             "description": "Indicates the element that represents the current item within a container or set of related elements."
           },
@@ -2754,7 +2754,7 @@
           },
           {
             "name": "hidden",
-            "type": "\"\" | Booleanish | \"hidden\" | \"until-found\"",
+            "type": "\"\" | \"hidden\" | Booleanish | \"until-found\"",
             "default": "-",
             "description": ""
           },
@@ -3606,13 +3606,13 @@
           },
           {
             "name": "label",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text of the button."
           },
           {
             "name": "icon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Name of the icon."
           },
@@ -3624,19 +3624,19 @@
           },
           {
             "name": "iconClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the icon."
           },
           {
             "name": "badge",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Value of the badge."
           },
           {
             "name": "badgeClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the badge."
           },
@@ -3678,7 +3678,7 @@
           },
           {
             "name": "severity",
-            "type": "HintedString<\"secondary\" | \"info\" | \"success\" | \"warn\" | \"danger\" | \"contrast\" | \"help\">",
+            "type": "HintedString<\"secondary\" | \"info\" | \"success\" | \"warn\" | \"danger\" | \"contrast\" | \"help\"> | null",
             "default": "-",
             "description": "Defines the style of the button."
           },
@@ -3708,13 +3708,13 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the button."
           },
           {
             "name": "variant",
-            "type": "HintedString<\"outlined\" | \"text\" | \"link\">",
+            "type": "HintedString<\"outlined\" | \"text\" | \"link\"> | null",
             "default": "undefined",
             "description": "Specifies the variant of the component."
           },
@@ -3726,7 +3726,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -3744,7 +3744,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -3785,7 +3785,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -4744,7 +4744,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -4800,7 +4800,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -4960,7 +4960,7 @@
         "props": [
           {
             "name": "value",
-            "type": "any",
+            "type": "unknown[] | null",
             "default": "-",
             "description": "An array of objects to display."
           },
@@ -5002,19 +5002,19 @@
           },
           {
             "name": "containerClass",
-            "type": "any",
+            "type": "string",
             "default": "-",
             "description": "Style class of the viewport container."
           },
           {
             "name": "contentClass",
-            "type": "any",
+            "type": "string",
             "default": "-",
             "description": "Style class of main content."
           },
           {
             "name": "indicatorsContentClass",
-            "type": "any",
+            "type": "string",
             "default": "-",
             "description": "Style class of the indicator items."
           },
@@ -5068,7 +5068,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -5104,7 +5104,7 @@
           },
           {
             "name": "pcPrevButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<CarouselSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the previous button's DOM element."
           },
           {
@@ -5129,7 +5129,7 @@
           },
           {
             "name": "pcNextButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<CarouselSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the next button's DOM element."
           },
           {
@@ -5154,7 +5154,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -5441,13 +5441,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -5459,7 +5459,7 @@
           },
           {
             "name": "options",
-            "type": "any[]",
+            "type": "unknown[]",
             "default": "-",
             "description": "An array of selectitems to display as the available options."
           },
@@ -5507,7 +5507,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -5549,61 +5549,61 @@
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "inputProps",
-            "type": "InputHTMLAttributes",
+            "type": "InputHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLInputElement to the focusable input element inside the component."
           },
           {
             "name": "panelStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "panelClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "panelProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "overlayStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay overlay."
           },
           {
             "name": "overlayClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay overlay."
           },
           {
             "name": "overlayProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component."
           },
@@ -5663,31 +5663,31 @@
           },
           {
             "name": "searchMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} results are available'",
             "description": "Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "selectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} items selected'",
             "description": "Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySelectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No selected item",
             "description": "Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySearchMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No results found",
             "description": "Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No available options",
             "description": "Text to be displayed when there are no options available. Defaults to value from PrimeVue locale configuration."
           },
@@ -5699,19 +5699,19 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -5735,7 +5735,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -5851,7 +5851,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -6372,7 +6372,7 @@
           },
           {
             "name": "canvasProps",
-            "type": "CanvasHTMLAttributes",
+            "type": "CanvasHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the CanvasHTMLAttributes to canvas element inside the component."
           },
@@ -6390,7 +6390,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -6416,7 +6416,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -6545,19 +6545,19 @@
         "props": [
           {
             "name": "value",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the checkbox."
           },
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value binding of the checkbox."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -6581,9 +6581,15 @@
           },
           {
             "name": "size",
-            "type": "\"small\" | \"large\"",
+            "type": "\"small\" | \"large\" | null",
             "default": "-",
             "description": "Defines the size of the component."
+          },
+          {
+            "name": "fluid",
+            "type": "boolean | null",
+            "default": "null",
+            "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "invalid",
@@ -6617,49 +6623,49 @@
           },
           {
             "name": "tabindex",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
           {
             "name": "trueValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value in checked state."
           },
           {
             "name": "falseValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value in unchecked state."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputClass",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "inputStyle",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -6683,7 +6689,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -6719,7 +6725,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -6985,19 +6991,19 @@
         "props": [
           {
             "name": "label",
-            "type": "string | number",
+            "type": "string | number | null",
             "default": "-",
             "description": "Defines the text to display."
           },
           {
             "name": "icon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines the icon to display."
           },
           {
             "name": "image",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines the image to display."
           },
@@ -7027,7 +7033,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -7068,7 +7074,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -7262,19 +7268,19 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "string | { h: number; s: number; b: number } | { r: number; g: number; b: number } | null",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultColor",
-            "type": "any",
+            "type": "string",
             "default": "ff0000",
             "description": "Initial color to display when value is not defined."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "string | { h: number; s: number; b: number } | { r: number; g: number; b: number } | null",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -7310,7 +7316,7 @@
           },
           {
             "name": "tabindex",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
@@ -7328,19 +7334,19 @@
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the focus input to match a label defined for the dropdown."
           },
           {
             "name": "panelClass",
-            "type": "any",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay panel."
           },
           {
             "name": "overlayClass",
-            "type": "any",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay panel."
           },
@@ -7370,7 +7376,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -7431,7 +7437,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -7624,7 +7630,7 @@
           },
           {
             "name": "breakpoints",
-            "type": "ConfirmDialogBreakpoints",
+            "type": "ConfirmDialogBreakpoints | null",
             "default": "-",
             "description": "Object literal to define widths per screen size."
           },
@@ -7648,7 +7654,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -7714,17 +7720,17 @@
           },
           {
             "name": "pcRejectButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<ConfirmDialogSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcAcceptButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<ConfirmDialogSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -7852,7 +7858,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -7893,17 +7899,17 @@
           },
           {
             "name": "pcRejectButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcAcceptButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -8315,7 +8321,7 @@
           },
           {
             "name": "dataKey",
-            "type": "keyof T | ((item: NoInfer<T>) => string)",
+            "type": "keyof T | ((item: NoInfer<T>) => string) | null",
             "default": "-",
             "description": "Name of the field that uniquely identifies the a record in the data."
           },
@@ -8357,7 +8363,7 @@
           },
           {
             "name": "paginatorTemplate",
-            "type": "any",
+            "type": "string | Record<string, string>",
             "default": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown",
             "description": "Template of the paginator. It can be customized using the template property using the predefined keys.\n\n- FirstPageLink\n- PrevPageLink\n- PageLinks\n- NextPageLink\n- LastPageLink\n- RowsPerPageDropdown\n- JumpToPageDropdown\n- JumpToPageInput\n- CurrentPageReport"
           },
@@ -8369,7 +8375,7 @@
           },
           {
             "name": "rowsPerPageOptions",
-            "type": "number[]",
+            "type": "number[] | null",
             "default": "-",
             "description": "Array of integer values to display inside rows per page dropdown."
           },
@@ -8399,13 +8405,13 @@
           },
           {
             "name": "sortField",
-            "type": "keyof T | ((item: NoInfer<T>) => string)",
+            "type": "keyof T | ((item: NoInfer<T>) => string) | null",
             "default": "-",
             "description": "Property name or a getter function of a row data used for sorting by default"
           },
           {
             "name": "sortOrder",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Order to sort the data by default."
           },
@@ -8423,13 +8429,13 @@
           },
           {
             "name": "multiSortMeta",
-            "type": "DataTableSortMeta[]",
+            "type": "DataTableSortMeta[] | null",
             "default": "-",
             "description": "An array of SortMeta objects to sort the data."
           },
           {
             "name": "sortMode",
-            "type": "HintedString<\"single\" | \"multiple\">",
+            "type": "HintedString<\"multiple\" | \"single\">",
             "default": "single",
             "description": "Defines whether sorting works on single column or on multiple columns."
           },
@@ -8441,19 +8447,19 @@
           },
           {
             "name": "filters",
-            "type": "DataTableFilterMeta",
+            "type": "DataTableFilterMeta | null",
             "default": "-",
             "description": "Filters object with key-value pairs to define the filters."
           },
           {
             "name": "filterDisplay",
-            "type": "HintedString<\"menu\" | \"row\">",
+            "type": "HintedString<\"menu\" | \"row\"> | null",
             "default": "-",
             "description": "Layout of the filter elements."
           },
           {
             "name": "globalFilterFields",
-            "type": "(keyof T | ((data: NoInfer<T>) => string))[]",
+            "type": "(keyof T | ((data: NoInfer<T>) => string))[] | null",
             "default": "-",
             "description": "An array of fields as string or function to use in global filtering."
           },
@@ -8465,13 +8471,13 @@
           },
           {
             "name": "selection",
-            "type": "NoInfer<T> | NoInfer<T>[]",
+            "type": "NoInfer<T> | NoInfer<T>[] | null",
             "default": "-",
             "description": "Selected row in single mode or an array of values in multiple mode."
           },
           {
             "name": "selectionMode",
-            "type": "HintedString<\"single\" | \"multiple\">",
+            "type": "HintedString<\"multiple\" | \"single\"> | null",
             "default": "-",
             "description": "Specifies the selection mode."
           },
@@ -8495,7 +8501,7 @@
           },
           {
             "name": "contextMenuSelection",
-            "type": "NoInfer<T> | NoInfer<T>[]",
+            "type": "NoInfer<T> | NoInfer<T>[] | null",
             "default": "-",
             "description": "Selected row instance with the ContextMenu."
           },
@@ -8525,7 +8531,7 @@
           },
           {
             "name": "exportFunction",
-            "type": "(options: DataTableExportFunctionOptions) => any",
+            "type": "((options: DataTableExportFunctionOptions) => unknown) | null",
             "default": "-",
             "description": "Custom function to export data."
           },
@@ -8567,13 +8573,13 @@
           },
           {
             "name": "rowGroupMode",
-            "type": "HintedString<\"subheader\" | \"rowspan\">",
+            "type": "HintedString<\"subheader\" | \"rowspan\"> | null",
             "default": "-",
             "description": "Defines the row group mode."
           },
           {
             "name": "groupRowsBy",
-            "type": "keyof T | ((field: NoInfer<T>) => object) | (keyof T)[]",
+            "type": "keyof T | ((field: NoInfer<T>) => object) | (keyof T)[] | null",
             "default": "-",
             "description": "One or more field names to use in row grouping."
           },
@@ -8585,7 +8591,7 @@
           },
           {
             "name": "expandedRowGroups",
-            "type": "DataTableExpandedRows | NoInfer<T>[]",
+            "type": "DataTableExpandedRows | NoInfer<T>[] | null",
             "default": "-",
             "description": "An array of group field values whose groups would be rendered as expanded."
           },
@@ -8597,31 +8603,31 @@
           },
           {
             "name": "stateKey",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Unique identifier of a stateful table to use in state storage."
           },
           {
             "name": "editMode",
-            "type": "HintedString<\"row\" | \"cell\">",
+            "type": "HintedString<\"row\" | \"cell\"> | null",
             "default": "-",
             "description": "Defines the incell editing mode."
           },
           {
             "name": "editingRows",
-            "type": "DataTableEditingRows | NoInfer<T>[]",
+            "type": "DataTableEditingRows | NoInfer<T>[] | null",
             "default": "-",
             "description": "A collection of rows to represent the current editing data in row edit mode."
           },
           {
             "name": "rowClass",
-            "type": "(data: NoInfer<T>) => string | object | undefined",
+            "type": "((data: NoInfer<T>) => string | object | undefined) | null",
             "default": "-",
             "description": "A function that takes the row data as a parameter and returns a string to apply a particular class for the row.\nThe return value is added to the row's :classes array (see Vue.js class bindings)."
           },
           {
             "name": "rowStyle",
-            "type": "(data: NoInfer<T>) => object | object[] | undefined",
+            "type": "((data: NoInfer<T>) => object | object[] | undefined) | null",
             "default": "-",
             "description": "A function that takes the row data as a parameter and returns the inline style object for the corresponding row.\nThe function may also return an array of style objects which will be merged.\nThe return value of this function is directly applied as a Vue.js style-binding on the table row."
           },
@@ -8633,13 +8639,13 @@
           },
           {
             "name": "scrollHeight",
-            "type": "HintedString<\"flex\">",
+            "type": "HintedString<\"flex\"> | null",
             "default": "-",
             "description": "Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size."
           },
           {
             "name": "virtualScrollerOptions",
-            "type": "any",
+            "type": "VirtualScrollerProps | null",
             "default": "-",
             "description": "Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.\nNote: Currently only vertical orientation mode is supported."
           },
@@ -8681,44 +8687,44 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the table."
           },
           {
             "name": "tableStyle",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Inline style of the table element."
           },
           {
             "name": "tableClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the table element."
           },
           {
             "name": "tableProps",
-            "type": "TableHTMLAttributes",
+            "type": "TableHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the TableHTMLAttributes to table element inside the component."
           },
           {
             "name": "filterInputProps",
-            "type": "InputHTMLAttributes",
+            "type": "InputHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLInputElement to the focusable filter input element inside the component."
           },
           {
             "name": "filterButtonProps",
             "type": "Partial<DataTableFilterButtonPropsOptions>",
-            "default": "{\n            filter: { severity: 'secondary', text: true, rounded: true },\n            inline: {\n                clear: { severity: 'secondary', text: true, rounded: true }\n            },\n            popover: {\n                addRule: { severity: 'info', text: true, size: 'small' },\n                removeRule: { severity: 'danger', text: true, size: 'small' },\n                apply: { size: 'small' },\n                clear: { outlined: true, size: 'small' }\n            }\n        }",
+            "default": "{\n              filter: { severity: 'secondary', text: true, rounded: true },\n              inline: {\n                  clear: { severity: 'secondary', text: true, rounded: true }\n              },\n              popover: {\n                  addRule: { severity: 'info', text: true, size: 'small' },\n                  removeRule: { severity: 'danger', text: true, size: 'small' },\n                  apply: { size: 'small' },\n                  clear: { outlined: true, size: 'small' }\n              }\n          }",
             "description": "Used to pass all filter button property object"
           },
           {
             "name": "editButtonProps",
             "type": "DataTableEditButtonPropsOptions",
-            "default": "{\n            init: { severity: 'secondary', text: true, rounded: true },\n            save: { severity: 'secondary', text: true, rounded: true },\n            cancel: { severity: 'secondary', text: true, rounded: true }\n        }",
+            "default": "{\n              init: { severity: 'secondary', text: true, rounded: true },\n              save: { severity: 'secondary', text: true, rounded: true },\n              cancel: { severity: 'secondary', text: true, rounded: true }\n          }",
             "description": "Used to pass all edit button property object"
           },
           {
@@ -8735,7 +8741,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -8771,7 +8777,7 @@
           },
           {
             "name": "pcPaginator",
-            "type": "any",
+            "type": "PaginatorPassThroughOptionType<DataTableSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Paginator component."
           },
           {
@@ -8781,7 +8787,7 @@
           },
           {
             "name": "virtualScroller",
-            "type": "any",
+            "type": "VirtualScrollerPassThroughOptionType",
             "description": "Used to pass attributes to the VirtualScroller component."
           },
           {
@@ -8886,22 +8892,22 @@
           },
           {
             "name": "columnGroup",
-            "type": "any",
+            "type": "ColumnGroupPassThroughOptionType",
             "description": "Used to pass attributes to the ColumnGroup helper components."
           },
           {
             "name": "row",
-            "type": "any",
+            "type": "RowPassThroughOptionType",
             "description": "Used to pass attributes to the Row helper components."
           },
           {
             "name": "column",
-            "type": "any",
+            "type": "ColumnPassThroughOptionType",
             "description": "Used to pass attributes to the Column helper components."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -9782,7 +9788,7 @@
           },
           {
             "name": "rowsPerPageOptions",
-            "type": "number[]",
+            "type": "number[] | null",
             "default": "-",
             "description": "Array of integer values to display inside rows per page dropdown."
           },
@@ -9812,7 +9818,7 @@
           },
           {
             "name": "dataKey",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Name of the data that uniquely identifies the a record in the data."
           },
@@ -9830,7 +9836,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -9856,7 +9862,7 @@
           },
           {
             "name": "pcPaginator",
-            "type": "any",
+            "type": "PaginatorPassThroughOptionType<DataViewSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Paginator component."
           },
           {
@@ -9876,7 +9882,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -10320,13 +10326,13 @@
           },
           {
             "name": "selectionMode",
-            "type": "HintedString<\"single\" | \"multiple\" | \"range\">",
+            "type": "HintedString<\"multiple\" | \"single\" | \"range\">",
             "default": "single",
             "description": "Defines the quantity of the selection."
           },
           {
             "name": "dateFormat",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Format of the date. Defaults to PrimeVue Locale configuration."
           },
@@ -10560,7 +10566,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -10590,13 +10596,13 @@
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Placeholder text for the input."
           },
           {
             "name": "required",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "-",
             "description": ""
           },
@@ -10608,31 +10614,31 @@
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "panelStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay panel."
           },
           {
             "name": "panelClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay panel."
           },
@@ -10662,19 +10668,19 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -10698,7 +10704,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -10719,7 +10725,7 @@
           },
           {
             "name": "pcInputText",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
@@ -10769,7 +10775,7 @@
           },
           {
             "name": "pcPrevButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the previous button's DOM element."
           },
           {
@@ -10794,7 +10800,7 @@
           },
           {
             "name": "pcNextButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the next button's DOM element."
           },
           {
@@ -10949,22 +10955,22 @@
           },
           {
             "name": "pcIncrementButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the increment button's DOM element."
           },
           {
             "name": "pcDecrementButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the decrement button's DOM element."
           },
           {
             "name": "pcTodayButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the today button's DOM element."
           },
           {
             "name": "pcClearButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the clear button's DOM element."
           },
           {
@@ -10984,7 +10990,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -11603,7 +11609,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -11624,7 +11630,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -11738,13 +11744,13 @@
         "props": [
           {
             "name": "header",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Title content of the dialog."
           },
           {
             "name": "footer",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Footer content of the dialog."
           },
@@ -11756,7 +11762,7 @@
           },
           {
             "name": "modal",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "false",
             "description": "Defines if background should be blocked when dialog is displayed."
           },
@@ -11774,7 +11780,7 @@
           },
           {
             "name": "contentProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLDivElement to the overlay Dialog inside the component."
           },
@@ -11834,7 +11840,7 @@
           },
           {
             "name": "breakpoints",
-            "type": "DialogBreakpoints",
+            "type": "DialogBreakpoints | null",
             "default": "-",
             "description": "Object literal to define widths per screen size."
           },
@@ -11918,7 +11924,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -11954,12 +11960,12 @@
           },
           {
             "name": "pcMaximizeButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DialogSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the maximize Button component."
           },
           {
             "name": "pcCloseButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DialogSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the close Button component."
           },
           {
@@ -11979,7 +11985,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -12164,7 +12170,7 @@
         "props": [
           {
             "name": "align",
-            "type": "HintedString<\"left\" | \"right\" | \"top\" | \"bottom\" | \"center\">",
+            "type": "HintedString<\"left\" | \"right\" | \"top\" | \"bottom\" | \"center\"> | null",
             "default": "-",
             "description": "Alignment of the content."
           },
@@ -12194,7 +12200,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -12220,7 +12226,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -12443,7 +12449,7 @@
           },
           {
             "name": "header",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Title content of the dialog."
           },
@@ -12509,7 +12515,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -12546,7 +12552,7 @@
           },
           {
             "name": "pcCloseButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<DrawerSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the close button's DOM element."
           },
           {
@@ -12566,7 +12572,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -12815,7 +12821,7 @@
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "Nullable<string>",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -12844,20 +12850,26 @@
             "description": "When present, it specifies that the component should have invalid state style."
           },
           {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "When present, it specifies that the component should be disabled."
+          },
+          {
             "name": "formats",
-            "type": "any[]",
+            "type": "string[]",
             "default": "-",
             "description": "Whitelist of formats to display, see  <a target=\"_blank\" href=\"https://quilljs.com/docs/formats/\">here</a>  for available options."
           },
           {
             "name": "editorStyle",
-            "type": "any",
+            "type": "string | object | null",
             "default": "-",
             "description": "Inline style of the container."
           },
           {
             "name": "modules",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Modules configuration, see  <a target=\"_blank\" href=\"https://quilljs.com/docs/modules/\">here</a>  for available options."
           },
@@ -12881,7 +12893,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -12982,7 +12994,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -13186,7 +13198,7 @@
           },
           {
             "name": "toggleButtonProps",
-            "type": "AnchorHTMLAttributes",
+            "type": "AnchorHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass the custom value to read for the AnchorHTMLAttributes inside the component."
           },
@@ -13204,7 +13216,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -13260,7 +13272,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -13493,13 +13505,13 @@
         "props": [
           {
             "name": "name",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Name of the request parameter to identify the files at backend."
           },
           {
             "name": "url",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Remote url to upload the files."
           },
@@ -13517,7 +13529,7 @@
           },
           {
             "name": "accept",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Pattern to restrict the allowed file types such as 'image/*'."
           },
@@ -13535,7 +13547,7 @@
           },
           {
             "name": "maxFileSize",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Maximum file size allowed in bytes."
           },
@@ -13559,7 +13571,7 @@
           },
           {
             "name": "fileLimit",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Maximum number of files that can be uploaded."
           },
@@ -13577,19 +13589,19 @@
           },
           {
             "name": "chooseLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Label of the choose button. Defaults to PrimeVue Locale configuration."
           },
           {
             "name": "uploadLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Label of the upload button. Defaults to PrimeVue Locale configuration."
           },
           {
             "name": "cancelLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "Cancel",
             "description": "Label of the cancel button. Defaults to PrimeVue Locale configuration."
           },
@@ -13643,7 +13655,7 @@
           },
           {
             "name": "chooseButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "null",
             "description": "Used to pass all properties of the ButtonProps to the choose button inside the component."
           },
@@ -13673,7 +13685,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -13704,17 +13716,17 @@
           },
           {
             "name": "pcChooseButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the choose Button component."
           },
           {
             "name": "pcUploadButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the upload Button component."
           },
           {
             "name": "pcCancelButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the cancel Button component."
           },
           {
@@ -13724,12 +13736,12 @@
           },
           {
             "name": "pcProgressBar",
-            "type": "any",
+            "type": "ProgressBarPassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the ProgressBar component."
           },
           {
             "name": "pcMessage",
-            "type": "any",
+            "type": "MessagePassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the message's DOM element."
           },
           {
@@ -13759,7 +13771,7 @@
           },
           {
             "name": "pcFileBadge",
-            "type": "any",
+            "type": "BadgePassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Badge component."
           },
           {
@@ -13769,7 +13781,7 @@
           },
           {
             "name": "pcFileRemoveButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the file remove button's DOM element."
           },
           {
@@ -13779,12 +13791,12 @@
           },
           {
             "name": "basicContent",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<FileUploadPassThroughMethodOptions>",
             "description": "Used to pass attributes to the content in basic mode."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -14034,7 +14046,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -14061,7 +14073,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -14206,7 +14218,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -14227,7 +14239,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -14374,13 +14386,13 @@
         "props": [
           {
             "name": "id",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Unique identifier of the element."
           },
           {
             "name": "value",
-            "type": "any[]",
+            "type": "unknown[] | null",
             "default": "-",
             "description": "An array of objects to display."
           },
@@ -14410,7 +14422,7 @@
           },
           {
             "name": "responsiveOptions",
-            "type": "GalleriaResponsiveOptions[]",
+            "type": "GalleriaResponsiveOptions[] | null",
             "default": "-",
             "description": "An array of options for responsive design."
           },
@@ -14500,7 +14512,7 @@
           },
           {
             "name": "maskClass",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Style class of the mask on fullscreen mode."
           },
@@ -14518,31 +14530,31 @@
           },
           {
             "name": "containerProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLDivElement to the container element on fullscreen mode."
           },
           {
             "name": "prevButtonProps",
-            "type": "ButtonHTMLAttributes",
+            "type": "ButtonHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLButtonElement to the previous navigation button."
           },
           {
             "name": "nextButtonProps",
-            "type": "ButtonHTMLAttributes",
+            "type": "ButtonHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLButtonElement to the next navigation button."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaRoledescription",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that description for the role of the component."
           },
@@ -14560,7 +14572,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -14716,7 +14728,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -15254,7 +15266,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -15275,7 +15287,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -15350,7 +15362,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -15371,7 +15383,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -15500,6 +15512,18 @@
             "description": "Controls the preview functionality."
           },
           {
+            "name": "class",
+            "type": "any",
+            "default": "null",
+            "description": "Style class of the root element."
+          },
+          {
+            "name": "style",
+            "type": "any",
+            "default": "null",
+            "description": "Inline style of the root element."
+          },
+          {
             "name": "imageStyle",
             "type": "any",
             "default": "-",
@@ -15510,6 +15534,12 @@
             "type": "any",
             "default": "-",
             "description": "Style class of the image element."
+          },
+          {
+            "name": "previewButtonProps",
+            "type": "Record<string, unknown>",
+            "default": "null",
+            "description": "Used to pass all properties of the HTMLButtonElement to the preview button."
           },
           {
             "name": "indicatorIcon",
@@ -15549,7 +15579,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -15655,7 +15685,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -15896,13 +15926,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
@@ -15920,7 +15950,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -15946,7 +15976,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -16110,7 +16140,7 @@
           },
           {
             "name": "displayProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLDivElement to display container."
           },
@@ -16128,7 +16158,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -16159,7 +16189,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -16327,7 +16357,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -16354,7 +16384,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -16562,25 +16592,25 @@
           },
           {
             "name": "mask",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Mask pattern."
           },
           {
             "name": "id",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the element."
           },
           {
             "name": "class",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Placeholder text for the input."
           },
@@ -16616,7 +16646,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -16628,7 +16658,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -16637,6 +16667,12 @@
             "type": "boolean",
             "default": "false",
             "description": "When present, it specifies that the component should be disabled."
+          },
+          {
+            "name": "formControl",
+            "type": "Record<string, any>",
+            "default": "-",
+            "description": "Form control object, typically used for handling validation and form state."
           },
           {
             "name": "dt",
@@ -16652,7 +16688,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -16673,12 +16709,12 @@
           },
           {
             "name": "pcInputText",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<InputMaskSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -16903,13 +16939,13 @@
           },
           {
             "name": "incrementButtonClass",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Style class of the increment button."
           },
           {
             "name": "decrementButtonClass",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Style class of the decrement button."
           },
@@ -16957,13 +16993,13 @@
           },
           {
             "name": "prefix",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text to display before the value."
           },
           {
             "name": "suffix",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text to display after the value."
           },
@@ -17005,13 +17041,13 @@
           },
           {
             "name": "min",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Minimum boundary value."
           },
           {
             "name": "max",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Maximum boundary value."
           },
@@ -17041,7 +17077,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -17071,45 +17107,51 @@
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Placeholder text for the input."
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the focus input to match a label defined for the chips."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
+          },
+          {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "When present, it specifies that the element is required."
           },
           {
             "name": "formControl",
@@ -17131,7 +17173,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -17152,7 +17194,7 @@
           },
           {
             "name": "pcInputText",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<InputNumberSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
@@ -17187,7 +17229,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -17404,9 +17446,15 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
+          },
+          {
+            "name": "fluid",
+            "type": "boolean | null",
+            "default": "null",
+            "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "invalid",
@@ -17434,7 +17482,7 @@
           },
           {
             "name": "tabindex",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
@@ -17476,7 +17524,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -17497,12 +17545,12 @@
           },
           {
             "name": "pcInputText",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<InputOtpSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -17678,7 +17726,7 @@
           },
           {
             "name": "aria-autocomplete",
-            "type": "\"none\" | \"inline\" | \"list\" | \"both\"",
+            "type": "\"list\" | \"none\" | \"inline\" | \"both\"",
             "default": "-",
             "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
           },
@@ -17720,7 +17768,7 @@
           },
           {
             "name": "aria-current",
-            "type": "Booleanish | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+            "type": "\"step\" | Booleanish | \"page\" | \"location\" | \"date\" | \"time\"",
             "default": "-",
             "description": "Indicates the element that represents the current item within a container or set of related elements."
           },
@@ -18026,7 +18074,7 @@
           },
           {
             "name": "hidden",
-            "type": "\"\" | Booleanish | \"hidden\" | \"until-found\"",
+            "type": "\"\" | \"hidden\" | Booleanish | \"until-found\"",
             "default": "-",
             "description": ""
           },
@@ -19046,7 +19094,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -19067,7 +19115,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -19427,7 +19475,7 @@
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "number",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -19523,13 +19571,13 @@
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Used to define a string that labels the element."
           },
@@ -19553,7 +19601,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -19594,7 +19642,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -19791,13 +19839,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -19809,7 +19857,7 @@
           },
           {
             "name": "options",
-            "type": "any[]",
+            "type": "unknown[]",
             "default": "-",
             "description": "An array of selectitems to display as the available options."
           },
@@ -19869,7 +19917,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -19917,13 +19965,13 @@
           },
           {
             "name": "filterFields",
-            "type": "string[]",
+            "type": "string[] | null",
             "default": "-",
             "description": "Fields used when filtering the options, defaults to optionLabel."
           },
           {
             "name": "virtualScrollerOptions",
-            "type": "any",
+            "type": "VirtualScrollerProps | null",
             "default": "-",
             "description": "Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it."
           },
@@ -19959,31 +20007,31 @@
           },
           {
             "name": "filterMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} results are available'",
             "description": "Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "selectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} items selected'",
             "description": "Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySelectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No selected item",
             "description": "Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyFilterMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No results found",
             "description": "Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No available options",
             "description": "Text to display when there are no options available. Defaults to value from PrimeVue locale configuration."
           },
@@ -20007,13 +20055,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
@@ -20037,7 +20085,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -20063,17 +20111,17 @@
           },
           {
             "name": "pcFilterContainer",
-            "type": "any",
+            "type": "IconFieldPassThroughOptions<ListboxSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the IconField component."
           },
           {
             "name": "pcFilter",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<ListboxSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
             "name": "pcFilterIconContainer",
-            "type": "any",
+            "type": "InputIconPassThroughOptions<ListboxSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputIcon component."
           },
           {
@@ -20088,7 +20136,7 @@
           },
           {
             "name": "virtualScroller",
-            "type": "any",
+            "type": "VirtualScrollerPassThroughOptionType",
             "description": "Used to pass attributes to the VirtualScroller component."
           },
           {
@@ -20143,7 +20191,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -20876,7 +20924,7 @@
           },
           {
             "name": "life",
-            "type": "number",
+            "type": "number | null",
             "default": "null",
             "description": "Delay in milliseconds to close the message automatically."
           },
@@ -20894,7 +20942,7 @@
           },
           {
             "name": "closeButtonProps",
-            "type": "ButtonHTMLAttributes",
+            "type": "ButtonHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLButtonElement to the close button."
           },
@@ -20912,7 +20960,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -20924,13 +20972,13 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
           {
             "name": "variant",
-            "type": "HintedString<\"outlined\" | \"simple\">",
+            "type": "HintedString<\"outlined\" | \"simple\"> | null",
             "default": "undefined",
             "description": "Specifies the variant of the component."
           }
@@ -20975,7 +21023,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -21533,7 +21581,7 @@
         "props": [
           {
             "name": "value",
-            "type": "MeterItem[]",
+            "type": "MeterItem[] | null",
             "default": "-",
             "description": "Current value of the metergroup."
           },
@@ -21581,7 +21629,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -21895,13 +21943,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -21913,7 +21961,7 @@
           },
           {
             "name": "options",
-            "type": "any[]",
+            "type": "unknown[]",
             "default": "-",
             "description": "An array of select items to display as the available options."
           },
@@ -21961,7 +22009,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -21985,37 +22033,37 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "panelStyle",
-            "type": "any",
+            "type": "object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "panelClass",
-            "type": "any",
+            "type": "string | object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "overlayStyle",
-            "type": "any",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay."
           },
           {
             "name": "overlayClass",
-            "type": "any",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay."
           },
@@ -22069,7 +22117,7 @@
           },
           {
             "name": "filterFields",
-            "type": "string[]",
+            "type": "string[] | null",
             "default": "-",
             "description": "Fields used when filtering the options, defaults to optionLabel."
           },
@@ -22087,19 +22135,19 @@
           },
           {
             "name": "selectedItemsLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "null",
             "description": "Label to display after exceeding max selected labels."
           },
           {
             "name": "maxSelectedLabels",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Decides how many selected item labels to show at most."
           },
           {
             "name": "selectionLimit",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Maximum number of selectable items."
           },
@@ -22153,7 +22201,7 @@
           },
           {
             "name": "selectAll",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "false",
             "description": "Whether all data is selected."
           },
@@ -22165,7 +22213,7 @@
           },
           {
             "name": "virtualScrollerOptions",
-            "type": "any",
+            "type": "VirtualScrollerProps | null",
             "default": "-",
             "description": "Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it."
           },
@@ -22195,31 +22243,31 @@
           },
           {
             "name": "filterMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} results are available'",
             "description": "Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "selectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "null",
             "description": "Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySelectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No selected item",
             "description": "Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyFilterMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No results found",
             "description": "Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No available options'",
             "description": "Text to display when there are no options available. Defaults to value from PrimeVue locale configuration."
           },
@@ -22231,13 +22279,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
@@ -22261,7 +22309,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -22302,7 +22350,7 @@
           },
           {
             "name": "pcChip",
-            "type": "any",
+            "type": "ChipPassThroughOptions<MultiSelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Chip."
           },
           {
@@ -22337,17 +22385,17 @@
           },
           {
             "name": "pcFilterContainer",
-            "type": "any",
+            "type": "IconFieldPassThroughOptions<MultiSelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the IconField component."
           },
           {
             "name": "pcFilter",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<MultiSelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
             "name": "pcFilterIconContainer",
-            "type": "any",
+            "type": "InputIconPassThroughOptions<MultiSelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputIcon component."
           },
           {
@@ -22362,7 +22410,7 @@
           },
           {
             "name": "virtualScroller",
-            "type": "any",
+            "type": "VirtualScrollerPassThroughOptionType",
             "description": "Used to pass attributes to the VirtualScroller component."
           },
           {
@@ -22427,7 +22475,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -22846,19 +22894,19 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any[]",
+            "type": "unknown[] | null",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "dataKey",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Name of the field that uniquely identifies the a record in the data."
           },
           {
             "name": "selection",
-            "type": "any[]",
+            "type": "unknown[] | null",
             "default": "-",
             "description": "Selected items in the list."
           },
@@ -22882,7 +22930,7 @@
           },
           {
             "name": "listStyle",
-            "type": "any",
+            "type": "string",
             "default": "-",
             "description": "Inline style of the the list element."
           },
@@ -22911,6 +22959,12 @@
             "description": "Index of the element in tabbing order."
           },
           {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "When specified, disables the component."
+          },
+          {
             "name": "scrollHeight",
             "type": "string",
             "default": "14rem",
@@ -22924,37 +22978,37 @@
           },
           {
             "name": "moveUpButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move up button inside the component."
           },
           {
             "name": "moveTopButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move top button inside the component."
           },
           {
             "name": "moveDownButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move down button inside the component."
           },
           {
             "name": "moveBottomButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move bottom button inside the component."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive list element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying list element."
           },
@@ -22972,7 +23026,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -22998,32 +23052,32 @@
           },
           {
             "name": "pcMoveUpButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<OrderListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMoveTopButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<OrderListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMoveDownButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<OrderListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMoveBottomButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<OrderListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcListbox",
-            "type": "any",
+            "type": "ListboxPassThroughOptions<OrderListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Listbox component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -23120,25 +23174,25 @@
         "props": [
           {
             "name": "value",
-            "type": "OrganizationChartNode",
+            "type": "OrganizationChartNode | null",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "selectionKeys",
-            "type": "OrganizationChartSelectionKeys",
+            "type": "OrganizationChartSelectionKeys | null",
             "default": "-",
             "description": "A map instance of key-value pairs to represented the selected nodes."
           },
           {
             "name": "selectionMode",
-            "type": "HintedString<\"single\" | \"multiple\">",
+            "type": "HintedString<\"multiple\" | \"single\"> | null",
             "default": "-",
             "description": "Type of the selection."
           },
           {
             "name": "collapsedKeys",
-            "type": "OrganizationChartCollapsedKeys",
+            "type": "OrganizationChartCollapsedKeys | null",
             "default": "-",
             "description": "A map instance of key-value pairs to represented the collapsed nodes."
           },
@@ -23162,7 +23216,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -23259,7 +23313,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -23552,13 +23606,13 @@
           },
           {
             "name": "rowsPerPageOptions",
-            "type": "number[]",
+            "type": "number[] | null",
             "default": "-",
             "description": "Array of integer values to display inside rows per page dropdown."
           },
           {
             "name": "template",
-            "type": "any",
+            "type": "string | Record<string, string>",
             "default": "-",
             "description": "Template of the paginator, can either be a string or an object with key-value pairs to define templates per breakpoint. Available templates are the following;\n\n- FirstPageLink\n- PrevPageLink\n- PageLinks\n- NextPageLink\n- LastPageLink\n- RowsPerPageDropdown\n- JumpToPageDropdown\n- JumpToPageInput\n- CurrentPageReport"
           },
@@ -23588,9 +23642,15 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
+          },
+          {
+            "name": "unstyled",
+            "type": "boolean",
+            "default": "false",
+            "description": "When enabled, it removes component related styles in the core."
           }
         ],
         "slots": [],
@@ -23598,7 +23658,7 @@
         "pt": [
           {
             "name": "paginatorContainer",
-            "type": "any",
+            "type": "PaginatorPassThroughOptionType<T>",
             "description": "Used to pass attributes to the paginator container's DOM element."
           },
           {
@@ -23673,17 +23733,17 @@
           },
           {
             "name": "pcRowPerPageDropdown",
-            "type": "any",
+            "type": "SelectPassThroughOptions<PaginatorSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Dropdown component."
           },
           {
             "name": "pcJumpToPageDropdown",
-            "type": "any",
+            "type": "SelectPassThroughOptions<PaginatorSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Dropdown component."
           },
           {
             "name": "pcJumpToPageInputText",
-            "type": "any",
+            "type": "InputNumberPassThroughOptions<PaginatorSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Dropdown component."
           },
           {
@@ -23693,7 +23753,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -23971,7 +24031,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -24007,7 +24067,7 @@
           },
           {
             "name": "pcToggleButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PanelSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the toggle button button's DOM element."
           },
           {
@@ -24037,7 +24097,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -24453,7 +24513,7 @@
           },
           {
             "name": "aria-autocomplete",
-            "type": "\"none\" | \"inline\" | \"list\" | \"both\"",
+            "type": "\"list\" | \"none\" | \"inline\" | \"both\"",
             "default": "-",
             "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
           },
@@ -24495,7 +24555,7 @@
           },
           {
             "name": "aria-current",
-            "type": "Booleanish | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+            "type": "\"step\" | Booleanish | \"page\" | \"location\" | \"date\" | \"time\"",
             "default": "-",
             "description": "Indicates the element that represents the current item within a container or set of related elements."
           },
@@ -24801,7 +24861,7 @@
           },
           {
             "name": "hidden",
-            "type": "\"\" | Booleanish | \"hidden\" | \"until-found\"",
+            "type": "\"\" | \"hidden\" | Booleanish | \"until-found\"",
             "default": "-",
             "description": ""
           },
@@ -25755,7 +25815,7 @@
           },
           {
             "name": "promptLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text to prompt password entry. Defaults to PrimeVue Locale configuration."
           },
@@ -25773,19 +25833,19 @@
           },
           {
             "name": "weakLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text for a weak password. Defaults to PrimeVue Locale configuration."
           },
           {
             "name": "mediumLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text for a medium password. Defaults to PrimeVue Locale configuration."
           },
           {
             "name": "strongLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text for a strong password. Defaults to PrimeVue Locale configuration."
           },
@@ -25808,10 +25868,22 @@
             "description": "Whether to show an icon to display the password as plain text."
           },
           {
+            "name": "hideIcon",
+            "type": "string",
+            "default": "-",
+            "description": "Icon to hide displaying the password as plain text."
+          },
+          {
             "name": "maskIcon",
             "type": "string",
             "default": "-",
             "description": "Icon to hide displaying the password as plain text."
+          },
+          {
+            "name": "showIcon",
+            "type": "string",
+            "default": "-",
+            "description": "Icon to show displaying the password as plain text."
           },
           {
             "name": "unmaskIcon",
@@ -25827,7 +25899,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -25851,7 +25923,7 @@
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Placeholder text for the input."
           },
@@ -25863,97 +25935,97 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "autofocus",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "When present, it specifies that an input element should automatically get focus when the page loads."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "inputProps",
-            "type": "InputHTMLAttributes",
+            "type": "InputHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLInputElement to the focusable input element inside the component."
           },
           {
             "name": "panelId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying overlay panel element."
           },
           {
             "name": "panelClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay panel."
           },
           {
             "name": "panelStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay panel."
           },
           {
             "name": "panelProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLDivElement to the overlay panel inside the component."
           },
           {
             "name": "overlayId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying overlay element."
           },
           {
             "name": "overlayClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay."
           },
           {
             "name": "overlayStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay."
           },
           {
             "name": "overlayProps",
-            "type": "HTMLAttributes",
+            "type": "HTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLDivElement to the overlay inside the component."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -25977,7 +26049,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -25998,7 +26070,7 @@
           },
           {
             "name": "pcInputText",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<PasswordSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
@@ -26048,7 +26120,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -26217,19 +26289,19 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any[][]",
+            "type": "unknown[][]",
             "default": "-",
             "description": "Value of the component as a multidimensional array."
           },
           {
             "name": "selection",
-            "type": "any[][]",
+            "type": "unknown[][]",
             "default": "-",
             "description": "Selected items in the list as a multidimensional array."
           },
           {
             "name": "dataKey",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Name of the field that uniquely identifies the a record in the data."
           },
@@ -26253,7 +26325,7 @@
           },
           {
             "name": "listStyle",
-            "type": "any",
+            "type": "string",
             "default": "-",
             "description": "Inline style of the the list element."
           },
@@ -26301,49 +26373,49 @@
           },
           {
             "name": "moveUpButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move up button inside the component."
           },
           {
             "name": "moveTopButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move top button inside the component."
           },
           {
             "name": "moveDownButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move down button inside the component."
           },
           {
             "name": "moveBottomButtonProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move bottom button inside the component."
           },
           {
             "name": "moveToTargetProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move to target button inside the component."
           },
           {
             "name": "moveAllToTargetProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move all to target button inside the component."
           },
           {
             "name": "moveToSourceProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move to source button inside the component."
           },
           {
             "name": "moveAllToSourceProps",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Used to pass all properties of the ButtonProps to the move all to source button inside the component."
           },
@@ -26352,6 +26424,12 @@
             "type": "string | number",
             "default": "-",
             "description": "Index of the list element in tabbing order."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "default": "false",
+            "description": "When specified, disables the component."
           },
           {
             "name": "dt",
@@ -26367,7 +26445,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -26393,27 +26471,27 @@
           },
           {
             "name": "pcSourceMoveUpButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcSourceMoveTopButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcSourceMoveDownButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcSourceMoveBottomButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcListbox",
-            "type": "any",
+            "type": "ListboxPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Listbox component."
           },
           {
@@ -26428,22 +26506,22 @@
           },
           {
             "name": "pcMoveToTargetButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMoveAllToTargetButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMoveToSourceButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMoveAllToSourceButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
@@ -26458,27 +26536,27 @@
           },
           {
             "name": "pcTargetMoveUpButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcTargetMoveTopButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcTargetMoveDownButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcTargetMoveBottomButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -26606,7 +26684,7 @@
           },
           {
             "name": "breakpoints",
-            "type": "PopoverBreakpoints",
+            "type": "PopoverBreakpoints | null",
             "default": "-",
             "description": "Object literal to define widths per screen size."
           },
@@ -26624,7 +26702,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -26656,7 +26734,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -26785,7 +26863,7 @@
         "props": [
           {
             "name": "value",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Current value of the progress."
           },
@@ -26815,7 +26893,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -26846,7 +26924,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -26979,7 +27057,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -27010,7 +27088,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -27148,19 +27226,19 @@
         "props": [
           {
             "name": "value",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the checkbox."
           },
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value binding of the checkbox."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -27178,9 +27256,15 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
+          },
+          {
+            "name": "fluid",
+            "type": "boolean | null",
+            "default": "null",
+            "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "invalid",
@@ -27208,37 +27292,37 @@
           },
           {
             "name": "tabindex",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -27262,7 +27346,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -27298,7 +27382,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -27640,7 +27724,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -27686,7 +27770,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -27827,7 +27911,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "DirectiveHooks<any, any>",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -27908,7 +27992,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -27949,7 +28033,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -28110,7 +28194,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -28126,12 +28210,12 @@
         "pt": [
           {
             "name": "root",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<ScrollTopSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the root's DOM element."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -28359,13 +28443,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -28377,7 +28461,7 @@
           },
           {
             "name": "options",
-            "type": "any[]",
+            "type": "unknown[]",
             "default": "-",
             "description": "An array of select items to display as the available options."
           },
@@ -28443,7 +28527,7 @@
           },
           {
             "name": "filterFields",
-            "type": "string[]",
+            "type": "string[] | null",
             "default": "-",
             "description": "Fields used when filtering the options, defaults to optionLabel."
           },
@@ -28455,13 +28539,13 @@
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Default text to display when no option is selected."
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -28497,67 +28581,67 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "labelId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying label element."
           },
           {
             "name": "labelStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the label field."
           },
           {
             "name": "labelClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the label field."
           },
           {
             "name": "panelStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "panelClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": ""
           },
           {
             "name": "overlayStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the overlay."
           },
           {
             "name": "overlayClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay."
           },
@@ -28611,7 +28695,7 @@
           },
           {
             "name": "virtualScrollerOptions",
-            "type": "any",
+            "type": "VirtualScrollerProps | null",
             "default": "-",
             "description": "Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it."
           },
@@ -28653,31 +28737,31 @@
           },
           {
             "name": "filterMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} results are available'",
             "description": "Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "selectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "'{0} items selected'",
             "description": "Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptySelectionMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No selected item",
             "description": "Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyFilterMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No results found",
             "description": "Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "emptyMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No available options",
             "description": "Text to display when there are no options available. Defaults to value from PrimeVue locale configuration."
           },
@@ -28689,13 +28773,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
@@ -28719,7 +28803,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -28775,17 +28859,17 @@
           },
           {
             "name": "pcFilterContainer",
-            "type": "any",
+            "type": "IconFieldPassThroughOptions<SelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the IconField component."
           },
           {
             "name": "pcFilter",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<SelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
             "name": "pcFilterIconContainer",
-            "type": "any",
+            "type": "InputIconPassThroughOptions<SelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputIcon component."
           },
           {
@@ -28800,7 +28884,7 @@
           },
           {
             "name": "virtualScroller",
-            "type": "any",
+            "type": "VirtualScrollerPassThroughOptionType",
             "description": "Used to pass attributes to the VirtualScroller component."
           },
           {
@@ -28870,7 +28954,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -29348,13 +29432,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -29366,7 +29450,7 @@
           },
           {
             "name": "options",
-            "type": "any[]",
+            "type": "unknown[]",
             "default": "-",
             "description": "An array of selectitems to display as the available options."
           },
@@ -29408,7 +29492,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -29426,13 +29510,13 @@
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying element."
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -29456,7 +29540,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -29482,7 +29566,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -29576,7 +29660,7 @@
           },
           {
             "name": "size",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Size of the Circle or Square."
           },
@@ -29594,7 +29678,7 @@
           },
           {
             "name": "borderRadius",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Border radius of the element, defaults to value from theme."
           },
@@ -29618,7 +29702,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -29639,7 +29723,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -29800,7 +29884,7 @@
           },
           {
             "name": "step",
-            "type": "number",
+            "type": "number | null",
             "default": "1",
             "description": "Step factor to increment/decrement the value."
           },
@@ -29830,13 +29914,13 @@
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Used to define a string that labels the element."
           },
@@ -29860,7 +29944,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -29901,7 +29985,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -30244,13 +30328,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive list element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying list element."
           },
@@ -30268,7 +30352,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -30289,7 +30373,7 @@
           },
           {
             "name": "pcButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<SpeedDialSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
@@ -30304,7 +30388,7 @@
           },
           {
             "name": "pcAction",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<SpeedDialSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the action's Button component."
           },
           {
@@ -30319,7 +30403,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -30513,19 +30597,19 @@
         "props": [
           {
             "name": "label",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Text of the button."
           },
           {
             "name": "icon",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Name of the icon."
           },
           {
             "name": "model",
-            "type": "MenuItem[]",
+            "type": "MenuItem[] | null",
             "default": "-",
             "description": "MenuModel instance to define the overlay items."
           },
@@ -30555,7 +30639,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -30573,13 +30657,13 @@
           },
           {
             "name": "buttonProps",
-            "type": "ButtonHTMLAttributes",
+            "type": "ButtonHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLButtonElement to the default button."
           },
           {
             "name": "menuButtonProps",
-            "type": "ButtonHTMLAttributes",
+            "type": "ButtonHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLButtonElement to the menu button."
           },
@@ -30597,7 +30681,7 @@
           },
           {
             "name": "severity",
-            "type": "HintedString<\"secondary\" | \"info\" | \"success\" | \"warn\" | \"danger\" | \"contrast\" | \"help\">",
+            "type": "HintedString<\"secondary\" | \"info\" | \"success\" | \"warn\" | \"danger\" | \"contrast\" | \"help\"> | null",
             "default": "-",
             "description": "Defines the style of the button."
           },
@@ -30627,7 +30711,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the button."
           },
@@ -30651,7 +30735,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -30672,22 +30756,22 @@
           },
           {
             "name": "pcButton",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcDropdown",
-            "type": "any",
+            "type": "ButtonPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Button component."
           },
           {
             "name": "pcMenu",
-            "type": "any",
+            "type": "TieredMenuPassThroughOptions<SplitButtonSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the TieredMenu component."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -30800,7 +30884,7 @@
           },
           {
             "name": "stateKey",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Storage identifier of a stateful Splitter."
           },
@@ -30830,7 +30914,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -30861,7 +30945,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -31023,7 +31107,7 @@
           {
             "name": "value",
             "type": "string | number",
-            "default": "null",
+            "default": "-",
             "description": "Active value of stepper."
           },
           {
@@ -31046,7 +31130,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -31072,7 +31156,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -31455,7 +31539,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -31476,7 +31560,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -31784,7 +31868,7 @@
         "props": [
           {
             "name": "value",
-            "type": "any",
+            "type": "unknown",
             "default": "-",
             "description": "Value to display inside the tag."
           },
@@ -31820,7 +31904,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -31851,7 +31935,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -32012,13 +32096,13 @@
         "props": [
           {
             "name": "welcomeMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Initial text to display on terminal."
           },
           {
             "name": "prompt",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Prompt text for each command."
           },
@@ -32036,7 +32120,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -32097,7 +32181,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -32321,7 +32405,7 @@
           },
           {
             "name": "aria-autocomplete",
-            "type": "\"none\" | \"inline\" | \"list\" | \"both\"",
+            "type": "\"list\" | \"none\" | \"inline\" | \"both\"",
             "default": "-",
             "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
           },
@@ -32363,7 +32447,7 @@
           },
           {
             "name": "aria-current",
-            "type": "Booleanish | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+            "type": "\"step\" | Booleanish | \"page\" | \"location\" | \"date\" | \"time\"",
             "default": "-",
             "description": "Indicates the element that represents the current item within a container or set of related elements."
           },
@@ -32669,7 +32753,7 @@
           },
           {
             "name": "hidden",
-            "type": "\"\" | Booleanish | \"hidden\" | \"until-found\"",
+            "type": "\"\" | \"hidden\" | Booleanish | \"until-found\"",
             "default": "-",
             "description": ""
           },
@@ -33545,7 +33629,7 @@
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -33563,7 +33647,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -33587,7 +33671,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -33608,7 +33692,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -33945,7 +34029,7 @@
         "props": [
           {
             "name": "value",
-            "type": "any[]",
+            "type": "unknown[] | null",
             "default": "-",
             "description": "An array of events to display."
           },
@@ -33981,7 +34065,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -34032,7 +34116,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -34240,7 +34324,7 @@
         "props": [
           {
             "name": "group",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Unique identifier of a message group."
           },
@@ -34264,7 +34348,7 @@
           },
           {
             "name": "breakpoints",
-            "type": "ToastBreakpointsType",
+            "type": "ToastBreakpointsType | null",
             "default": "-",
             "description": "Object literal to define styles per screen size."
           },
@@ -34300,7 +34384,7 @@
           },
           {
             "name": "closeButtonProps",
-            "type": "ButtonHTMLAttributes",
+            "type": "ButtonHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLButtonElement to the close button."
           },
@@ -34342,7 +34426,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -34408,7 +34492,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -34949,7 +35033,7 @@
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -34961,19 +35045,25 @@
           },
           {
             "name": "tabindex",
-            "type": "string",
+            "type": "string | number | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
+            "name": "ariaLabel",
+            "type": "string | null",
+            "default": "-",
+            "description": "Defines a string value that labels an interactive element."
+          },
+          {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -34997,7 +35087,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -35033,7 +35123,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -35339,13 +35429,13 @@
           },
           {
             "name": "trueValue",
-            "type": "any",
+            "type": "unknown",
             "default": "true",
             "description": "Value in checked state."
           },
           {
             "name": "falseValue",
-            "type": "any",
+            "type": "unknown",
             "default": "false",
             "description": "Value in unchecked state."
           },
@@ -35369,37 +35459,37 @@
           },
           {
             "name": "tabindex",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -35423,7 +35513,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -35459,7 +35549,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -35699,7 +35789,7 @@
         "props": [
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
@@ -35717,7 +35807,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -35753,7 +35843,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -35901,7 +35991,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "DirectiveHooks<any, any>",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -36047,25 +36137,25 @@
         "props": [
           {
             "name": "value",
-            "type": "TreeNode[]",
+            "type": "TreeNode[] | null",
             "default": "-",
             "description": "An array of treenodes."
           },
           {
             "name": "expandedKeys",
-            "type": "TreeExpandedKeys",
+            "type": "TreeExpandedKeys | null",
             "default": "-",
             "description": "A map of keys to represent the expansion state in controlled mode."
           },
           {
             "name": "selectionKeys",
-            "type": "TreeSelectionKeys",
+            "type": "TreeSelectionKeys | null",
             "default": "-",
             "description": "A map of keys to control the selection state."
           },
           {
             "name": "selectionMode",
-            "type": "HintedString<\"single\" | \"multiple\" | \"checkbox\">",
+            "type": "HintedString<\"multiple\" | \"single\" | \"checkbox\"> | null",
             "default": "-",
             "description": "Defines the selection mode."
           },
@@ -36113,7 +36203,7 @@
           },
           {
             "name": "filterPlaceholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Placeholder text to show when filter input is empty."
           },
@@ -36131,31 +36221,31 @@
           },
           {
             "name": "scrollHeight",
-            "type": "HintedString<\"flex\">",
+            "type": "HintedString<\"flex\"> | null",
             "default": "-",
             "description": "Height of the scroll viewport in fixed units or the 'flex' keyword for a dynamic size."
           },
           {
             "name": "draggableNodes",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Whether the nodes are draggable."
           },
           {
             "name": "droppableNodes",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Whether the nodes are droppable."
           },
           {
             "name": "draggableScope",
-            "type": "string | string[]",
+            "type": "string | string[] | null",
             "default": "null",
             "description": "Scope of the draggable nodes to match a droppableScope."
           },
           {
             "name": "droppableScope",
-            "type": "string | string[]",
+            "type": "string | string[] | null",
             "default": "null",
             "description": "Scope of the droppable nodes to match a draggableScope."
           },
@@ -36167,13 +36257,13 @@
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Defines a string value that labels an interactive element."
           },
           {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying menu element."
           },
@@ -36191,7 +36281,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -36218,17 +36308,17 @@
           },
           {
             "name": "pcFilterContainer",
-            "type": "any",
+            "type": "IconFieldPassThroughOptions<TreeSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the IconField component."
           },
           {
             "name": "pcFilterInput",
-            "type": "any",
+            "type": "InputTextPassThroughOptions<TreeSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputText component."
           },
           {
             "name": "pcFilterIconContainer",
-            "type": "any",
+            "type": "InputIconPassThroughOptions<TreeSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the InputIcon component."
           },
           {
@@ -36308,7 +36398,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -36743,13 +36833,13 @@
         "props": [
           {
             "name": "modelValue",
-            "type": "any",
+            "type": "TreeSelectionKeys | null",
             "default": "-",
             "description": "Value of the component."
           },
           {
             "name": "defaultValue",
-            "type": "any",
+            "type": "TreeSelectionKeys | null",
             "default": "-",
             "description": "The default value for the input when not controlled by  `modelValue` ."
           },
@@ -36767,7 +36857,7 @@
           },
           {
             "name": "expandedKeys",
-            "type": "any",
+            "type": "TreeExpandedKeys | null",
             "default": "-",
             "description": "A map of keys to represent the expansion state in controlled mode."
           },
@@ -36791,13 +36881,13 @@
           },
           {
             "name": "selectionMode",
-            "type": "HintedString<\"single\" | \"multiple\" | \"checkbox\">",
+            "type": "HintedString<\"multiple\" | \"single\" | \"checkbox\">",
             "default": "-",
             "description": "Defines the selection mode."
           },
           {
             "name": "fluid",
-            "type": "boolean",
+            "type": "boolean | null",
             "default": "null",
             "description": "Spans 100% width of the container when enabled."
           },
@@ -36815,13 +36905,13 @@
           },
           {
             "name": "selectedItemsLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "null",
             "description": "Label to display after exceeding max selected labels."
           },
           {
             "name": "maxSelectedLabels",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Decides how many selected item labels to show at most."
           },
@@ -36869,7 +36959,7 @@
           },
           {
             "name": "filterPlaceholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Placeholder text to show when filter input is empty."
           },
@@ -36881,19 +36971,19 @@
           },
           {
             "name": "emptyMessage",
-            "type": "string",
+            "type": "string | null",
             "default": "No available options",
             "description": "Text to display when there are no options available. Defaults to value from PrimeVue locale configuration."
           },
           {
             "name": "placeholder",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Label to display when there are no selections."
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the component."
           },
@@ -36917,49 +37007,55 @@
           },
           {
             "name": "tabindex",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Index of the element in tabbing order."
           },
           {
             "name": "inputId",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Identifier of the underlying input element."
           },
           {
             "name": "inputClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the input field."
           },
           {
             "name": "inputStyle",
-            "type": "object",
+            "type": "object | null",
             "default": "-",
             "description": "Inline style of the input field."
           },
           {
             "name": "inputProps",
-            "type": "InputHTMLAttributes",
+            "type": "InputHTMLAttributes | null",
             "default": "-",
             "description": "Used to pass all properties of the HTMLInputElement to the focusable input element inside the component."
           },
           {
             "name": "panelClass",
-            "type": "any",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the overlay panel."
           },
           {
+            "name": "panelProps",
+            "type": "HTMLAttributes | null",
+            "default": "null",
+            "description": "Used to pass all properties of the HTMLDivElement to the overlay panel inside the component."
+          },
+          {
             "name": "ariaLabelledby",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes relationships between the component and label(s) where its value should be one or more element IDs."
           },
           {
             "name": "ariaLabel",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Establishes a string value that labels the component."
           },
@@ -36983,7 +37079,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -37024,7 +37120,7 @@
           },
           {
             "name": "pcChip",
-            "type": "any",
+            "type": "ChipPassThroughOptions<TreeSelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Chip."
           },
           {
@@ -37049,7 +37145,7 @@
           },
           {
             "name": "pcTree",
-            "type": "any",
+            "type": "TreePassThroughOptions<TreeSelectSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to Tree component."
           },
           {
@@ -37069,7 +37165,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           },
           {
@@ -37461,7 +37557,7 @@
         "props": [
           {
             "name": "value",
-            "type": "TreeNode[]",
+            "type": "TreeNode[] | null",
             "default": "-",
             "description": "An array of treenodes."
           },
@@ -37473,19 +37569,19 @@
           },
           {
             "name": "expandedKeys",
-            "type": "TreeTableExpandedKeys",
+            "type": "TreeTableExpandedKeys | null",
             "default": "-",
             "description": "A map of keys to represent the state of the tree expansion state in controlled mode."
           },
           {
             "name": "selectionKeys",
-            "type": "TreeTableSelectionKeys",
+            "type": "TreeTableSelectionKeys | null",
             "default": "-",
             "description": "A map of keys to control the selection state."
           },
           {
             "name": "selectionMode",
-            "type": "HintedString<\"single\" | \"multiple\" | \"checkbox\">",
+            "type": "HintedString<\"multiple\" | \"single\" | \"checkbox\"> | null",
             "default": "-",
             "description": "Defines the selection mode."
           },
@@ -37503,7 +37599,7 @@
           },
           {
             "name": "contextMenuSelection",
-            "type": "any",
+            "type": "TreeNode | TreeNode[] | null",
             "default": "-",
             "description": "Selected row instance with the ContextMenu."
           },
@@ -37547,7 +37643,7 @@
             "name": "paginatorTemplate",
             "type": "string",
             "default": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown",
-            "description": "Template of the paginator. It can be customized using the template property using the predefined keys. Here are the available elements that can be placed inside a paginator in any order.\n\n- FirstPageLink\n- PrevPageLink\n- PageLinks\n- NextPageLink\n- LastPageLink\n- RowsPerPageDropdown\n- JumpToPageDropdown\n- JumpToPageInput\n- CurrentPageReport"
+            "description": "Template of the paginator. It can be customized using the template property using the predefined keys.\n\n- FirstPageLink\n- PrevPageLink\n- PageLinks\n- NextPageLink\n- LastPageLink\n- RowsPerPageDropdown\n- JumpToPageDropdown\n- JumpToPageInput\n- CurrentPageReport"
           },
           {
             "name": "pageLinkSize",
@@ -37557,7 +37653,7 @@
           },
           {
             "name": "rowsPerPageOptions",
-            "type": "number[]",
+            "type": "number[] | null",
             "default": "-",
             "description": "Array of integer values to display inside rows per page dropdown."
           },
@@ -37605,13 +37701,13 @@
           },
           {
             "name": "sortField",
-            "type": "string | ((item: any) => string)",
+            "type": "string | ((item: any) => string) | null",
             "default": "-",
             "description": "Property name or a getter function of a row data used for sorting by default."
           },
           {
             "name": "sortOrder",
-            "type": "number",
+            "type": "number | null",
             "default": "-",
             "description": "Order to sort the data by default."
           },
@@ -37629,7 +37725,7 @@
           },
           {
             "name": "sortMode",
-            "type": "HintedString<\"single\" | \"multiple\">",
+            "type": "HintedString<\"multiple\" | \"single\">",
             "default": "single",
             "description": "Defines whether sorting works on single column or on multiple columns."
           },
@@ -37641,7 +37737,7 @@
           },
           {
             "name": "filters",
-            "type": "TreeTableFilterMeta",
+            "type": "TreeTableFilterMeta | null",
             "default": "-",
             "description": "Filters object with key-value pairs to define the filters."
           },
@@ -37689,31 +37785,31 @@
           },
           {
             "name": "scrollHeight",
-            "type": "HintedString<\"flex\">",
+            "type": "HintedString<\"flex\"> | null",
             "default": "-",
             "description": "Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size."
           },
           {
             "name": "size",
-            "type": "HintedString<\"small\" | \"large\">",
+            "type": "HintedString<\"small\" | \"large\"> | null",
             "default": "-",
             "description": "Defines the size of the table."
           },
           {
             "name": "tableStyle",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Inline style of the table element."
           },
           {
             "name": "tableClass",
-            "type": "string | object",
+            "type": "string | object | null",
             "default": "-",
             "description": "Style class of the table element."
           },
           {
             "name": "tableProps",
-            "type": "any",
+            "type": "TableHTMLAttributes | null",
             "default": "-",
             "description": "Props to pass to the table element."
           },
@@ -37731,7 +37827,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -37772,7 +37868,7 @@
           },
           {
             "name": "pcPaginator",
-            "type": "any",
+            "type": "PaginatorPassThroughOptionType<TreeTableSharedPassThroughMethodOptions>",
             "description": "Used to pass attributes to the Paginator component."
           },
           {
@@ -37837,12 +37933,12 @@
           },
           {
             "name": "column",
-            "type": "any",
+            "type": "ColumnPassThroughOptionType",
             "description": "Used to pass attributes to the Column helper components."
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],
@@ -38370,7 +38466,7 @@
         "props": [
           {
             "name": "id",
-            "type": "string",
+            "type": "string | null",
             "default": "-",
             "description": "Unique identifier of the element."
           },
@@ -38388,7 +38484,7 @@
           },
           {
             "name": "items",
-            "type": "any[] | any[][] | null",
+            "type": "unknown[] | unknown[][] | null",
             "default": "-",
             "description": "An array of objects to display."
           },
@@ -38418,7 +38514,7 @@
           },
           {
             "name": "numToleratedItems",
-            "type": "number",
+            "type": "number | null",
             "default": "half the number of items shown in the view.",
             "description": "Determines how many additional elements to add to the DOM outside of the view.\nAccording to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number."
           },
@@ -38498,7 +38594,7 @@
             "name": "appendOnly",
             "type": "boolean",
             "default": "false",
-            "description": "Used to append each loaded item to top without removing any items from the DOM. Using very large data may cause the browser to crash."
+            "description": "Used to append each loaded item to top without removing items from the DOM. Using very large data may cause the browser to crash."
           },
           {
             "name": "autoSize",
@@ -38520,7 +38616,7 @@
           },
           {
             "name": "ptOptions",
-            "type": "any",
+            "type": "PassThroughOptions",
             "default": "-",
             "description": "Used to configure passthrough(pt) options of the component."
           },
@@ -38561,7 +38657,7 @@
           },
           {
             "name": "hooks",
-            "type": "any",
+            "type": "ComponentHooks",
             "description": "Used to manage all lifecycle hooks."
           }
         ],

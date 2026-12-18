@@ -157,12 +157,12 @@ Panels are displayed as stacked by setting the layout to vertical .
 |------|------|---------|-------------|
 | layout | HintedString<"horizontal" \| "vertical"> | horizontal | Orientation of the panels. |
 | gutterSize | number | 4 | Size of the divider in pixels. |
-| stateKey | string | - | Storage identifier of a stateful Splitter. |
+| stateKey | string \| null | - | Storage identifier of a stateful Splitter. |
 | stateStorage | HintedString<"session" \| "local"> | session | Defines where a stateful splitter keeps its state, valid values are 'session' for sessionStorage and 'local' for localStorage. |
 | step | number | 5 | Step factor to increment/decrement the size of the panels while pressing the arrow keys. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<SplitterPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -172,7 +172,7 @@ Panels are displayed as stacked by setting the layout to vertical .
 | root | SplitterPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | gutter | SplitterPassThroughOptionType | Used to pass attributes to the gutter's DOM element. |
 | gutterHandle | SplitterPassThroughOptionType | Used to pass attributes to the gutter handle's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

@@ -672,14 +672,14 @@ Text buttons are displayed as textual elements.
 |------|------|---------|-------------|
 | aria-activedescendant | string | - | Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. |
 | aria-atomic | Booleanish | - | Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute. |
-| aria-autocomplete | "none" \| "inline" \| "list" \| "both" | - | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
+| aria-autocomplete | "list" \| "none" \| "inline" \| "both" | - | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
 | aria-busy | Booleanish | - | Indicates an element is being modified and that assistive technologies MAY want to wait until the modifications are complete before exposing them to the user. |
 | aria-checked | Booleanish \| "mixed" | - | Indicates the current "checked" state of checkboxes, radio buttons, and other widgets. |
 | aria-colcount | Numberish | - | Defines the total number of columns in a table, grid, or treegrid. |
 | aria-colindex | Numberish | - | Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid. |
 | aria-colspan | Numberish | - | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | aria-controls | string | - | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| aria-current | Booleanish \| "page" \| "step" \| "location" \| "date" \| "time" | - | Indicates the element that represents the current item within a container or set of related elements. |
+| aria-current | "step" \| Booleanish \| "page" \| "location" \| "date" \| "time" | - | Indicates the element that represents the current item within a container or set of related elements. |
 | aria-describedby | string | - | Identifies the element (or elements) that describes the object. |
 | aria-details | string | - | Identifies the element that provides a detailed, extended description for the object. |
 | aria-disabled | Booleanish | - | Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable. |
@@ -728,7 +728,7 @@ Text buttons are displayed as textual elements.
 | draggable | Booleanish | - |  |
 | enterkeyhint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - |  |
 | enterKeyHint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - |  |
-| hidden | "" \| Booleanish \| "hidden" \| "until-found" | - |  |
+| hidden | "" \| "hidden" \| Booleanish \| "until-found" | - |  |
 | id | string | - |  |
 | inert | Booleanish | - |  |
 | lang | string | - |  |
@@ -870,30 +870,30 @@ Text buttons are displayed as textual elements.
 | onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | style | any | - | Inline style of the button. |
 | class | any | - | Style class of the button. |
-| label | string | - | Text of the button. |
-| icon | string | - | Name of the icon. |
+| label | string \| null | - | Text of the button. |
+| icon | string \| null | - | Name of the icon. |
 | iconPos | HintedString<"left" \| "right" \| "top" \| "bottom"> | left | Position of the icon. |
-| iconClass | string \| object | - | Style class of the icon. |
-| badge | string | - | Value of the badge. |
-| badgeClass | string \| object | - | Style class of the badge. |
+| iconClass | string \| object \| null | - | Style class of the icon. |
+| badge | string \| null | - | Value of the badge. |
+| badgeClass | string \| object \| null | - | Style class of the badge. |
 | badgeSeverity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> \| null | - | Severity type of the badge. |
 | loading | boolean | false | Whether the button is in loading state. |
 | loadingIcon | string | - | Icon to display in loading state. |
 | as | string \| Component | BUTTON | Use to change the HTML tag of root element. |
 | asChild | boolean | false | When enabled, it changes the default rendered element for the one passed as a child element. |
 | link | boolean | false | Add a link style to the button. |
-| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast" \| "help"> | - | Defines the style of the button. |
+| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast" \| "help"> \| null | - | Defines the style of the button. |
 | raised | boolean | false | Add a shadow to indicate elevation. |
 | rounded | boolean | false | Add a circular border radius to the button. |
 | text | boolean | false | Add a textual class to the button without a background initially. |
 | outlined | boolean | false | Add a border class without a background initially. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the button. |
-| variant | HintedString<"outlined" \| "text" \| "link"> | undefined | Specifies the variant of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the button. |
+| variant | HintedString<"outlined" \| "text" \| "link"> \| null | undefined | Specifies the variant of the component. |
 | plain | boolean | false | Add a plain textual class to the button without a background initially. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ButtonPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -905,7 +905,7 @@ Text buttons are displayed as textual elements.
 | icon | ButtonPassThroughOptionType<T> | Used to pass attributes to the icon's DOM element. |
 | label | ButtonPassThroughOptionType<T> | Used to pass attributes to the label's DOM element. |
 | pcBadge | ButtonPassThroughOptionType<T> | Used to pass attributes to the Badge component. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

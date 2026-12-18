@@ -74,7 +74,7 @@ Scrollbar visuals can be styled for a unified look across different platforms.
 | step | number | 5 | Step factor to scroll the content while pressing the arrow keys. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ScrollPanelPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -86,7 +86,7 @@ Scrollbar visuals can be styled for a unified look across different platforms.
 | content | ScrollPanelPassThroughOptionType | Used to pass attributes to the content's DOM element. |
 | barX | ScrollPanelPassThroughOptionType | Used to pass attributes to the horizontal panel's DOM element. |
 | barY | ScrollPanelPassThroughOptionType | Used to pass attributes to the vertical panel's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

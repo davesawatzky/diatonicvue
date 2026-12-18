@@ -1345,92 +1345,92 @@ const getSeverity = (product) => {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | value | readonly T[] \| null | - | An array of objects to display. |
-| dataKey | keyof T \| ((item: NoInfer<T>) => string) | - | Name of the field that uniquely identifies the a record in the data. |
+| dataKey | keyof T \| ((item: NoInfer<T>) => string) \| null | - | Name of the field that uniquely identifies the a record in the data. |
 | rows | number | 0 | Number of rows to display per page. |
 | first | number | 0 | Index of the first row to be displayed. |
 | totalRecords | number | 0 | Number of total records, defaults to length of value when not defined. |
 | paginator | boolean | false | When specified as true, enables the pagination. |
 | paginatorPosition | HintedString<"top" \| "bottom" \| "both"> | bottom | Position of the paginator, options are 'top','bottom' or 'both'. |
 | alwaysShowPaginator | boolean | true | Whether to show it even there is only one page. |
-| paginatorTemplate | any | FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown | Template of the paginator. It can be customized using the template property using the predefined keys.  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
+| paginatorTemplate | string \| Record<string, string> | FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown | Template of the paginator. It can be customized using the template property using the predefined keys.  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
 | pageLinkSize | number | 5 | Number of page links to display. |
-| rowsPerPageOptions | number[] | - | Array of integer values to display inside rows per page dropdown. |
+| rowsPerPageOptions | number[] \| null | - | Array of integer values to display inside rows per page dropdown. |
 | currentPageReportTemplate | string | '({currentPage} of {totalPages})' | Template of the current page report element. It displays information about the pagination state. Available placeholders are the following;  - {currentPage} - {totalPages} - {rows} - {first} - {last} - {totalRecords} |
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
 | loading | boolean | false | Displays a loader to indicate data load is in progress. |
 | loadingIcon | string | - | The icon to show while indicating data load is in progress. |
-| sortField | keyof T \| ((item: NoInfer<T>) => string) | - | Property name or a getter function of a row data used for sorting by default |
-| sortOrder | number | - | Order to sort the data by default. |
+| sortField | keyof T \| ((item: NoInfer<T>) => string) \| null | - | Property name or a getter function of a row data used for sorting by default |
+| sortOrder | number \| null | - | Order to sort the data by default. |
 | nullSortOrder | number | 1 | Determines how null values are sorted. |
 | defaultSortOrder | number | 1 | Default sort order of an unsorted column. |
-| multiSortMeta | DataTableSortMeta[] | - | An array of SortMeta objects to sort the data. |
-| sortMode | HintedString<"single" \| "multiple"> | single | Defines whether sorting works on single column or on multiple columns. |
+| multiSortMeta | DataTableSortMeta[] \| null | - | An array of SortMeta objects to sort the data. |
+| sortMode | HintedString<"multiple" \| "single"> | single | Defines whether sorting works on single column or on multiple columns. |
 | removableSort | boolean | false | When enabled, columns can have an un-sorted state. |
-| filters | DataTableFilterMeta | - | Filters object with key-value pairs to define the filters. |
-| filterDisplay | HintedString<"menu" \| "row"> | - | Layout of the filter elements. |
-| globalFilterFields | (keyof T \| ((data: NoInfer<T>) => string))[] | - | An array of fields as string or function to use in global filtering. |
+| filters | DataTableFilterMeta \| null | - | Filters object with key-value pairs to define the filters. |
+| filterDisplay | HintedString<"menu" \| "row"> \| null | - | Layout of the filter elements. |
+| globalFilterFields | (keyof T \| ((data: NoInfer<T>) => string))[] \| null | - | An array of fields as string or function to use in global filtering. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
-| selection | NoInfer<T> \| NoInfer<T>[] | - | Selected row in single mode or an array of values in multiple mode. |
-| selectionMode | HintedString<"single" \| "multiple"> | - | Specifies the selection mode. |
+| selection | NoInfer<T> \| NoInfer<T>[] \| null | - | Selected row in single mode or an array of values in multiple mode. |
+| selectionMode | HintedString<"multiple" \| "single"> \| null | - | Specifies the selection mode. |
 | compareSelectionBy | HintedString<"equals" \| "deepEquals"> | deepEquals | Algorithm to define if a row is selected. |
 | metaKeySelection | boolean | false | Defines whether metaKey is requred or not for the selection. When true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | contextMenu | boolean | false | Enables context menu integration. |
-| contextMenuSelection | NoInfer<T> \| NoInfer<T>[] | - | Selected row instance with the ContextMenu. |
+| contextMenuSelection | NoInfer<T> \| NoInfer<T>[] \| null | - | Selected row instance with the ContextMenu. |
 | selectAll | Nullable<boolean> | - | Whether all data is selected. |
 | rowHover | boolean | false | When enabled, background of the rows change on hover. |
 | csvSeparator | string | , | Character to use as the csv separator. |
 | exportFilename | string | download | Name of the exported file. |
-| exportFunction | (options: DataTableExportFunctionOptions) => any | - | Custom function to export data. |
+| exportFunction | ((options: DataTableExportFunctionOptions) => unknown) \| null | - | Custom function to export data. |
 | resizableColumns | boolean | false | When enabled, columns can be resized using drag and drop. |
 | columnResizeMode | HintedString<"fit" \| "expand"> | fit | Defines whether the overall table width. |
 | reorderableColumns | boolean | false | When enabled, columns can be reordered using drag and drop. |
 | expandedRows | DataTableExpandedRows \| NoInfer<T>[] \| null | - | A collection of row data display as expanded. |
 | expandedRowIcon | string | - | Icon of the row toggler to display the row as expanded. |
 | collapsedRowIcon | string | - | Icon of the row toggler to display the row as collapsed. |
-| rowGroupMode | HintedString<"subheader" \| "rowspan"> | - | Defines the row group mode. |
-| groupRowsBy | keyof T \| ((field: NoInfer<T>) => object) \| (keyof T)[] | - | One or more field names to use in row grouping. |
+| rowGroupMode | HintedString<"subheader" \| "rowspan"> \| null | - | Defines the row group mode. |
+| groupRowsBy | keyof T \| ((field: NoInfer<T>) => object) \| (keyof T)[] \| null | - | One or more field names to use in row grouping. |
 | expandableRowGroups | boolean | false | Whether the row groups can be expandable. |
-| expandedRowGroups | DataTableExpandedRows \| NoInfer<T>[] | - | An array of group field values whose groups would be rendered as expanded. |
+| expandedRowGroups | DataTableExpandedRows \| NoInfer<T>[] \| null | - | An array of group field values whose groups would be rendered as expanded. |
 | stateStorage | HintedString<"session" \| "local"> | session | Defines where a stateful table keeps its state. |
-| stateKey | string | - | Unique identifier of a stateful table to use in state storage. |
-| editMode | HintedString<"row" \| "cell"> | - | Defines the incell editing mode. |
-| editingRows | DataTableEditingRows \| NoInfer<T>[] | - | A collection of rows to represent the current editing data in row edit mode. |
-| rowClass | (data: NoInfer<T>) => string \| object \| undefined | - | A function that takes the row data as a parameter and returns a string to apply a particular class for the row. The return value is added to the row's :classes array (see Vue.js class bindings). |
-| rowStyle | (data: NoInfer<T>) => object \| object[] \| undefined | - | A function that takes the row data as a parameter and returns the inline style object for the corresponding row. The function may also return an array of style objects which will be merged. The return value of this function is directly applied as a Vue.js style-binding on the table row. |
+| stateKey | string \| null | - | Unique identifier of a stateful table to use in state storage. |
+| editMode | HintedString<"row" \| "cell"> \| null | - | Defines the incell editing mode. |
+| editingRows | DataTableEditingRows \| NoInfer<T>[] \| null | - | A collection of rows to represent the current editing data in row edit mode. |
+| rowClass | ((data: NoInfer<T>) => string \| object \| undefined) \| null | - | A function that takes the row data as a parameter and returns a string to apply a particular class for the row. The return value is added to the row's :classes array (see Vue.js class bindings). |
+| rowStyle | ((data: NoInfer<T>) => object \| object[] \| undefined) \| null | - | A function that takes the row data as a parameter and returns the inline style object for the corresponding row. The function may also return an array of style objects which will be merged. The return value of this function is directly applied as a Vue.js style-binding on the table row. |
 | scrollable | boolean | false | When specified, enables horizontal and/or vertical scrolling. |
-| scrollHeight | HintedString<"flex"> | - | Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size. |
-| virtualScrollerOptions | any | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. Note: Currently only vertical orientation mode is supported. |
+| scrollHeight | HintedString<"flex"> \| null | - | Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size. |
+| virtualScrollerOptions | VirtualScrollerProps \| null | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. Note: Currently only vertical orientation mode is supported. |
 | frozenValue | NoInfer<T>[] \| null | - | Items of the frozen part in scrollable DataTable. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary when using stack responsive layout. |
 | showHeaders | boolean | true | Whether to display table headers |
 | showGridlines | boolean | false | Whether to show grid lines between cells. |
 | stripedRows | boolean | false | Whether to displays rows with alternating colors. |
 | highlightOnSelect | boolean | false | Highlights automatically the first item. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the table. |
-| tableStyle | string \| object | - | Inline style of the table element. |
-| tableClass | string \| object | - | Style class of the table element. |
-| tableProps | TableHTMLAttributes | - | Used to pass all properties of the TableHTMLAttributes to table element inside the component. |
-| filterInputProps | InputHTMLAttributes | - | Used to pass all properties of the HTMLInputElement to the focusable filter input element inside the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the table. |
+| tableStyle | string \| object \| null | - | Inline style of the table element. |
+| tableClass | string \| object \| null | - | Style class of the table element. |
+| tableProps | TableHTMLAttributes \| null | - | Used to pass all properties of the TableHTMLAttributes to table element inside the component. |
+| filterInputProps | InputHTMLAttributes \| null | - | Used to pass all properties of the HTMLInputElement to the focusable filter input element inside the component. |
 | filterButtonProps | Partial<DataTableFilterButtonPropsOptions> | {
-            filter: { severity: 'secondary', text: true, rounded: true },
-            inline: {
-                clear: { severity: 'secondary', text: true, rounded: true }
-            },
-            popover: {
-                addRule: { severity: 'info', text: true, size: 'small' },
-                removeRule: { severity: 'danger', text: true, size: 'small' },
-                apply: { size: 'small' },
-                clear: { outlined: true, size: 'small' }
-            }
-        } | Used to pass all filter button property object |
+              filter: { severity: 'secondary', text: true, rounded: true },
+              inline: {
+                  clear: { severity: 'secondary', text: true, rounded: true }
+              },
+              popover: {
+                  addRule: { severity: 'info', text: true, size: 'small' },
+                  removeRule: { severity: 'danger', text: true, size: 'small' },
+                  apply: { size: 'small' },
+                  clear: { outlined: true, size: 'small' }
+              }
+          } | Used to pass all filter button property object |
 | editButtonProps | DataTableEditButtonPropsOptions | {
-            init: { severity: 'secondary', text: true, rounded: true },
-            save: { severity: 'secondary', text: true, rounded: true },
-            cancel: { severity: 'secondary', text: true, rounded: true }
-        } | Used to pass all edit button property object |
+              init: { severity: 'secondary', text: true, rounded: true },
+              save: { severity: 'secondary', text: true, rounded: true },
+              cancel: { severity: 'secondary', text: true, rounded: true }
+          } | Used to pass all edit button property object |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DataTablePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -1441,9 +1441,9 @@ const getSeverity = (product) => {
 | mask | DataTablePassThroughOptionType | Used to pass attributes to the mask's DOM element. |
 | loadingIcon | DataTablePassThroughOptionType | Used to pass attributes to the loading icon's DOM element. |
 | header | DataTablePassThroughOptionType | Used to pass attributes to the header's DOM element. |
-| pcPaginator | any | Used to pass attributes to the Paginator component. |
+| pcPaginator | PaginatorPassThroughOptionType<DataTableSharedPassThroughMethodOptions> | Used to pass attributes to the Paginator component. |
 | tableContainer | DataTablePassThroughOptionType | Used to pass attributes to the table container's DOM element. |
-| virtualScroller | any | Used to pass attributes to the VirtualScroller component. |
+| virtualScroller | VirtualScrollerPassThroughOptionType | Used to pass attributes to the VirtualScroller component. |
 | table | DataTablePassThroughOptionType | Used to pass attributes to the table's DOM element. |
 | virtualScrollerSpacer | DataTablePassThroughOptionType | Used to pass attributes to the virtual scroller spacer's DOM element. |
 | footer | DataTablePassThroughOptionType | Used to pass attributes to the footer's DOM element. |
@@ -1464,10 +1464,10 @@ const getSeverity = (product) => {
 | columnResizeIndicator | DataTablePassThroughOptionType | Used to pass attributes to the column resize indicator's DOM element. |
 | rowReorderIndicatorUp | DataTablePassThroughOptionType | Used to pass attributes to the row reorder indicator up's DOM element. |
 | rowReorderIndicatorDown | DataTablePassThroughOptionType | Used to pass attributes to the row reorder indicator down's DOM element. |
-| columnGroup | any | Used to pass attributes to the ColumnGroup helper components. |
-| row | any | Used to pass attributes to the Row helper components. |
-| column | any | Used to pass attributes to the Column helper components. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| columnGroup | ColumnGroupPassThroughOptionType | Used to pass attributes to the ColumnGroup helper components. |
+| row | RowPassThroughOptionType | Used to pass attributes to the Row helper components. |
+| column | ColumnPassThroughOptionType | Used to pass attributes to the Column helper components. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | DataTablePassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

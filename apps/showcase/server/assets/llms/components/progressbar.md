@@ -135,12 +135,12 @@ const value = ref(40);
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | number | - | Current value of the progress. |
+| value | number \| null | - | Current value of the progress. |
 | mode | "indeterminate" \| "determinate" | determinate | Defines the mode of the progress |
 | showValue | boolean | true | Whether to display the progress bar value. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ProgressBarPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -150,7 +150,7 @@ const value = ref(40);
 | root | ProgressBarPassThroughOptionType<T> | Used to pass attributes to the root's DOM element. |
 | value | ProgressBarPassThroughOptionType<T> | Used to pass attributes to the value's DOM element. |
 | label | ProgressBarPassThroughOptionType<T> | Used to pass attributes to the label's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

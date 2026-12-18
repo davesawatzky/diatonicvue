@@ -624,20 +624,20 @@ onMounted(() => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | any | - | Value of the component. |
-| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | TreeSelectionKeys \| null | - | Value of the component. |
+| defaultValue | TreeSelectionKeys \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | options | TreeNode[] | - | An array of treenodes. |
-| expandedKeys | any | - | A map of keys to represent the expansion state in controlled mode. |
+| expandedKeys | TreeExpandedKeys \| null | - | A map of keys to represent the expansion state in controlled mode. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
 | clearIcon | string | - | Icon to display in clear button. |
 | scrollHeight | string | 20rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
-| selectionMode | HintedString<"single" \| "multiple" \| "checkbox"> | - | Defines the selection mode. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
+| selectionMode | HintedString<"multiple" \| "single" \| "checkbox"> | - | Defines the selection mode. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | display | HintedString<"comma" \| "chip"> | comma | Defines how the selected items are displayed. |
-| selectedItemsLabel | string | null | Label to display after exceeding max selected labels. |
-| maxSelectedLabels | number | - | Decides how many selected item labels to show at most. |
+| selectedItemsLabel | string \| null | null | Label to display after exceeding max selected labels. |
+| maxSelectedLabels | number \| null | - | Decides how many selected item labels to show at most. |
 | metaKeySelection | boolean | false | Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | loading | boolean | false | Whether to display loading indicator. |
 | loadingIcon | string | - | Icon to display when tree is loading. |
@@ -645,26 +645,27 @@ onMounted(() => {
 | filter | boolean | false | When specified, displays an input field to filter the items. |
 | filterBy | string \| ((node: TreeNode) => string) | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
-| filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
+| filterPlaceholder | string \| null | - | Placeholder text to show when filter input is empty. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
-| emptyMessage | string | No available options | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
-| placeholder | string | - | Label to display when there are no selections. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| placeholder | string \| null | - | Label to display when there are no selections. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| tabindex | string | - | Index of the element in tabbing order. |
-| inputId | string | - | Identifier of the underlying input element. |
-| inputClass | string \| object | - | Style class of the input field. |
-| inputStyle | object | - | Inline style of the input field. |
-| inputProps | InputHTMLAttributes | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
-| panelClass | any | - | Style class of the overlay panel. |
-| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string | - | Establishes a string value that labels the component. |
+| tabindex | string \| null | - | Index of the element in tabbing order. |
+| inputId | string \| null | - | Identifier of the underlying input element. |
+| inputClass | string \| object \| null | - | Style class of the input field. |
+| inputStyle | object \| null | - | Inline style of the input field. |
+| inputProps | InputHTMLAttributes \| null | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
+| panelClass | string \| object \| null | - | Style class of the overlay panel. |
+| panelProps | HTMLAttributes \| null | null | Used to pass all properties of the HTMLDivElement to the overlay panel inside the component. |
+| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<TreeSelectPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -676,16 +677,16 @@ onMounted(() => {
 | label | TreeSelectPassThroughOptionType | Used to pass attributes to the label's DOM element. |
 | clearIcon | TreeSelectPassThroughOptionType | Used to pass attributes to the clear icon's DOM element. |
 | chipItem | TreeSelectPassThroughOptionType | Used to pass attributes to the chip's DOM element. |
-| pcChip | any | Used to pass attributes to the Chip. |
+| pcChip | ChipPassThroughOptions<TreeSelectSharedPassThroughMethodOptions> | Used to pass attributes to the Chip. |
 | dropdown | TreeSelectPassThroughOptionType | Used to pass attributes to the dropdown's DOM element. |
 | dropdownIcon | TreeSelectPassThroughOptionType | Used to pass attributes to the dropdown icon's DOM element. |
 | panel | TreeSelectPassThroughOptionType | Used to pass attributes to the panel's DOM element. |
 | treeContainer | TreeSelectPassThroughOptionType | Used to pass attributes to the tree container's DOM element. |
-| pcTree | any | Used to pass attributes to Tree component. |
+| pcTree | TreePassThroughOptions<TreeSelectSharedPassThroughMethodOptions> | Used to pass attributes to Tree component. |
 | emptyMessage | TreeSelectPassThroughOptionType | Used to pass attributes to the empty message's DOM element. |
 | hiddenInputContainer | TreeSelectPassThroughOptionType | Used to pass attributes to the hidden input container's DOM element. |
 | hiddenInput | TreeSelectPassThroughOptionType | Used to pass attributes to the hidden input's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | TreeSelectPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

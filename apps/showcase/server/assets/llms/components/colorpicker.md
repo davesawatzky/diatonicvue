@@ -177,25 +177,25 @@ const color = ref();
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | any | - | Value of the component. |
-| defaultColor | any | ff0000 | Initial color to display when value is not defined. |
-| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | string \| { h: number; s: number; b: number } \| { r: number; g: number; b: number } \| null | - | Value of the component. |
+| defaultColor | string | ff0000 | Initial color to display when value is not defined. |
+| defaultValue | string \| { h: number; s: number; b: number } \| { r: number; g: number; b: number } \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | inline | boolean | false | Whether to display as an overlay or not. |
 | format | HintedString<"hex" \| "rgb" \| "hsb"> | hex | Format to use in value binding, supported formats are 'hex', 'rgb' and 'hsb'. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| tabindex | string | - | Index of the element in tabbing order. |
+| tabindex | string \| null | - | Index of the element in tabbing order. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
-| inputId | string | - | Identifier of the focus input to match a label defined for the dropdown. |
-| panelClass | any | - | Style class of the overlay panel. |
-| overlayClass | any | - | Style class of the overlay panel. |
+| inputId | string \| null | - | Identifier of the focus input to match a label defined for the dropdown. |
+| panelClass | string \| object \| null | - | Style class of the overlay panel. |
+| overlayClass | string \| object \| null | - | Style class of the overlay panel. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ColorPickerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -211,7 +211,7 @@ const color = ref();
 | colorHandle | ColorPickerPassThroughOptionType | Used to pass attributes to the color handler's DOM element. |
 | hue | ColorPickerPassThroughOptionType | Used to pass attributes to the hue's DOM element. |
 | hueHandle | ColorPickerPassThroughOptionType | Used to pass attributes to the hue handler's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | ColorPickerPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

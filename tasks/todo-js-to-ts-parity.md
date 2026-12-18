@@ -1593,3 +1593,64 @@ Campaign ledger: batches 1-6 + Core A-E + batches 7-10 + close-out,
 each with code commit + ledger backfill; AD-1/2/3/5/6/7 honored
 throughout; the only public-API deltas are the recorded additive d.ts
 classes (AD-3 flag list).
+
+### Post-campaign review — apidoc/llms regression root-caused + generator fix
+
+User ask: review the pending llms diff (81 files) for commit-worthiness
+after the campaign. The pending diff carried a real regression on top of
+improvements: every component lost its `styles` array / "CSS Classes"
+section (llms `api.styles: null`), because regenerated apidoc lost 130
+`*style` entries + all forms entries (285 keys -> 129).
+
+Root cause — NOT the migration: `6fa1f1fde` (Dec 14, "fix(showcase):
+include app sources in the IDE tsconfig project") replaced the IDE
+tsconfig's package-`.d.ts` include globs with the `.nuxt` app-sources
+default. typedoc documents only entry files that are members of the
+tsconfig program (skipped otherwise with "not referenced by the 'files'
+or 'include' option"), so everything not transitively imported by the
+showcase app silently dropped out of regenerated runs. Timeline proof:
+the first lossy apidoc was generated 18:11 the same day — BEFORE batches
+7-10 (19:48-21:59) — and forms (untouched `.js` runtimes) lost its
+entries too, so the loss is generator/program-side, not `.js` deletion.
+The batch-9 "TypeDoc module inclusion is tree-state-sensitive" finding
+was this mechanism observed from the other end.
+
+Fix (generator-scoped, IDE tsconfig untouched):
+
+- New `apps/showcase/tsconfig.apidoc.json` — verbatim pre-split config
+  (`git show 6fa1f1fde^:apps/showcase/tsconfig.json`, package-`.d.ts`
+  includes restored) + provenance comments.
+- `build-apidoc.mjs` passes `tsconfig: ../tsconfig.apidoc.json` (typedoc
+  option confirmed at node-utils.js `name: "tsconfig"`); showcase
+  typecheck uses `tsconfig.typecheck.json` (explicit `-p`), so the new
+  file is inert to every other gate.
+
+Result (measured): apidoc 277 keys = 285 (Dec 11) - 12 (v4 alias
+components removed Dec 12 by `89f74d0aa`: calendar/chips/dropdown/
+inputswitch/overlaypanel/sidebar + their style keys) + 4 (campaign-era
+EventBus modules: Confirmation/DynamicDialog/Overlay/Toast). 124 style
+keys restored (130 - the 6 alias style keys). llms parity vs the Dec-11
+baseline: identical no-styles set (13: animateonscroll, breadcrumb,
+contextmenu, dock, focustrap, keyfilter, mcp, megamenu, menu, menubar,
+panelmenu, styleclass, tieredmenu — pre-existing enum-name-casing
+special case), deferredcontent/dynamicdialog empty-style arrays in both
+baselines, total tokens 1880 = 1880, heading counts identical across all
+79 changed md files, component set identical (93 = 93; the v4 aliases
+were never in llms). Remaining llms delta is purely improvement:
+ptOptions `any` -> `PassThroughOptions`, hooks `any` -> `ComponentHooks`,
+refined prop types (`TreeNode[]` -> `TreeNode[] | null` etc.). The Dec-11
+apidoc `.components` keys were degenerate reflection artifacts (empty
+`default` entries, no methods/props); llms reads props from `.interfaces`
+which is intact — their absence in the fixed output is correct.
+
+`packages/mcp/data/components.json` is written by the same build:llmdocs
+run (build-llm-docs.mjs MCP_DATA_DIR) — it belongs to the same fixed
+generated set, not stale campaign dirt.
+
+Gates (re-measured 2026-12-17, post-fix): full lint exit 0 · showcase
+typecheck exit 0 (the new config is inert to it — explicit
+`-p tsconfig.typecheck.json`; `.mjs` scripts are lint-covered, not
+type-checked) · determinism: a second full `build:apidoc` +
+`build:llmdocs` run reproduces all four generated artifacts (apidoc
+index.json, llms components.json, llms-full.txt, mcp components.json)
+byte-identical (`sha256sum -c` OK ×4).

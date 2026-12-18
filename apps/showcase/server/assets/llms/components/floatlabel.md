@@ -128,7 +128,7 @@ const value2 = ref(null);
 |------|------|---------|-------------|
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<FloatLabelPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 | variant | HintedString<"on" \| "in" \| "over"> | over | Defines the positioning of the label relative to the input. |
 
@@ -137,7 +137,7 @@ const value2 = ref(null);
 | Name | Type | Description |
 |------|------|-------------|
 | root | FloatLabelPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

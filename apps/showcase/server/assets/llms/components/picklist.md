@@ -90,13 +90,13 @@ onMounted(() => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | any[][] | - | Value of the component as a multidimensional array. |
-| selection | any[][] | - | Selected items in the list as a multidimensional array. |
-| dataKey | string | - | Name of the field that uniquely identifies the a record in the data. |
+| modelValue | unknown[][] | - | Value of the component as a multidimensional array. |
+| selection | unknown[][] | - | Selected items in the list as a multidimensional array. |
+| dataKey | string \| null | - | Name of the field that uniquely identifies the a record in the data. |
 | metaKeySelection | boolean | false | Defines whether metaKey is requred or not for the selection. When true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | autoOptionFocus | boolean | true | Whether to focus on the first visible or selected element. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
-| listStyle | any | - | Inline style of the the list element. |
+| listStyle | string | - | Inline style of the the list element. |
 | responsive | boolean | true | Whether the list optimizes layout based on screen size. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary when responsiveness is enabled. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
@@ -104,18 +104,19 @@ onMounted(() => {
 | showSourceControls | boolean | true | Whether to show buttons of source list. |
 | showTargetControls | boolean | true | Whether to show buttons of target list. |
 | buttonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the move up button inside the component. |
-| moveUpButtonProps | object | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
-| moveTopButtonProps | object | - | Used to pass all properties of the ButtonProps to the move top button inside the component. |
-| moveDownButtonProps | object | - | Used to pass all properties of the ButtonProps to the move down button inside the component. |
-| moveBottomButtonProps | object | - | Used to pass all properties of the ButtonProps to the move bottom button inside the component. |
-| moveToTargetProps | object | - | Used to pass all properties of the ButtonProps to the move to target button inside the component. |
-| moveAllToTargetProps | object | - | Used to pass all properties of the ButtonProps to the move all to target button inside the component. |
-| moveToSourceProps | object | - | Used to pass all properties of the ButtonProps to the move to source button inside the component. |
-| moveAllToSourceProps | object | - | Used to pass all properties of the ButtonProps to the move all to source button inside the component. |
+| moveUpButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
+| moveTopButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move top button inside the component. |
+| moveDownButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move down button inside the component. |
+| moveBottomButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move bottom button inside the component. |
+| moveToTargetProps | object \| null | - | Used to pass all properties of the ButtonProps to the move to target button inside the component. |
+| moveAllToTargetProps | object \| null | - | Used to pass all properties of the ButtonProps to the move all to target button inside the component. |
+| moveToSourceProps | object \| null | - | Used to pass all properties of the ButtonProps to the move to source button inside the component. |
+| moveAllToSourceProps | object \| null | - | Used to pass all properties of the ButtonProps to the move all to source button inside the component. |
 | tabindex | string \| number | - | Index of the list element in tabbing order. |
+| disabled | boolean | false | When specified, disables the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<PickListPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -124,24 +125,24 @@ onMounted(() => {
 |------|------|-------------|
 | root | PickListPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | sourceControls | PickListPassThroughOptionType | Used to pass attributes to the source controls' DOM element. |
-| pcSourceMoveUpButton | any | Used to pass attributes to the Button component. |
-| pcSourceMoveTopButton | any | Used to pass attributes to the Button component. |
-| pcSourceMoveDownButton | any | Used to pass attributes to the Button component. |
-| pcSourceMoveBottomButton | any | Used to pass attributes to the Button component. |
-| pcListbox | any | Used to pass attributes to the Listbox component. |
+| pcSourceMoveUpButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcSourceMoveTopButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcSourceMoveDownButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcSourceMoveBottomButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcListbox | ListboxPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Listbox component. |
 | sourceListContainer | PickListPassThroughOptionType | Used to pass attributes to the source list containerr's DOM element. |
 | transferControls | PickListPassThroughOptionType | Used to pass attributes to the transfer controls' DOM element. |
-| pcMoveToTargetButton | any | Used to pass attributes to the Button component. |
-| pcMoveAllToTargetButton | any | Used to pass attributes to the Button component. |
-| pcMoveToSourceButton | any | Used to pass attributes to the Button component. |
-| pcMoveAllToSourceButton | any | Used to pass attributes to the Button component. |
+| pcMoveToTargetButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcMoveAllToTargetButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcMoveToSourceButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcMoveAllToSourceButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
 | targetListContainer | PickListPassThroughOptionType | Used to pass attributes to the target list container's DOM element. |
 | targetControls | PickListPassThroughOptionType | Used to pass attributes to the target controls' DOM element. |
-| pcTargetMoveUpButton | any | Used to pass attributes to the Button component. |
-| pcTargetMoveTopButton | any | Used to pass attributes to the Button component. |
-| pcTargetMoveDownButton | any | Used to pass attributes to the Button component. |
-| pcTargetMoveBottomButton | any | Used to pass attributes to the Button component. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| pcTargetMoveUpButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcTargetMoveTopButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcTargetMoveDownButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcTargetMoveBottomButton | ButtonPassThroughOptions<PickListSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | PickListPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

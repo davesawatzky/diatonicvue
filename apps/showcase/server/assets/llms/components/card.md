@@ -99,7 +99,7 @@ A simple Card is created with a title property along with the content as childre
 |------|------|---------|-------------|
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<CardPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -114,7 +114,7 @@ A simple Card is created with a title property along with the content as childre
 | subtitle | CardPassThroughOptionType | Used to pass attributes to the subtitle's DOM element. |
 | content | CardPassThroughOptionType | Used to pass attributes to the content's DOM element. |
 | footer | CardPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

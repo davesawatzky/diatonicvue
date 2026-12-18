@@ -219,19 +219,20 @@ const first = ref(0);
 | rows | number | 0 | Data count to display per page. |
 | first | number | 0 | Zero-relative number of the first row to be displayed. |
 | pageLinkSize | number | 5 | Number of page links to display. |
-| rowsPerPageOptions | number[] | - | Array of integer values to display inside rows per page dropdown. |
-| template | any | - | Template of the paginator, can either be a string or an object with key-value pairs to define templates per breakpoint. Available templates are the following;  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
+| rowsPerPageOptions | number[] \| null | - | Array of integer values to display inside rows per page dropdown. |
+| template | string \| Record<string, string> | - | Template of the paginator, can either be a string or an object with key-value pairs to define templates per breakpoint. Available templates are the following;  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
 | currentPageReportTemplate | string | '({currentPage} of {totalPages})' | Template of the current page report element. It displays information about the pagination state. Available placeholders are the following;  - {currentPage} - {totalPages} - {rows} - {first} - {last} - {totalRecords} |
 | alwaysShow | boolean | true | Whether to show the paginator even there is only one page. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<PaginatorPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
 
 | Name | Type | Description |
 |------|------|-------------|
-| paginatorContainer | any | Used to pass attributes to the paginator container's DOM element. |
+| paginatorContainer | PaginatorPassThroughOptionType<T> | Used to pass attributes to the paginator container's DOM element. |
 | root | PaginatorPassThroughOptionType<T> | Used to pass attributes to the root's DOM element. |
 | content | PaginatorPassThroughOptionType<T> | Used to pass attributes to the content DOM element. |
 | contentStart | PaginatorPassThroughOptionType<T> | Used to pass attributes to the content start's DOM element. |
@@ -246,11 +247,11 @@ const first = ref(0);
 | pages | PaginatorPassThroughOptionType<T> | Used to pass attributes to the pages's DOM element. |
 | page | PaginatorPassThroughOptionType<T> | Used to pass attributes to the page button's DOM element. |
 | current | PaginatorPassThroughOptionType<T> | Used to pass attributes to the current's DOM element. |
-| pcRowPerPageDropdown | any | Used to pass attributes to the Dropdown component. |
-| pcJumpToPageDropdown | any | Used to pass attributes to the Dropdown component. |
-| pcJumpToPageInputText | any | Used to pass attributes to the Dropdown component. |
+| pcRowPerPageDropdown | SelectPassThroughOptions<PaginatorSharedPassThroughMethodOptions> | Used to pass attributes to the Dropdown component. |
+| pcJumpToPageDropdown | SelectPassThroughOptions<PaginatorSharedPassThroughMethodOptions> | Used to pass attributes to the Dropdown component. |
+| pcJumpToPageInputText | InputNumberPassThroughOptions<PaginatorSharedPassThroughMethodOptions> | Used to pass attributes to the Dropdown component. |
 | contentEnd | PaginatorPassThroughOptionType<T> | Used to pass attributes to the content end's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

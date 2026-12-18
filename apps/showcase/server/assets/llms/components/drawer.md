@@ -624,7 +624,7 @@ const visible = ref(false);
 |------|------|---------|-------------|
 | visible | boolean | false | Specifies the visibility of the dialog. |
 | position | HintedString<"left" \| "right" \| "top" \| "bottom" \| "full"> | left | Specifies the position of the drawer. |
-| header | string | - | Title content of the dialog. |
+| header | string \| null | - | Title content of the dialog. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | dismissable | boolean | true | Whether clicking outside closes the panel. |
@@ -635,7 +635,7 @@ const visible = ref(false);
 | blockScroll | boolean | false | Whether background scroll should be blocked when drawer is visible. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DrawerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 | closeOnEscape | boolean | true | Specifies if pressing escape key should hide the drawer. |
 
@@ -646,11 +646,11 @@ const visible = ref(false);
 | root | DrawerPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | header | DrawerPassThroughOptionType | Used to pass attributes to the header's DOM element. |
 | title | DrawerPassThroughOptionType | Used to pass attributes to the header content's DOM element. |
-| pcCloseButton | any | Used to pass attributes to the close button's DOM element. |
+| pcCloseButton | ButtonPassThroughOptions<DrawerSharedPassThroughMethodOptions> | Used to pass attributes to the close button's DOM element. |
 | content | DrawerPassThroughOptionType | Used to pass attributes to the content's DOM element. |
 | footer | DrawerPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
 | mask | DrawerPassThroughOptionType | Used to pass attributes to the mask's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | DrawerPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

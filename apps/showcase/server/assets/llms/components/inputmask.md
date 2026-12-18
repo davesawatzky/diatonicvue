@@ -426,22 +426,23 @@ const value = ref('');
 | modelValue | string \| null | - | Value of the component. |
 | defaultValue | string \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | slotChar | string | _ | Placeholder character in mask, default is underscore. |
-| mask | string | - | Mask pattern. |
-| id | string | - | Identifier of the element. |
-| class | string \| object | - | Style class of the input field. |
-| placeholder | string | - | Placeholder text for the input. |
+| mask | string \| null | - | Mask pattern. |
+| id | string \| null | - | Identifier of the element. |
+| class | string \| object \| null | - | Style class of the input field. |
+| placeholder | string \| null | - | Placeholder text for the input. |
 | autoClear | boolean | true | Clears the incomplete value on blur. |
 | unmask | boolean | false | Defines if model sets the raw unmasked value to bound value or the formatted mask value. |
 | readonly | boolean | false | Whether the items are clickable or not. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | name | string | - | Name of the input element. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
+| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<InputMaskPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -449,8 +450,8 @@ const value = ref('');
 | Name | Type | Description |
 |------|------|-------------|
 | root | InputMaskPassThroughOptionType | Used to pass attributes to the InputText component. |
-| pcInputText | any | Used to pass attributes to the InputText component. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| pcInputText | InputTextPassThroughOptions<InputMaskSharedPassThroughMethodOptions> | Used to pass attributes to the InputText component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

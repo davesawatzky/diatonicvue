@@ -289,15 +289,15 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| id | string | - | Unique identifier of the element. |
+| id | string \| null | - | Unique identifier of the element. |
 | style | any | - | Inline style of the component. |
 | class | any | - | Style class of the component. |
-| items | any[] \| any[][] \| null | - | An array of objects to display. |
+| items | unknown[] \| unknown[][] \| null | - | An array of objects to display. |
 | itemSize | number \| number[] | - | The height/width of item according to orientation. |
 | scrollHeight | string | - | Height of the scroll viewport. |
 | scrollWidth | string | - | Width of the scroll viewport. |
 | orientation | HintedString<"both" \| "horizontal" \| "vertical"> | vertical | The orientation of scrollbar. |
-| numToleratedItems | number | half the number of items shown in the view. | Determines how many additional elements to add to the DOM outside of the view. According to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number. |
+| numToleratedItems | number \| null | half the number of items shown in the view. | Determines how many additional elements to add to the DOM outside of the view. According to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number. |
 | delay | number | 0 | Delay in scroll before new data is loaded. |
 | resizeDelay | number | 10 | Delay after window's resize finishes. |
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
@@ -310,11 +310,11 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 | tabindex | string \| number | 0 | Index of the element in tabbing order. |
 | inline | boolean | false | When enabled, positions the content as inline. |
 | step | number | 0 | Used to specify how many items to load in each load method in lazy mode. |
-| appendOnly | boolean | false | Used to append each loaded item to top without removing any items from the DOM. Using very large data may cause the browser to crash. |
+| appendOnly | boolean | false | Used to append each loaded item to top without removing items from the DOM. Using very large data may cause the browser to crash. |
 | autoSize | boolean | false | Whether to dynamically change the height or width of scrollable container. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<VirtualScrollerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -326,7 +326,7 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 | loader | VirtualScrollerPassThroughOptionType | Used to pass attributes to the loader's DOM element. |
 | loadingIcon | VirtualScrollerPassThroughOptionType | Used to pass attributes to the loading icon's DOM element. |
 | spacer | VirtualScrollerPassThroughOptionType | Used to pass attributes to the spacer's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

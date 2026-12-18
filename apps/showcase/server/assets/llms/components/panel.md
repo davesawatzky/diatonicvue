@@ -176,7 +176,7 @@ Content of the panel can be expanded and collapsed using toggleable option.
 | toggleButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass the custom value to read for the button inside the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<PanelPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -187,13 +187,13 @@ Content of the panel can be expanded and collapsed using toggleable option.
 | header | PanelPassThroughOptionType | Used to pass attributes to the header's DOM element. |
 | title | PanelPassThroughOptionType | Used to pass attributes to the title's DOM element. |
 | headerActions | PanelPassThroughOptionType | Used to pass attributes to the header actions' DOM element. |
-| pcToggleButton | any | Used to pass attributes to the toggle button button's DOM element. |
+| pcToggleButton | ButtonPassThroughOptions<PanelSharedPassThroughMethodOptions> | Used to pass attributes to the toggle button button's DOM element. |
 | contentContainer | PanelPassThroughOptionType | Used to pass attributes to the content container's DOM element. |
 | contentWrapper | PanelPassThroughOptionType | Used to pass attributes to the content wrapper DOM element. |
 | content | PanelPassThroughOptionType | Used to pass attributes to the content's DOM element. |
 | footer | PanelPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
 | transition | PanelPassThroughTransitionType | Used to control Vue Transition API. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

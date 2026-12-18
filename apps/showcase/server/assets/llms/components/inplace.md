@@ -177,10 +177,10 @@ const loadData = () => {
 |------|------|---------|-------------|
 | active | boolean | false | Whether the content is displayed or not. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
-| displayProps | HTMLAttributes | - | Used to pass all properties of the HTMLDivElement to display container. |
+| displayProps | HTMLAttributes \| null | - | Used to pass all properties of the HTMLDivElement to display container. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<InplacePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -190,7 +190,7 @@ const loadData = () => {
 | root | InplacePassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | display | InplacePassThroughOptionType | Used to pass attributes to the display's DOM element. |
 | content | InplacePassThroughOptionType | Used to pass attributes to the content's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

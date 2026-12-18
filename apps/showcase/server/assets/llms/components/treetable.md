@@ -620,23 +620,23 @@ const nodes = ref();
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | TreeNode[] | - | An array of treenodes. |
+| value | TreeNode[] \| null | - | An array of treenodes. |
 | dataKey | string \| ((item: any) => string) | "key" | Name of the field that uniquely identifies the a record in the data. |
-| expandedKeys | TreeTableExpandedKeys | - | A map of keys to represent the state of the tree expansion state in controlled mode. |
-| selectionKeys | TreeTableSelectionKeys | - | A map of keys to control the selection state. |
-| selectionMode | HintedString<"single" \| "multiple" \| "checkbox"> | - | Defines the selection mode. |
+| expandedKeys | TreeTableExpandedKeys \| null | - | A map of keys to represent the state of the tree expansion state in controlled mode. |
+| selectionKeys | TreeTableSelectionKeys \| null | - | A map of keys to control the selection state. |
+| selectionMode | HintedString<"multiple" \| "single" \| "checkbox"> \| null | - | Defines the selection mode. |
 | metaKeySelection | boolean | false | Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | contextMenu | boolean | false | Enables context menu integration. |
-| contextMenuSelection | any | - | Selected row instance with the ContextMenu. |
+| contextMenuSelection | TreeNode \| TreeNode[] \| null | - | Selected row instance with the ContextMenu. |
 | rows | number | - | Number of rows to display per page. |
 | first | number | 0 | Index of the first row to be displayed. |
 | totalRecords | number | - | Number of total records, defaults to length of value when not defined. |
 | paginator | boolean | false | When specified as true, enables the pagination. |
 | paginatorPosition | HintedString<"top" \| "bottom" \| "both"> | bottom | Position of the paginator, options are 'top','bottom' or 'both'. |
 | alwaysShowPaginator | boolean | true | Whether to show it even there is only one page. |
-| paginatorTemplate | string | FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown | Template of the paginator. It can be customized using the template property using the predefined keys. Here are the available elements that can be placed inside a paginator in any order.  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
+| paginatorTemplate | string | FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown | Template of the paginator. It can be customized using the template property using the predefined keys.  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
 | pageLinkSize | number | 5 | Number of page links to display. |
-| rowsPerPageOptions | number[] | - | Array of integer values to display inside rows per page dropdown. |
+| rowsPerPageOptions | number[] \| null | - | Array of integer values to display inside rows per page dropdown. |
 | currentPageReportTemplate | string | '({currentPage} of {totalPages})' | Template of the current page report element. It displays information about the pagination state.  - {currentPage} - {totalPages} - {rows} - {first} - {last} - {totalRecords} |
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
 | loading | boolean | false | Displays a loader to indicate data load is in progress. |
@@ -644,13 +644,13 @@ const nodes = ref();
 | loadingMode | HintedString<"mask" \| "icon"> | mask | Loading mode display. |
 | rowHover | boolean | false | When enabled, background of the rows change on hover. |
 | autoLayout | boolean | false | Whether the cell widths scale according to their content or not. |
-| sortField | string \| ((item: any) => string) | - | Property name or a getter function of a row data used for sorting by default. |
-| sortOrder | number | - | Order to sort the data by default. |
+| sortField | string \| ((item: any) => string) \| null | - | Property name or a getter function of a row data used for sorting by default. |
+| sortOrder | number \| null | - | Order to sort the data by default. |
 | defaultSortOrder | number | 1 | Default sort order of an unsorted column. |
 | multiSortMeta | TreeTableSortMeta[] \| null | - | An array of SortMeta objects to sort the data by default in multiple sort mode. |
-| sortMode | HintedString<"single" \| "multiple"> | single | Defines whether sorting works on single column or on multiple columns. |
+| sortMode | HintedString<"multiple" \| "single"> | single | Defines whether sorting works on single column or on multiple columns. |
 | removableSort | boolean | false | When enabled, columns can have an un-sorted state. |
-| filters | TreeTableFilterMeta | - | Filters object with key-value pairs to define the filters. |
+| filters | TreeTableFilterMeta \| null | - | Filters object with key-value pairs to define the filters. |
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
 | resizableColumns | boolean | false | When enabled, columns can be resized using drag and drop. |
@@ -658,14 +658,14 @@ const nodes = ref();
 | indentation | number | 1 | Indentation factor as rem value for children nodes. |
 | showGridlines | boolean | false | Whether to show grid lines between cells. |
 | scrollable | boolean | false | When specified, enables horizontal and/or vertical scrolling. |
-| scrollHeight | HintedString<"flex"> | - | Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the table. |
-| tableStyle | string \| object | - | Inline style of the table element. |
-| tableClass | string \| object | - | Style class of the table element. |
-| tableProps | any | - | Props to pass to the table element. |
+| scrollHeight | HintedString<"flex"> \| null | - | Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the table. |
+| tableStyle | string \| object \| null | - | Inline style of the table element. |
+| tableClass | string \| object \| null | - | Style class of the table element. |
+| tableProps | TableHTMLAttributes \| null | - | Props to pass to the table element. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<TreeTablePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -677,7 +677,7 @@ const nodes = ref();
 | mask | TreeTablePassThroughOptionType | Used to pass attributes to the mask's DOM element. |
 | loadingIcon | TreeTablePassThroughOptionType | Used to pass attributes to the loading icon's DOM element. |
 | header | TreeTablePassThroughOptionType | Used to pass attributes to the header's DOM element. |
-| pcPaginator | any | Used to pass attributes to the Paginator component. |
+| pcPaginator | PaginatorPassThroughOptionType<TreeTableSharedPassThroughMethodOptions> | Used to pass attributes to the Paginator component. |
 | tableContainer | TreeTablePassThroughOptionType | Used to pass attributes to the table container's DOM element. |
 | table | TreeTablePassThroughOptionType | Used to pass attributes to the table's DOM element. |
 | thead | TreeTablePassThroughOptionType | Used to pass attributes to the thead's DOM element. |
@@ -690,8 +690,8 @@ const nodes = ref();
 | footerRow | TreeTablePassThroughOptionType | Used to pass attributes to the footer row's DOM element. |
 | footer | TreeTablePassThroughOptionType | Used to pass attributes to the footer's DOM element. |
 | columnResizeIndicator | TreeTablePassThroughOptionType | Used to pass attributes to the column resize indicator's DOM element. |
-| column | any | Used to pass attributes to the Column helper components. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| column | ColumnPassThroughOptionType | Used to pass attributes to the Column helper components. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

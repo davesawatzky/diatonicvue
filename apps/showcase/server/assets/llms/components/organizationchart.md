@@ -326,14 +326,14 @@ const data = ref({
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | OrganizationChartNode | - | Value of the component. |
-| selectionKeys | OrganizationChartSelectionKeys | - | A map instance of key-value pairs to represented the selected nodes. |
-| selectionMode | HintedString<"single" \| "multiple"> | - | Type of the selection. |
-| collapsedKeys | OrganizationChartCollapsedKeys | - | A map instance of key-value pairs to represented the collapsed nodes. |
+| value | OrganizationChartNode \| null | - | Value of the component. |
+| selectionKeys | OrganizationChartSelectionKeys \| null | - | A map instance of key-value pairs to represented the selected nodes. |
+| selectionMode | HintedString<"multiple" \| "single"> \| null | - | Type of the selection. |
+| collapsedKeys | OrganizationChartCollapsedKeys \| null | - | A map instance of key-value pairs to represented the collapsed nodes. |
 | collapsible | boolean | false | Whether the nodes can be expanded or toggled. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<OrganizationChartPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ### Slots
@@ -361,7 +361,7 @@ const data = ref({
 | connectorRight | OrganizationChartPassThroughOptionType | Used to pass attributes to the connector right's DOM element. |
 | nodeChildren | OrganizationChartPassThroughOptionType | Used to pass attributes to the node children's DOM element. |
 | nodeCell | OrganizationChartPassThroughOptionType | Used to pass attributes to the nodeCell's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

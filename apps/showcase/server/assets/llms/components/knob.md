@@ -333,7 +333,7 @@ const value = ref(60);
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | modelValue | number | - | Value of the component. |
-| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| defaultValue | number | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | size | number | 100 | Size of the component in pixels. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
@@ -349,12 +349,12 @@ const value = ref(60);
 | showValue | boolean | true | Whether the show the value inside the knob. |
 | valueTemplate | string \| ((val: number) => string) | '{value}' | Template string of the value. |
 | tabindex | number | 0 | Index of the element in tabbing order. |
-| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string | - | Used to define a string that labels the element. |
+| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | - | Used to define a string that labels the element. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<KnobPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -366,7 +366,7 @@ const value = ref(60);
 | range | KnobPassThroughOptionType | Used to pass attributes to the range's DOM element. |
 | value | KnobPassThroughOptionType | Used to pass attributes to the value' DOM element. |
 | text | KnobPassThroughOptionType | Used to pass attributes to the text's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

@@ -798,8 +798,8 @@ const date = ref();
 | modelValue | Date \| Date[] \| (Date \| null)[] \| null | null | Value of the component. |
 | defaultValue | Date \| Date[] \| (Date \| null)[] \| null | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| selectionMode | HintedString<"single" \| "multiple" \| "range"> | single | Defines the quantity of the selection. |
-| dateFormat | string | - | Format of the date. Defaults to PrimeVue Locale configuration. |
+| selectionMode | HintedString<"multiple" \| "single" \| "range"> | single | Defines the quantity of the selection. |
+| dateFormat | string \| null | - | Format of the date. Defaults to PrimeVue Locale configuration. |
 | updateModelType | HintedString<"string" \| "date"> | date | Type of the value to write back to modelValue. |
 | inline | boolean | false | When enabled, displays the datepicker as inline instead of an overlay. |
 | showOtherMonths | boolean | true | Whether to display dates in other months (non-selectable) at the start or end of the current month. To make these days selectable use the selectOtherMonths option. |
@@ -838,30 +838,30 @@ const date = ref();
 | showWeek | boolean | false | When enabled, datepicker will show week numbers. |
 | manualInput | boolean | true | Whether to allow entering the date manually via typing. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | readonly | boolean | false | When present, it specifies that an input field is read-only. |
-| placeholder | string | - | Placeholder text for the input. |
-| required | boolean | - |  |
+| placeholder | string \| null | - | Placeholder text for the input. |
+| required | boolean \| null | - |  |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
-| inputId | string | - | Identifier of the underlying input element. |
-| inputStyle | object | - | Inline style of the input field. |
-| inputClass | string \| object | - | Style class of the input field. |
-| panelStyle | object | - | Inline style of the overlay panel. |
-| panelClass | string \| object | - | Style class of the overlay panel. |
+| inputId | string \| null | - | Identifier of the underlying input element. |
+| inputStyle | object \| null | - | Inline style of the input field. |
+| inputClass | string \| object \| null | - | Style class of the input field. |
+| panelStyle | object \| null | - | Inline style of the overlay panel. |
+| panelClass | string \| object \| null | - | Style class of the overlay panel. |
 | todayButtonProps | object | { severity: 'secondary', text: true, size: 'small' } | Used to pass all properties of the ButtonProps to the today button component. |
 | clearButtonProps | object | { severity: 'secondary', text: true, size: 'small' } | Used to pass all properties of the ButtonProps to the clear button component. |
 | navigatorButtonProps | object | { severity: 'secondary', text: true } | Used to pass all properties of the ButtonProps to the navigator button component. |
 | timepickerButtonProps | object | { severity: 'secondary', text: true } | Used to pass all properties of the ButtonProps to the timepicker button component. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
-| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string | - | Establishes a string value that labels the component. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
+| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DatePickerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -869,7 +869,7 @@ const date = ref();
 | Name | Type | Description |
 |------|------|-------------|
 | root | DatePickerPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| pcInputText | any | Used to pass attributes to the InputText component. |
+| pcInputText | InputTextPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the InputText component. |
 | dropdown | DatePickerPassThroughOptionType | Used to pass attributes to the dropdown's DOM element. |
 | dropdownIcon | DatePickerPassThroughOptionType | Used to pass attributes to the dropdown icon's DOM element. |
 | inputIconContainer | DatePickerPassThroughOptionType | Used to pass attributes to the input icon container's DOM element. |
@@ -879,12 +879,12 @@ const date = ref();
 | calendarContainer | DatePickerPassThroughOptionType | Used to pass attributes to the calendar container's DOM element. |
 | calendar | DatePickerPassThroughOptionType | Used to pass attributes to the calendar's DOM element. |
 | header | DatePickerPassThroughOptionType | Used to pass attributes to the header's DOM element. |
-| pcPrevButton | any | Used to pass attributes to the previous button's DOM element. |
+| pcPrevButton | ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the previous button's DOM element. |
 | title | DatePickerPassThroughOptionType | Used to pass attributes to the title's DOM element. |
 | selectMonth | DatePickerPassThroughOptionType | Used to pass attributes to the view month's DOM element. |
 | selectYear | DatePickerPassThroughOptionType | Used to pass attributes to the view year's DOM element. |
 | decade | DatePickerPassThroughOptionType | Used to pass attributes to the decade's DOM element. |
-| pcNextButton | any | Used to pass attributes to the next button's DOM element. |
+| pcNextButton | ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the next button's DOM element. |
 | dayView | DatePickerPassThroughOptionType | Used to pass attributes to the table's DOM element. |
 | tableHeader | DatePickerPassThroughOptionType | Used to pass attributes to the table header's DOM element. |
 | tableHeaderRow | DatePickerPassThroughOptionType | Used to pass attributes to the table header row's DOM element. |
@@ -915,14 +915,14 @@ const date = ref();
 | ampmPicker | DatePickerPassThroughOptionType | Used to pass attributes to the ampm picker's DOM element. |
 | ampm | DatePickerPassThroughOptionType | Used to pass attributes to the ampm's DOM element. |
 | buttonbar | DatePickerPassThroughOptionType | Used to pass attributes to the buttonbar's DOM element. |
-| pcIncrementButton | any | Used to pass attributes to the increment button's DOM element. |
-| pcDecrementButton | any | Used to pass attributes to the decrement button's DOM element. |
-| pcTodayButton | any | Used to pass attributes to the today button's DOM element. |
-| pcClearButton | any | Used to pass attributes to the clear button's DOM element. |
+| pcIncrementButton | ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the increment button's DOM element. |
+| pcDecrementButton | ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the decrement button's DOM element. |
+| pcTodayButton | ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the today button's DOM element. |
+| pcClearButton | ButtonPassThroughOptions<DatePickerSharedPassThroughMethodOptions> | Used to pass attributes to the clear button's DOM element. |
 | hiddenSelectedDay | DatePickerPassThroughOptionType | Used to pass attributes to the aria selected day's DOM element. |
 | hiddenMonth | DatePickerPassThroughOptionType | Used to pass attributes to the aria month's DOM element. |
 | hiddenYear | DatePickerPassThroughOptionType | Used to pass attributes to the aria year's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | DatePickerPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

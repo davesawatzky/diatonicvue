@@ -1025,10 +1025,10 @@ const setChartOptions = () => {
 | plugins | any[] | - | Used to custom plugins of the chart. |
 | width | number | 300 | Width of the chart in non-responsive mode. |
 | height | number | 150 | Height of the chart in non-responsive mode. |
-| canvasProps | CanvasHTMLAttributes | - | Used to pass all properties of the CanvasHTMLAttributes to canvas element inside the component. |
+| canvasProps | CanvasHTMLAttributes \| null | - | Used to pass all properties of the CanvasHTMLAttributes to canvas element inside the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ChartPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -1037,7 +1037,7 @@ const setChartOptions = () => {
 |------|------|-------------|
 | root | ChartPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | canvas | ChartPassThroughOptionType | Used to pass attributes to the canvas's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

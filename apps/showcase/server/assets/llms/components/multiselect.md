@@ -658,10 +658,10 @@ const onChange = (event) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | any | - | Value of the component. |
-| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | unknown | - | Value of the component. |
+| defaultValue | unknown | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| options | any[] | - | An array of select items to display as the available options. |
+| options | unknown[] | - | An array of select items to display as the available options. |
 | optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
 | optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
 | optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
@@ -669,16 +669,16 @@ const onChange = (event) => {
 | optionGroupChildren | string \| ((data: any) => any[]) | - | Property name or getter function that refers to the children options of option group. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | placeholder | string | - | Label to display when there are no selections. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
-| inputId | string | - | Identifier of the underlying input element. |
-| panelStyle | any | - |  |
-| panelClass | any | - |  |
-| overlayStyle | any | - | Inline style of the overlay. |
-| overlayClass | any | - | Style class of the overlay. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
+| inputId | string \| null | - | Identifier of the underlying input element. |
+| panelStyle | object \| null | - |  |
+| panelClass | string \| object \| null | - |  |
+| overlayStyle | object \| null | - | Inline style of the overlay. |
+| overlayClass | string \| object \| null | - | Style class of the overlay. |
 | dataKey | string | - | A property to uniquely identify an option. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
 | clearIcon | string | - | Icon to display in clear button. |
@@ -687,12 +687,12 @@ const onChange = (event) => {
 | filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
 | filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
 | filterMatchMode | HintedString<"startsWith" \| "contains" \| "endsWith"> | contains | Defines the filtering algorithm to use when searching the options. |
-| filterFields | string[] | - | Fields used when filtering the options, defaults to optionLabel. |
+| filterFields | string[] \| null | - | Fields used when filtering the options, defaults to optionLabel. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | display | HintedString<"comma" \| "chip"> | comma | Defines how the selected items are displayed. |
-| selectedItemsLabel | string | null | Label to display after exceeding max selected labels. |
-| maxSelectedLabels | number | - | Decides how many selected item labels to show at most. |
-| selectionLimit | number | - | Maximum number of selectable items. |
+| selectedItemsLabel | string \| null | null | Label to display after exceeding max selected labels. |
+| maxSelectedLabels | number \| null | - | Decides how many selected item labels to show at most. |
+| selectionLimit | number \| null | - | Maximum number of selectable items. |
 | showToggleAll | boolean | true | Whether to show the header checkbox to toggle the selection of all items at once. |
 | loading | boolean | false | Whether the multiselect is in loading state. |
 | checkboxIcon | string | - | Icon to display in the checkboxes. |
@@ -701,25 +701,25 @@ const onChange = (event) => {
 | loadingIcon | string | - | Icon to display in loading state. |
 | removeTokenIcon | string | - | Icon to display in chip remove action. |
 | chipIcon | string | - | Icon to display in chip remove action. |
-| selectAll | boolean | false | Whether all data is selected. |
+| selectAll | boolean \| null | false | Whether all data is selected. |
 | resetFilterOnHide | boolean | false | Clears the filter value when hiding the dropdown. |
-| virtualScrollerOptions | any | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. |
+| virtualScrollerOptions | VirtualScrollerProps \| null | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. |
 | autoOptionFocus | boolean | false | Whether to focus on the first visible or selected element when the overlay panel is shown. |
 | autoFilterFocus | boolean | false | Whether to focus on the filter element when the overlay panel is shown. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | highlightOnSelect | boolean | false | Highlights automatically the first item. |
-| filterMessage | string | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string | null | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptyFilterMessage | string | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string | No available options' | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| filterMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
+| selectionMessage | string \| null | null | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
+| emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
+| emptyMessage | string \| null | No available options' | Text to display when there are no options available. Defaults to value from PrimeVue locale configuration. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
-| ariaLabel | string | - | Defines a string value that labels an interactive element. |
-| ariaLabelledby | string | - | Identifier of the underlying input element. |
+| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<MultiSelectPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -731,19 +731,19 @@ const onChange = (event) => {
 | label | MultiSelectPassThroughOptionType | Used to pass attributes to the label's DOM element. |
 | clearIcon | MultiSelectPassThroughOptionType | Used to pass attributes to the label's DOM element. |
 | chipItem | MultiSelectPassThroughOptionType | Used to pass attributes to the chip's DOM element. |
-| pcChip | any | Used to pass attributes to the Chip. |
+| pcChip | ChipPassThroughOptions<MultiSelectSharedPassThroughMethodOptions> | Used to pass attributes to the Chip. |
 | dropdown | MultiSelectPassThroughOptionType | Used to pass attributes to the dropdown's DOM element. |
 | loadingIcon | MultiSelectPassThroughOptionType | Used to pass attributes to the loading icon's DOM element. |
 | dropdownIcon | MultiSelectPassThroughOptionType | Used to pass attributes to the dropdown icon's DOM element. |
 | overlay | MultiSelectPassThroughOptionType | Used to pass attributes to the overlay's DOM element. |
 | header | MultiSelectPassThroughOptionType | Used to pass attributes to the header's DOM element. |
 | pcHeaderCheckbox | MultiSelectPassThroughOptionType | Used to pass attributes to the header checkbox's DOM element. |
-| pcFilterContainer | any | Used to pass attributes to the IconField component. |
-| pcFilter | any | Used to pass attributes to the InputText component. |
-| pcFilterIconContainer | any | Used to pass attributes to the InputIcon component. |
+| pcFilterContainer | IconFieldPassThroughOptions<MultiSelectSharedPassThroughMethodOptions> | Used to pass attributes to the IconField component. |
+| pcFilter | InputTextPassThroughOptions<MultiSelectSharedPassThroughMethodOptions> | Used to pass attributes to the InputText component. |
+| pcFilterIconContainer | InputIconPassThroughOptions<MultiSelectSharedPassThroughMethodOptions> | Used to pass attributes to the InputIcon component. |
 | filterIcon | MultiSelectPassThroughOptionType | Used to pass attributes to the filter icon's DOM element. |
 | listContainer | MultiSelectPassThroughOptionType | Used to pass attributes to the list container's DOM element. |
-| virtualScroller | any | Used to pass attributes to the VirtualScroller component. |
+| virtualScroller | VirtualScrollerPassThroughOptionType | Used to pass attributes to the VirtualScroller component. |
 | list | MultiSelectPassThroughOptionType | Used to pass attributes to the list's DOM element. |
 | optionGroup | MultiSelectPassThroughOptionType | Used to pass attributes to the option group's DOM element. |
 | option | MultiSelectPassThroughOptionType | Used to pass attributes to the option's DOM element. |
@@ -756,7 +756,7 @@ const onChange = (event) => {
 | hiddenFilterResult | MultiSelectPassThroughOptionType | Used to pass attributes to the hidden filter result's DOM element. |
 | hiddenSelectedMessage | MultiSelectPassThroughOptionType | Used to pass attributes to the hidden selected message's DOM element. |
 | hiddenLastFocusableEl | MultiSelectPassThroughOptionType | Used to pass attributes to the hidden last focusable element's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | MultiSelectPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

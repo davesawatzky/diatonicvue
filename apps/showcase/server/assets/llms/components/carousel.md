@@ -346,16 +346,16 @@ const getSeverity = (status) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | any | - | An array of objects to display. |
+| value | unknown[] \| null | - | An array of objects to display. |
 | page | number | 0 | Index of the first item. |
 | numVisible | number | 1 | Number of items per page. |
 | numScroll | number | 1 | Number of items to scroll. |
 | responsiveOptions | CarouselResponsiveOptions[] | - | An array of options for responsive design. |
 | orientation | "horizontal" \| "vertical" | horizontal | Specifies the layout of the component, valid values are 'horizontal' and 'vertical'. |
 | verticalViewPortHeight | string | 300px | Height of the viewport in vertical layout. |
-| containerClass | any | - | Style class of the viewport container. |
-| contentClass | any | - | Style class of main content. |
-| indicatorsContentClass | any | - | Style class of the indicator items. |
+| containerClass | string | - | Style class of the viewport container. |
+| contentClass | string | - | Style class of main content. |
+| indicatorsContentClass | string | - | Style class of the indicator items. |
 | circular | boolean | false | Defines if scrolling would be infinite. |
 | autoplayInterval | number | 0 | Time in milliseconds to scroll items automatically. |
 | showNavigators | boolean | true | Whether to display navigation buttons in container. |
@@ -364,7 +364,7 @@ const getSeverity = (status) => {
 | nextButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass attributes to the next Button component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<CarouselPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -375,17 +375,17 @@ const getSeverity = (status) => {
 | header | CarouselPassThroughOptionType | Used to pass attributes to the header's DOM element. |
 | contentContainer | CarouselPassThroughOptionType | Used to pass attributes to the content container's DOM element. |
 | content | CarouselPassThroughOptionType | Used to pass attributes to the content's DOM element. |
-| pcPrevButton | any | Used to pass attributes to the previous button's DOM element. |
+| pcPrevButton | ButtonPassThroughOptions<CarouselSharedPassThroughMethodOptions> | Used to pass attributes to the previous button's DOM element. |
 | viewport | CarouselPassThroughOptionType | Used to pass attributes to the viewport's DOM element. |
 | itemList | CarouselPassThroughOptionType | Used to pass attributes to the items list's DOM element. |
 | itemClone | CarouselPassThroughOptionType | Used to pass attributes to the item clone's DOM element. |
 | item | CarouselPassThroughOptionType | Used to pass attributes to the item's DOM element. |
-| pcNextButton | any | Used to pass attributes to the next button's DOM element. |
+| pcNextButton | ButtonPassThroughOptions<CarouselSharedPassThroughMethodOptions> | Used to pass attributes to the next button's DOM element. |
 | indicatorList | CarouselPassThroughOptionType | Used to pass attributes to the indicator list's DOM element. |
 | indicator | CarouselPassThroughOptionType | Used to pass attributes to the indicator's DOM element. |
 | indicatorButton | CarouselPassThroughOptionType | Used to pass attributes to the indicator button's DOM element. |
 | footer | CarouselPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

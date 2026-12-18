@@ -39,6 +39,14 @@ async function getTypeDoc(typeDocOptions) {
     // TS5107 errors, which block convert() through getPreEmitDiagnostics; silence them
     // via typedoc's compilerOptions override instead of editing the shared app tsconfig.
     compilerOptions: { ignoreDeprecations: '6.0' },
+    // The generator runs against its own tsconfig, NOT the IDE-facing
+    // tsconfig.json: typedoc documents only entry files that are members of
+    // the tsconfig program, and 6fa1f1fde moved the IDE config off the
+    // package-d.ts include that put every component style/forms d.ts in the
+    // program (dropping 156 module entries from regenerated runs — see
+    // tsconfig.apidoc.json). Pointing the generator at the dedicated config
+    // keeps the apidoc surface intact without re-widening the IDE project.
+    tsconfig: path.resolve(__dirname, '../tsconfig.apidoc.json'),
     // The dts-retirement campaign adds sibling PascalCase `.ts` types modules
     // (Badge.ts, DataTable.ts, ...) that are the generator's source of truth; the
     // published surface remains the generated `.d.ts`. Documenting both files into

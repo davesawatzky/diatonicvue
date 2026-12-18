@@ -259,11 +259,11 @@ const showTemplate = () => {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | group | string | - | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
-| breakpoints | ConfirmDialogBreakpoints | - | Object literal to define widths per screen size. |
+| breakpoints | ConfirmDialogBreakpoints \| null | - | Object literal to define widths per screen size. |
 | draggable | boolean | true | Enables dragging to change the position using header. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ConfirmDialogPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -280,9 +280,9 @@ const showTemplate = () => {
 | message | ConfirmDialogPassThroughOptionType | Used to pass attributes to the message's DOM element. |
 | footer | ConfirmDialogPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
 | mask | ConfirmDialogPassThroughOptionType | Used to pass attributes to the mask's DOM element. |
-| pcRejectButton | any | Used to pass attributes to the Button component. |
-| pcAcceptButton | any | Used to pass attributes to the Button component. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| pcRejectButton | ButtonPassThroughOptions<ConfirmDialogSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcAcceptButton | ButtonPassThroughOptions<ConfirmDialogSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | ConfirmDialogPassThroughOptionType | Used to control Vue Transition API. |
 
 ## Theming

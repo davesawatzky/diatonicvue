@@ -105,7 +105,7 @@ Ripple is enabled by adding add p-ripple class to the target and attach the dire
 | Name | Type | Description |
 |------|------|-------------|
 | root | RippleDirectivePassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | DirectiveHooks<any, any> | Used to manage all lifecycle hooks. |
 
 ## Theming
 

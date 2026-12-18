@@ -158,7 +158,7 @@ There are four choices to position the tooltip, default value is right and alter
 | root | TooltipDirectivePassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | text | TooltipDirectivePassThroughOptionType | Used to pass attributes to the text's DOM element. |
 | arrow | TooltipDirectivePassThroughOptionType | Used to pass attributes to the arrow's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | DirectiveHooks<any, any> | Used to manage all lifecycle hooks. |
 
 ## Theming
 

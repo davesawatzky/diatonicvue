@@ -718,15 +718,15 @@ const getSeverity = (product) => {
 | alwaysShowPaginator | boolean | true | Whether to show it even there is only one page. |
 | paginatorTemplate | string | FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown | Template of the paginator. It can be customized using the template property using the predefined keys,  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
 | pageLinkSize | number | 5 | Number of page links to display. |
-| rowsPerPageOptions | number[] | - | Array of integer values to display inside rows per page dropdown. |
+| rowsPerPageOptions | number[] \| null | - | Array of integer values to display inside rows per page dropdown. |
 | currentPageReportTemplate | string | '({currentPage} of {totalPages})' | Template of the current page report element. It displays information about the pagination state.  - {currentPage} - {totalPages} - {rows} - {first} - {last} - {totalRecords} |
 | sortField | string \| ((item: any) => string) \| null | - | Property name or a getter function of data to use in sorting by default. |
 | sortOrder | number \| null | - | Order to sort the data by default. |
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
-| dataKey | string | - | Name of the data that uniquely identifies the a record in the data. |
+| dataKey | string \| null | - | Name of the data that uniquely identifies the a record in the data. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DataViewPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -735,11 +735,11 @@ const getSeverity = (product) => {
 |------|------|-------------|
 | root | DataViewPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | header | DataViewPassThroughOptionType | Used to pass attributes to the header's DOM element. |
-| pcPaginator | any | Used to pass attributes to the Paginator component. |
+| pcPaginator | PaginatorPassThroughOptionType<DataViewSharedPassThroughMethodOptions> | Used to pass attributes to the Paginator component. |
 | content | DataViewPassThroughOptionType | Used to pass attributes to the content's DOM element. |
 | emptyMessage | DataViewPassThroughOptionType | Used to pass attributes to the empty message's DOM element. |
 | footer | DataViewPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

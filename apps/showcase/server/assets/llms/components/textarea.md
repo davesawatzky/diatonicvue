@@ -341,14 +341,14 @@ const value3 = ref(null);
 |------|------|---------|-------------|
 | aria-activedescendant | string | - | Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. |
 | aria-atomic | Booleanish | - | Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute. |
-| aria-autocomplete | "none" \| "inline" \| "list" \| "both" | - | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
+| aria-autocomplete | "list" \| "none" \| "inline" \| "both" | - | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
 | aria-busy | Booleanish | - | Indicates an element is being modified and that assistive technologies MAY want to wait until the modifications are complete before exposing them to the user. |
 | aria-checked | Booleanish \| "mixed" | - | Indicates the current "checked" state of checkboxes, radio buttons, and other widgets. |
 | aria-colcount | Numberish | - | Defines the total number of columns in a table, grid, or treegrid. |
 | aria-colindex | Numberish | - | Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid. |
 | aria-colspan | Numberish | - | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | aria-controls | string | - | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| aria-current | Booleanish \| "page" \| "step" \| "location" \| "date" \| "time" | - | Indicates the element that represents the current item within a container or set of related elements. |
+| aria-current | "step" \| Booleanish \| "page" \| "location" \| "date" \| "time" | - | Indicates the element that represents the current item within a container or set of related elements. |
 | aria-describedby | string | - | Identifies the element (or elements) that describes the object. |
 | aria-details | string | - | Identifies the element that provides a detailed, extended description for the object. |
 | aria-disabled | Booleanish | - | Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable. |
@@ -399,7 +399,7 @@ const value3 = ref(null);
 | draggable | Booleanish | - |  |
 | enterkeyhint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - |  |
 | enterKeyHint | "enter" \| "done" \| "go" \| "next" \| "previous" \| "search" \| "send" | - |  |
-| hidden | "" \| Booleanish \| "hidden" \| "until-found" | - |  |
+| hidden | "" \| "hidden" \| Booleanish \| "until-found" | - |  |
 | id | string | - |  |
 | inert | Booleanish | - |  |
 | lang | string | - |  |
@@ -545,14 +545,14 @@ const value3 = ref(null);
 | defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
 | autoResize | boolean | false | When present, height of textarea changes as being typed. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<TextareaPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -560,7 +560,7 @@ const value3 = ref(null);
 | Name | Type | Description |
 |------|------|-------------|
 | root | TextareaPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

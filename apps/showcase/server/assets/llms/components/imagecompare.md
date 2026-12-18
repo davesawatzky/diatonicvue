@@ -79,11 +79,11 @@ Apply responsive styles to the container element to optimize display per screen 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | tabindex | number | 0 | Index of the element in tabbing order. |
-| ariaLabel | string | - | Defines a string value that labels an interactive element. |
-| ariaLabelledby | string | - | Identifier of the underlying input element. |
+| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ImageComparePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -92,7 +92,7 @@ Apply responsive styles to the container element to optimize display per screen 
 |------|------|-------------|
 | root | ImageComparePassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | slider | ImageComparePassThroughOptionType | Used to pass attributes to the slider's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

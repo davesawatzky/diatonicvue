@@ -583,11 +583,11 @@ const items = ref([
 | tooltipOptions | SpeedDialTooltipOptions | - | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
 | buttonProps | object | { rounded: true  } | Used to pass all properties of the ButtonProps to the button component. |
 | actionButtonProps | object | { severity: 'secondary', rounded: true, size: 'small' } | Used to pass all properties of the ButtonProps to the item component. |
-| ariaLabel | string | - | Defines a string value that labels an interactive list element. |
-| ariaLabelledby | string | - | Identifier of the underlying list element. |
+| ariaLabel | string \| null | - | Defines a string value that labels an interactive list element. |
+| ariaLabelledby | string \| null | - | Identifier of the underlying list element. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<SpeedDialPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -595,13 +595,13 @@ const items = ref([
 | Name | Type | Description |
 |------|------|-------------|
 | root | SpeedDialPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| pcButton | any | Used to pass attributes to the Button component. |
+| pcButton | ButtonPassThroughOptions<SpeedDialSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
 | list | SpeedDialPassThroughOptionType | Used to pass attributes to the list's DOM element. |
 | item | SpeedDialPassThroughOptionType | Used to pass attributes to the item's DOM element. |
-| pcAction | any | Used to pass attributes to the action's Button component. |
+| pcAction | ButtonPassThroughOptions<SpeedDialSharedPassThroughMethodOptions> | Used to pass attributes to the action's Button component. |
 | actionIcon | SpeedDialPassThroughOptionType | Used to pass attributes to the action icon's DOM element. |
 | mask | SpeedDialPassThroughOptionType | Used to pass attributes to the mask's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

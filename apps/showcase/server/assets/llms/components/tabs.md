@@ -475,7 +475,7 @@ Custom content for a tab is defined with the default slot. The optional as prope
 | selectOnFocus | boolean | false | When enabled, the focused tab is activated. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<TabsPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -483,7 +483,7 @@ Custom content for a tab is defined with the default slot. The optional as prope
 | Name | Type | Description |
 |------|------|-------------|
 | root | TabsPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

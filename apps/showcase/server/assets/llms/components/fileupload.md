@@ -319,23 +319,23 @@ const formatSize = (bytes) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| name | string | - | Name of the request parameter to identify the files at backend. |
-| url | string | - | Remote url to upload the files. |
+| name | string \| null | - | Name of the request parameter to identify the files at backend. |
+| url | string \| null | - | Remote url to upload the files. |
 | mode | HintedString<"advanced" \| "basic"> | advanced | Defines the UI of the component, possible values are 'advanced' and 'basic'. |
 | multiple | boolean | false | Used to select multiple files at once from file dialog. |
-| accept | string | - | Pattern to restrict the allowed file types such as 'image/*'. |
+| accept | string \| null | - | Pattern to restrict the allowed file types such as 'image/*'. |
 | disabled | boolean | false | Disables the upload functionality. |
 | auto | boolean | false | When enabled, upload begins automatically after selection is completed. |
-| maxFileSize | number | - | Maximum file size allowed in bytes. |
+| maxFileSize | number \| null | - | Maximum file size allowed in bytes. |
 | invalidFileSizeMessage | string | {0}: Invalid file size, file size should be smaller than {1.} | Message of the invalid fize size. |
 | invalidFileLimitMessage | string | Maximum number of files to be uploaded is {0.} | Message to display when number of files to be uploaded exceeeds the limit. |
 | invalidFileTypeMessage | string | '{0}: Invalid file type.' | Message of the invalid fize type. |
-| fileLimit | number | - | Maximum number of files that can be uploaded. |
+| fileLimit | number \| null | - | Maximum number of files that can be uploaded. |
 | withCredentials | boolean | false | Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates. |
 | previewWidth | number | 50 | Width of the image thumbnail in pixels. |
-| chooseLabel | string | - | Label of the choose button. Defaults to PrimeVue Locale configuration. |
-| uploadLabel | string | - | Label of the upload button. Defaults to PrimeVue Locale configuration. |
-| cancelLabel | string | Cancel | Label of the cancel button. Defaults to PrimeVue Locale configuration. |
+| chooseLabel | string \| null | - | Label of the choose button. Defaults to PrimeVue Locale configuration. |
+| uploadLabel | string \| null | - | Label of the upload button. Defaults to PrimeVue Locale configuration. |
+| cancelLabel | string \| null | Cancel | Label of the cancel button. Defaults to PrimeVue Locale configuration. |
 | customUpload | boolean | - | Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to PrimeVue Locale configuration. |
 | showUploadButton | boolean | true | Whether to show the upload button. |
 | showCancelButton | boolean | true | Whether to show the cancel button. |
@@ -344,12 +344,12 @@ const formatSize = (bytes) => {
 | cancelIcon | string | - | Icon of the cancel button. |
 | style | any | - | Inline style of the component. |
 | class | any | - | Style class of the component. |
-| chooseButtonProps | object | null | Used to pass all properties of the ButtonProps to the choose button inside the component. |
+| chooseButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the choose button inside the component. |
 | uploadButtonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the upload button inside the component. |
 | cancelButtonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the cancel button inside the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<FileUploadPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -359,23 +359,23 @@ const formatSize = (bytes) => {
 | root | FileUploadPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | input | FileUploadPassThroughOptionType | Used to pass attributes to the input's DOM element. |
 | header | FileUploadPassThroughOptionType | Used to pass attributes to the header's DOM element. |
-| pcChooseButton | any | Used to pass attributes to the choose Button component. |
-| pcUploadButton | any | Used to pass attributes to the upload Button component. |
-| pcCancelButton | any | Used to pass attributes to the cancel Button component. |
+| pcChooseButton | ButtonPassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the choose Button component. |
+| pcUploadButton | ButtonPassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the upload Button component. |
+| pcCancelButton | ButtonPassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the cancel Button component. |
 | content | FileUploadPassThroughOptionType | Used to pass attributes to the content's DOM element. |
-| pcProgressBar | any | Used to pass attributes to the ProgressBar component. |
-| pcMessage | any | Used to pass attributes to the message's DOM element. |
+| pcProgressBar | ProgressBarPassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the ProgressBar component. |
+| pcMessage | MessagePassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the message's DOM element. |
 | file | FileUploadPassThroughOptionType | Used to pass attributes to the file's DOM element. |
 | fileThumbnail | FileUploadPassThroughOptionType | Used to pass attributes to the file thumbnail's DOM element. |
 | fileInfo | FileUploadPassThroughOptionType | Used to pass attributes to the file info's DOM element. |
 | fileName | FileUploadPassThroughOptionType | Used to pass attributes to the fileName's DOM element. |
 | fileSize | FileUploadPassThroughOptionType | Used to pass attributes to the fileSize's DOM element. |
-| pcFileBadge | any | Used to pass attributes to the Badge component. |
+| pcFileBadge | BadgePassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the Badge component. |
 | fileActions | FileUploadPassThroughOptionType | Used to pass attributes to the file actions' DOM element. |
-| pcFileRemoveButton | any | Used to pass attributes to the file remove button's DOM element. |
+| pcFileRemoveButton | ButtonPassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the file remove button's DOM element. |
 | empty | FileUploadPassThroughOptionType | Used to pass attributes to the empty's DOM element. |
-| basicContent | any | Used to pass attributes to the content in basic mode. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| basicContent | ButtonPassThroughOptions<FileUploadPassThroughMethodOptions> | Used to pass attributes to the content in basic mode. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

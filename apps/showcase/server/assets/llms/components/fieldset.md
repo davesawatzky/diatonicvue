@@ -112,10 +112,10 @@ Content of the fieldset can be expanded and collapsed when toggleable option is 
 | legend | string | - | Header text of the fieldset. |
 | toggleable | boolean | false | When specified, content can toggled by clicking the legend. |
 | collapsed | boolean | false | Defines the default visibility state of the content. |
-| toggleButtonProps | AnchorHTMLAttributes | - | Used to pass the custom value to read for the AnchorHTMLAttributes inside the component. |
+| toggleButtonProps | AnchorHTMLAttributes \| null | - | Used to pass the custom value to read for the AnchorHTMLAttributes inside the component. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<FieldsetPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -130,7 +130,7 @@ Content of the fieldset can be expanded and collapsed when toggleable option is 
 | contentContainer | FieldsetPassThroughOptionType | Used to pass attributes to the content container's DOM element. |
 | contentWrapper | FieldsetPassThroughOptionType | Used to pass attributes to the content wrapper DOM element. |
 | content | FieldsetPassThroughOptionType | Used to pass attributes to the content's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | FieldsetPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

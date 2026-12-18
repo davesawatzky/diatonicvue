@@ -1122,10 +1122,10 @@ const countries = ref([
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | any | - | Value of the component. |
-| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | unknown | - | Value of the component. |
+| defaultValue | unknown | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| options | any[] | - | An array of selectitems to display as the available options. |
+| options | unknown[] | - | An array of selectitems to display as the available options. |
 | optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
 | optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
 | optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
@@ -1133,23 +1133,23 @@ const countries = ref([
 | optionGroupChildren | string \| string[] \| ((data: any) => any[]) | - | Property name or getter function to retrieve the items of a group. |
 | placeholder | string | - | Default text to display when no option is selected. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | dataKey | string | - | A property to uniquely identify an option. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
 | clearIcon | string | - | Icon to display in clear button. |
-| inputId | string | - | Identifier of the underlying input element. |
-| inputStyle | object | - | Inline style of the input field. |
-| inputClass | string \| object | - | Style class of the input field. |
-| inputProps | InputHTMLAttributes | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
-| panelStyle | object | - |  |
-| panelClass | string \| object | - |  |
-| panelProps | HTMLAttributes | - |  |
-| overlayStyle | object | - | Inline style of the overlay overlay. |
-| overlayClass | string \| object | - | Style class of the overlay overlay. |
-| overlayProps | HTMLAttributes | - | Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component. |
+| inputId | string \| null | - | Identifier of the underlying input element. |
+| inputStyle | object \| null | - | Inline style of the input field. |
+| inputClass | string \| object \| null | - | Style class of the input field. |
+| inputProps | InputHTMLAttributes \| null | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
+| panelStyle | object \| null | - |  |
+| panelClass | string \| object \| null | - |  |
+| panelProps | HTMLAttributes \| null | - |  |
+| overlayStyle | object \| null | - | Inline style of the overlay overlay. |
+| overlayClass | string \| object \| null | - | Style class of the overlay overlay. |
+| overlayProps | HTMLAttributes \| null | - | Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | loading | boolean | false | Whether the dropdown is in loading state. |
 | dropdownIcon | string | - | Icon to display in the dropdown. |
@@ -1159,19 +1159,19 @@ const countries = ref([
 | selectOnFocus | boolean | false | When enabled, the focused option is selected/opened. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | searchLocale | string | - | Locale to use in searching. The default locale is the host environment's current locale. |
-| searchMessage | string | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptySearchMessage | string | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
-| emptyMessage | string | No available options | Text to be displayed when there are no options available. Defaults to value from PrimeVue locale configuration. |
+| searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
+| emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
+| emptyMessage | string \| null | No available options | Text to be displayed when there are no options available. Defaults to value from PrimeVue locale configuration. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
-| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string | - | Establishes a string value that labels the component. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
+| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<CascadeSelectPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -1198,7 +1198,7 @@ const countries = ref([
 | hiddenInput | CascadeSelectPassThroughOptionType | Used to pass attributes to the hidden input's DOM element. |
 | hiddenSelectedMessage | CascadeSelectPassThroughOptionType | Used to pass attributes to the hidden selected message's DOM element. |
 | hiddenSearchResult | CascadeSelectPassThroughOptionType | Used to pass attributes to the search result message text aria's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | CascadeSelectPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

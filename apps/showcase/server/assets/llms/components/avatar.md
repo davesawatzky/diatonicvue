@@ -216,16 +216,16 @@ A letter Avatar is defined with the label property.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| label | string | - | Defines the text to display. |
-| icon | string | - | Defines the icon to display. |
-| image | string | - | Defines the image to display. |
+| label | string \| null | - | Defines the text to display. |
+| icon | string \| null | - | Defines the icon to display. |
+| image | string \| null | - | Defines the image to display. |
 | size | HintedString<"large" \| "normal" \| "xlarge"> | normal | Size of the element. |
 | shape | HintedString<"square" \| "circle"> | square | Shape of the element. |
-| ariaLabel | string | - | Establishes a string value that labels the component. |
-| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
+| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<AvatarPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -236,7 +236,7 @@ A letter Avatar is defined with the label property.
 | label | AvatarPassThroughOptionType | Used to pass attributes to the label's DOM element. |
 | icon | AvatarPassThroughOptionType | Used to pass attributes to the icon's DOM element. |
 | image | AvatarPassThroughOptionType | Used to pass attributes to the image's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

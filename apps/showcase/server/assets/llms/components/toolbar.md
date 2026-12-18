@@ -110,10 +110,10 @@ A customized toolbar with navigation bar functionality.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| ariaLabelledby | string | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | - | Defines a string value that labels an interactive element. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ToolbarPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -124,7 +124,7 @@ A customized toolbar with navigation bar functionality.
 | start | ToolbarPassThroughOptionType | Used to pass attributes to the start's DOM element. |
 | center | ToolbarPassThroughOptionType | Used to pass attributes to the center's DOM element. |
 | end | ToolbarPassThroughOptionType | Used to pass attributes to the right's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

@@ -85,7 +85,7 @@ const onDataLoad = () => {
 |------|------|---------|-------------|
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<DeferredContentPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -93,5 +93,5 @@ const onDataLoad = () => {
 | Name | Type | Description |
 |------|------|-------------|
 | root | DeferredContentPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 

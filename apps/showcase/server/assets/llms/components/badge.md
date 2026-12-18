@@ -159,12 +159,12 @@ Use the size property to customize the dimensions of a Badge.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | string \| number | - | Value to display inside the badge. |
+| value | string \| number \| null | - | Value to display inside the badge. |
 | severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> \| null | - | Severity type of the badge. |
 | size | HintedString<"small" \| "large" \| "xlarge"> \| null | - | Size of the badge, valid options are 'small', 'large', and 'xlarge'. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<BadgePassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -172,7 +172,7 @@ Use the size property to customize the dimensions of a Badge.
 | Name | Type | Description |
 |------|------|-------------|
 | root | BadgePassThroughOptionType<T> | Used to pass attributes to the root's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 

@@ -775,10 +775,10 @@ const searchItems = (event) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | any | - | Value of the component. |
-| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | unknown | - | Value of the component. |
+| defaultValue | unknown | - | The default value for the input when not controlled by  `modelValue` . |
 | name | string | - | The name attribute for the element, typically used in form submissions. |
-| suggestions | any[] | - | An array of suggestions to display. |
+| suggestions | unknown[] \| null | - | An array of suggestions to display. |
 | optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
 | optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
 | optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
@@ -789,49 +789,49 @@ const searchItems = (event) => {
 | dropdownMode | HintedString<"blank" \| "current"> | blank | Specifies the behavior dropdown button. Default 'blank' mode sends an empty string and 'current' mode sends the input value. |
 | multiple | boolean | false | Specifies if multiple values can be selected. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| placeholder | string | - | Default text to display when no option is selected. |
+| placeholder | string \| null | - | Default text to display when no option is selected. |
 | loading | boolean | false | Whether the autocomplete is in loading state. |
-| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| dataKey | string | - | A property to uniquely identify an option. |
+| dataKey | string \| null | - | A property to uniquely identify an option. |
 | minLength | number | 1 | Minimum number of characters to initiate a search. |
 | delay | number | 300 | Delay between keystrokes to wait before sending a query. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | forceSelection | boolean | false | When present, autocomplete clears the manual input if it does not match of the suggestions to force only accepting values from the suggestions. |
 | completeOnFocus | boolean | false | Whether to run a query when input receives focus. |
-| inputId | string | - | Identifier of the underlying input element. |
-| inputStyle | object | - | Inline style of the input field. |
-| inputClass | string \| object | - | Style class of the input field. |
-| panelStyle | object | - | Inline style of the overlay. |
-| panelClass | string \| object | - | Style class of the overlay. |
-| overlayStyle | object | - | Inline style of the overlay overlay. |
-| overlayClass | string \| object | - | Style class of the overlay overlay. |
-| dropdownIcon | string | - | Icon to display in the dropdown. |
-| dropdownClass | string \| object | - | Style class of the dropdown button. |
-| loadingIcon | string | - | Icon to display in loading state. |
-| loader | string | - | Icon to display in loading state. |
-| removeTokenIcon | string | - | Icon to display in chip remove action. |
-| chipIcon | string | - | Icon to display in chip remove action. |
-| virtualScrollerOptions | any | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. |
+| inputId | string \| null | - | Identifier of the underlying input element. |
+| inputStyle | object \| null | - | Inline style of the input field. |
+| inputClass | string \| object \| null | - | Style class of the input field. |
+| panelStyle | object \| null | - | Inline style of the overlay. |
+| panelClass | string \| object \| null | - | Style class of the overlay. |
+| overlayStyle | object \| null | - | Inline style of the overlay overlay. |
+| overlayClass | string \| object \| null | - | Style class of the overlay overlay. |
+| dropdownIcon | string \| null | - | Icon to display in the dropdown. |
+| dropdownClass | string \| object \| null | - | Style class of the dropdown button. |
+| loadingIcon | string \| null | - | Icon to display in loading state. |
+| loader | string \| null | - | Icon to display in loading state. |
+| removeTokenIcon | string \| null | - | Icon to display in chip remove action. |
+| chipIcon | string \| null | - | Icon to display in chip remove action. |
+| virtualScrollerOptions | VirtualScrollerProps \| null | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. |
 | autoOptionFocus | boolean | false | Whether to focus on the first visible or selected element when the overlay is shown. |
 | selectOnFocus | boolean | false | When enabled, the focused option is selected. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
 | searchLocale | string | - | Locale to use in searching. The default locale is the host environment's current locale. |
-| searchMessage | string | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
-| selectionMessage | string | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
-| emptySelectionMessage | string | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
-| emptySearchMessage | string | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
+| searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from PrimeVue locale configuration. |
+| selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from PrimeVue locale configuration. |
+| emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from PrimeVue locale configuration. |
+| emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from PrimeVue locale configuration. |
 | showEmptyMessage | boolean | true | When enabled, empty search message will be visible. |
 | tabindex | string \| number | - | Index of the element in tabbing order. |
-| fluid | boolean | null | Spans 100% width of the container when enabled. |
-| ariaLabel | string | - | Defines a string value that labels an interactive element. |
-| ariaLabelledby | string | - | Identifier of the underlying input element. |
+| fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
+| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
 | formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<AutoCompletePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -839,10 +839,10 @@ const searchItems = (event) => {
 | Name | Type | Description |
 |------|------|-------------|
 | root | AutoCompletePassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| pcInputText | any | Used to pass attributes to the InputText component. |
+| pcInputText | InputTextPassThroughOptions<AutoCompleteSharedPassThroughMethodOptions> | Used to pass attributes to the InputText component. |
 | inputMultiple | AutoCompletePassThroughOptionType | Used to pass attributes to the input multiple's DOM element. |
 | chipItem | AutoCompletePassThroughOptionType | Used to pass attributes to the chip's DOM element. |
-| pcChip | any | Used to pass attributes to the Chip. |
+| pcChip | ChipPassThroughOptions<AutoCompleteSharedPassThroughMethodOptions> | Used to pass attributes to the Chip. |
 | chipIcon | AutoCompletePassThroughOptionType | Used to pass attributes to the chip icon's DOM element. |
 | input | AutoCompletePassThroughOptionType | Used to pass attributes to the input chip's DOM element. |
 | inputChip | AutoCompletePassThroughOptionType | Used to pass attributes to the input chip's DOM element. |
@@ -851,7 +851,7 @@ const searchItems = (event) => {
 | dropdown | AutoCompletePassThroughOptionType | Used to pass attributes to the dropdown's DOM element. |
 | dropdownIcon | AutoCompletePassThroughOptionType | Used to pass attributes to the dropdown icon's DOM element. |
 | overlay | AutoCompletePassThroughOptionType | Used to pass attributes to the overlay's DOM element. |
-| virtualScroller | any | Used to pass attributes to the VirtualScroller component. |
+| virtualScroller | VirtualScrollerPassThroughOptionType | Used to pass attributes to the VirtualScroller component. |
 | listContainer | AutoCompletePassThroughOptionType | Used to pass attributes to the list container's DOM element. |
 | list | AutoCompletePassThroughOptionType | Used to pass attributes to the list's DOM element. |
 | optionGroup | AutoCompletePassThroughOptionType | Used to pass attributes to the option group's DOM element. |
@@ -859,7 +859,7 @@ const searchItems = (event) => {
 | emptyMessage | AutoCompletePassThroughOptionType | Used to pass attributes to the empty message's DOM element. |
 | searchResultMessage | AutoCompletePassThroughOptionType | Used to pass attributes to the search result message's DOM element. |
 | selectedMessage | AutoCompletePassThroughOptionType | Used to pass attributes to the selected message's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | AutoCompletePassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

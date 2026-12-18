@@ -88,15 +88,18 @@ An eye icon is displayed by default when the image is hovered in preview mode, u
 |------|------|---------|-------------|
 | src | string | - | Image url. |
 | preview | boolean | false | Controls the preview functionality. |
+| class | any | null | Style class of the root element. |
+| style | any | null | Inline style of the root element. |
 | imageStyle | any | - | Inline style of the image element. |
 | imageClass | any | - | Style class of the image element. |
+| previewButtonProps | Record<string, unknown> | null | Used to pass all properties of the HTMLButtonElement to the preview button. |
 | indicatorIcon | string | - | Custom indicator icon. |
 | previewIcon | string | - | Custom indicator icon. |
 | zoomInDisabled | boolean | false | Disable the zoom-in button |
 | zoomOutDisabled | boolean | false | Disable the zoom-out button |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ImagePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -121,7 +124,7 @@ An eye icon is displayed by default when the image is hovered in preview mode, u
 | closeIcon | ImagePassThroughOptionType | Used to pass attributes to the close icon's DOM element. |
 | originalContainer | ImagePassThroughOptionType | Used to pass attributes to the original container's DOM element. |
 | original | ImagePassThroughOptionType | Used to pass attributes to the original's DOM element. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | ImagePassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming

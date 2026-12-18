@@ -169,7 +169,7 @@ const showTemplate = (event) => {
 | group | string | - | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
 | dt | any | - | It generates scoped CSS variables using design tokens for the component. |
 | pt | PassThrough<ConfirmPopupPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | any | - | Used to configure passthrough(pt) options of the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options
@@ -181,9 +181,9 @@ const showTemplate = (event) => {
 | icon | ConfirmPopupPassThroughOptionType | Used to pass attributes to the icon's DOM element. |
 | message | ConfirmPopupPassThroughOptionType | Used to pass attributes to the message's DOM element. |
 | footer | ConfirmPopupPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
-| pcRejectButton | any | Used to pass attributes to the Button component. |
-| pcAcceptButton | any | Used to pass attributes to the Button component. |
-| hooks | any | Used to manage all lifecycle hooks. |
+| pcRejectButton | ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcAcceptButton | ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 | transition | ConfirmPopupPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming
