@@ -116,7 +116,15 @@ function findTypesModules() {
           ? `${dirRel}/${entry.name}`
           : entry.name)
       }
-      else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts')) {
+      // Specs are tests, not types modules: skipped since the phase that
+      // converted them from .js to .ts — plain tsc cannot resolve their .vue
+      // imports (no vue-tsc here), which rejected the whole emit, and
+      // declarations for tests are meaningless anyway.
+      else if (
+        entry.name.endsWith('.ts')
+        && !entry.name.endsWith('.d.ts')
+        && !entry.name.endsWith('.spec.ts')
+      ) {
         const name = entry.name.replace(/\.ts$/, '')
         const rel = dirRel
           ? `${dirRel}/${name}`
