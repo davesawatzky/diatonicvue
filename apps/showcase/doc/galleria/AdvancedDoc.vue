@@ -508,5 +508,5 @@ function bindDocumentListeners() {
       </Galleria>
     </div>
   </DeferredDemo>
-  <DocSectionCode :code="code" :service="['PhotoService']" :dependencies="{ 'sass': '1.45.0', 'sass-loader': '8.0.2' }" />
+  <DocSectionCode :code="code" :service="['PhotoService']" />
 </template>
