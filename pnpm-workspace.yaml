@@ -54,6 +54,4 @@ catalogs:
     chart.js: 4.6.3
     nuxt: 4.7.1
     quill: 2.0.3
-    sass: 1.109.0
-    sass-loader: 8.0.2
     vite: 8.4.2

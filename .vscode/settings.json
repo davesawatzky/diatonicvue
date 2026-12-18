@@ -31,9 +31,6 @@
     { "rule": "*quotes", "severity": "off", "fixable": true },
     { "rule": "*semi", "severity": "off", "fixable": true }
   ],
-  "[scss]": {
-    "editor.defaultFormatter": "vscode.css-language-features"
-  },
   "vue.server.hybridMode": "typeScriptPluginOnly",
   "search.exclude": {
     "**/dist": true,

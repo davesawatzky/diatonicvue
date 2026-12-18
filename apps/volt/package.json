@@ -49,8 +49,6 @@
     "jsdom": "^31.2.0",
     "nuxt": "catalog:app",
     "postcss": "catalog:",
-    "sass": "catalog:app",
-    "sass-loader": "catalog:app",
     "tailwind-merge": "^3.0.2",
     "tailwindcss": "^4",
     "tailwindcss-primeui": "catalog:",
