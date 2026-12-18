@@ -295,6 +295,9 @@ export interface OrderListSlots {
    * @deprecated since v4.0. Use option slot instead.
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Item of the component
+   * @param scope.selected - Selection state
+   * @param scope.index - Index of the item.
    */
   item: (scope: {
     /**
@@ -313,6 +316,9 @@ export interface OrderListSlots {
   /**
    * Custom option template.
    * @param {object} scope - option slot's params.
+   * @param scope.option - Option of the component
+   * @param scope.selected - Selection state
+   * @param scope.index - Index of the option.
    */
   option: (scope: {
     /**

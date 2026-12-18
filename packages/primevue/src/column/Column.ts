@@ -656,6 +656,14 @@ export interface ColumnSlots {
   /**
    * Custom body template for DataTable.
    * @param {object} scope - body slot's params.
+   * @param scope.data - Row data.
+   * @param scope.node - Row node data.
+   * @param scope.column - Column node.
+   * @param scope.field - Column field.
+   * @param scope.index - Row index.
+   * @param scope.frozenRow - Whether the row is frozen.
+   * @param scope.editorInitCallback - Editor init callback function
+   * @param scope.rowTogglerCallback - Row toggler callback function
    */
   body: (scope: {
     /**
@@ -688,7 +696,7 @@ export interface ColumnSlots {
      */
     editorInitCallback: (event: Event) => void
     /**
-     * Row toggler callback unction
+     * Row toggler callback function
      * @param {Event} event - Browser event
      */
     rowTogglerCallback: (event: Event) => void
@@ -696,6 +704,14 @@ export interface ColumnSlots {
   /**
    * Custom body template for TreeTable.
    * @param {object} scope - body slot's params.
+   * @param scope.data - Row data.
+   * @param scope.node - Row node data.
+   * @param scope.column - Column node.
+   * @param scope.field - Column field.
+   * @param scope.index - Row index.
+   * @param scope.frozenRow - Whether the row is frozen.
+   * @param scope.editorInitCallback - Editor init callback function
+   * @param scope.rowTogglerCallback - Row toggler callback function
    */
   node: (scope: {
     /**
@@ -728,7 +744,7 @@ export interface ColumnSlots {
      */
     editorInitCallback: (event: Event) => void
     /**
-     * Row toggler callback unction
+     * Row toggler callback function
      * @param {Event} event - Browser event
      */
     rowTogglerCallback: (event: Event) => void
@@ -736,6 +752,7 @@ export interface ColumnSlots {
   /**
    * Custom header template.
    * @param {object} scope - header slot's params.
+   * @param scope.column - Column node.
    */
   header: (scope: {
     /**
@@ -746,6 +763,7 @@ export interface ColumnSlots {
   /**
    * Custom footer template.
    * @param {object} scope - footer slot's params.
+   * @param scope.column - Column node.
    */
   footer: (scope: {
     /**
@@ -756,6 +774,13 @@ export interface ColumnSlots {
   /**
    * Custom editor template.
    * @param {object} scope - editor slot's params.
+   * @param scope.data - Row data.
+   * @param scope.column - Column node.
+   * @param scope.field - Column field.
+   * @param scope.index - Row index.
+   * @param scope.frozenRow - Whether the row is frozen.
+   * @param scope.editorSaveCallback - Callback function
+   * @param scope.editorCancelCallback - Callback function
    */
   editor: (scope: {
     /**
@@ -792,6 +817,10 @@ export interface ColumnSlots {
   /**
    * Custom filter template.
    * @param {object} scope - filter slot's params.
+   * @param scope.field - Column field.
+   * @param scope.filterModel - Filter metadata
+   * @param scope.filterCallback - Callback function
+   * @param scope.applyFilter - Callback function (closes the overlay)
    */
   filter: (scope: {
     /**
@@ -815,6 +844,9 @@ export interface ColumnSlots {
   /**
    * Custom filter header template.
    * @param {object} scope - filter header slot's params.
+   * @param scope.field - Column field.
+   * @param scope.filterModel - Filter metadata
+   * @param scope.filterCallback - Callback function
    */
   filterheader: (scope: {
     /**
@@ -834,6 +866,9 @@ export interface ColumnSlots {
   /**
    * Custom filter footer template.
    * @param {object} scope - filter footer slot's params.
+   * @param scope.field - Column field.
+   * @param scope.filterModel - Filter metadata
+   * @param scope.filterCallback - Callback function
    */
   filterfooter: (scope: {
     /**
@@ -853,6 +888,9 @@ export interface ColumnSlots {
   /**
    * Custom filter clear template.
    * @param {object} scope - filter clear slot's params.
+   * @param scope.field - Column field.
+   * @param scope.filterModel - Filter metadata
+   * @param scope.filterCallback - Callback function
    */
   filterclear: (scope: {
     /**
@@ -872,6 +910,9 @@ export interface ColumnSlots {
   /**
    * Custom filter apply template.
    * @param {object} scope - filter apply slot's params.
+   * @param scope.field - Column field.
+   * @param scope.filterModel - Filter metadata
+   * @param scope.filterCallback - Callback function
    */
   filterapply: (scope: {
     /**
@@ -891,6 +932,12 @@ export interface ColumnSlots {
   /**
    * Custom loading template.
    * @param {object} scope - loading slot's params.
+   * @param scope.data - Row data.
+   * @param scope.column - Column node.
+   * @param scope.field - Column field.
+   * @param scope.index - Row index.
+   * @param scope.frozenRow - Whether the row is frozen.
+   * @param scope.loadingOptions - Loading options.
    */
   loading: (scope: {
     /**
@@ -923,6 +970,8 @@ export interface ColumnSlots {
    * @deprecated since v4.0. Use 'rowtoggleicon' slot instead.
    * Custom row toggler icon template.
    * @param {object} scope - row toggler icon slot's params.
+   * @param scope.class - Style class of the row toggler icon.
+   * @param scope.rowExpanded - Current row expanded state.
    */
   rowtogglericon: (scope: {
     /**
@@ -937,6 +986,8 @@ export interface ColumnSlots {
   /**
    * Custom row toggler icon template.
    * @param {object} scope - row toggler icon slot's params.
+   * @param scope.class - Style class of the row toggler icon.
+   * @param scope.rowExpanded - Current row expanded state.
    */
   rowtoggleicon: (scope: {
     /**
@@ -951,6 +1002,7 @@ export interface ColumnSlots {
   /**
    * Custom row checkbox icon template.
    * @param {object} scope - header row icon slot's params.
+   * @param scope.checked - Current check state.
    */
   rowcheckboxicon: (scope: {
     /**
@@ -989,6 +1041,9 @@ export interface ColumnSlots {
   /**
    * Custom sort icon template.
    * @param {object} scope - sort icon slot's params.
+   * @param scope.class - Style class of the sort icon.
+   * @param scope.sorted - Current sort state.
+   * @param scope.sortOrder - Current sort order state.
    */
   sorticon: (scope: {
     /**
@@ -1007,6 +1062,7 @@ export interface ColumnSlots {
   /**
    * Custom header checkbox icon template.
    * @param {object} scope - header checkbox icon slot's params.
+   * @param scope.checked - Current check state.
    */
   headercheckboxicon: (scope: {
     /**

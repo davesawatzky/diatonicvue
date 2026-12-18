@@ -289,6 +289,7 @@ export interface PaginatorSlots {
   /**
    * Custom start template.
    * @param {object} scope - start slot's params.
+   * @param scope.state - Current state
    */
   start: (scope: {
     /**
@@ -300,6 +301,7 @@ export interface PaginatorSlots {
   /**
    * Custom end template.
    * @param {object} scope - end slot's params.
+   * @param scope.state - Current state
    */
   end: (scope: {
     /**
@@ -312,6 +314,7 @@ export interface PaginatorSlots {
    * @deprecated since v4.0. Use 'firsticon' slot instead.
    * Custom first page link icon template.
    * @param {object} scope - firstpagelinkicon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   firstpagelinkicon: (scope: {
     /**
@@ -322,6 +325,7 @@ export interface PaginatorSlots {
   /**
    * Custom first page link icon template.
    * @param {object} scope - firsticon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   firsticon: (scope: {
     /**
@@ -333,6 +337,7 @@ export interface PaginatorSlots {
    * @deprecated since v4.0. Use 'previcon' slot instead.
    * Custom previous page link icon template.
    * @param {object} scope - prevpagelinkicon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   prevpagelinkicon: (scope: {
     /**
@@ -343,6 +348,7 @@ export interface PaginatorSlots {
   /**
    * Custom previous page link icon template.
    * @param {object} scope - previcon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   previcon: (scope: {
     /**
@@ -354,6 +360,7 @@ export interface PaginatorSlots {
    * @deprecated since v4.0. Use 'nexticon' slot instead.
    * Custom finextrst page link icon template.
    * @param {object} scope - nextpagelinkicon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   nextpagelinkicon: (scope: {
     /**
@@ -364,6 +371,7 @@ export interface PaginatorSlots {
   /**
    * Custom finextrst page link icon template.
    * @param {object} scope - nexticon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   nexticon: (scope: {
     /**
@@ -375,6 +383,7 @@ export interface PaginatorSlots {
    * @deprecated since v4.0. Use 'lasticon' slot instead.
    * Custom last page link icon template.
    * @param {object} scope - lastpagelinkicon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   lastpagelinkicon: (scope: {
     /**
@@ -385,6 +394,7 @@ export interface PaginatorSlots {
   /**
    * Custom last page link icon template.
    * @param {object} scope - lasticon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   lasticon: (scope: {
     /**
@@ -395,6 +405,7 @@ export interface PaginatorSlots {
   /**
    * Custom rowsperpagedropdownicon template.
    * @param {object} scope - rowsperpagedropdownicon's params.
+   * @param scope.class - Style class of the rowsperpagedropdown icon.
    */
   rowsperpagedropdownicon: (scope: {
     /**
@@ -405,6 +416,7 @@ export interface PaginatorSlots {
   /**
    * Custom jumptopagedropdownicon template.
    * @param {object} scope - jumptopagedropdownicon's params.
+   * @param scope.class - Style class of the jumptopagedropdown icon.
    */
   jumptopagedropdownicon: (scope: {
     /**
@@ -415,6 +427,19 @@ export interface PaginatorSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.first - Index of first record
+   * @param scope.last - Index of last record
+   * @param scope.rows - Number of rows to display in new page
+   * @param scope.page - New page number
+   * @param scope.pageCount - Total number of pages
+   * @param scope.pageLinks - Direct page links
+   * @param scope.totalRecords - Total records
+   * @param scope.firstPageCallback - First page function.
+   * @param scope.lastPageCallback - Last page function.
+   * @param scope.prevPageCallback - Previous page function.
+   * @param scope.nextPageCallback - Next page function.
+   * @param scope.rowChangeCallback - Row change function.
+   * @param scope.changePageCallback - Page change function.
    */
   container: (scope: {
     /**

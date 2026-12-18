@@ -290,6 +290,12 @@ export interface PanelMenuSlots {
   /**
    * Custom content for each item.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.root - Whether there is a root menuitem
+   * @param scope.active - Current active state of the menuitem
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
+   * @param scope.hasSubmenu - Whether or not there is a submenu
    */
   item: (scope: {
     /**
@@ -320,6 +326,7 @@ export interface PanelMenuSlots {
   /**
    * Custom submenu icon template.
    * @param {object} scope - submenuicon slot's params.
+   * @param scope.active - Whether item is active
    */
   submenuicon: (scope: {
     /**
@@ -330,6 +337,8 @@ export interface PanelMenuSlots {
   /**
    * Custom header icon template.
    * @param {object} scope - header icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   headericon: (scope: {
     /**
@@ -344,6 +353,8 @@ export interface PanelMenuSlots {
   /**
    * Custom item icon template.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   itemicon: (scope: {
     /**

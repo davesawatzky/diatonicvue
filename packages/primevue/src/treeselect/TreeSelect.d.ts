@@ -367,6 +367,8 @@ export interface TreeSelectSlots {
   /**
    * Custom value template.
    * @param {object} scope - value slot's params.
+   * @param scope.value - Selected value
+   * @param scope.placeholder - Placeholder
    */
   value: (scope: {
     /**
@@ -381,6 +383,9 @@ export interface TreeSelectSlots {
   /**
    * Custom option template.
    * @param {object} scope - option slot's params.
+   * @param scope.node - Current node
+   * @param scope.selected - Selection state
+   * @param scope.expanded - Expanded state
    */
   option: (scope: {
     /**
@@ -399,6 +404,8 @@ export interface TreeSelectSlots {
   /**
    * Custom header template.
    * @param {object} scope - header slot's params.
+   * @param scope.value - Selected value
+   * @param scope.options - An array of treenodes.
    */
   header: (scope: {
     /**
@@ -413,6 +420,8 @@ export interface TreeSelectSlots {
   /**
    * Custom footer template.
    * @param {object} scope - footer slot's params.
+   * @param scope.value - Selected value
+   * @param scope.options - An array of treenodes.
    */
   footer: (scope: {
     /**
@@ -432,6 +441,7 @@ export interface TreeSelectSlots {
    * @deprecated since v4.0. use 'dropdownicon' slot instead.
    * Custom indicator template.
    * @param {object} scope - dropdownicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   triggericon: (scope: {
     /**
@@ -442,6 +452,7 @@ export interface TreeSelectSlots {
   /**
    * Custom indicator template.
    * @param {object} scope - dropdownicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   dropdownicon: (scope: {
     /**
@@ -453,6 +464,8 @@ export interface TreeSelectSlots {
    * @deprecated since v4.0. Use 'itemtoggleicon' slot instead.
    * Custom item toggler icon template.
    * @param {object} scope - item toggler icon slot's params.
+   * @param scope.node - Node instance
+   * @param scope.expanded - Expanded state of the node
    */
   itemtogglericon: (scope: {
     /**
@@ -467,6 +480,8 @@ export interface TreeSelectSlots {
   /**
    * Custom item toggle icon template.
    * @param {object} scope - item toggle icon slot's params.
+   * @param scope.node - Node instance
+   * @param scope.expanded - Expanded state of the node
    */
   itemtoggleicon: (scope: {
     /**
@@ -481,6 +496,8 @@ export interface TreeSelectSlots {
   /**
    * Custom item checkbox icon template.
    * @param {object} scope - item checkbox icon slot's params.
+   * @param scope.checked - Check state of the node
+   * @param scope.partialChecked - Partial check state of the node
    */
   itemcheckboxicon: (scope: {
     /**
@@ -495,6 +512,7 @@ export interface TreeSelectSlots {
   /**
    * Custom clear icon template.
    * @param {object} scope - clear icon slot's params.
+   * @param scope.clearCallback - Clear icon click function.
    */
   clearicon: (scope: {
     /**

@@ -155,6 +155,8 @@ export interface ChipSlots {
   /**
    * Custom remove icon template of chip component.
    * @param {object} scope - remove icon slot's params.
+   * @param scope.removeCallback - Remove icon click event
+   * @param scope.keydownCallback - Remove icon keydown event
    */
   removeicon: (scope: {
     /**

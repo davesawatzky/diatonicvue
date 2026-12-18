@@ -1269,6 +1269,8 @@ export interface DataTableSlots<T = any> {
   /**
    * Custom group header template.
    * @param {object} scope - group header slot's params.
+   * @param scope.data - Row data
+   * @param scope.index - Row index
    */
   groupheader: (scope: {
     /**
@@ -1283,6 +1285,8 @@ export interface DataTableSlots<T = any> {
   /**
    * Custom group footer template.
    * @param {object} scope - group footer slot's params.
+   * @param scope.data - Row data
+   * @param scope.index - Row index
    */
   groupfooter: (scope: {
     /**
@@ -1296,12 +1300,13 @@ export interface DataTableSlots<T = any> {
   }) => VNode[]
   /**
    * Custom loading template.
-   * @param {object} scope - loading slot's params.
    */
   loading: () => VNode[]
   /**
    * Custom expansion template.
    * @param {object} scope - expansion slot's params.
+   * @param scope.data - Row data
+   * @param scope.index - Row index
    */
   expansion: (scope: {
     /**
@@ -1338,6 +1343,7 @@ export interface DataTableSlots<T = any> {
   /**
    * Custom rowgroup toggler icon template.
    * @param {object} scope - rowgroup toggler icon slot's params.
+   * @param scope.expanded - Current rowgroup's expanded state.
    */
   rowgrouptogglericon: (scope: {
     /**
@@ -1348,6 +1354,19 @@ export interface DataTableSlots<T = any> {
   /**
    * Custom paginator container template.
    * @param {object} scope - paginatorcontainer slot's params.
+   * @param scope.first - Index of first record
+   * @param scope.last - Index of last record
+   * @param scope.rows - Number of rows to display in new page
+   * @param scope.page - New page number
+   * @param scope.pageCount - Total number of pages
+   * @param scope.pageLinks - Direct page links
+   * @param scope.totalRecords - Total records
+   * @param scope.firstPageCallback - First page function.
+   * @param scope.lastPageCallback - Last page function.
+   * @param scope.prevPageCallback - Previous page function.
+   * @param scope.nextPageCallback - Next page function.
+   * @param scope.rowChangeCallback - Row change function.
+   * @param scope.changePageCallback - Page change function.
    */
   paginatorcontainer: (scope: {
     /**
@@ -1458,6 +1477,7 @@ export interface DataTableSlots<T = any> {
   /**
    * Custom paginatorrowsperpagedropdownicon template.
    * @param {object} scope - paginatorrowsperpagedropdownicon's params.
+   * @param scope.class - Style class of the paginator rows per page dropdown icon.
    */
   paginatorrowsperpagedropdownicon: (scope: {
     /**
@@ -1468,6 +1488,7 @@ export interface DataTableSlots<T = any> {
   /**
    * Custom paginatorjumptopagedropdownicon template.
    * @param {object} scope - paginatorjumptopagedropdownicon's params.
+   * @param scope.class - Style class of the paginator jump to page dropdown icon.
    */
   paginatorjumptopagedropdownicon: (scope: {
     /**
@@ -1597,7 +1618,7 @@ export interface DataTableEmitsOptions<T = any> {
   'select-all-change': (event: DataTableSelectAllChangeEvent) => void
   /**
    * Callback to invoke when a column is resized.
-   * @param {DataTableColumnResizeEndEvent} - Custom column resize event.
+   * @param {DataTableColumnResizeEndEvent} event - Custom column resize event.
    */
   'column-resize-end': (event: DataTableColumnResizeEndEvent) => void
   /**

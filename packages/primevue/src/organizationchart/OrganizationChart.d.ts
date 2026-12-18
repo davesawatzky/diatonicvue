@@ -286,6 +286,7 @@ export interface OrganizationChartSlots {
    * @deprecated since v4.0. Use 'toggleicon' slot instead.
    * Custom toggler icon template.
    * @param {object} scope - togglericon slot's params.
+   * @param scope.expanded - Curent state of the node
    */
   togglericon: (scope: {
     /**
@@ -296,6 +297,7 @@ export interface OrganizationChartSlots {
   /**
    * Custom toggler icon template.
    * @param {object} scope - togglericon slot's params.
+   * @param scope.expanded - Curent state of the node
    */
   toggleicon: (scope: {
     /**

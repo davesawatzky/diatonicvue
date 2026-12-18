@@ -190,6 +190,8 @@ export interface AccordionTabSlots {
   /**
    * Custom icon for the header section of a AccordionTab is defined using the headericon template.
    * @param {object} scope - header slot's params.
+   * @param scope.index - Index of the tab
+   * @param scope.active - Whether the tab is active
    */
   headericon: (scope: {
     /**

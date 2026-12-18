@@ -353,6 +353,8 @@ export interface CarouselSlots {
   /**
    * Custom content for each item.
    * @param {object} scope - item slot's params.
+   * @param scope.data - Data of the component
+   * @param scope.index - Index of the item
    */
   item: (scope: {
     /**

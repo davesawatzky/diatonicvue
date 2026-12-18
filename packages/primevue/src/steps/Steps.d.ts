@@ -173,6 +173,11 @@ export interface StepsSlots {
   /**
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.active - Current active state of the menuitem
+   * @param scope.label - Label property of the menuitem
+   * @param scope.index - Order of the menuitem
+   * @param scope.props - Binding properties of the menuitem
    */
   item: (scope: {
     /**

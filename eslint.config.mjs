@@ -154,22 +154,22 @@ export default antfu(
   },
   {
     // Type-declaration files describe the published API surface (component
-    // props/slots/emits + component style class enums). Two rules produce pure
-    // noise here and are turned off. This block MUST stay after the legacy
+    // props/slots/emits + component style class enums). One rule produces
+    // pure noise here and is turned off. This block MUST stay after the legacy
     // block above, which re-sets no-unused-vars globally for every file.
     // - no-unused-vars: TS enum members (e.g. `root = 'p-datatable'`) are the
     //   public style API; the base rule can't see they're exported/read from
     //   outside and flags every one as "defined but never used" (~712).
-    // - jsdoc/check-param-names: slot signatures typed as inline object
-    //   `(scope: { props; value; ... })` carry a single `@param scope`; the
-    //   rule wants a `@param` per nested property (~532) — not how these
-    //   declaration files document the type surface.
+    // (jsdoc/check-param-names used to be exempted here too: the inline-object
+    // slot scopes now carry a `@param` per nested property in the .ts types
+    // modules, so the generated mirrors pass the rule as well — verified with
+    // the rule force-enabled, 0 findings across every .d.ts, hand-maintained
+    // icons/core mirrors included. Exemption removed, guard stays armed.)
     // Remaining .d.ts findings (method-signature-style, no-empty-object-type,
     // no-unsafe-function-type, no-tabs) stay visible as warnings.
     files: ['**/*.d.ts'],
     rules: {
       'no-unused-vars': 'off',
-      'jsdoc/check-param-names': 'off',
     },
   },
   {

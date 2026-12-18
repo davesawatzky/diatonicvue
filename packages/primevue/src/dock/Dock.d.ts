@@ -239,6 +239,10 @@ export interface DockSlots {
   /**
    * Custom item content.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Custom content for item.
+   * @param scope.index - Index of the menuitem
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
    */
   item: (scope: {
     /**
@@ -262,6 +266,7 @@ export interface DockSlots {
    * @deprecated since v4.0. Use 'itemicon' slot.
    * Custom icon content.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Custom content for item icon.
    */
   icon: (scope: {
     /**
@@ -272,6 +277,7 @@ export interface DockSlots {
   /**
    * Custom icon content.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Custom content for item icon.
    */
   itemicon: (scope: {
     /**

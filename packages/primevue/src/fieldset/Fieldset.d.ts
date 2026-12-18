@@ -173,6 +173,7 @@ export interface FieldsetSlots {
   /**
    * Custom legend template.
    * @param {object} scope - legend slot's params.
+   * @param scope.toggleCallback - Toggle function.
    */
   legend: (scope: {
     /**
@@ -185,6 +186,8 @@ export interface FieldsetSlots {
    * @deprecated since v4.0. Use the 'toggleicon' slot instead.
    * Custom toggler icon template.
    * @param {object} scope - toggler icon slot's params.
+   * @param scope.collapsed - Collapsed state as a boolean
+   * @param scope.class - Style class of the icon.
    */
   togglericon: (scope: {
     /**
@@ -199,6 +202,8 @@ export interface FieldsetSlots {
   /**
    * Custom toggler icon template.
    * @param {object} scope - toggler icon slot's params.
+   * @param scope.collapsed - Collapsed state as a boolean
+   * @param scope.class - Style class of the icon.
    */
   toggleicon: (scope: {
     /**

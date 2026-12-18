@@ -184,6 +184,7 @@ export interface ToggleSwitchSlots {
   /**
    * Custom handle template.
    * @param {object} scope - handle slot's params.
+   * @param scope.checked - Current checked state of the item as a boolean.
    */
   handle: (scope: {
     /**

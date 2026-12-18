@@ -378,6 +378,7 @@ export interface PasswordSlots {
    * @deprecated since v4.0. Use 'maskicon' slot instead.
    * Custom mask icon template.
    * @param {object} scope - hideicon slot's params.
+   * @param scope.toggleCallback - Mask icon click event
    */
   hideicon: (scope: {
     /**
@@ -388,6 +389,7 @@ export interface PasswordSlots {
   /**
    * Custom hide icon template.
    * @param {object} scope - maskicon slot's params.
+   * @param scope.toggleCallback - Mask icon click event
    */
   maskicon: (scope: {
     /**
@@ -399,6 +401,7 @@ export interface PasswordSlots {
    * @deprecated since v4.0. use 'unmaskicon' slot instead.
    * Custom unmask icon template.
    * @param {object} scope - showicon slot's params.
+   * @param scope.toggleCallback - Unmask icon click event
    */
   showicon: (scope: {
     /**
@@ -409,6 +412,7 @@ export interface PasswordSlots {
   /**
    * Custom unmask icon template.
    * @param {object} scope - showicon slot's params.
+   * @param scope.toggleCallback - Unmask icon click event
    */
   unmaskicon: (scope: {
     /**
@@ -419,6 +423,7 @@ export interface PasswordSlots {
   /**
    * Custom clear icon template.
    * @param {object} scope - clear icon slot's params.
+   * @param scope.clearCallback - Clear icon click function.
    */
   clearicon: (scope: {
     /**

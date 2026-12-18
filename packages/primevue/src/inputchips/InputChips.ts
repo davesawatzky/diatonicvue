@@ -256,6 +256,7 @@ export interface InputChipsSlots {
   /**
    * Custom chip template.
    * @param {object} scope - chip slot's params.
+   * @param scope.value - Value of the component
    */
   chip: (scope: {
     /**
@@ -267,6 +268,9 @@ export interface InputChipsSlots {
    * @deprecated since v4.0. Use 'chipicon' slot.
    * Custom chip icon template.
    * @param {object} scope - chip icon slot's params.
+   * @param scope.class - Style class of the icon.
+   * @param scope.index - Index of the token.
+   * @param scope.removeCallback - chip icon function.
    */
   removetokenicon: (scope: {
     /**
@@ -286,6 +290,9 @@ export interface InputChipsSlots {
   /**
    * Custom chip icon template.
    * @param {object} scope - chip icon slot's params.
+   * @param scope.class - Style class of the icon.
+   * @param scope.index - Index of the token.
+   * @param scope.removeCallback - chip icon function.
    */
   chipicon: (scope: {
     /**

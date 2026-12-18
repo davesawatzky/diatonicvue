@@ -458,6 +458,7 @@ export interface InputNumberSlots {
   /**
    * Custom clear icon template.
    * @param {object} scope - clear icon slot's params.
+   * @param scope.clearCallback - Clear icon click function.
    */
   clearicon: (scope: {
     /**

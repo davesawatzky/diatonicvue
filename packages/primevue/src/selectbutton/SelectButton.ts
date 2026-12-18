@@ -218,6 +218,8 @@ export interface SelectButtonSlots {
   /**
    * Custom content for each option.
    * @param {object} scope - option slot's params.
+   * @param scope.option - Option instance
+   * @param scope.index - Index of the option
    */
   option: (scope: {
     /**

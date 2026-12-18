@@ -202,6 +202,8 @@ export interface ToggleButtonSlots {
   /**
    * Custom icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.value - Current value
+   * @param scope.class - Icon style class
    */
   icon: (scope: {
     /**

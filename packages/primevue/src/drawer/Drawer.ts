@@ -218,6 +218,7 @@ export interface DrawerSlots {
   /**
    * Custom header template.
    *  @param {object} scope - header slot's params.
+   *  @param scope.class - Style class of the header title
    */
   header: (scope: {
     /**
@@ -228,6 +229,7 @@ export interface DrawerSlots {
   /**
    * Custom close button template.
    * @param {object} scope - close button slot's params.
+   * @param scope.closeCallback - Close function.
    */
   closebutton: (scope: {
     /**
@@ -238,6 +240,7 @@ export interface DrawerSlots {
   /**
    * Custom close icon template.
    * @param {object} scope - close icon slot's params.
+   * @param scope.class - Style class of the close icon
    */
   closeicon: (scope: {
     /**
@@ -248,6 +251,7 @@ export interface DrawerSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.closeCallback - Close drawer function.
    */
   container: (scope: {
     /**

@@ -421,6 +421,9 @@ export interface PickListSlots {
    * @deprecated since v4.0. Use option slot instead.
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Item of the component
+   * @param scope.selected - Selection state
+   * @param scope.index - Index of the item.
    */
   item: (scope: {
     /**
@@ -439,6 +442,9 @@ export interface PickListSlots {
   /**
    * Custom option template.
    * @param {object} scope - option slot's params.
+   * @param scope.option - Option of the component
+   * @param scope.selected - Selection state
+   * @param scope.index - Index of the option.
    */
   option: (scope: {
     /**
@@ -505,6 +511,7 @@ export interface PickListSlots {
   /**
    * Custom move to target icon template.
    * @param {object} scope - movetotargeticon slot's params.
+   * @param scope.viewChanged - Whether view change.
    */
   movetotargeticon: (scope: {
     /**
@@ -515,6 +522,7 @@ export interface PickListSlots {
   /**
    * Custom move all to target icon template.
    * @param {object} scope - movealltotargeticon slot's params.
+   * @param scope.viewChanged - Whether view change.
    */
   movealltotargeticon: (scope: {
     /**
@@ -525,6 +533,7 @@ export interface PickListSlots {
   /**
    * Custom move to source icon template.
    * @param {object} scope - movetosourceicon slot's params.
+   * @param scope.viewChanged - Whether view change.
    */
   movetosourceicon: (scope: {
     /**
@@ -535,6 +544,7 @@ export interface PickListSlots {
   /**
    * Custom move all to source icon template.
    * @param {object} scope - movealltosourceicon slot's params.
+   * @param scope.viewChanged - Whether view change.
    */
   movealltosourceicon: (scope: {
     /**

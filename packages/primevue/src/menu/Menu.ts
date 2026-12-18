@@ -264,6 +264,9 @@ export interface MenuSlots {
   /**
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
    */
   item: (scope: {
     /**
@@ -282,6 +285,8 @@ export interface MenuSlots {
   /**
    * Custom item icon template.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   itemicon: (scope: {
     /**
@@ -297,6 +302,7 @@ export interface MenuSlots {
    * @deprecated since v4.0. Use submenulabel slot instead.
    * Custom submenu header template.
    * @param {object} scope - submenuheader slot's params.
+   * @param scope.item - Menuitem instance
    */
   submenuheader: (scope: {
     /**
@@ -307,6 +313,7 @@ export interface MenuSlots {
   /**
    * Custom submenu label template.
    * @param {object} scope - submenulabel slot's params.
+   * @param scope.item - Menuitem instance
    */
   submenulabel: (scope: {
     /**

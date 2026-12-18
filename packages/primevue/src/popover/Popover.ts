@@ -175,6 +175,8 @@ export interface PopoverSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.closeCallback - Close overlay panel function.
+   * @param scope.keydownCallback - Close button keydown function.
    */
   container: (scope: {
     /**

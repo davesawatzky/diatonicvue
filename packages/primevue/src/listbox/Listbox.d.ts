@@ -453,6 +453,8 @@ export interface ListboxSlots {
   /**
    * Custom header template.
    * @param {object} scope - header slot's params.
+   * @param scope.value - Value of the component
+   * @param scope.options - Displayed options
    */
   header: (scope: {
     /**
@@ -467,6 +469,8 @@ export interface ListboxSlots {
   /**
    * Custom footer template.
    * @param {object} scope - footer slot's params.
+   * @param scope.value - Value of the component
+   * @param scope.options - Displayed options
    */
   footer: (scope: {
     /**
@@ -481,6 +485,9 @@ export interface ListboxSlots {
   /**
    * Custom option template.
    * @param {object} scope - option slot's params.
+   * @param scope.option - Option instance
+   * @param scope.selected - Selection state
+   * @param scope.index - Index of the option
    */
   option: (scope: {
     /**
@@ -499,6 +506,8 @@ export interface ListboxSlots {
   /**
    * Custom optiongroup template.
    * @param {object} scope - optiongroup slot's params.
+   * @param scope.option - Option instance
+   * @param scope.index - Index of the option
    */
   optiongroup: (scope: {
     /**
@@ -521,6 +530,10 @@ export interface ListboxSlots {
   /**
    * Custom content template.
    * @param {object} scope - content slot's params.
+   * @param scope.items - An array of objects to display for virtualscroller
+   * @param scope.styleClass - Style class of the component
+   * @param scope.contentRef - Referance of the content
+   * @param scope.getItemOptions - Options of the items
    */
   content: (scope: {
     /**
@@ -546,6 +559,7 @@ export interface ListboxSlots {
   /**
    * Custom loader template.
    * @param {object} scope - loader slot's params.
+   * @param scope.options - Options of the loader items for virtualscroller
    */
   loader: (scope: {
     /**
@@ -556,6 +570,7 @@ export interface ListboxSlots {
   /**
    * Custom filter icon template.
    * @param {object} scope - filter icon slot's params.
+   * @param scope.class - Style class of the filter icon
    */
   filtericon: (scope: {
     /**

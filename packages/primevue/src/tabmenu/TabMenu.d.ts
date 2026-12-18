@@ -194,6 +194,11 @@ export interface TabMenuSlots {
   /**
    * Custom content for each item.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.index - Index of the menuitem
+   * @param scope.active - Current active state of the menuitem
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
    */
   item: (scope: {
     /**
@@ -220,6 +225,8 @@ export interface TabMenuSlots {
   /**
    * Custom item icon template.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   itemicon: (scope: {
     /**

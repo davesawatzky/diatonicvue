@@ -150,6 +150,7 @@ export interface InplaceSlots {
   /**
    * Custom content template.
    * @param {object} scope - container slot's params.
+   * @param scope.closeCallback - Close message function.
    */
   content: (scope: {
     /**

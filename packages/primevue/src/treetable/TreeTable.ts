@@ -808,6 +808,7 @@ export interface TreeTableSlots {
   /**
    * Custom paginatorrowsperpagedropdownicon template.
    * @param {object} scope - paginatorrowsperpagedropdownicon's params.
+   * @param scope.class - Style class of the paginator rows per page dropdown icon.
    */
   paginatorrowsperpagedropdownicon: (scope: {
     /**
@@ -818,6 +819,7 @@ export interface TreeTableSlots {
   /**
    * Custom paginatorjumptopagedropdownicon template.
    * @param {object} scope - paginatorjumptopagedropdownicon's params.
+   * @param scope.class - Style class of the paginator jump to page dropdown icon.
    */
   paginatorjumptopagedropdownicon: (scope: {
     /**
@@ -838,7 +840,7 @@ export interface TreeTableEmitsOptions {
   'update:expandedKeys': (value: TreeTableExpandedKeys) => void
   /**
    * Emitted when the selection keys change.
-   * @param {TreeSelectionKeys} value - New selection keys.
+   * @param {TreeTableSelectionKeys} event - New selection keys.
    */
   'update:selectionKeys': (event: TreeTableSelectionKeys) => void
   /**

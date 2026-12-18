@@ -279,6 +279,11 @@ export interface MenubarSlots {
   /**
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
+   * @param scope.root - State of the root
+   * @param scope.hasSubmenu - Whether or not there is a submenu
    */
   item: (scope: {
     /**
@@ -306,6 +311,9 @@ export interface MenubarSlots {
    * @deprecated since v4.0. use 'button' slot instead.
    * Custom menu button template on responsive mode.
    * @param {object} scope - menu button slot's params.
+   * @param scope.id - Current id state as a string
+   * @param scope.class - Style class of component
+   * @param scope.toggleCallback - Toggle event
    */
   menubutton: (scope: {
     /**
@@ -324,6 +332,9 @@ export interface MenubarSlots {
   /**
    * Custom menu button template on responsive mode.
    * @param {object} scope - menu button slot's params.
+   * @param scope.id - Current id state as a string
+   * @param scope.class - Style class of component
+   * @param scope.toggleCallback - Toggle event
    */
   button: (scope: {
     /**
@@ -351,6 +362,8 @@ export interface MenubarSlots {
   /**
    * Custom submenu icon template.
    * @param {object} scope - submenuicon slot's params.
+   * @param scope.root - Whether item is root
+   * @param scope.active - Whether item is active
    */
   submenuicon: (scope: {
     /**
@@ -365,6 +378,8 @@ export interface MenubarSlots {
   /**
    * Custom item icon template.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   itemicon: (scope: {
     /**

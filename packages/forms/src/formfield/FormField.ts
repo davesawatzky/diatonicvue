@@ -148,6 +148,15 @@ export interface FormFieldSlots {
   /**
    * Default content slot.
    * @param {object} scope - default slot's params.
+   * @param scope.props
+   * @param scope.value - The value of the form field.
+   * @param scope.touched - Whether the form field has been touched.
+   * @param scope.dirty - Whether the form field has been modified.
+   * @param scope.pristine - Whether the form field has not been modified.
+   * @param scope.valid - Whether the form field is valid.
+   * @param scope.invalid - Whether the form field is invalid.
+   * @param scope.error - The first error message of the form field.
+   * @param scope.errors - All error messages of the form field.
    */
   default: (scope: {
     /**

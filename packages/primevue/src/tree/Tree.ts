@@ -482,6 +482,7 @@ export interface TreeSlots {
   /**
    * Custom loading icon template.
    * @param {object} scope - loadingicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   loadingicon: (scope: {
     /**
@@ -493,6 +494,7 @@ export interface TreeSlots {
    * @deprecated since v4.0. Use 'filtericon' slot instead.
    * Custom search icon template.
    * @param {object} scope - searchicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   searchicon: (scope: {
     /**
@@ -503,6 +505,7 @@ export interface TreeSlots {
   /**
    * Custom search icon template.
    * @param {object} scope - filtericon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   filtericon: (scope: {
     /**
@@ -514,6 +517,9 @@ export interface TreeSlots {
    * @deprecated since v4.0. Use 'nodetoggleicon' slot instead.
    * Custom toggle icon template.
    * @param {object} scope - toggleicon slot's params.
+   * @param scope.node - Tree node instance
+   * @param scope.expanded - Expanded state of the node
+   * @param scope.class - Style class of the icon.
    */
   togglericon: (scope: {
     /**
@@ -533,6 +539,9 @@ export interface TreeSlots {
    * @deprecated since v4.0. Use 'nodetoggleicon' slot instead.
    * Custom node toggle icon template.
    * @param {object} scope - toggleicon slot's params.
+   * @param scope.node - Tree node instance
+   * @param scope.expanded - Expanded state of the node
+   * @param scope.class - Style class of the icon.
    */
   nodetogglericon: (scope: {
     /**
@@ -551,6 +560,9 @@ export interface TreeSlots {
   /**
    * Custom node toggle icon template.
    * @param {object} scope - toggleicon slot's params.
+   * @param scope.node - Tree node instance
+   * @param scope.expanded - Expanded state of the node
+   * @param scope.class - Style class of the icon.
    */
   nodetoggleicon: (scope: {
     /**
@@ -569,6 +581,8 @@ export interface TreeSlots {
   /**
    * Custom node icon template.
    * @param {object} scope - nodeicon slot's params.
+   * @param scope.node - Tree node instance
+   * @param scope.class - Style class of the icon.
    */
   nodeicon: (scope: {
     /**
@@ -583,6 +597,9 @@ export interface TreeSlots {
   /**
    * Custom checkbox icon
    * @param {object} scope - checkboxicon slot's params.
+   * @param scope.checked - Check state of the node
+   * @param scope.partialChecked - Partial check state of the node
+   * @param scope.class - Style class of the icon.
    */
   checkboxicon: (scope: {
     /**
@@ -601,6 +618,9 @@ export interface TreeSlots {
   /**
    * Custom header
    * @param {object} scope - header slot's params.
+   * @param scope.value - Current value
+   * @param scope.expandedKeys - Current expanded key
+   * @param scope.selectionKeys - Current selected keys
    */
   header: (scope: {
     /**
@@ -619,6 +639,9 @@ export interface TreeSlots {
   /**
    * Custom footer
    * @param {object} scope - footer slot's params.
+   * @param scope.value - Current value
+   * @param scope.expandedKeys - Current expanded key
+   * @param scope.selectionKeys - Current selected keys
    */
   footer: (scope: {
     /**

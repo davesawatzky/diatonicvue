@@ -273,6 +273,7 @@ export interface DataViewSlots {
   /**
    * Custom empty template.
    * @param {object} scope - empty slot's params.
+   * @param scope.layout - Layout of the items.
    */
   empty: (scope: {
     /**
@@ -352,6 +353,7 @@ export interface DataViewSlots {
   /**
    * Custom list template.
    * @param {object} scope - list slot's params.
+   * @param scope.items - Value of the component
    */
   list: (scope: {
     /**
@@ -362,6 +364,7 @@ export interface DataViewSlots {
   /**
    * Custom list template.
    * @param {object} scope - list slot's params.
+   * @param scope.items - Value of the component
    */
   grid: (scope: {
     /**

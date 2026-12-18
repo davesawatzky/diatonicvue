@@ -273,6 +273,9 @@ export interface ImageSlots {
   /**
    * Custom image template.
    * @param {object} scope - image slot's params.
+   * @param scope.class - Style class of the image element.
+   * @param scope.style - Style of the image element.
+   * @param scope.errorCallback - Preview click function.
    */
   image: (scope: {
     /**
@@ -292,6 +295,9 @@ export interface ImageSlots {
    * @deprecated since v4.0. use 'original' slot instead.
    * Custom preview template.
    * @param {object} scope - preview slot's params.
+   * @param scope.class - Style class of the preview image element.
+   * @param scope.style - Style of the preview image element.
+   * @param scope.previewCallback - Preview click function.
    */
   preview: (scope: {
     /**
@@ -310,6 +316,9 @@ export interface ImageSlots {
   /**
    * Custom original template.
    * @param {object} scope - original slot's params.
+   * @param scope.class - Style class of the original image element.
+   * @param scope.style - Style of the original image element.
+   * @param scope.previewCallback - Preview click function.
    */
   original: (scope: {
     /**

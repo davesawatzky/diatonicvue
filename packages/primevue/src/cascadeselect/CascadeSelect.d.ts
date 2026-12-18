@@ -488,6 +488,8 @@ export interface CascadeSelectSlots {
   /**
    * Custom content for each option.
    * @param {object} scope - option slot's params.
+   * @param scope.option - Option instance
+   * @param scope.selected - Selection state
    */
   option: (scope: {
     /**
@@ -559,6 +561,7 @@ export interface CascadeSelectSlots {
   /**
    * Custom clear icon template.
    * @param {object} scope - clear icon slot's params.
+   * @param scope.clearCallback - Clear icon click function.
    */
   clearicon: (scope: {
     /**

@@ -208,6 +208,7 @@ export interface ConfirmDialogSlots {
   /**
    * Custom message template.
    * @param {object} scope - message slot's params.
+   * @param scope.message - Message of the component
    */
   message: (scope: {
     /**
@@ -218,6 +219,7 @@ export interface ConfirmDialogSlots {
   /**
    * Custom icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.class - Style class of the icon template
    */
   icon: (scope: {
     /**
@@ -236,6 +238,11 @@ export interface ConfirmDialogSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.message - Message of the component
+   * @param scope.closeCallback - Close dialog function.
+   * @param scope.acceptCallback - Accept function of the component
+   * @param scope.rejectCallback - Reject function of the component
+   * @param scope.initDragCallback - Initialize drag function for custom container elements.
    */
   container: (scope: {
     /**

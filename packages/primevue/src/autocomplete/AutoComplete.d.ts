@@ -576,6 +576,9 @@ export interface AutoCompleteSlots {
   /**
    * Custom chip template.
    * @param {object} scope - chip slot's params.
+   * @param scope.value - A value in the selection
+   * @param scope.index - Index of the token.
+   * @param scope.removeCallback - Remove token icon function.
    */
   chip: (scope: {
     /**
@@ -595,6 +598,8 @@ export interface AutoCompleteSlots {
   /**
    * Custom header template of panel.
    * @param {object} scope - header slot's params.
+   * @param scope.value - Value of the component
+   * @param scope.suggestions - Displayed options
    */
   header: (scope: {
     /**
@@ -609,6 +614,8 @@ export interface AutoCompleteSlots {
   /**
    * Custom footer template of panel.
    * @param {object} scope - footer slot's params.
+   * @param scope.value - Value of the component
+   * @param scope.suggestions - Displayed options
    */
   footer: (scope: {
     /**
@@ -623,6 +630,8 @@ export interface AutoCompleteSlots {
   /**
    * Custom option template.
    * @param {object} scope - option slot's params.
+   * @param scope.option - Option instance
+   * @param scope.index - Index of the option
    */
   option: (scope: {
     /**
@@ -637,6 +646,8 @@ export interface AutoCompleteSlots {
   /**
    * Custom option group template.
    * @param {object} scope - option group slot's params.
+   * @param scope.option - Option instance
+   * @param scope.index - Index of the option
    */
   optiongroup: (scope: {
     /**
@@ -651,6 +662,10 @@ export interface AutoCompleteSlots {
   /**
    * Custom content template.
    * @param {object} scope - content slot's params.
+   * @param scope.items - An array of objects to display for virtualscroller
+   * @param scope.styleClass - Style class of the component
+   * @param scope.contentRef - Referance of the content
+   * @param scope.getItemOptions - Options of the items
    */
   content: (scope: {
     /**
@@ -674,8 +689,7 @@ export interface AutoCompleteSlots {
     getItemOptions: (index: number) => VirtualScrollerItemOptions
   }) => VNode[]
   /**
-   * Custom loader template.
-   * @param {object} scope - loader slot's params.
+   * Custom empty template.
    */
   empty: () => VNode[]
   /**
@@ -691,6 +705,9 @@ export interface AutoCompleteSlots {
    * @deprecated since v4.0. Use 'chipicon' slot instead.
    * Custom chip icon template in multiple mode.
    * @param {object} scope - chip icon slot's params.
+   * @param scope.class - Style class of the icon.
+   * @param scope.index - Index of the token.
+   * @param scope.removeCallback - Remove token icon function.
    */
   removetokenicon: (scope: {
     /**
@@ -710,6 +727,9 @@ export interface AutoCompleteSlots {
   /**
    * Custom chip icon template in multiple mode.
    * @param {object} scope - chip icon slot's params.
+   * @param scope.class - Style class of the icon.
+   * @param scope.index - Index of the token.
+   * @param scope.removeCallback - Remove token icon function.
    */
   chipicon: (scope: {
     /**
@@ -774,6 +794,7 @@ export interface AutoCompleteSlots {
   /**
    * Custom clear icon template.
    * @param {object} scope - clear icon slot's params.
+   * @param scope.clearCallback - Clear icon click function.
    */
   clearicon: (scope: {
     /**

@@ -332,6 +332,7 @@ export interface DialogSlots {
   /**
    * Custom close button template.
    * @param {object} scope - close button slot's params.
+   * @param scope.closeCallback - Close function.
    */
   closebutton: (scope: {
     /**
@@ -342,6 +343,7 @@ export interface DialogSlots {
   /**
    * Custom close icon template.
    * @param {object} scope - close icon slot's params.
+   * @param scope.class - Style class of the close icon
    */
   closeicon: (scope: {
     /**
@@ -352,6 +354,8 @@ export interface DialogSlots {
   /**
    * Custom maximize button template.
    * @param {object} scope - maximize button slot's params.
+   * @param scope.maximized - Maximized state as a boolean
+   * @param scope.maximizeCallback - Toggle maximize function.
    */
   maximizebutton: (scope: {
     /**
@@ -367,6 +371,8 @@ export interface DialogSlots {
   /**
    * Custom maximize icon template of dialog.
    * @param {object} scope - maximize icon slot's params.
+   * @param scope.maximized - Maximized state as a boolean
+   * @param scope.class - Style class of the maximize icon
    */
   maximizeicon: (scope: {
     /**
@@ -381,6 +387,9 @@ export interface DialogSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.closeCallback - Close dialog function.
+   * @param scope.maximizeCallback - Maximize/minimize dialog function.
+   * @param scope.initDragCallback - Initialize drag function for custom container elements.
    */
   container: (scope: {
     /**

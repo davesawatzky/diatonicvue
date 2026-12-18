@@ -873,6 +873,8 @@ export interface DatePickerSlots {
   /**
    * Custom prev button template
    * @param {object} scope - button slot's params.
+   * @param scope.actionCallback - Action function.
+   * @param scope.keydownCallback - Keydown function.
    */
   prevbutton: (scope: {
     /**
@@ -889,6 +891,8 @@ export interface DatePickerSlots {
   /**
    * Custom next button template
    * @param {object} scope - button slot's params.
+   * @param scope.actionCallback - Action function.
+   * @param scope.keydownCallback - Keydown function.
    */
   nextbutton: (scope: {
     /**
@@ -905,6 +909,8 @@ export interface DatePickerSlots {
   /**
    * Custom buttonbar template
    * @param {object} scope - buttonbar slot's params.
+   * @param scope.todayCallback - Today click function.
+   * @param scope.clearCallback - Clear click function.
    */
   buttonbar: (scope: {
     /**
@@ -921,6 +927,8 @@ export interface DatePickerSlots {
   /**
    * Custom today button template
    * @param {object} scope - today button slot's params.
+   * @param scope.actionCallback - Action function.
+   * @param scope.keydownCallback - Keydown function.
    */
   todaybutton: (scope: {
     /**
@@ -937,6 +945,8 @@ export interface DatePickerSlots {
   /**
    * Custom clear button template
    * @param {object} scope - clear button slot's params.
+   * @param scope.actionCallback - Action function.
+   * @param scope.keydownCallback - Keydown function.
    */
   clearbutton: (scope: {
     /**
@@ -953,6 +963,7 @@ export interface DatePickerSlots {
   /**
    * Custom increment hour button template
    * @param {object} scope - button slot's params.
+   * @param scope.callbacks - Event callbacks.
    */
   hourincrementbutton: (scope: {
     /**
@@ -963,6 +974,7 @@ export interface DatePickerSlots {
   /**
    * Custom decrement hour button template
    * @param {object} scope - button slot's params.
+   * @param scope.callbacks - Event callbacks.
    */
   hourdecrementbutton: (scope: {
     /**
@@ -973,6 +985,7 @@ export interface DatePickerSlots {
   /**
    * Custom increment minute button template
    * @param {object} scope - button slot's params.
+   * @param scope.callbacks - Event callbacks.
    */
   minuteincrementbutton: (scope: {
     /**
@@ -983,6 +996,7 @@ export interface DatePickerSlots {
   /**
    * Custom decrement minute button template
    * @param {object} scope - button slot's params.
+   * @param scope.callbacks - Event callbacks.
    */
   minutedecrementbutton: (scope: {
     /**
@@ -993,6 +1007,7 @@ export interface DatePickerSlots {
   /**
    * Custom increment second button template
    * @param {object} scope - button slot's params.
+   * @param scope.callbacks - Event callbacks.
    */
   secondincrementbutton: (scope: {
     /**
@@ -1003,6 +1018,7 @@ export interface DatePickerSlots {
   /**
    * Custom decrement second button template
    * @param {object} scope - button slot's params.
+   * @param scope.callbacks - Event callbacks.
    */
   seconddecrementbutton: (scope: {
     /**
@@ -1013,6 +1029,8 @@ export interface DatePickerSlots {
   /**
    * Custom ampm toggle increment button template
    * @param {object} scope - button slot's params.
+   * @param scope.toggleCallback - Toggle function.
+   * @param scope.keydownCallback - Keydown function.
    */
   ampmincrementbutton: (scope: {
     /**
@@ -1029,6 +1047,8 @@ export interface DatePickerSlots {
   /**
    * Custom ampm toggle decrement button template
    * @param {object} scope - button slot's params.
+   * @param scope.toggleCallback - Toggle function.
+   * @param scope.keydownCallback - Keydown function.
    */
   ampmdecrementbutton: (scope: {
     /**
@@ -1071,6 +1091,7 @@ export interface DatePickerSlots {
   /**
    * Custom week label template.
    * @param {object} scope - weeklabel slot's params.
+   * @param scope.weekNumber - Number of the week
    */
   weeklabel: (scope: {
     /**
@@ -1081,6 +1102,7 @@ export interface DatePickerSlots {
   /**
    * Custom dropdown icon template.
    * @param {object} scope - dropdown icon slot's params.
+   * @param scope.class - Style class of the dropdown icon
    */
   dropdownicon: (scope: {
     /**
@@ -1091,6 +1113,8 @@ export interface DatePickerSlots {
   /**
    * Custom input icon template.
    * @param {object} scope - input icon slot's params.
+   * @param scope.class - Style class of the input icon
+   * @param scope.clickCallback - Click callback
    */
   inputicon: (scope: {
     /**
@@ -1105,6 +1129,7 @@ export interface DatePickerSlots {
   /**
    * Custom previous icon template.
    * @param {object} scope - previous icon slot's params.
+   * @param scope.class - Style class of the previous icon
    */
   previcon: (scope: {
     /**
@@ -1115,6 +1140,7 @@ export interface DatePickerSlots {
   /**
    * Custom next icon template.
    * @param {object} scope - next icon slot's params.
+   * @param scope.class - Style class of the next icon
    */
   nexticon: (scope: {
     /**
@@ -1125,6 +1151,7 @@ export interface DatePickerSlots {
   /**
    * Custom increment icon template.
    * @param {object} scope - increment icon slot's params.
+   * @param scope.class - Style class of the increment icon
    */
   incrementicon: (scope: {
     /**
@@ -1135,6 +1162,7 @@ export interface DatePickerSlots {
   /**
    * Custom decrement icon template.
    * @param {object} scope - decrement icon slot's params.
+   * @param scope.class - Style class of the decrement icon
    */
   decrementicon: (scope: {
     /**
@@ -1155,6 +1183,7 @@ export interface DatePickerSlots {
   /**
    * Custom clear icon template.
    * @param {object} scope - clear icon slot's params.
+   * @param scope.clearCallback - Clear icon click function.
    */
   clearicon: (scope: {
     /**

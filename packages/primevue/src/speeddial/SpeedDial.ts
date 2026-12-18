@@ -313,6 +313,9 @@ export interface SpeedDialSlots {
   /**
    * Custom content for each item.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.onClick - Item click function
+   * @param scope.toggleCallback - Button click function
    */
   item: (scope: {
     /**
@@ -334,6 +337,8 @@ export interface SpeedDialSlots {
   /**
    * Custom button template.
    * @param {object} scope - button slot's params.
+   * @param scope.visible - Visible state of the item
+   * @param scope.toggleCallback - Button click function
    */
   button: (scope: {
     /**
@@ -349,6 +354,7 @@ export interface SpeedDialSlots {
   /**
    * Custom icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.visible - Visible state of the item
    */
   icon: (scope: {
     /**
@@ -359,6 +365,8 @@ export interface SpeedDialSlots {
   /**
    * Custom icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the icon template
    */
   itemicon: (scope: {
     /**

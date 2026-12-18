@@ -121,6 +121,11 @@ export interface TabSlots {
    * Custom content template. When asChild is set, the slot provides the
    * root element's props to compose it.
    * @param {object} scope - as-child slot's params.
+   * @param scope.dataP - Data attributes of the root element.
+   * @param scope.class - Style class of the root element.
+   * @param scope.active - Whether the tab is active.
+   * @param scope.a11yAttrs - Accessibility attributes of the root element.
+   * @param scope.onClick - Click handler of the root element.
    */
   default: (scope: {
     /**

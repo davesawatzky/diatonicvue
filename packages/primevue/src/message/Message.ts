@@ -182,6 +182,7 @@ export interface MessageSlots {
   /**
    * Custom message icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.class - Style class of the item icon element.
    */
   icon: (scope: {
     /**
@@ -192,6 +193,7 @@ export interface MessageSlots {
   /**
    * Custom close icon template.
    * @param {object} scope - closeicon slot's params.
+   * @param scope.class - Style class of the item icon element.
    */
   closeicon: (scope: {
     /**
@@ -202,6 +204,7 @@ export interface MessageSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.closeCallback - Close message function.
    */
   container: (scope: {
     /**

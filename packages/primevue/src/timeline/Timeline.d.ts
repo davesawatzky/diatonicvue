@@ -149,6 +149,8 @@ export interface TimelineSlots {
   /**
    * Custom content template
    * @param {object} scope - content slot's params.
+   * @param scope.item - Item data
+   * @param scope.index - Index of item
    */
   content: (scope: {
     /**
@@ -163,6 +165,8 @@ export interface TimelineSlots {
   /**
    * Custom opposite template.
    * @param {object} scope - opposite slot's params.
+   * @param scope.item - Item data
+   * @param scope.index - Index of item
    */
   opposite: (scope: {
     /**
@@ -177,6 +181,8 @@ export interface TimelineSlots {
   /**
    * Custom marker template.
    * @param {object} scope - marker slot's params.
+   * @param scope.item - Item data
+   * @param scope.index - Index of item
    */
   marker: (scope: {
     /**

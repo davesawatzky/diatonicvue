@@ -245,6 +245,7 @@ export interface SplitButtonSlots {
   /**
    * Custom button icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   icon: (scope: {
     /**
@@ -256,6 +257,7 @@ export interface SplitButtonSlots {
    * @deprecated since v4.0. Use dropdownicon slot instead.
    * Custom menu button icon template.
    * @param {object} scope - menubuttonicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   menubuttonicon: (scope: {
     /**
@@ -266,6 +268,7 @@ export interface SplitButtonSlots {
   /**
    * Custom menu button icon template.
    * @param {object} scope - menubuttonicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   dropdownicon: (scope: {
     /**
@@ -276,6 +279,8 @@ export interface SplitButtonSlots {
   /**
    * Custom menu item icon template.
    * @param {object} scope - menuitemicon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   menuitemicon: (scope: {
     /**
@@ -290,6 +295,10 @@ export interface SplitButtonSlots {
   /**
    * Custom content for each menu item.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
+   * @param scope.hasSubmenu - Whether or not there is a submenu
    */
   item: (scope: {
     /**

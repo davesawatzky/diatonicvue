@@ -351,6 +351,20 @@ export interface VirtualScrollerSlots {
   /**
    * Custom content template.
    * @param {object} scope - content slot's params.
+   * @param scope.items - An array of objects to display for virtualscroller
+   * @param scope.styleClass - Style class of the content
+   * @param scope.contentRef - Referance of the content
+   * @param scope.getItemOptions - Options of the items
+   * @param scope.loading - Whether the data is loaded.
+   * @param scope.getLoaderOptions - Loader options of the items while the data is loading.
+   * @param scope.itemSize - The height/width of item according to orientation.
+   * @param scope.rows - The rendered rows.
+   * @param scope.columns - The rendered columns.
+   * @param scope.spacerStyle - The style of spacer element.
+   * @param scope.contentStyle - The style of content element.
+   * @param scope.vertical - Whether the orientation is vertical.
+   * @param scope.horizontal - Whether the orientation is horizontal.
+   * @param scope.both - Whether the orientation is both.
    */
   content: (scope: {
     /**
@@ -419,6 +433,8 @@ export interface VirtualScrollerSlots {
   /**
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Item data.
+   * @param scope.options - Item options.
    */
   item: (scope: {
     /**
@@ -433,6 +449,7 @@ export interface VirtualScrollerSlots {
   /**
    * Custom loader template.
    * @param {object} scope - header slot's params.
+   * @param scope.options - Loader options.
    */
   loader: (scope: {
     /**
@@ -443,6 +460,7 @@ export interface VirtualScrollerSlots {
   /**
    * Custom loading icon template.
    * @param {object} scope - loadingicon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   loadingicon: (scope: {
     /**

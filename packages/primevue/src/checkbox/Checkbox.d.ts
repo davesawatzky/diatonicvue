@@ -234,6 +234,10 @@ export interface CheckboxSlots {
   /**
    * Custom icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.checked - State of the checkbox.
+   * @param scope.indeterminate - Indeterminate state of the checkbox.
+   * @param scope.class - Style class of the icon.
+   * @param scope.dataP - Data attribute of the icon.
    */
   icon: (scope: {
     /**

@@ -492,6 +492,11 @@ export interface FileUploadSlots {
   /**
    * Custom header content template.
    * @param {object} scope - header slot's params.
+   * @param scope.files - Files to upload.
+   * @param scope.uploadedFiles - Uploaded files.
+   * @param scope.chooseCallback - Choose function
+   * @param scope.uploadCallback - Upload function
+   * @param scope.clearCallback - Clear function
    */
   header: (scope: {
     /**
@@ -518,6 +523,12 @@ export interface FileUploadSlots {
   /**
    * Custom uploaded content template.
    * @param {object} scope - content slot's params.
+   * @param scope.files - Files to upload.
+   * @param scope.uploadedFiles - Uploaded files.
+   * @param scope.removeUploadedFileCallback - Function to remove an uploaded file.
+   * @param scope.removeFileCallback - Function to remove a file.
+   * @param scope.progress - Uploaded progress as number.
+   * @param scope.messages - Status messages about upload process.
    */
   content: (scope: {
     /**
@@ -566,6 +577,8 @@ export interface FileUploadSlots {
   /**
    * Custom remove icon template for each file.
    * @param {object} scope - fileremoveicon slot's params.
+   * @param scope.file - File to upload.
+   * @param scope.index - The index of file
    */
   fileremoveicon: (scope: {
     /**
@@ -580,6 +593,7 @@ export interface FileUploadSlots {
   /**
    * Custom file label template.
    * @param {object} scope - filelabel slot's params.
+   * @param scope.files - File to upload.
    */
   filelabel: (scope: {
     /**

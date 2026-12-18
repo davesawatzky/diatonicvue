@@ -281,6 +281,10 @@ export interface TieredMenuSlots {
   /**
    * Custom content for each item.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
+   * @param scope.hasSubmenu - Whether or not there is a submenu
    */
   item: (scope: {
     /**
@@ -303,6 +307,7 @@ export interface TieredMenuSlots {
   /**
    * Custom submenu icon template.
    * @param {object} scope - submenuicon slot's params.
+   * @param scope.active - Whether item is active
    */
   submenuicon: (scope: {
     /**
@@ -313,6 +318,8 @@ export interface TieredMenuSlots {
   /**
    * Custom item icon template.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   itemicon: (scope: {
     /**

@@ -204,6 +204,9 @@ export interface RatingSlots {
   /**
    * Custom on icon template.
    * @param {object} scope - on icon slot's params.
+   * @param scope.value - Option value
+   * @param scope.class - Style class of the icon.
+   * @param scope.toggleCallback - Toggle function.
    */
   onicon: (scope: {
     /**
@@ -223,6 +226,9 @@ export interface RatingSlots {
   /**
    * Custom off icon template.
    * @param {object} scope - off icon slot's params.
+   * @param scope.value - Option value
+   * @param scope.class - Style class of the icon.
+   * @param scope.toggleCallback - Toggle function.
    */
   officon: (scope: {
     /**

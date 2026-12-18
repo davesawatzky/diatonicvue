@@ -441,6 +441,7 @@ export interface GalleriaSlots {
   /**
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Item instance
    */
   item: (scope: {
     /**
@@ -451,6 +452,7 @@ export interface GalleriaSlots {
   /**
    * Custom caption template.
    * @param {object} scope - caption slot's params.
+   * @param scope.item - Item instance
    */
   caption: (scope: {
     /**
@@ -461,6 +463,9 @@ export interface GalleriaSlots {
   /**
    * Custom indicator template.
    * @param {object} scope - indicator slot's params.
+   * @param scope.index - Index of the indicator item
+   * @param scope.activeIndex - Current active item index as a number.
+   * @param scope.tabindex - Index of the element in tabbing order.
    */
   indicator: (scope: {
     /**
@@ -479,6 +484,7 @@ export interface GalleriaSlots {
   /**
    * Custom thumbnail template.
    * @param {object} scope - thumbnail slot's params.
+   * @param scope.item - Item instance
    */
   thumbnail: (scope: {
     /**

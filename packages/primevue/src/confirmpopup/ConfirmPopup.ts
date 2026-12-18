@@ -166,6 +166,7 @@ export interface ConfirmPopupSlots {
   /**
    * Custom message template.
    * @param {object} scope - message slot's params.
+   * @param scope.message - Message of the component
    */
   message: (scope: {
     /**
@@ -176,6 +177,7 @@ export interface ConfirmPopupSlots {
   /**
    * Custom icon template.
    *  @param {object} scope - icon slot's params.
+   *  @param scope.class - Style class of the icon template
    */
   icon: (scope: {
     /**
@@ -194,6 +196,9 @@ export interface ConfirmPopupSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.message - Message of the component
+   * @param scope.acceptCallback - Accept function of the component
+   * @param scope.rejectCallback - Reject function of the component
    */
   container: (scope: {
     /**

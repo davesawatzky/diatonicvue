@@ -176,6 +176,9 @@ export interface BreadcrumbSlots {
   /**
    * Custom item template.
    * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.label - Label property of the menuitem
+   * @param scope.props - Binding properties of the menuitem
    */
   item: (scope: {
     /**
@@ -198,6 +201,8 @@ export interface BreadcrumbSlots {
   /**
    * Custom item icon template.
    * @param {object} scope - item icon slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.class - Style class of the item icon element.
    */
   itemicon: (scope: {
     /**

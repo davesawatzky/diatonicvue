@@ -271,6 +271,7 @@ export interface ToastSlots {
   /**
    * Custom message template.
    * @param {object} scope - message slot's params.
+   * @param scope.message - Message of the component
    */
   message: (scope: {
     /**
@@ -282,6 +283,7 @@ export interface ToastSlots {
    * @deprecated since v4.0. Use 'messageicon' slot instead.
    * Custom message icon template.
    * @param {object} scope - message icon slot's params.
+   * @param scope.class - Style class of the message icon
    */
   icon: (scope: {
     /**
@@ -292,6 +294,7 @@ export interface ToastSlots {
   /**
    * Custom message icon template.
    * @param {object} scope - message icon slot's params.
+   * @param scope.class - Style class of the icon
    */
   messageicon: (scope: {
     /**
@@ -302,6 +305,7 @@ export interface ToastSlots {
   /**
    * Custom close icon template.
    * @param {object} scope - close icon slot's params.
+   * @param scope.class - Style class of the close icon
    */
   closeicon: (scope: {
     /**
@@ -312,6 +316,8 @@ export interface ToastSlots {
   /**
    * Custom container slot.
    * @param {object} scope - container slot's params.
+   * @param scope.message - Message of the component
+   * @param scope.closeCallback - Close sidebar function.
    */
   container: (scope: {
     /**

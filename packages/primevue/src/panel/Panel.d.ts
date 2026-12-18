@@ -193,6 +193,9 @@ export interface PanelSlots {
   /**
    * Custom header template.
    * @param {object} scope - header slot's params.
+   * @param scope.id - Current id state as a string
+   * @param scope.class - Style class of the icon
+   * @param scope.collapsed - Collapsed state as a boolean
    */
   header: (scope: {
     /**
@@ -215,6 +218,9 @@ export interface PanelSlots {
   /**
    * Custom toggle button template of panel.
    * @param {object} scope - toggle button slot's params.
+   * @param scope.collapsed - Collapsed state as a boolean
+   * @param scope.toggleCallback - Toggle function.
+   * @param scope.keydownCallback - Keydown function.
    */
   togglebutton: (scope: {
     /**
@@ -236,6 +242,7 @@ export interface PanelSlots {
    * @deprecated since v4.0. Use the 'toggleicon' slot instead.
    * Custom toggler icon template of panel.
    * @param {object} scope - toggler icon slot's params.
+   * @param scope.collapsed - Collapsed state as a boolean
    */
   togglericon: (scope: {
     /**
@@ -246,6 +253,7 @@ export interface PanelSlots {
   /**
    * Custom toggle icon template of panel.
    * @param {object} scope - toggle icon slot's params.
+   * @param scope.collapsed - Collapsed state as a boolean
    */
   toggleicon: (scope: {
     /**

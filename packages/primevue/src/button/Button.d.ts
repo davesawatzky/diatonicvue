@@ -235,6 +235,7 @@ export interface ButtonSlots {
   /**
    * Custom icon template.
    * @param {object} scope - icon slot's params.
+   * @param scope.class - Style class of the icon.
    */
   icon: (scope: {
     /**
@@ -245,6 +246,7 @@ export interface ButtonSlots {
   /**
    * Custom loading icon template.
    * @param {object} scope - loading icon slot's params.
+   * @param scope.class - Style class of the loading icon.
    */
   loadingicon: (scope: {
     /**
