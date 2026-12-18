@@ -86,9 +86,11 @@ retired, user decision; see the Core C batch log).
       check; megamenu if/for body with the `let columnClass: string`
       annotation; truncated-recon lesson — vue-tsc is the authoritative
       callback-surface check; see the batch log).
-- [ ] Batches 10+ — remaining 33 style runtimes (alphabetical
-      speeddial→virtualscroller; gates = drift + typecheck + unit + build;
-      style d.ts are outside the apidoc baseline).
+- [x] Batch 10 — 33 style runtimes speeddial→virtualscroller (902
+      lines; nested class-map mode for tabview; toast computed-key
+      ClassParams; full-file recon — first-run typecheck 0E with no
+      corrections; phase closed: all 123 style runtimes are typed
+      modules; see the batch log).
 
 ## Final
 
@@ -107,6 +109,7 @@ retired, user decision; see the Core C batch log).
 | 30 style modules `primevue/<dir>/style` (accordion→dataview) | each d.ts gains `declare const <x>Style: BaseStyle` + `export default <x>Style` (the enums/interfaces stay verbatim); the enums with real members gain their first real runtime export | batch 7 `a9f682885` — 30 style d.ts diffs, each +2/−0 additive-only | Merge artifact: the runtime's default export must be declared — the checked-in d.ts declared NO default export at all (consumer default-imports resolved through the .js/.d.ts pairing under allowJs). Additive — `export *` consumers unaffected; the enum members (d.ts-declared but runtime-absent all along) now exist at runtime (Core E phantom-enum precedent, additive). Class-level row: one flag covers all 30, identical shape. |
 | 30 style modules `primevue/<dir>/style` (datepicker→knob) | same additive pair per module | batch 8 `5dcf9d2f4` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
 | 30 style modules `primevue/<dir>/style` (listbox→slider) | same additive pair per module | batch 9 `d705e407f` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
+| 33 style modules `primevue/<dir>/style` (speeddial→virtualscroller) | same additive pair per module | batch 10 `5b64c7d63` — 33 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
 
 ## Batch logs
 
@@ -1443,3 +1446,83 @@ batches 7/8, to fix at close-out with the other generated barrels
 (plan AD-6).
 
 Commits: `d705e407f` (merge, 121 files, +1675/−957) + ledger backfill (this file).
+
+### Batch 10 — style modules: 33 runtimes speeddial→virtualscroller (implemented, gates green, 2026-12-17) — PHASE CLOSED
+
+Merged the final 33 of 123 style runtimes (902 runtime lines, re-measured
+from the HEAD blobs). Recon re-confirmed the uniform shape: 33/33 carry
+exactly one `export default BaseStyle.extend({`, zero named value exports,
+imports restricted to `@primeuix/styles/*` + BaseStyle (11 files extend
+without the `{ style }` import — classes-only extends: splitterpanel,
+step, stepitem, steplist, steppanel, steppanels, styleclass, tab, tablist,
+tabpanel, tabpanels). 24 callbacks-bearing files, 9 callback-free
+(steplist, steppanels, styleclass, tablist, tabpanels, terminal, toolbar,
+tooltip, virtualscroller), 6 inlineStyles-bearing, no if/for files.
+
+Recon protocol change (batch-9 lesson applied): every callback-bearing
+file was dumped in full (`cat`), not via `grep -A` excerpts. Result:
+first-run vue-tsc came back 0E with zero corrections — the nested-map
+design below was the only pre-identified risk and it compiled first try.
+
+Generator preflight (extends the batch-9 checks):
+
+- All batch-9 checks carried over (bidirectional arrow census, DIRS↔FILES
+  set-equality, block-level inlineStyles mode check, import hygiene,
+  single-default-extend). One new check: a bidirectional nested-entry
+  census — a 2-space-indented object entry inside the classes block
+  (`^  [a-zA-Z]+: {$`) requires `classesAnn: 'nested'` and vice versa.
+  33/33 passed.
+
+New merge decisions:
+
+- Nested class-map mode (tabview — the migration's first and only true
+  nested classes entry: `tab: { header, headerAction, headerTitle,
+  content }`, two of the four members are callbacks). The batch-7 flat
+  union `Record<string, string | ((params: ClassParams) => unknown)>`
+  rejects the plain-object entry, so the annotation widens to a one-level
+  nested Record (`Record<string, string | ((params: ClassParams) =>
+  unknown) | Record<string, string | ((params: ClassParams) =>
+  unknown)>>`); the nested callbacks keep contextual typing (no TS7031).
+  The batch-7 "NESTED" grep hits (carousel, cascadeselect, datatable)
+  were false positives — the pattern was run against the merged `.ts`
+  files and matched the ClassParams interface's own nested entries
+  (`instance: {`); the anchored regex plus the preflight census make the
+  mode machine-verified against the source `.js` only.
+- toast: the inlineStyles root callback keys by computed property
+  (`[props.infoIcon]`, `[props.warnIcon]`, `[props.errorIcon]`,
+  `[props.successIcon]`). Probed against the repo tsc: TS2464 — a
+  computed property name must be string|number|symbol|any, so
+  `unknown`/`string | undefined` both reject. ClassParams.props is
+  therefore structural: the four icon keys `: string`, plus
+  `message: { severity?: string }` for the severity ternary (the
+  possibly-undefined member reads cleanly; `position?: unknown` for the
+  root callback's optional position).
+- inlineStyles modes: 'const' — speeddial, tieredmenu, toast, treeselect
+  (all-callback maps, const-level annotation); 'plain' — toggleswitch,
+  treetable (plain-object-only maps, no annotation; the batch-9 mode).
+- No if/for files this batch; no `let` definite-assignment cases; no
+  structural overrides beyond the toast ClassParams (every other
+  callback surface is truthy-key reads or permissive comparisons, which
+  compile as-is per the batch-9 findings).
+
+AD-7 evidence (machine check): transpile harness, allow-list regex over
+diff lines — 33/33 within the three documented classes (import rename,
+enum-IIFE addition, default→const conversion).
+
+Gates (re-measured): vue-tsc 0E (first run) · typecheck 0E ×11 · unit
+439P/0F (80 files, run post-flip per the batch-7 protocol) · lint
+0E/3685W (zero new vs baseline) · any:ratchet primevue 1720 / core 351 /
+icons 5 / forms 131 all at baseline · 33 style d.ts each +2/−0 additive ·
+dts:drift zero-diff (post-commit) · stale-reference sweep: zero
+references to the 33 deleted `.js` paths in hand-maintained sources
+(generated barrels excluded; the prebuild UMD-template editor/chart
+hardcoded `.js` entries remain queued for close-out per AD-6).
+
+Phase close-out evidence: `find packages/primevue/src -name '*Style.js'
+! -path '*/umd/*'` → 0 files; 123 style dirs / 123 tracked merged `.ts`
+modules — every primevue style runtime is now a typed module (batches
+7-10: 30 + 30 + 30 + 33 = 123). Remaining phase work is the Final
+section: close-out (build:check · build:packages dist parity · barrels
+revisit per AD-6).
+
+Commits: `5b64c7d63` (merge, 133 files, +1766/−1001) + ledger backfill (this file).
