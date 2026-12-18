@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import {onBeforeUnmount, onMounted, ref} from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
-import {useAppState} from '@/composables/useAppState'
+import { useAppState } from '@/composables/useAppState'
 
 defineProps({
   showMenuButton: {
@@ -118,13 +118,13 @@ onBeforeUnmount(() => {
           >
             <i
               class="di"
-              :class="[{'di-moon': $appState.darkTheme, 'di-sun': !$appState.darkTheme}]"
+              :class="[{ 'di-moon': $appState.darkTheme, 'di-sun': !$appState.darkTheme }]"
             />
           </button>
         </li>
         <li>
           <button
-            v-styleclass="{selector: '@next', enterFromClass: 'hidden', enterActiveClass: 'px-overlay-enter-active', leaveToClass: 'hidden', leaveActiveClass: 'px-overlay-leave-active', hideOnOutsideClick: true}"
+            v-styleclass="{ selector: '@next', enterFromClass: 'hidden', enterActiveClass: 'px-overlay-enter-active', leaveToClass: 'hidden', leaveActiveClass: 'px-overlay-leave-active', hideOnOutsideClick: true }"
             type="button"
             class="topbar-item config-item"
           >
