@@ -6,6 +6,28 @@ export default defineConfig({
   plugins: [
     vue(),
   ],
+  resolve: {
+    // Self-reference aliases: Vite's resolver does not implement Node's
+    // package self-referencing, and the shamefullyHoist removal dropped the
+    // root workspace symlinks that used to paper over it. Needed for in-spec
+    // `primevue/...` imports and for core's / icons' own `@primevue/...`
+    // self-imports (pulled in through the workspace dep). Same mapping the
+    // rollup ALIAS_ENTRIES and tsconfig paths use in every package.
+    alias: [
+      {
+        find: /^primevue\/(.*)$/,
+        replacement: path.resolve(__dirname, './src/$1'),
+      },
+      {
+        find: /^@primevue\/core\/(.*)$/,
+        replacement: path.resolve(__dirname, '../core/src/$1'),
+      },
+      {
+        find: /^@primevue\/icons\/(.*)$/,
+        replacement: path.resolve(__dirname, '../icons/src/$1'),
+      },
+    ],
+  },
   test: {
     globals: true,
     environment: 'jsdom',

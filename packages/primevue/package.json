@@ -334,6 +334,9 @@
     "test:unit:watch": "vitest watch",
     "test:coverage": "vitest run --coverage"
   },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
   "dependencies": {
     "@primeuix/styled": "catalog:",
     "@primeuix/styles": "catalog:",
@@ -345,7 +348,10 @@
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-istanbul": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
+    "chart.js": "catalog:app",
     "jsdom": "^31.2.0",
+    "primevue": "workspace:*",
+    "quill": "catalog:app",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }

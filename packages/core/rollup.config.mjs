@@ -36,26 +36,37 @@ function resolveComponentFile(files, name) {
     .find(Boolean)
 }
 
-// alias
+// alias — self-reference entries: the legacy unscoped `primevue/core/*` and
+// the published scoped `@primevue/core/*` both resolve to src. The scoped
+// entry became load-bearing with the shamefullyHoist removal — without the
+// root workspace symlink there is no node_modules fallback for in-package
+// self-imports, so the alias is the resolver.
+function resolveCoreEntry(source, importer) {
+  const basedir = path.dirname(importer)
+  const folderPath = path.resolve(basedir, source)
+  const folderName = path.basename(folderPath)
+
+  const fName = folderName === 'style'
+    ? `${path.basename(path.dirname(folderPath))}Style`
+    : folderName
+  const files = fs.readdirSync(folderPath)
+  const targetFile = resolveComponentFile(files, fName)
+
+  return targetFile
+    ? path.join(folderPath, targetFile)
+    : null
+}
+
 const ALIAS_ENTRIES = [
   {
     find: /^primevue\/core\/(.*)$/,
     replacement: path.resolve(__dirname, './src/$1'),
-    customResolver(source, importer) {
-      const basedir = path.dirname(importer)
-      const folderPath = path.resolve(basedir, source)
-      const folderName = path.basename(folderPath)
-
-      const fName = folderName === 'style'
-        ? `${path.basename(path.dirname(folderPath))}Style`
-        : folderName
-      const files = fs.readdirSync(folderPath)
-      const targetFile = resolveComponentFile(files, fName)
-
-      return targetFile
-        ? path.join(folderPath, targetFile)
-        : null
-    },
+    customResolver: resolveCoreEntry,
+  },
+  {
+    find: /^@primevue\/core\/(.*)$/,
+    replacement: path.resolve(__dirname, './src/$1'),
+    customResolver: resolveCoreEntry,
   },
 ]
 

@@ -45,9 +45,12 @@
   },
   "dependencies": {
     "@docsearch/js": "catalog:app",
+    "@primeuix/styles": "catalog:",
     "@primeuix/themes": "catalog:",
+    "@primeuix/utils": "catalog:",
     "@primevue/core": "workspace:*",
     "@primevue/forms": "workspace:*",
+    "@primevue/icons": "workspace:*",
     "@primevue/nuxt-module": "workspace:*",
     "chart.js": "catalog:app",
     "primeicons": "catalog:",

@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "@docsearch/js": "catalog:app",
+    "@primeuix/utils": "catalog:",
     "primeicons": "catalog:",
     "primevue": "workspace:*"
   },

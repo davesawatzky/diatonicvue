@@ -61,9 +61,15 @@
     "build:postbuild": "node ./scripts/postbuild.mjs",
     "dev:link": "pnpm link --global && npm link"
   },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
   "dependencies": {
     "@primeuix/forms": "catalog:",
     "@primeuix/utils": "catalog:",
     "@primevue/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@primevue/forms": "workspace:*"
   }
 }

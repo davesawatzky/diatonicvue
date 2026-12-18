@@ -5,12 +5,6 @@ minimumReleaseAgeExclude:
   - jsdom@31.2.0
   - '@nuxt/test-utils@4.5.0'
 
-# pnpm >=11 reads only auth/registry settings from .npmrc; node_modules layout
-# settings moved here (camelCase). shamefullyHoist preserves the pre-pnpm-12
-# `shamefully-hoist=true` behavior the toolchain (vitest 0.29 / vite 4 era,
-# phantom deps) relies on. Revisit dropping it once deps are declared properly.
-shamefullyHoist: true
-
 packages:
   - 'packages/*'
   - 'apps/*'
@@ -25,6 +19,14 @@ packages:
 # tracked as follow-up, not an audit blocker).
 overrides:
   zod: ^4.6.6
+
+# nuxt 4.7.1 (latest) vite-builder sets vite-8's deprecated `css.devSourcemap`
+# in buildClient/buildServer — every nuxt app warns twice per dev/build run.
+# The patch switches both sites to the replacement `dev.sourcemap.css`; vite's
+# normalizeDevSourcemap resolves it identically (js defaults true either way).
+# Drop the patch when an upstream release migrates off the deprecated option.
+patchedDependencies:
+  '@nuxt/vite-builder@4.7.1': patches/@nuxt__vite-builder@4.7.1.patch
 
 # pnpm >= 10 blocks dependency install scripts by default; these are required:
 # esbuild links its platform binary, pnpm's postinstall provisions the pinned

@@ -75,6 +75,7 @@
     "@primeuix/styled": "catalog:",
     "@primeuix/utils": "catalog:",
     "@primevue/auto-import-resolver": "workspace:*",
+    "@primevue/core": "workspace:*",
     "@primevue/forms": "workspace:*",
     "@primevue/metadata": "workspace:*",
     "pathe": "^2.0.3",
@@ -90,6 +91,7 @@
     "@primeuix/themes": "catalog:",
     "@types/node": "latest",
     "changelogen": "^0.6.0",
+    "nitropack": "^2.14.0",
     "nuxt": "catalog:app",
     "vitest": "^5.1.2",
     "vue-tsc": "~3.4.1"

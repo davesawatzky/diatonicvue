@@ -5,6 +5,7 @@
     "moduleResolution": "bundler",
     "paths": {
       "primevue/*": ["../../packages/primevue/src/*"],
+      "@primevue/core/*": ["../../packages/core/src/*"],
       "@primevue/metadata/*": ["../../packages/metadata/src/*"],
       "@primevue/auto-import-resolver/*": ["../../packages/auto-import-resolver/src/*"]
     },
