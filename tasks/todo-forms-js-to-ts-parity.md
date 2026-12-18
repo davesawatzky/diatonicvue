@@ -16,7 +16,7 @@ the plan's flag list; counts are re-measured, never quoted from memory.
 
 ## Phase 1: styles (prove the merge loop on the known-good reference)
 
-- [ ] **Batch 1 — FormStyle + FormFieldStyle.** Merge each style runtime into
+- [x] **Batch 1 — FormStyle + FormFieldStyle.** Merge each style runtime into
       its `.ts` types module (ButtonStyle.ts pattern: `import BaseStyleRuntime
       from '@primevue/core/base/style'` value import + `BaseStyleRuntime.extend`
       + const-ified default export; the `FormClasses` enum + `FormStyle`
@@ -26,9 +26,33 @@ the plan's flag list; counts are re-measured, never quoted from memory.
       (mirror core's style-export shape). Gates: typecheck · eslint ·
       dts:drift · any:ratchet (expect flat 131) · build + dist diff. Commit.
 
-### Checkpoint: after Batch 1
-- [ ] Full loop proven (merge → delete → regenerate → rewire → gates green)
-- [ ] dist style modules byte-comparable to baseline (AD-7)
+### Checkpoint: after Batch 1 — DONE, commit `8db255c65`
+- [x] Full loop proven (merge → delete → regenerate → rewire → gates green)
+- [x] dist style modules byte-comparable to baseline (AD-7)
+
+**Batch 1 findings (2026-12-18):**
+- Reference for the simple `{ name, classes }` shape is `AccordionContentStyle.ts`
+  (no `@primeuix/styles` import), not ButtonStyle.
+- The generator names the merged const **camelCase + `: BaseStyle` typed**
+  (`declare const formStyle: BaseStyle` in the d.ts) — NOT `any`, NOT
+  PascalCase. PascalCase + same-stem interface trips `ts/no-redeclare`;
+  untyped emits `any` and breaks the ratchet (+2). Typed camelCase satisfies
+  both. This is the convention for batches 3–4.
+- `updatePackageJson` (prebuild) only syncs version/author/license/engines —
+  `exports` is hand-owned, safe to repoint.
+- **dts:drift gate semantics:** it runs `git status --porcelain` over the whole
+  `src/` after regenerating — ANY in-flight source change counts as "drift".
+  The gate is only meaningful on a clean tree: run it AFTER the batch commit.
+- Dist diff (AD-7 documented class): import renamed to `BaseStyleRuntime`,
+  default export const-ified, classes-enum IIFE added (d.ts always declared
+  it; runtime now provides it), comment block. Default export object is the
+  same `BaseStyle.extend({ name, classes })` — zero behavior delta.
+- Exports shape follows core's converted convention: plain string → `.ts`
+  (`"./form/style": "./src/form/style/FormStyle.ts"`), replacing the legacy
+  `{ types, default }` split.
+- Gate results: typecheck 0E · eslint 0E/148W (baseline warnings unchanged) ·
+  ratchet forms 131 (flat) · build exit 0 + idempotent · dts:drift green
+  post-commit (zero diff, 14 declarations).
 
 ## Phase 2: resolvers (trivial runtimes + the zod edge case)
 

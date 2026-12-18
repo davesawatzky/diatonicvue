@@ -19,6 +19,11 @@
     "./form/style": "./src/form/style/FormStyle.ts",
     "./formfield": "./src/formfield/FormField.vue",
     "./formfield/style": "./src/formfield/style/FormFieldStyle.ts",
+    "./resolvers/joi": "./src/resolvers/joi/index.ts",
+    "./resolvers/superstruct": "./src/resolvers/superstruct/index.ts",
+    "./resolvers/valibot": "./src/resolvers/valibot/index.ts",
+    "./resolvers/yup": "./src/resolvers/yup/index.ts",
+    "./resolvers/zod": "./src/resolvers/zod/index.ts",
     "./*": "./src/*/index.js"
   },
   "main": "./src/index.js",
