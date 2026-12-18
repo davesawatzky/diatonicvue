@@ -1,6 +1,7 @@
 # Implementation Plan: icons style runtime JS→TS (BaseIconStyle)
 
-Status: ACTIVE · Opened 2026-12-18 · Ledger: `tasks/todo-icons-js-to-ts.md`
+Status: CLOSED (pending push review) · Opened 2026-12-18 · Ledger:
+`tasks/todo-icons-js-to-ts.md`
 
 ## Objective
 
@@ -97,7 +98,7 @@ fresh build).
 
 ### Phase 2 — close-out
 
-- [ ] `pnpm run build:check` · `pnpm run build:packages` (zero tracked
+- [x] `pnpm run build:check` · `pnpm run build:packages` (zero tracked
       side-effects) · preview smoke (icon-rendering routes) · ledger
       complete · review with user before push.
 

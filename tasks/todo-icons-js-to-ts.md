@@ -58,7 +58,26 @@ re-measured, never quoted from memory.
 
 ## Phase 2 — close-out
 
-- [ ] `pnpm run build:check` · `pnpm run build:packages` · preview smoke
-- [ ] Ledger complete · review with user before push
+- [x] `pnpm run build:check` · `pnpm run build:packages` · preview smoke
+- [x] Ledger complete · review with user before push
 
-**Close-out findings:** _(backfilled)_
+**Close-out findings:** (2026-12-18, batch 1 = `5f85e309d`)
+
+- `pnpm run build:check` exit 0: lint 0E/3685W (workspace warning
+  baseline) · typecheck all packages 0E · **dts:drift passed (4 packages,
+  zero diff — on the clean tree, per the gate's semantics)** ·
+  any:ratchet passed · audit passed.
+- `pnpm run build:packages` exit 0 with **zero tracked side-effects**
+  (git status clean afterwards).
+- Preview smoke (`npx nuxt preview` from apps/showcase): `/`, `/button`,
+  `/autocomplete`, `/accordion`, `/datepicker` all HTTP 200 with `p-icon`
+  markers in the SSR HTML (1/1/4/6/7 lines) — the merged baseicon runtime
+  is wired end-to-end through the built packages. (`/calendar`,
+  `/icondisplay` 404 — those routes do not exist; page-dir misread, not a
+  regression.)
+- Stash intact and untouched: `stash@{0}: On master: 1.2j-splitbutton`.
+- Campaign state: **closed pending push** — presented for user review;
+  origin/master remains at `982b9ca75` until the user decides. This is
+  the last hand-written runtime `.js` in the repo: the runtime sweep is
+  complete. Remaining `.js` = AD-6 deferrals only (81 primevue spec
+  files, generated barrels, core root `src/index.js`).
