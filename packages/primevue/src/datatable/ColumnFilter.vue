@@ -579,11 +579,23 @@ function overlayRef(el: Element | ComponentPublicInstance | null) {
 }
 
 function isOutsideClicked(target: Node | null) {
-  return !isTargetClicked(target) && overlay && !(overlay.isSameNode(target) || overlay.contains(target))
+  return !isTargetClicked(target) && overlay && !(overlay.isSameNode(target) || overlay.contains(target) || isNestedOverlayClicked(target))
 }
 
 function isTargetClicked(target: Node | null) {
   return base.hostInstance.$refs.icon && (base.hostInstance.$refs.icon.$el.isSameNode(target) || base.hostInstance.$refs.icon.$el.contains(target))
+}
+
+// Teleported nested overlays — the match-mode/operator dropdowns, or a custom
+// #filter Select/MultiSelect/DatePicker — render into <body> via Portal, so
+// they live outside this overlay's DOM subtree. A click on one would otherwise
+// be misread as an outside click and dismiss the filter menu before the change
+// is made. (The option rows even carry @click.stop, so the nested component's
+// own 'overlay-click' announcement never reaches us.) PrimeVue marks those
+// overlays with data-pc-section "overlay"/"panel"; treat a click inside one as
+// inside. Mirrors BodyCell's edit-mode outside-click guard.
+function isNestedOverlayClicked(target: Node | null) {
+  return target instanceof Element && !!target.closest('[data-pc-section="overlay"], [data-pc-section="panel"]')
 }
 
 function bindOutsideClickListener() {
