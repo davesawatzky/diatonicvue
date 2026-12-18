@@ -94,9 +94,10 @@ retired, user decision; see the Core C batch log).
 
 ## Final
 
-- [ ] Close-out — full `build:check` · `build:packages` · unit · preview
-      smoke · ledger complete · follow-ups recorded (core/forms runtimes,
-      spec files, generated barrels — plan AD-6).
+- [x] Close-out — full `build:check` · `build:packages` · unit · preview
+      smoke · ledger complete · follow-ups recorded (forms runtimes,
+      spec files, generated barrels retired — plan AD-6; core runtimes
+      completed in-campaign via Core A-E). See the close-out log.
 
 ## Public-API flag list (AD-3)
 
@@ -1526,3 +1527,69 @@ section: close-out (build:check · build:packages dist parity · barrels
 revisit per AD-6).
 
 Commits: `5b64c7d63` (merge, 133 files, +1766/−1001) + ledger backfill (this file).
+
+### Close-out — campaign complete (2026-12-17)
+
+All in-scope runtimes are typed modules: primevue batches 1-10 + Core
+A-E; styles phase closed at batch 10 (123/123). Final evidence, all
+re-measured on HEAD `260e0643d` + this ledger:
+
+Gates:
+
+- `build:check` exit 0: lint 0E/3685W (root `eslint .`; note — the
+  dts:drift script runs its own informational eslint over the generated
+  d.ts files and prints per-package warning summaries (845W primevue /
+  93W forms this run) — pre-existing, warnings-only, not the baseline
+  number) · typecheck 0E ×11 · dts:drift zero-diff (4 packages) ·
+  any:ratchet primevue 1720 / core 351 / icons 5 / forms 131 all at
+  baseline · security:check exit 0 (`pnpm audit --prod --audit-level
+  high`: 4 vulns, 1 low + 3 moderate — under the high gate).
+- `build:packages` exit 0 (all 10 steps: metadata · resolver · core ·
+  lib · module · themes · icons · mcp · forms · apps). First full build
+  since the migration: zero "Could not resolve" errors; the UMD build
+  (`dist/umd/primevue.min.js`) validates the barrel fix — the stale
+  editor/chart `.js` template entries would have broken it.
+- Unit re-run post-build: 439P/0F (80 files).
+- Preview smoke: showcase preview HTTP 200, title "PrimeVue - Vue UI
+  Component Library".
+- Tree integrity: the full build leaves zero tracked-file diff —
+  prebuild inside `build:package` is idempotent against the checked-in
+  state (package.json exports regenerate zero-diff vs the hand-flipped
+  ones; src/index.js + src/index.d.ts zero-diff), and postbuild only
+  touches untracked dist/.
+
+Dist parity spot-check:
+
+- 123/123 style dirs carry a bundled style module
+  (`dist/<dir>/style/index.mjs` + index.d.ts + package.json).
+- UMD bundle carries the editor/chart style exports (the fixed
+  template) plus spot-check samples (ListboxStyle, VirtualScrollerStyle).
+- Bundled style content shows the merged typed-module shape (enum IIFE
+  + `BaseStyleRuntime` import) — the documented AD-7 conversion class.
+- Core dist verified (base/style, config bundled).
+
+Barrels (AD-6 revisit — done, `260e0643d`):
+
+- prebuild UMD template: editor/chart style `.js` → `.ts` (4 lines; the
+  debt batches 7/8 left when those two style runtimes merged).
+- src/umd/primevue.js regenerated (diff exactly 246/246 = 123 modules ×
+  2 export lines); src/index.js + src/index.d.ts regenerate zero-diff.
+- Core's barrel needs no change: hand-maintained, `@primevue/core/*`
+  package-style imports, core prebuild writes nothing.
+- The barrels themselves stay generated artifacts (AD-6) — only their
+  stale references were retired.
+
+Follow-ups (recorded, not done):
+
+1. Forms runtimes (9 `.js`, re-measured): 2 style runtimes
+   (form/style/FormStyle.js, formfield/style/FormFieldStyle.js) +
+   barrel (src/index.js) + 6 resolver/useform index files (joi, yup,
+   zod, superstruct, valibot, useform). Out of scope per the AD-6
+   amendment; forms d.ts are already drift-covered.
+2. 80 `*.spec.js` files — out of scope per AD-6.
+3. Icons — out of scope (5-any baseline held throughout).
+
+Campaign ledger: batches 1-6 + Core A-E + batches 7-10 + close-out,
+each with code commit + ledger backfill; AD-1/2/3/5/6/7 honored
+throughout; the only public-API deltas are the recorded additive d.ts
+classes (AD-3 flag list).
