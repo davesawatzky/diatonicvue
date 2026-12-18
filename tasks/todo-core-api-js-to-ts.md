@@ -93,15 +93,51 @@ baselines re-measured live, never quoted from memory.
 
 ## Phase 2 — close-out
 
-- [ ] Full `pnpm run build:check` (lint + typecheck + dts:drift +
-      any:ratchet + security:check)
-- [ ] `pnpm run build:packages`
-- [ ] Preview smoke — forms/autocomplete/listbox docs exercise
-      FilterService end-to-end
-- [ ] Ratchet: 351 flat — no decrease to bank
-- [ ] Ledger complete · manifest side-effects restored · stash untouched
-- [ ] Review with user before merging
+- [x] Full `pnpm run build:check` — run 1 failed and earned its keep:
+      eslint lints ```ts fences inside `tasks/*.md`, and the plan's design
+      sketches carried non-ASCII placeholders (`…`, `×`) + an import line →
+      2 errors (parsing + import/newline-after-import). Fixed by plain-
+      fencing the blocks (the `todo-lint-circular-fixes.md` convention —
+      plain fences skip the TS parser; the forms campaign files used no
+      fences at all). Run 2 green: lint · typecheck · dts:drift ·
+      any:ratchet · security:check (audit: 1 low + 3 moderate, below the
+      `high` fail threshold — pre-existing state). Amended into the batch
+      commit (unpushed; plan file shipped in it) → `21fc2b92a`.
+- [x] `pnpm run build:packages` exit 0 — full chain (metadata, resolver,
+      core, lib, module, themes, icons, mcp, forms, apps); zero tracked-file
+      side-effects (git status clean after).
+- [x] Preview smoke — built showcase served; all FilterService-consuming
+      routes HTTP 200 with SSR render markers: `/` 200, `/listbox` 200
+      (28 markers), `/multiselect` 200, `/select` 200, `/datatable` 200
+      (235 datatable/filter markers), `/treetable` 200. Server stopped.
+- [x] Ratchet: 351 flat — no decrease to bank (the 4 surface `any` tokens
+      are keep-records from the eradication campaign; they moved ambient →
+      real within the same file)
+- [x] Ledger complete · working tree clean after build:packages ·
+      `stash@{0}: 1.2j-splitbutton` untouched (verified)
+- [ ] Review with user before merging — **pending** (the only open step)
 
 ### Checkpoint: campaign complete
 
-- [ ] All gates green · zero core/api `.js` · `.d.ts` drift-free
+- [x] All gates green · zero core/api `.js` · `.d.ts` drift-free
+      (dts:drift: 4 packages, zero diff, post-commit and inside
+      build:check)
+
+**Close-out findings:**
+
+- **Harness quirk (repo-level, bites every future campaign):** eslint
+  parses ```ts-fenced blocks in `tasks/*.md` with the TS rules. Plan/ledger
+  prose with ellipses, multiplication signs, or TS-looking snippets inside
+  ```ts fences will fail `build:check` lint. Use plain fences for anything
+  not meant to compile.
+- **Harness quirk (recurring):** the write tool strips trailing newlines —
+  bit once here (eol-last on a package.json flip); verify with xxd when the
+  trailing byte matters.
+- The campaign needed **zero rollup logic changes**: the folder-pkg flip
+  (main/module → `./Api.ts`) + stem pick handled everything, exactly as the
+  probes predicted. The merged-real-namespace design (probe P1/P2) held
+  byte-for-byte: the pinned `Api.d.ts` regenerated identical.
+- Final state: `packages/core/src/api/` = `Api.ts` (merged runtime+types),
+  `Api.d.ts` (pinned surface), 4 sibling `.ts`, folder `package.json`.
+  Last two non-spec `.js` runtimes in core eliminated; only `src/index.js`
+  (root barrel, AD-6) remains.
