@@ -76,10 +76,14 @@ retired, user decision; see the Core C batch log).
       flips with zero rollup changes; checkbox-omission finding — typecheck
       structurally cannot see a missing style default, unit tests are the
       gate; see the batch log).
-- [ ] Batches 8+ — remaining 93 style runtimes (alphabetical ~30 each;
+- [x] Batch 8 — 30 style runtimes datepicker→knob (825 lines; generator
+      preflight encodes the checkbox lesson — bidirectional census check;
+      datepicker if/for body verbatim; mixed inlineStyles maps →
+      per-callback annotation; inputchips forces structural props;
+      verbatim typo preservation; see the batch log).
+- [ ] Batches 9+ — remaining 63 style runtimes (alphabetical ~30 each;
       gates = drift + typecheck + unit + build; style d.ts are outside the
-      apidoc baseline). datepicker (117 lines) and megamenu are the other
-      if/for-bearing files.
+      apidoc baseline). megamenu is the other if/for-bearing file.
 
 ## Final
 
@@ -96,6 +100,7 @@ retired, user decision; see the Core C batch log).
 | `@primevue/core/basedirective` | d.ts gains `declare const BaseDirective: BaseDirectiveApi` + `export default BaseDirective` + the 9 non-exported local interfaces/types they reference (7 interfaces + 2 type aliases); the types block stays verbatim; the only non-additive line is the widened vue import (`ObjectDirective` added) | core C `712e2726d` — BaseDirective.d.ts diff: +119/-1, additive-only | Merge artifact: the runtime's default export must be declared — the old types module had NO default export, which is exactly why the AD-5 bridges existed. Additive — `export *` consumers unaffected; the 7 primevue bridge consumers move to the direct default import in the retirement follow-up (`3ba72c9e1`). |
 | `@primevue/core/config` | d.ts gains `setup` / `clearConfig` / `setupConfig` declarations (the 3 runtime functions the old types module never stubbed) + the widened vue import (`App` added); the stubbed `defaultOptions`/`usePrimeVue`/`plugin` declarations regenerate identically (reordered to the runtime export order); `UseStyle.d.ts` zero-diff | core D `a36b58434` — PrimeVue.d.ts diff: +14/−7, additive-only (the −7 are reorder moves that reappear as adds); apidoc semantic diff = 3 ADDED paths under `primevue/src/config/Config.functions`, zero REMOVED | d.ts gap corrected: `setup`/`clearConfig`/`setupConfig` were always `export function` in the old PrimeVue.js (L247/263/270) but the old types module never stubbed them, so the generated d.ts never declared them — `@primevue/core/config` consumers had no types for the 3 functions. The merge pulls the runtime into the types module, closing the gap. Additive — no declaration removed, no signature change; hiding them from the d.ts would require not exporting them in the `.ts` (an AD-7 runtime violation). |
 | 30 style modules `primevue/<dir>/style` (accordion→dataview) | each d.ts gains `declare const <x>Style: BaseStyle` + `export default <x>Style` (the enums/interfaces stay verbatim); the enums with real members gain their first real runtime export | batch 7 `a9f682885` — 30 style d.ts diffs, each +2/−0 additive-only | Merge artifact: the runtime's default export must be declared — the checked-in d.ts declared NO default export at all (consumer default-imports resolved through the .js/.d.ts pairing under allowJs). Additive — `export *` consumers unaffected; the enum members (d.ts-declared but runtime-absent all along) now exist at runtime (Core E phantom-enum precedent, additive). Class-level row: one flag covers all 30, identical shape. |
+| 30 style modules `primevue/<dir>/style` (datepicker→knob) | same additive pair per module | batch 8 `5dcf9d2f4` — 30 style d.ts diffs, each +2/−0 additive-only | Same class as the accordion→dataview row — no new decision; recorded for per-batch auditability. |
 
 ## Batch logs
 
@@ -1280,3 +1285,70 @@ dts:drift zero-diff (post-commit) · stale-reference sweep: zero references
 to the 30 deleted `.js` paths.
 
 Commits: `a9f682885` (merge, 121 files, +1463/−872) + ledger backfill (this file).
+
+### Batch 8 — style modules: 30 runtimes datepicker→knob (implemented, gates green, 2026-12-17)
+
+Merged the next 30 of 123 style runtimes (825 runtime lines, re-measured
+from the HEAD blobs). Recon re-confirmed the uniform shape: 30/30 carry
+exactly one `export default BaseStyle.extend({`, zero named value exports,
+imports restricted to `@primeuix/styles/*` + BaseStyle (no
+`@primeuix/utils/*` this batch). 18 callbacks-bearing files (datepicker,
+dialog, divider, dock, drawer, editor, fieldset, fileupload, floatlabel,
+galleria, image, inlinemessage, inplace, inputchips, inputmask,
+inputnumber, inputtext, knob), 4 inlineStyles-bearing (datepicker, dialog,
+divider, drawer), 1 if/for file (datepicker).
+
+Generator preflight (checkbox lesson encoded):
+
+- The batch-8 generator opens with a bidirectional census check — every
+  `.js` containing `=>` must have a `ClassParams` entry and vice versa —
+  plus inlineStyles-presence, classes-presence, import-hygiene and
+  single-default-extend assertions. Any divergence aborts before a single
+  byte is written. 30/30 passed. The 12-vs-13 omission class is now
+  structurally impossible.
+
+New merge decisions:
+
+- Mixed inlineStyles maps (dialog, drawer: callback `mask` + plain-object
+  `root`) cannot take the batch-7 const-level annotation: annotating all
+  values as callbacks type-errors on the plain-object entries, and the
+  loose alternative (`Record<string, unknown>`) strips the callback of
+  contextual typing (TS7031). Chosen: per-callback inline parameter
+  annotation (`mask: ({ position, modal }: ClassParams) => …`) — an
+  explicit annotation is TS7031-clean by definition and erases to a
+  byte-identical emitted line (AD-7 harness confirms: zero extra diff
+  lines beyond the three documented classes). Uniform single-callback
+  maps (datepicker, divider) keep the const-level annotation.
+- datepicker (117 lines): `let selectedDayClass = ''` infers `string`
+  (no annotation needed); `state.rawValue: unknown[]`; `parseValue`
+  typed `(...args: unknown[]) => unknown[]` because the body does
+  `parseValue(...)[0]` (element access needs an indexable return);
+  structural `date`/`month`/`year` members; the `&&`-chain of unknown
+  calls in the `if` condition compiles as-is (datatable precedent).
+- inputchips: first file where `Record<string, unknown>` props cannot
+  work — `props.modelValue.length` and `instance.inputValue.length`
+  force a structural props/instance (`modelValue: { length: unknown } |
+  null`, nested `$primevue.config`). Structural props is the established
+  escape (batch-7 carousel/cascadeselect precedents).
+- Verbatim typo preservation: galleria's `firstItemAciveIndex` and
+  inputnumber's `maxBoundry`/`minBoundry` are the upstream spellings; the
+  structural interfaces mirror them exactly (renaming would be a runtime
+  change — AD-7).
+- dialog/drawer `positions.find(item => item === props.position)`: the
+  inner callback needs no annotation — `positions` infers `string[]` and
+  contextually types `item` (no TS7031).
+
+AD-7 evidence (machine check): transpile harness, allow-list regex over
+diff lines — 30/30 within the three documented classes (import rename,
+enum-IIFE addition, default→const conversion). datepicker's if/for body,
+dialog/drawer's per-callback annotations, and galleria's template
+interpolations all erase cleanly.
+
+Gates (re-measured): vue-tsc 0E · typecheck 0E ×11 · unit 439P/0F (80
+files, run post-flip per the batch-7 protocol) · lint 0E/3685W (zero new
+vs baseline) · any:ratchet primevue 1720 / core 351 / icons 5 / forms 131
+all at baseline · 30 style d.ts each +2/−0 additive · dts:drift
+zero-diff (post-commit) · stale-reference sweep: zero references to the
+30 deleted `.js` paths.
+
+Commits: `5dcf9d2f4` (merge, 121 files, +1612/−915) + ledger backfill (this file).
