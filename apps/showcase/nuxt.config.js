@@ -202,6 +202,6 @@ export default defineNuxtConfig({
     '@/assets/styles/flags.css',
     '@docsearch/css/dist/style.css',
     '@/assets/styles/tailwind/main.css',
-    '@/assets/styles/layout/layout.scss',
+    '@/assets/styles/layout/layout.css',
   ],
 })

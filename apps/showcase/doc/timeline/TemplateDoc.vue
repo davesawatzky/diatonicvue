@@ -102,7 +102,7 @@ export default {
 };
 <\/script>
 
-<style lang="scss" scoped>
+<style lang="css" scoped>
 @media screen and (max-width: 960px) {
     ::v-deep(.customized-timeline) {
         .p-timeline-event:nth-child(even) {
@@ -163,7 +163,7 @@ const events = ref([
 
 <\/script>
 
-<style lang="scss" scoped>
+<style lang="css" scoped>
 @media screen and (max-width: 960px) {
     ::v-deep(.customized-timeline) {
         .p-timeline-event:nth-child(even) {
@@ -218,7 +218,7 @@ const events = ref([
   <DocSectionCode :code="code" :dependencies="{ 'sass': '1.45.0', 'sass-loader': '8.0.2' }" />
 </template>
 
-<style lang="scss" scoped>
+<style lang="css" scoped>
 @media screen and (max-width: 960px) {
     ::v-deep(.customized-timeline) {
         .p-timeline-event:nth-child(even) {

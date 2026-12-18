@@ -196,7 +196,7 @@ const code = ref({
   <DocSectionCode :code="code" />
 </template>
 
-<style lang="scss" scoped>
+<style lang="css" scoped>
 @keyframes my-fadein {
     0% {
         opacity: 0;
