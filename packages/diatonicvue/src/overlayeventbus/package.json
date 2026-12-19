@@ -1,0 +1,5 @@
+{
+  "main": "./OverlayEventBus.ts",
+  "module": "./OverlayEventBus.ts",
+  "types": "./OverlayEventBus.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./StepperStyle.ts",
+  "module": "./StepperStyle.ts",
+  "types": "./StepperStyle.d.ts"
+}

@@ -1,0 +1,5 @@
+{
+  "main": "./UseStyle.ts",
+  "module": "./UseStyle.ts",
+  "types": "./UseStyle.d.ts"
+}

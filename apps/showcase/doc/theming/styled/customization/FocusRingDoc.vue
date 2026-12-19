@@ -1,0 +1,25 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+const MyPreset = definePreset(Aura, {
+    semantic: {
+        focusRing: {
+            width: '2px',
+            style: 'dashed',
+            color: '{primary.color}',
+            offset: '1px'
+        }
+    }
+});
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Focus ring defines the outline width, style, color and offset. Let's use a thicker ring with the primary color for the outline.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

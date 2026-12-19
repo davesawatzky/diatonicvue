@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./FilterFillIcon.vue",
+  "module": "./FilterFillIcon.vue",
+  "types": "./FilterFillIcon.d.ts",
+  "browser": {
+    "./sfc": "./FilterFillIcon.vue"
+  }
+}

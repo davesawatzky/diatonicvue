@@ -1,0 +1,57 @@
+{
+  "name": "volt",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "author": "Diatonic Web Design and Development",
+  "license": "MIT",
+  "homepage": "https://diatonic.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
+    "directory": "apps/volt"
+  },
+  "bugs": {
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
+  },
+  "keywords": [
+    "diatonicvue",
+    "vue",
+    "vue.js",
+    "vue3",
+    "ui library",
+    "component library",
+    "tailwind",
+    "unstyled",
+    "passthrough"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "pnpm run build:prebuild && nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "build:prebuild": "node ./scripts/prebuild.mjs",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@diatonicvue/diatonicicons": "workspace:*",
+    "@docsearch/js": "catalog:app",
+    "@primeuix/utils": "catalog:",
+    "diatonicvue": "workspace:*"
+  },
+  "devDependencies": {
+    "@stackblitz/sdk": "catalog:",
+    "@tailwindcss/vite": "^4",
+    "jsdom": "^31.2.0",
+    "nuxt": "catalog:app",
+    "tailwind-merge": "^3.0.2",
+    "tailwindcss": "^4",
+    "tailwindcss-primeui": "catalog:",
+    "vite": "catalog:app",
+    "vue-tsc": "^3.4.1"
+  }
+}

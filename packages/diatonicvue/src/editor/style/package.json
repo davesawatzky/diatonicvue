@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./EditorStyle.ts",
+  "module": "./EditorStyle.ts",
+  "types": "./EditorStyle.d.ts"
+}

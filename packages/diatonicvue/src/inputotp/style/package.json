@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./InputOtpStyle.ts",
+  "module": "./InputOtpStyle.ts",
+  "types": "./InputOtpStyle.d.ts"
+}

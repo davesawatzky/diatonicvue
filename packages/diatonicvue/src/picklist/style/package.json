@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./PickListStyle.ts",
+  "module": "./PickListStyle.ts",
+  "types": "./PickListStyle.d.ts"
+}

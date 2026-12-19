@@ -1,0 +1,5 @@
+{
+  "main": "./StyleClass.ts",
+  "module": "./StyleClass.ts",
+  "types": "./StyleClass.d.ts"
+}

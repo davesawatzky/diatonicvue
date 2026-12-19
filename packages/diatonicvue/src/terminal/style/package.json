@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TerminalStyle.ts",
+  "module": "./TerminalStyle.ts",
+  "types": "./TerminalStyle.d.ts"
+}

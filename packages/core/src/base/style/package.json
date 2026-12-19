@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./BaseStyle.ts",
+  "module": "./BaseStyle.ts",
+  "types": "./BaseStyle.d.ts"
+}

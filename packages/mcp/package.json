@@ -1,0 +1,63 @@
+{
+  "name": "@diatonicvue/mcp",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for DiatonicVue component library",
+  "author": "Diatonic Web Design and Development",
+  "license": "MIT",
+  "homepage": "https://diatonic.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
+  },
+  "keywords": [
+    "diatonicvue",
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "llm",
+    "vue",
+    "components"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "diatonicvue-mcp": "./dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:package": "pnpm run build:prebuild && tsup",
+    "build:prebuild": "node ./scripts/prebuild.mjs",
+    "dev:link": "pnpm link --global && npm link"
+  },
+  "dependencies": {
+    "@primeuix/mcp": "catalog:"
+  },
+  "devDependencies": {
+    "tsup": "catalog:"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./TimesCircleIcon.vue",
+  "module": "./TimesCircleIcon.vue",
+  "types": "./TimesCircleIcon.d.ts",
+  "browser": {
+    "./sfc": "./TimesCircleIcon.vue"
+  }
+}

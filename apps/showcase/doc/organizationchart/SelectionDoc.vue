@@ -1,0 +1,248 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const data = ref({
+  key: '0',
+  type: 'person',
+  data: {
+    image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
+    name: 'Amy Elsner',
+    title: 'CEO',
+  },
+  children: [
+    {
+      key: '0_0',
+      type: 'person',
+      data: {
+        image: 'https://picsum.photos/seed/avatar-annafali/128/128',
+        name: 'Anna Fali',
+        title: 'CMO',
+      },
+      children: [
+        {
+          key: '0_0_0',
+          label: 'Sales',
+        },
+        {
+          key: '0_0_"1',
+          label: 'Marketing',
+        },
+      ],
+    },
+    {
+      key: '0_1',
+      type: 'person',
+      data: {
+        image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
+        name: 'Stephen Shaw',
+        title: 'CTO',
+      },
+      children: [
+        {
+          key: '0_1_0',
+          label: 'Development',
+        },
+        {
+          key: '0_1_1',
+          label: 'UI/UX Design',
+        },
+      ],
+    },
+  ],
+})
+const selection = ref({})
+const code = ref({
+  basic: `
+<OrganizationChart v-model:selectionKeys="selection" :value="data" collapsible selectionMode="multiple">
+    <template #person="slotProps">
+        <div class="flex flex-col">
+            <div class="flex flex-col items-center">
+                <img :alt="slotProps.node.data.name" :src="slotProps.node.data.image" class="mb-4 w-12 h-12" />
+                <span class="font-bold mb-2">{{ slotProps.node.data.name }}</span>
+                <span>{{ slotProps.node.data.title }}</span>
+            </div>
+        </div>
+    </template>
+    <template #default="slotProps">
+        <span>{{ slotProps.node.label }}</span>
+    </template>
+</OrganizationChart>
+`,
+  options: `
+<template>
+    <OrganizationChart v-model:selectionKeys="selection" :value="data" collapsible selectionMode="multiple">
+        <template #person="slotProps">
+            <div class="flex flex-col">
+                <div class="flex flex-col items-center">
+                    <img :alt="slotProps.node.data.name" :src="slotProps.node.data.image" class="mb-4 w-12 h-12" />
+                    <span class="font-bold mb-2">{{ slotProps.node.data.name }}</span>
+                    <span>{{ slotProps.node.data.title }}</span>
+                </div>
+            </div>
+        </template>
+        <template #default="slotProps">
+            <span>{{ slotProps.node.label }}</span>
+        </template>
+    </OrganizationChart>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            data: {
+                key: '0',
+                type: 'person',
+                data: {
+                    image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
+                    name: 'Amy Elsner',
+                    title: 'CEO'
+                },
+                children: [
+                    {
+                        key: '0_0',
+                        type: 'person',
+                        data: {
+                            image: 'https://picsum.photos/seed/avatar-annafali/128/128',
+                            name: 'Anna Fali',
+                            title: 'CMO'
+                        },
+                        children: [
+                            {
+                                key: '0_0_0',
+                                label: 'Sales'
+                            },
+                            {
+                                key: '0_0_"1',
+                                label: 'Marketing'
+                            }
+                        ]
+                    },
+                    {
+                        key: '0_1',
+                        type: 'person',
+                        data: {
+                            image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
+                            name: 'Stephen Shaw',
+                            title: 'CTO'
+                        },
+                        children: [
+                            {
+                                key: '0_1_0',
+                                label: 'Development'
+                            },
+                            {
+                                key: '0_1_1',
+                                label: 'UI/UX Design'
+                            }
+                        ]
+                    }
+                ]
+            },
+            selection: {}
+        };
+    },
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <OrganizationChart v-model:selectionKeys="selection" :value="data" collapsible selectionMode="multiple">
+        <template #person="slotProps">
+            <div class="flex flex-col">
+                <div class="flex flex-col items-center">
+                    <img :alt="slotProps.node.data.name" :src="slotProps.node.data.image" class="mb-4 w-12 h-12" />
+                    <span class="font-bold mb-2">{{ slotProps.node.data.name }}</span>
+                    <span>{{ slotProps.node.data.title }}</span>
+                </div>
+            </div>
+        </template>
+        <template #default="slotProps">
+            <span>{{ slotProps.node.label }}</span>
+        </template>
+    </OrganizationChart>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const data = ref({
+    key: '0',
+    type: 'person',
+    data: {
+        image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
+        name: 'Amy Elsner',
+        title: 'CEO'
+    },
+    children: [
+        {
+            key: '0_0',
+            type: 'person',
+            data: {
+                image: 'https://picsum.photos/seed/avatar-annafali/128/128',
+                name: 'Anna Fali',
+                title: 'CMO'
+            },
+            children: [
+                {
+                    key: '0_0_0',
+                    label: 'Sales'
+                },
+                {
+                    key: '0_0_"1',
+                    label: 'Marketing'
+                }
+            ]
+        },
+        {
+            key: '0_1',
+            type: 'person',
+            data: {
+                image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
+                name: 'Stephen Shaw',
+                title: 'CTO'
+            },
+            children: [
+                {
+                    key: '0_1_0',
+                    label: 'Development'
+                },
+                {
+                    key: '0_1_1',
+                    label: 'UI/UX Design'
+                }
+            ]
+        }
+    ]
+});
+const selection = ref({});
+<\/script>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Selection is enabled by defining the <i>selectionMode</i> to either "single" or "multiple" and specifying the <i>selectionKeys</i> with the v-model directive. Note that selection on a particular node can be disabled if the
+      <i>selectable</i> is false on the node instance.
+    </p>
+  </DocSectionText>
+  <div class="card overflow-x-auto">
+    <OrganizationChart v-model:selection-keys="selection" :value="data" collapsible selection-mode="multiple">
+      <template #person="slotProps">
+        <div class="flex flex-col">
+          <div class="flex flex-col items-center">
+            <img :alt="slotProps.node.data.name" :src="slotProps.node.data.image" class="mb-4 w-12 h-12">
+            <span class="font-bold mb-2">{{ slotProps.node.data.name }}</span>
+            <span>{{ slotProps.node.data.title }}</span>
+          </div>
+        </div>
+      </template>
+      <template #default="slotProps">
+        <span>{{ slotProps.node.label }}</span>
+      </template>
+    </OrganizationChart>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

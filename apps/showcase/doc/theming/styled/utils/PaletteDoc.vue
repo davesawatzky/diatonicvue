@@ -1,0 +1,22 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+import { palette } from '@primeuix/themes';
+
+// custom color
+const values1 = palette('#10b981');
+
+// copy an existing token set
+const primaryColor = palette('{blue}');
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Returns shades and tints of a given color from 50 to 950 as an object.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

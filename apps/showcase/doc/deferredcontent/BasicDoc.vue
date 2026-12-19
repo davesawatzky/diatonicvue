@@ -1,0 +1,81 @@
+<script setup lang="ts">
+import { useToast } from 'diatonicvue/usetoast'
+import { ref } from 'vue'
+
+const toast = useToast()
+
+const code = ref({
+  basic: `
+<DeferredContent @load="onImageLoad">
+    <img src="/images/nature/nature4.jpg" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
+</DeferredContent>
+`,
+  options: `
+<template>
+    <div class="card">
+        <Toast />
+        <div style="height: 1000px">Scroll down to lazy load an image.</div>
+
+        <DeferredContent @load="onImageLoad">
+            <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
+        </DeferredContent>
+    </div>
+</template>
+
+<script>
+export default {
+    methods: {
+        onImageLoad() {
+            this.$toast.add({ severity: 'success', summary: 'Image Initialized', detail: 'Scroll down to load the datatable', life: 2000 });
+        }
+    }
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card">
+        <Toast />
+        <div style="height: 1000px">Scroll down to lazy load an image.</div>
+
+        <DeferredContent @load="onImageLoad">
+            <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
+        </DeferredContent>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const onImageLoad = () => {
+    toast.add({ severity: 'success', summary: 'Image Initialized', detail: 'Scroll down to load the datatable', life: 2000 });
+};
+<\/script>
+`,
+})
+
+function onImageLoad() {
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Image loaded',
+    life: 2000,
+  })
+}
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>DeferredContent is used by wrapping the target.</p>
+  </DocSectionText>
+  <div class="card">
+    <div style="height: 1000px">
+      Scroll down to lazy load an image.
+    </div>
+
+    <DeferredContent @load="onImageLoad">
+      <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto">
+    </DeferredContent>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

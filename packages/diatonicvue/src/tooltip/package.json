@@ -1,0 +1,5 @@
+{
+  "main": "./Tooltip.ts",
+  "module": "./Tooltip.ts",
+  "types": "./Tooltip.d.ts"
+}

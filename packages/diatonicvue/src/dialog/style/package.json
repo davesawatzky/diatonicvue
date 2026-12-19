@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./DialogStyle.ts",
+  "module": "./DialogStyle.ts",
+  "types": "./DialogStyle.d.ts"
+}

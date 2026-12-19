@@ -1,0 +1,110 @@
+/**
+ *
+ * Fluid is a layout component to make descendant components span full width of their container.
+ *
+ *
+ * @module fluid
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { TransitionProps, VNode } from 'vue'
+
+export type FluidPassThroughOptionType = FluidPassThroughAttributes | ((options: FluidPassThroughMethodOptions) => FluidPassThroughAttributes | string) | string | null | undefined
+
+export type FluidPassThroughTransitionType = TransitionProps | ((options: FluidPassThroughMethodOptions) => TransitionProps) | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface FluidPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: FluidProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link FluidProps.pt}
+ */
+export interface FluidPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: FluidPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface FluidPassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines valid properties in Fluid component.
+ */
+export interface FluidProps {
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {FluidPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<FluidPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+
+/**
+ * Defines valid slots in Fluid component.
+ */
+export interface FluidSlots {
+  /**
+   * Default content slot.
+   */
+  default: () => VNode[]
+}
+
+/**
+ * Defines valid emits in Fluid component.
+ */
+export interface FluidEmitsOptions {}
+
+export type FluidEmits = EmitFn<FluidEmitsOptions>

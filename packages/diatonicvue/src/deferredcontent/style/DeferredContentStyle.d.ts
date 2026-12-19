@@ -1,0 +1,16 @@
+/**
+ *
+ * DeferredContent postpones the loading the content that is initially not in the viewport until it becomes visible on scroll.
+ *
+ *
+ * @module deferredcontentstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum DeferredContentClasses {
+}
+export interface DeferredContentStyle extends BaseStyle {
+}
+declare const deferredContentStyle: BaseStyle
+export default deferredContentStyle

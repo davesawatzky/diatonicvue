@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./Steps.vue",
+  "module": "./Steps.vue",
+  "types": "./Steps.d.ts",
+  "browser": {
+    "./sfc": "./Steps.vue"
+  }
+}

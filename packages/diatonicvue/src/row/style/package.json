@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./RowStyle.ts",
+  "module": "./RowStyle.ts",
+  "types": "./RowStyle.d.ts"
+}

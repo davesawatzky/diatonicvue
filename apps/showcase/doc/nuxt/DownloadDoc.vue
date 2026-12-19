@@ -1,0 +1,29 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+# Using npm
+npm install diatonicvue @primeuix/themes
+npm install --save-dev @diatonicvue/nuxt-module
+
+# Using yarn
+yarn add diatonicvue @primeuix/themes
+yarn add --dev @diatonicvue/nuxt-module
+
+# Using pnpm
+pnpm add diatonicvue @primeuix/themes
+pnpm add -D @diatonicvue/nuxt-module
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      DiatonicVue is available for download on <a href="https://www.npmjs.com/package/diatonicvue">npm registry</a> along with the official
+      <a href="https://www.npmjs.com/package/@diatonicvue/nuxt-module" target="_blank" rel="noopener noreferrer">@diatonicvue/nuxt-module</a>.
+    </p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code hide-stack-blitz />
+</template>

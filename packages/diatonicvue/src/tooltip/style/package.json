@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TooltipStyle.ts",
+  "module": "./TooltipStyle.ts",
+  "types": "./TooltipStyle.d.ts"
+}

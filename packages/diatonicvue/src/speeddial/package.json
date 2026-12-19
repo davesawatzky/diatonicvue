@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./SpeedDial.vue",
+  "module": "./SpeedDial.vue",
+  "types": "./SpeedDial.d.ts",
+  "browser": {
+    "./sfc": "./SpeedDial.vue"
+  }
+}

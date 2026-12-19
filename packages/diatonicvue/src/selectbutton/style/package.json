@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./SelectButtonStyle.ts",
+  "module": "./SelectButtonStyle.ts",
+  "types": "./SelectButtonStyle.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./DividerStyle.ts",
+  "module": "./DividerStyle.ts",
+  "types": "./DividerStyle.d.ts"
+}

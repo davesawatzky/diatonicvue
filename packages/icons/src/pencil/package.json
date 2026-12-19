@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./PencilIcon.vue",
+  "module": "./PencilIcon.vue",
+  "types": "./PencilIcon.d.ts",
+  "browser": {
+    "./sfc": "./PencilIcon.vue"
+  }
+}

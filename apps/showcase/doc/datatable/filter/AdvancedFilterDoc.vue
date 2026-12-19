@@ -1,0 +1,854 @@
+<script setup lang="ts">
+import type { DataTableFilterMetaData, DataTableOperatorFilterMetaData } from 'diatonicvue/datatable'
+import type { Customer } from '@/service/CustomerService'
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api'
+import { ref } from 'vue'
+import { CustomerService } from '@/service/CustomerService'
+
+type CustomerWithDate = Omit<Customer, 'date'> & { date: string | Date }
+
+interface CustomerFilters {
+  global: { value: string | null, matchMode: string }
+  [key: string]: DataTableFilterMetaData | DataTableOperatorFilterMetaData
+}
+
+const customers = ref<CustomerWithDate[]>([])
+const filters = ref<CustomerFilters>({
+  global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+})
+const representatives = ref([
+  {
+    name: 'Amy Elsner',
+    image: 'amyelsner.png',
+  },
+  {
+    name: 'Anna Fali',
+    image: 'annafali.png',
+  },
+  {
+    name: 'Asiya Javayant',
+    image: 'asiyajavayant.png',
+  },
+  {
+    name: 'Bernardo Dominic',
+    image: 'bernardodominic.png',
+  },
+  {
+    name: 'Elwin Sharvill',
+    image: 'elwinsharvill.png',
+  },
+  {
+    name: 'Ioni Bowcher',
+    image: 'ionibowcher.png',
+  },
+  {
+    name: 'Ivan Magalhaes',
+    image: 'ivanmagalhaes.png',
+  },
+  {
+    name: 'Onyama Limba',
+    image: 'onyamalimba.png',
+  },
+  {
+    name: 'Stephen Shaw',
+    image: 'stephenshaw.png',
+  },
+  {
+    name: 'XuXue Feng',
+    image: 'xuxuefeng.png',
+  },
+])
+const statuses = ref([
+  'unqualified',
+  'qualified',
+  'new',
+  'negotiation',
+  'renewal',
+  'proposal',
+])
+const loading = ref(true)
+const code = ref({
+  basic: `
+<DataTable v-model:filters="filters" :value="customers" paginator showGridlines :rows="10" dataKey="id"
+        filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
+    <template #header>
+        <div class="flex justify-between">
+            <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+            <IconField>
+                <InputIcon>
+                    <i class="di di-search" />
+                </InputIcon>
+                <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
+            </IconField>
+        </div>
+    </template>
+    <template #empty> No customers found. </template>
+    <template #loading> Loading customers data. Please wait. </template>
+    <Column field="name" header="Name" style="min-width: 12rem">
+        <template #body="{ data }">
+            {{ data.name }}
+        </template>
+        <template #filter="{ filterModel }">
+            <InputText v-model="filterModel.value" type="text" placeholder="Search by name" />
+        </template>
+    </Column>
+    <Column header="Country" filterField="country.name" style="min-width: 12rem">
+        <template #body="{ data }">
+            <div class="flex items-center gap-2">
+                <img alt="flag" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="\`flag flag-\${data.country.code}\`" style="width: 24px" />
+                <span>{{ data.country.name }}</span>
+            </div>
+        </template>
+        <template #filter="{ filterModel }">
+            <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
+        </template>
+        <template #filterclear="{ filterCallback }">
+            <Button type="button" icon="di di-times" @click="filterCallback()" severity="secondary"></Button>
+        </template>
+        <template #filterapply="{ filterCallback }">
+            <Button type="button" icon="di di-check" @click="filterCallback()" severity="success"></Button>
+        </template>
+        <template #filterfooter>
+            <div class="px-4 pt-0 pb-4 text-center">Customized Buttons</div>
+        </template>
+    </Column>
+    <Column header="Agent" filterField="representative" :showFilterMatchModes="false" :filterMenuStyle="{ width: '14rem' }" style="min-width: 14rem">
+        <template #body="{ data }">
+            <div class="flex items-center gap-2">
+                <img :alt="data.representative.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${data.representative.image}\`" style="width: 32px" />
+                <span>{{ data.representative.name }}</span>
+            </div>
+        </template>
+        <template #filter="{ filterModel }">
+            <MultiSelect v-model="filterModel.value" :options="representatives" optionLabel="name" placeholder="Any">
+                <template #option="slotProps">
+                    <div class="flex items-center gap-2">
+                        <img :alt="slotProps.option.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${slotProps.option.image}\`" style="width: 32px" />
+                        <span>{{ slotProps.option.name }}</span>
+                    </div>
+                </template>
+            </MultiSelect>
+        </template>
+    </Column>
+    <Column header="Date" filterField="date" dataType="date" style="min-width: 10rem">
+        <template #body="{ data }">
+            {{ formatDate(data.date) }}
+        </template>
+        <template #filter="{ filterModel }">
+            <DatePicker v-model="filterModel.value" dateFormat="mm/dd/yy" placeholder="mm/dd/yyyy" />
+        </template>
+    </Column>
+    <Column header="Balance" filterField="balance" dataType="numeric" style="min-width: 10rem">
+        <template #body="{ data }">
+            {{ formatCurrency(data.balance) }}
+        </template>
+        <template #filter="{ filterModel }">
+            <InputNumber v-model="filterModel.value" mode="currency" currency="USD" locale="en-US" />
+        </template>
+    </Column>
+    <Column header="Status" field="status" :filterMenuStyle="{ width: '14rem' }" style="min-width: 12rem">
+        <template #body="{ data }">
+            <Tag :value="data.status" :severity="getSeverity(data.status)" />
+        </template>
+        <template #filter="{ filterModel }">
+            <Select v-model="filterModel.value" :options="statuses" placeholder="Select One" showClear>
+                <template #option="slotProps">
+                    <Tag :value="slotProps.option" :severity="getSeverity(slotProps.option)" />
+                </template>
+            </Select>
+        </template>
+    </Column>
+    <Column field="activity" header="Activity" :showFilterMatchModes="false" style="min-width: 12rem">
+        <template #body="{ data }">
+            <ProgressBar :value="data.activity" :showValue="false" style="height: 6px"></ProgressBar>
+        </template>
+        <template #filter="{ filterModel }">
+            <Slider v-model="filterModel.value" range class="m-4"></Slider>
+            <div class="flex items-center justify-between px-2">
+                <span>{{ filterModel.value ? filterModel.value[0] : 0 }}</span>
+                <span>{{ filterModel.value ? filterModel.value[1] : 100 }}</span>
+            </div>
+        </template>
+    </Column>
+    <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
+        <template #body="{ data }">
+            <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }"></i>
+        </template>
+        <template #filter="{ filterModel }">
+            <label for="verified-filter" class="font-bold"> Verified </label>
+            <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary inputId="verified-filter" />
+        </template>
+    </Column>
+</DataTable>
+`,
+  options: `
+<template>
+    <div class="card">
+        <DataTable v-model:filters="filters" :value="customers" paginator showGridlines :rows="10" dataKey="id"
+                filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
+            <template #header>
+                <div class="flex justify-between">
+                    <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+                    <IconField>
+                        <InputIcon>
+                            <i class="di di-search" />
+                        </InputIcon>
+                        <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
+                    </IconField>
+                </div>
+            </template>
+            <template #empty> No customers found. </template>
+            <template #loading> Loading customers data. Please wait. </template>
+            <Column field="name" header="Name" style="min-width: 12rem">
+                <template #body="{ data }">
+                    {{ data.name }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Search by name" />
+                </template>
+            </Column>
+            <Column header="Country" filterField="country.name" style="min-width: 12rem">
+                <template #body="{ data }">
+                    <div class="flex items-center gap-2">
+                        <img alt="flag" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="\`flag flag-\${data.country.code}\`" style="width: 24px" />
+                        <span>{{ data.country.name }}</span>
+                    </div>
+                </template>
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
+                </template>
+                <template #filterclear="{ filterCallback }">
+                    <Button type="button" icon="di di-times" @click="filterCallback()" severity="secondary"></Button>
+                </template>
+                <template #filterapply="{ filterCallback }">
+                    <Button type="button" icon="di di-check" @click="filterCallback()" severity="success"></Button>
+                </template>
+                <template #filterfooter>
+                    <div class="px-4 pt-0 pb-4 text-center">Customized Buttons</div>
+                </template>
+            </Column>
+            <Column header="Agent" filterField="representative" :showFilterMatchModes="false" :filterMenuStyle="{ width: '14rem' }" style="min-width: 14rem">
+                <template #body="{ data }">
+                    <div class="flex items-center gap-2">
+                        <img :alt="data.representative.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${data.representative.image}\`" style="width: 32px" />
+                        <span>{{ data.representative.name }}</span>
+                    </div>
+                </template>
+                <template #filter="{ filterModel }">
+                    <MultiSelect v-model="filterModel.value" :options="representatives" optionLabel="name" placeholder="Any">
+                        <template #option="slotProps">
+                            <div class="flex items-center gap-2">
+                                <img :alt="slotProps.option.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${slotProps.option.image}\`" style="width: 32px" />
+                                <span>{{ slotProps.option.name }}</span>
+                            </div>
+                        </template>
+                    </MultiSelect>
+                </template>
+            </Column>
+            <Column header="Date" filterField="date" dataType="date" style="min-width: 10rem">
+                <template #body="{ data }">
+                    {{ formatDate(data.date) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <DatePicker v-model="filterModel.value" dateFormat="mm/dd/yy" placeholder="mm/dd/yyyy" />
+                </template>
+            </Column>
+            <Column header="Balance" filterField="balance" dataType="numeric" style="min-width: 10rem">
+                <template #body="{ data }">
+                    {{ formatCurrency(data.balance) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <InputNumber v-model="filterModel.value" mode="currency" currency="USD" locale="en-US" />
+                </template>
+            </Column>
+            <Column header="Status" field="status" :filterMenuStyle="{ width: '14rem' }" style="min-width: 12rem">
+                <template #body="{ data }">
+                    <Tag :value="data.status" :severity="getSeverity(data.status)" />
+                </template>
+                <template #filter="{ filterModel }">
+                    <Select v-model="filterModel.value" :options="statuses" placeholder="Select One" showClear>
+                        <template #option="slotProps">
+                            <Tag :value="slotProps.option" :severity="getSeverity(slotProps.option)" />
+                        </template>
+                    </Select>
+                </template>
+            </Column>
+            <Column field="activity" header="Activity" :showFilterMatchModes="false" style="min-width: 12rem">
+                <template #body="{ data }">
+                    <ProgressBar :value="data.activity" :showValue="false" style="height: 6px"></ProgressBar>
+                </template>
+                <template #filter="{ filterModel }">
+                    <Slider v-model="filterModel.value" range class="m-4"></Slider>
+                    <div class="flex items-center justify-between px-2">
+                        <span>{{ filterModel.value ? filterModel.value[0] : 0 }}</span>
+                        <span>{{ filterModel.value ? filterModel.value[1] : 100 }}</span>
+                    </div>
+                </template>
+            </Column>
+            <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
+                <template #body="{ data }">
+                    <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }"></i>
+                </template>
+                <template #filter="{ filterModel }">
+                    <label for="verified-filter" class="font-bold"> Verified </label>
+                    <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary inputId="verified-filter" />
+                </template>
+            </Column>
+        </DataTable>
+    </div>
+</template>
+
+<script>
+import { CustomerService } from '@/service/CustomerService';
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api';
+
+export default {
+    data() {
+        return {
+            customers: null,
+            filters: null,
+            representatives: [
+                { name: 'Amy Elsner', image: 'amyelsner.png' },
+                { name: 'Anna Fali', image: 'annafali.png' },
+                { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
+                { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
+                { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
+                { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
+                { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
+                { name: 'Onyama Limba', image: 'onyamalimba.png' },
+                { name: 'Stephen Shaw', image: 'stephenshaw.png' },
+                { name: 'XuXue Feng', image: 'xuxuefeng.png' }
+            ],
+            statuses: ['unqualified', 'qualified', 'new', 'negotiation', 'renewal', 'proposal'],
+            loading: true
+        };
+    },
+    created() {
+        this.initFilters();
+    },
+    mounted() {
+        CustomerService.getCustomersMedium().then((data) => {
+            this.customers = this.getCustomers(data);
+            this.loading = false;
+        });
+    },
+    methods: {
+        formatDate(value) {
+            return value.toLocaleDateString('en-US', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        },
+        formatCurrency(value) {
+            return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        },
+        clearFilter() {
+            this.initFilters();
+        },
+        initFilters() {
+            this.filters = {
+                global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+                name: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+                'country.name': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+                representative: { value: null, matchMode: FilterMatchMode.IN },
+                date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] },
+                balance: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
+                status: { operator: FilterOperator.OR, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
+                activity: { value: [0, 100], matchMode: FilterMatchMode.BETWEEN },
+                verified: { value: null, matchMode: FilterMatchMode.EQUALS }
+            };
+        },
+        getCustomers(data) {
+            return [...(data || [])].map((d) => {
+                d.date = new Date(d.date);
+
+                return d;
+            });
+        },
+        getSeverity(status) {
+            switch (status) {
+                case 'unqualified':
+                    return 'danger';
+
+                case 'qualified':
+                    return 'success';
+
+                case 'new':
+                    return 'info';
+
+                case 'negotiation':
+                    return 'warn';
+
+                case 'renewal':
+                    return null;
+            }
+        }
+    }
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card">
+        <DataTable v-model:filters="filters" :value="customers" paginator showGridlines :rows="10" dataKey="id"
+                filterDisplay="menu" :loading="loading" :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']">
+            <template #header>
+                <div class="flex justify-between">
+                    <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+                    <IconField>
+                        <InputIcon>
+                            <i class="di di-search" />
+                        </InputIcon>
+                        <InputText v-model="filters['global'].value" placeholder="Keyword Search" />
+                    </IconField>
+                </div>
+            </template>
+            <template #empty> No customers found. </template>
+            <template #loading> Loading customers data. Please wait. </template>
+            <Column field="name" header="Name" style="min-width: 12rem">
+                <template #body="{ data }">
+                    {{ data.name }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Search by name" />
+                </template>
+            </Column>
+            <Column header="Country" filterField="country.name" style="min-width: 12rem">
+                <template #body="{ data }">
+                    <div class="flex items-center gap-2">
+                        <img alt="flag" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="\`flag flag-\${data.country.code}\`" style="width: 24px" />
+                        <span>{{ data.country.name }}</span>
+                    </div>
+                </template>
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
+                </template>
+                <template #filterclear="{ filterCallback }">
+                    <Button type="button" icon="di di-times" @click="filterCallback()" severity="secondary"></Button>
+                </template>
+                <template #filterapply="{ filterCallback }">
+                    <Button type="button" icon="di di-check" @click="filterCallback()" severity="success"></Button>
+                </template>
+                <template #filterfooter>
+                    <div class="px-4 pt-0 pb-4 text-center">Customized Buttons</div>
+                </template>
+            </Column>
+            <Column header="Agent" filterField="representative" :showFilterMatchModes="false" :filterMenuStyle="{ width: '14rem' }" style="min-width: 14rem">
+                <template #body="{ data }">
+                    <div class="flex items-center gap-2">
+                        <img :alt="data.representative.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${data.representative.image}\`" style="width: 32px" />
+                        <span>{{ data.representative.name }}</span>
+                    </div>
+                </template>
+                <template #filter="{ filterModel }">
+                    <MultiSelect v-model="filterModel.value" :options="representatives" optionLabel="name" placeholder="Any">
+                        <template #option="slotProps">
+                            <div class="flex items-center gap-2">
+                                <img :alt="slotProps.option.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${slotProps.option.image}\`" style="width: 32px" />
+                                <span>{{ slotProps.option.name }}</span>
+                            </div>
+                        </template>
+                    </MultiSelect>
+                </template>
+            </Column>
+            <Column header="Date" filterField="date" dataType="date" style="min-width: 10rem">
+                <template #body="{ data }">
+                    {{ formatDate(data.date) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <DatePicker v-model="filterModel.value" dateFormat="mm/dd/yy" placeholder="mm/dd/yyyy" />
+                </template>
+            </Column>
+            <Column header="Balance" filterField="balance" dataType="numeric" style="min-width: 10rem">
+                <template #body="{ data }">
+                    {{ formatCurrency(data.balance) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <InputNumber v-model="filterModel.value" mode="currency" currency="USD" locale="en-US" />
+                </template>
+            </Column>
+            <Column header="Status" field="status" :filterMenuStyle="{ width: '14rem' }" style="min-width: 12rem">
+                <template #body="{ data }">
+                    <Tag :value="data.status" :severity="getSeverity(data.status)" />
+                </template>
+                <template #filter="{ filterModel }">
+                    <Select v-model="filterModel.value" :options="statuses" placeholder="Select One" showClear>
+                        <template #option="slotProps">
+                            <Tag :value="slotProps.option" :severity="getSeverity(slotProps.option)" />
+                        </template>
+                    </Select>
+                </template>
+            </Column>
+            <Column field="activity" header="Activity" :showFilterMatchModes="false" style="min-width: 12rem">
+                <template #body="{ data }">
+                    <ProgressBar :value="data.activity" :showValue="false" style="height: 6px"></ProgressBar>
+                </template>
+                <template #filter="{ filterModel }">
+                    <Slider v-model="filterModel.value" range class="m-4"></Slider>
+                    <div class="flex items-center justify-between px-2">
+                        <span>{{ filterModel.value ? filterModel.value[0] : 0 }}</span>
+                        <span>{{ filterModel.value ? filterModel.value[1] : 100 }}</span>
+                    </div>
+                </template>
+            </Column>
+            <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
+                <template #body="{ data }">
+                    <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }"></i>
+                </template>
+                <template #filter="{ filterModel }">
+                    <label for="verified-filter" class="font-bold"> Verified </label>
+                    <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary inputId="verified-filter" />
+                </template>
+            </Column>
+        </DataTable>
+    </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { CustomerService } from '@/service/CustomerService';
+import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api';
+
+const customers = ref();
+const filters = ref();
+const representatives = ref([
+    { name: 'Amy Elsner', image: 'amyelsner.png' },
+    { name: 'Anna Fali', image: 'annafali.png' },
+    { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
+    { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
+    { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
+    { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
+    { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
+    { name: 'Onyama Limba', image: 'onyamalimba.png' },
+    { name: 'Stephen Shaw', image: 'stephenshaw.png' },
+    { name: 'XuXue Feng', image: 'xuxuefeng.png' }
+]);
+const statuses = ref(['unqualified', 'qualified', 'new', 'negotiation', 'renewal', 'proposal']);
+const loading = ref(true);
+
+onMounted(() => {
+    CustomerService.getCustomersMedium().then((data) => {
+        customers.value = getCustomers(data);
+        loading.value = false;
+    });
+});
+
+
+const initFilters = () => {
+    filters.value = {
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        name: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+        'country.name': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+        representative: { value: null, matchMode: FilterMatchMode.IN },
+        date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] },
+        balance: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
+        status: { operator: FilterOperator.OR, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
+        activity: { value: [0, 100], matchMode: FilterMatchMode.BETWEEN },
+        verified: { value: null, matchMode: FilterMatchMode.EQUALS }
+    };
+};
+
+initFilters();
+
+const formatDate = (value) => {
+    return value.toLocaleDateString('en-US', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    });
+};
+const formatCurrency = (value) => {
+    return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+};
+const clearFilter = () => {
+    initFilters();
+};
+const getCustomers = (data) => {
+    return [...(data || [])].map((d) => {
+        d.date = new Date(d.date);
+
+        return d;
+    });
+};
+const getSeverity = (status) => {
+    switch (status) {
+        case 'unqualified':
+            return 'danger';
+
+        case 'qualified':
+            return 'success';
+
+        case 'new':
+            return 'info';
+
+        case 'negotiation':
+            return 'warn';
+
+        case 'renewal':
+            return null;
+    }
+};
+<\/script>
+`,
+  data: `
+{
+    id: 1000,
+    name: 'James Butt',
+    country: {
+        name: 'Algeria',
+        code: 'dz'
+    },
+    company: 'Benton, John B Jr',
+    date: '2015-09-13',
+    status: 'unqualified',
+    verified: true,
+    activity: 17,
+    representative: {
+        name: 'Ioni Bowcher',
+        image: 'ionibowcher.png'
+    },
+    balance: 70663
+},
+...`,
+})
+
+function loadDemoData() {
+  CustomerService.getCustomersMedium().then((data) => {
+    customers.value = getCustomers(data)
+    loading.value = false
+  })
+}
+function formatDate(value: Date) {
+  return value.toLocaleDateString('en-US', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+}
+function formatCurrency(value: number) {
+  return value.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  })
+}
+function clearFilter() {
+  initFilters()
+}
+function initFilters() {
+  filters.value = {
+    'global': {
+      value: null,
+      matchMode: FilterMatchMode.CONTAINS,
+    },
+    'name': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.STARTS_WITH,
+        },
+      ],
+    },
+    'country.name': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.STARTS_WITH,
+        },
+      ],
+    },
+    'representative': {
+      value: null,
+      matchMode: FilterMatchMode.IN,
+    },
+    'date': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.DATE_IS,
+        },
+      ],
+    },
+    'balance': {
+      operator: FilterOperator.AND,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.EQUALS,
+        },
+      ],
+    },
+    'status': {
+      operator: FilterOperator.OR,
+      constraints: [
+        {
+          value: null,
+          matchMode: FilterMatchMode.EQUALS,
+        },
+      ],
+    },
+    'activity': {
+      value: [0, 100],
+      matchMode: FilterMatchMode.BETWEEN,
+    },
+    'verified': {
+      value: null,
+      matchMode: FilterMatchMode.EQUALS,
+    },
+  }
+}
+function getCustomers(data: Customer[]): CustomerWithDate[] {
+  return [
+    ...(data || []),
+  ].map(d => ({
+    ...d,
+    date: new Date(d.date),
+  }))
+}
+function getSeverity(status: string) {
+  switch (status) {
+    case 'unqualified':
+      return 'danger'
+    case 'qualified':
+      return 'success'
+    case 'new':
+      return 'info'
+    case 'negotiation':
+      return 'warn'
+    case 'renewal':
+      return undefined
+  }
+}
+
+initFilters()
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>When <i>filterDisplay</i> is set as <i>menu</i>, filtering UI is placed inside a popover with support for multiple constraints and advanced templating.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable v-model:filters="filters" :value="customers" paginator show-gridlines :rows="10" data-key="id" filter-display="menu" :loading="loading" :global-filter-fields="['name', 'country.name', 'representative.name', 'balance', 'status']">
+        <template #header>
+          <div class="flex justify-between">
+            <Button type="button" icon="di di-filter-slash" label="Clear" variant="outlined" @click="clearFilter()" />
+            <IconField>
+              <InputIcon>
+                <i class="di di-search" />
+              </InputIcon>
+              <InputText v-model="filters.global.value" placeholder="Keyword Search" />
+            </IconField>
+          </div>
+        </template>
+        <template #empty>
+          No customers found.
+        </template>
+        <template #loading>
+          Loading customers data. Please wait.
+        </template>
+        <Column field="name" header="Name" style="min-width: 12rem">
+          <template #body="{ data }">
+            {{ data.name }}
+          </template>
+          <template #filter="{ filterModel }">
+            <InputText v-model="filterModel.value" type="text" placeholder="Search by name" />
+          </template>
+        </Column>
+        <Column header="Country" filter-field="country.name" style="min-width: 12rem">
+          <template #body="{ data }">
+            <div class="flex items-center gap-2">
+              <img alt="flag" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="`flag flag-${data.country.code}`" style="width: 24px">
+              <span>{{ data.country.name }}</span>
+            </div>
+          </template>
+          <template #filter="{ filterModel }">
+            <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
+          </template>
+          <template #filterclear="{ filterCallback }">
+            <Button type="button" icon="di di-times" severity="secondary" @click="filterCallback()" />
+          </template>
+          <template #filterapply="{ filterCallback }">
+            <Button type="button" icon="di di-check" severity="success" @click="filterCallback()" />
+          </template>
+          <template #filterfooter>
+            <div class="px-4 pt-0 pb-4 text-center">
+              Customized Buttons
+            </div>
+          </template>
+        </Column>
+        <Column header="Agent" filter-field="representative" :show-filter-match-modes="false" :filter-menu-style="{ width: '14rem' }" style="min-width: 14rem">
+          <template #body="{ data }">
+            <div class="flex items-center gap-2">
+              <img :alt="data.representative.name" :src="`https://primefaces.org/cdn/primevue/images/avatar/${data.representative.image}`" style="width: 32px">
+              <span>{{ data.representative.name }}</span>
+            </div>
+          </template>
+          <template #filter="{ filterModel }">
+            <MultiSelect v-model="filterModel.value" :options="representatives" option-label="name" placeholder="Any">
+              <template #option="slotProps">
+                <div class="flex items-center gap-2">
+                  <img :alt="slotProps.option.name" :src="`https://primefaces.org/cdn/primevue/images/avatar/${slotProps.option.image}`" style="width: 32px">
+                  <span>{{ slotProps.option.name }}</span>
+                </div>
+              </template>
+            </MultiSelect>
+          </template>
+        </Column>
+        <Column header="Date" filter-field="date" data-type="date" style="min-width: 10rem">
+          <template #body="{ data }">
+            {{ formatDate(data.date) }}
+          </template>
+          <template #filter="{ filterModel }">
+            <DatePicker v-model="filterModel.value" date-format="mm/dd/yy" placeholder="mm/dd/yyyy" />
+          </template>
+        </Column>
+        <Column header="Balance" filter-field="balance" data-type="numeric" style="min-width: 10rem">
+          <template #body="{ data }">
+            {{ formatCurrency(data.balance) }}
+          </template>
+          <template #filter="{ filterModel }">
+            <InputNumber v-model="filterModel.value" mode="currency" currency="USD" locale="en-US" />
+          </template>
+        </Column>
+        <Column header="Status" field="status" :filter-menu-style="{ width: '14rem' }" style="min-width: 12rem">
+          <template #body="{ data }">
+            <Tag :value="data.status" :severity="getSeverity(data.status)" />
+          </template>
+          <template #filter="{ filterModel }">
+            <Select v-model="filterModel.value" :options="statuses" placeholder="Select One" show-clear>
+              <template #option="slotProps">
+                <Tag :value="slotProps.option" :severity="getSeverity(slotProps.option)" />
+              </template>
+            </Select>
+          </template>
+        </Column>
+        <Column field="activity" header="Activity" :show-filter-match-modes="false" style="min-width: 12rem">
+          <template #body="{ data }">
+            <ProgressBar :value="data.activity" :show-value="false" style="height: 6px" />
+          </template>
+          <template #filter="{ filterModel }">
+            <Slider v-model="filterModel.value" range class="m-4" />
+            <div class="flex items-center justify-between px-2">
+              <span>{{ filterModel.value ? filterModel.value[0] : 0 }}</span>
+              <span>{{ filterModel.value ? filterModel.value[1] : 100 }}</span>
+            </div>
+          </template>
+        </Column>
+        <Column field="verified" header="Verified" data-type="boolean" body-class="text-center" style="min-width: 8rem">
+          <template #body="{ data }">
+            <i class="di" :class="{ 'di-check-circle text-green-500 ': data.verified, 'di-times-circle text-red-500': !data.verified }" />
+          </template>
+          <template #filter="{ filterModel }">
+            <label for="verified-filter" class="font-bold"> Verified </label>
+            <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary input-id="verified-filter" />
+          </template>
+        </Column>
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['CustomerService']" />
+</template>

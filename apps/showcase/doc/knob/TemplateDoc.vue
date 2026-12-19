@@ -1,0 +1,50 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(60)
+const code = ref({
+  basic: `
+<Knob v-model="value" valueTemplate="{value}%" />
+`,
+  options: `
+<template>
+    <div class="card flex justify-center">
+        <Knob v-model="value" valueTemplate="{value}%" />
+    </div>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            value: 60
+        }
+    }
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card flex justify-center">
+        <Knob v-model="value" valueTemplate="{value}%" />
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const value = ref(60);
+<\/script>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>The label can be customized with the <i>valueTemplate</i> property using either a template string or a function.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Knob v-model="value" value-template="{value}%" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

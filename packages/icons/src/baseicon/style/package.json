@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./BaseIconStyle.ts",
+  "module": "./BaseIconStyle.ts",
+  "types": "./BaseIconStyle.d.ts"
+}

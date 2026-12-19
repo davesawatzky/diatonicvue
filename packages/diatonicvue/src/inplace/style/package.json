@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./InplaceStyle.ts",
+  "module": "./InplaceStyle.ts",
+  "types": "./InplaceStyle.d.ts"
+}

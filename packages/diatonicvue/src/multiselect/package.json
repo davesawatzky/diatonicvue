@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./MultiSelect.vue",
+  "module": "./MultiSelect.vue",
+  "types": "./MultiSelect.d.ts",
+  "browser": {
+    "./sfc": "./MultiSelect.vue"
+  }
+}

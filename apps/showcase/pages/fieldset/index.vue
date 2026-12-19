@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/fieldset/AccessibilityDoc.vue'
+import BasicDoc from '@/doc/fieldset/BasicDoc.vue'
+import ImportDoc from '@/doc/fieldset/ImportDoc.vue'
+import PTComponent from '@/doc/fieldset/pt/index.vue'
+import TemplateDoc from '@/doc/fieldset/TemplateDoc.vue'
+import ThemingDoc from '@/doc/fieldset/theming/index.vue'
+import ToggleableDoc from '@/doc/fieldset/ToggleableDoc.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'toggleable',
+    label: 'Toggleable',
+    component: ToggleableDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent title="Vue Fieldset Component" header="Fieldset" description="Fieldset is a grouping component with a content toggle feature." :component-docs="docs" :api-docs="['Fieldset']" :pt-tab-component="ptComponent" :theming-docs="themingDoc" />
+</template>

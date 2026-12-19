@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-16",
+  "note": "any-ratchet baselines (dts-retirement T3.2 / plan decision 4). Coarse /\\bany\\b/ count over packages/*/src (.ts incl .d.ts + .vue + .js). Totals may only DECREASE; update only on a decrease.",
+  "packages": {
+    "diatonicvue": 1720,
+    "core": 351,
+    "icons": 5,
+    "forms": 131
+  }
+}

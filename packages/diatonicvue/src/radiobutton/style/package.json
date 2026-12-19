@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./RadioButtonStyle.ts",
+  "module": "./RadioButtonStyle.ts",
+  "types": "./RadioButtonStyle.d.ts"
+}

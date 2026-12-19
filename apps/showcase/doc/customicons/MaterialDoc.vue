@@ -1,0 +1,20 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+<Select>
+    <template #dropdownicon>
+        <span class="material-icons">arrow_drop_down</span>
+    </template>
+</Select>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p><a href="https://fonts.google.com/icons">Material icons</a> is the official icon library based on Google Material Design.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code hide-stack-blitz />
+</template>

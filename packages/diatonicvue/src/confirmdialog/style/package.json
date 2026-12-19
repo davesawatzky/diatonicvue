@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ConfirmDialogStyle.ts",
+  "module": "./ConfirmDialogStyle.ts",
+  "types": "./ConfirmDialogStyle.d.ts"
+}

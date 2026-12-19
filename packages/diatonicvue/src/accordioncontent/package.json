@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./AccordionContent.vue",
+  "module": "./AccordionContent.vue",
+  "types": "./AccordionContent.d.ts",
+  "browser": {
+    "./sfc": "./AccordionContent.vue"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ButtonGroupStyle.ts",
+  "module": "./ButtonGroupStyle.ts",
+  "types": "./ButtonGroupStyle.d.ts"
+}

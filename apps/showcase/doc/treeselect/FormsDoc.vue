@@ -1,0 +1,148 @@
+<script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
+import { useToast } from 'diatonicvue/usetoast'
+import { onMounted, ref } from 'vue'
+import { z } from 'zod'
+import { NodeService } from '@/service/NodeService'
+
+const toast = useToast()
+
+const initialValues = ref({
+  node: null,
+})
+const resolver = ref(zodResolver(z.object({
+  node: z.union([
+    z.record(z.string(), z.boolean()),
+    z.literal(null),
+  ]).refine(obj => obj !== null && Object.keys(obj).length > 0, {
+    message: 'Selection is required.',
+  }),
+})))
+const nodes = ref<TreeNode[]>([])
+const code = ref({
+  basic: `
+<Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full md:w-80">
+    <div class="flex flex-col gap-1">
+        <TreeSelect name="node" :options="nodes" placeholder="Select Item" fluid />
+        <Message v-if="$form.node?.invalid" severity="error" size="small" variant="simple">{{ $form.node.error?.message }}</Message>
+    </div>
+    <Button type="submit" severity="secondary" label="Submit" />
+</Form>
+`,
+  options: `
+<template>
+    <div class="card flex justify-center">
+        <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full md:w-80">
+            <div class="flex flex-col gap-1">
+                <TreeSelect name="node" :options="nodes" placeholder="Select Item" fluid />
+                <Message v-if="$form.node?.invalid" severity="error" size="small" variant="simple">{{ $form.node.error?.message }}</Message>
+            </div>
+            <Button type="submit" severity="secondary" label="Submit" />
+        </Form>
+    </div>
+</template>
+
+<script>
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { z } from 'zod';
+import { NodeService } from '/service/NodeService';
+
+export default {
+    data() {
+        return {
+            initialValues: {
+                node: null
+            },
+            resolver: zodResolver(
+                z.object({
+                    node: z.union([z.record(z.string(), z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
+                })
+            ),
+            nodes: null,
+        }
+    },
+    methods: {
+        onFormSubmit({ valid }) {
+            if (valid) {
+                this.$toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
+            }
+        }
+    }
+}
+<\/script>
+
+`,
+  composition: `
+<template>
+    <div class="card flex justify-center">
+        <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-full md:w-80">
+            <div class="flex flex-col gap-1">
+                <TreeSelect name="node" :options="nodes" placeholder="Select Item" fluid />
+                <Message v-if="$form.node?.invalid" severity="error" size="small" variant="simple">{{ $form.node.error?.message }}</Message>
+            </div>
+            <Button type="submit" severity="secondary" label="Submit" />
+        </Form>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
+import { useToast } from "diatonicvue/usetoast";
+import { z } from 'zod';
+import { NodeService } from '/service/NodeService';
+
+const toast = useToast();
+const initialValues = ref({
+    node: null
+});
+const resolver = ref(zodResolver(
+    z.object({
+        node: z.union([z.record(z.string(), z.boolean()), z.literal(null)]).refine((obj) => obj !== null && Object.keys(obj).length > 0, { message: 'Selection is required.' })
+    })
+));
+
+const onFormSubmit = ({ valid }) => {
+    if (valid) {
+        toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
+    }
+};
+<\/script>
+        `,
+})
+
+function onFormSubmit({
+  valid,
+}: { valid: boolean }) {
+  if (valid) {
+    toast.add({
+      severity: 'success',
+      summary: 'Form is submitted.',
+      life: 3000,
+    })
+  }
+}
+
+onMounted(() => {
+  NodeService.getTreeNodes().then(data => nodes.value = data)
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>TreeSelect is used with the <i>v-model</i> property.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <Form v-slot="$form" :resolver="resolver" :initial-values="initialValues" class="flex flex-col gap-4 w-full md:w-80" @submit="onFormSubmit">
+      <div class="flex flex-col gap-1">
+        <TreeSelect name="node" :options="nodes" placeholder="Select Item" fluid />
+        <Message v-if="$form.node?.invalid" severity="error" size="small" variant="simple">
+          {{ $form.node.error?.message }}
+        </Message>
+      </div>
+      <Button type="submit" severity="secondary" label="Submit" />
+    </Form>
+  </div>
+  <DocSectionCode :code="code" :dependencies="{ zod: '4.6.7' }" />
+</template>

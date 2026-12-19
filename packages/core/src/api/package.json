@@ -1,0 +1,5 @@
+{
+  "main": "./Api.ts",
+  "module": "./Api.ts",
+  "types": "./Api.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./FieldsetStyle.ts",
+  "module": "./FieldsetStyle.ts",
+  "types": "./FieldsetStyle.d.ts"
+}

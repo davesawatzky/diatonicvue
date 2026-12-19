@@ -1,0 +1,5 @@
+{
+  "main": "./ToastService.ts",
+  "module": "./ToastService.ts",
+  "types": "./ToastService.d.ts"
+}

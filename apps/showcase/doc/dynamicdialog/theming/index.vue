@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import StyledDoc from './StyledDoc.vue'
+import TailwindDoc from './TailwindDoc.vue'
+
+const docs = ref([
+  {
+    id: 'theming.styled',
+    label: 'Styled',
+    component: StyledDoc,
+  },
+  {
+    id: 'theming.unstyled',
+    label: 'Unstyled',
+    description: 'Theming is implemented with the pass through properties in unstyled mode.',
+    children: [
+      {
+        id: 'theming.tailwind',
+        label: 'Tailwind',
+        component: TailwindDoc,
+      },
+    ],
+  },
+])
+</script>
+
+<template>
+  <div class="doc-main">
+    <div class="doc-intro">
+      <h1>DynamicDialog Theming</h1>
+    </div>
+    <DocSections :docs="docs" />
+  </div>
+  <DocSectionNav :docs="docs" />
+</template>

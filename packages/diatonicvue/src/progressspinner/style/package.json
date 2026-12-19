@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ProgressSpinnerStyle.ts",
+  "module": "./ProgressSpinnerStyle.ts",
+  "types": "./ProgressSpinnerStyle.d.ts"
+}

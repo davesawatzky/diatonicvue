@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
+import OverviewDoc from '@/doc/autoimport/OverviewDoc.vue'
+import UnpluginDoc from '@/doc/autoimport/UnpluginDoc.vue'
+
+const docs = ref([
+  {
+    id: 'overview',
+    label: 'Overview',
+    component: OverviewDoc,
+  },
+  {
+    id: 'unplugin',
+    label: 'Unplugin',
+    component: UnpluginDoc,
+  },
+])
+</script>
+
+<template>
+  <Head>
+    <Title>Auto Import - DiatonicVue</Title>
+    <Meta name="description" content="On-demand DiatonicVue components with auto imports and tree-shaking." />
+  </Head>
+  <div class="doc">
+    <div class="doc-main">
+      <div class="doc-intro">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+          <div class="flex-1">
+            <h1>Auto Import</h1>
+            <p>On-demand DiatonicVue components with auto imports and tree-shaking.</p>
+          </div>
+          <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
+        </div>
+      </div>
+      <DocSections :docs="docs" />
+    </div>
+    <DocSectionNav :docs="docs" />
+  </div>
+</template>

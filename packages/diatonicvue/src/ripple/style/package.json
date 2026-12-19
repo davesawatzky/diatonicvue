@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./RippleStyle.ts",
+  "module": "./RippleStyle.ts",
+  "types": "./RippleStyle.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ChipStyle.ts",
+  "module": "./ChipStyle.ts",
+  "types": "./ChipStyle.d.ts"
+}

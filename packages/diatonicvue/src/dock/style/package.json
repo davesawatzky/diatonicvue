@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./DockStyle.ts",
+  "module": "./DockStyle.ts",
+  "types": "./DockStyle.d.ts"
+}

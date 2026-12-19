@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TextareaStyle.ts",
+  "module": "./TextareaStyle.ts",
+  "types": "./TextareaStyle.d.ts"
+}

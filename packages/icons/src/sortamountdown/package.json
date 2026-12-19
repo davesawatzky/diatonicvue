@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./SortAmountDownIcon.vue",
+  "module": "./SortAmountDownIcon.vue",
+  "types": "./SortAmountDownIcon.d.ts",
+  "browser": {
+    "./sfc": "./SortAmountDownIcon.vue"
+  }
+}

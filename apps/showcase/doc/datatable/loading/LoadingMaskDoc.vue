@@ -1,0 +1,104 @@
+<script setup lang="ts">
+import type { Product } from '@/service/ProductService'
+import { ref } from 'vue'
+import { ProductService } from '@/service/ProductService'
+
+const products = ref<Product[]>([])
+const code = ref({
+  basic: `
+<DataTable :value="products" :loading="true" tableStyle="min-width: 50rem">
+    <Column field="code" header="Code" style="width: 25%"></Column>
+    <Column field="name" header="Name" style="width: 25%"></Column>
+    <Column field="category" header="Category" style="width: 25%"></Column>
+    <Column field="quantity" header="Quantity" style="width: 25%"></Column>
+</DataTable>
+`,
+  options: `
+<template>
+    <div class="card">
+        <DataTable :value="products" :loading="true" tableStyle="min-width: 50rem">
+            <Column field="code" header="Code" style="width: 25%"></Column>
+            <Column field="name" header="Name" style="width: 25%"></Column>
+            <Column field="category" header="Category" style="width: 25%"></Column>
+            <Column field="quantity" header="Quantity" style="width: 25%"></Column>
+        </DataTable>
+    </div>
+</template>
+
+<script>
+import { ProductService } from '@/service/ProductService';
+
+export default {
+    data() {
+        return {
+            products: null
+        };
+    },
+    mounted() {
+        ProductService.getProductsMini().then((data) => (this.products = data));
+    }
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card">
+        <DataTable :value="products" :loading="true" tableStyle="min-width: 50rem">
+            <Column field="code" header="Code" style="width: 25%"></Column>
+            <Column field="name" header="Name" style="width: 25%"></Column>
+            <Column field="category" header="Category" style="width: 25%"></Column>
+            <Column field="quantity" header="Quantity" style="width: 25%"></Column>
+        </DataTable>
+    </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { ProductService } from '@/service/ProductService';
+
+onMounted(() => {
+    ProductService.getProductsMini().then((data) => (products.value = data));
+});
+
+const products = ref();
+
+<\/script>
+`,
+  data: `
+{
+    id: '1000',
+    code: 'f230fh0g3',
+    name: 'Bamboo Watch',
+    description: 'Product Description',
+    image: 'bamboo-watch.jpg',
+    price: 65,
+    category: 'Accessories',
+    quantity: 24,
+    inventoryStatus: 'INSTOCK',
+    rating: 5
+},
+...
+`,
+})
+
+function loadDemoData() {
+  ProductService.getProductsMini().then(data => products.value = data)
+}
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>The <i>loading</i> property enables a loading mask overlay on the DataTable to indicate data is being processed.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable :value="products" :loading="true" table-style="min-width: 50rem">
+        <Column field="code" header="Code" style="width: 25%" />
+        <Column field="name" header="Name" style="width: 25%" />
+        <Column field="category" header="Category" style="width: 25%" />
+        <Column field="quantity" header="Quantity" style="width: 25%" />
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

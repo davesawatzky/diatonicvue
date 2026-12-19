@@ -1,0 +1,74 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/inputotp/AccessibilityDoc.vue'
+import BasicDoc from '@/doc/inputotp/BasicDoc.vue'
+import FilledDoc from '@/doc/inputotp/FilledDoc.vue'
+import FormsDoc from '@/doc/inputotp/FormsDoc.vue'
+import ImportDoc from '@/doc/inputotp/ImportDoc.vue'
+import IntegerOnlyDoc from '@/doc/inputotp/IntegerOnlyDoc.vue'
+import MaskDoc from '@/doc/inputotp/MaskDoc.vue'
+import PTComponent from '@/doc/inputotp/pt/index.vue'
+import SampleDoc from '@/doc/inputotp/SampleDoc.vue'
+import SizesDoc from '@/doc/inputotp/SizesDoc.vue'
+import TemplateDoc from '@/doc/inputotp/TemplateDoc.vue'
+import ThemingDoc from '@/doc/inputotp/theming/index.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'forms',
+    label: 'Forms',
+    component: FormsDoc,
+  },
+  {
+    id: 'mask',
+    label: 'Mask',
+    component: MaskDoc,
+  },
+  {
+    id: 'integeronly',
+    label: 'Integer Only',
+    component: IntegerOnlyDoc,
+  },
+  {
+    id: 'filled',
+    label: 'Filled',
+    component: FilledDoc,
+  },
+  {
+    id: 'sizes',
+    label: 'Sizes',
+    component: SizesDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'sample',
+    label: 'Sample',
+    component: SampleDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent title="Vue Otp Input Component" header="InputOtp" description="Input Otp is used to enter one time passwords." :component-docs="docs" :api-docs="['InputOtp']" :pt-tab-component="ptComponent" :theming-docs="themingDoc" />
+</template>

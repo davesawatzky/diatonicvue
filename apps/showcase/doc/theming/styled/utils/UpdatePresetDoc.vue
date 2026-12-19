@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+import { updatePreset } from '@primeuix/themes';
+
+const changePrimaryColor() {
+    updatePreset({
+        semantic: {
+            primary: {
+                50: '{indigo.50}',
+                100: '{indigo.100}',
+                200: '{indigo.200}',
+                300: '{indigo.300}',
+                400: '{indigo.400}',
+                500: '{indigo.500}',
+                600: '{indigo.600}',
+                700: '{indigo.700}',
+                800: '{indigo.800}',
+                900: '{indigo.900}',
+                950: '{indigo.950}'
+            }
+        }
+    })
+}
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Merges the provided tokens to the current preset, an example would be changing the primary color palette dynamically.</p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

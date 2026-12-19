@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./CascadeSelectStyle.ts",
+  "module": "./CascadeSelectStyle.ts",
+  "types": "./CascadeSelectStyle.d.ts"
+}

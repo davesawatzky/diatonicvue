@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./DatePickerStyle.ts",
+  "module": "./DatePickerStyle.ts",
+  "types": "./DatePickerStyle.d.ts"
+}

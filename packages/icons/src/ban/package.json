@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./BanIcon.vue",
+  "module": "./BanIcon.vue",
+  "types": "./BanIcon.d.ts",
+  "browser": {
+    "./sfc": "./BanIcon.vue"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./KeyFilterStyle.ts",
+  "module": "./KeyFilterStyle.ts",
+  "types": "./KeyFilterStyle.d.ts"
+}

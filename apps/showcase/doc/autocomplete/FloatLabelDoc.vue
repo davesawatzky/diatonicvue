@@ -1,0 +1,131 @@
+<script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
+import { ref } from 'vue'
+
+const value1 = ref('')
+const value2 = ref('')
+const value3 = ref('')
+const items = ref<string[]>([])
+const code = ref({
+  basic: `
+<FloatLabel>
+    <AutoComplete v-model="value1" inputId="over_label" :suggestions="items" @complete="search" />
+    <label for="over_label">Over Label</label>
+</FloatLabel>
+
+<FloatLabel variant="in">
+    <AutoComplete v-model="value2" inputId="in_label" :suggestions="items" @complete="search" variant="filled" />
+    <label for="in_label">In Label</label>
+</FloatLabel>
+
+<FloatLabel variant="on">
+    <AutoComplete v-model="value3" inputId="on_label" :suggestions="items" @complete="search" />
+    <label for="on_label">On Label</label>
+</FloatLabel>
+`,
+  options: `
+<template>
+    <div class="card flex flex-wrap justify-center items-end gap-4">
+        <FloatLabel>
+            <AutoComplete v-model="value1" inputId="over_label" :suggestions="items" @complete="search" />
+            <label for="over_label">Over Label</label>
+        </FloatLabel>
+
+        <FloatLabel variant="in">
+            <AutoComplete v-model="value2" inputId="in_label" :suggestions="items" @complete="search" variant="filled" />
+            <label for="in_label">In Label</label>
+        </FloatLabel>
+
+        <FloatLabel variant="on">
+            <AutoComplete v-model="value3" inputId="on_label" :suggestions="items" @complete="search" />
+            <label for="on_label">On Label</label>
+        </FloatLabel>
+    </div>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            value1: '',
+            value2: '',
+            value3: '',
+            items: []
+        };
+    },
+    methods: {
+        search(event) {
+            this.items = [...Array(10).keys()].map((item) => event.query + '-' + item);
+        }
+    }
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card flex flex-wrap justify-center items-end gap-4">
+        <FloatLabel>
+            <AutoComplete v-model="value1" inputId="over_label" :suggestions="items" @complete="search" />
+            <label for="over_label">Over Label</label>
+        </FloatLabel>
+
+        <FloatLabel variant="in">
+            <AutoComplete v-model="value2" inputId="in_label" :suggestions="items" @complete="search" variant="filled" />
+            <label for="in_label">In Label</label>
+        </FloatLabel>
+
+        <FloatLabel variant="on">
+            <AutoComplete v-model="value3" inputId="on_label" :suggestions="items" @complete="search" />
+            <label for="on_label">On Label</label>
+        </FloatLabel>
+    </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const value1 = ref('');
+const value2 = ref('');
+const value3 = ref('');
+const items = ref([]);
+
+const search = (event) => {
+    items.value = [...Array(10).keys()].map((item) => event.query + '-' + item);
+}
+<\/script>
+`,
+})
+
+function search(event: AutoCompleteCompleteEvent) {
+  items.value = [
+    ...Array(10).keys(),
+  ].map(item => `${event.query}-${item}`)
+}
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      A floating label appears on top of the input field when focused. Visit <DiatonicVueNuxtLink to="/floatlabel">
+        FloatLabel
+      </DiatonicVueNuxtLink> documentation for more information.
+    </p>
+  </DocSectionText>
+  <div class="card flex flex-wrap justify-center items-end gap-4">
+    <FloatLabel>
+      <AutoComplete v-model="value1" input-id="over_label" :suggestions="items" @complete="search" />
+      <label for="over_label">Over Label</label>
+    </FloatLabel>
+
+    <FloatLabel variant="in">
+      <AutoComplete v-model="value2" input-id="in_label" :suggestions="items" variant="filled" @complete="search" />
+      <label for="in_label">In Label</label>
+    </FloatLabel>
+
+    <FloatLabel variant="on">
+      <AutoComplete v-model="value3" input-id="on_label" :suggestions="items" @complete="search" />
+      <label for="on_label">On Label</label>
+    </FloatLabel>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

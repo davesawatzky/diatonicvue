@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./AutoCompleteStyle.ts",
+  "module": "./AutoCompleteStyle.ts",
+  "types": "./AutoCompleteStyle.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./SpeedDialStyle.ts",
+  "module": "./SpeedDialStyle.ts",
+  "types": "./SpeedDialStyle.d.ts"
+}

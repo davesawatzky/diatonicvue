@@ -1,0 +1,51 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const value = ref(null)
+const code = ref({
+  basic: `
+<InputText type="text" v-model="value" fluid />
+`,
+  options: `
+<template>
+    <div class="card">
+        <InputText type="text" v-model="value" fluid />
+    </div>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            value: null
+        }
+    }
+}
+<\/script>
+
+`,
+  composition: `
+<template>
+    <div class="card">
+        <InputText type="text" v-model="value" fluid />
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const value = ref(null);
+<\/script>
+        `,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>The <i>fluid</i> prop makes the component take up the full width of its container when set to true.</p>
+  </DocSectionText>
+  <div class="card">
+    <InputText v-model="value" type="text" fluid />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

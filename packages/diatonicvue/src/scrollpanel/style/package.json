@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ScrollPanelStyle.ts",
+  "module": "./ScrollPanelStyle.ts",
+  "types": "./ScrollPanelStyle.d.ts"
+}

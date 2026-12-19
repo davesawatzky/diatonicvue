@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./DatePicker.vue",
+  "module": "./DatePicker.vue",
+  "types": "./DatePicker.d.ts",
+  "browser": {
+    "./sfc": "./DatePicker.vue"
+  }
+}

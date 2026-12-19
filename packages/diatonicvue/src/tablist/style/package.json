@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TabListStyle.ts",
+  "module": "./TabListStyle.ts",
+  "types": "./TabListStyle.d.ts"
+}

@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+/* Order */
+@layer reset, diatonicvue;
+
+/* Reset CSS */
+@layer reset {
+    button,
+    input {
+        /* CSS to Reset */
+    }
+}
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      In case DiatonicVue components have visual issues in your application, a Reset CSS may be the culprit. CSS layers would be an efficient solution that involves enabling the DiatonicVue layer, wrapping the Reset CSS in another layer and defining
+      the layer order. This way, your Reset CSS does not get in the way of DiatonicVue components.
+    </p>
+    <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+  </DocSectionText>
+</template>

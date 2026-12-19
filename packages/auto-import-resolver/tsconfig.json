@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@diatonicvue/auto-import-resolver/*": ["./*"],
+      "@diatonicvue/metadata/*": ["../../packages/metadata/src/*"]
+    },
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "exclude": ["node_modules", "dist"]
+}

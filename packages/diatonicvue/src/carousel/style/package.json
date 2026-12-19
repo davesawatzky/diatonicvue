@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./CarouselStyle.ts",
+  "module": "./CarouselStyle.ts",
+  "types": "./CarouselStyle.d.ts"
+}

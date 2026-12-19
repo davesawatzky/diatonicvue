@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TabStyle.ts",
+  "module": "./TabStyle.ts",
+  "types": "./TabStyle.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./SplitButtonStyle.ts",
+  "module": "./SplitButtonStyle.ts",
+  "types": "./SplitButtonStyle.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./PasswordStyle.ts",
+  "module": "./PasswordStyle.ts",
+  "types": "./PasswordStyle.d.ts"
+}

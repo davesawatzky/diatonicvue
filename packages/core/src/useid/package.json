@@ -1,0 +1,5 @@
+{
+  "main": "./UseId.ts",
+  "module": "./UseId.ts",
+  "types": "./UseId.d.ts"
+}

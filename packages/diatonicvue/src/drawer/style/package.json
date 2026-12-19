@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./DrawerStyle.ts",
+  "module": "./DrawerStyle.ts",
+  "types": "./DrawerStyle.d.ts"
+}

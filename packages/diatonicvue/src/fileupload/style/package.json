@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./FileUploadStyle.ts",
+  "module": "./FileUploadStyle.ts",
+  "types": "./FileUploadStyle.d.ts"
+}

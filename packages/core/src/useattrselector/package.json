@@ -1,0 +1,5 @@
+{
+  "main": "./UseAttrSelector.ts",
+  "module": "./UseAttrSelector.ts",
+  "types": "./UseAttrSelector.d.ts"
+}

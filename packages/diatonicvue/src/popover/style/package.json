@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./PopoverStyle.ts",
+  "module": "./PopoverStyle.ts",
+  "types": "./PopoverStyle.d.ts"
+}

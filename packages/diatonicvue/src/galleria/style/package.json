@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./GalleriaStyle.ts",
+  "module": "./GalleriaStyle.ts",
+  "types": "./GalleriaStyle.d.ts"
+}

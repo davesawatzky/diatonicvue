@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./MultiSelectStyle.ts",
+  "module": "./MultiSelectStyle.ts",
+  "types": "./MultiSelectStyle.d.ts"
+}

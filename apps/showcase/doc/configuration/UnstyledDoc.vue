@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+import { createApp } from "vue";
+import DiatonicVue from "diatonicvue/config";
+const app = createApp(App);
+
+app.use(DiatonicVue, { unstyled: true });
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Unstyled mode instructs the components not to add any built-in style classes so that they can be styled using custom css or libraries like Tailwind and Bootstrap. Visit
+      <NuxtLink to="/theming/unstyled">Unstyled mode</NuxtLink> documentation for more information.
+    </p>
+
+    <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+  </DocSectionText>
+</template>

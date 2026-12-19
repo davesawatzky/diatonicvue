@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./FloatLabelStyle.ts",
+  "module": "./FloatLabelStyle.ts",
+  "types": "./FloatLabelStyle.d.ts"
+}

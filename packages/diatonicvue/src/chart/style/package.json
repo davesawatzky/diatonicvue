@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ChartStyle.ts",
+  "module": "./ChartStyle.ts",
+  "types": "./ChartStyle.d.ts"
+}

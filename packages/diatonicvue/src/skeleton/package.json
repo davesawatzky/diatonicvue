@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./Skeleton.vue",
+  "module": "./Skeleton.vue",
+  "types": "./Skeleton.d.ts",
+  "browser": {
+    "./sfc": "./Skeleton.vue"
+  }
+}

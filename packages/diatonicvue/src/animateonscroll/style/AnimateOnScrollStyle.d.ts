@@ -1,0 +1,16 @@
+/**
+ *
+ *  AnimateOnScroll manages CSS classes declaratively to during enter/leave animations on scroll or on page load.
+ *
+ *
+ * @module animateonscrollstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum AnimateOnScrollClasses {
+}
+export interface AnimateOnScrollStyle extends BaseStyle {
+}
+declare const animateOnScrollStyle: BaseStyle
+export default animateOnScrollStyle

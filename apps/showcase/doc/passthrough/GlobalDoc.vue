@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+import { createApp } from "vue";
+import DiatonicVue from "diatonicvue/config";
+const app = createApp(App);
+
+app.use(DiatonicVue, {
+    pt: {
+        panel: {
+            header: {
+                class: 'bg-primary text-primary-contrast'
+            }
+        },
+        autocomplete: {
+            input: {
+                root: 'w-64' // OR { class: 'w-64' }
+            }
+        }
+    }
+});
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Defines the shared pass through properties per component type. For example, with the configuration below all panel headers have the <i>bg-primary</i> style class and all autocomplete components have a fixed width. These settings can
+      be overridden by a particular component as components <i>pt</i> property has higher precedence over global <i>pt</i>.
+    </p>
+  </DocSectionText>
+
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./ColorPicker.vue",
+  "module": "./ColorPicker.vue",
+  "types": "./ColorPicker.d.ts",
+  "browser": {
+    "./sfc": "./ColorPicker.vue"
+  }
+}

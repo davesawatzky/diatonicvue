@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./MeterGroupStyle.ts",
+  "module": "./MeterGroupStyle.ts",
+  "types": "./MeterGroupStyle.d.ts"
+}

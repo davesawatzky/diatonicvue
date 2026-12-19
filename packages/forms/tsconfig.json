@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "incremental": true,
+    "target": "es2022",
+    "jsx": "preserve",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@diatonicvue/forms/*": ["./src/*"],
+      "@diatonicvue/core/*": ["../../packages/core/src/*"]
+    },
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "skipLibCheck": false
+  },
+  "include": ["**/*.ts", "**/*.vue", "src/*"],
+  // src/resolvers/zod re-exports @primeuix/forms@0.1.0's zod resolver types,
+  // which target zod 3 (`ParseParams`); this repo pins zod ^4.6.6
+  // (GHSA-mrhx-c7xc-m3w5), where that member does not exist — a TS2614 inside
+  // a third-party d.mts we cannot patch. Excluded from the gate until
+  // @primeuix/forms ships zod-4-compatible types. Flag list:
+  // tasks/todo-strict-typescript.md.
+  "exclude": ["node_modules", "dist", "src/resolvers/zod"]
+}

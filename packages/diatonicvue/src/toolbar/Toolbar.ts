@@ -1,0 +1,134 @@
+/**
+ *
+ * Toolbar is a grouping component for buttons and other content.
+ *
+ *
+ * @module toolbar
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { VNode } from 'vue'
+
+export type ToolbarPassThroughOptionType = ToolbarPassThroughAttributes | ((options: ToolbarPassThroughMethodOptions) => ToolbarPassThroughAttributes | string) | string | null | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface ToolbarPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: ToolbarProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link ToolbarProps.pt}
+ */
+export interface ToolbarPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: ToolbarPassThroughOptionType
+  /**
+   * Used to pass attributes to the start's DOM element.
+   */
+  start?: ToolbarPassThroughOptionType
+  /**
+   * Used to pass attributes to the center's DOM element.
+   */
+  center?: ToolbarPassThroughOptionType
+  /**
+   * Used to pass attributes to the right's DOM element.
+   */
+  end?: ToolbarPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface ToolbarPassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines valid properties in Toolbar component.
+ */
+export interface ToolbarProps {
+  /**
+   * Defines a string value that labels an interactive element.
+   * @defaultValue null
+   */
+  ariaLabelledby?: string | undefined | null
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {ToolbarPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<ToolbarPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+
+/**
+ * Defines valid slots in Toolbar slots.
+ */
+export interface ToolbarSlots {
+  /**
+   * Custom start template.
+   */
+  start: () => VNode[]
+
+  /**
+   * Custom center template.
+   */
+  center: () => VNode[]
+
+  /**
+   * Custom end template.
+   */
+  end: () => VNode[]
+}
+/**
+ * Defines valid emits in Toolbar component.
+ */
+export interface ToolbarEmitsOptions {}
+
+export type ToolbarEmits = EmitFn<ToolbarEmitsOptions>

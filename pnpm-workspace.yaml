@@ -1,0 +1,57 @@
+# pnpm 12 supply-chain age policy: jsdom@31.2.0 was published same-day
+# (2026-12-11 01:28 UTC); pnpm auto-wrote this exclusion during the T6
+# slice-A install. Key order per yaml/sort-keys (pnpm settings order array).
+minimumReleaseAgeExclude:
+  - jsdom@31.2.0
+  - '@nuxt/test-utils@4.5.0'
+
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# GHSA-mrhx-c7xc-m3w5 (zod DoS, high): patched >=4.6.6. The only vulnerable
+# consumer was the @primeuix/mcp@1.0.1 chain (dead `zod: ^3.25.76` dep — its
+# dist has ZERO zod imports/refs — plus sdk 1.32.2's zod peer resolved to the
+# deduped 3.x). sdk declares zod ^3.25 || ^4.0 and zod-to-json-schema 3.25.2
+# peers ^3.25.28 || ^4, so forcing 4.6.7 tree-wide is compatibility-safe and
+# dedupes to a single instance. Revisit when @primeuix/mcp 2.x lands (API
+# redesign: loadMcpData/loadManifest + schemaVersion-2 artifacts — migration
+# tracked as follow-up, not an audit blocker).
+overrides:
+  zod: ^4.6.6
+
+# nuxt 4.7.1 (latest) vite-builder sets vite-8's deprecated `css.devSourcemap`
+# in buildClient/buildServer — every nuxt app warns twice per dev/build run.
+# The patch switches both sites to the replacement `dev.sourcemap.css`; vite's
+# normalizeDevSourcemap resolves it identically (js defaults true either way).
+# Drop the patch when an upstream release migrates off the deprecated option.
+patchedDependencies:
+  '@nuxt/vite-builder@4.7.1': patches/@nuxt__vite-builder@4.7.1.patch
+
+# pnpm >= 10 blocks dependency install scripts by default; these are required:
+# esbuild links its platform binary, pnpm's postinstall provisions the pinned
+# CLI, @parcel/watcher (nuxt 4.7 optional peer) builds its native watcher.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  pnpm: true
+
+catalog:
+  '@primeuix/forms': ^0.1.0
+  '@primeuix/mcp': ^1.0.0
+  '@primeuix/styled': ^0.7.4
+  '@primeuix/styles': ^2.0.3
+  '@primeuix/themes': ^2.0.3
+  '@primeuix/utils': ^0.6.2
+  '@stackblitz/sdk': ^1.11.1
+  tailwindcss-primeui: ^0.6.1
+  tsup: ^9.0.0
+
+catalogs:
+  app:
+    '@docsearch/css': ^3
+    '@docsearch/js': ^3
+    chart.js: 4.6.3
+    nuxt: 4.7.1
+    quill: 2.0.3
+    vite: 8.4.2

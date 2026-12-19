@@ -1,0 +1,5 @@
+{
+  "main": "./Config.ts",
+  "module": "./Config.ts",
+  "types": "./Config.d.ts"
+}

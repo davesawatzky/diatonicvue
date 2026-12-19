@@ -1,0 +1,49 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code1 = ref({
+  basic: `
+<ComponentTag pt:[passthrough_key]:[attribute]="value" />
+`,
+})
+const code2 = ref({
+  basic: `
+<Panel
+    :pt="{
+        root: {
+            class: 'border-1 border-solid'
+        },
+        header: {
+            'data-test-id': 'testid',
+            class: 'bg-blue-500',
+            onClick: onHeaderClick
+        }
+    }"
+>
+`,
+})
+const code3 = ref({
+  basic: `
+<Panel
+    pt:root:class="border border-solid"
+    pt:header:id="headerId"
+    pt:header:data-test-id="testId"
+    pt:header:class="bg-blue-500"
+    :pt:header:onClick="onHeaderClick"
+>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      The declarative syntax provides an alternative to the programmatic syntax. The attributes that start with <i>pt</i> are interpreted differently by the component based on the format below. An IDE extension is also being planned to
+      autocomplete the values for better developer experience in the future.
+    </p>
+    <DocSectionCode :code="code1" hide-toggle-code hide-stack-blitz />
+    <p>Here is another example using both syntax alternatives for the same options.</p>
+    <DocSectionCode :code="code2" hide-toggle-code hide-stack-blitz />
+    <DocSectionCode :code="code3" hide-toggle-code hide-stack-blitz />
+  </DocSectionText>
+</template>

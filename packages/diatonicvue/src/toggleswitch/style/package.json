@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ToggleSwitchStyle.ts",
+  "module": "./ToggleSwitchStyle.ts",
+  "types": "./ToggleSwitchStyle.d.ts"
+}

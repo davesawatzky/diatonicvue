@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TreeStyle.ts",
+  "module": "./TreeStyle.ts",
+  "types": "./TreeStyle.d.ts"
+}

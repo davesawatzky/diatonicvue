@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "paths": {
+      "diatonicvue/*": ["../../packages/diatonicvue/src/*"],
+      "@diatonicvue/core/*": ["../../packages/core/src/*"],
+      "@diatonicvue/metadata/*": ["../../packages/metadata/src/*"],
+      "@diatonicvue/auto-import-resolver/*": ["../../packages/auto-import-resolver/src/*"]
+    },
+    "allowJs": false,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  // test/ holds Nuxt fixtures whose configs are only type-aware inside the
+  // fixture's generated .nuxt context (like playground, not gateable here).
+  "exclude": ["dist", "node_modules", "playground", "test"]
+}

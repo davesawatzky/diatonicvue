@@ -1,0 +1,89 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue'
+import ClaudeCodeDoc from '@/doc/mcp/ClaudeCodeDoc.vue'
+import CursorDoc from '@/doc/mcp/CursorDoc.vue'
+import ExamplePromptsDoc from '@/doc/mcp/ExamplePromptsDoc.vue'
+import IntroductionDoc from '@/doc/mcp/IntroductionDoc.vue'
+import OpenAICodexDoc from '@/doc/mcp/OpenAICodexDoc.vue'
+import ToolsDoc from '@/doc/mcp/ToolsDoc.vue'
+import VSCodeDoc from '@/doc/mcp/VSCodeDoc.vue'
+import WindsurfDoc from '@/doc/mcp/WindsurfDoc.vue'
+import ZedDoc from '@/doc/mcp/ZedDoc.vue'
+
+const docs = ref([
+  {
+    id: 'introduction',
+    label: 'Introduction',
+    component: IntroductionDoc,
+  },
+  {
+    id: 'installation',
+    label: 'Installation',
+    children: [
+      {
+        id: 'claudecode',
+        label: 'Claude Code',
+        component: ClaudeCodeDoc,
+      },
+      {
+        id: 'vscode',
+        label: 'VS Code',
+        component: VSCodeDoc,
+      },
+      {
+        id: 'openaicodex',
+        label: 'OpenAI Codex',
+        component: OpenAICodexDoc,
+      },
+      {
+        id: 'cursor',
+        label: 'Cursor',
+        component: CursorDoc,
+      },
+      {
+        id: 'windsurf',
+        label: 'Windsurf',
+        component: WindsurfDoc,
+      },
+      {
+        id: 'zed',
+        label: 'Zed',
+        component: ZedDoc,
+      },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Available Tools',
+    component: ToolsDoc,
+  },
+  {
+    id: 'examples',
+    label: 'Example Prompts',
+    component: ExamplePromptsDoc,
+  },
+])
+</script>
+
+<template>
+  <Head>
+    <Title>MCP Server - DiatonicVue</Title>
+    <Meta name="description" content="Model Context Protocol (MCP) server for DiatonicVue component library." />
+  </Head>
+  <div class="doc">
+    <div class="doc-main">
+      <div class="doc-intro">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+          <div class="flex-1">
+            <h1>MCP Server</h1>
+            <p>Model Context Protocol (MCP) server for DiatonicVue component library. Provides AI assistants with comprehensive access to DiatonicVue component documentation.</p>
+          </div>
+          <DocCopyMarkdown doc-type="page" class="flex-shrink-0" />
+        </div>
+      </div>
+      <DocSections :docs="docs" />
+    </div>
+    <DocSectionNav :docs="docs" />
+  </div>
+</template>

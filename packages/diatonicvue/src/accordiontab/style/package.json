@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./AccordionTabStyle.ts",
+  "module": "./AccordionTabStyle.ts",
+  "types": "./AccordionTabStyle.d.ts"
+}

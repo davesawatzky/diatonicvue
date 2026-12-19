@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./InputMaskStyle.ts",
+  "module": "./InputMaskStyle.ts",
+  "types": "./InputMaskStyle.d.ts"
+}

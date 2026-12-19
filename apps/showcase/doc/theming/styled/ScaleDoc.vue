@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+html {
+    font-size: 14px;
+}
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      DiatonicVue UI component use <i>rem</i> units, 1rem equals to the font size of the <i>html</i> element which is <i>16px</i> by default. Use the root font-size to adjust the size of the components globally. This website uses <i>14px</i> as
+      the base so it may differ from your application if your base font size is different.
+    </p>
+  </DocSectionText>
+  <DocSectionCode :code="code" hide-toggle-code import-code hide-stack-blitz />
+</template>

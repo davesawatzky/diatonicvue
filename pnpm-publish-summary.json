@@ -1,0 +1,36 @@
+{
+	"publishedPackages": [
+		{
+			"name": "@diatonicvue/core",
+			"version": "4.5.5"
+		},
+		{
+			"name": "@diatonicvue/mcp",
+			"version": "4.5.5"
+		},
+		{
+			"name": "@diatonicvue/metadata",
+			"version": "4.5.5"
+		},
+		{
+			"name": "@diatonicvue/auto-import-resolver",
+			"version": "4.5.5"
+		},
+		{
+			"name": "@diatonicvue/forms",
+			"version": "4.5.5"
+		},
+		{
+			"name": "@diatonicvue/icons",
+			"version": "4.5.5"
+		},
+		{
+			"name": "diatonicvue",
+			"version": "4.5.5"
+		},
+		{
+			"name": "@diatonicvue/nuxt-module",
+			"version": "4.5.5"
+		}
+	]
+}

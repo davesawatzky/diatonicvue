@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./SliderStyle.ts",
+  "module": "./SliderStyle.ts",
+  "types": "./SliderStyle.d.ts"
+}

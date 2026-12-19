@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./FluidStyle.ts",
+  "module": "./FluidStyle.ts",
+  "types": "./FluidStyle.d.ts"
+}

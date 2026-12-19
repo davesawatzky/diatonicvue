@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+<MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
+`,
+  options: `
+<template>
+    <div class="card flex justify-center">
+        <MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
+    </div>
+</template>
+
+<script>
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card flex justify-center">
+        <MultiSelect placeholder="Loading..." loading class="w-full md:w-80"></MultiSelect>
+    </div>
+</template>
+
+<script setup>
+<\/script>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Loading state can be used <i>loading</i> property.</p>
+  </DocSectionText>
+  <div class="card flex justify-center">
+    <MultiSelect placeholder="Loading..." loading class="w-full md:w-80" />
+  </div>
+  <DocSectionCode :code="code" />
+</template>

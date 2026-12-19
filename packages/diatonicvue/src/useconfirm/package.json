@@ -1,0 +1,5 @@
+{
+  "main": "./UseConfirm.ts",
+  "module": "./UseConfirm.ts",
+  "types": "./UseConfirm.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./StepPanelStyle.ts",
+  "module": "./StepPanelStyle.ts",
+  "types": "./StepPanelStyle.d.ts"
+}

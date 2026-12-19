@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./InputGroupAddonStyle.ts",
+  "module": "./InputGroupAddonStyle.ts",
+  "types": "./InputGroupAddonStyle.d.ts"
+}

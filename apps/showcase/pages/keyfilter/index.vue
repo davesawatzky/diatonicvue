@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/keyfilter/AccessibilityDoc.vue'
+import ImportDoc from '@/doc/keyfilter/ImportDoc.vue'
+import PresetsDoc from '@/doc/keyfilter/PresetsDoc.vue'
+import RegexDoc from '@/doc/keyfilter/RegexDoc.vue'
+import RegexWordDoc from '@/doc/keyfilter/RegexWordDoc.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'presets',
+    label: 'Presets',
+    component: PresetsDoc,
+  },
+  {
+    id: 'regex',
+    label: 'Regex (Single Keypress)',
+    component: RegexDoc,
+  },
+  {
+    id: 'regexword',
+    label: 'Regex (Whole Word)',
+    component: RegexWordDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+</script>
+
+<template>
+  <DocComponent title="Vue KeyFilter Component" header="KeyFilter" description="A keyfilter is a directive used to block individual keystrokes based on a pattern." :component-docs="docs" :api-docs="['KeyFilter']" />
+</template>

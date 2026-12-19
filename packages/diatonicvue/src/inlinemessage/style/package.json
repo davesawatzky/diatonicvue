@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./InlineMessageStyle.ts",
+  "module": "./InlineMessageStyle.ts",
+  "types": "./InlineMessageStyle.d.ts"
+}

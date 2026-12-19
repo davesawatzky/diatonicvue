@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./RefreshIcon.vue",
+  "module": "./RefreshIcon.vue",
+  "types": "./RefreshIcon.d.ts",
+  "browser": {
+    "./sfc": "./RefreshIcon.vue"
+  }
+}

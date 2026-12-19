@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "incremental": true,
+    "target": "es2022",
+    "jsx": "preserve",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "diatonicvue/*": ["./src/*"],
+      "@diatonicvue/core/*": ["../../packages/core/src/*"],
+      "@diatonicvue/icons/*": ["../../packages/icons/src/*"]
+    },
+    "resolveJsonModule": true,
+    "types": ["vitest/globals", "node"],
+    "allowJs": false,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "skipLibCheck": false
+  },
+  "include": ["**/*.ts", "**/*.vue", "src/*"],
+  "exclude": ["node_modules", "dist"]
+}

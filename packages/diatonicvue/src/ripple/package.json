@@ -1,0 +1,5 @@
+{
+  "main": "./Ripple.ts",
+  "module": "./Ripple.ts",
+  "types": "./Ripple.d.ts"
+}

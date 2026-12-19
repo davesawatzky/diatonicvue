@@ -1,0 +1,5 @@
+{
+  "main": "./UseToast.ts",
+  "module": "./UseToast.ts",
+  "types": "./UseToast.d.ts"
+}

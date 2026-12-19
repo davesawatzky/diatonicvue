@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./CardStyle.ts",
+  "module": "./CardStyle.ts",
+  "types": "./CardStyle.d.ts"
+}

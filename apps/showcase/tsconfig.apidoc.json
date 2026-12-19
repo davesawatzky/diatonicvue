@@ -1,0 +1,39 @@
+{
+  // Dedicated TypeScript config for the apidoc generator (build-apidoc.mjs),
+  // split from the IDE-facing tsconfig.json by 6fa1f1fde (Dec 14, 2026).
+  //
+  // Why this file exists: typedoc documents only entry files that are members
+  // of the tsconfig program (files listed in `include`/`files`, plus their
+  // transitive imports). The IDE tsconfig originally carried the package-d.ts
+  // include below, which put every diatonicvue/forms src d.ts in the program —
+  // that is what made the apidoc carry all component style enums, the forms
+  // modules, etc. 6fa1f1fde replaced the IDE include with the .nuxt
+  // app-sources default to fix IDE project coverage, which silently dropped
+  // 156 module entries from regenerated apidoc runs (and, downstream, the
+  // CSS-classes sections of the llms docs — everything not transitively
+  // imported by the showcase app fell out of the program).
+  //
+  // This config restores the pre-split include for the generator only; the
+  // IDE tsconfig stays on the .nuxt default. Content is the verbatim
+  // pre-split apps/showcase/tsconfig.json (git show 6fa1f1fde^).
+  // https://nuxt.com/docs/guide/concepts/typescript
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "incremental": true,
+    "target": "es2022",
+    "jsx": "preserve",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  "include": ["../../packages/diatonicvue/src/**/*.d.ts", "../../packages/forms/src/**/*.d.ts", "../../node_modules/@primeuix/styles/**/*.d.ts", "../../node_modules/@primeuix/themes/**/*.d.ts"],
+  "exclude": ["node_modules", "**/node_modules", "**/dist", "**/*.spec.ts", "**/*.test.ts"]
+}

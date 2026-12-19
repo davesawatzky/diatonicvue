@@ -1,0 +1,122 @@
+/**
+ *
+ * IconField wraps an input and an icon.
+ *
+ *
+ * @module iconfield
+ *
+ */
+import type { DefineComponent, DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { VNode } from 'vue'
+
+export type IconFieldPassThroughOptionType<T = any> = IconFieldPassThroughAttributes | ((options: IconFieldPassThroughMethodOptions<T>) => IconFieldPassThroughAttributes | string) | string | null | undefined
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface IconFieldPassThroughMethodOptions<T = any> {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: IconFieldProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: T
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link IconFieldProps.pt}
+ */
+export interface IconFieldPassThroughOptions<T = any> {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: IconFieldPassThroughOptionType<T>
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface IconFieldPassThroughAttributes {
+  [key: string]: any
+}
+/**
+ * Defines valid properties in IconField component.
+ */
+export interface IconFieldProps {
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {IconFieldPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<IconFieldPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+/**
+ * Defines valid slots in IconField component.
+ */
+export interface IconFieldSlots {
+  /**
+   * Default slot for content.
+   */
+  default: () => VNode[]
+}
+/**
+ * Defines valid emits in IconField component.
+ */
+export interface IconFieldEmitsOptions {
+}
+export type IconFieldEmits = EmitFn<IconFieldEmitsOptions>
+
+/**
+ * **DiatonicVue - IconField**
+ *
+ * _IconField wraps an input and an icon._
+ *
+ * --- ---
+ *
+ * @group Component
+ *
+ */
+declare const IconField: DefineComponent<IconFieldProps, IconFieldSlots, IconFieldEmits>
+
+declare module 'vue' {
+  export interface GlobalComponents {
+    IconField: DefineComponent<IconFieldProps, IconFieldSlots, IconFieldEmits>
+  }
+}
+
+export default IconField

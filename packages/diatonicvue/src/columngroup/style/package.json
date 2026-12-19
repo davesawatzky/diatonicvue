@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ColumnGroupStyle.ts",
+  "module": "./ColumnGroupStyle.ts",
+  "types": "./ColumnGroupStyle.d.ts"
+}

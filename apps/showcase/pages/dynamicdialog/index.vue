@@ -1,0 +1,76 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/dynamicdialog/AccessibilityDoc.vue'
+import CloseDialogDoc from '@/doc/dynamicdialog/CloseDialogDoc.vue'
+import CustomizationDoc from '@/doc/dynamicdialog/CustomizationDoc.vue'
+import DialogServiceDoc from '@/doc/dynamicdialog/DialogServiceDoc.vue'
+import EventsDoc from '@/doc/dynamicdialog/EventsDoc.vue'
+import ExampleDoc from '@/doc/dynamicdialog/ExampleDoc.vue'
+import ImportDoc from '@/doc/dynamicdialog/ImportDoc.vue'
+import OpenDialogDoc from '@/doc/dynamicdialog/OpenDialogDoc.vue'
+import PassingDataDoc from '@/doc/dynamicdialog/PassingDataDoc.vue'
+import PTComponent from '@/doc/dynamicdialog/pt/index.vue'
+import ThemingDoc from '@/doc/dynamicdialog/theming/index.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'dialogservice',
+    label: 'Dialog Service',
+    component: DialogServiceDoc,
+  },
+  {
+    id: 'open',
+    label: 'Open',
+    component: OpenDialogDoc,
+  },
+  {
+    id: 'customization',
+    label: 'Customization',
+    component: CustomizationDoc,
+  },
+  {
+    id: 'close',
+    label: 'Close',
+    component: CloseDialogDoc,
+  },
+  {
+    id: 'passingdata',
+    label: 'Passing Data',
+    component: PassingDataDoc,
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    component: EventsDoc,
+  },
+  {
+    id: 'example',
+    label: 'Example',
+    component: ExampleDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent
+    title="Vue Dynamic Dialog Component"
+    header="Dynamic Dialog"
+    description="Dialogs can be created dynamically with any component as the content using a DialogService."
+    :component-docs="docs"
+    :api-docs="['DynamicDialog', 'Dialog', 'DialogService-UseDialog', 'DynamicDialogOptions']"
+    :pt-tab-component="ptComponent"
+    :theming-docs="themingDoc"
+  />
+</template>

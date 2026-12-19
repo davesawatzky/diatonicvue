@@ -1,0 +1,64 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/tieredmenu/AccessibilityDoc.vue'
+import BasicDoc from '@/doc/tieredmenu/BasicDoc.vue'
+import CommandDoc from '@/doc/tieredmenu/CommandDoc.vue'
+import ImportDoc from '@/doc/tieredmenu/ImportDoc.vue'
+import PopupDoc from '@/doc/tieredmenu/PopupDoc.vue'
+import PTComponent from '@/doc/tieredmenu/pt/index.vue'
+import RouterDoc from '@/doc/tieredmenu/RouterDoc.vue'
+import TemplateDoc from '@/doc/tieredmenu/TemplateDoc.vue'
+import ThemingDoc from '@/doc/tieredmenu/theming/index.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'popup',
+    label: 'Popup',
+    component: PopupDoc,
+  },
+  {
+    id: 'template',
+    label: 'Template',
+    component: TemplateDoc,
+  },
+  {
+    id: 'command',
+    label: 'Command',
+    component: CommandDoc,
+  },
+  {
+    id: 'router',
+    label: 'Router',
+    component: RouterDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent
+    title="Vue TieredMenu Component"
+    header="TieredMenu"
+    description="TieredMenu displays submenus in nested overlays."
+    :component-docs="docs"
+    :api-docs="['TieredMenu', 'MenuItem']"
+    :pt-tab-component="ptComponent"
+    :theming-docs="themingDoc"
+  />
+</template>

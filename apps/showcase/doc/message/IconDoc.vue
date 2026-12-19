@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+<Message severity="info" icon="di di-send">Info Message</Message>
+<Message severity="success">
+    <template #icon>
+        <Avatar image="/images/avatar/amyelsner.png" shape="circle" />
+    </template>
+    <span class="ml-2">How may I help you?</span>
+</Message>
+`,
+  options: `
+<template>
+    <div class="card flex justify-center gap-4">
+        <Message severity="info" icon="di di-send">Info Message</Message>
+        <Message severity="success">
+            <template #icon>
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
+            </template>
+            <span class="ml-2">How may I help you?</span>
+        </Message>
+    </div>
+</template>
+
+<script>
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card flex justify-center gap-4">
+        <Message severity="info" icon="di di-send">Info Message</Message>
+        <Message severity="success">
+            <template #icon>
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
+            </template>
+            <span class="ml-2">How may I help you?</span>
+        </Message>
+    </div>
+</template>
+
+<script setup>
+<\/script>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Icon property and the <i>icon</i> slots are available to customize the icon of the message.</p>
+  </DocSectionText>
+  <div class="card flex justify-center items-center gap-4">
+    <Message severity="info" icon="di di-send">
+      Info Message
+    </Message>
+    <Message severity="success">
+      <template #icon>
+        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
+      </template>
+      <span class="ml-2">How may I help you?</span>
+    </Message>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

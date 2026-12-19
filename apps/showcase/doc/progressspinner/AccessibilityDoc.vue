@@ -1,0 +1,20 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+<ProgressSpinner aria-label="Loading" />
+`,
+})
+</script>
+
+<template>
+  <DocSectionText id="accessibility" label="Accessibility" v-bind="$attrs">
+    <h3>Screen Reader</h3>
+    <p>ProgressSpinner components uses <i>progressbar</i> role. Value to describe the component can be defined using <i>aria-labelledby</i> and <i>aria-label</i> props.</p>
+    <DocSectionCode :code="code" hide-toggle-code hide-stack-blitz v-bind="$attrs" />
+
+    <h3>Keyboard Support</h3>
+    <p>Component does not include any interactive elements.</p>
+  </DocSectionText>
+</template>

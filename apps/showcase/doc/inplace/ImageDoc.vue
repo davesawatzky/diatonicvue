@@ -1,0 +1,80 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref({
+  basic: `
+<Inplace>
+    <template #display>
+        <span class="inline-flex items-center gap-2">
+            <span class="di di-image"></span>
+            <span>View Photo</span>
+        </span>
+    </template>
+    <template #content>
+        <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
+    </template>
+</Inplace>
+`,
+  options: `
+<template>
+    <div class="card">
+        <Inplace>
+            <template #display>
+                <span class="inline-flex items-center gap-2">
+                    <span class="di di-image"></span>
+                    <span>View Photo</span>
+                </span>
+            </template>
+            <template #content>
+                <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
+            </template>
+        </Inplace>
+    </div>
+</template>
+<script>
+
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card">
+        <Inplace>
+            <template #display>
+                <span class="inline-flex items-center gap-2">
+                    <span class="di di-image"></span>
+                    <span>View Photo</span>
+                </span>
+            </template>
+            <template #content>
+                <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
+            </template>
+        </Inplace>
+    </div>
+</template>
+
+<script setup>
+
+<\/script>
+`,
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Any content such as an image can be placed inside an Inplace.</p>
+  </DocSectionText>
+  <div class="card">
+    <Inplace>
+      <template #display>
+        <span class="inline-flex items-center gap-2">
+          <span class="di di-image" />
+          <span>View Photo</span>
+        </span>
+      </template>
+      <template #content>
+        <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600">
+      </template>
+    </Inplace>
+  </div>
+  <DocSectionCode :code="code" />
+</template>

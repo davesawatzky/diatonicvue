@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./AccordionPanelStyle.ts",
+  "module": "./AccordionPanelStyle.ts",
+  "types": "./AccordionPanelStyle.d.ts"
+}

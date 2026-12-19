@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ToastStyle.ts",
+  "module": "./ToastStyle.ts",
+  "types": "./ToastStyle.d.ts"
+}

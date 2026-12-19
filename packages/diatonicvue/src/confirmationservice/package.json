@@ -1,0 +1,5 @@
+{
+  "main": "./ConfirmationService.ts",
+  "module": "./ConfirmationService.ts",
+  "types": "./ConfirmationService.d.ts"
+}

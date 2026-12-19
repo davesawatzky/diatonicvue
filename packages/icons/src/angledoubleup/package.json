@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./AngleDoubleUpIcon.vue",
+  "module": "./AngleDoubleUpIcon.vue",
+  "types": "./AngleDoubleUpIcon.d.ts",
+  "browser": {
+    "./sfc": "./AngleDoubleUpIcon.vue"
+  }
+}

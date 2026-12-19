@@ -1,0 +1,5 @@
+{
+  "main": "./Utils.ts",
+  "module": "./Utils.ts",
+  "types": "./Utils.d.ts"
+}

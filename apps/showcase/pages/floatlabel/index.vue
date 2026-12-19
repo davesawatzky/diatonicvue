@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/floatlabel/AccessibilityDoc.vue'
+import BasicDoc from '@/doc/floatlabel/BasicDoc.vue'
+import ImportDoc from '@/doc/floatlabel/ImportDoc.vue'
+import InvalidDoc from '@/doc/floatlabel/InvalidDoc.vue'
+import PTComponent from '@/doc/floatlabel/pt/index.vue'
+import ThemingDoc from '@/doc/floatlabel/theming/index.vue'
+import VariantsDoc from '@/doc/floatlabel/VariantsDoc.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'variants',
+    label: 'Variants',
+    component: VariantsDoc,
+  },
+  {
+    id: 'invalid',
+    label: 'Invalid',
+    component: InvalidDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent title="Vue Float Label" header="FloatLabel" description="FloatLabel visually integrates a label with its form element." :component-docs="docs" :pt-tab-component="ptComponent" :api-docs="['FloatLabel']" :theming-docs="themingDoc" />
+</template>

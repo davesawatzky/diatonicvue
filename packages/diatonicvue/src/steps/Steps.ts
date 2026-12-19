@@ -1,0 +1,247 @@
+/**
+ *
+ * Steps components is an indicator for the steps in a wizard workflow. Example below uses nested routes with Steps.
+ *
+ *
+ * @module steps
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { MenuItem } from 'diatonicvue/menuitem'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { VNode } from 'vue'
+
+export type StepsPassThroughOptionType = StepsPassThroughAttributes | ((options: StepsPassThroughMethodOptions) => StepsPassThroughAttributes | string) | string | null | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface StepsPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: StepsProps
+  /**
+   * Defines current options.
+   */
+  context: StepsContext
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link StepsProps.pt}
+ */
+export interface StepsPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: StepsPassThroughOptionType
+  /**
+   * Used to pass attributes to the list's DOM element.
+   */
+  list?: StepsPassThroughOptionType
+  /**
+   * Used to pass attributes to the list item's DOM element.
+   */
+  item?: StepsPassThroughOptionType
+  /**
+   * Used to pass attributes to the item link's DOM element.
+   */
+  itemLink?: StepsPassThroughOptionType
+  /**
+   * Used to pass attributes to the item number's DOM element.
+   */
+  itemNumber?: StepsPassThroughOptionType
+  /**
+   * Used to pass attributes to the item label's DOM element.
+   */
+  itemLabel?: StepsPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface StepsPassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines current options in Steps component.
+ */
+export interface StepsContext {
+  /**
+   * Current menuitem
+   */
+  item: MenuItem
+  /**
+   * Index of the menuitem.
+   */
+  index: number
+  /**
+   * Current active state of menuitem as a boolean.
+   * @defaultValue false
+   */
+  active: boolean
+  /**
+   * Current disabled state of menuitem as a boolean.
+   * @defaultValue false
+   */
+  disabled: boolean
+}
+
+/**
+ * Defines valid router binding props in Steps component.
+ */
+export interface StepsRouterBindProps {
+  /**
+   * Action element binding
+   */
+  action: object
+  /**
+   * Icon element binding
+   */
+  step: object
+  /**
+   * Label element binding
+   */
+  label: object
+}
+
+/**
+ * Defines valid properties in Steps component.
+ */
+export interface StepsProps {
+  /**
+   * Unique identifier of the element.
+   * @defaultValue undefined
+   */
+  id?: string | undefined
+  /**
+   * An array of menuitems.
+   * @defaultValue null
+   */
+  model?: MenuItem[] | undefined | null
+  /**
+   * Whether the items are clickable or not.
+   * @defaultValue true
+   */
+  readonly?: boolean | undefined
+  /**
+   * Active step index of menuitem.
+   * @defaultValue 0
+   */
+  activeStep?: number | undefined
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {StepsPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<StepsPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+
+/**
+ * Defines valid slots in Steps component.
+ */
+export interface StepsSlots {
+  /**
+   * Custom item template.
+   * @param {object} scope - item slot's params.
+   * @param scope.item - Menuitem instance
+   * @param scope.active - Current active state of the menuitem
+   * @param scope.label - Label property of the menuitem
+   * @param scope.index - Order of the menuitem
+   * @param scope.props - Binding properties of the menuitem
+   */
+  item: (scope: {
+    /**
+     * Menuitem instance
+     */
+    item: MenuItem
+    /**
+     * Current active state of the menuitem
+     */
+    active: boolean
+    /**
+     * Label property of the menuitem
+     */
+    label: string | ((...args: any) => string) | undefined
+    /**
+     * Order of the menuitem
+     */
+    index: number
+    /**
+     * Binding properties of the menuitem
+     */
+    props: StepsRouterBindProps
+  }) => VNode[]
+}
+
+/**
+ * Custom change event.
+ * @see {@link StepsEmitsOptions['step-change']}
+ */
+export interface StepsChangeEvent {
+  /**
+   * Browser event
+   */
+  originalEvent: Event
+  /**
+   * Index of the selected step
+   */
+  index: number
+}
+/**
+ * Defines valid emits in Steps component.
+ */
+export interface StepsEmitsOptions {
+  /**
+   * Emitted when the activeStep changes.
+   * @param {number} step - Current activeStep.
+   */
+  'update:activeStep': (step: number) => void
+  /**
+   * Callback to invoke when an active step is changed.
+   * @param {StepsChangeEvent} event - Custom step change event.
+   */
+  'step-change': (event: StepsChangeEvent) => void
+}
+
+export type StepsEmits = EmitFn<StepsEmitsOptions>

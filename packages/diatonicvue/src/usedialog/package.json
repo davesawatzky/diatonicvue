@@ -1,0 +1,5 @@
+{
+  "main": "./UseDialog.ts",
+  "module": "./UseDialog.ts",
+  "types": "./UseDialog.d.ts"
+}

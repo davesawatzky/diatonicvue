@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ToggleButtonStyle.ts",
+  "module": "./ToggleButtonStyle.ts",
+  "types": "./ToggleButtonStyle.d.ts"
+}

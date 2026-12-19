@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./IftaLabelStyle.ts",
+  "module": "./IftaLabelStyle.ts",
+  "types": "./IftaLabelStyle.d.ts"
+}

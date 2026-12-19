@@ -1,0 +1,56 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/badge/AccessibilityDoc.vue'
+import BasicDoc from '@/doc/badge/BasicDoc.vue'
+import ButtonDoc from '@/doc/badge/ButtonDoc.vue'
+import ImportDoc from '@/doc/badge/ImportDoc.vue'
+import OverlayDoc from '@/doc/badge/OverlayDoc.vue'
+import PTComponent from '@/doc/badge/pt/index.vue'
+import SeverityDoc from '@/doc/badge/SeverityDoc.vue'
+import SizeDoc from '@/doc/badge/SizeDoc.vue'
+import ThemingDoc from '@/doc/badge/theming/index.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'basic',
+    label: 'Basic',
+    component: BasicDoc,
+  },
+  {
+    id: 'severity',
+    label: 'Severity',
+    component: SeverityDoc,
+  },
+  {
+    id: 'size',
+    label: 'Size',
+    component: SizeDoc,
+  },
+  {
+    id: 'overlay',
+    label: 'Overlay',
+    component: OverlayDoc,
+  },
+  {
+    id: 'button',
+    label: 'Button',
+    component: ButtonDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent title="Vue Badge Component" header="Badge" description="Badge is a small status indicator for another element." :component-docs="docs" :api-docs="['Badge', 'OverlayBadge']" :pt-tab-component="ptComponent" :theming-docs="themingDoc" />
+</template>

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ProgressBarStyle.ts",
+  "module": "./ProgressBarStyle.ts",
+  "types": "./ProgressBarStyle.d.ts"
+}

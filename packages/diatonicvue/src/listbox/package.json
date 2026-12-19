@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./Listbox.vue",
+  "module": "./Listbox.vue",
+  "types": "./Listbox.d.ts",
+  "browser": {
+    "./sfc": "./Listbox.vue"
+  }
+}

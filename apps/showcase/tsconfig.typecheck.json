@@ -1,0 +1,14 @@
+{
+  // Typecheck gate config (pnpm typecheck): full app + .vue coverage under
+  // strict. The main tsconfig.json intentionally overrides `include` to
+  // .d.ts-only (global DiatonicVue types for the IDE), so it cannot serve as
+  // the gate; this config extends Nuxt's generated tsconfig instead (which
+  // already sets strict: true - made explicit here so the gate does not
+  // drift if Nuxt defaults ever change).
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "dist"]
+}

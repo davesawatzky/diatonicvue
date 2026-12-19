@@ -1,0 +1,40 @@
+/**
+ *
+ * DataView displays data in grid or list layout with pagination and sorting features.
+ *
+ *
+ * @module dataviewstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum DataViewClasses {
+  /**
+   * Class name of the root element
+   */
+  root = 'p-dataview',
+  /**
+   * Class name of the header element
+   */
+  header = 'p-dataview-header',
+  /**
+   * Class name of the paginator element
+   */
+  pcPaginator = 'p-dataview-paginator-[position]',
+  /**
+   * Class name of the content element
+   */
+  content = 'p-dataview-content',
+  /**
+   * Class name of the empty message element
+   */
+  emptyMessage = 'p-dataview-empty-message', // TODO: remove?
+  /**
+   * Class name of the footer element
+   */
+  footer = 'p-dataview-footer',
+}
+export interface DataViewStyle extends BaseStyle {
+}
+declare const dataViewStyle: BaseStyle
+export default dataViewStyle

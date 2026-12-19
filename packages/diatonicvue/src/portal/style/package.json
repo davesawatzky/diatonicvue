@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./PortalStyle.ts",
+  "module": "./PortalStyle.ts",
+  "types": "./PortalStyle.d.ts"
+}

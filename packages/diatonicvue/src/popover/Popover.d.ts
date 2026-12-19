@@ -1,0 +1,249 @@
+/**
+ *
+ * Popover is a container component positioned as connected to its target.
+ *
+ *
+ * @module popover
+ *
+ */
+import type { DefineComponent, DesignToken, EmitFn, HintedString, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { TransitionProps, VNode } from 'vue'
+
+export type PopoverPassThroughOptionType = PopoverPassThroughAttributes | ((options: PopoverPassThroughMethodOptions) => PopoverPassThroughAttributes | string) | string | null | undefined
+export type PopoverPassThroughTransitionType = TransitionProps | ((options: PopoverPassThroughMethodOptions) => TransitionProps) | undefined
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface PopoverPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: PopoverProps
+  /**
+   * Defines current inline state.
+   */
+  state: PopoverState
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link PopoverProps.pt}
+ */
+export interface PopoverPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: PopoverPassThroughOptionType
+  /**
+   * Used to pass attributes to the content's DOM element.
+   */
+  content?: PopoverPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+  /**
+   * Used to control Vue Transition API.
+   */
+  transition?: PopoverPassThroughTransitionType
+}
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface PopoverPassThroughAttributes {
+  [key: string]: any
+}
+/**
+ * Defines current inline state in Popover component.
+ */
+export interface PopoverState {
+  /**
+   * Current visible state as a boolean.
+   * @defaultValue false
+   */
+  visible: boolean
+}
+/**
+ * Popover breakpoint metadata.
+ */
+export interface PopoverBreakpoints {
+  /**
+   * Breakpoint for responsive mode.
+   *
+   * Example:
+   *
+   * <Popover :breakpoints="{'960px': '75vw', '640px': '100vw'}" ... />
+   *
+   * Result:
+   *
+   * @media screen and (max-width: ${breakpoint[key]}) {
+   *      .p-popover[attributeSelector] {
+   *          width: ${breakpoint[value]} !important;
+   *      }
+   * }
+   */
+  [key: string]: string
+}
+/**
+ * Defines valid properties in Popover component.
+ */
+export interface PopoverProps {
+  /**
+   * Enables to hide the overlay when outside is clicked.
+   * @defaultValue true
+   */
+  dismissable?: boolean
+  /**
+   * A valid query selector or an HTMLElement to specify where the overlay gets attached.
+   * @defaultValue body
+   */
+  appendTo?: HintedString<'body' | 'self'> | undefined | HTMLElement
+  /**
+   * Base zIndex value to use in layering.
+   * @defaultValue 0
+   */
+  baseZIndex?: number
+  /**
+   * Whether to automatically manage layering.
+   * @defaultValue true
+   */
+  autoZIndex?: boolean
+  /**
+   * Object literal to define widths per screen size.
+   * @defaultValue null
+   */
+  breakpoints?: PopoverBreakpoints | null
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {PopoverPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<PopoverPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+  /**
+   * Specifies if pressing escape key should hide the dialog.
+   * @defaultValue true
+   */
+  closeOnEscape?: boolean | undefined
+}
+/**
+ * Defines valid slots in Popover component.
+ */
+export interface PopoverSlots {
+  /**
+   * Custom content template.
+   */
+  default: () => VNode[]
+  /**
+   * Custom container slot.
+   * @param {object} scope - container slot's params.
+   * @param scope.closeCallback - Close overlay panel function.
+   * @param scope.keydownCallback - Close button keydown function.
+   */
+  container: (scope: {
+    /**
+     * Close overlay panel function.
+     */
+    closeCallback: () => void
+    /**
+     * Close button keydown function.
+     * @param {Event} event - Browser event
+     */
+    keydownCallback: (event: Event) => void
+  }) => VNode[]
+}
+/**
+ * Defines valid emits in Popover component.
+ */
+export interface PopoverEmitsOptions {
+  /**
+   * Callback to invoke when the overlay is shown.
+   */
+  show: () => void
+  /**
+   * Callback to invoke when the overlay is hidden.
+   */
+  hide: () => void
+}
+export type PopoverEmits = EmitFn<PopoverEmitsOptions>
+export interface PopoverMethods {
+  /**
+   * Aligns overlay panel based on the current position of the container.
+   */
+  alignOverlay: () => void
+  /**
+   * Toggles the visibility of the overlay.
+   * @param {Event} event - Browser event.
+   * @param {HTMLElement | null} [target] - Optional target if event.currentTarget should not be used.
+   *
+   * @memberof Popover
+   */
+  toggle: (event: Event, target?: HTMLElement | null) => void
+  /**
+   * Shows the overlay.
+   * @param {Event} event - Browser event.
+   * @param {HTMLElement | null} [target] - Optional target if event.currentTarget should not be used.
+   *
+   * @memberof Popover
+   */
+  show: (event: Event, target?: HTMLElement | null) => void
+  /**
+   * Hides the overlay.
+   *
+   * @memberof Popover
+   */
+  hide: () => void
+}
+
+/**
+ * **DiatonicVue - Popover**
+ *
+ * _Popover is a container component positioned as connected to its target._
+ *
+ * --- ---
+ *
+ * @group Component
+ *
+ */
+declare const Popover: DefineComponent<PopoverProps, PopoverSlots, PopoverEmits, PopoverMethods>
+
+declare module 'vue' {
+  export interface GlobalComponents {
+    Popover: DefineComponent<PopoverProps, PopoverSlots, PopoverEmits, PopoverMethods>
+  }
+}
+
+export default Popover

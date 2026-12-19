@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./AvatarStyle.ts",
+  "module": "./AvatarStyle.ts",
+  "types": "./AvatarStyle.d.ts"
+}

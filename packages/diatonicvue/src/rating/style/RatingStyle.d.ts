@@ -1,0 +1,32 @@
+/**
+ *
+ * Rating component is a star based selection input.
+ *
+ *
+ * @module ratingstyle
+ *
+ */
+import type { BaseStyle } from '@diatonicvue/core/base/style'
+
+export declare enum RatingClasses {
+  /**
+   * Class name of the root element
+   */
+  root = 'p-rating',
+  /**
+   * Class name of the option element
+   */
+  option = 'p-rating-option',
+  /**
+   * Class name of the on icon element
+   */
+  onIcon = 'p-rating-on-icon',
+  /**
+   * Class name of the off icon element
+   */
+  offIcon = 'p-rating-off-icon',
+}
+export interface RatingStyle extends BaseStyle {
+}
+declare const ratingStyle: BaseStyle
+export default ratingStyle

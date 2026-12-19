@@ -1,0 +1,5 @@
+{
+  "main": "./UseBaseInput.ts",
+  "module": "./UseBaseInput.ts",
+  "types": "./UseBaseInput.d.ts"
+}

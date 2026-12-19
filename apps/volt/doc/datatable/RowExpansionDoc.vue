@@ -1,0 +1,297 @@
+<script setup lang="ts">
+import type { DataTableRowCollapseEvent, DataTableRowExpandEvent } from 'diatonicvue/datatable'
+import type { ProductWithOrder } from '~/service/ProductService'
+import Column from 'diatonicvue/column'
+import { useToast } from 'diatonicvue/usetoast'
+import { ref } from 'vue'
+import Button from '@/volt/Button.vue'
+import DataTable from '@/volt/DataTable.vue'
+import Rating from '@/volt/Rating.vue'
+import Tag from '@/volt/Tag.vue'
+import { ProductService } from '~/service/ProductService'
+
+const products = ref<ProductWithOrder[] | null>(null)
+const expandedRows = ref<Record<string, boolean> | null>({})
+const toast = useToast()
+
+function onRowExpand(event: DataTableRowExpandEvent) {
+  toast.add({
+    severity: 'info',
+    summary: 'Product Expanded',
+    detail: event.data.name,
+    life: 3000,
+  })
+}
+
+function onRowCollapse(event: DataTableRowCollapseEvent) {
+  toast.add({
+    severity: 'success',
+    summary: 'Product Collapsed',
+    detail: event.data.name,
+    life: 3000,
+  })
+}
+
+function expandAll() {
+  expandedRows.value = products.value!.reduce<Record<string, boolean>>((acc, p) => {
+    acc[p.id] = true
+    return acc
+  }, {})
+}
+
+function collapseAll() {
+  expandedRows.value = null
+}
+
+function formatCurrency(value: number) {
+  return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+}
+
+function getSeverity(product: ProductWithOrder) {
+  switch (product.inventoryStatus) {
+    case 'INSTOCK':
+      return 'success'
+
+    case 'LOWSTOCK':
+      return 'warn'
+
+    case 'OUTOFSTOCK':
+      return 'danger'
+
+    default:
+      return undefined
+  }
+}
+function getOrderSeverity(order: ProductWithOrder['orders'][number]) {
+  switch (order.status) {
+    case 'DELIVERED':
+      return 'success'
+
+    case 'CANCELLED':
+      return 'danger'
+
+    case 'PENDING':
+      return 'warn'
+
+    case 'RETURNED':
+      return 'info'
+
+    default:
+      return undefined
+  }
+}
+
+function loadDemoData() {
+  ProductService.getProductsWithOrdersSmall().then(data => (products.value = data))
+}
+
+const code = ref(`
+<template>
+    <div class="card">
+        <DataTable v-model:expandedRows="expandedRows" :value="products" dataKey="id" @rowExpand="onRowExpand" @rowCollapse="onRowCollapse" tableStyle="min-width: 60rem">
+            <template #header>
+                <div class="flex flex-wrap justify-end gap-2">
+                    <Button text icon="di di-plus" label="Expand All" @click="expandAll" />
+                    <Button text icon="di di-minus" label="Collapse All" @click="collapseAll" />
+                </div>
+            </template>
+            <Column expander style="width: 5rem" />
+            <Column field="name" header="Name"></Column>
+            <Column header="Image">
+                <template #body="slotProps">
+                    <img :src="\`https://primefaces.org/cdn/primevue/images/product/\${slotProps.data.image}\`" :alt="slotProps.data.image" class="shadow-lg" width="64" />
+                </template>
+            </Column>
+            <Column field="price" header="Price">
+                <template #body="slotProps">
+                    {{ formatCurrency(slotProps.data.price) }}
+                </template>
+            </Column>
+            <Column field="category" header="Category"></Column>
+            <Column field="rating" header="Reviews">
+                <template #body="slotProps">
+                    <Rating :modelValue="slotProps.data.rating" readonly />
+                </template>
+            </Column>
+            <Column header="Status">
+                <template #body="slotProps">
+                    <Tag :value="slotProps.data.inventoryStatus" :severity="getSeverity(slotProps.data)" />
+                </template>
+            </Column>
+            <template #expansion="slotProps">
+                <div class="p-4">
+                    <h5>Orders for {{ slotProps.data.name }}</h5>
+                    <DataTable :value="slotProps.data.orders">
+                        <Column field="id" header="Id" sortable></Column>
+                        <Column field="customer" header="Customer" sortable></Column>
+                        <Column field="date" header="Date" sortable></Column>
+                        <Column field="amount" header="Amount" sortable>
+                            <template #body="slotProps">
+                                {{ formatCurrency(slotProps.data.amount) }}
+                            </template>
+                        </Column>
+                        <Column field="status" header="Status" sortable>
+                            <template #body="slotProps">
+                                <Tag :value="slotProps.data.status.toLowerCase()" :severity="getOrderSeverity(slotProps.data)" />
+                            </template>
+                        </Column>
+                        <Column headerStyle="width:4rem">
+                            <template #body>
+                                <Button icon="di di-search" />
+                            </template>
+                        </Column>
+                    </DataTable>
+                </div>
+            </template>
+        </DataTable>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { ProductService } from '@/service/ProductService';
+import Button from '@/volt/Button.vue';
+import DataTable from '@/volt/DataTable.vue';
+import Rating from '@/volt/Rating.vue';
+import Tag from '@/volt/Tag.vue';
+import Column from 'diatonicvue/column';
+import { useToast } from 'diatonicvue/usetoast';
+import { ref, onMounted } from 'vue';
+
+const products = ref(null);
+const expandedRows = ref({});
+const toast = useToast();
+
+const onRowExpand = (event) => {
+    toast.add({ severity: 'info', summary: 'Product Expanded', detail: event.data.name, life: 3000 });
+};
+
+const onRowCollapse = (event) => {
+    toast.add({ severity: 'success', summary: 'Product Collapsed', detail: event.data.name, life: 3000 });
+};
+
+const expandAll = () => {
+    expandedRows.value = products.value.reduce((acc, p) => (acc[p.id] = true) && acc, {});
+};
+
+const collapseAll = () => {
+    expandedRows.value = null;
+};
+
+const formatCurrency = (value) => {
+    return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+};
+
+const getSeverity = (product) => {
+    switch (product.inventoryStatus) {
+        case 'INSTOCK':
+            return 'success';
+
+        case 'LOWSTOCK':
+            return 'warn';
+
+        case 'OUTOFSTOCK':
+            return 'danger';
+
+        default:
+            return null;
+    }
+};
+const getOrderSeverity = (order) => {
+    switch (order.status) {
+        case 'DELIVERED':
+            return 'success';
+
+        case 'CANCELLED':
+            return 'danger';
+
+        case 'PENDING':
+            return 'warn';
+
+        case 'RETURNED':
+            return 'info';
+
+        default:
+            return null;
+    }
+};
+
+onMounted(() => {
+    ProductService.getProductsWithOrdersSmall().then((data) => (products.value = data));
+});
+<\/script>
+`)
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Row expansion is controlled with <i>expandedRows</i> property. The column that has the expander element requires <i>expander</i> property to be enabled. Optional <i>rowExpand</i> and <i>rowCollapse</i>
+      events are available as callbacks.
+    </p>
+    <p>
+      Expanded rows can either be an array of row data or when <i>dataKey</i> is present, an object whose keys are strings referring to the identifier of the row data and values are booleans to represent the expansion state e.g.
+      <i>&#123;'1004': true&#125;</i>. The <i>dataKey</i> alternative is more performant for large amounts of data.
+    </p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable v-model:expanded-rows="expandedRows" :value="products" data-key="id" table-style="min-width: 60rem" @row-expand="onRowExpand" @row-collapse="onRowCollapse">
+        <template #header>
+          <div class="flex flex-wrap justify-end gap-2">
+            <Button text icon="di di-plus" label="Expand All" @click="expandAll" />
+            <Button text icon="di di-minus" label="Collapse All" @click="collapseAll" />
+          </div>
+        </template>
+        <Column expander style="width: 5rem" />
+        <Column field="name" header="Name" />
+        <Column header="Image">
+          <template #body="slotProps">
+            <img :src="`https://primefaces.org/cdn/primevue/images/product/${slotProps.data.image}`" :alt="slotProps.data.image" class="shadow-lg" width="64">
+          </template>
+        </Column>
+        <Column field="price" header="Price">
+          <template #body="slotProps">
+            {{ formatCurrency(slotProps.data.price) }}
+          </template>
+        </Column>
+        <Column field="category" header="Category" />
+        <Column field="rating" header="Reviews">
+          <template #body="slotProps">
+            <Rating :model-value="slotProps.data.rating" readonly />
+          </template>
+        </Column>
+        <Column header="Status">
+          <template #body="slotProps">
+            <Tag :value="slotProps.data.inventoryStatus" :severity="getSeverity(slotProps.data)" />
+          </template>
+        </Column>
+        <template #expansion="slotProps">
+          <div class="p-4">
+            <h5>Orders for {{ slotProps.data.name }}</h5>
+            <DataTable :value="slotProps.data.orders">
+              <Column field="id" header="Id" sortable />
+              <Column field="customer" header="Customer" sortable />
+              <Column field="date" header="Date" sortable />
+              <Column field="amount" header="Amount" sortable>
+                <template #body="slotProps">
+                  {{ formatCurrency(slotProps.data.amount) }}
+                </template>
+              </Column>
+              <Column field="status" header="Status" sortable>
+                <template #body="slotProps">
+                  <Tag :value="slotProps.data.status.toLowerCase()" :severity="getOrderSeverity(slotProps.data)" />
+                </template>
+              </Column>
+              <Column header-style="width:4rem">
+                <template #body>
+                  <Button icon="di di-search" />
+                </template>
+              </Column>
+            </DataTable>
+          </div>
+        </template>
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" />
+</template>

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./TabMenuStyle.ts",
+  "module": "./TabMenuStyle.ts",
+  "types": "./TabMenuStyle.d.ts"
+}

@@ -1,0 +1,5 @@
+{
+  "main": "./DiatonicVueService.ts",
+  "module": "./DiatonicVueService.ts",
+  "types": "./DiatonicVueService.d.ts"
+}

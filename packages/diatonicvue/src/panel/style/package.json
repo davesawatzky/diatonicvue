@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./PanelStyle.ts",
+  "module": "./PanelStyle.ts",
+  "types": "./PanelStyle.d.ts"
+}

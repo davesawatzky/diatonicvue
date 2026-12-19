@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./BlockUIStyle.ts",
+  "module": "./BlockUIStyle.ts",
+  "types": "./BlockUIStyle.d.ts"
+}

@@ -1,0 +1,131 @@
+/**
+ *
+ * ImageCompare compares two images side by side with a slider.
+ *
+ *
+ * @module imagecompare
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { VNode } from 'vue'
+
+export type ImageComparePassThroughOptionType = ImageComparePassThroughAttributes | ((options: ImageComparePassThroughMethodOptions) => ImageComparePassThroughAttributes | string) | string | null | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface ImageComparePassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: ImageCompareProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link ImageCompareProps.pt}
+ */
+export interface ImageComparePassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: ImageComparePassThroughOptionType
+  /**
+   * Used to pass attributes to the slider's DOM element.
+   */
+  slider?: ImageComparePassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface ImageComparePassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines valid properties in ImageCompare component.
+ */
+export interface ImageCompareProps {
+  /**
+   * Index of the element in tabbing order.
+   * @defaultValue 0
+   */
+  tabindex?: number | undefined
+  /**
+   * Defines a string value that labels an interactive element.
+   * @defaultValue null
+   */
+  ariaLabel?: string | undefined | null
+  /**
+   * Identifier of the underlying input element.
+   * @defaultValue null
+   */
+  ariaLabelledby?: string | undefined | null
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {ImageComparePassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<ImageComparePassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+
+/**
+ * Defines valid slots in ImageCompare component.
+ */
+export interface ImageCompareSlots {
+  /**
+   * Custom left template.
+   */
+  left: () => VNode[]
+  /**
+   * Custom right template.
+   */
+  right: () => VNode[]
+}
+
+/**
+ * Defines valid emits in ImageCompare component.
+ */
+export interface ImageCompareEmitsOptions {}
+
+export type ImageCompareEmits = EmitFn<ImageCompareEmitsOptions>

@@ -1,0 +1,4 @@
+contact_links:
+  - name: Feature request
+    url: https://github.com/davesawatzky/diatonicvue/discussions
+    about: Propose an enhancement at discussions.

@@ -1,0 +1,99 @@
+{
+  "name": "@diatonicvue/nuxt-module",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Nuxt module for DiatonicVue",
+  "author": "Diatonic Web Design and Development",
+  "license": "MIT",
+  "homepage": "https://diatonic.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
+    "directory": "packages/nuxt-module"
+  },
+  "bugs": {
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue.js",
+    "vue3",
+    "nuxt",
+    "nuxt3",
+    "diatonicvue",
+    "diatonicvue nuxt module",
+    "diatonicvue nuxt3",
+    "diatonicvue 4"
+  ],
+  "sideEffects": false,
+  "main": "./src/module.ts",
+  "types": "./src/types.d.ts",
+  "files": [
+    "dist"
+  ],
+  "build": {
+    "externals": [
+      "diatonicvue",
+      "@diatonicvue/metadata",
+      "@diatonicvue/auto-import-resolver",
+      "unplugin-vue-components",
+      "@primeuix/utils",
+      "@primeuix/utils/object",
+      "@primeuix/utils/dom"
+    ]
+  },
+  "publishConfig": {
+    "main": "./dist/module.mjs",
+    "types": "./dist/types.d.mts",
+    "exports": {
+      ".": {
+        "types": "./dist/types.d.mts",
+        "import": "./dist/module.mjs"
+      }
+    },
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:package": "pnpm run build:prebuild && pnpm run prepack",
+    "build:prebuild": "node ./scripts/prebuild.mjs",
+    "prepack": "nuxt-module-build build",
+    "dev": "nuxi dev playground",
+    "dev:build": "nuxi build playground",
+    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "dev:link": "pnpm link --global && npm link",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@diatonicvue/auto-import-resolver": "workspace:*",
+    "@diatonicvue/core": "workspace:*",
+    "@diatonicvue/forms": "workspace:*",
+    "@diatonicvue/metadata": "workspace:*",
+    "@nuxt/kit": "^4.7.1",
+    "@primeuix/styled": "catalog:",
+    "@primeuix/utils": "catalog:",
+    "diatonicvue": "workspace:*",
+    "pathe": "^2.0.3",
+    "unplugin-vue-components": "^32.1.0"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "^4.3.0",
+    "@nuxt/eslint-config": "^1.1.0",
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/schema": "^4.7.1",
+    "@nuxt/test-utils": "^4.5.0",
+    "@primeuix/themes": "catalog:",
+    "@types/node": "latest",
+    "changelogen": "^0.6.0",
+    "nitropack": "^2.14.0",
+    "nuxt": "catalog:app",
+    "vitest": "^5.1.2",
+    "vue-tsc": "~3.4.1"
+  }
+}

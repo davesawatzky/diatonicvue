@@ -1,0 +1,227 @@
+/**
+ *
+ * ConfirmPopup displays a confirmation overlay displayed relatively to its target.
+ *
+ *
+ * @module confirmpopup
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { ButtonPassThroughOptions } from 'diatonicvue/button'
+import type { ConfirmationOptions } from 'diatonicvue/confirmationoptions'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { TransitionProps, VNode } from 'vue'
+
+export type ConfirmPopupPassThroughOptionType = ConfirmPopupPassThroughAttributes | ((options: ConfirmPopupPassThroughMethodOptions) => ConfirmPopupPassThroughAttributes | string) | string | null | undefined
+
+export type ConfirmPopupPassThroughTransitionType = TransitionProps | ((options: ConfirmPopupPassThroughMethodOptions) => TransitionProps) | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface ConfirmPopupPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: ConfirmPopupProps
+  /**
+   * Defines current inline state.
+   */
+  state: ConfirmPopupState
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom shared passthrough(pt) option method.
+ */
+export interface ConfirmPopupSharedPassThroughMethodOptions {
+  /**
+   * Defines valid properties.
+   */
+  props: ConfirmPopupProps
+  /**
+   * Defines current inline state.
+   */
+  state: ConfirmPopupState
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link ConfirmPopupProps.pt}
+ */
+export interface ConfirmPopupPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: ConfirmPopupPassThroughOptionType
+  /**
+   * Used to pass attributes to the content's DOM element.
+   */
+  content?: ConfirmPopupPassThroughOptionType
+  /**
+   * Used to pass attributes to the icon's DOM element.
+   */
+  icon?: ConfirmPopupPassThroughOptionType
+  /**
+   * Used to pass attributes to the message's DOM element.
+   */
+  message?: ConfirmPopupPassThroughOptionType
+  /**
+   * Used to pass attributes to the footer's DOM element.
+   */
+  footer?: ConfirmPopupPassThroughOptionType
+  /**
+   * Used to pass attributes to the Button component.
+   * @see {@link ButtonPassThroughOptions}
+   */
+  pcRejectButton?: ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions>
+  /**
+   * Used to pass attributes to the Button component.
+   * @see {@link ButtonPassThroughOptions}
+   */
+  pcAcceptButton?: ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions>
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+  /**
+   * Used to control Vue Transition API.
+   */
+  transition?: ConfirmPopupPassThroughTransitionType
+}
+
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface ConfirmPopupPassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines current inline state in ConfirmPopup component.
+ */
+export interface ConfirmPopupState {
+  /**
+   * Current visible state as a boolean.
+   * @defaultValue false
+   */
+  visible: boolean
+  /**
+   * Current confirmation message.
+   */
+  confirmation: ConfirmationOptions
+}
+
+/**
+ * Defines valid properties in ConfirmPopup component.
+ */
+export interface ConfirmPopupProps {
+  /**
+   * Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance.
+   * @defaultValue undefined
+   */
+  group?: string
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {ConfirmPopupPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<ConfirmPopupPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+
+/**
+ * Defines valid slots in ConfirmPopup component.
+ */
+export interface ConfirmPopupSlots {
+  /**
+   * Custom message template.
+   * @param {object} scope - message slot's params.
+   * @param scope.message - Message of the component
+   */
+  message: (scope: {
+    /**
+     * Message of the component
+     */
+    message: ConfirmationOptions
+  }) => VNode[]
+  /**
+   * Custom icon template.
+   *  @param {object} scope - icon slot's params.
+   *  @param scope.class - Style class of the icon template
+   */
+  icon: (scope: {
+    /**
+     * Style class of the icon template
+     */
+    class: string
+  }) => VNode[]
+  /**
+   * Custom icon template.
+   */
+  accepticon: () => VNode[]
+  /**
+   * Custom icon template.
+   */
+  rejecticon: () => VNode[]
+  /**
+   * Custom container slot.
+   * @param {object} scope - container slot's params.
+   * @param scope.message - Message of the component
+   * @param scope.acceptCallback - Accept function of the component
+   * @param scope.rejectCallback - Reject function of the component
+   */
+  container: (scope: {
+    /**
+     * Message of the component
+     */
+    message: ConfirmationOptions
+    /**
+     * Accept function of the component
+     */
+    acceptCallback: () => void
+    /**
+     * Reject function of the component
+     */
+    rejectCallback: () => void
+  }) => VNode[]
+}
+
+/**
+ * Defines valid emits in ConfirmPopup component.
+ */
+export interface ConfirmPopupEmitsOptions {}
+
+export type ConfirmPopupEmits = EmitFn<ConfirmPopupEmitsOptions>

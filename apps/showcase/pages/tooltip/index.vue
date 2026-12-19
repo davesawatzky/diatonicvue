@@ -1,0 +1,56 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import AccessibilityDoc from '@/doc/tooltip/AccessibilityDoc.vue'
+import AutoHideDoc from '@/doc/tooltip/AutoHideDoc.vue'
+import CustomDoc from '@/doc/tooltip/CustomDoc.vue'
+import DelayDoc from '@/doc/tooltip/DelayDoc.vue'
+import EventDoc from '@/doc/tooltip/EventDoc.vue'
+import ImportDoc from '@/doc/tooltip/ImportDoc.vue'
+import PositionDoc from '@/doc/tooltip/PositionDoc.vue'
+import PTComponent from '@/doc/tooltip/pt/index.vue'
+import ThemingDoc from '@/doc/tooltip/theming/index.vue'
+
+const docs = ref([
+  {
+    id: 'import',
+    label: 'Import',
+    component: ImportDoc,
+  },
+  {
+    id: 'position',
+    label: 'Position',
+    component: PositionDoc,
+  },
+  {
+    id: 'event',
+    label: 'Event',
+    component: EventDoc,
+  },
+  {
+    id: 'autohide',
+    label: 'Auto Hide',
+    component: AutoHideDoc,
+  },
+  {
+    id: 'delay',
+    label: 'Delay',
+    component: DelayDoc,
+  },
+  {
+    id: 'custom',
+    label: 'Custom',
+    component: CustomDoc,
+  },
+  {
+    id: 'accessibility',
+    label: 'Accessibility',
+    component: AccessibilityDoc,
+  },
+])
+const ptComponent = ref(PTComponent)
+const themingDoc = ref(ThemingDoc)
+</script>
+
+<template>
+  <DocComponent title="Vue Tooltip Directive" header="Tooltip" description="Tooltip directive provides advisory information for a component." :component-docs="docs" :api-docs="['Tooltip']" :pt-tab-component="ptComponent" :theming-docs="themingDoc" />
+</template>

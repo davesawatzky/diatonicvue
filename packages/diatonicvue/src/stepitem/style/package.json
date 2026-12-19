@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./StepItemStyle.ts",
+  "module": "./StepItemStyle.ts",
+  "types": "./StepItemStyle.d.ts"
+}

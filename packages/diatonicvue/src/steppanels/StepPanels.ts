@@ -1,0 +1,97 @@
+/**
+ *
+ * StepPanels is a helper component for Stepper component.
+ *
+ *
+ * @module steppanels
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { VNode } from 'vue'
+
+export type StepPanelsPassThroughOptionType = StepPanelsPassThroughAttributes | ((options: StepPanelsPassThroughMethodOptions) => StepPanelsPassThroughAttributes | string) | string | null | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface StepPanelsPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: StepPanelsProps
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link StepPanelsProps.pt}
+ */
+export interface StepPanelsPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: StepPanelsPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+
+export interface StepPanelsPassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines valid properties in StepPanels component.
+ */
+export interface StepPanelsProps {
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {StepPanelsPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<StepPanelsPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+}
+
+/**
+ * Defines valid slots in StepPanels slots.
+ */
+export interface StepPanelsSlots {
+  /**
+   * Custom content template.
+   */
+  default: () => VNode[]
+}
+
+export interface StepPanelsEmitsOptions {}
+
+export type StepPanelsEmits = EmitFn<StepPanelsEmitsOptions>

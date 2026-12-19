@@ -1,0 +1,170 @@
+/**
+ *
+ * Tabs facilitates seamless switching between different views.
+ *
+ *
+ * @module tabs
+ *
+ */
+import type { DesignToken, EmitFn, PassThrough } from '@diatonicvue/core'
+import type { ComponentHooks } from '@diatonicvue/core/basecomponent'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
+import type { VNode } from 'vue'
+
+export type TabsPassThroughOptionType = TabsPassThroughAttributes | ((options: TabsPassThroughMethodOptions) => TabsPassThroughAttributes | string) | string | null | undefined
+
+/**
+ * Custom passthrough(pt) option method.
+ */
+export interface TabsPassThroughMethodOptions {
+  /**
+   * Defines instance.
+   */
+  instance: any
+  /**
+   * Defines valid properties.
+   */
+  props: TabsProps
+  /**
+   * Defines current inline state.
+   */
+  state: TabsState
+  /**
+   * Defines valid attributes.
+   */
+  attrs: Record<string, any>
+  /**
+   * Defines parent options.
+   */
+  parent: any
+  /**
+   * Defines passthrough(pt) options in global config.
+   */
+  global: object | undefined
+}
+
+/**
+ * Custom passthrough(pt) options.
+ * @see {@link TabsProps.pt}
+ */
+export interface TabsPassThroughOptions {
+  /**
+   * Used to pass attributes to the root's DOM element.
+   */
+  root?: TabsPassThroughOptionType
+  /**
+   * Used to manage all lifecycle hooks.
+   * @see {@link BaseComponent.ComponentHooks}
+   */
+  hooks?: ComponentHooks
+}
+
+/**
+ * Custom passthrough attributes for each DOM elements
+ */
+export interface TabsPassThroughAttributes {
+  [key: string]: any
+}
+
+/**
+ * Defines current inline state in Tabs component.
+ */
+export interface TabsState {
+  /**
+   * Current active value state.
+   */
+  d_value: string | number
+  /**
+   * Unique id for the Tabs component.
+   */
+  id: string
+}
+
+/**
+ * Defines valid properties in Tabs component.
+ */
+export interface TabsProps {
+  /**
+   * Value of the active tab.
+   * @defaultValue undefined
+   */
+  value: string | number
+  /**
+   * When enabled, hidden tabs are not rendered at all. Defaults to false that hides tabs with css.
+   * @defaultValue false
+   */
+  lazy?: boolean | undefined
+  /**
+   * When specified, enables horizontal and/or vertical scrolling.
+   * @defaultValue false
+   */
+  scrollable?: boolean | undefined
+  /**
+   * Whether to display navigation buttons in container when scrollable is enabled.
+   * @defaultValue true
+   */
+  showNavigators?: boolean | undefined
+  /**
+   * Index of the element in tabbing order.
+   * @defaultValue 0
+   */
+  tabindex?: number | undefined
+  /**
+   * When enabled, the focused tab is activated.
+   * @defaultValue false
+   */
+  selectOnFocus?: boolean | undefined
+  /**
+   * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
+   */
+  dt?: DesignToken<any>
+  /**
+   * Used to pass attributes to DOM elements inside the component.
+   * @type {TabsPassThroughOptions}
+   * @defaultValue undefined
+   */
+  pt?: PassThrough<TabsPassThroughOptions>
+  /**
+   * Used to configure passthrough(pt) options of the component.
+   * @type {PassThroughOptions}
+   * @defaultValue undefined
+   */
+  ptOptions?: PassThroughOptions
+  /**
+   * When enabled, it removes component related styles in the core.
+   * @defaultValue false
+   */
+  unstyled?: boolean
+}
+
+/**
+ * Defines valid slots in Tabs slots.
+ */
+export interface TabsSlots {
+  /**
+   * Default slot to detect TabPanel components.
+   */
+  default: () => VNode[]
+  /**
+   * Previous button icon template for the scrollable component.
+   */
+  previcon: () => VNode[]
+  /**
+   * Next button icon template for the scrollable component.
+   */
+  nexticon: () => VNode[]
+}
+
+/**
+ * Defines valid emits in Tabs component.
+ */
+export interface TabsEmitsOptions {
+  /**
+   * Emitted when the value changes.
+   * @param {string | number} value - Current value.
+   */
+  'update:value': (value: string | number) => void
+}
+
+export type TabsEmits = EmitFn<TabsEmitsOptions>

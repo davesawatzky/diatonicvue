@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./CheckboxStyle.ts",
+  "module": "./CheckboxStyle.ts",
+  "types": "./CheckboxStyle.d.ts"
+}

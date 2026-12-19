@@ -1,0 +1,154 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useStackBlitz } from './codeeditor'
+
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps({
+  code: {
+    type: null,
+    default: null,
+  },
+  format: {
+    type: String,
+    default: null,
+  },
+  service: {
+    type: Array,
+    default: null,
+  },
+  hideToggleCode: {
+    type: Boolean,
+    default: false,
+  },
+  hideCodeSandbox: {
+    type: Boolean,
+    default: true,
+  },
+  hideStackBlitz: {
+    type: Boolean,
+    default: false,
+  },
+  dependencies: {
+    type: null,
+    default: null,
+  },
+  component: {
+    type: String,
+    default: null,
+  },
+  extFiles: {
+    type: null,
+    default: null,
+  },
+  importCode: {
+    type: Boolean,
+    default: false,
+  },
+  embedded: {
+    type: Boolean,
+    default: false,
+  },
+  scrollable: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+const codeMode = ref('basic')
+const codeLang = ref(props.code.options ? 'composition' : 'basic')
+
+function toggleCodeMode(content: string) {
+  codeMode.value = codeMode.value === 'basic'
+    ? content
+    : 'basic'
+}
+function onToggleData() {
+  toggleCodeMode('data')
+  codeLang.value = 'data'
+}
+async function copyCode() {
+  await navigator.clipboard.writeText(props.code[codeLang.value])
+}
+function showStackblitz() {
+  useStackBlitz(codeLang.value, props.code[codeLang.value === 'data'
+    ? 'options'
+    : codeLang.value], props.service, props.code.pages, props.dependencies, props.component, props.extFiles)
+}
+
+onMounted(() => {
+  props.embedded && useStackBlitz(codeLang.value, props.code.composition, props.service, props.code.pages, props.dependencies, props.component, props.extFiles, props.embedded)
+})
+</script>
+
+<template>
+  <div v-if="!embedded" class="doc-section-code">
+    <div class="doc-section-code-buttons animate-scalein animate-duration-300">
+      <template v-if="codeMode !== 'basic' && !hideToggleCode">
+        <button class="py-0 px-2 rounded h-2rem" :class="[{ 'code-active': codeLang === 'composition' }]" @click="codeLang = 'composition'">
+          Composition API
+        </button>
+        <button class="py-0 px-2 rounded h-2rem" :class="[{ 'code-active': codeLang === 'options' }]" @click="codeLang = 'options'">
+          Options API
+        </button>
+      </template>
+
+      <template v-if="!hideToggleCode">
+        <button v-tooltip.bottom="{ value: 'Toggle Full Code', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="toggleCodeMode('composition')">
+          <i class="di di-code" />
+        </button>
+      </template>
+
+      <template v-if="!hideToggleCode && code.data">
+        <button v-tooltip.bottom="{ value: 'View Data', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="onToggleData">
+          <i class="di di-database" />
+        </button>
+      </template>
+
+      <template v-if="!hideStackBlitz">
+        <button v-tooltip.bottom="{ value: 'Edit in StackBlitz', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="showStackblitz">
+          <svg role="img" width="13" height="18" viewBox="0 0 13 19" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display: 'block'">
+            <path d="M0 10.6533H5.43896L2.26866 18.1733L12.6667 7.463H7.1986L10.3399 0L0 10.6533Z" />
+          </svg>
+        </button>
+      </template>
+
+      <button v-tooltip.bottom="{ value: 'Copy Code', class: 'doc-section-code-tooltip' }" type="button" class="h-8 w-8 p-0 inline-flex items-center justify-center" @click="copyCode">
+        <i class="di di-copy" />
+      </button>
+    </div>
+
+    <div dir="ltr">
+      <template v-if="codeMode === 'basic' && importCode">
+        <pre v-code.script><code>{{ code.basic }}
+</code></pre>
+      </template>
+
+      <template v-if="codeMode === 'basic' && format === 'css'">
+        <pre v-code.css><code>{{ code.basic }}
+</code></pre>
+      </template>
+
+      <template v-if="codeMode === 'basic' && !importCode && !format">
+        <pre v-code><code>{{ code.basic }}
+</code></pre>
+      </template>
+
+      <template v-if="codeMode !== 'basic' && codeLang === 'options'">
+        <pre v-code><code>{{ code.options }}
+</code></pre>
+      </template>
+
+      <template v-if="codeMode !== 'basic' && codeLang === 'composition'">
+        <pre v-code><code>{{ code.composition }}
+</code></pre>
+      </template>
+
+      <template v-if="codeMode !== 'basic' && codeLang === 'data'">
+        <pre v-code.json><code>{{ code.data }}
+</code></pre>
+      </template>
+    </div>
+  </div>
+  <div v-else id="embed" />
+</template>

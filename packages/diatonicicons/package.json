@@ -1,0 +1,23 @@
+{
+  "name": "@diatonicvue/diatonicicons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Icon font library for DiatonicVue - vendored from PrimeIcons (MIT, (c) PrimeTek) with the diatonicicons font family and the di- class prefix.",
+  "author": "Diatonic Web Design and Development",
+  "license": "MIT",
+  "homepage": "https://diatonic.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git",
+    "directory": "packages/diatonicicons"
+  },
+  "bugs": {
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
+  },
+  "exports": {
+    ".": "./diatonicicons.css",
+    "./diatonicicons.css": "./diatonicicons.css",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  }
+}

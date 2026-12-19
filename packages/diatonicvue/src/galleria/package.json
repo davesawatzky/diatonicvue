@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./Galleria.vue",
+  "module": "./Galleria.vue",
+  "types": "./Galleria.d.ts",
+  "browser": {
+    "./sfc": "./Galleria.vue"
+  }
+}

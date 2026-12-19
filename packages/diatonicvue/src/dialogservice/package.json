@@ -1,0 +1,5 @@
+{
+  "main": "./DialogService.ts",
+  "module": "./DialogService.ts",
+  "types": "./DialogService.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./KnobStyle.ts",
+  "module": "./KnobStyle.ts",
+  "types": "./KnobStyle.d.ts"
+}

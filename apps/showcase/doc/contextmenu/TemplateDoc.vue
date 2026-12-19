@@ -1,0 +1,303 @@
+<script setup lang="ts">
+import type ContextMenu from 'diatonicvue/contextmenu'
+import type { Product } from '@/service/ProductService'
+import { onMounted, ref, useTemplateRef } from 'vue'
+import { ProductService } from '@/service/ProductService'
+
+const products = ref<Product[]>([])
+const selectedId = ref<string | null>(null)
+const items = ref([
+  {
+    label: 'Favorite',
+    icon: 'di di-star',
+    shortcut: '⌘+D',
+  },
+  {
+    label: 'Add',
+    icon: 'di di-shopping-cart',
+    shortcut: '⌘+A',
+  },
+  {
+    separator: true,
+  },
+  {
+    label: 'Share',
+    icon: 'di di-share-alt',
+    items: [
+      {
+        label: 'Whatsapp',
+        icon: 'di di-whatsapp',
+        badge: 2,
+      },
+      {
+        label: 'Instagram',
+        icon: 'di di-instagram',
+        badge: 3,
+      },
+    ],
+  },
+])
+const code = ref({
+  basic: `
+<ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]">
+    <li
+        v-for="product in products"
+        :key="product.id"
+        :class="['p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded border border-transparent transition-all transition-duration-200', { 'border-primary': selectedId === product.id }]"
+        @contextmenu="onRightClick($event, product.id)"
+    >
+        <div class="flex flex-wrap p-2 items-center gap-4">
+            <img class="w-16 shrink-0 rounded" :src="'/images/product/' + product.image" :alt="product.name" />
+            <div class="flex-1 flex flex-col gap-1">
+                <span class="font-bold">{{ product.name }}</span>
+                <div class="flex items-center gap-2">
+                    <i class="di di-tag text-sm"></i>
+                    <span>{{ product.category }}</span>
+                </div>
+            </div>
+            <span class="font-bold ml-8">\${{ product.price }}</span>
+        </div>
+    </li>
+</ul>
+<ContextMenu ref="menu" :model="items" @hide="selectedId = null">
+    <template #item="{ item, props }">
+        <a v-ripple class="flex items-center" v-bind="props.action">
+            <span :class="item.icon" />
+            <span class="ml-2">{{ item.label }}</span>
+            <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
+            <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
+            <i v-if="item.items" class="di di-angle-right ml-auto"></i>
+        </a>
+    </template>
+</ContextMenu>
+`,
+  options: `
+<template>
+    <div class="card flex md:justify-center">
+        <ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]">
+            <li
+                v-for="product in products"
+                :key="product.id"
+                :class="['p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded border border-transparent transition-all transition-duration-200', { 'border-primary': selectedId === product.id }]"
+                @contextmenu="onRightClick($event, product.id)"
+            >
+                <div class="flex flex-wrap p-2 items-center gap-4">
+                    <img class="w-16 shrink-0 rounded" :src="'https://primefaces.org/cdn/primevue/images/product/' + product.image" :alt="product.name" />
+                    <div class="flex-1 flex flex-col gap-1">
+                        <span class="font-bold">{{ product.name }}</span>
+                        <div class="flex items-center gap-2">
+                            <i class="di di-tag text-sm"></i>
+                            <span>{{ product.category }}</span>
+                        </div>
+                    </div>
+                    <span class="font-bold ml-8">\${{ product.price }}</span>
+                </div>
+            </li>
+        </ul>
+        <ContextMenu ref="menu" :model="items" @hide="selectedId = null">
+            <template #item="{ item, props }">
+                <a v-ripple class="flex items-center" v-bind="props.action">
+                    <span :class="item.icon" />
+                    <span class="ml-2">{{ item.label }}</span>
+                    <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
+                    <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
+                    <i v-if="item.items" class="di di-angle-right ml-auto"></i>
+                </a>
+            </template>
+        </ContextMenu>
+    </div>
+</template>
+
+<script>
+import { ProductService } from '@/service/ProductService';
+
+export default {
+    data() {
+        return {
+            products: null,
+            selectedId: null,
+            items: [
+                {
+                    label: 'Favorite',
+                    icon: 'di di-star',
+                    shortcut: '⌘+D'
+                },
+                {
+                    label: 'Add',
+                    icon: 'di di-shopping-cart',
+                    shortcut: '⌘+A'
+                },
+                {
+                    separator: true
+                },
+                {
+                    label: 'Share',
+                    icon: 'di di-share-alt',
+                    items: [
+                        {
+                            label: 'Whatsapp',
+                            icon: 'di di-whatsapp',
+                            badge: 2
+                        },
+                        {
+                            label: 'Instagram',
+                            icon: 'di di-instagram',
+                            badge: 3
+                        }
+                    ]
+                }
+            ]
+        };
+    },
+    mounted() {
+        ProductService.getProductsSmall().then((data) => (this.products = data));
+    },
+    methods: {
+        onRightClick(event, id) {
+            this.selectedId = id;
+            this.$refs.menu.show(event);
+        }
+    }
+};
+<\/script>
+`,
+  composition: `
+<template>
+    <div class="card flex md:justify-center">
+        <ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]" @hide="selectedId = null">
+            <li
+                v-for="product in products"
+                :key="product.id"
+                :class="['p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded border border-transparent transition-all transition-duration-200', { 'border-primary': selectedId === product.id }]"
+                @contextmenu="onRightClick($event, product.id)"
+            >
+                <div class="flex flex-wrap p-2 items-center gap-4">
+                    <img class="w-16 shrink-0 rounded" :src="'https://primefaces.org/cdn/primevue/images/product/' + product.image" :alt="product.name" />
+                    <div class="flex-1 flex flex-col gap-1">
+                        <span class="font-bold">{{ product.name }}</span>
+                        <div class="flex items-center gap-2">
+                            <i class="di di-tag text-sm"></i>
+                            <span>{{ product.category }}</span>
+                        </div>
+                    </div>
+                    <span class="font-bold ml-8">\${{ product.price }}</span>
+                </div>
+            </li>
+        </ul>
+        <ContextMenu ref="menu" :model="items">
+            <template #item="{ item, props }">
+                <a v-ripple class="flex items-center" v-bind="props.action">
+                    <span :class="item.icon" />
+                    <span class="ml-2">{{ item.label }}</span>
+                    <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
+                    <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
+                    <i v-if="item.items" class="di di-angle-right ml-auto"></i>
+                </a>
+            </template>
+        </ContextMenu>
+    </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { ProductService } from '@/service/ProductService'
+
+const menu = ref();
+const items = ref([
+    {
+        label: 'Favorite',
+        icon: 'di di-star',
+        shortcut: '⌘+D'
+    },
+    {
+        label: 'Add',
+        icon: 'di di-shopping-cart',
+        shortcut: '⌘+A'
+    },
+    {
+        separator: true
+    },
+    {
+        label: 'Share',
+        icon: 'di di-share-alt',
+        items: [
+            {
+                label: 'Whatsapp',
+                icon: 'di di-whatsapp',
+                badge: 2
+            },
+            {
+                label: 'Instagram',
+                icon: 'di di-instagram',
+                badge: 3
+            }
+        ]
+    }
+]);
+
+const products = ref(null);
+const selectedId = ref(null);
+
+onMounted(() => {
+    ProductService.getProductsSmall().then((data) => (products.value = data));
+});
+
+const onRightClick = (event, id) => {
+    selectedId.value = id;
+    menu.value.show(event);
+};
+
+<\/script>
+`,
+})
+const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
+
+function onRightClick(event: MouseEvent, id: string) {
+  selectedId.value = id
+  menu.value?.show(event)
+}
+
+onMounted(() => {
+  ProductService.getProductsMini().then(data => products.value = data)
+})
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>ContextMenu offers item customization with the <i>item</i> template that receives the menuitem instance from the model as a parameter.</p>
+  </DocSectionText>
+  <div class="card flex md:justify-center">
+    <ul class="m-0 p-0 list-none border border-surface-200 dark:border-surface-700 rounded p-4 flex flex-col gap-2 w-full md:w-[30rem]">
+      <li
+        v-for="product in products"
+        :key="product.id"
+        class="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded border border-transparent transition-all transition-duration-200" :class="[{ 'border-primary': selectedId === product.id }]"
+        @contextmenu="onRightClick($event, product.id)"
+      >
+        <div class="flex flex-wrap p-2 items-center gap-4">
+          <img class="w-16 shrink-0 rounded" :src="`https://primefaces.org/cdn/primevue/images/product/${product.image}`" :alt="product.name">
+          <div class="flex-1 flex flex-col gap-1">
+            <span class="font-bold">{{ product.name }}</span>
+            <div class="flex items-center gap-2">
+              <i class="di di-tag text-sm" />
+              <span>{{ product.category }}</span>
+            </div>
+          </div>
+          <span class="font-bold ml-8">${{ product.price }}</span>
+        </div>
+      </li>
+    </ul>
+    <ContextMenu ref="menu" :model="items" @hide="selectedId = null">
+      <template #item="{ item, props }">
+        <a v-ripple class="flex items-center" v-bind="props.action">
+          <span :class="item.icon" />
+          <span class="ml-2">{{ item.label }}</span>
+          <Badge v-if="item.badge" class="ml-auto" :value="item.badge" />
+          <span v-if="item.shortcut" class="ml-auto border border-surface rounded bg-emphasis text-muted-color text-xs p-1">{{ item.shortcut }}</span>
+          <i v-if="item.items" class="di di-angle-right ml-auto" />
+        </a>
+      </template>
+    </ContextMenu>
+  </div>
+  <DocSectionCode :code="code" :service="['ProductService']" />
+</template>

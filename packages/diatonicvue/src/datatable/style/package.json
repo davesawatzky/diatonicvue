@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./DataTableStyle.ts",
+  "module": "./DataTableStyle.ts",
+  "types": "./DataTableStyle.d.ts"
+}

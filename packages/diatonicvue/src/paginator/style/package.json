@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./PaginatorStyle.ts",
+  "module": "./PaginatorStyle.ts",
+  "types": "./PaginatorStyle.d.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ImageCompareStyle.ts",
+  "module": "./ImageCompareStyle.ts",
+  "types": "./ImageCompareStyle.d.ts"
+}

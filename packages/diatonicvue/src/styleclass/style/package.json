@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./StyleClassStyle.ts",
+  "module": "./StyleClassStyle.ts",
+  "types": "./StyleClassStyle.d.ts"
+}

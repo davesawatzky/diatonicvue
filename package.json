@@ -1,0 +1,83 @@
+{
+  "name": "@diatonicvue/monorepo",
+  "version": "1.0.0",
+  "packageManager": "pnpm@12.29.0",
+  "author": "Diatonic Web Design and Development",
+  "contributors": [
+    {
+      "name": "Diatonic Web Design and Development"
+    },
+    {
+      "name": "PrimeTek Informatics"
+    }
+  ],
+  "license": "MIT",
+  "homepage": "https://diatonic.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davesawatzky/diatonicvue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davesawatzky/diatonicvue/issues"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "setup": "pnpm run clean && pnpm run init",
+    "clean": "npx rimraf --glob **/node_modules **/dist **/.nuxt ./pnpm-lock.yaml",
+    "init": "pnpm install",
+    "link": "pnpm --filter './packages/*' dev:link",
+    "release": "pnpm run build && pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary",
+    "release:beta": "pnpm run build && pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary --tag beta",
+    "release:rc": "pnpm run build && pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary --tag rc",
+    "build": "NODE_ENV=production pnpm run build:check && pnpm run build:packages",
+    "build:check": "pnpm run lint && pnpm run typecheck && pnpm run dts:drift && pnpm run any:ratchet && pnpm run security:check",
+    "build:packages": "pnpm run build:metadata && pnpm run build:resolver && pnpm run build:core && pnpm run build:lib && pnpm run build:module && pnpm run build:themes && pnpm run build:icons && pnpm run build:mcp && pnpm run build:forms && pnpm run build:apps",
+    "build:apps": "pnpm run build:showcase && pnpm run build:volt",
+    "build:resolver": "pnpm --filter auto-import-resolver build",
+    "build:core": "pnpm --filter core build",
+    "build:metadata": "pnpm --filter metadata build",
+    "build:module": "pnpm --filter nuxt-module build",
+    "build:lib": "pnpm --filter diatonicvue build",
+    "build:themes": "pnpm --filter themes build",
+    "build:icons": "pnpm --filter icons build",
+    "build:mcp": "pnpm --filter mcp build",
+    "build:forms": "pnpm --filter forms build",
+    "build:showcase": "pnpm --filter showcase build",
+    "build:llm": "pnpm --filter showcase build:llmdocs",
+    "build:volt": "pnpm --filter volt build",
+    "build:apidoc": "pnpm --filter themes build:tokens && pnpm --filter showcase build:apidoc",
+    "dev": "pnpm --filter showcase dev",
+    "preview": "pnpm --filter showcase preview",
+    "hot:dev": "DEV_ENV=hot pnpm --filter showcase dev",
+    "volt:dev": "pnpm --filter volt dev",
+    "module:dev": "pnpm --filter @diatonicvue/nuxt-module dev",
+    "security:check": "pnpm audit --prod --audit-level high",
+    "dts:drift": "node ./scripts/check-dts-drift.mjs",
+    "any:ratchet": "node ./scripts/check-any-ratchet.mjs",
+    "typecheck": "pnpm --filter metadata typecheck && pnpm --filter auto-import-resolver typecheck && pnpm --filter core typecheck && pnpm --filter themes typecheck && pnpm --filter icons typecheck && pnpm --filter forms typecheck && pnpm --filter diatonicvue typecheck && pnpm --filter mcp typecheck && pnpm --filter nuxt-module typecheck && pnpm --filter showcase typecheck && pnpm --filter volt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test:unit": "pnpm --filter diatonicvue test:unit"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@rollup/plugin-alias": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.16.0",
+    "fs-extra": "^11.4.1",
+    "globals": "^17.15.0",
+    "pnpm": "^12.29.0",
+    "rollup": "^4.70.2",
+    "rollup-plugin-vue": "^6.0.0",
+    "typescript": "6.0.3",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

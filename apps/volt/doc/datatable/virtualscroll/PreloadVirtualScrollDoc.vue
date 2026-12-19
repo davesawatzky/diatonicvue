@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import type { Car } from '~/service/CarService'
+import Column from 'diatonicvue/column'
+import { ref } from 'vue'
+import DataTable from '@/volt/DataTable.vue'
+import { CarService } from '~/service/CarService'
+
+const cars = ref<Car[] | null>(null)
+
+function loadDemoData() {
+  cars.value = Array.from({ length: 100000 }).map((_, i) => CarService.generateCar(i + 1))
+}
+
+const code = ref(`
+<template>
+    <div class="card">
+        <DataTable :value="cars" scrollable scrollHeight="400px" :virtualScrollerOptions="{ itemSize: 44 }" tableStyle="min-width: 50rem">
+            <Column field="id" header="Id" style="width: 20%; height: 44px"></Column>
+            <Column field="vin" header="Vin" style="width: 20%; height: 44px"></Column>
+            <Column field="year" header="Year" style="width: 20%; height: 44px"></Column>
+            <Column field="brand" header="Brand" style="width: 20%; height: 44px"></Column>
+            <Column field="color" header="Color" style="width: 20%; height: 44px"></Column>
+        </DataTable>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { CarService } from '@/service/CarService';
+import DataTable from '@/volt/DataTable.vue';
+import Column from 'diatonicvue/column';
+import { ref } from 'vue';
+
+const cars = ref(null);
+
+onMounted(() => {
+    cars.value = Array.from({ length: 100000 }).map((_, i) => CarService.generateCar(i + 1));
+});
+<\/script>
+`)
+</script>
+
+<template>
+  <DocSectionText v-bind="$attrs">
+    <p>Adding <i>scrollable</i> property along with a <i>scrollHeight</i> for the data viewport enables vertical scrolling with fixed headers.</p>
+  </DocSectionText>
+  <DocSectionText v-bind="$attrs">
+    <p>
+      Virtual Scrolling is an efficient way to render large amount data. Usage is similar to regular scrolling with the addition of <i>virtualScrollerOptions</i> property to define a fixed <i>itemSize</i>. Internally,
+      <a href="https://diatonicvue.org/virtualscroller" target="_blank" rel="noopener noreferrer">VirtualScroller</a> component is utilized so refer to the API of VirtualScroller for more information about the available options.
+    </p>
+    <p>In this example, <strong>100000</strong> preloaded records are rendered by the Table.</p>
+  </DocSectionText>
+  <DeferredDemo @load="loadDemoData">
+    <div class="card">
+      <DataTable :value="cars" scrollable scroll-height="400px" :virtual-scroller-options="{ itemSize: 44 }" table-style="min-width: 50rem">
+        <Column field="id" header="Id" style="width: 20%; height: 44px" />
+        <Column field="vin" header="Vin" style="width: 20%; height: 44px" />
+        <Column field="year" header="Year" style="width: 20%; height: 44px" />
+        <Column field="brand" header="Brand" style="width: 20%; height: 44px" />
+        <Column field="color" header="Color" style="width: 20%; height: 44px" />
+      </DataTable>
+    </div>
+  </DeferredDemo>
+  <DocSectionCode :code="code" />
+</template>

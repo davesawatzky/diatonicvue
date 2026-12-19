@@ -1,0 +1,5 @@
+{
+  "main": "./AnimateOnScroll.ts",
+  "module": "./AnimateOnScroll.ts",
+  "types": "./AnimateOnScroll.d.ts"
+}

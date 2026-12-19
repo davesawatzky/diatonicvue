@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./InputChipsStyle.ts",
+  "module": "./InputChipsStyle.ts",
+  "types": "./InputChipsStyle.d.ts"
+}

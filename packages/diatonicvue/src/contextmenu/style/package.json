@@ -1,0 +1,6 @@
+{
+  "sideEffects": false,
+  "main": "./ContextMenuStyle.ts",
+  "module": "./ContextMenuStyle.ts",
+  "types": "./ContextMenuStyle.d.ts"
+}

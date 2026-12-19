@@ -1,0 +1,11 @@
+{
+  "sideEffects": [
+    "*.vue"
+  ],
+  "main": "./InputNumber.vue",
+  "module": "./InputNumber.vue",
+  "types": "./InputNumber.d.ts",
+  "browser": {
+    "./sfc": "./InputNumber.vue"
+  }
+}
