@@ -189,9 +189,9 @@ const onFormSubmit = (e) => {
 function onFormSubmit(e: {
   originalEvent: Event
   valid: boolean
-  states: Record<string, any>
-  errors: Record<string, any[]>
-  values: Record<string, any>
+  states: Record<string, unknown>
+  errors: Record<string, Array<{ message?: string }>>
+  values: Record<string, unknown>
   reset: () => void
 }) {
   // e.originalEvent: Represents the native form submit event.

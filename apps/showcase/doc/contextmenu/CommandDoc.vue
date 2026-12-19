@@ -3,10 +3,17 @@ import type ContextMenu from 'diatonicvue/contextmenu'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref, useTemplateRef } from 'vue'
 
+interface User {
+  id: number
+  name: string
+  image: string
+  role: string
+}
+
 const toast = useToast()
 
-const selectedUser = ref<any>(null)
-const users = ref([
+const selectedUser = ref<User | null>(null)
+const users = ref<User[]>([
   {
     id: 0,
     name: 'Amy Elsner',
@@ -46,19 +53,22 @@ const items = ref([
       {
         label: 'Admin',
         command: () => {
-          selectedUser.value.role = 'Admin'
+          if (selectedUser.value)
+            selectedUser.value.role = 'Admin'
         },
       },
       {
         label: 'Member',
         command: () => {
-          selectedUser.value.role = 'Member'
+          if (selectedUser.value)
+            selectedUser.value.role = 'Member'
         },
       },
       {
         label: 'Guest',
         command: () => {
-          selectedUser.value.role = 'Guest'
+          if (selectedUser.value)
+            selectedUser.value.role = 'Guest'
         },
       },
     ],
@@ -263,11 +273,11 @@ const getBadge = (user) => {
 })
 const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
 
-function onRightClick(event: any, user: any) {
+function onRightClick(event: MouseEvent, user: User) {
   selectedUser.value = user
   menu.value?.show(event)
 }
-function getBadge(user: any) {
+function getBadge(user: User) {
   if (user.role === 'Member')
     return 'info'
   else if (user.role === 'Guest')

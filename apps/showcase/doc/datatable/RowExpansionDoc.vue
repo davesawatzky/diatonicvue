@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import type { DataTableRowCollapseEvent, DataTableRowExpandEvent } from 'diatonicvue/datatable'
+import type { ProductWithOrder } from '@/service/ProductService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref<any>(null)
-const expandedRows = ref<any>({})
+const products = ref<ProductWithOrder[] | null>(null)
+const expandedRows = ref<Record<string, boolean> | null>({})
 const code = ref({
   basic: `
 <DataTable v-model:expandedRows="expandedRows" :value="products" dataKey="id"
@@ -357,7 +359,7 @@ const getOrderSeverity = (order) => {
 function loadDemoData() {
   ProductService.getProductsWithOrdersSmall().then(data => products.value = data)
 }
-function onRowExpand(event: any) {
+function onRowExpand(event: DataTableRowExpandEvent) {
   toast.add({
     severity: 'info',
     summary: 'Product Expanded',
@@ -365,7 +367,7 @@ function onRowExpand(event: any) {
     life: 3000,
   })
 }
-function onRowCollapse(event: any) {
+function onRowCollapse(event: DataTableRowCollapseEvent) {
   toast.add({
     severity: 'success',
     summary: 'Product Collapsed',
@@ -374,7 +376,10 @@ function onRowCollapse(event: any) {
   })
 }
 function expandAll() {
-  expandedRows.value = products.value.reduce((acc: any, p: any) => (acc[p.id] = true) && acc, {})
+  expandedRows.value = (products.value ?? []).reduce<Record<string, boolean>>((acc, p) => {
+    acc[p.id] = true
+    return acc
+  }, {})
 }
 function collapseAll() {
   expandedRows.value = null
@@ -385,7 +390,7 @@ function formatCurrency(value: number) {
     currency: 'USD',
   })
 }
-function getSeverity(product: any) {
+function getSeverity(product: ProductWithOrder) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -397,7 +402,7 @@ function getSeverity(product: any) {
       return undefined
   }
 }
-function getOrderSeverity(order: any) {
+function getOrderSeverity(order: ProductWithOrder['orders'][number]) {
   switch (order.status) {
     case 'DELIVERED':
       return 'success'

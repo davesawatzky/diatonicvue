@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 
-const nodes = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
 const code = ref({
   basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -98,7 +99,7 @@ function loadDemoData() {
   nodes.value = Array.from({
     length: 10,
   }).map((_, i) => ({
-    id: i.toString(),
+    key: i.toString(),
   }))
 }
 </script>

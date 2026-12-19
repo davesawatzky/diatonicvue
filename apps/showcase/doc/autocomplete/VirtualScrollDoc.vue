@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
 import { ref } from 'vue'
 
 const items = ref(Array.from({
@@ -8,7 +9,7 @@ const items = ref(Array.from({
   value: i,
 })))
 const selectedItem = ref(null)
-const filteredItems = ref<any>(null)
+const filteredItems = ref<Array<{ label: string, value: number }>>([])
 const code = ref({
   basic: `
 <AutoComplete v-model="selectedItem" :suggestions="filteredItems" @complete="searchItems"
@@ -82,7 +83,7 @@ const searchItems = (event) => {
 `,
 })
 
-function searchItems(event: any) {
+function searchItems(event: AutoCompleteCompleteEvent) {
   // in a real application, make a request to a remote url with the query and return filtered results, for demo we filter at client side
   const query = event.query
   const _filteredItems = []

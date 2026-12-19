@@ -1,11 +1,20 @@
 <script setup lang="ts">
+import type { DataTableFilterMetaData, DataTableOperatorFilterMetaData } from 'diatonicvue/datatable'
+import type { Customer } from '@/service/CustomerService'
 import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
-const selectedCustomer = ref(null)
-const filters = ref<any>(null)
+interface CustomerFilters {
+  global: { value: string | null, matchMode: string }
+  [key: string]: DataTableFilterMetaData | DataTableOperatorFilterMetaData
+}
+
+const customers = ref<Customer[]>([])
+const selectedCustomer = ref<Customer | null>(null)
+const filters = ref<CustomerFilters>({
+  global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+})
 const representatives = ref([
   {
     name: 'Amy Elsner',

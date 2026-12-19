@@ -257,7 +257,7 @@ const toggle = (event) => {
 })
 const menu = useTemplateRef<InstanceType<typeof TieredMenu>>('menu')
 
-function toggle(event: any) {
+function toggle(event: Event) {
   menu.value?.toggle(event)
 }
 </script>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FileUploadSelectEvent, FileUploadUploadEvent } from 'diatonicvue/fileupload'
 import { useDiatonicVue } from 'diatonicvue/config'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
@@ -7,7 +8,7 @@ defineOptions({ name: 'Cards' })
 const toast = useToast()
 const $diatonicvue = useDiatonicVue()
 
-const files = ref<any[]>([])
+const files = ref<File[]>([])
 const totalSize = ref(0)
 const totalSizePercent = ref(0)
 const jobApplication = ref(false)
@@ -100,22 +101,22 @@ const permissions = ref([
   },
 ])
 
-function onRemoveTemplatingFile(file: any, removeFileCallback: any, index: any) {
+function onRemoveTemplatingFile(file: File, removeFileCallback: (index: number) => void, index: number) {
   removeFileCallback(index)
   totalSize.value -= parseInt(formatSize(file.size))
   totalSizePercent.value = totalSize.value / 10
 }
-function onSelectedFiles(event: any) {
-  files.value = event.files
+function onSelectedFiles(event: FileUploadSelectEvent) {
+  files.value = event.files as File[]
   files.value.forEach((file) => {
     totalSize.value += parseInt(formatSize(file.size))
   })
 }
-function uploadEvent(callback: any) {
+function uploadEvent(callback: () => void) {
   totalSizePercent.value = totalSize.value / 10
   callback()
 }
-function onTemplatedUpload(_event?: any) {
+function onTemplatedUpload(_event?: FileUploadUploadEvent) {
   toast.add({
     severity: 'info',
     summary: 'Success',
@@ -123,7 +124,7 @@ function onTemplatedUpload(_event?: any) {
     life: 3000,
   })
 }
-function formatSize(bytes: any) {
+function formatSize(bytes: number) {
   const k = 1024
   const dm = 3
   const sizes = $diatonicvue.config.locale.fileSizeTypes

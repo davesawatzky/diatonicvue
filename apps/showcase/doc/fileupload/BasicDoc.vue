@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type FileUpload from 'diatonicvue/fileupload'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
@@ -56,10 +57,10 @@ const onUpload = () => {
 <\/script>
 `,
 })
-const fileupload = ref<any>(null)
+const fileupload = ref<InstanceType<typeof FileUpload> | null>(null)
 
 function upload() {
-  fileupload.value.upload()
+  fileupload.value?.upload()
 }
 function onUpload() {
   toast.add({

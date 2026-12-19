@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const responsiveOptions = ref([
   {
     breakpoint: '1400px',
@@ -220,7 +221,7 @@ const getSeverity = (status) => {
 ...`,
 })
 
-function getSeverity(status: any) {
+function getSeverity(status: string) {
   switch (status) {
     case 'INSTOCK':
       return 'success'

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Customer } from '@/service/CustomerService'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
+const customers = ref<Customer[]>([])
 const code = ref({
   basic: `
 <DataTable :value="customers" scrollable scrollHeight="400px">

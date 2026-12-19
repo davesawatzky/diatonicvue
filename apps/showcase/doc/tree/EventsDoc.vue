@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import type { TreeSelectionKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { useToast } from 'diatonicvue/usetoast'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
-const nodes = ref<any>(null)
-const selectedKey = ref<any>(null)
+const nodes = ref<TreeNode[] | null>(null)
+const selectedKey = ref<TreeSelectionKeys | undefined>(undefined)
 const code = ref({
   basic: `
 <Tree v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" :metaKeySelection="false"
@@ -118,7 +120,7 @@ const onNodeCollapse = (node) => {
 ...`,
 })
 
-function onNodeSelect(node: any) {
+function onNodeSelect(node: TreeNode) {
   toast.add({
     severity: 'success',
     summary: 'Node Selected',
@@ -126,7 +128,7 @@ function onNodeSelect(node: any) {
     life: 3000,
   })
 }
-function onNodeUnselect(node: any) {
+function onNodeUnselect(node: TreeNode) {
   toast.add({
     severity: 'warn',
     summary: 'Node Unselected',
@@ -134,7 +136,7 @@ function onNodeUnselect(node: any) {
     life: 3000,
   })
 }
-function onNodeExpand(node: any) {
+function onNodeExpand(node: TreeNode) {
   toast.add({
     severity: 'info',
     summary: 'Node Expanded',
@@ -142,7 +144,7 @@ function onNodeExpand(node: any) {
     life: 3000,
   })
 }
-function onNodeCollapse(node: any) {
+function onNodeCollapse(node: TreeNode) {
   toast.add({
     severity: 'info',
     summary: 'Node Collapsed',

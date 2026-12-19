@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import type { IconItem } from '@/service/IconService'
 import { computed, onMounted, ref } from 'vue'
 import { IconService } from '@/service/IconService'
 
-const icons = ref<any>(null)
-const filter = ref<any>(null)
+const icons = ref<IconItem[]>([])
+const filter = ref<string>('')
 
 const filteredIcons = computed(() => {
-  const sanitizedInput = filter.value?.replace(/[^\w\s]/g, '').replace(/\s/g, '')
+  const sanitizedInput = filter.value.replace(/[^\w\s]/g, '').replace(/\s/g, '')
   if (filter.value) {
-    return icons.value.filter((icon: any) => {
-      return icon.icon.tags.some((tag: any) => tag.replace(/[^\w\s]/g, '').replace(/\s/g, '').includes(sanitizedInput.toLowerCase())) || icon.properties.name.replace(/[^\w\s]/g, '').replace(/\s/g, '').toLowerCase().includes(sanitizedInput.toLowerCase())
+    return icons.value.filter((icon) => {
+      return icon.icon.tags.some(tag => tag.replace(/[^\w\s]/g, '').replace(/\s/g, '').includes(sanitizedInput.toLowerCase())) || icon.properties.name.replace(/[^\w\s]/g, '').replace(/\s/g, '').toLowerCase().includes(sanitizedInput.toLowerCase())
     })
   }
   else {
@@ -19,14 +20,13 @@ const filteredIcons = computed(() => {
 
 onMounted(() => {
   IconService.getIcons().then((data) => {
-    const d_data = data
-    const d_icons = d_data.filter((value: any) => {
+    const d_icons = data.filter((value) => {
       return !value.icon.tags.includes('deprecate')
     })
-    d_icons.sort((icon1: any, icon2: any) => {
+    d_icons.sort((icon1, icon2) => {
       if (icon1.properties.name < icon2.properties.name)
         return -1
-      else if (icon1.properties.name < icon2.properties.name)
+      else if (icon1.properties.name > icon2.properties.name)
         return 1
       else return 0
     })

@@ -10,11 +10,13 @@ const initialValues = ref({
   date: '',
 })
 const resolver = ref(zodResolver(z.object({
-  date: z.preprocess((val: any) => {
-    if (val === '' || val === null) {
+  date: z.preprocess((val: unknown) => {
+    if (val === '' || val === null || val === undefined) {
       return null
     }
-    return new Date(val)
+    return val instanceof Date || typeof val === 'string' || typeof val === 'number'
+      ? new Date(val)
+      : null
   }, z.union([
     z.date(),
     z.null().refine(val => val !== null, {

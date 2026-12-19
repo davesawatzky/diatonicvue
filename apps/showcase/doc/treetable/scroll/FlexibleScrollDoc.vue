@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
 const dialogVisible = ref(false)
 const code = ref({
   basic: `

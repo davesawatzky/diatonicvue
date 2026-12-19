@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
 import { ref } from 'vue'
 
 const value = ref('')
-const items = ref<any[]>([])
+const items = ref<string[]>([])
 const code = ref({
   basic: `
 <AutoComplete v-model="value" :suggestions="items" fluid @complete="search" />
@@ -50,7 +51,7 @@ const search = (event) => {
 `,
 })
 
-function search(event: any) {
+function search(event: AutoCompleteCompleteEvent) {
   items.value = [
     ...Array(10).keys(),
   ].map(item => `${event.query}-${item}`)

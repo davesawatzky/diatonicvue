@@ -135,7 +135,7 @@ const confirmPosition = (position) => {
 `,
 })
 
-function confirmPosition(position: any) {
+function confirmPosition(position: 'center' | 'top' | 'bottom' | 'left' | 'right' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright') {
   confirm.require({
     group: 'positioned',
     message: 'Are you sure you want to proceed?',

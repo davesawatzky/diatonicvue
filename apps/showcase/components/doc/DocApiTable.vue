@@ -3,6 +3,32 @@ import type { PropType } from 'vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+interface ApiTableOption {
+  name: string
+  type: string
+}
+
+interface ApiTableParam {
+  name?: string
+  type: string
+}
+
+interface ApiTableRow {
+  id?: string
+  name?: string
+  type?: string
+  label?: string
+  description?: string
+  relatedProp?: string
+  deprecated?: string
+  default?: string
+  returnType?: string
+  options?: ApiTableOption[]
+  parameters?: ApiTableParam
+  data?: ApiTableRow[]
+  [key: string]: unknown
+}
+
 const props = defineProps({
   id: {
     type: String,
@@ -11,7 +37,7 @@ const props = defineProps({
     type: String,
   },
   data: {
-    type: Array as PropType<any[]>,
+    type: Array as PropType<ApiTableRow[]>,
     default: () => [],
   },
   description: {
@@ -36,16 +62,18 @@ const componentLevel = computed(() => {
   else if (props.level === 3) {
     return 3
   }
-  return props.data[0].data ? 1 : 2
+  return props.data[0]?.data ? 1 : 2
 })
 
-function entries(obj: any): [string, any][] {
+function entries(obj: ApiTableRow): [string, unknown][] {
   return Object.entries(obj)
 }
 
 function getType(value: string) {
   if (props.label === 'Slots') {
-    return value?.split('|')
+    return value?.startsWith('{')
+      ? [value]
+      : value?.split('|')
   }
   return value?.split('|').map((item) => {
     return item.replace(/(\|\|<).*$/gm, '').trim()
@@ -116,8 +144,8 @@ function findRelatedProps(value: string) {
     </p>
   </DocSectionText>
 
-  <div v-if="!data[0].data" class="doc-tablewrapper mt-4">
-    <table class="doc-table">
+  <div v-if="!data[0]?.data" class="doc-tablewrapper mt-4">
+    <table v-if="data[0]" class="doc-table">
       <thead>
         <tr>
           <th v-for="header in Object.keys(data[0])" :key="header">
@@ -128,7 +156,7 @@ function findRelatedProps(value: string) {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="prop in data" :key="prop">
+        <tr v-for="(prop, propIndex) in data" :key="prop.name ?? prop.id ?? propIndex">
           <td v-for="[k, v] in entries(prop)" :key="k" :style="{ 'max-width': k === 'default' || k === 'returnType' ? '200px' : undefined }">
             <template v-if="k !== 'readonly' && k !== 'optional' && k !== 'deprecated'">
               <span v-if="k === 'name'" :id="`${id}.${v}`" class="doc-option-name" :class="{ 'line-through cursor-pointer': !!prop.deprecated }" :title="prop.deprecated">
@@ -136,14 +164,14 @@ function findRelatedProps(value: string) {
               </span>
 
               <template v-else-if="k === 'type'">
-                <template v-for="(value, i) in getType(v)" :key="value">
+                <template v-for="(value, i) in getType(String(v ?? ''))" :key="value">
                   <span v-if="i !== 0" class="doc-option-type">{{ ' | ' }}</span>
                   <NuxtLink v-if="isLinkType(value)" :to="setLinkPath(value)" class="doc-option-type doc-option-link">{{ value }}</NuxtLink><span v-else class="doc-option-type">{{ value === 'T' ? 'any' : value }}</span>
                 </template>
               </template>
 
               <template v-else-if="k === 'options'">
-                <template v-for="val in v" :key="val.name">
+                <template v-for="val in (prop.options ?? [])" :key="val.name">
                   <div class="doc-option-type-options-container">
                     {{ val.name }}: <span class="doc-option-type-options doc-option-type">{{ val.type === 'T' || (val.type.includes('\<T') && !val.type.includes('\<Tr')) ? 'any' : val.type }}</span>
                   </div>
@@ -152,8 +180,8 @@ function findRelatedProps(value: string) {
 
               <template v-else-if="k === 'parameters'">
                 <div class="doc-option-params">
-                  <span v-if="v.name" class="doc-option-parameter-name"> {{ v.name }}: </span>
-                  <template v-for="(value, i) in getType(v.type)" :key="value">
+                  <span v-if="prop.parameters?.name" class="doc-option-parameter-name"> {{ prop.parameters.name }}: </span>
+                  <template v-for="(value, i) in getType(prop.parameters?.type ?? '')" :key="value">
                     {{ i !== 0 ? ' | ' : '' }}<NuxtLink v-if="isLinkType(value)" :to="setLinkPath(value)" class="doc-option-link doc-option-parameter-type"> {{ value }} </NuxtLink>
                     <span v-else :class="{ 'doc-option-parameter-type': label === 'Emits' }" v-html="value" />
                   </template>
@@ -183,8 +211,8 @@ function findRelatedProps(value: string) {
     </table>
   </div>
 
-  <template v-if="data[0].data && data[0].data.length > 0">
-    <template v-for="childData in data" :key="childData">
+  <template v-if="data[0]?.data && data[0].data.length > 0">
+    <template v-for="(childData, childIndex) in data" :key="childData.id ?? childIndex">
       <DocApiTable :id="childData.id" :data="childData.data" :label="childData.label" :description="childData.description" :related-prop="childData.relatedProp" :level="3" />
     </template>
   </template>

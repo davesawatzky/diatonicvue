@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
+import type { Country } from '~/service/CountryService'
 import { onMounted, ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 import SecondaryButton from '@/volt/SecondaryButton.vue'
@@ -9,9 +10,9 @@ onMounted(() => {
   CountryService.getCountries().then(data => (countries.value = data))
 })
 
-const countries = ref()
-const selectedCountry = ref()
-const filteredCountries = ref()
+const countries = ref<Country[]>([])
+const selectedCountry = ref<Country | null>(null)
+const filteredCountries = ref<Country[]>([])
 
 function search(event: AutoCompleteCompleteEvent) {
   setTimeout(() => {
@@ -19,7 +20,7 @@ function search(event: AutoCompleteCompleteEvent) {
       filteredCountries.value = [...countries.value]
     }
     else {
-      filteredCountries.value = countries.value.filter((country: any) => {
+      filteredCountries.value = countries.value.filter((country) => {
         return country.name.toLowerCase().startsWith(event.query.toLowerCase())
       })
     }

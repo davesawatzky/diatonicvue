@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const sales = ref<any>(null)
+const sales = ref<Array<{ product: string, lastYearSale: number, thisYearSale: number, lastYearProfit: number, thisYearProfit: number }>>([])
 const code = ref({
   basic: `
 <DataTable :value="sales" tableStyle="min-width: 50rem">

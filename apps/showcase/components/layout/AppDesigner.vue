@@ -140,26 +140,27 @@ function applyTheme(theme: DesignerTheme) {
 function camelCaseToDotCase(name: string) {
   return name.replace(/([a-z])([A-Z])/g, '$1.$2').replace(/([a-z])(\d)/gi, '$1.$2').toLowerCase()
 }
-function generateACTokens(parentPath: string | null, obj: any) {
+function generateACTokens(parentPath: string | null, obj: Record<string, unknown>) {
   for (const key in obj) {
     if (key === 'dark' || key === 'components' || key === 'directives') {
       continue
     }
+    const entry = obj[key]
     if (key === 'primitive' || key === 'semantic' || key === 'colorScheme' || key === 'light' || key === 'extend') {
-      generateACTokens(null, obj[key])
+      generateACTokens(null, entry as Record<string, unknown>)
     }
     else {
-      if (typeof obj[key] === 'object') {
+      if (typeof entry === 'object' && entry !== null) {
         generateACTokens(parentPath
           ? `${parentPath}.${key}`
-          : key, obj[key])
+          : key, entry as Record<string, unknown>)
       }
       else {
         const regex = /\.\d+$/
         const tokenName = camelCaseToDotCase(parentPath
           ? `${parentPath}.${key}`
           : key)
-        const tokenValue = obj[key]
+        const tokenValue = String(entry ?? '')
         const isColor = tokenName.includes('color') || tokenName.includes('background') || regex.test(tokenName) || tokenValue.startsWith('#') || tokenValue.startsWith('rgb') || tokenValue.startsWith('hsl') || tokenValue.startsWith('oklch')
         appState.designer.acTokens.push({
           token: tokenName,
@@ -174,7 +175,8 @@ function generateACTokens(parentPath: string | null, obj: any) {
 }
 function refreshACTokens() {
   appState.designer.acTokens = []
-  generateACTokens(null, appState.designer.theme.preset)
+  if (appState.designer.theme.preset)
+    generateACTokens(null, appState.designer.theme.preset as unknown as Record<string, unknown>)
 }
 function openDashboard() {
   appState.designer.activeView = 'dashboard'

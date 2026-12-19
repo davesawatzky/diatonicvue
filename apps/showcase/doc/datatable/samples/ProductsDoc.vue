@@ -1,19 +1,31 @@
 <script setup lang="ts">
 import type DataTable from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { FilterMatchMode } from '@diatonicvue/core/api'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
+interface StatusOption {
+  label: string
+  value: string
+}
+
+interface EditableProduct extends Partial<Omit<Product, 'inventoryStatus'>> {
+  inventoryStatus?: string | StatusOption
+}
+
 const toast = useToast()
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const productDialog = ref(false)
 const deleteProductDialog = ref(false)
 const deleteProductsDialog = ref(false)
-const product = ref<any>({})
-const selectedProducts = ref<any>(null)
-const filters = ref<any>({})
+const product = ref<EditableProduct>({})
+const selectedProducts = ref<Product[]>([])
+const filters = ref<{ global: { value: string | null, matchMode: string } }>({
+  global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+})
 const submitted = ref(false)
 const statuses = ref([
   {
@@ -716,9 +728,12 @@ function hideDialog() {
 function saveProduct() {
   submitted.value = true
   if (product.value?.name?.trim()) {
+    const status = typeof product.value.inventoryStatus === 'object'
+      ? product.value.inventoryStatus.value
+      : product.value.inventoryStatus
     if (product.value.id) {
-      product.value.inventoryStatus = product.value.inventoryStatus.value ? product.value.inventoryStatus.value : product.value.inventoryStatus
-      products.value[findIndexById(product.value.id)] = product.value
+      product.value.inventoryStatus = status
+      products.value[findIndexById(product.value.id)] = product.value as Product
       toast.add({
         severity: 'success',
         summary: 'Successful',
@@ -730,8 +745,8 @@ function saveProduct() {
       product.value.id = createId()
       product.value.code = createId()
       product.value.image = 'product-placeholder.svg'
-      product.value.inventoryStatus = product.value.inventoryStatus ? product.value.inventoryStatus.value : 'INSTOCK'
-      products.value.push(product.value)
+      product.value.inventoryStatus = status || 'INSTOCK'
+      products.value.push(product.value as Product)
       toast.add({
         severity: 'success',
         summary: 'Successful',
@@ -743,18 +758,18 @@ function saveProduct() {
     product.value = {}
   }
 }
-function editProduct(prod: any) {
+function editProduct(prod: Product) {
   product.value = {
     ...prod,
   }
   productDialog.value = true
 }
-function confirmDeleteProduct(prod: any) {
+function confirmDeleteProduct(prod: Product) {
   product.value = prod
   deleteProductDialog.value = true
 }
 function deleteProduct() {
-  products.value = products.value.filter((val: any) => val.id !== product.value.id)
+  products.value = products.value.filter(val => val.id !== product.value.id)
   deleteProductDialog.value = false
   product.value = {}
   toast.add({
@@ -764,10 +779,10 @@ function deleteProduct() {
     life: 3000,
   })
 }
-function findIndexById(id: any) {
+function findIndexById(id: string) {
   let index = -1
   for (let i = 0; i < products.value.length; i++) {
-    if (products.value[i].id === id) {
+    if (products.value[i]?.id === id) {
       index = i
       break
     }
@@ -789,9 +804,9 @@ function confirmDeleteSelected() {
   deleteProductsDialog.value = true
 }
 function deleteSelectedProducts() {
-  products.value = products.value.filter((val: any) => !selectedProducts.value.includes(val))
+  products.value = products.value.filter(val => !selectedProducts.value.includes(val))
   deleteProductsDialog.value = false
-  selectedProducts.value = null
+  selectedProducts.value = []
   toast.add({
     severity: 'success',
     summary: 'Successful',

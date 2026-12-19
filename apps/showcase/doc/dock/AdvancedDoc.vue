@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { MenuItem } from 'diatonicvue/menuitem'
+import type { TreeNode } from 'diatonicvue/treenode'
+import type { Photo } from '@/service/PhotoService'
 import TerminalService from 'diatonicvue/terminalservice'
 import { useToast } from 'diatonicvue/usetoast'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
@@ -10,8 +13,8 @@ const toast = useToast()
 const displayFinder = ref(false)
 const displayTerminal = ref(false)
 const displayPhotos = ref(false)
-const images = ref<any>(null)
-const nodes = ref<any>(null)
+const images = ref<Photo[]>([])
+const nodes = ref<TreeNode[]>([])
 const items = ref([
   {
     label: 'Finder',
@@ -826,13 +829,14 @@ const commandHandler = (text) => {
 `,
 })
 
-function onDockItemClick(event: any, item: any) {
+function onDockItemClick(event: Event, item: MenuItem) {
   if (item.command) {
-    item.command()
+    item.command({ originalEvent: event, item })
   }
   event.preventDefault()
 }
-function commandHandler(text: any) {
+function commandHandler(evt: unknown) {
+  const text = String(evt ?? '')
   let response
   const argsIndex = text.indexOf(' ')
   const command = argsIndex !== -1

@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import type { DataTableRowSelectEvent, DataTableRowUnselectEvent } from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const selectedProduct = ref(null)
 const code = ref({
   basic: `
@@ -111,7 +113,7 @@ const onRowUnselect = (event) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onRowSelect(event: any) {
+function onRowSelect(event: DataTableRowSelectEvent) {
   toast.add({
     severity: 'info',
     summary: 'Product Selected',
@@ -119,7 +121,7 @@ function onRowSelect(event: any) {
     life: 3000,
   })
 }
-function onRowUnselect(event: any) {
+function onRowUnselect(event: DataTableRowUnselectEvent) {
   toast.add({
     severity: 'warn',
     summary: 'Product Unselected',

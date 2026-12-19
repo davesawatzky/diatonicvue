@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
+import type { TreeTablePageEvent } from 'diatonicvue/treetable'
 import { ref } from 'vue'
 
-const nodes = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
 const rows = ref(10)
 const loading = ref(false)
 const totalRecords = ref(0)
@@ -221,15 +223,16 @@ function loadDemoData() {
     totalRecords.value = 1000
   }, 1000)
 }
-function onExpand(node: any) {
+function onExpand(node: TreeNode) {
   if (!node.children) {
     loading.value = true
     setTimeout(() => {
-      const lazyNode = {
+      const lazyNode: TreeNode = {
         ...node,
       }
       lazyNode.children = [
         {
+          key: `${lazyNode.key}-0`,
           data: {
             name: `${lazyNode.data.name} - 0`,
             size: `${Math.floor(Math.random() * 1000) + 1}kb`,
@@ -237,6 +240,7 @@ function onExpand(node: any) {
           },
         },
         {
+          key: `${lazyNode.key}-1`,
           data: {
             name: `${lazyNode.data.name} - 1`,
             size: `${Math.floor(Math.random() * 1000) + 1}kb`,
@@ -244,7 +248,7 @@ function onExpand(node: any) {
           },
         },
       ]
-      const mappedNodes = nodes.value.map((n: any) => {
+      const mappedNodes = nodes.value.map((n) => {
         if (n.key === node.key) {
           n = lazyNode
         }
@@ -255,7 +259,7 @@ function onExpand(node: any) {
     }, 250)
   }
 }
-function onPage(event: any) {
+function onPage(event: TreeTablePageEvent) {
   loading.value = true
 
   // imitate delay of a backend call
@@ -264,11 +268,11 @@ function onPage(event: any) {
     nodes.value = loadNodes(event.first, rows.value)
   }, 1000)
 }
-function loadNodes(first: any, rows: any) {
-  const nodes = []
+function loadNodes(first: number, rows: number): TreeNode[] {
+  const nodes: TreeNode[] = []
   for (let i = 0; i < rows; i++) {
-    const node = {
-      key: first + i,
+    const node: TreeNode = {
+      key: String(first + i),
       data: {
         name: `Item ${first + i}`,
         size: `${Math.floor(Math.random() * 1000) + 1}kb`,

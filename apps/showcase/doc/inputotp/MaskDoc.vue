@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref<any>(null)
+const value = ref<string | undefined>(undefined)
 const code = ref({
   basic: `
 <InputOtp v-model="value" mask />

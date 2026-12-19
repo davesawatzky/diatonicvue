@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
-const filters = ref<any>({})
+const nodes = ref<TreeNode[]>([])
+const filters = ref<Record<string, string>>({})
 const filterMode = ref({
   label: 'Lenient',
   value: 'lenient',

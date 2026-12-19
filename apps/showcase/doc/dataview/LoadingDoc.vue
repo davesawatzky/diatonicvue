@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const layout = ref('grid')
 const options = ref(['list', 'grid'])
 const code = ref({

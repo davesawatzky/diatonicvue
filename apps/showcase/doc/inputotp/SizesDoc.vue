@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value1 = ref<any>(null)
-const value2 = ref<any>(null)
-const value3 = ref<any>(null)
+const value1 = ref<string | undefined>(undefined)
+const value2 = ref<string | undefined>(undefined)
+const value3 = ref<string | undefined>(undefined)
 const code = ref({
   basic: `
 <InputOtp v-model="value1" size="small" />

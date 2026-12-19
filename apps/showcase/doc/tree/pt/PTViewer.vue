@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { TreeSelectionKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
-const selectedKey = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
+const selectedKey = ref<TreeSelectionKeys | undefined>(undefined)
 const docs = ref([
   {
     data: getPTOptions('Tree'),

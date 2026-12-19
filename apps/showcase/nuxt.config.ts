@@ -157,7 +157,7 @@ export default defineNuxtConfig({
     // (`diatonicvue/usestyle`); point them at their concrete entry file so
     // Nuxt's exsolve-based source validation can resolve them (see
     // diatonicVueEntryPath above).
-    resolvePath: ({ from, type }: { from: string, type: string }) => (type === 'composable'
+    resolvePath: ({ from, type }) => (type === 'composable'
       ? diatonicVueEntryPath(from)
       : from),
   },

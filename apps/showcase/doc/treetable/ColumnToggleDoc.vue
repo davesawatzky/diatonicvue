@@ -1,10 +1,16 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
-const selectedColumns = ref(null)
-const columns = ref<any>(null)
+interface ColumnDef {
+  field: string
+  header: string
+}
+
+const nodes = ref<TreeNode[] | null>(null)
+const selectedColumns = ref<ColumnDef[] | null>(null)
+const columns = ref<ColumnDef[]>([])
 const code = ref({
   basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">
@@ -129,8 +135,11 @@ const onToggle = (val) => {
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
-function onToggle(value: any) {
-  selectedColumns.value = columns.value.filter((col: any) => value.includes(col))
+function onToggle(value: unknown) {
+  const cols = Array.isArray(value)
+    ? value
+    : []
+  selectedColumns.value = columns.value.filter(col => cols.includes(col))
 }
 
 columns.value = [

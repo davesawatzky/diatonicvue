@@ -3,12 +3,23 @@ import { defaultOptions } from '@diatonicvue/core/config'
 import { addClass, find, removeClass } from '@primeuix/utils/dom'
 import { ref } from 'vue'
 
-const props = defineProps(['docs'])
+interface PTViewerItem {
+  label: string
+  value?: string | number
+  [key: string]: unknown
+}
+
+interface PTViewerDoc {
+  key: string
+  data: PTViewerItem[]
+}
+
+const props = defineProps<{ docs: PTViewerDoc[] }>()
 
 const hoveredElements = ref<Element[]>([])
 const container = ref<HTMLElement | null>(null)
 
-function findComponentName(label: string, doc: any) {
+function findComponentName(label: string, doc: PTViewerDoc) {
   let text = ''
   if (props.docs.length > 1) {
     text += `| ${doc.key}`
@@ -58,7 +69,7 @@ function findComponentName(label: string, doc: any) {
   }
   return text
 }
-function enterSection(item: any, componentName: string) {
+function enterSection(item: PTViewerItem, componentName: string) {
   let selector
   let cmpName = componentName
   if (componentName === 'ConfirmDialog')
@@ -89,8 +100,8 @@ function leaveSection() {
   })
   hoveredElements.value = []
 }
-function handleData(doc: any) {
-  return doc.filter((item: any) => item.label !== 'hooks' && item.label !== 'transition' && !item.label.includes('hidden'))
+function handleData(doc: PTViewerItem[]) {
+  return doc.filter(item => item.label !== 'hooks' && item.label !== 'transition' && !item.label.includes('hidden'))
 }
 </script>
 
@@ -104,7 +115,7 @@ function handleData(doc: any) {
       <slot />
     </div>
     <div class="doc-ptoptions">
-      <template v-if="docs[0].data">
+      <template v-if="docs[0]?.data">
         <template v-for="doc of docs" :key="doc.key">
           <div v-for="item of handleData(doc.data)" :key="item.value" class="doc-ptoption" @mouseenter="enterSection(item, doc.key)" @mouseleave="leaveSection">
             <span class="doc-ptoption-text">

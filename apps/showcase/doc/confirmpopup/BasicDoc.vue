@@ -27,7 +27,7 @@ export default {
     methods: {
         confirm1(event) {
             this.$confirm.require({
-                target: event.currentTarget,
+                target: event.currentTarget as HTMLElement,
                 message: 'Are you sure you want to proceed?',
                 icon: 'di di-exclamation-triangle',
                 rejectProps: {
@@ -48,7 +48,7 @@ export default {
         },
         confirm2(event) {
             this.$confirm.require({
-                target: event.currentTarget,
+                target: event.currentTarget as HTMLElement,
                 message: 'Do you want to delete this record?',
                 icon: 'di di-info-circle',
                 rejectProps: {
@@ -91,7 +91,7 @@ const toast = useToast();
 
 const confirm1 = (event) => {
     confirm.require({
-        target: event.currentTarget,
+        target: event.currentTarget as HTMLElement,
         message: 'Are you sure you want to proceed?',
         icon: 'di di-exclamation-triangle',
         rejectProps: {
@@ -113,7 +113,7 @@ const confirm1 = (event) => {
 
 const confirm2 = (event) => {
     confirm.require({
-        target: event.currentTarget,
+        target: event.currentTarget as HTMLElement,
         message: 'Do you want to delete this record?',
         icon: 'di di-info-circle',
         rejectProps: {
@@ -137,9 +137,9 @@ const confirm2 = (event) => {
 `,
 })
 
-function confirm1(event: any) {
+function confirm1(event: MouseEvent) {
   confirm.require({
-    target: event.currentTarget,
+    target: event.currentTarget as HTMLElement,
     message: 'Are you sure you want to proceed?',
     icon: 'di di-exclamation-triangle',
     rejectProps: {
@@ -168,9 +168,9 @@ function confirm1(event: any) {
     },
   })
 }
-function confirm2(event: any) {
+function confirm2(event: MouseEvent) {
   confirm.require({
-    target: event.currentTarget,
+    target: event.currentTarget as HTMLElement,
     message: 'Do you want to delete this record?',
     icon: 'di di-info-circle',
     rejectProps: {

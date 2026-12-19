@@ -41,7 +41,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
     return content
   }
-  catch (error: any) {
+  catch (error: unknown) {
     throw createError({
       statusCode: 404,
       message: `File not found: ${slug}`,

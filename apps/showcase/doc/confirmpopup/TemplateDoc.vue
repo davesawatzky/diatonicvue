@@ -39,7 +39,7 @@ export default {
     methods: {
         showTemplate(event) {
             this.$confirm.require({
-                target: event.currentTarget,
+                target: event.currentTarget as HTMLElement,
                 group: 'templating',
                 message: 'Please confirm to proceed moving forward.',
                 icon: 'di di-exclamation-circle',
@@ -89,7 +89,7 @@ const toast = useToast();
 
 const showTemplate = (event) => {
     confirm.require({
-        target: event.currentTarget,
+        target: event.currentTarget as HTMLElement,
         group: 'templating',
         message: 'Please confirm to proceed moving forward.',
         icon: 'di di-exclamation-circle',
@@ -114,9 +114,9 @@ const showTemplate = (event) => {
 `,
 })
 
-function showTemplate(event: any) {
+function showTemplate(event: MouseEvent) {
   confirm.require({
-    target: event.currentTarget,
+    target: event.currentTarget as HTMLElement,
     group: 'templating',
     message: 'Please confirm to proceed moving forward.',
     icon: 'di di-exclamation-circle',

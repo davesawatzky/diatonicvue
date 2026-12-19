@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type Form from '@diatonicvue/forms/form'
 import { superStructResolver } from '@diatonicvue/forms/resolvers/superstruct'
 import { valibotResolver } from '@diatonicvue/forms/resolvers/valibot'
 import { yupResolver } from '@diatonicvue/forms/resolvers/yup'
@@ -16,7 +17,7 @@ const initialValues = ref({
   username: '',
 })
 const selectedSchema = ref('Zod')
-const resolver = ref<(e: any) => any>(zodResolver(z.object({
+const resolver = ref<InstanceType<typeof Form>['$props']['resolver']>(zodResolver(z.object({
   username: z.string().min(1, {
     message: 'Username is required via Zod.',
   }),
@@ -291,7 +292,7 @@ function changeResolver(schema: string) {
     resolver.value = ({
       values,
     }) => {
-      const errors: Record<string, any[]> = {}
+      const errors: Record<string, Array<{ message: string }>> = {}
       if (!values.username) {
         errors.username = [
           {

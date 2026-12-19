@@ -1,15 +1,30 @@
 import type { MetaType } from '@diatonicvue/metadata'
 import type { DiatonicVueConfiguration } from 'diatonicvue/config'
-import type { ConstructsType, ModuleOptions, ResolvePathOptions } from './types'
+import type { ConstructList, ConstructsType, ModuleOptions, ResolvePathOptions } from './types'
 import { components, composables, directives } from '@diatonicvue/metadata'
 import { addComponent, addImports } from '@nuxt/kit'
 import { isNotEmpty, isString, resolve } from '@primeuix/utils/object'
 import { Utils } from './utils'
 
-function registerItems(items: any[] = [], options: ConstructsType = {}, params: any) {
-  const included = resolve(options.include, params)
-  const excluded = resolve(options.exclude, params)
-  const isMatched = (name: string, tName: any) => name?.toLowerCase() === (isString(tName)
+type ResolvePathFn = (options: ResolvePathOptions) => string
+type IncludeExcludeItem = string | { name: string, use?: { as: string } }
+
+interface RegisteredEntry extends MetaType {
+  name?: string
+  as: string
+  from: string
+}
+
+interface RegisteredItems {
+  components: Array<RegisteredEntry & { name: string, export: string, filePath: string }>
+  directives: RegisteredEntry[]
+  composables: Array<MetaType & { name: string, from: string }>
+}
+
+function registerItems(items: MetaType[] = [], options: ConstructsType = {}, params: ConstructList) {
+  const included = resolve(options.include, params) as '*' | IncludeExcludeItem[] | undefined
+  const excluded = resolve(options.exclude, params) as '*' | IncludeExcludeItem[] | undefined
+  const isMatched = (name: string | undefined, tName: IncludeExcludeItem) => name?.toLowerCase() === (isString(tName)
     ? tName?.toLowerCase()
     : tName?.name?.toLowerCase())
 
@@ -18,21 +33,21 @@ function registerItems(items: any[] = [], options: ConstructsType = {}, params: 
     const matchedIn = included === '*' || included === undefined
       ? true
       : isNotEmpty(included)
-        ? included.some((inc: any) => isMatched(name, inc))
+        ? included.some(inc => isMatched(name, inc))
         : false
     const matchedEx = included === '*' && excluded === '*'
       ? false
       : excluded === '*'
         ? true
         : excluded !== undefined && isNotEmpty(excluded)
-          ? excluded.some((exc: any) => isMatched(name, exc))
+          ? excluded.some(exc => isMatched(name, exc))
           : false
 
     return matchedIn && !matchedEx
   })
 }
 
-function registerConfig(resolvePath: any) {
+function registerConfig(resolvePath: ResolvePathFn) {
   return [
     {
       name: 'DiatonicVue',
@@ -47,7 +62,7 @@ function registerConfig(resolvePath: any) {
   ]
 }
 
-function registerComponents(resolvePath: any, moduleOptions: ModuleOptions) {
+function registerComponents(resolvePath: ResolvePathFn, moduleOptions: ModuleOptions) {
   const options: ConstructsType = moduleOptions.components || {}
   const items: MetaType[] = registerItems(components, options, { components })
 
@@ -55,7 +70,7 @@ function registerComponents(resolvePath: any, moduleOptions: ModuleOptions) {
     const _item = {
       ...item,
       name: item.name,
-      as: item.name,
+      as: item.name!,
       from: item.from,
     }
     // getName only yields undefined if a user-supplied `components.name`
@@ -64,7 +79,7 @@ function registerComponents(resolvePath: any, moduleOptions: ModuleOptions) {
     const from = resolvePath({
       name,
       as: _item.as,
-      from: _item.from,
+      from: _item.from!,
       type: 'component',
     })
     // No `global` flag: Nuxt's global-components plugin imports every globally
@@ -88,23 +103,25 @@ function registerComponents(resolvePath: any, moduleOptions: ModuleOptions) {
     return {
       ..._item,
       ...opt,
+      from: _item.from!,
     }
   })
 }
 
-function registerDirectives(resolvePath: any, moduleOptions: ModuleOptions) {
+function registerDirectives(resolvePath: ResolvePathFn, moduleOptions: ModuleOptions): RegisteredEntry[] {
   const options: ConstructsType = moduleOptions.directives || {}
   const items: MetaType[] = registerItems(directives, options, { directives })
 
   return items.map((item: MetaType) => {
     const name = Utils.object.getName(item, options)
-    const opt = {
+    const opt: RegisteredEntry = {
       ...item,
       name,
+      as: item.as!,
       from: resolvePath({
         name,
         as: item.as,
-        from: item.from,
+        from: item.from!,
         type: 'directive',
       }),
     }
@@ -113,7 +130,7 @@ function registerDirectives(resolvePath: any, moduleOptions: ModuleOptions) {
   })
 }
 
-function registerComposables(resolvePath: any, moduleOptions: ModuleOptions) {
+function registerComposables(resolvePath: ResolvePathFn, moduleOptions: ModuleOptions) {
   const options: ConstructsType = moduleOptions.composables || {}
   const items: MetaType[] = registerItems(composables, options, { composables })
 
@@ -127,7 +144,7 @@ function registerComposables(resolvePath: any, moduleOptions: ModuleOptions) {
       from: resolvePath({
         name,
         as: item.as,
-        from: item.from,
+        from: item.from!,
         type: 'composable',
       }),
     }
@@ -138,10 +155,13 @@ function registerComposables(resolvePath: any, moduleOptions: ModuleOptions) {
   })
 }
 
-function registerServices(resolvePath: any, registered: any) {
-  const services: any = new Set<string>()
+function registerServices(resolvePath: ResolvePathFn, registered: RegisteredItems) {
+  const services = new Set<string>()
 
-  registered?.components?.forEach((component: MetaType) => component?.use && services.add(component.use.as))
+  registered?.components?.forEach((component) => {
+    if (component?.use?.as)
+      services.add(component.use.as)
+  })
 
   return [...services].map(service => ({
     name: service,
@@ -155,7 +175,7 @@ function registerServices(resolvePath: any, registered: any) {
   }))
 }
 
-function registerStyles(resolvePath: any, registered: any, moduleOptions: ModuleOptions) {
+function registerStyles(resolvePath: ResolvePathFn, registered: RegisteredItems, moduleOptions: ModuleOptions) {
   const options: DiatonicVueConfiguration = moduleOptions.options || {}
 
   const styles: MetaType[] = [
@@ -186,12 +206,15 @@ function registerStyles(resolvePath: any, registered: any, moduleOptions: Module
       })
     }
 
-    [registered.components, registered.directives]
-      .flat()
-      .reduce((acc: any[], citem: any) => (acc.some(item => item.as.toLowerCase() === citem.as.toLowerCase())
+    const entries: RegisteredEntry[] = [
+      ...registered.components,
+      ...registered.directives,
+    ]
+    entries
+      .reduce<RegisteredEntry[]>((acc, citem) => (acc.some(item => item.as.toLowerCase() === citem.as.toLowerCase())
         ? acc
         : [...acc, citem]), [])
-      .forEach((item: any) => {
+      .forEach((item) => {
         if (item.from.toLowerCase().includes('badgedirective')) {
           return
         }
@@ -216,7 +239,7 @@ function registerInjectStylesAsString(moduleOptions: ModuleOptions) {
   return []
 }
 
-function registerInjectStylesAsStringToTop(moduleOptions: any) {
+function registerInjectStylesAsStringToTop(moduleOptions: ModuleOptions & { cssLayerOrder?: string }) {
   // @todo - Remove `cssLayerOrder`
   return [
     Utils.object.createStyleAsString(moduleOptions.cssLayerOrder

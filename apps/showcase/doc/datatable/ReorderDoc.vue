@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import type { DataTableRowReorderEvent } from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const columns = ref<any>(null)
-const products = ref<any>(null)
+const columns = ref<Array<{ field: string, header: string }>>([])
+const products = ref<Product[]>([])
 const code = ref({
   basic: `
 <DataTable :value="products" :reorderableColumns="true" @columnReorder="onColReorder" @rowReorder="onRowReorder" tableStyle="min-width: 50rem">
@@ -124,8 +126,8 @@ function onColReorder() {
     life: 3000,
   })
 }
-function onRowReorder(event: any) {
-  products.value = event.value
+function onRowReorder(event: DataTableRowReorderEvent) {
+  products.value = event.value as Product[]
   toast.add({
     severity: 'success',
     summary: 'Rows Reordered',

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Customer } from '@/service/CustomerService'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
+const customers = ref<Customer[]>([])
 const code = ref({
   basic: `
 <DataTable :value="customers" rowGroupMode="subheader" groupRowsBy="representative.name" sortMode="single"
@@ -220,7 +221,7 @@ const getSeverity = (status) => {
 function loadDemoData() {
   CustomerService.getCustomersMedium().then(data => customers.value = data)
 }
-function calculateCustomerTotal(name: any) {
+function calculateCustomerTotal(name: string) {
   let total = 0
   if (customers.value) {
     for (const customer of customers.value) {

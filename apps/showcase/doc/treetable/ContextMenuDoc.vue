@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import type ContextMenu from 'diatonicvue/contextmenu'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref, useTemplateRef } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
-const nodes = ref<any>(null)
-const selectedNode = ref(null)
+const nodes = ref<TreeNode[]>([])
+const selectedNode = ref<TreeNode | null>(null)
 const menuModel = ref([
   {
     label: 'View',
     icon: 'di di-fw di-search',
-    command: () => viewNode(selectedNode.value),
+    command: () => selectedNode.value && viewNode(selectedNode.value),
   },
   {
     label: 'Delete',
     icon: 'di di-fw di-times',
-    command: () => deleteNode(selectedNode.value),
+    command: () => selectedNode.value && deleteNode(selectedNode.value),
   },
 ])
 const code = ref({
@@ -192,10 +193,10 @@ const cm = useTemplateRef<InstanceType<typeof ContextMenu>>('cm')
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
-function onRowContextMenu(event: any) {
+function onRowContextMenu(event: { originalEvent: Event }) {
   cm.value?.show(event.originalEvent)
 }
-function viewNode(node: any) {
+function viewNode(node: TreeNode) {
   toast.add({
     severity: 'info',
     summary: 'Node Selected',
@@ -203,7 +204,7 @@ function viewNode(node: any) {
     life: 3000,
   })
 }
-function deleteNode(node: any) {
+function deleteNode(node: TreeNode) {
   nodes.value = filterNodes(nodes.value, node.key)
   toast.add({
     severity: 'error',
@@ -213,8 +214,8 @@ function deleteNode(node: any) {
   })
   selectedNode.value = null
 }
-function filterNodes(nodes: any, keyToRemove: any) {
-  return nodes.map((node: any) => {
+function filterNodes(nodes: TreeNode[], keyToRemove: string): TreeNode[] {
+  return nodes.map((node) => {
     if (node.key === keyToRemove) {
       return null
     }
@@ -226,7 +227,7 @@ function filterNodes(nodes: any, keyToRemove: any) {
       }
     }
     return node
-  }).filter((node: any) => node !== null)
+  }).filter((node): node is TreeNode => node !== null)
 }
 </script>
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { MenuItem } from 'diatonicvue/menuitem'
 import { ref } from 'vue'
 
-const expandedKeys = ref<any>({})
+const expandedKeys = ref<Record<string, boolean>>({})
 const items = ref([
   {
     key: '0',
@@ -306,9 +307,10 @@ function expandAll() {
 function collapseAll() {
   expandedKeys.value = {}
 }
-function expandNode(node: any) {
+function expandNode(node: MenuItem) {
   if (node.items && node.items.length) {
-    expandedKeys.value[node.key] = true
+    if (node.key)
+      expandedKeys.value[node.key] = true
     for (const child of node.items) {
       expandNode(child)
     }

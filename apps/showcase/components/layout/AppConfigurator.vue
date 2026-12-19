@@ -9,7 +9,12 @@ import { computed, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
 
-const presets: Record<string, any> = {
+interface ColorOption {
+  name: string
+  palette: Record<string, string>
+}
+
+const presets: Record<string, typeof Aura> = {
   Aura,
   Material,
   Lara,
@@ -187,7 +192,7 @@ const selectedSurfaceColor = computed(() => {
   return appState.surface
 })
 const primaryColors = computed(() => {
-  const presetPalette = presets[appState.preset].primitive
+  const presetPalette = presets[appState.preset]?.primitive as Record<string, Record<string, string>> | undefined
   const colors = [
     'emerald',
     'green',
@@ -206,7 +211,7 @@ const primaryColors = computed(() => {
     'pink',
     'rose',
   ]
-  const palettes: { name: string, palette: any }[] = [
+  const palettes: ColorOption[] = [
     {
       name: 'noir',
       palette: {},
@@ -215,15 +220,15 @@ const primaryColors = computed(() => {
   colors.forEach((color) => {
     palettes.push({
       name: color,
-      palette: presetPalette[color],
+      palette: presetPalette?.[color] ?? {},
     })
   })
   return palettes
 })
 
 function getPresetExt() {
-  const color: any = primaryColors.value.find(c => c.name === selectedPrimaryColor.value)
-  if (color.name === 'noir') {
+  const color = primaryColors.value.find(c => c.name === selectedPrimaryColor.value)
+  if (color?.name === 'noir') {
     document.documentElement.style.setProperty('--logo-color', 'var(--text-secondary-color)')
     return {
       semantic: {
@@ -278,7 +283,7 @@ function getPresetExt() {
     if (appState.preset === 'Nora') {
       return {
         semantic: {
-          primary: color.palette,
+          primary: color?.palette,
           colorScheme: {
             light: {
               primary: {
@@ -315,7 +320,7 @@ function getPresetExt() {
     else if (appState.preset === 'Material') {
       return {
         semantic: {
-          primary: color.palette,
+          primary: color?.palette,
           colorScheme: {
             light: {
               primary: {
@@ -352,7 +357,7 @@ function getPresetExt() {
     else {
       return {
         semantic: {
-          primary: color.palette,
+          primary: color?.palette,
           colorScheme: {
             light: {
               primary: {
@@ -388,7 +393,7 @@ function getPresetExt() {
     }
   }
 }
-function updateColors(type: any, color: any) {
+function updateColors(type: 'primary' | 'surface', color: ColorOption) {
   if (type === 'primary') {
     appState.primary = color.name
   }
@@ -397,7 +402,7 @@ function updateColors(type: any, color: any) {
   }
   applyTheme(type, color)
 }
-function applyTheme(type: any, color: any) {
+function applyTheme(type: 'primary' | 'surface', color: ColorOption) {
   if (type === 'primary') {
     updatePreset(getPresetExt())
   }
@@ -406,10 +411,12 @@ function applyTheme(type: any, color: any) {
   }
   EventBus.emit('theme-palette-change')
 }
-function onRippleChange(value: any) {
+function onRippleChange(value: boolean) {
   $diatonicvue.config.ripple = value
 }
-function onPresetChange(value: any) {
+function onPresetChange(value: unknown) {
+  if (typeof value !== 'string')
+    return
   appState.preset = value
   const preset = presets[value]
   const surfacePalette = surfaces.value.find(s => s.name === selectedSurfaceColor.value)?.palette
@@ -417,14 +424,14 @@ function onPresetChange(value: any) {
     useDefaultOptions: true,
   })
 }
-function onRTLChange(value: any) {
+function onRTLChange(value: boolean) {
   if (!document.startViewTransition) {
     toggleRTL(value)
     return
   }
   document.startViewTransition(() => toggleRTL(value))
 }
-function toggleRTL(value: any) {
+function toggleRTL(value: boolean) {
   const htmlElement = document.documentElement
   if (value) {
     htmlElement.setAttribute('dir', 'rtl')

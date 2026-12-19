@@ -126,7 +126,7 @@ const onFormSubmit = ({ valid }) => {
 
 function resolver({
   values,
-}: { values: Record<string, any> }) {
+}: { values: Record<string, unknown> }) {
   const errors = {
     username: [] as { type: string, message: string }[],
   }
@@ -136,7 +136,7 @@ function resolver({
       message: 'Username is required.',
     })
   }
-  if (values.username?.length < 3) {
+  if (typeof values.username === 'string' && values.username.length < 3) {
     errors.username.push({
       type: 'minimum',
       message: 'Username must be at least 3 characters long.',

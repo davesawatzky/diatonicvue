@@ -5,7 +5,15 @@ import Row from 'diatonicvue/row'
 import { ref } from 'vue'
 import DataTable from '@/volt/DataTable.vue'
 
-const sales = ref<any[] | null>(null)
+interface Sale {
+  product: string
+  lastYearSale: number
+  thisYearSale: number
+  lastYearProfit: number
+  thisYearProfit: number
+}
+
+const sales = ref<Sale[] | null>(null)
 
 function formatCurrency(value: number) {
   return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })

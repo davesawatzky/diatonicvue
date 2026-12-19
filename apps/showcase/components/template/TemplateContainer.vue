@@ -12,7 +12,7 @@ const components = computed(() => {
   return props.templateData?.components?.map(({
     name,
     ...rest
-  }: any) => ({
+  }: { name: string, [key: string]: unknown }) => ({
     ...rest,
     name,
   }))

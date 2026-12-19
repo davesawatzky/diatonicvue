@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent, AutoCompleteOptionSelectEvent } from 'diatonicvue/autocomplete'
 import type { DesignerAcToken } from '@/composables/useAppState'
 import { $dt } from '@primeuix/themes'
 import { uuid } from '@primeuix/utils'
@@ -76,14 +77,14 @@ const invalid = computed(() => {
   return props.modelValue == null || props.modelValue.trim().length === 0 || props.modelValue.startsWith(props.componentKey)
 })
 
-function onOptionSelect(event: any) {
-  emit('update:modelValue', event.value.label)
+function onOptionSelect(event: AutoCompleteOptionSelectEvent) {
+  emit('update:modelValue', (event.value as DesignerAcToken).label)
   event.originalEvent.stopPropagation()
 }
 function onInput(event: Event) {
   emit('update:modelValue', (event.target as HTMLInputElement).value)
 }
-function search(event: any) {
+function search(event: AutoCompleteCompleteEvent) {
   const query = event.query
   if (query.startsWith('{')) {
     items.value = appState.designer.acTokens.filter(t => t.label.startsWith(query))
@@ -120,7 +121,7 @@ function transfer(event: Event) {
   removeEmptyProps(tokens)
   event.preventDefault()
 }
-function removeEmptyProps(obj: any) {
+function removeEmptyProps(obj: Record<string, unknown>) {
   if (typeof obj !== 'object' || obj === null) {
     return obj
   }
@@ -128,7 +129,7 @@ function removeEmptyProps(obj: any) {
     if (Object.hasOwn(obj, key)) {
       const value = obj[key]
       if (typeof value === 'object' && value !== null) {
-        removeEmptyProps(value)
+        removeEmptyProps(value as Record<string, unknown>)
       }
       if (typeof value === 'object' && value !== null && Object.keys(value).length === 0) {
         delete obj[key]
@@ -137,29 +138,30 @@ function removeEmptyProps(obj: any) {
   }
   return obj
 }
-function set(obj: any, path: any, value: any) {
-  if (Object(obj) !== obj)
+function set(obj: Record<string, unknown>, path: string | string[] | undefined, value: unknown) {
+  if (Object(obj) !== obj || path == null)
     return obj
   const pathArray = Array.isArray(path)
     ? path
     : path.toString().match(/[^.[\]]+/g) || []
-  pathArray.reduce((acc: any, key: any, i: number) => {
+  pathArray.reduce<Record<string, unknown>>((acc, key, i) => {
     if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
       return acc
     }
     if (i === pathArray.length - 1) {
       acc[key] = value
-      return value
+      return acc
     }
-    acc[key] = Object(acc[key]) === acc[key]
-      ? acc[key]
+    const next = acc[key]
+    acc[key] = Object(next) === next
+      ? next
       : {}
-    return acc[key]
+    return acc[key] as Record<string, unknown>
   }, obj)
   return obj
 }
-function unset(obj: any, path: any) {
-  if (Object(obj) !== obj)
+function unset(obj: Record<string, unknown>, path: string | string[] | undefined) {
+  if (Object(obj) !== obj || path == null)
     return false
   const pathArray = Array.isArray(path)
     ? path
@@ -169,16 +171,17 @@ function unset(obj: any, path: any) {
   if (pathArray.includes('__proto__') || pathArray.includes('constructor') || pathArray.includes('prototype')) {
     return false
   }
-  let current = obj
+  let current: Record<string, unknown> = obj
   const length = pathArray.length
   for (let i = 0; i < length - 1; i++) {
-    const key = pathArray[i]
-    if (current[key] == null) {
+    const key = pathArray[i]!
+    const next = current[key]
+    if (next == null || typeof next !== 'object') {
       return false
     }
-    current = current[key]
+    current = next as Record<string, unknown>
   }
-  const lastKey = pathArray[length - 1]
+  const lastKey = pathArray[length - 1]!
   if (!(lastKey in current)) {
     return false
   }

@@ -203,7 +203,7 @@ const onFormSubmit = ({ valid }) => {
 
 function customPasswordResolver({
   value,
-}: { value: any }) {
+}: { value: unknown }) {
   const errors = []
   if (!value) {
     errors.push({

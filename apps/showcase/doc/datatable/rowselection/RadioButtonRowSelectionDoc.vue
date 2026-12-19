@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const selectedProduct = ref(null)
 const code = ref({
   basic: `

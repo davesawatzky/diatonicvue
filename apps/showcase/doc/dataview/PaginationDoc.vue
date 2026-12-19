@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const code = ref({
   basic: `
 <DataView :value="products" paginator :rows="5">
@@ -205,7 +206,7 @@ const getSeverity = (product) => {
         `,
 })
 
-function getSeverity(product: any) {
+function getSeverity(product: Product) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'

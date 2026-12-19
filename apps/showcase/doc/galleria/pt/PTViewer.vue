@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { Photo } from '@/service/PhotoService'
 import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref<any>(null)
+const images = ref<Photo[]>([])
 const responsiveOptions = ref([
   {
     breakpoint: '1300px',

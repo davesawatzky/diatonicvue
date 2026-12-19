@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
+import type { Country } from '@/service/CountryService'
 import { onMounted, ref } from 'vue'
 import { CountryService } from '@/service/CountryService'
 
-const selectedCountry = ref(null)
-const countries = ref<any>(null)
-const filteredCountries = ref<any>(null)
+const selectedCountry = ref<Country | null>(null)
+const countries = ref<Country[]>([])
+const filteredCountries = ref<Country[]>([])
 const code = ref({
   basic: `
 <AutoComplete v-model="selectedCountry" optionLabel="name" :suggestions="filteredCountries" @complete="search">
@@ -126,13 +128,13 @@ const search = (event) => {
 `,
 })
 
-function search(event: any) {
+function search(event: AutoCompleteCompleteEvent) {
   setTimeout(() => {
     if (!event.query.trim().length) {
       filteredCountries.value = [...countries.value]
     }
     else {
-      filteredCountries.value = countries.value.filter((country: any) => {
+      filteredCountries.value = countries.value.filter((country) => {
         return country.name.toLowerCase().startsWith(event.query.toLowerCase())
       })
     }

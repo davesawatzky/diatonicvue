@@ -10,30 +10,36 @@ const props = defineProps({
 
 const emit = defineEmits(['load'])
 
-const instance = getCurrentInstance() as any
+const instance = getCurrentInstance()
 
 const visible = ref(false)
 
-let observer: any = null
-let timeout: any = null
+let observer: IntersectionObserver | null = null
+let timeout: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => {
-  observer = new IntersectionObserver(([entry]: any) => {
+  const el = instance?.proxy?.$el as Element | undefined
+  if (!el)
+    return
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry)
+      return
     clearTimeout(timeout)
     if (entry.isIntersecting) {
       timeout = setTimeout(() => {
         visible.value = true
-        observer.unobserve(instance.proxy.$el)
+        observer?.unobserve(el)
         emit('load')
       }, 350)
     }
   }, props.options)
-  observer.observe(instance.proxy.$el)
+  observer.observe(el)
 })
 onBeforeUnmount(() => {
   // `this.$el` may be `#text`, which `nodeType === 3` and `nodeName === '#text'`.
   // That is not a valid `Element`, the `unobserve` method will throw errors.
-  instance.proxy.$el instanceof Element && observer?.unobserve(instance.proxy.$el)
+  const el = instance?.proxy?.$el
+  el instanceof Element && observer?.unobserve(el)
   clearTimeout(timeout)
 })
 onUnmounted(() => {

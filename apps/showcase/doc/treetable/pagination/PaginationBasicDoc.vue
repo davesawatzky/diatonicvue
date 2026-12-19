@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 
-const nodes = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
 const code = ref({
   basic: `
 <TreeTable :value="nodes" :paginator="true" :rows="5" :rowsPerPageOptions="[5, 10, 25]" tableStyle="min-width: 50rem">
@@ -109,7 +110,7 @@ function loadDemoData() {
   const files = []
   for (let i = 0; i < 50; i++) {
     const node = {
-      key: i,
+      key: String(i),
       data: {
         name: `Item ${i}`,
         size: `${Math.floor(Math.random() * 1000) + 1}kb`,

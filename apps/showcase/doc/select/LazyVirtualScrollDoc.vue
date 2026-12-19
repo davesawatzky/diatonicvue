@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { VirtualScrollerLazyEvent } from 'diatonicvue/virtualscroller'
 import { ref } from 'vue'
 
 const selectedItem = ref(null)
@@ -93,9 +94,9 @@ const onLazyLoad = (event) => {
 `,
 })
 
-let loadLazyTimeout: any = null
+let loadLazyTimeout: ReturnType<typeof setTimeout> | undefined
 
-function onLazyLoad(event: any) {
+function onLazyLoad(event: VirtualScrollerLazyEvent) {
   loading.value = true
   if (loadLazyTimeout) {
     clearTimeout(loadLazyTimeout)

@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { Customer } from '@/service/CustomerService'
 import { FilterMatchMode } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
+type CustomerWithDate = Omit<Customer, 'date'> & { date: string | Date }
+
+const customers = ref<CustomerWithDate[]>([])
 const filters = ref({
   'global': {
     value: null,
@@ -472,13 +475,13 @@ function loadDemoData() {
     loading.value = false
   })
 }
-function getCustomers(data: any) {
+function getCustomers(data: Customer[]): CustomerWithDate[] {
   return [
     ...(data || []),
-  ].map((d) => {
-    d.date = new Date(d.date)
-    return d
-  })
+  ].map(d => ({
+    ...d,
+    date: new Date(d.date),
+  }))
 }
 function getSeverity(status: string) {
   switch (status) {

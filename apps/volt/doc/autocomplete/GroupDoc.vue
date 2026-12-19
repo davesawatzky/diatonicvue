@@ -4,9 +4,15 @@ import { FilterMatchMode, FilterService } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 import AutoComplete from '@/volt/AutoComplete.vue'
 
-const selectedCity = ref(null)
-const filteredCities = ref<any[]>([])
-const groupedCities = ref([
+interface CityGroup {
+  label: string
+  code: string
+  items: Array<{ label: string, value: string }>
+}
+
+const selectedCity = ref<string | null>(null)
+const filteredCities = ref<CityGroup[]>([])
+const groupedCities = ref<CityGroup[]>([
   {
     label: 'Germany',
     code: 'DE',

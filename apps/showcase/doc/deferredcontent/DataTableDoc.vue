@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
@@ -81,7 +82,7 @@ const onDataLoad = () => {
 <\/script>
 `,
 })
-const products = ref<any[]>([])
+const products = ref<Product[]>([])
 
 function onDataLoad() {
   ProductService.getProductsSmall().then(data => products.value = data)

@@ -15,7 +15,12 @@ const confirm = useConfirm()
 
 const designerService = useDesignerService()
 
-const missingTokens = ref<any[]>([])
+interface MissingToken {
+  value: string
+  type: string
+}
+
+const missingTokens = ref<MissingToken[]>([])
 const status = ref<string | null>(null)
 const fontSizes = ref(['12px', '13px', '14px', '15px', '16px'])
 const fonts = ref([
@@ -65,7 +70,7 @@ async function preview() {
   const {
     data,
     error,
-  } = await $fetch<{ data: any, error?: { message: string } }>(`${designerApiUrl}/theme/migrate/preview/${appState.designer.theme.key}`, {
+  } = await $fetch<{ data: MissingToken[], error?: { message: string } }>(`${designerApiUrl}/theme/migrate/preview/${appState.designer.theme.key}`, {
     method: 'PATCH',
     credentials: 'include',
     headers: {

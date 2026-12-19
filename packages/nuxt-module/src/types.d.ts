@@ -1,16 +1,19 @@
+import type { MetaType } from '@diatonicvue/metadata'
 import type { DiatonicVueConfiguration } from 'diatonicvue/config'
+
+export type ConstructList = Record<string, MetaType[]>
 
 export interface ConstructsType {
   prefix?: string | undefined
-  name?: (item: any) => string | undefined
-  include?: '*' | Array<string | { name: string, use?: { as: string } }> | ((list: any) => string[] | undefined) | undefined
-  exclude?: '*' | Array<string | { name: string, use?: { as: string } }> | ((list: any) => string[] | undefined) | undefined
+  name?: (item: MetaType) => string | undefined
+  include?: '*' | Array<string | { name: string, use?: { as: string } }> | ((list: ConstructList) => Array<string | { name: string, use?: { as: string } }> | undefined) | undefined
+  exclude?: '*' | Array<string | { name: string, use?: { as: string } }> | ((list: ConstructList) => Array<string | { name: string, use?: { as: string } }> | undefined) | undefined
 }
 
 export interface ModuleOptions {
   useDiatonicVue?: boolean
   autoImport?: boolean
-  resolvePath?: any
+  resolvePath?: (options: ResolvePathOptions) => string
   /* cssLayerOrder?: string; */
   importPT?: ImportOptions
   importTheme?: ImportOptions

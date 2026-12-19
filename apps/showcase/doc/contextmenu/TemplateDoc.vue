@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type ContextMenu from 'diatonicvue/contextmenu'
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
-const selectedId = ref(null)
+const products = ref<Product[]>([])
+const selectedId = ref<string | null>(null)
 const items = ref([
   {
     label: 'Favorite',
@@ -251,7 +252,7 @@ const onRightClick = (event, id) => {
 })
 const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
 
-function onRightClick(event: any, id: any) {
+function onRightClick(event: MouseEvent, id: string) {
   selectedId.value = id
   menu.value?.show(event)
 }

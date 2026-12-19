@@ -24,19 +24,19 @@ const props = defineProps({
   },
 })
 
-const instance = getCurrentInstance() as any
+const instance = getCurrentInstance()
 
 const selectedID = ref(1)
-const hoveredID = ref(null)
-const intervalId = ref<any>(null)
+const hoveredID = ref<number | null>(null)
+const intervalId = ref<ReturnType<typeof setInterval> | undefined>(undefined)
 
-let observer: any = null
-let timeout: any = null
+let observer: IntersectionObserver | null = null
+let timeout: ReturnType<typeof setTimeout> | undefined
 
-function handleClick(id: any) {
+function handleClick(id: number) {
   selectedID.value = id
 }
-function handleBtnClick(id: any) {
+function handleBtnClick(id: number) {
   handleClick(id)
   props.parentHandleClick(props.parentID)
   clearInterval(intervalId.value)
@@ -48,7 +48,7 @@ function startInterval() {
       : selectedID.value + 1
   }, props.inlineSeconds)
 }
-function enterCardArea(id: any) {
+function enterCardArea(id: number) {
   hoveredID.value = id
   props.parentHandleHover(props.parentID, 'onMouseEnter')
 }
@@ -58,21 +58,27 @@ function leaveCardArea() {
 }
 
 onMounted(() => {
-  observer = new IntersectionObserver(([entry]: any) => {
+  const el = instance?.proxy?.$el as Element | undefined
+  if (!el)
+    return
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry)
+      return
     clearTimeout(timeout)
     if (entry.isIntersecting) {
       timeout = setTimeout(() => {
         startInterval()
-        observer.unobserve(instance.proxy.$el)
-      }, {
-        threshold: 0.2,
-      } as any)
+        observer?.unobserve(el)
+      }, 0)
     }
+  }, {
+    threshold: 0.2,
   })
-  observer.observe(instance.proxy.$el)
+  observer.observe(el)
 })
 onBeforeUnmount(() => {
-  instance.proxy.$el && observer?.unobserve(instance.proxy.$el)
+  const el = instance?.proxy?.$el as Element | undefined
+  el && observer?.unobserve(el)
   clearInterval(intervalId.value)
 })
 </script>

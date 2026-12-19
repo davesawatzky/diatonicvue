@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { ChartData, ChartOptions } from 'chart.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 
-const chartData = ref<any>(null)
-const chartOptions = ref<any>(null)
+const chartData = ref<ChartData<'bar'> | undefined>(undefined)
+const chartOptions = ref<ChartOptions<'bar'> | undefined>(undefined)
 const code = ref({
   basic: `
 <Chart type="bar" :data="chartData" :options="chartOptions" class="h-[30rem]"  />
@@ -210,7 +211,7 @@ function setChartData() {
     ],
   }
 }
-function setChartOptions() {
+function setChartOptions(): ChartOptions<'bar'> {
   const documentStyle = getComputedStyle(document.documentElement)
   const textColor = documentStyle.getPropertyValue('--p-text-color')
   const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color')
@@ -236,7 +237,9 @@ function setChartOptions() {
         },
         grid: {
           display: false,
-          drawBorder: false,
+        },
+        border: {
+          display: false,
         },
       },
       y: {
@@ -245,7 +248,9 @@ function setChartOptions() {
         },
         grid: {
           color: surfaceBorder,
-          drawBorder: false,
+        },
+        border: {
+          display: false,
         },
       },
     },

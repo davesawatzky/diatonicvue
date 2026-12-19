@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { DataTableCellEditCompleteEvent } from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const columns = ref([
   {
     field: 'code',
@@ -236,7 +238,7 @@ const formatCurrency = (value) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onCellEditComplete(event: any) {
+function onCellEditComplete(event: DataTableCellEditCompleteEvent & { preventDefault?: () => void }) {
   const {
     data,
     newValue,
@@ -247,16 +249,16 @@ function onCellEditComplete(event: any) {
     case 'price':
       if (isPositiveInteger(newValue))
         data[field] = newValue
-      else event.preventDefault()
+      else event.preventDefault?.()
       break
     default:
-      if (newValue.trim().length > 0)
+      if (typeof newValue === 'string' && newValue.trim().length > 0)
         data[field] = newValue
-      else event.preventDefault()
+      else event.preventDefault?.()
       break
   }
 }
-function isPositiveInteger(val: any) {
+function isPositiveInteger(val: unknown) {
   let str = String(val)
   str = str.trim()
   if (!str) {
@@ -286,7 +288,7 @@ function formatCurrency(value: number) {
         :pt="{
           table: { style: 'min-width: 50rem' },
           column: {
-            bodycell: ({ state }: any) => ({
+            bodycell: ({ state }: { state: { d_editing?: boolean } }) => ({
               class: [{ 'py-0!': state.d_editing }],
             }),
           },

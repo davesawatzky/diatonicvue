@@ -139,7 +139,7 @@ const openPosition = (pos) => {
 `,
 })
 
-function openPosition(newPosition: any) {
+function openPosition(newPosition: 'center' | 'top' | 'bottom' | 'left' | 'right' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright') {
   position.value = newPosition
   visible.value = true
 }

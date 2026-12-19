@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
@@ -25,10 +26,10 @@ const versions = ref([
   },
 ])
 
-let scrollListener: any = null
-let container: any = null
+let scrollListener: (() => void) | null = null
+let container: Element | null = null
 
-function onMenuButtonClick(event: any) {
+function onMenuButtonClick(event: Event) {
   emit('menubutton-click', event)
 }
 function toggleDarkMode() {
@@ -37,16 +38,15 @@ function toggleDarkMode() {
   })
 }
 function bindScrollListener() {
-  if (!scrollListener) {
-    if (container) {
-      scrollListener = () => {
-        if (window.scrollY > 0)
-          container.classList.add('layout-topbar-sticky')
-        else container.classList.remove('layout-topbar-sticky')
-      }
+  if (!scrollListener && container) {
+    scrollListener = () => {
+      if (window.scrollY > 0)
+        container?.classList.add('layout-topbar-sticky')
+      else container?.classList.remove('layout-topbar-sticky')
     }
   }
-  window.addEventListener('scroll', scrollListener)
+  if (scrollListener)
+    window.addEventListener('scroll', scrollListener)
 }
 function unbindScrollListener() {
   if (scrollListener) {
@@ -54,8 +54,10 @@ function unbindScrollListener() {
     scrollListener = null
   }
 }
-function containerRef(el: any) {
-  container = el
+function containerRef(el: Element | ComponentPublicInstance | null) {
+  container = el instanceof Element
+    ? el
+    : null
 }
 function toggleDesigner() {
   appState.designer.active = !appState.designer.active

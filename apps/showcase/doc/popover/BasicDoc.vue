@@ -188,7 +188,7 @@ const toggle = (event) => {
 })
 const op = useTemplateRef<InstanceType<typeof Popover>>('op')
 
-function toggle(event: any) {
+function toggle(event: Event) {
   op.value?.toggle(event)
 }
 </script>

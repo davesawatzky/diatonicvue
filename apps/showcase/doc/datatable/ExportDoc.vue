@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type DataTable from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const code = ref({
   basic: `
 <DataTable :value="products" ref="dt" tableStyle="min-width: 50rem">

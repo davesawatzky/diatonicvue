@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 
-const value = ref<any>(null)
+const value = ref<string | undefined>(undefined)
 const docs = ref([
   {
     data: getPTOptions('InputOtp'),

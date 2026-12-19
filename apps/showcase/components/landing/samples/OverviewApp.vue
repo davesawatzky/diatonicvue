@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Chart, ChartData, ChartOptions, TooltipModel } from 'chart.js'
+import type Menu from 'diatonicvue/menu'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
@@ -7,8 +9,8 @@ defineOptions({ name: 'Overview' })
 
 const appState = useAppState()
 
-const chartData = ref<any>({})
-const chartOptions = ref<any>({})
+const chartData = ref<ChartData<'bar'>>({ labels: [], datasets: [] })
+const chartOptions = ref<ChartOptions<'bar'>>({})
 const dates = ref([])
 const selectedTime = ref('Monthly')
 const timeOptions = ref(['Weekly', 'Monthly', 'Yearly'])
@@ -212,15 +214,16 @@ const metersData = ref([
     text: '200 g',
   },
 ])
-const menu = ref<any>(null)
+const menu = ref<InstanceType<typeof Menu> | null>(null)
 
-let redrawListener: any = null
+let redrawListener: (() => void) | null = null
 
-function changeSelect(e: any) {
-  redrawListener()
+function changeSelect() {
+  redrawListener?.()
 }
-function createDatasets(val: any) {
-  let data: any, labels: any
+function createDatasets(val: string) {
+  let data: number[][] = []
+  let labels: string[] = []
   if (val === 'Weekly') {
     labels = [
       '6 May',
@@ -400,10 +403,10 @@ function createDatasets(val: any) {
     labels,
   }
 }
-function toggle(event: any) {
-  menu.value.toggle(event)
+function toggle(event: Event) {
+  menu.value?.toggle(event)
 }
-function setChartData(timeUnit: any) {
+function setChartData(timeUnit: string): ChartData<'bar'> {
   const datasets = createDatasets(timeUnit)
   const documentStyle = getComputedStyle(document.documentElement)
   const primary200 = documentStyle.getPropertyValue('--p-primary-200')
@@ -419,7 +422,7 @@ function setChartData(timeUnit: any) {
         label: 'Personal Wallet',
         backgroundColor: primary400,
         hoverBackgroundColor: primary600,
-        data: datasets.data[0],
+        data: datasets.data[0] ?? [],
         barThickness: 32,
       },
       {
@@ -427,7 +430,7 @@ function setChartData(timeUnit: any) {
         label: 'Corporate Wallet',
         backgroundColor: primary300,
         hoverBackgroundColor: primary500,
-        data: datasets.data[1],
+        data: datasets.data[1] ?? [],
         barThickness: 32,
       },
       {
@@ -435,7 +438,7 @@ function setChartData(timeUnit: any) {
         label: 'Investment Wallet',
         backgroundColor: primary200,
         hoverBackgroundColor: primary400,
-        data: datasets.data[2],
+        data: datasets.data[2] ?? [],
         borderRadius: {
           topLeft: 8,
           topRight: 8,
@@ -446,7 +449,7 @@ function setChartData(timeUnit: any) {
     ],
   }
 }
-function setChartOptions() {
+function setChartOptions(): ChartOptions<'bar'> {
   const darkMode = appState.darkTheme
   const documentStyle = getComputedStyle(document.documentElement)
   const surface100 = documentStyle.getPropertyValue('--p-surface-100')
@@ -460,37 +463,37 @@ function setChartOptions() {
       tooltip: {
         enabled: false,
         position: 'nearest',
-        external(context: any) {
+        external(context: { chart: Chart, tooltip: TooltipModel<'bar'> }) {
           const {
             chart,
             tooltip,
           } = context
-          let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip')
+          let tooltipEl = chart.canvas.parentNode?.querySelector<HTMLDivElement>('div.chartjs-tooltip')
           if (!tooltipEl) {
             tooltipEl = document.createElement('div')
             tooltipEl.classList.add('chartjs-tooltip', 'dark:bg-surface-950', 'bg-surface-0', 'p-3', 'rounded-[8px]', 'overflow-hidden', 'opacity-100', 'absolute', 'transition-all', 'duration-[0.1s]', 'pointer-events-none', 'shadow-[0px_25px_20px_-5px_rgba(0,0,0,0.10),0px_10px_8px_-6px_rgba(0,0,0,0.10)]')
-            chart.canvas.parentNode.appendChild(tooltipEl)
+            chart.canvas.parentNode?.appendChild(tooltipEl)
           }
           if (tooltip.opacity === 0) {
-            tooltipEl.style.opacity = 0
+            tooltipEl.style.opacity = '0'
             return
           }
-          const datasetPointsX = tooltip.dataPoints.map((dp: any) => dp.element.x)
-          const avgX = datasetPointsX.reduce((a: any, b: any) => a + b, 0) / datasetPointsX.length
-          const avgY = tooltip.dataPoints[2].element.y
+          const datasetPointsX = tooltip.dataPoints.map(dp => dp.element.x)
+          const avgX = datasetPointsX.reduce((a, b) => a + b, 0) / datasetPointsX.length
+          const avgY = tooltip.dataPoints[2]?.element.y ?? 0
           if (tooltip.body) {
             tooltipEl.innerHTML = ''
             const tooltipBody = document.createElement('div')
             tooltipBody.classList.add('flex', 'flex-col', 'gap-4', 'px-3', 'py-3', 'min-w-[18rem]')
-            tooltip.dataPoints.reverse().forEach((body: any, i: any) => {
+            ;[...tooltip.dataPoints].reverse().forEach((body) => {
               const row = document.createElement('div')
               row.classList.add('flex', 'items-center', 'gap-2', 'w-full')
               const point = document.createElement('div')
               point.classList.add('w-2.5', 'h-2.5', 'rounded-full')
-              point.style.backgroundColor = body.dataset.backgroundColor
+              point.style.backgroundColor = String(body.dataset.backgroundColor ?? '')
               row.appendChild(point)
               const label = document.createElement('span')
-              label.appendChild(document.createTextNode(body.dataset.label))
+              label.appendChild(document.createTextNode(body.dataset.label ?? ''))
               label.classList.add('text-base', 'font-medium', 'text-color', 'flex-1', 'text-left', 'capitalize')
               row.appendChild(label)
               const value = document.createElement('span')
@@ -505,9 +508,9 @@ function setChartOptions() {
             offsetLeft: positionX,
             offsetTop: positionY,
           } = chart.canvas
-          tooltipEl.style.opacity = 1
-          tooltipEl.style.font = tooltip.options.bodyFont.string
-          tooltipEl.style.padding = 0
+          tooltipEl.style.opacity = '1'
+          tooltipEl.style.font = (tooltip.options.bodyFont as { string?: string }).string ?? ''
+          tooltipEl.style.padding = '0'
           const chartWidth = chart.width
           const tooltipWidth = tooltipEl.offsetWidth
           const chartHeight = chart.height
@@ -539,7 +542,6 @@ function setChartOptions() {
         },
         grid: {
           display: false,
-          borderColor: 'transparent',
         },
         border: {
           display: false,
@@ -554,7 +556,6 @@ function setChartOptions() {
         grid: {
           display: true,
           color: darkMode ? surface900 : surface100,
-          borderColor: 'transparent',
         },
         border: {
           display: false,
@@ -565,8 +566,10 @@ function setChartOptions() {
 }
 
 onBeforeUnmount(() => {
-  EventBus.off('dark-mode-toggle-complete', redrawListener)
-  EventBus.off('theme-palette-change', redrawListener)
+  if (redrawListener) {
+    EventBus.off('dark-mode-toggle-complete', redrawListener)
+    EventBus.off('theme-palette-change', redrawListener)
+  }
 })
 onMounted(() => {
   chartData.value = setChartData(selectedTime.value)
@@ -627,7 +630,7 @@ onMounted(() => {
           </div>
           <div class="flex items-center gap-5">
             <div v-for="(item, index) in chartData?.datasets" :key="index" class="flex items-center gap-2">
-              <div class="w-3 h-3 rounded-full" :style="{ backgroundColor: item.backgroundColor }" />
+              <div class="w-3 h-3 rounded-full" :style="{ backgroundColor: String(item.backgroundColor ?? '') }" />
               <span class="font-medium text-color leading-6">{{ item.label }}</span>
             </div>
           </div>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Customer } from '@/service/CustomerService'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
+const customers = ref<Customer[]>([])
 const balanceFrozen = ref(false)
 const code = ref({
   basic: `

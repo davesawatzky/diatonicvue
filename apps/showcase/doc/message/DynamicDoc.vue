@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const messages = ref<any[]>([])
+const messages = ref<Array<{ severity: string, content: string, id: number }>>([])
 const count = ref(0)
 const code = ref({
   basic: `

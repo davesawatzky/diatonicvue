@@ -2,7 +2,9 @@
 import type Popover from 'diatonicvue/popover'
 import { ref, useTemplateRef } from 'vue'
 
-const selectedMember = ref<any>(null)
+interface Member { name: string, image: string, email: string, role: string }
+
+const selectedMember = ref<Member | null>(null)
 const members = ref([
   {
     name: 'Amy Elsner',
@@ -140,10 +142,10 @@ const selectMember = (member) => {
 })
 const op = useTemplateRef<InstanceType<typeof Popover>>('op')
 
-function toggle(event: any) {
+function toggle(event: Event) {
   op.value?.toggle(event)
 }
-function selectMember(member: any) {
+function selectMember(member: Member) {
   selectedMember.value = member
   op.value?.hide()
 }

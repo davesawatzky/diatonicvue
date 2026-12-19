@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type Popover from 'diatonicvue/popover'
+import type { Product } from '@/service/ProductService'
 import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
-const selectedProduct = ref<any>(null)
+const products = ref<Product[] | null>(null)
+const selectedProduct = ref<Product | null>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" :rows="5" paginator tableStyle="min-width: 50rem">
@@ -277,7 +278,7 @@ const getSeverity = (product) => {
 })
 const op = useTemplateRef<InstanceType<typeof Popover>>('op')
 
-function displayProduct(event: any, product: any) {
+function displayProduct(event: Event, product: Product) {
   op.value?.hide()
   if (selectedProduct.value?.id === product.id) {
     selectedProduct.value = null
@@ -292,7 +293,7 @@ function displayProduct(event: any, product: any) {
 function hidePopover() {
   op.value?.hide()
 }
-function getSeverity(product: any) {
+function getSeverity(product: Product) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { MultiSelectAllChangeEvent, MultiSelectChangeEvent } from 'diatonicvue/multiselect'
 import { ref } from 'vue'
 
-const selectedItems = ref<any>(null)
+const selectedItems = ref<number[]>([])
 const selectAll = ref(false)
 const items = ref(Array.from({
   length: 100000,
@@ -71,14 +72,14 @@ const onChange = (event) => {
 `,
 })
 
-function onSelectAllChange(event: any) {
+function onSelectAllChange(event: MultiSelectAllChangeEvent) {
   selectedItems.value = event.checked
     ? items.value.map(item => item.value)
     : []
   selectAll.value = event.checked
 }
-function onChange(event: any) {
-  selectAll.value = event.value.length === items.value.length
+function onChange(event: MultiSelectChangeEvent) {
+  selectAll.value = (event.value as number[]).length === items.value.length
 }
 </script>
 

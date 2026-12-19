@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
@@ -112,7 +113,7 @@ const selectRow = (data) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function selectRow(data: any) {
+function selectRow(data: Product) {
   toast.add({
     severity: 'info',
     summary: data.name,

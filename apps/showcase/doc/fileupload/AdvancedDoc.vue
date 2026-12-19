@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FileUploadUploadEvent } from 'diatonicvue/fileupload'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 
@@ -57,7 +58,7 @@ const onAdvancedUpload = () => {
 `,
 })
 
-function onAdvancedUpload(_event?: any) {
+function onAdvancedUpload(_event?: FileUploadUploadEvent) {
   toast.add({
     severity: 'info',
     summary: 'Success',

@@ -1,11 +1,22 @@
 <script setup lang="ts">
+import type { DataTableFilterMetaData, DataTableOperatorFilterMetaData } from 'diatonicvue/datatable'
+import type { Customer } from '@/service/CustomerService'
 import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
-const selectedCustomers = ref<any>(null)
-const filters = ref<any>(null)
+type CustomerWithDate = Omit<Customer, 'date'> & { date: string | Date }
+
+interface CustomerFilters {
+  global: { value: string | null, matchMode: string }
+  [key: string]: DataTableFilterMetaData | DataTableOperatorFilterMetaData
+}
+
+const customers = ref<CustomerWithDate[]>([])
+const selectedCustomers = ref<CustomerWithDate[]>([])
+const filters = ref<CustomerFilters>({
+  global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+})
 const representatives = ref([
   {
     name: 'Amy Elsner',
@@ -647,13 +658,13 @@ function initFilters() {
     },
   }
 }
-function getCustomers(data: any) {
+function getCustomers(data: Customer[]): CustomerWithDate[] {
   return [
     ...(data || []),
-  ].map((d) => {
-    d.date = new Date(d.date)
-    return d
-  })
+  ].map(d => ({
+    ...d,
+    date: new Date(d.date),
+  }))
 }
 function getSeverity(status: string) {
   switch (status) {

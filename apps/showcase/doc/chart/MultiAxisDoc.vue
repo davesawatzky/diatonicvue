@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { ChartData, ChartOptions } from 'chart.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 
-const chartData = ref<any>(null)
-const chartOptions = ref<any>(null)
+const chartData = ref<ChartData<'line'> | undefined>(undefined)
+const chartOptions = ref<ChartOptions<'line'> | undefined>(undefined)
 const code = ref({
   basic: `
 <Chart type="line" :data="chartData" :options="chartOptions" class="h-[30rem]" />
@@ -242,13 +243,12 @@ function setChartData() {
     ],
   }
 }
-function setChartOptions() {
+function setChartOptions(): ChartOptions<'line'> {
   const documentStyle = getComputedStyle(document.documentElement)
   const textColor = documentStyle.getPropertyValue('--p-text-color')
   const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color')
   const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color')
   return {
-    stacked: false,
     maintainAspectRatio: false,
     aspectRatio: 0.6,
     plugins: {

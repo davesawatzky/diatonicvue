@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { Customer } from '@/service/CustomerService'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
-const lockedCustomers = ref([
+type CustomerRow = Omit<Customer, 'verified' | 'balance'> & Partial<Pick<Customer, 'verified' | 'balance'>>
+
+const customers = ref<CustomerRow[]>([])
+const lockedCustomers = ref<CustomerRow[]>([
   {
     id: 5135,
     name: 'Geraldine Bisset',
@@ -226,16 +229,16 @@ function loadDemoData() {
     customers.value = data
   })
 }
-function toggleLock(data: any, frozen: any, index: any) {
+function toggleLock(data: CustomerRow, frozen: boolean, index: number) {
   if (frozen) {
     lockedCustomers.value = lockedCustomers.value.filter((c, i) => i !== index)
     customers.value.push(data)
   }
   else {
-    customers.value = customers.value.filter((c: any, i: any) => i !== index)
+    customers.value = customers.value.filter((c, i) => i !== index)
     lockedCustomers.value.push(data)
   }
-  customers.value.sort((val1: any, val2: any) => {
+  customers.value.sort((val1, val2) => {
     return val1.id < val2.id
       ? -1
       : 1
@@ -256,7 +259,7 @@ function toggleLock(data: any, frozen: any, index: any) {
         scroll-height="400px"
         :pt="{
           table: { style: 'min-width: 50rem' },
-          bodyrow: ({ props }: any) => ({
+          bodyrow: ({ props }: { props: { frozenRow?: boolean } }) => ({
             class: [{ 'font-bold': props.frozenRow }],
           }),
         }"

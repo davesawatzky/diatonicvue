@@ -24,7 +24,7 @@ const headerTag = computed(() => {
   }
   return 'h2'
 })
-const badge = computed(() => attrs.badge as { value?: any, severity?: string } | undefined)
+const badge = computed(() => attrs.badge as { value?: string | number, severity?: string } | undefined)
 const anchorId = computed(() => attrs.id as string | undefined)
 
 function onClick(event: Event) {

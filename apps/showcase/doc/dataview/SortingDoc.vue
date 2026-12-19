@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import type { SelectChangeEvent } from 'diatonicvue/select'
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
-const sortKey = ref(null)
-const sortOrder = ref<any>(null)
-const sortField = ref(null)
+interface SortOption {
+  label: string
+  value: string
+}
+
+const products = ref<Product[] | null>(null)
+const sortKey = ref<SortOption | null>(null)
+const sortOrder = ref<number | undefined>(undefined)
+const sortField = ref<string | undefined>(undefined)
 const sortOptions = ref([
   {
     label: 'Price High to Low',
@@ -270,7 +277,7 @@ const getSeverity = (product) => {
         `,
 })
 
-function getSeverity(product: any) {
+function getSeverity(product: Product) {
   switch (product.inventoryStatus) {
     case 'INSTOCK':
       return 'success'
@@ -282,9 +289,9 @@ function getSeverity(product: any) {
       return undefined
   }
 }
-function onSortChange(event: any) {
-  const value = event.value.value
-  const sortValue = event.value
+function onSortChange(event: SelectChangeEvent) {
+  const sortValue = event.value as SortOption
+  const value = sortValue.value
   if (value.indexOf('!') === 0) {
     sortOrder.value = -1
     sortField.value = value.substring(1, value.length)

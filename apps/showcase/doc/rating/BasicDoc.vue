@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const value = ref<any>(null)
+const value = ref<number | undefined>(undefined)
 const code = ref({
   basic: `
 <Rating v-model="value" />

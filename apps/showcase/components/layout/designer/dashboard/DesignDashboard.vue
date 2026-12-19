@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type Menu from 'diatonicvue/menu'
 import type { DesignerThemeSummary } from '@/composables/useAppState'
 import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
@@ -58,7 +59,7 @@ const themeOptions = ref([
     },
   },
 ])
-const themeMenu = ref<any>(null)
+const themeMenu = ref<InstanceType<typeof Menu> | null>(null)
 
 const themeLimitReached = computed(() => {
   return appState.designer.themeLimit
@@ -289,7 +290,7 @@ function formatTimestamp(timestamp: string | number) {
 }
 function toggleMenuOptions(event: Event, theme: DesignerThemeSummary) {
   currentTheme.value = theme
-  themeMenu.value.toggle(event)
+  themeMenu.value?.toggle(event)
 }
 function onMenuShow() {
   bindScrollListener()
@@ -300,7 +301,7 @@ function onMenuHide() {
 function bindScrollListener() {
   if (!scrollListener) {
     scrollListener = () => {
-      themeMenu.value.hide()
+      themeMenu.value?.hide()
     }
     window.addEventListener('scroll', scrollListener)
   }

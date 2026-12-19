@@ -19,7 +19,7 @@ function highlightElement(codeElement: HTMLElement) {
             }
         }); */
 
-    (window as any).Prism.highlightElement(codeElement)
+    (window as Window & { Prism?: { highlightElement: (el: Element) => void } }).Prism?.highlightElement(codeElement)
   }
 }
 

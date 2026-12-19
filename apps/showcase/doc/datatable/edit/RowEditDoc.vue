@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { DataTableRowEditSaveEvent } from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const editingRows = ref([])
 const statuses = ref([
   {
@@ -267,7 +269,7 @@ const formatCurrency = (value) => {
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onRowEditSave(event: any) {
+function onRowEditSave(event: DataTableRowEditSaveEvent) {
   const {
     newData,
     index,
@@ -311,7 +313,7 @@ function formatCurrency(value: number) {
         :pt="{
           table: { style: 'min-width: 50rem' },
           column: {
-            bodycell: ({ state }: any) => ({
+            bodycell: ({ state }: { state: { d_editing?: boolean } }) => ({
               style: state.d_editing && 'padding-top: 0.75rem; padding-bottom: 0.75rem',
             }),
           },

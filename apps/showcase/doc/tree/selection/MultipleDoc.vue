@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { TreeSelectionKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
 const checked = ref(false)
-const nodes = ref<any>(null)
-const selectedKeys = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
+const selectedKeys = ref<TreeSelectionKeys | undefined>(undefined)
 const code = ref({
   basic: `
 <Tree v-model:selectionKeys="selectedKeys" :value="nodes"

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
-const columns = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
+const columns = ref<Array<{ field: string, header: string, expander?: boolean }>>([])
 const code = ref({
   basic: `
 <TreeTable :value="nodes" tableStyle="min-width: 50rem">

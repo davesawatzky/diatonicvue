@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
+import type { TreeTableSelectionKeys } from 'diatonicvue/treetable'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
 const toast = useToast()
 
-const nodes = ref<any>(null)
-const selectedKey = ref<any>(null)
+const nodes = ref<TreeNode[] | null>(null)
+const selectedKey = ref<TreeTableSelectionKeys | undefined>(undefined)
 const code = ref({
   basic: `
 <TreeTable v-model:selectionKeys="selectedKey" :value="nodes" selectionMode="single" @nodeSelect="onNodeSelect" @nodeUnselect="onNodeUnselect" :metaKeySelection="false" tableStyle="min-width: 50rem">
@@ -116,7 +118,7 @@ const onNodeUnselect = (node) => {
 function loadDemoData() {
   NodeService.getTreeTableNodes().then(data => nodes.value = data)
 }
-function onNodeSelect(node: any) {
+function onNodeSelect(node: TreeNode) {
   toast.add({
     severity: 'success',
     summary: 'Node Selected',
@@ -124,7 +126,7 @@ function onNodeSelect(node: any) {
     life: 3000,
   })
 }
-function onNodeUnselect(node: any) {
+function onNodeUnselect(node: TreeNode) {
   toast.add({
     severity: 'warn',
     summary: 'Node Unselected',

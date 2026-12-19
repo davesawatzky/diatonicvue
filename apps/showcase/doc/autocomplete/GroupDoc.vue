@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { AutoCompleteCompleteEvent } from 'diatonicvue/autocomplete'
 import { FilterMatchMode, FilterService } from '@diatonicvue/core/api'
 import { ref } from 'vue'
 
 const selectedCity = ref(null)
-const filteredCities = ref<any>(null)
+interface CityGroup { label: string, code: string, items: Array<{ label: string, value: string }> }
+
+const filteredCities = ref<CityGroup[]>([])
 const groupedCities = ref([
   {
     label: 'Germany',
@@ -229,7 +232,7 @@ const search = (event) => {
 `,
 })
 
-function search(event: any) {
+function search(event: AutoCompleteCompleteEvent) {
   const query = event.query
   const newFilteredCities = []
   for (const country of groupedCities.value) {

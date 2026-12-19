@@ -76,6 +76,15 @@ async function getTypeDoc(typeDocOptions) {
       return text.replace(/&#123;/g, '{').replace(/&#125;/g, '}')
     }
 
+    const formatSlotType = (typeNode, escapeHtml = false) => {
+      if (!typeNode)
+        return ''
+      const text = typeNode.toString()
+      return escapeHtml
+        ? text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        : text
+    }
+
     project.children.forEach((module) => {
       const { name, comment } = module
 
@@ -248,13 +257,13 @@ async function getTypeDoc(typeDocOptions) {
                     if (child.signatures) {
                       const childSinature = child.signatures[0]
                       const parameters = childSinature.parameters.reduce((acc, { name, type }, index) => (index === 0
-                        ? `${name}: ${type.name}`
-                        : `${acc}, ${name}: ${type.name}`), '')
+                        ? `${name}: ${formatSlotType(type)}`
+                        : `${acc}, ${name}: ${formatSlotType(type)}`), '')
 
-                      type += ` \t ${childSinature.name}(${parameters}): ${childSinature.type?.name}, // ${childSinature.comment?.summary[0]?.text}\n `
+                      type += ` \t ${childSinature.name}(${parameters}): ${formatSlotType(childSinature.type)}, // ${childSinature.comment?.summary[0]?.text}\n `
                     }
                     else {
-                      const childType = child.type.elementType ? child.type.elementType.name : child.type.name
+                      const childType = formatSlotType(child.type)
 
                       type += ` \t ${child.name}: ${childType}, // ${child.comment?.summary[0]?.text}\n `
                     }
@@ -483,10 +492,10 @@ async function getTypeDoc(typeDocOptions) {
                       if (child.signatures) {
                         const childSinature = child.signatures[0]
                         const parameters = childSinature.parameters.reduce((acc, { name, type }, index) => (index === 0
-                          ? `${name}: ${type.name}`
-                          : `${acc}, ${name}: ${type.name}`), '')
+                          ? `${name}: ${formatSlotType(type, true)}`
+                          : `${acc}, ${name}: ${formatSlotType(type, true)}`), '')
 
-                        type += ` \t <span class="font-medium">${childSinature.name}(${parameters})</span>: ${childSinature.type?.name}, // ${childSinature.comment?.summary[0]?.text}\n `
+                        type += ` \t <span class="font-medium">${childSinature.name}(${parameters})</span>: ${formatSlotType(childSinature.type, true)}, // ${childSinature.comment?.summary[0]?.text}\n `
                       }
                       else {
                         if (child.type?.declaration?.signatures) {
@@ -495,18 +504,18 @@ async function getTypeDoc(typeDocOptions) {
                           child.type?.declaration?.signatures[0]?.parameters.forEach((param, index) => {
                             if (index !== 0)
                               functionParameters += `, `
-                            functionParameters += `<span class="doc-option-parameter-name">${param.name}</span>: ${param.type?.name}`
+                            functionParameters += `<span class="doc-option-parameter-name">${param.name}</span>: ${formatSlotType(param.type, true)}`
                           })
 
                           if (child.comment?.getTag('@deprecated')?.content[0]?.text) {
-                            type += `\t <span class="ml-3 doc-option-parameter-name line-through">${child.name}</span>: <span class="doc-option-parameter-type line-through">(${functionParameters}) &rArr; ${child.type?.declaration?.signatures[0]?.type?.name}</span>, <span class="doc-option-parameter-type line-through">// ${child.comment?.summary[0]?.text}</span>\n`
+                            type += `\t <span class="ml-3 doc-option-parameter-name line-through">${child.name}</span>: <span class="doc-option-parameter-type line-through">(${functionParameters}) &rArr; ${formatSlotType(child.type?.declaration?.signatures[0]?.type, true)}</span>, <span class="doc-option-parameter-type line-through">// ${child.comment?.summary[0]?.text}</span>\n`
                           }
                           else {
-                            type += `\t <span class="ml-3 doc-option-parameter-name">${child.name}</span>: <span class="doc-option-parameter-type">(${functionParameters}) &rArr; ${child.type?.declaration?.signatures[0]?.type?.name}</span>, <span class="doc-option-parameter-type">// ${child.comment?.summary[0]?.text}</span>\n`
+                            type += `\t <span class="ml-3 doc-option-parameter-name">${child.name}</span>: <span class="doc-option-parameter-type">(${functionParameters}) &rArr; ${formatSlotType(child.type?.declaration?.signatures[0]?.type, true)}</span>, <span class="doc-option-parameter-type">// ${child.comment?.summary[0]?.text}</span>\n`
                           }
                         }
                         else {
-                          const childType = child.type.elementType ? child.type.elementType.name : child.type.name
+                          const childType = formatSlotType(child.type, true)
 
                           type += ` \t <span class="ml-3 doc-option-parameter-name">${child.name}</span>: <span class="doc-option-parameter-type">${childType}</span>, <span class="doc-option-parameter-type">// ${child.comment?.summary[0]?.text}</span>\n `
                         }
@@ -686,15 +695,15 @@ async function getTypeDoc(typeDocOptions) {
             if (type.declaration && type.declaration.signatures) {
               const signature = type.declaration.signatures[0]
               const parameters = signature.parameters.reduce((acc, { name, type }, index) => (index === 0
-                ? `${name}: ${type.name}`
-                : `${acc}, ${name}: ${type.name}`), '')
+                ? `${name}: ${formatSlotType(type)}`
+                : `${acc}, ${name}: ${formatSlotType(type)}`), '')
 
               values += i === 0
-                ? `(${parameters}) => ${signature.type?.name}`
-                : ` | (${parameters}) => ${signature.type?.name}`
+                ? `(${parameters}) => ${formatSlotType(signature.type)}`
+                : ` | (${parameters}) => ${formatSlotType(signature.type)}`
             }
             else {
-              const typeName = type.name || type.value
+              const typeName = formatSlotType(type)
 
               values += i === 0
                 ? `${typeName}`
@@ -821,7 +830,7 @@ async function getTypeDoc(typeDocOptions) {
 
 const inlineDocs = await getTypeDoc({
   name: 'DiatonicVue',
-  entryPoints: ['../../packages/diatonicvue', '../../packages/forms'],
+  entryPoints: ['../../packages/diatonicvue/src', '../../packages/forms/src'],
 })
 
 !fs.existsSync(outputPath) && fs.mkdirSync(outputPath)

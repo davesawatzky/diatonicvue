@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
+import type { TreeTableSelectionKeys } from 'diatonicvue/treetable'
 import { ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
-const selectedKey = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
+const selectedKey = ref<TreeTableSelectionKeys | undefined>(undefined)
 const metaKey = ref(true)
 const code = ref({
   basic: `

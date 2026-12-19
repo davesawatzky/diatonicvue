@@ -9033,10 +9033,10 @@ export const CustomerService = {
     return Promise.resolve(this.getData())
   },
 
-  async getCustomers(params: Record<string, any>) {
+  async getCustomers(params: Record<string, string | number | boolean | undefined>) {
     const queryParams = params
       ? Object.keys(params)
-          .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(params[k])}`)
+          .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(params[k] ?? '')}`)
           .join('&')
       : ''
 

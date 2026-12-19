@@ -6,7 +6,7 @@ const toast = useToast()
 
 const visible = ref(false)
 const progress = ref(0)
-const interval = ref<any>(null)
+const interval = ref<ReturnType<typeof setInterval> | null>(null)
 const code = ref({
   basic: `
 <Toast position="top-center" group="headless" @close="visible = false">
@@ -130,7 +130,7 @@ const interval = ref();
 
 onUnmounted(() => {
     if (interval.value) {
-        clearInterval(interval.value);
+        if (interval.value) clearInterval(interval.value);
     }
 })
 
@@ -179,7 +179,8 @@ function show() {
       }
       if (progress.value >= 100) {
         progress.value = 100
-        clearInterval(interval.value)
+        if (interval.value)
+          clearInterval(interval.value)
       }
     }, 1000)
   }

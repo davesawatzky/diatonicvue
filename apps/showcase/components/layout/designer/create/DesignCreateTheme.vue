@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FileUploadSelectEvent } from 'diatonicvue/fileupload'
+import type { ThemePreset } from '@/composables/useAppState'
 import { usePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 import Lara from '@primeuix/themes/lara'
@@ -26,7 +28,7 @@ const designerService = useDesignerService()
 
 const themeName = ref<string | null>(null)
 const basePreset = ref('Aura')
-const figmaData = ref<any>(null)
+const figmaData = ref<string | ArrayBuffer | null>(null)
 const presetOptions = ref([
   {
     label: 'Aura',
@@ -110,7 +112,7 @@ async function createThemeFromFigma() {
         const {
           data,
           error,
-        } = await $fetch<{ data: { t_key: string, t_preset: any, lostAndFound?: any[] }, error?: { message: string } }>(`${designerApiUrl}/theme/figma`, {
+        } = await $fetch<{ data: { t_key: string, t_preset: ThemePreset, lostAndFound?: unknown[] }, error?: { message: string } }>(`${designerApiUrl}/theme/figma`, {
           method: 'POST',
           credentials: 'include',
           headers: {
@@ -165,8 +167,8 @@ async function createThemeFromFigma() {
     }
   }
 }
-function onFileSelect(event: any) {
-  const file = event.files[0]
+function onFileSelect(event: FileUploadSelectEvent) {
+  const file = (event.files as File[])[0]
   if (!file) {
     return
   }
@@ -184,11 +186,11 @@ function onFileSelect(event: any) {
   }
   reader.readAsText(file)
 }
-function loadThemeEditor(t_key: string, preset: any) {
+function loadThemeEditor(t_key: string, preset: ThemePreset | typeof Aura) {
   appState.designer.theme = {
     name: themeName.value,
     key: t_key,
-    preset,
+    preset: preset as ThemePreset,
     config: {
       font_size: '14px',
       font_family: 'Inter var',

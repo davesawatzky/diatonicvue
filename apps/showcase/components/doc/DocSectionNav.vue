@@ -84,7 +84,7 @@ function scrollToLabelById(id: string, behavior: ScrollBehavior = 'smooth') {
     behavior,
   })
 }
-function onButtonClick(doc: any) {
+function onButtonClick(doc: { id: string }) {
   router.push(`${checkRouteName.value}/#${doc.id}`)
   setTimeout(() => {
     activeId.value = doc.id

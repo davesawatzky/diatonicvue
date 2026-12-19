@@ -1,23 +1,25 @@
 <script setup lang="ts">
 import type ContextMenu from 'diatonicvue/contextmenu'
+import type { DataTableRowContextMenuEvent } from 'diatonicvue/datatable'
+import type { Product } from '@/service/ProductService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref, useTemplateRef } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
 const toast = useToast()
 
-const products = ref<any>(null)
-const selectedProduct = ref(null)
+const products = ref<Product[]>([])
+const selectedProduct = ref<Product | null>(null)
 const menuModel = ref([
   {
     label: 'View',
     icon: 'di di-fw di-search',
-    command: () => viewProduct(selectedProduct.value),
+    command: () => selectedProduct.value && viewProduct(selectedProduct.value),
   },
   {
     label: 'Delete',
     icon: 'di di-fw di-times',
-    command: () => deleteProduct(selectedProduct.value),
+    command: () => selectedProduct.value && deleteProduct(selectedProduct.value),
   },
 ])
 const code = ref({
@@ -165,10 +167,10 @@ const cm = useTemplateRef<InstanceType<typeof ContextMenu>>('cm')
 function loadDemoData() {
   ProductService.getProductsMini().then(data => products.value = data)
 }
-function onRowContextMenu(event: any) {
+function onRowContextMenu(event: DataTableRowContextMenuEvent) {
   cm.value?.show(event.originalEvent)
 }
-function viewProduct(product: any) {
+function viewProduct(product: Product) {
   toast.add({
     severity: 'info',
     summary: 'Product Selected',
@@ -176,8 +178,8 @@ function viewProduct(product: any) {
     life: 3000,
   })
 }
-function deleteProduct(product: any) {
-  products.value = products.value.filter((p: any) => p.id !== product.id)
+function deleteProduct(product: Product) {
+  products.value = products.value.filter(p => p.id !== product.id)
   toast.add({
     severity: 'error',
     summary: 'Product Deleted',

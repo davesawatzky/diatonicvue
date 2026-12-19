@@ -13,7 +13,7 @@ const columns = ref([
 ])
 const selectedColumns = ref(columns.value)
 const products = ref<Product[] | null>(null)
-function onToggle(val: any) {
+function onToggle(val: Array<{ field: string, header: string }>) {
   selectedColumns.value = columns.value.filter(col => val.includes(col))
 }
 

@@ -1,16 +1,18 @@
 <script setup lang="ts">
+import type { DynamicDialogInstance } from 'diatonicvue/dynamicdialogoptions'
+import type { Ref } from 'vue'
 import { inject, onMounted, ref } from 'vue'
 
-const dialogRef = inject<any>('dialogRef')
+const dialogRef = inject<Ref<DynamicDialogInstance>>('dialogRef')
 
 const totalProducts = ref(0)
 
 function closeDialog() {
-  dialogRef.value.close()
+  dialogRef?.value.close()
 }
 
 onMounted(() => {
-  totalProducts.value = dialogRef.value.data.totalProducts
+  totalProducts.value = dialogRef?.value.data.totalProducts
 })
 </script>
 

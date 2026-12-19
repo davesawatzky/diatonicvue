@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { VirtualScrollerLazyEvent } from 'diatonicvue/virtualscroller'
+import type { Car } from '@/service/CarService'
 import { ref } from 'vue'
 import { CarService } from '@/service/CarService'
 
-const cars = ref<any>(null)
+const cars = ref<Car[]>([])
 const virtualCars = ref(Array.from({
   length: 100000,
 }))
@@ -231,7 +233,7 @@ function loadDemoData() {
     length: 100000,
   }).map((_, i) => CarService.generateCar(i + 1))
 }
-function loadCarsLazy(event: any) {
+function loadCarsLazy(event: VirtualScrollerLazyEvent) {
   !lazyLoading.value && (lazyLoading.value = true)
   if (loadLazyTimeout.value) {
     clearTimeout(loadLazyTimeout.value)
@@ -252,7 +254,7 @@ function loadCarsLazy(event: any) {
     Array.prototype.splice.apply(_virtualCars, [
       ...[first, last - first],
       ...loadedCars,
-    ] as [number, number, ...any[]])
+    ] as [number, number, ...Car[]])
     virtualCars.value = _virtualCars
     lazyLoading.value = false
   }, Math.random() * 1000 + 250)

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Photo } from '@/service/PhotoService'
 import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref<any>(null)
+const images = ref<Photo[]>([])
 const responsiveOptions = ref([
   {
     breakpoint: '991px',

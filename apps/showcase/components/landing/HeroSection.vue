@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Chart, ScriptableContext, TooltipModel } from 'chart.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 import { useAppState } from '@/composables/useAppState'
@@ -272,9 +273,9 @@ const opportunities = ref([
 const customerSatisfaction = ref(56)
 const churnRisk = ref(24)
 
-let redrawListener: any = null
+let redrawListener: (() => void) | null = null
 
-function setSelectedSampleAppsSidebarNav(title: any) {
+function setSelectedSampleAppsSidebarNav(title: string) {
   selectedSampleAppsSidebarNav.value = title
 }
 function isDark() {
@@ -343,8 +344,8 @@ function setChartOptions() {
   const textColor = documentStyle.getPropertyValue('--p-text-color')
   const borderColor = documentStyle.getPropertyValue('--p-content-border-color')
   const textMutedColor = documentStyle.getPropertyValue('--p-text-muted-color')
-  const getOrCreateTooltip = (chart: any) => {
-    let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip')
+  const getOrCreateTooltip = (chart: Chart) => {
+    let tooltipEl = chart.canvas.parentNode?.querySelector<HTMLDivElement>('div.chartjs-tooltip')
     if (!tooltipEl) {
       tooltipEl = document.createElement('div')
       tooltipEl.classList.add('chartjs-tooltip')
@@ -352,13 +353,13 @@ function setChartOptions() {
       tooltipEl.style.boxShadow = ' 0px 33.12px 9.399px 0px rgba(0, 0, 0, 0.00), 0px 21.036px 8.504px 0px rgba(0, 0, 0, 0.01), 0px 12.084px 7.161px 0px rgba(0, 0, 0, 0.05), 0px 5.371px 5.371px 0px rgba(0, 0, 0, 0.09), 0px 1.343px 2.685px 0px rgba(0, 0, 0, 0.10)'
       tooltipEl.style.borderRadius = '7px'
       tooltipEl.style.color = textColor
-      tooltipEl.style.opacity = 1
+      tooltipEl.style.opacity = '1'
       tooltipEl.style.padding = '14.5px'
       tooltipEl.style.pointerEvents = 'none'
       tooltipEl.style.position = 'absolute'
       tooltipEl.style.transform = 'translate(-50%, 0)'
       tooltipEl.style.transition = 'all .2s ease'
-      chart.canvas.parentNode.appendChild(tooltipEl)
+      chart.canvas.parentNode?.appendChild(tooltipEl)
     }
     return tooltipEl
   }
@@ -376,7 +377,7 @@ function setChartOptions() {
         enabled: false,
         padding: 5,
         position: 'nearest',
-        external(context: any) {
+        external(context: { chart: Chart, tooltip: TooltipModel<'bar'> }) {
           // Tooltip Element
           const {
             chart,
@@ -386,22 +387,22 @@ function setChartOptions() {
 
           // Hide if no tooltip
           if (tooltip.opacity === 0) {
-            tooltipEl.style.opacity = 0
+            tooltipEl.style.opacity = '0'
             return
           }
           if (tooltip.body) {
-            const bodyLines = tooltip.body.map((b: any) => {
-              const strArr = b.lines[0].split(':')
+            const bodyLines = tooltip.body.map((b) => {
+              const strArr = (b.lines[0] ?? '').split(':')
               const data = {
-                text: strArr[0].trim(),
-                value: strArr[1].trim(),
+                text: (strArr[0] ?? '').trim(),
+                value: (strArr[1] ?? '').trim(),
               }
               return data
             })
 
             // Clear old content
             tooltipEl.innerHTML = ''
-            bodyLines.forEach((body: any, i: any) => {
+            bodyLines.forEach((body) => {
               const text = document.createElement('div')
               text.appendChild(document.createTextNode(`$${body.value}K`))
               text.style.fontWeight = '500'
@@ -416,10 +417,10 @@ function setChartOptions() {
           } = chart.canvas
 
           // Display, position, and set styles for font
-          tooltipEl.style.opacity = 1
+          tooltipEl.style.opacity = '1'
           tooltipEl.style.left = `${positionX + tooltip.caretX}px`
           tooltipEl.style.top = `${positionY + tooltip.caretY}px`
-          tooltipEl.style.font = tooltip.options.bodyFont.string
+          tooltipEl.style.font = (tooltip.options.bodyFont as { string?: string }).string ?? ''
           tooltipEl.style.padding = `${tooltip.options.padding}px ${tooltip.options.padding}px`
         },
       },
@@ -480,7 +481,7 @@ function setLineChartData() {
         pointBorderColor: darkMode ? '#09090B' : '#FFF',
         pointBorderWidth: 3,
         hideInLegendAndTooltip: false,
-        pointStyle(context: any) {
+        pointStyle(context: ScriptableContext<'line'>) {
           const index = context.dataIndex
           if (index == 6) {
             return 'circle'
@@ -489,7 +490,7 @@ function setLineChartData() {
             return 'line'
           }
         },
-        pointRadius(context: any) {
+        pointRadius(context: ScriptableContext<'line'>) {
           const index = context.dataIndex
           if (index == 6) {
             return 6
@@ -498,7 +499,7 @@ function setLineChartData() {
             return 0.1
           }
         },
-        backgroundColor: (context: any) => {
+        backgroundColor: (context: ScriptableContext<'line'>) => {
           const bgColor = ['rgba(22,163,74,0.16)', 'rgba(22,163,74,0)']
           if (!context.chart.chartArea) {
             return
@@ -514,7 +515,7 @@ function setLineChartData() {
           const gradientBg = ctx.createLinearGradient(0, top, 0, bottom)
           const colorTranches = 1 / (bgColor.length - 1)
           for (let i = 0; i < bgColor.length; i++) {
-            gradientBg.addColorStop(0 + i * colorTranches, bgColor[i])
+            gradientBg.addColorStop(0 + i * colorTranches, bgColor[i]!)
           }
           return gradientBg
         },
@@ -541,8 +542,8 @@ function setLineChartOptions() {
   const textColor = documentStyle.getPropertyValue('--p-text-color')
   const borderColor = documentStyle.getPropertyValue('--p-content-border-color')
   const textMutedColor = documentStyle.getPropertyValue('--p-text-muted-color')
-  const getOrCreateTooltip = (chart: any) => {
-    let tooltipEl = chart.canvas.parentNode.querySelector('div.chartjs-tooltip')
+  const getOrCreateTooltip = (chart: Chart) => {
+    let tooltipEl = chart.canvas.parentNode?.querySelector<HTMLDivElement>('div.chartjs-tooltip')
     if (!tooltipEl) {
       tooltipEl = document.createElement('div')
       tooltipEl.classList.add('chartjs-tooltip')
@@ -550,13 +551,13 @@ function setLineChartOptions() {
       tooltipEl.style.boxShadow = ' 0px 33.12px 9.399px 0px rgba(0, 0, 0, 0.00), 0px 21.036px 8.504px 0px rgba(0, 0, 0, 0.01), 0px 12.084px 7.161px 0px rgba(0, 0, 0, 0.05), 0px 5.371px 5.371px 0px rgba(0, 0, 0, 0.09), 0px 1.343px 2.685px 0px rgba(0, 0, 0, 0.10)'
       tooltipEl.style.borderRadius = '7px'
       tooltipEl.style.color = textColor
-      tooltipEl.style.opacity = 1
+      tooltipEl.style.opacity = '1'
       tooltipEl.style.padding = '2px'
       tooltipEl.style.pointerEvents = 'none'
       tooltipEl.style.position = 'absolute'
       tooltipEl.style.transform = 'translate(-50%, 0)'
       tooltipEl.style.transition = 'all .2s ease'
-      chart.canvas.parentNode.appendChild(tooltipEl)
+      chart.canvas.parentNode?.appendChild(tooltipEl)
     }
     return tooltipEl
   }
@@ -574,7 +575,7 @@ function setLineChartOptions() {
         enabled: false,
         padding: 8,
         position: 'nearest',
-        external(context: any) {
+        external(context: { chart: Chart, tooltip: TooltipModel<'line'> }) {
           // Tooltip Element
           const {
             chart,
@@ -584,22 +585,22 @@ function setLineChartOptions() {
 
           // Hide if no tooltip
           if (tooltip.opacity === 0) {
-            tooltipEl.style.opacity = 0
+            tooltipEl.style.opacity = '0'
             return
           }
           if (tooltip.body) {
-            const bodyLines = tooltip.body.map((b: any) => {
-              const strArr = b.lines[0].split(':')
+            const bodyLines = tooltip.body.map((b) => {
+              const strArr = (b.lines[0] ?? '').split(':')
               const data = {
-                text: strArr[0].trim(),
-                value: strArr[1].trim(),
+                text: (strArr[0] ?? '').trim(),
+                value: (strArr[1] ?? '').trim(),
               }
               return data
             })
 
             // Clear old content
             tooltipEl.innerHTML = ''
-            bodyLines.forEach((body: any, i: any) => {
+            bodyLines.forEach((body) => {
               const text = document.createElement('div')
               text.appendChild(document.createTextNode(`${body.value}.000`))
               text.style.fontWeight = '500'
@@ -614,10 +615,10 @@ function setLineChartOptions() {
           } = chart.canvas
 
           // Display, position, and set styles for font
-          tooltipEl.style.opacity = 1
+          tooltipEl.style.opacity = '1'
           tooltipEl.style.left = `${positionX + tooltip.caretX}px`
           tooltipEl.style.top = `${positionY + tooltip.caretY - 40}px`
-          tooltipEl.style.font = tooltip.options.bodyFont.string
+          tooltipEl.style.font = (tooltip.options.bodyFont as { string?: string }).string ?? ''
           tooltipEl.style.padding = `${tooltip.options.padding}px ${tooltip.options.padding}px`
         },
       },
@@ -645,8 +646,10 @@ function setLineChartOptions() {
 }
 
 onBeforeUnmount(() => {
-  EventBus.off('dark-mode-toggle-complete', redrawListener)
-  EventBus.off('theme-palette-change', redrawListener)
+  if (redrawListener) {
+    EventBus.off('dark-mode-toggle-complete', redrawListener)
+    EventBus.off('theme-palette-change', redrawListener)
+  }
 })
 onMounted(() => {
   chartData.value = setChartData()

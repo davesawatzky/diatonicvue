@@ -1,7 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-const value = ref<any>(50)
+const value = ref(50)
+const inputValue = computed({
+  get: () => String(value.value),
+  set: (v: string | null | undefined) => {
+    const n = Number(v)
+    if (!Number.isNaN(n))
+      value.value = n
+  },
+})
 const code = ref({
   basic: `
 <InputText v-model.number="value" />
@@ -52,7 +60,7 @@ const value = ref(50);
   </DocSectionText>
   <div class="card flex justify-center">
     <div class="w-56">
-      <InputText v-model.number="value" class="w-full mb-4" />
+      <InputText v-model="inputValue" class="w-full mb-4" />
       <Slider v-model="value" class="w-full" />
     </div>
   </div>

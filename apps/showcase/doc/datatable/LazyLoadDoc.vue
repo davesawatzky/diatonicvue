@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import type { DataTableFilterEvent, DataTablePageEvent, DataTableSelectAllChangeEvent, DataTableSortEvent } from 'diatonicvue/datatable'
+import type { Customer } from '@/service/CustomerService'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
 const loading = ref(false)
 const totalRecords = ref(0)
-const customers = ref<any>(null)
-const selectedCustomers = ref<any>(null)
+const customers = ref<Customer[] | null>(null)
+const selectedCustomers = ref<Customer[]>([])
 const selectAll = ref(false)
 const first = ref(0)
 const filters = ref({
@@ -26,7 +28,7 @@ const filters = ref({
     matchMode: 'contains',
   },
 })
-const lazyParams = ref<any>({})
+const lazyParams = ref<Record<string, unknown>>({})
 const code = ref({
   basic: `
 <DataTable :value="customers" lazy paginator :first="first" :rows="10" v-model:filters="filters" ref="dt" dataKey="id"
@@ -365,7 +367,7 @@ function loadDemoData() {
   }
   loadLazyData()
 }
-function loadLazyData(event?: any) {
+function loadLazyData(event?: { first?: number }) {
   loading.value = true
   lazyParams.value = {
     ...lazyParams.value,
@@ -381,19 +383,19 @@ function loadLazyData(event?: any) {
     })
   }, Math.random() * 1000 + 250)
 }
-function onPage(event: any) {
-  lazyParams.value = event
+function onPage(event: DataTablePageEvent) {
+  lazyParams.value = { ...event }
   loadLazyData(event)
 }
-function onSort(event: any) {
-  lazyParams.value = event
+function onSort(event: DataTableSortEvent) {
+  lazyParams.value = { ...event }
   loadLazyData(event)
 }
-function onFilter(event: any) {
+function onFilter(_event: DataTableFilterEvent) {
   lazyParams.value.filters = filters.value
-  loadLazyData(event)
+  loadLazyData()
 }
-function onSelectAllChange(event: any) {
+function onSelectAllChange(event: DataTableSelectAllChangeEvent) {
   const checked = event.checked
   if (checked) {
     CustomerService.getCustomers().then((data) => {

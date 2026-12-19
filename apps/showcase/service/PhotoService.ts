@@ -1,5 +1,12 @@
+export interface Photo {
+  itemImageSrc: string
+  thumbnailImageSrc: string
+  alt: string
+  title: string
+}
+
 export const PhotoService = {
-  getData() {
+  getData(): Photo[] {
     return [
       {
         itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',

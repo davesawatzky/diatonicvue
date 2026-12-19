@@ -1,6 +1,6 @@
 import { getCurrentInstance } from 'vue'
 
-interface ThemePreset {
+export interface ThemePreset {
   components: Record<string, any>
   semantic: Record<string, any>
   primitive: Record<string, any>

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref } from 'vue'
 import { getPTOptions } from '@/components/doc/helpers'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const docs = ref([
   {
     data: getPTOptions('OrderList'),

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 const code = ref({
   basic: `
 <OrderList v-model="products" dataKey="id" breakpoint="575px" scrollHeight="20rem">

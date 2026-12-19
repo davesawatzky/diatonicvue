@@ -179,7 +179,7 @@ const onRightClick = (event) => {
 })
 const routemenu = useTemplateRef<InstanceType<typeof ContextMenu>>('routemenu')
 
-function onRightClick(event: any) {
+function onRightClick(event: MouseEvent) {
   routemenu.value?.show(event)
 }
 </script>

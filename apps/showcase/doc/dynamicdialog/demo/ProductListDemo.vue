@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { DynamicDialogInstance } from 'diatonicvue/dynamicdialogoptions'
+import type { Ref } from 'vue'
+import type { Product } from '@/service/ProductService'
 import { useDialog } from 'diatonicvue/usedialog'
 import { inject, onMounted, ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
@@ -6,12 +9,12 @@ import InfoDemo from './InfoDemo.vue'
 
 const dialog = useDialog()
 
-const dialogRef = inject<any>('dialogRef')
+const dialogRef = inject<Ref<DynamicDialogInstance>>('dialogRef')
 
-const products = ref<any>(null)
+const products = ref<Product[]>([])
 
-function selectProduct(data: any) {
-  dialogRef.value.close(data)
+function selectProduct(data: Product) {
+  dialogRef?.value.close(data)
 }
 function showInfo() {
   dialog.open(InfoDemo, {

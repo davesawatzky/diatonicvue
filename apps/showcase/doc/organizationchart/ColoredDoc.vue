@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { OrganizationChartNode } from 'diatonicvue/organizationchart'
 import { ref } from 'vue'
 
-const data = ref<any>({
+const data = ref<OrganizationChartNode>({
   key: '0',
   type: 'person',
   styleClass: 'bg-indigo-100! text-indigo-900! rounded-xl',
@@ -22,10 +23,12 @@ const data = ref<any>({
       },
       children: [
         {
+          key: '0_0_0',
           label: 'Sales',
           styleClass: 'bg-purple-100! text-purple-900! rounded-xl',
         },
         {
+          key: '0_0_1',
           label: 'Marketing',
           styleClass: 'bg-purple-100! text-purple-900! rounded-xl',
         },
@@ -42,10 +45,12 @@ const data = ref<any>({
       },
       children: [
         {
+          key: '0_1_0',
           label: 'Development',
           styleClass: 'bg-teal-100! text-teal-900! rounded-xl',
         },
         {
+          key: '0_1_1',
           label: 'UI/UX Design',
           styleClass: 'bg-teal-100! text-teal-900! rounded-xl',
         },

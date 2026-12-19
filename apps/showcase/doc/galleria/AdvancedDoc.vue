@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
+import type { Photo } from '@/service/PhotoService'
 import { computed, ref, useTemplateRef } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
 const galleria = useTemplateRef<ComponentPublicInstance>('galleria')
-const images = ref<any>(null)
+const images = ref<Photo[]>([])
 const activeIndex = ref(0)
 const showThumbnails = ref(false)
 const fullScreen = ref(false)
@@ -497,8 +498,8 @@ function bindDocumentListeners() {
             </button>
             <span v-if="images" class="flex items-center gap-4 ml-3">
               <span class="text-sm">{{ activeIndex + 1 }}/{{ images.length }}</span>
-              <span class="font-bold text-sm">{{ images[activeIndex].title }}</span>
-              <span class="text-sm">{{ images[activeIndex].alt }}</span>
+              <span class="font-bold text-sm">{{ images[activeIndex]?.title }}</span>
+              <span class="text-sm">{{ images[activeIndex]?.alt }}</span>
             </span>
             <button type="button" class="bg-transparent border-none rounded-none hover:bg-white/10 text-white inline-flex justify-center items-center cursor-pointer px-3 ml-auto" @click="toggleFullScreen">
               <i :class="fullScreenIcon" />

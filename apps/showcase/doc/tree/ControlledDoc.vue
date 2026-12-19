@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { TreeExpandedKeys } from 'diatonicvue/tree'
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
-const expandedKeys = ref<any>({})
+const nodes = ref<TreeNode[]>([])
+const expandedKeys = ref<TreeExpandedKeys>({})
 const code = ref({
   basic: `
 <div class="flex flex-wrap gap-2 mb-6">
@@ -145,7 +147,7 @@ function expandAll() {
 function collapseAll() {
   expandedKeys.value = {}
 }
-function expandNode(node: any) {
+function expandNode(node: TreeNode) {
   if (node.children && node.children.length) {
     expandedKeys.value[node.key] = true
     for (const child of node.children) {

@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import type { DataTableRowCollapseEvent, DataTableRowExpandEvent } from 'diatonicvue/datatable'
+import type { Customer } from '@/service/CustomerService'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
 const toast = useToast()
 
-const customers = ref<any>(null)
-const expandedRowGroups = ref<any>(null)
+const customers = ref<Customer[] | null>(null)
+const expandedRowGroups = ref<string[] | undefined>(undefined)
 const code = ref({
   basic: `
 <DataTable v-model:expandedRowGroups="expandedRowGroups" :value="customers" tableStyle="min-width: 50rem"
@@ -239,7 +241,7 @@ const getSeverity = (status) => {
 function loadDemoData() {
   CustomerService.getCustomersMedium().then(data => customers.value = data)
 }
-function onRowGroupExpand(event: any) {
+function onRowGroupExpand(event: DataTableRowExpandEvent) {
   toast.add({
     severity: 'info',
     summary: 'Row Group Expanded',
@@ -247,7 +249,7 @@ function onRowGroupExpand(event: any) {
     life: 3000,
   })
 }
-function onRowGroupCollapse(event: any) {
+function onRowGroupCollapse(event: DataTableRowCollapseEvent) {
   toast.add({
     severity: 'success',
     summary: 'Row Group Collapsed',
@@ -255,7 +257,7 @@ function onRowGroupCollapse(event: any) {
     life: 3000,
   })
 }
-function calculateCustomerTotal(name: any) {
+function calculateCustomerTotal(name: string) {
   let total = 0
   if (customers.value) {
     for (const customer of customers.value) {

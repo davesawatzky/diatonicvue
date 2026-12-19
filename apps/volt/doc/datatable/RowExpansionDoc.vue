@@ -11,7 +11,7 @@ import Tag from '@/volt/Tag.vue'
 import { ProductService } from '~/service/ProductService'
 
 const products = ref<ProductWithOrder[] | null>(null)
-const expandedRows = ref<any>({})
+const expandedRows = ref<Record<string, boolean> | null>({})
 const toast = useToast()
 
 function onRowExpand(event: DataTableRowExpandEvent) {
@@ -33,7 +33,10 @@ function onRowCollapse(event: DataTableRowCollapseEvent) {
 }
 
 function expandAll() {
-  expandedRows.value = products.value!.reduce((acc: any, p: ProductWithOrder) => (acc[p.id] = true) && acc, {})
+  expandedRows.value = products.value!.reduce<Record<string, boolean>>((acc, p) => {
+    acc[p.id] = true
+    return acc
+  }, {})
 }
 
 function collapseAll() {

@@ -7,9 +7,9 @@ export interface MetaType {
   }
 }
 
-export function toMeta(arr: any[]): MetaType[] {
+export function toMeta(arr: Array<string | MetaType>): MetaType[] {
   return arr.map((item) => {
-    const it = typeof item === 'string'
+    const it: MetaType = typeof item === 'string'
       ? { name: item }
       : item
 

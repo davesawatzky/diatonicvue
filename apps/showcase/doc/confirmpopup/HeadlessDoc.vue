@@ -45,7 +45,7 @@ export default {
     methods: {
         requireConfirmation(event) {
             this.$confirm.require({
-                target: event.currentTarget,
+                target: event.currentTarget as HTMLElement,
                 group: 'headless',
                 message: 'Save your current process?',
                 accept: () => {
@@ -88,7 +88,7 @@ const toast = useToast();
 
 const requireConfirmation = (event) => {
     confirm.require({
-        target: event.currentTarget,
+        target: event.currentTarget as HTMLElement,
         group: 'headless',
         message: 'Save your current process?',
         accept: () => {
@@ -103,9 +103,9 @@ const requireConfirmation = (event) => {
 `,
 })
 
-function requireConfirmation(event: any) {
+function requireConfirmation(event: MouseEvent) {
   confirm.require({
-    target: event.currentTarget,
+    target: event.currentTarget as HTMLElement,
     group: 'headless',
     message: 'Save your current process?',
     accept: () => {

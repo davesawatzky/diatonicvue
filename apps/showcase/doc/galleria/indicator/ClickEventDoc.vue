@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Photo } from '@/service/PhotoService'
 import { ref } from 'vue'
 import { PhotoService } from '@/service/PhotoService'
 
-const images = ref<any>(null)
+const images = ref<Photo[]>([])
 const code = ref({
   basic: `
 <Galleria :value="images" :numVisible="5" containerStyle="max-width: 640px"

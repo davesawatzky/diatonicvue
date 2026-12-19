@@ -18,13 +18,13 @@ const usersData = ref([
   'verizon',
   'amex',
 ])
-const users = ref<any>(null)
+const users = ref<Array<{ slicedUsers: string[], reverse: boolean }>>([])
 
 const colorScheme = computed(() => {
   return appState.darkTheme ? 'light' : 'dark'
 })
 
-function imgSrc(brand: any) {
+function imgSrc(brand: string) {
   return `https://primefaces.org/cdn/primevue/images/landing/whouses/${brand}-${colorScheme.value}.svg`
 }
 

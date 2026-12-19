@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const toast = useToast()
 
 const value = ref(0)
-const interval = ref<any>(null)
+const interval = ref<ReturnType<typeof setInterval> | null>(null)
 const code = ref({
   basic: `
 <ProgressBar :value="value"></ProgressBar>
@@ -111,7 +111,8 @@ function startProgress() {
   }, 2000)
 }
 function endProgress() {
-  clearInterval(interval.value)
+  if (interval.value)
+    clearInterval(interval.value)
   interval.value = null
 }
 

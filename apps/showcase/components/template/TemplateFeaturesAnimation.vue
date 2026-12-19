@@ -1,10 +1,23 @@
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
+
+interface FeatureItem {
+  id: number
+  title: string
+  description?: string
+  slotType?: string
+  type?: string
+  inlineFeaturesData?: unknown[]
+  src?: string
+  alt?: string
+  [key: string]: unknown
+}
 
 const props = defineProps({
   featuresData: {
-    type: null,
-    default: null,
+    type: Array as PropType<FeatureItem[]>,
+    default: () => [],
   },
   title: {
     type: String,
@@ -12,27 +25,27 @@ const props = defineProps({
   },
 })
 
-const instance = getCurrentInstance() as any
+const instance = getCurrentInstance()
 
 const selectedID = ref(1)
-const intervalIds = ref<any[]>([])
+const intervalIds = ref<ReturnType<typeof setInterval>[]>([])
 const cancelInterval = ref(false)
-const hoveredID = ref(null)
+const hoveredID = ref<number | null>(null)
 const visible = ref(false)
 const animationSeconds = ref(8000)
 
-let observer: any = null
-let timeout: any = null
+let observer: IntersectionObserver | null = null
+let timeout: ReturnType<typeof setTimeout> | undefined
 
-function enterCardArea(id: any) {
+function enterCardArea(id: number) {
   hoveredID.value = id
   handleHover(id, 'onMouseEnter')
 }
-function leaveCardArea(id: any) {
+function leaveCardArea(id: number) {
   hoveredID.value = null
   handleHover(id, 'onMouseLeave')
 }
-function orderNumber(index: any) {
+function orderNumber(index: number) {
   return (index + 1).toLocaleString('en-US', {
     minimumIntegerDigits: 2,
     useGrouping: false,
@@ -53,12 +66,12 @@ function createInterval() {
   }, 4000)
   intervalIds.value = [...intervalIds.value, interval]
 }
-function handleClick(cardId: any) {
+function handleClick(cardId: number) {
   clearAllIntervals()
   selectedID.value = cardId
   cancelInterval.value = true
 }
-function handleHover(cardId: any, type: any) {
+function handleHover(cardId: number, type: 'onMouseEnter' | 'onMouseLeave') {
   if (cancelInterval.value || cardId !== selectedID.value) {
     return
   }
@@ -70,22 +83,28 @@ function handleHover(cardId: any, type: any) {
 }
 
 onMounted(() => {
-  observer = new IntersectionObserver(([entry]: any) => {
+  const el = instance?.proxy?.$el as Element | undefined
+  if (!el)
+    return
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry)
+      return
     clearTimeout(timeout)
     if (entry.isIntersecting) {
       timeout = setTimeout(() => {
         visible.value = entry.isIntersecting
         createInterval()
-        observer.unobserve(instance.proxy.$el)
-      }, {
-        threshold: 0.2,
-      } as any)
+        observer?.unobserve(el)
+      }, 0)
     }
+  }, {
+    threshold: 0.2,
   })
-  observer.observe(instance.proxy.$el)
+  observer.observe(el)
 })
 onBeforeUnmount(() => {
-  !visible.value && instance.proxy.$el && observer?.unobserve(instance.proxy.$el)
+  const el = instance?.proxy?.$el as Element | undefined
+  !visible.value && el && observer?.unobserve(el)
   intervalIds.value = []
 })
 </script>
@@ -146,7 +165,7 @@ onBeforeUnmount(() => {
           :parent-handle-click="handleClick"
           :parent-handle-hover="handleHover"
           :parent-i-d="selectedID"
-          :inline-seconds="animationSeconds / featuresData[selectedID - 1]?.inlineFeaturesData.length"
+          :inline-seconds="animationSeconds / (featuresData[selectedID - 1]?.inlineFeaturesData?.length || 1)"
         />
         <img v-else class="w-full h-auto object-cover flex" :src="featuresData[selectedID - 1]?.src" alt="Animation Feature Image">
       </div>

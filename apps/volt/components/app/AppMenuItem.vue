@@ -15,10 +15,15 @@ const props = defineProps({
 
 const router = useRouter()
 
-function isActiveRootmenuItem(menuitem: { children?: Array<{ to?: string, item?: any, children?: any }> }) {
+interface MenuItemEntry {
+  to?: string
+  children?: MenuItemEntry[]
+}
+
+function isActiveRootmenuItem(menuitem: MenuItemEntry) {
   return (
     menuitem.children
-    && !menuitem.children.some(item => item.to === `/${(router.currentRoute.value?.name as string)?.replaceAll('-', '/')}` || (item.children && item.children.some((it: { to?: string }) => it.to === `/${router.currentRoute.value.name as string}`)))
+    && !menuitem.children.some(item => item.to === `/${(router.currentRoute.value?.name as string)?.replaceAll('-', '/')}` || (item.children && item.children.some(it => it.to === `/${router.currentRoute.value.name as string}`)))
   )
 }
 </script>

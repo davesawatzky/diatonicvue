@@ -116,8 +116,8 @@ const onFormSubmit = ({ valid }) => {
 
 function resolver({
   values,
-}: { values: Record<string, any> }) {
-  const errors: Record<string, any[]> = {}
+}: { values: Record<string, unknown> }) {
+  const errors: Record<string, Array<{ message: string }>> = {}
   if (!values.username) {
     errors.username = [
       {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { ChartData, ChartOptions } from 'chart.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 
-const chartData = ref<any>(null)
-const chartOptions = ref<any>(null)
+const chartData = ref<ChartData<'bar'> | undefined>(undefined)
+const chartOptions = ref<ChartOptions<'bar'> | undefined>(undefined)
 const code = ref({
   basic: `
 <Chart type="bar" :data="chartData" :options="chartOptions" class="h-[30rem]" />
@@ -194,7 +195,7 @@ const setChartOptions = () =>  {
 
 let redrawListener: (() => void) | null = null
 
-function setChartData() {
+function setChartData(): ChartData<'bar'> {
   const documentStyle = getComputedStyle(document.documentElement)
   return {
     labels: [

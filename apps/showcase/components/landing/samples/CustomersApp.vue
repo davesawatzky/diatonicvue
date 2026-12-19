@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type Popover from 'diatonicvue/popover'
 import { nextTick, ref } from 'vue'
 
 defineOptions({ name: 'Inbox' })
@@ -200,17 +201,17 @@ const companyLogos = ref<Record<string, string>>({
 <path d="M9.79907 18.5C4.82851 18.5 0.799072 14.4706 0.799072 9.5C5.76963 9.5 9.79907 13.5294 9.79907 18.5Z" />
 </svg>`,
 })
-const selectedRows = ref<any[]>([])
-const op = ref<any>(null)
+const selectedRows = ref<Record<string, unknown>[]>([])
+const op = ref<InstanceType<typeof Popover> | null>(null)
 
-function displayPopover(event: any) {
+function displayPopover(event: Event) {
   hidePopover()
   nextTick(() => {
-    op.value.show(event)
+    op.value?.show(event)
   })
 }
 function hidePopover() {
-  op.value.hide()
+  op.value?.hide()
 }
 </script>
 

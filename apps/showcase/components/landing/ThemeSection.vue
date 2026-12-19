@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import type { Customer } from '@/service/CustomerService'
 import { FilterMatchMode, FilterOperator } from '@diatonicvue/core/api'
 import { onMounted, ref } from 'vue'
 import { CustomerService } from '@/service/CustomerService'
 
-const customers = ref<any>(null)
+type CustomerWithDate = Omit<Customer, 'date'> & { date: string | Date }
+
+const customers = ref<CustomerWithDate[]>([])
 const selectedCustomers = ref(null)
 const filters = ref({
   'global': {
@@ -70,14 +73,17 @@ const filters = ref({
 })
 const loading = ref(true)
 
-function formatDate(value: any) {
-  return value.toLocaleDateString('en-US', {
+function formatDate(value: Date | string) {
+  const date = typeof value === 'string'
+    ? new Date(value)
+    : value
+  return date.toLocaleDateString('en-US', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   })
 }
-function formatCurrency(value: any) {
+function formatCurrency(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -100,8 +106,10 @@ function getSeverity(status: string) {
 
 onMounted(() => {
   CustomerService.getCustomersLarge().then((data) => {
-    customers.value = data
-    customers.value.forEach((customer: any) => customer.date = new Date(customer.date))
+    customers.value = data.map(customer => ({
+      ...customer,
+      date: new Date(customer.date),
+    }))
     loading.value = false
   })
 })

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 
-const nodes = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
 const code = ref({
   basic: `
 <Tree :value="nodes" @node-expand="onNodeExpand" loadingMode="icon" class="w-full md:w-[30rem]"></Tree>
@@ -150,7 +151,7 @@ const initiateNodes = () => {
 `,
 })
 
-function onNodeExpand(node: any) {
+function onNodeExpand(node: TreeNode) {
   if (!node.children) {
     node.loading = true
     setTimeout(() => {
@@ -201,7 +202,7 @@ function initiateNodes() {
 onMounted(() => {
   nodes.value = initiateNodes()
   setTimeout(() => {
-    nodes.value.map((node: any) => node.loading = false)
+    nodes.value.map(node => node.loading = false)
   }, 2000)
 })
 </script>

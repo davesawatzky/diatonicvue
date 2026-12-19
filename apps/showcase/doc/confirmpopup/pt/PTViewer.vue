@@ -14,9 +14,9 @@ const docs = ref([
   },
 ])
 
-function confirm1(event: any) {
+function confirm1(event: MouseEvent) {
   confirm.require({
-    target: event.currentTarget,
+    target: event.currentTarget as HTMLElement,
     message: 'Are you sure you want to proceed?',
     icon: 'di di-exclamation-triangle',
     rejectProps: {

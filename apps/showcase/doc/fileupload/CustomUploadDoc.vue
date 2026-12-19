@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { FileUploadSelectEvent } from 'diatonicvue/fileupload'
 import { ref } from 'vue'
 
-const src = ref<any>(null)
+const src = ref<string | null>(null)
 const code = ref({
   basic: `
 <FileUpload mode="basic" @select="onFileSelect" customUpload auto severity="secondary" class="p-button-outlined" />
@@ -64,11 +65,15 @@ function onFileSelect(event) {
 `,
 })
 
-function onFileSelect(event: any) {
-  const file = event.files[0]
+function onFileSelect(event: FileUploadSelectEvent) {
+  const file = (event.files as File[])[0]
+  if (!file)
+    return
   const reader = new FileReader()
-  reader.onload = async (e: any) => {
-    src.value = e.target.result
+  reader.onload = async (e: ProgressEvent<FileReader>) => {
+    src.value = typeof e.target?.result === 'string'
+      ? e.target.result
+      : null
   }
   reader.readAsDataURL(file)
 }

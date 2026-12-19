@@ -5,14 +5,15 @@ import { useAppState } from '@/composables/useAppState'
 
 const appState = useAppState()
 
-function darkModeToggleListener(event: any) {
+function darkModeToggleListener(evt: unknown) {
+  const event = evt as { dark: boolean }
   if (!document.startViewTransition) {
     toggleDarkMode(event)
     return
   }
   document.startViewTransition(() => toggleDarkMode(event))
 }
-function toggleDarkMode(event: any) {
+function toggleDarkMode(event: { dark: boolean }) {
   const isDark = event.dark
   if (isDark)
     document.documentElement.classList.add('p-dark')

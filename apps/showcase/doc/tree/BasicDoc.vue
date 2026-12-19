@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { TreeNode } from 'diatonicvue/treenode'
 import { onMounted, ref } from 'vue'
 import { NodeService } from '@/service/NodeService'
 
-const nodes = ref<any>(null)
+const nodes = ref<TreeNode[]>([])
 const code = ref({
   basic: `
 <Tree :value="nodes" class="w-full md:w-[30rem]"></Tree>

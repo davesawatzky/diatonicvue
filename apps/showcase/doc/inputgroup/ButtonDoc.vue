@@ -123,7 +123,7 @@ const toggle = (event) => {
 })
 const menu = useTemplateRef<InstanceType<typeof Menu>>('menu')
 
-function toggle(event: any) {
+function toggle(event: Event) {
   menu.value?.toggle(event)
 }
 </script>

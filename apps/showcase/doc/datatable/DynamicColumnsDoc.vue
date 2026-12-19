@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
-const columns = ref<any>(null)
+const products = ref<Product[]>([])
+const columns = ref<Array<{ field: string, header: string }>>([])
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">

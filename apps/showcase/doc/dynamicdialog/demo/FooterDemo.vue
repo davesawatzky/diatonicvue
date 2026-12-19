@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { DynamicDialogInstance } from 'diatonicvue/dynamicdialogoptions'
+import type { Ref } from 'vue'
 import { inject } from 'vue'
 
-const dialogRef = inject<any>('dialogRef')
+const dialogRef = inject<Ref<DynamicDialogInstance>>('dialogRef')
 
-function closeDialog(e: any) {
-  dialogRef.value.close(e)
+function closeDialog(e: { buttonType: string }) {
+  dialogRef?.value.close(e)
 }
 </script>
 

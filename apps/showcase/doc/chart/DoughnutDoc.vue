@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { ChartData, ChartOptions } from 'chart.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'
 
-const chartData = ref<any>(null)
-const chartOptions = ref<any>(null)
+const chartData = ref<ChartData<'doughnut'> | undefined>(undefined)
+const chartOptions = ref<ChartOptions<'doughnut'> | undefined>(undefined)
 const code = ref({
   basic: `
 <Chart type="doughnut" :data="chartData" :options="chartOptions" class="w-full md:w-[30rem]" />

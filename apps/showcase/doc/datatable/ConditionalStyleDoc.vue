@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { ref } from 'vue'
 import { ProductService } from '@/service/ProductService'
 
-const products = ref<any>(null)
+const products = ref<Product[] | null>(null)
 const code = ref({
   basic: `
 <DataTable :value="products" :rowClass="rowClass" :rowStyle="rowStyle" tableStyle="min-width: 50rem">
@@ -123,14 +124,14 @@ const stockSeverity = (data) => {
 function loadDemoData() {
   ProductService.getProductsSmall().then(data => products.value = data)
 }
-function rowClass(data: any) {
+function rowClass(data: Product) {
   return [
     {
       'bg-primary! text-primary-contrast!': data.category === 'Fitness',
     },
   ]
 }
-function rowStyle(data: any) {
+function rowStyle(data: Product) {
   if (data.quantity === 0) {
     return {
       fontWeight: 'bold',
@@ -138,7 +139,7 @@ function rowStyle(data: any) {
     }
   }
 }
-function stockSeverity(data: any) {
+function stockSeverity(data: Product) {
   if (data.quantity === 0)
     return 'danger'
   else if (data.quantity > 0 && data.quantity < 10)

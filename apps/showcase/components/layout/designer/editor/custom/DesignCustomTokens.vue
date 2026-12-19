@@ -10,12 +10,17 @@ const toast = useToast()
 
 const designerService = useDesignerService()
 
-const tokens = ref<any[]>([])
+interface CustomTokenEntry {
+  name: string
+  value: string
+}
+
+const tokens = ref<CustomTokenEntry[]>([])
 
 function addToken() {
   tokens.value = [
     ...tokens.value,
-    ...[{}],
+    { name: '', value: '' },
   ]
 }
 function removeToken(index: number) {
@@ -29,7 +34,7 @@ function save() {
       value,
     } = token
     const nestedObj = transformTokenName(name, value)
-    mergeObjects(appState.designer.theme.preset!.extend, nestedObj)
+    mergeObjects(appState.designer.theme.preset!.extend!, nestedObj)
   })
   if (appState.designer.verified) {
     designerService.saveTheme(appState.designer.theme)
@@ -43,44 +48,47 @@ function save() {
     life: 3000,
   })
 }
-function transformTokenName(token: string, value: any) {
+function transformTokenName(token: string, value: unknown) {
   const parts = token.split('.')
-  const result: Record<string, any> = {}
+  const result: Record<string, unknown> = {}
   let current = result
   for (let i = 0; i < parts.length - 1; i++) {
-    current[parts[i]!] = current[parts[i]!] || {}
-    current = current[parts[i]!]
+    const part = parts[i]!
+    current[part] = current[part] || {}
+    current = current[part] as Record<string, unknown>
   }
   current[parts[parts.length - 1]!] = value
   return result
 }
-function mergeObjects(target: Record<string, any>, source: Record<string, any>) {
+function mergeObjects(target: Record<string, unknown>, source: Record<string, unknown>) {
   for (const key in source) {
     if (Object.hasOwn(source, key)) {
-      if (typeof source[key] === 'object' && source[key] !== null && !Array.isArray(source[key])) {
+      const sourceVal = source[key]
+      if (typeof sourceVal === 'object' && sourceVal !== null && !Array.isArray(sourceVal)) {
         target[key] = target[key] || {}
-        mergeObjects(target[key], source[key])
+        mergeObjects(target[key] as Record<string, unknown>, sourceVal as Record<string, unknown>)
       }
       else {
-        target[key] = source[key]
+        target[key] = sourceVal
       }
     }
   }
   return target
 }
-function objectToDotNotation(obj: any, prefix = '', result: { name: string, value: any }[] = []) {
+function objectToDotNotation(obj: Record<string, unknown>, prefix = '', result: CustomTokenEntry[] = []) {
   for (const key in obj) {
     if (Object.hasOwn(obj, key)) {
       const path = prefix
         ? `${prefix}.${key}`
         : key
-      if (typeof obj[key] === 'object' && obj[key] !== null && !Array.isArray(obj[key])) {
-        objectToDotNotation(obj[key], path, result)
+      const val = obj[key]
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        objectToDotNotation(val as Record<string, unknown>, path, result)
       }
       else {
         result.push({
           name: path,
-          value: obj[key],
+          value: String(val ?? ''),
         })
       }
     }

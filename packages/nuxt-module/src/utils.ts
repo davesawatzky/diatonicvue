@@ -10,7 +10,7 @@ export const Utils = {
         ? options.name(item)
         : `${options.prefix}${item.name}`
     },
-    getPath(fn: any, options: ResolvePathOptions) {
+    getPath(fn: ((options: ResolvePathOptions) => string) | undefined, options: ResolvePathOptions): string {
       return isFunction(fn)
         ? fn(options)
         : options.from

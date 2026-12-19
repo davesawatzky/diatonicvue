@@ -24,7 +24,7 @@ const lockedCustomers = ref([
     },
   },
 ])
-function toggleLock(data: any, frozen: boolean, index: number) {
+function toggleLock(data: Customer, frozen: boolean, index: number) {
   if (frozen) {
     lockedCustomers.value = lockedCustomers.value.filter((c, i) => i !== index)
     customers.value!.push(data)

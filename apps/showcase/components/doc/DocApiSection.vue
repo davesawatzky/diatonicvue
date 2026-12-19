@@ -15,9 +15,80 @@ const props = defineProps({
   },
 })
 
-const APIDocs = APIDocsJSON as Record<string, any>
+interface ApiProp {
+  name: string
+  type?: string
+  default?: string
+  description?: string
+  deprecated?: string
+}
 
-const docs = ref<any[] | undefined>([])
+interface ApiMethod {
+  name: string
+  parameters: Array<{ name?: string, type?: string }>
+  returnType?: string
+  description?: string
+  deprecated?: string
+}
+
+interface ApiInterfaceValue {
+  description?: string
+  relatedProp?: string
+  props: ApiProp[]
+  methods: ApiMethod[]
+}
+
+interface ApiInterfaceEntry {
+  key: string
+  values: ApiInterfaceValue
+}
+
+interface ApiTypeValue {
+  values: unknown
+}
+
+interface ApiServiceEntry {
+  description?: string
+  methods: {
+    values: ApiMethod[]
+  }
+}
+
+interface ApiModuleDoc {
+  description: string
+  interfaces?: {
+    description?: string
+    methodDescription?: string
+    eventDescription?: string
+    typeDescription?: string
+    values?: Record<string, ApiInterfaceValue>
+  }
+  types?: {
+    values: Record<string, ApiTypeValue>
+  }
+  model?: Record<string, ApiServiceEntry>
+}
+
+interface DocSectionChild {
+  id: string
+  label: string
+  component: typeof DocApiTable
+  data: unknown[]
+  description?: string | null
+  relatedProp?: string
+}
+
+interface DocSectionNode {
+  id: string
+  label: string
+  description: string | null
+  children: DocSectionChild[]
+  docName: string
+}
+
+const APIDocs = APIDocsJSON as unknown as Record<string, ApiModuleDoc>
+
+const docs = ref<DocSectionNode[] | undefined>([])
 
 const description = computed(() => {
   return props.doc && props.doc.length > 0
@@ -25,27 +96,27 @@ const description = computed(() => {
     : `${props.header} is a CSS feature so does not provide a Javascript API`
 })
 
-function createDocs() {
-  const newDocs = []
+function createDocs(): DocSectionNode[] | undefined {
+  const newDocs: DocSectionNode[] = []
   for (const docName of props.doc) {
     const moduleName = docName.toLowerCase()
     const regex = /\[Live Demo\][\s\S]*/g
-    const newDoc = {
+    const newDoc: DocSectionNode = {
       id: `api.${moduleName}`,
       label: docName,
       description: APIDocs[moduleName]?.description.replace(regex, '') || null,
-      children: [] as any[],
+      children: [],
       docName,
     }
     const values = APIDocs[moduleName]?.interfaces?.values
     const modelValues = APIDocs[moduleName]?.model
-    let props = null
-    let emits = null
-    let methods = null
-    let slots = null
-    let events = null
-    let options = null
-    let interfaces = null
+    let props: ApiInterfaceValue | undefined
+    let emits: ApiInterfaceValue | undefined
+    let methods: ApiInterfaceValue | undefined
+    let slots: ApiInterfaceValue | undefined
+    let events: ApiInterfaceEntry[] = []
+    let options: ApiInterfaceEntry[] | undefined
+    let interfaces: ApiInterfaceEntry[] = []
     if (values) {
       props = values[`${docName}Props`]
       emits = values[`${docName}EmitsOptions`]
@@ -91,19 +162,19 @@ function createDocs() {
         label: 'Methods',
         component: DocApiTable,
         data: setEmitData(methods.methods),
-        description: APIDocs[moduleName].interfaces.methodDescription,
+        description: APIDocs[moduleName]?.interfaces?.methodDescription,
       })
     }
-    if (events && events.length > 0) {
+    if (events.length > 0) {
       newDoc.children.push({
         id: `api.${moduleName}.events`,
         label: 'Events',
         component: DocApiTable,
         data: setEventsData(moduleName, events),
-        description: APIDocs[moduleName].interfaces.eventDescription,
+        description: APIDocs[moduleName]?.interfaces?.eventDescription,
       })
     }
-    if (interfaces && interfaces.length > 0) {
+    if (interfaces.length > 0) {
       const isValidDirective = checkDirectiveInterfaces(interfaces)
       if (!isValidDirective)
         return
@@ -112,7 +183,7 @@ function createDocs() {
         label: 'Interfaces',
         component: DocApiTable,
         data: setInterfacesData(moduleName, interfaces),
-        description: APIDocs[moduleName].interfaces.description || null,
+        description: APIDocs[moduleName]?.interfaces?.description || null,
       })
     }
     if (types) {
@@ -121,10 +192,10 @@ function createDocs() {
         label: 'Types',
         component: DocApiTable,
         data: setTypesData(moduleName, types.values),
-        description: APIDocs[moduleName].interfaces.typeDescription || null,
+        description: APIDocs[moduleName]?.interfaces?.typeDescription || null,
       })
     }
-    if (options) {
+    if (options && options.length > 0) {
       newDoc.children.push({
         id: `api.options.${options[0]!.key}`,
         label: 'Options',
@@ -137,15 +208,15 @@ function createDocs() {
         id: `api.${moduleName}.services`,
         label: 'Services',
         component: DocApiTable,
-        data: setServicesData(moduleName, services),
-        description: Object.values(services as Record<string, any>)[0].description || null,
+        data: setServicesData(services),
+        description: Object.values(services)[0]?.description || null,
       })
     }
     newDocs.push(newDoc)
   }
   return newDocs
 }
-function setEmitData(emits: any) {
+function setEmitData(emits: ApiMethod[]) {
   const data = []
   for (const emit of emits) {
     data.push({
@@ -161,7 +232,7 @@ function setEmitData(emits: any) {
   }
   return data
 }
-function setPropsData(props: any) {
+function setPropsData(props: ApiProp[]) {
   const data = []
   for (const prop of props) {
     data.push({
@@ -174,21 +245,21 @@ function setPropsData(props: any) {
   }
   return data
 }
-function setEventsData(moduleName: string, events: any) {
-  const data = []
+function setEventsData(moduleName: string, events: ApiInterfaceEntry[]) {
+  const data: DocSectionChild[] = []
   for (const event of events) {
-    const eventData = {
+    const eventData: DocSectionChild = {
       id: `api.${moduleName}.events.${event.key}`,
       label: event.key,
       component: DocApiTable,
       description: event.values.description,
       relatedProp: event.values.relatedProp,
-      data: [] as any[],
+      data: [],
     }
     if (event.values.relatedProp) {
       eventData.relatedProp = event.values.relatedProp
     }
-    event.values.props.forEach((prop: any) => {
+    event.values.props.forEach((prop) => {
       eventData.data.push({
         name: prop.name,
         type: prop.type,
@@ -199,20 +270,20 @@ function setEventsData(moduleName: string, events: any) {
   }
   return data
 }
-function setInterfacesData(moduleName: string, interfaces: any) {
-  const data = []
+function setInterfacesData(moduleName: string, interfaces: ApiInterfaceEntry[]) {
+  const data: DocSectionChild[] = []
   for (const interfaceData of interfaces) {
-    const interfaceDatas = {
+    const interfaceDatas: DocSectionChild = {
       id: `api.${moduleName}.interfaces.${interfaceData.key}`,
       label: interfaceData.key,
       component: DocApiTable,
       description: interfaceData.values.description,
-      data: [] as any[],
+      data: [],
     }
 
     // Ignore *Methods Interface
     if (!interfaceData.key.includes('Methods')) {
-      interfaceData.values.props.forEach((prop: any) => {
+      interfaceData.values.props.forEach((prop) => {
         interfaceDatas.data.push({
           name: prop.name,
           type: prop.type,
@@ -225,15 +296,17 @@ function setInterfacesData(moduleName: string, interfaces: any) {
   }
   return data
 }
-function setTypesData(moduleName: string, types: any) {
-  const data = []
+function setTypesData(moduleName: string, types: Record<string, ApiTypeValue>) {
+  const data: DocSectionChild[] = []
   for (const key of Object.keys(types)) {
     const value = types[key]
-    const typeData = {
+    if (!value)
+      continue
+    const typeData: DocSectionChild = {
       id: `api.${moduleName}.types.${key}`,
       label: key,
       component: DocApiTable,
-      data: [] as any[],
+      data: [],
     }
     typeData.data.push({
       values: value.values,
@@ -242,11 +315,16 @@ function setTypesData(moduleName: string, types: any) {
   }
   return data
 }
-function setServicesData(moduleName: string, services: any) {
-  const data: any[] = []
+function setServicesData(services: Record<string, ApiServiceEntry>) {
+  const data: Array<{
+    name: string
+    parameters: { name?: string, type?: string }
+    returnType?: string
+    description?: string
+  }> = []
   for (const key of Object.keys(services)) {
     const value = services[key]
-    value?.methods.values.forEach((method: any) => {
+    value?.methods.values.forEach((method) => {
       data.push({
         name: method.name,
         parameters: {
@@ -260,47 +338,47 @@ function setServicesData(moduleName: string, services: any) {
   }
   return data
 }
-function findEvents(values: any) {
-  const events = []
-  for (const key of Object.keys(values)) {
+function findEvents(values: Record<string, ApiInterfaceValue>): ApiInterfaceEntry[] {
+  const events: ApiInterfaceEntry[] = []
+  for (const [key, val] of Object.entries(values)) {
     if (key.includes('Event')) {
       events.push({
         key,
-        values: values[key],
+        values: val,
       })
     }
   }
   return events
 }
-function findOtherInterfaces(values: any, docName: string) {
-  const interfaces = []
-  for (const key of Object.keys(values)) {
+function findOtherInterfaces(values: Record<string, ApiInterfaceValue>, docName: string): ApiInterfaceEntry[] {
+  const interfaces: ApiInterfaceEntry[] = []
+  for (const [key, val] of Object.entries(values)) {
     if (!key.includes('Event') && !key.includes('Props') && !key.includes('Emits') && !key.includes('Slots') && key !== docName) {
       interfaces.push({
         key,
-        values: values[key],
+        values: val,
       })
     }
   }
   return interfaces
 }
-function findOptions(values: any, docName: string) {
+function findOptions(values: Record<string, ApiInterfaceValue>, docName: string): ApiInterfaceEntry[] | undefined {
   const validOptionsDocNames = ['MenuItem', 'ConfirmationOptions', 'TreeNode']
   if (!validOptionsDocNames.includes(docName))
     return
-  const options = []
-  for (const key of Object.keys(values)) {
+  const options: ApiInterfaceEntry[] = []
+  for (const [key, val] of Object.entries(values)) {
     if (key === 'MenuItem' || key === 'ConfirmationOptions' || key === 'TreeNode') {
       options.push({
         key,
-        values: values[key],
+        values: val,
       })
     }
   }
   return options
 }
-function checkDirectiveInterfaces(interfaces: any) {
-  const findMainInterface = interfaces.find((interfaceData: any) => interfaceData.key.includes('DirectiveBinding'))
+function checkDirectiveInterfaces(interfaces: ApiInterfaceEntry[]) {
+  const findMainInterface = interfaces.find(interfaceData => interfaceData.key.includes('DirectiveBinding'))
   return !findMainInterface || findMainInterface.values.props.length > 0
 }
 

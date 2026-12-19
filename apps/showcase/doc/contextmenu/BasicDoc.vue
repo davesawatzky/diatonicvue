@@ -69,7 +69,7 @@ const onImageRightClick = (event) => {
 })
 const menu = useTemplateRef<InstanceType<typeof ContextMenu>>('menu')
 
-function onImageRightClick(event: any) {
+function onImageRightClick(event: MouseEvent) {
   menu.value?.show(event)
 }
 </script>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type Menu from 'diatonicvue/menu'
 import { ref } from 'vue'
 
 defineOptions({ name: 'Chat' })
@@ -285,10 +286,10 @@ const members = ref([
     image: '',
   },
 ])
-const menu = ref<any>(null)
+const menu = ref<InstanceType<typeof Menu> | null>(null)
 
-function toggle(event: any) {
-  menu.value.toggle(event)
+function toggle(event: Event) {
+  menu.value?.toggle(event)
 }
 </script>
 

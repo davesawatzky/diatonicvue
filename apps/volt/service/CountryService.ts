@@ -1,5 +1,10 @@
+export interface Country {
+  name: string
+  code: string
+}
+
 export const CountryService = {
-  getData() {
+  getData(): Country[] {
     return [
       { name: 'Afghanistan', code: 'AF' },
       { name: 'Albania', code: 'AL' },

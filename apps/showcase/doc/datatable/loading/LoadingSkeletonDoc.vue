@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { Product } from '@/service/ProductService'
 import { ref } from 'vue'
 
-const products = ref<any>(null)
+const products = ref<Partial<Product>[]>([])
 const code = ref({
   basic: `
 <DataTable :value="products" tableStyle="min-width: 50rem">
