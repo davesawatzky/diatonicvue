@@ -84,18 +84,22 @@ export interface InputTextContext {
 export interface InputTextProps extends Omit<InputHTMLAttributes, 'size'> {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: Nullable<string>
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: Nullable<string>
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -115,20 +119,24 @@ export interface InputTextProps extends Omit<InputHTMLAttributes, 'size'> {
   fluid?: boolean | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InputTextPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InputTextPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

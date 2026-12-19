@@ -199,18 +199,22 @@ export interface EditorPassThroughAttributes {
 export interface EditorProps {
   /**
    * Value of the content.
+   * @defaultValue undefined
    */
   modelValue?: string | undefined
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: Nullable<string>
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * Placeholder text to show when editor is empty.
+   * @defaultValue undefined
    */
   placeholder?: string | undefined
   /**
@@ -230,32 +234,39 @@ export interface EditorProps {
   disabled?: boolean | undefined
   /**
    * Whitelist of formats to display, see [here](https://quilljs.com/docs/formats/) for available options.
+   * @defaultValue undefined
    */
   formats?: string[]
   /**
    * Inline style of the container.
+   * @defaultValue undefined
    */
   editorStyle?: string | object | undefined | null
   /**
    * Modules configuration, see [here](https://quilljs.com/docs/modules/) for available options.
+   * @defaultValue undefined
    */
   modules?: unknown
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {EditorPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<EditorPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

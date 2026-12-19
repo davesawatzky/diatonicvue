@@ -423,26 +423,26 @@ const value = ref('');
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | string \| null | - | Value of the component. |
-| defaultValue | string \| null | - | The default value for the input when not controlled by  `modelValue` . |
+| modelValue | string \| null | undefined | Value of the component. |
+| defaultValue | string \| null | undefined | The default value for the input when not controlled by  `modelValue` . |
 | slotChar | string | _ | Placeholder character in mask, default is underscore. |
-| mask | string \| null | - | Mask pattern. |
-| id | string \| null | - | Identifier of the element. |
-| class | string \| object \| null | - | Style class of the input field. |
-| placeholder | string \| null | - | Placeholder text for the input. |
+| mask | string \| null | null | Mask pattern. |
+| id | string \| null | null | Identifier of the element. |
+| class | string \| object \| null | null | Style class of the input field. |
+| placeholder | string \| null | null | Placeholder text for the input. |
 | autoClear | boolean | true | Clears the incomplete value on blur. |
 | unmask | boolean | false | Defines if model sets the raw unmasked value to bound value or the formatted mask value. |
 | readonly | boolean | false | Whether the items are clickable or not. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
-| name | string | - | Name of the input element. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| name | string | undefined | Name of the input element. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<InputMaskPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<InputMaskPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

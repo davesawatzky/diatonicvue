@@ -199,14 +199,17 @@ export interface InputNumberButtonListeners {
 export interface InputNumberProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: Nullable<number>
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: Nullable<number>
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -226,32 +229,39 @@ export interface InputNumberProps {
   buttonLayout?: HintedString<'stacked' | 'horizontal' | 'vertical'> | undefined
   /**
    * Style class of the increment button.
+   * @defaultValue null
    */
   incrementButtonClass?: string | undefined | null
   /**
    * Style class of the decrement button.
+   * @defaultValue null
    */
   decrementButtonClass?: string | undefined | null
   /**
    * Style class of the increment icon.
    * @deprecated since v4.0. Use 'incrementIcon'.
+   * @defaultValue undefined
    */
   incrementButtonIcon?: string | undefined
   /**
    * Style class of the increment icon.
+   * @defaultValue undefined
    */
   incrementIcon?: string | undefined
   /**
    * Style class of the decrement icon.
    * @deprecated since v4.0. Use 'decrementIcon'.
+   * @defaultValue undefined
    */
   decrementButtonIcon?: string | undefined
   /**
    * Style class of the decrement icon.
+   * @defaultValue undefined
    */
   decrementIcon?: string | undefined
   /**
    * Locale to be used in formatting.
+   * @defaultValue undefined
    */
   locale?: string | undefined
   /**
@@ -267,15 +277,18 @@ export interface InputNumberProps {
   mode?: HintedString<'decimal' | 'currency'> | undefined
   /**
    * Text to display before the value.
+   * @defaultValue null
    */
   prefix?: string | undefined | null
   /**
    * Text to display after the value.
+   * @defaultValue null
    */
   suffix?: string | undefined | null
   /**
    * The currency to use in currency formatting. Possible values are the [ISO 4217 currency codes](https://www.six-group.com/en/products-services/financial-information/data-standards.html#scrollTo=maintenance-agency), such as 'USD' for the US dollar, 'EUR' for the euro, or 'CNY' for the Chinese RMB.
    * There is no default value; if the style is 'currency', the currency property must be provided.
+   * @defaultValue undefined
    */
   currency?: string | undefined
   /**
@@ -291,25 +304,29 @@ export interface InputNumberProps {
   /**
    * The minimum number of fraction digits to use. Possible values are from 0 to 20; the default for plain number and percent formatting is 0;
    * the default for currency formatting is the number of minor unit digits provided by the [ISO 4217 currency code](https://www.six-group.com/en/products-services/financial-information/data-standards.html#scrollTo=maintenance-agency) list (2 if the list doesn't provide that information).
+   * @defaultValue undefined
    */
   minFractionDigits?: number | undefined
   /**
    * The maximum number of fraction digits to use. Possible values are from 0 to 20; the default for plain number formatting is the larger of minimumFractionDigits and 3;
    * the default for currency formatting is the larger of minimumFractionDigits and the number of minor unit digits provided by the [ISO 4217 currency code](https://www.six-group.com/en/products-services/financial-information/data-standards.html#scrollTo=maintenance-agency) list (2 if the list doesn't provide that information).
+   * @defaultValue undefined
    */
   maxFractionDigits?: number | undefined
   /**
    * How decimals should be rounded.
    * The default value is `"halfExpand"`, [further information](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#roundingmode).
-   * @defaultValue 'halfExpand'
+   * @defaultValue halfExpand
    */
   roundingMode?: RoundingMode
   /**
    * Minimum boundary value.
+   * @defaultValue null
    */
   min?: number | undefined | null
   /**
    * Maximum boundary value.
+   * @defaultValue null
    */
   max?: number | undefined | null
   /**
@@ -334,6 +351,7 @@ export interface InputNumberProps {
   showClear?: boolean | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -358,6 +376,7 @@ export interface InputNumberProps {
   readonly?: boolean | undefined
   /**
    * Placeholder text for the input.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
@@ -367,22 +386,27 @@ export interface InputNumberProps {
   fluid?: boolean | undefined | null
   /**
    * Identifier of the focus input to match a label defined for the chips.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
@@ -392,20 +416,24 @@ export interface InputNumberProps {
   required?: boolean | undefined
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InputNumberPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InputNumberPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

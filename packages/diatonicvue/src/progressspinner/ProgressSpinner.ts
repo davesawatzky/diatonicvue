@@ -80,7 +80,7 @@ export interface ProgressSpinnerProps {
   strokeWidth?: string | undefined
   /**
    * Color for the background of the circle.
-   * @defaultValue 'none'
+   * @defaultValue none
    */
   fill?: string | undefined
   /**
@@ -90,16 +90,19 @@ export interface ProgressSpinnerProps {
   animationDuration?: string | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ProgressSpinnerPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ProgressSpinnerPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

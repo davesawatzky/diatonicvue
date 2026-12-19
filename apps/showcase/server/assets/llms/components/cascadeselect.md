@@ -1122,56 +1122,56 @@ const countries = ref([
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | unknown | - | Value of the component. |
-| defaultValue | unknown | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
-| options | unknown[] | - | An array of selectitems to display as the available options. |
-| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| string[] \| ((data: any) => any[]) | - | Property name or getter function to retrieve the items of a group. |
-| placeholder | string | - | Default text to display when no option is selected. |
+| modelValue | unknown | undefined | Value of the component. |
+| defaultValue | unknown | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
+| options | unknown[] | undefined | An array of selectitems to display as the available options. |
+| optionLabel | string \| ((data: any) => string) | undefined | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | undefined | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | undefined | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | undefined | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| string[] \| ((data: any) => any[]) | undefined | Property name or getter function to retrieve the items of a group. |
+| placeholder | string | undefined | Default text to display when no option is selected. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| dataKey | string | - | A property to uniquely identify an option. |
+| dataKey | string | undefined | A property to uniquely identify an option. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| clearIcon | string | - | Icon to display in clear button. |
-| inputId | string \| null | - | Identifier of the underlying input element. |
-| inputStyle | object \| null | - | Inline style of the input field. |
-| inputClass | string \| object \| null | - | Style class of the input field. |
-| inputProps | InputHTMLAttributes \| null | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
-| panelStyle | object \| null | - |  |
-| panelClass | string \| object \| null | - |  |
-| panelProps | HTMLAttributes \| null | - |  |
-| overlayStyle | object \| null | - | Inline style of the overlay overlay. |
-| overlayClass | string \| object \| null | - | Style class of the overlay overlay. |
-| overlayProps | HTMLAttributes \| null | - | Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component. |
+| clearIcon | string | undefined | Icon to display in clear button. |
+| inputId | string \| null | null | Identifier of the underlying input element. |
+| inputStyle | object \| null | null | Inline style of the input field. |
+| inputClass | string \| object \| null | null | Style class of the input field. |
+| inputProps | InputHTMLAttributes \| null | null | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
+| panelStyle | object \| null | null |  |
+| panelClass | string \| object \| null | null |  |
+| panelProps | HTMLAttributes \| null | null |  |
+| overlayStyle | object \| null | null | Inline style of the overlay overlay. |
+| overlayClass | string \| object \| null | null | Style class of the overlay overlay. |
+| overlayProps | HTMLAttributes \| null | null | Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | loading | boolean | false | Whether the dropdown is in loading state. |
-| dropdownIcon | string | - | Icon to display in the dropdown. |
-| loadingIcon | string | - | Icon to display in loading state. |
-| optionGroupIcon | string | - | Icon to display in the option group. |
+| dropdownIcon | string | undefined | Icon to display in the dropdown. |
+| loadingIcon | string | undefined | Icon to display in loading state. |
+| optionGroupIcon | string | undefined | Icon to display in the option group. |
 | autoOptionFocus | boolean | false | Whether to focus on the first visible or selected element when the overlay panel is shown. |
 | selectOnFocus | boolean | false | When enabled, the focused option is selected/opened. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
-| searchLocale | string | - | Locale to use in searching. The default locale is the host environment's current locale. |
+| searchLocale | string | undefined | Locale to use in searching. The default locale is the host environment's current locale. |
 | searchMessage | string \| null | '{0} results are available' | Text to be displayed in hidden accessible field when filtering returns any results. Defaults to value from DiatonicVue locale configuration. |
 | selectionMessage | string \| null | '{0} items selected' | Text to be displayed in hidden accessible field when options are selected. Defaults to value from DiatonicVue locale configuration. |
 | emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
 | emptySearchMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
 | emptyMessage | string \| null | No available options | Text to be displayed when there are no options available. Defaults to value from DiatonicVue locale configuration. |
-| tabindex | string \| number | - | Index of the element in tabbing order. |
+| tabindex | string \| number | 0 | Index of the element in tabbing order. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<CascadeSelectPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| ariaLabelledby | string \| null | null | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | null | Establishes a string value that labels the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<CascadeSelectPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

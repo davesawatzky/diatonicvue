@@ -125,6 +125,7 @@ export interface FieldsetState {
 export interface FieldsetProps {
   /**
    * Header text of the fieldset.
+   * @defaultValue undefined
    */
   legend?: string | undefined
   /**
@@ -139,20 +140,24 @@ export interface FieldsetProps {
   collapsed?: boolean | undefined
   /**
    * Used to pass the custom value to read for the AnchorHTMLAttributes inside the component.
+   * @defaultValue null
    */
   toggleButtonProps?: AnchorHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {FieldsetPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<FieldsetPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

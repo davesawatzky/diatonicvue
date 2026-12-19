@@ -115,6 +115,7 @@ export interface ScrollTopProps {
   threshold?: number | undefined
   /**
    * Icon to display.
+   * @defaultValue undefined
    */
   icon?: string | undefined
   /**
@@ -130,16 +131,19 @@ export interface ScrollTopProps {
   buttonProps?: object | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ScrollTopPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ScrollTopPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

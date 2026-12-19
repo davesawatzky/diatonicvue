@@ -233,18 +233,22 @@ export interface OrganizationChartContext {
 export interface OrganizationChartProps {
   /**
    * Value of the component.
+   * @defaultValue null
    */
   value?: OrganizationChartNode | null
   /**
    * A map instance of key-value pairs to represented the selected nodes.
+   * @defaultValue null
    */
   selectionKeys?: OrganizationChartSelectionKeys | null
   /**
    * Type of the selection.
+   * @defaultValue null
    */
   selectionMode?: HintedString<'single' | 'multiple'> | undefined | null
   /**
    * A map instance of key-value pairs to represented the collapsed nodes.
+   * @defaultValue null
    */
   collapsedKeys?: OrganizationChartCollapsedKeys | null
   /**
@@ -254,16 +258,19 @@ export interface OrganizationChartProps {
   collapsible?: boolean
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {OrganizationChartPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<OrganizationChartPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

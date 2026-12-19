@@ -56,16 +56,19 @@ export interface ButtonGroupPassThroughAttributes {
 export interface ButtonGroupProps {
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ButtonGroupPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ButtonGroupPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

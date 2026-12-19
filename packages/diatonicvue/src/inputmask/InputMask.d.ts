@@ -98,10 +98,12 @@ export interface InputMaskContext {
 export interface InputMaskProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: string | undefined | null
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: string | undefined | null
   /**
@@ -111,18 +113,22 @@ export interface InputMaskProps {
   slotChar?: string | undefined
   /**
    * Mask pattern.
+   * @defaultValue null
    */
   mask?: string | undefined | null
   /**
    * Identifier of the element.
+   * @defaultValue null
    */
   id?: string | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   class?: string | object | undefined | null
   /**
    * Placeholder text for the input.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
@@ -147,10 +153,12 @@ export interface InputMaskProps {
   invalid?: boolean | undefined
   /**
    * Name of the input element.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -170,20 +178,24 @@ export interface InputMaskProps {
   disabled?: boolean | undefined
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InputMaskPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InputMaskPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

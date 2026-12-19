@@ -179,6 +179,7 @@ export interface ToastState {
 export interface ToastProps {
   /**
    * Unique identifier of a message group.
+   * @defaultValue null
    */
   group?: string | undefined | null
   /**
@@ -199,30 +200,37 @@ export interface ToastProps {
   /**
    * Object literal to define styles per screen size.
    * @see ToastBreakpointsType
+   * @defaultValue null
    */
   breakpoints?: ToastBreakpointsType | null
   /**
    * Icon to display in the toast close button.
+   * @defaultValue undefined
    */
   closeIcon?: string | undefined
   /**
    * Icon to display in the toast with info severity.
+   * @defaultValue undefined
    */
   infoIcon?: string | undefined
   /**
    * Icon to display in the toast with warn severity.
+   * @defaultValue undefined
    */
   warnIcon?: string | undefined
   /**
    * Icon to display in the toast with error severity.
+   * @defaultValue undefined
    */
   errorIcon?: string | undefined
   /**
    * Icon to display in the toast with success severity.
+   * @defaultValue undefined
    */
   successIcon?: string | undefined
   /**
    * Used to pass all properties of the HTMLButtonElement to the close button.
+   * @defaultValue null
    */
   closeButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
@@ -232,28 +240,34 @@ export interface ToastProps {
   message?: ToastMessageOptions
   /**
    * Used to specify a callback function to be run when the mouseenter event is fired on the message component.
+   * @defaultValue undefined
    */
   onMouseEnter?: Function | undefined
   /**
    * Used to specify a callback function to be run when the mouseleave event is fired on the message component.
+   * @defaultValue undefined
    */
   onMouseLeave?: Function | undefined
   /**
    * Used to specify a callback function to be run when the click event is fired on the message component.
+   * @defaultValue undefined
    */
   onClick?: Function | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ToastPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ToastPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

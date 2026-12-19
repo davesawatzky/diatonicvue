@@ -135,20 +135,24 @@ export interface ConfirmPopupState {
 export interface ConfirmPopupProps {
   /**
    * Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance.
+   * @defaultValue undefined
    */
   group?: string
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ConfirmPopupPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ConfirmPopupPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

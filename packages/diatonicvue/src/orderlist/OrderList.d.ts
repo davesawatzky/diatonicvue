@@ -162,14 +162,17 @@ export interface OrderListState {
 export interface OrderListProps {
   /**
    * Value of the component.
+   * @defaultValue null
    */
   modelValue?: unknown[] | null
   /**
    * Name of the field that uniquely identifies the a record in the data.
+   * @defaultValue null
    */
   dataKey?: string | undefined | null
   /**
    * Selected items in the list.
+   * @defaultValue null
    */
   selection?: unknown[] | null
   /**
@@ -191,6 +194,7 @@ export interface OrderListProps {
   focusOnHover?: boolean | undefined
   /**
    * Inline style of the the list element.
+   * @defaultValue null
    */
   listStyle?: string | undefined
   /**
@@ -231,40 +235,49 @@ export interface OrderListProps {
   buttonProps?: object | undefined
   /**
    * Used to pass all properties of the ButtonProps to the move up button inside the component.
+   * @defaultValue null
    */
   moveUpButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move top button inside the component.
+   * @defaultValue null
    */
   moveTopButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move down button inside the component.
+   * @defaultValue null
    */
   moveDownButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move bottom button inside the component.
+   * @defaultValue null
    */
   moveBottomButtonProps?: object | undefined | null
   /**
    * Defines a string value that labels an interactive list element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying list element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {OrderListPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<OrderListPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

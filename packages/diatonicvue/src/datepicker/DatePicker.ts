@@ -517,15 +517,17 @@ export interface DatePickerYearOptions {
 export interface DatePickerProps {
   /**
    * Value of the component.
-   * @defaultValue null
+   * @defaultValue undefined
    */
   modelValue?: Date | Array<Date> | Array<Date | null> | undefined | null
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: Date | Array<Date> | Array<Date | null> | undefined | null
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -535,6 +537,7 @@ export interface DatePickerProps {
   selectionMode?: HintedString<'single' | 'multiple' | 'range'> | undefined
   /**
    * Format of the date. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   dateFormat?: string | undefined | null
   /**
@@ -569,22 +572,27 @@ export interface DatePickerProps {
   iconDisplay?: HintedString<'button' | 'input'> | undefined
   /**
    * Icon of the datepicker button.
+   * @defaultValue undefined
    */
   icon?: string | undefined
   /**
    * Icon to show in the previous button.
+   * @defaultValue undefined
    */
   prevIcon?: string | undefined
   /**
    * Icon to show in the next button.
+   * @defaultValue undefined
    */
   nextIcon?: string | undefined
   /**
    * Icon to show in each of the increment buttons.
+   * @defaultValue undefined
    */
   incrementIcon?: string | undefined
   /**
    * Icon to show in each of the decrement buttons.
+   * @defaultValue undefined
    */
   decrementIcon?: string | undefined
   /**
@@ -594,6 +602,7 @@ export interface DatePickerProps {
   numberOfMonths?: number | undefined
   /**
    * An array of options for responsive design.
+   * @defaultValue undefined
    */
   responsiveOptions?: DatePickerResponsiveOptions[]
   /**
@@ -608,22 +617,27 @@ export interface DatePickerProps {
   view?: HintedString<'date' | 'month' | 'year'> | undefined
   /**
    * The minimum selectable date.
+   * @defaultValue undefined
    */
   minDate?: Date | undefined
   /**
    * The maximum selectable date.
+   * @defaultValue undefined
    */
   maxDate?: Date | undefined
   /**
    * Array with dates to disable.
+   * @defaultValue undefined
    */
   disabledDates?: Date[] | undefined
   /**
    * Array with disabled weekday numbers.
+   * @defaultValue undefined
    */
   disabledDays?: number[] | undefined
   /**
    * Maximum number of selectable dates in multiple mode.
+   * @defaultValue undefined
    */
   maxDateCount?: number | undefined
   /**
@@ -718,6 +732,7 @@ export interface DatePickerProps {
   showClear?: boolean | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -742,11 +757,13 @@ export interface DatePickerProps {
   readonly?: boolean | undefined
   /**
    * Placeholder text for the input.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
-  /*
-     * When present, it specifies that the component is a required field.
-     */
+  /**
+   * When present, it specifies that the component is a required field.
+   * @defaultValue null
+   */
   required?: boolean | undefined | null
   /**
    * A valid query selector or an HTMLElement to specify where the overlay gets attached.
@@ -755,22 +772,27 @@ export interface DatePickerProps {
   appendTo?: HintedString<'body' | 'self'> | undefined | HTMLElement
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Inline style of the overlay panel.
+   * @defaultValue null
    */
   panelStyle?: object | undefined | null
   /**
    * Style class of the overlay panel.
+   * @defaultValue null
    */
   panelClass?: string | object | undefined | null
   /**
@@ -804,28 +826,34 @@ export interface DatePickerProps {
   fluid?: boolean | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {DatePickerPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<DatePickerPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

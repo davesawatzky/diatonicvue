@@ -90,13 +90,13 @@ onMounted(() => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | unknown[][] | - | Value of the component as a multidimensional array. |
-| selection | unknown[][] | - | Selected items in the list as a multidimensional array. |
-| dataKey | string \| null | - | Name of the field that uniquely identifies the a record in the data. |
+| modelValue | unknown[][] | [[], []] | Value of the component as a multidimensional array. |
+| selection | unknown[][] | [[], []] | Selected items in the list as a multidimensional array. |
+| dataKey | string \| null | null | Name of the field that uniquely identifies the a record in the data. |
 | metaKeySelection | boolean | false | Defines whether metaKey is requred or not for the selection. When true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | autoOptionFocus | boolean | true | Whether to focus on the first visible or selected element. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
-| listStyle | string | - | Inline style of the the list element. |
+| listStyle | string | null | Inline style of the the list element. |
 | responsive | boolean | true | Whether the list optimizes layout based on screen size. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary when responsiveness is enabled. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
@@ -104,19 +104,19 @@ onMounted(() => {
 | showSourceControls | boolean | true | Whether to show buttons of source list. |
 | showTargetControls | boolean | true | Whether to show buttons of target list. |
 | buttonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the move up button inside the component. |
-| moveUpButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
-| moveTopButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move top button inside the component. |
-| moveDownButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move down button inside the component. |
-| moveBottomButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move bottom button inside the component. |
-| moveToTargetProps | object \| null | - | Used to pass all properties of the ButtonProps to the move to target button inside the component. |
-| moveAllToTargetProps | object \| null | - | Used to pass all properties of the ButtonProps to the move all to target button inside the component. |
-| moveToSourceProps | object \| null | - | Used to pass all properties of the ButtonProps to the move to source button inside the component. |
-| moveAllToSourceProps | object \| null | - | Used to pass all properties of the ButtonProps to the move all to source button inside the component. |
-| tabindex | string \| number | - | Index of the list element in tabbing order. |
+| moveUpButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move up button inside the component. |
+| moveTopButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move top button inside the component. |
+| moveDownButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move down button inside the component. |
+| moveBottomButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move bottom button inside the component. |
+| moveToTargetProps | object \| null | null | Used to pass all properties of the ButtonProps to the move to target button inside the component. |
+| moveAllToTargetProps | object \| null | null | Used to pass all properties of the ButtonProps to the move all to target button inside the component. |
+| moveToSourceProps | object \| null | null | Used to pass all properties of the ButtonProps to the move to source button inside the component. |
+| moveAllToSourceProps | object \| null | null | Used to pass all properties of the ButtonProps to the move all to source button inside the component. |
+| tabindex | string \| number | 0 | Index of the list element in tabbing order. |
 | disabled | boolean | false | When specified, disables the component. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<PickListPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<PickListPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

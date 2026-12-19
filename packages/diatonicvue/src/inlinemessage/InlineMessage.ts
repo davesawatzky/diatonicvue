@@ -97,20 +97,24 @@ export interface InlineMessageProps {
   severity?: HintedString<'success' | 'info' | 'warn' | 'error' | 'secondary' | 'contrast'> | undefined
   /**
    * Display a custom icon for the message.
+   * @defaultValue undefined
    */
   icon?: string | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InlineMessagePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InlineMessagePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

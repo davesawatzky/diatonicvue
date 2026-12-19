@@ -136,6 +136,7 @@ export interface ColorPickerState {
 export interface ColorPickerProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: string | { h: number, s: number, b: number } | { r: number, g: number, b: number } | null
   /**
@@ -145,10 +146,12 @@ export interface ColorPickerProps {
   defaultColor?: string
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: string | { h: number, s: number, b: number } | { r: number, g: number, b: number } | null
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -173,6 +176,7 @@ export interface ColorPickerProps {
   disabled?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue null
    */
   tabindex?: string | undefined | null
   /**
@@ -187,15 +191,18 @@ export interface ColorPickerProps {
   baseZIndex?: number | undefined
   /**
    * Identifier of the focus input to match a label defined for the dropdown.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Style class of the overlay panel.
    * @deprecated since v4.0. Use 'overlayClass' prop instead.
+   * @defaultValue undefined
    */
   panelClass?: string | object | undefined | null
   /**
    * Style class of the overlay panel.
+   * @defaultValue undefined
    */
   overlayClass?: string | object | undefined | null
   /**
@@ -205,20 +212,24 @@ export interface ColorPickerProps {
   appendTo?: HintedString<'body' | 'self'> | undefined | HTMLElement
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ColorPickerPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ColorPickerPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

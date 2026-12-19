@@ -77,24 +77,29 @@ export interface ImageCompareProps {
   tabindex?: number | undefined
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ImageComparePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ImageComparePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

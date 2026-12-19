@@ -358,23 +358,27 @@ export interface ColumnState {
 export interface ColumnProps {
   /**
    * Identifier of a column if field property is not defined.
+   * @defaultValue null
    */
   columnKey?: string | undefined | null
   /**
    * Property represented by the column.
+   * @defaultValue null
    */
   field?: string | ((item: any) => string) | undefined | null
   /**
    * Property name to use in sorting, defaults to field.
+   * @defaultValue null
    */
   sortField?: string | ((item: any) => string) | undefined | null
   /**
    * Property name to use in filtering, defaults to field.
+   * @defaultValue null
    */
   filterField?: string | ((item: any) => string) | undefined | null
   /**
    * Type of data. It's value is related to DiatonicVue.filterMatchModeOptions config.
-   * @defaultValue 'text'
+   * @defaultValue text
    */
   dataType?: string | undefined
   /**
@@ -384,42 +388,52 @@ export interface ColumnProps {
   sortable?: boolean | undefined
   /**
    * Header content of the column.
+   * @defaultValue null
    */
   header?: string | undefined | null
   /**
    * Footer content of the column.
+   * @defaultValue null
    */
   footer?: string | undefined | null
   /**
    * Inline style of header, body and footer cells.
+   * @defaultValue null
    */
   style?: any
   /**
    * Style class of header, body and footer cells.
+   * @defaultValue null
    */
   class?: any
   /**
    * Inline style of the column header.
+   * @defaultValue null
    */
   headerStyle?: any
   /**
    * Style class of the column header.
+   * @defaultValue null
    */
   headerClass?: any
   /**
    * Inline style of the column body.
+   * @defaultValue null
    */
   bodyStyle?: any
   /**
    * Style class of the column body.
+   * @defaultValue null
    */
   bodyClass?: any
   /**
    * Inline style of the column footer.
+   * @defaultValue null
    */
   footerStyle?: any
   /**
    * Style class of the column footer.
+   * @defaultValue null
    */
   footerClass?: any
   /**
@@ -454,6 +468,7 @@ export interface ColumnProps {
   showAddButton?: boolean | undefined
   /**
    * An array of label-value pairs to override the global match mode options.
+   * @defaultValue null
    */
   filterMatchModeOptions?: ColumnFilterMatchModeOptions[] | null
   /**
@@ -468,22 +483,27 @@ export interface ColumnProps {
   excludeGlobalFilter?: boolean | undefined
   /**
    * Inline style of the column filter header in row filter display.
+   * @defaultValue null
    */
   filterHeaderStyle?: any
   /**
    * Style class of the column filter header in row filter display.
+   * @defaultValue null
    */
   filterHeaderClass?: any
   /**
    * Inline style of the column filter overlay.
+   * @defaultValue null
    */
   filterMenuStyle?: any
   /**
    * Style class of the column filter overlay.
+   * @defaultValue null
    */
   filterMenuClass?: any
   /**
    * Defines column based selection mode.
+   * @defaultValue null
    */
   selectionMode?: HintedString<'single' | 'multiple'> | undefined | null
   /**
@@ -493,10 +513,12 @@ export interface ColumnProps {
   expander?: boolean | undefined
   /**
    * Number of columns to span for grouping.
+   * @defaultValue null
    */
   colspan?: number | undefined | null
   /**
    * Number of rows to span for grouping.
+   * @defaultValue null
    */
   rowspan?: number | undefined | null
   /**
@@ -506,6 +528,7 @@ export interface ColumnProps {
   rowReorder?: boolean | undefined
   /**
    * Icon of the drag handle to reorder rows.
+   * @defaultValue undefined
    */
   rowReorderIcon?: string | undefined
   /**
@@ -535,14 +558,17 @@ export interface ColumnProps {
   exportable?: boolean | undefined
   /**
    * Custom export header of the column to be exported as CSV.
+   * @defaultValue null
    */
   exportHeader?: string | undefined | null
   /**
    * Custom export footer of the column to be exported as CSV.
+   * @defaultValue null
    */
   exportFooter?: string | undefined | null
   /**
    * Defines the filtering algorithm to use when searching the options.
+   * @defaultValue null
    */
   filterMatchMode?: string | undefined | null
   /**
@@ -552,16 +578,19 @@ export interface ColumnProps {
   hidden?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ColumnPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ColumnPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

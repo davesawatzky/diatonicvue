@@ -68,16 +68,19 @@ export interface AvatarGroupPassThroughOptions {
 export interface AvatarGroupProps {
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {AvatarGroupPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<AvatarGroupPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

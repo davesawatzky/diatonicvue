@@ -157,12 +157,12 @@ Panels are displayed as stacked by setting the layout to vertical .
 |------|------|---------|-------------|
 | layout | HintedString<"horizontal" \| "vertical"> | horizontal | Orientation of the panels. |
 | gutterSize | number | 4 | Size of the divider in pixels. |
-| stateKey | string \| null | - | Storage identifier of a stateful Splitter. |
+| stateKey | string \| null | null | Storage identifier of a stateful Splitter. |
 | stateStorage | HintedString<"session" \| "local"> | session | Defines where a stateful splitter keeps its state, valid values are 'session' for sessionStorage and 'local' for localStorage. |
 | step | number | 5 | Step factor to increment/decrement the size of the panels while pressing the arrow keys. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<SplitterPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<SplitterPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

@@ -90,29 +90,29 @@ onMounted(() => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | unknown[] \| null | - | Value of the component. |
-| dataKey | string \| null | - | Name of the field that uniquely identifies the a record in the data. |
-| selection | unknown[] \| null | - | Selected items in the list. |
+| modelValue | unknown[] \| null | null | Value of the component. |
+| dataKey | string \| null | null | Name of the field that uniquely identifies the a record in the data. |
+| selection | unknown[] \| null | null | Selected items in the list. |
 | metaKeySelection | boolean | false | Defines whether metaKey is required or not for the selection. When true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | autoOptionFocus | boolean | true | Whether to focus on the first visible or selected element. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
-| listStyle | string | - | Inline style of the the list element. |
+| listStyle | string | null | Inline style of the the list element. |
 | responsive | boolean | true | Whether the list optimizes layout based on screen size. |
 | breakpoint | string | 960px | The breakpoint to define the maximum width boundary when responsiveness is enabled. |
 | striped | boolean | false | Whether to displays rows with alternating colors. |
-| tabindex | string \| number | - | Index of the element in tabbing order. |
+| tabindex | string \| number | 0 | Index of the element in tabbing order. |
 | disabled | boolean | false | When specified, disables the component. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
 | buttonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the button inside the component. |
-| moveUpButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move up button inside the component. |
-| moveTopButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move top button inside the component. |
-| moveDownButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move down button inside the component. |
-| moveBottomButtonProps | object \| null | - | Used to pass all properties of the ButtonProps to the move bottom button inside the component. |
-| ariaLabel | string \| null | - | Defines a string value that labels an interactive list element. |
-| ariaLabelledby | string \| null | - | Identifier of the underlying list element. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<OrderListPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| moveUpButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move up button inside the component. |
+| moveTopButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move top button inside the component. |
+| moveDownButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move down button inside the component. |
+| moveBottomButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the move bottom button inside the component. |
+| ariaLabel | string \| null | null | Defines a string value that labels an interactive list element. |
+| ariaLabelledby | string \| null | null | Identifier of the underlying list element. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<OrderListPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

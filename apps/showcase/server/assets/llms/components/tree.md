@@ -318,31 +318,31 @@ const nodes = ref([
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | TreeNode[] \| null | - | An array of treenodes. |
-| expandedKeys | TreeExpandedKeys \| null | - | A map of keys to represent the expansion state in controlled mode. |
-| selectionKeys | TreeSelectionKeys \| null | - | A map of keys to control the selection state. |
-| selectionMode | HintedString<"multiple" \| "single" \| "checkbox"> \| null | - | Defines the selection mode. |
+| value | TreeNode[] \| null | null | An array of treenodes. |
+| expandedKeys | TreeExpandedKeys \| null | null | A map of keys to represent the expansion state in controlled mode. |
+| selectionKeys | TreeSelectionKeys \| null | null | A map of keys to control the selection state. |
+| selectionMode | HintedString<"multiple" \| "single" \| "checkbox"> \| null | null | Defines the selection mode. |
 | metaKeySelection | boolean | false | Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | loading | boolean | false | Whether to display loading indicator. |
-| loadingIcon | string | - | Icon to display when tree is loading. |
+| loadingIcon | string | undefined | Icon to display when tree is loading. |
 | loadingMode | HintedString<"mask" \| "icon"> | mask | Loading mode display. |
 | filter | boolean | false | When specified, displays an input field to filter the items. |
 | filterBy | string \| ((node: TreeNode) => string) | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
-| filterPlaceholder | string \| null | - | Placeholder text to show when filter input is empty. |
-| filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
+| filterPlaceholder | string \| null | null | Placeholder text to show when filter input is empty. |
+| filterLocale | string | undefined | Locale to use in filtering. The default locale is the host environment's current locale. |
 | highlightOnSelect | boolean | false | Highlights automatically the first item. |
-| scrollHeight | HintedString<"flex"> \| null | - | Height of the scroll viewport in fixed units or the 'flex' keyword for a dynamic size. |
+| scrollHeight | HintedString<"flex"> \| null | null | Height of the scroll viewport in fixed units or the 'flex' keyword for a dynamic size. |
 | draggableNodes | boolean \| null | null | Whether the nodes are draggable. |
 | droppableNodes | boolean \| null | null | Whether the nodes are droppable. |
 | draggableScope | string \| string[] \| null | null | Scope of the draggable nodes to match a droppableScope. |
 | droppableScope | string \| string[] \| null | null | Scope of the droppable nodes to match a draggableScope. |
 | validateDrop | boolean | false | When enabled, drop can be accepted or rejected based on condition defined at node-drop. |
-| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
-| ariaLabelledby | string \| null | - | Identifier of the underlying menu element. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<TreePassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| ariaLabel | string \| null | null | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | null | Identifier of the underlying menu element. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<TreePassThroughOptions<any>> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ### Slots

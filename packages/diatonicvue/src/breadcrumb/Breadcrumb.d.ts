@@ -127,10 +127,12 @@ export interface BreadcrumbRouterBindProps {
 export interface BreadcrumbProps {
   /**
    * An array of menuitems.
+   * @defaultValue null
    */
   model?: MenuItem[] | undefined | null
   /**
    * Configuration for the home icon.
+   * @defaultValue null
    */
   home?: MenuItem | undefined | null
   /**
@@ -143,16 +145,19 @@ export interface BreadcrumbProps {
   ariaLabelledby?: string | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {BreadcrumbPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<BreadcrumbPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

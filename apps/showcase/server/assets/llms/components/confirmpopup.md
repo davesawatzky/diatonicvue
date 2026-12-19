@@ -166,10 +166,10 @@ const showTemplate = (event) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| group | string | - | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ConfirmPopupPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| group | string | undefined | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ConfirmPopupPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

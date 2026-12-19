@@ -264,10 +264,12 @@ export interface GalleriaContext {
 export interface GalleriaProps {
   /**
    * Unique identifier of the element.
+   * @defaultValue null
    */
   id?: string | undefined | null
   /**
    * An array of objects to display.
+   * @defaultValue null
    */
   value?: unknown[] | null
   /**
@@ -293,6 +295,7 @@ export interface GalleriaProps {
   /**
    * An array of options for responsive design.
    * @see GalleriaResponsiveOptions
+   * @defaultValue null
    */
   responsiveOptions?: GalleriaResponsiveOptions[] | null
   /**
@@ -367,48 +370,59 @@ export interface GalleriaProps {
   baseZIndex?: number | undefined
   /**
    * Style class of the mask on fullscreen mode.
+   * @defaultValue null
    */
   maskClass?: string | undefined | null
   /**
    * Inline style of the component on fullscreen mode. Otherwise, the 'style' property can be used.
+   * @defaultValue null
    */
   containerStyle?: any | undefined
   /**
    * Style class of the component on fullscreen mode. Otherwise, the 'class' property can be used.
+   * @defaultValue null
    */
   containerClass?: any | undefined
   /**
    * Used to pass all properties of the HTMLDivElement to the container element on fullscreen mode.
+   * @defaultValue null
    */
   containerProps?: HTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the previous navigation button.
+   * @defaultValue null
    */
   prevButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the next navigation button.
+   * @defaultValue null
    */
   nextButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Defines a string value that description for the role of the component.
+   * @defaultValue null
    */
   ariaRoledescription?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {GalleriaPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<GalleriaPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

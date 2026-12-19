@@ -264,42 +264,52 @@ export interface CascadeSelectContext {
 export interface CascadeSelectProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * An array of selectitems to display as the available options.
+   * @defaultValue undefined
    */
   options?: unknown[]
   /**
    * Property name or getter function to use as the label of an option.
+   * @defaultValue undefined
    */
   optionLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function to use as the value of an option, defaults to the option itself when not defined.
+   * @defaultValue undefined
    */
   optionValue?: string | ((data: any) => any) | undefined
   /**
    * Property name or getter function to use as the disabled flag of an option, defaults to false when not defined.
+   * @defaultValue undefined
    */
   optionDisabled?: string | ((data: any) => boolean) | undefined
   /**
    * Property name or getter function to use as the label of an option group.
+   * @defaultValue undefined
    */
   optionGroupLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function to retrieve the items of a group.
+   * @defaultValue undefined
    */
   optionGroupChildren?: string[] | string | ((data: any) => any[]) | undefined
   /**
    * Default text to display when no option is selected.
+   * @defaultValue undefined
    */
   placeholder?: string | undefined
   /**
@@ -309,6 +319,7 @@ export interface CascadeSelectProps {
   breakpoint?: string | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -328,6 +339,7 @@ export interface CascadeSelectProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * A property to uniquely identify an option.
+   * @defaultValue undefined
    */
   dataKey?: string | undefined
   /**
@@ -337,49 +349,60 @@ export interface CascadeSelectProps {
   showClear?: boolean | undefined
   /**
    * Icon to display in clear button.
+   * @defaultValue undefined
    */
   clearIcon?: string | undefined
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
+   * @defaultValue null
    */
   inputProps?: InputHTMLAttributes | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayStyle' prop.
    * Inline style of the overlay overlay.
+   * @defaultValue null
    */
   panelStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayClass' prop.
    * Style class of the overlay overlay.
+   * @defaultValue null
    */
   panelClass?: string | object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayProps' prop.
    * Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component.
+   * @defaultValue null
    */
   panelProps?: HTMLAttributes | undefined | null
   /**
    * Inline style of the overlay overlay.
+   * @defaultValue null
    */
   overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay overlay.
+   * @defaultValue null
    */
   overlayClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay overlay inside the component.
+   * @defaultValue null
    */
   overlayProps?: HTMLAttributes | undefined | null
   /**
@@ -394,14 +417,17 @@ export interface CascadeSelectProps {
   loading?: boolean | undefined
   /**
    * Icon to display in the dropdown.
+   * @defaultValue undefined
    */
   dropdownIcon?: string | undefined
   /**
    * Icon to display in loading state.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
    * Icon to display in the option group.
+   * @defaultValue undefined
    */
   optionGroupIcon?: string | undefined
   /**
@@ -421,6 +447,7 @@ export interface CascadeSelectProps {
   focusOnHover?: boolean | undefined
   /**
    * Locale to use in searching. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   searchLocale?: string | undefined
   /**
@@ -460,28 +487,34 @@ export interface CascadeSelectProps {
   fluid?: boolean | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {CascadeSelectPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<CascadeSelectPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

@@ -76,10 +76,12 @@ export interface TagPassThroughAttributes {
 export interface TagProps {
   /**
    * Value to display inside the tag.
+   * @defaultValue undefined
    */
   value?: unknown
   /**
    * Severity type of the tag.
+   * @defaultValue undefined
    */
   severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'danger' | 'contrast'> | undefined
   /**
@@ -89,20 +91,24 @@ export interface TagProps {
   rounded?: boolean | undefined
   /**
    * Icon of the tag to display next to the value.
+   * @defaultValue undefined
    */
   icon?: string | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TagPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TagPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

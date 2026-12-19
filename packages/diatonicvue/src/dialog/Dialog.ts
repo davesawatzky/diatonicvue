@@ -161,10 +161,12 @@ export interface DialogBreakpoints {
 export interface DialogProps {
   /**
    * Title content of the dialog.
+   * @defaultValue null
    */
   header?: string | undefined | null
   /**
    * Footer content of the dialog.
+   * @defaultValue null
    */
   footer?: string | undefined | null
   /**
@@ -179,14 +181,17 @@ export interface DialogProps {
   modal?: boolean | undefined | null
   /**
    * Style of the content section.
+   * @defaultValue null
    */
   contentStyle?: any
   /**
    * Style class of the content section.
+   * @defaultValue null
    */
   contentClass?: any
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay Dialog inside the component.
+   * @defaultValue null
    */
   contentProps?: HTMLAttributes | undefined | null
   /**
@@ -236,6 +241,7 @@ export interface DialogProps {
   maximizable?: boolean | undefined
   /**
    * Object literal to define widths per screen size.
+   * @defaultValue null
    */
   breakpoints?: DialogBreakpoints | null
   /**
@@ -269,14 +275,17 @@ export interface DialogProps {
   style?: any
   /**
    * Icon to display in the dialog close button.
+   * @defaultValue undefined
    */
   closeIcon?: string | undefined
   /**
    * Icon to display in the dialog maximize button when dialog is not maximized.
+   * @defaultValue undefined
    */
   maximizeIcon?: string | undefined
   /**
    * Icon to display in the dialog maximize button when dialog is minimized.
+   * @defaultValue undefined
    */
   minimizeIcon?: string | undefined
   /**
@@ -293,16 +302,19 @@ export interface DialogProps {
   maximizeButtonProps?: object | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {DialogPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<DialogPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

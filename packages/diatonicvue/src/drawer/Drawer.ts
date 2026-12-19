@@ -139,6 +139,7 @@ export interface DrawerProps {
   position?: HintedString<'left' | 'right' | 'top' | 'bottom' | 'full'> | undefined
   /**
    * Title content of the dialog.
+   * @defaultValue null
    */
   header?: string | undefined | null
   /**
@@ -168,6 +169,7 @@ export interface DrawerProps {
   closeButtonProps?: object | undefined
   /**
    * Icon to display in the drawer close button.
+   * @defaultValue undefined
    */
   closeIcon?: string | undefined
   /**
@@ -182,16 +184,19 @@ export interface DrawerProps {
   blockScroll?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {DrawerPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<DrawerPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

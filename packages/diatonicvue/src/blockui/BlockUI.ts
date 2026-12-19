@@ -107,16 +107,19 @@ export interface BlockUIProps {
   autoZIndex?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {BlockUIPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<BlockUIPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

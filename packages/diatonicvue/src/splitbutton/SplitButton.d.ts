@@ -109,14 +109,17 @@ export interface SplitButtonState {
 export interface SplitButtonProps {
   /**
    * Text of the button.
+   * @defaultValue null
    */
   label?: string | undefined | null
   /**
    * Name of the icon.
+   * @defaultValue null
    */
   icon?: string | undefined | null
   /**
    * MenuModel instance to define the overlay items.
+   * @defaultValue null
    */
   model?: MenuItem[] | undefined | null
   /**
@@ -147,30 +150,37 @@ export interface SplitButtonProps {
   fluid?: boolean | undefined | null
   /**
    * Style class of the component.
+   * @defaultValue null
    */
   class?: any | undefined
   /**
    * Inline style of the component.
+   * @defaultValue null
    */
   style?: any | undefined
   /**
    * Used to pass all properties of the HTMLButtonElement to the default button.
+   * @defaultValue null
    */
   buttonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLButtonElement to the menu button.
+   * @defaultValue null
    */
   menuButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * Name of the menu button icon.
+   * @defaultValue undefined
    */
   menuButtonIcon?: string | undefined
   /**
    * Name of the menu button icon.
+   * @defaultValue undefined
    */
   dropdownIcon?: string | undefined
   /**
    * Defines the style of the button.
+   * @defaultValue null
    */
   severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined | null
   /**
@@ -195,6 +205,7 @@ export interface SplitButtonProps {
   outlined?: boolean | undefined
   /**
    * Defines the size of the button.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -204,16 +215,19 @@ export interface SplitButtonProps {
   plain?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SplitButtonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SplitButtonPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

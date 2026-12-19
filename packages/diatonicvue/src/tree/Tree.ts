@@ -337,18 +337,22 @@ export interface TreeContext {
 export interface TreeProps {
   /**
    * An array of treenodes.
+   * @defaultValue null
    */
   value?: TreeNode[] | undefined | null
   /**
    * A map of keys to represent the expansion state in controlled mode.
+   * @defaultValue null
    */
   expandedKeys?: TreeExpandedKeys | null
   /**
    * A map of keys to control the selection state.
+   * @defaultValue null
    */
   selectionKeys?: TreeSelectionKeys | null
   /**
    * Defines the selection mode.
+   * @defaultValue null
    */
   selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined | null
   /**
@@ -364,6 +368,7 @@ export interface TreeProps {
   loading?: boolean | undefined
   /**
    * Icon to display when tree is loading.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
@@ -388,10 +393,12 @@ export interface TreeProps {
   filterMode?: HintedString<'lenient' | 'strict'> | undefined
   /**
    * Placeholder text to show when filter input is empty.
+   * @defaultValue null
    */
   filterPlaceholder?: string | undefined | null
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   filterLocale?: string | undefined
   /**
@@ -401,6 +408,7 @@ export interface TreeProps {
   highlightOnSelect?: boolean | undefined
   /**
    * Height of the scroll viewport in fixed units or the 'flex' keyword for a dynamic size.
+   * @defaultValue null
    */
   scrollHeight?: HintedString<'flex'> | undefined | null
   /**
@@ -430,24 +438,29 @@ export interface TreeProps {
   validateDrop?: boolean | undefined
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying menu element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TreePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TreePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

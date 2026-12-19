@@ -192,10 +192,12 @@ export interface ImageProps {
   style?: any
   /**
    * Inline style of the image element.
+   * @defaultValue null
    */
   imageStyle?: any
   /**
    * Style class of the image element.
+   * @defaultValue null
    */
   imageClass?: any
   /**
@@ -206,10 +208,12 @@ export interface ImageProps {
   /**
    * Custom indicator icon.
    * @deprecated since v4.0. Use 'previewIcon' prop instead.
+   * @defaultValue undefined
    */
   indicatorIcon?: string | undefined
   /**
    * Custom indicator icon.
+   * @defaultValue undefined
    */
   previewIcon?: string | undefined
   /**
@@ -224,16 +228,19 @@ export interface ImageProps {
   zoomOutDisabled?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ImagePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ImagePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

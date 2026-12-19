@@ -124,28 +124,34 @@ export interface MessageProps {
   life?: number | undefined | null
   /**
    * Display a custom icon for the message.
+   * @defaultValue undefined
    */
   icon?: string | undefined
   /**
    * Icon to display in the message close button.
+   * @defaultValue undefined
    */
   closeIcon?: string | undefined
   /**
    * Used to pass all properties of the HTMLButtonElement to the close button.
+   * @defaultValue null
    */
   closeButtonProps?: ButtonHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {MessagePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<MessagePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**
@@ -155,11 +161,12 @@ export interface MessageProps {
   unstyled?: boolean
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Specifies the variant of the component.
-   * @defaultValue undefined
+   * @defaultValue null
    */
   variant?: HintedString<'outlined' | 'simple'> | undefined | null
 }

@@ -284,15 +284,15 @@ const value = ref([
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | MeterItem[] \| null | - | Current value of the metergroup. |
+| value | MeterItem[] \| null | null | Current value of the metergroup. |
 | min | number | 0 | Mininum boundary value. |
 | max | number | 100 | Maximum boundary value. |
 | orientation | "horizontal" \| "vertical" | horizontal | Specifies the layout of the component, valid values are 'horizontal' and 'vertical'. |
 | labelPosition | "start" \| "end" | end | Specifies the label position of the component, valid values are 'start' and 'end'. |
 | labelOrientation | "horizontal" \| "vertical" | horizontal | Specifies the label orientation of the component, valid values are 'horizontal' and 'vertical'. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<MeterGroupPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<MeterGroupPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

@@ -112,24 +112,29 @@ export interface TerminalState {
 export interface TerminalProps {
   /**
    * Initial text to display on terminal.
+   * @defaultValue null
    */
   welcomeMessage?: string | undefined | null
   /**
    * Prompt text for each command.
+   * @defaultValue null
    */
   prompt?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TerminalPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TerminalPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

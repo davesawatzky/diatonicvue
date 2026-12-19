@@ -474,17 +474,17 @@ Custom content for a header is defined with the default slot. The optional as pr
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | string \| number \| string[] \| number[] \| null | null | Value of the active panel or an array of values in multiple mode. |
+| value | string \| number \| string[] \| number[] \| null | undefined | Value of the active panel or an array of values in multiple mode. |
 | multiple | boolean | false | When enabled, multiple tabs can be activated at the same time. |
 | activeIndex | number \| number[] \| null | null | Index of the active tab or an array of indexes in multiple mode. |
 | lazy | boolean | false | When enabled, hidden tabs are not rendered at all. Defaults to false that hides tabs with css. |
-| expandIcon | string | - | Icon of a collapsed tab. |
-| collapseIcon | string | - | Icon of an expanded tab. |
+| expandIcon | string | undefined | Icon of a collapsed tab. |
+| collapseIcon | string | undefined | Icon of an expanded tab. |
 | tabindex | number | 0 | Index of the element in tabbing order. |
 | selectOnFocus | boolean | false | When enabled, the focused tab is activated. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<AccordionPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<AccordionPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

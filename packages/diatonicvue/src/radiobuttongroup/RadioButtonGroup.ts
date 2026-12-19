@@ -68,14 +68,17 @@ export interface RadioButtonGroupPassThroughAttributes {
 export interface RadioButtonGroupProps {
   /**
    * Value binding of the radiobuttons.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * Default values of the radiobuttons in uncontrolled mode.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * Name of the input elements.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -85,20 +88,24 @@ export interface RadioButtonGroupProps {
   invalid?: boolean | undefined
   /**
    * Used to set form control options.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {RadioButtonGroupPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<RadioButtonGroupPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

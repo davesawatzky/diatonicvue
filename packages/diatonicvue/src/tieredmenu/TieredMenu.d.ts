@@ -209,6 +209,7 @@ export interface TieredMenuRouterBindProps {
 export interface TieredMenuProps {
   /**
    * An array of menuitems.
+   * @defaultValue null
    */
   model?: MenuItem[] | undefined | null
   /**
@@ -248,24 +249,29 @@ export interface TieredMenuProps {
   tabindex?: number | string | undefined
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying menu element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TieredMenuPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TieredMenuPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

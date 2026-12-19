@@ -89,16 +89,19 @@ export interface TabListPassThroughAttributes {
 export interface TabListProps {
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TabListPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TabListPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
 }

@@ -68,16 +68,19 @@ export interface IconFieldPassThroughAttributes {
 export interface IconFieldProps {
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {IconFieldPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<IconFieldPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

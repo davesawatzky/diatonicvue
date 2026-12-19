@@ -61,16 +61,19 @@ export interface StepPanelsPassThroughAttributes {
 export interface StepPanelsProps {
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {StepPanelsPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<StepPanelsPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
 }

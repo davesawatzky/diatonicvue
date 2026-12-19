@@ -326,14 +326,14 @@ const data = ref({
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | OrganizationChartNode \| null | - | Value of the component. |
-| selectionKeys | OrganizationChartSelectionKeys \| null | - | A map instance of key-value pairs to represented the selected nodes. |
-| selectionMode | HintedString<"multiple" \| "single"> \| null | - | Type of the selection. |
-| collapsedKeys | OrganizationChartCollapsedKeys \| null | - | A map instance of key-value pairs to represented the collapsed nodes. |
+| value | OrganizationChartNode \| null | null | Value of the component. |
+| selectionKeys | OrganizationChartSelectionKeys \| null | null | A map instance of key-value pairs to represented the selected nodes. |
+| selectionMode | HintedString<"multiple" \| "single"> \| null | null | Type of the selection. |
+| collapsedKeys | OrganizationChartCollapsedKeys \| null | null | A map instance of key-value pairs to represented the collapsed nodes. |
 | collapsible | boolean | false | Whether the nodes can be expanded or toggled. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<OrganizationChartPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<OrganizationChartPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ### Slots

@@ -89,18 +89,22 @@ export interface RadioButtonState {
 export interface RadioButtonProps {
   /**
    * Value of the checkbox.
+   * @defaultValue undefined
    */
   value?: unknown
   /**
    * Value binding of the checkbox.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * Name of the input element.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -110,6 +114,7 @@ export interface RadioButtonProps {
   binary?: boolean
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -139,44 +144,54 @@ export interface RadioButtonProps {
   readonly?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue null
    */
   tabindex?: number | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {RadioButtonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<RadioButtonPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

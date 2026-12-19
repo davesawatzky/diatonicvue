@@ -79,11 +79,11 @@ Apply responsive styles to the container element to optimize display per screen 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | tabindex | number | 0 | Index of the element in tabbing order. |
-| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
-| ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ImageComparePassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| ariaLabel | string \| null | null | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | null | Identifier of the underlying input element. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ImageComparePassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

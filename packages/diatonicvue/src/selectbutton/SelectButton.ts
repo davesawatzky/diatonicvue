@@ -122,30 +122,37 @@ export interface SelectButtonState {
 export interface SelectButtonProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * An array of selectitems to display as the available options.
+   * @defaultValue undefined
    */
   options?: unknown[] | undefined
   /**
    * Property name or getter function to use as the label of an option.
+   * @defaultValue undefined
    */
   optionLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function to use as the value of an option, defaults to the option itself when not defined.
+   * @defaultValue undefined
    */
   optionValue?: string | ((data: any) => any) | undefined
   /**
    * Property name or getter function to use as the disabled flag of an option, defaults to false when not defined.
+   * @defaultValue undefined
    */
   optionDisabled?: string | ((data: any) => boolean) | undefined
   /**
@@ -170,6 +177,7 @@ export interface SelectButtonProps {
   fluid?: boolean | undefined | null
   /**
    * A property to uniquely identify an option.
+   * @defaultValue undefined
    */
   dataKey?: string | undefined
   /**
@@ -179,28 +187,34 @@ export interface SelectButtonProps {
   allowEmpty?: boolean | undefined
   /**
    * Identifier of the underlying element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SelectButtonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SelectButtonPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

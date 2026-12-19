@@ -541,18 +541,18 @@ const value3 = ref(null);
 | onTransitionend | (payload: TransitionEvent) => void | - |  |
 | onTransitionrun | (payload: TransitionEvent) => void | - |  |
 | onTransitionstart | (payload: TransitionEvent) => void | - |  |
-| modelValue | Nullable<string> | - | Value of the component. |
-| defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
+| modelValue | Nullable<string> | undefined | Value of the component. |
+| defaultValue | Nullable<string> | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
 | autoResize | boolean | false | When present, height of textarea changes as being typed. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<TextareaPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<TextareaPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

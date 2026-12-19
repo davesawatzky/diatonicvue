@@ -80,20 +80,24 @@ export interface ToolbarPassThroughAttributes {
 export interface ToolbarProps {
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ToolbarPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ToolbarPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

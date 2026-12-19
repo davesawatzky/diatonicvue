@@ -56,11 +56,11 @@ ProgressSpinner can be customized with styling property like style , strokeWidth
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | strokeWidth | string | 2 | Width of the circle stroke. |
-| fill | string | - | Color for the background of the circle. |
+| fill | string | none | Color for the background of the circle. |
 | animationDuration | string | 2s | Duration of the rotate animation. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ProgressSpinnerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ProgressSpinnerPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

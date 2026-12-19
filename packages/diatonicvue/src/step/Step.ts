@@ -81,6 +81,7 @@ export interface StepPassThroughAttributes {
 export interface StepProps {
   /**
    * Value of step.
+   * @defaultValue undefined
    */
   value?: string | number | undefined
   /**
@@ -100,16 +101,19 @@ export interface StepProps {
   asChild?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {StepPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<StepPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
 }

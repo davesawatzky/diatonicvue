@@ -98,14 +98,17 @@ export interface SliderSlideEndEvent {
 export interface SliderProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: number | number[] | undefined
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: number | number[] | undefined
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -150,28 +153,34 @@ export interface SliderProps {
   tabindex?: number | undefined
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Used to define a string that labels the element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SliderPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SliderPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

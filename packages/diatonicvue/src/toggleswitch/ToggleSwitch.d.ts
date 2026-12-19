@@ -85,10 +85,12 @@ export interface ToggleSwitchProps {
   modelValue?: boolean | string | undefined
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: boolean | string | undefined
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -118,44 +120,54 @@ export interface ToggleSwitchProps {
   readonly?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue null
    */
   tabindex?: number | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ToggleSwitchPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ToggleSwitchPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

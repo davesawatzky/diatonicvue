@@ -703,49 +703,49 @@ const value = ref(null);
 | onTransitionend | (payload: TransitionEvent) => void | - |  |
 | onTransitionrun | (payload: TransitionEvent) => void | - |  |
 | onTransitionstart | (payload: TransitionEvent) => void | - |  |
-| modelValue | Nullable<string> | - | Value of the component. |
-| defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
-| promptLabel | string \| null | - | Text to prompt password entry. Defaults to DiatonicVue Locale configuration. |
+| modelValue | Nullable<string> | undefined | Value of the component. |
+| defaultValue | Nullable<string> | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
+| promptLabel | string \| null | null | Text to prompt password entry. Defaults to DiatonicVue Locale configuration. |
 | mediumRegex | string \| RegExp | ^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}) | Regex for a medium level password. |
 | strongRegex | string \| RegExp | ^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,}) | Regex for a strong level password. |
-| weakLabel | string \| null | - | Text for a weak password. Defaults to DiatonicVue Locale configuration. |
-| mediumLabel | string \| null | - | Text for a medium password. Defaults to DiatonicVue Locale configuration. |
-| strongLabel | string \| null | - | Text for a strong password. Defaults to DiatonicVue Locale configuration. |
+| weakLabel | string \| null | null | Text for a weak password. Defaults to DiatonicVue Locale configuration. |
+| mediumLabel | string \| null | null | Text for a medium password. Defaults to DiatonicVue Locale configuration. |
+| strongLabel | string \| null | null | Text for a strong password. Defaults to DiatonicVue Locale configuration. |
 | feedback | boolean | true | Whether to show the strength indicator or not. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | toggleMask | boolean | false | Whether to show an icon to display the password as plain text. |
-| hideIcon | string | - | Icon to hide displaying the password as plain text. |
-| maskIcon | string | - | Icon to hide displaying the password as plain text. |
-| showIcon | string | - | Icon to show displaying the password as plain text. |
-| unmaskIcon | string | - | Icon to show displaying the password as plain text. |
+| hideIcon | string | undefined | Icon to hide displaying the password as plain text. |
+| maskIcon | string | undefined | Icon to hide displaying the password as plain text. |
+| showIcon | string | undefined | Icon to show displaying the password as plain text. |
+| unmaskIcon | string | undefined | Icon to show displaying the password as plain text. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| placeholder | string \| null | - | Placeholder text for the input. |
+| placeholder | string \| null | null | Placeholder text for the input. |
 | required | boolean | false | When present, it specifies that an input field must be filled out before submitting the form. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | autofocus | boolean \| null | null | When present, it specifies that an input element should automatically get focus when the page loads. |
-| inputId | string \| null | - | Identifier of the underlying input element. |
-| inputStyle | object \| null | - | Inline style of the input field. |
-| inputClass | string \| object \| null | - | Style class of the input field. |
-| inputProps | InputHTMLAttributes \| null | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
-| panelId | string \| null | - | Identifier of the underlying overlay panel element. |
-| panelClass | string \| object \| null | - | Style class of the overlay panel. |
-| panelStyle | object \| null | - | Inline style of the overlay panel. |
-| panelProps | HTMLAttributes \| null | - | Used to pass all properties of the HTMLDivElement to the overlay panel inside the component. |
-| overlayId | string \| null | - | Identifier of the underlying overlay element. |
-| overlayClass | string \| object \| null | - | Style class of the overlay. |
-| overlayStyle | object \| null | - | Inline style of the overlay. |
-| overlayProps | HTMLAttributes \| null | - | Used to pass all properties of the HTMLDivElement to the overlay inside the component. |
-| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<PasswordPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| inputId | string \| null | null | Identifier of the underlying input element. |
+| inputStyle | object \| null | null | Inline style of the input field. |
+| inputClass | string \| object \| null | null | Style class of the input field. |
+| inputProps | InputHTMLAttributes \| null | null | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
+| panelId | string \| null | null | Identifier of the underlying overlay panel element. |
+| panelClass | string \| object \| null | null | Style class of the overlay panel. |
+| panelStyle | object \| null | null | Inline style of the overlay panel. |
+| panelProps | HTMLAttributes \| null | null | Used to pass all properties of the HTMLDivElement to the overlay panel inside the component. |
+| overlayId | string \| null | null | Identifier of the underlying overlay element. |
+| overlayClass | string \| object \| null | null | Style class of the overlay. |
+| overlayStyle | object \| null | null | Inline style of the overlay. |
+| overlayProps | HTMLAttributes \| null | null | Used to pass all properties of the HTMLDivElement to the overlay inside the component. |
+| ariaLabelledby | string \| null | null | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | null | Establishes a string value that labels the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<PasswordPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

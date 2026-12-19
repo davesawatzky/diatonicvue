@@ -94,14 +94,17 @@ export interface ChipState {
 export interface ChipProps {
   /**
    * Defines the text to display.
+   * @defaultValue null
    */
   label?: string | number | null
   /**
    * Defines the icon to display.
+   * @defaultValue null
    */
   icon?: string | null
   /**
    * Defines the image to display.
+   * @defaultValue null
    */
   image?: string | null
   /**
@@ -111,20 +114,24 @@ export interface ChipProps {
   removable?: boolean
   /**
    * Icon of the remove element.
+   * @defaultValue undefined
    */
   removeIcon?: string
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ChipPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ChipPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

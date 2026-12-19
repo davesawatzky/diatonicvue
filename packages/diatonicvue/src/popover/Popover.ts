@@ -135,20 +135,24 @@ export interface PopoverProps {
   autoZIndex?: boolean
   /**
    * Object literal to define widths per screen size.
+   * @defaultValue null
    */
   breakpoints?: PopoverBreakpoints | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {PopoverPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<PopoverPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

@@ -795,31 +795,31 @@ const date = ref();
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | Date \| Date[] \| (Date \| null)[] \| null | null | Value of the component. |
-| defaultValue | Date \| Date[] \| (Date \| null)[] \| null | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
+| modelValue | Date \| Date[] \| (Date \| null)[] \| null | undefined | Value of the component. |
+| defaultValue | Date \| Date[] \| (Date \| null)[] \| null | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
 | selectionMode | HintedString<"multiple" \| "single" \| "range"> | single | Defines the quantity of the selection. |
-| dateFormat | string \| null | - | Format of the date. Defaults to DiatonicVue Locale configuration. |
+| dateFormat | string \| null | null | Format of the date. Defaults to DiatonicVue Locale configuration. |
 | updateModelType | HintedString<"string" \| "date"> | date | Type of the value to write back to modelValue. |
 | inline | boolean | false | When enabled, displays the datepicker as inline instead of an overlay. |
 | showOtherMonths | boolean | true | Whether to display dates in other months (non-selectable) at the start or end of the current month. To make these days selectable use the selectOtherMonths option. |
 | selectOtherMonths | boolean | false | Whether days in other months shown before or after the current month are selectable. This only applies if the showOtherMonths option is set to true. |
 | showIcon | boolean | false | When enabled, displays a button with icon next to input. |
 | iconDisplay | HintedString<"button" \| "input"> | 'button' | Icon position of the component. This only applies if the showIcon option is set to true. |
-| icon | string | - | Icon of the datepicker button. |
-| prevIcon | string | - | Icon to show in the previous button. |
-| nextIcon | string | - | Icon to show in the next button. |
-| incrementIcon | string | - | Icon to show in each of the increment buttons. |
-| decrementIcon | string | - | Icon to show in each of the decrement buttons. |
+| icon | string | undefined | Icon of the datepicker button. |
+| prevIcon | string | undefined | Icon to show in the previous button. |
+| nextIcon | string | undefined | Icon to show in the next button. |
+| incrementIcon | string | undefined | Icon to show in each of the increment buttons. |
+| decrementIcon | string | undefined | Icon to show in each of the decrement buttons. |
 | numberOfMonths | number | 1 | Number of months to display. |
-| responsiveOptions | DatePickerResponsiveOptions[] | - | An array of options for responsive design. |
+| responsiveOptions | DatePickerResponsiveOptions[] | undefined | An array of options for responsive design. |
 | breakpoint | string | 769px | The breakpoint to define the maximum width boundary for datepicker panel. |
 | view | HintedString<"date" \| "month" \| "year"> | date | Type of view to display. |
-| minDate | Date | - | The minimum selectable date. |
-| maxDate | Date | - | The maximum selectable date. |
-| disabledDates | Date[] | - | Array with dates to disable. |
-| disabledDays | number[] | - | Array with disabled weekday numbers. |
-| maxDateCount | number | - | Maximum number of selectable dates in multiple mode. |
+| minDate | Date | undefined | The minimum selectable date. |
+| maxDate | Date | undefined | The maximum selectable date. |
+| disabledDates | Date[] | undefined | Array with dates to disable. |
+| disabledDays | number[] | undefined | Array with disabled weekday numbers. |
+| maxDateCount | number | undefined | Maximum number of selectable dates in multiple mode. |
 | showOnFocus | boolean | true | When disabled, datepicker will not be visible with input focus. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
@@ -838,30 +838,30 @@ const date = ref();
 | showWeek | boolean | false | When enabled, datepicker will show week numbers. |
 | manualInput | boolean | true | Whether to allow entering the date manually via typing. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | readonly | boolean | false | When present, it specifies that an input field is read-only. |
-| placeholder | string \| null | - | Placeholder text for the input. |
-| required | boolean \| null | - |  |
+| placeholder | string \| null | null | Placeholder text for the input. |
+| required | boolean \| null | null | When present, it specifies that the component is a required field. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
-| inputId | string \| null | - | Identifier of the underlying input element. |
-| inputStyle | object \| null | - | Inline style of the input field. |
-| inputClass | string \| object \| null | - | Style class of the input field. |
-| panelStyle | object \| null | - | Inline style of the overlay panel. |
-| panelClass | string \| object \| null | - | Style class of the overlay panel. |
+| inputId | string \| null | null | Identifier of the underlying input element. |
+| inputStyle | object \| null | null | Inline style of the input field. |
+| inputClass | string \| object \| null | null | Style class of the input field. |
+| panelStyle | object \| null | null | Inline style of the overlay panel. |
+| panelClass | string \| object \| null | null | Style class of the overlay panel. |
 | todayButtonProps | object | { severity: 'secondary', text: true, size: 'small' } | Used to pass all properties of the ButtonProps to the today button component. |
 | clearButtonProps | object | { severity: 'secondary', text: true, size: 'small' } | Used to pass all properties of the ButtonProps to the clear button component. |
 | navigatorButtonProps | object | { severity: 'secondary', text: true } | Used to pass all properties of the ButtonProps to the navigator button component. |
 | timepickerButtonProps | object | { severity: 'secondary', text: true } | Used to pass all properties of the ButtonProps to the timepicker button component. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<DatePickerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| ariaLabelledby | string \| null | null | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | null | Establishes a string value that labels the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<DatePickerPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

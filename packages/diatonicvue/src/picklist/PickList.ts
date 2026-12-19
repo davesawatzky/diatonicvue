@@ -302,6 +302,7 @@ export interface PickListProps {
   selection?: unknown[][] | undefined
   /**
    * Name of the field that uniquely identifies the a record in the data.
+   * @defaultValue null
    */
   dataKey?: string | undefined | null
   /**
@@ -323,6 +324,7 @@ export interface PickListProps {
   focusOnHover?: boolean | undefined
   /**
    * Inline style of the the list element.
+   * @defaultValue null
    */
   listStyle?: string | undefined
   /**
@@ -363,34 +365,42 @@ export interface PickListProps {
   buttonProps?: object | undefined
   /**
    * Used to pass all properties of the ButtonProps to the move up button inside the component.
+   * @defaultValue null
    */
   moveUpButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move top button inside the component.
+   * @defaultValue null
    */
   moveTopButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move down button inside the component.
+   * @defaultValue null
    */
   moveDownButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move bottom button inside the component.
+   * @defaultValue null
    */
   moveBottomButtonProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move to target button inside the component.
+   * @defaultValue null
    */
   moveToTargetProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move all to target button inside the component.
+   * @defaultValue null
    */
   moveAllToTargetProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move to source button inside the component.
+   * @defaultValue null
    */
   moveToSourceProps?: object | undefined | null
   /**
    * Used to pass all properties of the ButtonProps to the move all to source button inside the component.
+   * @defaultValue null
    */
   moveAllToSourceProps?: object | undefined | null
   /**
@@ -405,16 +415,19 @@ export interface PickListProps {
   disabled?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {PickListPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<PickListPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

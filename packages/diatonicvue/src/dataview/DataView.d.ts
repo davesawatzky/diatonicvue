@@ -138,6 +138,7 @@ export interface DataViewState {
 export interface DataViewProps<T = unknown> {
   /**
    * An array of objects to display.
+   * @defaultValue null
    */
   value?: T[] | null | undefined
   /**
@@ -198,6 +199,7 @@ export interface DataViewProps<T = unknown> {
   pageLinkSize?: number | undefined
   /**
    * Array of integer values to display inside rows per page dropdown.
+   * @defaultValue null
    */
   rowsPerPageOptions?: number[] | undefined | null
   /**
@@ -215,10 +217,12 @@ export interface DataViewProps<T = unknown> {
   currentPageReportTemplate?: string | undefined
   /**
    * Property name or a getter function of data to use in sorting by default.
+   * @defaultValue null
    */
   sortField?: string | ((item: any) => string) | null | undefined
   /**
    * Order to sort the data by default.
+   * @defaultValue null
    */
   sortOrder?: number | null | undefined
   /**
@@ -228,20 +232,24 @@ export interface DataViewProps<T = unknown> {
   lazy?: boolean | undefined
   /**
    * Name of the data that uniquely identifies the a record in the data.
+   * @defaultValue null
    */
   dataKey?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {DataViewPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<DataViewPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

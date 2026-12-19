@@ -260,42 +260,52 @@ export interface ListboxContext {
 export interface ListboxProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * An array of selectitems to display as the available options.
+   * @defaultValue undefined
    */
   options?: unknown[] | undefined
   /**
    * Property name or getter function to use as the label of an option.
+   * @defaultValue undefined
    */
   optionLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function to use as the value of an option, defaults to the option itself when not defined.
+   * @defaultValue undefined
    */
   optionValue?: string | ((data: any) => any) | undefined
   /**
    * Property name or getter function to use as the disabled flag of an option, defaults to false when not defined.
+   * @defaultValue undefined
    */
   optionDisabled?: string | ((data: any) => boolean) | undefined
   /**
    * Property name or getter function to use as the label of an option group.
+   * @defaultValue undefined
    */
   optionGroupLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function that refers to the children options of option group.
+   * @defaultValue undefined
    */
   optionGroupChildren?: string | ((data: any) => any[]) | undefined
   /**
    * Inline style of inner list element.
+   * @defaultValue undefined
    */
   listStyle?: string | undefined
   /**
@@ -320,6 +330,7 @@ export interface ListboxProps {
   fluid?: boolean | undefined | null
   /**
    * A property to uniquely identify an option.
+   * @defaultValue undefined
    */
   dataKey?: string | undefined
   /**
@@ -340,10 +351,12 @@ export interface ListboxProps {
   filter?: boolean | undefined
   /**
    * Placeholder text to show when filter input is empty.
+   * @defaultValue undefined
    */
   filterPlaceholder?: string | undefined
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   filterLocale?: string | undefined
   /**
@@ -353,11 +366,13 @@ export interface ListboxProps {
   filterMatchMode?: HintedString<'contains' | 'startsWith' | 'endsWith'> | undefined
   /**
    * Fields used when filtering the options, defaults to optionLabel.
+   * @defaultValue null
    */
   filterFields?: string[] | undefined | null
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * @type {VirtualScrollerProps}
+   * @defaultValue null
    */
   virtualScrollerOptions?: VirtualScrollerProps | null
   /**
@@ -422,32 +437,39 @@ export interface ListboxProps {
   tabindex?: number | string | undefined
   /**
    * Icon to display in filter input.
+   * @defaultValue undefined
    */
   filterIcon?: string | undefined
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ListboxPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ListboxPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

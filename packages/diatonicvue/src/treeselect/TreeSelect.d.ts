@@ -167,22 +167,27 @@ export interface TreeSelectState {
 export interface TreeSelectProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: TreeSelectionKeys | null
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: TreeSelectionKeys | null
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * An array of treenodes.
+   * @defaultValue undefined
    */
   options?: TreeNode[] | undefined
   /**
    * A map of keys to represent the expansion state in controlled mode.
+   * @defaultValue null
    */
   expandedKeys?: TreeExpandedKeys | null
   /**
@@ -192,6 +197,7 @@ export interface TreeSelectProps {
   showClear?: boolean | undefined
   /**
    * Icon to display in clear button.
+   * @defaultValue undefined
    */
   clearIcon?: string | undefined
   /**
@@ -201,7 +207,7 @@ export interface TreeSelectProps {
   scrollHeight?: string | undefined
   /**
    * Defines the selection mode.
-   * @defaultValue 'single'
+   * @defaultValue single
    */
   selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined
   /**
@@ -226,6 +232,7 @@ export interface TreeSelectProps {
   selectedItemsLabel?: string | undefined | null
   /**
    * Decides how many selected item labels to show at most.
+   * @defaultValue null
    */
   maxSelectedLabels?: number | undefined | null
   /**
@@ -241,6 +248,7 @@ export interface TreeSelectProps {
   loading?: boolean | undefined
   /**
    * Icon to display when tree is loading.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
@@ -265,10 +273,12 @@ export interface TreeSelectProps {
   filterMode?: HintedString<'lenient' | 'strict'> | undefined
   /**
    * Placeholder text to show when filter input is empty.
+   * @defaultValue null
    */
   filterPlaceholder?: string | undefined | null
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   filterLocale?: string | undefined
   /**
@@ -278,10 +288,12 @@ export interface TreeSelectProps {
   emptyMessage?: string | undefined | null
   /**
    * Label to display when there are no selections.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -301,26 +313,32 @@ export interface TreeSelectProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * Index of the element in tabbing order.
+   * @defaultValue null
    */
   tabindex?: string | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
+   * @defaultValue null
    */
   inputProps?: InputHTMLAttributes | undefined | null
   /**
    * Style class of the overlay panel.
+   * @defaultValue null
    */
   panelClass?: string | object | undefined | null
   /**
@@ -330,28 +348,34 @@ export interface TreeSelectProps {
   panelProps?: HTMLAttributes | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TreeSelectPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TreeSelectPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

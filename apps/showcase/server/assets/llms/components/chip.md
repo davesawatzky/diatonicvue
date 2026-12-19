@@ -132,14 +132,14 @@ The default slot allows displaying custom content inside a chip.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| label | string \| number \| null | - | Defines the text to display. |
-| icon | string \| null | - | Defines the icon to display. |
-| image | string \| null | - | Defines the image to display. |
+| label | string \| number \| null | null | Defines the text to display. |
+| icon | string \| null | null | Defines the icon to display. |
+| image | string \| null | null | Defines the image to display. |
 | removable | boolean | false | Whether to display a remove icon. |
-| removeIcon | string | - | Icon of the remove element. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ChipPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| removeIcon | string | undefined | Icon of the remove element. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ChipPassThroughOptions<any>> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

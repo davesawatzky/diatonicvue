@@ -436,6 +436,7 @@ export interface TreeTableContext {
 export interface TreeTableProps {
   /**
    * An array of treenodes.
+   * @defaultValue null
    */
   value?: TreeNode[] | undefined | null
   /**
@@ -446,15 +447,18 @@ export interface TreeTableProps {
   /**
    * A map of keys to represent the state of the tree expansion state in controlled mode.
    * @see TreeTableExpandedKeys
+   * @defaultValue null
    */
   expandedKeys?: TreeTableExpandedKeys | null
   /**
    * A map of keys to control the selection state.
    * @see TreeTableSelectionKeys
+   * @defaultValue null
    */
   selectionKeys?: TreeTableSelectionKeys | null
   /**
    * Defines the selection mode.
+   * @defaultValue null
    */
   selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined | null
   /**
@@ -470,6 +474,7 @@ export interface TreeTableProps {
   contextMenu?: boolean | undefined
   /**
    * Selected row instance with the ContextMenu.
+   * @defaultValue null
    */
   contextMenuSelection?: TreeNode | TreeNode[] | undefined | null
   /**
@@ -525,6 +530,7 @@ export interface TreeTableProps {
   pageLinkSize?: number | undefined
   /**
    * Array of integer values to display inside rows per page dropdown.
+   * @defaultValue null
    */
   rowsPerPageOptions?: number[] | undefined | null
   /**
@@ -552,6 +558,7 @@ export interface TreeTableProps {
   loading?: boolean | undefined
   /**
    * The icon to show while indicating data load is in progress.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
@@ -571,10 +578,12 @@ export interface TreeTableProps {
   autoLayout?: boolean | undefined
   /**
    * Property name or a getter function of a row data used for sorting by default.
+   * @defaultValue null
    */
   sortField?: string | ((item: any) => string) | undefined | null
   /**
    * Order to sort the data by default.
+   * @defaultValue null
    */
   sortOrder?: number | undefined | null
   /**
@@ -584,6 +593,7 @@ export interface TreeTableProps {
   defaultSortOrder?: number | undefined
   /**
    * An array of SortMeta objects to sort the data by default in multiple sort mode.
+   * @defaultValue null
    */
   multiSortMeta?: TreeTableSortMeta[] | undefined | null
   /**
@@ -599,6 +609,7 @@ export interface TreeTableProps {
   /**
    * Filters object with key-value pairs to define the filters.
    * @see TreeTableFilterMeta
+   * @defaultValue null
    */
   filters?: TreeTableFilterMeta | null
   /**
@@ -608,6 +619,7 @@ export interface TreeTableProps {
   filterMode?: HintedString<'lenient' | 'strict'> | undefined
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   filterLocale?: string | undefined
   /**
@@ -637,36 +649,44 @@ export interface TreeTableProps {
   scrollable?: boolean | undefined
   /**
    * Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size.
+   * @defaultValue null
    */
   scrollHeight?: HintedString<'flex'> | undefined | null
   /**
    * Defines the size of the table.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Inline style of the table element.
+   * @defaultValue null
    */
   tableStyle?: string | object | undefined | null
   /**
    * Style class of the table element.
+   * @defaultValue null
    */
   tableClass?: string | object | undefined | null
   /**
    * Props to pass to the table element.
+   * @defaultValue null
    */
   tableProps?: TableHTMLAttributes | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TreeTablePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TreeTablePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

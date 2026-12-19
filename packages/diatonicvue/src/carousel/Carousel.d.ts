@@ -242,6 +242,7 @@ export interface CarouselResponsiveOptions {
 export interface CarouselProps {
   /**
    * An array of objects to display.
+   * @defaultValue undefined
    */
   value?: unknown[] | null
   /**
@@ -262,6 +263,7 @@ export interface CarouselProps {
   /**
    * An array of options for responsive design.
    * @see CarouselResponsiveOptions
+   * @defaultValue undefined
    */
   responsiveOptions?: CarouselResponsiveOptions[] | undefined
   /**
@@ -276,14 +278,17 @@ export interface CarouselProps {
   verticalViewPortHeight?: string | undefined
   /**
    * Style class of the viewport container.
+   * @defaultValue undefined
    */
   containerClass?: string | undefined
   /**
    * Style class of main content.
+   * @defaultValue undefined
    */
   contentClass?: string | undefined
   /**
    * Style class of the indicator items.
+   * @defaultValue undefined
    */
   indicatorsContentClass?: string | undefined
   /**
@@ -318,16 +323,19 @@ export interface CarouselProps {
   nextButtonProps?: object | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {CarouselPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<CarouselPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

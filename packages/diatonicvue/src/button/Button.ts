@@ -92,10 +92,12 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   class?: any
   /**
    * Text of the button.
+   * @defaultValue null
    */
   label?: string | undefined | null
   /**
    * Name of the icon.
+   * @defaultValue null
    */
   icon?: string | undefined | null
   /**
@@ -105,19 +107,22 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   iconPos?: HintedString<'left' | 'right' | 'top' | 'bottom'> | undefined
   /**
    * Style class of the icon.
+   * @defaultValue null
    */
   iconClass?: string | object | undefined | null
   /**
    * Value of the badge.
+   * @defaultValue null
    */
   badge?: string | undefined | null
   /**
    * Style class of the badge.
+   * @defaultValue null
    */
   badgeClass?: string | object | undefined | null
   /**
    * Severity type of the badge.
-   * @defaultValue 'secondary'
+   * @defaultValue secondary
    */
   badgeSeverity?: HintedString<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'> | null | undefined
   /**
@@ -127,6 +132,7 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   loading?: boolean | undefined
   /**
    * Icon to display in loading state.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
@@ -146,6 +152,7 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   link?: boolean | undefined
   /**
    * Defines the style of the button.
+   * @defaultValue null
    */
   severity?: HintedString<'secondary' | 'success' | 'info' | 'warn' | 'help' | 'danger' | 'contrast'> | undefined | null
   /**
@@ -170,11 +177,12 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   outlined?: boolean | undefined
   /**
    * Defines the size of the button.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Specifies the variant of the component.
-   * @defaultValue undefined
+   * @defaultValue null
    */
   variant?: HintedString<'outlined' | 'text' | 'link'> | undefined | null
   /**
@@ -190,16 +198,19 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   fluid?: boolean | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ButtonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ButtonPassThroughOptions<any>>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

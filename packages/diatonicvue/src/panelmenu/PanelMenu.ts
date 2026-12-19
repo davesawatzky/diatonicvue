@@ -256,11 +256,13 @@ export interface PanelMenuRouterBindProps {
 export interface PanelMenuProps {
   /**
    * An array of menuitems.
+   * @defaultValue null
    */
   model?: MenuItem[] | undefined | null
   /**
    * A map of keys to represent the expansion state in controlled mode.
    * @type {PanelMenuExpandedKeys}
+   * @defaultValue null
    */
   expandedKeys?: PanelMenuExpandedKeys | null
   /**
@@ -275,16 +277,19 @@ export interface PanelMenuProps {
   tabindex?: number | string | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {PanelMenuPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<PanelMenuPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

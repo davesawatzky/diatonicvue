@@ -110,6 +110,7 @@ export interface TimelineContext {
 export interface TimelineProps {
   /**
    * An array of events to display.
+   * @defaultValue undefined
    */
   value?: unknown[] | null
   /**
@@ -124,20 +125,24 @@ export interface TimelineProps {
   layout?: HintedString<'vertical' | 'horizontal'> | undefined
   /**
    * Name of the field that uniquely identifies the a record in the data.
+   * @defaultValue undefined
    */
   dataKey?: string | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TimelinePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TimelinePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

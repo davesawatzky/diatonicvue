@@ -128,6 +128,7 @@ export interface MeterItem {
 export interface MeterGroupProps {
   /**
    * Current value of the metergroup.
+   * @defaultValue null
    */
   value?: MeterItem[] | undefined | null
   /**
@@ -157,16 +158,19 @@ export interface MeterGroupProps {
   labelOrientation?: 'horizontal' | 'vertical' | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {MeterGroupPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<MeterGroupPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

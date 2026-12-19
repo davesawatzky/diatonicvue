@@ -134,14 +134,17 @@ export interface RatingChangeEvent {
 export interface RatingProps {
   /**
    * Value of the rating.
+   * @defaultValue undefined
    */
   modelValue?: number | undefined
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: number | undefined
   /**
    * Name of the element.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
@@ -166,28 +169,34 @@ export interface RatingProps {
   stars?: number | undefined
   /**
    * Icon for the on state.
+   * @defaultValue undefined
    */
   onIcon?: string | undefined
   /**
    * Icon for the off state.
+   * @defaultValue undefined
    */
   offIcon?: string | undefined
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {RatingPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<RatingPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

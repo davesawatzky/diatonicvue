@@ -708,25 +708,25 @@ const getSeverity = (product) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | T[] \| null | - | An array of objects to display. |
+| value | T[] \| null | null | An array of objects to display. |
 | layout | HintedString<"list" \| "grid"> | list | Layout of the items, valid values are 'list' and 'grid'. |
 | rows | number | 0 | Number of rows to display per page. |
 | first | number | 0 | Index of the first record to render. |
-| totalRecords | number | - | Number of total records, defaults to length of value when not defined. |
+| totalRecords | number | 0 | Number of total records, defaults to length of value when not defined. |
 | paginator | boolean | false | When specified as true, enables the pagination. |
 | paginatorPosition | HintedString<"top" \| "bottom" \| "both"> | bottom | Position of the paginator, options are 'top','bottom' or 'both'. |
 | alwaysShowPaginator | boolean | true | Whether to show it even there is only one page. |
 | paginatorTemplate | string | FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown | Template of the paginator. It can be customized using the template property using the predefined keys,  - FirstPageLink - PrevPageLink - PageLinks - NextPageLink - LastPageLink - RowsPerPageDropdown - JumpToPageDropdown - JumpToPageInput - CurrentPageReport |
 | pageLinkSize | number | 5 | Number of page links to display. |
-| rowsPerPageOptions | number[] \| null | - | Array of integer values to display inside rows per page dropdown. |
+| rowsPerPageOptions | number[] \| null | null | Array of integer values to display inside rows per page dropdown. |
 | currentPageReportTemplate | string | '({currentPage} of {totalPages})' | Template of the current page report element. It displays information about the pagination state.  - {currentPage} - {totalPages} - {rows} - {first} - {last} - {totalRecords} |
-| sortField | string \| ((item: any) => string) \| null | - | Property name or a getter function of data to use in sorting by default. |
-| sortOrder | number \| null | - | Order to sort the data by default. |
+| sortField | string \| ((item: any) => string) \| null | null | Property name or a getter function of data to use in sorting by default. |
+| sortOrder | number \| null | null | Order to sort the data by default. |
 | lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
-| dataKey | string \| null | - | Name of the data that uniquely identifies the a record in the data. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<DataViewPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dataKey | string \| null | null | Name of the data that uniquely identifies the a record in the data. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<DataViewPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

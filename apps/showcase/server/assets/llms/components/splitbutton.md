@@ -763,30 +763,30 @@ const save = () => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| label | string \| null | - | Text of the button. |
-| icon | string \| null | - | Name of the icon. |
-| model | MenuItem[] \| null | - | MenuModel instance to define the overlay items. |
+| label | string \| null | null | Text of the button. |
+| icon | string \| null | null | Name of the icon. |
+| model | MenuItem[] \| null | null | MenuModel instance to define the overlay items. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| class | any | - | Style class of the component. |
-| style | any | - | Inline style of the component. |
-| buttonProps | ButtonHTMLAttributes \| null | - | Used to pass all properties of the HTMLButtonElement to the default button. |
-| menuButtonProps | ButtonHTMLAttributes \| null | - | Used to pass all properties of the HTMLButtonElement to the menu button. |
-| menuButtonIcon | string | - | Name of the menu button icon. |
-| dropdownIcon | string | - | Name of the menu button icon. |
-| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast" \| "help"> \| null | - | Defines the style of the button. |
+| class | any | null | Style class of the component. |
+| style | any | null | Inline style of the component. |
+| buttonProps | ButtonHTMLAttributes \| null | null | Used to pass all properties of the HTMLButtonElement to the default button. |
+| menuButtonProps | ButtonHTMLAttributes \| null | null | Used to pass all properties of the HTMLButtonElement to the menu button. |
+| menuButtonIcon | string | undefined | Name of the menu button icon. |
+| dropdownIcon | string | undefined | Name of the menu button icon. |
+| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast" \| "help"> \| null | null | Defines the style of the button. |
 | raised | boolean | false | Add a shadow to indicate elevation. |
 | rounded | boolean | false | Add a circular border radius to the button. |
 | text | boolean | false | Add a textual class to the button without a background initially. |
 | outlined | boolean | false | Add a border class without a background initially. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the button. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the button. |
 | plain | boolean | false | Add a plain textual class to the button without a background initially. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<SplitButtonPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<SplitButtonPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

@@ -75,28 +75,34 @@ export interface OverlayBadgePassThroughOptions<T = any> {
 export interface OverlayBadgeProps {
   /**
    * Value to display inside the badge.
+   * @defaultValue null
    */
   value?: string | number | null
   /**
    * Severity type of the badge.
+   * @defaultValue null
    */
   severity?: HintedString<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'> | null | undefined
   /**
    * Size of the badge, valid options are 'small', 'large', and 'xlarge'.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large' | 'xlarge'> | null | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {OverlayBadgePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<OverlayBadgePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

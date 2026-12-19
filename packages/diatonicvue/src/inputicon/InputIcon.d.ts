@@ -60,16 +60,19 @@ export interface InputIconPassThroughAttributes {
 export interface InputIconProps {
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InputIconPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InputIconPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**
@@ -79,6 +82,7 @@ export interface InputIconProps {
   unstyled?: boolean
   /**
    * Style class of the icon.
+   * @defaultValue undefined
    */
   class?: any
 }

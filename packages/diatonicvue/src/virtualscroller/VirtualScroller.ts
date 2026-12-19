@@ -224,18 +224,22 @@ export interface VirtualScrollerLoaderOptions extends VirtualScrollerItemOptions
 export interface VirtualScrollerProps {
   /**
    * Unique identifier of the element.
+   * @defaultValue null
    */
   id?: string | undefined | null
   /**
    * Inline style of the component.
+   * @defaultValue undefined
    */
   style?: any
   /**
    * Style class of the component.
+   * @defaultValue undefined
    */
   class?: any
   /**
    * An array of objects to display.
+   * @defaultValue null
    */
   items?: unknown[] | unknown[][] | undefined | null
   /**
@@ -245,10 +249,12 @@ export interface VirtualScrollerProps {
   itemSize?: number | number[] | undefined
   /**
    * Height of the scroll viewport.
+   * @defaultValue undefined
    */
   scrollHeight?: string | undefined
   /**
    * Width of the scroll viewport.
+   * @defaultValue undefined
    */
   scrollWidth?: string | undefined
   /**
@@ -334,16 +340,19 @@ export interface VirtualScrollerProps {
   autoSize?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {VirtualScrollerPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<VirtualScrollerPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

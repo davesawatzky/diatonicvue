@@ -289,13 +289,13 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| id | string \| null | - | Unique identifier of the element. |
-| style | any | - | Inline style of the component. |
-| class | any | - | Style class of the component. |
-| items | unknown[] \| unknown[][] \| null | - | An array of objects to display. |
-| itemSize | number \| number[] | - | The height/width of item according to orientation. |
-| scrollHeight | string | - | Height of the scroll viewport. |
-| scrollWidth | string | - | Width of the scroll viewport. |
+| id | string \| null | null | Unique identifier of the element. |
+| style | any | undefined | Inline style of the component. |
+| class | any | undefined | Style class of the component. |
+| items | unknown[] \| unknown[][] \| null | null | An array of objects to display. |
+| itemSize | number \| number[] | 0 | The height/width of item according to orientation. |
+| scrollHeight | string | undefined | Height of the scroll viewport. |
+| scrollWidth | string | undefined | Width of the scroll viewport. |
 | orientation | HintedString<"both" \| "horizontal" \| "vertical"> | vertical | The orientation of scrollbar. |
 | numToleratedItems | number \| null | half the number of items shown in the view. | Determines how many additional elements to add to the DOM outside of the view. According to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number. |
 | delay | number | 0 | Delay in scroll before new data is loaded. |
@@ -312,9 +312,9 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 | step | number | 0 | Used to specify how many items to load in each load method in lazy mode. |
 | appendOnly | boolean | false | Used to append each loaded item to top without removing items from the DOM. Using very large data may cause the browser to crash. |
 | autoSize | boolean | false | Whether to dynamically change the height or width of scrollable container. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<VirtualScrollerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<VirtualScrollerPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

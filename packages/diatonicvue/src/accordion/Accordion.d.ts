@@ -110,7 +110,7 @@ export interface AccordionState {
 export interface AccordionProps {
   /**
    * Value of the active panel or an array of values in multiple mode.
-   * @defaultValue null
+   * @defaultValue undefined
    */
   value?: string | string[] | number | number[] | null | undefined
   /**
@@ -131,10 +131,12 @@ export interface AccordionProps {
   lazy?: boolean | undefined
   /**
    * Icon of a collapsed tab.
+   * @defaultValue undefined
    */
   expandIcon?: string | undefined
   /**
    * Icon of an expanded tab.
+   * @defaultValue undefined
    */
   collapseIcon?: string | undefined
   /**
@@ -149,16 +151,19 @@ export interface AccordionProps {
   selectOnFocus?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {AccordionPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<AccordionPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

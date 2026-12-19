@@ -346,25 +346,25 @@ const getSeverity = (status) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | unknown[] \| null | - | An array of objects to display. |
+| value | unknown[] \| null | undefined | An array of objects to display. |
 | page | number | 0 | Index of the first item. |
 | numVisible | number | 1 | Number of items per page. |
 | numScroll | number | 1 | Number of items to scroll. |
-| responsiveOptions | CarouselResponsiveOptions[] | - | An array of options for responsive design. |
+| responsiveOptions | CarouselResponsiveOptions[] | undefined | An array of options for responsive design. |
 | orientation | "horizontal" \| "vertical" | horizontal | Specifies the layout of the component, valid values are 'horizontal' and 'vertical'. |
 | verticalViewPortHeight | string | 300px | Height of the viewport in vertical layout. |
-| containerClass | string | - | Style class of the viewport container. |
-| contentClass | string | - | Style class of main content. |
-| indicatorsContentClass | string | - | Style class of the indicator items. |
+| containerClass | string | undefined | Style class of the viewport container. |
+| contentClass | string | undefined | Style class of main content. |
+| indicatorsContentClass | string | undefined | Style class of the indicator items. |
 | circular | boolean | false | Defines if scrolling would be infinite. |
 | autoplayInterval | number | 0 | Time in milliseconds to scroll items automatically. |
 | showNavigators | boolean | true | Whether to display navigation buttons in container. |
 | showIndicators | boolean | true | Whether to display indicator container. |
 | prevButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass attributes to the previous Button component. |
 | nextButtonProps | object | { severity: 'secondary', text: true, rounded: true } | Used to pass attributes to the next Button component. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<CarouselPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<CarouselPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

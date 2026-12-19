@@ -100,18 +100,22 @@ export interface ToggleButtonProps {
   modelValue?: boolean | undefined
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: boolean | undefined
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * Icon for the on state.
+   * @defaultValue undefined
    */
   onIcon?: string | undefined
   /**
    * Icon for the off state.
+   * @defaultValue undefined
    */
   offIcon?: string | undefined
   /**
@@ -146,36 +150,44 @@ export interface ToggleButtonProps {
   readonly?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue null
    */
   tabindex?: number | string | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ToggleButtonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ToggleButtonPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

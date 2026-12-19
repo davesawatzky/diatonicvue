@@ -319,37 +319,37 @@ const formatSize = (bytes) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| name | string \| null | - | Name of the request parameter to identify the files at backend. |
-| url | string \| null | - | Remote url to upload the files. |
+| name | string \| null | null | Name of the request parameter to identify the files at backend. |
+| url | string \| null | null | Remote url to upload the files. |
 | mode | HintedString<"advanced" \| "basic"> | advanced | Defines the UI of the component, possible values are 'advanced' and 'basic'. |
 | multiple | boolean | false | Used to select multiple files at once from file dialog. |
-| accept | string \| null | - | Pattern to restrict the allowed file types such as 'image/*'. |
+| accept | string \| null | null | Pattern to restrict the allowed file types such as 'image/*'. |
 | disabled | boolean | false | Disables the upload functionality. |
 | auto | boolean | false | When enabled, upload begins automatically after selection is completed. |
-| maxFileSize | number \| null | - | Maximum file size allowed in bytes. |
-| invalidFileSizeMessage | string | {0}: Invalid file size, file size should be smaller than {1.} | Message of the invalid fize size. |
-| invalidFileLimitMessage | string | Maximum number of files to be uploaded is {0.} | Message to display when number of files to be uploaded exceeeds the limit. |
+| maxFileSize | number \| null | null | Maximum file size allowed in bytes. |
+| invalidFileSizeMessage | string | '{0}: Invalid file size, file size should be smaller than {1}.' | Message of the invalid fize size. |
+| invalidFileLimitMessage | string | 'Maximum number of files exceeded, limit is {0} at most.' | Message to display when number of files to be uploaded exceeeds the limit. |
 | invalidFileTypeMessage | string | '{0}: Invalid file type.' | Message of the invalid fize type. |
-| fileLimit | number \| null | - | Maximum number of files that can be uploaded. |
+| fileLimit | number \| null | null | Maximum number of files that can be uploaded. |
 | withCredentials | boolean | false | Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates. |
 | previewWidth | number | 50 | Width of the image thumbnail in pixels. |
-| chooseLabel | string \| null | - | Label of the choose button. Defaults to DiatonicVue Locale configuration. |
-| uploadLabel | string \| null | - | Label of the upload button. Defaults to DiatonicVue Locale configuration. |
+| chooseLabel | string \| null | null | Label of the choose button. Defaults to DiatonicVue Locale configuration. |
+| uploadLabel | string \| null | null | Label of the upload button. Defaults to DiatonicVue Locale configuration. |
 | cancelLabel | string \| null | Cancel | Label of the cancel button. Defaults to DiatonicVue Locale configuration. |
-| customUpload | boolean | - | Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to DiatonicVue Locale configuration. |
+| customUpload | boolean | false | Whether to use the default upload or a manual implementation defined in uploadHandler callback. |
 | showUploadButton | boolean | true | Whether to show the upload button. |
 | showCancelButton | boolean | true | Whether to show the cancel button. |
-| chooseIcon | string | - | Icon of the choose button. |
-| uploadIcon | string | - | Icon of the upload button. |
-| cancelIcon | string | - | Icon of the cancel button. |
-| style | any | - | Inline style of the component. |
-| class | any | - | Style class of the component. |
+| chooseIcon | string | undefined | Icon of the choose button. |
+| uploadIcon | string | undefined | Icon of the upload button. |
+| cancelIcon | string | undefined | Icon of the cancel button. |
+| style | any | undefined | Inline style of the component. |
+| class | any | undefined | Style class of the component. |
 | chooseButtonProps | object \| null | null | Used to pass all properties of the ButtonProps to the choose button inside the component. |
 | uploadButtonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the upload button inside the component. |
 | cancelButtonProps | object | { severity: 'secondary' } | Used to pass all properties of the ButtonProps to the cancel button inside the component. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<FileUploadPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<FileUploadPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

@@ -69,6 +69,7 @@ export interface AccordionPanelPassThroughAttributes {
 export interface AccordionPanelProps {
   /**
    * Unique value of item.
+   * @defaultValue undefined
    */
   value: string | number | undefined
   /**
@@ -88,16 +89,19 @@ export interface AccordionPanelProps {
   asChild?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {AccordionPanelPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<AccordionPanelPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
 }

@@ -624,48 +624,48 @@ onMounted(() => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | TreeSelectionKeys \| null | - | Value of the component. |
-| defaultValue | TreeSelectionKeys \| null | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
-| options | TreeNode[] | - | An array of treenodes. |
-| expandedKeys | TreeExpandedKeys \| null | - | A map of keys to represent the expansion state in controlled mode. |
+| modelValue | TreeSelectionKeys \| null | undefined | Value of the component. |
+| defaultValue | TreeSelectionKeys \| null | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
+| options | TreeNode[] | undefined | An array of treenodes. |
+| expandedKeys | TreeExpandedKeys \| null | null | A map of keys to represent the expansion state in controlled mode. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| clearIcon | string | - | Icon to display in clear button. |
+| clearIcon | string | undefined | Icon to display in clear button. |
 | scrollHeight | string | 20rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
-| selectionMode | HintedString<"multiple" \| "single" \| "checkbox"> | - | Defines the selection mode. |
+| selectionMode | HintedString<"multiple" \| "single" \| "checkbox"> | single | Defines the selection mode. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | display | HintedString<"comma" \| "chip"> | comma | Defines how the selected items are displayed. |
 | selectedItemsLabel | string \| null | null | Label to display after exceeding max selected labels. |
-| maxSelectedLabels | number \| null | - | Decides how many selected item labels to show at most. |
+| maxSelectedLabels | number \| null | null | Decides how many selected item labels to show at most. |
 | metaKeySelection | boolean | false | Defines how multiple items can be selected, when true metaKey needs to be pressed to select or unselect an item and when set to false selection of each item can be toggled individually. On touch enabled devices, metaKeySelection is turned off automatically. |
 | loading | boolean | false | Whether to display loading indicator. |
-| loadingIcon | string | - | Icon to display when tree is loading. |
+| loadingIcon | string | undefined | Icon to display when tree is loading. |
 | loadingMode | HintedString<"mask" \| "icon"> | mask | Loading mode display. |
 | filter | boolean | false | When specified, displays an input field to filter the items. |
 | filterBy | string \| ((node: TreeNode) => string) | label | When filtering is enabled, filterBy decides which field or fields (comma separated) to search against. A callable taking a TreeNode can be provided instead of a list of field names. |
 | filterMode | HintedString<"lenient" \| "strict"> | lenient | Mode for filtering. |
-| filterPlaceholder | string \| null | - | Placeholder text to show when filter input is empty. |
-| filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
+| filterPlaceholder | string \| null | null | Placeholder text to show when filter input is empty. |
+| filterLocale | string | undefined | Locale to use in filtering. The default locale is the host environment's current locale. |
 | emptyMessage | string \| null | No available options | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
-| placeholder | string \| null | - | Label to display when there are no selections. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| placeholder | string \| null | null | Label to display when there are no selections. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| tabindex | string \| null | - | Index of the element in tabbing order. |
-| inputId | string \| null | - | Identifier of the underlying input element. |
-| inputClass | string \| object \| null | - | Style class of the input field. |
-| inputStyle | object \| null | - | Inline style of the input field. |
-| inputProps | InputHTMLAttributes \| null | - | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
-| panelClass | string \| object \| null | - | Style class of the overlay panel. |
+| tabindex | string \| null | null | Index of the element in tabbing order. |
+| inputId | string \| null | null | Identifier of the underlying input element. |
+| inputClass | string \| object \| null | null | Style class of the input field. |
+| inputStyle | object \| null | null | Inline style of the input field. |
+| inputProps | InputHTMLAttributes \| null | null | Used to pass all properties of the HTMLInputElement to the focusable input element inside the component. |
+| panelClass | string \| object \| null | null | Style class of the overlay panel. |
 | panelProps | HTMLAttributes \| null | null | Used to pass all properties of the HTMLDivElement to the overlay panel inside the component. |
-| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<TreeSelectPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| ariaLabelledby | string \| null | null | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | null | Establishes a string value that labels the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<TreeSelectPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

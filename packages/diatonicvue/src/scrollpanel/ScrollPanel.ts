@@ -118,16 +118,19 @@ export interface ScrollPanelProps {
   step?: number | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ScrollPanelPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ScrollPanelPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

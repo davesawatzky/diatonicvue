@@ -658,52 +658,52 @@ const onChange = (event) => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | unknown | - | Value of the component. |
-| defaultValue | unknown | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
-| options | unknown[] | - | An array of select items to display as the available options. |
-| optionLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option. |
-| optionValue | string \| ((data: any) => any) | - | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
-| optionDisabled | string \| ((data: any) => boolean) | - | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
-| optionGroupLabel | string \| ((data: any) => string) | - | Property name or getter function to use as the label of an option group. |
-| optionGroupChildren | string \| ((data: any) => any[]) | - | Property name or getter function that refers to the children options of option group. |
+| modelValue | unknown | undefined | Value of the component. |
+| defaultValue | unknown | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
+| options | unknown[] | undefined | An array of select items to display as the available options. |
+| optionLabel | string \| ((data: any) => string) | undefined | Property name or getter function to use as the label of an option. |
+| optionValue | string \| ((data: any) => any) | undefined | Property name or getter function to use as the value of an option, defaults to the option itself when not defined. |
+| optionDisabled | string \| ((data: any) => boolean) | undefined | Property name or getter function to use as the disabled flag of an option, defaults to false when not defined. |
+| optionGroupLabel | string \| ((data: any) => string) | undefined | Property name or getter function to use as the label of an option group. |
+| optionGroupChildren | string \| ((data: any) => any[]) | undefined | Property name or getter function that refers to the children options of option group. |
 | scrollHeight | string | 14rem | Height of the viewport, a scrollbar is defined if height of list exceeds this value. |
-| placeholder | string | - | Label to display when there are no selections. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
+| placeholder | string | undefined | Label to display when there are no selections. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| inputId | string \| null | - | Identifier of the underlying input element. |
-| panelStyle | object \| null | - |  |
-| panelClass | string \| object \| null | - |  |
-| overlayStyle | object \| null | - | Inline style of the overlay. |
-| overlayClass | string \| object \| null | - | Style class of the overlay. |
-| dataKey | string | - | A property to uniquely identify an option. |
+| inputId | string \| null | null | Identifier of the underlying input element. |
+| panelStyle | object \| null | null |  |
+| panelClass | string \| object \| null | null |  |
+| overlayStyle | object \| null | null | Inline style of the overlay. |
+| overlayClass | string \| object \| null | null | Style class of the overlay. |
+| dataKey | string | undefined | A property to uniquely identify an option. |
 | showClear | boolean | false | When enabled, a clear icon is displayed to clear the value. |
-| clearIcon | string | - | Icon to display in clear button. |
+| clearIcon | string | undefined | Icon to display in clear button. |
 | resetFilterOnClear | boolean | false | Clears the filter value when clicking on the clear icon. |
 | filter | boolean | false | When specified, displays a filter input at header. |
-| filterPlaceholder | string | - | Placeholder text to show when filter input is empty. |
-| filterLocale | string | - | Locale to use in filtering. The default locale is the host environment's current locale. |
+| filterPlaceholder | string | undefined | Placeholder text to show when filter input is empty. |
+| filterLocale | string | undefined | Locale to use in filtering. The default locale is the host environment's current locale. |
 | filterMatchMode | HintedString<"startsWith" \| "contains" \| "endsWith"> | contains | Defines the filtering algorithm to use when searching the options. |
-| filterFields | string[] \| null | - | Fields used when filtering the options, defaults to optionLabel. |
+| filterFields | string[] \| null | null | Fields used when filtering the options, defaults to optionLabel. |
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. Special keywords are 'body' for document body and 'self' for the element itself. |
 | display | HintedString<"comma" \| "chip"> | comma | Defines how the selected items are displayed. |
 | selectedItemsLabel | string \| null | null | Label to display after exceeding max selected labels. |
-| maxSelectedLabels | number \| null | - | Decides how many selected item labels to show at most. |
-| selectionLimit | number \| null | - | Maximum number of selectable items. |
+| maxSelectedLabels | number \| null | null | Decides how many selected item labels to show at most. |
+| selectionLimit | number \| null | null | Maximum number of selectable items. |
 | showToggleAll | boolean | true | Whether to show the header checkbox to toggle the selection of all items at once. |
 | loading | boolean | false | Whether the multiselect is in loading state. |
-| checkboxIcon | string | - | Icon to display in the checkboxes. |
-| dropdownIcon | string | - | Icon to display in the dropdown. |
-| filterIcon | string | - | Icon to display in filter input. |
-| loadingIcon | string | - | Icon to display in loading state. |
-| removeTokenIcon | string | - | Icon to display in chip remove action. |
-| chipIcon | string | - | Icon to display in chip remove action. |
+| checkboxIcon | string | undefined | Icon to display in the checkboxes. |
+| dropdownIcon | string | undefined | Icon to display in the dropdown. |
+| filterIcon | string | undefined | Icon to display in filter input. |
+| loadingIcon | string | undefined | Icon to display in loading state. |
+| removeTokenIcon | string | undefined | Icon to display in chip remove action. |
+| chipIcon | string | undefined | Icon to display in chip remove action. |
 | selectAll | boolean \| null | false | Whether all data is selected. |
 | resetFilterOnHide | boolean | false | Clears the filter value when hiding the dropdown. |
-| virtualScrollerOptions | VirtualScrollerProps \| null | - | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. |
+| virtualScrollerOptions | VirtualScrollerProps \| null | null | Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it. |
 | autoOptionFocus | boolean | false | Whether to focus on the first visible or selected element when the overlay panel is shown. |
 | autoFilterFocus | boolean | false | Whether to focus on the filter element when the overlay panel is shown. |
 | focusOnHover | boolean | true | When enabled, the focus is placed on the hovered option. |
@@ -713,13 +713,13 @@ const onChange = (event) => {
 | emptySelectionMessage | string \| null | No selected item | Text to be displayed in hidden accessible field when any option is not selected. Defaults to value from DiatonicVue locale configuration. |
 | emptyFilterMessage | string \| null | No results found | Text to display when filtering does not return any results. Defaults to value from DiatonicVue locale configuration. |
 | emptyMessage | string \| null | No available options' | Text to display when there are no options available. Defaults to value from DiatonicVue locale configuration. |
-| tabindex | string \| number | - | Index of the element in tabbing order. |
-| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
-| ariaLabelledby | string \| null | - | Identifier of the underlying input element. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<MultiSelectPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| tabindex | string \| number | 0 | Index of the element in tabbing order. |
+| ariaLabel | string \| null | null | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string \| null | null | Identifier of the underlying input element. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<MultiSelectPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

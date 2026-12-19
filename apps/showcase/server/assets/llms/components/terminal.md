@@ -31,11 +31,11 @@ Commands are processed using an EventBus implementation called TerminalService .
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| welcomeMessage | string \| null | - | Initial text to display on terminal. |
-| prompt | string \| null | - | Prompt text for each command. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<TerminalPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| welcomeMessage | string \| null | null | Initial text to display on terminal. |
+| prompt | string \| null | null | Prompt text for each command. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<TerminalPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

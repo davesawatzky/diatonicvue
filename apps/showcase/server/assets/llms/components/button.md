@@ -870,30 +870,30 @@ Text buttons are displayed as textual elements.
 | onTransitionstart | (payload: TransitionEvent) => void | - |  |
 | style | any | - | Inline style of the button. |
 | class | any | - | Style class of the button. |
-| label | string \| null | - | Text of the button. |
-| icon | string \| null | - | Name of the icon. |
+| label | string \| null | null | Text of the button. |
+| icon | string \| null | null | Name of the icon. |
 | iconPos | HintedString<"left" \| "right" \| "top" \| "bottom"> | left | Position of the icon. |
-| iconClass | string \| object \| null | - | Style class of the icon. |
-| badge | string \| null | - | Value of the badge. |
-| badgeClass | string \| object \| null | - | Style class of the badge. |
-| badgeSeverity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> \| null | - | Severity type of the badge. |
+| iconClass | string \| object \| null | null | Style class of the icon. |
+| badge | string \| null | null | Value of the badge. |
+| badgeClass | string \| object \| null | null | Style class of the badge. |
+| badgeSeverity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast"> \| null | secondary | Severity type of the badge. |
 | loading | boolean | false | Whether the button is in loading state. |
-| loadingIcon | string | - | Icon to display in loading state. |
+| loadingIcon | string | undefined | Icon to display in loading state. |
 | as | string \| Component | BUTTON | Use to change the HTML tag of root element. |
 | asChild | boolean | false | When enabled, it changes the default rendered element for the one passed as a child element. |
 | link | boolean | false | Add a link style to the button. |
-| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast" \| "help"> \| null | - | Defines the style of the button. |
+| severity | HintedString<"secondary" \| "info" \| "success" \| "warn" \| "danger" \| "contrast" \| "help"> \| null | null | Defines the style of the button. |
 | raised | boolean | false | Add a shadow to indicate elevation. |
 | rounded | boolean | false | Add a circular border radius to the button. |
 | text | boolean | false | Add a textual class to the button without a background initially. |
 | outlined | boolean | false | Add a border class without a background initially. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the button. |
-| variant | HintedString<"outlined" \| "text" \| "link"> \| null | undefined | Specifies the variant of the component. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the button. |
+| variant | HintedString<"outlined" \| "text" \| "link"> \| null | null | Specifies the variant of the component. |
 | plain | boolean | false | Add a plain textual class to the button without a background initially. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ButtonPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ButtonPassThroughOptions<any>> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

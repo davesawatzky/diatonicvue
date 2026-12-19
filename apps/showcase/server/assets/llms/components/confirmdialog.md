@@ -258,12 +258,12 @@ const showTemplate = () => {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| group | string | - | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
-| breakpoints | ConfirmDialogBreakpoints \| null | - | Object literal to define widths per screen size. |
+| group | string | undefined | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
+| breakpoints | ConfirmDialogBreakpoints \| null | null | Object literal to define widths per screen size. |
 | draggable | boolean | true | Enables dragging to change the position using header. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ConfirmDialogPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ConfirmDialogPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

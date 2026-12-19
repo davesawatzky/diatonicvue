@@ -85,6 +85,7 @@ export interface TabPanelPassThroughAttributes {
 export interface TabPanelProps {
   /**
    * Value of tabpanel.
+   * @defaultValue undefined
    */
   value: string | number
   /**
@@ -100,41 +101,49 @@ export interface TabPanelProps {
   /**
    * Orientation of tab headers.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   header?: string | undefined
   /**
    * Inline style of the tab header.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   headerStyle?: any
   /**
    * Style class of the tab header.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   headerClass?: any
   /**
    * Used to pass all properties of the HTMLLiElement to the tab header.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   headerProps?: LiHTMLAttributes | undefined
   /**
    * Used to pass all properties of the HTMLAnchorElement to the focusable anchor element inside the tab header.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   headerActionProps?: AnchorHTMLAttributes | undefined
   /**
    * Inline style of the tab content.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   contentStyle?: any
   /**
    * Style class of the tab content.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   contentClass?: any
   /**
    * Used to pass all properties of the HTMLDivElement to the tab content.
    * @deprecated since v4. Only supported by TabView.
+   * @defaultValue undefined
    */
   contentProps?: HTMLAttributes | undefined
   /**
@@ -145,16 +154,19 @@ export interface TabPanelProps {
   disabled?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {TabPanelPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<TabPanelPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
 }

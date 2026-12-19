@@ -175,18 +175,22 @@ export interface PasswordMeterStateOptions {
 export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autofocus' | 'placeholder' | 'ariaLabelledby' | 'ariaLabel'> {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: Nullable<string>
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: Nullable<string>
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * Text to prompt password entry. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   promptLabel?: string | undefined | null
   /**
@@ -201,14 +205,17 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autof
   strongRegex?: string | RegExp | undefined
   /**
    * Text for a weak password. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   weakLabel?: string | undefined | null
   /**
    * Text for a medium password. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   mediumLabel?: string | undefined | null
   /**
    * Text for a strong password. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   strongLabel?: string | undefined | null
   /**
@@ -228,18 +235,22 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autof
   toggleMask?: boolean | undefined
   /**
    * Icon to hide displaying the password as plain text.
+   * @defaultValue undefined
    */
   hideIcon?: string | undefined
   /**
    * Icon to hide displaying the password as plain text.
+   * @defaultValue undefined
    */
   maskIcon?: string | undefined
   /**
    * Icon to show displaying the password as plain text.
+   * @defaultValue undefined
    */
   showIcon?: string | undefined
   /**
    * Icon to show displaying the password as plain text.
+   * @defaultValue undefined
    */
   unmaskIcon?: string | undefined
   /**
@@ -249,6 +260,7 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autof
   showClear?: boolean | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -268,6 +280,7 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autof
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * Placeholder text for the input.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
@@ -287,76 +300,94 @@ export interface PasswordProps extends Omit<InputHTMLAttributes, 'size' | 'autof
   autofocus?: boolean | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
+   * @defaultValue null
    */
   inputProps?: InputHTMLAttributes | undefined | null
   /**
    * Identifier of the underlying overlay panel element.
+   * @defaultValue null
    */
   panelId?: string | undefined | null
   /**
    * Style class of the overlay panel.
+   * @defaultValue null
    */
   panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay panel.
+   * @defaultValue null
    */
   panelStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay panel inside the component.
+   * @defaultValue null
    */
   panelProps?: HTMLAttributes | undefined | null
   /**
    * Identifier of the underlying overlay element.
+   * @defaultValue null
    */
   overlayId?: string | undefined | null
   /**
    * Style class of the overlay.
+   * @defaultValue null
    */
   overlayClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
+   * @defaultValue null
    */
   overlayStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLDivElement to the overlay inside the component.
+   * @defaultValue null
    */
   overlayProps?: HTMLAttributes | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {PasswordPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<PasswordPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

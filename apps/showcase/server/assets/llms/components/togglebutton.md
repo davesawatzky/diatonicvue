@@ -230,24 +230,24 @@ const value3 = ref(false);
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | modelValue | boolean | false | Value of the component. |
-| defaultValue | boolean | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
-| onIcon | string | - | Icon for the on state. |
-| offIcon | string | - | Icon for the off state. |
+| defaultValue | boolean | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
+| onIcon | string | undefined | Icon for the on state. |
+| offIcon | string | undefined | Icon for the off state. |
 | onLabel | string | yes | Label for the on state. |
 | offLabel | string | no | Label for the off state. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
-| readonly | boolean | - | When present, it specifies that an input field is read-only. |
-| tabindex | string \| number \| null | - | Index of the element in tabbing order. |
-| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string \| null | - | Defines a string value that labels an interactive element. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<ToggleButtonPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| readonly | boolean | false | When present, it specifies that an input field is read-only. |
+| tabindex | string \| number \| null | null | Index of the element in tabbing order. |
+| ariaLabelledby | string \| null | null | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | null | Defines a string value that labels an interactive element. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ToggleButtonPassThroughOptions<any>> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

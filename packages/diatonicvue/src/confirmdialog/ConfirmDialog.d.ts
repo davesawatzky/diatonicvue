@@ -168,11 +168,13 @@ export interface ConfirmDialogBreakpoints {
 export interface ConfirmDialogProps {
   /**
    * Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance.
+   * @defaultValue undefined
    */
   group?: string | undefined
   /**
    * Object literal to define widths per screen size.
    * @see ConfirmDialogBreakpoints
+   * @defaultValue null
    */
   breakpoints?: ConfirmDialogBreakpoints | null
   /**
@@ -182,16 +184,19 @@ export interface ConfirmDialogProps {
   draggable?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ConfirmDialogPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<ConfirmDialogPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

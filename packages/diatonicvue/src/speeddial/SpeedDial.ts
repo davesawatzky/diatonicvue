@@ -184,6 +184,7 @@ export interface SpeedDialTooltipOptions {
 export interface SpeedDialProps {
   /**
    * MenuModel instance to define the action items.
+   * @defaultValue undefined
    */
   model?: MenuItem[] | undefined
   /**
@@ -228,22 +229,27 @@ export interface SpeedDialProps {
   hideOnClickOutside?: boolean | undefined
   /**
    * Style class of the button element.
+   * @defaultValue undefined
    */
   buttonClass?: any
   /**
    * Inline style of the mask element.
+   * @defaultValue undefined
    */
   maskStyle?: any
   /**
    * Style class of the mask element.
+   * @defaultValue undefined
    */
   maskClass?: string | undefined
   /**
    * Show icon of the button element.
+   * @defaultValue undefined
    */
   showIcon?: string | undefined
   /**
    * Hide icon of the button element.
+   * @defaultValue undefined
    */
   hideIcon?: string | undefined
   /**
@@ -253,15 +259,18 @@ export interface SpeedDialProps {
   rotateAnimation?: boolean | undefined
   /**
    * Style class of the element.
+   * @defaultValue undefined
    */
   class?: any
   /**
    * Inline style of the element.
+   * @defaultValue undefined
    */
   style?: any
   /**
    * Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'.
    * @type {SpeedDialTooltipOptions}
+   * @defaultValue undefined
    */
   tooltipOptions?: SpeedDialTooltipOptions
   /**
@@ -278,24 +287,29 @@ export interface SpeedDialProps {
   actionButtonProps?: object | undefined
   /**
    * Defines a string value that labels an interactive list element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying list element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SpeedDialPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SpeedDialPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

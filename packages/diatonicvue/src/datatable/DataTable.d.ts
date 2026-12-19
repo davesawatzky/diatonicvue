@@ -846,10 +846,12 @@ export interface DataTableContext {
 export interface DataTableProps<T = any> {
   /**
    * An array of objects to display.
+   * @defaultValue null
    */
   value?: readonly T[] | undefined | null
   /**
    * Name of the field that uniquely identifies the a record in the data.
+   * @defaultValue null
    */
   dataKey?: keyof T | ((item: NoInfer<T>) => string) | undefined | null
   /**
@@ -904,6 +906,7 @@ export interface DataTableProps<T = any> {
   pageLinkSize?: number | undefined
   /**
    * Array of integer values to display inside rows per page dropdown.
+   * @defaultValue null
    */
   rowsPerPageOptions?: number[] | undefined | null
   /**
@@ -930,14 +933,17 @@ export interface DataTableProps<T = any> {
   loading?: boolean | undefined
   /**
    * The icon to show while indicating data load is in progress.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
    * Property name or a getter function of a row data used for sorting by default
+   * @defaultValue null
    */
   sortField?: keyof T | ((item: NoInfer<T>) => string) | undefined | null
   /**
    * Order to sort the data by default.
+   * @defaultValue null
    */
   sortOrder?: number | undefined | null
   /**
@@ -952,6 +958,7 @@ export interface DataTableProps<T = any> {
   defaultSortOrder?: number | undefined
   /**
    * An array of SortMeta objects to sort the data.
+   * @defaultValue null
    */
   multiSortMeta?: DataTableSortMeta[] | undefined | null
   /**
@@ -967,26 +974,32 @@ export interface DataTableProps<T = any> {
   /**
    * Filters object with key-value pairs to define the filters.
    * @see DataTableFilterMeta
+   * @defaultValue null
    */
   filters?: DataTableFilterMeta | null
   /**
    * Layout of the filter elements.
+   * @defaultValue null
    */
   filterDisplay?: HintedString<'menu' | 'row'> | undefined | null
   /**
    * 	An array of fields as string or function to use in global filtering.
+   * @defaultValue null
    */
   globalFilterFields?: (keyof T | ((data: NoInfer<T>) => string))[] | undefined | null
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   filterLocale?: string | undefined
   /**
    * Selected row in single mode or an array of values in multiple mode.
+   * @defaultValue null
    */
   selection?: NoInfer<T>[] | NoInfer<T> | undefined | null
   /**
    * Specifies the selection mode.
+   * @defaultValue null
    */
   selectionMode?: HintedString<'single' | 'multiple'> | undefined | null
   /**
@@ -1007,10 +1020,12 @@ export interface DataTableProps<T = any> {
   contextMenu?: boolean | undefined
   /**
    * Selected row instance with the ContextMenu.
+   * @defaultValue null
    */
   contextMenuSelection?: NoInfer<T> | NoInfer<T>[] | undefined | null
   /**
    * Whether all data is selected.
+   * @defaultValue null
    */
   selectAll?: Nullable<boolean>
   /**
@@ -1030,6 +1045,7 @@ export interface DataTableProps<T = any> {
   exportFilename?: string | undefined
   /**
    * Custom function to export data.
+   * @defaultValue null
    */
   exportFunction?: ((options: DataTableExportFunctionOptions) => unknown) | null
   /**
@@ -1049,22 +1065,27 @@ export interface DataTableProps<T = any> {
   reorderableColumns?: boolean | undefined
   /**
    * A collection of row data display as expanded.
+   * @defaultValue null
    */
   expandedRows?: NoInfer<T>[] | DataTableExpandedRows | null
   /**
    * Icon of the row toggler to display the row as expanded.
+   * @defaultValue undefined
    */
   expandedRowIcon?: string | undefined
   /**
    * Icon of the row toggler to display the row as collapsed.
+   * @defaultValue undefined
    */
   collapsedRowIcon?: string | undefined
   /**
    * Defines the row group mode.
+   * @defaultValue null
    */
   rowGroupMode?: HintedString<'subheader' | 'rowspan'> | undefined | null
   /**
    * One or more field names to use in row grouping.
+   * @defaultValue null
    */
   groupRowsBy?: ((field: NoInfer<T>) => object) | (keyof T)[] | keyof T | undefined | null
   /**
@@ -1074,6 +1095,7 @@ export interface DataTableProps<T = any> {
   expandableRowGroups?: boolean | undefined
   /**
    * An array of group field values whose groups would be rendered as expanded.
+   * @defaultValue null
    */
   expandedRowGroups?: NoInfer<T>[] | DataTableExpandedRows | null
   /**
@@ -1083,25 +1105,30 @@ export interface DataTableProps<T = any> {
   stateStorage?: HintedString<'session' | 'local'> | undefined
   /**
    * Unique identifier of a stateful table to use in state storage.
+   * @defaultValue null
    */
   stateKey?: string | undefined | null
   /**
    * Defines the incell editing mode.
+   * @defaultValue null
    */
   editMode?: HintedString<'cell' | 'row'> | undefined | null
   /**
    * A collection of rows to represent the current editing data in row edit mode.
+   * @defaultValue null
    */
   editingRows?: NoInfer<T>[] | DataTableEditingRows | null
   /**
    * A function that takes the row data as a parameter and returns a string to apply a particular class for the row.
    * The return value is added to the row's :classes array (see Vue.js class bindings).
+   * @defaultValue null
    */
   rowClass?: ((data: NoInfer<T>) => string | object | undefined) | null
   /**
    * A function that takes the row data as a parameter and returns the inline style object for the corresponding row.
    * The function may also return an array of style objects which will be merged.
    * The return value of this function is directly applied as a Vue.js style-binding on the table row.
+   * @defaultValue null
    */
   rowStyle?: ((data: NoInfer<T>) => object | object[] | undefined) | null
   /**
@@ -1111,15 +1138,18 @@ export interface DataTableProps<T = any> {
   scrollable?: boolean | undefined
   /**
    * Height of the scroll viewport in fixed pixels or the 'flex' keyword for a dynamic size.
+   * @defaultValue null
    */
   scrollHeight?: HintedString<'flex'> | undefined | null
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * Note: Currently only vertical orientation mode is supported.
+   * @defaultValue null
    */
   virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Items of the frozen part in scrollable DataTable.
+   * @defaultValue null
    */
   frozenValue?: NoInfer<T>[] | undefined | null
   /**
@@ -1149,22 +1179,27 @@ export interface DataTableProps<T = any> {
   highlightOnSelect?: boolean | undefined
   /**
    * Defines the size of the table.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
    * Inline style of the table element.
+   * @defaultValue null
    */
   tableStyle?: string | object | undefined | null
   /**
    * Style class of the table element.
+   * @defaultValue null
    */
   tableClass?: string | object | undefined | null
   /**
    * Used to pass all properties of the TableHTMLAttributes to table element inside the component.
+   * @defaultValue null
    */
   tableProps?: TableHTMLAttributes | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable filter input element inside the component.
+   * @defaultValue null
    */
   filterInputProps?: InputHTMLAttributes | undefined | null
   /**
@@ -1194,16 +1229,19 @@ export interface DataTableProps<T = any> {
   editButtonProps?: DataTableEditButtonPropsOptions | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {DataTablePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<DataTablePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

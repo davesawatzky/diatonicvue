@@ -159,6 +159,7 @@ export interface SplitterProps {
   gutterSize?: number | undefined
   /**
    * Storage identifier of a stateful Splitter.
+   * @defaultValue null
    */
   stateKey?: string | undefined | null
   /**
@@ -173,16 +174,19 @@ export interface SplitterProps {
   step?: number | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SplitterPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SplitterPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

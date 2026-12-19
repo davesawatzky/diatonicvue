@@ -318,34 +318,42 @@ export interface AutoCompleteContext {
 export interface AutoCompleteProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * An array of suggestions to display.
+   * @defaultValue null
    */
   suggestions?: unknown[] | null
   /**
    * Property name or getter function to use as the label of an option.
+   * @defaultValue undefined
    */
   optionLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function to use as the disabled flag of an option, defaults to false when not defined.
+   * @defaultValue undefined
    */
   optionDisabled?: string | ((data: any) => boolean) | undefined
   /**
    * Property name or getter function to use as the label of an option group.
+   * @defaultValue undefined
    */
   optionGroupLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function that refers to the children options of option group.
+   * @defaultValue undefined
    */
   optionGroupChildren?: string | ((data: any) => any[]) | undefined
   /**
@@ -380,6 +388,7 @@ export interface AutoCompleteProps {
   showClear?: boolean | undefined
   /**
    * Default text to display when no option is selected.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
@@ -389,6 +398,7 @@ export interface AutoCompleteProps {
   loading?: boolean | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -408,6 +418,7 @@ export interface AutoCompleteProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * A property to uniquely identify an option.
+   * @defaultValue null
    */
   dataKey?: string | undefined | null
   /**
@@ -438,60 +449,74 @@ export interface AutoCompleteProps {
   completeOnFocus?: boolean | undefined
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
+   * @defaultValue null
    */
   panelStyle?: object | undefined | null
   /**
    * Style class of the overlay.
+   * @defaultValue null
    */
   panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay overlay.
+   * @defaultValue null
    */
   overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay overlay.
+   * @defaultValue null
    */
   overlayClass?: string | object | undefined | null
   /**
    * Icon to display in the dropdown.
+   * @defaultValue null
    */
   dropdownIcon?: string | undefined | null
   /**
    * Style class of the dropdown button.
+   * @defaultValue null
    */
   dropdownClass?: string | object | undefined | null
   /**
    * Icon to display in loading state.
    * @deprecated since v4.0. Use 'loader' slot.
+   * @defaultValue null
    */
   loadingIcon?: string | undefined | null
   /**
    * Icon to display in loading state.
+   * @defaultValue null
    */
   loader?: string | undefined | null
   /**
    * Icon to display in chip remove action.
+   * @defaultValue null
    */
   removeTokenIcon?: string | undefined | null
   /**
    * Icon to display in chip remove action.
+   * @defaultValue null
    */
   chipIcon?: string | undefined | null
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
    * @type {VirtualScrollerProps}
+   * @defaultValue null
    */
   virtualScrollerOptions?: VirtualScrollerProps | null
   /**
@@ -511,6 +536,7 @@ export interface AutoCompleteProps {
   focusOnHover?: boolean | undefined
   /**
    * Locale to use in searching. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   searchLocale?: string | undefined
   /**
@@ -550,28 +576,34 @@ export interface AutoCompleteProps {
   fluid?: boolean | undefined | null
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {AutoCompletePassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<AutoCompletePassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

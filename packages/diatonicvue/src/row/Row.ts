@@ -76,6 +76,7 @@ export interface RowProps {
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {ButtonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<RowPassThroughOptions<any>>
 }

@@ -292,38 +292,47 @@ export interface SelectContext {
 export interface SelectProps {
   /**
    * Value of the component.
+   * @defaultValue undefined
    */
   modelValue?: unknown
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: unknown
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * An array of select items to display as the available options.
+   * @defaultValue undefined
    */
   options?: unknown[]
   /**
    * Property name or getter function to use as the label of an option.
+   * @defaultValue undefined
    */
   optionLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function to use as the value of an option, defaults to the option itself when not defined.
+   * @defaultValue undefined
    */
   optionValue?: string | ((data: any) => any) | undefined
   /**
    * Property name or getter function to use as the disabled flag of an option, defaults to false when not defined.
+   * @defaultValue undefined
    */
   optionDisabled?: string | ((data: any) => boolean) | undefined
   /**
    * Property name or getter function to use as the label of an option group.
+   * @defaultValue undefined
    */
   optionGroupLabel?: string | ((data: any) => string) | undefined
   /**
    * Property name or getter function that refers to the children options of option group.
+   * @defaultValue undefined
    */
   optionGroupChildren?: string | ((data: any) => any[]) | undefined
   /**
@@ -338,10 +347,12 @@ export interface SelectProps {
   filter?: boolean | undefined
   /**
    * Placeholder text to show when filter input is empty.
+   * @defaultValue undefined
    */
   filterPlaceholder?: string | undefined
   /**
    * Locale to use in filtering. The default locale is the host environment's current locale.
+   * @defaultValue undefined
    */
   filterLocale?: string | undefined
   /**
@@ -351,6 +362,7 @@ export interface SelectProps {
   filterMatchMode?: HintedString<'contains' | 'startsWith' | 'endsWith'> | undefined
   /**
    * Fields used when filtering the options, defaults to optionLabel.
+   * @defaultValue null
    */
   filterFields?: string[] | undefined | null
   /**
@@ -360,10 +372,12 @@ export interface SelectProps {
   editable?: boolean | undefined
   /**
    * Default text to display when no option is selected.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -383,6 +397,7 @@ export interface SelectProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * A property to uniquely identify an option.
+   * @defaultValue undefined
    */
   dataKey?: string | undefined
   /**
@@ -398,46 +413,56 @@ export interface SelectProps {
   /**
    * @deprecated since v4.0. Use 'labelId' instead.
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * @deprecated since v4.0. Use 'labelStyle' instead.
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'labelClass' instead.
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Identifier of the underlying label element.
+   * @defaultValue null
    */
   labelId?: string | undefined | null
   /**
    * Inline style of the label field.
+   * @defaultValue null
    */
   labelStyle?: object | undefined | null
   /**
    * Style class of the label field.
+   * @defaultValue null
    */
   labelClass?: string | object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayStyle' instead.
    * Inline style of the overlay panel.
+   * @defaultValue null
    */
   panelStyle?: object | undefined | null
   /**
    * @deprecated since v4.0. Use 'overlayClass' instead.
    * Style class of the overlay panel.
+   * @defaultValue null
    */
   panelClass?: string | object | undefined | null
   /**
    * Inline style of the overlay.
+   * @defaultValue null
    */
   overlayStyle?: object | undefined | null
   /**
    * Style class of the overlay.
+   * @defaultValue null
    */
   overlayClass?: string | object | undefined | null
   /**
@@ -452,18 +477,22 @@ export interface SelectProps {
   loading?: boolean | undefined
   /**
    * Icon to display in clear button.
+   * @defaultValue undefined
    */
   clearIcon?: string | undefined
   /**
    * Icon to display in the select.
+   * @defaultValue undefined
    */
   dropdownIcon?: string | undefined
   /**
    * Icon to display in filter input.
+   * @defaultValue undefined
    */
   filterIcon?: string | undefined
   /**
    * Icon to display in loading state.
+   * @defaultValue undefined
    */
   loadingIcon?: string | undefined
   /**
@@ -478,6 +507,7 @@ export interface SelectProps {
   resetFilterOnClear?: boolean
   /**
    * Whether to use the virtualScroller feature. The properties of VirtualScroller component can be used like an object in it.
+   * @defaultValue null
    */
   virtualScrollerOptions?: VirtualScrollerProps | null
   /**
@@ -542,28 +572,34 @@ export interface SelectProps {
   tabindex?: number | string | undefined
   /**
    * Defines a string value that labels an interactive element.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Identifier of the underlying input element.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SelectPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SelectPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

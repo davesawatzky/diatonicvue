@@ -150,10 +150,12 @@ export interface InputChipsState {
 export interface InputChipsProps {
   /**
    * Value of the component.
+   * @defaultValue null
    */
   modelValue?: unknown[] | null
   /**
    * Maximum number of entries allowed.
+   * @defaultValue null
    */
   max?: number | undefined | null
   /**
@@ -168,30 +170,37 @@ export interface InputChipsProps {
   allowDuplicate?: boolean | undefined
   /**
    * Separator char to add an item when pressed in addition to the enter key.
+   * @defaultValue null
    */
   separator?: string | undefined | null
   /**
    * Identifier of the focus input to match a label defined for the inputchips.
+   * @defaultValue null
    */
   inputId?: string | undefined | null
   /**
    * Style class of the input field.
+   * @defaultValue null
    */
   inputClass?: string | object | undefined | null
   /**
    * Inline style of the input field.
+   * @defaultValue null
    */
   inputStyle?: object | undefined | null
   /**
    * Used to pass all properties of the HTMLInputElement to the focusable input element inside the component.
+   * @defaultValue null
    */
   inputProps?: InputHTMLAttributes | undefined | null
   /**
    * Icon to display in chip remove action.
+   * @defaultValue undefined
    */
   removeTokenIcon?: string | undefined
   /**
    * Icon to display in chip remove action.
+   * @defaultValue undefined
    */
   chipIcon?: string | undefined
   /**
@@ -211,28 +220,34 @@ export interface InputChipsProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * Placeholder text for the input.
+   * @defaultValue null
    */
   placeholder?: string | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InputChipsPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InputChipsPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

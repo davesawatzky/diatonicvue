@@ -157,20 +157,20 @@ const value = ref('<div>Hello World!</div><div>DiatonicVue <b>Editor</b> Rocks</
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | string | - | Value of the content. |
-| defaultValue | Nullable<string> | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | The name attribute for the element, typically used in form submissions. |
-| placeholder | string | - | Placeholder text to show when editor is empty. |
+| modelValue | string | undefined | Value of the content. |
+| defaultValue | Nullable<string> | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | The name attribute for the element, typically used in form submissions. |
+| placeholder | string | undefined | Placeholder text to show when editor is empty. |
 | readonly | boolean | false | Whether to instantiate the editor to readonly mode. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the component should be disabled. |
-| formats | string[] | - | Whitelist of formats to display, see  <a target="_blank" href="https://quilljs.com/docs/formats/">here</a>  for available options. |
-| editorStyle | string \| object \| null | - | Inline style of the container. |
-| modules | unknown | - | Modules configuration, see  <a target="_blank" href="https://quilljs.com/docs/modules/">here</a>  for available options. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<EditorPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| formats | string[] | undefined | Whitelist of formats to display, see  <a target="_blank" href="https://quilljs.com/docs/formats/">here</a>  for available options. |
+| editorStyle | string \| object \| null | undefined | Inline style of the container. |
+| modules | unknown | undefined | Modules configuration, see  <a target="_blank" href="https://quilljs.com/docs/modules/">here</a>  for available options. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<EditorPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

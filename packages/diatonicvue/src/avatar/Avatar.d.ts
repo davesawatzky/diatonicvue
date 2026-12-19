@@ -75,14 +75,17 @@ export interface AvatarPassThroughOptions {
 export interface AvatarProps {
   /**
    * Defines the text to display.
+   * @defaultValue null
    */
   label?: string | undefined | null
   /**
    * Defines the icon to display.
+   * @defaultValue null
    */
   icon?: string | undefined | null
   /**
    * Defines the image to display.
+   * @defaultValue null
    */
   image?: string | undefined | null
   /**
@@ -97,24 +100,29 @@ export interface AvatarProps {
   shape?: HintedString<'square' | 'circle'> | undefined
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {AvatarPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<AvatarPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

@@ -97,34 +97,42 @@ export interface AccordionTabPassThroughAttributes {
 export interface AccordionTabProps {
   /**
    * Orientation of tab headers.
+   * @defaultValue undefined
    */
   header?: string | undefined
   /**
    * Inline style of the tab header.
+   * @defaultValue undefined
    */
   headerStyle?: any
   /**
    * Style class of the tab header.
+   * @defaultValue undefined
    */
   headerClass?: any
   /**
    * Used to pass all properties of the HTMLDivElement to the tab header.
+   * @defaultValue undefined
    */
   headerProps?: HTMLAttributes | undefined
   /**
    * Used to pass all properties of the HTMLAnchorElement to the focusable anchor element inside the tab header.
+   * @defaultValue undefined
    */
   headerActionProps?: AnchorHTMLAttributes | undefined
   /**
    * Inline style of the tab content.
+   * @defaultValue undefined
    */
   contentStyle?: any
   /**
    * Style class of the tab content.
+   * @defaultValue undefined
    */
   contentClass?: any
   /**
    * Used to pass all properties of the HTMLDivElement to the tab content.
+   * @defaultValue undefined
    */
   contentProps?: HTMLAttributes | undefined
   /**
@@ -134,16 +142,19 @@ export interface AccordionTabProps {
   disabled?: boolean | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {AccordionTabPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<AccordionTabPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
 }

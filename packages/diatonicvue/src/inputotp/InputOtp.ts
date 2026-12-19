@@ -154,19 +154,22 @@ export interface InputOtpTemplateEvents {
 export interface InputOtpProps {
   /**
    * Specifies whether a inputotp should be checked or not.
-   * @defaultValue null
+   * @defaultValue undefined
    */
   modelValue?: boolean | string | undefined
   /**
    * The default value for the input when not controlled by `modelValue`.
+   * @defaultValue undefined
    */
   defaultValue?: boolean | string | undefined
   /**
    * The name attribute for the element, typically used in form submissions.
+   * @defaultValue undefined
    */
   name?: string | undefined
   /**
    * Defines the size of the component.
+   * @defaultValue null
    */
   size?: HintedString<'small' | 'large'> | undefined | null
   /**
@@ -196,6 +199,7 @@ export interface InputOtpProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * Index of the element in tabbing order.
+   * @defaultValue null
    */
   tabindex?: number | undefined | null
   /**
@@ -215,20 +219,24 @@ export interface InputOtpProps {
   integerOnly?: boolean | undefined
   /**
    * Form control object, typically used for handling validation and form state.
+   * @defaultValue undefined
    */
   formControl?: Record<string, any> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {InputOtpPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<InputOtpPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

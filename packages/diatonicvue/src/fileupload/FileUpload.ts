@@ -325,10 +325,12 @@ export interface FileUploadState {
 export interface FileUploadProps {
   /**
    * Name of the request parameter to identify the files at backend.
+   * @defaultValue null
    */
   name?: string | undefined | null
   /**
    * Remote url to upload the files.
+   * @defaultValue null
    */
   url?: string | undefined | null
   /**
@@ -343,6 +345,7 @@ export interface FileUploadProps {
   multiple?: boolean | undefined
   /**
    * Pattern to restrict the allowed file types such as 'image/*'.
+   * @defaultValue null
    */
   accept?: string | undefined | null
   /**
@@ -357,6 +360,7 @@ export interface FileUploadProps {
   auto?: boolean | undefined
   /**
    * Maximum file size allowed in bytes.
+   * @defaultValue null
    */
   maxFileSize?: number | undefined | null
   /**
@@ -376,6 +380,7 @@ export interface FileUploadProps {
   invalidFileTypeMessage?: string | undefined
   /**
    * Maximum number of files that can be uploaded.
+   * @defaultValue null
    */
   fileLimit?: number | undefined | null
   /**
@@ -390,10 +395,12 @@ export interface FileUploadProps {
   previewWidth?: number | undefined
   /**
    * Label of the choose button. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   chooseLabel?: string | undefined | null
   /**
    * Label of the upload button. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue null
    */
   uploadLabel?: string | undefined | null
   /**
@@ -402,7 +409,7 @@ export interface FileUploadProps {
    */
   cancelLabel?: string | undefined | null
   /**
-   * Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to DiatonicVue Locale configuration.
+   * Whether to use the default upload or a manual implementation defined in uploadHandler callback.
    * @defaultValue false
    */
   customUpload?: boolean | undefined
@@ -418,22 +425,27 @@ export interface FileUploadProps {
   showCancelButton?: boolean | undefined
   /**
    * Icon of the choose button.
+   * @defaultValue undefined
    */
   chooseIcon?: string | undefined
   /**
    * Icon of the upload button.
+   * @defaultValue undefined
    */
   uploadIcon?: string | undefined
   /**
    * Icon of the cancel button.
+   * @defaultValue undefined
    */
   cancelIcon?: string | undefined
   /**
    * Inline style of the component.
+   * @defaultValue undefined
    */
   style?: any
   /**
    * Style class of the component.
+   * @defaultValue undefined
    */
   class?: any
   /**
@@ -456,16 +468,19 @@ export interface FileUploadProps {
   cancelButtonProps?: object | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {FileUploadPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<FileUploadPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

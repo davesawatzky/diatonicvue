@@ -382,31 +382,31 @@ const size = ref();
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| value | unknown | - | Value of the checkbox. |
-| modelValue | unknown | - | Value binding of the checkbox. |
-| defaultValue | unknown | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | Name of the input element. |
-| binary | boolean | - | Allows to select a boolean value instead of multiple values. |
-| indeterminate | boolean | - | When present, it specifies input state as indeterminate. |
-| size | "small" \| "large" \| null | - | Defines the size of the component. |
+| value | unknown | undefined | Value of the checkbox. |
+| modelValue | unknown | undefined | Value binding of the checkbox. |
+| defaultValue | unknown | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | Name of the input element. |
+| binary | boolean | false | Allows to select a boolean value instead of multiple values. |
+| indeterminate | boolean | false | When present, it specifies input state as indeterminate. |
+| size | "small" \| "large" \| null | null | Defines the size of the component. |
 | fluid | boolean \| null | null | Spans 100% width of the container when enabled. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
-| disabled | boolean | - | When present, it specifies that the element should be disabled. |
+| disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | variant | HintedString<"outlined" \| "filled"> \| null | null | Specifies the input variant of the component. |
-| readonly | boolean | - | When present, it specifies that an input field is read-only. |
-| required | boolean | - | When present, it specifies that the element is required. |
-| tabindex | number \| null | - | Index of the element in tabbing order. |
-| trueValue | unknown | - | Value in checked state. |
-| falseValue | unknown | - | Value in unchecked state. |
-| inputId | string \| null | - | Identifier of the underlying input element. |
-| inputClass | object \| null | - | Style class of the input field. |
-| inputStyle | string \| object \| null | - | Inline style of the input field. |
-| ariaLabelledby | string \| null | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel | string \| null | - | Establishes a string value that labels the component. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<CheckboxPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| readonly | boolean | false | When present, it specifies that an input field is read-only. |
+| required | boolean | false | When present, it specifies that the element is required. |
+| tabindex | number \| null | null | Index of the element in tabbing order. |
+| trueValue | unknown | true | Value in checked state. |
+| falseValue | unknown | false | Value in unchecked state. |
+| inputId | string \| null | null | Identifier of the underlying input element. |
+| inputClass | object \| null | null | Style class of the input field. |
+| inputStyle | string \| object \| null | null | Inline style of the input field. |
+| ariaLabelledby | string \| null | null | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string \| null | null | Establishes a string value that labels the component. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<CheckboxPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

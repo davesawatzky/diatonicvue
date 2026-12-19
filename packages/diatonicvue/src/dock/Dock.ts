@@ -178,6 +178,7 @@ export interface DockRouterBindProps {
 export interface DockProps {
   /**
    * MenuModel instance to define the action items.
+   * @defaultValue undefined
    */
   model?: MenuItem[] | undefined
   /**
@@ -187,10 +188,12 @@ export interface DockProps {
   position?: HintedString<'bottom' | 'top' | 'left' | 'right'> | undefined
   /**
    * Style class of the element.
+   * @defaultValue undefined
    */
   class?: any
   /**
    * Inline style of the element.
+   * @defaultValue undefined
    */
   style?: any
   /**
@@ -201,10 +204,12 @@ export interface DockProps {
   /**
    * Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'.
    * @type {DockTooltipOptions}
+   * @defaultValue undefined
    */
   tooltipOptions?: DockTooltipOptions
   /**
    * Unique identifier of the menu.
+   * @defaultValue null
    */
   menuId?: string | undefined | null
   /**
@@ -214,24 +219,29 @@ export interface DockProps {
   tabindex?: number | string | undefined
   /**
    * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+   * @defaultValue null
    */
   ariaLabelledby?: string | undefined | null
   /**
    * Establishes a string value that labels the component.
+   * @defaultValue null
    */
   ariaLabel?: string | undefined | null
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {DockPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<DockPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

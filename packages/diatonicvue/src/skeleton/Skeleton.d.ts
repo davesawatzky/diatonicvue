@@ -68,6 +68,7 @@ export interface SkeletonProps {
   shape?: HintedString<'rectangle' | 'circle'> | undefined
   /**
    * Size of the Circle or Square.
+   * @defaultValue null
    */
   size?: string | undefined | null
   /**
@@ -82,6 +83,7 @@ export interface SkeletonProps {
   height?: string | undefined
   /**
    * Border radius of the element, defaults to value from theme.
+   * @defaultValue null
    */
   borderRadius?: string | undefined | null
   /**
@@ -91,16 +93,19 @@ export interface SkeletonProps {
   animation?: HintedString<'wave' | 'none'> | undefined
   /**
    * It generates scoped CSS variables using design tokens for the component.
+   * @defaultValue undefined
    */
   dt?: DesignToken<any>
   /**
    * Used to pass attributes to DOM elements inside the component.
    * @type {SkeletonPassThroughOptions}
+   * @defaultValue undefined
    */
   pt?: PassThrough<SkeletonPassThroughOptions>
   /**
    * Used to configure passthrough(pt) options of the component.
    * @type {PassThroughOptions}
+   * @defaultValue undefined
    */
   ptOptions?: PassThroughOptions
   /**

@@ -563,7 +563,7 @@ const items = ref([
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| model | MenuItem[] | - | MenuModel instance to define the action items. |
+| model | MenuItem[] | undefined | MenuModel instance to define the action items. |
 | visible | boolean | false | Specifies the visibility of the overlay. |
 | direction | HintedString<"left" \| "right" \| "up" \| "down" \| "up-left" \| "up-right" \| "down-left" \| "down-right"> | up | Specifies the opening direction of actions. |
 | transitionDelay | number | 30 | Transition delay step for each action item. |
@@ -572,22 +572,22 @@ const items = ref([
 | mask | boolean | false | Whether to show a mask element behind the speeddial. |
 | disabled | boolean | false | Whether the component is disabled. |
 | hideOnClickOutside | boolean | true | Whether the actions close when clicked outside. |
-| buttonClass | any | - | Style class of the button element. |
-| maskStyle | any | - | Inline style of the mask element. |
-| maskClass | string | - | Style class of the mask element. |
-| showIcon | string | - | Show icon of the button element. |
-| hideIcon | string | - | Hide icon of the button element. |
+| buttonClass | any | undefined | Style class of the button element. |
+| maskStyle | any | undefined | Inline style of the mask element. |
+| maskClass | string | undefined | Style class of the mask element. |
+| showIcon | string | undefined | Show icon of the button element. |
+| hideIcon | string | undefined | Hide icon of the button element. |
 | rotateAnimation | boolean | true | Defined to rotate showIcon when hideIcon is not present. |
-| class | any | - | Style class of the element. |
-| style | any | - | Inline style of the element. |
-| tooltipOptions | SpeedDialTooltipOptions | - | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
+| class | any | undefined | Style class of the element. |
+| style | any | undefined | Inline style of the element. |
+| tooltipOptions | SpeedDialTooltipOptions | undefined | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
 | buttonProps | object | { rounded: true  } | Used to pass all properties of the ButtonProps to the button component. |
 | actionButtonProps | object | { severity: 'secondary', rounded: true, size: 'small' } | Used to pass all properties of the ButtonProps to the item component. |
-| ariaLabel | string \| null | - | Defines a string value that labels an interactive list element. |
-| ariaLabelledby | string \| null | - | Identifier of the underlying list element. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<SpeedDialPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| ariaLabel | string \| null | null | Defines a string value that labels an interactive list element. |
+| ariaLabelledby | string \| null | null | Identifier of the underlying list element. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<SpeedDialPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

@@ -199,19 +199,19 @@ const value = ref(null);
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| modelValue | number | - | Value of the rating. |
-| defaultValue | number | - | The default value for the input when not controlled by  `modelValue` . |
-| name | string | - | Name of the element. |
+| modelValue | number | undefined | Value of the rating. |
+| defaultValue | number | undefined | The default value for the input when not controlled by  `modelValue` . |
+| name | string | undefined | Name of the element. |
 | invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
 | disabled | boolean | false | When present, it specifies that the element should be disabled. |
 | readonly | boolean | false | When present, it specifies that component is read-only. |
 | stars | number | 5 | Number of stars. |
-| onIcon | string | - | Icon for the on state. |
-| offIcon | string | - | Icon for the off state. |
-| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<RatingPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| onIcon | string | undefined | Icon for the on state. |
+| offIcon | string | undefined | Icon for the off state. |
+| formControl | Record<string, any> | undefined | Form control object, typically used for handling validation and form state. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<RatingPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 
 ## Pass Through Options

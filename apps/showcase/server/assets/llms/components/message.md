@@ -344,15 +344,15 @@ Message provides small and large sizes as alternatives to the base.
 | closable | boolean | false | Whether the message can be closed manually using the close icon. |
 | sticky | boolean | true |  |
 | life | number \| null | null | Delay in milliseconds to close the message automatically. |
-| icon | string | - | Display a custom icon for the message. |
-| closeIcon | string | - | Icon to display in the message close button. |
-| closeButtonProps | ButtonHTMLAttributes \| null | - | Used to pass all properties of the HTMLButtonElement to the close button. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<MessagePassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| icon | string | undefined | Display a custom icon for the message. |
+| closeIcon | string | undefined | Icon to display in the message close button. |
+| closeButtonProps | ButtonHTMLAttributes \| null | null | Used to pass all properties of the HTMLButtonElement to the close button. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<MessagePassThroughOptions<any>> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
-| size | HintedString<"small" \| "large"> \| null | - | Defines the size of the component. |
-| variant | HintedString<"outlined" \| "simple"> \| null | undefined | Specifies the variant of the component. |
+| size | HintedString<"small" \| "large"> \| null | null | Defines the size of the component. |
+| variant | HintedString<"outlined" \| "simple"> \| null | null | Specifies the variant of the component. |
 
 ## Pass Through Options
 

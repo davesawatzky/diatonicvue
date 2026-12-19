@@ -302,10 +302,10 @@ const selectMember = (member) => {
 | appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
 | baseZIndex | number | 0 | Base zIndex value to use in layering. |
 | autoZIndex | boolean | true | Whether to automatically manage layering. |
-| breakpoints | PopoverBreakpoints \| null | - | Object literal to define widths per screen size. |
-| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
-| pt | PassThrough<PopoverPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
-| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| breakpoints | PopoverBreakpoints \| null | null | Object literal to define widths per screen size. |
+| dt | any | undefined | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<PopoverPassThroughOptions> | undefined | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | undefined | Used to configure passthrough(pt) options of the component. |
 | unstyled | boolean | false | When enabled, it removes component related styles in the core. |
 | closeOnEscape | boolean | true | Specifies if pressing escape key should hide the dialog. |
 
