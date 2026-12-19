@@ -258,7 +258,7 @@ Menubar offers item customization with the item template that receives the menui
             <template #end>
                 <div class="flex items-center gap-2">
                     <InputText placeholder="Search" type="text" class="w-32 sm:w-auto" />
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                 </div>
             </template>
         </Menubar>

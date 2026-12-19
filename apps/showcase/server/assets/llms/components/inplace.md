@@ -41,7 +41,7 @@ Any content such as an image can be placed inside an Inplace.
         </span>
     </template>
     <template #content>
-        <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://primefaces.org/cdn/primevue/images/nature/nature8.jpg" />
+        <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
     </template>
 </Inplace>
 ```
@@ -60,7 +60,7 @@ Any content such as an image can be placed inside an Inplace.
                 </span>
             </template>
             <template #content>
-                <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://primefaces.org/cdn/primevue/images/nature/nature8.jpg" />
+                <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
             </template>
         </Inplace>
     </div>

@@ -1,6 +1,6 @@
 # DiatonicVue Documentation
 
-Generated: 2026-12-18
+Generated: 2026-12-19
 
 ---
 
@@ -1645,7 +1645,7 @@ export default defineNuxtConfig({
 })
 ```
 
-## Use Diatonic Vue
+## useDiatonicVue
 
 The module installs the DiatonicVue plugin by default. Disable this option if you prefer to configure DiatonicVue manually e.g. with a Nuxt plugin.
 
@@ -2968,7 +2968,7 @@ Custom content for a header is defined with the default slot. The optional as pr
     <AccordionPanel value="0">
         <AccordionHeader>
             <span class="flex items-center gap-2 w-full">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                 <span class="font-bold whitespace-nowrap">Amy Elsner</span>
                 <Badge value="3" class="ml-auto mr-2" />
             </span>
@@ -2983,7 +2983,7 @@ Custom content for a header is defined with the default slot. The optional as pr
     <AccordionPanel value="1">
         <AccordionHeader>
             <span class="flex items-center gap-2 w-full">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
                 <span class="font-bold whitespace-nowrap">Onyama Limba</span>
                 <Badge value="4" class="ml-auto mr-2" />
             </span>
@@ -2998,7 +2998,7 @@ Custom content for a header is defined with the default slot. The optional as pr
     <AccordionPanel value="2">
         <AccordionHeader>
             <span class="flex items-center gap-2 w-full">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
                 <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
                 <Badge value="2" class="ml-auto mr-2" />
             </span>
@@ -3023,7 +3023,7 @@ Custom content for a header is defined with the default slot. The optional as pr
             <AccordionPanel value="0">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Amy Elsner</span>
                         <Badge value="3" class="ml-auto mr-2" />
                     </span>
@@ -3038,7 +3038,7 @@ Custom content for a header is defined with the default slot. The optional as pr
             <AccordionPanel value="1">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Onyama Limba</span>
                         <Badge value="4" class="ml-auto mr-2" />
                     </span>
@@ -3053,7 +3053,7 @@ Custom content for a header is defined with the default slot. The optional as pr
             <AccordionPanel value="2">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
                         <Badge value="2" class="ml-auto mr-2" />
                     </span>
@@ -3207,17 +3207,17 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
 
 <div class="flex flex-wrap justify-center gap-8">
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Jenna Thompson</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Isabel Garcia</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Xavier Mason</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
@@ -4318,11 +4318,11 @@ Grouping is available by wrapping multiple Avatar components inside an AvatarGro
 <template>
     <div class="card flex justify-center">
         <AvatarGroup>
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" shape="circle" />
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-xuxuefeng/128/128" shape="circle" />
             <Avatar label="+2" shape="circle" />
         </AvatarGroup>
     </div>
@@ -4403,7 +4403,7 @@ Use the image property to display an image as an Avatar.
 <Avatar image="/images/avatar/onyamalimba.png" shape="circle" />
 
 <OverlayBadge value="4" severity="danger" class="inline-flex">
-    <Avatar class="p-overlay-badge" image="https://primefaces.org/cdn/primevue/images/organization/walter.jpg" size="xlarge" />
+    <Avatar class="p-overlay-badge" image="https://picsum.photos/seed/org-walter/128/128" size="xlarge" />
 </OverlayBadge>
 
 <Avatar image="https://www.gravatar.com/avatar/05dfd4b41340d09cae045235eb0893c3?d=mp" class="flex items-center justify-center mr-2" size="xlarge" />
@@ -4418,15 +4418,15 @@ Use the image property to display an image as an Avatar.
         <div class="flex flex-wrap gap-8">
             <div class="flex-auto">
                 <h5>Image</h5>
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="mr-2" size="xlarge" shape="circle" />
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" class="mr-2" size="large" shape="circle" />
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" class="mr-2" size="xlarge" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" class="mr-2" size="large" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
             </div>
 
             <div class="flex-auto">
                 <h5>Badge</h5>
                 <OverlayBadge value="4" severity="danger" class="inline-flex">
-                    <Avatar class="p-overlay-badge" image="https://primefaces.org/cdn/primevue/images/organization/walter.jpg" size="xlarge" />
+                    <Avatar class="p-overlay-badge" image="https://picsum.photos/seed/org-walter/128/128" size="xlarge" />
                 </OverlayBadge>
             </div>
 
@@ -6246,7 +6246,7 @@ Card provides header , title , subtitle , content and footer as the named templa
 <template>
     <Card style="width: 25rem; overflow: hidden">
         <template #header>
-            <img alt="user header" src="https://primefaces.org/cdn/primevue/images/usercard.png" />
+            <img alt="user header" src="https://picsum.photos/seed/usercard/600/300" />
         </template>
         <template #title>Advanced Card</template>
         <template #subtitle>Card subtitle</template>
@@ -9841,10 +9841,10 @@ The image property is used to display an image like an avatar.
 ```vue
 <template>
     <div class="card flex flex-wrap gap-2">
-        <Chip label="Amy Elsner" image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" />
+        <Chip label="Amy Elsner" image="https://picsum.photos/seed/avatar-amyelsner/128/128" />
         <Chip label="Asiya Javayant" image=https://primefaces.org/cdn/primevue"/images/avatar/asiyajavayant.png" />
-        <Chip label="Onyama Limba" image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" />
-        <Chip label="Xuxue Feng" image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" removable />
+        <Chip label="Onyama Limba" image="https://picsum.photos/seed/avatar-onyamalimba/128/128" />
+        <Chip label="Xuxue Feng" image="https://picsum.photos/seed/avatar-xuxuefeng/128/128" removable />
     </div>
 </template>
 
@@ -10621,7 +10621,7 @@ const toast = useToast();
 
 const requireConfirmation = (event) => {
     confirm.require({
-        target: event.currentTarget,
+        target: event.currentTarget as HTMLElement,
         group: 'headless',
         message: 'Save your current process?',
         accept: () => {
@@ -10690,7 +10690,7 @@ const toast = useToast();
 
 const showTemplate = (event) => {
     confirm.require({
-        target: event.currentTarget,
+        target: event.currentTarget as HTMLElement,
         group: 'templating',
         message: 'Please confirm to proceed moving forward.',
         icon: 'di di-exclamation-circle',
@@ -15690,7 +15690,7 @@ Header and Footer sections allow customization via templating.
 <Dialog v-model:visible="visible" modal header="Edit Profile" :style="{ width: '25rem' }">
     <template #header>
         <div class="inline-flex items-center justify-center gap-2">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             <span class="font-bold whitespace-nowrap">Amy Elsner</span>
         </div>
     </template>
@@ -15720,7 +15720,7 @@ Header and Footer sections allow customization via templating.
         <Dialog v-model:visible="visible" modal header="Edit Profile" :style="{ width: '25rem' }">
             <template #header>
                 <div class="inline-flex items-center justify-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold whitespace-nowrap">Amy Elsner</span>
                 </div>
             </template>
@@ -17082,7 +17082,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
                     <div class="mt-auto">
                         <hr class="mb-4 mx-4 border-t border-0 border-surface-200 dark:border-surface-700" />
                         <a v-ripple class="m-4 flex items-center cursor-pointer p-4 gap-2 rounded text-surface-700 hover:bg-surface-100 dark:text-surface-0 dark:hover:bg-surface-800 duration-150 transition-colors p-ripple">
-                            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                             <span class="font-bold">Amy Elsner</span>
                         </a>
                     </div>
@@ -17252,7 +17252,7 @@ Custom content at the header and footer sections is displayed with templating.
         <Drawer v-model:visible="visible">
             <template #header>
                 <div class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold">Amy Elsner</span>
                 </div>
             </template>
@@ -17826,7 +17826,7 @@ Legend section can be customized with custom content using templating.
         <Fieldset>
             <template #legend>
                 <div class="flex items-center pl-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold p-2">Amy Elsner</span>
                 </div>
             </template>
@@ -18918,8 +18918,8 @@ const slideButtonIcon = computed(() => {
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -18990,8 +18990,8 @@ const responsiveOptions = ref([
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -19020,8 +19020,8 @@ Galleria requires a value as a collection of images, item template for the highe
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -19098,8 +19098,8 @@ const responsiveOptions = ref([
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -19186,8 +19186,8 @@ const prev = () => {
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -19264,8 +19264,8 @@ const responsiveOptions = ref([
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -19363,8 +19363,8 @@ onMounted(() => {
 ```json
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },
@@ -19984,7 +19984,7 @@ Enabling preview mode displays a modal layer when the image is clicked to provid
 ```vue
 <template>
     <div class="card flex justify-center">
-        <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" preview />
+        <Image src="https://picsum.photos/seed/galleria-galleria10/800/600" alt="Image" width="250" preview />
     </div>
 </template>
 ```
@@ -20021,10 +20021,10 @@ An eye icon is displayed by default when the image is hovered in preview mode, u
                 <i class="di di-search"></i>
             </template>
             <template #image>
-                <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250" />
+                <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="image" width="250" />
             </template>
             <template #preview="slotProps">
-                <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="preview" :style="slotProps.style" @click="slotProps.onClick" />
+                <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="preview" :style="slotProps.style" @click="slotProps.onClick" />
             </template>
         </Image>
     </div>
@@ -20307,7 +20307,7 @@ Any content such as an image can be placed inside an Inplace.
         </span>
     </template>
     <template #content>
-        <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://primefaces.org/cdn/primevue/images/nature/nature8.jpg" />
+        <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
     </template>
 </Inplace>
 ```
@@ -20326,7 +20326,7 @@ Any content such as an image can be placed inside an Inplace.
                 </span>
             </template>
             <template #content>
-                <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://primefaces.org/cdn/primevue/images/nature/nature8.jpg" />
+                <img class="w-full sm:w-80 shadow-md" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
             </template>
         </Inplace>
     </div>
@@ -24703,7 +24703,7 @@ MegaMenu offers item customization with the item template that receives the menu
                 </div>
             </template>
             <template #end>
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             </template>
         </MegaMenu>
     </div>
@@ -25172,7 +25172,7 @@ Menu offers item customization with the item template that receives the menuitem
     </template>
     <template #end>
         <button v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-4 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-none cursor-pointer transition-colors duration-200">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="mr-2" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" class="mr-2" shape="circle" />
             <span class="inline-flex flex-col items-start">
                 <span class="font-bold">Amy Elsner</span>
                 <span class="text-sm">Admin</span>
@@ -25217,7 +25217,7 @@ Menu offers item customization with the item template that receives the menuitem
             </template>
             <template #end>
                 <button v-ripple class="relative overflow-hidden w-full border-0 bg-transparent flex items-start p-2 pl-4 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-none cursor-pointer transition-colors duration-200">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="mr-2" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" class="mr-2" shape="circle" />
                     <span class="inline-flex flex-col items-start">
                         <span class="font-bold">Amy Elsner</span>
                         <span class="text-sm">Admin</span>
@@ -25568,7 +25568,7 @@ Menubar offers item customization with the item template that receives the menui
             <template #end>
                 <div class="flex items-center gap-2">
                     <InputText placeholder="Search" type="text" class="w-32 sm:w-auto" />
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                 </div>
             </template>
         </Menubar>
@@ -25781,7 +25781,7 @@ Icon property and the icon slots are available to customize the icon of the mess
         <Message severity="info" icon="di di-send">Info Message</Message>
         <Message severity="success">
             <template #icon>
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             </template>
             <span class="ml-2">How may I help you?</span>
         </Message>
@@ -27624,7 +27624,7 @@ const data = ref({
     type: 'person',
     styleClass: 'bg-indigo-100! text-white rounded-xl',
     data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+        image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
         name: 'Amy Elsner',
         title: 'CEO'
     },
@@ -27634,7 +27634,7 @@ const data = ref({
             type: 'person',
             styleClass: 'bg-purple-100! text-white rounded-xl',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+                image: 'https://picsum.photos/seed/avatar-annafali/128/128',
                 name: 'Anna Fali',
                 title: 'CMO'
             },
@@ -27654,7 +27654,7 @@ const data = ref({
             type: 'person',
             styleClass: 'bg-teal-100! text-white rounded-xl',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+                image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
                 name: 'Stephen Shaw',
                 title: 'CTO'
             },
@@ -27734,7 +27734,7 @@ const data = ref({
     key: '0',
     type: 'person',
     data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+        image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
         name: 'Amy Elsner',
         title: 'CEO'
     },
@@ -27743,7 +27743,7 @@ const data = ref({
             key: '0_0',
             type: 'person',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+                image: 'https://picsum.photos/seed/avatar-annafali/128/128',
                 name: 'Anna Fali',
                 title: 'CMO'
             },
@@ -27762,7 +27762,7 @@ const data = ref({
             key: '0_1',
             type: 'person',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+                image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
                 name: 'Stephen Shaw',
                 title: 'CTO'
             },
@@ -28173,7 +28173,7 @@ Paginator elements can be customized using the template property using the prede
 <Paginator v-model:first="first" :rows="1" :totalRecords="12" template="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink" />
 
 <div class="p-4 text-center">
-    <img :src="\`https://primefaces.org/cdn/primevue/images/nature/nature\${first + 1}.jpg\`" :alt="first" class="rounded w-full sm:w-[30rem]" />
+    <img :src="\`https://picsum.photos/seed/nature-nature\${first + 1}/800/600\`" :alt="first" class="rounded w-full sm:w-[30rem]" />
 </div>
 ```
 
@@ -28186,7 +28186,7 @@ Paginator elements can be customized using the template property using the prede
         <Paginator v-model:first="first" :rows="1" :totalRecords="12" template="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink" />
 
         <div class="p-4 text-center">
-            <img :src="\`https://primefaces.org/cdn/primevue/images/nature/nature\${first + 1}.jpg\`" :alt="first" class="rounded w-full sm:w-[30rem]" />
+            <img :src="\`https://picsum.photos/seed/nature-nature\${first + 1}/800/600\`" :alt="first" class="rounded w-full sm:w-[30rem]" />
         </div>
     </div>
 </template>
@@ -28337,7 +28337,7 @@ Header, icons and footer sections of the panel are customizable via templating.
 <Panel toggleable>
     <template #header>
         <div class="flex items-center gap-2">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             <span class="font-bold">Amy Elsner</span>
         </div>
     </template>
@@ -28371,7 +28371,7 @@ Header, icons and footer sections of the panel are customizable via templating.
         <Panel toggleable>
             <template #header>
                 <div class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold">Amy Elsner</span>
                 </div>
             </template>
@@ -32928,15 +32928,6 @@ SelectButton is used to choose single or multiple items from a list using button
 
 Screen Reader SelectButton component uses ToggleButton internally and has group role. Value to describe the component can be provided via aria-labelledby property. Keyboard Support Keyboard interaction is derived from the native browser handling of checkboxs in a group. Key Function tab Moves focus to the next the focusable element in the page tab sequence. shift + tab Moves focus to the previous the focusable element in the page tab sequence. space Toggles the checked state of a button.
 
-**Basic Usage:**
-
-```vue
-<span id="label_number">Number</span>
-<Slider aria-labelledby="label_number" />
-
-<Slider aria-label="Number" />
-```
-
 ## Basic
 
 SelectButton is used with the v-model property for two-way value binding along with the options collection. Label and value of an option are defined with the optionLabel and optionValue properties respectively. Note that, when options are simple primitive values such as a string array, no optionLabel and optionValue would be necessary.
@@ -33668,7 +33659,7 @@ Image filter implementation using multiple sliders.
 **Basic Usage:**
 
 ```vue
-<img alt="user header" class="w-full md:w-80 rounded mb-6" src="https://primefaces.org/cdn/primevue/images/card-vue.jpg" :style="filterStyle" />
+<img alt="user header" class="w-full md:w-80 rounded mb-6" src="https://picsum.photos/seed/card-vue/600/300" :style="filterStyle" />
 <SelectButton v-model="filter" :options="filterOptions" optionLabel="label" optionValue="value" class="mb-4" />
 <Slider v-model="filterValues[filter]" class="w-56" :min="0" :max="200" />
 ```
@@ -33679,7 +33670,7 @@ Image filter implementation using multiple sliders.
 ```vue
 <template>
     <div class="card flex flex-col items-center justify-center">
-        <img alt="user header" class="w-full md:w-80 rounded mb-6" src="https://primefaces.org/cdn/primevue/images/card-vue.jpg" :style="filterStyle" />
+        <img alt="user header" class="w-full md:w-80 rounded mb-6" src="https://picsum.photos/seed/card-vue/600/300" :style="filterStyle" />
         <SelectButton v-model="filter" :options="filterOptions" optionLabel="label" optionValue="value" class="mb-4" />
         <Slider v-model="filterValues[filter]" class="w-56" :min="0" :max="200" />
     </div>
@@ -36933,16 +36924,16 @@ Custom content for a tab is defined with the default slot. The optional as prope
 <Tabs value="0">
     <TabList>
         <Tab value="0" as="div" class="flex items-center gap-2">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             <span class="font-bold whitespace-nowrap">Amy Elsner</span>
         </Tab>
         <Tab value="1" as="div" class="flex items-center gap-2">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
             <span class="font-bold whitespace-nowrap">Onyama Limba</span>
         </Tab>
         <Tab v-slot="slotProps" value="2" asChild>
             <div :class="['flex items-center gap-2', slotProps.class]" @click="slotProps.onClick" v-bind="slotProps.a11yAttrs">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
                 <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
                 <Badge value="2" />
             </div>
@@ -36978,16 +36969,16 @@ Custom content for a tab is defined with the default slot. The optional as prope
         <Tabs value="0">
             <TabList>
                 <Tab value="0" as="div" class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold whitespace-nowrap">Amy Elsner</span>
                 </Tab>
                 <Tab value="1" as="div" class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
                     <span class="font-bold whitespace-nowrap">Onyama Limba</span>
                 </Tab>
                 <Tab v-slot="slotProps" value="2" asChild>
                     <div :class="['flex items-center gap-2', slotProps.class]" @click="slotProps.onClick" v-bind="slotProps.a11yAttrs">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
                         <Badge value="2" />
                     </div>
@@ -38954,7 +38945,7 @@ const interval = ref();
 
 onUnmounted(() => {
     if (interval.value) {
-        clearInterval(interval.value);
+        if (interval.value) clearInterval(interval.value);
     }
 })
 
@@ -39198,7 +39189,7 @@ Custom content inside a message is defined with the message template.
     <template #message="slotProps">
         <div class="flex flex-col items-start flex-auto">
             <div class="flex items-center gap-2">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                 <span class="font-bold">Amy Elsner</span>
             </div>
             <div class="font-medium text-lg my-4">{{ slotProps.message.summary }}</div>
@@ -39219,7 +39210,7 @@ Custom content inside a message is defined with the message template.
             <template #message="slotProps">
                 <div class="flex flex-col items-start flex-auto">
                     <div class="flex items-center gap-2">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                         <span class="font-bold">Amy Elsner</span>
                     </div>
                     <div class="font-medium text-lg my-4">{{ slotProps.message.summary }}</div>
@@ -40084,7 +40075,7 @@ A customized toolbar with navigation bar functionality.
     <template #end>
         <div class="flex items-center gap-2">
             <Button label="Share" severity="contrast" size="small" />
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" style="width: 32px; height: 32px" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" style="width: 32px; height: 32px" />
         </div>
     </template>
 </Toolbar>
@@ -40118,7 +40109,7 @@ A customized toolbar with navigation bar functionality.
             <template #end>
                 <div class="flex items-center gap-2">
                     <Button label="Share" severity="contrast" size="small" />
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" style="width: 32px; height: 32px" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" style="width: 32px; height: 32px" />
                 </div>
             </template>
         </Toolbar>

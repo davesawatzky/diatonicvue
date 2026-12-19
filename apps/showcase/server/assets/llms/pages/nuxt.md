@@ -125,7 +125,7 @@ export default defineNuxtConfig({
 })
 ```
 
-## Use Diatonic Vue
+## useDiatonicVue
 
 The module installs the DiatonicVue plugin by default. Disable this option if you prefer to configure DiatonicVue manually e.g. with a Nuxt plugin.
 

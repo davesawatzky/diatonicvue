@@ -85,7 +85,7 @@ const interval = ref();
 
 onUnmounted(() => {
     if (interval.value) {
-        clearInterval(interval.value);
+        if (interval.value) clearInterval(interval.value);
     }
 })
 
@@ -311,7 +311,7 @@ Custom content inside a message is defined with the message template.
     <template #message="slotProps">
         <div class="flex flex-col items-start flex-auto">
             <div class="flex items-center gap-2">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                 <span class="font-bold">Amy Elsner</span>
             </div>
             <div class="font-medium text-lg my-4">{{ slotProps.message.summary }}</div>
@@ -332,7 +332,7 @@ Custom content inside a message is defined with the message template.
             <template #message="slotProps">
                 <div class="flex flex-col items-start flex-auto">
                     <div class="flex items-center gap-2">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                         <span class="font-bold">Amy Elsner</span>
                     </div>
                     <div class="font-medium text-lg my-4">{{ slotProps.message.summary }}</div>

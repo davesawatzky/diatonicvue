@@ -209,7 +209,7 @@ MegaMenu offers item customization with the item template that receives the menu
                 </div>
             </template>
             <template #end>
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             </template>
         </MegaMenu>
     </div>

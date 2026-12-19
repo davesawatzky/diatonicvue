@@ -160,7 +160,7 @@ Icon property and the icon slots are available to customize the icon of the mess
         <Message severity="info" icon="di di-send">Info Message</Message>
         <Message severity="success">
             <template #icon>
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             </template>
             <span class="ml-2">How may I help you?</span>
         </Message>
