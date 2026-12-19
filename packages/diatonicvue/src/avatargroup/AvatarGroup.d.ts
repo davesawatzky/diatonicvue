@@ -104,7 +104,6 @@ export type AvatarGroupEmits = EmitFn<AvatarGroupEmitsOptions>
  * _A set of Avatars can be displayed together using the AvatarGroup component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

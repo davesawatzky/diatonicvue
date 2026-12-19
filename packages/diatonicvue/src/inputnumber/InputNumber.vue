@@ -363,7 +363,7 @@ function getDecimalExpression() {
   const formatted = formatter.format(1.1)
 
   if (formatted === formatter.format(1)) {
-    return new RegExp(`[]`, 'g')
+    return /[^\s\S]/g
   }
 
   return new RegExp(`[${formatted.replace(_currency, '').trim().replace(_numeral, '')}]`, 'g')
@@ -374,7 +374,11 @@ function getGroupingExpression() {
 
   groupChar = formatter.format(1000000).trim().replace(_numeral, '').charAt(0)
 
-  return new RegExp(`[${groupChar}]`, 'g')
+  if (!groupChar) {
+    return /[^\s\S]/g
+  }
+
+  return new RegExp(`[${escapeRegExp(groupChar)}]`, 'g')
 }
 
 function getMinusSignExpression() {
@@ -397,7 +401,7 @@ function getCurrencyExpression() {
     return new RegExp(`[${formatter.format(1).replace(/\s/g, '').replace(_numeral, '').replace(_group, '')}]`, 'g')
   }
 
-  return new RegExp(`[]`, 'g')
+  return /[^\s\S]/g
 }
 
 function getPrefixExpression() {
@@ -1194,12 +1198,13 @@ function updateInput(value: string | number | null, insertedValueStr: string | n
       const startValueStr = startValue !== null
         ? startValue.toString()
         : ''
-      const startExpr = startValueStr.split('').join(`(${groupChar})?`)
+      const escapedGroupChar = escapeRegExp(groupChar)
+      const startExpr = startValueStr.split('').join(`(${escapedGroupChar})?`)
       const sRegex = new RegExp(startExpr, 'g')
 
       sRegex.test(newValue)
 
-      const tExpr = insertedValueStr.split('').join(`(${groupChar})?`)
+      const tExpr = insertedValueStr.split('').join(`(${escapedGroupChar})?`)
       const tRegex = new RegExp(tExpr, 'g')
 
       tRegex.test(newValue.slice(sRegex.lastIndex))

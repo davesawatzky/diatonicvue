@@ -41,5 +41,5 @@ function onChange(value: number) {
 </script>
 
 <template>
-  <JTPInput ref="jtpInput" :model-value="d_page" :class="base.cx('pcJumpToPageInputText')" :aria-label="inputArialabel" :disabled="disabled" :unstyled="unstyled" :pt="base.ptm('pcJumpToPageInputText')" @update:model-value="onChange" />
+  <JTPInput :model-value="d_page" :class="base.cx('pcJumpToPageInputText')" :aria-label="inputArialabel" :disabled="disabled" :unstyled="unstyled" :pt="base.ptm('pcJumpToPageInputText')" @update:model-value="onChange" />
 </template>

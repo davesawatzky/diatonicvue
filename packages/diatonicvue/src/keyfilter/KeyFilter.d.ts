@@ -137,7 +137,6 @@ export interface KeyFilterDirectiveBinding extends Omit<DirectiveBinding, 'modif
  * _A keyfilter is a directive used to block individual keystrokes based on a pattern._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const KeyFilter: ObjectDirective

@@ -113,7 +113,6 @@ export interface FocusTrapDirectiveBinding extends Omit<DirectiveBinding, 'modif
  * _Focus Trap keeps focus within a certain DOM element while tabbing._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const FocusTrap: ObjectDirective

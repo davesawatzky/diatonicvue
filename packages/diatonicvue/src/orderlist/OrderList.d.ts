@@ -391,7 +391,6 @@ export type OrderListEmits = EmitFn<OrderListEmitsOptions>
  * _OrderList is used to sort a collection._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

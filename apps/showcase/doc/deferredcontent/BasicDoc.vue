@@ -17,7 +17,7 @@ const code = ref({
         <div style="height: 1000px">Scroll down to lazy load an image.</div>
 
         <DeferredContent @load="onImageLoad">
-            <img src="https://primefaces.org/cdn/primevue/images/nature/nature4.jpg" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
+            <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
         </DeferredContent>
     </div>
 </template>
@@ -39,7 +39,7 @@ export default {
         <div style="height: 1000px">Scroll down to lazy load an image.</div>
 
         <DeferredContent @load="onImageLoad">
-            <img src="https://primefaces.org/cdn/primevue/images/nature/nature4.jpg" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
+            <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto" />
         </DeferredContent>
     </div>
 </template>
@@ -74,7 +74,7 @@ function onImageLoad() {
     </div>
 
     <DeferredContent @load="onImageLoad">
-      <img src="https://primefaces.org/cdn/primevue/images/nature/nature4.jpg" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto">
+      <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature" class="rounded-xl w-full md:w-96 block sm:mx-auto">
     </DeferredContent>
   </div>
   <DocSectionCode :code="code" />

@@ -147,7 +147,6 @@ export type StepperEmits = EmitFn<StepperEmitsOptions>
  * _Stepper is a component that streamlines a wizard-like workflow, organizing content into coherent steps and visually guiding users through a numbered progression in a multi-step process._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

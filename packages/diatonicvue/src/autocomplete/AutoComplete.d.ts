@@ -893,7 +893,6 @@ export type AutoCompleteEmits = EmitFn<AutoCompleteEmitsOptions>
  * _AutoComplete is an input component that provides real-time suggestions while being typed._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

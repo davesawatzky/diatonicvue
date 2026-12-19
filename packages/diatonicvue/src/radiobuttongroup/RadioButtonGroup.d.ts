@@ -135,7 +135,6 @@ export type RadioButtonGroupEmits = EmitFn<RadioButtonGroupEmitsOptions>
  * _RadioButtonGroup is a component that groups multiple radio buttons, allowing users to select only one option from the group._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

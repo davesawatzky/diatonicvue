@@ -96,7 +96,6 @@ onBeforeUnmount(() => {
       {{ title }}
     </h2>
     <div
-      ref="animationRef"
       v-animateonscroll.once="{ enterClass: 'animate-fadein' }"
       class="flex flex-col-reverse lg:flex-row items-start gap-10 w-full max-w-2xl lg:max-w-6xl mx-auto p-4 lg:p-7 rounded-3xl border border-surface animate-duration-500"
     >

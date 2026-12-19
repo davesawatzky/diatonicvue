@@ -631,7 +631,6 @@ export type ListboxEmits = EmitFn<ListboxEmitsOptions>
  * _ListBox is used to select one or more values from a list of items._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

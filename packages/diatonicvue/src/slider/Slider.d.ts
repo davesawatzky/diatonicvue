@@ -212,7 +212,6 @@ export type SliderEmits = EmitFn<SliderEmitsOptions>
  * _Slider is a component to provide input with a drag handle._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

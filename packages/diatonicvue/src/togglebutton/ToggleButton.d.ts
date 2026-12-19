@@ -247,7 +247,6 @@ export type ToggleButtonEmits = EmitFn<ToggleButtonEmitsOptions>
  * _ToggleButton is used to select a boolean value using a button._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -122,7 +122,6 @@ export type SplitterPanelEmits = EmitFn<SplitterPanelEmitsOptions>
  * _SplitterPanel is a helper component for Splitter component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

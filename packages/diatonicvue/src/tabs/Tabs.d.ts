@@ -163,7 +163,6 @@ export type TabsEmits = EmitFn<TabsEmitsOptions>
  * _Tabs facilitates seamless switching between different views._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

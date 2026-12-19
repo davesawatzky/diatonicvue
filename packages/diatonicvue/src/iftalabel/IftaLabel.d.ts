@@ -105,7 +105,6 @@ export type IftaLabelEmits = EmitFn<IftaLabelEmitsOptions>
  * _IftaLabel visually integrates a label within its form element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

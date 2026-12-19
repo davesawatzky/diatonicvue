@@ -392,7 +392,6 @@ export type DataViewEmits = EmitFn<DataViewEmitsOptions>
  * _DataView displays data in grid or list layout with pagination and sorting features._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

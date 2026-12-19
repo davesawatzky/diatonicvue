@@ -93,7 +93,6 @@ export type StepListEmits = EmitFn<StepListEmitsOptions>
  * _StepList is a helper component for Stepper component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

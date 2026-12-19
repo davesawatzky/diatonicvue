@@ -13,7 +13,7 @@ const code = ref(`
         <Drawer v-model:visible="visible" :modal="false">
             <template #header>
                 <div class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold">Amy Elsner</span>
                 </div>
             </template>
@@ -48,7 +48,7 @@ const visible = ref(false);
     <Drawer v-model:visible="visible" :modal="false">
       <template #header>
         <div class="flex items-center gap-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+          <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
           <span class="font-bold">Amy Elsner</span>
         </div>
       </template>

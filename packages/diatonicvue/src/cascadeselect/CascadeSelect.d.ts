@@ -634,7 +634,6 @@ export type CascadeSelectEmits = EmitFn<CascadeSelectEmitsOptions>
  * _CascadeSelect is a form component to select a value from a nested structure of options._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

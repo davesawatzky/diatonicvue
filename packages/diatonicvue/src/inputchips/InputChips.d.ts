@@ -340,7 +340,6 @@ export type InputChipsEmits = EmitFn<InputChipsEmitsOptions>
  * _InputChips is used to enter multiple values on an input field._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

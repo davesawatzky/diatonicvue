@@ -121,7 +121,6 @@ export type ProgressSpinnerEmits = EmitFn<ProgressSpinnerEmitsOptions>
  * _ProgressSpinner is a process status indicator._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

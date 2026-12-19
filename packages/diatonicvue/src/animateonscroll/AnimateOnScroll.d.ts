@@ -72,7 +72,6 @@ export interface AnimateOnScrollDirectiveBinding extends Omit<DirectiveBinding, 
  * _AnimateOnScroll manages CSS classes declaratively to during enter/leave animations on scroll or on page load._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const AnimateOnScroll: ObjectDirective

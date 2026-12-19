@@ -62,7 +62,7 @@ interface BaseDirectiveRuntimeInstance {
   $value?: unknown
   $el?: unknown
   $style?: BaseDirectiveRuntimeStyle
-  $primevueConfig?: DiatonicVueConfiguration
+  $diatonicvueConfig?: DiatonicVueConfiguration
   $attrSelector?: string
   defaultPT?: () => Record<string, unknown>
   isUnstyled?: () => unknown

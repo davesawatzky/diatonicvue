@@ -8,7 +8,7 @@ const code = ref(`
     <Fieldset>
         <template #legend>
             <div class="flex items-center pl-2">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                 <span class="font-bold p-2">Amy Elsner</span>
             </div>
         </template>
@@ -34,7 +34,7 @@ import Avatar from '@/volt/Avatar.vue';
     <Fieldset>
       <template #legend>
         <div class="flex items-center pl-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+          <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
           <span class="font-bold p-2">Amy Elsner</span>
         </div>
       </template>

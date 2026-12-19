@@ -70,7 +70,7 @@ export interface UseBaseComponentReturn {
   $theme: Ref<string | undefined>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
-  $primevueConfig: Ref<DiatonicVueConfiguration | undefined>
+  $diatonicvueConfig: Ref<DiatonicVueConfiguration | undefined>
   $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>

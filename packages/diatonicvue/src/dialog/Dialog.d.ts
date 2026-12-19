@@ -448,7 +448,6 @@ export type DialogEmits = EmitFn<DialogEmitsOptions>
  * _Dialog is a container to display content in an overlay window._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

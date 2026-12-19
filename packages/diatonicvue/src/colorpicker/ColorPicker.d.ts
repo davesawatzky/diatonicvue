@@ -298,7 +298,6 @@ export type ColorPickerEmits = EmitFn<ColorPickerEmitsOptions>
  * _ColorPicker is an input component to select a color._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

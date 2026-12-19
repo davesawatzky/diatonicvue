@@ -108,42 +108,50 @@ async function copyMarkdown() {
     }
     if (!markdownContent.value) {
       console.warn('No markdown content to copy')
-      alert('Failed to load markdown content. Please try again.')
+      toast.add({
+        severity: 'error',
+        summary: 'Load Failed',
+        detail: 'Failed to load markdown content. Please try again.',
+        life: 3000,
+      })
       return
     }
     await navigator.clipboard.writeText(markdownContent.value)
-    if (toast) {
-      toast.add({
-        severity: 'success',
-        summary: 'Copied',
-        detail: 'Markdown content copied to clipboard',
-        life: 2000,
-      })
-    }
+    toast.add({
+      severity: 'success',
+      summary: 'Copied',
+      detail: 'Markdown content copied to clipboard',
+      life: 2000,
+    })
   }
   catch (error) {
     console.error('Failed to copy markdown:', error)
-    alert(`Failed to copy: ${(error as Error).message}`)
+    toast.add({
+      severity: 'error',
+      summary: 'Copy Failed',
+      detail: `Failed to copy: ${(error as Error).message}`,
+      life: 3000,
+    })
   }
 }
 async function copyMarkdownLink() {
   try {
     await navigator.clipboard.writeText(markdownLink.value)
-    if (toast) {
-      toast.add({
-        severity: 'success',
-        summary: 'Link Copied',
-        detail: 'Markdown link copied to clipboard',
-        life: 2000,
-      })
-    }
-    else {
-      alert(`Link copied: ${markdownLink.value}`)
-    }
+    toast.add({
+      severity: 'success',
+      summary: 'Link Copied',
+      detail: 'Markdown link copied to clipboard',
+      life: 2000,
+    })
   }
   catch (error) {
     console.error('Failed to copy link:', error)
-    alert(`Failed to copy link: ${(error as Error).message}`)
+    toast.add({
+      severity: 'error',
+      summary: 'Copy Failed',
+      detail: `Failed to copy link: ${(error as Error).message}`,
+      life: 3000,
+    })
   }
 }
 function openGithub() {

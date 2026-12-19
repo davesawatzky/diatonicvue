@@ -118,7 +118,6 @@ const BaseRipple = BaseDirective.extend({ style: RippleStyle })
  * _Ripple directive adds ripple effect to the host element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const Ripple: ObjectDirective = BaseRipple.extend('ripple', {

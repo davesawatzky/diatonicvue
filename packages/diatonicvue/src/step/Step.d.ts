@@ -162,7 +162,6 @@ export type StepEmits = EmitFn<StepEmitsOptions>
  * _Step is a helper component for Stepper component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

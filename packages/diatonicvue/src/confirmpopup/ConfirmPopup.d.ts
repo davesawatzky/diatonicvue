@@ -219,7 +219,6 @@ export type ConfirmPopupEmits = EmitFn<ConfirmPopupEmitsOptions>
  * _ConfirmPopup displays a confirmation overlay displayed relatively to its target._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

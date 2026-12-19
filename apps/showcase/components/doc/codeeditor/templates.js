@@ -30,7 +30,7 @@ const core_dependencies = {
 // create-vue -> https://github.com/vuejs/create-vue
 function getVueApp(props = {}, sourceType) {
   const path = 'src/'
-  const { code: sources, title = 'primevue_demo', description = '', service, dependencies: deps, component, extFiles } = props
+  const { code: sources, title = 'diatonicvue_demo', description = '', service, dependencies: deps, component, extFiles } = props
   const dependencies = {
     ...core_dependencies,
     ...deps,

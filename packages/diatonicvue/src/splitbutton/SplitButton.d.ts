@@ -329,7 +329,6 @@ export type SplitButtonEmits = EmitFn<SplitButtonEmitsOptions>
  * _SplitButton groups a set of commands in an overlay with a default command._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

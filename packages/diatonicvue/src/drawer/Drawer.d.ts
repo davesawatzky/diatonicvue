@@ -293,7 +293,6 @@ export type DrawerEmits = EmitFn<DrawerEmitsOptions>
  * _Drawer is a panel component displayed as an overlay at the edges of the screen._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

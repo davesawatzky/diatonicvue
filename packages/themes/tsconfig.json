@@ -15,7 +15,7 @@
     "noEmit": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "isolatedModules": false,
+    "isolatedModules": true,
     "skipLibCheck": false
   },
   "include": ["**/*.ts", "src/*"],

@@ -122,7 +122,6 @@ export type ProgressBarEmits = EmitFn<ProgressBarEmitsOptions>
  * _ProgressBar is a process status indicator._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

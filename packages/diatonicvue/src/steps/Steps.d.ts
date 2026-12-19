@@ -238,7 +238,6 @@ export type StepsEmits = EmitFn<StepsEmitsOptions>
  * _Steps components is an indicator for the steps in a wizard workflow. Example below uses nested routes with Steps._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

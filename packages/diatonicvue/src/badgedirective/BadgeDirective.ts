@@ -207,7 +207,6 @@ const BaseBadgeDirective = BaseDirective.extend({ style: BadgeDirectiveStyle })
  * _Badge directive is a small status indicator for another element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const BadgeDirective: ObjectDirective = BaseBadgeDirective.extend('badge', {

@@ -267,7 +267,6 @@ export type ButtonEmits = EmitFn<ButtonEmitsOptions>
  * _Button is an extension to standard button element with icons and theming._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

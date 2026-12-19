@@ -1247,7 +1247,6 @@ export type DatePickerEmits = EmitFn<DatePickerEmitsOptions>
  * _DatePicker is a form component to work with dates._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

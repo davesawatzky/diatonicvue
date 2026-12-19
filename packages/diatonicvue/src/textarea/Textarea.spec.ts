@@ -45,7 +45,7 @@ describe('textarea.vue', () => {
     const textarea = wrapper.find('textarea')
 
     await (wrapper.vm as unknown as TextareaVM).onInput({
-      target: { value: 'diatonicvue\nprimevue\nprimevue' },
+      target: { value: 'diatonicvue\ndiatonicvue\ndiatonicvue' },
     })
     await (wrapper.vm as unknown as TextareaVM).resize()
     await wrapper.vm.$nextTick()

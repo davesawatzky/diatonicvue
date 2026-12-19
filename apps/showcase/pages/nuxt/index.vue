@@ -42,7 +42,7 @@ const docs = ref([
     label: 'Configuration',
     children: [
       {
-        id: 'useprimevue',
+        id: 'usediatonicvue',
         label: 'useDiatonicVue',
         component: UseDiatonicVueDoc,
       },

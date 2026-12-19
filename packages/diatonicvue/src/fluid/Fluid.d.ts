@@ -105,7 +105,6 @@ export type FluidEmits = EmitFn<FluidEmitsOptions>
  * _Fluid is a layout component to make descendant components span full width of their container._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

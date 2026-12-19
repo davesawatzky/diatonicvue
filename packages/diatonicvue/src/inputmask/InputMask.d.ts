@@ -244,7 +244,6 @@ export type InputMaskEmits = EmitFn<InputMaskEmitsOptions>
  * _InputMask component is used to enter input in a certain format such as numeric, date, currency, email and phone._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

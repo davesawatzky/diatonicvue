@@ -394,7 +394,6 @@ export type PanelMenuEmits = EmitFn<PanelMenuEmitsOptions>
  * _PanelMenu is a hybrid of Accordion and Tree components._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

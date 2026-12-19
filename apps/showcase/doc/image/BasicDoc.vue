@@ -8,14 +8,14 @@ const code = ref({
   options: `
 <template>
     <div class="card flex justify-center">
-        <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" />
+        <Image src="https://picsum.photos/seed/galleria-galleria10/800/600" alt="Image" width="250" />
     </div>
 </template>
 `,
   composition: `
 <template>
     <div class="card flex justify-center">
-        <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" />
+        <Image src="https://picsum.photos/seed/galleria-galleria10/800/600" alt="Image" width="250" />
     </div>
 </template>
 `,
@@ -27,7 +27,7 @@ const code = ref({
     <p>Image is used similar to the standard <i>img</i> element.</p>
   </DocSectionText>
   <div class="card flex justify-center">
-    <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" />
+    <Image src="https://picsum.photos/seed/galleria-galleria10/800/600" alt="Image" width="250" />
   </div>
   <DocSectionCode :code="code" />
 </template>

@@ -475,7 +475,6 @@ export type PasswordEmits = EmitFn<PasswordEmitsOptions>
  * _Password displays strength indicator for password fields._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

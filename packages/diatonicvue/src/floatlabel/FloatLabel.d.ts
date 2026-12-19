@@ -110,7 +110,6 @@ export type FloatLabelEmits = EmitFn<FloatLabelEmitsOptions>
  * _FloatLabel visually integrates a label with its form element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

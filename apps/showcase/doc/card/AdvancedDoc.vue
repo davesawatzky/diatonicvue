@@ -27,7 +27,7 @@ const code = ref({
 <template>
     <Card style="width: 25rem; overflow: hidden">
         <template #header>
-            <img alt="user header" src="https://primefaces.org/cdn/primevue/images/usercard.png" />
+            <img alt="user header" src="https://picsum.photos/seed/usercard/600/300" />
         </template>
         <template #title>Advanced Card</template>
         <template #subtitle>Card subtitle</template>
@@ -53,7 +53,7 @@ const code = ref({
 <template>
     <Card style="width: 25rem; overflow: hidden">
         <template #header>
-            <img alt="user header" src="https://primefaces.org/cdn/primevue/images/usercard.png" />
+            <img alt="user header" src="https://picsum.photos/seed/usercard/600/300" />
         </template>
         <template #title>Advanced Card</template>
         <template #subtitle>Card subtitle</template>
@@ -85,7 +85,7 @@ const code = ref({
   <div class="mb-4 p-8 flex items-center justify-center">
     <Card style="width: 25rem; overflow: hidden">
       <template #header>
-        <img alt="user header" class="w-full" src="https://primefaces.org/cdn/primevue/images/card-vue.jpg">
+        <img alt="user header" class="w-full" src="https://picsum.photos/seed/card-vue/600/300">
       </template>
       <template #title>
         Advanced Card

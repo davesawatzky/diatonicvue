@@ -127,7 +127,6 @@ export type SkeletonEmits = EmitFn<SkeletonEmitsOptions>
  * _Skeleton is a placeholder to display instead of the actual content._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

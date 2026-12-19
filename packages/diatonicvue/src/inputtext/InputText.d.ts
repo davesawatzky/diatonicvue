@@ -160,7 +160,6 @@ export type InputTextEmits = EmitFn<InputTextEmitsOptions>
  * _InputText renders a text field to enter data._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

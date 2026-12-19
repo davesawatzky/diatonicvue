@@ -209,7 +209,6 @@ export type FormFieldEmits = EmitFn<FormFieldEmitsOptions>
  * _FormField is a helper component that provides validation and tracking for form fields._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

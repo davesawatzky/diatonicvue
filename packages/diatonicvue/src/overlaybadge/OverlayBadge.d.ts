@@ -127,7 +127,6 @@ export type OverlayBadgeEmits = EmitFn<OverlayBadgeEmitsOptions>
  * _OverlayBadge represents people using icon, label, image and badge._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

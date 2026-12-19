@@ -122,7 +122,6 @@ export type ColumnGroupEmits = EmitFn<ColumnGroupEmitsOptions>
  * It is a helper component for DataTable._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

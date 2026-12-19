@@ -1,8 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+import { defineNuxtConfig } from 'nuxt/config'
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const baseUrl = '/'
 
 const alias = {
@@ -20,14 +23,14 @@ const alias = {
 // the dir's package.json, no naming-convention guessing — keeps every
 // resolver happy: Vite/nitro hit the file via the alias, Nuxt's validator
 // is satisfied, and types/imports.d.ts gets a direct declaration path.
-function diatonicVueEntryPath(from) {
+function diatonicVueEntryPath(from: string): string {
   if (!from.startsWith('diatonicvue/'))
     return from
   const sub = from.slice('diatonicvue/'.length)
   if (!sub || sub.includes('/'))
     return from
   try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(alias.diatonicvue, sub, 'package.json'), 'utf8'))
+    const pkg = JSON.parse(fs.readFileSync(path.join(alias.diatonicvue, sub, 'package.json'), 'utf8')) as { module?: string, main?: string }
     const entry = pkg.module || pkg.main
     return entry
       ? `${from}/${entry.replace(/^\.\//, '')}`
@@ -38,7 +41,7 @@ function diatonicVueEntryPath(from) {
   }
 }
 
-let PROCESS_ENV = {}
+let PROCESS_ENV: Record<string, string | undefined> = {}
 
 try {
   PROCESS_ENV = process?.env || {}
@@ -48,7 +51,7 @@ catch {
 }
 
 // Nested page paths that need redirects (e.g., /theming/styled.md -> /llms/pages/styled.md)
-const nestedPagePaths = {
+const nestedPagePaths: Record<string, string> = {
   'theming/styled': 'styled',
   'theming/unstyled': 'unstyled',
   'guides/accessibility': 'accessibility',
@@ -59,7 +62,7 @@ const nestedPagePaths = {
 }
 
 const markdownRedirects = (() => {
-  const rules = {}
+  const rules: Record<string, { redirect: { to: string, statusCode: number } }> = {}
   const llmsDir = path.resolve(__dirname, 'server/assets/llms')
 
   try {
@@ -154,7 +157,7 @@ export default defineNuxtConfig({
     // (`diatonicvue/usestyle`); point them at their concrete entry file so
     // Nuxt's exsolve-based source validation can resolve them (see
     // diatonicVueEntryPath above).
-    resolvePath: ({ from, type }) => (type === 'composable'
+    resolvePath: ({ from, type }: { from: string, type: string }) => (type === 'composable'
       ? diatonicVueEntryPath(from)
       : from),
   },

@@ -102,7 +102,6 @@ export type RowEmits = EmitFn<RowEmitsOptions>
  * _Row component is a helper component used to create grouping structures in DataTable._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

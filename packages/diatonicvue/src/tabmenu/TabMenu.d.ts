@@ -261,7 +261,6 @@ export type TabMenuEmits = EmitFn<TabMenuEmitsOptions>
  * _TabMenu is a navigation component that displays items as tab headers. Example below uses nested routes with TabMenu._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -400,7 +400,6 @@ export interface TieredMenuMethods {
  * _TieredMenu displays submenus in nested overlays._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

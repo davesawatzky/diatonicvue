@@ -525,7 +525,6 @@ export interface VirtualScrollerMethods {
  * _VirtualScroller is a performant approach to handle huge data efficiently._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

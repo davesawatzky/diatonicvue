@@ -185,7 +185,6 @@ export interface ChartMethods {
  * _Chart groups a collection of contents in tabs._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

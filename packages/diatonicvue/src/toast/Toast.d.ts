@@ -354,7 +354,6 @@ export type ToastEmits = EmitFn<ToastEmitsOptions>
  * _Toast is used to display messages in an overlay._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

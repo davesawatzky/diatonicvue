@@ -328,7 +328,7 @@ onMounted(() => {
 
 <template>
   <nav v-if="alwaysShow ? true : pageLinks && pageLinks.length > 1" v-bind="base.ptmi('paginatorContainer')">
-    <div v-for="(value, key) in templateItems" :key="key" ref="paginator" :class="base.cx('paginator', { key })" v-bind="base.ptm('root')">
+    <div v-for="(value, key) in templateItems" :key="key" :class="base.cx('paginator', { key })" v-bind="base.ptm('root')">
       <slot
         v-if="$slots.container"
         name="container"

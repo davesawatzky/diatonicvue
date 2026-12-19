@@ -128,7 +128,6 @@ export type ToolbarEmits = EmitFn<ToolbarEmitsOptions>
  * _Toolbar is a grouping component for buttons and other content._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

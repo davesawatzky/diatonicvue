@@ -527,7 +527,6 @@ export type GalleriaEmits = EmitFn<GalleriaEmitsOptions>
  * _Galleria is an advanced content gallery component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

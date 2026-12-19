@@ -399,7 +399,6 @@ export type MegaMenuEmits = EmitFn<MegaMenuEmitsOptions>
  * _MegaMenu is navigation component that displays submenus together._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -733,7 +733,6 @@ export type TreeEmits = EmitFn<TreeEmitsOptions>
  * _Tree is used to display hierarchical data._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

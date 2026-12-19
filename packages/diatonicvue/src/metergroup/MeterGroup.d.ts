@@ -286,7 +286,6 @@ export type MeterGroupEmits = EmitFn<MeterGroupEmitsOptions>
  * _MeterGroup is a group of process status indicators._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

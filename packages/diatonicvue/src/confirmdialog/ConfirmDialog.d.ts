@@ -280,7 +280,6 @@ export type ConfirmDialogEmits = EmitFn<ConfirmDialogEmitsOptions>
  * _ConfirmDialog uses a Dialog UI with confirmDialog method or <ConfirmDialog> tag._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

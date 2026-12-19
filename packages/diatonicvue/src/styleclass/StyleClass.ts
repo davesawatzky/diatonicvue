@@ -183,7 +183,6 @@ const BaseStyleClass = BaseDirective.extend({ style: StyleClassStyle })
  * _StyleClass manages CSS classes declaratively to during enter/leave animations or just to toggle classes on an element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const StyleClass: ObjectDirective = BaseStyleClass.extend('styleclass', {

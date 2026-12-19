@@ -65,7 +65,7 @@ const rowsPerPage = ref([
   </DocSectionText>
   <div class="card flex flex-col gap-4">
     <Paginator :rows="10" :total-records="120">
-      <template #container="{ first, rows, page, pageCount, pageLinks, totalRecords, prevPageCallback, nextPageCallback, rowChangeCallback }">
+      <template #container="{ first, rows, page, pageCount, totalRecords, prevPageCallback, nextPageCallback, rowChangeCallback }">
         <div class="flex flex-col sm:flex-row gap-4 items-center border rounded-4xl border-surface py-2 px-4">
           <Button icon="di di-search" rounded pt:root="hidden sm:inline-flex" />
           <div class="flex grow-1 justify-center items-center gap-2">

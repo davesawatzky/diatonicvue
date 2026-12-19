@@ -38,7 +38,7 @@ function toggle(event: any) {
 
 <template>
   <DocPTViewer :docs="docs">
-    <Button ref="btn" type="button" icon="di di-share-alt" label="Share" @click="toggle" />
+    <Button type="button" icon="di di-share-alt" label="Share" @click="toggle" />
     <Popover ref="op" append-to="self">
       <div class="flex flex-col gap-4 w-[25rem]">
         <div>

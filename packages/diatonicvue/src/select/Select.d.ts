@@ -821,7 +821,6 @@ export interface SelectMethods {
  * _Select is used to choose an item from a collection of options._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

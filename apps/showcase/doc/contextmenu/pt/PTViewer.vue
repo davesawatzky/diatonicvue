@@ -28,7 +28,7 @@ function onImageRightClick(event: any) {
 
 <template>
   <DocPTViewer :docs="docs">
-    <img id="logo" alt="Logo" src="https://primefaces.org/cdn/primevue/images/nature/nature2.jpg" class="w-full md:w-[20rem] rounded shadow-lg" aria-haspopup="true" @contextmenu="onImageRightClick">
+    <img id="logo" alt="Logo" src="https://picsum.photos/seed/nature-nature2/800/600" class="w-full md:w-[20rem] rounded shadow-lg" aria-haspopup="true" @contextmenu="onImageRightClick">
     <ContextMenu ref="menu" append-to="#logo" :model="items" />
   </DocPTViewer>
 </template>

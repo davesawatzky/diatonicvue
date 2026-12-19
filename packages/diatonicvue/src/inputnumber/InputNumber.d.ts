@@ -502,7 +502,6 @@ export interface InputNumberMethods {
  * _InputNumber is an input component to provide numerical input._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

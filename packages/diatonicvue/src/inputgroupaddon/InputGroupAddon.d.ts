@@ -105,7 +105,6 @@ export type InputGroupAddonEmits = EmitFn<InputGroupAddonEmitsOptions>
  * _InputGroupAddon displays text, icon, buttons and other content can be grouped next to an input._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

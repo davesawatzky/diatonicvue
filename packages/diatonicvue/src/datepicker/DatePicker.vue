@@ -2284,7 +2284,7 @@ function parseDateTime(text: string) {
 }
 function populateTime(value: Date, timeString: string, ampm: string) {
   if (props.hourFormat == '12' && !ampm) {
-    throw 'Invalid Time'
+    throw new Error('Invalid time')
   }
 
   pm.value = ampm.toLowerCase() === base.hostInstance.$diatonicvue.config.locale.pm.toLowerCase() || ampm.toLowerCase() === 'pm'
@@ -2300,7 +2300,7 @@ function parseTime(value: string) {
   const regex = /^\d\d$/
 
   if (tokens.length !== validTokenLength || !regex.test(tokens[0]) || !regex.test(tokens[1]) || (props.showSeconds && !regex.test(tokens[2]))) {
-    throw 'Invalid time'
+    throw new Error('Invalid time')
   }
 
   let h = parseInt(tokens[0])
@@ -2310,7 +2310,7 @@ function parseTime(value: string) {
     : null
 
   if (isNaN(h) || isNaN(m) || h > 23 || m > 59 || (props.hourFormat == '12' && h > 12) || (props.showSeconds && (isNaN(s!) || s! > 59))) {
-    throw 'Invalid time'
+    throw new Error('Invalid time')
   }
   else {
     if (props.hourFormat == '12' && h !== 12 && pm.value) {
@@ -2325,7 +2325,7 @@ function parseTime(value: string) {
 }
 function parseDate(value: string | Date | null, format: string) {
   if (format == null || value == null) {
-    throw 'Invalid arguments'
+    throw new Error('Invalid arguments')
   }
 
   value = typeof value === 'object'
@@ -2376,7 +2376,7 @@ function parseDate(value: string | Date | null, format: string) {
     const num = value.substring(iValue).match(digits)
 
     if (!num) {
-      throw `Missing number at position ${iValue}`
+      throw new Error(`Missing number at position ${iValue}`)
     }
 
     iValue += num[0].length
@@ -2412,12 +2412,12 @@ function parseDate(value: string | Date | null, format: string) {
       return index + 1
     }
     else {
-      throw `Unknown name at position ${iValue}`
+      throw new Error(`Unknown name at position ${iValue}`)
     }
   }
   const checkLiteral = () => {
     if (value.charAt(iValue) !== format.charAt(iFormat)) {
-      throw `Unexpected literal at position ${iValue}`
+      throw new Error(`Unexpected literal at position ${iValue}`)
     }
 
     iValue++
@@ -2492,7 +2492,7 @@ function parseDate(value: string | Date | null, format: string) {
     extra = value.substr(iValue)
 
     if (!/^\s+/.test(extra)) {
-      throw `Extra/unparsed characters found in date: ${extra}`
+      throw new Error(`Extra/unparsed characters found in date: ${extra}`)
     }
   }
 
@@ -2524,7 +2524,7 @@ function parseDate(value: string | Date | null, format: string) {
   date = daylightSavingAdjust(new Date(year, month - 1, day))!
 
   if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {
-    throw 'Invalid date' // E.g. 31/02/00
+    throw new Error('Invalid date') // E.g. 31/02/00
   }
 
   return date

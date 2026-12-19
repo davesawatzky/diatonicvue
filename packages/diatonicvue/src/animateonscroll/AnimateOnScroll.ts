@@ -123,7 +123,6 @@ const BaseAnimateOnScroll = BaseDirective.extend({ style: AnimateOnScrollStyle }
  * _AnimateOnScroll manages CSS classes declaratively to during enter/leave animations on scroll or on page load._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const AnimateOnScroll: ObjectDirective = BaseAnimateOnScroll.extend('animateonscroll', {

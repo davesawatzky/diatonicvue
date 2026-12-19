@@ -6,7 +6,7 @@ const data = ref<any>({
   type: 'person',
   styleClass: 'bg-indigo-100! text-indigo-900! rounded-xl',
   data: {
-    image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+    image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
     name: 'Amy Elsner',
     title: 'CEO',
   },
@@ -16,7 +16,7 @@ const data = ref<any>({
       type: 'person',
       styleClass: 'bg-purple-100! text-purple-900! rounded-xl',
       data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+        image: 'https://picsum.photos/seed/avatar-annafali/128/128',
         name: 'Anna Fali',
         title: 'CMO',
       },
@@ -36,7 +36,7 @@ const data = ref<any>({
       type: 'person',
       styleClass: 'bg-teal-100! text-teal-900! rounded-xl',
       data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+        image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
         name: 'Stephen Shaw',
         title: 'CTO',
       },
@@ -99,7 +99,7 @@ export default {
                 type: 'person',
                 styleClass: 'bg-indigo-100! text-white rounded-xl',
                 data: {
-                    image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+                    image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
                     name: 'Amy Elsner',
                     title: 'CEO'
                 },
@@ -109,7 +109,7 @@ export default {
                         type: 'person',
                         styleClass: 'bg-purple-100! text-white rounded-xl',
                         data: {
-                            image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+                            image: 'https://picsum.photos/seed/avatar-annafali/128/128',
                             name: 'Anna Fali',
                             title: 'CMO'
                         },
@@ -129,7 +129,7 @@ export default {
                         type: 'person',
                         styleClass: 'bg-teal-100! text-white rounded-xl',
                         data: {
-                            image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+                            image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
                             name: 'Stephen Shaw',
                             title: 'CTO'
                         },
@@ -179,7 +179,7 @@ const data = ref({
     type: 'person',
     styleClass: 'bg-indigo-100! text-white rounded-xl',
     data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+        image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
         name: 'Amy Elsner',
         title: 'CEO'
     },
@@ -189,7 +189,7 @@ const data = ref({
             type: 'person',
             styleClass: 'bg-purple-100! text-white rounded-xl',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+                image: 'https://picsum.photos/seed/avatar-annafali/128/128',
                 name: 'Anna Fali',
                 title: 'CMO'
             },
@@ -209,7 +209,7 @@ const data = ref({
             type: 'person',
             styleClass: 'bg-teal-100! text-white rounded-xl',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+                image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
                 name: 'Stephen Shaw',
                 title: 'CTO'
             },

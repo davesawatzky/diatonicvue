@@ -135,7 +135,6 @@ export type CheckboxGroupEmits = EmitFn<CheckboxGroupEmitsOptions>
  * _CheckboxGroup is a component that groups multiple checkboxes, allowing users to select one or more options._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -310,7 +310,6 @@ export interface FormInstance {
  * _Form provides validation functionality and manages form state._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

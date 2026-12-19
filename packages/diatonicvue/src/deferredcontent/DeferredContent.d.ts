@@ -122,7 +122,6 @@ export type DeferredContentEmits = EmitFn<DeferredContentEmitsOptions>
  * _DeferredContent postpones the loading the content that is initially not in the viewport until it becomes visible on scroll._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

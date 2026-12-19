@@ -212,7 +212,6 @@ export type AccordionTabEmits = EmitFn<AccordionTabEmitsOptions>
  * _AccordionTab is a helper component for Accordion._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

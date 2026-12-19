@@ -58,7 +58,7 @@ function useStackBlitz(language, code, service, extPages, dependencies, componen
     ? JSON.stringify(v.content, null, 2)
     : v.content))
 
-  const primevueproject = {
+  const diatonicvueproject = {
     title: embedded ? 'DiatonicVue Tailwind Demo' : 'DiatonicVue Demo',
     template: 'node',
     description: embedded
@@ -69,14 +69,14 @@ function useStackBlitz(language, code, service, extPages, dependencies, componen
   }
 
   if (embedded) {
-    sdk.embedProject('embed', primevueproject, {
+    sdk.embedProject('embed', diatonicvueproject, {
       openFile: 'src/main.js',
       view: 'default',
       height: '800px',
     })
   }
   else {
-    sdk.openProject(primevueproject, {
+    sdk.openProject(diatonicvueproject, {
       newWindow: true,
       openFile: [stackBlitzParameters.sourceFileName],
     })

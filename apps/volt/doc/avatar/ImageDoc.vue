@@ -9,15 +9,15 @@ const code = ref(`
         <div class="flex flex-wrap gap-8">
             <div class="flex-auto">
                 <h5>Image</h5>
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="mr-2" size="xlarge" shape="circle" />
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" class="mr-2" size="large" shape="circle" />
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" class="mr-2" size="xlarge" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" class="mr-2" size="large" shape="circle" />
+                <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
             </div>
 
             <div class="flex-auto">
                 <h5>Badge</h5>
                 <OverlayBadge value="4" severity="danger">
-                    <Avatar class="p-overlay-badge" image="https://primefaces.org/cdn/primevue/images/organization/walter.jpg" size="xlarge" />
+                    <Avatar class="p-overlay-badge" image="https://picsum.photos/seed/org-walter/128/128" size="xlarge" />
                 </OverlayBadge>
             </div>
 
@@ -44,15 +44,15 @@ import OverlayBadge from '@/volt/OverlayBadge.vue';
     <div class="flex flex-wrap gap-8">
       <div class="flex-auto">
         <h5>Image</h5>
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="mr-2" size="xlarge" shape="circle" />
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" class="mr-2" size="large" shape="circle" />
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" class="mr-2" size="xlarge" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" class="mr-2" size="large" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
       </div>
 
       <div class="flex-auto">
         <h5>Badge</h5>
         <OverlayBadge value="4" severity="danger">
-          <Avatar class="p-overlay-badge" image="https://primefaces.org/cdn/primevue/images/organization/walter.jpg" size="xlarge" />
+          <Avatar class="p-overlay-badge" image="https://picsum.photos/seed/org-walter/128/128" size="xlarge" />
         </OverlayBadge>
       </div>
 

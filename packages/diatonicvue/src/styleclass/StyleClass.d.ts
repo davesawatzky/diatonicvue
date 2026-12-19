@@ -105,7 +105,6 @@ export interface StyleClassDirectiveBinding extends Omit<DirectiveBinding, 'modi
  * _StyleClass manages CSS classes declaratively to during enter/leave animations or just to toggle classes on an element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const StyleClass: ObjectDirective

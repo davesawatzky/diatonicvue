@@ -138,7 +138,6 @@ export type AccordionHeaderEmits = EmitFn<AccordionHeaderEmitsOptions>
  * _AccordionHeader is a helper component for Accordion component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

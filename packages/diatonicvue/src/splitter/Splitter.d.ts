@@ -225,7 +225,6 @@ export interface SplitterMethods {
  * _Splitter is utilized to separate and resize panels._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

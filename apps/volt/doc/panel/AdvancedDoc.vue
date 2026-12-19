@@ -10,7 +10,7 @@ const code = ref(`
         <Panel toggleable>
             <template #header>
                 <div class="flex items-center gap-2 py-4">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold">Amy Elsner</span>
                 </div>
             </template>
@@ -50,7 +50,7 @@ import Panel from '@/volt/Panel.vue';
     <Panel toggleable>
       <template #header>
         <div class="flex items-center gap-2 py-4">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+          <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
           <span class="font-bold">Amy Elsner</span>
         </div>
       </template>

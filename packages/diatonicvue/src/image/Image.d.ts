@@ -358,7 +358,6 @@ export interface ImageMethods {
  * _Displays an image with preview and tranformation options. For multiple image, see Galleria._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

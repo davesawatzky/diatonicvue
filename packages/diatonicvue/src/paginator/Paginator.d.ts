@@ -527,7 +527,6 @@ export type PaginatorEmits = EmitFn<PaginatorEmitsOptions>
  * _Paginator is a generic component to display content in paged format._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

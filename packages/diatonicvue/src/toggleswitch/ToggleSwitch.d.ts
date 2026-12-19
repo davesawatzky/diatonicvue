@@ -230,7 +230,6 @@ export type ToggleSwitchEmits = EmitFn<ToggleSwitchEmitsOptions>
  * _ToggleSwitch is used to select a boolean value._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -948,7 +948,6 @@ export interface MultiSelectMethods {
  * _MultiSelect is used to select multiple items from a collection._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

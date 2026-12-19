@@ -414,7 +414,6 @@ export type MenubarEmits = EmitFn<MenubarEmitsOptions>
  * _Menubar is a horizontal menu component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

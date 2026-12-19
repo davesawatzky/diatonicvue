@@ -182,7 +182,6 @@ export type ChipEmits = EmitFn<ChipEmitsOptions>
  * _Chip represents people using icons, labels and images._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

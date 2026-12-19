@@ -35,7 +35,6 @@ export type DynamicDialogEmits = EmitFn<DynamicDialogEmitsOptions>
  * _DynamicDialogs can be created dynamically with any component as the content using a DialogService._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

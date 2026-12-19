@@ -13,7 +13,7 @@ const docs = ref([
 <template>
   <DocPTViewer :docs="docs">
     <DeferredContent>
-      <img src="https://primefaces.org/cdn/primevue/images/nature/nature4.jpg" alt="Nature">
+      <img src="https://picsum.photos/seed/nature-nature4/800/600" alt="Nature">
     </DeferredContent>
   </DocPTViewer>
 </template>

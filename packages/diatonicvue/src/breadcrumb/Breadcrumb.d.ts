@@ -220,7 +220,6 @@ export type BreadcrumbEmits = EmitFn<BreadcrumbEmitsOptions>
  * _Breadcrumb provides contextual information about page hierarchy._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

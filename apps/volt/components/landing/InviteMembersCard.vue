@@ -30,12 +30,12 @@ const roles = ref(['Owner', 'Editor'])
       <span class="font-medium block mb-1 text-color">Members</span>
       <ul class="flex flex-col gap-2">
         <li class="flex items-center gap-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" class="shrink-0" />
+          <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" class="shrink-0" />
           <span class="text-color">Amy Elsner</span>
           <Select v-model="role1" :options="roles" size="small" class="ms-auto min-w-28" />
         </li>
         <li class="flex items-center gap-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" class="shrink-0" />
+          <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" class="shrink-0" />
           <span class="text-color">Onyama Limba</span>
           <Select v-model="role2" :options="roles" size="small" class="ms-auto min-w-28" />
         </li>

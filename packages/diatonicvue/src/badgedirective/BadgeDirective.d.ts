@@ -152,7 +152,6 @@ export interface BadgeDirectiveBinding extends Omit<DirectiveBinding, 'modifiers
  * _Badge directive is a small status indicator for another element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const BadgeDirective: ObjectDirective

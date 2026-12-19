@@ -133,7 +133,6 @@ export type TagEmits = EmitFn<TagEmitsOptions>
  * _Tag component is used to categorize content._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

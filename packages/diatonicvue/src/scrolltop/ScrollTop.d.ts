@@ -163,7 +163,6 @@ export type ScrollTopEmits = EmitFn<ScrollTopEmitsOptions>
  * _ScrollTop gets displayed after a certain scroll position and used to navigates to the top of the page quickly._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -196,7 +196,6 @@ export interface TooltipDirectiveBinding extends Omit<DirectiveBinding, 'modifie
  * _Tooltip directive provides advisory information for a component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const Tooltip: ObjectDirective

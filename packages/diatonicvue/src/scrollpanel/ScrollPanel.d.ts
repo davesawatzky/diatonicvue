@@ -150,7 +150,6 @@ export type ScrollPanelEmits = EmitFn<ScrollPanelEmitsOptions>
  * _ScrollPanel is a cross browser, lightweight and themable alternative to native browser scrollbar._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

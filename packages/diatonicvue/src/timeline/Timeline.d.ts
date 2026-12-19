@@ -220,7 +220,6 @@ export type TimelineEmits = EmitFn<TimelineEmitsOptions>
  * _Timeline visualizes a series of chained events._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

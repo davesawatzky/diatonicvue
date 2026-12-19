@@ -240,7 +240,6 @@ export type RadioButtonEmits = EmitFn<RadioButtonEmitsOptions>
  * _RadioButton is an extension to standard radio button element with theming._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

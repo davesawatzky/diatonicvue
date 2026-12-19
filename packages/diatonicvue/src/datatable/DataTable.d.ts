@@ -1675,7 +1675,6 @@ export interface DataTableMethods {
  * _DataTable displays data in tabular format._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

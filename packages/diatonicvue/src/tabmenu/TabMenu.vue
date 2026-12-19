@@ -41,9 +41,7 @@ const d_activeIndex = ref(props.activeIndex)
 const state = reactive({ d_activeIndex })
 
 // Template refs — the original's `this.$refs.nav`/`this.$refs.inkbar` (read
-// by `updateInkBar`/navigation). The `ref="tab"`/`ref="tabLink"` in the
-// template are dead refs the original never reads — kept unbound in the
-// template for fidelity (binding them would trip unused-vars).
+// by `updateInkBar`/navigation).
 const nav = ref()
 const inkbar = ref()
 
@@ -323,7 +321,6 @@ provide('$parentInstance', base.hostInstance)
       <template v-for="(item, i) of model" :key="`${label(item)}_${i.toString()}`">
         <li
           v-if="visible(item)"
-          ref="tab"
           :class="[base.cx('item', { item, index: i }), item.class]"
           role="presentation"
           v-bind="getPTOptions('item', item, i)"
@@ -333,7 +330,7 @@ provide('$parentInstance', base.hostInstance)
           @keydown="onKeydownItem($event, item, i)"
         >
           <template v-if="!$slots.item">
-            <a ref="tabLink" v-ripple role="menuitem" :href="item.url" :class="base.cx('itemLink')" :target="item.target" :aria-label="label(item)" :aria-disabled="disabled(item)" :tabindex="-1" v-bind="getPTOptions('itemLink', item, i)">
+            <a v-ripple role="menuitem" :href="item.url" :class="base.cx('itemLink')" :target="item.target" :aria-label="label(item)" :aria-disabled="disabled(item)" :tabindex="-1" v-bind="getPTOptions('itemLink', item, i)">
               <component :is="$slots.itemicon" v-if="$slots.itemicon" :item="item" :class="base.cx('itemIcon')" />
               <span v-else-if="item.icon" :class="[base.cx('itemIcon'), item.icon]" v-bind="getPTOptions('itemIcon', item, i)" />
               <span :class="base.cx('itemLabel')" v-bind="getPTOptions('itemLabel', item, i)">{{ label(item) }}</span>

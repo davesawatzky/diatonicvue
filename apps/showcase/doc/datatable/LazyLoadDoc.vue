@@ -429,7 +429,6 @@ function onRowUnselect() {
   <DeferredDemo @load="loadDemoData">
     <div class="card">
       <DataTable
-        ref="dt"
         v-model:filters="filters"
         v-model:selection="selectedCustomers"
         :value="customers"

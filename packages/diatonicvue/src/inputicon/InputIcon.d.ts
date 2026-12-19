@@ -104,7 +104,6 @@ export type InputIconEmits = EmitFn<InputIconEmitsOptions>
  * _InputIcon displays an icon._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

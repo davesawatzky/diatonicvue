@@ -72,7 +72,6 @@ export interface RippleDirectiveBinding extends Omit<DirectiveBinding, 'modifier
  * _Ripple directive adds ripple effect to the host element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const Ripple: ObjectDirective

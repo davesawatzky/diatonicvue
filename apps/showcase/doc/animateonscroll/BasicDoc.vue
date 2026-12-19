@@ -38,17 +38,17 @@ const code = ref({
 
 <div class="flex flex-wrap justify-center gap-8">
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Jenna Thompson</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Isabel Garcia</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
     <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Xavier Mason</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
     </div>
@@ -150,17 +150,17 @@ const code = ref({
         <div class="h-[30rem]"></div>
         <div class="flex flex-wrap justify-center gap-8">
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" size="xlarge" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" size="xlarge" />
                 <span class="text-2xl font-medium">Jenna Thompson</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
+                <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" shape="circle" size="xlarge" />
                 <span class="text-2xl font-medium">Isabel Garcia</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" size="xlarge" />
+                <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" size="xlarge" />
                 <span class="text-2xl font-medium">Xavier Mason</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
@@ -264,17 +264,17 @@ const code = ref({
         <div class="h-[30rem]"></div>
         <div class="flex flex-wrap justify-center gap-8">
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" size="xlarge" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" size="xlarge" />
                 <span class="text-2xl font-medium">Jenna Thompson</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
+                <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" shape="circle" size="xlarge" />
                 <span class="text-2xl font-medium">Isabel Garcia</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
             <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" size="xlarge" />
+                <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" size="xlarge" />
                 <span class="text-2xl font-medium">Xavier Mason</span>
                 <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
             </div>
@@ -383,17 +383,17 @@ const code = ref({
     <div class="h-[30rem]" />
     <div class="flex flex-wrap justify-center gap-8">
       <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Jenna Thompson</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
       </div>
       <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-b-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Isabel Garcia</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
       </div>
       <div v-animateonscroll="{ enterClass: 'animate-enter fade-in-10 slide-in-from-t-20 animate-duration-1000' }" class="flex flex-col border border-primary-200 shadow-lg justify-center items-center max-w-80 rounded-2xl p-8 gap-4">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" size="xlarge" />
+        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" size="xlarge" />
         <span class="text-2xl font-medium">Xavier Mason</span>
         <span class="text-muted-color text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
       </div>

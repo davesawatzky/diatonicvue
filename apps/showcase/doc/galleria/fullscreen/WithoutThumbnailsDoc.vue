@@ -134,8 +134,8 @@ onMounted(() => {
   data: `
 /* PhotoService */
 {
-    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
     alt: 'Description for Image 1',
     title: 'Title 1'
 },

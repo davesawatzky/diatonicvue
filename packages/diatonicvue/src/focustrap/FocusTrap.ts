@@ -180,7 +180,6 @@ const BaseFocusTrap = BaseDirective.extend({ style: FocusTrapStyle })
  * _Focus Trap keeps focus within a certain DOM element while tabbing._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const FocusTrap: ObjectDirective = BaseFocusTrap.extend('focustrap', {

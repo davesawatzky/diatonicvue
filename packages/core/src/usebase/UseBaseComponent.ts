@@ -84,7 +84,7 @@ export interface UseBaseComponentReturn {
   $theme: Ref<string | undefined>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
-  $primevueConfig: Ref<DiatonicVueConfiguration | undefined>
+  $diatonicvueConfig: Ref<DiatonicVueConfiguration | undefined>
   $name: Ref<string>
   $params: Ref<any>
   globalPT: Ref<any>
@@ -178,7 +178,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   const parentInstance = inject<any>('$parentInstance', undefined)
   const globalProperties = instance.appContext.config.globalProperties
   const componentName = (instance.type as any).name
-  const $primevueConfig = computed(() => globalProperties.$diatonicvue?.config)
+  const $diatonicvueConfig = computed(() => globalProperties.$diatonicvue?.config)
 
   // beforeCreate equivalent — runs first, before the immediate watchers and
   // `_hook('onCreated')`, mirroring the Options API order (beforeCreate ->
@@ -190,7 +190,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
 
     ;(value || originalValue)?.hooks?.onBeforeCreate?.()
 
-    const _useptInConfig = $primevueConfig.value?.pt?._usept
+    const _useptInConfig = $diatonicvueConfig.value?.pt?._usept
     const originalValueInConfig = _useptInConfig ? globalProperties.$diatonicvue?.config?.pt?.originalValue : undefined
     const valueInConfig = _useptInConfig ? globalProperties.$diatonicvue?.config?.pt?.value : globalProperties.$diatonicvue?.config?.pt
 
@@ -220,11 +220,11 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   // --- computeds ---
   const $name = computed(() => hostName || componentName)
 
-  const $theme = computed(() => $primevueConfig.value?.theme)
+  const $theme = computed(() => $diatonicvueConfig.value?.theme)
 
   const isUnstyled = computed(() => (props.unstyled !== undefined
     ? props.unstyled
-    : $primevueConfig.value?.unstyled))
+    : $diatonicvueConfig.value?.unstyled))
 
   const $id = computed(() => attrs.id || uid)
 
@@ -266,7 +266,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     }
   })
 
-  const $styleOptions = computed(() => ({ nonce: $primevueConfig.value?.csp?.nonce }))
+  const $styleOptions = computed(() => ({ nonce: $diatonicvueConfig.value?.csp?.nonce }))
 
   const $params = computed(() => {
     const parent = $getHostInstance(hostInstance) || (instance.proxy as any).$parent
@@ -322,7 +322,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     get $inProps() { return $inProps.value },
     get $theme() { return $theme.value },
     get $styleOptions() { return $styleOptions.value },
-    get $primevueConfig() { return $primevueConfig.value },
+    get $diatonicvueConfig() { return $diatonicvueConfig.value },
     get $name() { return $name.value },
     get $params() { return $params.value },
     get isUnstyled() { return isUnstyled.value },
@@ -372,9 +372,9 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
   // components should extend the `exposed` option instead.
   instance.exposed = hostInstance
 
-  const globalPT = computed(() => _getPT($primevueConfig.value?.pt, undefined, (value: any) => resolve(value, { instance: hostInstance })))
+  const globalPT = computed(() => _getPT($diatonicvueConfig.value?.pt, undefined, (value: any) => resolve(value, { instance: hostInstance })))
 
-  const defaultPT = computed(() => _getPT($primevueConfig.value?.pt, undefined, (value: any) => _getOptionValue(value, $name.value, { ...$params.value }) || resolve(value, { ...$params.value })))
+  const defaultPT = computed(() => _getPT($diatonicvueConfig.value?.pt, undefined, (value: any) => _getOptionValue(value, $name.value, { ...$params.value }) || resolve(value, { ...$params.value })))
 
   const $_attrsPT = computed(() => Object.entries($trackedAttrs())
     .filter(([key]) => key?.startsWith('pt:'))
@@ -474,7 +474,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
 
   function _getPTValue(obj: any = {}, key = '', params: any = {}, searchInDefaultPT = true) {
     const searchOut = /./.test(key) && !!params[key.split('.')[0]]
-    const { mergeSections = true, mergeProps: useMergeProps = false } = _getPropValue('ptOptions') || $primevueConfig.value?.ptOptions || {}
+    const { mergeSections = true, mergeProps: useMergeProps = false } = _getPropValue('ptOptions') || $diatonicvueConfig.value?.ptOptions || {}
     const global = searchInDefaultPT
       ? (searchOut
           ? _useGlobalPT(_getPTClassValue, key, params)
@@ -503,7 +503,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     const fn = (value: any) => callback(value, key, params)
 
     if (pt && Object.hasOwn(pt, '_usept')) {
-      const { mergeSections = true, mergeProps: useMergeProps = false } = pt._usept || $primevueConfig.value?.ptOptions || {}
+      const { mergeSections = true, mergeProps: useMergeProps = false } = pt._usept || $diatonicvueConfig.value?.ptOptions || {}
       const originalValue = fn(pt.originalValue)
       const value = fn(pt.value)
 
@@ -772,7 +772,7 @@ export function useBaseComponent(props: Record<string, any>, options: UseBaseCom
     $theme,
     $style,
     $styleOptions,
-    $primevueConfig,
+    $diatonicvueConfig,
     $name,
     $params,
     globalPT,

@@ -50,6 +50,6 @@ function confirm1(event: any) {
 <template>
   <DocPTViewer :docs="docs">
     <ConfirmPopup group="ptviewer" />
-    <Button ref="btn" label="Open Popup" outlined @click="confirm1($event)" />
+    <Button label="Open Popup" outlined @click="confirm1($event)" />
   </DocPTViewer>
 </template>

@@ -617,7 +617,6 @@ export type PickListEmits = EmitFn<PickListEmitsOptions>
  * _PickList is used to reorder items between different lists._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

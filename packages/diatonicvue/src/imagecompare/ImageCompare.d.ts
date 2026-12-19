@@ -125,7 +125,6 @@ export type ImageCompareEmits = EmitFn<ImageCompareEmitsOptions>
  * _ImageCompare compares two images side by side with a slider._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

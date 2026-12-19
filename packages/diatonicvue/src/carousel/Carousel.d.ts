@@ -395,7 +395,6 @@ export type CarouselEmits = EmitFn<CarouselEmitsOptions>
  * _Carousel is a content slider featuring various customization options._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -9,11 +9,11 @@ import SecondaryButton from '@/volt/SecondaryButton.vue'
   <div class="p-6 shadow-lg border border-transparent dark:border-surface-800 bg-surface-0 dark:bg-surface-900">
     <div class="flex justify-between items-center">
       <AvatarGroup class="mb-4 ms-2">
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" class="border-surface-0! dark:border-surface-900!" shape="circle" />
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" class="border-surface-0! dark:border-surface-900!" shape="circle" />
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" class="border-surface-0! dark:border-surface-900!" shape="circle" />
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" class="border-surface-0! dark:border-surface-900!" shape="circle" />
-        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" class="border-surface-0! dark:border-surface-900!" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" class="border-surface-0! dark:border-surface-900!" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" class="border-surface-0! dark:border-surface-900!" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" class="border-surface-0! dark:border-surface-900!" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" class="border-surface-0! dark:border-surface-900!" shape="circle" />
+        <Avatar image="https://picsum.photos/seed/avatar-xuxuefeng/128/128" class="border-surface-0! dark:border-surface-900!" shape="circle" />
         <Avatar label="+2" shape="circle" class="text-xs" />
       </AvatarGroup>
       <SecondaryButton icon="di di-arrow-right" size="small" rounded class="-translate-y-2" />

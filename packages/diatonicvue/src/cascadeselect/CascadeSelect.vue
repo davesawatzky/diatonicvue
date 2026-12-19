@@ -1217,7 +1217,7 @@ export interface ProcessedOption {
       </slot>
     </span>
     <slot v-if="isClearIconVisible" name="clearicon" :class="base.cx('clearIcon')" :clearCallback="onClearClick">
-      <component :is="clearIcon ? 'i' : TimesIcon" ref="clearIcon" :class="[base.cx('clearIcon'), clearIcon]" v-bind="base.ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
+      <component :is="clearIcon ? 'i' : TimesIcon" :class="[base.cx('clearIcon'), clearIcon]" v-bind="base.ptm('clearIcon')" data-pc-section="clearicon" @click="onClearClick" />
     </slot>
     <div :class="base.cx('dropdown')" role="button" tabindex="-1" v-bind="base.ptm('dropdown')">
       <slot v-if="loading" name="loadingicon" :class="base.cx('loadingIcon')">

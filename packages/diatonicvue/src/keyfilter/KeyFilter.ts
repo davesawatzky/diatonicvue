@@ -205,7 +205,6 @@ const BaseKeyFilter = BaseDirective.extend({ style: KeyFilterStyle })
  * _A keyfilter is a directive used to block individual keystrokes based on a pattern._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const KeyFilter: ObjectDirective = BaseKeyFilter.extend('keyfilter', {
@@ -256,9 +255,9 @@ const KeyFilter: ObjectDirective = BaseKeyFilter.extend('keyfilter', {
     int: /[\d-]/,
     pnum: /[\d.]/,
     money: /[\d.\s,]/,
-    num: /[\d-.]/,
+    num: /[\d.-]/,
     hex: /[0-9a-f]/i,
-    email: /[\w.-@]/,
+    email: /[\w.@-]/,
     alpha: /[a-z_]/i,
     alphanum: /[a-z0-9_]/,
   },

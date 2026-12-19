@@ -224,7 +224,6 @@ export type TabPanelEmits = EmitFn<TabPanelEmitsOptions>
  * _TabPanel is a helper component for Tabs component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -96,7 +96,6 @@ export type ButtonGroupEmits = EmitFn<ButtonGroupEmitsOptions>
  * _A set of Buttons can be displayed together using the ButtonGroup component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

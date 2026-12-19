@@ -300,7 +300,6 @@ export type CheckboxEmits = EmitFn<CheckboxEmitsOptions>
  * _Checkbox is an extension to standard checkbox element with theming._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

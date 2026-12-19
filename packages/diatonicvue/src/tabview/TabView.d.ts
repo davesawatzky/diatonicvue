@@ -260,7 +260,6 @@ export type TabViewEmits = EmitFn<TabViewEmitsOptions>
  * _TabView is a container component to group content with tabs._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

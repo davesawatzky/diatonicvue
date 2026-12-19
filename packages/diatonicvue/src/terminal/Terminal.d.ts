@@ -156,7 +156,6 @@ export type TerminalEmits = EmitFn<TerminalEmitsOptions>
  * _Terminal is a text based user interface._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

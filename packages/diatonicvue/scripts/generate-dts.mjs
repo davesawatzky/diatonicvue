@@ -334,7 +334,6 @@ function buildWrapper(name, content) {
     ? `\n * [Live Demo](${url})`
     : ''}
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *
@@ -376,7 +375,6 @@ function buildDirectiveWrapper(name, content) {
     ? `\n * [Live Demo](${url})`
     : ''}
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 declare const ${name}: ObjectDirective

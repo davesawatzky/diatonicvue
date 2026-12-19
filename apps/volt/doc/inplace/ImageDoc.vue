@@ -13,7 +13,7 @@ const code = ref(`
                 </span>
             </template>
             <template #content>
-                <img class="w-full sm:w-80 shadow-2xl" alt="Nature" src="https://primefaces.org/cdn/primevue/images/nature/nature8.jpg" />
+                <img class="w-full sm:w-80 shadow-2xl" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600" />
             </template>
         </Inplace>
     </div>
@@ -38,7 +38,7 @@ import Inplace from '@/volt/Inplace.vue';
         </span>
       </template>
       <template #content>
-        <img class="w-full sm:w-80 shadow-md rounded-2xl" alt="Nature" src="https://primefaces.org/cdn/primevue/images/nature/nature8.jpg">
+        <img class="w-full sm:w-80 shadow-md rounded-2xl" alt="Nature" src="https://picsum.photos/seed/nature-nature8/800/600">
       </template>
     </Inplace>
   </div>

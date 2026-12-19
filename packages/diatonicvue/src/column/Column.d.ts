@@ -1086,7 +1086,6 @@ export interface ColumnNode {
  * It is a helper component for DataTable and TreeTable._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -230,7 +230,6 @@ export interface PopoverMethods {
  * _Popover is a container component positioned as connected to its target._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

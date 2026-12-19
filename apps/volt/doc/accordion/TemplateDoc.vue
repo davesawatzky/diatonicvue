@@ -14,7 +14,7 @@ const code = ref(`
             <AccordionPanel value="0">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Amy Elsner</span>
                         <Badge value="3" class="ml-auto mr-2" />
                     </span>
@@ -29,7 +29,7 @@ const code = ref(`
             <AccordionPanel value="1">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Onyama Limba</span>
                         <Badge value="4" class="ml-auto mr-2" />
                     </span>
@@ -44,7 +44,7 @@ const code = ref(`
             <AccordionPanel value="2">
                 <AccordionHeader>
                     <span class="flex items-center gap-2 w-full">
-                        <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+                        <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
                         <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
                         <Badge value="2" class="ml-auto mr-2" />
                     </span>
@@ -80,7 +80,7 @@ import AccordionContent from '@/volt/AccordionContent.vue';
       <AccordionPanel value="0">
         <AccordionHeader>
           <span class="flex items-center gap-2 w-full">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
             <span class="font-bold whitespace-nowrap">Amy Elsner</span>
             <Badge value="3" class="ml-auto mr-2" />
           </span>
@@ -95,7 +95,7 @@ import AccordionContent from '@/volt/AccordionContent.vue';
       <AccordionPanel value="1">
         <AccordionHeader>
           <span class="flex items-center gap-2 w-full">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
             <span class="font-bold whitespace-nowrap">Onyama Limba</span>
             <Badge value="4" class="ml-auto mr-2" />
           </span>
@@ -110,7 +110,7 @@ import AccordionContent from '@/volt/AccordionContent.vue';
       <AccordionPanel value="2">
         <AccordionHeader>
           <span class="flex items-center gap-2 w-full">
-            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+            <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
             <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
             <Badge value="2" class="ml-auto mr-2" />
           </span>

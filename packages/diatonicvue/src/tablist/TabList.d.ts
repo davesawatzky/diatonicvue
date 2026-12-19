@@ -123,7 +123,6 @@ export type TabListEmits = EmitFn<TabListEmitsOptions>
  * _TabList is a helper component for Tabs component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

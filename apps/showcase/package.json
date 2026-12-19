@@ -3,13 +3,13 @@
   "type": "module",
   "version": "1.0.0",
   "description": "",
-  "author": "Diatonic Web Designa and Development",
+  "author": "Diatonic Web Design and Development",
   "license": "MIT",
   "homepage": "https://diatonic.io/",
   "repository": {
     "type": "git",
     "url": "https://github.com/davesawatzky/diatonicvue.git",
-    "directory": "packages/showcase"
+    "directory": "apps/showcase"
   },
   "bugs": {
     "url": "https://github.com/davesawatzky/diatonicvue/issues"

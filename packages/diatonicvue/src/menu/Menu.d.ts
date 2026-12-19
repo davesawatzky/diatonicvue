@@ -369,7 +369,6 @@ export interface MenuMethods {
  * _Menu is a navigation / command component that supports dynamic and static positioning._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -238,7 +238,6 @@ export type FieldsetEmits = EmitFn<FieldsetEmitsOptions>
  * _Fieldset is a grouping component with the optional content toggle feature._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

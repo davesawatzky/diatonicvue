@@ -169,7 +169,6 @@ export type TextareaEmits = EmitFn<TextareaEmitsOptions>
  * _Textarea is a multi-line text input element._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

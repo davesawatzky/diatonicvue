@@ -51,7 +51,7 @@ export function useBaseInput(props: Record<string, any>, options: UseBaseInputOp
   const $pcFluid = inject<any>('$pcFluid', undefined)
 
   // Computeds
-  const $variant = computed(() => props.variant ?? (base.$primevueConfig.value?.inputStyle || base.$primevueConfig.value?.inputVariant))
+  const $variant = computed(() => props.variant ?? (base.$diatonicvueConfig.value?.inputStyle || base.$diatonicvueConfig.value?.inputVariant))
   const $fluid = computed(() => props.fluid ?? !!$pcFluid)
   const hasFluid = computed(() => $fluid.value) // @deprecated
 

@@ -11,12 +11,12 @@
       "@diatonicvue/core/*": ["../../packages/core/src/*"]
     },
     "resolveJsonModule": true,
-    "allowJs": true,
+    "allowJs": false,
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "isolatedModules": false,
+    "isolatedModules": true,
     "skipLibCheck": false
   },
   "include": ["**/*.ts", "**/*.vue", "src/*"],

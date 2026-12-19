@@ -394,7 +394,6 @@ export interface ContextMenuMethods {
  * Refer to documentation of the individual documentation of the with context menu support._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

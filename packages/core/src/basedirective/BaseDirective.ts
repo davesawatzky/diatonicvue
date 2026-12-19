@@ -105,7 +105,7 @@ interface BaseDirectiveRuntimeInstance {
   $value?: unknown
   $el?: unknown
   $style?: BaseDirectiveRuntimeStyle
-  $primevueConfig?: DiatonicVueConfiguration
+  $diatonicvueConfig?: DiatonicVueConfiguration
   $attrSelector?: string
   defaultPT?: () => Record<string, unknown>
   isUnstyled?: () => unknown
@@ -207,7 +207,7 @@ const BaseDirective: BaseDirectiveApi = {
         : value
     }
 
-    const { mergeSections = true, mergeProps: useMergeProps = false } = instance.binding?.value?.ptOptions || instance.$primevueConfig?.ptOptions || {}
+    const { mergeSections = true, mergeProps: useMergeProps = false } = instance.binding?.value?.ptOptions || instance.$diatonicvueConfig?.ptOptions || {}
     const global = searchInDefaultPT
       ? BaseDirective._useDefaultPT(instance, instance.defaultPT!(), getValue, key, params)
       : undefined
@@ -259,7 +259,7 @@ const BaseDirective: BaseDirectiveApi = {
     const fn: BaseDirectiveOptionResolver = value => callback!(value, key, params)
 
     if (pt && Object.hasOwn(pt, '_usept')) {
-      const { mergeSections = true, mergeProps: useMergeProps = false } = pt._usept || instance.$primevueConfig?.ptOptions || {}
+      const { mergeSections = true, mergeProps: useMergeProps = false } = pt._usept || instance.$diatonicvueConfig?.ptOptions || {}
       const originalValue = fn(pt.originalValue)
       const value = fn(pt.value)
 
@@ -407,14 +407,14 @@ const BaseDirective: BaseDirectiveApi = {
           loadStyle: () => {},
           ...options?.style,
         },
-        $primevueConfig: config,
+        $diatonicvueConfig: config,
         $attrSelector: el.$pd?.[name]?.attrSelector,
         /* computed instance variables */
         defaultPT: () => BaseDirective._getPT(config?.pt, undefined, value => (value as { directives?: Record<string, unknown> })?.directives?.[name]),
         isUnstyled: () => (el._$instances[name]?.$binding?.value?.unstyled !== undefined
           ? el._$instances[name]?.$binding?.value?.unstyled
           : config?.unstyled),
-        theme: () => el._$instances[name]?.$primevueConfig?.theme,
+        theme: () => el._$instances[name]?.$diatonicvueConfig?.theme,
         preset: () => el._$instances[name]?.$binding?.value?.dt,
         /* instance's methods */
         ptm: (key = '', params = {}) => BaseDirective._getPTValue(el._$instances[name], el._$instances[name]?.$binding?.value?.pt, key, { ...params }),
@@ -448,11 +448,11 @@ const BaseDirective: BaseDirectiveApi = {
       instance.$watchersCallback = { 'config': handleWatchConfig as BaseDirectiveWatchHandler, 'config.ripple': handleWatchConfigRipple as BaseDirectiveWatchHandler }
 
       // for 'config'
-      watchers?.config?.call(instance, instance?.$primevueConfig)
+      watchers?.config?.call(instance, instance?.$diatonicvueConfig)
       DiatonicVueService.on('config:change', handleWatchConfig as (evt: unknown) => void)
 
       // for 'config.ripple'
-      watchers?.['config.ripple']?.call(instance, instance?.$primevueConfig?.ripple)
+      watchers?.['config.ripple']?.call(instance, instance?.$diatonicvueConfig?.ripple)
       DiatonicVueService.on('config:ripple:change', handleWatchConfigRipple as (evt: unknown) => void)
     }
 

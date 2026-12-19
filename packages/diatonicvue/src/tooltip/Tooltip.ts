@@ -323,7 +323,6 @@ const BaseTooltip = BaseDirective.extend({ style: TooltipStyle })
  * _Tooltip directive provides advisory information for a component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  */
 const Tooltip: ObjectDirective = BaseTooltip.extend('tooltip', {

@@ -23,10 +23,10 @@ const code = ref({
                 <i class="di di-search"></i>
             </template>
             <template #image>
-                <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250" />
+                <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="image" width="250" />
             </template>
             <template #preview="slotProps">
-                <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="preview" :style="slotProps.style" @click="slotProps.onClick" />
+                <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="preview" :style="slotProps.style" @click="slotProps.onClick" />
             </template>
         </Image>
     </div>
@@ -40,10 +40,10 @@ const code = ref({
                 <i class="di di-search"></i>
             </template>
             <template #image>
-                <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250" />
+                <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="image" width="250" />
             </template>
             <template #preview="slotProps">
-                <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="preview" :style="slotProps.style" @click="slotProps.onClick" />
+                <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="preview" :style="slotProps.style" @click="slotProps.onClick" />
             </template>
         </Image>
     </div>
@@ -65,10 +65,10 @@ const code = ref({
         <i class="di di-search" />
       </template>
       <template #image>
-        <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="image" width="250">
+        <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="image" width="250">
       </template>
       <template #preview="slotProps">
-        <img src="https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg" alt="preview" :style="slotProps.style" @click="slotProps.previewCallback">
+        <img src="https://picsum.photos/seed/galleria-galleria11/800/600" alt="preview" :style="slotProps.style" @click="slotProps.previewCallback">
       </template>
     </Image>
   </div>

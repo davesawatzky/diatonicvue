@@ -74,13 +74,6 @@ const emit = defineEmits(['show', 'hide', 'error'])
 // by the `maskRef` function ref.
 let mask: HTMLElement | null = null
 
-// The original's beforeUnmount reads `this.container` — a property defined
-// NOWHERE on Image/BaseImage/BaseComponent (vestigial; the mask element is
-// tracked by `maskRef`) → always undefined → `ZIndex.clear(undefined)` is a
-// no-op (clear guards `e &&`). Mirrored as an unassigned closure let so the
-// read stays literal.
-let container: HTMLElement | null
-
 // The original reads/writes `this.previewClick` — an UNDECLARED instance
 // property (not in data()); non-reactive, starts undefined. Closure let.
 let previewClick: boolean | undefined
@@ -137,15 +130,6 @@ const closeAriaLabel = computed(() => base.hostInstance.$diatonicvue.config.loca
 function maskRef(el: Element | ComponentPublicInstance | null) {
   // :ref on a <div> — an element at runtime, never a component instance
   mask = el as HTMLElement | null
-}
-
-// Dead method mirrored 1:1: the original assigns `this.toolbarRef = el` (the
-// method replacing itself) and NO template ref binds to it — never called.
-// Kept for surface parity with the self-assignment quirk intact.
-// eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
-function toolbarRef(el: Element | ComponentPublicInstance | null) {
-  // @ts-expect-error self-assignment of the function binding is the original's quirk (dead code, never called; see NB above).
-  toolbarRef = el
 }
 
 function onImageClick() {
@@ -258,7 +242,11 @@ function hidePreview() {
 
 onBeforeUnmount(() => {
   if (mask) {
-    ZIndex.clear(container!)
+    ZIndex.clear(mask)
+  }
+
+  if (maskVisible.value) {
+    unblockBodyScroll()
   }
 })
 

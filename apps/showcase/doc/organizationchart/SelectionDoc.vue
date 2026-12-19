@@ -5,7 +5,7 @@ const data = ref({
   key: '0',
   type: 'person',
   data: {
-    image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+    image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
     name: 'Amy Elsner',
     title: 'CEO',
   },
@@ -14,7 +14,7 @@ const data = ref({
       key: '0_0',
       type: 'person',
       data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+        image: 'https://picsum.photos/seed/avatar-annafali/128/128',
         name: 'Anna Fali',
         title: 'CMO',
       },
@@ -33,7 +33,7 @@ const data = ref({
       key: '0_1',
       type: 'person',
       data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+        image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
         name: 'Stephen Shaw',
         title: 'CTO',
       },
@@ -94,7 +94,7 @@ export default {
                 key: '0',
                 type: 'person',
                 data: {
-                    image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+                    image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
                     name: 'Amy Elsner',
                     title: 'CEO'
                 },
@@ -103,7 +103,7 @@ export default {
                         key: '0_0',
                         type: 'person',
                         data: {
-                            image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+                            image: 'https://picsum.photos/seed/avatar-annafali/128/128',
                             name: 'Anna Fali',
                             title: 'CMO'
                         },
@@ -122,7 +122,7 @@ export default {
                         key: '0_1',
                         type: 'person',
                         data: {
-                            image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+                            image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
                             name: 'Stephen Shaw',
                             title: 'CTO'
                         },
@@ -170,7 +170,7 @@ const data = ref({
     key: '0',
     type: 'person',
     data: {
-        image: 'https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png',
+        image: 'https://picsum.photos/seed/avatar-amyelsner/128/128',
         name: 'Amy Elsner',
         title: 'CEO'
     },
@@ -179,7 +179,7 @@ const data = ref({
             key: '0_0',
             type: 'person',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/annafali.png',
+                image: 'https://picsum.photos/seed/avatar-annafali/128/128',
                 name: 'Anna Fali',
                 title: 'CMO'
             },
@@ -198,7 +198,7 @@ const data = ref({
             key: '0_1',
             type: 'person',
             data: {
-                image: 'https://primefaces.org/cdn/primevue/images/avatar/stephenshaw.png',
+                image: 'https://picsum.photos/seed/avatar-stephenshaw/128/128',
                 name: 'Stephen Shaw',
                 title: 'CTO'
             },

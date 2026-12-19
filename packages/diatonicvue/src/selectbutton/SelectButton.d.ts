@@ -259,7 +259,6 @@ export type SelectButtonEmits = EmitFn<SelectButtonEmitsOptions>
  * _SelectButton is used to choose single or multiple items from a list using buttons._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

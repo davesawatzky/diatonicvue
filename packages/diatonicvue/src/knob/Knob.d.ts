@@ -256,7 +256,6 @@ export type KnobEmits = EmitFn<KnobEmitsOptions>
  * _Knob is a form component to define number inputs with a dial._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

@@ -14,15 +14,15 @@ const code = ref(`
         <Tabs value="0">
             <TabList>
                 <Tab value="0" class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
                     <span class="font-bold whitespace-nowrap">Amy Elsner</span>
                 </Tab>
                 <Tab value="1" class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
                     <span class="font-bold whitespace-nowrap">Onyama Limba</span>
                 </Tab>
                 <Tab value="2" class="flex items-center gap-2">
-                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+                    <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
                     <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
                     <Badge value="2" />
                 </Tab>
@@ -71,15 +71,15 @@ import TabPanel from '@/volt/TabPanel.vue';
     <Tabs value="0">
       <TabList>
         <Tab value="0" class="flex items-center gap-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+          <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" shape="circle" />
           <span class="font-bold whitespace-nowrap">Amy Elsner</span>
         </Tab>
         <Tab value="1" class="flex items-center gap-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" shape="circle" />
+          <Avatar image="https://picsum.photos/seed/avatar-onyamalimba/128/128" shape="circle" />
           <span class="font-bold whitespace-nowrap">Onyama Limba</span>
         </Tab>
         <Tab value="2" class="flex items-center gap-2">
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/ionibowcher.png" shape="circle" />
+          <Avatar image="https://picsum.photos/seed/avatar-ionibowcher/128/128" shape="circle" />
           <span class="font-bold whitespace-nowrap">Ioni Bowcher</span>
           <Badge value="2" />
         </Tab>

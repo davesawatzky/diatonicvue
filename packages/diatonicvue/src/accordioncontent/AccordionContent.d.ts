@@ -128,7 +128,6 @@ export type AccordionContentEmits = EmitFn<AccordionContentEmitsOptions>
  * _AccordionContent is a helper component for Accordion component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

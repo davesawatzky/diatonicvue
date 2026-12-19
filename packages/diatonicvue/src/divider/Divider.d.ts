@@ -119,7 +119,6 @@ export type DividerEmits = EmitFn<DividerEmitsOptions>
  * _Divider is used to separate contents._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

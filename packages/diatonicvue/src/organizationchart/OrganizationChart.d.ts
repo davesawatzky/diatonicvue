@@ -353,7 +353,6 @@ export type OrganizationChartEmits = EmitFn<OrganizationChartEmitsOptions>
  * _OrganizationChart visualizes hierarchical organization data._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

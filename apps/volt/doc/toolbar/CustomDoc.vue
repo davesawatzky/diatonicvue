@@ -22,7 +22,7 @@ const code = ref(`
         <template #end>
             <div class="flex items-center gap-2">
                 <ContrastButton label="Share" size="small" />
-                <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" />
+                <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" />
             </div>
         </template>
     </Toolbar>
@@ -64,7 +64,7 @@ import Toolbar from '@/volt/Toolbar.vue';
       <template #end>
         <div class="flex items-center gap-2">
           <ContrastButton label="Share" size="small" />
-          <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" />
+          <Avatar image="https://picsum.photos/seed/avatar-amyelsner/128/128" />
         </div>
       </template>
     </Toolbar>

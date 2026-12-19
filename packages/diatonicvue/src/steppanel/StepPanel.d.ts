@@ -136,7 +136,6 @@ export type StepPanelEmits = EmitFn<StepPanelEmitsOptions>
  * _StepPanel is a helper component for Stepper component._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

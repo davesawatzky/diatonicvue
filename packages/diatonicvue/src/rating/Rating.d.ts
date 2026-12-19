@@ -283,7 +283,6 @@ export type RatingEmits = EmitFn<RatingEmitsOptions>
  * _Rating component is a star based selection input._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

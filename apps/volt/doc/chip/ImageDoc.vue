@@ -5,10 +5,10 @@ import Chip from '@/volt/Chip.vue'
 const code = ref(`
 <template>
     <div class="card flex flex-wrap gap-2">
-        <Chip label="Amy Elsner" image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" />
-        <Chip label="Asiya Javayant" image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" />
-        <Chip label="Onyama Limba" image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" />
-        <Chip label="Xuxue Feng" image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" removable />
+        <Chip label="Amy Elsner" image="https://picsum.photos/seed/avatar-amyelsner/128/128" />
+        <Chip label="Asiya Javayant" image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" />
+        <Chip label="Onyama Limba" image="https://picsum.photos/seed/avatar-onyamalimba/128/128" />
+        <Chip label="Xuxue Feng" image="https://picsum.photos/seed/avatar-xuxuefeng/128/128" removable />
     </div>
 </template>
 
@@ -23,10 +23,10 @@ import Chip from '@/volt/Chip.vue';
     <p>The <i>image</i> property is used to display an image like an avatar.</p>
   </DocSectionText>
   <div class="card flex flex-wrap gap-2">
-    <Chip label="Amy Elsner" image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" />
-    <Chip label="Asiya Javayant" image="https://primefaces.org/cdn/primevue/images/avatar/asiyajavayant.png" />
-    <Chip label="Onyama Limba" image="https://primefaces.org/cdn/primevue/images/avatar/onyamalimba.png" />
-    <Chip label="Xuxue Feng" image="https://primefaces.org/cdn/primevue/images/avatar/xuxuefeng.png" removable />
+    <Chip label="Amy Elsner" image="https://picsum.photos/seed/avatar-amyelsner/128/128" />
+    <Chip label="Asiya Javayant" image="https://picsum.photos/seed/avatar-asiyajavayant/128/128" />
+    <Chip label="Onyama Limba" image="https://picsum.photos/seed/avatar-onyamalimba/128/128" />
+    <Chip label="Xuxue Feng" image="https://picsum.photos/seed/avatar-xuxuefeng/128/128" removable />
   </div>
   <DocSectionCode :code="code" />
 </template>

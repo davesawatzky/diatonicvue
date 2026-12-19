@@ -292,7 +292,6 @@ export type InputOtpEmits = EmitFn<InputOtpEmitsOptions>
  * _InputOtp is used to enter one time passwords._
  *
  * --- ---
- * ![DiatonicVue](https://primefaces.org/cdn/primevue/images/logo-100.png)
  *
  * @group Component
  *

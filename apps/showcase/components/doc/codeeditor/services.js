@@ -9783,92 +9783,92 @@ const services = {
         getData() {
             return [
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria1s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria1/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria1/120/90',
                     alt: 'Description for Image 1',
                     title: 'Title 1'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria2.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria2s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria2/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria2/120/90',
                     alt: 'Description for Image 2',
                     title: 'Title 2'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria3.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria3s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria3/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria3/120/90',
                     alt: 'Description for Image 3',
                     title: 'Title 3'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria4.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria4s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria4/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria4/120/90',
                     alt: 'Description for Image 4',
                     title: 'Title 4'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria5.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria5s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria5/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria5/120/90',
                     alt: 'Description for Image 5',
                     title: 'Title 5'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria6.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria6s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria6/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria6/120/90',
                     alt: 'Description for Image 6',
                     title: 'Title 6'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria7.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria7s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria7/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria7/120/90',
                     alt: 'Description for Image 7',
                     title: 'Title 7'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria8.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria8s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria8/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria8/120/90',
                     alt: 'Description for Image 8',
                     title: 'Title 8'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria9.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria9s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria9/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria9/120/90',
                     alt: 'Description for Image 9',
                     title: 'Title 9'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria10s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria10/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria10/120/90',
                     alt: 'Description for Image 10',
                     title: 'Title 10'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria11.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria11s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria11/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria11/120/90',
                     alt: 'Description for Image 11',
                     title: 'Title 11'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria12.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria12s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria12/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria12/120/90',
                     alt: 'Description for Image 12',
                     title: 'Title 12'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria13.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria13s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria13/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria13/120/90',
                     alt: 'Description for Image 13',
                     title: 'Title 13'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria14.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria14s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria14/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria14/120/90',
                     alt: 'Description for Image 14',
                     title: 'Title 14'
                 },
                 {
-                    itemImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria15.jpg',
-                    thumbnailImageSrc: 'https://primefaces.org/cdn/primevue/images/galleria/galleria15s.jpg',
+                    itemImageSrc: 'https://picsum.photos/seed/galleria-galleria15/800/600',
+                    thumbnailImageSrc: 'https://picsum.photos/seed/galleria-galleria15/120/90',
                     alt: 'Description for Image 15',
                     title: 'Title 15'
                 }
