@@ -540,6 +540,7 @@ export interface AutoCompleteProps {
   showEmptyMessage?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue 0
    */
   tabindex?: number | string | undefined
   /**

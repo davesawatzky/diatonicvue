@@ -4643,7 +4643,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -9208,7 +9208,7 @@
               "optional": true,
               "readonly": false,
               "type": "HintedString<\"secondary\" | \"info\" | \"success\" | \"warn\" | \"danger\" | \"contrast\"> | null",
-              "default": "",
+              "default": "'secondary'",
               "description": "Severity type of the badge."
             },
             {
@@ -11911,7 +11911,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -13056,7 +13056,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "Allows to select a boolean value instead of multiple values."
             },
             {
@@ -13064,7 +13064,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies input state as indeterminate."
             },
             {
@@ -13096,7 +13096,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies that the element should be disabled."
             },
             {
@@ -13112,7 +13112,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies that an input field is read-only."
             },
             {
@@ -13120,7 +13120,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies that the element is required."
             },
             {
@@ -13136,7 +13136,7 @@
               "optional": true,
               "readonly": false,
               "type": "unknown",
-              "default": "",
+              "default": "true",
               "description": "Value in checked state."
             },
             {
@@ -13144,7 +13144,7 @@
               "optional": true,
               "readonly": false,
               "type": "unknown",
-              "default": "",
+              "default": "false",
               "description": "Value in unchecked state."
             },
             {
@@ -15663,7 +15663,7 @@
               "optional": true,
               "readonly": false,
               "type": "string",
-              "default": "",
+              "default": "'text'",
               "description": "Type of data. It's value is related to DiatonicVue.filterMatchModeOptions config."
             },
             {
@@ -15911,7 +15911,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "false",
+              "default": "true",
               "description": "Defines if the column itself can be reordered with dragging."
             },
             {
@@ -15943,7 +15943,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "false",
+              "default": "true",
               "description": "Whether the column is included in data export."
             },
             {
@@ -20441,7 +20441,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -24876,7 +24876,7 @@
               "optional": true,
               "readonly": false,
               "type": "number",
-              "default": "",
+              "default": "0",
               "description": "Number of total records, defaults to length of value when not defined."
             },
             {
@@ -28416,7 +28416,7 @@
               "optional": true,
               "readonly": false,
               "type": "number",
-              "default": "0.",
+              "default": "0",
               "description": "Minimum value for the left coordinate of dialog in dragging."
             },
             {
@@ -29575,7 +29575,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -32617,7 +32617,7 @@
               "optional": true,
               "readonly": false,
               "type": "string",
-              "default": "{0}: Invalid file size, file size should be smaller than {1.}",
+              "default": "'{0}: Invalid file size, file size should be smaller than {1}.'",
               "description": "Message of the invalid fize size."
             },
             {
@@ -32625,7 +32625,7 @@
               "optional": true,
               "readonly": false,
               "type": "string",
-              "default": "Maximum number of files to be uploaded is {0.}",
+              "default": "'Maximum number of files exceeded, limit is {0} at most.'",
               "description": "Message to display when number of files to be uploaded exceeeds the limit."
             },
             {
@@ -32689,7 +32689,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to DiatonicVue Locale configuration."
             },
             {
@@ -41427,7 +41427,7 @@
               "optional": true,
               "readonly": false,
               "type": "RoundingMode",
-              "default": "",
+              "default": "'halfExpand'",
               "description": "How decimals should be rounded.\nThe default value is  `\"halfExpand\"` , [further information](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#roundingmode)."
             },
             {
@@ -46086,7 +46086,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "false",
+              "default": "true",
               "description": "Whether to focus on the first visible or selected element."
             },
             {
@@ -46174,7 +46174,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -47118,7 +47118,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -47905,7 +47905,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -51370,7 +51370,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -52440,7 +52440,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -54405,7 +54405,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | Record<string, string>",
-              "default": "",
+              "default": "'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'",
               "description": "Template of the paginator, can either be a string or an object with key-value pairs to define templates per breakpoint. Available templates are the following;\n\n- FirstPageLink\n- PrevPageLink\n- PageLinks\n- NextPageLink\n- LastPageLink\n- RowsPerPageDropdown\n- JumpToPageDropdown\n- JumpToPageInput\n- CurrentPageReport"
             },
             {
@@ -56013,7 +56013,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -59602,7 +59602,7 @@
               "optional": true,
               "readonly": false,
               "type": "unknown[][]",
-              "default": "",
+              "default": "[[], []]",
               "description": "Value of the component as a multidimensional array."
             },
             {
@@ -59610,7 +59610,7 @@
               "optional": true,
               "readonly": false,
               "type": "unknown[][]",
-              "default": "",
+              "default": "[[], []]",
               "description": "Selected items in the list as a multidimensional array."
             },
             {
@@ -59778,7 +59778,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the list element in tabbing order."
             },
             {
@@ -61402,7 +61402,7 @@
               "optional": true,
               "readonly": false,
               "type": "string",
-              "default": "",
+              "default": "'none'",
               "description": "Color for the background of the circle."
             },
             {
@@ -61785,7 +61785,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "Allows to select a boolean value."
             },
             {
@@ -61833,7 +61833,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies that an input field is read-only."
             },
             {
@@ -65338,7 +65338,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -67097,7 +67097,7 @@
               "optional": true,
               "readonly": false,
               "type": "number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -77998,7 +77998,7 @@
               "optional": true,
               "readonly": false,
               "type": "string | number",
-              "default": "",
+              "default": "0",
               "description": "Index of the element in tabbing order."
             },
             {
@@ -79952,7 +79952,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies that an input field is read-only."
             },
             {
@@ -80460,7 +80460,7 @@
               "optional": true,
               "readonly": false,
               "type": "boolean",
-              "default": "",
+              "default": "false",
               "description": "When present, it specifies that an input field is read-only."
             },
             {
@@ -83500,7 +83500,7 @@
               "optional": true,
               "readonly": false,
               "type": "HintedString<\"multiple\" | \"single\" | \"checkbox\">",
-              "default": "",
+              "default": "'single'",
               "description": "Defines the selection mode."
             },
             {
@@ -85244,7 +85244,7 @@
               "optional": true,
               "readonly": false,
               "type": "number",
-              "default": "",
+              "default": "0",
               "description": "Number of rows to display per page."
             },
             {
@@ -85260,7 +85260,7 @@
               "optional": true,
               "readonly": false,
               "type": "number",
-              "default": "",
+              "default": "0",
               "description": "Number of total records, defaults to length of value when not defined."
             },
             {
@@ -86778,7 +86778,7 @@
               "optional": true,
               "readonly": false,
               "type": "number | number[]",
-              "default": "",
+              "default": "0",
               "description": "The height/width of item according to orientation."
             },
             {

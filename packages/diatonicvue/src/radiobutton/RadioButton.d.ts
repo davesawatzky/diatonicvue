@@ -105,7 +105,7 @@ export interface RadioButtonProps {
   name?: string | undefined
   /**
    * Allows to select a boolean value.
-   * @default false
+   * @defaultValue false
    */
   binary?: boolean
   /**
@@ -134,7 +134,7 @@ export interface RadioButtonProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * When present, it specifies that an input field is read-only.
-   * @default false
+   * @defaultValue false
    */
   readonly?: boolean | undefined
   /**

@@ -201,6 +201,7 @@ export interface TreeSelectProps {
   scrollHeight?: string | undefined
   /**
    * Defines the selection mode.
+   * @defaultValue 'single'
    */
   selectionMode?: HintedString<'single' | 'multiple' | 'checkbox'> | undefined
   /**

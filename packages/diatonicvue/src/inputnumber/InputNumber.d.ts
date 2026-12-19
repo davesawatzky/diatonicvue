@@ -291,6 +291,7 @@ export interface InputNumberProps {
   /**
    * How decimals should be rounded.
    * The default value is `"halfExpand"`, [further information](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#roundingmode).
+   * @defaultValue 'halfExpand'
    */
   roundingMode?: RoundingMode
   /**

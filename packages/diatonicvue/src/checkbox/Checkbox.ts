@@ -111,12 +111,12 @@ export interface CheckboxProps {
   name?: string | undefined
   /**
    * Allows to select a boolean value instead of multiple values.
-   * @default false
+   * @defaultValue false
    */
   binary?: boolean
   /**
    * When present, it specifies input state as indeterminate.
-   * @default false
+   * @defaultValue false
    */
   indeterminate?: boolean | undefined
   /**
@@ -135,7 +135,7 @@ export interface CheckboxProps {
   invalid?: boolean | undefined
   /**
    * When present, it specifies that the element should be disabled.
-   * @default false
+   * @defaultValue false
    */
   disabled?: boolean | undefined
   /**
@@ -145,12 +145,12 @@ export interface CheckboxProps {
   variant?: HintedString<'outlined' | 'filled'> | undefined | null
   /**
    * When present, it specifies that an input field is read-only.
-   * @default false
+   * @defaultValue false
    */
   readonly?: boolean | undefined
   /**
    * When present, it specifies that the element is required.
-   * @default false
+   * @defaultValue false
    */
   required?: boolean | undefined
   /**
@@ -159,12 +159,12 @@ export interface CheckboxProps {
   tabindex?: number | undefined | null
   /**
    * Value in checked state.
-   * @default true
+   * @defaultValue true
    */
   trueValue?: unknown
   /**
    * Value in unchecked state.
-   * @default false
+   * @defaultValue false
    */
   falseValue?: unknown
   /**

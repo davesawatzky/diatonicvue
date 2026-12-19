@@ -474,6 +474,7 @@ export interface TreeTableProps {
   contextMenuSelection?: TreeNode | TreeNode[] | undefined | null
   /**
    * Number of rows to display per page.
+   * @defaultValue 0
    */
   rows?: number | undefined
   /**
@@ -483,6 +484,7 @@ export interface TreeTableProps {
   first?: number | undefined
   /**
    * Number of total records, defaults to length of value when not defined.
+   * @defaultValue 0
    */
   totalRecords?: number | undefined
   /**

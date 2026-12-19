@@ -113,7 +113,7 @@ export interface ToggleSwitchProps {
   disabled?: boolean | undefined
   /**
    * When present, it specifies that an input field is read-only.
-   * @default false
+   * @defaultValue false
    */
   readonly?: boolean | undefined
   /**

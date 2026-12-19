@@ -292,10 +292,12 @@ export interface PickListContext {
 export interface PickListProps {
   /**
    * Value of the component as a multidimensional array.
+   * @defaultValue [[], []]
    */
   modelValue?: unknown[][] | undefined
   /**
    * Selected items in the list as a multidimensional array.
+   * @defaultValue [[], []]
    */
   selection?: unknown[][] | undefined
   /**
@@ -393,6 +395,7 @@ export interface PickListProps {
   moveAllToSourceProps?: object | undefined | null
   /**
    * Index of the list element in tabbing order.
+   * @defaultValue 0
    */
   tabindex?: number | string | undefined
   /**

@@ -217,6 +217,7 @@ export interface MenuProps {
   baseZIndex?: number | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue 0
    */
   tabindex?: number | string | undefined
   /**

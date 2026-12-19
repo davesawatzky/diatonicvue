@@ -189,7 +189,7 @@ function findRelatedProps(value: string) {
               </template>
 
               <div v-else-if="k === 'default'" :id="`${id}.${k}`" class="doc-option-default" :class="[$appState.darkTheme ? 'doc-option-dark' : 'doc-option-light']">
-                {{ v === '' || v === undefined ? 'null' : v }}
+                {{ v === '' || v === undefined ? 'undefined' : v }}
               </div>
 
               <div v-else-if="k === 'returnType'" :id="`${id}.${k}`" class="doc-option-return-type" :class="[$appState.darkTheme ? 'doc-option-dark' : 'doc-option-light']">

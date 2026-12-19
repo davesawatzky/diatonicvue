@@ -450,6 +450,7 @@ export interface CascadeSelectProps {
   emptyMessage?: string | undefined | null
   /**
    * Index of the element in tabbing order.
+   * @defaultValue 0
    */
   tabindex?: number | string | undefined
   /**

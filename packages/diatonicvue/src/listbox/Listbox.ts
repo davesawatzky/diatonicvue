@@ -362,7 +362,7 @@ export interface ListboxProps {
   virtualScrollerOptions?: VirtualScrollerProps | null
   /**
    * Whether to focus on the first visible or selected element.
-   * @defaultValue false
+   * @defaultValue true
    */
   autoOptionFocus?: boolean | undefined
   /**
@@ -417,6 +417,7 @@ export interface ListboxProps {
   striped?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue 0
    */
   tabindex?: number | string | undefined
   /**

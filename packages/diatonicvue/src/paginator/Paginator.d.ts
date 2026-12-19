@@ -241,6 +241,7 @@ export interface PaginatorProps {
    * - JumpToPageDropdown
    * - JumpToPageInput
    * - CurrentPageReport
+   * @defaultValue 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'
    */
   template?: Record<string, string> | string
   /**

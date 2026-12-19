@@ -113,6 +113,7 @@ export interface ButtonProps extends ButtonHTMLAttributes {
   badgeClass?: string | object | undefined | null
   /**
    * Severity type of the badge.
+   * @defaultValue 'secondary'
    */
   badgeSeverity?: HintedString<'secondary' | 'info' | 'success' | 'warn' | 'danger' | 'contrast'> | null | undefined
   /**

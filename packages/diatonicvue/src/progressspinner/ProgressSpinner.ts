@@ -80,6 +80,7 @@ export interface ProgressSpinnerProps {
   strokeWidth?: string | undefined
   /**
    * Color for the background of the circle.
+   * @defaultValue 'none'
    */
   fill?: string | undefined
   /**

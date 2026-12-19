@@ -232,6 +232,7 @@ export interface VirtualScrollerProps {
   items?: unknown[] | unknown[][] | undefined | null
   /**
    * The height/width of item according to orientation.
+   * @defaultValue 0
    */
   itemSize?: number | number[] | undefined
   /**

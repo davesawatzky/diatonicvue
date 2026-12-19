@@ -361,12 +361,12 @@ export interface FileUploadProps {
   maxFileSize?: number | undefined | null
   /**
    * Message of the invalid fize size.
-   * @defaultValue {0}: Invalid file size, file size should be smaller than {1.}
+   * @defaultValue '{0}: Invalid file size, file size should be smaller than {1}.'
    */
   invalidFileSizeMessage?: string | undefined
   /**
    * Message to display when number of files to be uploaded exceeeds the limit.
-   * @defaultValue Maximum number of files to be uploaded is {0.}
+   * @defaultValue 'Maximum number of files exceeded, limit is {0} at most.'
    */
   invalidFileLimitMessage?: string | undefined
   /**
@@ -403,6 +403,7 @@ export interface FileUploadProps {
   cancelLabel?: string | undefined | null
   /**
    * Whether to use the default upload or a manual implementation defined in uploadHandler callback. Defaults to DiatonicVue Locale configuration.
+   * @defaultValue false
    */
   customUpload?: boolean | undefined
   /**

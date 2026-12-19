@@ -250,7 +250,7 @@ export interface DialogProps {
   keepInViewport?: boolean | undefined
   /**
    * Minimum value for the left coordinate of dialog in dragging.
-   * @defaultValue 0.
+   * @defaultValue 0
    */
   minX?: number | undefined
   /**

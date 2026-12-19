@@ -374,6 +374,7 @@ export interface ColumnProps {
   filterField?: string | ((item: any) => string) | undefined | null
   /**
    * Type of data. It's value is related to DiatonicVue.filterMatchModeOptions config.
+   * @defaultValue 'text'
    */
   dataType?: string | undefined
   /**
@@ -509,7 +510,7 @@ export interface ColumnProps {
   rowReorderIcon?: string | undefined
   /**
    * Defines if the column itself can be reordered with dragging.
-   * @defaultValue false
+   * @defaultValue true
    */
   reorderableColumn?: boolean | undefined
   /**
@@ -529,7 +530,7 @@ export interface ColumnProps {
   alignFrozen?: HintedString<'left' | 'right'> | undefined
   /**
    * Whether the column is included in data export.
-   * @defaultValue false
+   * @defaultValue true
    */
   exportable?: boolean | undefined
   /**

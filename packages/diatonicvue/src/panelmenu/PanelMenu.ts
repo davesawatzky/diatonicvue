@@ -270,6 +270,7 @@ export interface PanelMenuProps {
   multiple?: boolean | undefined
   /**
    * Index of the element in tabbing order.
+   * @defaultValue 0
    */
   tabindex?: number | string | undefined
   /**

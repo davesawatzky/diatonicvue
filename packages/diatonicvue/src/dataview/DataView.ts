@@ -164,6 +164,7 @@ export interface DataViewProps<T = unknown> {
   first?: number | undefined
   /**
    * Number of total records, defaults to length of value when not defined.
+   * @defaultValue 0
    */
   totalRecords?: number | undefined
   /**
