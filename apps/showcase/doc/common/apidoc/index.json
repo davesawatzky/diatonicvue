@@ -17852,7 +17852,7 @@
               "name": "theme",
               "optional": true,
               "readonly": false,
-              "type": "string",
+              "type": "\"none\" | Theme",
               "default": ""
             },
             {

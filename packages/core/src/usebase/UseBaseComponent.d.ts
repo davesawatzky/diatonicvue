@@ -67,7 +67,7 @@ export interface UseBaseComponentReturn {
   isUnstyled: Ref<boolean | undefined>
   $id: Ref<any>
   $inProps: Ref<Record<string, any>>
-  $theme: Ref<string | undefined>
+  $theme: Ref<DiatonicVueConfiguration['theme']>
   $style: Ref<any>
   $styleOptions: Ref<Record<string, any>>
   $diatonicvueConfig: Ref<DiatonicVueConfiguration | undefined>

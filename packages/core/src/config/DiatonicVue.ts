@@ -1,3 +1,4 @@
+import type { Theme as DiatonicUIXTheme } from 'diatonicuix/themes/types'
 import type { App, Plugin, WatchStopHandle } from 'vue'
 import { FilterMatchMode } from '@diatonicvue/core/api'
 import BaseStyle from '@diatonicvue/core/base/style'
@@ -16,7 +17,7 @@ export interface DiatonicVueConfiguration {
   locale: DiatonicVueLocaleOptions
   filterMatchModeOptions?: Record<string, string[]>
   zIndex?: DiatonicVueZIndexOptions
-  theme?: string
+  theme?: DiatonicUIXTheme | 'none'
   unstyled?: boolean
   pt?: any
   ptOptions?: any
@@ -463,7 +464,7 @@ export function setupConfig(app: App, DiatonicVue: { config: DiatonicVueConfigur
 
   ThemeService.on('theme:change', (newTheme) => {
     if (!isThemeChanged.value) {
-      app.config.globalProperties.$diatonicvue.config.theme = newTheme as string
+      app.config.globalProperties.$diatonicvue.config.theme = newTheme as DiatonicUIXTheme | 'none'
       isThemeChanged.value = true
     }
   })

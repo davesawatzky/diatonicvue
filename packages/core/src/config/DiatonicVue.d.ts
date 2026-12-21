@@ -1,3 +1,4 @@
+import type { Theme as DiatonicUIXTheme } from 'diatonicuix/themes/types'
 import type { App, Plugin } from 'vue'
 
 export interface DiatonicVueConfiguration {
@@ -10,7 +11,7 @@ export interface DiatonicVueConfiguration {
   locale: DiatonicVueLocaleOptions
   filterMatchModeOptions?: Record<string, string[]>
   zIndex?: DiatonicVueZIndexOptions
-  theme?: string
+  theme?: DiatonicUIXTheme | 'none'
   unstyled?: boolean
   pt?: any
   ptOptions?: any

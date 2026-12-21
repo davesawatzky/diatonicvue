@@ -1,5 +1,6 @@
 import type { DefaultPassThrough, PassThrough } from '@diatonicvue/core'
 import type { DiatonicVueCSPOptions, DiatonicVueLocaleOptions, DiatonicVueZIndexOptions } from '@diatonicvue/core/config'
+import type { Theme as DiatonicUIXTheme } from 'diatonicuix/themes/types'
 import type { AccordionPassThroughOptions } from 'diatonicvue/accordion'
 import type { AccordionContentPassThroughOptions } from 'diatonicvue/accordioncontent'
 import type { AccordionHeaderPassThroughOptions } from 'diatonicvue/accordionheader'
@@ -142,7 +143,7 @@ export interface DiatonicVueConfiguration {
   locale?: DiatonicVueLocaleOptions
   filterMatchModeOptions?: Record<string, string[]>
   zIndex?: DiatonicVueZIndexOptions
-  theme?: string
+  theme?: DiatonicUIXTheme | 'none'
   unstyled?: boolean
   pt?: PassThrough<DiatonicVuePTOptions>
   ptOptions?: PassThroughOptions
