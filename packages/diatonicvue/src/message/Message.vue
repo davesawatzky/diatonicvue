@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import TimesIcon from '@diatonicvue/icons/times'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import MessageStyle from 'diatonicvue/message/style'
 import vRipple from 'diatonicvue/ripple'
 import { computed, onMounted, provide, ref } from 'vue'

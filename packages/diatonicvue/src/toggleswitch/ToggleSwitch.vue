@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import ToggleSwitchStyle from 'diatonicvue/toggleswitch/style'
 import { computed, provide } from 'vue'
 

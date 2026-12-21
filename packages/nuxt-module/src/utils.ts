@@ -1,7 +1,7 @@
 import type { MetaType } from '@diatonicvue/metadata'
 import type { ConstructsType, ResolvePathOptions } from './types'
-import { createStyleAsString } from '@primeuix/utils/dom'
-import { isFunction } from '@primeuix/utils/object'
+import { createStyleAsString } from 'diatonicuix/utils/dom'
+import { isFunction } from 'diatonicuix/utils/object'
 
 export const Utils = {
   object: {

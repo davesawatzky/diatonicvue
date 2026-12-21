@@ -1,5 +1,5 @@
 import type { Directive, DirectiveBinding } from 'vue'
-import { isClient } from '@primeuix/utils/dom'
+import { isClient } from 'diatonicuix/utils/dom'
 
 function highlightElement(codeElement: HTMLElement) {
   if (isClient()) {

@@ -125,7 +125,6 @@ export default defineNuxtConfig({
       dedupe: [
         'vue',
         'diatonicuix',
-        '@primeuix/utils',
       ],
       alias,
     },
@@ -175,9 +174,7 @@ export default defineNuxtConfig({
         { name: 'twitter:description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: 'DiatonicVue | Vue UI Component Library' },
-        { property: 'og:url', content: 'https://diatonicvue.org/' },
         { property: 'og:description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
-        { property: 'og:image', content: 'https://www.primefaces.org/static/social/primevue-preview.jpg' },
         { property: 'og:ttl', content: '604800' },
       ],
       link: [

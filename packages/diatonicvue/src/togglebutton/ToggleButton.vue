@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { cn } from '@primeuix/utils'
-import { isNotEmpty } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { isNotEmpty } from 'diatonicuix/utils/object'
 import vRipple from 'diatonicvue/ripple'
 import ToggleButtonStyle from 'diatonicvue/togglebutton/style'
 import { computed, provide, reactive } from 'vue'

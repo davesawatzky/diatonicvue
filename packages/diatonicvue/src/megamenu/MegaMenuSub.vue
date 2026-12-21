@@ -4,7 +4,7 @@ import type { MegaMenuProcessedItem } from './MegaMenu.vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import AngleDownIcon from '@diatonicvue/icons/angledown'
 import AngleRightIcon from '@diatonicvue/icons/angleright'
-import { isNotEmpty, resolve } from '@primeuix/utils/object'
+import { isNotEmpty, resolve } from 'diatonicuix/utils/object'
 import vRipple from 'diatonicvue/ripple'
 import { mergeProps } from 'vue'
 

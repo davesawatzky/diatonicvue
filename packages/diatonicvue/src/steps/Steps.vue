@@ -2,7 +2,7 @@
 import type { MenuItem } from 'diatonicvue/menuitem'
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { find, findSingle } from '@primeuix/utils/dom'
+import { find, findSingle } from 'diatonicuix/utils/dom'
 import StepsStyle from 'diatonicvue/steps/style'
 import { mergeProps, onMounted, provide, reactive, ref, watch } from 'vue'
 

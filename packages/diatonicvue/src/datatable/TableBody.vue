@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
-import { getOuterHeight } from '@primeuix/utils/dom'
-import { resolveFieldData } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { getOuterHeight } from 'diatonicuix/utils/dom'
+import { resolveFieldData } from 'diatonicuix/utils/object'
 import { computed, onMounted, onUpdated, reactive } from 'vue'
 import BodyRow from './BodyRow.vue'
 

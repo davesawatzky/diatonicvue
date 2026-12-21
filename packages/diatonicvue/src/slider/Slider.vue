@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { cn } from '@primeuix/utils'
-import { getAttribute, getWindowScrollLeft, getWindowScrollTop, isRTL } from '@primeuix/utils/dom'
+import { cn } from 'diatonicuix/utils'
+import { getAttribute, getWindowScrollLeft, getWindowScrollTop, isRTL } from 'diatonicuix/utils/dom'
 import SliderStyle from 'diatonicvue/slider/style'
 import { computed, onBeforeUnmount, provide, ref } from 'vue'
 

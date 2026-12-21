@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { findSingle, getHeight, getOffset, getWindowScrollTop, isVisible } from '@primeuix/utils/dom'
-import { isNotEmpty } from '@primeuix/utils/object'
+import { findSingle, getHeight, getOffset, getWindowScrollTop, isVisible } from 'diatonicuix/utils/dom'
+import { isNotEmpty } from 'diatonicuix/utils/object'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 

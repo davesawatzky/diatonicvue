@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { MenuItem } from 'diatonicvue/menuitem'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
-import { resolve } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { resolve } from 'diatonicuix/utils/object'
 import vRipple from 'diatonicvue/ripple'
 import { computed, mergeProps } from 'vue'
 

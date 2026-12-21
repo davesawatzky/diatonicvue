@@ -40,7 +40,7 @@
   "dependencies": {
     "@diatonicvue/diatonicicons": "workspace:*",
     "@docsearch/js": "catalog:app",
-    "@primeuix/utils": "catalog:",
+    "diatonicuix": "catalog:",
     "diatonicvue": "workspace:*"
   },
   "devDependencies": {

@@ -20,7 +20,7 @@ const GLOBALS = {
 
 // externals
 const GLOBAL_EXTERNALS = ['vue']
-const INLINE_EXTERNALS = [/@diatonicvue\/core\/.*/, /@primeuix\/.*/]
+const INLINE_EXTERNALS = [/@diatonicvue\/core\/.*/, /^diatonicuix\//]
 const EXTERNALS = [
   ...GLOBAL_EXTERNALS,
   ...INLINE_EXTERNALS,

@@ -4,7 +4,7 @@ import type { PanelMenuProcessedItem } from './PanelMenuList.vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
 import ChevronRightIcon from '@diatonicvue/icons/chevronright'
-import { isNotEmpty, resolve } from '@primeuix/utils/object'
+import { isNotEmpty, resolve } from 'diatonicuix/utils/object'
 import vRipple from 'diatonicvue/ripple'
 import { mergeProps } from 'vue'
 

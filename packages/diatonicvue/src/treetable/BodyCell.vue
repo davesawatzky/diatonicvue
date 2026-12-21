@@ -4,11 +4,11 @@ import { getVNodeProp } from '@diatonicvue/core/utils'
 import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
 import ChevronRightIcon from '@diatonicvue/icons/chevronright'
 import SpinnerIcon from '@diatonicvue/icons/spinner'
-import { getNextElementSibling, getOuterWidth, getPreviousElementSibling } from '@primeuix/utils/dom'
+import { getNextElementSibling, getOuterWidth, getPreviousElementSibling } from 'diatonicuix/utils/dom'
 // NB: the original's local `resolveFieldData` method shadows the imported util
 // of the same name — the import is aliased `resolveFieldDataUtil`; the local
 // keeps the original's name for facade fidelity (template calls `resolveFieldData()`).
-import { resolveFieldData as resolveFieldDataUtil } from '@primeuix/utils/object'
+import { resolveFieldData as resolveFieldDataUtil } from 'diatonicuix/utils/object'
 import Checkbox from 'diatonicvue/checkbox'
 import vRipple from 'diatonicvue/ripple'
 import { computed, getCurrentInstance, mergeProps, onMounted, onUpdated, reactive } from 'vue'

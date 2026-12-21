@@ -11,8 +11,8 @@ import type { DirectiveHooks } from '@diatonicvue/core/basedirective'
 import type { PassThroughOptions } from 'diatonicvue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import BaseDirective from '@diatonicvue/core/basedirective'
-import { createElement, focus, getFirstFocusableElement, getLastFocusableElement, isFocusableElement } from '@primeuix/utils/dom'
-import { isNotEmpty } from '@primeuix/utils/object'
+import { createElement, focus, getFirstFocusableElement, getLastFocusableElement, isFocusableElement } from 'diatonicuix/utils/dom'
+import { isNotEmpty } from 'diatonicuix/utils/object'
 import FocusTrapStyle from 'diatonicvue/focustrap/style'
 
 export type FocusTrapDirectivePassThroughOptionType = FocusTrapDirectivePassThroughAttributes | null | undefined

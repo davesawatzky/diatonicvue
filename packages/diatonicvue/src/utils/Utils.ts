@@ -1,5 +1,5 @@
-import * as utils from '@primeuix/utils'
 import { $dt } from 'diatonicuix/styled'
+import * as utils from 'diatonicuix/utils'
 
 /**
  *

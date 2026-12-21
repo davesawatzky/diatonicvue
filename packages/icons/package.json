@@ -109,7 +109,7 @@
   },
   "dependencies": {
     "@diatonicvue/core": "workspace:*",
-    "@primeuix/utils": "catalog:"
+    "diatonicuix": "catalog:"
   },
   "devDependencies": {
     "@diatonicvue/icons": "workspace:*"

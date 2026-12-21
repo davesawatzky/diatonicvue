@@ -1,5 +1,5 @@
-import type { EventBusOptions } from '@primeuix/utils/eventbus'
-import { EventBus } from '@primeuix/utils/eventbus'
+import type { EventBusOptions } from 'diatonicuix/utils/eventbus'
+import { EventBus } from 'diatonicuix/utils/eventbus'
 
 // NB: named const (not an anonymous `export default EventBus()`) so the
 // generated declaration carries the folder name instead of `_default` —

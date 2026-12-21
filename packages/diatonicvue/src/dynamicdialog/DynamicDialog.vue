@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DynamicDialogInstance } from 'diatonicvue/dynamicdialogoptions'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { uuid } from '@primeuix/utils'
+import { uuid } from 'diatonicuix/utils'
 import DDialog from 'diatonicvue/dialog'
 import DynamicDialogStyle from 'diatonicvue/dynamicdialog/style'
 import DynamicDialogEventBus from 'diatonicvue/dynamicdialogeventbus'

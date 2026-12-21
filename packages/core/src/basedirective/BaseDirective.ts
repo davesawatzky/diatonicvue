@@ -9,9 +9,9 @@ import type { DiatonicVueConfiguration } from '../config'
 import Base from '@diatonicvue/core/base'
 import BaseStyle from '@diatonicvue/core/base/style'
 import DiatonicVueService from '@diatonicvue/core/service'
-import { getKeyValue, isArray, isEmpty, isFunction, isObject, isString, resolve, toCapitalCase, toFlatCase } from '@primeuix/utils/object'
-import { uuid } from '@primeuix/utils/uuid'
 import { Theme, ThemeService } from 'diatonicuix/styled'
+import { getKeyValue, isArray, isEmpty, isFunction, isObject, isString, resolve, toCapitalCase, toFlatCase } from 'diatonicuix/utils/object'
+import { uuid } from 'diatonicuix/utils/uuid'
 import { mergeProps } from 'vue'
 
 export interface DirectiveInstance<T = any, V = any> {

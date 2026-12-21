@@ -1,4 +1,4 @@
-export * from '@primeuix/utils'
+export * from 'diatonicuix/utils'
 export declare class ConnectedOverlayScrollHandler {
   constructor(element: Element | null | undefined, listener?: (event: Event) => void)
   bindScrollListener(): void
@@ -18,7 +18,7 @@ export declare class HelperSet {
 }
 export declare function getVNodeProp(vnode: any, prop: string): any
 /**
- * @deprecated since v4.3.0. Use `uuid` from @primeuix/utils instead.
+ * @deprecated since v4.3.0. Use `uuid` from diatonicuix/utils instead.
  * @param {string} prefix
  * @return {string}
  */

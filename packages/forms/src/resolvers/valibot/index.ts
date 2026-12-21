@@ -1,1 +1,1 @@
-export * from '@primeuix/forms/resolvers/valibot'
+export * from 'diatonicuix/forms/resolvers/valibot'

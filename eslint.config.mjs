@@ -39,7 +39,7 @@ export default antfu(
   {
     // pnpm catalog policy (re-evaluated at T5, 2026-12-11): catalog
     // consolidation landed for SHARED deps (tsup, @stackblitz/sdk,
-    // autoprefixer, postcss + the pre-existing @primeuix/app entries).
+    // autoprefixer, postcss, and the workspace dependency entries).
     // pnpm/json-enforce-catalog stays OFF: its semantics are all-or-nothing
     // (EVERY plain specifier in every workspace manifest is an error; the
     // fixer invents `conflicts_*` catalogs — Phase 1 incident). Enabling it

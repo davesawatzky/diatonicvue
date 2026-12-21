@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
-import { resolveFieldData } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { resolveFieldData } from 'diatonicuix/utils/object'
 import TimelineStyle from 'diatonicvue/timeline/style'
 import { computed, provide } from 'vue'
 

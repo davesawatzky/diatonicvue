@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { setAttribute } from '@primeuix/utils/dom'
+import { setAttribute } from 'diatonicuix/utils/dom'
 import PaginatorStyle from 'diatonicvue/paginator/style'
 import { computed, onMounted, provide, reactive, ref, watch } from 'vue'
 import CurrentPageReport from './CurrentPageReport.vue'

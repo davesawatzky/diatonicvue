@@ -4,8 +4,8 @@ import { baseEditableHolderProps } from '@diatonicvue/core/usebaseeditableholder
 import { baseInputProps, useBaseInput } from '@diatonicvue/core/usebaseinput'
 import CheckIcon from '@diatonicvue/icons/check'
 import MinusIcon from '@diatonicvue/icons/minus'
-import { cn } from '@primeuix/utils'
-import { contains, equals } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { contains, equals } from 'diatonicuix/utils/object'
 import CheckboxStyle from 'diatonicvue/checkbox/style'
 import { computed, inject, onMounted, onUpdated, provide, ref, watch } from 'vue'
 

@@ -1,4 +1,4 @@
-import { equals, removeAccents, resolveFieldData } from '@primeuix/utils/object'
+import { equals, removeAccents, resolveFieldData } from 'diatonicuix/utils/object'
 import DiatonicIconsImpl from './DiatonicIcons'
 import FilterMatchModeImpl from './FilterMatchMode'
 import FilterOperatorImpl from './FilterOperator'

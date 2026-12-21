@@ -343,7 +343,7 @@ const extFiles = ref({
 
 <script setup>
 import { ref, computed, provide } from 'vue';
-import { isNotEmpty } from '@primeuix/utils';
+import { isNotEmpty } from 'diatonicuix/utils';
 import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
 import DynamicFormControl from './DynamicFormControl.vue';
@@ -458,7 +458,7 @@ const htmlFor = computed(() => $fcDynamicFormField?.groupId);
 </template>
 
 <script setup>
-import { isNotEmpty } from '@primeuix/utils';
+import { isNotEmpty } from 'diatonicuix/utils';
 import { computed, inject } from 'vue';
 
 const props = defineProps({
@@ -530,7 +530,7 @@ const props = defineProps({
 
 <script setup>
 import { ref, computed, provide } from 'vue';
-import { isNotEmpty } from '@primeuix/utils';
+import { isNotEmpty } from 'diatonicuix/utils';
 import { zodResolver } from '@diatonicvue/forms/resolvers/zod';
 import { z } from 'zod';
 import DynamicFormControl from './DynamicFormControl.vue';
@@ -645,7 +645,7 @@ const htmlFor = computed(() => $fcDynamicFormField?.groupId);
 </template>
 
 <script setup>
-import { isNotEmpty } from '@primeuix/utils';
+import { isNotEmpty } from 'diatonicuix/utils';
 import { computed, inject } from 'vue';
 
 const props = defineProps({

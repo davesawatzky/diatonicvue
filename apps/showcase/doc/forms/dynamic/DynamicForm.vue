@@ -2,7 +2,7 @@
 import type { ZodTypeAny } from 'zod'
 import type { DynamicFormContext } from './types'
 import { zodResolver } from '@diatonicvue/forms/resolvers/zod'
-import { isNotEmpty } from '@primeuix/utils'
+import { isNotEmpty } from 'diatonicuix/utils'
 import { z } from 'zod'
 import DynamicFormControl from './DynamicFormControl.vue'
 import DynamicFormField from './DynamicFormField.vue'

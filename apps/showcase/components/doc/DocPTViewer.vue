@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defaultOptions } from '@diatonicvue/core/config'
-import { addClass, find, removeClass } from '@primeuix/utils/dom'
+import { addClass, find, removeClass } from 'diatonicuix/utils/dom'
 import { ref } from 'vue'
 
 interface PTViewerItem {

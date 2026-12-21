@@ -2,8 +2,8 @@
 import type { MenuItem } from 'diatonicvue/menuitem'
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { findSingle, focus } from '@primeuix/utils/dom'
-import { findLast, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from '@primeuix/utils/object'
+import { findSingle, focus } from 'diatonicuix/utils/dom'
+import { findLast, isEmpty, isNotEmpty, isPrintableCharacter, resolve } from 'diatonicuix/utils/object'
 import { computed, ref, watch } from 'vue'
 import PanelMenuSub from './PanelMenuSub.vue'
 

@@ -1,5 +1,8 @@
-import type { ComponentsData } from '@primeuix/mcp'
-import { runPrimeMcpServer } from '@primeuix/mcp'
+import type { ComponentsData } from 'diatonicuix/mcp'
+import process from 'node:process'
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
+import { createDiatonicMcpServer } from 'diatonicuix/mcp'
+import { z } from 'zod'
 import ComponentJson from '../data/components.json'
 import pkg from '../package.json'
 
@@ -42,92 +45,69 @@ const composables = [
   },
 ]
 
-// Run DiatonicVue MCP server with core + Vue-specific tools
-runPrimeMcpServer({
-  name: '@diatonicvue/mcp',
-  version: pkg.version,
-  baseUrl: 'https://diatonicvue.org',
-  frameworkName: 'DiatonicVue',
-  slotKey: 'slots',
-  codeLanguage: 'javascript',
-  compatibility: 'Vue 3.x',
-  loadComponentsData: async () => ComponentJson as ComponentsData,
-  customTools: [
-    // Vue-specific: list_composables
-    {
-      name: 'list_composables',
-      description: 'List all available DiatonicVue composables with their descriptions',
-      parameters: {},
-      handler: async () => {
-        return {
-          content: [
-            {
-              type: 'text' as const,
-              text: JSON.stringify(
-                {
-                  total: composables.length,
-                  composables: composables.map(c => ({
-                    name: c.name,
-                    description: c.description,
-                    related_component: c.related_component,
-                  })),
-                },
-                null,
-                2,
-              ),
-            },
-          ],
-        }
-      },
-    },
-    // Vue-specific: get_composable
-    {
-      name: 'get_composable',
-      description: 'Get detailed information about a specific DiatonicVue composable',
-      parameters: {
-        name: {
-          type: 'string',
-          description: 'Composable name (e.g., \'useToast\', \'useConfirm\')',
-          required: true,
+async function main() {
+  const server = await createDiatonicMcpServer({
+    name: '@diatonicvue/mcp',
+    version: pkg.version,
+    baseUrl: 'https://diatonicvue.org',
+    frameworkName: 'DiatonicVue',
+    slotKey: 'slots',
+    codeLanguage: 'javascript',
+    compatibility: 'Vue 3.x',
+    loadComponentsData: async () => ComponentJson as ComponentsData,
+  })
+
+  server.registerTool(
+    'list_composables',
+    { description: 'List all available DiatonicVue composables with their descriptions' },
+    async () => ({
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify({
+            total: composables.length,
+            composables: composables.map(({ name, description, related_component }) => ({
+              name,
+              description,
+              related_component,
+            })),
+          }, null, 2),
         },
-      },
-      handler: async (_data, args) => {
-        const nameArg = args?.name as string | undefined
+      ],
+    }),
+  )
 
-        if (!nameArg) {
-          return {
-            content: [
-              {
-                type: 'text' as const,
-                text: `Please provide a composable name. Available: ${composables.map(c => c.name).join(', ')}`,
-              },
-            ],
-          }
-        }
-
-        const name = nameArg.toLowerCase()
-        const composable = composables.find(c => c.name.toLowerCase() === name)
-
-        if (!composable) {
-          return {
-            content: [
-              {
-                type: 'text' as const,
-                text: `Composable "${nameArg}" not found. Available: ${composables.map(c => c.name).join(', ')}`,
-              },
-            ],
-          }
-        }
-
-        return {
-          content: [
-            {
-              type: 'text' as const,
-              text: JSON.stringify(composable, null, 2),
-            },
-          ],
-        }
+  const available = composables.map(c => c.name).join(', ')
+  server.registerTool(
+    'get_composable',
+    {
+      description: 'Get detailed information about a specific DiatonicVue composable',
+      inputSchema: {
+        name: z.string().describe('Composable name (e.g., \'useToast\', \'useConfirm\')'),
       },
     },
-  ],
+    async ({ name }) => {
+      const composable = composables.find(c => c.name.toLowerCase() === name.toLowerCase())
+      const notFound = name
+        ? `Composable "${name}" not found.`
+        : 'Please provide a composable name.'
+      const text = composable
+        ? JSON.stringify(composable, null, 2)
+        : `${notFound} Available: ${available}`
+
+      return {
+        content: [
+          { type: 'text', text },
+        ],
+      }
+    },
+  )
+
+  await server.connect(new StdioServerTransport())
+  console.error('DiatonicVue MCP Server running on stdio')
+}
+
+main().catch((error: unknown) => {
+  console.error('Failed to start DiatonicVue MCP Server:', error)
+  process.exitCode = 1
 })

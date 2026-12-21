@@ -3,7 +3,7 @@ import type { ComponentPublicInstance, PropType } from 'vue'
 import type { ProcessedOption } from './CascadeSelect.vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import AngleRightIcon from '@diatonicvue/icons/angleright'
-import { equals, isNotEmpty, resolveFieldData } from '@primeuix/utils/object'
+import { equals, isNotEmpty, resolveFieldData } from 'diatonicuix/utils/object'
 import vRipple from 'diatonicvue/ripple'
 import { ref } from 'vue'
 

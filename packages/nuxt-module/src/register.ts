@@ -3,7 +3,7 @@ import type { DiatonicVueConfiguration } from 'diatonicvue/config'
 import type { ConstructList, ConstructsType, ModuleOptions, ResolvePathOptions } from './types'
 import { components, composables, directives } from '@diatonicvue/metadata'
 import { addComponent, addImports } from '@nuxt/kit'
-import { isNotEmpty, isString, resolve } from '@primeuix/utils/object'
+import { isNotEmpty, isString, resolve } from 'diatonicuix/utils/object'
 import { Utils } from './utils'
 
 type ResolvePathFn = (options: ResolvePathOptions) => string

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { addClass, focus } from '@primeuix/utils/dom'
-import { ZIndex } from '@primeuix/utils/zindex'
+import { addClass, focus } from 'diatonicuix/utils/dom'
+import { ZIndex } from 'diatonicuix/utils/zindex'
 import vFocustrap from 'diatonicvue/focustrap'
 import GalleriaStyle from 'diatonicvue/galleria/style'
 import Portal from 'diatonicvue/portal'
@@ -269,7 +269,7 @@ function unbindGlobalListeners() {
 }
 
 // NB: renamed from `focus` — the name collides with the `focus` util imported
-// from @primeuix/utils/dom (used in onLeave). The original method lived on
+// from diatonicuix/utils/dom (used in onLeave). The original method lived on
 // `this`, so there was no collision; a local `function focus()` in
 // <script setup> would shadow the import. Not read by specs/style → safe
 // (DataView's `sort` → `sortFn` precedent).

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DynamicFormFieldContext } from './types'
-import { isNotEmpty } from '@primeuix/utils'
+import { isNotEmpty } from 'diatonicuix/utils'
 import { computed, inject } from 'vue'
 
 // Structural subset of the Form host instance read by this component. The

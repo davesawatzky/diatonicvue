@@ -7,7 +7,7 @@ import { getVNodeProp, HelperSet } from '@diatonicvue/core/utils'
 import ArrowDownIcon from '@diatonicvue/icons/arrowdown'
 import ArrowUpIcon from '@diatonicvue/icons/arrowup'
 import SpinnerIcon from '@diatonicvue/icons/spinner'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import {
   addClass,
   addStyle,
@@ -27,8 +27,8 @@ import {
   isRTL,
   removeClass,
   setAttribute,
-} from '@primeuix/utils/dom'
-import { equals as equalsUtil, findIndexInList, isEmpty, isNotEmpty, localeComparator, reorderArray, resolveFieldData, sort } from '@primeuix/utils/object'
+} from 'diatonicuix/utils/dom'
+import { equals as equalsUtil, findIndexInList, isEmpty, isNotEmpty, localeComparator, reorderArray, resolveFieldData, sort } from 'diatonicuix/utils/object'
 import DataTableStyle from 'diatonicvue/datatable/style'
 import DTPaginator from 'diatonicvue/paginator'
 import DTVirtualScroller from 'diatonicvue/virtualscroller'

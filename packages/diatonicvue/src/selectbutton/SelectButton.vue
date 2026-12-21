@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { cn } from '@primeuix/utils'
-import { equals, resolveFieldData } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { equals, resolveFieldData } from 'diatonicuix/utils/object'
 import SelectButtonStyle from 'diatonicvue/selectbutton/style'
 import ToggleButton from 'diatonicvue/togglebutton'
 import { computed, provide } from 'vue'

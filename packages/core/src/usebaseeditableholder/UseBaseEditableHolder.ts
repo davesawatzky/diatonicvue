@@ -1,7 +1,7 @@
 import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@diatonicvue/core/usebase'
 import type { Ref } from 'vue'
 import { useBaseComponent } from '@diatonicvue/core/usebase'
-import { isNotEmpty } from '@primeuix/utils'
+import { isNotEmpty } from 'diatonicuix/utils'
 import { computed, inject, ref, shallowRef, watch } from 'vue'
 
 /**

@@ -4,7 +4,7 @@
  */
 
 import type { Ref } from 'vue'
-import { isClient, isExist, setAttribute, setAttributes } from '@primeuix/utils/dom'
+import { isClient, isExist, setAttribute, setAttributes } from 'diatonicuix/utils/dom'
 import { getCurrentInstance, nextTick, onMounted, readonly, ref, watch } from 'vue'
 
 export interface StyleOptions {

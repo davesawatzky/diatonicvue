@@ -1,8 +1,8 @@
-import { getScrollableParents } from '@primeuix/utils/dom'
-import { isNotEmpty } from '@primeuix/utils/object'
-import { uuid } from '@primeuix/utils/uuid'
+import { getScrollableParents } from 'diatonicuix/utils/dom'
+import { isNotEmpty } from 'diatonicuix/utils/object'
+import { uuid } from 'diatonicuix/utils/uuid'
 
-export * from '@primeuix/utils'
+export * from 'diatonicuix/utils'
 
 export class ConnectedOverlayScrollHandler {
   /** @internal */
@@ -156,7 +156,7 @@ export function getVNodeProp(vnode: any, prop: string): any {
 }
 
 /**
- * @deprecated since v4.3.0. Use `uuid` from @primeuix/utils instead.
+ * @deprecated since v4.3.0. Use `uuid` from diatonicuix/utils instead.
  * @param {string} prefix
  * @return {string}
  */

@@ -4,7 +4,7 @@ import type { QuillOptions } from 'quill'
 import type { PropType } from 'vue'
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { isExist } from '@primeuix/utils/dom'
+import { isExist } from 'diatonicuix/utils/dom'
 import EditorStyle from 'diatonicvue/editor/style'
 import { onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 

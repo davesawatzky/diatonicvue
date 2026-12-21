@@ -2,7 +2,7 @@
 import type { PropType } from 'vue'
 import type { MeterItem } from './MeterGroup'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import MeterGroupStyle from 'diatonicvue/metergroup/style'
 import { computed, provide } from 'vue'
 import MeterGroupLabel from './MeterGroupLabel.vue'

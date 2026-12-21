@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isClient } from '@primeuix/utils/dom'
+import { isClient } from 'diatonicuix/utils/dom'
 import { computed, onMounted, ref } from 'vue'
 
 defineOptions({

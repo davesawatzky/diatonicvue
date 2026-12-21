@@ -1,5 +1,5 @@
-import type { EventBusOptions } from '@primeuix/utils/eventbus'
-import { EventBus } from '@primeuix/utils/eventbus'
+import type { EventBusOptions } from 'diatonicuix/utils/eventbus'
+import { EventBus } from 'diatonicuix/utils/eventbus'
 
 export interface DiatonicVueService extends EventBusOptions {}
 

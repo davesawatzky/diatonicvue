@@ -1,1 +1,1 @@
-export * from '@primeuix/forms/resolvers/superstruct'
+export * from 'diatonicuix/forms/resolvers/superstruct'

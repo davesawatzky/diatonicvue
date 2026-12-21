@@ -2,7 +2,7 @@
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps } from '@diatonicvue/core/usebaseeditableholder'
 import { baseInputProps, useBaseInput } from '@diatonicvue/core/usebaseinput'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import InputTextStyle from 'diatonicvue/inputtext/style'
 import { computed, mergeProps, provide } from 'vue'
 

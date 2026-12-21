@@ -34,7 +34,7 @@ const INLINE_EXTERNALS = [
   /@diatonicvue\/core\/.*/,
   /@diatonicvue\/icons\/.*/,
   'diatonicuix/styled',
-  /@primeuix\/utils\/.*/,
+  /^diatonicuix\/utils(?:\/|$)/,
 ]
 const EXTERNALS = [
   ...GLOBAL_EXTERNALS,

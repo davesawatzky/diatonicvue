@@ -6,7 +6,7 @@ import ExclamationTriangleIcon from '@diatonicvue/icons/exclamationtriangle'
 import InfoCircleIcon from '@diatonicvue/icons/infocircle'
 import TimesIcon from '@diatonicvue/icons/times'
 import TimesCircleIcon from '@diatonicvue/icons/timescircle'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import vRipple from 'diatonicvue/ripple'
 import { computed, onBeforeUnmount, onMounted } from 'vue'
 

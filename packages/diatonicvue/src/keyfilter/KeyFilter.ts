@@ -11,7 +11,7 @@ import type { DirectiveHooks } from '@diatonicvue/core/basedirective'
 import type { PassThroughOptions } from 'diatonicvue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import BaseDirective from '@diatonicvue/core/basedirective'
-import { isAttributeEquals } from '@primeuix/utils/dom'
+import { isAttributeEquals } from 'diatonicuix/utils/dom'
 import KeyFilterStyle from 'diatonicvue/keyfilter/style'
 
 export type KeyFilterDirectivePassThroughOptionType = KeyFilterDirectivePassThroughAttributes | null | undefined

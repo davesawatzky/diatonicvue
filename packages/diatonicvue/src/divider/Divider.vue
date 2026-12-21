@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import DividerStyle from 'diatonicvue/divider/style'
 import { computed, provide } from 'vue'
 

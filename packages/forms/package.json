@@ -66,8 +66,7 @@
   },
   "dependencies": {
     "@diatonicvue/core": "workspace:*",
-    "@primeuix/forms": "catalog:",
-    "@primeuix/utils": "catalog:"
+    "diatonicuix": "catalog:"
   },
   "devDependencies": {
     "@diatonicvue/forms": "workspace:*"

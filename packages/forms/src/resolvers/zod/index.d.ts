@@ -1,1 +1,1 @@
-export * from '@primeuix/forms/resolvers/zod'
+export * from 'diatonicuix/forms/resolvers/zod'

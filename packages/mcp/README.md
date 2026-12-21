@@ -2,6 +2,8 @@
 
 Model Context Protocol (MCP) server for DiatonicVue component library. Provides AI assistants with comprehensive access to DiatonicVue component documentation, props, events, slots, theming, and code examples.
 
+The server uses DiatonicUIX for shared documentation tools and registers the Vue-specific composable tools alongside them. Run `pnpm --filter @diatonicvue/mcp test` to build the server and verify its tools over stdio.
+
 ## What is MCP?
 
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open standard that enables AI models to connect with external tools and data sources. By installing this MCP server, your AI assistant gains deep knowledge of DiatonicVue components and can provide accurate, up-to-date information while helping you build Vue.js applications.

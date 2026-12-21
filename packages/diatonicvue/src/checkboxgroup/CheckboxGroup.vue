@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { uuid } from '@primeuix/utils'
+import { uuid } from 'diatonicuix/utils'
 import CheckboxGroupStyle from 'diatonicvue/checkboxgroup/style'
 import { onMounted, provide, reactive, ref, watch } from 'vue'
 

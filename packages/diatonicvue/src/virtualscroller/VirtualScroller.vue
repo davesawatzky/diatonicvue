@@ -2,7 +2,7 @@
 import type { ComponentPublicInstance } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import SpinnerIcon from '@diatonicvue/icons/spinner'
-import { findSingle, getHeight, getWidth, isVisible } from '@primeuix/utils/dom'
+import { findSingle, getHeight, getWidth, isVisible } from 'diatonicuix/utils/dom'
 import VirtualScrollerStyle from 'diatonicvue/virtualscroller/style'
 import { computed, onMounted, onUnmounted, onUpdated, provide, reactive, ref, useSlots, watch } from 'vue'
 

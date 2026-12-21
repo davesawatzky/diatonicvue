@@ -338,7 +338,6 @@
   "dependencies": {
     "@diatonicvue/core": "workspace:*",
     "@diatonicvue/icons": "workspace:*",
-    "@primeuix/utils": "catalog:",
     "diatonicuix": "catalog:"
   },
   "devDependencies": {

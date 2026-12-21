@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import { getVNodeProp } from '@diatonicvue/core/utils'
-import { getNextElementSibling, getOuterWidth, getPreviousElementSibling } from '@primeuix/utils/dom'
+import { getNextElementSibling, getOuterWidth, getPreviousElementSibling } from 'diatonicuix/utils/dom'
 import { computed, mergeProps, onMounted, onUpdated, reactive } from 'vue'
 import ColumnFilter from './ColumnFilter.vue'
 import HeaderCheckbox from './HeaderCheckbox.vue'

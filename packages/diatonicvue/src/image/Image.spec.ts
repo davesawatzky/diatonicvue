@@ -1,5 +1,5 @@
-import { ZIndex } from '@primeuix/utils/zindex'
 import { mount } from '@vue/test-utils'
+import { ZIndex } from 'diatonicuix/utils/zindex'
 import DiatonicVue from 'diatonicvue/config'
 import Image from './Image.vue'
 

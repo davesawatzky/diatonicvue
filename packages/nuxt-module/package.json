@@ -37,9 +37,9 @@
       "@diatonicvue/metadata",
       "@diatonicvue/auto-import-resolver",
       "unplugin-vue-components",
-      "@primeuix/utils",
-      "@primeuix/utils/object",
-      "@primeuix/utils/dom"
+      "diatonicuix/utils",
+      "diatonicuix/utils/object",
+      "diatonicuix/utils/dom"
     ]
   },
   "publishConfig": {
@@ -76,7 +76,6 @@
     "@diatonicvue/forms": "workspace:*",
     "@diatonicvue/metadata": "workspace:*",
     "@nuxt/kit": "^4.7.1",
-    "@primeuix/utils": "catalog:",
     "diatonicuix": "catalog:",
     "diatonicvue": "workspace:*",
     "pathe": "^2.0.3",

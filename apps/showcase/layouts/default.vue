@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { blockBodyScroll, unblockBodyScroll } from '@primeuix/utils/dom'
+import { blockBodyScroll, unblockBodyScroll } from 'diatonicuix/utils/dom'
 import { useToast } from 'diatonicvue/usetoast'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'

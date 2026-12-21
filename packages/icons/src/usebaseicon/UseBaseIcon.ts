@@ -1,7 +1,7 @@
 import type { UseBaseComponentOptions, UseBaseComponentReturn } from '@diatonicvue/core/usebase'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import BaseIconStyle from '@diatonicvue/icons/baseicon/style'
-import { isEmpty } from '@primeuix/utils/object'
+import { isEmpty } from 'diatonicuix/utils/object'
 import { provide } from 'vue'
 
 /**

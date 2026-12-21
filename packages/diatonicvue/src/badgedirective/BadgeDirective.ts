@@ -10,8 +10,8 @@ import type { DirectiveHooks } from '@diatonicvue/core/basedirective'
 import type { PassThroughOptions } from 'diatonicvue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import BaseDirective from '@diatonicvue/core/basedirective'
-import { addClass, createElement, hasClass, removeClass } from '@primeuix/utils/dom'
-import { uuid } from '@primeuix/utils/uuid'
+import { addClass, createElement, hasClass, removeClass } from 'diatonicuix/utils/dom'
+import { uuid } from 'diatonicuix/utils/uuid'
 import BadgeDirectiveStyle from 'diatonicvue/badgedirective/style'
 
 export type BadgeDirectivePassThroughOptionType = BadgeDirectivePassThroughAttributes | ((options: BadgeDirectivePassThroughMethodOptions) => BadgeDirectivePassThroughAttributes) | null | undefined

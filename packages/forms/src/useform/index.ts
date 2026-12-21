@@ -1,5 +1,5 @@
 import type { WatchOptions, WatchSource } from 'vue'
-import { isArray, isEmpty, isNotEmpty, mergeKeys, resolve } from '@primeuix/utils'
+import { isArray, isEmpty, isNotEmpty, mergeKeys, resolve } from 'diatonicuix/utils'
 import { computed, getCurrentInstance, mergeProps, nextTick, onMounted, reactive, ref, toValue, watch } from 'vue'
 
 export interface useFormFieldState {

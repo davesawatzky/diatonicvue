@@ -4,7 +4,7 @@ export default defineConfig({
   entry: ['./src/index.ts'],
   format: ['esm'],
   dts: true,
-  external: [/^@primeuix\/(.*)$/, /^@diatonicvue\/(.*)$/],
+  external: [/^diatonicuix\//, /^@diatonicvue\/(.*)$/],
   splitting: false,
   clean: true,
   shims: true,

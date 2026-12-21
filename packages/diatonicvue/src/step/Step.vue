@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
-import { find, findSingle } from '@primeuix/utils/dom'
-import { findIndexInList } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { find, findSingle } from 'diatonicuix/utils/dom'
+import { findIndexInList } from 'diatonicuix/utils/object'
 import StepStyle from 'diatonicvue/step/style'
 import { computed, inject, onMounted, onUpdated, provide, reactive, ref } from 'vue'
 import StepperSeparator from '../stepper/StepperSeparator.vue'

@@ -7,9 +7,9 @@ import type { Style, StyleOptions } from '@diatonicvue/core/usestyle'
  */
 import type { StyleType } from 'diatonicuix/styled'
 import { useStyle } from '@diatonicvue/core/usestyle'
-import { isNotEmpty, minifyCSS, resolve } from '@primeuix/utils/object'
 import { css as Css, dt, Theme } from 'diatonicuix/styled'
 import { style } from 'diatonicuix/styles/base'
+import { isNotEmpty, minifyCSS, resolve } from 'diatonicuix/utils/object'
 
 export enum BaseClasses {}
 
@@ -52,11 +52,11 @@ export interface BaseStyleModule extends BaseStyle {
  * types block above, so the generated declaration keeps emitting
  * `declare const baseStyle: BaseStyleModule` (AD-2/AD-3). The
  * erasure-only assertions mark where the runtime and the verbatim types
- * block (or the @primeuix signatures) diverge: the `css` member (a
+ * block (or the DiatonicUIX signatures) diverge: the `css` member (a
  * function at runtime, `string` in the interface), the `string |
  * undefined` returns of `Css`/`minifyCSS` against `string` parameters,
  * the push-truthiness `reduce` accumulator, and the `resolve` operand
- * widened for the `StyleType` union (@primeuix's own `dt` signatures
+ * widened for the `StyleType` union (DiatonicUIX's own `dt` signatures
  * differ between the value and the `StyleOptions` type).
  * ------------------------------------------------------------------ */
 

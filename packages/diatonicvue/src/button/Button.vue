@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import SpinnerIcon from '@diatonicvue/icons/spinner'
-import { cn } from '@primeuix/utils'
-import { isEmpty } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { isEmpty } from 'diatonicuix/utils/object'
 import Badge from 'diatonicvue/badge'
 import ButtonStyle from 'diatonicvue/button/style'
 import vRipple from 'diatonicvue/ripple'

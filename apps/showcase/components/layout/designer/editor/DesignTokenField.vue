@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { AutoCompleteCompleteEvent, AutoCompleteOptionSelectEvent } from 'diatonicvue/autocomplete'
 import type { DesignerAcToken } from '@/composables/useAppState'
-import { uuid } from '@primeuix/utils'
 import { $dt } from 'diatonicuix/themes'
+import { uuid } from 'diatonicuix/utils'
 import { computed, ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'
 import { useDesignerService } from '@/composables/useDesignerService'

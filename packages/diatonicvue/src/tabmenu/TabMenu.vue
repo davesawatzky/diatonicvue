@@ -2,7 +2,7 @@
 import type { MenuItem } from 'diatonicvue/menuitem'
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { find, findSingle, getAttribute, getOffset, getWidth } from '@primeuix/utils/dom'
+import { find, findSingle, getAttribute, getOffset, getWidth } from 'diatonicuix/utils/dom'
 import vRipple from 'diatonicvue/ripple'
 import TabMenuStyle from 'diatonicvue/tabmenu/style'
 import { mergeProps, nextTick, onMounted, onUpdated, provide, reactive, ref, watch } from 'vue'

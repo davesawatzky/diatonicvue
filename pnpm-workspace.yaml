@@ -9,14 +9,8 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
-# GHSA-mrhx-c7xc-m3w5 (zod DoS, high): patched >=4.6.6. The only vulnerable
-# consumer was the @primeuix/mcp@1.0.1 chain (dead `zod: ^3.25.76` dep — its
-# dist has ZERO zod imports/refs — plus sdk 1.32.2's zod peer resolved to the
-# deduped 3.x). sdk declares zod ^3.25 || ^4.0 and zod-to-json-schema 3.25.2
-# peers ^3.25.28 || ^4, so forcing 4.6.7 tree-wide is compatibility-safe and
-# dedupes to a single instance. Revisit when @primeuix/mcp 2.x lands (API
-# redesign: loadMcpData/loadManifest + schemaVersion-2 artifacts — migration
-# tracked as follow-up, not an audit blocker).
+# Keep Zod on a single patched version across Forms, MCP, and the SDK
+# (GHSA-mrhx-c7xc-m3w5 is fixed in >=4.6.6).
 overrides:
   zod: ^4.6.6
 
@@ -37,9 +31,6 @@ allowBuilds:
   pnpm: true
 
 catalog:
-  '@primeuix/forms': ^0.1.0
-  '@primeuix/mcp': ^1.0.0
-  '@primeuix/utils': ^0.6.2
   '@stackblitz/sdk': ^1.11.1
   diatonicuix: https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
   tailwindcss-primeui: ^0.6.1

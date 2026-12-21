@@ -11,7 +11,7 @@ import type { DirectiveHooks } from '@diatonicvue/core/basedirective'
 import type { PassThroughOptions } from 'diatonicvue/passthrough'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import BaseDirective from '@diatonicvue/core/basedirective'
-import { addClass, getTargetElement, hasClass, isElement, removeClass } from '@primeuix/utils/dom'
+import { addClass, getTargetElement, hasClass, isElement, removeClass } from 'diatonicuix/utils/dom'
 import StyleClassStyle from 'diatonicvue/styleclass/style'
 
 /**

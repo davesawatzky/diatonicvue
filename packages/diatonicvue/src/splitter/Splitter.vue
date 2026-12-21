@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import { getVNodeProp } from '@diatonicvue/core/utils'
-import { cn } from '@primeuix/utils'
-import { getHeight, getOuterHeight, getOuterWidth, getWidth, isRTL } from '@primeuix/utils/dom'
-import { isArray, isNotEmpty } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { getHeight, getOuterHeight, getOuterWidth, getWidth, isRTL } from 'diatonicuix/utils/dom'
+import { isArray, isNotEmpty } from 'diatonicuix/utils/object'
 import SplitterStyle from 'diatonicvue/splitter/style'
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, provide, ref, useSlots, watch } from 'vue'
 

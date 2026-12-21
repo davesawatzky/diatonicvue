@@ -5,7 +5,7 @@ import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import { getVNodeProp } from '@diatonicvue/core/utils'
 import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
 import ChevronRightIcon from '@diatonicvue/icons/chevronright'
-import { equals as equalsUtil, isNotEmpty, resolveFieldData } from '@primeuix/utils/object'
+import { equals as equalsUtil, isNotEmpty, resolveFieldData } from 'diatonicuix/utils/object'
 import { computed, mergeProps, reactive, ref, watch } from 'vue'
 import DTBodyCell from './BodyCell.vue'
 

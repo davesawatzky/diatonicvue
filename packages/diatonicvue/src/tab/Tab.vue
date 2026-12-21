@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
-import { findSingle, focus, getAttribute } from '@primeuix/utils/dom'
-import { equals } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { findSingle, focus, getAttribute } from 'diatonicuix/utils/dom'
+import { equals } from 'diatonicuix/utils/object'
 import vRipple from 'diatonicvue/ripple'
 import TabStyle from 'diatonicvue/tab/style'
 import { computed, inject, mergeProps, provide } from 'vue'

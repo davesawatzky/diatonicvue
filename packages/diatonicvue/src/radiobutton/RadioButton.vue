@@ -2,8 +2,8 @@
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps } from '@diatonicvue/core/usebaseeditableholder'
 import { baseInputProps, useBaseInput } from '@diatonicvue/core/usebaseinput'
-import { cn } from '@primeuix/utils'
-import { equals } from '@primeuix/utils/object'
+import { cn } from 'diatonicuix/utils'
+import { equals } from 'diatonicuix/utils/object'
 import RadioButtonStyle from 'diatonicvue/radiobutton/style'
 import { computed, inject, provide } from 'vue'
 

@@ -8,7 +8,7 @@
 import type { DirectiveHooks } from '@diatonicvue/core/basedirective'
 import type { DirectiveBinding, ObjectDirective } from 'vue'
 import BaseDirective from '@diatonicvue/core/basedirective'
-import { addClass, removeClass } from '@primeuix/utils/dom'
+import { addClass, removeClass } from 'diatonicuix/utils/dom'
 import AnimateOnScrollStyle from 'diatonicvue/animateonscroll/style'
 
 /**

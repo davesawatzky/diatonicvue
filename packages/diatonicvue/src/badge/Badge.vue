@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BadgeProps, BadgeSlots } from './Badge'
 import { useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import BadgeStyle from 'diatonicvue/badge/style'
 import { computed, provide, useSlots } from 'vue'
 

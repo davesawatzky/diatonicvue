@@ -76,7 +76,6 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@primeuix/utils": "catalog:",
     "diatonicuix": "catalog:"
   },
   "devDependencies": {

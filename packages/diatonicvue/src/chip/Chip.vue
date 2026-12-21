@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import TimesCircleIcon from '@diatonicvue/icons/timescircle'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import ChipStyle from 'diatonicvue/chip/style'
 import { computed, provide, ref } from 'vue'
 

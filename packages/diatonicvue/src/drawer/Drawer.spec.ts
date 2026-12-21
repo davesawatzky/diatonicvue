@@ -1,5 +1,5 @@
-import { addClass } from '@primeuix/utils/dom'
 import { mount } from '@vue/test-utils'
+import { addClass } from 'diatonicuix/utils/dom'
 import DiatonicVue from 'diatonicvue/config'
 import { describe, expect, it, vi } from 'vitest'
 import Drawer from './Drawer.vue'
@@ -15,8 +15,8 @@ interface DrawerVM {
   onKeydown: (event: { code: string }) => void
 }
 
-vi.mock('@primeuix/utils/dom', async (getModule) => {
-  const original = (await getModule()) as typeof import('@primeuix/utils/dom')
+vi.mock('diatonicuix/utils/dom', async (getModule) => {
+  const original = (await getModule()) as typeof import('diatonicuix/utils/dom')
 
   return {
     ...original,

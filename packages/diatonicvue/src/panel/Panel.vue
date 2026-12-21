@@ -2,7 +2,7 @@
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import MinusIcon from '@diatonicvue/icons/minus'
 import PlusIcon from '@diatonicvue/icons/plus'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import Button from 'diatonicvue/button'
 import PanelStyle from 'diatonicvue/panel/style'
 import { computed, provide, ref, watch } from 'vue'

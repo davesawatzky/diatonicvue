@@ -4,7 +4,7 @@ import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import FormStyle from '@diatonicvue/forms/form/style'
 import { useForm } from '@diatonicvue/forms/useform'
-import { omit } from '@primeuix/utils'
+import { omit } from 'diatonicuix/utils'
 import { provide, ref } from 'vue'
 
 defineOptions({
@@ -96,7 +96,7 @@ const onReset = $form.handleReset((e: any) => {
 // return spread. Rides `exposed` so template refs and injected `$pcForm`
 // consumers (FormField, BaseEditableHolder/UseBaseEditableHolder) see the
 // same members; refs are unwrapped on read, matching the original instance.
-// omit() takes varargs string keys per @primeuix/utils' d.ts (`...keys:
+// omit() takes varargs string keys per diatonicuix/utils' d.ts (`...keys:
 // string[]`) and returns `unknown`; the runtime treats an array arg and the
 // varargs form identically (verified), so spell the keys out and cast the
 // result back to the precise surface.

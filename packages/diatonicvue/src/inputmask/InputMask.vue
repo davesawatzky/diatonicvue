@@ -2,7 +2,7 @@
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps } from '@diatonicvue/core/usebaseeditableholder'
 import { baseInputProps, useBaseInput } from '@diatonicvue/core/usebaseinput'
-import { getUserAgent } from '@primeuix/utils/dom'
+import { getUserAgent } from 'diatonicuix/utils/dom'
 import InputMaskStyle from 'diatonicvue/inputmask/style'
 import InputText from 'diatonicvue/inputtext'
 import { computed, mergeProps, onMounted, onUpdated, provide, ref, watch } from 'vue'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { equals } from '@primeuix/utils/object'
+import { equals } from 'diatonicuix/utils/object'
 import TabPanelStyle from 'diatonicvue/tabpanel/style'
 import { computed, inject, mergeProps, provide } from 'vue'
 

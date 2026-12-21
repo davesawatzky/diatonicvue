@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { addClass, createElement, hasCSSAnimation } from '@primeuix/utils/dom'
-import { ZIndex } from '@primeuix/utils/zindex'
+import { addClass, createElement, hasCSSAnimation } from 'diatonicuix/utils/dom'
+import { ZIndex } from 'diatonicuix/utils/zindex'
 import BlockUIStyle from 'diatonicvue/blockui/style'
 import { blockBodyScroll, unblockBodyScroll } from 'diatonicvue/utils'
 import { onMounted, provide, ref, watch } from 'vue'

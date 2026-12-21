@@ -3,7 +3,7 @@ import type { OrganizationChartNode } from './OrganizationChart'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import ChevronDownIcon from '@diatonicvue/icons/chevrondown'
 import ChevronUpIcon from '@diatonicvue/icons/chevronup'
-import { isAttributeEquals } from '@primeuix/utils/dom'
+import { isAttributeEquals } from 'diatonicuix/utils/dom'
 import { computed } from 'vue'
 
 defineOptions({

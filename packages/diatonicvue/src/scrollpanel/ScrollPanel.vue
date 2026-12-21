@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { addClass, getHeight, removeClass } from '@primeuix/utils/dom'
+import { addClass, getHeight, removeClass } from 'diatonicuix/utils/dom'
 import ScrollPanelStyle from 'diatonicvue/scrollpanel/style'
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, onUpdated, provide, ref } from 'vue'
 

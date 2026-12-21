@@ -2,7 +2,7 @@
 import type { PageState } from 'diatonicvue/paginator'
 import type { PropType } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { localeComparator, resolveFieldData, sort } from '@primeuix/utils/object'
+import { localeComparator, resolveFieldData, sort } from 'diatonicuix/utils/object'
 import DataViewStyle from 'diatonicvue/dataview/style'
 import DVPaginator from 'diatonicvue/paginator'
 import { computed, provide, reactive, ref, watch } from 'vue'
@@ -160,7 +160,7 @@ function onPage(event: PageState) {
 }
 
 // NB: renamed from the original's `sort` method — the `sort` util imported
-// from '@primeuix/utils/object' would collide with it (Carousel `isCircularFn`
+// from 'diatonicuix/utils/object' would collide with it (Carousel `isCircularFn`
 // precedent). Behavior identical.
 function sortFn() {
   if (props.value) {

@@ -1,1 +1,1 @@
-export * from '@primeuix/forms/resolvers/yup'
+export * from 'diatonicuix/forms/resolvers/yup'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { cn } from '@primeuix/utils'
+import { cn } from 'diatonicuix/utils'
 import AvatarStyle from 'diatonicvue/avatar/style'
 import { computed, provide } from 'vue'
 

@@ -2,7 +2,7 @@
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps } from '@diatonicvue/core/usebaseeditableholder'
 import { baseInputProps, useBaseInput } from '@diatonicvue/core/usebaseinput'
-import { isTouchDevice } from '@primeuix/utils/dom'
+import { isTouchDevice } from 'diatonicuix/utils/dom'
 import InputOtpStyle from 'diatonicvue/inputotp/style'
 import OtpInputText from 'diatonicvue/inputtext'
 import { computed, provide, reactive, ref, watch } from 'vue'

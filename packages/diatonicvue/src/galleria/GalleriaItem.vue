@@ -2,7 +2,7 @@
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import ChevronLeftIcon from '@diatonicvue/icons/chevronleft'
 import ChevronRightIcon from '@diatonicvue/icons/chevronright'
-import { find, findSingle, getAttribute } from '@primeuix/utils/dom'
+import { find, findSingle, getAttribute } from 'diatonicuix/utils/dom'
 import vRipple from 'diatonicvue/ripple'
 import { computed, onMounted, ref } from 'vue'
 
