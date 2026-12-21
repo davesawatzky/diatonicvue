@@ -7,6 +7,13 @@ import { Theme, ThemeService } from 'diatonicuix/styled'
 import { mergeKeys } from 'diatonicuix/utils'
 import { inject, reactive, ref, watch } from 'vue'
 
+export type PassThroughMergePropsType = ((...args: any) => object | undefined) | boolean | undefined
+
+export interface PassThroughOptions {
+  mergeSections?: boolean | undefined
+  mergeProps?: PassThroughMergePropsType
+}
+
 export interface DiatonicVueConfiguration {
   ripple?: boolean
   /**
@@ -20,7 +27,7 @@ export interface DiatonicVueConfiguration {
   theme?: DiatonicUIXTheme | 'none'
   unstyled?: boolean
   pt?: any
-  ptOptions?: any
+  ptOptions?: PassThroughOptions
   csp?: DiatonicVueCSPOptions
 }
 

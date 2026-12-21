@@ -1,6 +1,11 @@
 import type { Theme as DiatonicUIXTheme } from 'diatonicuix/themes/types'
 import type { App, Plugin } from 'vue'
 
+export type PassThroughMergePropsType = ((...args: any) => object | undefined) | boolean | undefined
+export interface PassThroughOptions {
+  mergeSections?: boolean | undefined
+  mergeProps?: PassThroughMergePropsType
+}
 export interface DiatonicVueConfiguration {
   ripple?: boolean
   /**
@@ -14,7 +19,7 @@ export interface DiatonicVueConfiguration {
   theme?: DiatonicUIXTheme | 'none'
   unstyled?: boolean
   pt?: any
-  ptOptions?: any
+  ptOptions?: PassThroughOptions
   csp?: DiatonicVueCSPOptions
 }
 export interface DiatonicVueZIndexOptions {

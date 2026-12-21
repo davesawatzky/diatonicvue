@@ -16916,6 +16916,26 @@
       "methodDescription": "Defines methods that can be accessed by the component's reference.",
       "typeDescription": "Defines the custom types used by the module.",
       "values": {
+        "PassThroughOptions": {
+          "relatedProp": "",
+          "props": [
+            {
+              "name": "mergeSections",
+              "optional": true,
+              "readonly": false,
+              "type": "boolean",
+              "default": ""
+            },
+            {
+              "name": "mergeProps",
+              "optional": true,
+              "readonly": false,
+              "type": "PassThroughMergePropsType",
+              "default": ""
+            }
+          ],
+          "methods": []
+        },
         "DiatonicVueZIndexOptions": {
           "relatedProp": "",
           "props": [
@@ -18720,6 +18740,9 @@
     "tokens": {
       "description": "Define design tokens used by the component.",
       "values": {
+        "PassThroughOptions": {
+          "props": []
+        },
         "DiatonicVueZIndexOptions": {
           "props": []
         },
@@ -18737,6 +18760,14 @@
         },
         "DiatonicVuePTOptions": {
           "props": []
+        }
+      }
+    },
+    "types": {
+      "description": "Defines the custom types used by the module.",
+      "values": {
+        "PassThroughMergePropsType": {
+          "values": "((args: any) => object | undefined) | boolean | undefined"
         }
       }
     }
@@ -56450,50 +56481,6 @@
           ],
           "returnType": "object",
           "description": "@todo: Add dynamic params support;\n\nExp;\nusePassThrough(pt1, pt2, pt3, pt*, { mergeSections: true });\nusePassThrough(pt1, { mergeSections: true });"
-        }
-      }
-    },
-    "interfaces": {
-      "description": "Defines the custom interfaces used by the module.",
-      "eventDescription": "Defines the custom events used by the component's emit.",
-      "methodDescription": "Defines methods that can be accessed by the component's reference.",
-      "typeDescription": "Defines the custom types used by the module.",
-      "values": {
-        "PassThroughOptions": {
-          "relatedProp": "",
-          "props": [
-            {
-              "name": "mergeSections",
-              "optional": true,
-              "readonly": false,
-              "type": "boolean",
-              "default": ""
-            },
-            {
-              "name": "mergeProps",
-              "optional": true,
-              "readonly": false,
-              "type": "PassThroughMergePropsType",
-              "default": ""
-            }
-          ],
-          "methods": []
-        }
-      }
-    },
-    "tokens": {
-      "description": "Define design tokens used by the component.",
-      "values": {
-        "PassThroughOptions": {
-          "props": []
-        }
-      }
-    },
-    "types": {
-      "description": "Defines the custom types used by the module.",
-      "values": {
-        "PassThroughMergePropsType": {
-          "values": "((args: any) => object | undefined) | boolean | undefined"
         }
       }
     }

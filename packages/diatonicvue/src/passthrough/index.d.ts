@@ -1,8 +1,6 @@
-export type PassThroughMergePropsType = ((...args: any) => object | undefined) | boolean | undefined
-export interface PassThroughOptions {
-  mergeSections?: boolean | undefined
-  mergeProps?: PassThroughMergePropsType
-}
+import type { PassThroughOptions } from '@diatonicvue/core/config'
+
+export type { PassThroughMergePropsType, PassThroughOptions } from '@diatonicvue/core/config'
 /**
  * @todo: Add dynamic params support;
  *

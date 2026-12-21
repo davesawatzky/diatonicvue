@@ -5,7 +5,7 @@
  *
  */
 import type { DirectiveBinding, ObjectDirective, VNode } from 'vue'
-import type { DiatonicVueConfiguration } from '../config'
+import type { DiatonicVueConfiguration, PassThroughOptions } from '../config'
 import Base from '@diatonicvue/core/base'
 import BaseStyle from '@diatonicvue/core/base/style'
 import DiatonicVueService from '@diatonicvue/core/service'
@@ -259,7 +259,8 @@ const BaseDirective: BaseDirectiveApi = {
     const fn: BaseDirectiveOptionResolver = value => callback!(value, key, params)
 
     if (pt && Object.hasOwn(pt, '_usept')) {
-      const { mergeSections = true, mergeProps: useMergeProps = false } = pt._usept || instance.$diatonicvueConfig?.ptOptions || {}
+      const ptOptions = (pt._usept || instance.$diatonicvueConfig?.ptOptions || {}) as PassThroughOptions
+      const { mergeSections = true, mergeProps: useMergeProps = false } = ptOptions
       const originalValue = fn(pt.originalValue)
       const value = fn(pt.value)
 

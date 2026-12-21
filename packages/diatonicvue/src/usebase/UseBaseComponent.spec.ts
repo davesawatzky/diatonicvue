@@ -1,4 +1,5 @@
 import type { UseBaseComponentReturn } from '@diatonicvue/core/usebase'
+import type { PassThroughOptions } from 'diatonicvue/passthrough'
 import type { AppConfig, Component } from 'vue'
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
 import { mount } from '@vue/test-utils'
@@ -157,7 +158,7 @@ describe('useBaseComponent()', () => {
   })
 
   it('honors ptOptions mergeProps and the mergeSections fallback', () => {
-    const mountWithPtOptions = (ptOptions: Record<string, unknown>) => {
+    const mountWithPtOptions = (ptOptions: PassThroughOptions) => {
       let base!: UseBaseComponentReturn
       const Comp = defineComponent({
         name: 'OptComp',

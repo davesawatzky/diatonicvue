@@ -1,5 +1,5 @@
-import type { ComponentInternalInstance, Ref } from 'vue'
-import type { DiatonicVueConfiguration } from '../config'
+import type { ComponentInternalInstance, PropType, Ref } from 'vue'
+import type { DiatonicVueConfiguration, PassThroughOptions } from '../config'
 import type { DesignToken } from '../index'
 
 /**
@@ -16,7 +16,7 @@ import type { DesignToken } from '../index'
  */
 export declare const baseComponentProps: {
   pt: { type: ObjectConstructor, default: undefined }
-  ptOptions: { type: ObjectConstructor, default: undefined }
+  ptOptions: { type: PropType<PassThroughOptions>, default: undefined }
   unstyled: { type: BooleanConstructor, default: undefined }
   dt: { type: ObjectConstructor, default: undefined }
 }
