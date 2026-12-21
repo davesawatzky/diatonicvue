@@ -22,6 +22,13 @@ pnpm run dev
 - [Changelog](./CHANGELOG.md)
 - [Security policy](./SECURITY.md)
 
+## Releases
+
+The GitHub release workflow uses the latest stable DiatonicUIX release tarball
+when building after a push to `master`. It updates the catalog and lockfile only
+in the workflow checkout; the selected URL is recorded in the release notes and
+packaged dependencies. Local development continues to use the committed lockfile.
+
 ## Repository layout
 
 | Path | Package |

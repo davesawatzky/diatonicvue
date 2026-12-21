@@ -31,8 +31,21 @@ jobs:
           node-version: '22'
           cache: pnpm
 
+      - name: Select latest DiatonicUIX release
+        id: diatonicuix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api repos/davesawatzky/diatonicuix/releases/latest | node scripts/update-diatonicuix.mjs
+
+      - name: Update lockfile for DiatonicUIX
+        if: steps.diatonicuix.outputs.changed == 'true'
+        run: pnpm install --lockfile-only --no-frozen-lockfile
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Test DiatonicUIX release selection
+        run: pnpm --filter nuxt-module exec vitest run test/update-diatonicuix.test.mjs
 
       - name: Determine next minor version
         id: version
@@ -86,6 +99,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.version.outputs.tag }}
           REPO: ${{ github.repository }}
+          DIATONICUIX_TARBALL: ${{ steps.diatonicuix.outputs.tarball }}
         run: |
           node <<'EOF'
           const { execFileSync } = require('node:child_process')
@@ -154,6 +168,7 @@ jobs:
           lines.push(
             '',
             'Inter-package dependencies (`@diatonicvue/core`, `@diatonicvue/icons`, `@diatonicvue/forms`, `@diatonicvue/metadata`, `@diatonicvue/auto-import-resolver`, and `diatonicuix`) are pre-wired to their exact GitHub Release URLs.',
+            `DiatonicUIX tarball used for this build: ${process.env.DIATONICUIX_TARBALL}`,
             '',
             '### Install with pnpm',
             '',
