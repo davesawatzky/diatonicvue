@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/iconfield'
+export * from 'diatonicuix/themes/types/iconfield'

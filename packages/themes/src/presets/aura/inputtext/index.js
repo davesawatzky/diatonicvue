@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/inputtext'
+export { default } from 'diatonicuix/themes/aura/inputtext'

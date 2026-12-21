@@ -5,7 +5,7 @@ import type { Style, StyleOptions } from '@diatonicvue/core/usestyle'
  * @module basestyle
  *
  */
-import type { StyleType } from '@primeuix/styled'
+import type { StyleType } from 'diatonicuix/styled'
 
 export declare enum BaseClasses {
 }

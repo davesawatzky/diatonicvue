@@ -8,8 +8,8 @@
  */
 import type { BaseStyle } from '@diatonicvue/core/base/style'
 import BaseStyleRuntime from '@diatonicvue/core/base/style'
-import { style } from '@primeuix/styles/badge'
 import { isEmpty, isNotEmpty } from '@primeuix/utils/object'
+import { style } from 'diatonicuix/styles/badge'
 
 export enum BadgeClasses {
   /**

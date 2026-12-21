@@ -12,15 +12,15 @@ DiatonicVue is available for download on npm registry along with the official @d
 
 ```vue
 # Using npm
-npm install diatonicvue @primeuix/themes
+npm install diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 npm install --save-dev @diatonicvue/nuxt-module
 
 # Using yarn
-yarn add diatonicvue @primeuix/themes
+yarn add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 yarn add --dev @diatonicvue/nuxt-module
 
 # Using pnpm
-pnpm add diatonicvue @primeuix/themes
+pnpm add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 pnpm add -D @diatonicvue/nuxt-module
 ```
 
@@ -38,14 +38,14 @@ Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we 
 
 ## Styled Mode
 
-Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the @primeuix/themes add-on package as the themes are not included in DiatonicVue by default. Configure the module to use a theme like Aura.
+Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the DiatonicUIX add-on package as the themes are not included in DiatonicVue by default. Configure the module to use a theme like Aura.
 
 ## Theme
 
 Configure the module to use a theme like Aura.
 
 ```vue
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
@@ -102,7 +102,7 @@ Configures the theme configuration path for the customizations of a theme in sty
 Main configuration settings of DiatonicVue, refer to the configuration documentation for details.
 
 ```vue
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [

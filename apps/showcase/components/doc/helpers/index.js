@@ -1,4 +1,4 @@
-import ComponentTokens from '@primeuix/themes/tokens'
+import ComponentTokens from 'diatonicuix/themes/tokens'
 import APIDocs from '@/doc/common/apidoc/index.json'
 
 export function getPTOptions(name) {

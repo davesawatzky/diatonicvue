@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/splitbutton'
+export { default } from 'diatonicuix/themes/material/splitbutton'

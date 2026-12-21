@@ -33,7 +33,7 @@ const GLOBAL_EXTERNALS = ['vue', 'chart.js/auto', 'quill']
 const INLINE_EXTERNALS = [
   /@diatonicvue\/core\/.*/,
   /@diatonicvue\/icons\/.*/,
-  '@primeuix/styled',
+  'diatonicuix/styled',
   /@primeuix\/utils\/.*/,
 ]
 const EXTERNALS = [

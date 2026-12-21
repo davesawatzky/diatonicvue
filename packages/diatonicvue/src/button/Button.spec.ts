@@ -1,7 +1,41 @@
 import { mount } from '@vue/test-utils'
+import { definePreset, usePreset, useTheme } from 'diatonicuix/themes'
+import Aura from 'diatonicuix/themes/aura'
+import { nextTick } from 'vue'
 import Button from './Button.vue'
 
 describe('button.vue', () => {
+  it('uses the active preset for component styles and updates its tokens when the preset changes', async () => {
+    useTheme({
+      preset: Aura,
+      options: { darkModeSelector: '.test-dark' },
+    })
+    const wrapper = mount(Button, {
+      props: { label: 'Themed button' },
+    })
+    const getStylesheet = () => document.querySelector('style[data-diatonicvue-style-id="button-variables"]')?.textContent
+
+    try {
+      expect(getStylesheet()).toContain('--p-button-border-radius:var(--p-form-field-border-radius)')
+
+      usePreset(definePreset(Aura, {
+        components: {
+          button: {
+            root: { borderRadius: '13px' },
+          },
+        },
+      }))
+      await nextTick()
+
+      expect(getStylesheet()).toContain('--p-button-border-radius:13px')
+      expect(getStylesheet()).toContain('.test-dark')
+    }
+    finally {
+      wrapper.unmount()
+      useTheme({ preset: {} })
+    }
+  })
+
   it('is Button element exist', () => {
     const wrapper = mount(Button, {
       props: {

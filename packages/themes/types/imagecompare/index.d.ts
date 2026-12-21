@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/imagecompare'
+export * from 'diatonicuix/themes/types/imagecompare'

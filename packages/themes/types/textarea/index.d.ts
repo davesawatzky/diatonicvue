@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/textarea'
+export * from 'diatonicuix/themes/types/textarea'

@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/fileupload'
+export * from 'diatonicuix/themes/types/fileupload'

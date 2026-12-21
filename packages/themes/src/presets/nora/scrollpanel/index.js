@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/scrollpanel'
+export { default } from 'diatonicuix/themes/nora/scrollpanel'

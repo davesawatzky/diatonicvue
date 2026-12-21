@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/popover'
+export { default } from 'diatonicuix/themes/nora/popover'

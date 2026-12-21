@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/drawer'
+export * from 'diatonicuix/themes/types/drawer'

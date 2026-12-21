@@ -1,6 +1,6 @@
 # DiatonicVue Documentation
 
-Generated: 2026-12-19
+Generated: 2026-12-21
 
 ---
 
@@ -112,7 +112,7 @@ Style mode offers theming based on a design token based architecture. See the st
 
 ```vue
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 
@@ -240,7 +240,7 @@ The theme property is used to customize the initial theme.
 
 ```vue
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 
@@ -325,8 +325,8 @@ The definePreset utility is used to customize an existing preset during the Diat
 
 ```vue
 import DiatonicVue from 'diatonicvue/config';
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { definePreset } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
 
 const MyPreset = definePreset(Aura, {
     //Your customizations, see the following sections for examples
@@ -555,7 +555,7 @@ const MyPreset = definePreset(Aura, {
 The $dt function returns the information about a token like the full path and value. This would be useful if you need to access tokens programmatically.
 
 ```vue
-import { $dt } from '@primeuix/themes';
+import { $dt } from 'diatonicuix/themes';
 
 const duration = $dt('transition.duration');
 /*
@@ -600,7 +600,7 @@ const primaryColor = $dt('primary.color');
 Returns shades and tints of a given color from 50 to 950 as an object.
 
 ```vue
-import { palette } from '@primeuix/themes';
+import { palette } from 'diatonicuix/themes';
 
 // custom color
 const values1 = palette('#10b981');
@@ -614,7 +614,7 @@ const primaryColor = palette('{blue}');
 Merges the provided tokens to the current preset, an example would be changing the primary color palette dynamically.
 
 ```vue
-import { updatePreset } from '@primeuix/themes';
+import { updatePreset } from 'diatonicuix/themes';
 
 const changePrimaryColor() {
     updatePreset({
@@ -642,7 +642,7 @@ const changePrimaryColor() {
 Updates the primary colors, this is a shorthand to do the same update using updatePreset .
 
 ```vue
-import { updatePrimaryPalette } from '@primeuix/themes';
+import { updatePrimaryPalette } from 'diatonicuix/themes';
 
 const changePrimaryColor() {
     updatePrimaryPalette({
@@ -666,7 +666,7 @@ const changePrimaryColor() {
 Updates the surface colors, this is a shorthand to do the same update using updatePreset .
 
 ```vue
-import { updateSurfacePalette } from '@primeuix/themes';
+import { updateSurfacePalette } from 'diatonicuix/themes';
 
 const changeSurfaces() {
     //changes surfaces both in light and dark mode
@@ -705,7 +705,7 @@ const changeDarkSurfaces() {
 Replaces the current presets entirely, common use case is changing the preset dynamically at runtime.
 
 ```vue
-import { usePreset } from '@primeuix/themes';
+import { usePreset } from 'diatonicuix/themes';
 
 const onButtonClick() {
     usePreset(MyPreset);
@@ -1368,7 +1368,7 @@ Create an app container element and setup the application using createApp .
 
 ## Example
 
-A complete example using a DiatonicVue DatePicker. You can also view this sample live at Stackblitz .
+A complete example using a DiatonicVue DatePicker and the self-hosted Aura preset.
 
 ```vue
 <!DOCTYPE html>
@@ -1381,7 +1381,7 @@ A complete example using a DiatonicVue DatePicker. You can also view this sample
     <body>
         <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
         <script src="https://unpkg.com/diatonicvue/umd/diatonicvue.min.js"><\/script>
-        <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
+        <script src="./themes/aura.js"><\/script>
 
         <div id="app">
             <p-datepicker v-model="date"></p-datepicker>
@@ -1404,7 +1404,7 @@ A complete example using a DiatonicVue DatePicker. You can also view this sample
 
             app.use(DiatonicVue.Config, {
                 theme: {
-                    preset: PrimeUIX.Themes.Aura
+                    preset: DiatonicUIX.Themes.Aura
                 }
             });
 
@@ -1426,25 +1426,19 @@ app.use(DiatonicVue.Config);
 
 ## Script
 
-You can use DiatonicVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used.
+You can use DiatonicVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used. For styled mode, serve a DiatonicUIX preset alongside your HTML as shown below.
 
 ```vue
 https://unpkg.com/vue@3/dist/vue.global.js
 https://unpkg.com/diatonicvue/umd/diatonicvue.min.js
-https://unpkg.com/@primeuix/themes/umd/aura.js  // see theming for alternatives
 ```
 
 ## Theming
 
-Include the theme preset via a script element after adding DiatonicVue, valid options are Aura, Lara, Nora and Material.
+Download and extract the DiatonicUIX release tarball . Copy package/themes/umd/aura.js (or lara.js , nora.js , or material.js ) to a themes/ folder next to your HTML and load the script after DiatonicVue.
 
 ```vue
-<!-- <script src="https://unpkg.com/@primeuix/themes/umd/{preset}.js"><\/script> -->
-
-<script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/lara.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/nora.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/material.js"><\/script>
+<script src="./themes/aura.js"><\/script>
 ```
 
 ---
@@ -1459,13 +1453,13 @@ DiatonicVue is available for download on npm registry .
 
 ```vue
 # Using npm
-npm install diatonicvue @primeuix/themes
+npm install diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 
 # Using yarn
-yarn add diatonicvue @primeuix/themes
+yarn add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 
 # Using pnpm
-pnpm add diatonicvue @primeuix/themes
+pnpm add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 ```
 
 ## Examples
@@ -1495,7 +1489,7 @@ Configure DiatonicVue to use a theme like Aura.
 ```vue
 import { createApp } from 'vue';
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 app.use(DiatonicVue, {
@@ -1532,15 +1526,15 @@ DiatonicVue is available for download on npm registry along with the official @d
 
 ```vue
 # Using npm
-npm install diatonicvue @primeuix/themes
+npm install diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 npm install --save-dev @diatonicvue/nuxt-module
 
 # Using yarn
-yarn add diatonicvue @primeuix/themes
+yarn add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 yarn add --dev @diatonicvue/nuxt-module
 
 # Using pnpm
-pnpm add diatonicvue @primeuix/themes
+pnpm add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 pnpm add -D @diatonicvue/nuxt-module
 ```
 
@@ -1558,14 +1552,14 @@ Welcome to the Prime UI Ecosystem! Once you have DiatonicVue up and running, we 
 
 ## Styled Mode
 
-Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the @primeuix/themes add-on package as the themes are not included in DiatonicVue by default. Configure the module to use a theme like Aura.
+Styled mode provides pre-skinned components, default theme is Aura with emerald as the primary color. See the styled mode documentation for details. Install the DiatonicUIX add-on package as the themes are not included in DiatonicVue by default. Configure the module to use a theme like Aura.
 
 ## Theme
 
 Configure the module to use a theme like Aura.
 
 ```vue
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
@@ -1622,7 +1616,7 @@ Configures the theme configuration path for the customizations of a theme in sty
 Main configuration settings of DiatonicVue, refer to the configuration documentation for details.
 
 ```vue
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 export default defineNuxtConfig({
     modules: [
@@ -1667,13 +1661,13 @@ DiatonicVue is available for download on npm registry .
 
 ```vue
 # Using npm
-npm install diatonicvue @primeuix/themes
+npm install diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 
 # Using yarn
-yarn add diatonicvue @primeuix/themes
+yarn add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 
 # Using pnpm
-pnpm add diatonicvue @primeuix/themes
+pnpm add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 ```
 
 ## Examples
@@ -1703,7 +1697,7 @@ Configure DiatonicVue to use a theme like Aura.
 ```vue
 import { createApp } from 'vue';
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 app.use(DiatonicVue, {

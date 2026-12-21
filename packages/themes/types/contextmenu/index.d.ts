@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/contextmenu'
+export * from 'diatonicuix/themes/types/contextmenu'

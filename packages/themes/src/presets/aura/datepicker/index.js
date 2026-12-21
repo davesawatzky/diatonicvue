@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/datepicker'
+export { default } from 'diatonicuix/themes/aura/datepicker'

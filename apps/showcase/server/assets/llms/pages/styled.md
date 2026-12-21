@@ -50,7 +50,7 @@ The theme property is used to customize the initial theme.
 
 ```vue
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 
@@ -135,8 +135,8 @@ The definePreset utility is used to customize an existing preset during the Diat
 
 ```vue
 import DiatonicVue from 'diatonicvue/config';
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { definePreset } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
 
 const MyPreset = definePreset(Aura, {
     //Your customizations, see the following sections for examples
@@ -365,7 +365,7 @@ const MyPreset = definePreset(Aura, {
 The $dt function returns the information about a token like the full path and value. This would be useful if you need to access tokens programmatically.
 
 ```vue
-import { $dt } from '@primeuix/themes';
+import { $dt } from 'diatonicuix/themes';
 
 const duration = $dt('transition.duration');
 /*
@@ -410,7 +410,7 @@ const primaryColor = $dt('primary.color');
 Returns shades and tints of a given color from 50 to 950 as an object.
 
 ```vue
-import { palette } from '@primeuix/themes';
+import { palette } from 'diatonicuix/themes';
 
 // custom color
 const values1 = palette('#10b981');
@@ -424,7 +424,7 @@ const primaryColor = palette('{blue}');
 Merges the provided tokens to the current preset, an example would be changing the primary color palette dynamically.
 
 ```vue
-import { updatePreset } from '@primeuix/themes';
+import { updatePreset } from 'diatonicuix/themes';
 
 const changePrimaryColor() {
     updatePreset({
@@ -452,7 +452,7 @@ const changePrimaryColor() {
 Updates the primary colors, this is a shorthand to do the same update using updatePreset .
 
 ```vue
-import { updatePrimaryPalette } from '@primeuix/themes';
+import { updatePrimaryPalette } from 'diatonicuix/themes';
 
 const changePrimaryColor() {
     updatePrimaryPalette({
@@ -476,7 +476,7 @@ const changePrimaryColor() {
 Updates the surface colors, this is a shorthand to do the same update using updatePreset .
 
 ```vue
-import { updateSurfacePalette } from '@primeuix/themes';
+import { updateSurfacePalette } from 'diatonicuix/themes';
 
 const changeSurfaces() {
     //changes surfaces both in light and dark mode
@@ -515,7 +515,7 @@ const changeDarkSurfaces() {
 Replaces the current presets entirely, common use case is changing the preset dynamically at runtime.
 
 ```vue
-import { usePreset } from '@primeuix/themes';
+import { usePreset } from 'diatonicuix/themes';
 
 const onButtonClick() {
     usePreset(MyPreset);

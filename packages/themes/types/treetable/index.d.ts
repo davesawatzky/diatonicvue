@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/treetable'
+export * from 'diatonicuix/themes/types/treetable'

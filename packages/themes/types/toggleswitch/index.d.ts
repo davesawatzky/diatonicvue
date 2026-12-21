@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/toggleswitch'
+export * from 'diatonicuix/themes/types/toggleswitch'

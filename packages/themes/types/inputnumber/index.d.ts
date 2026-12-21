@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/inputnumber'
+export * from 'diatonicuix/themes/types/inputnumber'

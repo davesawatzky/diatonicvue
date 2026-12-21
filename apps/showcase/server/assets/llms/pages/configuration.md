@@ -78,7 +78,7 @@ Style mode offers theming based on a design token based architecture. See the st
 
 ```vue
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 

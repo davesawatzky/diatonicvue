@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/listbox'
+export * from 'diatonicuix/themes/types/listbox'

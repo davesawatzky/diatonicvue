@@ -1,8 +1,8 @@
-import { definePreset } from '@primeuix/themes'
+import { definePreset } from 'diatonicuix/themes'
 
-import Aura from '@primeuix/themes/aura'
+import Aura from 'diatonicuix/themes/aura'
 // @ts-ignore
-import '@primeuix/styles' // When styles change, the app will hot reload.
+import 'diatonicuix/styles' // When styles change, the app will hot reload.
 
 export const NoirPreset = definePreset(Aura, {
   semantic: {

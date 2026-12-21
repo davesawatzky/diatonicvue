@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/inputtext'
+export { default } from 'diatonicuix/themes/lara/inputtext'

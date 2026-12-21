@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/blockui'
+export * from 'diatonicuix/themes/types/blockui'

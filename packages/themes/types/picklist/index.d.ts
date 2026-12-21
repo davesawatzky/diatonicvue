@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/picklist'
+export * from 'diatonicuix/themes/types/picklist'

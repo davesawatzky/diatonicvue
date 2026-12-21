@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/inputtext'
+export { default } from 'diatonicuix/themes/material/inputtext'

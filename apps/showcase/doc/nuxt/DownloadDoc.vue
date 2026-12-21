@@ -4,15 +4,15 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 # Using npm
-npm install diatonicvue @primeuix/themes
+npm install diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 npm install --save-dev @diatonicvue/nuxt-module
 
 # Using yarn
-yarn add diatonicvue @primeuix/themes
+yarn add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 yarn add --dev @diatonicvue/nuxt-module
 
 # Using pnpm
-pnpm add diatonicvue @primeuix/themes
+pnpm add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 pnpm add -D @diatonicvue/nuxt-module
 `,
 })

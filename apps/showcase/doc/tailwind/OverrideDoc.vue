@@ -14,7 +14,7 @@ const code2 = ref({
 const code3 = ref({
   basic: `
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 
@@ -40,7 +40,7 @@ const code4 = ref({
 const code5 = ref({
   basic: `
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 

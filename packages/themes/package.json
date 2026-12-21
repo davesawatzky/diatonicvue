@@ -87,7 +87,6 @@
     "dev:link": "pnpm link --global && npm link"
   },
   "dependencies": {
-    "@primeuix/styled": "catalog:",
-    "@primeuix/themes": "catalog:"
+    "diatonicuix": "catalog:"
   }
 }

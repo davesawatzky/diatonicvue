@@ -4,8 +4,8 @@ import { ref } from 'vue'
 const code = ref({
   basic: `
 import DiatonicVue from 'diatonicvue/config';
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { definePreset } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
 
 const MyPreset = definePreset(Aura, {
     //Your customizations, see the following sections for examples

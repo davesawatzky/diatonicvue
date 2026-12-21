@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import { palette } from '@primeuix/themes';
+import { palette } from 'diatonicuix/themes';
 
 // custom color
 const values1 = palette('#10b981');

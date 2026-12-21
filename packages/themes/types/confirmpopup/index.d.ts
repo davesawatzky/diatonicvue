@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/confirmpopup'
+export * from 'diatonicuix/themes/types/confirmpopup'

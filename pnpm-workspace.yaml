@@ -39,11 +39,9 @@ allowBuilds:
 catalog:
   '@primeuix/forms': ^0.1.0
   '@primeuix/mcp': ^1.0.0
-  '@primeuix/styled': ^0.7.4
-  '@primeuix/styles': ^2.0.3
-  '@primeuix/themes': ^2.0.3
   '@primeuix/utils': ^0.6.2
   '@stackblitz/sdk': ^1.11.1
+  diatonicuix: https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
   tailwindcss-primeui: ^0.6.1
   tsup: ^9.0.0
 

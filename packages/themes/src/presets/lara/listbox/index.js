@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/listbox'
+export { default } from 'diatonicuix/themes/lara/listbox'

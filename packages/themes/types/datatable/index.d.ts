@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/datatable'
+export * from 'diatonicuix/themes/types/datatable'

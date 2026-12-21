@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/blockui'
+export { default } from 'diatonicuix/themes/lara/blockui'

@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/tieredmenu'
+export { default } from 'diatonicuix/themes/aura/tieredmenu'

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import { updatePreset } from '@primeuix/themes';
+import { updatePreset } from 'diatonicuix/themes';
 
 const changePrimaryColor() {
     updatePreset({

@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/treetable'
+export { default } from 'diatonicuix/themes/material/treetable'

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import { $dt } from '@primeuix/themes';
+import { $dt } from 'diatonicuix/themes';
 
 const duration = $dt('transition.duration');
 /*

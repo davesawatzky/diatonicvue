@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/organizationchart'
+export { default } from 'diatonicuix/themes/nora/organizationchart'

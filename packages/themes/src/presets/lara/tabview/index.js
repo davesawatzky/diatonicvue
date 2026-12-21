@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/tabview'
+export { default } from 'diatonicuix/themes/lara/tabview'

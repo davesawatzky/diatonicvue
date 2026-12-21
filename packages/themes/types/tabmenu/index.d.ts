@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/tabmenu'
+export * from 'diatonicuix/themes/types/tabmenu'

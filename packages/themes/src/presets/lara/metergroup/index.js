@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/metergroup'
+export { default } from 'diatonicuix/themes/lara/metergroup'

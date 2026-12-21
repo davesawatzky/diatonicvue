@@ -338,9 +338,8 @@
   "dependencies": {
     "@diatonicvue/core": "workspace:*",
     "@diatonicvue/icons": "workspace:*",
-    "@primeuix/styled": "catalog:",
-    "@primeuix/styles": "catalog:",
-    "@primeuix/utils": "catalog:"
+    "@primeuix/utils": "catalog:",
+    "diatonicuix": "catalog:"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",

@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/image'
+export { default } from 'diatonicuix/themes/lara/image'

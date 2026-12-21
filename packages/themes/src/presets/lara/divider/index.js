@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/divider'
+export { default } from 'diatonicuix/themes/lara/divider'

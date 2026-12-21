@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/accordion'
+export * from 'diatonicuix/themes/types/accordion'

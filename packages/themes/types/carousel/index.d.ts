@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/carousel'
+export * from 'diatonicuix/themes/types/carousel'

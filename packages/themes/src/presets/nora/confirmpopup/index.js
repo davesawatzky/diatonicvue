@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/confirmpopup'
+export { default } from 'diatonicuix/themes/nora/confirmpopup'

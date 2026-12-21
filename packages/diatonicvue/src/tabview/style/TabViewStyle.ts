@@ -9,7 +9,7 @@
  */
 import type { BaseStyle } from '@diatonicvue/core/base/style'
 import BaseStyleRuntime from '@diatonicvue/core/base/style'
-import { style } from '@primeuix/styles/tabview'
+import { style } from 'diatonicuix/styles/tabview'
 
 export enum TabViewClasses {
   /**

@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 

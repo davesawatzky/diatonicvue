@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/divider'
+export * from 'diatonicuix/themes/types/divider'

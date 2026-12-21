@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/divider'
+export { default } from 'diatonicuix/themes/nora/divider'

@@ -8,13 +8,13 @@ DiatonicVue is available for download on npm registry .
 
 ```vue
 # Using npm
-npm install diatonicvue @primeuix/themes
+npm install diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 
 # Using yarn
-yarn add diatonicvue @primeuix/themes
+yarn add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 
 # Using pnpm
-pnpm add diatonicvue @primeuix/themes
+pnpm add diatonicvue https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz
 ```
 
 ## Examples
@@ -44,7 +44,7 @@ Configure DiatonicVue to use a theme like Aura.
 ```vue
 import { createApp } from 'vue';
 import DiatonicVue from 'diatonicvue/config';
-import Aura from '@primeuix/themes/aura';
+import Aura from 'diatonicuix/themes/aura';
 
 const app = createApp(App);
 app.use(DiatonicVue, {

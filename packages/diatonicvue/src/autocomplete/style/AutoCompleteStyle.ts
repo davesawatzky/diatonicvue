@@ -8,8 +8,8 @@
  */
 import type { BaseStyle } from '@diatonicvue/core/base/style'
 import BaseStyleRuntime from '@diatonicvue/core/base/style'
-import { style } from '@primeuix/styles/autocomplete'
 import { isNotEmpty } from '@primeuix/utils/object'
+import { style } from 'diatonicuix/styles/autocomplete'
 
 export enum AutoCompleteClasses {
   /**

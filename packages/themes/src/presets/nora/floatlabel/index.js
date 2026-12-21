@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/floatlabel'
+export { default } from 'diatonicuix/themes/nora/floatlabel'

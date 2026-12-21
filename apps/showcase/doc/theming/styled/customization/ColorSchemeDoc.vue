@@ -4,8 +4,8 @@ import { ref } from 'vue'
 const code1 = ref({
   basic: `
 import DiatonicVue from 'diatonicvue/config';
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { definePreset } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
 
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -86,7 +86,7 @@ const MyPreset = definePreset(Aura, {
       Best Practices
     </div>
     <ul class="leading-normal list-disc list-inside mb-4">
-      <li>Check how tokens are defined in the preset before customizing from the <a href="https://github.com/primefaces/primeuix/tree/main/packages/themes/src/presets" target="_blank" rel="noopener noreferrer">source</a>.</li>
+      <li>Check how tokens are defined in the preset before customizing from the <a href="https://github.com/davesawatzky/diatonicuix/tree/v1.0.1/packages/themes/src/presets" target="_blank" rel="noopener noreferrer">source</a>.</li>
       <li>Always maintain the same structure (direct value or colorScheme) as the original preset.</li>
       <li>Consider both light and dark mode values when overriding scheme-dependent tokens.</li>
     </ul>

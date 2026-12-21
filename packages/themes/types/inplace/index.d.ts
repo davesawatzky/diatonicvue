@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/inplace'
+export * from 'diatonicuix/themes/types/inplace'

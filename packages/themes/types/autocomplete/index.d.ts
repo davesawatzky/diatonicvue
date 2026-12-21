@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/autocomplete'
+export * from 'diatonicuix/themes/types/autocomplete'

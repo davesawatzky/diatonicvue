@@ -124,8 +124,7 @@ export default defineNuxtConfig({
     resolve: {
       dedupe: [
         'vue',
-        '@primeuix/styles',
-        '@primeuix/themes',
+        'diatonicuix',
         '@primeuix/utils',
       ],
       alias,

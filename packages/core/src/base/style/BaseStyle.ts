@@ -5,11 +5,11 @@ import type { Style, StyleOptions } from '@diatonicvue/core/usestyle'
  * @module basestyle
  *
  */
-import type { StyleType } from '@primeuix/styled'
+import type { StyleType } from 'diatonicuix/styled'
 import { useStyle } from '@diatonicvue/core/usestyle'
-import { css as Css, dt, Theme } from '@primeuix/styled'
-import { style } from '@primeuix/styles/base'
 import { isNotEmpty, minifyCSS, resolve } from '@primeuix/utils/object'
+import { css as Css, dt, Theme } from 'diatonicuix/styled'
+import { style } from 'diatonicuix/styles/base'
 
 export enum BaseClasses {}
 

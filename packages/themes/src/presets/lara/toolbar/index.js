@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/toolbar'
+export { default } from 'diatonicuix/themes/lara/toolbar'

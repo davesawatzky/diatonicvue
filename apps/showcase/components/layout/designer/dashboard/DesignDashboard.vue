@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type Menu from 'diatonicvue/menu'
 import type { DesignerThemeSummary } from '@/composables/useAppState'
-import { usePreset } from '@primeuix/themes'
-import Aura from '@primeuix/themes/aura'
+import { usePreset } from 'diatonicuix/themes'
+import Aura from 'diatonicuix/themes/aura'
 import { useConfirm } from 'diatonicvue/useconfirm'
 import { useToast } from 'diatonicvue/usetoast'
 import { computed, onBeforeUnmount, ref } from 'vue'

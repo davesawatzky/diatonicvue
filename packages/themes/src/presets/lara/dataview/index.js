@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/dataview'
+export { default } from 'diatonicuix/themes/lara/dataview'

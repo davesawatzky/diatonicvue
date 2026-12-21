@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import { usePreset } from '@primeuix/themes';
+import { usePreset } from 'diatonicuix/themes';
 
 const onButtonClick() {
     usePreset(MyPreset);

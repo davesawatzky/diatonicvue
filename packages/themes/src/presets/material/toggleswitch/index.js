@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/toggleswitch'
+export { default } from 'diatonicuix/themes/material/toggleswitch'

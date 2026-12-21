@@ -13,7 +13,7 @@ const code = ref({
     <body>
         <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
         <script src="https://unpkg.com/diatonicvue/umd/diatonicvue.min.js"><\/script>
-        <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
+        <script src="./themes/aura.js"><\/script>
 
         <div id="app">
             <p-datepicker v-model="date"></p-datepicker>
@@ -36,7 +36,7 @@ const code = ref({
 
             app.use(DiatonicVue.Config, {
                 theme: {
-                    preset: PrimeUIX.Themes.Aura
+                    preset: DiatonicUIX.Themes.Aura
                 }
             });
 
@@ -52,7 +52,7 @@ const code = ref({
 
 <template>
   <DocSectionText v-bind="$attrs">
-    <p>A complete example using a DiatonicVue DatePicker. You can also view this sample live at <a href="https://stackblitz.com/edit/web-platform-jt1jz4?file=index.html" target="_blank" rel="noopener noreferrer">Stackblitz</a>.</p>
+    <p>A complete example using a DiatonicVue DatePicker and the self-hosted Aura preset.</p>
   </DocSectionText>
   <DocSectionCode :code="code" hide-toggle-code hide-stack-blitz />
 </template>

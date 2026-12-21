@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/steps'
+export { default } from 'diatonicuix/themes/aura/steps'

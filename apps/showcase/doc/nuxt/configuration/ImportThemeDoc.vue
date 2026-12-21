@@ -10,8 +10,8 @@ diatonicvue: {
 })
 const code2 = ref({
   basic: `
-import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+import { definePreset } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
 
 const MyPreset = definePreset(Aura, {
     semantic: {

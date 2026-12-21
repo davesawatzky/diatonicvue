@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/timeline'
+export { default } from 'diatonicuix/themes/aura/timeline'

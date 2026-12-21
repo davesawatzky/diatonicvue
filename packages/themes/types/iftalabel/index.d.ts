@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/iftalabel'
+export * from 'diatonicuix/themes/types/iftalabel'

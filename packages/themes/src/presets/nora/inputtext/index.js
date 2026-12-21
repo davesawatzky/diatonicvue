@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/inputtext'
+export { default } from 'diatonicuix/themes/nora/inputtext'

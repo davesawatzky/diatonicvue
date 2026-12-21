@@ -2,8 +2,8 @@ import type { App, Plugin, WatchStopHandle } from 'vue'
 import { FilterMatchMode } from '@diatonicvue/core/api'
 import BaseStyle from '@diatonicvue/core/base/style'
 import DiatonicVueService from '@diatonicvue/core/service'
-import { Theme, ThemeService } from '@primeuix/styled'
 import { mergeKeys } from '@primeuix/utils'
+import { Theme, ThemeService } from 'diatonicuix/styled'
 import { inject, reactive, ref, watch } from 'vue'
 
 export interface DiatonicVueConfiguration {

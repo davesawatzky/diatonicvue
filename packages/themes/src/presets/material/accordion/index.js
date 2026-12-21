@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/accordion'
+export { default } from 'diatonicuix/themes/material/accordion'

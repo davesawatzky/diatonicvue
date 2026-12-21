@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/megamenu'
+export * from 'diatonicuix/themes/types/megamenu'

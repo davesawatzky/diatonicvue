@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/virtualscroller'
+export { default } from 'diatonicuix/themes/lara/virtualscroller'

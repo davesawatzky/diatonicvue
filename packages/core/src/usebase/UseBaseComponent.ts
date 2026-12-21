@@ -5,9 +5,9 @@ import Base from '@diatonicvue/core/base'
 import BaseStyle from '@diatonicvue/core/base/style'
 import BaseComponentStyle from '@diatonicvue/core/basecomponent/style'
 import { useAttrSelector } from '@diatonicvue/core/useattrselector'
-import { Theme, ThemeService } from '@primeuix/styled'
 import { findSingle, isElement } from '@primeuix/utils/dom'
 import { getKeyValue, isArray, isFunction, isNotEmpty, isString, resolve, toCamelCase, toFlatCase } from '@primeuix/utils/object'
+import { Theme, ThemeService } from 'diatonicuix/styled'
 import { computed, getCurrentInstance, inject, mergeProps, onBeforeMount, onBeforeUnmount, onBeforeUpdate, onMounted, onUnmounted, onUpdated, shallowRef, unref, useAttrs, watch } from 'vue'
 
 /**

@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/tabmenu'
+export { default } from 'diatonicuix/themes/nora/tabmenu'

@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/splitbutton'
+export * from 'diatonicuix/themes/types/splitbutton'

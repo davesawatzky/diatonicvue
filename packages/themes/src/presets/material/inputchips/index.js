@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/inputchips'
+export { default } from 'diatonicuix/themes/material/inputchips'

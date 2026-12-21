@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/textarea'
+export { default } from 'diatonicuix/themes/material/textarea'

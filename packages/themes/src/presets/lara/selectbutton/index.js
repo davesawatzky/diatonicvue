@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/selectbutton'
+export { default } from 'diatonicuix/themes/lara/selectbutton'

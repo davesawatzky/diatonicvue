@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/dataview'
+export * from 'diatonicuix/themes/types/dataview'

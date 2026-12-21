@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/drawer'
+export { default } from 'diatonicuix/themes/aura/drawer'

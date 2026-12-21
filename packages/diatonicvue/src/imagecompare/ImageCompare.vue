@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps, useBaseComponent } from '@diatonicvue/core/usebase'
-import { $dt } from '@primeuix/styled'
 import { setCSSProperty } from '@primeuix/utils/dom'
+import { $dt } from 'diatonicuix/styled'
 import ImageCompareStyle from 'diatonicvue/imagecompare/style'
 import { provide } from 'vue'
 

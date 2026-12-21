@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/select'
+export { default } from 'diatonicuix/themes/nora/select'

@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/tabmenu'
+export { default } from 'diatonicuix/themes/aura/tabmenu'

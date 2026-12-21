@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/progressspinner'
+export { default } from 'diatonicuix/themes/material/progressspinner'

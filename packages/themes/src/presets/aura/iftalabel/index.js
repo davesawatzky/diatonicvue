@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/iftalabel'
+export { default } from 'diatonicuix/themes/aura/iftalabel'

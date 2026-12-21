@@ -8,7 +8,7 @@
  */
 import type { BaseStyle } from '@diatonicvue/core/base/style'
 import BaseStyleRuntime from '@diatonicvue/core/base/style'
-import { style } from '@primeuix/styles/iconfield'
+import { style } from 'diatonicuix/styles/iconfield'
 
 export enum IconFieldClasses {
   /**

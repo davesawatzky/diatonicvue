@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { usePreset } from '@primeuix/themes'
+import { usePreset } from 'diatonicuix/themes'
 import { useToast } from 'diatonicvue/usetoast'
 import { ref } from 'vue'
 import { useAppState } from '@/composables/useAppState'

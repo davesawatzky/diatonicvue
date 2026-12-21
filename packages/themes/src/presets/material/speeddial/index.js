@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/speeddial'
+export { default } from 'diatonicuix/themes/material/speeddial'

@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/scrollpanel'
+export * from 'diatonicuix/themes/types/scrollpanel'

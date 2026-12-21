@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/radiobutton'
+export { default } from 'diatonicuix/themes/nora/radiobutton'

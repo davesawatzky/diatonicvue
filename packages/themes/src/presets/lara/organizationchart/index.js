@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/organizationchart'
+export { default } from 'diatonicuix/themes/lara/organizationchart'

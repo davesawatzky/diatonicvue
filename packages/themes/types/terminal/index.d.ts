@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/terminal'
+export * from 'diatonicuix/themes/types/terminal'

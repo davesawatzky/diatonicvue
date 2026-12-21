@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/panelmenu'
+export { default } from 'diatonicuix/themes/aura/panelmenu'

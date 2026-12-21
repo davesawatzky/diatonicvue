@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/tieredmenu'
+export * from 'diatonicuix/themes/types/tieredmenu'

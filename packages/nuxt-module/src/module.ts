@@ -66,7 +66,7 @@ export default defineNuxtModule<ModuleOptions>({
     // nuxt.options.build.transpile.push('nuxt');
     nuxt.options.build.transpile.push('diatonicvue')
     hasTheme && nuxt.options.build.transpile.push('@diatonicvue/themes')
-    hasTheme && nuxt.options.build.transpile.push('@primeuix/themes')
+    hasTheme && nuxt.options.build.transpile.push('diatonicuix/themes')
 
     const registeredStyles: MetaType[] = registered.styles
 
@@ -98,7 +98,7 @@ import { useRuntimeConfig } from '#imports';
 ${uniqueRegisteredStyles?.map((style: MetaType) => `import ${style.as} from '${style.from}';`).join('\n')}
 ${
   hasTheme
-    ? `import { Theme } from '@primeuix/styled';
+    ? `import { Theme } from 'diatonicuix/styled';
 ${importTheme
   ? `import ${importTheme.as} from '${normalize(importTheme.from)}';\n`
   : ''}`

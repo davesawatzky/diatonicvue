@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/splitbutton'
+export { default } from 'diatonicuix/themes/nora/splitbutton'

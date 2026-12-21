@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DesignerTheme, DesignerThemeSummary } from '@/composables/useAppState'
 import type { DesignerService } from '@/composables/useDesignerService'
-import { $dt, usePreset } from '@primeuix/themes'
+import { $dt, usePreset } from 'diatonicuix/themes'
 import { useToast } from 'diatonicvue/usetoast'
 import { computed, provide, ref } from 'vue'
 import EventBus from '@/app/AppEventBus'

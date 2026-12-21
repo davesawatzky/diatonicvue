@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/speeddial'
+export { default } from 'diatonicuix/themes/aura/speeddial'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { palette } from '@primeuix/themes'
+import { palette } from 'diatonicuix/themes'
 import { useAppState } from '@/composables/useAppState'
 import { useDesignerService } from '@/composables/useDesignerService'
 

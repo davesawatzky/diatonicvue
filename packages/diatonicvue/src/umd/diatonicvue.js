@@ -8,7 +8,7 @@ export { default as BaseIcon } from '@diatonicvue/icons/baseicon';
 export { default as BaseIconStyle } from '@diatonicvue/icons/baseicon/style';
 
 // Themes
-export * from '@primeuix/styled';
+export * from 'diatonicuix/styled';
 
 // Utils
 export * from '../utils/Utils.ts';

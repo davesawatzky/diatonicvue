@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/progressbar'
+export { default } from 'diatonicuix/themes/aura/progressbar'

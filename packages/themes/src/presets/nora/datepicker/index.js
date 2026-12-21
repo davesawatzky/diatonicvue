@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/datepicker'
+export { default } from 'diatonicuix/themes/nora/datepicker'

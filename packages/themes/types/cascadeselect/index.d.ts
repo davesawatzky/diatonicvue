@@ -1,1 +1,1 @@
-export * from '@primeuix/themes/types/cascadeselect'
+export * from 'diatonicuix/themes/types/cascadeselect'

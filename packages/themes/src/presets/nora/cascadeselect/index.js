@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/cascadeselect'
+export { default } from 'diatonicuix/themes/nora/cascadeselect'

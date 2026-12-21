@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/aura/scrollpanel'
+export { default } from 'diatonicuix/themes/aura/scrollpanel'

@@ -9,7 +9,7 @@
  * deliberately absent from the generate:dts module list, so `@diatonicvue/core/base`
  * keeps shipping without a type surface (AD-3: no public surface before, none
  * after). The Set + method signatures mirror the loaded-style-name registry of
- * Theme in @primeuix/styled (`_loadedStyleNames: Set<unknown>`), which this
+ * Theme in diatonicuix/styled (`_loadedStyleNames: Set<unknown>`), which this
  * module clones for the core style pipeline. */
 export default {
   _loadedStyleNames: new Set<unknown>(),

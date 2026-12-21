@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { baseComponentProps } from '@diatonicvue/core/usebase'
 import { baseEditableHolderProps, useBaseEditableHolder } from '@diatonicvue/core/usebaseeditableholder'
-import { $dt } from '@primeuix/styled'
+import { $dt } from 'diatonicuix/styled'
 import KnobStyle from 'diatonicvue/knob/style'
 import { computed, provide, ref } from 'vue'
 

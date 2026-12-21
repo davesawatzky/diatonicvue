@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import ComponentTokens from '@primeuix/themes/tokens'
+import ComponentTokens from 'diatonicuix/themes/tokens'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -547,7 +547,7 @@ function getStyleOptionsFromApi(apiDocs, componentName) {
 }
 
 /**
- * Get Design Tokens from @primeuix/themes
+ * Get Design Tokens from diatonicuix/themes
  */
 function getTokenOptionsFromApi(componentName) {
   const tokens = []

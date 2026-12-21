@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const code = ref({
   basic: `
-import { updateSurfacePalette } from '@primeuix/themes';
+import { updateSurfacePalette } from 'diatonicuix/themes';
 
 const changeSurfaces() {
     //changes surfaces both in light and dark mode

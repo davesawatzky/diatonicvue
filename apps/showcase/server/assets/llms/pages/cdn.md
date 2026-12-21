@@ -29,7 +29,7 @@ Create an app container element and setup the application using createApp .
 
 ## Example
 
-A complete example using a DiatonicVue DatePicker. You can also view this sample live at Stackblitz .
+A complete example using a DiatonicVue DatePicker and the self-hosted Aura preset.
 
 ```vue
 <!DOCTYPE html>
@@ -42,7 +42,7 @@ A complete example using a DiatonicVue DatePicker. You can also view this sample
     <body>
         <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
         <script src="https://unpkg.com/diatonicvue/umd/diatonicvue.min.js"><\/script>
-        <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
+        <script src="./themes/aura.js"><\/script>
 
         <div id="app">
             <p-datepicker v-model="date"></p-datepicker>
@@ -65,7 +65,7 @@ A complete example using a DiatonicVue DatePicker. You can also view this sample
 
             app.use(DiatonicVue.Config, {
                 theme: {
-                    preset: PrimeUIX.Themes.Aura
+                    preset: DiatonicUIX.Themes.Aura
                 }
             });
 
@@ -87,24 +87,18 @@ app.use(DiatonicVue.Config);
 
 ## Script
 
-You can use DiatonicVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used.
+You can use DiatonicVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used. For styled mode, serve a DiatonicUIX preset alongside your HTML as shown below.
 
 ```vue
 https://unpkg.com/vue@3/dist/vue.global.js
 https://unpkg.com/diatonicvue/umd/diatonicvue.min.js
-https://unpkg.com/@primeuix/themes/umd/aura.js  // see theming for alternatives
 ```
 
 ## Theming
 
-Include the theme preset via a script element after adding DiatonicVue, valid options are Aura, Lara, Nora and Material.
+Download and extract the DiatonicUIX release tarball . Copy package/themes/umd/aura.js (or lara.js , nora.js , or material.js ) to a themes/ folder next to your HTML and load the script after DiatonicVue.
 
 ```vue
-<!-- <script src="https://unpkg.com/@primeuix/themes/umd/{preset}.js"><\/script> -->
-
-<script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/lara.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/nora.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/material.js"><\/script>
+<script src="./themes/aura.js"><\/script>
 ```
 

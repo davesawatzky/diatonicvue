@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/confirmdialog'
+export { default } from 'diatonicuix/themes/lara/confirmdialog'

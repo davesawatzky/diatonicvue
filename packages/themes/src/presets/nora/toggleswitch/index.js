@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/nora/toggleswitch'
+export { default } from 'diatonicuix/themes/nora/toggleswitch'

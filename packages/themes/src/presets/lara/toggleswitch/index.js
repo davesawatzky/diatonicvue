@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/lara/toggleswitch'
+export { default } from 'diatonicuix/themes/lara/toggleswitch'

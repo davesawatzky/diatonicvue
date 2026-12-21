@@ -16,7 +16,7 @@ const core_dependencies = {
   '@vitejs/plugin-vue': '^4.0.0',
   'vite': '^4.0.0',
   'diatonicvue': pkg.version || DiatonicVue.version || 'latest',
-  '@primeuix/themes': 'latest',
+  'diatonicuix': 'https://github.com/davesawatzky/diatonicuix/releases/download/v1.0.1/diatonicuix-1.0.1.tgz',
   '@diatonicvue/auto-import-resolver': pkg.version || DiatonicVue.version || 'latest',
   '@diatonicvue/forms': pkg.version || DiatonicVue.version || 'latest',
   'diatonicicons': app_dependencies.diatonicicons || 'latest',
@@ -243,10 +243,10 @@ app.mount("#app");
 </template>
 
 <script>
-import { $t, updatePreset, updateSurfacePalette } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
-import Lara from '@primeuix/themes/lara';
-import Nora from '@primeuix/themes/nora';
+import { $t, updatePreset, updateSurfacePalette } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
+import Lara from 'diatonicuix/themes/lara';
+import Nora from 'diatonicuix/themes/nora';
 
 const presets = {
     Aura,
@@ -849,8 +849,8 @@ export default {
         `,
     },
     [`${path}presets/Noir.js`]: {
-      content: `import { definePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
+      content: `import { definePreset } from 'diatonicuix/themes';
+import Aura from 'diatonicuix/themes/aura';
 
 const Noir = definePreset(Aura, {
     semantic: {

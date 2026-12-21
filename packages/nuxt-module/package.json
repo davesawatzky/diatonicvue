@@ -76,8 +76,8 @@
     "@diatonicvue/forms": "workspace:*",
     "@diatonicvue/metadata": "workspace:*",
     "@nuxt/kit": "^4.7.1",
-    "@primeuix/styled": "catalog:",
     "@primeuix/utils": "catalog:",
+    "diatonicuix": "catalog:",
     "diatonicvue": "workspace:*",
     "pathe": "^2.0.3",
     "unplugin-vue-components": "^32.1.0"
@@ -88,7 +88,6 @@
     "@nuxt/module-builder": "^1.0.4",
     "@nuxt/schema": "^4.7.1",
     "@nuxt/test-utils": "^4.5.0",
-    "@primeuix/themes": "catalog:",
     "@types/node": "latest",
     "changelogen": "^0.6.0",
     "nitropack": "^2.14.0",

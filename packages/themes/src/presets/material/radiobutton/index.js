@@ -1,1 +1,1 @@
-export { default } from '@primeuix/themes/material/radiobutton'
+export { default } from 'diatonicuix/themes/material/radiobutton'
