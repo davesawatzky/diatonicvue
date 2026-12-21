@@ -1,0 +1,189 @@
+name: Publish Release Packages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Determine next minor version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+
+          latest_tag="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1 || true)"
+
+          if [[ -z "$latest_tag" ]]; then
+            base_version="$(node -p "require('./package.json').version")"
+          else
+            base_version="${latest_tag#v}"
+          fi
+
+          IFS='.' read -r major minor _patch <<< "$base_version"
+          next_version="${major}.$((minor + 1)).0"
+          next_tag="v${next_version}"
+
+          if git rev-parse "$next_tag" >/dev/null 2>&1; then
+            echo "Tag ${next_tag} already exists." >&2
+            exit 1
+          fi
+
+          echo "previous_tag=${latest_tag}" >> "$GITHUB_OUTPUT"
+          echo "version=${next_version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${next_tag}" >> "$GITHUB_OUTPUT"
+          echo "Next release: ${next_tag} (previous: ${latest_tag:-none})"
+
+      - name: Build release packages
+        run: |
+          pnpm run build:metadata
+          pnpm run build:resolver
+          pnpm run build:core
+          pnpm run build:lib
+          pnpm run build:module
+          pnpm run build:themes
+          pnpm run build:icons
+          pnpm run build:forms
+
+      - name: Pack release tarballs
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: node ./scripts/pack-release.mjs --version "$VERSION" --repo "$REPO" --out-dir release-assets
+
+      - name: Generate release notes
+        env:
+          PREV_TAG: ${{ steps.version.outputs.previous_tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          node <<'EOF'
+          const { execFileSync } = require('node:child_process')
+          const fs = require('node:fs')
+
+          const prevTag = process.env.PREV_TAG || ''
+          const version = process.env.VERSION
+          const tag = process.env.TAG
+          const repo = process.env.REPO
+
+          const range = prevTag ? `${prevTag}..HEAD` : 'HEAD'
+          const rawLog = execFileSync('git', ['log', range, '--no-merges', '--pretty=format:%s (%h)'], {
+            encoding: 'utf8',
+          }).trim()
+
+          const commits = rawLog ? rawLog.split(/\r?\n/).filter(Boolean) : []
+          const sections = {
+            Added: [],
+            Fixed: [],
+            Changed: [],
+            Other: [],
+          }
+
+          for (const line of commits) {
+            if (/^feat(\([^)]+\))?!?:/.test(line)) {
+              sections.Added.push(line)
+            }
+            else if (/^fix(\([^)]+\))?!?:/.test(line)) {
+              sections.Fixed.push(line)
+            }
+            else if (/^(refactor|perf)(\([^)]+\))?!?:/.test(line)) {
+              sections.Changed.push(line)
+            }
+            else {
+              sections.Other.push(line)
+            }
+          }
+
+          const lines = [
+            `Installable GitHub Release tarballs for the DiatonicVue packages (${tag}). No GitHub token or registry configuration is needed. Requires Node.js >=22.18.0 and Vue ^3.5.0.`,
+            '',
+            '## Changes',
+          ]
+
+          if (commits.length === 0) {
+            lines.push('- No commits found since the previous release.')
+          }
+          else {
+            const labels = [
+              ['Added', '### Added'],
+              ['Fixed', '### Fixed'],
+              ['Changed', '### Changed'],
+              ['Other', '### Other Changes'],
+            ]
+            for (const [key, heading] of labels) {
+              if (sections[key].length > 0) {
+                lines.push('', heading)
+                for (const item of sections[key]) {
+                  lines.push(`- ${item}`)
+                }
+              }
+            }
+          }
+
+          const baseUrl = `https://github.com/${repo}/releases/download/${tag}`
+          lines.push(
+            '',
+            'Inter-package dependencies (`@diatonicvue/core`, `@diatonicvue/icons`, `@diatonicvue/forms`, `@diatonicvue/metadata`, `@diatonicvue/auto-import-resolver`, and `diatonicuix`) are pre-wired to their exact GitHub Release URLs.',
+            '',
+            '### Install with pnpm',
+            '',
+            '```bash',
+            `pnpm add ${baseUrl}/diatonicvue-${version}.tgz ${baseUrl}/diatonicvue-themes-${version}.tgz ${baseUrl}/diatonicvue-diatonicicons-${version}.tgz ${baseUrl}/diatonicvue-nuxt-module-${version}.tgz`,
+            '```',
+            '',
+            '### Included assets',
+            `- \`diatonicvue-${version}.tgz\` (\`diatonicvue\`)`,
+            `- \`diatonicvue-core-${version}.tgz\` (\`@diatonicvue/core\`)`,
+            `- \`diatonicvue-icons-${version}.tgz\` (\`@diatonicvue/icons\`)`,
+            `- \`diatonicvue-themes-${version}.tgz\` (\`@diatonicvue/themes\`)`,
+            `- \`diatonicvue-diatonicicons-${version}.tgz\` (\`@diatonicvue/diatonicicons\`)`,
+            `- \`diatonicvue-forms-${version}.tgz\` (\`@diatonicvue/forms\`)`,
+            `- \`diatonicvue-metadata-${version}.tgz\` (\`@diatonicvue/metadata\`)`,
+            `- \`diatonicvue-auto-import-resolver-${version}.tgz\` (\`@diatonicvue/auto-import-resolver\`)`,
+            `- \`diatonicvue-nuxt-module-${version}.tgz\` (\`@diatonicvue/nuxt-module\`)`,
+          )
+
+          fs.writeFileSync('release-notes.md', `${lines.join('\n')}\n`, 'utf8')
+          EOF
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          gh release create "$TAG" release-assets/*.tgz \
+            --target "$COMMIT_SHA" \
+            --title "DiatonicVue ${TAG}" \
+            --notes-file release-notes.md \
+            --latest
